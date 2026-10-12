@@ -128,12 +128,11 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
   const signOut = useCallback(async () => {
     // This phone stops getting the client's notifications (while still signed in, so the
-    // database can be told), and stops reminding them about sessions.
+    // database can be told), and stops reminding them about sessions. The hold screen's Sign out comes
+    // through here too.
     await stopPush().catch(() => {});
     await replaceReminders([]).catch(() => {});
     // Only this app signs out: the same login may also be open in Voltrix Coach.
-    // ROUND 4 CALL SITE (push): stopPush() goes here, before signing out, so this phone stops getting the
-    // account's notifications. The hold screen's Sign out comes through here too.
     await supabase.auth.signOut({ scope: 'local' });
   }, []);
 

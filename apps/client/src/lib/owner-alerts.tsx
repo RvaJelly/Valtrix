@@ -11,7 +11,9 @@ import { reportLabel } from '@/lib/owner-rules';
 
 // The owner's badge (open and urgent reports) for the Settings and Home rows, kept fresh while the app is
 // open: a new report arrives on the owner's inbox channel ('owner'), and an urgent one also shows a toast
-// with Open. Phones get the alert as a notification with round 4 (design 12.3). Identical in both apps.
+// with Open. On a phone that's closed the alert comes later, as a notification, from a small migration on top
+// of round 4 (owner design 12.3); until then it reaches the owner only while an app is open. Identical in
+// both apps.
 
 type OwnerAlerts = {
   open: number;

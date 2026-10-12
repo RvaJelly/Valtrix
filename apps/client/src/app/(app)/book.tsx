@@ -57,7 +57,8 @@ async function fetchPage(linkTrainer: string | undefined) {
 // note, and one button that books (Instant) or asks the trainer (Ask me first). The database decides
 // which times are open and checks again when the button is pressed.
 export default function Book() {
-  const params = useLocalSearchParams<{ trainer?: string }>();
+  // day: a day to open on ('YYYY-MM-DD' on the trainer's clock), from a free time in "Their week".
+  const params = useLocalSearchParams<{ trainer?: string; day?: string }>();
   const toast = useToast();
   const wide = useWindowDimensions().width >= 768;
   const [page, setPage] = useState<Page>({ kind: 'loading' });
@@ -67,7 +68,7 @@ export default function Book() {
   // Open times by day ('YYYY-MM-DD' on the trainer's clock), for the trainer and length they were loaded for.
   const [times, setTimes] = useState<{ key: string; byDay: Map<string, OpenTime[]> }>({ key: '', byDay: new Map() });
   const [timesFailed, setTimesFailed] = useState(false);
-  const [day, setDay] = useState<string | null>(null);
+  const [day, setDay] = useState<string | null>(params.day ?? null);
   const [time, setTime] = useState<OpenTime | null>(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -160,6 +161,14 @@ export default function Book() {
     if (wide) for (let i = 1; i < chunks; i++) loadChunk(i);
     else if (allLoadedEmpty && loadedChunks < Math.min(2, chunks)) loadChunk(loadedChunks);
   }, [byDay, wide, chunks, loadChunk, allLoadedEmpty, loadedChunks]);
+
+  // A day from the link past the first fortnight loads its own fortnight too.
+  const linkDay = params.day;
+  useEffect(() => {
+    if (!byDay || !linkDay) return;
+    const at = days.indexOf(linkDay);
+    if (at >= CHUNK) loadChunk(Math.floor(at / CHUNK));
+  }, [byDay, linkDay, days, loadChunk]);
 
   const chosenDay = day && byDay?.get(day)?.length ? day : (firstOpen ?? null);
   const dayTimes = chosenDay ? (byDay?.get(chosenDay) ?? []) : [];

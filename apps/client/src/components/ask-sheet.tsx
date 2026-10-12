@@ -54,6 +54,13 @@ export function AskSheet({
       onClose();
       onSent();
     } catch (e) {
+      // The trainer went out of reach meanwhile (ghost mode, or no longer on Voltrix): no error, the
+      // profile now says calmly that they aren't taking new people.
+      if (/isn.t taking requests on Voltrix/i.test(String((e as { message?: unknown } | null)?.message ?? ''))) {
+        onClose();
+        onSent();
+        return;
+      }
       haptic.warning();
       setError(plainError(e, 'Couldn’t send your request. Check your connection and try again.'));
       // The answer may have changed what this profile can offer (a limit, a no): show what is true now.

@@ -110,6 +110,8 @@
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var android = !ios && /Android/.test(ua);
+  // The Microsoft Store only for Windows: a Mac or Linux computer gets the web app (if any) and the QR code.
+  var windows = !ios && !android && /Windows/.test(ua);
 
   var state = { code: null, lang: 'en', explicit: false, strings: EN, copiedTimer: null };
 
@@ -249,7 +251,7 @@
         note(t('soon'));
       }
     } else {
-      if (APP.msStoreUrl) show(get, APP.msStoreUrl, t('getMs'));
+      if (APP.msStoreUrl && windows) show(get, APP.msStoreUrl, t('getMs'));
       else if (APP.webUrl) show(get, APP.webUrl + '/i/' + code + langQuery(), t('getWeb'));
       drawQr();
     }

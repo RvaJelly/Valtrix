@@ -11,6 +11,7 @@ const ANDROID = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chr
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Mobile/15E148';
 const IPAD = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15';
 const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/141.0 Safari/537.36';
+const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/141.0 Safari/537.36';
 const APK = 'https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix.apk';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.voltrix.client';
 
@@ -20,6 +21,13 @@ const launched = buildTo({
     c.client.playUrl = PLAY;
     c.client.appStoreId = '6700000001';
     c.client.opensInviteLinks = true;
+  }),
+});
+
+const computers = buildTo({
+  configFile: configWith((c) => {
+    c.client.msStoreUrl = 'https://apps.microsoft.com/detail/9NVOLTRIX000';
+    c.client.webUrl = 'https://app.getvoltrix.app';
   }),
 });
 
@@ -429,6 +437,22 @@ describe('at launch: the stores, and invite links that open the app', () => {
     assert.equal(v.copied, 'K7QM-2XJ9');
     assert.equal(v.navigated, 'https://apps.apple.com/app/id6700000001');
     assert.equal(v.banner.getAttribute('content'), 'app-id=6700000001, app-argument=https://getvoltrix.app/i/K7QM2XJ9');
+  });
+});
+
+describe('computers, once there is a Windows app and a web app', () => {
+  test('Windows: the Microsoft Store, and the QR code for the phone', async () => {
+    const v = await visit(computers, { path: '/i/K7QM2XJ9', ua: DESKTOP });
+    assert.equal(v.get, 'https://apps.microsoft.com/detail/9NVOLTRIX000');
+    assert.equal(v.getText, en.getMs);
+    assert.equal(v.els.qr.hidden, false);
+  });
+
+  test('a Mac: never the Windows app, the web app instead', async () => {
+    const v = await visit(computers, { path: '/i/K7QM2XJ9', ua: MAC });
+    assert.equal(v.get, 'https://app.getvoltrix.app/i/K7QM2XJ9');
+    assert.equal(v.getText, en.getWeb);
+    assert.equal(v.els.qr.hidden, false);
   });
 });
 

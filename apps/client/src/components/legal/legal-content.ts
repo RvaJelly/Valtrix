@@ -61,7 +61,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         title: '1. Who we are',
         paragraphs: [
-          'Voltrix is run by the business named under Business details at the top of these Terms. Business details give our legal status, our registration number if we have one, and our physical address, which is where we accept legal documents. How to contact us is shown at the end of this section.',
+          'Voltrix is run by the business named under Business details at the top of these Terms. Business details give our legal status, our registration number and our physical address, which is where we accept legal documents. How to contact us is shown at the end of this section.',
           'That business is a private company, and it is who you have this agreement with. If you accepted an earlier version of these Terms, your agreement was with Voltrix’s founder, who ran Voltrix as a sole proprietor. Section 31 explains how it moves to the company.',
           'We don’t belong to any industry body, and we haven’t signed up to any code of conduct. If that changes, we will say so here.',
         ],

@@ -174,6 +174,15 @@ export function ContactLine() {
   );
 }
 
+// A detail breaks only between its comma-separated parts, so a short part ("Northern Cape", "trading as
+// Voltrix") or a part in brackets ("(South Africa)") stays on one line on any phone and at any text size.
+const keep = (text: string) => text.replace(/ /g, ' ');
+const wrapsWell = (value: string) =>
+  value
+    .split(', ')
+    .map((part) => (part.length <= 20 ? keep(part) : part.replace(/\([^)]*\)/g, keep)))
+    .join(', ');
+
 // Who runs Voltrix, from BUSINESS: each detail once it is filled in. Until the details the law asks for are
 // there (test builds only), one calm line says what is still to come: the business and contact details, or,
 // once the name and address are in, only the contact details. The Terms and the Privacy Policy show the same
@@ -202,7 +211,7 @@ export function BusinessDetails() {
             {label}
           </Text>
           <Text variant="callout" selectable>
-            {value}
+            {wrapsWell(value)}
           </Text>
         </View>
       ))}

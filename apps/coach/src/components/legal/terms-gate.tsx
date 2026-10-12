@@ -4,13 +4,14 @@ import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DeleteAccountLink } from '@/components/delete-account';
-import { ACCEPT_SCREEN, LEGAL_DOCS, TERMS_VERSION } from '@/components/legal/legal-content';
+import { ACCEPT_SCREEN, LEGAL_DOCS, TERMS_VERSION, WHATS_CHANGED } from '@/components/legal/legal-content';
 import { ImportantBox, Points } from '@/components/legal/legal-document';
 import { LegalReader, readerTitle, type ReaderDoc } from '@/components/legal/legal-reader';
 import { Logo } from '@/components/logo';
 import { StickyFooter } from '@/components/sticky-footer';
 import {
   Button,
+  Card,
   ErrorText,
   Group,
   IconTile,
@@ -44,6 +45,8 @@ const NONE: TermsChecks = { age: false, terms: false, health: false };
 //   forced scrolling): until then, tapping it opens the Notice, and closing the Notice ticks it
 //   (CPA s49(5), s58).
 // - Someone signed in can leave from here: sign out, or delete their account (the same steps as Settings).
+// - Someone signed in who accepted the version before (WHATS_CHANGED.from or later) sees What's changed at the
+//   top: its title, its lines and the day this version takes effect. A new sign-up never does.
 // - `onAccept`: on the sign-up screen, the ticks go to that sign-up (kept in its memory) instead of an
 //   account. `notice`: a line under the heading, for example when they need ticking again (signed in, the
 //   screen writes its own when an acceptance made on this phone hasn't reached us within a day).
@@ -84,6 +87,13 @@ export function TermsGate({
     (overdue
       ? `You agreed on this phone more than a day ago, but it hasn’t reached us yet. Connect to the internet, then tick the boxes and tap ${fill(ACCEPT_SCREEN.button)}.`
       : undefined);
+  // Back because the Terms changed since this person last agreed: what changed, before anything else.
+  const changed =
+    signedIn &&
+    !!terms.accepted &&
+    WHATS_CHANGED.points.length > 0 &&
+    terms.accepted.version >= WHATS_CHANGED.from &&
+    terms.accepted.version < TERMS_VERSION;
   async function accept() {
     if (!all || busy) return;
     if (onAccept) {
@@ -148,6 +158,18 @@ export function TermsGate({
             </View>
           ) : null}
         </View>
+
+        {changed ? (
+          <Card style={{ gap: Spacing.tight }} testID="terms-changed">
+            <Text variant="headline" accessibilityRole="header">
+              {fill(WHATS_CHANGED.title)}
+            </Text>
+            <Points items={WHATS_CHANGED.points.map(fill)} />
+            <Text variant="footnote" tone="secondary">
+              In effect from {versionDate(TERMS_VERSION)}.
+            </Text>
+          </Card>
+        ) : null}
 
         <View style={styles.list}>
           {ACCEPT_SCREEN.keyPoints.map((point, i) => (

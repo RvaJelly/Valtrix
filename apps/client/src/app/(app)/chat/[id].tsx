@@ -22,6 +22,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/avatar';
 import { ReelCard } from '@/components/reel-card';
+import { PersonMenu } from '@/components/report-sheet';
 import { IconButton, Skeleton, Text } from '@/components/ui';
 import { BRAND, Colors, Fonts, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
@@ -118,6 +119,27 @@ export default function ChatScreen() {
   useEffect(() => {
     loadLatest();
   }, [loadLatest]);
+
+  // Someone Voltrix has suspended can't use the app for now: a line above the message box says so,
+  // without saying why (paused_people only answers for people this person is linked to).
+  const otherId = summary && summary.other_id !== me ? summary.other_id : null;
+  const [paused, setPaused] = useState<{ id: string; paused: boolean } | null>(null);
+  useEffect(() => {
+    if (!otherId || !active) return;
+    let live = true;
+    Promise.resolve(supabase.rpc('paused_people', { p_ids: [otherId] })).then(
+      ({ data, error }) => {
+        if (!live || error) return;
+        setPaused({ id: otherId, paused: ((data ?? []) as { id: string }[]).some((row) => row.id === otherId) });
+      },
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
+  }, [otherId, active]);
+  const isPaused = !!otherId && paused?.id === otherId && paused.paused;
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => setActive(state === 'active'));
@@ -415,6 +437,14 @@ export default function ChatScreen() {
             <IconButton icon="call-outline" label={`Voice call ${otherName}`} onPress={() => call(false)} />
           </>
         ) : null}
+        {otherId ? (
+          <IconButton
+            icon="ellipsis-horizontal"
+            label={`More for ${otherName}`}
+            onPress={() => setMenu(true)}
+            testID="chat-more"
+          />
+        ) : null}
       </View>
 
       {/* 'padding' on Android too: the app draws edge to edge, so Android doesn't make the
@@ -482,6 +512,11 @@ export default function ChatScreen() {
 
         <View
           style={[styles.composer, { paddingBottom: keyboardUp ? Spacing.two : Math.max(insets.bottom, Spacing.two) }]}>
+          {isPaused ? (
+            <Text variant="footnote" tone="secondary" style={styles.paused} testID="chat-paused">
+              {`${otherName.split(' ')[0] || otherName} won’t see your messages for now.`}
+            </Text>
+          ) : null}
           {photo ? (
             <View style={styles.photoReady}>
               <Image source={{ uri: photo.uri }} style={styles.photoThumb} contentFit="cover" />
@@ -536,6 +571,8 @@ export default function ChatScreen() {
           </View>
         </View>
       </KeyboardAvoidingView>
+
+      <PersonMenu person={menu && otherId ? { id: otherId, name: otherName } : null} onClose={() => setMenu(false)} />
 
       <Modal visible={!!viewing} transparent animationType="fade" onRequestClose={() => setViewing(null)}>
         <View style={styles.viewer}>
@@ -865,6 +902,10 @@ const styles = themed(() => ({
     paddingHorizontal: Spacing.two,
     gap: Spacing.two,
     backgroundColor: Colors.background,
+  },
+  paused: {
+    textAlign: 'center',
+    paddingHorizontal: Spacing.three,
   },
   photoReady: {
     flexDirection: 'row',

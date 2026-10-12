@@ -5,6 +5,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
+import { VerifiedMark } from '@/components/verified-badge';
 import { Colors, Spacing, themed } from '@/constants/theme';
 import { authorName, type StoryGroup } from '@/lib/posts';
 
@@ -79,6 +80,7 @@ export function StoriesRow({
             </Ring>
             <Text variant="footnote" tone={unseen ? 'primary' : 'secondary'} style={styles.name} numberOfLines={1}>
               {name.split(' ')[0]}
+              <VerifiedMark id={g.author_id} size={11} />
             </Text>
           </Pressable>
         );

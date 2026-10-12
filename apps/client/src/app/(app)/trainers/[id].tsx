@@ -7,6 +7,7 @@ import { Platform, Pressable, ScrollView, Share, View } from 'react-native';
 import { AskSheet } from '@/components/ask-sheet';
 import { Avatar } from '@/components/avatar';
 import { InviteCard } from '@/components/invite-card';
+import { PersonMenu } from '@/components/report-sheet';
 import { useToast } from '@/components/toast';
 import {
   Body,
@@ -14,6 +15,7 @@ import {
   Card,
   EmptyState,
   ErrorText,
+  IconButton,
   Notice,
   Section,
   Skeleton,
@@ -21,6 +23,7 @@ import {
   Text,
   TextLink,
 } from '@/components/ui';
+import { TrainerFootnote, VerifiedBadge } from '@/components/verified-badge';
 import { BRAND, Colors, Fonts, Layout, Radius, Spacing, themed, withAlpha } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { useChat, useChatEvents } from '@/lib/chat-live';
@@ -68,6 +71,7 @@ export default function TrainerProfile() {
   const [otherTrainer, setOtherTrainer] = useState<string | null>(null);
   const [ask, setAsk] = useState<Ask>(undefined);
   const [asking, setAsking] = useState(false);
+  const [menu, setMenu] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const toast = useToast();
 
@@ -224,8 +228,22 @@ export default function TrainerProfile() {
 
   return (
     <ScrollView contentContainerStyle={styles.page}>
-      {/* The name shows once, big, under the photo. */}
-      <Stack.Screen options={{ title: '' }} />
+      {/* The name shows once, big, under the photo. The "..." has Report. */}
+      <Stack.Screen
+        options={{
+          title: '',
+          headerRight: isMe
+            ? undefined
+            : () => (
+                <IconButton
+                  icon="ellipsis-horizontal"
+                  label={`More for ${name}`}
+                  onPress={() => setMenu(true)}
+                  testID="trainer-more"
+                />
+              ),
+        }}
+      />
       <View style={styles.cover} />
       <View style={styles.body}>
         <View style={{ gap: Spacing.two }}>
@@ -235,6 +253,7 @@ export default function TrainerProfile() {
           <Text variant="largeTitle" accessibilityRole="header" style={{ marginTop: Spacing.two }}>
             {name}
           </Text>
+          <VerifiedBadge id={trainer.id} />
           {trainer.full_name && trainer.business_name ? (
             <Text variant="callout" tone="secondary">
               {trainer.business_name}
@@ -363,7 +382,9 @@ export default function TrainerProfile() {
             </View>
           </Section>
         ) : null}
+        <TrainerFootnote />
       </View>
+      <PersonMenu person={menu ? { id: trainer.id, name } : null} onClose={() => setMenu(false)} />
       <AskSheet
         visible={asking}
         trainerId={trainer.id}

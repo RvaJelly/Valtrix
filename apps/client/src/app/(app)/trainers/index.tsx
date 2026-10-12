@@ -7,6 +7,7 @@ import { Avatar } from '@/components/avatar';
 import { Chips } from '@/components/chips';
 import { PickerSheet, type PickerOption } from '@/components/picker-sheet';
 import { Button, Card, EmptyState, Notice, SearchField, Skeleton, StatusPill, Text } from '@/components/ui';
+import { TrainerFootnote, useIsVerified, VerifiedMark } from '@/components/verified-badge';
 import { Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import { findMe } from '@/lib/location';
@@ -300,6 +301,7 @@ export default function Trainers() {
           </View>
         ))}
       </View>
+      {shown.length ? <TrainerFootnote /> : null}
 
       <PickerSheet
         visible={picker === 'sort'}
@@ -324,6 +326,7 @@ export default function Trainers() {
 // A trainer as a card: photo, full name on up to two lines, town and years. Opens their profile.
 function TrainerCard({ trainer, mine, distanceKm }: { trainer: ListedTrainer; mine: boolean; distanceKm?: number }) {
   const name = displayName(trainer);
+  const verified = useIsVerified(trainer.id);
   const facts = [
     distanceKm != null ? distanceLabel(distanceKm) : trainer.city,
     trainer.years_experience != null ? yearsLabel(trainer.years_experience) : null,
@@ -333,6 +336,7 @@ function TrainerCard({ trainer, mine, distanceKm }: { trainer: ListedTrainer; mi
       style={styles.card}
       accessibilityLabel={[
         name,
+        verified ? 'verified trainer' : null,
         mine ? 'your trainer' : null,
         !mine && !trainer.accepting_clients ? 'not taking new clients' : null,
         ...facts,
@@ -349,6 +353,7 @@ function TrainerCard({ trainer, mine, distanceKm }: { trainer: ListedTrainer; mi
         <Avatar url={trainer.avatar_url} name={name} size={72} />
         <Text variant="rowTitle" numberOfLines={2} style={styles.cardName}>
           {name}
+          <VerifiedMark id={trainer.id} />
         </Text>
         {facts.length ? (
           <Text variant="footnote" tone="secondary" numberOfLines={2} style={{ textAlign: 'center' }}>

@@ -9,6 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   TextInput,
   useWindowDimensions,
@@ -18,6 +19,7 @@ import {
 } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
+import { ReportFlow } from '@/components/report-sheet';
 import {
   Button,
   EmptyState,
@@ -34,14 +36,13 @@ import { useAuth } from '@/lib/auth';
 import { newId } from '@/lib/chat';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
-import { authorName, blockPerson, REPORT_REASONS, timeAgo, type ReportReason } from '@/lib/posts';
+import { authorName, blockPerson, timeAgo } from '@/lib/posts';
 import {
   addComment,
   COMMENT_MAX,
   COMMENTS_PER_PAGE,
   deleteComment,
   loadComments,
-  reportComment,
   type PostComment,
 } from '@/lib/social';
 
@@ -97,7 +98,7 @@ export function CommentsSheet({
   // On the web the box is one row that grows with what is typed (up to 110).
   const [webHeight, setWebHeight] = useState(44);
   const [chosen, setChosen] = useState<PostComment | null>(null);
-  const [step, setStep] = useState<'menu' | 'report' | 'thanks'>('menu');
+  const [step, setStep] = useState<'menu' | 'report'>('menu');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [shownFor, setShownFor] = useState<string | null>(null);
@@ -291,13 +292,19 @@ export function CommentsSheet({
     });
   }
 
-  async function report(comment: PostComment, reason: ReportReason) {
-    await run(async () => {
-      await reportComment(comment.id, reason);
-      edit((list) => list.filter((c) => c.id !== comment.id));
-      onCountChange(comment.post_id, -1);
-      setStep('thanks');
-    });
+  // A reported comment leaves the list at once (report-sheet.tsx sends it).
+  function reported(comment: PostComment) {
+    edit((list) => list.filter((c) => c.id !== comment.id));
+    onCountChange(comment.post_id, -1);
+  }
+
+  // Everything by someone blocked leaves the list.
+  function blocked(comment: PostComment) {
+    const gone = comments.filter((c) => c.author_id === comment.author_id && !c.pending).length;
+    edit((list) => list.filter((c) => c.author_id !== comment.author_id));
+    if (gone) onCountChange(comment.post_id, -gone);
+    setChosen(null);
+    onBlocked(comment.author_id);
   }
 
   async function block(comment: PostComment) {
@@ -310,11 +317,7 @@ export function CommentsSheet({
     if (!sure) return;
     await run(async () => {
       await blockPerson(comment.author_id);
-      const gone = comments.filter((c) => c.author_id === comment.author_id && !c.pending).length;
-      edit((list) => list.filter((c) => c.author_id !== comment.author_id));
-      if (gone) onCountChange(comment.post_id, -gone);
-      setChosen(null);
-      onBlocked(comment.author_id);
+      blocked(comment);
     });
   }
 
@@ -496,44 +499,23 @@ export function CommentsSheet({
                   </Group>
                 ) : null}
                 {step === 'report' ? (
-                  <>
-                    <View style={{ gap: Spacing.one }}>
-                      <Text variant="title" accessibilityRole="header">
-                        Why are you reporting this comment?
-                      </Text>
-                      <Text variant="callout" tone="secondary">
-                        Your report is private. {chosenName} won&apos;t know it was you.
-                      </Text>
-                    </View>
-                    <Group>
-                      {REASONS.map((reason, i) => (
-                        <Option
-                          key={reason}
-                          label={REPORT_REASONS[reason]}
-                          onPress={() => report(chosen, reason)}
-                          disabled={busy}
-                          last={i === REASONS.length - 1}
-                        />
-                      ))}
-                    </Group>
-                  </>
-                ) : null}
-                {step === 'thanks' ? (
-                  <View style={{ gap: Spacing.tight, alignItems: 'center', paddingTop: Spacing.two }}>
-                    <Ionicons name="checkmark-circle" size={44} color={Colors.success} />
-                    <Text variant="headline" accessibilityRole="header" style={{ textAlign: 'center' }}>
-                      Thanks for letting us know
-                    </Text>
-                    <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-                      We won&apos;t show you this comment again. Comments that several people report are hidden.
-                    </Text>
-                  </View>
-                ) : null}
-                <ErrorText>{error}</ErrorText>
-                {step === 'thanks' ? (
-                  <Button title="Done" variant="secondary" onPress={() => setChosen(null)} />
+                  <ScrollView
+                    style={{ maxHeight: Math.round(height * 0.8) }}
+                    keyboardShouldPersistTaps="handled"
+                    showsVerticalScrollIndicator={false}>
+                    <ReportFlow
+                      target={{ kind: 'comment', id: chosen.id, personId: chosen.author_id, name: chosenName }}
+                      onCancel={() => setChosen(null)}
+                      onSent={() => reported(chosen)}
+                      onDone={() => setChosen(null)}
+                      onBlocked={() => blocked(chosen)}
+                    />
+                  </ScrollView>
                 ) : (
-                  <Button title="Cancel" variant="ghost" onPress={() => setChosen(null)} disabled={busy} />
+                  <>
+                    <ErrorText>{error}</ErrorText>
+                    <Button title="Cancel" variant="ghost" onPress={() => setChosen(null)} disabled={busy} />
+                  </>
                 )}
               </View>
             </View>
@@ -543,8 +525,6 @@ export function CommentsSheet({
     </View>
   );
 }
-
-const REASONS = Object.keys(REPORT_REASONS) as ReportReason[];
 
 // On the web a multiline box is a <textarea>, which the browser makes two rows high unless told.
 const WEB_ONE_ROW = Platform.OS === 'web' ? { rows: 1 } : {};

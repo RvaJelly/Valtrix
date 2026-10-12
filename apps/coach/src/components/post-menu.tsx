@@ -1,13 +1,12 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { View } from 'react-native';
 
+import { ReportFlow } from '@/components/report-sheet';
 import { Sheet } from '@/components/sheet';
-import { Button, ErrorText, Group, IconTile, ListRow, Text, type IconName } from '@/components/ui';
-import { Colors, Spacing } from '@/constants/theme';
+import { Button, ErrorText, Group, IconTile, ListRow, type IconName } from '@/components/ui';
+import { Colors } from '@/constants/theme';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
-import { authorName, blockPerson, deletePost, REPORT_REASONS, reportPost, type ReportReason } from '@/lib/posts';
+import { authorName, blockPerson, deletePost } from '@/lib/posts';
 
 type Post = { id: string; author_id: string; author_name: string | null; is_mine: boolean; media_path: string };
 
@@ -20,9 +19,12 @@ type Props = {
 };
 
 // The "..." menu on a story or reel: delete your own, or report or block someone else. A sheet of
-// grouped rows; the actions that remove something are red.
+// grouped rows; the actions that remove something are red. Report opens the report form in the same
+// sheet (components/report-sheet.tsx).
 export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
-  const [step, setStep] = useState<'menu' | 'report' | 'thanks'>('menu');
+  const [step, setStep] = useState<'menu' | 'report'>('menu');
+  // The report went in: closing the sheet now takes the post away.
+  const [reported, setReported] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [shownFor, setShownFor] = useState<string | null>(null);
@@ -36,6 +38,7 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
   if (post && post.id !== shownFor) {
     setShownFor(post.id);
     setStep('menu');
+    setReported(false);
     setError(null);
   }
   if (!post && shownFor !== null) setShownFor(null);
@@ -66,14 +69,6 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
     });
   }
 
-  async function report(reason: ReportReason) {
-    if (!post) return;
-    await run(async () => {
-      await reportPost(post.id, reason);
-      setStep('thanks');
-    });
-  }
-
   async function block() {
     if (!post || busy) return;
     const sure = await confirm(
@@ -92,12 +87,8 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
     if (post) onRemoved(post, 'reported');
   }
 
-  const reasons = Object.keys(REPORT_REASONS) as ReportReason[];
   return (
-    <Sheet
-      visible={!!post}
-      onClose={step === 'thanks' ? finishReport : onClose}
-      title={step === 'report' ? `Why are you reporting this ${kind}?` : undefined}>
+    <Sheet visible={!!post} onClose={reported ? finishReport : onClose}>
       {step === 'menu' && current ? (
         <Group>
           {current.is_mine ? (
@@ -110,39 +101,21 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
           )}
         </Group>
       ) : null}
-      {step === 'report' ? (
-        <>
-          <Text variant="callout" tone="secondary">
-            Your report is private. {name} won&apos;t know it was you.
-          </Text>
-          <Group>
-            {reasons.map((reason, i) => (
-              <Option
-                key={reason}
-                label={REPORT_REASONS[reason]}
-                onPress={() => report(reason)}
-                last={i === reasons.length - 1}
-              />
-            ))}
-          </Group>
-        </>
-      ) : null}
-      {step === 'thanks' ? (
-        <View style={{ gap: Spacing.tight, alignItems: 'center', paddingTop: Spacing.two }}>
-          <Ionicons name="checkmark-circle" size={44} color={Colors.success} />
-          <Text variant="headline" accessibilityRole="header" style={{ textAlign: 'center' }}>
-            Thanks for letting us know
-          </Text>
-          <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-            We won&apos;t show you this {kind} again. Posts that several people report are hidden while we check them.
-          </Text>
-        </View>
-      ) : null}
-      <ErrorText>{error}</ErrorText>
-      {step === 'thanks' ? (
-        <Button title="Done" variant="secondary" onPress={finishReport} />
+      {step === 'report' && current ? (
+        <ReportFlow
+          target={{ kind, id: current.id, personId: current.author_id, name }}
+          onCancel={onClose}
+          onSent={() => setReported(true)}
+          onDone={finishReport}
+          onBlocked={() => {
+            if (post) onRemoved(post, 'blocked');
+          }}
+        />
       ) : (
-        <Button title="Cancel" variant="ghost" onPress={onClose} disabled={busy} />
+        <>
+          <ErrorText>{error}</ErrorText>
+          <Button title="Cancel" variant="ghost" onPress={onClose} disabled={busy} />
+        </>
       )}
     </Sheet>
   );

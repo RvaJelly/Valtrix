@@ -1,29 +1,29 @@
 import Constants from 'expo-constants';
-import { router, useFocusEffect, type Href } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { Fragment, useCallback, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { CountBadge } from '@/components/count-badge';
 import { DeleteAccount } from '@/components/delete-account';
-import { OwnerCentreRow } from '@/components/owner-entry';
-import { APPEARANCE, LENGTHS, planLabel, SettingsPage, UNITS } from '@/components/settings-parts';
-import { Group, IconTile, ListRow, Text, type IconName } from '@/components/ui';
-import { VisibilitySettings } from '@/components/visibility';
-import { ACCENTS, Spacing } from '@/constants/theme';
+import { planLabel, SettingsPage } from '@/components/settings-parts';
+import { Group, IconTile, ListRow, Text } from '@/components/ui';
+import { Spacing } from '@/constants/theme';
 import { coachAccess } from '@/lib/access';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { loadRules, modeLabel } from '@/lib/booking-rules';
-import { priceLabel } from '@/lib/money';
 import { useNotices } from '@/lib/notices';
 import { usePushStatus } from '@/lib/push';
-import { settingsLine } from '@/lib/push-rules';
-import { leadLabel } from '@/lib/reminders';
 import { callRpc } from '@/lib/rpc';
 import { useSettings } from '@/lib/settings';
-
-type Row = { icon: IconName; title: string; subtitle: string; href: Href; testID?: string; badge?: number };
+import {
+  settingsLayout,
+  subtitleOf,
+  type SettingsBlockId,
+  type SettingsContext,
+  type SettingsRow,
+} from '@/lib/settings-rows';
 
 // Settings: a short list of rows that open their own pages, Sign out under them and Delete account at
 // the very bottom.
@@ -60,81 +60,20 @@ export default function Settings() {
     }, []),
   );
 
-  const preferences: Row[] = [
-    {
-      icon: 'notifications-outline',
-      title: 'Notifications',
-      subtitle: settingsLine(push, settings.reminder ? leadLabel(settings.reminder) : null),
-      href: '/settings/notifications',
-    },
-    {
-      icon: 'mail-outline',
-      title: 'Messages from Voltrix',
-      subtitle: notices.unseen ? `${notices.unseen} new` : 'About your account, from Voltrix',
-      href: '/settings/messages',
-      testID: 'settings-messages',
-      badge: notices.unseen,
-    },
-    {
-      icon: 'barbell-outline',
-      title: 'Workouts and units',
-      subtitle: `${UNITS[settings.units]} · ${LENGTHS[settings.lengths]}`,
-      href: '/settings/units',
-    },
-    {
-      icon: 'cash-outline',
-      title: 'Sessions and prices',
-      subtitle:
-        profile?.session_price_cents != null
-          ? `${priceLabel(profile.session_price_cents, profile.currency)} a session`
-          : 'No price set',
-      href: '/settings/prices',
-      testID: 'settings-prices',
-    },
-    {
-      icon: 'calendar-number-outline',
-      title: 'Online booking',
-      subtitle: bookingMode ?? 'Clients book your open times',
-      href: '/settings/booking',
-      testID: 'settings-booking',
-    },
-    {
-      icon: 'link-outline',
-      title: 'Calendar link',
-      subtitle: linkOn == null ? 'Your sessions in your calendar app' : linkOn ? 'On' : 'Off',
-      href: '/settings/calendar',
-      testID: 'settings-calendar',
-    },
-    {
-      icon: 'contrast-outline',
-      title: 'Appearance',
-      subtitle: `${APPEARANCE[settings.appearance]} · ${ACCENTS[settings.accent].label}`,
-      href: '/settings/appearance',
-    },
-    {
-      icon: 'hand-left-outline',
-      title: 'Privacy',
-      subtitle: 'Blocked people and what clients see',
-      href: '/settings/privacy',
-    },
-  ];
-  const account: Row[] = [
-    {
-      icon: 'key-outline',
-      title: 'Account and password',
-      subtitle: email || 'Email and password',
-      href: '/settings/account',
-    },
-    {
-      icon: 'help-circle-outline',
-      title: 'Help',
-      subtitle: 'Terms, privacy and app version',
-      href: '/settings/help',
-    },
-  ];
-
-  return (
-    <SettingsPage>
+  const ctx: SettingsContext = {
+    settings,
+    profile,
+    email,
+    owner,
+    unseen: notices.unseen,
+    push,
+    bookingMode,
+    linkOn,
+    signOut,
+  };
+  // The parts lib/settings-rows.ts leaves to this page: they need its own state.
+  const blocks: Record<SettingsBlockId, ReactNode> = {
+    profile: (
       <Group>
         <ListRow
           title={name}
@@ -145,12 +84,8 @@ export default function Settings() {
           last
         />
       </Group>
-
-      {/* Ghost mode and "Show my free and booked times". */}
-      <VisibilitySettings />
-
-      <Rows rows={preferences} />
-
+    ),
+    subscription: (
       <Group>
         <ListRow
           title="Subscription"
@@ -166,48 +101,54 @@ export default function Settings() {
           last
         />
       </Group>
-
-      {owner ? <OwnerCentreRow /> : null}
-
-      <Rows rows={account} />
-
-      <Group>
-        <ListRow
-          title="Sign out"
-          leading={<IconTile icon="log-out-outline" />}
-          chevron={false}
-          onPress={signOut}
-          last
-        />
-      </Group>
-
+    ),
+    footer: (
       <View style={{ gap: Spacing.three }}>
         <DeleteAccount />
         <Text variant="footnote" tone="tertiary" style={{ textAlign: 'center' }}>
           Voltrix Coach {Constants.expoConfig?.version ?? ''}
         </Text>
       </View>
+    ),
+  };
+
+  // The rows, in the order and groups lib/settings-rows.ts lists them.
+  return (
+    <SettingsPage>
+      {settingsLayout(ctx).map((item) =>
+        item.kind === 'block' ? (
+          <Fragment key={item.id}>{blocks[item.id]}</Fragment>
+        ) : item.kind === 'part' ? (
+          <item.part key={item.id} />
+        ) : (
+          <Rows key={item.section} rows={item.rows} ctx={ctx} />
+        ),
+      )}
     </SettingsPage>
   );
 }
 
-function Rows({ rows }: { rows: Row[] }) {
+function Rows({ rows, ctx }: { rows: SettingsRow[]; ctx: SettingsContext }) {
   return (
     <Group>
-      {rows.map((row, i) => (
-        <ListRow
-          key={row.title}
-          title={row.title}
-          subtitle={row.subtitle}
-          // Two lines when a phone is narrow or its text is large, so nothing is cut off.
-          subtitleLines={2}
-          leading={<IconTile icon={row.icon} />}
-          trailing={row.badge ? <CountBadge count={row.badge} /> : undefined}
-          onPress={() => router.push(row.href)}
-          testID={row.testID}
-          last={i === rows.length - 1}
-        />
-      ))}
+      {rows.map((row, i) => {
+        const badge = row.badge?.(ctx);
+        return (
+          <ListRow
+            key={row.id}
+            title={row.title}
+            subtitle={subtitleOf(row, ctx)}
+            // Two lines when a phone is narrow or its text is large, so nothing is cut off.
+            subtitleLines={2}
+            leading={<IconTile icon={row.icon} />}
+            trailing={badge ? <CountBadge count={badge} /> : undefined}
+            chevron={row.chevron}
+            onPress={() => (row.href ? router.push(row.href) : row.action?.(ctx))}
+            testID={row.testID}
+            last={i === rows.length - 1}
+          />
+        );
+      })}
     </Group>
   );
 }

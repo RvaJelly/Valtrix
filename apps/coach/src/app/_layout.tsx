@@ -13,6 +13,7 @@ import { coachAccess } from '@/lib/access';
 import { AccountStatusProvider, useAccountStatus } from '@/lib/account-status';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { finishStoppingPush } from '@/lib/push';
+import { gateFacts, rootGates } from '@/lib/root-gates';
 import { SettingsProvider, useSettings } from '@/lib/settings';
 import { TermsProvider, useTerms } from '@/lib/terms';
 import { hideWebSplash } from '@/lib/web-splash';
@@ -52,53 +53,26 @@ function RootNavigator() {
 
   if (loading) return null;
 
-  // Held first: a suspended or blocked account, a login the server ended, maintenance or a build that's
-  // too old (never for the owner) shows the hold screen before the Terms, which need the server too.
-  const held = status.held;
-  // Welcome, sign-in and sign-up come first. A signed-in account that hasn't accepted the current Terms
-  // sees them before anything else, and a build older than the Terms asks to be updated.
-  const update = !held && terms.status === 'update';
-  const gated = update || (!held && terms.status === 'accept');
-  // Client accounts belong in the Voltrix client app.
-  const isClient = profile?.role === 'client';
-  const signedIn = !held && !gated && !!session && !recovering && !isClient;
-  const setUp = !!profile?.business_name;
-  const hasAccess = coachAccess(profile).kind !== 'none';
-  // This version needs a newer database than the one it found: wait on the update screen.
-  const waiting = signedIn && !!profile?.older_database;
+  // The screens at the root and the rule that opens each: lib/root-gates.ts, in order.
+  const facts = gateFacts({
+    held: status.held,
+    terms: terms.status,
+    session: !!session,
+    recovering,
+    profile,
+    hasAccess: coachAccess(profile).kind !== 'none',
+  });
   return (
     <Stack
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: Colors.background },
       }}>
-      <Stack.Protected guard={held}>
-        <Stack.Screen name="hold" />
-      </Stack.Protected>
-      <Stack.Protected guard={gated}>
-        <Stack.Screen name="terms" />
-      </Stack.Protected>
-      <Stack.Protected guard={!held && !update && !session}>
-        <Stack.Screen name="(auth)" />
-      </Stack.Protected>
-      <Stack.Protected guard={!held && !gated && !!session && recovering}>
-        <Stack.Screen name="new-password" />
-      </Stack.Protected>
-      <Stack.Protected guard={signedIn && !waiting && !setUp}>
-        <Stack.Screen name="(setup)" />
-      </Stack.Protected>
-      <Stack.Protected guard={signedIn && !waiting && setUp && hasAccess}>
-        <Stack.Screen name="(app)" />
-      </Stack.Protected>
-      <Stack.Protected guard={signedIn && !waiting && setUp && !hasAccess}>
-        <Stack.Screen name="(paywall)" />
-      </Stack.Protected>
-      <Stack.Protected guard={waiting}>
-        <Stack.Screen name="update-pending" />
-      </Stack.Protected>
-      <Stack.Protected guard={!held && !gated && !!session && !recovering && isClient}>
-        <Stack.Screen name="wrong-app" />
-      </Stack.Protected>
+      {rootGates(facts).map((gate) => (
+        <Stack.Protected key={gate.id} guard={gate.guard}>
+          <Stack.Screen name={gate.screen} options={gate.options} />
+        </Stack.Protected>
+      ))}
     </Stack>
   );
 }

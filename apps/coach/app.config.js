@@ -1,15 +1,19 @@
-// The same file in Voltrix and Voltrix Coach. app.json holds the settings; this adds Firebase to the
-// Android build only when google-services.json is next to it, so a build without Firebase still
-// works (it just can't get phone notifications, and the app says so). extra.pushReady tells the
-// app which kind of build it is.
-const fs = require('node:fs');
-const path = require('node:path');
+// The same file in Voltrix and Voltrix Coach. app.json holds the settings; each module in config/ adds its own part
+// and hands the config on, so a feature changes its own module and never these lines. The order doesn't matter
+// today: each module only adds keys of its own.
+const i18n = require('./config/i18n');
+const stores = require('./config/stores');
+const links = require('./config/links');
+const push = require('./config/push');
 
-module.exports = ({ config, projectRoot }) => {
-  const firebase = fs.existsSync(path.join(projectRoot, 'google-services.json'));
-  return {
-    ...config,
-    android: { ...config.android, ...(firebase ? { googleServicesFile: './google-services.json' } : {}) },
-    extra: { ...config.extra, pushReady: firebase },
-  };
-};
+const PARTS = [
+  i18n, // Languages (WP0b)
+
+  stores, // Store builds (R1)
+
+  links, // The invite link (R3)
+
+  push, // Phone notifications (round 4; R10 adds the iPhone part)
+];
+
+module.exports = ({ config, projectRoot }) => PARTS.reduce((next, part) => part(next, { projectRoot }), config);

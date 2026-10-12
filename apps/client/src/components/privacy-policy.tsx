@@ -202,7 +202,7 @@ export function PrivacyPolicy({ onOpenDoc = openInSettings }: { onOpenDoc?: (doc
         <DocSection title="Who is responsible" testID="privacy-responsible">
           <Text variant="callout">
             {BUSINESS.name ?? 'Voltrix'}
-            {BUSINESS.registration ? ` (registration number ${BUSINESS.registration})` : ''} is responsible for your
+            {BUSINESS.registration ? `, registration number ${BUSINESS.registration},` : ''} is responsible for your
             information in Voltrix and Voltrix Coach.
             {BUSINESS.address ? ` Our address is ${BUSINESS.address}.` : ''}
             {BUSINESS.informationOfficer ? ` Our Information Officer is ${BUSINESS.informationOfficer}.` : ''}

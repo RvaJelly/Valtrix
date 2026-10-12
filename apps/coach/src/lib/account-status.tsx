@@ -57,6 +57,8 @@ type Snapshot = {
 };
 
 export type AccountStatus = Snapshot & {
+  // This account's own answer is in (or 3 seconds passed): from here `owner` can be trusted.
+  settled: boolean;
   held: boolean;
   // True while Check again or Try again is asking the server.
   checking: boolean;
@@ -71,6 +73,7 @@ export type AccountStatus = Snapshot & {
 
 const CACHE = 'voltrix.hold';
 const ACCOUNT_KINDS: StatusKind[] = ['suspended', 'device_blocked', 'email_blocked', 'signed_out'];
+const SERVICE_KINDS: StatusKind[] = ['maintenance', 'update'];
 const MINUTE = 60 * 1000;
 
 const StatusContext = createContext<AccountStatus | null>(null);
@@ -315,14 +318,20 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
 
   // Signed out on this phone with a remembered hold: it shows until it ends, Check again or Sign out.
   const hold = !session && remembered && !expired(remembered) ? remembered : null;
-  // Right after the app starts, signs in or signs out, the last answer was for someone else: it holds
-  // nobody (the splash waits for this account's own answer, 3 seconds at most), so a link the app opened
-  // with isn't lost to a hold that was never this account's.
+  // Right after the app starts, signs in or signs out, the last answer was for someone else. Their
+  // suspension or block holds nobody here; maintenance and the update screen (for everyone but the owner)
+  // still do.
   const fresh = snapshot.user === userId;
-  let kind = fresh ? snapshot.kind : 'active';
+  let kind = fresh || SERVICE_KINDS.includes(snapshot.kind) ? snapshot.kind : 'active';
   if (!session && ACCOUNT_KINDS.includes(kind)) kind = 'active';
   if (hold) kind = hold.kind;
-  const ready = remembered !== undefined && ((snapshot.ready && fresh) || waited);
+  // This account's own answer is in (or the 3 seconds are up).
+  const settled = remembered !== undefined && ((snapshot.ready && fresh) || waited);
+  // The app draws on the first answer. Only when that answer would show maintenance or the update screen
+  // does the splash wait for this account's own, since it may be the owner's, so a link the app opened with
+  // isn't lost to a hold that was never this account's. Waiting longer than that would let the theme saved
+  // with the account redraw the app before its screens are there, which puts it back on its first screen.
+  const ready = settled || (remembered !== undefined && snapshot.ready && !SERVICE_KINDS.includes(snapshot.kind));
   const held = ready && kind !== 'active' && !(kind === 'maintenance' && !session && signInAllowed);
 
   // Maintenance and the update screen look again every minute; a timed suspension ends on time.
@@ -391,6 +400,7 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
     () => ({
       ...snapshot,
       ready,
+      settled,
       kind,
       ban: hold ? hold.ban : snapshot.ban,
       contact: snapshot.contact ?? hold?.contact ?? null,
@@ -403,7 +413,7 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
       leave,
       showSuspended,
     }),
-    [snapshot, ready, kind, hold, session, fresh, held, checking, check, allowSignIn, leave, showSuspended],
+    [snapshot, ready, settled, kind, hold, session, fresh, held, checking, check, allowSignIn, leave, showSuspended],
   );
 
   return <StatusContext value={value}>{children}</StatusContext>;

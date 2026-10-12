@@ -20,7 +20,8 @@ function leave() {
 }
 
 export default function OwnerLayout() {
-  const { owner, ready } = useAccountStatus();
+  // Settled: this account's own answer, so the owner never meets "This page isn't available" on the way in.
+  const { owner, settled } = useAccountStatus();
   const [confirmed, setConfirmed] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export default function OwnerLayout() {
     };
   }, [owner]);
 
-  if (!ready) return <View style={{ flex: 1, backgroundColor: Colors.background }} />;
+  if (!settled) return <View style={{ flex: 1, backgroundColor: Colors.background }} />;
   if (!owner) {
     return (
       <View style={{ flex: 1, backgroundColor: Colors.background, padding: Spacing.gutter }}>

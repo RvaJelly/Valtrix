@@ -134,10 +134,18 @@ export function renderMarkdown(model) {
     '',
   ].join('\n');
 
-  return {
+  const out = {
     'terms-of-service.md': mdDoc(termsDoc, businessBox),
     'health-and-safety.md': mdDoc(healthDoc),
     'community-rules.md': mdDoc(communityDoc),
     'acceptance-screen.md': accept,
   };
+  // The attorney's notes follow the same rule as the app text: no em dash (lib/model.mjs checks the app text).
+  for (const [name, text] of Object.entries(out)) {
+    const line = text.split('\n').findIndex((l) => l.includes('—'));
+    if (line >= 0) {
+      throw new Error(`legal text: an em dash in ${name}, line ${line + 1} (use a comma, a colon or two sentences)`);
+    }
+  }
+  return out;
 }

@@ -1,6 +1,7 @@
 // Turns the content in ../content into the app format (what legal-content.ts exports), and refuses anything
 // that would show wrong in the apps: an unknown cross-reference, a gap in the section numbers, Markdown or a
-// straight apostrophe inside the text, a placeholder other than {app}, a version date that doesn't match.
+// straight apostrophe or double quote inside the text, a placeholder other than {app}, a version date that
+// doesn't match.
 import { BUSINESS } from '../content/business.mjs';
 import { acceptScreen } from '../content/acceptance.mjs';
 import { community } from '../content/community.mjs';
@@ -215,6 +216,7 @@ export function buildModel(content = CONTENT) {
     if (/[*_#`<>]|\[|\]|\{\{|\s\s|^\s|\s$/.test(s)) fail(`Markdown, a leftover {{ or extra spaces in ${path}: ${s}`);
     for (const b of s.match(/\{[^}]*\}/g) ?? []) if (b !== '{app}') fail(`unknown placeholder ${b} in ${path}: ${s}`);
     if (/'/.test(s)) fail(`straight apostrophe in ${path}: ${s}`);
+    if (/["\\]/.test(s)) fail(`a straight double quote or a backslash in ${path} (write “ and ” for quotes): ${s}`);
     if (/@/.test(s)) fail(`email-like text in ${path} (contact details belong in BUSINESS): ${s}`);
     if (/—/.test(s)) fail(`an em dash in ${path} (use a comma, a colon or two sentences): ${s}`);
   }

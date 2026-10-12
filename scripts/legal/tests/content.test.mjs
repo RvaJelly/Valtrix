@@ -184,6 +184,50 @@ test('start lines, and only they, mention the trial on the Subscribe screen', ()
   );
 });
 
+test('the Subscribe screen and the ticks keep their agreed shape, or the build stops', () => {
+  const lines = (edit) => change((x) => edit(x.subscriptionLines));
+  assert.throws(() => buildModel(lines((l) => (l[0].when = 'always'))), /start lines, and only they, say "trial"/);
+  assert.throws(
+    () => buildModel(lines((l) => (l[2].text = 'Nothing is charged during your trial.'))),
+    /start lines, and only they, say "trial"/,
+  );
+  assert.throws(() => buildModel(lines((l) => (l[1].when = 'later'))), /must be start or always/);
+  assert.throws(
+    () => buildModel(change((x) => x.acceptScreen.checks.push({ id: 'news', label: 'Send me news.' }))),
+    /the ticks must be age, terms and health/,
+  );
+  assert.throws(
+    () => buildModel(change((x) => x.acceptScreen.checks.reverse())),
+    /the ticks must be age, terms and health/,
+  );
+});
+
+test('only Terms sections have a key or a number; important and contact can only be true', () => {
+  assert.throws(() => buildModel(change((x) => (x.health.blocks[0].key = 'stop'))), /only Terms sections have key/);
+  assert.throws(() => buildModel(change((x) => (x.community.blocks[0].num = false))), /only Terms sections have key/);
+  assert.throws(() => buildModel(change((x) => (x.terms.blocks[5].num = 3))), /num can only be false/);
+  assert.throws(() => buildModel(change((x) => (x.terms.blocks[5].important = 'yes'))), /important can only be true/);
+  assert.throws(() => buildModel(change((x) => (x.health.blocks[0].contact = 1))), /contact can only be true/);
+  assert.throws(() => buildModel(change((x) => (x.terms.blocks[5].key = 'section-6'))), /must be letters only/);
+});
+
+test('BUSINESS details are plain text: no empty value, no extra spaces', () => {
+  for (const name of ['', ' Voltrix (Pty) Ltd', 'Voltrix (Pty) Ltd ', 'Voltrix  (Pty) Ltd', 42]) {
+    assert.throws(
+      () => buildModel(change((x) => (x.BUSINESS.name = name))),
+      /must be null or plain text/,
+      String(name),
+    );
+  }
+});
+
+test('a straight double quote in the app text, or an em dash in a note for the attorney, stops the build', () => {
+  const quoted = change((x) => x.health.blocks[0].points.push('Say "stop" when you need to.'));
+  assert.throws(() => buildModel(quoted), /a straight double quote/);
+  const dashed = buildModel(change((x) => (x.terms.blocks[5].basis = 'CPA s49 — drawn to attention.')));
+  assert.throws(() => renderMarkdown(dashed), /an em dash in terms-of-service\.md, line \d+/);
+});
+
 test('the history keeps every changed sentence with its reason', () => {
   const dir = join(LEGAL_DIR, 'history');
   const logs = readdirSync(dir).filter((f) => f.endsWith('.json'));

@@ -66,23 +66,30 @@ export function AnnouncementBanner({ app }: { app: 'coach' | 'client' }) {
   return (
     <View style={{ gap: Spacing.two }} testID="announcements">
       {shown.map((a) => (
-        <Card key={a.id} style={{ backgroundColor: Colors.tint, paddingRight: Spacing.two }}>
-          <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.two }}>
-            <View style={{ flex: 1, gap: Spacing.one }}>
-              <Text variant="rowTitle">{curly(a.title)}</Text>
-              <Text variant="callout" tone="secondary">
-                {curly(a.body)}
-              </Text>
-            </View>
-            <IconButton
-              icon="close"
-              label="Close this message"
-              onPress={() => close(a.id)}
-              style={{ marginTop: -10 }}
-            />
-          </View>
-        </Card>
+        <AnnouncementCard key={a.id} title={a.title} body={a.body} onClose={() => close(a.id)} />
       ))}
     </View>
+  );
+}
+
+// One message as everyone sees it (also the Owner centre's live preview, where closing does nothing).
+export function AnnouncementCard({ title, body, onClose }: { title: string; body: string; onClose?: () => void }) {
+  return (
+    <Card style={{ backgroundColor: Colors.tint, paddingRight: Spacing.two }}>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.two }}>
+        <View style={{ flex: 1, gap: Spacing.one }}>
+          <Text variant="rowTitle">{curly(title)}</Text>
+          <Text variant="callout" tone="secondary">
+            {curly(body)}
+          </Text>
+        </View>
+        <IconButton
+          icon="close"
+          label="Close this message"
+          onPress={onClose ?? (() => {})}
+          style={{ marginTop: -10 }}
+        />
+      </View>
+    </Card>
   );
 }

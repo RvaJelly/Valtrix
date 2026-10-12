@@ -1,11 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Linking, ScrollView, View } from 'react-native';
+import { AccessibilityInfo, Linking, Modal, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button, Card, Text, TextLink, type IconName } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
-import { useAccountStatus, type HoldKind } from '@/lib/account-status';
+import { useAccountStatus, type BanInfo, type HoldKind } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { shortDate, time24 } from '@/lib/format';
 
@@ -37,17 +37,20 @@ function mail(to: string, subject: string) {
   Linking.openURL(`mailto:${to}?subject=${encodeURIComponent(subject)}`).catch(() => {});
 }
 
-export function HoldScreen() {
+// `preview`: the suspended screen as someone will see it, for the owner's Suspend sheet. Its buttons do nothing.
+export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: string | null } }) {
   const status = useAccountStatus();
   const { session } = useAuth();
-  const kind = (status.kind === 'active' ? 'signed_out' : status.kind) as HoldKind;
+  const kind = preview ? 'suspended' : ((status.kind === 'active' ? 'signed_out' : status.kind) as HoldKind);
   const title = TITLES[kind];
-  const contact = status.contact?.trim() || null;
+  const contact = (preview ? preview.contact : status.contact)?.trim() || null;
   const service = status.service;
+  const ban = preview ? preview.ban : status.ban;
+  const act = (run: () => void) => (preview ? () => {} : run);
 
   useEffect(() => {
-    AccessibilityInfo.announceForAccessibility(title);
-  }, [title]);
+    if (!preview) AccessibilityInfo.announceForAccessibility(title);
+  }, [preview, title]);
 
   // The clock for "Back by", so a time that has passed stops showing.
   const [now, setNow] = useState(() => Date.now());
@@ -56,7 +59,7 @@ export function HoldScreen() {
     return () => clearInterval(timer);
   }, []);
 
-  const until = status.ban?.until ? new Date(status.ban.until) : null;
+  const until = ban?.until ? new Date(ban.until) : null;
   const appeal = contact
     ? `If you think this is a mistake, email ${contact} within 30 days, from the email address you sign in with. A person reads every request.`
     : 'Voltrix will let you know if this changes. You can also reply to any email from Voltrix.';
@@ -99,11 +102,14 @@ export function HoldScreen() {
       break;
   }
 
-  const why = kind === 'suspended' && status.ban?.reason?.trim() ? curly(status.ban.reason.trim()) : null;
+  const why = kind === 'suspended' && ban?.reason?.trim() ? curly(ban.reason.trim()) : null;
   const canMail = !!contact && (kind === 'suspended' || kind === 'device_blocked' || kind === 'email_blocked');
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'bottom', 'left', 'right']} testID={`hold-${kind}`}>
+    <SafeAreaView
+      style={styles.screen}
+      edges={['top', 'bottom', 'left', 'right']}
+      testID={preview ? 'hold-preview' : `hold-${kind}`}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.top}>
           <View style={styles.tile}>
@@ -140,12 +146,12 @@ export function HoldScreen() {
               title="Email Voltrix"
               icon="mail-outline"
               size="large"
-              onPress={() =>
+              onPress={act(() =>
                 mail(
                   contact,
                   kind === 'suspended' ? 'Please look again: suspended account' : 'Please look again: blocked',
-                )
-              }
+                ),
+              )}
               testID="hold-email"
             />
           ) : null}
@@ -154,13 +160,13 @@ export function HoldScreen() {
               title="Check again"
               variant="secondary"
               size="large"
-              loading={status.checking}
-              onPress={status.refresh}
+              loading={!preview && status.checking}
+              onPress={act(status.refresh)}
               testID="hold-check"
             />
           ) : null}
           {kind === 'suspended' || kind === 'device_blocked' || kind === 'email_blocked' ? (
-            <Button title="Sign out" variant="ghost" size="large" onPress={status.leave} testID="hold-sign-out" />
+            <Button title="Sign out" variant="ghost" size="large" onPress={act(status.leave)} testID="hold-sign-out" />
           ) : null}
           {kind === 'signed_out' ? (
             <Button title="Sign in" size="large" onPress={status.leave} testID="hold-sign-in" />
@@ -199,7 +205,7 @@ export function HoldScreen() {
           <View style={styles.links}>
             <TextLink
               label="Ask for a copy of your information, or to delete it"
-              onPress={() => mail(contact, 'My information')}
+              onPress={act(() => mail(contact, 'My information'))}
               testID="hold-information"
             />
           </View>
@@ -209,7 +215,49 @@ export function HoldScreen() {
   );
 }
 
+// The suspended screen as the person will see it, over everything, with Done to go back.
+export function HoldPreview({
+  visible,
+  onClose,
+  ban,
+  contact,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  ban: BanInfo;
+  contact: string | null;
+}) {
+  return (
+    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+      <View style={styles.screen}>
+        <HoldScreen preview={{ ban, contact }} />
+        <SafeAreaView edges={['top']} style={styles.previewBar} pointerEvents="box-none">
+          <View style={styles.previewBarInner}>
+            <Text variant="footnote" tone="secondary">
+              Preview
+            </Text>
+            <Button title="Done" variant="secondary" size="small" onPress={onClose} testID="hold-preview-done" />
+          </View>
+        </SafeAreaView>
+      </View>
+    </Modal>
+  );
+}
+
 const styles = themed(() => ({
+  previewBar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+  },
+  previewBarInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Spacing.gutter,
+    paddingVertical: Spacing.two,
+  },
   screen: {
     flex: 1,
     backgroundColor: Colors.background,

@@ -1,0 +1,412 @@
+import { useCallback, useEffect, useEffectEvent, useState } from 'react';
+import { View } from 'react-native';
+
+import { Chips } from '@/components/chips';
+import {
+  Footnote,
+  LoadProblem,
+  OwnerPage,
+  ownerProblem,
+  Slow,
+  ToggleRow,
+  useOwnerData,
+  when,
+} from '@/components/owner/parts';
+import { useToast } from '@/components/toast';
+import { Card, ErrorText, IconButton, Section, SkeletonRows, Text, TextField } from '@/components/ui';
+import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
+import { confirm } from '@/lib/confirm';
+import { buildNumber, platformName } from '@/lib/device';
+import { time24 } from '@/lib/format';
+import { haptic } from '@/lib/haptics';
+import { curly, ownerAppControls, ownerSetAppControls, type AppControls, type BuildKey } from '@/lib/owner';
+import { ownerConfirm } from '@/lib/owner-confirm';
+
+// Controls (design 8.13): maintenance, the oldest app builds allowed, update links, the appeal email and
+// the authenticator app. Each change saves on its own. Identical in both apps; the route says which app this
+// is, for "Your build".
+
+const BUILDS: {
+  key: BuildKey;
+  field: keyof AppControls;
+  label: string;
+  app: 'coach' | 'client';
+  os: 'android' | 'ios';
+}[] = [
+  { key: 'coach_android', field: 'min_coach_android', label: 'Voltrix Coach, Android', app: 'coach', os: 'android' },
+  { key: 'coach_ios', field: 'min_coach_ios', label: 'Voltrix Coach, iPhone', app: 'coach', os: 'ios' },
+  { key: 'client_android', field: 'min_client_android', label: 'Voltrix, Android', app: 'client', os: 'android' },
+  { key: 'client_ios', field: 'min_client_ios', label: 'Voltrix, iPhone', app: 'client', os: 'ios' },
+];
+
+type BackBy = 'none' | '30' | '60' | '120' | '240';
+const BACK_BY: Record<BackBy, string> = {
+  none: 'Not set',
+  '30': 'In 30 min',
+  '60': 'In 1 hour',
+  '120': 'In 2 hours',
+  '240': 'In 4 hours',
+};
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function ControlsView({ app }: { app: 'coach' | 'client' }) {
+  const toast = useToast();
+  const load = useCallback(() => ownerAppControls(), []);
+  const { data: c, error, reload, set } = useOwnerData(load);
+  const [busy, setBusy] = useState<string | null>(null);
+
+  async function save(what: string, changes: Partial<AppControls>, words = 'Saved') {
+    setBusy(what);
+    try {
+      const next = await ownerSetAppControls(changes);
+      set(() => next);
+      haptic.success();
+      toast(words);
+      return true;
+    } catch (e) {
+      haptic.error();
+      toast(ownerProblem(e));
+      return false;
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function maintenance(on: boolean) {
+    if (!on) {
+      await save('maintenance', { maintenance: false }, 'Maintenance is off');
+      return;
+    }
+    haptic.warning();
+    if (!(await ownerConfirm('action', 'Turn on maintenance'))) return;
+    const sure = await confirm(
+      'Turn on maintenance?',
+      'Everyone but you sees the maintenance screen until you turn it off.',
+      'Turn on',
+    );
+    if (!sure) return;
+    await save('maintenance', { maintenance: true }, 'Maintenance is on');
+  }
+
+  if (!c) {
+    return (
+      <OwnerPage testID="owner-controls">
+        {error ? (
+          <LoadProblem words="Couldn’t load the controls. Check your connection." error={error} onRetry={reload} />
+        ) : (
+          <Slow>
+            <View style={{ gap: Spacing.section }}>
+              <SkeletonRows count={3} />
+              <SkeletonRows count={4} />
+            </View>
+          </Slow>
+        )}
+      </OwnerPage>
+    );
+  }
+
+  const mine = buildNumber();
+  const myKey = `${app}_${platformName()}`;
+  const back = c.maintenance_until ? new Date(c.maintenance_until) : null;
+
+  return (
+    <OwnerPage onRefresh={reload} testID="owner-controls">
+      <Section title="Maintenance">
+        <View style={{ gap: Spacing.three }}>
+          <ToggleRow
+            title="Maintenance"
+            subtitle={c.maintenance ? 'On. Everyone but you sees the maintenance screen.' : 'Off'}
+            value={c.maintenance}
+            onChange={maintenance}
+            disabled={busy === 'maintenance'}
+            testID="controls-maintenance"
+          />
+          <SavedField
+            label="Message"
+            optional
+            value={c.maintenance_message ? curly(c.maintenance_message) : ''}
+            placeholder="We’re making Voltrix better. Everything you saved is safe."
+            maxLength={280}
+            multiline
+            onSave={(text) => save('message', { maintenance_message: text.trim() || null })}
+            testID="controls-message"
+          />
+          <View style={{ gap: Spacing.two }}>
+            <Text variant="footnote" tone="secondary">
+              {back ? `Back by ${time24(back)}` : 'Back by'}
+            </Text>
+            <Chips
+              options={BACK_BY}
+              value={null}
+              onChange={(v) => {
+                if (!v) return;
+                save('back', {
+                  maintenance_until: v === 'none' ? null : new Date(Date.now() + Number(v) * 60_000).toISOString(),
+                });
+              }}
+              wrap
+              testIDPrefix="controls-back-"
+            />
+            <Footnote>Words only: maintenance stays on until you turn it off.</Footnote>
+          </View>
+        </View>
+      </Section>
+
+      <Section title="App versions">
+        <View style={{ gap: Spacing.tight }}>
+          {BUILDS.map((b) => (
+            <BuildRow
+              key={b.key}
+              label={b.label}
+              value={Number(c[b.field] ?? 0)}
+              inUse={c.builds_30d[b.key] ?? {}}
+              mine={myKey === b.key ? mine : null}
+              onSave={(n) => save(b.key, { [b.field]: n } as Partial<AppControls>)}
+              testID={`controls-build-${b.key}`}
+            />
+          ))}
+          <ToggleRow
+            title="Ask apps from before this update to update"
+            subtitle={
+              c.unknown_build_people_7d > 0
+                ? `${c.unknown_build_people_7d} ${c.unknown_build_people_7d === 1 ? 'person' : 'people'} used an older app this week. They’ll see the update screen.`
+                : 'Nobody used an older app this week.'
+            }
+            value={c.block_unknown_builds}
+            onChange={(v) => save('unknown', { block_unknown_builds: v })}
+            disabled={busy === 'unknown'}
+            testID="controls-unknown-builds"
+          />
+        </View>
+      </Section>
+
+      <Section title="Update links">
+        <View style={{ gap: Spacing.three }}>
+          <SavedField
+            label="Voltrix Coach"
+            value={c.update_url_coach ?? ''}
+            placeholder="https://"
+            keyboardType="url"
+            check={(v) => (v && !/^https:\/\//i.test(v) ? 'Use a link that starts with https://' : null)}
+            onSave={(text) => save('url_coach', { update_url_coach: text.trim() || null })}
+            testID="controls-url-coach"
+          />
+          <SavedField
+            label="Voltrix"
+            value={c.update_url_client ?? ''}
+            placeholder="https://"
+            keyboardType="url"
+            check={(v) => (v && !/^https:\/\//i.test(v) ? 'Use a link that starts with https://' : null)}
+            onSave={(text) => save('url_client', { update_url_client: text.trim() || null })}
+            testID="controls-url-client"
+          />
+        </View>
+      </Section>
+
+      <Section title="Appeals">
+        <View style={{ gap: Spacing.two }}>
+          <SavedField
+            label="Appeal email"
+            value={c.appeal_contact ?? ''}
+            placeholder="help@example.com"
+            keyboardType="email-address"
+            check={(v) => (v && !EMAIL.test(v.trim()) ? 'That doesn’t look like an email address.' : null)}
+            onSave={(text) => save('appeal', { appeal_contact: text.trim() || null })}
+            testID="controls-appeal"
+          />
+          <Footnote>Shown on every refusal screen, so people can ask you to look again.</Footnote>
+        </View>
+      </Section>
+
+      <Section title="Security">
+        <View style={{ gap: Spacing.two }}>
+          <ToggleRow
+            title="Ask for my authenticator app"
+            subtitle="Owner actions need a code from it as well as your password."
+            value={c.owner_requires_mfa}
+            onChange={(v) => save('mfa', { owner_requires_mfa: v })}
+            disabled={c.aal !== 'aal2' || busy === 'mfa'}
+            testID="controls-mfa"
+          />
+          {c.aal !== 'aal2' ? <Footnote>Set up an authenticator app in Settings, Account first.</Footnote> : null}
+        </View>
+      </Section>
+
+      {c.updated_at ? <Footnote>{`Last changed ${when(c.updated_at)}`}</Footnote> : null}
+    </OwnerPage>
+  );
+}
+
+// A field that saves when you leave it (or press return), if it changed and reads well.
+function SavedField({
+  label,
+  value,
+  onSave,
+  check,
+  optional,
+  placeholder,
+  maxLength,
+  multiline,
+  keyboardType,
+  testID,
+}: {
+  label: string;
+  value: string;
+  onSave: (text: string) => Promise<boolean>;
+  check?: (text: string) => string | null;
+  optional?: boolean;
+  placeholder?: string;
+  maxLength?: number;
+  multiline?: boolean;
+  keyboardType?: 'url' | 'email-address';
+  testID?: string;
+}) {
+  const [text, setText] = useState(value);
+  const [saved, setSaved] = useState(value);
+  const [problem, setProblem] = useState<string | null>(null);
+  // A new value from the server (another phone) replaces the field when it wasn't being changed.
+  if (value !== saved) {
+    setSaved(value);
+    if (text === saved) setText(value);
+  }
+
+  async function commit() {
+    if (text.trim() === saved.trim()) return;
+    const wrong = check?.(text.trim()) ?? null;
+    setProblem(wrong);
+    if (wrong) {
+      haptic.error();
+      return;
+    }
+    if (!(await onSave(text))) setText(saved);
+  }
+
+  return (
+    <View style={{ gap: Spacing.two }}>
+      <TextField
+        label={label}
+        optional={optional}
+        value={text}
+        onChangeText={(t) => {
+          setText(t);
+          setProblem(null);
+        }}
+        onBlur={commit}
+        onSubmitEditing={multiline ? undefined : commit}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        multiline={multiline}
+        keyboardType={keyboardType}
+        autoCapitalize={keyboardType ? 'none' : 'sentences'}
+        autoCorrect={!keyboardType}
+        testID={testID}
+      />
+      <ErrorText>{problem}</ErrorText>
+    </View>
+  );
+}
+
+// "Oldest build allowed" with − and +, saved a moment after the last tap.
+function BuildRow({
+  label,
+  value,
+  inUse,
+  mine,
+  onSave,
+  testID,
+}: {
+  label: string;
+  value: number;
+  inUse: Record<string, number>;
+  mine: number | null;
+  onSave: (n: number) => Promise<boolean>;
+  testID?: string;
+}) {
+  const [shown, setShown] = useState(value);
+  const [server, setServer] = useState(value);
+  if (value !== server) {
+    setServer(value);
+    setShown(value);
+  }
+  const saveNow = useEffectEvent((n: number) => {
+    onSave(n).then((ok) => {
+      if (!ok) setShown(server);
+    });
+  });
+  useEffect(() => {
+    if (shown === server) return;
+    const timer = setTimeout(() => saveNow(shown), 900);
+    return () => clearTimeout(timer);
+  }, [server, shown]);
+
+  const builds = Object.entries(inUse)
+    .map(([b, people]) => [Number(b), people] as const)
+    .filter(([b]) => Number.isFinite(b))
+    .sort((a, b) => a[0] - b[0]);
+  const older = builds.filter(([b]) => b < shown).reduce((sum, [, n]) => sum + n, 0);
+
+  return (
+    <Card style={{ gap: Spacing.two }} testID={testID}>
+      <View style={styles.buildHead}>
+        <View style={{ flex: 1, gap: Spacing.one }}>
+          <Text variant="rowTitle">{label}</Text>
+          <Text variant="footnote" tone="secondary">
+            Oldest build allowed
+          </Text>
+        </View>
+        <View style={styles.stepper}>
+          <IconButton
+            icon="remove"
+            variant="tonal"
+            label={`Lower the oldest build for ${label}`}
+            disabled={shown <= 0}
+            onPress={() => setShown((n) => Math.max(0, n - 1))}
+          />
+          <Text
+            variant="headline"
+            style={[Tabular, styles.value]}
+            accessibilityLabel={shown === 0 ? 'Any build' : `Build ${shown}`}
+            accessibilityLiveRegion="polite">
+            {shown === 0 ? 'Any' : String(shown)}
+          </Text>
+          <IconButton
+            icon="add"
+            variant="tonal"
+            label={`Raise the oldest build for ${label}`}
+            onPress={() => setShown((n) => n + 1)}
+          />
+        </View>
+      </View>
+      <Footnote>
+        {builds.length
+          ? `In use: ${builds.map(([b, n]) => `${b} (${n} ${n === 1 ? 'person' : 'people'})`).join(', ')}`
+          : 'Not used in the last 30 days'}
+      </Footnote>
+      {mine ? <Footnote>{`Your build: ${mine}`}</Footnote> : null}
+      {older > 0 ? (
+        <Text variant="footnote" tone="warning">
+          Phones on older builds will be asked to update.
+        </Text>
+      ) : null}
+    </Card>
+  );
+}
+
+const styles = themed(() => ({
+  buildHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+  },
+  stepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  value: {
+    minWidth: 44,
+    textAlign: 'center',
+    color: Colors.text,
+  },
+}));

@@ -1,4 +1,4 @@
-import { useEffect, useState, type PropsWithChildren } from 'react';
+import { useEffect, useState, type PropsWithChildren, type ReactNode } from 'react';
 import {
   Animated,
   KeyboardAvoidingView,
@@ -22,11 +22,13 @@ type Props = PropsWithChildren<{
   /** Called once the sheet has fully gone (iPhone and web only). */
   onClosed?: () => void;
   title?: string;
+  /** Stays under the scrolling content, so a long sheet's main button is always in reach. */
+  footer?: ReactNode;
 }>;
 
 // A panel that rises from the bottom, within thumb reach, over a dimmed page. Tapping outside, the
 // back button or Esc closes it. On a wide window it is a 560 wide panel in the middle instead.
-export function Sheet({ visible, onClose, onClosed, title, children }: Props) {
+export function Sheet({ visible, onClose, onClosed, title, footer, children }: Props) {
   const { height, width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
@@ -91,6 +93,7 @@ export function Sheet({ visible, onClose, onClosed, title, children }: Props) {
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
             {children}
           </ScrollView>
+          {footer ? <View style={styles.footer}>{footer}</View> : null}
         </Animated.View>
       </KeyboardAvoidingView>
     </Modal>
@@ -149,5 +152,12 @@ const styles = themed(() => ({
     paddingHorizontal: Spacing.gutter,
     paddingTop: Spacing.one,
     paddingBottom: Spacing.two,
+  },
+  footer: {
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.gutter,
+    paddingTop: Spacing.tight,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: Colors.border,
   },
 }));

@@ -19,6 +19,8 @@ import {
 } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
+import { RemoveSheet, type RemoveTarget } from '@/components/owner/remove-sheet';
+import { SuspendSheet, type SuspendStart } from '@/components/owner/suspend-sheet';
 import { ReportFlow } from '@/components/report-sheet';
 import {
   Button,
@@ -32,6 +34,7 @@ import {
   type IconName,
 } from '@/components/ui';
 import { Colors, Fonts, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { newId } from '@/lib/chat';
 import { confirm } from '@/lib/confirm';
@@ -83,6 +86,7 @@ export function CommentsSheet({
   onOpenAuthor,
 }: Props) {
   const { session, profile } = useAuth();
+  const { owner } = useAccountStatus();
   const me = session?.user.id ?? '';
   const { height, width } = useWindowDimensions();
   // On a wide window the sheet is a 560 wide panel in the middle, like every other sheet.
@@ -104,6 +108,9 @@ export function CommentsSheet({
   const [shownFor, setShownFor] = useState<string | null>(null);
   // While the keyboard is up it covers the phone's bottom bar, so the box needs no room for it.
   const [keyboardUp, setKeyboardUp] = useState(false);
+  // The owner's Remove and Suspend sheets (design 8.15).
+  const [removing, setRemoving] = useState<{ target: RemoveTarget; comment: PostComment } | null>(null);
+  const [suspending, setSuspending] = useState<SuspendStart | null>(null);
 
   useEffect(() => {
     const ios = Platform.OS === 'ios';
@@ -498,6 +505,41 @@ export function CommentsSheet({
                     ) : null}
                   </Group>
                 ) : null}
+                {step === 'menu' && owner && !chosen.is_mine && !chosen.pending ? (
+                  <Group style={{ marginTop: Spacing.two }} testID="comment-menu-owner">
+                    <Option
+                      icon="trash-outline"
+                      label="Remove comment…"
+                      danger
+                      onPress={() => {
+                        setRemoving({
+                          comment: chosen,
+                          target: {
+                            kind: 'comment',
+                            id: chosen.id,
+                            personId: chosen.author_id,
+                            name: chosenName,
+                            text: chosen.body,
+                            createdAt: chosen.created_at,
+                          },
+                        });
+                        setChosen(null);
+                      }}
+                      disabled={busy}
+                    />
+                    <Option
+                      icon="pause-circle-outline"
+                      label={`Suspend ${chosenName}…`}
+                      danger
+                      onPress={() => {
+                        setSuspending({ personId: chosen.author_id });
+                        setChosen(null);
+                      }}
+                      disabled={busy}
+                      last
+                    />
+                  </Group>
+                ) : null}
                 {step === 'report' ? (
                   <ScrollView
                     style={{ maxHeight: Math.round(height * 0.8) }}
@@ -522,6 +564,15 @@ export function CommentsSheet({
           ) : null}
         </Animated.View>
       </KeyboardAvoidingView>
+      <RemoveSheet
+        target={removing?.target ?? null}
+        onClose={() => setRemoving(null)}
+        onDone={() => {
+          if (removing) reported(removing.comment);
+        }}
+        onFollowUp={setSuspending}
+      />
+      <SuspendSheet start={suspending} onClose={() => setSuspending(null)} />
     </View>
   );
 }

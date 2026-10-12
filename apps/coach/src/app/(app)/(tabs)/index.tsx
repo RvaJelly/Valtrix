@@ -38,6 +38,7 @@ import {
   useDelayed,
   type IconName,
 } from '@/components/ui';
+import { GhostNote } from '@/components/visibility';
 import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { coachAccess, trialLeft } from '@/lib/access';
 import { useAuth } from '@/lib/auth';
@@ -439,6 +440,7 @@ export default function Home() {
             seen={stories?.seen ?? NONE_SEEN}
             me={{ name: profile?.full_name ?? profile?.business_name ?? null, avatar: profile?.avatar_url ?? null }}
           />
+          <GhostNote />
         </View>
 
         {shownTimes.length || shownPeople.length ? (

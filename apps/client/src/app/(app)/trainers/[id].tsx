@@ -8,6 +8,7 @@ import { AskSheet } from '@/components/ask-sheet';
 import { Avatar } from '@/components/avatar';
 import { InviteCard } from '@/components/invite-card';
 import { useToast } from '@/components/toast';
+import { TrainerWeek } from '@/components/trainer-week';
 import {
   Body,
   Button,
@@ -68,6 +69,8 @@ export default function TrainerProfile() {
   const [otherTrainer, setOtherTrainer] = useState<string | null>(null);
   const [ask, setAsk] = useState<Ask>(undefined);
   const [asking, setAsking] = useState(false);
+  // The first load failed: "Try again", never "not taking new people" for a dropped connection.
+  const [loadFailed, setLoadFailed] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const toast = useToast();
 
@@ -87,6 +90,7 @@ export default function TrainerProfile() {
         .then(([all, listed, mine, invites]) => {
           // A newer load has shown its answer already, so this one's is older.
           if (!current()) return;
+          setLoadFailed(false);
           // Someone without a trainer sees whom the Trainers list shows them, so a trainer a block hides
           // stays hidden here too. That list is empty for someone with a trainer (and missing on an older
           // database): then every trainer's public profile shows.
@@ -116,9 +120,9 @@ export default function TrainerProfile() {
           // When the invites couldn't be loaded, the invite on screen stays.
           setInvite((shown) => (invites ? asked : shown));
         })
-        // Only the first load shows "not found"; a failed reload keeps what is on screen.
+        // A failed first load offers Try again; a failed reload keeps what is on screen.
         .catch(() => {
-          if (current(false)) setTrainer((shown) => (shown === undefined ? null : shown));
+          if (current(false)) setLoadFailed(true);
         }),
     [id],
   );
@@ -159,6 +163,27 @@ export default function TrainerProfile() {
     } else if (event.type === 'news' && (event.kind === 'training_answered' || event.kind === 'withdrawn')) loadAsk();
   });
 
+  if (trainer === undefined && loadFailed) {
+    return (
+      <ScrollView
+        contentContainerStyle={[styles.page, { paddingHorizontal: Spacing.gutter, paddingTop: Spacing.three }]}>
+        <Stack.Screen options={{ title: '' }} />
+        <Notice
+          tone="danger"
+          action={{
+            label: 'Try again',
+            loading: retrying,
+            onPress: async () => {
+              setRetrying(true);
+              await load(true);
+              setRetrying(false);
+            },
+          }}>
+          Couldn’t load this trainer. Check your connection.
+        </Notice>
+      </ScrollView>
+    );
+  }
   if (trainer === undefined) {
     return (
       <ScrollView contentContainerStyle={styles.page}>
@@ -174,21 +199,27 @@ export default function TrainerProfile() {
       </ScrollView>
     );
   }
+  // Not in the Trainers list for this person: in ghost mode (only their own clients find them), off
+  // Voltrix, or hidden. The database never says which, so the words fit all of them, calmly.
   if (trainer === null) {
     return (
       <ScrollView contentContainerStyle={[styles.page, { paddingHorizontal: Spacing.gutter }]}>
         <Stack.Screen options={{ title: '' }} />
         <EmptyState
           icon="person-outline"
-          title="Trainer not found"
-          message="This trainer could not be found. They may have left Voltrix."
+          title="Not taking new people"
+          message="This trainer isn’t taking new people in Voltrix right now."
+          testID="trainer-unavailable"
           action={
-            <Button
-              title="See all trainers"
-              variant="secondary"
-              size="medium"
-              onPress={() => router.replace('/trainers')}
-            />
+            // Someone with a trainer of their own has no Trainers list to go back to.
+            otherTrainer ? undefined : (
+              <Button
+                title="See all trainers"
+                variant="secondary"
+                size="medium"
+                onPress={() => router.replace('/trainers')}
+              />
+            )
           }
         />
       </ScrollView>
@@ -322,6 +353,9 @@ export default function TrainerProfile() {
             This is how clients see you. Change it in Voltrix Coach under {'Settings\u00a0›\u00a0Profile'}.
           </Notice>
         ) : null}
+
+        {/* Free and booked times; the database decides who may see them, and it hides for anyone else. */}
+        {isMe ? null : <TrainerWeek key={trainer.id} trainerId={trainer.id} first={firstName} />}
 
         {trainer.specialties.length ? (
           <Section title="Specialises in">
@@ -475,7 +509,7 @@ function AskArea({
     case 'unconfirmed':
       return <Footnote>Confirm your email, then you can ask {first} to train you.</Footnote>;
     case 'unavailable':
-      return <Footnote>{first} isn’t taking requests on Voltrix.</Footnote>;
+      return <Footnote>{first} isn’t taking new people in Voltrix right now.</Footnote>;
     case 'limit':
       return <Footnote>You’ve sent 3 requests today. Try again tomorrow.</Footnote>;
     case 'has_trainer': {

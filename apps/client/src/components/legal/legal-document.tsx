@@ -175,8 +175,9 @@ export function ContactLine() {
 }
 
 // Who runs Voltrix, from BUSINESS: each detail once it is filled in. Until the details the law asks for are
-// there (test builds only), one calm line says so instead of empty rows. The Terms and the Privacy Policy
-// show the same card at the top.
+// there (test builds only), one calm line says what is still to come: the business and contact details, or,
+// once the name and address are in, only the contact details. The Terms and the Privacy Policy show the same
+// card at the top.
 export function BusinessDetails() {
   const rows: [string, string | null][] = [
     ['Name', BUSINESS.name],
@@ -189,6 +190,7 @@ export function BusinessDetails() {
   ];
   const filled = rows.filter((r): r is [string, string] => !!r[1]);
   const complete = !!BUSINESS.name && !!BUSINESS.address && !!BUSINESS.email;
+  const contactOnly = !!BUSINESS.name && !!BUSINESS.address;
   return (
     <Card style={{ gap: Spacing.tight }} testID="business-details">
       <Text variant="label" tone="secondary" accessibilityRole="header">
@@ -206,7 +208,9 @@ export function BusinessDetails() {
       ))}
       {complete ? null : (
         <Text variant="callout" tone={filled.length ? 'secondary' : 'primary'}>
-          Voltrix is in private testing. Our business and contact details will be shown here before public launch.
+          {contactOnly
+            ? 'Voltrix is in private testing. Our contact details will be shown here before public launch.'
+            : 'Voltrix is in private testing. Our business and contact details will be shown here before public launch.'}
         </Text>
       )}
     </Card>

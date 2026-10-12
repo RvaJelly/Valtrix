@@ -62,7 +62,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         title: '1. Who we are',
         paragraphs: [
           'Voltrix is run by the business named under Business details at the top of these Terms. Business details give our legal status, our registration number if we have one, and our physical address, which is where we accept legal documents. How to contact us is shown at the end of this section.',
-          'If Business details don’t show a company registration number, Voltrix is run by one person as a sole proprietor, trading under the name Voltrix. That person is who you have this agreement with. If Voltrix becomes a company, section 31 explains what happens.',
+          'That business is a private company, and it is who you have this agreement with. If you accepted an earlier version of these Terms, your agreement was with Voltrix’s founder, who ran Voltrix as a sole proprietor. Section 31 explains how it moves to the company.',
           'We don’t belong to any industry body, and we haven’t signed up to any code of conduct. If that changes, we will say so here.',
         ],
         contact: true,
@@ -409,10 +409,10 @@ export const LEGAL_DOCS: LegalDoc[] = [
         ],
       },
       {
-        title: '31. If Voltrix becomes a company',
+        title: '31. Voltrix is now a company',
         paragraphs: [
-          'Voltrix may start trading through a company, such as a private company its founder owns or controls. If that happens, we’ll move this agreement to that company. We’ll tell you at least 20 business days before, and the company will take on all our duties to you. Your rights won’t be reduced.',
-          'We’ll ask you to accept the Terms again in the company’s name. If you don’t want to move, you can close your account before the move, and trainers get a refund for any time they’ve paid for and won’t use.',
+          'Voltrix now trades through the private company named in Business details. Earlier versions of these Terms were agreed with Voltrix’s founder, who ran Voltrix as a sole proprietor. If you accepted one, accepting this version moves your agreement to the company, and the company takes on all the founder’s duties to you. The move doesn’t reduce your rights.',
+          'That’s why you’re asked to accept these Terms again, in the company’s name. If you don’t want to move, you can close your account instead of accepting, and trainers get a refund for any time they’ve paid for and won’t use.',
           'We won’t transfer this agreement to anyone else, such as a buyer of Voltrix, without telling you first and giving you the same choice.',
           'You can’t transfer your account or this agreement to anyone else.',
         ],
@@ -1144,6 +1144,7 @@ export const WHATS_CHANGED: { from: string; title: string; points: string[] } = 
   from: '2026-10-11',
   title: 'We’ve updated our terms',
   points: [
+    'Voltrix is now run by a company, the one in Business details at the top of the Terms. It takes on everything we promised you.',
     'Keeping Voltrix safe: you can report people too, and we can warn, suspend or close accounts and block the phones, email addresses and numbers they used. For this, we keep a coded id for each phone you use Voltrix on.',
     'Phone notifications, if you turn them on, and what they may show.',
     'Ghost mode for trainers, trainers’ free and booked times, and the Verified badge.',
@@ -1173,9 +1174,10 @@ export const SUBSCRIPTION_LINES: SubscriptionLine[] = [
 ];
 export const SUBSCRIPTION_SUMMARY: string[] = SUBSCRIPTION_LINES.map((line) => line.text);
 
-// Who runs Voltrix. Empty while Voltrix is in private testing: the apps say so honestly with every field null,
-// and show each one, and every contact line, once it is filled in. While name, address or email is null, the
-// Android workflow warns on a test-group build and refuses a build for people outside the test group.
+// Who runs Voltrix: the company, its registered office and its Information Officer. The email, phone and
+// website stay null while Voltrix is in private testing: the apps say so honestly, and show each one, and every
+// contact line, once it is filled in. While name, address or email is null, the Android workflow warns on a
+// test-group build and refuses a build for people outside the test group.
 export const BUSINESS: {
   name: string | null;
   registration: string | null;
@@ -1185,11 +1187,11 @@ export const BUSINESS: {
   website: string | null;
   informationOfficer: string | null;
 } = {
-  name: null,
-  registration: null,
-  address: null,
+  name: 'K2026807973 (South Africa) (Pty) Ltd, trading as Voltrix',
+  registration: '2026/807973/07',
+  address: '2 Topaas Street, Kathu, 8446, Northern Cape, South Africa',
   email: null,
   phone: null,
   website: null,
-  informationOfficer: null,
+  informationOfficer: 'Ryan van Antwerp',
 };

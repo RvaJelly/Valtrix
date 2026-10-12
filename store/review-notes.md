@@ -41,7 +41,7 @@ PAYMENTS
 Voltrix is free for clients and nothing can be bought in the app. Clients pay their trainer directly, outside the app, for personal training.
 
 SAFETY
-Everyone must be 18 or older. Stories, reels, comments and people can be reported, and people can be blocked. Several reports hide a post automatically until we review it, and we can remove posts and suspend accounts.
+Everyone must be 18 or older and agree to our Terms and Community Rules, which have zero tolerance for objectionable content and abusive users. Stories, reels, comments and people can be reported, and people can be blocked. Several reports hide a post automatically until we review it, and we can remove posts and suspend accounts.
 
 HEALTH
 Voltrix gives no medical advice. People accept a Health and Safety Notice before using the app, and the health form tells them to check with their doctor when an answer suggests a risk.
@@ -80,7 +80,7 @@ PAYMENTS
 Nothing can be bought in the app, and the app takes no payments. The money screens are the trainer's own records of what clients paid them directly, outside the app, for personal training.
 
 SAFETY
-Everyone must be 18 or older. Stories, reels, comments and people can be reported, and people can be blocked. Several reports hide a post automatically until we review it, and we can remove posts and suspend accounts.
+Everyone must be 18 or older and agree to our Terms and Community Rules, which have zero tolerance for objectionable content and abusive users. Stories, reels, comments and people can be reported, and people can be blocked. Several reports hide a post automatically until we review it, and we can remove posts and suspend accounts.
 
 HEALTH
 Voltrix gives no medical advice. People accept a Health and Safety Notice before using the app. Trainers see a client's health form only while they train together.

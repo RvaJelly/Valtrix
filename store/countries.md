@@ -5,7 +5,7 @@
 Follow option (a) from the worldwide design (§2.12):
 
 1. **Now, while the Terms say Voltrix is for South Africa:** list both apps in **South Africa only**. Terms §4 says "Voltrix is meant for people in South Africa", so a wider listing would contradict the app's own Terms.
-2. **After the worldwide release (Release D: Terms, Privacy Policy and support ready for every country):** list both apps in **every country except** the ones below.
+2. **After the worldwide release (Release D: health consent, the age check, EU reporting, and Terms and a Privacy Policy the lawyer has signed off for every country):** list both apps in **every country except** the ones below.
 
 | Leave out                   | Why                                                                                                                               |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |

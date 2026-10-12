@@ -59,7 +59,8 @@ To print any one field ready to copy, run for example `node store/check.mjs --pr
 3. **Developer accounts as a company.** So the stores show "Voltrix (Pty) Ltd" instead of your own name, sign up to Google Play and Apple as an organisation. Both ask for the company's D-U-N-S number (a business ID from Dun & Bradstreet).
 4. **Demo accounts for the reviewers.** Make one demo trainer and one demo client, as described at the top of `review-notes.md`, and fill in the details there.
 5. **Countries.** South Africa first, then worldwide after the worldwide release, as in `countries.md`.
-6. **Before you submit,** these must be done by other packages: the website pages for privacy, support and account deletion are live (R2); the coach app no longer shows a price or trial (R11); and the small app settings changes listed for R1.
-7. **Screenshots** and Google Play's feature graphic are made separately; they aren't in this pack.
+6. **Before you submit,** these must be done by other packages: the website pages for privacy, support and account deletion are live (R2); the coach app no longer shows a price or trial (R11); store builds no longer send people to the Android download on GitHub, from the update screen or the trainer's invite (R1, R3, R11), because Google Play only allows updates through Play; the iPhone privacy manifest and the web app manifest exist (R1); and the small app settings changes listed for R1.
+7. **After launch,** look at reports at least once a day. Apple expects reports about posts to be dealt with quickly (usually within 24 hours).
+8. **Screenshots** and Google Play's feature graphic are made separately; they aren't in this pack.
 
 If the apps change, update the text, update `claims.md`, and run `node store/check.mjs` again.

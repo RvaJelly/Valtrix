@@ -109,6 +109,15 @@ describe('the default build (no store IDs yet)', () => {
     const invite = site.read('i/index.html');
     assert.ok(invite.includes(`href="${apk}"`), 'the no-script line links the APK');
   });
+
+  test('the support page’s answers say the same as the download buttons', () => {
+    const text = textOf(site.read('support.html'));
+    assert.ok(
+      text.includes('Voltrix and Voltrix Coach aren’t on Google Play yet, so you download them from this website'),
+    );
+    assert.ok(text.includes('Voltrix and Voltrix Coach for iPhone are on their way.'));
+    assert.ok(!text.includes('play.google.com'));
+  });
 });
 
 describe('every page keeps the site’s promises', () => {
@@ -381,6 +390,13 @@ describe('a build with every store ID (as at launch)', () => {
     assert.ok(!text.includes('isn’t on Google Play yet'));
     assert.ok(!text.includes('on its way'));
     assert.match(full.read('i/index.html'), /<meta name="apple-itunes-app" content="app-id=6700000001">/);
+    const support = full.read('support.html');
+    assert.ok(support.includes('href="https://play.google.com/store/apps/details?id=com.voltrix.client"'));
+    assert.ok(support.includes('href="https://apps.apple.com/app/id6700000002"'));
+    assert.ok(!textOf(support).includes('isn’t on Google Play yet'));
+    assert.ok(!textOf(support).includes('aren’t on Google Play yet'));
+    assert.ok(!textOf(support).includes('on its way'));
+    assert.ok(!textOf(support).includes('on their way'));
   });
 
   test('shows the email address and phone number', () => {

@@ -166,8 +166,8 @@ export function homePage(ctx) {
           </div>
           <div class="band-copy">
             <p>
-              Open the link in your trainer’s message. It gets you the app and your code in one go. Or download Voltrix,
-              sign up, then tap “I have an invite code” on Home and enter the code. A code works for 30 days.
+              Your trainer’s message has a link to get Voltrix, and your invite code. Sign up and confirm your email
+              address, then tap “I have an invite code” on Home and enter the code. A code works for 30 days.
             </p>
           </div>
         </div>
@@ -294,40 +294,64 @@ export function supportPage(ctx) {
         </div>`
     : html`<p>Our support email address will be shown here very soon.</p>
         <p class="muted">Until then, you can write to us at the address below.</p>`;
+  // The install answers follow config.json, like the download buttons: they change when an app reaches a store.
+  const apps = [ctx.config.client, ctx.config.coach];
+  const names = (list) => list.map((a) => a.name).join(' and ');
+  const onPlay = apps.filter((a) => a.playUrl);
+  const apkOnly = apps.filter((a) => !a.playUrl && a.apkUrl);
+  const onAppStore = apps.filter((a) => a.appStoreId);
+  const noIphone = apps.filter((a) => !a.appStoreId);
+  const android = html`${onPlay.length
+    ? html`<p>
+        ${onPlay.map((a, i) => html`${i ? ' ' : ''}<a href="${a.playUrl}">Get ${a.name} on Google Play</a>.`)}
+      </p>`
+    : ''}
+  ${apkOnly.length
+    ? html`<p>
+          ${names(apkOnly)} ${apkOnly.length > 1 ? 'aren’t' : 'isn’t'} on Google Play yet, so you download
+          ${apkOnly.length > 1 ? 'them' : 'it'} from <a href="/#apps">this website</a>. Open the download on your phone.
+          Your phone may ask you to allow the install.
+        </p>
+        <p>If it warns you about the app, tap More details, then Install anyway.</p>`
+    : ''}`;
+  const iphone = html`${onAppStore.length
+    ? html`<p>
+        ${onAppStore.map(
+          (a, i) =>
+            html`${i ? ' ' : ''}<a href="https://apps.apple.com/app/id${a.appStoreId}">Get ${a.name} on the App Store</a
+              >.`,
+        )}
+      </p>`
+    : ''}
+  ${noIphone.length
+    ? html`<p>${names(noIphone)} for iPhone ${noIphone.length > 1 ? 'are on their way' : 'is on its way'}.</p>`
+    : ''}`;
   const faq = [
     [
       'My trainer invited me. How do I connect?',
       html`<p>
-        Open the link in your trainer’s message. Or get Voltrix, sign up, then tap “I have an invite code” on Home and
-        enter the code. A code works for 30 days.
-      </p>`,
-    ],
-    [
-      'How do I install the Android app?',
-      html`<p>
-          Voltrix isn’t on Google Play yet, so you download it from <a href="/#apps">this website</a>. Open the download
-          on your phone. Your phone may ask you to allow the install.
+          Your trainer’s message has a link to get Voltrix, and your invite code. Get the app, sign up and confirm your
+          email address, then tap “I have an invite code” on Home and enter the code. A code works for 30 days.
         </p>
-        <p>If it warns you about the app, tap More details, then Install anyway.</p>`,
+        <p>
+          If your trainer added you with your email address, sign up with that address and their invite shows up on Home
+          for you to accept.
+        </p>`,
     ],
-    [
-      'Is there an iPhone app?',
-      html`<p>
-        Voltrix for iPhone is on its way. If your trainer sent you an invite link, keep it: the code in it still works.
-      </p>`,
-    ],
+    onPlay.length || apkOnly.length ? ['How do I get the apps on Android?', android] : null,
+    ['Is there an iPhone app?', iphone],
     [
       'I forgot my password',
-      html`<p>On the sign-in screen, tap “Forgot password?” and we’ll email you a link to set a new one.</p>`,
+      html`<p>On the sign-in screen, tap “Forgot password?” and follow the steps in the email we send you.</p>`,
     ],
     [
       'How do I delete my account?',
       html`<p>
-        In the app, open Settings and tap Delete account at the bottom. Our
+        In the app, tap Settings (the gear at the top of Home), then Delete account at the bottom. Our
         <a href="/delete-account">Delete your account</a> page explains what is deleted and what we keep.
       </p>`,
     ],
-  ];
+  ].filter(Boolean);
   const main = html`${pageHead('Help', 'Support', 'We’re here to help with Voltrix and Voltrix Coach.')}
     <div class="wrap narrow stack-lg">
       <section class="card stack" aria-labelledby="contact-title">

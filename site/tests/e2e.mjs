@@ -133,6 +133,7 @@ async function pageChecks(page, seen, label, { notFound = false, touch = false }
       scrollWidth: document.documentElement.scrollWidth,
       sticking: [],
       clipped: [],
+      edge: [],
       small: [],
       images: [],
       fonts: [],
@@ -148,6 +149,13 @@ async function pageChecks(page, seen, label, { notFound = false, touch = false }
         // Decoration that is meant to bleed (the soft glow) is drawn with ::before, so never an element.
         out.sticking.push(
           `${el.tagName.toLowerCase()}.${el.className?.baseVal ?? el.className} ${Math.round(rect.left)}..${Math.round(rect.right)}`,
+        );
+      }
+      // Words never touch the edge of the screen: every page keeps its side margins to the end.
+      const ownText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (ownText && (rect.left < 8 || rect.right > vw - 8)) {
+        out.edge.push(
+          `${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 30)}" ${Math.round(rect.left)}..${Math.round(rect.right)}`,
         );
       }
       const clips = ['hidden', 'clip'].includes(style.overflowX) || style.textOverflow === 'ellipsis';
@@ -178,6 +186,7 @@ async function pageChecks(page, seen, label, { notFound = false, touch = false }
   expect(r.scrollWidth <= r.vw, `${label}: no sideways scrolling`, `${r.scrollWidth} > ${r.vw}`);
   expect(!r.sticking.length, `${label}: everything inside the screen`, r.sticking.slice(0, 4).join('; '));
   expect(!r.clipped.length, `${label}: no cut-off text`, r.clipped.slice(0, 4).join('; '));
+  expect(!r.edge.length, `${label}: words keep clear of the screen's edges`, r.edge.slice(0, 4).join('; '));
   expect(!r.small.length, `${label}: links and buttons big enough to tap`, r.small.slice(0, 4).join('; '));
   expect(!r.images.length, `${label}: images loaded`, r.images.join(', '));
   expect(

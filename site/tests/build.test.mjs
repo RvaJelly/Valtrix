@@ -121,6 +121,29 @@ describe('the default build (no store IDs yet)', () => {
 });
 
 describe('every page keeps the site’s promises', () => {
+  test('every tag that opens is closed, in order (a stray closing tag drops the rest of a page out of its layout)', () => {
+    const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'wbr']);
+    for (const f of htmlFiles) {
+      const page = site
+        .read(f)
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+      const open = [];
+      for (const m of page.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*?(\/?)>/g)) {
+        const [, closing, name, selfClosing] = m;
+        const tag = name.toLowerCase();
+        if (tag === '!doctype' || VOID.has(tag) || selfClosing) continue;
+        if (!closing) {
+          open.push(tag);
+          continue;
+        }
+        const top = open.pop();
+        assert.equal(top, tag, `${f}: </${tag}> closes <${top}> (after ${open.slice(-3).join(' > ')})`);
+      }
+      assert.deepEqual(open, [], `${f}: left open`);
+    }
+  });
+
   test('no inline script, inline style or event handler (the CSP allows none)', () => {
     for (const f of htmlFiles) {
       const page = site.read(f);

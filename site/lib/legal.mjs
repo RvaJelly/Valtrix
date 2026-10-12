@@ -228,8 +228,8 @@ export function renderLegalDoc(doc, parts) {
   for (const block of doc.blocks) {
     const title = fillApp(block.title);
     const part = PART.exec(block.title);
+    // A part's heading block is its own box; the part's sections follow it, as in the apps.
     if (part) {
-      if (inPart) out.push(raw('</div>'));
       inPart = true;
       out.push(
         html`<div class="part" id="part-${part[1].toLowerCase()}">
@@ -267,7 +267,6 @@ export function renderLegalDoc(doc, parts) {
     }
     out.push(renderBlock(block, parts, level));
   }
-  if (inPart) out.push(raw('</div>'));
   return html`<div class="card intro">${doc.intro.map((p) => html`<p>${fillApp(p)}</p>`)} ${parts.VersionLine()}</div>
     ${doc.id === 'terms' ? parts.BusinessDetails() : ''} ${out}`;
 }

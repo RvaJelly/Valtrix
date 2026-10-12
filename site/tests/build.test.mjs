@@ -436,9 +436,8 @@ describe('a build with every store ID (as at launch)', () => {
     );
   });
 
-  test('leaves only the apps’ own Business details on the list', () => {
-    assert.equal(full.warnings.length, 1, full.warnings.join('\n'));
-    assert.match(full.warnings[0], /BUSINESS in legal-content\.ts/);
+  test('leaves nothing on the list: the apps carry the same Business details', () => {
+    assert.deepEqual(full.warnings, []);
   });
 });
 

@@ -146,7 +146,7 @@ describe('Privacy Policy', () => {
   test('who is responsible, with the company’s details', () => {
     assert.ok(
       text.includes(
-        'Voltrix (Pty) Ltd (registration number 2026/807973/07) is responsible for your information in Voltrix and Voltrix Coach. Our address is 2 Topaas Street, Kathu, 8446, Northern Cape, South Africa. Our Information Officer is Ryan van Antwerp.',
+        'Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our address is 2 Topaas Street, Kathu, 8446, Northern Cape, South Africa. Our Information Officer is Ryan van Antwerp.',
       ),
     );
     assert.ok(text.includes(`Version ${versionDate(legal.TERMS_VERSION)}`));

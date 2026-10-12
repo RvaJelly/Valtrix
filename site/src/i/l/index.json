@@ -1,0 +1,17 @@
+{
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "af",
+      "name": "Afrikaans"
+    },
+    {
+      "code": "ar",
+      "name": "العربية"
+    }
+  ],
+  "rtl": ["ar", "fa", "he", "ur"]
+}

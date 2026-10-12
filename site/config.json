@@ -1,0 +1,35 @@
+{
+  "domain": "getvoltrix.app",
+  "business": {
+    "name": "Voltrix (Pty) Ltd",
+    "registration": "2026/807973/07",
+    "address": "2 Topaas Street, Kathu, 8446, Northern Cape, South Africa",
+    "email": null,
+    "phone": null,
+    "informationOfficer": "Ryan van Antwerp"
+  },
+  "client": {
+    "name": "Voltrix",
+    "package": "com.voltrix.client",
+    "bundleId": "com.voltrix.client",
+    "playUrl": null,
+    "appStoreId": null,
+    "msStoreUrl": null,
+    "webUrl": null,
+    "apkUrl": "https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix.apk",
+    "playSigningSha256": [],
+    "opensInviteLinks": false
+  },
+  "coach": {
+    "name": "Voltrix Coach",
+    "package": "com.voltrix.coach",
+    "bundleId": "com.voltrix.coach",
+    "playUrl": null,
+    "appStoreId": null,
+    "msStoreUrl": null,
+    "webUrl": null,
+    "apkUrl": "https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix-coach.apk",
+    "playSigningSha256": []
+  },
+  "appleTeamId": null
+}

@@ -1,0 +1,6 @@
+# Cloudflare Pages follows these before any file, even when a file has the same address, so the invite rule
+# matches one path segment only (:code) and the page's own files live outside /i/ (in /assets/ and /i/l/).
+/i/:code    /i/  200
+/i/:code/   /i/  200
+/I/:code    /i/  200
+/I/:code/   /i/  200

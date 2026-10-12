@@ -1,0 +1,17 @@
+{
+  "name": "voltrix-site",
+  "private": true,
+  "type": "module",
+  "description": "The website on getvoltrix.app: company page, invite links, legal pages, support and account deletion.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "node build.mjs && node lib/serve.mjs dist 8788"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}

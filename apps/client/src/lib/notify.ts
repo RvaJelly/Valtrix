@@ -3,17 +3,10 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
+import { refreshPushStatus, registerPush } from '@/lib/push';
 import type { Reminder } from '@/lib/reminders';
 
-// Show reminders as a banner even when the app is open.
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-  }),
-});
+// push.ts sets the one notification handler: reminders still show as a banner when the app is open.
 
 const CHANNEL = 'sessions';
 let channelReady = false;
@@ -43,7 +36,11 @@ export async function askPermission() {
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) return true;
   if (!current.canAskAgain) return false;
-  return (await Notifications.requestPermissionsAsync()).granted;
+  const granted = (await Notifications.requestPermissionsAsync()).granted;
+  // Allowed for reminders is allowed for the rest: this phone starts getting notifications too.
+  if (granted) await registerPush(true);
+  refreshPushStatus();
+  return granted;
 }
 
 // One change at a time, so two can't mix their reminders together.

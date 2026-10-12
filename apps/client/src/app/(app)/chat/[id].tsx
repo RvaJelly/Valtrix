@@ -44,6 +44,7 @@ import { useChat, useChatEvents } from '@/lib/chat-live';
 import { ChatPhotoError, pickChatPhoto, type ChatPhoto } from '@/lib/chat-photo';
 import { confirm } from '@/lib/confirm';
 import { authorName, type Reel } from '@/lib/posts';
+import { askForPush, dismissPush, setOpenChat } from '@/lib/push';
 import { isReelMessage, loadReelsByIds } from '@/lib/social';
 import { supabase } from '@/lib/supabase';
 
@@ -199,6 +200,14 @@ export default function ChatScreen() {
     if (focused && active && (unreadFromThem || (summary?.unread ?? 0) > 0)) markSeen();
   }, [focused, active, unreadFromThem, summary?.unread]);
 
+  // While this chat is on screen, its notifications leave the tray.
+  useEffect(() => {
+    if (!focused || !active) return;
+    setOpenChat(chatId);
+    dismissPush('chat:' + chatId);
+    return () => setOpenChat(null);
+  }, [focused, active, chatId]);
+
   // Private photo links for the photos on screen.
   const missingPhotos = useMemo(
     () => messages.filter((m) => m.media_path && !urls[m.media_path] && !m.pending).map((m) => m.media_path!),
@@ -289,6 +298,8 @@ export default function ChatScreen() {
         ),
       );
       if (!live) loadLatest();
+      // Just sent a message: the moment a reply notification makes sense.
+      askForPush('message');
     } catch {
       if (picked) unsentPhotos.current.set(message.id, picked);
       setMessages((current) => current.map((m) => (m.id === message.id ? { ...m, pending: 'failed' } : m)));

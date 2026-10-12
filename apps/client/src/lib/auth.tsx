@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 
 import { useAuthLinks } from '@/lib/auth-links';
 import { replaceReminders } from '@/lib/notify';
+import { stopPush } from '@/lib/push';
 import { supabase } from '@/lib/supabase';
 
 export type Profile = {
@@ -122,7 +123,9 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const finishRecovery = useCallback(() => setRecovering(false), []);
 
   const signOut = useCallback(async () => {
-    // Stop this device reminding the client about sessions once they sign out.
+    // This phone stops getting the client's notifications (while still signed in, so the
+    // database can be told), and stops reminding them about sessions.
+    await stopPush().catch(() => {});
     await replaceReminders([]).catch(() => {});
     // Only this app signs out: the same login may also be open in Voltrix Coach.
     await supabase.auth.signOut({ scope: 'local' });

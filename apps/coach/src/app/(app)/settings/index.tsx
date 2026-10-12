@@ -12,6 +12,8 @@ import { coachAccess } from '@/lib/access';
 import { useAuth } from '@/lib/auth';
 import { loadRules, modeLabel } from '@/lib/booking-rules';
 import { priceLabel } from '@/lib/money';
+import { usePushStatus } from '@/lib/push';
+import { settingsLine } from '@/lib/push-rules';
 import { leadLabel } from '@/lib/reminders';
 import { callRpc } from '@/lib/rpc';
 import { useSettings } from '@/lib/settings';
@@ -23,6 +25,7 @@ type Row = { icon: IconName; title: string; subtitle: string; href: Href; testID
 export default function Settings() {
   const { session, profile, signOut } = useAuth();
   const { settings } = useSettings();
+  const push = usePushStatus();
   const access = coachAccess(profile);
   const email = session?.user.email ?? '';
   const name = profile?.full_name || profile?.business_name || 'Your profile';
@@ -54,9 +57,7 @@ export default function Settings() {
     {
       icon: 'notifications-outline',
       title: 'Notifications',
-      subtitle: settings.reminder
-        ? `Reminders ${leadLabel(settings.reminder)} before sessions`
-        : 'Session reminders off',
+      subtitle: settingsLine(push, settings.reminder ? leadLabel(settings.reminder) : null),
       href: '/settings/notifications',
     },
     {

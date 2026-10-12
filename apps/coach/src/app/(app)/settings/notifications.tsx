@@ -1,10 +1,4 @@
-import { ReminderPicker, SettingsPage } from '@/components/settings-parts';
+import { NotificationSettings } from '@/components/notification-settings';
 
-// When session reminders come. A choice saves by itself.
-export default function NotificationSettings() {
-  return (
-    <SettingsPage>
-      <ReminderPicker />
-    </SettingsPage>
-  );
-}
+// Phone notifications and session reminders. Changes save by themselves.
+export default NotificationSettings;

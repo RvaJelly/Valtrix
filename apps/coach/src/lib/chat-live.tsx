@@ -19,6 +19,7 @@ import { CHAT_ROLE } from '@/lib/chat-role';
 import { loadChats, type ChatSummary, type Message } from '@/lib/chat';
 import type { NewsKind } from '@/lib/news';
 import { currentCall, fetchCall, isOver, rememberCall, RING_SECONDS, ringingCalls, type Call } from '@/lib/calls';
+import { dismissPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
 import { playTone, stopTone } from '@/lib/ring';
 import { supabase } from '@/lib/supabase';
@@ -128,6 +129,9 @@ export function ChatProvider({ children }: PropsWithChildren) {
   });
 
   const ring = useEffectEvent((call: Pick<Call, 'id'>) => {
+    // The app rings now: the notification's ringtone stops (only in front: in the background the
+    // notification is all the person sees).
+    if (AppState.currentState === 'active') dismissPush('call:' + call.id);
     // On an iPhone the call screen would open on top of the lock screen, and the call
     // could be answered without unlocking. So only the ringtone plays until then.
     if (locked) {
@@ -149,7 +153,10 @@ export function ChatProvider({ children }: PropsWithChildren) {
   const onCall = useEffectEvent((call: Call) => {
     rememberCall(call);
     emit({ type: 'call', call });
-    if (call.status !== 'ringing') stopWaiting(call.id);
+    if (call.status !== 'ringing') {
+      stopWaiting(call.id);
+      if (AppState.currentState === 'active') dismissPush('call:' + call.id);
+    }
     // Only ring in the app for this side of the chat: a trainer who also uses
     // the client app hears calls from their clients in Voltrix Coach.
     if (call.status === 'ringing' && call.callee_id === userId && call.callee_role === CHAT_ROLE) ring(call);

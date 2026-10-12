@@ -11,6 +11,7 @@ import { inviteAgain, type AppStatus } from '@/lib/clients';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { formatCode } from '@/lib/invite-code';
+import { askForPush } from '@/lib/push';
 import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
 import { countryOf, inviteMessage, waLink, waNumber } from '@/lib/whatsapp';
@@ -143,6 +144,8 @@ function InviteBody({
 
   // Counts the invite as sent, in the background.
   function shared() {
+    // Just shared an invite: the moment hearing that they joined makes sense.
+    askForPush('invite');
     callRpc('invite_shared', { p_client: client.id }).then(
       () => onShared?.(),
       () => {},

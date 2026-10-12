@@ -9,6 +9,7 @@ import { Colors, Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 import { useGoBack } from '@/lib/nav';
+import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
 import { weekdayName } from '@/lib/repeat-rules';
 import { bookRepeat } from '@/lib/repeats';
@@ -59,6 +60,7 @@ export default function NewSession() {
       const { error } = await supabase.from('sessions').insert(input);
       if (error) return addError(error);
       refreshReminders();
+      if (input.client_id) askForPush('booking');
       goBack('/calendar');
       return null;
     }
@@ -90,6 +92,7 @@ export default function NewSession() {
           : `Booked ${first} every ${when}.`,
       );
       refreshReminders();
+      if (input.client_id) askForPush('booking');
       router.dismissTo({ pathname: '/calendar', params: { date: dayKey(start) } });
       return null;
     } catch (e) {

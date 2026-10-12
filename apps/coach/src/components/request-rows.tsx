@@ -8,6 +8,7 @@ import { Button, ListRow, Text } from '@/components/ui';
 import { fullName } from '@/lib/clients';
 import { ago, shortDate, time24, timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
+import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
 import { answeredOne, answerTime, isBusy, type PersonRequest, type TimeRequest } from '@/lib/requests';
 import { addFailure } from '@/lib/save-error';
@@ -46,6 +47,7 @@ export function TimeRequestRow({
     try {
       await answerTime(request.id, true);
       answeredOne();
+      askForPush('answered');
       haptic.success();
       toast(`Booked ${first} for ${shortDate(start)} at ${time24(start)}.`);
       refreshReminders();

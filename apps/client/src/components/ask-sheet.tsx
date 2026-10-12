@@ -7,6 +7,7 @@ import { Button, ErrorText, Text, TextField } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
+import { askForPush } from '@/lib/push';
 import { askTrainer, isPhoneNumber } from '@/lib/trainers';
 
 const NOTE_MAX = 300;
@@ -49,6 +50,7 @@ export function AskSheet({
       await askTrainer(trainerId, note.trim() || null, number || null);
       haptic.success();
       toast(`Request sent to ${first}.`);
+      askForPush('asked');
       setNote('');
       setPhone('');
       onClose();

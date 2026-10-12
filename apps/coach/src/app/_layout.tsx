@@ -11,6 +11,7 @@ import { FONT_FILES } from '@/constants/fonts';
 import { Colors } from '@/constants/theme';
 import { coachAccess } from '@/lib/access';
 import { AuthProvider, useAuth } from '@/lib/auth';
+import { finishStoppingPush } from '@/lib/push';
 import { SettingsProvider, useSettings } from '@/lib/settings';
 import { TermsProvider, useTerms } from '@/lib/terms';
 import { hideWebSplash } from '@/lib/web-splash';
@@ -34,6 +35,11 @@ function RootNavigator() {
   useEffect(() => {
     if (fontError) console.warn('Fonts failed to load', fontError);
   }, [fontError]);
+
+  // Signed out while offline: drop this phone's notification token now.
+  useEffect(() => {
+    if (!authLoading && !session) finishStoppingPush();
+  }, [authLoading, session]);
 
   useEffect(() => {
     if (loading) return;

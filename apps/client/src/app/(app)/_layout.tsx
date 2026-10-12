@@ -2,9 +2,11 @@ import { Stack } from 'expo-router';
 import { useEffect } from 'react';
 import { AppState, Platform, useWindowDimensions } from 'react-native';
 
+import { PushAskHost, PushNotes } from '@/components/push-ask';
 import { Colors, Fonts, Layout } from '@/constants/theme';
 import { ChatProvider } from '@/lib/chat-live';
 import { useOpenFromReminder } from '@/lib/notify';
+import { usePushStatus, usePushSync, usePushTaps } from '@/lib/push';
 import { refreshReminders, setReminderLead } from '@/lib/reminders';
 import { useSettings } from '@/lib/settings';
 
@@ -27,6 +29,7 @@ export default function AppLayout() {
   return (
     <ChatProvider>
       <ReminderSync />
+      <PushSync />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: Colors.background },
@@ -108,11 +111,14 @@ export default function AppLayout() {
 // Keeps session reminders in step with the calendar and the chosen reminder time.
 function ReminderSync() {
   const { settings, ready } = useSettings();
+  // Allowed from the notifications sheet or the phone's settings: reminders are set again, and Home's
+  // reminder card goes.
+  const allowed = usePushStatus() === 'on';
   useOpenFromReminder();
 
   useEffect(() => {
     if (ready) setReminderLead(settings.reminder);
-  }, [ready, settings.reminder]);
+  }, [ready, settings.reminder, allowed]);
 
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
@@ -122,4 +128,17 @@ function ReminderSync() {
   }, []);
 
   return null;
+}
+
+// Phone notifications: keeps this phone registered, opens what a tapped notification is about,
+// and hosts the "Turn on notifications" sheet and the notes shown while the app is open.
+function PushSync() {
+  usePushSync();
+  usePushTaps();
+  return (
+    <>
+      <PushAskHost />
+      <PushNotes />
+    </>
+  );
 }

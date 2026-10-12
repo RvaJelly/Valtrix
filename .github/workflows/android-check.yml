@@ -1,0 +1,86 @@
+# Checks that both Android apps still build, with Firebase (google-services.json) and without it, on
+# every pull request that touches an app and whenever started by hand. It builds the APKs to prove
+# they build, then throws them away: nothing is uploaded and no release is made (the Android apps
+# workflow does that, from main only).
+name: Android build check
+
+on:
+  pull_request:
+    paths:
+      - 'apps/**'
+      - '.github/workflows/android-*.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Its own group, so a check never cancels a release build (or the other way round).
+concurrency:
+  group: android-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.app }}, ${{ matrix.firebase }} Firebase
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [coach, client]
+        firebase: [with, without]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/${{ matrix.app }}/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      # "without": as if Firebase had never been set up. "with": the real file when the repo has
+      # one, otherwise a made-up one for both packages (it builds; it just can't receive anything).
+      - name: Firebase file (${{ matrix.firebase }})
+        run: |
+          if [ "${{ matrix.firebase }}" = without ]; then
+            rm -f google-services.json
+          elif [ ! -f google-services.json ]; then
+            node -e "
+              const app = (n, pkg) => ({
+                client_info: { mobilesdk_app_id: '1:000000000000:android:00000000000000000000' + n, android_client_info: { package_name: pkg } },
+                oauth_client: [], api_key: [{ current_key: 'AIzaSyCheckCheckCheckCheckCheckCheck000' }],
+                services: { appinvite_service: { other_platform_oauth_client: [] } },
+              });
+              require('fs').writeFileSync('google-services.json', JSON.stringify({
+                project_info: { project_number: '000000000000', project_id: 'voltrix-build-check', storage_bucket: 'voltrix-build-check.firebasestorage.app' },
+                client: [app('01', 'com.voltrix.coach'), app('02', 'com.voltrix.client')],
+                configuration_version: '1',
+              }, null, 2));
+            "
+          fi
+      - run: npx expo prebuild --platform android --no-install
+      - name: Check the notification wiring
+        run: |
+          set -e
+          test -f android/app/src/main/res/raw/ring_long.wav
+          grep -q 'default_notification_channel_id' android/app/src/main/AndroidManifest.xml
+          grep -q 'notification_icon_color' android/app/src/main/res/values/colors.xml
+          if [ "${{ matrix.firebase }}" = with ]; then
+            test -f android/app/google-services.json
+            grep -q "com.google.gms.google-services" android/app/build.gradle
+            grep -q "com.google.gms:google-services" android/build.gradle
+          else
+            test ! -f android/app/google-services.json
+            ! grep -q "com.google.gms.google-services" android/app/build.gradle
+          fi
+      # One chip only, to keep the check quick; the release build makes both.
+      - name: Build the APK (not kept)
+        working-directory: apps/${{ matrix.app }}/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a

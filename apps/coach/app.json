@@ -95,7 +95,9 @@
         "expo-notifications",
         {
           "icon": "./assets/images/notification-icon.png",
-          "color": "#FF5B14"
+          "color": "#FF5B14",
+          "defaultChannel": "updates_v1",
+          "sounds": ["./assets/sounds/ring_long.wav"]
         }
       ]
     ],

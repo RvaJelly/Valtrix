@@ -6,6 +6,7 @@ import { Platform } from 'react-native';
 import { confirm, notice } from '@/lib/confirm';
 import { authLink, takeHeldLink, type AuthLink } from '@/lib/links';
 import { replaceReminders } from '@/lib/notify';
+import { stopPush } from '@/lib/push';
 import { linkChecker, supabase } from '@/lib/supabase';
 
 // A link from a sign-up or password email opens the app (see emailRedirect), on a phone and on the web
@@ -69,7 +70,9 @@ async function openLink(url: string, onRecovery: (recovering: boolean) => void) 
         'Switch account',
       );
       if (!switching) return;
-      // The reminders on this phone are for the other account's sessions.
+      // This phone stops getting the other account's notifications (told while it is still signed in),
+      // and its reminders are for the other account's sessions.
+      await stopPush().catch(() => {});
       await replaceReminders([]).catch(() => {});
     }
     signIn = () =>

@@ -12,6 +12,7 @@ import { ago, longDate, shortDate, time24, timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { packFor } from '@/lib/pack-rules';
 import { loadPacks, type Pack } from '@/lib/packs';
+import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
 import { answeredOne, answerTime, isBusy, type TimeRequest } from '@/lib/requests';
 import { addFailure } from '@/lib/save-error';
@@ -96,6 +97,7 @@ export function RequestSheet({
     try {
       await answerTime(r.id, approve, evenIfBusy);
       answeredOne();
+      askForPush('answered');
       if (approve) {
         haptic.success();
         toast(`Booked ${first} for ${shortDate(start)} at ${time24(start)}.`);

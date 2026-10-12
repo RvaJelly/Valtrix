@@ -8,6 +8,7 @@ import { useChat } from '@/lib/chat-live';
 import { confirm, notice } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
+import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
 import { callRpc } from '@/lib/rpc';
 import { acceptInvite, declineInvite, trainerTitle, type Invite } from '@/lib/trainers';
@@ -55,6 +56,7 @@ export function InviteCard({
     refresh();
     refreshReminders();
     onAnswered(true);
+    askForPush('joined');
   }
 
   async function accept() {

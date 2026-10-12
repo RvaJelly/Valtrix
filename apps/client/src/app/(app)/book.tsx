@@ -23,6 +23,7 @@ import {
 import { plainError } from '@/lib/errors';
 import { shortDate, time24 } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
+import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
 import { loadTrainers, trainerTitle, type Trainer } from '@/lib/trainers';
 import { addDaysKey, deviceZone, sameZone, zoneCity } from '@/lib/zones';
@@ -204,7 +205,11 @@ export default function Book() {
         const yours = !!info.time_zone && !sameZone(deviceZone(), info.time_zone) ? ' your time' : '';
         toast(`Booked. See you ${shortDate(at)} at ${time24(at)}${yours}.`);
         refreshReminders();
-      } else toast(`Request sent. ${first} will answer soon.`);
+        askForPush('booked');
+      } else {
+        toast(`Request sent. ${first} will answer soon.`);
+        askForPush('requested');
+      }
       router.dismissTo({ pathname: '/plan', params: { view: 'sessions' } });
     } catch (e) {
       haptic.warning();

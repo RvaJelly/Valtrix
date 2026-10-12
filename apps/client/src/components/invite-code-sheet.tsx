@@ -10,6 +10,7 @@ import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { findCode, formatCode, isCode, normalizeCode } from '@/lib/invite-code';
+import { askForPush } from '@/lib/push';
 import { callRpc } from '@/lib/rpc';
 import { trainerTitle, type Invite } from '@/lib/trainers';
 
@@ -107,6 +108,7 @@ export function InviteCodeSheet({
     close();
     if (joined && first) toast(`You’re connected with ${first}`);
     onJoined();
+    if (joined) askForPush('joined');
   }
 
   return (

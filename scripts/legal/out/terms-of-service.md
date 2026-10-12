@@ -458,7 +458,7 @@ We may suspend or close an account straight away, without warning, only if:
 
 ### 27. People who work for us, and what they can see
 
-People who work for us, starting with the owner of Voltrix, can see each account’s name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the kind of phones it’s used on. For trainers, they can also see the plan and the number of clients. Through our hosting company’s dashboard, the owner can also reach everything else stored in Voltrix.
+People who work for us, starting with the owner of Voltrix, can see each account’s name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the phones it’s used on (model, system, app version, when they were last used, and whether another account uses the same phone, never the ids). For trainers, they can also see the plan and the number of clients. Through our hosting company’s dashboard, the owner can also reach everything else stored in Voltrix.
 
 They use this to run Voltrix: to give free access, give Verified badges, deal with reports, remove content, send messages, and warn, suspend or close accounts and block phones, email addresses and numbers under these Terms.
 

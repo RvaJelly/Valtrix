@@ -150,8 +150,8 @@
     "doc": "Terms of Service",
     "section": "27. People who work for us, and what they can see",
     "before": "People who work for us, starting with the owner of Voltrix, can see in Voltrix Coach each trainer's name, business name, email address, plan and number of clients, and can give or end free access. Through our hosting company's dashboard, the owner can also reach everything stored in Voltrix, including reports, and remove content.",
-    "after": "People who work for us, starting with the owner of Voltrix, can see each account's name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the kind of phones it's used on. For trainers, they can also see the plan and the number of clients. Through our hosting company's dashboard, the owner can also reach everything else stored in Voltrix.",
-    "why": "Restored with the Owner centre (owner_person). The dashboard sentence stays, because it is still true (CPA s41: no misleading omission)."
+    "after": "People who work for us, starting with the owner of Voltrix, can see each account's name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the phones it's used on (model, system, app version, when they were last used, and whether another account uses the same phone, never the ids). For trainers, they can also see the plan and the number of clients. Through our hosting company's dashboard, the owner can also reach everything else stored in Voltrix.",
+    "why": "Restored with the Owner centre (owner_person). The phones part says what the person page shows for each phone (owner_person devices: model, system, build, last used, shared with). The dashboard sentence stays, because it is still true (CPA s41: no misleading omission)."
   },
   {
     "doc": "Terms of Service",

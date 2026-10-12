@@ -4,7 +4,9 @@ import { AppState, Platform, useWindowDimensions } from 'react-native';
 
 import { Colors, Fonts, Layout } from '@/constants/theme';
 import { ChatProvider } from '@/lib/chat-live';
+import { NoticesProvider } from '@/lib/notices';
 import { useOpenFromReminder } from '@/lib/notify';
+import { OwnerAlertsProvider } from '@/lib/owner-alerts';
 import { refreshReminders, setReminderLead } from '@/lib/reminders';
 import { useSettings } from '@/lib/settings';
 
@@ -26,81 +28,88 @@ export default function AppLayout() {
     : {};
   return (
     <ChatProvider>
-      <ReminderSync />
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: Colors.background },
-          headerTintColor: Colors.text,
-          headerTitleStyle: { fontFamily: Fonts.textSemi, fontSize: 17 },
-          headerShadowVisible: false,
-          headerBackButtonDisplayMode: 'minimal',
-          // Screen readers say "Back", not "(tabs), back" (the tabs group's name). The (tabs)
-          // screen's title below is set to 'Back' for the same reason.
-          headerBackTitle: 'Back',
-          ...columnHeader,
-          // On a wide window every pushed screen is a centred column, so nothing stretches across a PC
-          // screen. The tabs keep the full width for their sidebar.
-          contentStyle: {
-            backgroundColor: Colors.background,
-            width: '100%',
-            maxWidth: Layout.maxClient,
-            alignSelf: 'center',
-          },
-        }}>
-        <Stack.Screen
-          name="(tabs)"
-          options={{ headerShown: false, title: 'Back', contentStyle: { backgroundColor: Colors.background } }}
-        />
-        <Stack.Screen name="trainers/index" options={{ title: 'Trainers' }} />
-        <Stack.Screen name="trainers/[id]" options={{ title: 'Trainer' }} />
-        <Stack.Screen name="settings/index" options={{ title: 'Settings' }} />
-        <Stack.Screen name="settings/profile" options={{ title: 'Profile' }} />
-        <Stack.Screen name="settings/notifications" options={{ title: 'Notifications' }} />
-        <Stack.Screen name="settings/units" options={{ title: 'Workouts and units' }} />
-        <Stack.Screen name="settings/appearance" options={{ title: 'Appearance' }} />
-        <Stack.Screen name="settings/privacy" options={{ title: 'Privacy and blocked people' }} />
-        <Stack.Screen name="settings/account" options={{ title: 'Account and password' }} />
-        <Stack.Screen name="settings/help" options={{ title: 'Help' }} />
-        <Stack.Screen name="settings/calendar" options={{ title: 'Calendar link' }} />
-        <Stack.Screen name="book" options={{ title: 'Book a session' }} />
-        <Stack.Screen name="health" options={{ title: 'Health form' }} />
-        <Stack.Screen name="settings/trainer/[id]" options={{ title: '' }} />
-        <Stack.Screen name="workouts/[id]" options={{ title: 'Workout' }} />
-        {/* No swipe back by mistake mid-workout; the workout stays on the phone anyway. */}
-        <Stack.Screen name="workouts/live" options={{ title: 'Workout', gestureEnabled: false }} />
-        <Stack.Screen name="workouts/history" options={{ title: 'History' }} />
-        <Stack.Screen name="workouts/log/[id]" options={{ title: 'Workout' }} />
-        <Stack.Screen name="progress/index" options={{ title: 'Progress' }} />
-        <Stack.Screen name="progress/photos" options={{ title: 'Progress photos' }} />
-        <Stack.Screen name="progress/check-in" options={{ title: 'Weekly check-in' }} />
-        <Stack.Screen name="habits" options={{ title: 'Habits' }} />
-        <Stack.Screen
-          name="stories/[author]"
-          options={{
-            headerShown: false,
-            presentation: 'fullScreenModal',
-            animation: 'fade',
-            contentStyle: { backgroundColor: '#000000' },
-          }}
-        />
-        <Stack.Screen
-          name="reel/[id]"
-          options={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor: '#000000' } }}
-        />
-        <Stack.Screen name="posts/new" options={{ title: 'New post', presentation: 'modal' }} />
-        <Stack.Screen name="rules" options={{ title: 'Community Rules' }} />
-        <Stack.Screen name="chat/[id]" options={{ headerShown: false }} />
-        <Stack.Screen
-          name="call"
-          options={{
-            headerShown: false,
-            presentation: 'fullScreenModal',
-            animation: 'fade',
-            gestureEnabled: false,
-            contentStyle: { backgroundColor: '#0B0F1A' },
-          }}
-        />
-      </Stack>
+      <NoticesProvider>
+        <OwnerAlertsProvider>
+          <ReminderSync />
+          <Stack
+            screenOptions={{
+              headerStyle: { backgroundColor: Colors.background },
+              headerTintColor: Colors.text,
+              headerTitleStyle: { fontFamily: Fonts.textSemi, fontSize: 17 },
+              headerShadowVisible: false,
+              headerBackButtonDisplayMode: 'minimal',
+              // Screen readers say "Back", not "(tabs), back" (the tabs group's name). The (tabs)
+              // screen's title below is set to 'Back' for the same reason.
+              headerBackTitle: 'Back',
+              ...columnHeader,
+              // On a wide window every pushed screen is a centred column, so nothing stretches across a PC
+              // screen. The tabs keep the full width for their sidebar.
+              contentStyle: {
+                backgroundColor: Colors.background,
+                width: '100%',
+                maxWidth: Layout.maxClient,
+                alignSelf: 'center',
+              },
+            }}>
+            <Stack.Screen
+              name="(tabs)"
+              options={{ headerShown: false, title: 'Back', contentStyle: { backgroundColor: Colors.background } }}
+            />
+            <Stack.Screen name="trainers/index" options={{ title: 'Trainers' }} />
+            <Stack.Screen name="trainers/[id]" options={{ title: 'Trainer' }} />
+            <Stack.Screen name="settings/index" options={{ title: 'Settings' }} />
+            <Stack.Screen name="settings/profile" options={{ title: 'Profile' }} />
+            <Stack.Screen name="settings/notifications" options={{ title: 'Notifications' }} />
+            <Stack.Screen name="settings/units" options={{ title: 'Workouts and units' }} />
+            <Stack.Screen name="settings/appearance" options={{ title: 'Appearance' }} />
+            <Stack.Screen name="settings/privacy" options={{ title: 'Privacy and blocked people' }} />
+            <Stack.Screen name="settings/account" options={{ title: 'Account and password' }} />
+            <Stack.Screen name="settings/messages" options={{ title: 'Messages from Voltrix' }} />
+            <Stack.Screen name="settings/help" options={{ title: 'Help' }} />
+            <Stack.Screen name="settings/calendar" options={{ title: 'Calendar link' }} />
+            <Stack.Screen name="book" options={{ title: 'Book a session' }} />
+            <Stack.Screen name="health" options={{ title: 'Health form' }} />
+            <Stack.Screen name="settings/trainer/[id]" options={{ title: '' }} />
+            <Stack.Screen name="workouts/[id]" options={{ title: 'Workout' }} />
+            {/* No swipe back by mistake mid-workout; the workout stays on the phone anyway. */}
+            <Stack.Screen name="workouts/live" options={{ title: 'Workout', gestureEnabled: false }} />
+            <Stack.Screen name="workouts/history" options={{ title: 'History' }} />
+            <Stack.Screen name="workouts/log/[id]" options={{ title: 'Workout' }} />
+            <Stack.Screen name="progress/index" options={{ title: 'Progress' }} />
+            <Stack.Screen name="progress/photos" options={{ title: 'Progress photos' }} />
+            <Stack.Screen name="progress/check-in" options={{ title: 'Weekly check-in' }} />
+            <Stack.Screen name="habits" options={{ title: 'Habits' }} />
+            <Stack.Screen
+              name="stories/[author]"
+              options={{
+                headerShown: false,
+                presentation: 'fullScreenModal',
+                animation: 'fade',
+                contentStyle: { backgroundColor: '#000000' },
+              }}
+            />
+            <Stack.Screen
+              name="reel/[id]"
+              options={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor: '#000000' } }}
+            />
+            <Stack.Screen name="posts/new" options={{ title: 'New post', presentation: 'modal' }} />
+            <Stack.Screen name="rules" options={{ title: 'Community Rules' }} />
+            {/* The Owner centre has its own stack, only for the Voltrix owner (owner/_layout.tsx). */}
+            <Stack.Screen name="owner" options={{ headerShown: false }} />
+            <Stack.Screen name="chat/[id]" options={{ headerShown: false }} />
+            <Stack.Screen
+              name="call"
+              options={{
+                headerShown: false,
+                presentation: 'fullScreenModal',
+                animation: 'fade',
+                gestureEnabled: false,
+                contentStyle: { backgroundColor: '#0B0F1A' },
+              }}
+            />
+          </Stack>
+        </OwnerAlertsProvider>
+      </NoticesProvider>
     </ChatProvider>
   );
 }

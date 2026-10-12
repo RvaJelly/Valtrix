@@ -39,4 +39,9 @@ export const haptic = {
     if (android) androidTap(Haptics.AndroidHaptics.Reject);
     else Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(quiet);
   },
+  // Something failed: an owner action the server refused, or a connection that dropped mid-way.
+  error() {
+    if (android) androidTap(Haptics.AndroidHaptics.Reject);
+    else Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(quiet);
+  },
 };

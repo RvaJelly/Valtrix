@@ -4,7 +4,8 @@ import type { TextInput } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { Button, Notice, TextField, TextLink } from '@/components/ui';
-import { plainError } from '@/lib/errors';
+import { useAccountStatus, withContact } from '@/lib/account-status';
+import { plainError, SUSPENDED } from '@/lib/errors';
 import { emailRedirect } from '@/lib/links';
 import { supabase } from '@/lib/supabase';
 
@@ -17,6 +18,7 @@ const WRONG = /invalid login credentials|invalid_credentials/i;
 const UNCONFIRMED = /email not confirmed|email_not_confirmed/i;
 
 export default function SignIn() {
+  const status = useAccountStatus();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [problem, setProblem] = useState<Problem>(null);
@@ -33,12 +35,15 @@ export default function SignIn() {
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     setBusy(false);
     // On success the root layout moves to the app on its own.
-    if (error)
-      setProblem({
-        field: WRONG.test(`${error.message} ${error.code ?? ''}`) ? 'password' : 'form',
-        text: plainError(error),
-        unconfirmed: UNCONFIRMED.test(`${error.message} ${error.code ?? ''}`),
-      });
+    if (!error) return;
+    const text = plainError(error);
+    // A suspended account: the hold screen explains it and how to ask Voltrix to look again.
+    if (text === SUSPENDED) status.showSuspended();
+    setProblem({
+      field: WRONG.test(`${error.message} ${error.code ?? ''}`) ? 'password' : 'form',
+      text: text === SUSPENDED ? withContact(text, status.contact) : text,
+      unconfirmed: UNCONFIRMED.test(`${error.message} ${error.code ?? ''}`),
+    });
   }
 
   // A new confirmation link, for someone who lost the first one.

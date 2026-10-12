@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { ErrorText, Group, IconTile, ListRow, TextLink } from '@/components/ui';
+import { ErrorText, Group, IconTile, ListRow, Text, TextLink } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { removeMyChatPhotos } from '@/lib/chat';
 import { confirm } from '@/lib/confirm';
@@ -52,6 +53,15 @@ function useDeleteAccount() {
 // The Settings row.
 export function DeleteAccount() {
   const { remove, busy, error } = useDeleteAccount();
+  const { owner } = useAccountStatus();
+  // The Voltrix owner's account can't be deleted in the app (the database refuses it too).
+  if (owner) {
+    return (
+      <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} testID="owner-no-delete">
+        Owner accounts are removed only in the database.
+      </Text>
+    );
+  }
   return (
     <View style={{ gap: Spacing.two }}>
       <ErrorText>{error}</ErrorText>

@@ -1,4 +1,5 @@
 import { BiometricRow, PasswordForm, SettingsPage } from '@/components/settings-parts';
+import { SignOutOthersRow } from '@/components/sign-out-others';
 import { Group, IconTile, ListRow, Section, Text } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 
@@ -17,6 +18,7 @@ export default function AccountSettings() {
           />
         </Group>
         <BiometricRow />
+        <SignOutOthersRow />
         <Text variant="footnote" tone="secondary">
           {profile?.role === 'trainer'
             ? 'These settings stay on this phone, so Voltrix Coach is not changed.'

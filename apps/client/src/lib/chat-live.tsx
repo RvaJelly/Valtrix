@@ -18,6 +18,7 @@ import { useAuth } from '@/lib/auth';
 import { CHAT_ROLE } from '@/lib/chat-role';
 import { loadChats, type ChatSummary, type Message } from '@/lib/chat';
 import { currentCall, fetchCall, isOver, rememberCall, RING_SECONDS, ringingCalls, type Call } from '@/lib/calls';
+import { notifyGate } from '@/lib/gate-events';
 import type { NewsKind } from '@/lib/news';
 import { refreshReminders } from '@/lib/reminders';
 import { playTone, stopTone } from '@/lib/ring';
@@ -51,6 +52,10 @@ export type ChatEvent =
       client_id: string | null;
       request_id: string | null;
     }
+  // A new message from Voltrix (a warning, a removal, an answer to a report), and, for the owner, a new
+  // report in the Owner centre (urgent: a child, an intimate image, a threat or self-harm).
+  | { type: 'notice'; id: string | null; kind: string | null }
+  | { type: 'owner'; report_id: string | null; kind: string | null; urgent: boolean }
   | { type: 'reconnected' };
 
 export type ProgressKind = 'workout' | 'weight' | 'measurements' | 'photo' | 'check_in' | 'reply';
@@ -235,6 +240,20 @@ export function ChatProvider({ children }: PropsWithChildren) {
         })
         .on('broadcast', { event: 'plan' }, ({ payload }) => {
           emit({ type: 'plan', client_id: payload.client_id });
+        })
+        // The owner suspended, lifted or signed out this account: the account-status provider asks the
+        // server what changed (lib/account-status.tsx).
+        .on('broadcast', { event: 'account' }, () => notifyGate('account'))
+        .on('broadcast', { event: 'notice' }, ({ payload }) => {
+          emit({ type: 'notice', id: payload?.id ?? null, kind: payload?.kind ?? null });
+        })
+        .on('broadcast', { event: 'owner' }, ({ payload }) => {
+          emit({
+            type: 'owner',
+            report_id: payload?.report_id ?? null,
+            kind: payload?.kind ?? null,
+            urgent: payload?.urgent === true,
+          });
         })
         .on('broadcast', { event: 'progress' }, ({ payload }) => {
           emit({

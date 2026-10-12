@@ -6,6 +6,8 @@
 export const TRY_AGAIN = 'Something went wrong. Check your connection and try again.';
 const OFFLINE = 'Couldn’t reach Voltrix. Check your connection and try again.';
 const SIGNED_OUT = 'You were signed out. Sign in again.';
+export const SUSPENDED = 'This account is suspended.';
+export const CANT_MAKE_ACCOUNT = 'Voltrix can’t make an account with these details.';
 
 const AUTH: [RegExp, string][] = [
   [/invalid login credentials|invalid_credentials/i, 'That email and password don’t match.'],
@@ -28,6 +30,10 @@ const AUTH: [RegExp, string][] = [
   ],
   [/otp_expired|link is invalid or has expired|token has expired/i, 'That link has expired. Ask for a new one.'],
   [/jwt expired|invalid jwt|refresh token|session_not_found|session_expired|auth session missing/i, SIGNED_OUT],
+  // A suspended account signing in (the hold screen adds how to ask Voltrix to look again), and a sign-up
+  // the database refused (a blocked email address, number or phone: it never says which).
+  [/user_banned|user is banned/i, SUSPENDED],
+  [/database error saving new user|can.t make an account/i, CANT_MAKE_ACCOUNT],
 ];
 
 const NETWORK = /failed to fetch|network request failed|networkerror|load failed|fetch failed|timed out|timeout/i;
@@ -78,9 +84,11 @@ export function plainError(error: unknown, fallback = TRY_AGAIN): string {
   if (NETWORK.test(message)) return OFFLINE;
   const fromSupabase = !!code || 'details' in e || 'hint' in e || !!e.__isAuthError || !!e.__isStorageError;
   if (fromSupabase) {
-    // A refused change the database explains itself (raise exception), but not its row-level
-    // security wording. Its straight apostrophes become the app's own ’.
-    if (['P0001', '22023', '42501'].includes(code) && message && !TECHNICAL.test(message)) return curly(message);
+    // A refused change the database explains itself (raise exception, or P0002 for something that's
+    // gone: "That account no longer exists."), but not its row-level security wording. Its straight
+    // apostrophes become the app's own ’.
+    if (['P0001', 'P0002', '22023', '42501'].includes(code) && message && !TECHNICAL.test(message))
+      return curly(message);
     return CODES[code] ?? fallback;
   }
   // A message the app wrote itself.

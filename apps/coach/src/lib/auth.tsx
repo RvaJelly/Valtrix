@@ -60,6 +60,8 @@ type AuthState = {
   // fresh profile, or null when it couldn't load.
   recheckProfile: () => Promise<Profile | null>;
   signOut: () => Promise<void>;
+  // Signs out every other phone and computer signed in to this account; this one stays signed in.
+  signOutOthers: () => Promise<void>;
   // True until the trainer passes the Face ID or fingerprint lock (when it is turned on).
   locked: boolean;
   setLocked: (locked: boolean) => void;
@@ -117,7 +119,20 @@ export function AuthProvider({ children }: PropsWithChildren) {
   useAuthLinks(setRecovering);
 
   const loadProfile = useCallback(async (next: Session | null) => {
-    const loaded = next ? await fetchProfile(next.user.id).catch(() => null) : null;
+    let refused = false;
+    const loaded = next
+      ? await fetchProfile(next.user.id).catch((error: { code?: string; details?: string }) => {
+          // The database's gate turned the read away (suspended, signed out, maintenance, an old build):
+          // that isn't "no profile yet", so this isn't sent to set-up. The hold screen shows first, and
+          // the profile loads again once the account is allowed back (lib/account-status.tsx).
+          refused = error?.code === 'P0001' && /voltrix_/.test(error?.details ?? '');
+          return null;
+        })
+      : null;
+    if (refused && next) {
+      setProfile((current) => (current?.id === next.user.id ? current : null));
+      return;
+    }
     loadedUserId.current = loaded?.id ?? null;
     setProfile(loaded);
   }, []);
@@ -194,7 +209,14 @@ export function AuthProvider({ children }: PropsWithChildren) {
     await stopPush().catch(() => {});
     await replaceReminders([]).catch(() => {});
     // Only this app signs out: the same login may also be open in the Voltrix app.
+    // ROUND 4 CALL SITE (push): stopPush() goes here, before signing out, so this phone stops getting the
+    // account's notifications. The hold screen's Sign out comes through here too.
     await supabase.auth.signOut({ scope: 'local' });
+  }, []);
+
+  const signOutOthers = useCallback(async () => {
+    const { error } = await supabase.auth.signOut({ scope: 'others' });
+    if (error) throw error;
   }, []);
 
   return (
@@ -208,6 +230,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
         refreshProfile,
         recheckProfile,
         signOut,
+        signOutOthers,
         locked,
         setLocked,
       }}>

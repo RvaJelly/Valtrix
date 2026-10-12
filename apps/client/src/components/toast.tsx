@@ -7,8 +7,8 @@ import { Duration, Ease, NATIVE_DRIVER, useReducedMotion } from '@/constants/mot
 import { Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
 
 type ToastAction = { label: string; onPress: () => void };
-type ShownToast = { id: number; message: string; action?: ToastAction };
-type ShowToast = (message: string, options?: { action?: ToastAction }) => void;
+type ShownToast = { id: number; message: string; action?: ToastAction; duration?: number };
+type ShowToast = (message: string, options?: { action?: ToastAction; duration?: number }) => void;
 
 const ToastContext = createContext<ShowToast>(() => {});
 
@@ -16,6 +16,7 @@ const ToastContext = createContext<ShowToast>(() => {});
 //   const toast = useToast();
 //   toast('Saved');
 //   toast('Removed', { action: { label: 'Undo', onPress: undo } });
+//   toast('Suspended', { action: { label: 'Undo', onPress: undo }, duration: UNDO_MS });
 export function useToast() {
   return useContext(ToastContext);
 }
@@ -25,7 +26,8 @@ let nextId = 1;
 // One toast at a time: a new one replaces the one showing.
 export function ToastProvider({ children }: PropsWithChildren) {
   const [toast, setToast] = useState<ShownToast | null>(null);
-  const show: ShowToast = (message, options) => setToast({ id: nextId++, message, action: options?.action });
+  const show: ShowToast = (message, options) =>
+    setToast({ id: nextId++, message, action: options?.action, duration: options?.duration });
   return (
     <ToastContext.Provider value={show}>
       {children}
@@ -60,13 +62,13 @@ function ToastView({ toast, onDone }: { toast: ShownToast; onDone: () => void })
       useNativeDriver: NATIVE_DRIVER,
     });
     enter.start();
-    const timer = setTimeout(() => exit.start(({ finished }) => finished && done()), SHOWN_FOR);
+    const timer = setTimeout(() => exit.start(({ finished }) => finished && done()), toast.duration ?? SHOWN_FOR);
     return () => {
       clearTimeout(timer);
       enter.stop();
       exit.stop();
     };
-  }, [shown, toast.message]);
+  }, [shown, toast.message, toast.duration]);
 
   const rise = shown.interpolate({ inputRange: [0, 1], outputRange: [reduceMotion ? 0 : 8, 0] });
   // Above the tab bar on a phone; the sidebar leaves the bottom free on a wide window.

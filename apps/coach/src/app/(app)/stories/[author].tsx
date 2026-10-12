@@ -20,6 +20,7 @@ import { Avatar } from '@/components/avatar';
 import { LikersSheet } from '@/components/likers-sheet';
 import { PostMenu } from '@/components/post-menu';
 import { Text } from '@/components/ui';
+import { VerifiedMark } from '@/components/verified-badge';
 import { BRAND, Fonts, Spacing, withAlpha } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import {
@@ -276,6 +277,7 @@ export default function StoryViewer() {
             <Text variant="callout" style={styles.name} numberOfLines={1}>
               {group.is_mine ? 'Your story' : name}
             </Text>
+            {group.is_mine ? null : <VerifiedMark id={group.author_id} color={BRAND.white} standalone />}
           </View>
           <Text variant="footnote" style={styles.time}>
             {timeAgo(story.created_at)}

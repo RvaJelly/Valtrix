@@ -5,7 +5,9 @@ import { TermsGate } from '@/components/legal/terms-gate';
 import { TermsAcceptedLine } from '@/components/legal/terms-notes';
 import { AuthPage, CheckEmailActions } from '@/components/auth-page';
 import { Button, ErrorText, Text, TextField, TextLink } from '@/components/ui';
-import { plainError } from '@/lib/errors';
+import { useAccountStatus, withContact } from '@/lib/account-status';
+import { deviceHashes } from '@/lib/device';
+import { CANT_MAKE_ACCOUNT, plainError } from '@/lib/errors';
 import { Spacing } from '@/constants/theme';
 import { emailRedirect } from '@/lib/links';
 import { supabase } from '@/lib/supabase';
@@ -16,6 +18,7 @@ type Problem = { field: Field; text: string } | null;
 
 export default function SignUp() {
   const terms = useTerms();
+  const status = useAccountStatus();
   // The Terms ticked on this screen: for this sign-up only, kept in memory, and good for 15 minutes.
   const [ticks, setTicks] = useState<{ at: number; payload: TermsPayload } | null>(null);
   const [tickAgain, setTickAgain] = useState(false);
@@ -45,17 +48,29 @@ export default function SignUp() {
     }
     const accepted = ticks.payload;
     setBusy(true);
+    // This phone, hashed on it (lib/device.ts): a phone Voltrix has blocked can't make a new account. The
+    // answer never says which detail matched.
+    const device = await deviceHashes();
+    const check = await supabase.rpc('signup_check', { p_install: device.install, p_hardware: device.hardware });
+    if (check.data === 'blocked') {
+      setBusy(false);
+      setProblem({ field: 'form', text: withContact(CANT_MAKE_ACCOUNT, status.contact) });
+      return;
+    }
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
-        data: { full_name: fullName.trim(), role: 'client', terms: accepted },
+        // The database reads `device` and takes it out before the account is saved; handle_new_user sees
+        // full_name, role and terms as before.
+        data: { full_name: fullName.trim(), role: 'client', terms: accepted, device },
         emailRedirectTo: emailRedirect(),
       },
     });
     setBusy(false);
     if (error) {
-      setProblem({ field: 'form', text: plainError(error) });
+      const text = plainError(error);
+      setProblem({ field: 'form', text: text === CANT_MAKE_ACCOUNT ? withContact(text, status.contact) : text });
       return;
     }
     if (data.user?.identities?.length) terms.rememberSignUp(data.user.id, accepted);

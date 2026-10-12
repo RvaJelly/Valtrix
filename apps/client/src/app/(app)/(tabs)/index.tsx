@@ -6,12 +6,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Platform, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AnnouncementBanner } from '@/components/announcement-banner';
 import { AnswerNotice } from '@/components/answer-notice';
 import { Avatar } from '@/components/avatar';
 import { CancelledNotice } from '@/components/cancelled-notice';
 import { InviteCard } from '@/components/invite-card';
 import { InviteCodeSheet } from '@/components/invite-code-sheet';
 import { canJoin, JoinCall } from '@/components/join-call';
+import { NoticeLine } from '@/components/notices-list';
 import { ReminderOffer } from '@/components/reminder-offer';
 import { SessionRow } from '@/components/session-row';
 import { SessionSheet } from '@/components/session-sheet';
@@ -420,6 +422,8 @@ export default function Home() {
             title={`${greeting()}${firstName ? `, ${firstName}` : ''}`}
             actions={<IconButton icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />}
           />
+          <AnnouncementBanner app="client" />
+          <NoticeLine />
           {data ? (
             <StoriesRow
               groups={data.stories}

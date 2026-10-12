@@ -14,6 +14,7 @@ import {
 
 import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
+import { VerifiedMark } from '@/components/verified-badge';
 import { BRAND, Fonts, Spacing, Tabular, withAlpha } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 import { authorName, mediaUrl, timeAgo, type Reel } from '@/lib/posts';
@@ -136,6 +137,7 @@ export function ReelView({
           <Text variant="callout" numberOfLines={1} style={styles.name}>
             {reel.is_mine ? 'You' : name}
           </Text>
+          {reel.is_mine ? null : <VerifiedMark id={reel.author_id} color={BRAND.white} standalone />}
           <Text variant="footnote" style={styles.time}>
             {timeAgo(reel.created_at)}
           </Text>

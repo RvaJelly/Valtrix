@@ -14,6 +14,7 @@ import { ClientTrainingLog } from '@/components/client-training-log';
 import { HeaderTextButton } from '@/components/header-button';
 import { InviteSheet, openOutside } from '@/components/invite-sheet';
 import { PriceSheet } from '@/components/price-sheet';
+import { ReportSheet } from '@/components/report-sheet';
 import { SellPackSheet } from '@/components/sell-pack-sheet';
 import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
@@ -93,6 +94,7 @@ export default function ClientDetail() {
   const [more, setMore] = useState(false);
   const [pricing, setPricing] = useState(params.sheet === 'price');
   const [selling, setSelling] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const [inviting, setInviting] = useState<'added' | 'invite' | null>(params.invite === '1' ? 'added' : null);
   // What the More menu does once it has slid away: an iPhone shows one sheet or alert at a time.
   const afterMore = useRef<(() => void) | null>(null);
@@ -591,7 +593,27 @@ export default function ClientDetail() {
             />
           )}
         </Group>
+        {linked && client.user_id ? (
+          // Reporting the person behind the record, to Voltrix (only for someone with a Voltrix account).
+          <Group style={{ backgroundColor: Colors.tint }}>
+            <ListRow
+              title={`Report ${client.first_name}`}
+              titleTone="danger"
+              leading={<IconTile icon="flag-outline" color={Colors.danger} />}
+              chevron={false}
+              compact
+              last
+              onPress={() => fromMore(() => setReporting(true))}
+              testID="more-report"
+            />
+          </Group>
+        ) : null}
       </Sheet>
+
+      <ReportSheet
+        target={reporting && client.user_id ? { kind: 'person', id: client.user_id, name: fullName(client) } : null}
+        onClose={() => setReporting(false)}
+      />
 
       <PriceSheet
         client={client}

@@ -3,8 +3,10 @@ import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
+import { CountBadge } from '@/components/count-badge';
 import { InviteCodeSheet } from '@/components/invite-code-sheet';
 import { DeleteAccount } from '@/components/delete-account';
+import { OwnerCentreRow } from '@/components/owner-entry';
 import { APPEARANCE, LENGTHS, SettingsPage, UNITS, useMyTrainers } from '@/components/settings-parts';
 import {
   Group,
@@ -18,11 +20,13 @@ import {
   type IconName,
 } from '@/components/ui';
 import { ACCENTS, Spacing } from '@/constants/theme';
+import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import type { CalendarLink } from '@/lib/calendar-link';
 import { dayMonth } from '@/lib/format';
 import type { HealthForm } from '@/lib/health';
 import { loadMyForm } from '@/lib/my-health';
+import { useNotices } from '@/lib/notices';
 import { usePushStatus } from '@/lib/push';
 import { settingsLine } from '@/lib/push-rules';
 import { leadLabel } from '@/lib/reminders';
@@ -35,6 +39,8 @@ import { trainerTitle } from '@/lib/trainers';
 export default function Settings() {
   const { session, profile, refreshProfile, signOut } = useAuth();
   const { settings } = useSettings();
+  const { owner } = useAccountStatus();
+  const notices = useNotices();
   const push = usePushStatus();
   const { trainers, failed, reload } = useMyTrainers();
   const [codeOpen, setCodeOpen] = useState(false);
@@ -65,7 +71,7 @@ export default function Settings() {
     }, []),
   );
 
-  const rows: { icon: IconName; title: string; subtitle: string; href: Href; testID?: string }[] = [
+  const rows: { icon: IconName; title: string; subtitle: string; href: Href; testID?: string; badge?: number }[] = [
     ...(health !== undefined
       ? [
           {
@@ -94,6 +100,14 @@ export default function Settings() {
       title: 'Notifications',
       subtitle: settingsLine(push, settings.reminder ? leadLabel(settings.reminder) : null),
       href: '/settings/notifications',
+    },
+    {
+      icon: 'mail-outline',
+      title: 'Messages from Voltrix',
+      subtitle: notices.unseen ? `${notices.unseen} new` : 'About your account, from Voltrix',
+      href: '/settings/messages',
+      testID: 'settings-messages',
+      badge: notices.unseen,
     },
     {
       icon: 'barbell-outline',
@@ -193,12 +207,15 @@ export default function Settings() {
             // Two lines when a phone is narrow or its text is large, so nothing is cut off.
             subtitleLines={2}
             leading={<IconTile icon={row.icon} />}
+            trailing={row.badge ? <CountBadge count={row.badge} /> : undefined}
             onPress={() => router.push(row.href)}
             testID={row.testID}
             last={i === rows.length - 1}
           />
         ))}
       </Group>
+
+      {owner ? <OwnerCentreRow /> : null}
 
       <Group>
         <ListRow
@@ -214,8 +231,8 @@ export default function Settings() {
 
       <View style={{ gap: Spacing.three }}>
         {/* Only a known client account can be deleted here; a trainer's would take their clients and calendar with it. */}
-        {profile?.role === 'client' ? <DeleteAccount /> : null}
-        {profile?.role === 'trainer' ? (
+        {profile?.role === 'client' || owner ? <DeleteAccount /> : null}
+        {profile?.role === 'trainer' && !owner ? (
           <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
             Signed in with your Voltrix Coach account. To delete it, use Voltrix Coach.
           </Text>

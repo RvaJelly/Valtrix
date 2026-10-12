@@ -3,6 +3,7 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
+import { VerifiedMark } from '@/components/verified-badge';
 import { Colors, Spacing, themed } from '@/constants/theme';
 import { authorName, type Reel } from '@/lib/posts';
 
@@ -35,6 +36,7 @@ export function ReelCard({ reel, mine }: { reel: Reel | null | undefined; mine: 
               <Text style={styles.authorName} numberOfLines={1}>
                 {name}
               </Text>
+              <VerifiedMark id={reel.author_id} size={13} color="#FFFFFF" standalone />
             </View>
           </>
         ) : (

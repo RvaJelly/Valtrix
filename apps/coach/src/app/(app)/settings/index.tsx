@@ -4,28 +4,34 @@ import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
+import { CountBadge } from '@/components/count-badge';
 import { DeleteAccount } from '@/components/delete-account';
+import { OwnerCentreRow } from '@/components/owner-entry';
 import { APPEARANCE, LENGTHS, planLabel, SettingsPage, UNITS } from '@/components/settings-parts';
 import { Group, IconTile, ListRow, Text, type IconName } from '@/components/ui';
 import { VisibilitySettings } from '@/components/visibility';
 import { ACCENTS, Spacing } from '@/constants/theme';
 import { coachAccess } from '@/lib/access';
+import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { loadRules, modeLabel } from '@/lib/booking-rules';
 import { priceLabel } from '@/lib/money';
+import { useNotices } from '@/lib/notices';
 import { usePushStatus } from '@/lib/push';
 import { settingsLine } from '@/lib/push-rules';
 import { leadLabel } from '@/lib/reminders';
 import { callRpc } from '@/lib/rpc';
 import { useSettings } from '@/lib/settings';
 
-type Row = { icon: IconName; title: string; subtitle: string; href: Href; testID?: string };
+type Row = { icon: IconName; title: string; subtitle: string; href: Href; testID?: string; badge?: number };
 
 // Settings: a short list of rows that open their own pages, Sign out under them and Delete account at
 // the very bottom.
 export default function Settings() {
   const { session, profile, signOut } = useAuth();
   const { settings } = useSettings();
+  const { owner } = useAccountStatus();
+  const notices = useNotices();
   const push = usePushStatus();
   const access = coachAccess(profile);
   const email = session?.user.email ?? '';
@@ -60,6 +66,14 @@ export default function Settings() {
       title: 'Notifications',
       subtitle: settingsLine(push, settings.reminder ? leadLabel(settings.reminder) : null),
       href: '/settings/notifications',
+    },
+    {
+      icon: 'mail-outline',
+      title: 'Messages from Voltrix',
+      subtitle: notices.unseen ? `${notices.unseen} new` : 'About your account, from Voltrix',
+      href: '/settings/messages',
+      testID: 'settings-messages',
+      badge: notices.unseen,
     },
     {
       icon: 'barbell-outline',
@@ -149,18 +163,11 @@ export default function Settings() {
           leading={<IconTile icon="card-outline" />}
           accessibilityLabel={canSubscribe ? `Subscription: ${planLabel(profile)}` : undefined}
           onPress={canSubscribe ? () => router.push('/subscribe') : undefined}
-          last={!profile?.is_admin}
+          last
         />
-        {profile?.is_admin ? (
-          <ListRow
-            title="All trainers"
-            subtitle="See every trainer and give free access"
-            leading={<IconTile icon="shield-checkmark-outline" />}
-            onPress={() => router.push('/admin')}
-            last
-          />
-        ) : null}
       </Group>
+
+      {owner ? <OwnerCentreRow /> : null}
 
       <Rows rows={account} />
 
@@ -195,6 +202,7 @@ function Rows({ rows }: { rows: Row[] }) {
           // Two lines when a phone is narrow or its text is large, so nothing is cut off.
           subtitleLines={2}
           leading={<IconTile icon={row.icon} />}
+          trailing={row.badge ? <CountBadge count={row.badge} /> : undefined}
           onPress={() => router.push(row.href)}
           testID={row.testID}
           last={i === rows.length - 1}

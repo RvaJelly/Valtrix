@@ -1,15 +1,27 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useState } from 'react';
-import { View } from 'react-native';
+import { useRef, useState } from 'react';
 
+import { useAfterClose } from '@/components/owner/parts';
+import { RemoveSheet, type RemoveTarget } from '@/components/owner/remove-sheet';
+import { SuspendSheet, type SuspendStart } from '@/components/owner/suspend-sheet';
+import { ReportFlow } from '@/components/report-sheet';
 import { Sheet } from '@/components/sheet';
-import { Button, ErrorText, Group, IconTile, ListRow, Text, type IconName } from '@/components/ui';
+import { Button, ErrorText, Group, IconTile, ListRow, type IconName } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { useAccountStatus } from '@/lib/account-status';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
-import { authorName, blockPerson, deletePost, REPORT_REASONS, reportPost, type ReportReason } from '@/lib/posts';
+import { authorName, blockPerson, deletePost } from '@/lib/posts';
 
-type Post = { id: string; author_id: string; author_name: string | null; is_mine: boolean; media_path: string };
+type Post = {
+  id: string;
+  author_id: string;
+  author_name: string | null;
+  is_mine: boolean;
+  media_path: string;
+  media_type?: 'image' | 'video' | null;
+  caption?: string | null;
+  created_at?: string;
+};
 
 type Props = {
   post: Post | null;
@@ -20,9 +32,25 @@ type Props = {
 };
 
 // The "..." menu on a story or reel: delete your own, or report or block someone else. A sheet of
-// grouped rows; the actions that remove something are red.
+// grouped rows; the actions that remove something are red. Report opens the report form in the same
+// sheet (components/report-sheet.tsx). The owner also sees Remove and Suspend (design 8.15), which open
+// the Owner centre's sheets once this one has gone.
 export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
-  const [step, setStep] = useState<'menu' | 'report' | 'thanks'>('menu');
+  const { owner } = useAccountStatus();
+  const after = useAfterClose();
+  const [removing, setRemoving] = useState<{ target: RemoveTarget; post: Post } | null>(null);
+  const [suspending, setSuspending] = useState<SuspendStart | null>(null);
+  // A post the owner removed leaves the view once the sheets after it have closed (the reel page closes
+  // itself when its reel goes).
+  const gone = useRef<{ post: Post; waiting: boolean } | null>(null);
+  const finishGone = () => {
+    const done = gone.current;
+    gone.current = null;
+    if (done) onRemoved(done.post, 'deleted');
+  };
+  const [step, setStep] = useState<'menu' | 'report'>('menu');
+  // The report went in: closing the sheet now takes the post away.
+  const [reported, setReported] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [shownFor, setShownFor] = useState<string | null>(null);
@@ -36,6 +64,7 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
   if (post && post.id !== shownFor) {
     setShownFor(post.id);
     setStep('menu');
+    setReported(false);
     setError(null);
   }
   if (!post && shownFor !== null) setShownFor(null);
@@ -66,14 +95,6 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
     });
   }
 
-  async function report(reason: ReportReason) {
-    if (!post) return;
-    await run(async () => {
-      await reportPost(post.id, reason);
-      setStep('thanks');
-    });
-  }
-
   async function block() {
     if (!post || busy) return;
     const sure = await confirm(
@@ -92,59 +113,101 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
     if (post) onRemoved(post, 'reported');
   }
 
-  const reasons = Object.keys(REPORT_REASONS) as ReportReason[];
+  // Owner: the menu closes, then the Remove or Suspend sheet opens.
+  function ownerRemove() {
+    if (!post) return;
+    const target: RemoveTarget = {
+      kind,
+      id: post.id,
+      personId: post.author_id,
+      name,
+      mediaPath: post.media_path,
+      mediaType: post.media_type ?? null,
+      text: post.caption ?? null,
+      createdAt: post.created_at ?? null,
+    };
+    const removed = post;
+    after.later(() => setRemoving({ target, post: removed }));
+    onClose();
+  }
+
+  function ownerSuspend() {
+    if (!post) return;
+    const personId = post.author_id;
+    after.later(() => setSuspending({ personId }));
+    onClose();
+  }
+
   return (
-    <Sheet
-      visible={!!post}
-      onClose={step === 'thanks' ? finishReport : onClose}
-      title={step === 'report' ? `Why are you reporting this ${kind}?` : undefined}>
-      {step === 'menu' && current ? (
-        <Group>
-          {current.is_mine ? (
-            <Option icon="trash-outline" label={busy ? 'Deleting…' : 'Delete'} danger onPress={remove} last />
-          ) : (
-            <>
-              <Option icon="flag-outline" label="Report" danger onPress={() => setStep('report')} />
-              <Option icon="hand-left-outline" label={`Block ${name}`} danger onPress={block} last />
-            </>
-          )}
-        </Group>
-      ) : null}
-      {step === 'report' ? (
-        <>
-          <Text variant="callout" tone="secondary">
-            Your report is private. {name} won&apos;t know it was you.
-          </Text>
+    <>
+      <Sheet visible={!!post} onClose={reported ? finishReport : onClose} onClosed={after.onClosed}>
+        {step === 'menu' && current ? (
           <Group>
-            {reasons.map((reason, i) => (
-              <Option
-                key={reason}
-                label={REPORT_REASONS[reason]}
-                onPress={() => report(reason)}
-                last={i === reasons.length - 1}
-              />
-            ))}
+            {current.is_mine ? (
+              <Option icon="trash-outline" label={busy ? 'Deleting…' : 'Delete'} danger onPress={remove} last />
+            ) : (
+              <>
+                <Option icon="flag-outline" label="Report" danger onPress={() => setStep('report')} />
+                <Option icon="hand-left-outline" label={`Block ${name}`} danger onPress={block} last />
+              </>
+            )}
           </Group>
-        </>
-      ) : null}
-      {step === 'thanks' ? (
-        <View style={{ gap: Spacing.tight, alignItems: 'center', paddingTop: Spacing.two }}>
-          <Ionicons name="checkmark-circle" size={44} color={Colors.success} />
-          <Text variant="headline" accessibilityRole="header" style={{ textAlign: 'center' }}>
-            Thanks for letting us know
-          </Text>
-          <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-            We won&apos;t show you this {kind} again. Posts that several people report are hidden while we check them.
-          </Text>
-        </View>
-      ) : null}
-      <ErrorText>{error}</ErrorText>
-      {step === 'thanks' ? (
-        <Button title="Done" variant="secondary" onPress={finishReport} />
-      ) : (
-        <Button title="Cancel" variant="ghost" onPress={onClose} disabled={busy} />
-      )}
-    </Sheet>
+        ) : null}
+        {step === 'menu' && current && owner && !current.is_mine ? (
+          <Group style={{ marginTop: Spacing.two }} testID="post-menu-owner">
+            <Option
+              icon="trash-outline"
+              label={kind === 'story' ? 'Remove story…' : 'Remove reel…'}
+              danger
+              onPress={ownerRemove}
+              testID="post-menu-owner-remove"
+            />
+            <Option
+              icon="pause-circle-outline"
+              label={`Suspend ${name}…`}
+              danger
+              onPress={ownerSuspend}
+              last
+              testID="post-menu-owner-suspend"
+            />
+          </Group>
+        ) : null}
+        {step === 'report' && current ? (
+          <ReportFlow
+            target={{ kind, id: current.id, personId: current.author_id, name }}
+            onCancel={onClose}
+            onSent={() => setReported(true)}
+            onDone={finishReport}
+            onBlocked={() => {
+              if (post) onRemoved(post, 'blocked');
+            }}
+          />
+        ) : (
+          <>
+            <ErrorText>{error}</ErrorText>
+            <Button title="Cancel" variant="ghost" onPress={onClose} disabled={busy} />
+          </>
+        )}
+      </Sheet>
+      <RemoveSheet
+        target={removing?.target ?? null}
+        onClose={() => {
+          setRemoving(null);
+          if (!gone.current?.waiting) finishGone();
+        }}
+        onDone={(_, followUp) => {
+          if (removing) gone.current = { post: removing.post, waiting: followUp };
+        }}
+        onFollowUp={setSuspending}
+      />
+      <SuspendSheet
+        start={suspending}
+        onClose={() => {
+          setSuspending(null);
+          finishGone();
+        }}
+      />
+    </>
   );
 }
 
@@ -154,12 +217,14 @@ function Option({
   danger,
   onPress,
   last,
+  testID,
 }: {
   icon?: IconName;
   label: string;
   danger?: boolean;
   onPress: () => void;
   last?: boolean;
+  testID?: string;
 }) {
   return (
     <ListRow
@@ -171,6 +236,7 @@ function Option({
       onPress={onPress}
       compact
       last={last}
+      testID={testID}
     />
   );
 }

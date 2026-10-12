@@ -12,6 +12,7 @@ import { useDelayed } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
 import { FONT_FILES } from '@/constants/fonts';
 import { Colors } from '@/constants/theme';
+import { AccountStatusProvider, useAccountStatus } from '@/lib/account-status';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { finishStoppingPush } from '@/lib/push';
 import { SettingsProvider, useSettings } from '@/lib/settings';
@@ -24,6 +25,7 @@ function RootNavigator() {
   const { loading: authLoading, session, recovering } = useAuth();
   const { ready } = useSettings();
   const terms = useTerms();
+  const status = useAccountStatus();
   // A font that fails to load, or takes more than 3 seconds, falls back to the system font, so it
   // never keeps the app from starting. On the web the fonts load from public/index.html instead.
   const [fontsLoaded, fontError] = useFonts(FONT_FILES);
@@ -32,7 +34,8 @@ function RootNavigator() {
     const timer = setTimeout(() => setFontsLate(true), 3000);
     return () => clearTimeout(timer);
   }, []);
-  const loading = authLoading || !ready || terms.status === 'loading' || !(fontsLoaded || fontError || fontsLate);
+  const loading =
+    authLoading || !ready || terms.status === 'loading' || !status.ready || !(fontsLoaded || fontError || fontsLate);
 
   useEffect(() => {
     if (fontError) console.warn('Fonts failed to load', fontError);
@@ -52,25 +55,31 @@ function RootNavigator() {
   // Under the splash while the app starts; after a sign-in, while the account loads.
   if (loading) return <Starting />;
 
+  // Held first: a suspended or blocked account, a login the server ended, maintenance or a build that's
+  // too old (never for the owner) shows the hold screen before the Terms, which need the server too.
+  const held = status.held;
   // Welcome, sign-in and sign-up come first. A signed-in account that hasn't accepted the current Terms
   // sees them before anything else, and a build older than the Terms asks to be updated.
-  const update = terms.status === 'update';
-  const gated = update || terms.status === 'accept';
+  const update = !held && terms.status === 'update';
+  const gated = update || (!held && terms.status === 'accept');
   // Clients and trainers can both use Voltrix; trainers use the same login as in Voltrix Coach.
-  const signedIn = !!session && !recovering;
+  const signedIn = !held && !!session && !recovering;
   return (
     <Stack
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: Colors.background },
       }}>
+      <Stack.Protected guard={held}>
+        <Stack.Screen name="hold" />
+      </Stack.Protected>
       <Stack.Protected guard={gated}>
         <Stack.Screen name="terms" />
       </Stack.Protected>
-      <Stack.Protected guard={!update && !session}>
+      <Stack.Protected guard={!held && !update && !session}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
-      <Stack.Protected guard={!gated && !!session && recovering}>
+      <Stack.Protected guard={!held && !gated && !!session && recovering}>
         <Stack.Screen name="new-password" />
       </Stack.Protected>
       <Stack.Protected guard={!gated && signedIn}>
@@ -81,19 +90,22 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
-  // The Terms sit above the settings: a theme change redraws everything under the settings, and the
-  // Terms loading again there would put the app back on its first screen.
+  // The account's standing and the Terms sit above the settings: a theme change redraws everything under
+  // the settings, and either loading again there would put the app back on its first screen. The
+  // standing wraps the Terms, so a held account never meets the Terms screen.
   return (
     <AuthProvider>
-      <TermsProvider app="client">
-        <SettingsProvider>
-          <ThemedStatusBar />
-          <ToastProvider>
-            <RootNavigator />
-          </ToastProvider>
-          <AppLock />
-        </SettingsProvider>
-      </TermsProvider>
+      <AccountStatusProvider app="client">
+        <TermsProvider app="client">
+          <SettingsProvider>
+            <ThemedStatusBar />
+            <ToastProvider>
+              <RootNavigator />
+            </ToastProvider>
+            <AppLock />
+          </SettingsProvider>
+        </TermsProvider>
+      </AccountStatusProvider>
     </AuthProvider>
   );
 }

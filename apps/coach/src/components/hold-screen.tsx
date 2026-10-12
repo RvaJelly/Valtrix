@@ -1,0 +1,298 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useEffect, useState } from 'react';
+import { AccessibilityInfo, Linking, Modal, ScrollView, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Button, Card, Text, TextLink, type IconName } from '@/components/ui';
+import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { useAccountStatus, type BanInfo, type HoldKind } from '@/lib/account-status';
+import { useAuth } from '@/lib/auth';
+import { shortDate, time24 } from '@/lib/format';
+
+// What someone sees when Voltrix can't let them in: a suspension, a blocked phone or email address, a login
+// the owner ended, maintenance, or a build that's too old (design 8.14). Neutral, never red: it explains,
+// says what happens next and how to ask a person to look again. Identical in both apps.
+
+const ICONS: Record<HoldKind, IconName> = {
+  suspended: 'pause-circle-outline',
+  device_blocked: 'phone-portrait-outline',
+  email_blocked: 'mail-outline',
+  signed_out: 'log-out-outline',
+  maintenance: 'construct-outline',
+  update: 'download-outline',
+};
+
+const TITLES: Record<HoldKind, string> = {
+  suspended: 'Your account is suspended',
+  device_blocked: 'This phone can’t use Voltrix',
+  email_blocked: 'This account can’t use Voltrix',
+  signed_out: 'You’ve been signed out',
+  maintenance: 'Voltrix is being updated',
+  update: 'Update Voltrix to carry on',
+};
+
+const curly = (text: string) => text.replace(/'/g, '’');
+
+function mail(to: string, subject: string) {
+  Linking.openURL(`mailto:${to}?subject=${encodeURIComponent(subject)}`).catch(() => {});
+}
+
+// `preview`: the suspended screen as someone will see it, for the owner's Suspend sheet. Its buttons do nothing.
+export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: string | null } }) {
+  const status = useAccountStatus();
+  const { session } = useAuth();
+  const kind = preview ? 'suspended' : ((status.kind === 'active' ? 'signed_out' : status.kind) as HoldKind);
+  const title = TITLES[kind];
+  const contact = (preview ? preview.contact : status.contact)?.trim() || null;
+  const service = status.service;
+  const ban = preview ? preview.ban : status.ban;
+  const act = (run: () => void) => (preview ? () => {} : run);
+
+  useEffect(() => {
+    if (!preview) AccessibilityInfo.announceForAccessibility(title);
+  }, [preview, title]);
+
+  // The clock for "Back by", so a time that has passed stops showing.
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const until = ban?.until ? new Date(ban.until) : null;
+  const appeal = contact
+    ? `If you think this is a mistake, email ${contact} within 30 days, from the email address you sign in with. A person reads every request.`
+    : 'Voltrix will let you know if this changes. You can also reply to any email from Voltrix.';
+  const blockedAppeal = contact
+    ? `If you think this is a mistake, email ${contact}.`
+    : 'Voltrix will let you know if this changes. You can also reply to any email from Voltrix.';
+
+  let body: string;
+  let extra: string | null = null;
+  switch (kind) {
+    case 'suspended':
+      body = until
+        ? `You can’t use Voltrix until ${shortDate(until)}, ${time24(until)}.`
+        : 'You can’t use Voltrix for now.';
+      extra = appeal;
+      break;
+    case 'device_blocked':
+      body = `Voltrix has stopped new accounts and sign-ins on this phone. ${blockedAppeal}`;
+      break;
+    case 'email_blocked':
+      body = `Voltrix has stopped sign-ins with this email address. ${blockedAppeal}`;
+      break;
+    case 'signed_out':
+      body = 'For your security, you’ve been signed out on this phone. Sign in again to carry on.';
+      break;
+    case 'maintenance': {
+      body = service?.message?.trim()
+        ? curly(service.message.trim())
+        : 'We’re making Voltrix better. Everything you saved is safe.';
+      const back = service?.back_by ? new Date(service.back_by) : null;
+      if (back && back.getTime() > now) {
+        const today = new Date(now).toDateString() === back.toDateString();
+        extra = `Back by ${today ? time24(back) : `${shortDate(back)}, ${time24(back)}`}.`;
+      }
+      break;
+    }
+    case 'update':
+      body = 'This version is too old to keep using. Update it to carry on. Everything you saved is kept.';
+      if (!service?.update_url) extra = 'Update it from Google Play or the App Store.';
+      break;
+  }
+
+  const why = kind === 'suspended' && ban?.reason?.trim() ? curly(ban.reason.trim()) : null;
+  const canMail = !!contact && (kind === 'suspended' || kind === 'device_blocked' || kind === 'email_blocked');
+
+  return (
+    <SafeAreaView
+      style={styles.screen}
+      edges={['top', 'bottom', 'left', 'right']}
+      testID={preview ? 'hold-preview' : `hold-${kind}`}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.top}>
+          <View style={styles.tile}>
+            <Ionicons name={ICONS[kind]} size={28} color={Colors.text} />
+          </View>
+          <Text variant="largeTitle" accessibilityRole="header" style={styles.center}>
+            {title}
+          </Text>
+          <Text variant="body" tone="secondary" style={styles.center}>
+            {body}
+          </Text>
+        </View>
+
+        {why ? (
+          <Card>
+            <Text variant="label" tone="secondary">
+              Why
+            </Text>
+            <Text variant="body" style={{ marginTop: Spacing.two }}>
+              {why}
+            </Text>
+          </Card>
+        ) : null}
+
+        {extra ? (
+          <Text variant="callout" tone="secondary" style={styles.center}>
+            {extra}
+          </Text>
+        ) : null}
+
+        <View style={styles.actions}>
+          {canMail && contact ? (
+            <Button
+              title="Email Voltrix"
+              icon="mail-outline"
+              size="large"
+              onPress={act(() =>
+                mail(
+                  contact,
+                  kind === 'suspended' ? 'Please look again: suspended account' : 'Please look again: blocked',
+                ),
+              )}
+              testID="hold-email"
+            />
+          ) : null}
+          {kind === 'suspended' ? (
+            <Button
+              title="Check again"
+              variant="secondary"
+              size="large"
+              loading={!preview && status.checking}
+              onPress={act(status.refresh)}
+              testID="hold-check"
+            />
+          ) : null}
+          {kind === 'suspended' || kind === 'device_blocked' || kind === 'email_blocked' ? (
+            <Button title="Sign out" variant="ghost" size="large" onPress={act(status.leave)} testID="hold-sign-out" />
+          ) : null}
+          {kind === 'signed_out' ? (
+            <Button title="Sign in" size="large" onPress={status.leave} testID="hold-sign-in" />
+          ) : null}
+          {kind === 'maintenance' ? (
+            <Button
+              title="Try again"
+              variant="secondary"
+              size="large"
+              loading={status.checking}
+              onPress={status.refresh}
+              testID="hold-try-again"
+            />
+          ) : null}
+          {kind === 'update' && service?.update_url ? (
+            <Button
+              title="Update"
+              icon="download-outline"
+              size="large"
+              onPress={() => Linking.openURL(service.update_url ?? '').catch(() => {})}
+              testID="hold-update"
+            />
+          ) : null}
+        </View>
+
+        {kind === 'maintenance' ? (
+          <View style={styles.links}>
+            {session ? (
+              <TextLink label="Use another account" onPress={status.leave} testID="hold-other-account" />
+            ) : (
+              <TextLink label="Sign in" onPress={status.allowSignIn} testID="hold-maintenance-sign-in" />
+            )}
+          </View>
+        ) : null}
+        {kind === 'suspended' && contact ? (
+          <View style={styles.links}>
+            <TextLink
+              label={'Ask for a copy of your information, or\u00A0to\u00A0delete\u00A0it'}
+              onPress={act(() => mail(contact, 'My information'))}
+              testID="hold-information"
+            />
+          </View>
+        ) : null}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+// The suspended screen as the person will see it, over everything, with Done to go back.
+export function HoldPreview({
+  visible,
+  onClose,
+  ban,
+  contact,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  ban: BanInfo;
+  contact: string | null;
+}) {
+  return (
+    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+      <View style={styles.screen}>
+        <HoldScreen preview={{ ban, contact }} />
+        <SafeAreaView edges={['top']} style={styles.previewBar} pointerEvents="box-none">
+          <View style={styles.previewBarInner}>
+            <Text variant="footnote" tone="secondary">
+              Preview
+            </Text>
+            <Button title="Done" variant="secondary" size="small" onPress={onClose} testID="hold-preview-done" />
+          </View>
+        </SafeAreaView>
+      </View>
+    </Modal>
+  );
+}
+
+const styles = themed(() => ({
+  previewBar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+  },
+  previewBarInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Spacing.gutter,
+    paddingVertical: Spacing.two,
+  },
+  screen: {
+    flex: 1,
+    backgroundColor: Colors.background,
+  },
+  content: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    width: '100%',
+    maxWidth: Layout.maxWelcome,
+    alignSelf: 'center',
+    paddingHorizontal: Spacing.gutter,
+    paddingVertical: Spacing.five,
+    gap: Spacing.four,
+  },
+  top: {
+    alignItems: 'center',
+    gap: Spacing.tight,
+  },
+  tile: {
+    width: 56,
+    height: 56,
+    borderRadius: Radius.large,
+    borderCurve: 'continuous',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.tint,
+    marginBottom: Spacing.two,
+  },
+  center: {
+    textAlign: 'center',
+  },
+  actions: {
+    gap: Spacing.tight,
+  },
+  links: {
+    alignItems: 'center',
+  },
+}));

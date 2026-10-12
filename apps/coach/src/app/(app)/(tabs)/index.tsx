@@ -4,10 +4,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AnnouncementBanner } from '@/components/announcement-banner';
 import { InviteSheet, type InviteClient } from '@/components/invite-sheet';
 import { canJoin, JoinCall } from '@/components/join-call';
 import { MarkPaidSheet } from '@/components/mark-paid-sheet';
 import { NeedsYouRow } from '@/components/needs-you-row';
+import { NoticeLine } from '@/components/notices-list';
+import { OwnerCentreRow } from '@/components/owner-entry';
 import { PersonSheet } from '@/components/person-sheet';
 import { ReminderOffer } from '@/components/reminder-offer';
 import { PersonRequestRow, TimeRequestRow } from '@/components/request-rows';
@@ -41,6 +44,7 @@ import {
 import { GhostNote } from '@/components/visibility';
 import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { coachAccess, trialLeft } from '@/lib/access';
+import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { earnedFrom, loadMoneyTotals, loadTotals, totalsIn, type MoneyTotals, type Totals } from '@/lib/earnings';
@@ -115,6 +119,7 @@ const LONGEST_SHORTCUT = SHORTCUTS.reduce((a, s) => (s.label.length > a.length ?
 
 export default function Home() {
   const { profile } = useAuth();
+  const { owner } = useAccountStatus();
   const { chats } = useChat();
   const toast = useToast();
   const [stats, setStats] = useState<Stats | null>(null);
@@ -401,15 +406,6 @@ export default function Home() {
       href: '/settings',
     });
   }
-  if (profile?.is_admin) {
-    account.push({
-      key: 'admin',
-      title: 'All trainers',
-      subtitle: 'See every trainer and give free access',
-      icon: 'shield-checkmark-outline',
-      href: '/admin',
-    });
-  }
 
   // The To mark row is the last of its group only when no session follows it.
   const markRow = (last: boolean) =>
@@ -435,6 +431,8 @@ export default function Home() {
             actions={<IconButton icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />}
           />
           {/* Shown straight away so Home doesn't jump when the stories arrive. */}
+          <AnnouncementBanner app="coach" />
+          <NoticeLine />
           <StoriesRow
             groups={stories?.groups ?? []}
             seen={stories?.seen ?? NONE_SEEN}
@@ -684,7 +682,7 @@ export default function Home() {
           <Skeleton height={64} radius={Radius.medium} />
         ) : null}
 
-        {account.length ? (
+        {account.length || owner ? (
           <Section title="Account">
             <Group>
               {account.map((a, i) => (
@@ -695,9 +693,11 @@ export default function Home() {
                   leading={<IconTile icon={a.icon} color={a.color} />}
                   onPress={() => router.push(a.href)}
                   testID={a.testID}
-                  last={i === account.length - 1}
+                  last={i === account.length - 1 && !owner}
                 />
               ))}
+              {/* The Voltrix owner's way in, with open reports as a badge. */}
+              {owner ? <OwnerCentreRow inGroup /> : null}
             </Group>
           </Section>
         ) : null}

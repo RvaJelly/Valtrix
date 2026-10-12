@@ -12,6 +12,8 @@ export type Profile = {
   role: 'trainer' | 'client';
   full_name: string | null;
   avatar_url?: string | null;
+  // The Voltrix owner's account (set by hand in the database): the Owner centre shows in Settings.
+  is_admin?: boolean;
   // Theme, units and reminder time saved with the account.
   preferences?: Record<string, unknown> | null;
   // The newest version of the Terms the account accepted, and when (null: none yet; undefined: a
@@ -30,6 +32,8 @@ type AuthState = {
   finishRecovery: () => void;
   refreshProfile: () => Promise<void>;
   signOut: () => Promise<void>;
+  // Signs out every other phone and computer signed in to this account; this one stays signed in.
+  signOutOthers: () => Promise<void>;
   // True until the client passes the Face ID or fingerprint lock (when it is turned on).
   locked: boolean;
   setLocked: (locked: boolean) => void;
@@ -37,7 +41,7 @@ type AuthState = {
 
 const AuthContext = createContext<AuthState | null>(null);
 
-const PROFILE_COLUMNS = 'id, role, full_name, avatar_url, preferences';
+const PROFILE_COLUMNS = 'id, role, full_name, avatar_url, preferences, is_admin';
 
 async function fetchProfile(userId: string): Promise<Profile | null> {
   let { data, error } = await supabase
@@ -128,12 +132,30 @@ export function AuthProvider({ children }: PropsWithChildren) {
     await stopPush().catch(() => {});
     await replaceReminders([]).catch(() => {});
     // Only this app signs out: the same login may also be open in Voltrix Coach.
+    // ROUND 4 CALL SITE (push): stopPush() goes here, before signing out, so this phone stops getting the
+    // account's notifications. The hold screen's Sign out comes through here too.
     await supabase.auth.signOut({ scope: 'local' });
+  }, []);
+
+  const signOutOthers = useCallback(async () => {
+    const { error } = await supabase.auth.signOut({ scope: 'others' });
+    if (error) throw error;
   }, []);
 
   return (
     <AuthContext
-      value={{ loading, session, profile, recovering, finishRecovery, refreshProfile, signOut, locked, setLocked }}>
+      value={{
+        loading,
+        session,
+        profile,
+        recovering,
+        finishRecovery,
+        refreshProfile,
+        signOut,
+        signOutOthers,
+        locked,
+        setLocked,
+      }}>
       {children}
     </AuthContext>
   );

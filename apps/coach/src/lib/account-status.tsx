@@ -1,0 +1,371 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
+import { AppState } from 'react-native';
+
+import { useAuth } from '@/lib/auth';
+import { appVersion, buildNumber, deviceHashes, deviceLabel, platformName } from '@/lib/device';
+import { onGate } from '@/lib/gate-events';
+import { supabase } from '@/lib/supabase';
+
+// Whether this account and this build may use Voltrix right now, from the server: suspended, a blocked
+// phone or email address, a login the owner ended, maintenance, or a build that's too old. The root layout
+// shows the hold screen (app/hold.tsx) instead of the app while `held` is true, before the Terms and
+// everything else. Identical in both apps.
+
+export type HoldKind = 'suspended' | 'device_blocked' | 'email_blocked' | 'signed_out' | 'maintenance' | 'update';
+export type StatusKind = 'active' | HoldKind;
+
+export type ServiceStatus = {
+  maintenance: boolean;
+  message: string | null;
+  back_by: string | null;
+  min_build: number | null;
+  update_required: boolean;
+  update_url: string | null;
+  contact: string | null;
+};
+
+export type BanInfo = {
+  permanent: boolean;
+  reason: string | null;
+  reason_code: string | null;
+  since: string | null;
+  until: string | null;
+};
+
+type Mine =
+  | { status: 'active'; owner?: boolean; contact?: string | null }
+  | ({ status: 'suspended'; contact?: string | null } & BanInfo)
+  | { status: 'device_blocked' | 'email_blocked' | 'signed_out'; contact?: string | null };
+
+// A hold kept on the phone, for after GoTrue signs a suspended person out (their login can't be renewed).
+type Remembered = {
+  kind: 'suspended' | 'device_blocked' | 'email_blocked';
+  ban: BanInfo | null;
+  contact: string | null;
+};
+
+type Snapshot = {
+  ready: boolean;
+  kind: StatusKind;
+  owner: boolean;
+  ban: BanInfo | null;
+  contact: string | null;
+  service: ServiceStatus | null;
+};
+
+export type AccountStatus = Snapshot & {
+  held: boolean;
+  // True while Check again or Try again is asking the server.
+  checking: boolean;
+  refresh: () => Promise<void>;
+  // The maintenance screen's quiet "Sign in" link, for the owner on a signed-out phone.
+  allowSignIn: () => void;
+  // The hold screen's Sign out (or Use another account): signs out when signed in and forgets the hold.
+  leave: () => Promise<void>;
+  // A sign-in GoTrue refused because the account is suspended (user_banned).
+  showSuspended: () => void;
+};
+
+const CACHE = 'voltrix.hold';
+const ACCOUNT_KINDS: StatusKind[] = ['suspended', 'device_blocked', 'email_blocked', 'signed_out'];
+const MINUTE = 60 * 1000;
+
+const StatusContext = createContext<AccountStatus | null>(null);
+
+// A refusal at sign-up or sign-in, with how to ask a person at Voltrix to look again.
+export function withContact(sentence: string, contact: string | null): string {
+  return contact
+    ? `${sentence} If you think this is a mistake, email ${contact}.`
+    : `${sentence} You can also reply to any email from Voltrix.`;
+}
+
+const expired = (r: Remembered | null) =>
+  !!r && r.kind === 'suspended' && !!r.ban?.until && Date.parse(r.ban.until) <= Date.now();
+
+async function readRemembered(): Promise<Remembered | null> {
+  try {
+    const raw = await AsyncStorage.getItem(CACHE);
+    const value = raw ? (JSON.parse(raw) as Remembered) : null;
+    return value && ['suspended', 'device_blocked', 'email_blocked'].includes(value.kind) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function remember(value: Remembered | null) {
+  const write = value ? AsyncStorage.setItem(CACHE, JSON.stringify(value)) : AsyncStorage.removeItem(CACHE);
+  write.catch(() => {});
+}
+
+const isNetwork = (error: { message?: string } | null) =>
+  !!error && /fetch|network|timed out|timeout|load failed/i.test(error.message ?? '');
+
+export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app: 'coach' | 'client' }>) {
+  const { session, profile, refreshProfile, signOut } = useAuth();
+  const userId = session?.user.id ?? null;
+  const [snapshot, setSnapshot] = useState<Snapshot>({
+    ready: false,
+    kind: 'active',
+    owner: false,
+    ban: null,
+    contact: null,
+    service: null,
+  });
+  // undefined until the phone's remembered hold has been read.
+  const [remembered, setRemembered] = useState<Remembered | null | undefined>(undefined);
+  const [signInAllowed, setSignInAllowed] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [waited, setWaited] = useState(false);
+
+  // The newest values, for the refresh that runs from events.
+  const latest = useRef({ session, isAdmin: profile?.is_admin === true, refreshProfile });
+  useEffect(() => {
+    latest.current = { session, isAdmin: profile?.is_admin === true, refreshProfile };
+  });
+  const last = useRef<Snapshot>(snapshot);
+  const running = useRef<Promise<void> | null>(null);
+  const again = useRef(false);
+  // The account this phone checked in for since the app started.
+  const checkedIn = useRef<string | null>(null);
+
+  const run = useCallback(async () => {
+    const current = latest.current.session;
+    const askMine = () =>
+      current
+        ? supabase.rpc('my_account_status').then(
+            (r) => r,
+            (error) => ({ data: null, error }),
+          )
+        : Promise.resolve(null);
+    const [service, mineAnswer] = await Promise.all([
+      supabase.rpc('service_status', { p_app: app, p_platform: platformName(), p_build: buildNumber() }).then(
+        (r) => r,
+        (error) => ({ data: null, error }),
+      ),
+      askMine(),
+    ]);
+    const before = last.current;
+    // Offline: what was known stays. An older database without these functions: nothing holds anyone.
+    const svc: ServiceStatus | null = service.error
+      ? isNetwork(service.error)
+        ? before.service
+        : null
+      : (service.data as ServiceStatus);
+    let mine: Mine | null = mineAnswer?.error ? null : ((mineAnswer?.data as Mine | null) ?? null);
+    const mineOffline = !!mineAnswer?.error && isNetwork(mineAnswer.error);
+
+    const decide = (m: Mine | null) => {
+      const owner = (m?.status === 'active' && m.owner === true) || latest.current.isAdmin;
+      let kind: StatusKind = 'active';
+      if (m && m.status !== 'active') kind = m.status;
+      else if (!m && mineOffline && ACCOUNT_KINDS.includes(before.kind)) kind = before.kind;
+      else if (!owner && svc?.maintenance) kind = 'maintenance';
+      else if (!owner && svc?.update_required) kind = 'update';
+      return { owner, kind };
+    };
+    let { owner, kind } = decide(mine);
+
+    // Signed in and allowed: check this phone in (after sign-in, and once each time the app starts). A
+    // blocked phone or email address ends this login on the server, and my_account_status then says so.
+    if (current && kind === 'active' && checkedIn.current !== current.user.id) {
+      checkedIn.current = current.user.id;
+      try {
+        const { install, hardware } = await deviceHashes();
+        const label = deviceLabel();
+        const r = await supabase.rpc('register_device', {
+          p_app: app,
+          p_platform: platformName(),
+          p_install: install,
+          p_hardware: hardware,
+          p_model: label.model,
+          p_os: label.os,
+          p_build: buildNumber(),
+          p_app_version: appVersion(),
+        });
+        if (r.error && isNetwork(r.error)) checkedIn.current = null;
+        if ((r.data as { status?: string } | null)?.status === 'blocked') {
+          const after = await askMine();
+          mine = after?.error ? mine : ((after?.data as Mine | null) ?? mine);
+          ({ owner, kind } = decide(mine));
+        }
+      } catch {
+        checkedIn.current = null;
+      }
+    }
+
+    const ban: BanInfo | null =
+      mine?.status === 'suspended'
+        ? {
+            permanent: mine.permanent,
+            reason: mine.reason,
+            reason_code: mine.reason_code,
+            since: mine.since,
+            until: mine.until,
+          }
+        : kind === before.kind
+          ? before.ban
+          : null;
+    const contact = mine?.contact ?? svc?.contact ?? before.contact;
+
+    // Remember a hold for after the login is gone; forget it once this account is allowed again.
+    if (kind === 'suspended' || kind === 'device_blocked' || kind === 'email_blocked') {
+      const value = { kind, ban, contact };
+      remember(value);
+      setRemembered(value);
+    } else if (kind === 'active' && current) {
+      remember(null);
+      setRemembered(null);
+    }
+
+    // Back from a hold: the screens behind it load again (their first tries were refused).
+    const wasHeld = before.ready && before.kind !== 'active';
+    if (wasHeld && kind === 'active' && current) await latest.current.refreshProfile().catch(() => {});
+
+    const next: Snapshot = { ready: true, kind, owner, ban, contact, service: svc };
+    last.current = next;
+    setSnapshot(next);
+  }, [app]);
+
+  // One check at a time; anything asked meanwhile runs once more after it.
+  const refresh = useCallback(async () => {
+    if (running.current) {
+      again.current = true;
+      return running.current;
+    }
+    const task = (async () => {
+      try {
+        do {
+          again.current = false;
+          await run().catch(() => {});
+        } while (again.current);
+      } finally {
+        running.current = null;
+      }
+    })();
+    running.current = task;
+    return task;
+  }, [run]);
+
+  // Start: the phone's remembered hold, then the server. The splash waits 3 seconds at most, then the app
+  // carries on as allowed (the server still refuses what it must).
+  useEffect(() => {
+    let live = true;
+    readRemembered().then((value) => {
+      if (!live) return;
+      if (expired(value)) remember(null);
+      setRemembered(expired(value) ? null : value);
+    });
+    const timer = setTimeout(() => setWaited(true), 3000);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, []);
+
+  // On start, and on each sign-in and sign-out.
+  useEffect(() => {
+    refresh();
+  }, [userId, refresh]);
+
+  // Each time the app comes back to the front, and when the server refused something or the owner
+  // changed this account (the inbox's 'account' news).
+  useEffect(() => {
+    let lastActive = 0;
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active' || Date.now() - lastActive < 2000) return;
+      lastActive = Date.now();
+      refresh();
+    });
+    const stop = onGate(() => {
+      refresh();
+    });
+    return () => {
+      sub.remove();
+      stop();
+    };
+  }, [refresh]);
+
+  // Signed out on this phone with a remembered hold: it shows until it ends or Sign out.
+  const hold = !session && remembered && !expired(remembered) ? remembered : null;
+  let kind = snapshot.kind;
+  if (!session && ACCOUNT_KINDS.includes(kind)) kind = 'active';
+  if (hold) kind = hold.kind;
+  const ready = remembered !== undefined && (snapshot.ready || waited);
+  const held = ready && kind !== 'active' && !(kind === 'maintenance' && !session && signInAllowed);
+
+  // Maintenance and the update screen look again every minute; a timed suspension ends on time.
+  useEffect(() => {
+    if (!held) return;
+    if (kind === 'maintenance' || kind === 'update') {
+      const timer = setInterval(refresh, MINUTE);
+      return () => clearInterval(timer);
+    }
+    const until = hold?.ban?.until ?? snapshot.ban?.until;
+    if (kind === 'suspended' && until) {
+      const wait = Math.max(1000, Math.min(Date.parse(until) - Date.now() + 1000, 2 ** 31 - 1));
+      const timer = setTimeout(() => {
+        if (expired(hold)) {
+          remember(null);
+          setRemembered(null);
+        }
+        refresh();
+      }, wait);
+      return () => clearTimeout(timer);
+    }
+  }, [held, kind, hold, snapshot.ban?.until, refresh]);
+
+  const check = useCallback(async () => {
+    setChecking(true);
+    try {
+      if (expired(remembered ?? null)) {
+        remember(null);
+        setRemembered(null);
+      }
+      await refresh();
+    } finally {
+      setChecking(false);
+    }
+  }, [refresh, remembered]);
+
+  const leave = useCallback(async () => {
+    remember(null);
+    setRemembered(null);
+    if (latest.current.session) await signOut().catch(() => {});
+  }, [signOut]);
+
+  const showSuspended = useCallback(() => {
+    const value: Remembered = { kind: 'suspended', ban: null, contact: last.current.contact };
+    remember(value);
+    setRemembered(value);
+  }, []);
+
+  const allowSignIn = useCallback(() => setSignInAllowed(true), []);
+
+  const value = useMemo<AccountStatus>(
+    () => ({
+      ...snapshot,
+      ready,
+      kind,
+      ban: hold ? hold.ban : snapshot.ban,
+      contact: snapshot.contact ?? hold?.contact ?? null,
+      // Only a signed-in owner is an owner here.
+      owner: !!session && snapshot.owner,
+      held,
+      checking,
+      refresh: check,
+      allowSignIn,
+      leave,
+      showSuspended,
+    }),
+    [snapshot, ready, kind, hold, session, held, checking, check, allowSignIn, leave, showSuspended],
+  );
+
+  return <StatusContext value={value}>{children}</StatusContext>;
+}
+
+export function useAccountStatus() {
+  const value = use(StatusContext);
+  if (!value) throw new Error('useAccountStatus must be used inside AccountStatusProvider');
+  return value;
+}

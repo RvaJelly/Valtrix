@@ -4,7 +4,8 @@ import type { TextInput } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { Button, Notice, TextField, TextLink } from '@/components/ui';
-import { plainError } from '@/lib/errors';
+import { useAccountStatus, withContact } from '@/lib/account-status';
+import { plainError, SUSPENDED } from '@/lib/errors';
 import { emailRedirect } from '@/lib/links';
 import { supabase } from '@/lib/supabase';
 
@@ -19,6 +20,7 @@ const UNCONFIRMED = /email not confirmed|email_not_confirmed/i;
 const NO_RESEND: Resend = { busy: false, done: false, error: null };
 
 export default function SignIn() {
+  const status = useAccountStatus();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [problem, setProblem] = useState<Problem>(null);
@@ -37,9 +39,12 @@ export default function SignIn() {
     // On success the root layout moves to the app on its own.
     if (error) {
       const why = `${error.message} ${error.code ?? ''}`;
+      const text = plainError(error);
+      // A suspended account: the hold screen explains it and how to ask Voltrix to look again.
+      if (text === SUSPENDED) status.showSuspended();
       setProblem({
         field: WRONG.test(why) ? 'password' : 'form',
-        text: plainError(error),
+        text: text === SUSPENDED ? withContact(text, status.contact) : text,
         unconfirmed: UNCONFIRMED.test(why) ? email.trim() : undefined,
       });
     }

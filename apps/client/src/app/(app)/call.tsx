@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/avatar';
 import { CallView, type CallViewHandle } from '@/components/call-view';
+import { PersonMenu } from '@/components/report-sheet';
 import { Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import type { CallPageEvent, CallSignal } from '@/lib/call-page';
@@ -120,6 +121,9 @@ export default function CallScreen() {
     (named ? (incoming ? named.caller_avatar : named.callee_avatar) : null) ??
     summary?.other_avatar ??
     (params.avatar || null);
+  // Who is on the other end, for Report.
+  const otherId = summary?.other_id ?? (call ? (incoming ? call.caller_id : call.callee_id) : null);
+  const [menu, setMenu] = useState(false);
 
   // The phase lives in a ref too, because channel and timer callbacks need it right away.
   function go(next: Phase) {
@@ -507,12 +511,24 @@ export default function CallScreen() {
       {pageOn ? <CallView ref={page} onEvent={onPageEvent} /> : null}
 
       <View style={[styles.top, { paddingTop: insets.top + Spacing.five }, !showFace && styles.topOverVideo]}>
-        <Text style={styles.name} numberOfLines={1}>
+        {/* Clear of the "..." button in the corner. */}
+        <Text style={[styles.name, otherId ? { marginHorizontal: Spacing.five } : null]} numberOfLines={1}>
           {otherName}
         </Text>
         <Text style={styles.status} accessibilityLiveRegion="polite">
           {status}
         </Text>
+        {otherId ? (
+          <Pressable
+            onPress={() => setMenu(true)}
+            hitSlop={8}
+            style={({ pressed }) => [styles.more, { top: insets.top + Spacing.two, opacity: pressed ? 0.6 : 1 }]}
+            accessibilityRole="button"
+            accessibilityLabel={`More for ${otherName}`}
+            testID="call-more">
+            <Ionicons name="ellipsis-horizontal" size={22} color="#FFFFFF" />
+          </Pressable>
+        ) : null}
       </View>
 
       {showFace ? (
@@ -561,6 +577,7 @@ export default function CallScreen() {
           </>
         )}
       </View>
+      <PersonMenu person={menu && otherId ? { id: otherId, name: otherName } : null} onClose={() => setMenu(false)} />
     </View>
   );
 }
@@ -609,6 +626,16 @@ const styles = StyleSheet.create({
     gap: Spacing.one,
     paddingHorizontal: Spacing.four,
     paddingBottom: Spacing.three,
+  },
+  more: {
+    position: 'absolute',
+    right: Spacing.three,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.12)',
   },
   topOverVideo: {
     backgroundColor: 'rgba(0,0,0,0.35)',

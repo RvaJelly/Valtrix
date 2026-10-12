@@ -4,9 +4,10 @@ import { View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { openOutside } from '@/components/invite-sheet';
+import { ReportFlow } from '@/components/report-sheet';
 import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
-import { Button, Card, ErrorText, Group, IconTile, ListRow, Text, Toggle } from '@/components/ui';
+import { Button, Card, ErrorText, Group, IconTile, ListRow, Text, TextLink, Toggle } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
@@ -44,7 +45,7 @@ export function PersonSheet({
   const toast = useToast();
   const { profile } = useAuth();
   const [shown, setShown] = useState(request);
-  const [step, setStep] = useState<'look' | 'decline'>('look');
+  const [step, setStep] = useState<'look' | 'decline' | 'report'>('look');
   const [block, setBlock] = useState(false);
   const [busy, setBusy] = useState<'accept' | 'decline' | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -120,6 +121,23 @@ export function PersonSheet({
     setBusy(null);
     onAnswered();
     onClose();
+  }
+
+  if (step === 'report') {
+    return (
+      <Sheet visible={!!request} onClose={onClose}>
+        <ReportFlow
+          target={{ kind: 'person', id: r.user_id, name }}
+          onCancel={() => setStep('look')}
+          onDone={onClose}
+          onBlocked={() => {
+            // Blocking settles the request (the database declines it), so the list reloads.
+            onAnswered();
+            onClose();
+          }}
+        />
+      </Sheet>
+    );
   }
 
   if (step === 'decline') {
@@ -224,6 +242,7 @@ export function PersonSheet({
           testID="person-decline"
         />
       </View>
+      <TextLink label={`Report ${first}`} onPress={() => setStep('report')} testID="person-report" />
     </Sheet>
   );
 }

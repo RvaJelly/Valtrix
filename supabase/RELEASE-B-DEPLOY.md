@@ -17,8 +17,8 @@ Check each file before applying it: `md5sum supabase/migrations/<file>` must giv
 
 | Order | File | md5 | Apply as (connector name) |
 |---|---|---|---|
-| 1 | `20261012090000_round4_notifications.sql` | `6f665863326b94aaad2ed371ac79f12f` | `round4_notifications` |
-| 2 | `20261015090000_owner_centre.sql` | `29cb4801991a106c593fa2112d8dc175` | `owner_centre` |
+| 1 | `20261012090000_round4_notifications.sql` | `78d04fcb927ac2c1c52f318aa2ede3dc` | `round4_notifications` |
+| 2 | `20261015090000_owner_centre.sql` | `db181f8f69b48d5811e27a5658c2a5eb` | `owner_centre` |
 | 3 | `20261016090000_ghost_and_week.sql` | `a0fa063f4430a2242ca5d43eb1105cc5` | `ghost_and_week` |
 | 4, last | `20261015090100_owner_centre_switch_on.sql` | `05cc94cca439f5fe752389d78bda337f` | `owner_centre_switch_on` |
 
@@ -65,7 +65,8 @@ with expected(fn, sum) as (values
   ('public.coach_access_of(uuid)', 'b0c5f5c5ae014d9b39937eeb3c922fe2'),
   ('public.reels_by_ids(uuid[])', '8108210e71c4b488b6c39d0cb20b6b83'),
   ('public.training_request_check(uuid)', 'bc059617ed8fa9e6a934ece35bbb65fb'),
-  ('public.handle_new_user()', 'dfbc34c933b8f8c2d247f845a3c12f92'))
+  ('public.handle_new_user()', 'dfbc34c933b8f8c2d247f845a3c12f92'),
+  ('public.is_admin()', '538f9c94850c907e82b2a31dfba6fefe'))
 select 'checksum ' || e.fn || ': '
        || case when md5(p.prosrc) = e.sum then 'ok'
                when md5(replace(p.prosrc, E'\r\n', E'\n')) = e.sum then 'DIFFERENT (only its line endings: CRLF)'
@@ -96,15 +97,16 @@ select 'pg_net and pg_cron installed: '
 --   clean-expired-stories, extend-repeat-bookings (no push-sweep, tidy-owner-records or end-free-access yet)
 ```
 
-The six checksums are the functions Release B re-creates (round 4 re-creates none): the owner centre's five
-and `training_request_check`, plus Release A's `handle_new_user`, which nothing here touches. `list_trainers`
+The checksums are the functions Release B re-creates (round 4 re-creates none): the owner centre's six
+(`is_admin` and the five in its section 9) and `training_request_check`, plus Release A's `handle_new_user`,
+which nothing here touches. `list_trainers`
 must be Release A's (`4e148f8f…`): it was taken from a replica of the Release A chain, not read on live.
 A `DIFFERENT` line means live moved: stop.
 
 **0.3** Nothing Release B creates exists yet. Every line must end in `none`:
 
 <details>
-<summary>The query (128 functions, 14 tables, 2 columns, 27 triggers, 3 policies, 27 indexes)</summary>
+<summary>The query (129 functions, 14 tables, 2 columns, 27 triggers, 3 policies, 27 indexes)</summary>
 
 ```sql
 -- Read-only. Anything Release B creates that already exists; every line must end in "none".
@@ -115,7 +117,7 @@ select 'functions already there: ' || coalesce(string_agg(n, ', '), 'none') from
     ('private.decide'), ('private.end_due_free_access'), ('private.hash_is_owners'), ('private.id_hash'),
     ('private.is_blocked'), ('private.is_owner'), ('private.last_active'), ('private.listed'),
     ('private.mask_email'), ('private.mask_phone'), ('private.norm_email'), ('private.norm_phone'),
-    ('private.owner_audit_append_only'), ('private.person_label'), ('private.plan_of'),
+    ('private.owner_audit_append_only'), ('private.person_label'), ('private.plan_of'), ('private.push_forget_session'),
     ('private.queue_report'), ('private.reason_ok'), ('private.refuse'), ('private.send_notice'),
     ('private.session_ended'), ('private.tell_reporters'), ('private.tidy_owner_records'),
     ('private.urgent_reason'), ('private.utc_text'), ('private.week_allowed'), ('public.access_blocked'),
@@ -207,7 +209,7 @@ select 'indexes already there: ' || coalesce(string_agg(n, ', '), 'none') from (
 </details>
 
 Both queries were checked on local replicas: on Release A alone every line says `ok` (checksums) and `none`
-(names); on the whole Release B chain every name is found (128, 14, 2, 27, 3, 27).
+(names); on the whole Release B chain every name is found (129, 14, 2, 27, 3, 27).
 
 ## 1. Round 4 migration
 
@@ -255,8 +257,10 @@ owner can do that." The next hourly story clean-up answers 200:
 1. Check the owner: `select p.id, p.full_name, p.role from public.profiles p where p.is_admin;` Exactly
    Ryan's account(s). Only to add a second account of his own:
    `update public.profiles set is_admin = true where id = (select u.id from auth.users u where lower(u.email) = lower('<his other sign-in email>'));`
-2. **The appeal email (needs Ryan):** the address suspended people are told to write to, the same as the
-   Terms' Business details:
+2. **The appeal email (needs Ryan, required before step 9):** the address suspended and blocked people are
+   told to write to, the same as the Terms' Business details. Until it is set, the hold screens can only say
+   "Tap Check again", and the Terms promise a way to ask for a decision to be looked at again. Don't switch
+   the gate on (step 9) before this is set:
    `update private.app_controls set appeal_contact = '<appeal email>' where id;`
    Check: `select appeal_contact from private.app_controls;`
 3. Take his own trainer listing out of the Trainers list:
@@ -358,7 +362,7 @@ settings, Cloud Messaging, Manage API in Google Cloud Console, Enable); `SENDER_
 ## What needs Ryan
 
 - A go-ahead for each step, and step 9 (the gate) on its own.
-- **The appeal email address** (step 5.2).
+- **The appeal email address** (step 5.2), before the gate goes on (step 9).
 - **Firebase** (step 8): the project, `google-services.json` sent over, and the `FCM_SERVICE_ACCOUNT` secret
   pasted by him in the dashboard.
 - His own test accounts for the smoke test (step 7); optionally a second owner account (step 5.1).

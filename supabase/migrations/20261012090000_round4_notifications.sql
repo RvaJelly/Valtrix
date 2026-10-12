@@ -1159,6 +1159,29 @@ $$;
 revoke execute on function public.forget_push_device(text) from public, anon;
 grant execute on function public.forget_push_device(text) to authenticated;
 
+-- A login that was ended in the database (the owner centre blocks a phone or an email address): the
+-- phones registered under it stop getting this account's notifications now, even while the app is
+-- closed, and anything waiting for them goes too. Answers how many phones were forgotten. Only other
+-- functions call it.
+create function private.push_forget_session(p_session uuid)
+returns integer
+language plpgsql
+set search_path = ''
+as $$
+declare
+  n integer;
+begin
+  if p_session is null then
+    return 0;
+  end if;
+  delete from public.push_devices x where x.session_id = p_session;
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+
+revoke execute on function private.push_forget_session(uuid) from public, anon, authenticated;
+
 -- The signed-in person's choices for one app, with the defaults filled in. Times are "22:00".
 create function public.my_notification_settings(p_app text)
 returns jsonb

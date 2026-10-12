@@ -32,10 +32,10 @@
 -- 20261011140000_test_fixes.sql) and round 4 (20261012090000_round4_notifications.sql), and sorts after
 -- all of them.
 -- Additive: no table, column, policy or function is removed or renamed, and nothing removes rows or
--- objects. Five existing functions are re-created with the same signature and body plus one condition
--- each (section 9: can_see_author, list_trainers, trainer_distances, coach_access_of, reels_by_ids), each
--- body as Release A left it (its test fixes changed list_trainers); a checksum guard stops the migration if
--- any of them changed since. Everything else
+-- objects. Six existing functions are re-created with the same signature and body plus one condition
+-- each (section 2: is_admin; section 9: can_see_author, list_trainers, trainer_distances, coach_access_of,
+-- reels_by_ids), each body as Release A left it (its test fixes changed list_trainers); a checksum guard
+-- stops the migration if any of them changed since. Everything else
 -- that must honour a suspension or a hidden trainer does so through coach_access_of() or its own new
 -- trigger.
 
@@ -140,7 +140,9 @@ end;
 $$;
 
 -- Phone numbers as E.164. A South African number typed as 082 123 4567, 27 82 123 4567 or 82 123 4567
--- becomes +27821234567; 00 becomes +. Null when it isn't a number.
+-- becomes +27821234567; 00 becomes +, and a "(0)" after the country code goes ("+27 (0)82 ..." and
+-- "+44 (0)7911 ..." are the same numbers without it). Null when it isn't a number. A national number
+-- with no country code is still read as South African until the apps ask for the country.
 create function private.norm_phone(p_phone text)
 returns text
 language plpgsql
@@ -148,7 +150,7 @@ immutable
 set search_path = ''
 as $$
 declare
-  d text := regexp_replace(coalesce(p_phone, ''), '[^0-9+]', '', 'g');
+  d text := regexp_replace(regexp_replace(coalesce(p_phone, ''), '\(\s*0\s*\)', '', 'g'), '[^0-9+]', '', 'g');
 begin
   if d like '+%' then
     d := '+' || replace(substr(d, 2), '+', '');
@@ -385,6 +387,31 @@ begin
   end if;
   return me;
 end;
+$$;
+
+-- Release A's is_admin() still gives the owner its older powers through Release A's own policies and
+-- functions (deleting anyone's post or comment, admin_list_trainers, admin_set_free_access). With the
+-- authenticator app turned on, it too needs a login at aal2, so a password alone opens none of them.
+-- Re-created with the same signature (its grants stay), after this guard: if it changed since Release A,
+-- this stops here instead of quietly undoing that change.
+do $$
+begin
+  if md5((select p.prosrc from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.is_admin()')))
+     is distinct from '538f9c94850c907e82b2a31dfba6fefe' then
+    raise exception 'Owner centre: public.is_admin() is not what this migration was written against. Start from its current body, add the authenticator condition, and update the checksum.';
+  end if;
+end $$;
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((select p.is_admin from public.profiles p where p.id = auth.uid()), false)
+         and (not coalesce((select c.owner_requires_mfa from private.app_controls c where c.id), false)
+              or coalesce(auth.jwt() ->> 'aal', 'aal1') = 'aal2');
 $$;
 
 -- is_admin is set and cleared by hand in the SQL editor, never through the Data API (not even with the
@@ -1121,6 +1148,8 @@ begin
   if v_session is not null then
     insert into private.ended_sessions (session_id, person_id, why) values (v_session, me, v_hit)
     on conflict (session_id) do nothing;
+    -- Its phone stops getting this account's notifications now (round 4).
+    perform private.push_forget_session(v_session);
   end if;
   -- The owner hears about it in Reports, with one tap to suspend the account.
   v_report := private.queue_report('person', me, null, case v_hit when 'device' then 'blocked_device' else 'blocked_email' end,
@@ -1269,8 +1298,11 @@ begin
                                nullif(current_setting('voltrix.report_note', true), ''));
   select max(q.decided_at) into v_kept from private.reports q
    where q.target_kind = 'post' and q.target_id = new.post_id and q.status = 'no_action';
+  -- Never when the owner removed it (its removal may still be waiting on Storage or a Try again).
   if v_kept is not null
-     and (select count(*) from public.post_reports r where r.post_id = new.post_id and r.created_at > v_kept) < 3 then
+     and (select count(*) from public.post_reports r where r.post_id = new.post_id and r.created_at > v_kept) < 3
+     and not exists (select 1 from private.reports q2
+                      where q2.target_kind = 'post' and q2.target_id = new.post_id and q2.status = 'removed') then
     update public.posts x set hidden = false where x.id = new.post_id and x.hidden;
   end if;
   return null;
@@ -1299,8 +1331,11 @@ begin
                                nullif(current_setting('voltrix.report_note', true), ''));
   select max(q.decided_at) into v_kept from private.reports q
    where q.target_kind = 'comment' and q.target_id = new.comment_id and q.status = 'no_action';
+  -- Never when the owner removed it (its removal may still be waiting on a Try again).
   if v_kept is not null
-     and (select count(*) from public.comment_reports r where r.comment_id = new.comment_id and r.created_at > v_kept) < 3 then
+     and (select count(*) from public.comment_reports r where r.comment_id = new.comment_id and r.created_at > v_kept) < 3
+     and not exists (select 1 from private.reports q2
+                      where q2.target_kind = 'comment' and q2.target_id = new.comment_id and q2.status = 'removed') then
     update public.post_comments x set hidden = false where x.id = new.comment_id and x.hidden;
   end if;
   return null;
@@ -1531,11 +1566,11 @@ $$;
 -- 9. Trainers: hidden from the Trainers list, Verified; the directory and feeds honour bans
 -- ============================================================================================
 
--- Five existing functions are re-created below (and nothing else existing is). Each must still be
--- exactly what Release A left (20261011140000_test_fixes.sql re-created list_trainers; the other four are
--- as main left them, and round 4 changes none): if anything changed one since, this stops here instead of
--- quietly undoing that change. Then start from its current body, add the owner condition, and put the new
--- checksum (md5 of pg_proc.prosrc) here.
+-- Five existing functions are re-created below (and nothing else existing is, but is_admin in section 2,
+-- which has its own guard). Each must still be exactly what Release A left (20261011140000_test_fixes.sql
+-- re-created list_trainers; the other four are as main left them, and round 4 changes none): if anything
+-- changed one since, this stops here instead of quietly undoing that change. Then start from its current
+-- body, add the owner condition, and put the new checksum (md5 of pg_proc.prosrc) here.
 do $$
 declare
   r record;
@@ -2352,7 +2387,7 @@ begin
   elsif p_kind = 'phone' then
     v_norm := private.norm_phone(p_value);
     if v_norm is null then
-      raise exception 'That doesn''t look like a phone number. Start with 0 for South Africa, or + and the country code.'
+      raise exception 'That doesn''t look like a phone number. Type it with + and the country code, like +27 82 123 4567.'
         using errcode = '22023';
     end if;
     v_hint := private.mask_phone(p_value);
@@ -2417,6 +2452,8 @@ begin
   if d.last_session_id is not null then
     insert into private.ended_sessions (session_id, person_id, why) values (d.last_session_id, d.person_id, 'device')
     on conflict (session_id) do nothing;
+    -- The phone stops getting this account's notifications now, even with the app closed (round 4).
+    perform private.push_forget_session(d.last_session_id);
   end if;
   perform private.audit('block_device', 'device', d.id, v_hint, p_reason,
                         jsonb_build_object('person_id', d.person_id, 'until', p_until, 'blocks', v_count));
@@ -2499,7 +2536,7 @@ $$;
 
 -- The reports inbox: 'open' (urgent first, then the newest report) or 'done' (newest decision first).
 create function public.owner_reports(p_status text default 'open', p_before timestamptz default null,
-                                     p_limit integer default 50)
+                                     p_limit integer default 50, p_subject uuid default null)
 returns table (id uuid, target_kind text, target_id uuid, subject_id uuid, subject_name text, subject_status text,
                snapshot jsonb, reasons text[], report_count integer, status text, first_at timestamptz,
                last_at timestamptz, decided_at timestamptz, decision_note text, target_exists boolean,
@@ -2528,6 +2565,8 @@ begin
       from private.reports r
       left join public.profiles s on s.id = r.subject_id
      where case when p_status = 'open' then r.status = 'open' else r.status <> 'open' end
+       -- One person's reports only ("Only Thandi" in the inbox), all of them, not just those in the first page.
+       and (p_subject is null or r.subject_id = p_subject)
        and (p_before is null
             or (case when p_status = 'open' then r.last_at else r.decided_at end) < p_before)
      -- Open: urgent reports first (children, intimate images, threats, self-harm), then the newest.
@@ -2561,7 +2600,16 @@ begin
                        order by i.created_at desc), '[]'::jsonb)
                 from private.report_items i left join public.profiles p on p.id = i.reporter_id
                where i.report_id = r.id),
-    'subject_label', private.person_label(r.subject_id));
+    'subject_label', private.person_label(r.subject_id),
+    -- Whether what was reported is still there, and hidden (as in the inbox's rows).
+    'target_exists', case r.target_kind
+                       when 'post' then exists (select 1 from public.posts x where x.id = r.target_id)
+                       when 'comment' then exists (select 1 from public.post_comments x where x.id = r.target_id)
+                       else exists (select 1 from public.profiles x where x.id = r.subject_id) end,
+    'target_hidden', case r.target_kind
+                       when 'post' then coalesce((select x.hidden from public.posts x where x.id = r.target_id), false)
+                       when 'comment' then coalesce((select x.hidden from public.post_comments x where x.id = r.target_id), false)
+                       else false end);
 end;
 $$;
 
@@ -2585,10 +2633,17 @@ begin
   if r.id is null then
     raise exception 'Someone already decided this one.' using errcode = 'P0002';
   end if;
+  -- It shows again, unless the owner removed it in an earlier round (that removal may still be waiting).
   if r.target_kind = 'post' then
-    update public.posts x set hidden = false where x.id = r.target_id and x.hidden;
+    update public.posts x set hidden = false
+     where x.id = r.target_id and x.hidden
+       and not exists (select 1 from private.reports q2
+                        where q2.target_kind = r.target_kind and q2.target_id = r.target_id and q2.status = 'removed');
   elsif r.target_kind = 'comment' then
-    update public.post_comments x set hidden = false where x.id = r.target_id and x.hidden;
+    update public.post_comments x set hidden = false
+     where x.id = r.target_id and x.hidden
+       and not exists (select 1 from private.reports q2
+                        where q2.target_kind = r.target_kind and q2.target_id = r.target_id and q2.status = 'removed');
   end if;
   perform private.tell_reporters(r.id, 'no_action');
   perform private.audit('no_action', 'report', r.id, coalesce(r.snapshot ->> 'author', r.snapshot ->> 'name'), p_note,
@@ -3669,7 +3724,7 @@ revoke execute on function
   public.owner_ban(uuid, timestamptz, text, text, text, boolean, boolean, boolean), public.owner_unban(uuid, text),
   public.owner_ban_resync(uuid), public.owner_sign_out(uuid, text), public.owner_block(text, text, text, timestamptz),
   public.owner_block_device(uuid, text, timestamptz), public.owner_unblock(uuid, text),
-  public.owner_blocklist(text, text), public.owner_reports(text, timestamptz, integer), public.owner_report(uuid),
+  public.owner_blocklist(text, text), public.owner_reports(text, timestamptz, integer, uuid), public.owner_report(uuid),
   public.owner_dismiss_report(uuid, text), public.owner_remove_post(uuid, text, text, boolean),
   public.owner_remove_comment(uuid, text, text), public.owner_remove_photo(uuid, text, text),
   public.owner_clear_profile_text(uuid, text[], text, text), public.owner_send_notice(uuid, text, text),
@@ -3700,7 +3755,7 @@ grant execute on function
   public.owner_ban(uuid, timestamptz, text, text, text, boolean, boolean, boolean), public.owner_unban(uuid, text),
   public.owner_ban_resync(uuid), public.owner_sign_out(uuid, text), public.owner_block(text, text, text, timestamptz),
   public.owner_block_device(uuid, text, timestamptz), public.owner_unblock(uuid, text),
-  public.owner_blocklist(text, text), public.owner_reports(text, timestamptz, integer), public.owner_report(uuid),
+  public.owner_blocklist(text, text), public.owner_reports(text, timestamptz, integer, uuid), public.owner_report(uuid),
   public.owner_dismiss_report(uuid, text), public.owner_remove_post(uuid, text, text, boolean),
   public.owner_remove_comment(uuid, text, text), public.owner_remove_photo(uuid, text, text),
   public.owner_clear_profile_text(uuid, text[], text, text), public.owner_send_notice(uuid, text, text),

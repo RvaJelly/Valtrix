@@ -7,6 +7,7 @@ import { Avatar } from '@/components/avatar';
 import { DeleteAccount } from '@/components/delete-account';
 import { APPEARANCE, LENGTHS, planLabel, SettingsPage, UNITS } from '@/components/settings-parts';
 import { Group, IconTile, ListRow, Text, type IconName } from '@/components/ui';
+import { VisibilitySettings } from '@/components/visibility';
 import { ACCENTS, Spacing } from '@/constants/theme';
 import { coachAccess } from '@/lib/access';
 import { useAuth } from '@/lib/auth';
@@ -129,6 +130,9 @@ export default function Settings() {
           last
         />
       </Group>
+
+      {/* Ghost mode and "Show my free and booked times". */}
+      <VisibilitySettings />
 
       <Rows rows={preferences} />
 

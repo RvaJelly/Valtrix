@@ -281,24 +281,51 @@ export function startWords(block: Block, now: number): string {
   return block.from <= now + MINUTE ? 'Now' : clock(block.from);
 }
 
-// The line under "Free" or "Booked": 'Until 09:00 · 2 h'. A time that runs past midnight ends at '00:00'.
-export function blockLine(block: Block): string {
-  return `Until ${clock(block.to)} · ${durationWords(block.minutes)}`;
+// How long a free or booked time is, beside "Free" or "Booked": '2 h', '1 h 30 min'; nothing for what is
+// happening now (its length would count down by the minute).
+export function blockLength(block: Block, now: number): string {
+  return block.from <= now + MINUTE ? '' : durationWords(block.minutes);
 }
 
-// 'Free from 07:00 to 09:00, 2 hours', for screen readers.
+// The line under "Free" or "Booked": 'Until 09:00'. A time that runs past midnight ends at '00:00'.
+export function blockLine(block: Block): string {
+  return `Until ${clock(block.to)}`;
+}
+
+// 'Free from 07:00 to 09:00, 2 hours', 'Free now, until 12:00', for screen readers.
 export function spokenBlock(block: Block, now: number): string {
   const what = block.kind === 'free' ? 'Free' : 'Booked';
-  const start = block.from <= now + MINUTE ? 'now' : clock(block.from);
-  return `${what} from ${start} to ${clock(block.to)}, ${spokenDuration(block.minutes)}`;
+  if (block.from <= now + MINUTE) return `${what} now, until ${clock(block.to)}`;
+  return `${what} from ${clock(block.from)} to ${clock(block.to)}, ${spokenDuration(block.minutes)}`;
 }
+
+// Today's totals run from this minute: to the nearest 5 minutes, so '6 h 59 min' reads '7 h'.
+const near5 = (minutes: number) => (minutes < 5 ? minutes : Math.round(minutes / 5) * 5);
 
 // The day in one line: '3 h free · 1 h booked', 'Fully booked', '2 h booked', or '' for an empty day.
 export function daySummary(plan: DayPlan): string {
-  if (plan.free && plan.booked) return `${durationWords(plan.free)} free · ${durationWords(plan.booked)} booked`;
-  if (plan.free) return `${durationWords(plan.free)} free`;
-  if (plan.booked) return plan.working ? 'Fully booked' : `${durationWords(plan.booked)} booked`;
+  const free = durationWords(near5(plan.free));
+  const booked = durationWords(near5(plan.booked));
+  if (plan.free && plan.booked) return `${free} free · ${booked} booked`;
+  if (plan.free) return `${free} free`;
+  if (plan.booked) return plan.working ? 'Fully booked' : `${booked} booked`;
   return '';
+}
+
+// What the trainer's online booking allows (booking_info()): how long before a session it can be booked,
+// the shortest session, and how many days ahead.
+export type BookRules = { noticeMinutes: number; shortest: number; horizonDays: number | null };
+
+// When a session could start in a free time, as far as the rules tell (the Book screen has the real
+// times): its start, or after the notice; null when not even the shortest session fits before it ends,
+// or it is past the days ahead the trainer takes bookings for. Without rules, the free time's start.
+export function bookFrom(block: Block, now: number, rules: BookRules | null): number | null {
+  if (block.kind !== 'free') return null;
+  if (!rules) return block.from;
+  const start = Math.max(block.from, now + rules.noticeMinutes * MINUTE);
+  if (start + rules.shortest * MINUTE > block.to) return null;
+  if (rules.horizonDays != null && start >= now + rules.horizonDays * DAY_MS) return null;
+  return start;
 }
 
 // What an empty day says: nothing more today, no working hours that day, or nothing booked (for a
@@ -323,18 +350,21 @@ export function zoneCityName(zone: string): string {
 }
 
 // The note under the week when the trainer's clock differs from the phone's at some point in the next
-// four weeks: 'Times are your time. Thandi trains in London time, 1 hour behind you.' Null when the
-// clocks agree (or the trainer's zone isn't known).
+// four weeks: 'Times are your time. Thandi trains in London time, 1 hour behind you.' Without the amount
+// when it changes within those weeks (a clock change on one side only). Null when the clocks agree (or
+// the trainer's zone isn't known).
 export function zoneNote(trainerZone: string, first: string, now: number): string | null {
   if (!trainerZone) return null;
-  const phoneOffset = (at: number) => -new Date(at).getTimezoneOffset();
   const city = zoneCityName(trainerZone);
-  const checks = [0, 7, 14, 21, 28].map((d) => now + d * DAY_MS);
-  const offsets = checks.map((at) => zoneOffset(trainerZone, at));
-  if (offsets.some((o) => o == null)) return null;
-  if (offsets.every((o, i) => o === phoneOffset(checks[i]))) return null;
-  const diff = (offsets[0] as number) - phoneOffset(now);
-  if (!diff) return `Times are your time. ${first} trains in ${city} time.`;
-  const amount = spokenDuration(Math.abs(diff));
-  return `Times are your time. ${first} trains in ${city} time, ${amount} ${diff > 0 ? 'ahead of' : 'behind'} you.`;
+  const diffs: number[] = [];
+  for (const days of [0, 7, 14, 21, 28]) {
+    const at = now + days * DAY_MS;
+    const offset = zoneOffset(trainerZone, at);
+    if (offset == null) return null;
+    diffs.push(offset + new Date(at).getTimezoneOffset());
+  }
+  if (diffs.every((d) => d === 0)) return null;
+  if (diffs.some((d) => d !== diffs[0])) return `Times are your time. ${first} trains in ${city} time.`;
+  const amount = spokenDuration(Math.abs(diffs[0]));
+  return `Times are your time. ${first} trains in ${city} time, ${amount} ${diffs[0] > 0 ? 'ahead of' : 'behind'} you.`;
 }

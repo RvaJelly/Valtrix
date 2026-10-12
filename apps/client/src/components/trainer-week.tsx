@@ -1,19 +1,23 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Platform, Pressable, useWindowDimensions, View } from 'react-native';
 
 import { Card, IconButton, IconTile, Notice, Section, segmentOn, Skeleton, Text, useDelayed } from '@/components/ui';
 import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { dayMonth, longDate, weekdayLong, weekdayShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
+import { loadBookingInfo } from '@/lib/booking';
 import {
   addDays,
+  blockLength,
   blockLine,
+  bookFrom,
   daySummary,
   daysSpan,
   emptyWords,
   hasHours,
+  MIN_FREE_MINUTES,
   pagesFor,
   PAGE_DAYS,
   phoneDay,
@@ -26,6 +30,7 @@ import {
   zoneDay,
   zoneNote,
   type Block,
+  type BookRules,
   type WeekPage,
 } from '@/lib/trainer-week';
 import { loadTrainerWeek } from '@/lib/trainers';
@@ -124,6 +129,34 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
     [ready, trainerId],
   );
 
+  // What the trainer's online booking allows, so "Book" shows only on free times a session fits in (after
+  // the notice the trainer needs). undefined while loading; null when it can't be told (every free time).
+  const canBook = !!ready?.canBook;
+  const [rules, setRules] = useState<BookRules | null | undefined>(undefined);
+  useEffect(() => {
+    if (!canBook) return;
+    let alive = true;
+    loadBookingInfo(trainerId).then(
+      (info) => {
+        if (!alive) return;
+        const lengths = (info?.lengths ?? []).filter((n) => n > 0);
+        setRules(
+          info?.can_book
+            ? {
+                noticeMinutes: info.notice_minutes ?? 0,
+                shortest: lengths.length ? Math.min(...lengths) : MIN_FREE_MINUTES,
+                horizonDays: info.horizon_days ?? null,
+              }
+            : null,
+        );
+      },
+      () => alive && setRules(null),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [canBook, trainerId]);
+
   const missingKey = missing.join(',');
   useEffect(() => {
     if (missingKey) loadPages(missingKey.split(',').map(Number));
@@ -167,9 +200,11 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
   const note = zoneNote(state.zone, first, now);
 
   const zone = state.zone;
-  function book(block: Block) {
-    // The Book screen opens on the free time's day, on the trainer's clock.
-    router.push({ pathname: '/book', params: { trainer: trainerId, day: zoneDay(block.from, zone) } });
+  // The Book screen opens on the day a session could start in the free time, on the trainer's clock.
+  function bookAt(block: Block) {
+    const start = state.kind === 'ready' && state.canBook && rules !== undefined ? bookFrom(block, now, rules) : null;
+    if (start == null) return undefined;
+    return () => router.push({ pathname: '/book', params: { trainer: trainerId, day: zoneDay(start, zone) } });
   }
 
   function changeWeek(to: number) {
@@ -291,12 +326,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
             {plan.blocks.length ? (
               <View style={styles.timeline}>
                 {plan.blocks.map((b) => (
-                  <BlockRow
-                    key={`${b.kind}-${b.from}`}
-                    block={b}
-                    now={now}
-                    onBook={state.canBook && b.kind === 'free' ? () => book(b) : undefined}
-                  />
+                  <BlockRow key={`${b.kind}-${b.from}`} block={b} now={now} onBook={bookAt(b)} />
                 ))}
               </View>
             ) : (
@@ -333,19 +363,35 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
 // longer for a longer time, and the words. A free time the person can book opens the Book screen.
 function BlockRow({ block, now, onBook }: { block: Block; now: number; onBook?: () => void }) {
   const [hovered, setHovered] = useState(false);
+  const { fontScale } = useWindowDimensions();
   const free = block.kind === 'free';
-  // 56 for an hour or less, up to 112 for four hours or more.
-  const height = Math.round(Math.min(112, Math.max(56, 56 + (block.minutes - 60) * (56 / 180))));
+  const length = blockLength(block, now);
+  // 56 for an hour or less, up to 96 for four hours or more.
+  const height = Math.round(Math.min(96, Math.max(56, 56 + (block.minutes - 60) * (40 / 180))));
+  // The time column fits "00:00" at the text size (to 1.3 times, where the time stops growing).
+  const timeWidth = Math.ceil(48 * Math.min(Math.max(fontScale, 1), 1.3));
   const content = (pressed: boolean) => (
     <View style={[styles.block, { minHeight: height }, pressed && { backgroundColor: Colors.tint }]}>
-      <Text variant="footnote" tone="secondary" style={[styles.time, Tabular]} numberOfLines={1}>
+      <Text
+        variant="footnote"
+        tone="secondary"
+        style={[styles.time, Tabular, { width: timeWidth }]}
+        numberOfLines={1}
+        maxFontSizeMultiplier={1.3}>
         {startWords(block, now)}
       </Text>
       <View style={[styles.bar, free ? styles.barFree : styles.barBooked]} />
       <View style={styles.blockText}>
-        <Text variant="rowTitle" tone={free ? 'primary' : 'secondary'}>
-          {free ? 'Free' : 'Booked'}
-        </Text>
+        <View style={styles.blockTitle}>
+          <Text variant="rowTitle" tone={free ? 'primary' : 'secondary'}>
+            {free ? 'Free' : 'Booked'}
+          </Text>
+          {length ? (
+            <Text variant="footnote" tone="secondary" style={Tabular}>
+              {length}
+            </Text>
+          ) : null}
+        </View>
         <Text variant="footnote" tone="secondary" style={Tabular}>
           {blockLine(block)}
         </Text>
@@ -445,21 +491,20 @@ const styles = themed(() => ({
     paddingVertical: 2,
     borderRadius: Radius.medium,
   },
-  // Wide enough for "Now" and "00:00" at large text.
   time: {
-    width: 48,
     paddingTop: 2,
   },
   bar: {
     width: 6,
     borderRadius: 3,
   },
+  // Booked: a quiet filled bar. Free: an open bar, drawn in the text colour, the time to look for.
   barBooked: {
-    backgroundColor: Colors.text,
+    backgroundColor: Colors.textTertiary,
   },
   barFree: {
     borderWidth: 1.5,
-    borderColor: Colors.textTertiary,
+    borderColor: Colors.text,
   },
   blockText: {
     flex: 1,
@@ -467,10 +512,19 @@ const styles = themed(() => ({
     paddingVertical: 1,
     gap: 2,
   },
+  // "Free" and its length, on one line while they fit.
+  blockTitle: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'baseline',
+    columnGap: Spacing.two,
+  },
+  // On the line of "Free".
   bookLink: {
     flexDirection: 'row',
     alignItems: 'center',
-    alignSelf: 'center',
+    alignSelf: 'flex-start',
+    paddingTop: 3,
     gap: 2,
   },
   empty: {

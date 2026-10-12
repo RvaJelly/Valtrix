@@ -16,3 +16,11 @@ verify_jwt = false
 # deploying another way (the dashboard or an MCP tool) needs JWT verification turned off by hand.
 [functions.calendar-feed]
 verify_jwt = false
+
+# The database wakes this function with its private cron key (pg_net after a change, and the
+# minute job; see migrations/20261012090000_round4_notifications.sql) instead of a login, so it
+# runs without the JWT check and checks that key itself. `supabase functions deploy` reads this;
+# deploying another way (the dashboard or an MCP tool) needs JWT verification turned off by hand.
+[functions.send-push]
+verify_jwt = false
+

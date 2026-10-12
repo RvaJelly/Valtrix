@@ -25,9 +25,11 @@ node scripts/legal/build.mjs --check         # change nothing; exit 1 if any fil
 node --test scripts/legal/tests/*.test.mjs   # the rules below, and that the committed files are fresh
 ```
 
-`--check` prints which file differs and the first line that does. The usual cause is a content change that
-was committed without running the build, or a hand edit to a generated file. Either way, run the build and
-commit what it writes.
+`--check` prints each file that differs, the first line and character that do, and the words around them in
+the file and in a fresh build. The usual cause is a content change that was committed without running the
+build: run the build and commit what it writes. If a generated file was changed on purpose instead (a hand
+fix, or a merge that brought in another branch's change to `legal-content.ts`), make the same change in
+`content/` first. The build writes whatever the content says, so building first would undo it.
 
 `--root <folder>` runs either command on another copy of the repository.
 
@@ -48,7 +50,9 @@ commit what it writes.
    | `content/version.mjs`       | `TERMS_VERSION` and `TERMS_UPDATED`                                 |
 
 2. Change it. The build refuses text that breaks these rules, and says where:
-   - Plain words, no Markdown, no em dashes, no email addresses (contact details come only from `BUSINESS`).
+   - Plain words, no Markdown, no email addresses (contact details come only from `BUSINESS`), and no
+     straight double quotes (write “ and ”).
+   - No em dashes, in the app text or in the notes for the attorney.
    - `{app}` is the only placeholder. It shows as "Voltrix" or "Voltrix Coach".
    - Never type a section number. Write `{{ref:key}}`, where `key` is the Terms section's `key`; the build turns
      it into that section's number, so numbers stay right when a section is added or moved. It works in every
@@ -122,7 +126,9 @@ into this build.
   `history/release-a-changes.json` (version 2026-10-11) list every changed sentence with what it said before,
   what it says now and why. `history/*-privacy-changes.json` do the same for the Privacy Policy, and
   `history/release-a-decisions.md` records how each finding of the three reviews before Release A was dealt
-  with. `history/release-a-privacy-policy.md` describes the Release A Privacy Policy.
+  with. `history/release-a-privacy-policy.md` describes the Release A Privacy Policy. These two name some
+  working notes from that time (the three reviews, `for-ryan.md`, the restore notes) that were never in the
+  repository.
 - **Corrections:** mark up the Markdown. A developer changes `content/` to match and builds, and the Markdown
   then shows the corrected text, so the attorney's copy and the apps can't drift apart.
 
@@ -136,5 +142,6 @@ into this build.
   the file out differently), then imported back to prove it holds exactly the model.
 - `lib/generate.mjs`: every file the build writes; `build.mjs` writes or checks them.
 
-The text came from the Release A and Release B drafting scripts, which edited the source sentence by sentence;
-their final text is now the source here, and the build makes exactly the same bytes they made.
+The text came from the Release A and Release B drafting scripts, which edited the source sentence by sentence.
+Their final text, with Release B's later fix to section 27, is now the source here, and the build lays out
+every file byte for byte as those scripts did.

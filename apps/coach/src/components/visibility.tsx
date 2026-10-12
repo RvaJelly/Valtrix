@@ -55,7 +55,7 @@ export function VisibilitySettings() {
         />
         <ListRow
           title="Show my free and booked times"
-          titleLines={2}
+          titleLines={0}
           subtitle={
             <Text variant="footnote" tone="secondary">
               Clients see when you’re free, never who you’re with.
@@ -83,7 +83,8 @@ export function VisibilitySettings() {
   );
 }
 
-// Home's quiet note while ghost mode is on: a small pill that opens Settings, where it turns off.
+// Home's quiet note while ghost mode is on: a small soft box that opens Settings, where it turns off. One
+// line on a phone at standard text size; it wraps calmly at large text.
 export function GhostNote() {
   const { value } = useVisibility();
   const [hovered, setHovered] = useState(false);
@@ -91,7 +92,7 @@ export function GhostNote() {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Ghost mode is on. Only your clients can find you."
+      accessibilityLabel="Ghost mode on. Only your clients can find you."
       accessibilityHint="Opens Settings"
       onPress={() => router.push('/settings')}
       onHoverIn={() => setHovered(true)}
@@ -105,7 +106,7 @@ export function GhostNote() {
       <Ionicons name="eye-off-outline" size={16} color={Colors.textSecondary} />
       <Text variant="footnote" tone="secondary" style={styles.words}>
         <Text variant="footnote" style={{ fontFamily: Fonts.textMedium }}>
-          Ghost mode is on.
+          Ghost mode on.
         </Text>{' '}
         Only your clients can find you.
       </Text>
@@ -123,7 +124,7 @@ const styles = themed(() => ({
     paddingVertical: Spacing.one + 2,
     paddingLeft: Spacing.tight,
     paddingRight: Spacing.three,
-    borderRadius: Radius.pill,
+    borderRadius: Radius.large,
     backgroundColor: Colors.tint,
   },
   words: {

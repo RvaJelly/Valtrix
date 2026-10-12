@@ -1,0 +1,53 @@
+# getvoltrix.app
+
+The Voltrix website: the company page, the invite page (`/i/<code>`), the legal pages, support and account
+deletion. Plain HTML, CSS and a little JavaScript, built by one script. No framework, no cookies, no trackers,
+nothing loaded from anywhere else.
+
+## Build, look, test
+
+```sh
+npm ci --prefix site          # once: TypeScript, to read the apps' legal text
+node site/build.mjs           # writes site/dist and lists what is still missing before launch
+npm run preview --prefix site # builds, then serves site/dist at http://localhost:8788 the way Cloudflare Pages does
+npm test --prefix site        # code reading, languages, build output, legal text equal to the apps'
+```
+
+`site/tests/e2e.mjs` checks every page in a real browser (phone and computer, light and dark, larger text) and
+saves screenshots. It needs Playwright; see the top of the file.
+
+## Where the words come from
+
+- **Legal pages:** straight from the apps, never copied by hand. The Terms of Service, the Health and Safety
+  Notice and the Community Rules come from `apps/client/src/components/legal/legal-content.ts`; the Privacy Policy
+  is the app's own `privacy-policy.tsx`, run by the build. Change the text in the apps and the site follows.
+- **Invite page:** English is in the HTML; other languages are `src/i/l/<code>.json`, listed in
+  `src/i/l/index.json`. A new language needs every key of `en.json` (the build checks).
+- **Everything else:** `lib/pages.mjs`.
+
+## config.json
+
+Who runs Voltrix, and every store link and app ID. Anything that doesn't exist yet stays `null` (or `[]`), and
+the site hides what it has no value for. The build refuses a value that looks wrong.
+
+| Key                                     | What to put there, once it exists                                                              |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `business.email`                        | The public address, `hello@getvoltrix.app` (only an `@getvoltrix.app` address is allowed)      |
+| `business.phone`                        | A public phone number, if there will be one                                                    |
+| `client.playUrl`, `coach.playUrl`       | `https://play.google.com/store/apps/details?id=<package>`                                      |
+| `client.appStoreId`, `coach.appStoreId` | The App Store number only, like `6700000000`                                                   |
+| `client.playSigningSha256` (and coach)  | Play Console, App integrity, App signing: the SHA-256 fingerprint(s). Writes `assetlinks.json` |
+| `appleTeamId`                           | Apple's 10-character Team ID. Writes `apple-app-site-association`                              |
+| `client.opensInviteLinks`               | `true` once a Voltrix version that opens `/i/` links is out                                    |
+
+`node site/build.mjs --strict` fails while anything on the launch list is still missing.
+
+## Publishing
+
+`.github/workflows/site-deploy.yml` builds and tests the site on every change to `main` that touches it, and
+publishes it to the Cloudflare Pages project `voltrix-site` once the `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID` secrets exist. Until then each run keeps the built site as a download (`voltrix-site`)
+that can be dragged into Cloudflare Pages by hand.
+
+`_headers` (security headers and caching) and `_redirects` (every `/i/<code>` serves the invite page) are
+Cloudflare Pages' own files; `lib/serve.mjs` follows the same rules locally.

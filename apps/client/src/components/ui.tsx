@@ -1337,7 +1337,14 @@ const pulsing = { count: 0, loop: null as Animated.CompositeAnimation | null };
 function joinPulse() {
   pulsing.count += 1;
   if (pulsing.count > 1) return;
-  const half = { duration: Duration.pulse / 2, easing: Ease.standard, useNativeDriver: NATIVE_DRIVER };
+  // Never an "interaction": on the web (no native driver) a loop that counts as one holds back everything that
+  // waits for interactions to end, such as a long list rendering its rows past the first screen.
+  const half = {
+    duration: Duration.pulse / 2,
+    easing: Ease.standard,
+    useNativeDriver: NATIVE_DRIVER,
+    isInteraction: false,
+  };
   pulsing.loop = Animated.loop(
     Animated.sequence([
       Animated.timing(pulse, { toValue: 0.55, ...half }),

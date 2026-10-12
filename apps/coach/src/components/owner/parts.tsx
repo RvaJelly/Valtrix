@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, useFocusEffect } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { useCallback, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
 import {
   Platform,
   Pressable,
@@ -93,7 +93,8 @@ export const roleWords = (role: string | null | undefined) => (role === 'client'
 type Loaded<T> = { data: T | null; error: string | null; code: string | null; loading: boolean };
 
 // Loads when the screen shows (and again each time it comes back into view), keeping what is on screen
-// while it loads again. `load` must keep its identity (useCallback).
+// while it loads again. A screen mounted out of view (the Owner centre under a page opened from a link)
+// loads once too, so it never sits in a skeleton. `load` must keep its identity (useCallback).
 export function useOwnerData<T>(load: () => Promise<T>) {
   const [state, setState] = useState<Loaded<T>>({ data: null, error: null, code: null, loading: true });
   const reload = useCallback(async () => {
@@ -107,11 +108,16 @@ export function useOwnerData<T>(load: () => Promise<T>) {
       },
     );
   }, [load]);
+  const focused = useRef(false);
   useFocusEffect(
     useCallback(() => {
+      focused.current = true;
       reload();
     }, [reload]),
   );
+  useEffect(() => {
+    if (!focused.current) reload();
+  }, [reload]);
   const set = useCallback((next: (data: T | null) => T | null) => setState((s) => ({ ...s, data: next(s.data) })), []);
   return { ...state, reload, set };
 }
@@ -488,7 +494,7 @@ export function DaySheet({
   );
 }
 
-// A row-like button that opens the day sheet: "A suspension may follow from    Tue 27 Oct".
+// A row-like button that opens the day sheet: "Give them until    Tue 27 Oct".
 export function DayRow({
   label,
   day,

@@ -7,8 +7,8 @@ import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 import { useTerms, versionDate } from '@/lib/terms';
 
-// The latest Android builds (the release workflow names them by app).
-const DOWNLOADS = {
+// The latest Android builds (the release workflow names them by app). The hold screen's Update uses them too.
+export const DOWNLOADS = {
   coach: 'https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix-coach.apk',
   client: 'https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix.apk',
 } as const;

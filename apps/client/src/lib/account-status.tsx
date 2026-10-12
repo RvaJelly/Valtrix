@@ -47,6 +47,8 @@ type Remembered = {
 
 type Snapshot = {
   ready: boolean;
+  // The account this was worked out for (null: signed out). A snapshot for anyone else holds nobody.
+  user: string | null;
   kind: StatusKind;
   owner: boolean;
   ban: BanInfo | null;
@@ -73,11 +75,10 @@ const MINUTE = 60 * 1000;
 
 const StatusContext = createContext<AccountStatus | null>(null);
 
-// A refusal at sign-up or sign-in, with how to ask a person at Voltrix to look again.
+// A refusal at sign-up or sign-in, with how to ask a person at Voltrix to look again (when the owner has
+// set an address for that).
 export function withContact(sentence: string, contact: string | null): string {
-  return contact
-    ? `${sentence} If you think this is a mistake, email ${contact}.`
-    : `${sentence} You can also reply to any email from Voltrix.`;
+  return contact ? `${sentence} If you think this is a mistake, email ${contact}.` : sentence;
 }
 
 const expired = (r: Remembered | null) =>
@@ -101,11 +102,26 @@ function remember(value: Remembered | null) {
 const isNetwork = (error: { message?: string } | null) =>
   !!error && /fetch|network|timed out|timeout|load failed/i.test(error.message ?? '');
 
+// An older database without these functions: nothing holds anyone there.
+const isMissing = (error: { code?: string; status?: number } | null) =>
+  !!error && (['PGRST202', '42883'].includes(error.code ?? '') || error.status === 404);
+
+// Only answers the app understands count. Anything else (a status a later version added, or a proxy's
+// odd reply) is treated like a failed call: a hold already showing stays, otherwise nothing holds, so
+// nobody is ever stuck on an empty hold screen.
+const plain = (data: unknown): data is Record<string, unknown> =>
+  !!data && typeof data === 'object' && !Array.isArray(data);
+const knownMine = (data: unknown): data is Mine =>
+  plain(data) && (data.status === 'active' || ACCOUNT_KINDS.includes(data.status as StatusKind));
+const knownService = (data: unknown): data is ServiceStatus =>
+  plain(data) && typeof data.maintenance === 'boolean' && typeof data.update_required === 'boolean';
+
 export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app: 'coach' | 'client' }>) {
   const { session, profile, refreshProfile, signOut } = useAuth();
   const userId = session?.user.id ?? null;
   const [snapshot, setSnapshot] = useState<Snapshot>({
     ready: false,
+    user: null,
     kind: 'active',
     owner: false,
     ban: null,
@@ -128,6 +144,8 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
   const again = useRef(false);
   // The account this phone checked in for since the app started.
   const checkedIn = useRef<string | null>(null);
+  // The suspension last shown on this phone, so its Why comes back if sign-in is refused again.
+  const lastSuspended = useRef<Remembered | null>(null);
 
   const run = useCallback(async () => {
     const current = latest.current.session;
@@ -145,21 +163,27 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
       ),
       askMine(),
     ]);
+    const user = current?.user.id ?? null;
     const before = last.current;
-    // Offline: what was known stays. An older database without these functions: nothing holds anyone.
-    const svc: ServiceStatus | null = service.error
-      ? isNetwork(service.error)
-        ? before.service
-        : null
-      : (service.data as ServiceStatus);
-    let mine: Mine | null = mineAnswer?.error ? null : ((mineAnswer?.data as Mine | null) ?? null);
-    const mineOffline = !!mineAnswer?.error && isNetwork(mineAnswer.error);
+    // What was known about this same account (never another one's).
+    const same = before.ready && before.user === user;
+    // Offline, a server error or an answer this version doesn't understand: what was known stays. An
+    // older database without these functions: nothing holds anyone.
+    const svc: ServiceStatus | null =
+      !service.error && knownService(service.data)
+        ? service.data
+        : service.error && isMissing(service.error)
+          ? null
+          : before.service;
+    let mine: Mine | null = !mineAnswer?.error && knownMine(mineAnswer?.data) ? mineAnswer.data : null;
+    const mineMissing = !!mineAnswer?.error && isMissing(mineAnswer.error);
+    const mineFailed = !!mineAnswer && !mine && !mineMissing;
 
     const decide = (m: Mine | null) => {
       const owner = (m?.status === 'active' && m.owner === true) || latest.current.isAdmin;
       let kind: StatusKind = 'active';
       if (m && m.status !== 'active') kind = m.status;
-      else if (!m && mineOffline && ACCOUNT_KINDS.includes(before.kind)) kind = before.kind;
+      else if (!m && mineFailed && same && ACCOUNT_KINDS.includes(before.kind)) kind = before.kind;
       else if (!owner && svc?.maintenance) kind = 'maintenance';
       else if (!owner && svc?.update_required) kind = 'update';
       return { owner, kind };
@@ -186,7 +210,7 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
         if (r.error && isNetwork(r.error)) checkedIn.current = null;
         if ((r.data as { status?: string } | null)?.status === 'blocked') {
           const after = await askMine();
-          mine = after?.error ? mine : ((after?.data as Mine | null) ?? mine);
+          mine = !after?.error && knownMine(after?.data) ? after.data : mine;
           ({ owner, kind } = decide(mine));
         }
       } catch {
@@ -203,26 +227,29 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
             since: mine.since,
             until: mine.until,
           }
-        : kind === before.kind
+        : same && kind === before.kind
           ? before.ban
           : null;
     const contact = mine?.contact ?? svc?.contact ?? before.contact;
 
-    // Remember a hold for after the login is gone; forget it once this account is allowed again.
+    // Remember a hold for after the login is gone; forget it once the server says this account is allowed
+    // again (not on a failed call).
     if (kind === 'suspended' || kind === 'device_blocked' || kind === 'email_blocked') {
       const value = { kind, ban, contact };
       remember(value);
       setRemembered(value);
-    } else if (kind === 'active' && current) {
+      if (kind === 'suspended') lastSuspended.current = value;
+    } else if (kind === 'active' && current && (mine?.status === 'active' || mineMissing)) {
       remember(null);
       setRemembered(null);
+      lastSuspended.current = null;
     }
 
     // Back from a hold: the screens behind it load again (their first tries were refused).
     const wasHeld = before.ready && before.kind !== 'active';
     if (wasHeld && kind === 'active' && current) await latest.current.refreshProfile().catch(() => {});
 
-    const next: Snapshot = { ready: true, kind, owner, ban, contact, service: svc };
+    const next: Snapshot = { ready: true, user, kind, owner, ban, contact, service: svc };
     last.current = next;
     setSnapshot(next);
   }, [app]);
@@ -286,12 +313,16 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
     };
   }, [refresh]);
 
-  // Signed out on this phone with a remembered hold: it shows until it ends or Sign out.
+  // Signed out on this phone with a remembered hold: it shows until it ends, Check again or Sign out.
   const hold = !session && remembered && !expired(remembered) ? remembered : null;
-  let kind = snapshot.kind;
+  // Right after the app starts, signs in or signs out, the last answer was for someone else: it holds
+  // nobody (the splash waits for this account's own answer, 3 seconds at most), so a link the app opened
+  // with isn't lost to a hold that was never this account's.
+  const fresh = snapshot.user === userId;
+  let kind = fresh ? snapshot.kind : 'active';
   if (!session && ACCOUNT_KINDS.includes(kind)) kind = 'active';
   if (hold) kind = hold.kind;
-  const ready = remembered !== undefined && (snapshot.ready || waited);
+  const ready = remembered !== undefined && ((snapshot.ready && fresh) || waited);
   const held = ready && kind !== 'active' && !(kind === 'maintenance' && !session && signInAllowed);
 
   // Maintenance and the update screen look again every minute; a timed suspension ends on time.
@@ -318,6 +349,14 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
   const check = useCallback(async () => {
     setChecking(true);
     try {
+      // Signed out with a remembered hold: only signing in can ask the server again, so the hold makes way
+      // for sign-in. A suspension that still stands is refused there and shows again (with its Why).
+      if (!latest.current.session && remembered) {
+        if (remembered.kind === 'suspended') lastSuspended.current = remembered;
+        remember(null);
+        setRemembered(null);
+        return;
+      }
       if (expired(remembered ?? null)) {
         remember(null);
         setRemembered(null);
@@ -331,11 +370,17 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
   const leave = useCallback(async () => {
     remember(null);
     setRemembered(null);
+    lastSuspended.current = null;
     if (latest.current.session) await signOut().catch(() => {});
   }, [signOut]);
 
   const showSuspended = useCallback(() => {
-    const value: Remembered = { kind: 'suspended', ban: null, contact: last.current.contact };
+    const before = lastSuspended.current;
+    const value: Remembered = {
+      kind: 'suspended',
+      ban: before?.ban ?? null,
+      contact: last.current.contact ?? before?.contact ?? null,
+    };
     remember(value);
     setRemembered(value);
   }, []);
@@ -349,8 +394,8 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
       kind,
       ban: hold ? hold.ban : snapshot.ban,
       contact: snapshot.contact ?? hold?.contact ?? null,
-      // Only a signed-in owner is an owner here.
-      owner: !!session && snapshot.owner,
+      // Only a signed-in owner is an owner here, by this account's own answer.
+      owner: !!session && fresh && snapshot.owner,
       held,
       checking,
       refresh: check,
@@ -358,7 +403,7 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
       leave,
       showSuspended,
     }),
-    [snapshot, ready, kind, hold, session, held, checking, check, allowSignIn, leave, showSuspended],
+    [snapshot, ready, kind, hold, session, fresh, held, checking, check, allowSignIn, leave, showSuspended],
   );
 
   return <StatusContext value={value}>{children}</StatusContext>;

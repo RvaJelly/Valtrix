@@ -1,13 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Linking, Modal, ScrollView, View } from 'react-native';
+import { AccessibilityInfo, Linking, Modal, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { DOWNLOADS } from '@/components/legal/update-app';
 import { Button, Card, Text, TextLink, type IconName } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { useAccountStatus, type BanInfo, type HoldKind } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { shortDate, time24 } from '@/lib/format';
+import { useTerms } from '@/lib/terms';
 
 // What someone sees when Voltrix can't let them in: a suspension, a blocked phone or email address, a login
 // the owner ended, maintenance, or a build that's too old (design 8.14). Neutral, never red: it explains,
@@ -41,7 +43,9 @@ function mail(to: string, subject: string) {
 export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: string | null } }) {
   const status = useAccountStatus();
   const { session } = useAuth();
-  const kind = preview ? 'suspended' : ((status.kind === 'active' ? 'signed_out' : status.kind) as HoldKind);
+  const { app } = useTerms();
+  // Anything this version doesn't know shows as signed out, which always has a way on (Sign in).
+  const kind = preview ? 'suspended' : status.kind in TITLES ? (status.kind as HoldKind) : 'signed_out';
   const title = TITLES[kind];
   const contact = (preview ? preview.contact : status.contact)?.trim() || null;
   const service = status.service;
@@ -60,12 +64,14 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
   }, []);
 
   const until = ban?.until ? new Date(ban.until) : null;
+  // Only what is true: without an address to write to, there is nobody to reply to.
   const appeal = contact
     ? `If you think this is a mistake, email ${contact} within 30 days, from the email address you sign in with. A person reads every request.`
-    : 'Voltrix will let you know if this changes. You can also reply to any email from Voltrix.';
-  const blockedAppeal = contact
-    ? `If you think this is a mistake, email ${contact}.`
-    : 'Voltrix will let you know if this changes. You can also reply to any email from Voltrix.';
+    : 'Tap Check again to see if this has changed.';
+  const blockedAppeal = contact ? ` If you think this is a mistake, email ${contact}.` : '';
+  // Voltrix isn't in Google Play or the App Store: without the owner's link, Android gets this app's own
+  // download.
+  const updateUrl = service?.update_url || (Platform.OS === 'android' ? DOWNLOADS[app] : null);
 
   let body: string;
   let extra: string | null = null;
@@ -77,10 +83,10 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
       extra = appeal;
       break;
     case 'device_blocked':
-      body = `Voltrix has stopped new accounts and sign-ins on this phone. ${blockedAppeal}`;
+      body = `Voltrix has stopped new accounts and sign-ins on this phone.${blockedAppeal}`;
       break;
     case 'email_blocked':
-      body = `Voltrix has stopped sign-ins with this email address. ${blockedAppeal}`;
+      body = `Voltrix has stopped sign-ins with this email address.${blockedAppeal}`;
       break;
     case 'signed_out':
       body = 'For your security, you’ve been signed out on this phone. Sign in again to carry on.';
@@ -98,7 +104,7 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
     }
     case 'update':
       body = 'This version is too old to keep using. Update it to carry on. Everything you saved is kept.';
-      if (!service?.update_url) extra = 'Update it from Google Play or the App Store.';
+      if (!updateUrl) extra = 'Get the new version the same way you got this one.';
       break;
   }
 
@@ -181,12 +187,12 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
               testID="hold-try-again"
             />
           ) : null}
-          {kind === 'update' && service?.update_url ? (
+          {kind === 'update' && updateUrl ? (
             <Button
               title="Update"
               icon="download-outline"
               size="large"
-              onPress={() => Linking.openURL(service.update_url ?? '').catch(() => {})}
+              onPress={() => Linking.openURL(updateUrl).catch(() => {})}
               testID="hold-update"
             />
           ) : null}

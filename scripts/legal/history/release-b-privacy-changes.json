@@ -1,0 +1,134 @@
+[
+  {
+    "section": "What Voltrix keeps",
+    "before": "Safety: the stories, reels and comments you report, and why, and the people you block.",
+    "after": "Safety: the stories, reels, comments and people you report, why, and any note you add; the people you block; if you are reported, a copy of what was reported; and our warnings, removals, suspensions and blocks, and the messages we send you about them.",
+    "why": "Owner centre: person reports with a note (report_person), a copy of the reported content (reports.snapshot), warnings, removals, suspensions, blocks and Messages from Voltrix."
+  },
+  {
+    "section": "What Voltrix keeps",
+    "before": "(new)",
+    "after": "Your phones: a coded version of an id the app makes and of your phone’s own id for the app, the phone’s model, system and app version, and when it was first and last used. We use these to keep Voltrix safe, for example to stop someone we suspended from making a new account. We can’t turn the codes back into the ids, and we never collect your IMEI or advertising id.",
+    "why": "Owner centre: register_device (two SHA-256 codes made on the phone, peppered again on the server; model, system, build, version, first and last seen)."
+  },
+  {
+    "section": "What Voltrix keeps",
+    "before": "(new)",
+    "after": "Phone notifications: if you allow them, a code from Google that lets Voltrix reach your phone, which app it is for, the phone’s time zone, and what you chose in Settings, Notifications. A short record of each notification sent (what it was about, and whether it arrived) is kept for 2 days.",
+    "why": "Round 4: push_devices (token, app, platform, time zone), notification_settings, push_outbox kept 2 days."
+  },
+  {
+    "section": "What Voltrix keeps",
+    "before": "For trainers: when your free trial or free period ends, your plan status and any free access we gave you. No card details are taken. Once card payments open, they will be kept by Google, Apple or our payment provider, never by Voltrix.",
+    "after": "For trainers: when your free trial or free period ends, your plan status, any free access we gave you, any Verified badge with what we checked, whether we’ve hidden you from the Trainers list, and whether ghost mode and Show my free and booked times are on. No card details are taken. Once card payments open, they will be kept by Google, Apple or our payment provider, never by Voltrix.",
+    "why": "Owner centre trainer_flags (Verified with its checks, hidden); profiles.ghost and show_week."
+  },
+  {
+    "section": "Why we keep it",
+    "before": "To keep Voltrix safe: to stop misuse, deal with reports and protect people.",
+    "after": "To keep Voltrix safe: to stop misuse, deal with reports, enforce our Terms and protect people, including stopping someone we suspended from coming back.",
+    "why": "The purpose of phone codes and blocks (POPIA s11(1)(f), legitimate interests)."
+  },
+  {
+    "section": "Why we keep it",
+    "before": "Marketing, such as news and offers from Voltrix, only if you say yes. You can say no at any time, and every message tells you how. Account emails, reminders and updates in the app aren’t marketing.",
+    "after": "Marketing, such as news and offers from Voltrix, only if you say yes. You can say no at any time, and every message tells you how. Account emails, reminders, notifications about your messages, calls and bookings, and our messages about your account aren’t marketing.",
+    "why": "Phone notifications and Messages from Voltrix."
+  },
+  {
+    "section": "Who sees what",
+    "before": "Trainers’ profiles (name, business, photo, specialties, bio, city, years of experience, whether they’re taking clients and how far away they are): people looking for a trainer, and everyone who sees their posts.",
+    "after": "Trainers’ profiles (name, business, photo, specialties, bio, city, years of experience, whether they’re taking clients, any Verified badge and how far away they are): people looking for a trainer, and everyone who sees their posts. Ghost mode hides a trainer from the Trainers list and search: only their own clients can then find them or open their profile, though their name and photo still show on their stories and reels.",
+    "why": "Verified badge restored; ghost mode (Release B)."
+  },
+  {
+    "section": "Who sees what",
+    "before": "(new)",
+    "after": "A trainer’s week: their working hours and when they’re booked or free, up to 4 weeks ahead, never who a session is with or anything else about it. Their own clients see it, and so do people looking at their profile in the Trainers list, unless the trainer turns off Show my free and booked times in Settings. If you train with them, your sessions show there only as booked time.",
+    "why": "The trainer’s week (trainer_week): busy blocks merged, never a name, note, place, online flag, price or session type; show_week off hides it from everyone."
+  },
+  {
+    "section": "Who sees what",
+    "before": "People who work for Voltrix, starting with the owner: in Voltrix Coach they see each trainer’s name, business name, email address, plan and number of clients, and through our hosting company’s dashboard the owner can reach everything stored in Voltrix, including reports. They look at chats, health forms, progress or food diaries only to help you when you ask, to keep Voltrix safe and working, to deal with a serious report, a complaint or a legal claim, or when the law requires it. Everyone who works for Voltrix must keep information confidential.",
+    "after": "People who work for Voltrix, starting with the owner: they see each account’s name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the phones it’s used on (model, system, app version, when they were last used, and whether another account uses the same phone, never the ids), and for trainers the plan and number of clients. Through our hosting company’s dashboard, the owner can also reach everything else stored in Voltrix. They look at chats, health forms, progress or food diaries only to help you when you ask, to keep Voltrix safe and working, to deal with a serious report, a complaint or a legal claim, or when the law requires it. Everyone who works for Voltrix must keep information confidential.",
+    "why": "Restored with the Owner centre (owner_person); the dashboard sentence stays because it is still true. The phones part says what the person page shows for each phone (model, system, app version, last used, and whether another account shares it), as the Terms section 27 does."
+  },
+  {
+    "section": "Who sees what",
+    "before": "If you report a story, reel or comment, or contact us about someone, only people who work for Voltrix see that it was you.",
+    "after": "If you report someone, or something they posted, only people who work for Voltrix see that it was you.",
+    "why": "Person reports (Release B)."
+  },
+  {
+    "section": "Other companies that help run Voltrix",
+    "before": "(new)",
+    "after": "If you turn on notifications on an Android phone, Google’s Firebase Cloud Messaging delivers the ones our servers send. It handles them only to deliver them, possibly outside South Africa (for example in the United States). So a notification says only who it’s from, what happened and when: never health form or check-in answers, notes, prices, payments, places, phone numbers or email addresses. Message text shows unless you turn it off in Settings, Notifications, and your phone’s own settings decide whether it shows on the lock screen.",
+    "why": "Round 4 privacy point (design 5.4), worded \"if you turn on\" so it is true before Firebase exists. Apple is not named: iPhone notifications when the app is closed come later."
+  },
+  {
+    "section": "Where it’s kept, and for how long",
+    "before": "When you delete your account, we delete your profile and what you added, apart from a trainer’s own record of training you (above) and copies other people already have, such as chat photos you sent or reels they saved. If a technical problem leaves a file behind, we delete it as soon as we find it.",
+    "after": "When you delete your account, we delete your profile and what you added, apart from a trainer’s own record of training you (above) and copies other people already have, such as chat photos you sent or reels they saved. If a technical problem leaves a file behind, we delete it as soon as we find it. Your phones’ codes go with your account.",
+    "why": "Restored: account_devices cascade with the profile."
+  },
+  {
+    "section": "Where it’s kept, and for how long",
+    "before": "A report is deleted with the story, reel or comment it’s about, or when the account that made it is deleted. Blocks are deleted when either account is.",
+    "after": "Reports lose their details, including any note and the copy of what was reported, a year after they are decided. The people you block are forgotten when either account is deleted. Suspensions, and our blocks on phones, email addresses and numbers, are kept while they last, even if the account is deleted, so a suspended person can’t come back by deleting their account. Afterwards, blocks lose their codes after 30 days, and a suspension’s details are removed after 3 years. A record of what people who work for Voltrix did is kept for 3 years, then made anonymous. Messages from Voltrix in the app lose their words a year after we send them.",
+    "why": "Restored with the owner centre (tidy_owner_records, nightly) and owner design 11.4 addition 3. \"Blocks\" split: the people you block (user_blocks, cascade) and our blocks (blocked_ids)."
+  },
+  {
+    "section": "Where it’s kept, and for how long",
+    "before": "(new)",
+    "after": "A phone’s notification code is removed when you sign out on it, when you delete your account, and after 9 months without opening the app.",
+    "why": "Round 4: push_devices removed on sign-out, deletion and after 270 days unseen."
+  },
+  {
+    "section": "Your rights",
+    "before": "We’ll answer within 30 days and confirm what we did.",
+    "after": "We’ll answer within 30 days and confirm what we did. If your account is suspended, you can still ask us for a copy of your information, or for it to be deleted, by email.",
+    "why": "Restored: the hold screen offers \"Ask for a copy of your information, or to delete it\" by email."
+  },
+  {
+    "section": "Your rights",
+    "before": "We don’t make decisions about you by computer alone that have legal or similarly serious effects. When several people report a story, reel or comment, it is hidden automatically until we look at it.",
+    "after": "We don’t make decisions about you by computer alone that have legal or similarly serious effects. When several people report a story, reel or comment, it is hidden automatically until we look at it. A sign-up or sign-in is refused automatically only on a phone, email address or number that a person at Voltrix blocked.",
+    "why": "Owner design 11.4: a refused sign-up or sign-in carries out a block a person chose."
+  },
+  {
+    "section": "Changing or removing things",
+    "before": "Choose your session reminders in Settings, Notifications. Turn notifications off completely in your phone’s settings.",
+    "after": "Choose which notifications come, hide message text, set quiet hours and choose your session reminders in Settings, Notifications. Turn notifications off completely in your phone’s settings.",
+    "why": "Round 4 Settings, Notifications."
+  },
+  {
+    "section": "Changing or removing things",
+    "before": "(new)",
+    "after": "Trainers: turn on ghost mode, or turn off Show my free and booked times, in Settings.",
+    "why": "Ghost mode and the trainer’s week switches (Release B)."
+  },
+  {
+    "section": "Keeping it safe",
+    "before": "(new)",
+    "after": "We check new accounts, sign-ins and changes of email address or phone number against the email addresses, phone numbers and phones we’ve blocked, using codes that can’t be turned back into the details.",
+    "why": "Owner design 11.4 addition 2."
+  },
+  {
+    "section": "Changes to this page",
+    "before": "When we change this page in a way that matters, we tell you before the change takes effect, and the app asks you to accept the new version. If something new needs your permission, we ask for it again.",
+    "after": "When we change this page in a way that matters, we tell you in the app before the change takes effect, and the app asks you to accept the new version. If something new needs your permission, we ask for it again.",
+    "why": "In-app notices (Messages from Voltrix, the banner, What’s changed). Still no email channel."
+  },
+  {
+    "section": "Who is responsible",
+    "before": "{name or \"Voltrix\"} (registration number {registration}) is responsible for your information in Voltrix and Voltrix Coach. Our address is {address}. Our Information Officer is {informationOfficer}.",
+    "after": "Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our address is 2 Topaas Street, Kathu, 8446, Northern Cape, South Africa. Our Information Officer is Ryan van Antwerp.",
+    "why": "BUSINESS filled in from the CIPC registration details Ryan gave on 12 October 2026, with the name CIPC gave the company that evening (it was the number name K2026807973 (South Africa) (Pty) Ltd before; the registration number stays the same). The registration number sits between commas after the name, so the sentence reads naturally. The Information Officer is named (POPIA s55-56; the only director, so head of the private body). With every field empty it still reads \"Voltrix is responsible for your information in Voltrix and Voltrix Coach.\""
+  },
+  {
+    "section": "Business details card (top of the page)",
+    "before": "Voltrix is in private testing. Our business and contact details will be shown here before public launch.",
+    "after": "Name, Registration number, Address and Information Officer rows, then: Voltrix is in private testing. Our contact details will be shown here before public launch.",
+    "why": "The card shows each filled-in detail; while only the email (and phone and website) is missing, the line under it says only the contact details are still to come."
+  }
+]

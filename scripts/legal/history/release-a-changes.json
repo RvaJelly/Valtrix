@@ -1,0 +1,442 @@
+[
+ {
+  "doc": "Terms of Service",
+  "section": "In short",
+  "before": "Unless a trainer's profile shows a Verified badge, we haven't checked anything about them.",
+  "after": "We haven't checked anything about them.",
+  "restore": "Put the old sentence back when the owner centre gives Verified badges.",
+  "why": "There is no Verified badge in this build."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "In short",
+  "before": "Voltrix Coach will be a monthly subscription with a free trial and no minimum term. Until card payments open, trainers use it free, with access we give them.",
+  "after": "Until card payments open, trainers use Voltrix Coach free, in 14-day free periods they start themselves. No card is taken and nothing is charged. Before we ever charge for it, we'll show the price and ask for agreement first.",
+  "restore": "Keep (not tied to the owner centre or notifications). Rewrite in the version that opens card payments.",
+  "why": "Trainers start their own free periods (start_my_trial on test2); free access is not the only way in."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "1. Who we are",
+  "before": "Voltrix is run by the business named under Business details at the top of these Terms. Business details also give our legal status, our registration number if we have one, our physical address and how to contact us. That physical address is where we accept legal documents.",
+  "after": "Voltrix is run by the business named under Business details at the top of these Terms. Business details give our legal status, our registration number if we have one, and our physical address, which is where we accept legal documents. How to contact us is shown at the end of this section.",
+  "restore": "Keep. The contact line fills itself in from BUSINESS once the email address is set.",
+  "why": "Business details are empty while Voltrix is in private testing; the contact line says so honestly."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "5. What Voltrix is, and what it isn’t",
+  "before": "We don't check trainers' identity, qualifications, registrations, insurance, experience or specialties, unless a trainer's profile shows a Verified badge. A Verified badge means only that, when we gave it, we saw the trainer's identity document and a current fitness qualification or registration. It doesn't mean we checked anything else, such as insurance, experience or whether the qualification covers everything they offer, and it doesn't mean we recommend them.",
+  "after": "We don't check trainers' identity, qualifications, registrations, insurance, experience or specialties.",
+  "restore": "With the owner centre's Verified badge: \"We don't check trainers' identity, qualifications, registrations, insurance, experience or specialties, unless a trainer's profile shows a Verified badge. A Verified badge means only that, when we gave it, we saw the trainer's identity document and a current fitness qualification or registration. It doesn't mean we checked anything else, such as insurance, experience or whether the qualification covers everything they offer, and it doesn't mean we recommend them.\"",
+  "why": "There is no Verified badge in this build."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "8. Getting the apps, and early versions",
+  "before": "Only install Voltrix from Google Play, Apple's App Store or our own download page. If someone sends you the app as a file, or a link to anywhere else, don't install it, even if it seems to come from your trainer.",
+  "after": "Only install Voltrix from Google Play, Apple's App Store or, while Voltrix is being tested, our releases on GitHub (github.com/RvaJelly/valtrix/releases). Your trainer's Voltrix invite and the app's update screen link there. Don't install Voltrix from a file someone sends you, or from any other link.",
+  "restore": "Not tied to the owner centre or notifications. Once Android releases are signed with a private key kept off GitHub, and one official download page with a Voltrix name exists that the invite and the update screen link to (and the invite no longer says \"Install anyway\"): \"Only install Voltrix from Google Play, Apple's App Store or our own download page at <its address>. If someone sends you the app as a file, or a link to anywhere else, don't install it, even if it seems to come from your trainer.\" Name the page in Business details too.",
+  "why": "There is no download page of our own. The WhatsApp invite (whatsapp.ts) and the update screen (update-app.tsx) link to the GitHub releases, so the old sentence told every Android client not to install Voltrix the way their trainer's invite does."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "8. Getting the apps, and early versions",
+  "before": "Voltrix is new and in early testing. Until the apps are in the app stores, your phone may warn you that the app didn't come from a store. Only continue if you're on our own download page. If you're unsure, don't install it and ask us first.",
+  "after": "Voltrix is new and in early testing. Until the apps are in the app stores, your phone may warn you that the app didn't come from a store, and ask you to allow the install. Only continue if the download came from github.com/RvaJelly/valtrix. If you're not sure where a download came from, don't install it.",
+  "restore": "With the private release key and the official download page: \"Voltrix is new and in early testing. Until the apps are in the app stores, your phone may warn you that the app didn't come from a store. Only continue if you're on our own download page at <its address>. If you're unsure, don't install it and ask us first.\" Put \"ask us first\" back only once BUSINESS.email is set, and give the section its contact line. Drop the paragraph once the apps are in the stores.",
+  "why": "No download page of our own exists, and the contact details are empty in private testing, so \"ask us first\" led nowhere."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "10. Found a security problem?",
+  "before": "If you find a weakness in Voltrix's security, please tell us privately using the contact details in section {{ref:who}}, and don't use it or share it. We're grateful for reports made in good faith.",
+  "after": "If you find a weakness in Voltrix's security, please tell us privately, and don't use it or share it. We're grateful for reports made in good faith.",
+  "restore": "Keep. The contact line under it shows how to reach us once BUSINESS.email is set.",
+  "why": "The contact details in section 1 are empty while Voltrix is in private testing."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "13. The Community Rules, and how we moderate",
+  "before": "Anyone can report a post, a comment or a person. When several people report a post, it's hidden automatically while we look at it. We aim to review reports within 24 hours, and we deal first with reports about children, intimate images and threats.",
+  "after": "Anyone can report a story, reel or comment in the app. To report anything else, such as a chat, a call or a person, contact us. When several people report a story, reel or comment, it's hidden automatically while we look at it. We review reports as quickly as we can, and we deal first with reports about children, intimate images and threats.",
+  "restore": "With person reports and report alerts in the owner centre: \"Anyone can report a post, a comment or a person. When several people report a post, it's hidden automatically while we look at it. We aim to review reports within 24 hours, and we deal first with reports about children, intimate images and threats.\"",
+  "why": "Report exists only on stories, reels and comments; nothing alerts the owner to a report, so no 24-hour aim."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "13. The Community Rules, and how we moderate",
+  "before": "We'll tell you in the app when we remove your content or limit your account, and why, unless the law or someone's safety means we can't. If you think we got it wrong, ask us to look again within 30 days, using the contact details in section {{ref:who}}. A person will review it and tell you the outcome, normally within 5 business days.",
+  "after": "We'll tell you when we remove your content or limit your account, and why, unless the law or someone's safety means we can't. If you think we got it wrong, contact us within 30 days and ask us to look again. A person will review it and tell you the outcome.",
+  "restore": "With the owner centre's in-app notices and review queue: \"We'll tell you in the app when we remove your content or limit your account, and why, unless the law or someone's safety means we can't. If you think we got it wrong, ask us to look again within 30 days, using the contact details in section 1. A person will review it and tell you the outcome, normally within 5 business days.\"",
+  "why": "There are no in-app notices and no review queue to measure 5 business days against."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "13. The Community Rules, and how we moderate",
+  "before": "We keep a short record of reports and what we did about them, so we can deal with repeat problems and show what we did if there's a complaint or claim.",
+  "after": "A report is kept with the story, reel or comment it's about, and is deleted with it. We may keep a separate note of a serious report and what we did about it, so we can deal with repeat problems and show what we did if there's a complaint or claim.",
+  "restore": "With the owner centre's report decisions: \"We keep a short record of reports and what we did about them, so we can deal with repeat problems and show what we did if there's a complaint or claim.\"",
+  "why": "Reports are deleted with the post or comment; there is no record of decisions."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "15. If you think something on Voltrix is unlawful",
+  "before": "The quickest way to tell us is the Report option on the item. You can also send us a written take-down notice, as our take-down contact, using the email address or physical address in Business details.",
+  "after": "For a story, reel or comment, the quickest way to tell us is its Report option. You can also send us a written take-down notice, as our take-down contact, by email (shown at the end of this section) or to the physical address in Business details.",
+  "restore": "When Report reaches chats, calls, profiles and requests: \"The quickest way to tell us is the Report option on the item. You can also send us a written take-down notice, as our take-down contact, using the email address or physical address in Business details.\"",
+  "why": "Report exists only on stories, reels and comments; the email address shows in the contact line."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "18. Other services Voltrix uses",
+  "before": "Our hosting company, Supabase, runs and stores Voltrix in Frankfurt, Germany. An email company sends our emails for us.",
+  "after": "Our hosting company, Supabase, runs and stores Voltrix in Frankfurt, Germany, and sends our account emails, such as sign-up confirmations and password resets.",
+  "restore": "When a custom email provider is set in Supabase Auth (not tied to the owner centre): \"Our hosting company, Supabase, runs and stores Voltrix in Frankfurt, Germany. <Provider> sends our emails for us.\"",
+  "why": "Supabase's built-in email service sends the account emails in this build."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "18. Other services Voltrix uses",
+  "before": "Google's servers help connect calls. Google's Firebase service delivers notifications from our servers, and Apple's service does so on iPhones.",
+  "after": "Google's servers help connect calls.",
+  "restore": "With server notifications: \"Google's servers help connect calls. Google's Firebase service delivers notifications from our servers, and Apple's service does so on iPhones.\"",
+  "why": "There are no server notifications in this build."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "19. Messages and notifications from us",
+  "before": "We send you the messages you need to use Voltrix, such as account emails, session reminders, booking and chat alerts, safety notices, billing messages and changes to these Terms. These aren't marketing.",
+  "after": "We send you the messages you need to use Voltrix, such as account emails, session reminders, updates about your bookings and chats in the app, and changes to these Terms. These aren't marketing.",
+  "restore": "With server notifications and the owner centre: \"We send you the messages you need to use Voltrix, such as account emails, session reminders, booking and chat alerts, safety notices, billing messages and changes to these Terms. These aren't marketing.\"",
+  "why": "No push alerts, safety notices or billing messages exist yet."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "19. Messages and notifications from us",
+  "before": "Notifications from our servers are delivered through Google's Firebase service, and through Apple's service on iPhones, which may handle them outside South Africa. A notification says who it's from, what happened and when. It never includes health form or check-in answers, notes, prices, payments, places, phone numbers or email addresses. A message notification shows the message text only if Show message text is on in Settings, under Notifications.",
+  "after": "We don't send notifications from our servers. The notifications you see, such as session reminders and the rest timer, are set on your phone by the app.",
+  "restore": "With server notifications and the Show message text switch: \"Notifications from our servers are delivered through Google's Firebase service, and through Apple's service on iPhones, which may handle them outside South Africa. A notification says who it's from, what happened and when. It never includes health form or check-in answers, notes, prices, payments, places, phone numbers or email addresses. A message notification shows the message text only if Show message text is on in Settings, under Notifications.\"",
+  "why": "Only local reminders and the rest timer exist; Settings, Notifications has no Show message text switch."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "19. Messages and notifications from us",
+  "before": "When we need to tell you something important, such as a change to these Terms or to your subscription, we'll tell you in the app and by email.",
+  "after": "When we change these Terms, the app shows you the new version and asks you to accept it before you carry on.",
+  "restore": "With in-app notices and email from the owner centre: \"When we need to tell you something important, such as a change to these Terms or to your subscription, we'll tell you in the app and by email.\"",
+  "why": "There is no in-app notice or email channel; the acceptance screen is how a change reaches people."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "21. Keeping Voltrix running, and changing features",
+  "before": "Now and then we may pause Voltrix for a short time to update it, or ask you to update the app when an older version can no longer work safely. We'll show a message in the app when we do.",
+  "after": "Now and then we may pause Voltrix for a short time to update it, or ask you to update the app when an older version can no longer work safely. If your version of the app is too old for our current Terms, it asks you to update it before you carry on.",
+  "restore": "With the owner centre's maintenance switch and oldest-build setting: \"Now and then we may pause Voltrix for a short time to update it, or ask you to update the app when an older version can no longer work safely. We'll show a message in the app when we do.\"",
+  "why": "No maintenance message exists; the Terms version check does ask old builds to update."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "21. Keeping Voltrix running, and changing features",
+  "before": "If we remove a feature you use, we'll tell you in the app before we do,",
+  "after": "If we remove a feature you use, we'll tell you before we do,",
+  "restore": "With in-app notices: \"If we remove a feature you use, we'll tell you in the app before we do, ...\"",
+  "why": "There is no in-app notice channel."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "26. Closing or suspending an account",
+  "before": "While an account is suspended, it can't be used in either app, its posts and comments are hidden, and people can't book it or ask it for training. We'll tell you why in the app. You can ask us to review a suspension or closure within 30 days, and you can still ask us for a copy of your information, or to delete it.",
+  "after": "If we suspend or close your account, we'll tell you why. You can ask us to review a suspension or closure within 30 days, and you can still ask us for a copy of your information, or to delete it.",
+  "restore": "With the owner centre's suspension and in-app notices: \"While an account is suspended, it can't be used in either app, its posts and comments are hidden, and people can't book it or ask it for training. We'll tell you why in the app. You can ask us to review a suspension or closure within 30 days, and you can still ask us for a copy of your information, or to delete it.\"",
+  "why": "There is no suspension feature or in-app notice in this build."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "26. Closing or suspending an account",
+  "before": "To stop someone coming back after we suspend or close their account, we may block the phones it used and the email address and phone numbers linked to it. We keep these only as codes that can't be turned back into the details, and we remove them 30 days after the block ends.",
+  "after": "If we close an account for a serious breach, we may refuse a new account for the same person.",
+  "restore": "With the owner centre's blocklist: \"To stop someone coming back after we suspend or close their account, we may block the phones it used and the email address and phone numbers linked to it. We keep these only as codes that can't be turned back into the details, and we remove them 30 days after the block ends.\"",
+  "why": "There is no blocklist and no phone codes are kept."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "27. People who work for us, and what they can see",
+  "before": "People who work for us, starting with the owner of Voltrix, can see each account's name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the kind of phones it's used on. For trainers, they can also see the plan and the number of clients.",
+  "after": "People who work for us, starting with the owner of Voltrix, can see in Voltrix Coach each trainer's name, business name, email address, plan and number of clients, and can give or end free access. Through our hosting company's dashboard, the owner can also reach everything stored in Voltrix, including reports, and remove content.",
+  "restore": "With the owner centre: \"People who work for us, starting with the owner of Voltrix, can see each account's name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the kind of phones it's used on. For trainers, they can also see the plan and the number of clients.\"",
+  "why": "The owner's screen lists trainers (name, business, email, plan, clients) with a free-access switch; everything else is reached through the Supabase dashboard."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "27. People who work for us, and what they can see",
+  "before": "They use this to run Voltrix: to give free access, give Verified badges, deal with reports, remove content, and suspend or close accounts under these Terms.",
+  "after": "They use this to run Voltrix: to give free access, deal with reports, remove content, and suspend or close accounts under these Terms.",
+  "restore": "With the owner centre's Verified badge: \"They use this to run Voltrix: to give free access, give Verified badges, deal with reports, remove content, and suspend or close accounts under these Terms.\"",
+  "why": "There is no Verified badge in this build."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "28. What happens when you delete your account",
+  "before": "A suspension and its blocks stay until they end, so nobody can come back by deleting their account.",
+  "after": "(removed)",
+  "restore": "With the owner centre's suspension and blocklist, add back: \"A suspension and its blocks stay until they end, so nobody can come back by deleting their account.\"",
+  "why": "There are no suspensions or blocks to keep."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "28. What happens when you delete your account",
+  "before": "Short records of reports and our decisions stay for the times in the Privacy Policy. Anything we need for an open complaint, dispute or legal claim, or to report a crime, stays until it is no longer needed.",
+  "after": "Anything we need for an open complaint, dispute or legal claim, or to report a crime, stays until it is no longer needed.",
+  "restore": "With the owner centre's report decisions: \"Short records of reports and our decisions stay for the times in the Privacy Policy. Anything we need for an open complaint, dispute or legal claim, or to report a crime, stays until it is no longer needed.\"",
+  "why": "Reports are deleted with the post or comment; there are no report decisions."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "28. What happens when you delete your account",
+  "before": "Billing records for trainers' subscriptions stay for 5 years, because tax law requires it.",
+  "after": "Once card payments open, billing records for trainers' subscriptions will stay for 5 years, because tax law requires it.",
+  "restore": "Keep until card payments open, then: \"Billing records for trainers' subscriptions stay for 5 years, because tax law requires it.\"",
+  "why": "Nothing is billed yet, so there are no billing records."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "30. Changes to these Terms",
+  "before": "We'll tell you about a change in the app and by email, with a short summary of what's changing. For changes that affect your rights or what you pay, we'll tell you at least 20 business days before they take effect, unless the law or someone's safety requires a change sooner.",
+  "after": "We'll tell you about a change before it takes effect. For changes that affect your rights or what you pay, we'll tell you at least 20 business days before, unless the law or someone's safety requires a change sooner.",
+  "restore": "With in-app notices, email and a What's changed field: \"We'll tell you about a change in the app and by email, with a short summary of what's changing. For changes that affect your rights or what you pay, we'll tell you at least 20 business days before they take effect, unless the law or someone's safety requires a change sooner.\"",
+  "why": "There is no in-app notice, email channel or What's changed summary yet."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "32. Complaints",
+  "before": "Contact us using the details in section {{ref:who}} and tell us who you are, what happened and what you'd like us to do.",
+  "after": "Contact us and tell us who you are, what happened and what you'd like us to do.",
+  "restore": "Keep. The contact line under it shows how to reach us once BUSINESS.email is set.",
+  "why": "The contact details in section 1 are empty while Voltrix is in private testing."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "35. App stores",
+  "before": "Our name, address and contact details for questions, complaints and claims are in Business details.",
+  "after": "Our name and address are in Business details. How to contact us with questions, complaints and claims is shown below.",
+  "restore": "Keep. The contact line under it fills itself in from BUSINESS.",
+  "why": "Business details are empty while Voltrix is in private testing."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "47. The Voltrix Coach subscription",
+  "before": "Card payments for Voltrix Coach aren't open yet. Until they are, you can use Voltrix Coach only with free access that we give you (section {{ref:free}}), and we charge you nothing. The rest of this section, and sections {{ref:trial}} to {{ref:failed}}, apply only once you choose to subscribe.",
+  "after": "Card payments for Voltrix Coach aren't open yet. Until they are, you use Voltrix Coach free, in 14-day free periods that you start yourself on the Subscribe screen (section {{ref:trial}}). No card is taken, and nothing is charged.",
+  "restore": "Keep until the version that opens card payments.",
+  "why": "Trainers start their own free periods (start_my_trial on test2)."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "47. The Voltrix Coach subscription",
+  "before": "(new paragraph)",
+  "after": "We will never start charging you automatically. Before any charge exists, we'll show you the price and ask you to agree to it, and you'll pay only if you do. The rest of this section, and sections 49 to 52, apply only once card payments are open and you have agreed to subscribe.",
+  "restore": "Keep until the version that opens card payments.",
+  "why": "States plainly that no charge is ever automatic."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "47. The Voltrix Coach subscription",
+  "before": "Here is everything you pay and agree to:",
+  "after": "Once card payments open, here is everything you would pay and agree to:",
+  "restore": "Keep until the version that opens card payments.",
+  "why": "Nothing is paid yet."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "47. The Voltrix Coach subscription",
+  "before": "Free trial: 14 days, free, once per trainer. See section 48.",
+  "after": "(removed)",
+  "restore": "Keep removed; free periods are in section 48.",
+  "why": "Free periods can be started again while card payments are closed, so not once per trainer."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "47. The Voltrix Coach subscription",
+  "before": "Billing: monthly in advance, starting when your trial ends (or straight away if you subscribe without a trial), and renewing automatically each month until you cancel.",
+  "after": "Billing: monthly in advance, from the day you agree to subscribe, renewing each month until you cancel.",
+  "restore": "Keep.",
+  "why": "A free period never turns into a paid one."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "47. The Voltrix Coach subscription",
+  "before": "Start: straight away. You can use everything as soon as your trial or subscription starts.",
+  "after": "Start: straight away. You can use everything as soon as a free period or your subscription starts.",
+  "restore": "Keep.",
+  "why": "Free periods, not a trial that converts."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "47. The Voltrix Coach subscription",
+  "before": "Before you confirm, the Subscribe screen shows your plan, price, trial end date and how to cancel, and you can go back or change your mind.",
+  "after": "Before you agree, the Subscribe screen will show your plan, the price, when the first payment is taken and how to cancel, and you'll be able to go back or change your mind.",
+  "restore": "Keep until card payments open, then present tense.",
+  "why": "The paid confirm step is not built yet."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "48. Your free trial",
+  "before": "Your free trial (section title)",
+  "after": "Your free trial and free periods (section title)",
+  "restore": "Keep until card payments open.",
+  "why": "Describes free periods."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "48. Your free trial and free periods",
+  "before": "Your 14-day free trial starts when you confirm it on the Subscribe screen. You may be asked for a payment method first, but nothing is charged during the trial. / Unless you cancel before the trial ends, your paid subscription starts when it ends, and you'll be charged the monthly price then. The Subscribe screen shows the exact date. You agree to this when you tap to start your trial, and we never start charging you without that. / If you cancel during the trial, you pay nothing, and you can keep using Voltrix Coach until the trial ends. We end a trial early only under section 26.",
+  "after": "Your first 14 days free start when you start your free trial on the Subscribe screen. While card payments aren't open, when a free period ends you can start another 14 days free there yourself. / No card is taken for a free period, and nothing is charged. A free period never turns into a paid subscription. When card payments open, we'll show you the price and ask whether you want to subscribe. If you don't, nothing is charged. / We end a free period early only under section 26.",
+  "restore": "Keep until the version that opens card payments; that version describes its own trial.",
+  "why": "test2: start_my_trial() starts 14 days free, again after each one ends while nothing is billed; no card is asked for."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "49. Cancelling",
+  "before": "or by asking us using the details in section {{ref:who}}.",
+  "after": "or by asking us.",
+  "restore": "Keep. The contact line under it fills itself in from BUSINESS.",
+  "why": "The contact details in section 1 are empty while Voltrix is in private testing."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "49. Cancelling",
+  "before": "You keep access until the end of the period you've paid for, or the end of your trial.",
+  "after": "You keep access until the end of the period you've paid for.",
+  "restore": "Keep.",
+  "why": "A free period is not cancelled; it just ends."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "51. Price changes",
+  "before": "We may change the price. If we do, we'll tell you in the app and by email at least 30 days before, and ask you to agree to the new price.",
+  "after": "We may change the price. If we do, we'll tell you at least 30 days before, and ask you to agree to the new price.",
+  "restore": "With in-app notices and email: \"We may change the price. If we do, we'll tell you in the app and by email at least 30 days before, and ask you to agree to the new price.\"",
+  "why": "There is no in-app notice or email channel yet."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "53. Free or discounted access",
+  "before": "If we end your free access, you keep it for at least 30 days after we tell you, unless we suspend or close your account under section {{ref:suspend}}. Free access never turns into a paid subscription on its own: you would need to choose to subscribe.",
+  "after": "We may end free access at any time. While card payments aren't open, you can then carry on in free periods (section {{ref:trial}}). Free access never turns into a paid subscription on its own: you would need to choose to subscribe.",
+  "restore": "With the owner centre's 30-day end date and notice: \"If we end your free access, you keep it for at least 30 days after we tell you, unless we suspend or close your account under section 26. Free access never turns into a paid subscription on its own: you would need to choose to subscribe.\"",
+  "why": "The owner's free-access switch ends it at once; the trainer can then start a free period."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "54. If your access ends",
+  "before": "If your trial, subscription or free access ends, you can't use Voltrix Coach until you subscribe again.",
+  "after": "If a free period, your subscription or your free access ends, you can't use Voltrix Coach until you start another free period or subscribe.",
+  "restore": "Keep until card payments open.",
+  "why": "Free periods can be started again."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "54. If your access ends",
+  "before": "If your account has had no access for 12 months, we may close it and delete its information. We'll warn you in the app and by email at least 30 days before, so you can subscribe again or ask for a copy of what you need.",
+  "after": "(removed)",
+  "restore": "If the 12-month closure is built with in-app and email warnings, add back: \"If your account has had no access for 12 months, we may close it and delete its information. We'll warn you in the app and by email at least 30 days before, so you can subscribe again or ask for a copy of what you need.\"",
+  "why": "Not built, and there is no channel for the 30-day warning."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "57. Your trainer is independent",
+  "before": "Unless a trainer's profile shows a Verified badge, we haven't checked their qualifications, registration, insurance or experience, and even a Verified badge covers only what section {{ref:role}} says.",
+  "after": "We haven't checked their qualifications, registration, insurance or experience.",
+  "restore": "With the owner centre's Verified badge: \"Unless a trainer's profile shows a Verified badge, we haven't checked their qualifications, registration, insurance or experience, and even a Verified badge covers only what section 5 says.\"",
+  "why": "There is no Verified badge in this build."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "57. Your trainer is independent",
+  "before": "please tell us too, using the Report option or the contact details in section {{ref:who}}.",
+  "after": "please contact us too.",
+  "restore": "When Report reaches profiles: \"please tell us too, using the Report option or the contact details in section 1.\"",
+  "why": "There is no Report on a trainer; the contact details are empty in private testing."
+ },
+ {
+  "doc": "Terms of Service",
+  "section": "62. Your health form and your health information",
+  "before": "Because health information is specially protected by law, we ask your permission once, before you first add your health form, weight, measurements, progress photos, check-ins or food diary. You can take it back at any time in Settings, and we'll then delete that information.",
+  "after": "Because health information is specially protected by law, we keep it only with your permission. The health form tells you who sees your answers and why, and you give your permission when you sign and save it. Your weight, measurements, progress photos, check-ins and food diary are kept because you choose to add them, and section {{ref:link}} explains who sees them. You can remove your health form, or delete any of these entries, at any time, or ask us to delete them all.",
+  "restore": "When the one consent sheet ships (not tied to the owner centre): \"Because health information is specially protected by law, we ask your permission once, before you first add your health form, weight, measurements, progress photos, check-ins or food diary. You can take it back at any time in Settings, and we'll then delete that information.\"",
+  "why": "There is no permission sheet or Settings switch; the health form is signed with a typed name."
+ },
+ {
+  "doc": "Health and Safety Notice",
+  "section": "Your trainer's role, and yours",
+  "before": "Unless their profile shows a Verified badge, we haven't checked anything about them, and we never check their advice.",
+  "after": "We haven't checked anything about them, and we never check their advice.",
+  "restore": "With the owner centre's Verified badge: \"Unless their profile shows a Verified badge, we haven't checked anything about them, and we never check their advice.\"",
+  "why": "There is no Verified badge in this build."
+ },
+ {
+  "doc": "Community Rules",
+  "section": "How to report and block",
+  "before": "To report a chat message, a call, a profile or a trainer's conduct where you don't see Report, contact us using the details in our Terms of Service. We'll keep your report confidential.",
+  "after": "To report a chat message, a call, a profile or a trainer's conduct, contact us. We'll keep your report confidential.",
+  "restore": "When Report and Block reach chats, calls, profiles and requests: \"Tap Report or Block on any story, reel, comment, profile, chat or request. Blocking hides their posts and stops their messages, calls and requests.\"",
+  "why": "Report is only on stories, reels and comments; the Terms contact details are empty in private testing."
+ },
+ {
+  "doc": "Community Rules",
+  "section": "What happens when rules are broken",
+  "before": "When several people report a post, it's hidden automatically while we look at it.",
+  "after": "When several people report a story, reel or comment, it's hidden automatically while we look at it.",
+  "restore": "Keep.",
+  "why": "Names what can be reported."
+ },
+ {
+  "doc": "Community Rules",
+  "section": "What happens when rules are broken",
+  "before": "We aim to review reports within 24 hours, and we deal first with reports about children, intimate images and threats.",
+  "after": "We review reports as quickly as we can, and we deal first with reports about children, intimate images and threats.",
+  "restore": "With report alerts and the owner-centre reports queue: \"We aim to review reports within 24 hours, and we deal first with reports about children, intimate images and threats.\"",
+  "why": "Nothing alerts the owner to a report."
+ },
+ {
+  "doc": "Community Rules",
+  "section": "What happens when rules are broken",
+  "before": "We may also block the phones, email address and phone numbers the account used, so a new account can't be made with them.",
+  "after": "We may also refuse a new account for the same person.",
+  "restore": "With the owner centre's blocklist: \"We may also block the phones, email address and phone numbers the account used, so a new account can't be made with them.\"",
+  "why": "There is no blocklist."
+ },
+ {
+  "doc": "Community Rules",
+  "section": "What happens when rules are broken",
+  "before": "You can ask us to look again within 30 days. A person will review it and tell you the outcome, normally within 5 business days.",
+  "after": "You can ask us to look again within 30 days. A person will review it and tell you the outcome.",
+  "restore": "With the owner-centre review queue: \"You can ask us to look again within 30 days. A person will review it and tell you the outcome, normally within 5 business days.\"",
+  "why": "There is no review queue to measure 5 business days against."
+ },
+ {
+  "doc": "Acceptance screen",
+  "section": "Key point 2",
+  "before": "They're responsible for their own sessions, advice and insurance. Unless you see a Verified badge, we haven't checked them. Clients pay them directly.",
+  "after": "They're responsible for their own sessions, advice and insurance. We haven't checked them. Clients pay them directly.",
+  "restore": "With the owner centre's Verified badge: \"They're responsible for their own sessions, advice and insurance. Unless you see a Verified badge, we haven't checked them. Clients pay them directly.\"",
+  "why": "There is no Verified badge in this build."
+ },
+ {
+  "doc": "Acceptance screen",
+  "section": "Key point 3",
+  "before": "Stories and reels are seen by everyone on Voltrix. What a client logs is seen only by their trainers, while they train together.",
+  "after": "Stories and reels are seen by everyone on Voltrix. In the apps, what a client logs is seen only by them, and by their trainers while they train together.",
+  "restore": "Keep.",
+  "why": "An unqualified privacy claim on the screen people agree to. Section 12 says \"in the apps\", and sections 16 and 27 and the Privacy Policy say the owner can reach everything through the hosting dashboard."
+ },
+ {
+  "doc": "Subscription summary",
+  "section": "Voltrix Coach Subscribe screen",
+  "before": "Your 14-day trial is free. Cancel before it ends and you pay nothing. / After the trial, you pay the monthly price shown, renewing every month until you cancel. / No minimum term and no cancellation fee. Cancel any time in your Google Play or App Store subscriptions, or by asking us. / Changed your mind? Ask within 7 days of a subscription's first payment and we'll refund it in full. / The price shown is the full price. We never take money from your clients or charge commission. / We'll tell you at least 30 days before any price change, and we'll only charge the new price if you agree to it. / By starting your trial, you agree to the subscription terms in Part B of our Terms of Service.",
+  "after": "[start] Your 14-day free trial starts when you tap to start it. No card is needed. / [always] Until card payments open, Voltrix Coach is free. When 14 days end, you can start 14 more yourself. / [always] Nothing is ever charged automatically. Before any charge, we'll show you the price and ask you to agree. / [always] No minimum term and no cancellation fee, once you subscribe. / [always] We never take money from your clients or charge commission. / [start] By starting your free trial, you agree to Part B of our Terms of Service, about the subscription.",
+  "restore": "Keep until card payments open; that version adds the price, the first payment date and the confirm step.",
+  "why": "True for free periods on test2: no card, nothing charged, price and agreement before any charge."
+ }
+]

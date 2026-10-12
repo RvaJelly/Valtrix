@@ -1,0 +1,258 @@
+// The rules the legal text follows, checked on the model and the Markdown (no prettier needed here).
+// Run all the legal tests with: node --test scripts/legal/tests/*.test.mjs
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+import { LEGAL_DIR } from '../lib/generate.mjs';
+import { renderMarkdown } from '../lib/markdown.mjs';
+import { BUSINESS_KEYS, buildModel, CONTENT, curly, MAX_WHATS_CHANGED, versionDay } from '../lib/model.mjs';
+
+const model = buildModel();
+const { json } = model;
+const markdown = renderMarkdown(model);
+const change = (edit) => {
+  const c = structuredClone(CONTENT);
+  edit(c);
+  return c;
+};
+
+// Every string the apps show, with where it is.
+const appStrings = () => {
+  const out = [];
+  const walk = (v, path) => {
+    if (typeof v === 'string') out.push([v, path]);
+    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`));
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`);
+  };
+  walk(json, 'legal-content');
+  return out;
+};
+
+test('every {{ref:...}} in the content names a numbered Terms section', () => {
+  const numbered = new Set(CONTENT.terms.blocks.filter((b) => b.num !== false).map((b) => b.key));
+  const refs = [...JSON.stringify(CONTENT).matchAll(/\{\{ref:([^}]*)\}\}/g)].map((m) => m[1]);
+  assert.ok(refs.length > 0, 'the Terms use cross-references');
+  for (const key of refs) assert.ok(numbered.has(key), `{{ref:${key}}} names no numbered Terms section`);
+});
+
+test('every reference becomes a number, in the apps and in the attorney copy', () => {
+  assert.ok(!JSON.stringify(json).includes('{{'), 'no {{ left in legal-content');
+  for (const [name, text] of Object.entries(markdown)) assert.ok(!text.includes('{{'), `no {{ left in ${name}`);
+  // Each section's number is the one its references turn into.
+  CONTENT.terms.blocks.forEach((b, i) => {
+    if (b.num === false) return;
+    assert.equal(json.LEGAL_DOCS[0].blocks[i].title, `${model.sections[b.key]}. ${curly(b.title)}`);
+  });
+  const who = CONTENT.terms.blocks.find((b) => b.key === 'words').points[1];
+  assert.match(who, /\{\{ref:who\}\}/);
+  const resolved = curly(who.replace('{{ref:who}}', String(model.sections.who)));
+  assert.ok(json.LEGAL_DOCS[0].blocks.some((b) => b.points?.includes(resolved)));
+});
+
+test('an unknown reference stops the build and says which one', () => {
+  const c = change((x) => x.terms.blocks.find((b) => b.key === 'who').paragraphs.push('See {{ref:nosuchsection}}.'));
+  assert.throws(() => buildModel(c), /unknown reference \{\{ref:nosuchsection\}\}/);
+  const h = change((x) => x.health.blocks[0].points.push('See section {{ref:typo}} of the Terms.'));
+  assert.throws(() => buildModel(h), /unknown reference \{\{ref:typo\}\}/);
+});
+
+test('Terms sections are numbered 1, 2, 3 and on, with no gap', () => {
+  const blocks = json.LEGAL_DOCS[0].blocks;
+  const numbered = blocks.filter((b) => /^[0-9]+\. /.test(b.title));
+  assert.equal(numbered.length, CONTENT.terms.blocks.filter((b) => b.num !== false).length);
+  numbered.forEach((b, i) => assert.ok(b.title.startsWith(`${i + 1}. `), `section ${i + 1} is "${b.title}"`));
+  for (const b of blocks.filter((x) => !/^[0-9]+\. /.test(x.title))) {
+    assert.match(b.title, /^(In short|Part [A-Z]\. )/, `only In short and the part headers have no number`);
+  }
+  for (const d of json.LEGAL_DOCS.slice(1)) {
+    for (const b of d.blocks) assert.doesNotMatch(b.title, /^[0-9]+\. /, `${d.id} has no section numbers`);
+  }
+  // The attorney's copy has the same headings.
+  for (const b of numbered) assert.ok(markdown['terms-of-service.md'].includes(`\n### ${b.title}\n`), b.title);
+});
+
+test('a numbered section without a key, or a key used twice, stops the build', () => {
+  assert.throws(() => buildModel(change((x) => delete x.terms.blocks[5].key)), /a numbered section needs a key/);
+  const twice = change((x) => (x.terms.blocks[6].key = x.terms.blocks[5].key));
+  assert.throws(() => buildModel(twice), /is used twice/);
+  const typo = change((x) => (x.terms.blocks[5].importnat = true));
+  assert.throws(() => buildModel(typo), /unknown field 'importnat'/);
+});
+
+test(`What's changed has ${MAX_WHATS_CHANGED} lines at most, and compares with an earlier version`, () => {
+  const w = json.WHATS_CHANGED;
+  assert.ok(w.points.length >= 1 && w.points.length <= MAX_WHATS_CHANGED, `${w.points.length} lines`);
+  assert.ok(w.from < json.TERMS_VERSION);
+  const five = change((x) => {
+    while (x.whatsChanged.points.length <= MAX_WHATS_CHANGED) x.whatsChanged.points.push('One more line.');
+  });
+  assert.throws(() => buildModel(five), /4 lines at most/);
+});
+
+test('BUSINESS: the company name, registration and address, and no email or phone yet', () => {
+  const b = json.BUSINESS;
+  assert.deepEqual(Object.keys(b), BUSINESS_KEYS);
+  assert.equal(b.name, 'Voltrix (Pty) Ltd');
+  assert.equal(b.registration, '2026/807973/07');
+  assert.equal(b.address, '2 Topaas Street, Kathu, 8446, Northern Cape, South Africa');
+  assert.equal(b.informationOfficer, 'Ryan van Antwerp');
+  // Until each one is live, the apps say contact details will follow. When the business email, phone or
+  // website goes live, fill it in in content/business.mjs and change the line for it here.
+  assert.equal(b.email, null);
+  assert.equal(b.phone, null);
+  assert.equal(b.website, null);
+});
+
+test('filling in a Voltrix email, phone and website builds; a personal-looking one is refused', () => {
+  const filled = buildModel(
+    change((x) => {
+      x.BUSINESS.email = 'hello@getvoltrix.app';
+      x.BUSINESS.phone = '+27 53 123 4567';
+      x.BUSINESS.website = 'getvoltrix.app';
+    }),
+  );
+  assert.equal(filled.json.BUSINESS.email, 'hello@getvoltrix.app');
+  assert.match(
+    renderMarkdown(filled)['terms-of-service.md'],
+    /\| Email address \| yes \(`email`\) \| "hello@getvoltrix\.app" \|/,
+  );
+  const refuse = (field, value, message) =>
+    assert.throws(() => buildModel(change((x) => (x.BUSINESS[field] = value))), message);
+  refuse('email', 'name@gmail.com', /must be a Voltrix address/);
+  refuse('email', 'hello at getvoltrix.app', /is not an email address/);
+  refuse('phone', '053 123 4567', /international format/);
+  refuse('website', 'getvoltrix', /web address/);
+  refuse('registration', '2026/807973', /CIPC number/);
+  assert.throws(() => buildModel(change((x) => (x.BUSINESS.fax = null))), /BUSINESS must have exactly these keys/);
+});
+
+test('an email address anywhere but BUSINESS.email stops the build', () => {
+  const c = change((x) => x.health.blocks[0].points.push('Write to hello@getvoltrix.app.'));
+  assert.throws(() => buildModel(c), /email-like text/);
+});
+
+test('TERMS_VERSION is a real date, YYYY-MM-DD, and TERMS_UPDATED is the same day in words', () => {
+  assert.match(json.TERMS_VERSION, /^[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z]?$/);
+  assert.equal(json.TERMS_UPDATED, versionDay(json.TERMS_VERSION));
+  assert.equal(versionDay('2026-10-13b'), '13 October 2026');
+  assert.equal(versionDay('2026-02-30'), null);
+  assert.throws(() => buildModel(change((x) => (x.TERMS_UPDATED = '14 October 2026'))), /must be '13 October 2026'/);
+  assert.throws(() => buildModel(change((x) => (x.TERMS_VERSION = '2026-13-01'))), /must be a real date/);
+  assert.throws(() => buildModel(change((x) => (x.whatsChanged.from = json.TERMS_VERSION))), /an earlier version/);
+});
+
+test('no "trading as" and no old number name in what the apps show', () => {
+  const all = JSON.stringify(json);
+  assert.doesNotMatch(all, /trading as/i);
+  assert.doesNotMatch(all, /K2026807973|\(South Africa\) \(Pty\) Ltd/);
+});
+
+test('the attorney copy names the old number name only in its notes on the rename', () => {
+  for (const [name, text] of Object.entries(markdown)) {
+    assert.doesNotMatch(text, /trading as/i, name);
+    for (const line of text.split('\n').filter((l) => l.includes('K2026807973'))) {
+      assert.ok(line.startsWith('> |') || line.startsWith('**Ryan / build:**'), `${name}: ${line.slice(0, 80)}`);
+      assert.match(line, /renamed|changed it/, `${name}: the old name appears only as the name before the rename`);
+    }
+  }
+});
+
+test('no em dash in anything the apps show or the attorney reads', () => {
+  for (const [s, path] of appStrings()) assert.ok(!s.includes('—'), `em dash in ${path}`);
+  for (const [name, text] of Object.entries(markdown)) assert.ok(!text.includes('—'), `em dash in ${name}`);
+  const c = change((x) => x.community.blocks[0].points.push('Be kind — always.'));
+  assert.throws(() => buildModel(c), /an em dash/);
+});
+
+test('the apps get plain words: curly apostrophes, only the {app} placeholder, no Markdown', () => {
+  for (const [s, path] of appStrings()) {
+    if (path === 'legal-content.BUSINESS.email') continue;
+    assert.ok(!s.includes("'"), `straight apostrophe in ${path}`);
+    assert.doesNotMatch(s, /[*_#`<>[\]]/, `Markdown in ${path}`);
+    for (const p of s.match(/\{[^}]*\}/g) ?? []) assert.equal(p, '{app}', `placeholder in ${path}`);
+  }
+  assert.throws(() => buildModel(change((x) => (x.acceptScreen.button = 'Agree {now}'))), /unknown placeholder/);
+});
+
+test('start lines, and only they, mention the trial on the Subscribe screen', () => {
+  for (const l of json.SUBSCRIPTION_LINES) assert.equal(l.when === 'start', /\btrial\b/i.test(l.text), l.text);
+  assert.deepEqual(
+    json.ACCEPT_SCREEN.checks.map((c) => c.id),
+    ['age', 'terms', 'health'],
+  );
+});
+
+test('the Subscribe screen and the ticks keep their agreed shape, or the build stops', () => {
+  const lines = (edit) => change((x) => edit(x.subscriptionLines));
+  assert.throws(() => buildModel(lines((l) => (l[0].when = 'always'))), /start lines, and only they, say "trial"/);
+  assert.throws(
+    () => buildModel(lines((l) => (l[2].text = 'Nothing is charged during your trial.'))),
+    /start lines, and only they, say "trial"/,
+  );
+  assert.throws(() => buildModel(lines((l) => (l[1].when = 'later'))), /must be start or always/);
+  assert.throws(
+    () => buildModel(change((x) => x.acceptScreen.checks.push({ id: 'news', label: 'Send me news.' }))),
+    /the ticks must be age, terms and health/,
+  );
+  assert.throws(
+    () => buildModel(change((x) => x.acceptScreen.checks.reverse())),
+    /the ticks must be age, terms and health/,
+  );
+});
+
+test('only Terms sections have a key or a number; important and contact can only be true', () => {
+  assert.throws(() => buildModel(change((x) => (x.health.blocks[0].key = 'stop'))), /only Terms sections have key/);
+  assert.throws(() => buildModel(change((x) => (x.community.blocks[0].num = false))), /only Terms sections have key/);
+  assert.throws(() => buildModel(change((x) => (x.terms.blocks[5].num = 3))), /num can only be false/);
+  assert.throws(() => buildModel(change((x) => (x.terms.blocks[5].important = 'yes'))), /important can only be true/);
+  assert.throws(() => buildModel(change((x) => (x.health.blocks[0].contact = 1))), /contact can only be true/);
+  assert.throws(() => buildModel(change((x) => (x.terms.blocks[5].key = 'section-6'))), /must be letters only/);
+});
+
+test('BUSINESS details are plain text: no empty value, no extra spaces', () => {
+  for (const name of ['', ' Voltrix (Pty) Ltd', 'Voltrix (Pty) Ltd ', 'Voltrix  (Pty) Ltd', 42]) {
+    assert.throws(
+      () => buildModel(change((x) => (x.BUSINESS.name = name))),
+      /must be null or plain text/,
+      String(name),
+    );
+  }
+});
+
+test('a straight double quote in the app text, or an em dash in a note for the attorney, stops the build', () => {
+  const quoted = change((x) => x.health.blocks[0].points.push('Say "stop" when you need to.'));
+  assert.throws(() => buildModel(quoted), /a straight double quote/);
+  const dashed = buildModel(change((x) => (x.terms.blocks[5].basis = 'CPA s49 — drawn to attention.')));
+  assert.throws(() => renderMarkdown(dashed), /an em dash in terms-of-service\.md, line \d+/);
+});
+
+test('the history keeps every changed sentence with its reason', () => {
+  const dir = join(LEGAL_DIR, 'history');
+  const logs = readdirSync(dir).filter((f) => f.endsWith('.json'));
+  for (const f of [
+    'release-a-changes.json',
+    'release-a-privacy-changes.json',
+    'release-b-changes.json',
+    'release-b-privacy-changes.json',
+  ]) {
+    assert.ok(logs.includes(f), `history/${f} is kept`);
+  }
+  for (const f of logs) {
+    const entries = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    assert.ok(Array.isArray(entries) && entries.length > 0, f);
+    entries.forEach((e, i) => {
+      for (const k of ['section', 'before', 'after', 'why']) {
+        assert.equal(typeof e[k], 'string', `${f} entry ${i + 1}: ${k}`);
+        assert.ok(e[k].trim(), `${f} entry ${i + 1}: ${k} is empty`);
+      }
+    });
+  }
+  // Release B's log ends with the move to the company, and its last sentence is what the apps now show.
+  const b = JSON.parse(readFileSync(join(dir, 'release-b-changes.json'), 'utf8'));
+  assert.ok(b.some((e) => e.after.includes('Voltrix is now run by a company')));
+  assert.ok(
+    json.WHATS_CHANGED.points.includes(curly(b.find((e) => e.after.startsWith('Voltrix is now run by')).after)),
+  );
+});

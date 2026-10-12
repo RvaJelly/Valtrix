@@ -1,0 +1,338 @@
+[
+  {
+    "doc": "Terms of Service",
+    "section": "In short",
+    "before": "Trainers are independent businesses. Each trainer is responsible for their own sessions, advice, prices, qualifications and insurance. We haven't checked anything about them.",
+    "after": "Trainers are independent businesses. Each trainer is responsible for their own sessions, advice, prices, qualifications and insurance. Unless a trainer's profile shows a Verified badge, we haven't checked anything about them.",
+    "why": "Restored: The owner centre gives Verified badges in Release B (owner_set_verified: only after ID and a current qualification or registration)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "In short",
+    "before": "Stories and reels can be seen by everyone using Voltrix, and can be shared outside it. We have zero tolerance for objectionable content and abusive users.",
+    "after": "Stories and reels can be seen by everyone using Voltrix, and can be shared outside it. We have zero tolerance for objectionable content and abusive users. We decide who can use Voltrix: we may warn, suspend or close any account, and block the phones, email addresses and numbers it used, as section {{ref:suspend}} explains.",
+    "why": "Ryan asked for his right to ban anyone to be in the Terms; the summary points to section 26, which sets out how (and its lawful limits)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "5. What Voltrix is, and what it isn't",
+    "before": "We don't check trainers' identity, qualifications, registrations, insurance, experience or specialties.",
+    "after": "We don't check trainers' identity, qualifications, registrations, insurance, experience or specialties, unless a trainer's profile shows a Verified badge. A Verified badge means only that, when we gave it, we saw the trainer's identity document and a current fitness qualification or registration. It doesn't mean we checked anything else, such as insurance, experience or whether the qualification covers everything they offer, and it doesn't mean we recommend them.",
+    "why": "Restored: The owner centre gives Verified badges in Release B (owner_set_verified: only after ID and a current qualification or registration)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "12. Who can see what you share",
+    "before": "Trainers' profiles are shown in the Trainers list and next to their posts. Everyone's name and photo are shown next to their posts and comments, and to their trainers.",
+    "after": "Trainers' profiles are shown in the Trainers list and next to their posts, unless the trainer turns on ghost mode (section {{ref:profile}}). Everyone's name and photo are shown next to their posts and comments, and to their trainers.",
+    "why": "Ghost mode (Release B) hides a trainer from the Trainers list and from anyone who isn't their client."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "12. Who can see what you share",
+    "before": "(new)",
+    "after": "A trainer's working hours, and when they're booked or free, are shown to their clients and to people looking at their profile in the Trainers list, unless the trainer turns this off. A session shows there only as booked time, never who it's with or anything else about it.",
+    "why": "The trainer's week (Release B, trainer_week): who sees it, and that a client's session shows only as booked time."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "13. The Community Rules, and how we moderate",
+    "before": "Anyone can report a story, reel or comment in the app. To report anything else, such as a chat, a call or a person, contact us. When several people report a story, reel or comment, it's hidden automatically while we look at it. We review reports as quickly as we can, and we deal first with reports about children, intimate images and threats.",
+    "after": "Anyone can report a story, reel, comment or person, using Report in the app. When several people report a story, reel or comment, it's hidden automatically while we look at it. We review reports as quickly as we can, and we deal first with reports about children, intimate images and threats.",
+    "why": "Release B adds Report on people (chat, call, trainer profile, the coach client page, requests). The 24-hour sentence stays out: report alerts reach the owner only while an app is open (owner design 11.4 point 4)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "13. The Community Rules, and how we moderate",
+    "before": "We'll tell you when we remove your content or limit your account, and why, unless the law or someone's safety means we can't. If you think we got it wrong, contact us within 30 days and ask us to look again. A person will review it and tell you the outcome. Asking us to look again doesn't stop you complaining to a regulator or going to court.",
+    "after": "We'll tell you in the app when we remove your content or limit your account, and why, unless the law or someone's safety means we can't. If you think we got it wrong, contact us within 30 days and ask us to look again. A person will review it and tell you the outcome, normally within 5 business days. Asking us to look again doesn't stop you complaining to a regulator or going to court.",
+    "why": "Restored with the owner centre: Messages from Voltrix and the hold screen tell people in the app; appeals come by email to the appeal address on every refusal screen. \"Contact us\" stays (the section's contact line) while Business details are empty."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "13. The Community Rules, and how we moderate",
+    "before": "A report is kept with the story, reel or comment it's about, and is deleted with it. We may keep a separate note of a serious report and what we did about it, so we can deal with repeat problems and show what we did if there's a complaint or claim.",
+    "after": "We keep a short record of reports and what we did about them, so we can deal with repeat problems and show what we did if there's a complaint or claim. The Privacy Policy says for how long.",
+    "why": "Restored: the owner centre keeps each report and its decision (private.reports), de-identified a year after the decision."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "15. If you think something on Voltrix is unlawful",
+    "before": "For a story, reel or comment, the quickest way to tell us is its Report option. You can also send us a written take-down notice, as our take-down contact, by email (shown at the end of this section) or to the physical address in Business details. We use this, for example, when something is defamatory, invades someone's privacy or uses their work without permission.",
+    "after": "The quickest way to tell us is Report in the app, on the story, reel or comment, or on the person. You can also send us a written take-down notice, as our take-down contact, by email (shown at the end of this section) or to the physical address in Business details. We use this, for example, when something is defamatory, invades someone's privacy or uses their work without permission.",
+    "why": "Report now reaches people (chats, calls, profiles, requests)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "18. Other services Voltrix uses",
+    "before": "Google's servers help connect calls.",
+    "after": "Google's servers help connect calls. If you turn on notifications on an Android phone, Google's Firebase service delivers the ones our servers send.",
+    "why": "Round 4 (Release B): phone notifications through Firebase Cloud Messaging, inert until Ryan's Firebase project exists, so worded \"if you turn on\". Apple's service is not named: iPhone notifications when the app is closed are \"coming later\"."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "19. Messages and notifications from us",
+    "before": "We send you the messages you need to use Voltrix, such as account emails, session reminders, updates about your bookings and chats in the app, and changes to these Terms. These aren't marketing.",
+    "after": "We send you the messages you need to use Voltrix, such as account emails, session reminders, booking, chat and call notifications, safety notices, messages about your account or plan, and changes to these Terms. These aren't marketing.",
+    "why": "Release B: phone notifications (round 4) and Messages from Voltrix (owner centre). No billing messages yet, so not named."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "19. Messages and notifications from us",
+    "before": "We don't send notifications from our servers. The notifications you see, such as session reminders and the rest timer, are set on your phone by the app.",
+    "after": "If you turn on notifications on an Android phone, our servers also send them, for example about messages, calls and bookings. Google's Firebase service delivers them, and may handle them outside South Africa. A notification from our servers says who it's from, what happened and when. It never includes health form or check-in answers, notes, prices, payments, places, phone numbers or email addresses. A message notification shows what was written unless you turn off Show message text in Settings, under Notifications, where you can also choose which notifications come and set quiet hours.",
+    "why": "Round 4 (Release B), true before and after Firebase is switched on (\"if you turn on\"). Show message text is on by default, as built, so the sentence says \"unless you turn off\"."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "19. Messages and notifications from us",
+    "before": "When we change these Terms, the app shows you the new version and asks you to accept it before you carry on. We won't treat a message as received just because we sent it.",
+    "after": "When we need to tell you something important, such as a change to these Terms or to your plan, we'll tell you in the app. Messages about your account, such as a warning or why we removed something, are in Settings, under Messages from Voltrix. When we change these Terms, the app shows you the new version, with a short summary of what's changed, and asks you to accept it before you carry on. We won't treat a message as received just because we sent it.",
+    "why": "Release B: Messages from Voltrix and the announcement banner (owner centre), and the What's changed summary on the acceptance screen. Still no email channel, so \"and by email\" stays out."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "21. Keeping Voltrix running, and changing features",
+    "before": "Now and then we may pause Voltrix for a short time to update it, or ask you to update the app when an older version can no longer work safely. If your version of the app is too old for our current Terms, it asks you to update it before you carry on.",
+    "after": "Now and then we may pause Voltrix for a short time to update it, or ask you to update the app when an older version can no longer work safely. We'll show a message in the app when we do.",
+    "why": "Restored: the owner centre's maintenance screen and oldest-build setting show a message in the app."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "21. Keeping Voltrix running, and changing features",
+    "before": "We may improve, change or remove features. If we remove a feature you use, we'll tell you before we do, and you can leave and delete your account at any time. If a change removes something important that trainers pay for, we'll tell trainers at least 30 days before, unless we must act sooner for security or legal reasons. Trainers can then cancel and get a refund for any time they've paid for and won't use.",
+    "after": "We may improve, change or remove features. If we remove a feature you use, we'll tell you in the app before we do, and you can leave and delete your account at any time. If a change removes something important that trainers pay for, we'll tell trainers at least 30 days before, unless we must act sooner for security or legal reasons. Trainers can then cancel and get a refund for any time they've paid for and won't use.",
+    "why": "Restored: the announcement banner and Messages from Voltrix are the in-app channel."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "26. Closing or suspending an account",
+    "before": "(new)",
+    "after": "We decide who can use Voltrix. We may warn, suspend or close any account, at any time, in the ways this section sets out. A suspension lasts for the time we set, or until we lift it.",
+    "why": "Ryan asked that his right to ban anyone at any time be in the Terms. \"Any account, at any time\" is stated plainly; \"in the ways this section sets out\" keeps the lawful limits (CPA reg 44(3)(k)-(l)): straight away only for the listed serious reasons, a warning first for other breaches, 30 days' notice otherwise."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "26. Closing or suspending an account",
+    "before": "For most breaches of these Terms or the Community Rules, we'll first warn you and give you a fair chance to put things right, normally 10 business days. If you don't, we may suspend or close the account.",
+    "after": "For most breaches of these Terms or the Community Rules, we'll first warn you and give you a fair chance to put things right, normally 10 business days. If you're a trainer who pays for Voltrix Coach, that chance is at least 20 business days. If you don't put things right, we may suspend or close the account.",
+    "why": "Owner design 11.4 addition 1 (CPA reg 44(3)(l): reasonable notice before ending a paid service except for a material breach). The Suspend sheet counts it (noticeBusinessDays(true) = 20)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "26. Closing or suspending an account",
+    "before": "We may also close an account for another fair reason, such as closing a feature or the service, with at least 30 days' notice. If we close a trainer's account and it wasn't because the trainer broke these Terms, we'll refund any time they've paid for and can't use.",
+    "after": "We may also close an account for another fair reason, such as closing a feature or the service, with at least 30 days' notice. If we suspend or close a trainer's account and it wasn't because the trainer broke these Terms, we'll refund any time they've paid for and can't use.",
+    "why": "A paying trainer suspended without a breach can still claim the time they paid for and couldn't use (the limit that goes with \"any account, at any time\")."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "26. Closing or suspending an account",
+    "before": "If we suspend or close your account, we'll tell you why. You can ask us to review a suspension or closure within 30 days, and you can still ask us for a copy of your information, or to delete it.",
+    "after": "While an account is suspended, it can't be used in either app, and its stories, reels and comments are hidden. Nobody can book a suspended trainer or ask them for training. We'll tell you why in the app. You can ask us to review a suspension or closure within 30 days, and you can still ask us for a copy of your information, or to delete it.",
+    "why": "Restored with the owner centre's suspension (the gate refuses every request; the hold screen shows the reason, the appeal email and \"Ask for a copy of your information, or to delete it\"). \"Posts\" made precise: stories and reels; booking and asking are refused for a suspended trainer (coach_access_of)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "26. Closing or suspending an account",
+    "before": "If we receive a report that a trainer may have harmed someone, we may hide them from the Trainers list while we look into it.",
+    "after": "If we receive a report that a trainer may have harmed someone, or that their profile is untrue, we may hide them from the Trainers list while we look into it. We'll tell them in the app.",
+    "why": "The owner centre's Hide (owner_set_hidden) sends the trainer a message (\"You're not in the Trainers list for now\")."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "26. Closing or suspending an account",
+    "before": "If we close an account for a serious breach, we may refuse a new account for the same person.",
+    "after": "To stop someone coming back after we suspend or close their account, we may block the phones it used and the email address and phone numbers linked to it. We may also block another email address, phone number or phone that we reasonably believe is being used to get around a block or to harm people on Voltrix. A blocked email address, number or phone can't be used to make an account or to sign in. We keep blocks as codes that can't be turned back into the details, with a short masked hint (such as the first two letters of an email address) so we can recognise them, and we remove them 30 days after the block ends.",
+    "why": "Restored with the owner centre's blocklist, plus blocks the owner types in by hand (owner_block). The design's \"only as codes\" was not quite true: each block also keeps a masked hint (blocked_ids.hint), cleared 30 days after it ends with the code."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "27. People who work for us, and what they can see",
+    "before": "People who work for us, starting with the owner of Voltrix, can see in Voltrix Coach each trainer's name, business name, email address, plan and number of clients, and can give or end free access. Through our hosting company's dashboard, the owner can also reach everything stored in Voltrix, including reports, and remove content.",
+    "after": "People who work for us, starting with the owner of Voltrix, can see each account's name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the phones it's used on (model, system, app version, when they were last used, and whether another account uses the same phone, never the ids). For trainers, they can also see the plan and the number of clients. Through our hosting company's dashboard, the owner can also reach everything else stored in Voltrix.",
+    "why": "Restored with the Owner centre (owner_person). The phones part says what the person page shows for each phone (owner_person devices: model, system, build, last used, shared with). The dashboard sentence stays, because it is still true (CPA s41: no misleading omission)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "27. People who work for us, and what they can see",
+    "before": "They use this to run Voltrix: to give free access, deal with reports, remove content, and suspend or close accounts under these Terms.",
+    "after": "They use this to run Voltrix: to give free access, give Verified badges, deal with reports, remove content, send messages, and warn, suspend or close accounts and block phones, email addresses and numbers under these Terms.",
+    "why": "Restored, and names everything the Owner centre does."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "28. What happens when you delete your account",
+    "before": "Anything we need for an open complaint, dispute or legal claim, or to report a crime, stays until it is no longer needed.",
+    "after": "Short records of reports and our decisions stay for the times in the Privacy Policy. Anything we need for an open complaint, dispute or legal claim, or to report a crime, stays until it is no longer needed.",
+    "why": "Restored: reports and decisions are kept (no foreign key) and de-identified a year after the decision."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "28. What happens when you delete your account",
+    "before": "(new)",
+    "after": "A suspension and its blocks stay until they end, so nobody can come back by deleting their account.",
+    "why": "Restored: account_bans and blocked_ids have no foreign key to the account and outlive it."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "30. Changes to these Terms",
+    "before": "We'll tell you about a change before it takes effect. For changes that affect your rights or what you pay, we'll tell you at least 20 business days before, unless the law or someone's safety requires a change sooner.",
+    "after": "We'll tell you about a change in the app before it takes effect, with a short summary of what's changing. For changes that affect your rights or what you pay, we'll tell you at least 20 business days before, unless the law or someone's safety requires a change sooner.",
+    "why": "Release B: the acceptance screen shows What's changed to everyone who accepted the earlier version, and the announcement banner can give notice ahead. No email channel yet, so \"and by email\" stays out."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "37. Your profile and the Trainers list",
+    "before": "(new)",
+    "after": "If you turn on ghost mode in Settings, only your own clients can find you: you leave the Trainers list, and nobody new can open your profile or ask you to train them. Your clients see and use everything as before, and your invites still work. Ghost mode doesn't hide your stories and reels: everyone on Voltrix can still see them.",
+    "why": "Ghost mode (Release B: profiles.ghost, set_trainer_visibility)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "37. Your profile and the Trainers list",
+    "before": "(new)",
+    "after": "Your clients, and people looking at your profile in the Trainers list, can see your week, up to 4 weeks ahead: the hours you set for online booking, and when you're booked or free. They never see who a session is with, or anything else about it. To hide your week from everyone, turn off Show my free and booked times in Settings.",
+    "why": "The trainer's week (Release B: trainer_week, profiles.show_week, on by default)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "53. Free or discounted access",
+    "before": "We may end free access at any time. While card payments aren't open, you can then carry on in free periods (section {{ref:trial}}). Free access never turns into a paid subscription on its own: you would need to choose to subscribe.",
+    "after": "If we end your free access, you keep it for at least 30 days after we tell you, unless we suspend or close your account under section {{ref:suspend}}. While card payments aren't open, you can then carry on in free periods (section {{ref:trial}}). Free access never turns into a paid subscription on its own: you would need to choose to subscribe.",
+    "why": "Restored: owner_end_free_access sets an end at least 30 days ahead and tells the trainer in the app; the nightly job ends it. Ending at once stays only for a suspension."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "57. Your trainer is independent",
+    "before": "We haven't checked their qualifications, registration, insurance or experience. Before you train with someone, ask to see their qualifications and insurance, and agree on their prices, cancellation rules and what they'll do for you.",
+    "after": "Unless a trainer's profile shows a Verified badge, we haven't checked their qualifications, registration, insurance or experience, and even a Verified badge covers only what section {{ref:role}} says. Before you train with someone, ask to see their qualifications and insurance, and agree on their prices, cancellation rules and what they'll do for you.",
+    "why": "Restored: The owner centre gives Verified badges in Release B (owner_set_verified: only after ID and a current qualification or registration)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "57. Your trainer is independent",
+    "before": "If a trainer has behaved unsafely, dishonestly or inappropriately, please contact us too. We'll look into it and may act on the trainer's account under these Terms. Where the law allows, we'll give you the trainer's name, business name and contact details if you need them for a complaint or claim.",
+    "after": "If a trainer has behaved unsafely, dishonestly or inappropriately, please tell us too, using Report on their profile or in your chat with them, or by contacting us. We'll look into it and may act on the trainer's account under these Terms. Where the law allows, we'll give you the trainer's name, business name and contact details if you need them for a complaint or claim.",
+    "why": "Report reaches trainer profiles and chats in Release B; \"contact us\" stays while Business details are empty."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "60. Sessions, bookings and cancellations",
+    "before": "(new)",
+    "after": "Your trainer's week shows their free and booked times to their clients and to people looking at their profile, unless your trainer turns it off. Your sessions show there only as booked time: nobody sees that it's you, or anything else about the session.",
+    "why": "Tells clients how their own sessions appear in the trainer's week (Release B)."
+  },
+  {
+    "doc": "Health and Safety Notice",
+    "section": "Your trainer's role, and yours",
+    "before": "Your trainer is responsible for screening you, planning your training, supervising your sessions and telling you about the risks of what they ask you to do. We haven't checked anything about them, and we never check their advice.",
+    "after": "Your trainer is responsible for screening you, planning your training, supervising your sessions and telling you about the risks of what they ask you to do. Unless their profile shows a Verified badge, we haven't checked anything about them, and we never check their advice.",
+    "why": "Restored: The owner centre gives Verified badges in Release B (owner_set_verified: only after ID and a current qualification or registration)."
+  },
+  {
+    "doc": "Community Rules",
+    "section": "How to report and block",
+    "before": "Tap Report on any story, reel or comment, or wherever else you see Report, and choose a reason. Reports are private: the person isn't told who reported them.",
+    "after": "Tap Report on any story, reel, comment, profile, chat, call or request, and choose a reason. Reports are private: the person isn't told who reported them.",
+    "why": "Owner design 11.4 (\"not changed, on purpose\": the next-version wording once Report reaches people). Release B ships it."
+  },
+  {
+    "doc": "Community Rules",
+    "section": "How to report and block",
+    "before": "Tap Block on a story, reel or comment to stop seeing that person's stories, reels and comments. They aren't told. Blocking doesn't end coaching: to do that, leave your trainer in Settings.",
+    "after": "Tap Block on a story, reel or comment, or after you report someone, so you no longer see each other's stories, reels and comments. They aren't told. Blocking doesn't end coaching: to do that, leave your trainer in Settings.",
+    "why": "Block is offered after any report (report sheet), and works both ways (can_see_author)."
+  },
+  {
+    "doc": "Community Rules",
+    "section": "How to report and block",
+    "before": "To report a chat message, a call, a profile or a trainer's conduct, contact us. We'll keep your report confidential.",
+    "after": "To report a trainer's conduct, or anything else where you don't see Report, contact us. We'll keep your report confidential.",
+    "why": "Chats, calls and profiles now have Report."
+  },
+  {
+    "doc": "Community Rules",
+    "section": "What happens when rules are broken",
+    "before": "We may remove the content and tell you why, send you a warning, or suspend your account for a time or until we lift it. We may also refuse a new account for the same person.",
+    "after": "We may remove the content and tell you why, send you a warning, or suspend your account for a time or until we lift it. We may also block the phones, email address and phone numbers the account used, so a new account can't be made with them.",
+    "why": "Restored with the owner centre's blocklist."
+  },
+  {
+    "doc": "Community Rules",
+    "section": "What happens when rules are broken",
+    "before": "You can ask us to look again within 30 days. A person will review it and tell you the outcome.",
+    "after": "You can ask us to look again within 30 days. A person will review it and tell you the outcome, normally within 5 business days.",
+    "why": "Restored with the owner centre (same promise as Terms section 13)."
+  },
+  {
+    "doc": "Acceptance screen",
+    "section": "Key point 2",
+    "before": "They're responsible for their own sessions, advice and insurance. We haven't checked them. Clients pay them directly.",
+    "after": "They're responsible for their own sessions, advice and insurance. Unless you see a Verified badge, we haven't checked them. Clients pay them directly.",
+    "why": "Restored: The owner centre gives Verified badges in Release B (owner_set_verified: only after ID and a current qualification or registration)."
+  },
+  {
+    "doc": "Acceptance screen",
+    "section": "Key point 4 (new)",
+    "before": "(new)",
+    "after": "Rules that keep everyone safe. We may remove anything that breaks our rules, and warn, suspend or close accounts. We can block the phones, email addresses and numbers a suspended account used.",
+    "why": "Ryan asked for the power to ban to be in the Terms; it is the main change in this version, so everyone sees it on the screen they agree on."
+  },
+  {
+    "doc": "Acceptance screen",
+    "section": "What's changed (new)",
+    "before": "(new)",
+    "after": "We've updated our terms / Keeping Voltrix safe: you can report people too, and we can warn, suspend or close accounts and block the phones, email addresses and numbers they used. For this, we keep a coded id for each phone you use Voltrix on. / Phone notifications, if you turn them on, and what they may show. / Ghost mode for trainers, trainers' free and booked times, and the Verified badge.",
+    "why": "Shown to everyone re-accepting (accepted 2026-10-11). The Terms (section 30) and Release A's acceptance spec (item 11) ask for it before the second version."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "1. Who we are",
+    "before": "Voltrix is run by the business named under Business details at the top of these Terms. Business details give our legal status, our registration number if we have one, and our physical address, which is where we accept legal documents. How to contact us is shown at the end of this section.",
+    "after": "Voltrix is run by the business named under Business details at the top of these Terms. Business details give our legal status, our registration number and our physical address, which is where we accept legal documents. How to contact us is shown at the end of this section.",
+    "why": "Voltrix is now a company: Voltrix (Pty) Ltd, registration number 2026/807973/07 (CIPC; Ryan gave these details on 12 October 2026, and CIPC changed the name from the number name K2026807973 (South Africa) (Pty) Ltd that evening), shown in Business details. Release A (2026-10-11) was accepted while Business details were empty, so with the founder as a sole proprietor (section 1 of that version). \"If we have one\" was for a sole proprietor; a company always has a registration number."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "1. Who we are",
+    "before": "If Business details don't show a company registration number, Voltrix is run by one person as a sole proprietor, trading under the name Voltrix. That person is who you have this agreement with. If Voltrix becomes a company, section {{ref:transfer}} explains what happens.",
+    "after": "That business is a private company, and it is who you have this agreement with. If you accepted an earlier version of these Terms, your agreement was with Voltrix's founder, who ran Voltrix as a sole proprietor. Section {{ref:transfer}} explains how it moves to the company.",
+    "why": "Voltrix is now a company: Voltrix (Pty) Ltd, registration number 2026/807973/07 (CIPC; Ryan gave these details on 12 October 2026, and CIPC changed the name from the number name K2026807973 (South Africa) (Pty) Ltd that evening), shown in Business details. Release A (2026-10-11) was accepted while Business details were empty, so with the founder as a sole proprietor (section 1 of that version). The sentence said what happens without a registration number, and \"if Voltrix becomes a company\"; Business details now show one."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "31. If Voltrix becomes a company (title)",
+    "before": "If Voltrix becomes a company",
+    "after": "Voltrix is now a company",
+    "why": "Voltrix is now a company: Voltrix (Pty) Ltd, registration number 2026/807973/07 (CIPC; Ryan gave these details on 12 October 2026, and CIPC changed the name from the number name K2026807973 (South Africa) (Pty) Ltd that evening), shown in Business details. Release A (2026-10-11) was accepted while Business details were empty, so with the founder as a sole proprietor (section 1 of that version). The title said it might happen; it has."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "31. Voltrix is now a company",
+    "before": "Voltrix may start trading through a company, such as a private company its founder owns or controls. If that happens, we'll move this agreement to that company. We'll tell you at least 20 business days before, and the company will take on all our duties to you. Your rights won't be reduced.",
+    "after": "Voltrix now trades through the private company named in Business details. Earlier versions of these Terms were agreed with Voltrix's founder, who ran Voltrix as a sole proprietor. If you accepted one, accepting this version moves your agreement to the company, and the company takes on all the founder's duties to you. The move doesn't reduce your rights.",
+    "why": "Voltrix is now a company: Voltrix (Pty) Ltd, registration number 2026/807973/07 (CIPC; Ryan gave these details on 12 October 2026, and CIPC changed the name from the number name K2026807973 (South Africa) (Pty) Ltd that evening), shown in Business details. Release A (2026-10-11) was accepted while Business details were empty, so with the founder as a sole proprietor (section 1 of that version). Does what the 2026-10-11 section 31 promised: the company takes on all the duties, and rights are not reduced by the move. The 20 business days' notice is a question for the attorney (lawyer memo, Company details)."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "31. Voltrix is now a company",
+    "before": "We'll ask you to accept the Terms again in the company's name. If you don't want to move, you can close your account before the move, and trainers get a refund for any time they've paid for and won't use.",
+    "after": "That's why you're asked to accept these Terms again, in the company's name. If you don't want to move, you can close your account instead of accepting, and trainers get a refund for any time they've paid for and won't use.",
+    "why": "This version is the re-acceptance in the company's name that the 2026-10-11 section 31 promised; the choice to close the account (with the trainer refund) stays."
+  },
+  {
+    "doc": "Acceptance screen",
+    "section": "What's changed (new first line)",
+    "before": "(new)",
+    "after": "Voltrix is now run by a company, the one in Business details at the top of the Terms. It takes on everything we promised you.",
+    "why": "Section 31 of the 2026-10-11 version, which everyone seeing this box accepted, promised to tell them before the agreement moves to a company and that the company takes on all the duties. First, because it says who the agreement is with."
+  },
+  {
+    "doc": "Business details card (Terms and Privacy Policy)",
+    "section": "Line under the details",
+    "before": "Voltrix is in private testing. Our business and contact details will be shown here before public launch.",
+    "after": "Voltrix is in private testing. Our contact details will be shown here before public launch.",
+    "why": "Shown while the name and address are filled in but the email is still empty (as now): only the contact details are still to come. The old line stays while the name or address is missing. Hand-made in apps/*/src/components/legal/legal-document.tsx (BusinessDetails)."
+  }
+]

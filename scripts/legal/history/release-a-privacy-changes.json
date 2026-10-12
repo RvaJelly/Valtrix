@@ -1,0 +1,194 @@
+[
+ {
+  "doc": "Privacy Policy",
+  "section": "What Voltrix keeps",
+  "before": "Your permission for health information: when you gave it, and the wording you agreed to.",
+  "after": "(removed)",
+  "restore": "When the one consent sheet ships: 'Your permission for health information: when you gave it, and the wording you agreed to.'",
+  "why": "There is no permission sheet; the health form is signed."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "What Voltrix keeps",
+  "before": "Safety: the posts, comments and people you report, why, and any note you add; the people you block; if you are reported, a copy of the post or comment; and our warnings, removals and suspensions.",
+  "after": "Safety: the stories, reels and comments you report, and why, and the people you block.",
+  "restore": "With the owner centre: 'Safety: the posts, comments and people you report, why, and any note you add; the people you block; if you are reported, a copy of the post or comment; and our warnings, removals and suspensions.'",
+  "why": "Reports have a reason and no note, only posts and comments can be reported, and there are no warnings or suspensions."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "What Voltrix keeps",
+  "before": "Your phones: a coded version of an id the app makes and of your phone’s own id for the app, and the phone’s model, system and app version. We use these to keep Voltrix safe, for example to stop someone we suspended from making a new account. We can’t turn the codes back into the ids, and we never collect your IMEI or advertising id.',\n      'Phone notifications: if you allow them, a code from Google that lets Voltrix reach your phone, which app it is for, the phone’s time zone, and what you chose in Settings, Notifications. A short record of each notification sent (what it was about, and whether it arrived) is kept for 2 days.",
+  "after": "Your settings: appearance, units and how long before a session you’re reminded. The reminders themselves, and the rest timer, are set on your phone.",
+  "restore": "With the owner centre's phone codes and server notifications, replace with: 'Your phones: a coded version of an id the app makes and of your phone’s own id for the app, and the phone’s model, system and app version. We use these to keep Voltrix safe, for example to stop someone we suspended from making a new account. We can’t turn the codes back into the ids, and we never collect your IMEI or advertising id.' and 'Phone notifications: if you allow them, a code from Google that lets Voltrix reach your phone, which app it is for, the phone’s time zone, and what you chose in Settings, Notifications. A short record of each notification sent (what it was about, and whether it arrived) is kept for 2 days.'",
+  "why": "No phone codes or notification tokens are collected in this build."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "What Voltrix keeps",
+  "before": "For trainers: your trial and subscription dates and status, any free access we gave you, and any Verified badge with what we checked. Your card details are kept by Google, Apple or our payment provider, never by Voltrix.",
+  "after": "For trainers: when your free trial or free period ends, your plan status and any free access we gave you. No card details are taken. Once card payments open, they will be kept by Google, Apple or our payment provider, never by Voltrix.",
+  "restore": "With the owner centre's Verified badge, add 'and any Verified badge with what we checked'; once card payments open: 'Your card details are kept by Google, Apple or our payment provider, never by Voltrix.'",
+  "why": "No Verified badge and no card payments in this build."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Why we keep it",
+  "before": "Your health information, only with your permission: your health form, weight, measurements, progress photos, check-ins and food diary. We ask once, before you first add any of them. You don’t have to agree, but those parts of the app won’t work without it, and your trainer may not be able to train you safely. You can take your permission back at any time in Settings, and we’ll then delete that information.",
+  "after": "Your health information, only with your permission: your health form, weight, measurements, progress photos, check-ins and food diary. You give it by signing and saving your health form, and by choosing to add the others. You don’t have to, but your trainer may not be able to train you safely without them. You can remove your health form and delete those entries at any time, or ask us to delete them all.",
+  "restore": "When the one consent sheet ships: 'Your health information, only with your permission: your health form, weight, measurements, progress photos, check-ins and food diary. We ask once, before you first add any of them. You don’t have to agree, but those parts of the app won’t work without it, and your trainer may not be able to train you safely. You can take your permission back at any time in Settings, and we’ll then delete that information.'",
+  "why": "There is no permission sheet or Settings switch."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Why we keep it",
+  "before": "Because the law requires it, for example tax records for trainers’ subscriptions, or a court order.",
+  "after": "Because the law requires it, for example a court order, and tax records for trainers’ subscriptions once card payments open.",
+  "restore": "Once card payments open: 'Because the law requires it, for example tax records for trainers’ subscriptions, or a court order.'",
+  "why": "Nothing is billed yet."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Why we keep it",
+  "before": "Reminders, chat and booking alerts, safety and billing messages aren’t marketing.",
+  "after": "Account emails, reminders and updates in the app aren’t marketing.",
+  "restore": "With server notifications and the owner centre: 'Reminders, chat and booking alerts, safety and billing messages aren’t marketing.'",
+  "why": "No push alerts, safety notices or billing messages exist yet."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Who sees what",
+  "before": "Trainers’ profiles (name, business, photo, specialties, bio, city, years of experience, whether they’re taking clients, any Verified badge and how far away they are): people looking for a trainer, and everyone who sees their posts.",
+  "after": "Trainers’ profiles (name, business, photo, specialties, bio, city, years of experience, whether they’re taking clients and how far away they are): people looking for a trainer, and everyone who sees their posts.",
+  "restore": "With the owner centre's Verified badge: add 'any Verified badge' to the list.",
+  "why": "There is no Verified badge in this build."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Who sees what",
+  "before": "People who work for Voltrix, starting with the owner: they see each account’s name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the kind of phones it’s used on, and for trainers the plan and number of clients. They look at chats, health forms, progress or food diaries only to help you when you ask, to keep Voltrix safe and working, to deal with a serious report, a complaint or a legal claim, or when the law requires it. Everyone who works for Voltrix must keep information confidential.",
+  "after": "People who work for Voltrix, starting with the owner: in Voltrix Coach they see each trainer’s name, business name, email address, plan and number of clients, and through our hosting company’s dashboard the owner can reach everything stored in Voltrix, including reports. They look at chats, health forms, progress or food diaries only to help you when you ask, to keep Voltrix safe and working, to deal with a serious report, a complaint or a legal claim, or when the law requires it. Everyone who works for Voltrix must keep information confidential.",
+  "restore": "With the owner centre: 'People who work for Voltrix, starting with the owner: they see each account’s name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the kind of phones it’s used on, and for trainers the plan and number of clients. They look at chats, ...'",
+  "why": "What the owner screen and the Supabase dashboard actually show."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Who sees what",
+  "before": "If you report someone, only people who work for Voltrix see that it was you.",
+  "after": "If you report a story, reel or comment, or contact us about someone, only people who work for Voltrix see that it was you.",
+  "restore": "When person reports ship: 'If you report someone, only people who work for Voltrix see that it was you.'",
+  "why": "Report exists only on stories, reels and comments."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Other companies that help run Voltrix",
+  "before": "`${EMAIL_PROVIDER} sends our emails, such as sign-up confirmations, password resets and notices about changes to our Terms. It gets your name and email address.`",
+  "after": "Supabase also sends our account emails, such as sign-up confirmations and password resets. It gets your email address.",
+  "restore": "When a custom email provider is set: '<Provider> sends our emails, such as sign-up confirmations, password resets and notices about changes to our Terms. It gets your name and email address.'",
+  "why": "Supabase’s built-in email service sends the account emails in this build."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Other companies that help run Voltrix",
+  "before": "Google’s Firebase Cloud Messaging delivers notifications from our servers, and Apple’s notification service does so on iPhones. They handle them only to deliver them, possibly outside South Africa (for example in the United States). A notification says only who it’s from, what happened and when: never health form or check-in answers, notes, prices, payments, places, phone numbers or email addresses. Message text shows only if Show message text is on in Settings, Notifications, and your phone’s own settings decide whether it shows on the lock screen.",
+  "after": "(removed)",
+  "restore": "With server notifications, add back: 'Google’s Firebase Cloud Messaging delivers notifications from our servers, and Apple’s notification service does so on iPhones. They handle them only to deliver them, possibly outside South Africa (for example in the United States). A notification says only who it’s from, what happened and when: never health form or check-in answers, notes, prices, payments, places, phone numbers or email addresses. Message text shows only if Show message text is on in Settings, Notifications, and your phone’s own settings decide whether it shows on the lock screen.'",
+  "why": "There are no server notifications in this build."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Where it’s kept, and for how long",
+  "before": "If a trainer’s account has had no plan or free access for 12 months, we may close it and delete its information, after warning them at least 30 days before.",
+  "after": "(removed)",
+  "restore": "If the 12-month closure is built with warnings, add back: 'If a trainer’s account has had no plan or free access for 12 months, we may close it and delete its information, after warning them at least 30 days before.'",
+  "why": "Not built, and no channel for the warning."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Where it’s kept, and for how long",
+  "before": "If a technical problem leaves a file behind, we delete it as soon as we find it. Your phones’ codes go with your account.",
+  "after": "If a technical problem leaves a file behind, we delete it as soon as we find it.",
+  "restore": "With the owner centre's phone codes, add back: 'Your phones’ codes go with your account.'",
+  "why": "No phone codes are kept."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Where it’s kept, and for how long",
+  "before": "After you delete your account, we keep a short record of the Terms you accepted, with the email address the account had, for 3 years in case of a legal claim, or longer while a complaint, dispute or claim is open or the law still allows one. Then we remove anything in it that could identify you.",
+  "after": "After you delete your account, we keep a short record of the Terms you accepted, with the email address the account had, for 3 years in case of a legal claim, or longer while a complaint, dispute or claim is open (we mark the record so it is kept) or the law still allows one. Then we remove anything in it that could identify you.",
+  "restore": "Keep.",
+  "why": "The hold is built (hold_terms_proof)."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Where it’s kept, and for how long",
+  "before": "Reports lose their details, including any note, a year after they are decided. Suspensions and blocks are kept while they last, even if the account is deleted, so a suspended person can’t come back by deleting their account. Afterwards, blocks lose their codes after 30 days, and a suspension’s details are removed after 3 years. A record of what people who work for Voltrix did is kept for 3 years, then made anonymous.',\n      'A phone’s notification code is removed when you sign out on it, when you delete your account, and after 9 months without opening the app.',\n      'Trainers’ billing records are kept for 5 years, because tax law requires it.",
+  "after": "A report is deleted with the story, reel or comment it’s about, or when the account that made it is deleted. Blocks are deleted when either account is.',\n      'Once card payments open, trainers’ billing records will be kept for 5 years, because tax law requires it.",
+  "restore": "With the owner centre and server notifications: 'Reports lose their details, including any note, a year after they are decided. Suspensions and blocks are kept while they last, even if the account is deleted, so a suspended person can’t come back by deleting their account. Afterwards, blocks lose their codes after 30 days, and a suspension’s details are removed after 3 years. A record of what people who work for Voltrix did is kept for 3 years, then made anonymous.' and 'A phone’s notification code is removed when you sign out on it, when you delete your account, and after 9 months without opening the app.' Once card payments open: 'Trainers’ billing records are kept for 5 years, because tax law requires it.'",
+  "why": "Reports and blocks cascade with the post, comment or account; no suspensions, staff log, notification codes or billing records exist."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Your rights",
+  "before": "title: 'Your rights',\n    intro: 'You can ask us, free of charge and in any way that suits you, to:',\n    points: [\n      'tell you whether we hold information about you, give you a copy of it, and tell you who has had access to it',\n      'correct or delete information that is wrong, out of date, incomplete or misleading, or that we shouldn’t have or no longer need',\n      'stop using your information in a particular way, if you object to it',\n      'stop sending you marketing, at any time',\n      'stop using your health information, by taking back your permission (this doesn’t undo what was done before)',\n      'We’ll answer within 30 days and confirm what we did. If your account is suspended, you can still ask us for a copy of your information, or for it to be deleted, by email.',\n      'We don’t make decisions about you by computer alone that have legal or similarly serious effects. Automatic checks may hide a post until a person reviews it.',\n      'You can also complain to the Information Regulator (details below).',\n    ],\n  }",
+  "after": "title: 'Your rights',\n    intro: 'You can ask us, free of charge and in any way that suits you, to:',\n    points: [\n      'tell you whether we hold information about you, give you a copy of it, and tell you who has had access to it',\n      'correct or delete information that is wrong, out of date, incomplete or misleading, or that we shouldn’t have or no longer need',\n      'stop using your information in a particular way, if you object to it',\n      'stop sending you marketing, at any time',\n      'stop using your health information and delete it, because you take back your permission (this doesn’t undo what was done before)',\n    ],\n    after: [\n      'We’ll answer within 30 days and confirm what we did.',\n      'We don’t make decisions about you by computer alone that have legal or similarly serious effects. When several people report a story, reel or comment, it is hidden automatically until we look at it.',\n      'You can also complain to the Information Regulator (details below).',\n    ],\n    contact: true,\n  }",
+  "restore": "With the owner centre's suspension, add after 'We’ll answer within 30 days and confirm what we did.': 'If your account is suspended, you can still ask us for a copy of your information, or for it to be deleted, by email.'",
+  "why": "The intro now completes every point; the stand-alone sentences sit under the list; there is no suspension."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Changing or removing things",
+  "before": "Take back your permission for health information in Settings. We then delete your health form, weight, measurements, progress photos, check-ins and food diary.",
+  "after": "Take back your permission for health information by removing your health form and deleting those entries, or ask us to delete them all.",
+  "restore": "When the consent sheet ships: 'Take back your permission for health information in Settings. We then delete your health form, weight, measurements, progress photos, check-ins and food diary.'",
+  "why": "There is no Settings switch for it."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Changing or removing things",
+  "before": "Choose which notifications come, hide message text, or set quiet hours in Settings, Notifications. Turn them off completely in your phone’s settings.",
+  "after": "Choose your session reminders in Settings, Notifications. Turn notifications off completely in your phone’s settings.",
+  "restore": "With server notifications: 'Choose which notifications come, hide message text, or set quiet hours in Settings, Notifications. Turn them off completely in your phone’s settings.'",
+  "why": "Settings, Notifications has only the reminder choice."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Changing or removing things",
+  "before": "Can’t get into the app? Ask us to delete your account using the contact details below, or on our account deletion page.',\n    ],\n  }",
+  "after": "Can’t get into the app? Ask us to delete your account.',\n    ],\n    contact: true,\n  }",
+  "restore": "When the deletion web page exists: 'Can’t get into the app? Ask us to delete your account using the contact details below, or on our account deletion page.'",
+  "why": "There is no account deletion page, and contact details are empty in private testing."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Keeping it safe",
+  "before": "we’ll tell the Information Regulator and you, by email and in the app, as soon as we reasonably can",
+  "after": "we’ll tell the Information Regulator and you as soon as we reasonably can",
+  "restore": "With email and in-app notices: 'we’ll tell the Information Regulator and you, by email and in the app, as soon as we reasonably can, ...'",
+  "why": "There is no in-app notice channel and no email provider for it yet."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Changes to this page",
+  "before": "When we change this page in a way that matters, we tell you in the app and by email first. If something new needs your permission, we ask for it again.",
+  "after": "When we change this page in a way that matters, we tell you before the change takes effect, and the app asks you to accept the new version. If something new needs your permission, we ask for it again.",
+  "restore": "With in-app notices and email: 'When we change this page in a way that matters, we tell you in the app and by email first. If something new needs your permission, we ask for it again.'",
+  "why": "No notice channel yet; the acceptance screen asks again."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Who is responsible",
+  "before": "To ask what we keep about you, to have something corrected or removed, to take back your permission or to complain, email us (or, while no email address is set, “contact Voltrix”, with no way to do so). To ask for records under the Promotion of Access to Information Act, contact us the same way.",
+  "after": "To ask what we keep about you, to have something corrected or removed, to take back your permission or to complain, contact us. To ask for records under the Promotion of Access to Information Act, contact us the same way.",
+  "restore": "Keep. The contact line fills itself in from BUSINESS.",
+  "why": "While BUSINESS.email is null the old line said 'contact Voltrix.' with no way to do it."
+ },
+ {
+  "doc": "Privacy Policy",
+  "section": "Who is responsible",
+  "before": "You can also complain to South Africa’s Information Regulator: inforegulator.org.za, POPIAComplaints@inforegulator.org.za, 010 023 5200 or toll-free 0800 017 160.",
+  "after": "You can also complain to South Africa’s Information Regulator: / inforegulator.org.za / POPIAComplaints@inforegulator.org.za / 010 023 5200 or toll-free 0800 017 160",
+  "restore": "Keep.",
+  "why": "The email address broke in the middle on a 360-point phone with larger text. Each detail now has its own selectable line, a size smaller, so the address fits on one line."
+ }
+]

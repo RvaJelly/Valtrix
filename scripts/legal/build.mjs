@@ -18,23 +18,35 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--check') opts.check = true;
-    else if (a === '--root' && argv[i + 1]) opts.root = resolve(argv[++i]);
-    else if (a === '--help' || a === '-h') opts.help = true;
+    else if (a === '--root') {
+      if (!argv[i + 1] || argv[i + 1].startsWith('--')) return { error: '--root needs a folder' };
+      opts.root = resolve(argv[++i]);
+    } else if (a === '--help' || a === '-h') opts.help = true;
     else return { error: `unknown option ${a}` };
   }
   return opts;
 }
 
-// Where two texts first differ, in a few short lines.
+// Where two texts first differ: the line, and the stretch of it around the first character that differs (a
+// paragraph is one long line, and the change may be near its end).
 function describeDifference(path, actual, expected) {
   if (actual === null) return [`  ${path}: missing`];
   const a = actual.split('\n');
   const b = expected.split('\n');
   let i = 0;
   while (i < a.length && i < b.length && a[i] === b[i]) i += 1;
-  const cut = (s) => (s === undefined ? '(end of file)' : JSON.stringify(s.length > 110 ? s.slice(0, 107) + '...' : s));
+  const [x, y] = [a[i] ?? '', b[i] ?? ''];
+  let col = 0;
+  while (col < x.length && col < y.length && x[col] === y[col]) col += 1;
+  const from = Math.max(0, col - 40);
+  const cut = (s) => {
+    if (s === undefined) return '(end of file)';
+    const part = s.slice(from, from + 100);
+    return JSON.stringify(`${from > 0 ? '...' : ''}${part}${from + 100 < s.length ? '...' : ''}`);
+  };
   return [
-    `  ${path}: first difference at line ${i + 1} (the file has ${a.length} lines, a fresh build ${b.length})`,
+    `  ${path}: first difference at line ${i + 1}, character ${col + 1} ` +
+      `(the file has ${a.length} lines, a fresh build ${b.length})`,
     `    file:  ${cut(a[i])}`,
     `    build: ${cut(b[i])}`,
   ];
@@ -63,8 +75,9 @@ async function main() {
     console.log(`Legal text: ${count} of ${files.size} files differ from a fresh build of scripts/legal/content:`);
     console.log(differ.join('\n'));
     console.log(
-      'To fix: run node scripts/legal/build.mjs and commit what it writes. Never edit these files by hand; ' +
-        'change scripts/legal/content and build again.',
+      'To fix: if you changed scripts/legal/content, run node scripts/legal/build.mjs and commit what it writes. ' +
+        'If one of these files was changed on purpose (by hand, or in a merge), first make the same change in ' +
+        'scripts/legal/content, because building puts back whatever the content says. Never edit these files by hand.',
     );
     return 1;
   }
@@ -78,9 +91,10 @@ async function main() {
       console.log(`  unchanged  ${path}`);
       continue;
     }
-    if (APP_FILES.includes(path)) {
+    // A file that wasn't there before (a build into an empty folder) is not a change to what the apps show.
+    if (APP_FILES.includes(path) && existing !== null) {
       appTextChanged = true;
-      if (existing !== null && !existing.includes(`export const TERMS_VERSION: string = '${TERMS_VERSION}';`)) {
+      if (!existing.includes(`export const TERMS_VERSION: string = '${TERMS_VERSION}';`)) {
         sameVersion = false;
       }
     }

@@ -15,7 +15,7 @@ Everything the Google Play, Apple App Store and Microsoft Store forms ask for, i
 | `declarations.md`   | Everything else the stores ask: ads, target age, health, encryption, categories and more.                                                                                                            |
 | `review-notes.md`   | Notes for the people who review the apps, with the demo accounts and where to find each feature.                                                                                                     |
 | `countries.md`      | Where to list the apps, now and later.                                                                                                                                                               |
-| `check.mjs`         | Checks every length limit and store rule. Run `node store/check.mjs` after any change to the text.                                                                                                   |
+| `check.mjs`         | Checks every length limit and store rule, that each proof in `claims.md` still holds, and that the numbers match the apps. Run `node store/check.mjs` after any change to the text or the apps.      |
 
 ## What to paste where
 
@@ -63,4 +63,4 @@ To print any one field ready to copy, run for example `node store/check.mjs --pr
 7. **After launch,** look at reports at least once a day. Apple expects reports about posts to be dealt with quickly (usually within 24 hours).
 8. **Screenshots** and Google Play's feature graphic are made separately; they aren't in this pack.
 
-If the apps change, update the text, update `claims.md`, and run `node store/check.mjs` again.
+If the apps change, update the text, update `claims.md`, and run `node store/check.mjs` again. It fails when a file named in `claims.md` no longer has the words or names its note quotes, or when a number in the text (50 built-in exercises, 12 currencies, eight accent colours, 12 weeks ahead, 18 or older) no longer matches the apps.

@@ -1,6 +1,6 @@
 # What the store text promises, and where the app does it
 
-Every claim in `store/listings/en.json` is listed here with the file that proves it, checked against the code at commit ff35ab3. `node store/check.mjs` also checks that every file named below still exists.
+Every claim in `store/listings/en.json` is listed here with the file that proves it, checked against the code at commit ff35ab3. `node store/check.mjs` also checks that every file named below still exists, and that it still has the words, constants and web addresses its note names in brackets.
 
 Where a claim appears: **P** Google Play, **A** Apple App Store, **M** Microsoft Store (the web app).
 

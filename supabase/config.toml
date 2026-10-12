@@ -24,3 +24,8 @@ verify_jwt = false
 [functions.send-push]
 verify_jwt = false
 
+# Owner centre (Voltrix Coach and Voltrix). Unlike the three above it keeps Supabase's login check: only
+# a signed-in person reaches the code, which then asks the database whether they are the owner.
+# `supabase functions deploy` reads this; deploying another way must leave JWT verification on.
+[functions.owner-actions]
+verify_jwt = true

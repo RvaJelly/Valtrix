@@ -6,7 +6,9 @@
 // migration), so the function is deployed without Supabase's login check
 // (verify_jwt = false in supabase/config.toml) and checks that key instead. It
 // only ever removes stories that have already expired, and calling it again just
-// finds nothing left to do.
+// finds nothing left to do. Stories someone reported that the owner hasn't decided
+// on yet stay for up to 30 days (reported_story_ids), so Owner centre can show
+// what was reported; they are out of every feed anyway, having expired.
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
@@ -33,17 +35,18 @@ Deno.serve(async (req) => {
 
   // Only stories that had already expired when this run started.
   const cutoff = new Date().toISOString();
+  // PGRST202: the owner centre migration isn't there yet, so nothing is held.
+  const held = await supabase.rpc('reported_story_ids');
+  if (held.error && held.error.code !== 'PGRST202') return reply({ error: held.error.message }, 500);
+  const keep = ((held.data ?? []) as { id: string }[]).map((r) => r.id);
+  const notHeld = keep.length ? `(${keep.join(',')})` : null;
   let stories = 0;
   let files = 0;
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
-    const { data, error } = await supabase
-      .from('posts')
-      .select('id, media_path')
-      .eq('kind', 'story')
-      .lt('expires_at', cutoff)
-      .order('expires_at')
-      .limit(BATCH);
+    let query = supabase.from('posts').select('id, media_path').eq('kind', 'story').lt('expires_at', cutoff);
+    if (notHeld) query = query.not('id', 'in', notHeld);
+    const { data, error } = await query.order('expires_at').limit(BATCH);
     if (error) return reply({ error: error.message, stories, files }, 500);
     if (!data.length) break;
 

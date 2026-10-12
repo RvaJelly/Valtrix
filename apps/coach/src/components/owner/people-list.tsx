@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
@@ -91,8 +91,17 @@ export function PeopleList() {
     );
   }, [query, filter]);
 
+  // Again on every visit, so someone suspended a moment ago shows as suspended, and for each new search or
+  // filter. The first load doesn't wait for focus, which a page opened straight from a link may never get.
+  const focused = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      focused.current = true;
+      load();
+    }, [load]),
+  );
   useEffect(() => {
-    load();
+    if (!focused.current) load();
   }, [load]);
 
   async function loadMore() {
@@ -125,8 +134,8 @@ export function PeopleList() {
       <SearchField
         value={search}
         onChangeText={setSearch}
-        placeholder="Search name, email or business"
-        accessibilityLabel="Search name, email or business"
+        placeholder="Name, email or business"
+        accessibilityLabel="Search by name, email or business"
         autoCapitalize="none"
         autoCorrect={false}
         testID="people-search"

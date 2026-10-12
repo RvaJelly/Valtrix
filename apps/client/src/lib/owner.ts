@@ -243,6 +243,9 @@ export type ReportRow = {
 export type Report = Omit<ReportRow, 'subject_name' | 'subject_status' | 'target_exists' | 'target_hidden'> & {
   items: { reason: string; note: string | null; created_at: string; reporter_id: string | null; reporter: string }[];
   subject_label: string | null;
+  // Whether what was reported is still there, and hidden (missing from a server before these came).
+  target_exists?: boolean;
+  target_hidden?: boolean;
 };
 
 export type BlockRow = {
@@ -333,8 +336,14 @@ export const ownerPerson = (id: string) => call<Person>('owner_person', { p_pers
 export const ownerPersonContent = (id: string, kind: ContentKind, before?: string | null) =>
   call<ContentItem[]>('owner_person_content', { p_person: id, p_kind: kind, p_before: before ?? null });
 
-export const ownerReports = (status: 'open' | 'done', before?: string | null) =>
-  call<ReportRow[]>('owner_reports', { p_status: status, p_before: before ?? null, p_limit: 50 });
+// `subject`: only the reports about one person, all of them rather than those among the newest 50.
+export const ownerReports = (status: 'open' | 'done', before?: string | null, subject?: string | null) =>
+  call<ReportRow[]>('owner_reports', {
+    p_status: status,
+    p_before: before ?? null,
+    p_limit: 50,
+    ...(subject ? { p_subject: subject } : {}),
+  });
 
 export const ownerReport = (id: string) => call<Report>('owner_report', { p_report: id });
 
@@ -469,9 +478,11 @@ export async function ownerAction<T = unknown>(
   const { data, error } = await supabase.functions.invoke('owner-actions', { body: { action, ...body } });
   if (error) {
     // A refusal carries the server's own sentence and code ('mfa', '42501', a voltrix_ marker).
-    const context = (error as { context?: { json?: () => Promise<unknown> } }).context;
+    // Anything else is the library's own English ("Edge Function returned a non-2xx status code"), never shown:
+    // a function that isn't there yet (404) isn't ready, and the rest is the connection or a passing fault.
+    const context = (error as { context?: { status?: number; json?: () => Promise<unknown> } }).context;
     const reply = (await context?.json?.().catch(() => null)) as { error?: string; code?: string } | null;
-    const words = reply?.error ? curly(reply.error) : plainError(error);
+    const words = reply?.error ? curly(reply.error) : context?.status === 404 ? NOT_READY : plainError(null);
     throw new OwnerError(words, reply?.code ?? null);
   }
   const answer = data as OwnerReply<T> | null;

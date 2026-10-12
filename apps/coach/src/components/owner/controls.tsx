@@ -90,6 +90,23 @@ export function ControlsView({ app }: { app: 'coach' | 'client' }) {
     await save('maintenance', { maintenance: true }, 'Maintenance is on');
   }
 
+  // Turning this on is a lock-out too, so it asks first, the same as maintenance.
+  async function unknownBuilds(on: boolean, people: number) {
+    if (on) {
+      haptic.warning();
+      if (!(await ownerConfirm('action', 'Ask older versions to update'))) return;
+      const sure = await confirm(
+        'Ask older versions to update?',
+        people > 0
+          ? `${people} ${people === 1 ? 'person' : 'people'} used an older version this week. They’ll see the update screen.`
+          : 'Anyone on an older version will see the update screen.',
+        'Turn on',
+      );
+      if (!sure) return;
+    }
+    await save('unknown', { block_unknown_builds: on });
+  }
+
   if (!c) {
     return (
       <OwnerPage testID="owner-controls">
@@ -149,7 +166,7 @@ export function ControlsView({ app }: { app: 'coach' | 'client' }) {
               wrap
               testIDPrefix="controls-back-"
             />
-            <Footnote>Words only: maintenance stays on until you turn it off.</Footnote>
+            <Footnote>This only changes the message. Maintenance stays on until you turn it off.</Footnote>
           </View>
         </View>
       </Section>
@@ -162,20 +179,21 @@ export function ControlsView({ app }: { app: 'coach' | 'client' }) {
               label={b.label}
               value={Number(c[b.field] ?? 0)}
               inUse={c.builds_30d[b.key] ?? {}}
+              latest={c.latest_builds?.[b.key] ?? null}
               mine={myKey === b.key ? mine : null}
               onSave={(n) => save(b.key, { [b.field]: n } as Partial<AppControls>)}
               testID={`controls-build-${b.key}`}
             />
           ))}
           <ToggleRow
-            title="Ask apps from before this update to update"
+            title="Ask older versions to update"
             subtitle={
               c.unknown_build_people_7d > 0
-                ? `${c.unknown_build_people_7d} ${c.unknown_build_people_7d === 1 ? 'person' : 'people'} used an older app this week. They’ll see the update screen.`
-                : 'Nobody used an older app this week.'
+                ? `${c.unknown_build_people_7d} ${c.unknown_build_people_7d === 1 ? 'person' : 'people'} used an older version this week. They’ll see the update screen.`
+                : 'Nobody used an older version this week.'
             }
             value={c.block_unknown_builds}
-            onChange={(v) => save('unknown', { block_unknown_builds: v })}
+            onChange={(v) => unknownBuilds(v, c.unknown_build_people_7d)}
             disabled={busy === 'unknown'}
             testID="controls-unknown-builds"
           />
@@ -230,7 +248,7 @@ export function ControlsView({ app }: { app: 'coach' | 'client' }) {
             disabled={c.aal !== 'aal2' || busy === 'mfa'}
             testID="controls-mfa"
           />
-          {c.aal !== 'aal2' ? <Footnote>Set up an authenticator app in Settings, Account first.</Footnote> : null}
+          {c.aal !== 'aal2' ? <Footnote>Authenticator set-up comes in a later update.</Footnote> : null}
         </View>
       </Section>
 
@@ -309,11 +327,14 @@ function SavedField({
   );
 }
 
-// "Oldest build allowed" with − and +, saved a moment after the last tap.
+// "Oldest build allowed" with − and +, saved a moment after the last tap. + stops at the newest build any phone
+// has used (or the value already saved, if that's higher), so one stray tap can't ask everyone to update to a
+// build that doesn't exist yet.
 function BuildRow({
   label,
   value,
   inUse,
+  latest,
   mine,
   onSave,
   testID,
@@ -321,6 +342,7 @@ function BuildRow({
   label: string;
   value: number;
   inUse: Record<string, number>;
+  latest: number | null;
   mine: number | null;
   onSave: (n: number) => Promise<boolean>;
   testID?: string;
@@ -347,6 +369,7 @@ function BuildRow({
     .filter(([b]) => Number.isFinite(b))
     .sort((a, b) => a[0] - b[0]);
   const older = builds.filter(([b]) => b < shown).reduce((sum, [, n]) => sum + n, 0);
+  const top = Math.max(latest ?? 0, value);
 
   return (
     <Card style={{ gap: Spacing.two }} testID={testID}>
@@ -376,7 +399,8 @@ function BuildRow({
             icon="add"
             variant="tonal"
             label={`Raise the oldest build for ${label}`}
-            onPress={() => setShown((n) => n + 1)}
+            disabled={shown >= top}
+            onPress={() => setShown((n) => Math.min(top, n + 1))}
           />
         </View>
       </View>

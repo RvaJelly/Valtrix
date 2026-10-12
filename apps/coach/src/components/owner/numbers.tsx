@@ -43,7 +43,7 @@ const GROUPS: { title: string; rows: Row[] }[] = [
       ['Reels this week', 'reels_7d'],
       ['Stories showing', 'stories_live'],
       ['Comments this week', 'comments_7d'],
-      ['Messages to everyone showing', 'announcements_live'],
+      ['Announcements showing', 'announcements_live'],
     ],
   },
 ];

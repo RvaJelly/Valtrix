@@ -69,7 +69,7 @@ export function OwnerHome() {
     },
     {
       icon: 'megaphone-outline',
-      title: 'Messages to everyone',
+      title: 'Announcements',
       value: n?.announcements_live ? `${n.announcements_live} showing` : undefined,
       href: '/owner/announcements',
       testID: 'owner-announcements',
@@ -122,8 +122,8 @@ export function OwnerHome() {
       <SearchField
         value={search}
         onChangeText={setSearch}
-        placeholder="Find anyone by name, business or email"
-        accessibilityLabel="Find anyone by name, business or email"
+        placeholder="Name, email or business"
+        accessibilityLabel="Find anyone by name, email or business"
         returnKeyType="search"
         onSubmitEditing={() => {
           const q = search.trim();

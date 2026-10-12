@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, useWindowDimensions, View } from 'react-native';
 
 import { Chips } from '@/components/chips';
 import {
@@ -40,13 +40,13 @@ import { dayMonthShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { curly, ownerBlock, ownerBlocklist, ownerUnblock, type BlockRow } from '@/lib/owner';
 import { ownerConfirm } from '@/lib/owner-confirm';
-import { addDays } from '@/lib/owner-rules';
+import { addDays, endOfDay } from '@/lib/owner-rules';
 
 // Blocked (design 8.10): emails, numbers and phones that can't sign up or sign in, the ones that came with a
 // suspension and the ones the owner added by hand. Identical in both apps.
 
 type Kind = 'email' | 'phone' | 'device';
-const KINDS: Record<Kind, string> = { email: 'Emails', phone: 'Numbers', device: 'Phones' };
+const KINDS: Record<Kind, string> = { email: 'Emails', phone: 'Phone numbers', device: 'Phones' };
 const ICONS: Record<Kind, IconName> = {
   email: 'mail-outline',
   phone: 'call-outline',
@@ -67,6 +67,10 @@ export function BlockedList() {
   const [adding, setAdding] = useState(false);
   const [suspend, setSuspend] = useState<SuspendStart | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  // On a narrow phone or with large text, Unblock goes under the words, so an address isn't squeezed into a
+  // few letters a line.
+  const { width, fontScale } = useWindowDimensions();
+  const stacked = fontScale > 1.15 || width < 380;
 
   useEffect(() => {
     const timer = setTimeout(() => setQuery(search.trim()), 400);
@@ -108,7 +112,7 @@ export function BlockedList() {
 
   const header = (
     <View style={styles.header}>
-      <Button title="Block an email or number" icon="add" onPress={() => setAdding(true)} testID="blocked-add" />
+      <Button title="Add a block" icon="add" onPress={() => setAdding(true)} testID="blocked-add" />
       <SearchField
         value={search}
         onChangeText={setSearch}
@@ -135,44 +139,58 @@ export function BlockedList() {
         keyExtractor={(r) => r.id}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={header}
-        renderItem={({ item, index }) => (
-          <View style={groupedItem(index, rows.length)}>
-            <ListRow
-              title={item.hint ?? KINDS[item.kind]}
-              subtitle={[
-                item.ban_id && item.person_label ? `With ${item.person_label}’s suspension` : 'Added by you',
-                item.active ? untilWords(item.until) : null,
-                item.reason && !item.ban_id ? curly(item.reason) : null,
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-              subtitleLines={2}
-              leading={<IconTile icon={ICONS[item.kind]} />}
-              status={
-                item.active ? undefined : (
-                  <Text variant="footnote" tone="tertiary">
-                    Ended
-                  </Text>
-                )
-              }
-              trailing={
-                item.active ? (
-                  <Button
-                    title="Unblock"
-                    variant="secondary"
-                    size="small"
-                    loading={busy === item.id}
-                    onPress={() => unblock(item)}
-                    testID={`blocked-unblock-${item.id}`}
-                  />
-                ) : undefined
-              }
-              chevron={false}
-              last={index === rows.length - 1}
-              testID={`blocked-${item.id}`}
+        renderItem={({ item, index }) => {
+          const words = [
+            item.ban_id && item.person_label ? `With ${item.person_label}’s suspension` : 'Added by you',
+            item.active ? untilWords(item.until) : null,
+            item.reason && !item.ban_id ? curly(item.reason) : null,
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          const unblockButton = item.active ? (
+            <Button
+              title="Unblock"
+              variant="secondary"
+              size="small"
+              loading={busy === item.id}
+              onPress={() => unblock(item)}
+              testID={`blocked-unblock-${item.id}`}
             />
-          </View>
-        )}
+          ) : null;
+          return (
+            <View style={groupedItem(index, rows.length)}>
+              <ListRow
+                title={item.hint ?? KINDS[item.kind]}
+                titleLines={stacked ? 3 : 1}
+                subtitle={
+                  stacked && unblockButton ? (
+                    <View style={styles.stacked}>
+                      <Text variant="footnote" tone="secondary">
+                        {words}
+                      </Text>
+                      {unblockButton}
+                    </View>
+                  ) : (
+                    words
+                  )
+                }
+                subtitleLines={2}
+                leading={<IconTile icon={ICONS[item.kind]} />}
+                status={
+                  item.active ? undefined : (
+                    <Text variant="footnote" tone="tertiary">
+                      Ended
+                    </Text>
+                  )
+                }
+                trailing={stacked ? undefined : (unblockButton ?? undefined)}
+                chevron={false}
+                last={index === rows.length - 1}
+                testID={`blocked-${item.id}`}
+              />
+            </View>
+          );
+        }}
         ListEmptyComponent={
           data ? (
             query ? (
@@ -280,8 +298,8 @@ function BlockBody({
       const until =
         length === 'lifted'
           ? null
-          : length === 'date'
-            ? `${day}T22:00:00.000Z`
+          : length === 'date' && day
+            ? endOfDay(day)
             : new Date(Date.now() + (length === '7d' ? 7 : 30) * 86_400_000).toISOString();
       const reply = await ownerBlock(kind, value, why, until);
       haptic.success();
@@ -363,7 +381,7 @@ function BlockBody({
             keyboardType={kind === 'email' ? 'email-address' : 'phone-pad'}
             autoCapitalize="none"
             autoCorrect={false}
-            placeholder={kind === 'email' ? 'name@example.com' : '082 123 4567'}
+            placeholder={kind === 'email' ? 'name@example.com' : '+27 82 123 4567'}
             testID="block-value"
           />
           <View style={{ gap: Spacing.two }}>
@@ -431,5 +449,9 @@ const styles = themed(() => ({
   header: {
     gap: Spacing.three,
     paddingBottom: Spacing.three,
+  },
+  stacked: {
+    gap: Spacing.two,
+    alignItems: 'flex-start',
   },
 }));

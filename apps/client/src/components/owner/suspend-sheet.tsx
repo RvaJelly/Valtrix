@@ -380,7 +380,7 @@ function SuspendBody({
             testID="warn-words"
           />
           <DayRow
-            label={'A suspension may follow\u00A0from'}
+            label={'Give them\u00A0until'}
             day={noticeDay}
             onPress={() => setPicking('notice')}
             testID="warn-day"
@@ -420,7 +420,7 @@ function SuspendBody({
               testID="suspend-length"
             />
             <DayRow
-              label={form.length === 'same' ? 'Ends' : 'Other end'}
+              label={form.length === 'same' ? 'Ends' : 'Pick an end date'}
               day={form.length === 'date' ? form.day : null}
               value={form.length === 'same' ? when(person.ban?.until) : form.length === 'date' ? undefined : 'Choose'}
               onPress={() => setPicking('end')}
@@ -552,7 +552,7 @@ function SuspendBody({
       {path?.kind === 'warn' ? (
         <DaySheet
           visible={picking === 'notice'}
-          title="A suspension may follow from"
+          title="Give them until"
           from={path.noticeDay}
           to={addDays(path.noticeDay, 365)}
           value={noticeDay}
@@ -661,24 +661,19 @@ function WarnBody({
         testID="warn-words"
       />
       <ToggleRow
-        title="Give a date"
+        title="Set a deadline"
         subtitle={giveDate ? undefined : 'The warning says a suspension may follow, without a date.'}
         value={giveDate}
         onChange={setGiveDate}
         testID="warn-give-date"
       />
       {giveDate ? (
-        <DayRow
-          label={'A suspension may follow\u00A0from'}
-          day={day}
-          onPress={() => setPicking(true)}
-          testID="warn-day"
-        />
+        <DayRow label={'Give them\u00A0until'} day={day} onPress={() => setPicking(true)} testID="warn-day" />
       ) : null}
       <Footnote>{`${first} reads this in Messages from Voltrix.`}</Footnote>
       <DaySheet
         visible={picking}
-        title="A suspension may follow from"
+        title="Give them until"
         from={earliest}
         to={addDays(earliest, 365)}
         value={day}

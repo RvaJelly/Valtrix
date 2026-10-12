@@ -81,7 +81,8 @@ export function sentence(r: AuditRow): string {
     const device = String(r.details?.kind ?? r.details?.hit ?? '').includes('device');
     return `Voltrix refused a sign-in ${device ? 'on a blocked phone' : 'with a blocked email address'}${r.target_label ? ` (${target})` : ''}`;
   }
-  if (r.action === 'free_access_off' && r.actor_kind !== 'owner') return `Free access ended for ${target} (nightly)`;
+  if (r.action === 'free_access_off' && r.actor_kind !== 'owner')
+    return `Free access ended for ${target} (automatically)`;
   const what = WHAT[r.action] ?? `${r.action.replace(/_/g, ' ')}${r.target_label ? ` · {t}` : ''}`;
   return `${who(r)} ${what.replace('{t}', target)}`;
 }
@@ -108,7 +109,7 @@ const KEY_WORDS: Record<string, string> = {
   blocked_phone: 'Numbers blocked',
   blocked_devices: 'Phones blocked',
   reporters_told: 'People who reported, told',
-  sessions: 'Logins ended',
+  sessions: 'Signed out everywhere',
   kind: 'Kind',
   kept_copy: 'Copy kept for the police',
   caption: 'Caption',
@@ -280,7 +281,7 @@ function EntrySheet({ row, onClose }: { row: AuditRow | null; onClose: () => voi
     ...(shown.target_label ? ([['About', curly(shown.target_label)]] as [string, string][]) : []),
     ...(shown.reason ? ([['Why', curly(shown.reason)]] as [string, string][]) : []),
     ...details.map(([k, v]) => [KEY_WORDS[k] ?? k.replace(/_/g, ' '), valueWords(k, v)] as [string, string]),
-    ['Entry', String(shown.id)],
+    ['Log number', String(shown.id)],
   ];
   return (
     <Sheet visible={!!row} onClose={onClose} title={sentence(shown)}>
@@ -299,7 +300,7 @@ function EntrySheet({ row, onClose }: { row: AuditRow | null; onClose: () => voi
           />
         ))}
       </Group>
-      <Footnote>Entries can’t be changed or removed.</Footnote>
+      <Footnote>Entries can’t be changed. After 3 years, names and details are taken out.</Footnote>
       <Button title="Done" variant="secondary" onPress={onClose} testID="activity-done" />
     </Sheet>
   );

@@ -381,8 +381,15 @@ export type Length = '1d' | '7d' | '30d' | 'lifted' | 'date';
 export const defaultLength = (code: ReasonCode): Length =>
   code === 'child_safety' || code === 'underage' ? 'lifted' : '7d';
 
+// The start of the day after `day` ('YYYY-MM-DD') on this phone's clock, as ISO: a day the owner picks lasts
+// to its end where the owner is.
+export function endOfDay(day: string): string {
+  const [y, m, d] = day.split('-').map(Number);
+  return new Date(y, m - 1, d + 1).toISOString();
+}
+
 // The end to send as `until` (ISO), or null for "until you lift it". `date` is a day the owner picked: the
-// suspension ends at the start of the next day in South Africa (22:00 UTC the same day).
+// suspension ends when that day ends on the owner's phone.
 export function untilFor(length: Length, nowMs: number, date?: string | null): string | null {
   const hour = 3600 * 1000;
   switch (length) {
@@ -396,7 +403,7 @@ export function untilFor(length: Length, nowMs: number, date?: string | null): s
       return null;
     case 'date':
       if (!date) throw new Error('Pick a day.');
-      return `${date}T22:00:00.000Z`;
+      return endOfDay(date);
   }
 }
 

@@ -104,7 +104,12 @@ function reportIcon(r: AnyReport): IconName {
   }
 }
 
-const reasonWords = (codes: string[]) => [...new Set(codes)].map(reportLabel).join(', ');
+// "A threat of violence, harassment or bullying": one list, so only its first word has a capital.
+const reasonWords = (codes: string[]) =>
+  [...new Set(codes)]
+    .map(reportLabel)
+    .map((label, i) => (i === 0 ? label : label.charAt(0).toLowerCase() + label.slice(1)))
+    .join(', ');
 
 const DECISION: Record<string, { label: string; tone: 'danger' | 'neutral' | 'muted' }> = {
   removed: { label: 'Removed', tone: 'danger' },
@@ -118,12 +123,16 @@ export function ReportsList() {
   const params = useLocalSearchParams<{ subject?: string; name?: string }>();
   const [status, setStatus] = useState<'open' | 'done'>('open');
   const [subject, setSubject] = useState(params.subject ?? null);
-  const load = useCallback(async () => ({ status, rows: await ownerReports(status) }), [status]);
+  const load = useCallback(
+    async () => ({ status, subject, rows: await ownerReports(status, null, subject) }),
+    [status, subject],
+  );
   const { data: loaded, error, reload } = useOwnerData(load);
-  // What is on screen belongs to the chosen tab (the other tab's rows stay until the new ones come).
-  const data = loaded?.status === status ? loaded.rows : null;
+  // What is on screen belongs to the chosen tab and person (the old rows stay until the new ones come).
+  const data = loaded?.status === status && loaded.subject === subject ? loaded.rows : null;
+  // The Open count is everyone's, so it only changes when the list isn't one person's.
   const [openCount, setOpenCount] = useState<number | null>(null);
-  if (status === 'open' && data && data.length !== openCount) setOpenCount(data.length);
+  if (status === 'open' && !subject && data && data.length !== openCount) setOpenCount(data.length);
   const rows = (data ?? []).filter((r) => !subject || r.subject_id === subject);
 
   const header = (
@@ -251,14 +260,15 @@ function ReportRowView({ row, last }: { row: ReportRow; last: boolean }) {
 
 type Loaded = { report: Report; row: ReportRow | null; person: Person | null };
 
-// Kind words and where to get help in South Africa, for a self-harm report. The helpline numbers must be
-// checked before this ships (SADAG's Suicide Crisis Helpline and SMS line).
+// Kind words and where to get help wherever the person is, for a self-harm report. The South African numbers
+// were checked against sadag.org (Suicide Crisis Helpline and SMS line).
 const CHECK_IN: Omit<MessageStart, 'person'> = {
   title: 'Checking in',
   body:
     'Someone was worried about you after something on Voltrix, so we wanted to check in. If you’re going ' +
-    'through a hard time, you don’t have to face it alone. You can talk to someone free, any time: SADAG’s ' +
-    'Suicide Crisis Helpline on 0800 567 567, or SMS 31393. If you’re in danger right now, call 10111 or 112.',
+    'through a hard time, you don’t have to face it alone. You can find a free, confidential helpline ' +
+    'wherever you are at findahelpline.com. In South Africa, call SADAG’s Suicide Crisis Helpline free on ' +
+    '0800 567 567, any time, or SMS 31393. If you’re in danger right now, call your local emergency number.',
 };
 
 export function ReportView() {
@@ -266,9 +276,11 @@ export function ReportView() {
   const toast = useToast();
   const load = useCallback(async (): Promise<Loaded> => {
     const report = await ownerReport(String(id));
-    // Whether it is still there and hidden comes with the inbox's rows.
+    // Whether it is still there and hidden comes with the report itself; a server from before that answers
+    // through the inbox's rows.
+    const known = report.target_exists !== undefined;
     const [rows, person] = await Promise.all([
-      report.status === 'open' ? ownerReports('open').catch(() => []) : Promise.resolve([] as ReportRow[]),
+      report.status === 'open' && !known ? ownerReports('open').catch(() => []) : Promise.resolve([] as ReportRow[]),
       report.subject_id ? ownerPerson(report.subject_id).catch(() => null) : Promise.resolve(null),
     ]);
     return { report, row: rows.find((r) => r.id === report.id) ?? null, person };
@@ -310,8 +322,8 @@ export function ReportView() {
   const first = firstName(subjectName);
   const any: AnyReport = { ...r, subject_name: subjectName };
   const isContent = r.target_kind === 'post' || r.target_kind === 'comment';
-  const exists = row ? row.target_exists : isContent ? open : !!person;
-  const hidden = row?.target_hidden ?? false;
+  const exists = r.target_exists ?? (row ? row.target_exists : isContent ? open : !!person);
+  const hidden = r.target_hidden ?? row?.target_hidden ?? false;
   const reporters = new Set(r.items.map((i) => i.reporter_id).filter(Boolean)).size;
   const selfHarmOnly = r.reasons.length > 0 && r.reasons.every((c) => c === 'self_harm');
   const selfHarm = r.reasons.includes('self_harm');
@@ -551,7 +563,7 @@ export function ReportView() {
               {person && !person.is_owner && !selfHarmOnly ? (
                 <Button
                   title={person.ban ? `Change ${first}’s suspension…` : `Suspend ${first}…`}
-                  variant="secondary"
+                  variant={isContent ? 'secondary' : 'destructive'}
                   onPress={() => setSuspend({ personId: person.id, code: reasonFromReports(r.reasons) })}
                   disabled={busy}
                   testID="report-suspend"
@@ -574,7 +586,7 @@ export function ReportView() {
                 testID="report-keep"
               />
               {isContent ? (
-                <Footnote style={{ textAlign: 'center' }}>Only new reports count after this.</Footnote>
+                <Footnote style={{ textAlign: 'center' }}>This report closes. New reports will bring it back.</Footnote>
               ) : null}
             </>
           )}

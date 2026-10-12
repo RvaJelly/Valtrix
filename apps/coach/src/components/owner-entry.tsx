@@ -1,4 +1,5 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
 
 import { CountBadge } from '@/components/count-badge';
 import { Group, IconTile, ListRow } from '@/components/ui';
@@ -7,7 +8,13 @@ import { useOwnerAlerts } from '@/lib/owner-alerts';
 // The Voltrix owner's way into the Owner centre, in Settings (and on Voltrix Coach's Home): open reports as
 // a monochrome badge, and how many are urgent. Identical in both apps.
 export function OwnerCentreRow({ inGroup }: { inGroup?: boolean }) {
-  const { open, urgent } = useOwnerAlerts();
+  const { open, urgent, refresh } = useOwnerAlerts();
+  // Fresh counts each time Settings or Home shows again, after reports were handled in the Owner centre.
+  useFocusEffect(
+    useCallback(() => {
+      refresh();
+    }, [refresh]),
+  );
   const row = (
     <ListRow
       title="Owner centre"

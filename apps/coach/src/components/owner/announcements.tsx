@@ -47,7 +47,7 @@ import {
 } from '@/lib/owner';
 import { addDays } from '@/lib/owner-rules';
 
-// Messages to everyone (design 8.12): news at the top of Home in one app or both, for a few days. Identical
+// Announcements (design 8.12): news at the top of Home in one app or both, for a few days. Identical
 // in both apps.
 
 const AUDIENCE: Record<Audience, string> = { everyone: 'Both apps', coach: 'Voltrix Coach', client: 'Voltrix' };
@@ -224,8 +224,13 @@ function EditorBody({
   const [title, setTitle] = useState(item ? curly(item.title) : '');
   const [body, setBody] = useState(item ? curly(item.body) : '');
   const [startsNow, setStartsNow] = useState(!item || live);
-  const [startDay, setStartDay] = useState(item && !live ? item.starts_at.slice(0, 10) : today);
-  const [startTime, setStartTime] = useState('09:00');
+  // A scheduled message opens on its own day and time, in South Africa time like the chips, so saving a typo fix
+  // doesn't move it. A time that isn't one of the chips joins them.
+  const saStart = item && !live ? new Date(Date.parse(item.starts_at) + 7_200_000).toISOString() : null;
+  const ownTime = saStart?.slice(11, 16) ?? null;
+  const times = ownTime && !TIMES.includes(ownTime) ? [...TIMES, ownTime].sort() : TIMES;
+  const [startDay, setStartDay] = useState(saStart?.slice(0, 10) ?? today);
+  const [startTime, setStartTime] = useState(ownTime ?? '09:00');
   const [ends, setEnds] = useState<Ends>(item ? 'keep' : '7d');
   const [endDay, setEndDay] = useState<string | null>(null);
   const [picking, setPicking] = useState<'start' | 'end' | null>(null);
@@ -291,7 +296,7 @@ function EditorBody({
         <>
           <ErrorText testID="announcement-error">{error}</ErrorText>
           <Button
-            title={item ? 'Save' : 'Show it'}
+            title={item ? 'Save' : startsNow ? 'Show it' : 'Schedule it'}
             size="large"
             loading={busy}
             disabled={stopping}
@@ -364,13 +369,14 @@ function EditorBody({
                   testID="announcement-start-day"
                 />
                 <Chips
-                  options={Object.fromEntries(TIMES.map((t) => [t, t]))}
+                  options={Object.fromEntries(times.map((t) => [t, t]))}
                   value={startTime}
                   onChange={(t) => t && setStartTime(t)}
                   wrap
                   background={Colors.surfaceHigh}
                   testIDPrefix="announcement-time-"
                 />
+                <Footnote>Times are South Africa time.</Footnote>
               </>
             )}
           </>

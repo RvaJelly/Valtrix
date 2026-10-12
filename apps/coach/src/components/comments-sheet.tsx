@@ -474,7 +474,8 @@ export function CommentsSheet({
                 <View style={styles.grabber} />
                 {step === 'menu' ? (
                   <Group>
-                    {chosen.can_delete ? (
+                    {/* The owner takes down someone else's comment with Remove, which the activity log records. */}
+                    {chosen.can_delete && (chosen.is_mine || !owner) ? (
                       <Option
                         icon="trash-outline"
                         label="Delete comment"

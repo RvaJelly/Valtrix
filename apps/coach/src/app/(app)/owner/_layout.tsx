@@ -90,7 +90,7 @@ export default function OwnerLayout() {
       <Stack.Screen name="reports" options={{ title: 'Reports' }} />
       <Stack.Screen name="report/[id]" options={{ title: 'Report' }} />
       <Stack.Screen name="blocked" options={{ title: 'Blocked' }} />
-      <Stack.Screen name="announcements" options={{ title: 'Messages to everyone' }} />
+      <Stack.Screen name="announcements" options={{ title: 'Announcements' }} />
       <Stack.Screen name="controls" options={{ title: 'Controls' }} />
       <Stack.Screen name="activity" options={{ title: 'Activity log' }} />
     </Stack>

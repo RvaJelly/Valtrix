@@ -390,7 +390,7 @@ export function PersonView() {
         <Notice tone={warningRunning.notice_until <= today ? 'warning' : 'neutral'}>
           {warningRunning.notice_until <= today
             ? `Warned ${dayMonthShort(new Date(warningRunning.sent_at))} · The warning’s date has passed`
-            : `Warned ${dayMonthShort(new Date(warningRunning.sent_at))} · A suspension may follow from ${dayWords(warningRunning.notice_until)}`}
+            : `Warned ${dayMonthShort(new Date(warningRunning.sent_at))} · Has until ${dayWords(warningRunning.notice_until)}`}
         </Notice>
       ) : null}
 

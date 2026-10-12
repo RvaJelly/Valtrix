@@ -234,12 +234,11 @@ function DeleteBody({
 const APP_NAME = { coach: 'Voltrix Coach', client: 'Voltrix' } as const;
 const PLATFORM = { android: 'Android', ios: 'iPhone', web: 'Web browser' } as const;
 
-// "Samsung SM-A155F · Android", "iPhone 13" (no "· iPhone" after a model that already says it).
+// "Samsung SM-A155F", "iPhone 13", or the system's name when the phone didn't say its model. The system goes
+// first in the detail line, so the title never ends in a dangling dot when it wraps.
 export function phoneTitle(d: DeviceRow) {
   if (d.platform === 'web') return 'Web browser';
-  const kind = PLATFORM[d.platform];
-  if (!d.model) return kind;
-  return d.model.toLowerCase().includes(kind.toLowerCase()) ? d.model : `${d.model} · ${kind}`;
+  return d.model?.trim() || PLATFORM[d.platform];
 }
 
 // "today", "yesterday", "3 days ago", "on 12 Oct"
@@ -257,6 +256,7 @@ function lastUsed(iso: string) {
 // "Voltrix Coach build 24 · Last used today · Also used by 1 other account"
 export function phoneDetail(d: DeviceRow) {
   return [
+    d.platform !== 'web' && d.model?.trim() ? PLATFORM[d.platform] : null,
     `${APP_NAME[d.app]}${d.build ? ` build ${d.build}` : ''}`,
     `Last used ${lastUsed(d.last_seen_at)}`,
     d.shared_with > 0 ? `Also used by ${d.shared_with} other ${d.shared_with === 1 ? 'account' : 'accounts'}` : null,

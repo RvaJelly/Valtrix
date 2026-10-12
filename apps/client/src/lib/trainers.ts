@@ -1,6 +1,7 @@
 import type { Coords } from '@/lib/location';
 import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
+import { PAGE_DAYS, readWeek, type WeekPage } from '@/lib/trainer-week';
 
 // A trainer the signed-in client is linked to (they accepted the trainer's invite).
 // 'archived' means the trainer archived them: nothing is shared until the trainer makes
@@ -267,6 +268,27 @@ export async function listTrainersForMe(): Promise<ListedTrainer[]> {
   const listed = await listTrainersV2();
   if (listed) return listed;
   return (await listTrainers()).map((t) => ({ ...t, accepting_clients: true }));
+}
+
+// ---------- A trainer's week ----------
+
+// The database's answer when the person may not see a trainer's week (the trainer turned it off, is in
+// ghost mode, blocked them, or isn't there: it never says which), and an older database without it.
+const WEEK_HIDDEN = ['42501', 'PGRST202', '42883'];
+
+// A trainer's free and booked times for 7 of their days from `from` (their today when left out). Null when
+// the person may not see them or the database is older, so the section hides; other problems are thrown.
+export async function loadTrainerWeek(trainerId: string, from?: string): Promise<WeekPage | null> {
+  const { data, error } = await supabase.rpc('trainer_week', {
+    p_trainer: trainerId,
+    p_from: from ?? null,
+    p_days: PAGE_DAYS,
+  });
+  if (error) {
+    if (WEEK_HIDDEN.includes(error.code)) return null;
+    throw error;
+  }
+  return readWeek(data);
 }
 
 // Whether a typed number can be a phone number, by the rules of the invite's WhatsApp numbers: South

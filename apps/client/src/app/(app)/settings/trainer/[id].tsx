@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { SettingsPage, useMyTrainers } from '@/components/settings-parts';
+import { TrainerWeek } from '@/components/trainer-week';
 import {
   EmptyState,
   ErrorText,
@@ -181,6 +182,9 @@ export default function TrainerSettings() {
           ))}
         </Group>
       ) : null}
+
+      {/* Their free and booked times, while they train the person. */}
+      {archived ? null : <TrainerWeek key={trainer.trainer_id} trainerId={trainer.trainer_id} first={first} />}
 
       <View style={{ gap: Spacing.two }}>
         <ErrorText>{error}</ErrorText>

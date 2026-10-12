@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Linking, View } from 'react-native';
 
 import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
@@ -16,10 +16,12 @@ import { REPORT_REASONS } from '@/lib/owner-rules';
 import { blockPerson, reportPost, type ReportReason } from '@/lib/posts';
 import { reportComment } from '@/lib/social';
 import { supabase } from '@/lib/supabase';
+import { deviceZone } from '@/lib/zones';
 
 // Reporting a story, reel or comment (report_content) or a person (report_person), with the Community
 // Rules' reasons: the four urgent ones first, under "Someone may be in danger", then the rest, an optional
-// note and Send report. Then thanks, Block, and for an urgent reason the emergency numbers (design 8.15).
+// note and Send report. Then thanks, Block, and for an urgent reason where to get help now, wherever the
+// person is (design 8.15).
 // One component for both: `ReportFlow` sits inside a sheet that is already open (the reel menu, the
 // comment panel, a request), `ReportSheet` is its own sheet, and `PersonMenu` is the "..." of a chat, a
 // call or a trainer's profile. Identical in both apps.
@@ -94,6 +96,9 @@ export function ReportFlow({
   const urgent = reasons.filter((r) => r.urgent);
   const others = reasons.filter((r) => !r.urgent);
   const chosenUrgent = urgent.some((r) => r.code === reason);
+  // Voltrix is used worldwide: the local emergency number first, and South Africa's numbers only on a phone
+  // set to South African time.
+  const inSouthAfrica = deviceZone() === 'Africa/Johannesburg';
   const title = person ? `Report ${first}` : `Report this ${target.kind}`;
 
   async function send() {
@@ -149,11 +154,32 @@ export function ReportFlow({
             Thanks for telling us
           </Text>
           <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-            We deal first with reports about children, intimate images and threats.
+            We look first at reports about children, self-harm, intimate images and threats.
             {person ? '' : ` You won’t see this ${target.kind} again.`}
           </Text>
         </View>
-        {chosenUrgent ? <Notice onCard>If someone is in immediate danger, call 10111 or 112.</Notice> : null}
+        {chosenUrgent ? (
+          <Notice onCard>
+            {`If someone is in danger right now, call your local emergency number.${
+              inSouthAfrica ? ' In South Africa, call 10111 or 112.' : ''
+            }`}
+          </Notice>
+        ) : null}
+        {reason === 'self_harm' ? (
+          <Notice
+            onCard
+            action={{
+              label: 'Find a helpline',
+              onPress: () => Linking.openURL('https://findahelpline.com').catch(() => {}),
+              testID: 'report-helpline',
+            }}>
+            {`If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at findahelpline.com.${
+              inSouthAfrica
+                ? ' In South Africa, SADAG’s Suicide Crisis Helpline is free on 0800 567 567, any time.'
+                : ''
+            }`}
+          </Notice>
+        ) : null}
         <ErrorText>{error}</ErrorText>
         <View style={{ gap: Spacing.tight }}>
           <Button title="Done" onPress={onDone} disabled={!!busy} testID="report-done" />
@@ -211,7 +237,7 @@ export function ReportFlow({
         onChangeText={setNote}
         maxLength={NOTE_MAX}
         multiline
-        placeholder="Voltrix doesn’t read your chats, so tell us here."
+        placeholder="Tell us what happened, in your own words."
         style={{ minHeight: 96, textAlignVertical: 'top', paddingTop: Spacing.tight }}
         testID="report-note"
       />

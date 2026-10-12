@@ -73,7 +73,7 @@ export default function TrainerProfile() {
   const [ask, setAsk] = useState<Ask>(undefined);
   const [asking, setAsking] = useState(false);
   const [menu, setMenu] = useState(false);
-  // The first load failed: "Try again", never "not taking new people" for a dropped connection.
+  // The first load failed: "Try again", never "not taking new clients" for a dropped connection.
   const [loadFailed, setLoadFailed] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const toast = useToast();
@@ -211,8 +211,8 @@ export default function TrainerProfile() {
         <Stack.Screen options={{ title: '' }} />
         <EmptyState
           icon="person-outline"
-          title="Not taking new people"
-          message="This trainer isn’t taking new people in Voltrix right now."
+          title="Not taking new clients"
+          message="This trainer isn’t taking new clients right now."
           testID="trainer-unavailable"
           action={
             // Someone with a trainer of their own has no Trainers list to go back to.
@@ -530,7 +530,7 @@ function AskArea({
     case 'unconfirmed':
       return <Footnote>Confirm your email, then you can ask {first} to train you.</Footnote>;
     case 'unavailable':
-      return <Footnote>{first} isn’t taking new people in Voltrix right now.</Footnote>;
+      return <Footnote>{first} isn’t taking new clients right now.</Footnote>;
     case 'limit':
       return <Footnote>You’ve sent 3 requests today. Try again tomorrow.</Footnote>;
     case 'has_trainer': {

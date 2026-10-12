@@ -10,8 +10,9 @@ import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { useVisibility, type Visibility } from '@/lib/visibility';
 
-// Settings: who can find the trainer in Voltrix. Ghost mode hides them from everyone but their own
-// clients; "Show my free and booked times" shows their week (never who with). Each switch saves by itself.
+// Settings: who can find the trainer in Voltrix. Ghost mode takes them out of the Trainers list (only their
+// own clients can open their profile; stories and reels still show); "Show my free and booked times" shows
+// their week to anyone who can open their profile (never who with). Each switch saves by itself.
 // Hidden until the switches have loaded, and on an older database without them.
 export function VisibilitySettings() {
   const { value, change } = useVisibility();
@@ -38,16 +39,17 @@ export function VisibilitySettings() {
           title="Ghost mode"
           subtitle={
             <Text variant="footnote" tone="secondary">
-              Only your own clients can find you in Voltrix.
+              You leave the Trainers list and only your clients can open your profile. Your stories and reels still
+              show.
             </Text>
           }
           leading={<IconTile icon="eye-off-outline" />}
           trailing={
             <Toggle
-              accessibilityLabel="Ghost mode: only your own clients can find you"
+              accessibilityLabel="Ghost mode: leave the Trainers list"
               value={value.ghost}
               onValueChange={(on) =>
-                save({ ghost: on }, on ? 'Ghost mode on. Only your clients can find you.' : 'Ghost mode off.')
+                save({ ghost: on }, on ? 'Ghost mode on. You’re out of the Trainers list.' : 'Ghost mode off.')
               }
               testID="visibility-ghost"
             />
@@ -58,7 +60,7 @@ export function VisibilitySettings() {
           titleLines={0}
           subtitle={
             <Text variant="footnote" tone="secondary">
-              Clients see when you’re free, never who you’re with.
+              Anyone who can open your profile sees when you’re free, never who you’re with.
             </Text>
           }
           leading={<IconTile icon="calendar-clear-outline" />}
@@ -92,7 +94,7 @@ export function GhostNote() {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Ghost mode on. Only your clients can find you."
+      accessibilityLabel="Ghost mode on. You’re out of the Trainers list."
       accessibilityHint="Opens Settings"
       onPress={() => router.push('/settings')}
       onHoverIn={() => setHovered(true)}
@@ -108,7 +110,7 @@ export function GhostNote() {
         <Text variant="footnote" style={{ fontFamily: Fonts.textMedium }}>
           Ghost mode on.
         </Text>{' '}
-        Only your clients can find you.
+        You’re out of the Trainers list.
       </Text>
     </Pressable>
   );

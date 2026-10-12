@@ -350,7 +350,7 @@ export function zoneCityName(zone: string): string {
 }
 
 // The note under the week when the trainer's clock differs from the phone's at some point in the next
-// four weeks: 'Times are your time. Thandi trains in London time, 1 hour behind you.' Without the amount
+// four weeks: 'Times are in your time zone. Thandi trains in London time, 1 hour behind you.' Without the amount
 // when it changes within those weeks (a clock change on one side only). Null when the clocks agree (or
 // the trainer's zone isn't known).
 export function zoneNote(trainerZone: string, first: string, now: number): string | null {
@@ -364,7 +364,7 @@ export function zoneNote(trainerZone: string, first: string, now: number): strin
     diffs.push(offset + new Date(at).getTimezoneOffset());
   }
   if (diffs.every((d) => d === 0)) return null;
-  if (diffs.some((d) => d !== diffs[0])) return `Times are your time. ${first} trains in ${city} time.`;
+  if (diffs.some((d) => d !== diffs[0])) return `Times are in your time zone. ${first} trains in ${city} time.`;
   const amount = spokenDuration(Math.abs(diffs[0]));
-  return `Times are your time. ${first} trains in ${city} time, ${amount} ${diffs[0] > 0 ? 'ahead of' : 'behind'} you.`;
+  return `Times are in your time zone. ${first} trains in ${city} time, ${amount} ${diffs[0] > 0 ? 'ahead of' : 'behind'} you.`;
 }

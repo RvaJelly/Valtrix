@@ -1,0 +1,11 @@
+{
+  "name": "voltrix-site-deploy",
+  "private": true,
+  "description": "The Cloudflare command-line tool that publishes the website, pinned with its lockfile. Used only by .github/workflows/site-deploy.yml.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "wrangler": "4.142.0"
+  }
+}

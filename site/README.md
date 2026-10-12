@@ -44,10 +44,14 @@ the site hides what it has no value for. The build refuses a value that looks wr
 
 ## Publishing
 
-`.github/workflows/site-deploy.yml` builds and tests the site on every change to `main` that touches it, and
-publishes it to the Cloudflare Pages project `voltrix-site` once the `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID` secrets exist. Until then each run keeps the built site as a download (`voltrix-site`)
-that can be dragged into Cloudflare Pages by hand.
+`.github/workflows/site-deploy.yml` builds and tests the site on every pull request and every change to `main`
+that touches it. A run on `main` publishes it to the Cloudflare Pages project `voltrix-site` (production branch
+`main`) once the repository has the `CLOUDFLARE_API_TOKEN` secret and the `CLOUDFLARE_ACCOUNT_ID` variable (a
+secret works too). Until then each run keeps the built site as a download (`voltrix-site`) that can be dragged
+into Cloudflare Pages by hand.
+
+The publish uses Wrangler, Cloudflare's tool, pinned with its lockfile in `deploy/`. To move to a newer version:
+`cd site/deploy && npm install --save-exact --ignore-scripts wrangler@<version>`, then commit both files.
 
 `_headers` (security headers and caching) and `_redirects` (every `/i/<code>` serves the invite page) are
 Cloudflare Pages' own files; `lib/serve.mjs` follows the same rules locally.

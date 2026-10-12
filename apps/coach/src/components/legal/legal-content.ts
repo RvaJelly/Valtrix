@@ -1,7 +1,7 @@
 // The Terms of Service, the Health and Safety Notice and the Community Rules, and the words on the
 // screen everyone accepts before they use the app. The same file in Voltrix and Voltrix Coach.
 //
-// Final text for attorney review, 11 October 2026. It is generated from the reviewed source that also
+// Final text for attorney review, 13 October 2026. It is generated from the reviewed source that also
 // makes the attorney's copy, so the two always match: change the source and regenerate, never edit here.
 //
 // Rules for the text:
@@ -20,8 +20,8 @@
 // terms_version on the day it takes effect, which asks everyone to accept again. Keep the text of every
 // version (git keeps this file's history).
 
-export const TERMS_VERSION: string = '2026-10-11';
-export const TERMS_UPDATED: string = '11 October 2026';
+export const TERMS_VERSION: string = '2026-10-13';
+export const TERMS_UPDATED: string = '13 October 2026';
 
 export type LegalBlock = {
   title: string;
@@ -46,10 +46,10 @@ export const LEGAL_DOCS: LegalDoc[] = [
         title: 'In short',
         points: [
           'Voltrix is software. It helps trainers run their business and helps clients train with them. We are not a trainer, gym, doctor or dietitian.',
-          'Trainers are independent businesses. Each trainer is responsible for their own sessions, advice, prices, qualifications and insurance. We haven’t checked anything about them.',
+          'Trainers are independent businesses. Each trainer is responsible for their own sessions, advice, prices, qualifications and insurance. Unless a trainer’s profile shows a Verified badge, we haven’t checked anything about them.',
           'No money passes through Voltrix between clients and trainers. Clients pay their trainer directly and never pay us. Only trainers pay us, for a Voltrix Coach subscription.',
           'Exercise and changes to what you eat can cause injury, illness and, in rare cases, death. Please read the Health and Safety Notice.',
-          'Stories and reels can be seen by everyone using Voltrix, and can be shared outside it. We have zero tolerance for objectionable content and abusive users.',
+          'Stories and reels can be seen by everyone using Voltrix, and can be shared outside it. We have zero tolerance for objectionable content and abusive users. We decide who can use Voltrix: we may warn, suspend or close any account, and block the phones, email addresses and numbers it used, as section 26 explains.',
           'Until card payments open, trainers use Voltrix Coach free, in 14-day free periods they start themselves. No card is taken and nothing is charged. Before we ever charge for it, we’ll show the price and ask for agreement first.',
           'Some sections limit what we are responsible for. They are in highlighted Important boxes. They never take away rights that South African law says can’t be taken away, and you can always complain to a regulator or go to court.',
         ],
@@ -110,7 +110,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         points: [
           'We are not a trainer, gym, doctor, dietitian, physiotherapist or biokineticist. Nothing Voltrix itself provides is medical, dietary or treatment advice. Advice from a trainer is the trainer’s own.',
           'We don’t train anyone, and we don’t supervise trainers.',
-          'We don’t check trainers’ identity, qualifications, registrations, insurance, experience or specialties.',
+          'We don’t check trainers’ identity, qualifications, registrations, insurance, experience or specialties, unless a trainer’s profile shows a Verified badge. A Verified badge means only that, when we gave it, we saw the trainer’s identity document and a current fitness qualification or registration. It doesn’t mean we checked anything else, such as insurance, experience or whether the qualification covers everything they offer, and it doesn’t mean we recommend them.',
           'Everything else on a trainer’s profile comes from the trainer. Being listed or shown in Voltrix doesn’t mean we recommend a trainer.',
           'We are not part of the agreement between a trainer and a client, and no money passes through Voltrix between them.',
           'Voltrix is not an emergency service. In an emergency, call 112 from a cellphone or 10177 for an ambulance.',
@@ -190,7 +190,8 @@ export const LEGAL_DOCS: LegalDoc[] = [
           'Stories and reels can be seen by everyone signed in to Voltrix Coach or the Voltrix app, except people you’ve blocked or who have blocked you. Stories disappear after 24 hours. Reels stay until you delete them.',
           'Anyone who has the web link to a photo or video in a story, reel or profile picture can open it, even without Voltrix. People can share reels outside Voltrix, for example to WhatsApp, and save them on their phone. Once a copy is outside Voltrix, we can’t take it back.',
           'Comments and likes can be seen by people who can see the reel or story. The person who posted a story can see who liked it.',
-          'Trainers’ profiles are shown in the Trainers list and next to their posts. Everyone’s name and photo are shown next to their posts and comments, and to their trainers.',
+          'Trainers’ profiles are shown in the Trainers list and next to their posts, unless the trainer turns on ghost mode (section 37). Everyone’s name and photo are shown next to their posts and comments, and to their trainers.',
+          'A trainer’s working hours, and when they’re booked or free, are shown to their clients and to people looking at their profile in the Trainers list, unless the trainer turns this off. A session shows there only as booked time, never who it’s with or anything else about it.',
           'Chats can be seen in the apps only by the people in the chat. Section 16 explains the rare cases when we may look at one.',
           'What you log in the Voltrix app, your health form and your progress photos can be seen in the apps only by you and the trainers who coach you, while they coach you. Section 27 explains when people who work for us may look at information.',
         ],
@@ -200,10 +201,10 @@ export const LEGAL_DOCS: LegalDoc[] = [
         paragraphs: [
           'We have zero tolerance for objectionable content and abusive users. The Community Rules say what isn’t allowed anywhere in Voltrix: stories, reels, comments, profiles, chats, calls and requests.',
           'We don’t check content before it appears. We rely on reports, on automatic checks where we use them, and on our own review.',
-          'Anyone can report a story, reel or comment in the app. To report anything else, such as a chat, a call or a person, contact us. When several people report a story, reel or comment, it’s hidden automatically while we look at it. We review reports as quickly as we can, and we deal first with reports about children, intimate images and threats.',
+          'Anyone can report a story, reel, comment or person, using Report in the app. When several people report a story, reel or comment, it’s hidden automatically while we look at it. We review reports as quickly as we can, and we deal first with reports about children, intimate images and threats.',
           'If we reasonably believe that content or behaviour breaks the law or the Community Rules, we may remove or hide the content, limit what the account can do, warn the person, or suspend or close the account. Section 26 explains when we act at once and when we give notice first.',
-          'We’ll tell you when we remove your content or limit your account, and why, unless the law or someone’s safety means we can’t. If you think we got it wrong, contact us within 30 days and ask us to look again. A person will review it and tell you the outcome. Asking us to look again doesn’t stop you complaining to a regulator or going to court.',
-          'A report is kept with the story, reel or comment it’s about, and is deleted with it. We may keep a separate note of a serious report and what we did about it, so we can deal with repeat problems and show what we did if there’s a complaint or claim.',
+          'We’ll tell you in the app when we remove your content or limit your account, and why, unless the law or someone’s safety means we can’t. If you think we got it wrong, contact us within 30 days and ask us to look again. A person will review it and tell you the outcome, normally within 5 business days. Asking us to look again doesn’t stop you complaining to a regulator or going to court.',
+          'We keep a short record of reports and what we did about them, so we can deal with repeat problems and show what we did if there’s a complaint or claim. The Privacy Policy says for how long.',
         ],
         contact: true,
       },
@@ -218,7 +219,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         title: '15. If you think something on Voltrix is unlawful',
         paragraphs: [
-          'For a story, reel or comment, the quickest way to tell us is its Report option. You can also send us a written take-down notice, as our take-down contact, by email (shown at the end of this section) or to the physical address in Business details. We use this, for example, when something is defamatory, invades someone’s privacy or uses their work without permission.',
+          'The quickest way to tell us is Report in the app, on the story, reel or comment, or on the person. You can also send us a written take-down notice, as our take-down contact, by email (shown at the end of this section) or to the physical address in Business details. We use this, for example, when something is defamatory, invades someone’s privacy or uses their work without permission.',
           'We act quickly on proper notices. We may tell the person who posted the content, so they can respond, and we may put content back if a notice turns out to be wrong. Anyone who knowingly sends a false notice can be held liable for the harm it causes.',
           'A take-down notice should include:',
         ],
@@ -261,7 +262,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         points: [
           'Our hosting company, Supabase, runs and stores Voltrix in Frankfurt, Germany, and sends our account emails, such as sign-up confirmations and password resets.',
           'Food information comes from Open Food Facts (openfoodfacts.org), a free database built by volunteers and made available under the Open Database License. It can be wrong or out of date, so always check the label, especially for allergies and medical diets.',
-          'Google’s servers help connect calls.',
+          'Google’s servers help connect calls. If you turn on notifications on an Android phone, Google’s Firebase service delivers the ones our servers send.',
           'Your phone’s map service (Google on Android, Apple on iPhone) turns a trainer’s rough location into a town name.',
           'Trainers send WhatsApp invites from their own WhatsApp account. Voltrix doesn’t send them.',
           'Calendar apps, app stores and the apps you share reels to are run by their own companies.',
@@ -271,12 +272,12 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         title: '19. Messages and notifications from us',
         paragraphs: [
-          'We send you the messages you need to use Voltrix, such as account emails, session reminders, updates about your bookings and chats in the app, and changes to these Terms. These aren’t marketing.',
+          'We send you the messages you need to use Voltrix, such as account emails, session reminders, booking, chat and call notifications, safety notices, messages about your account or plan, and changes to these Terms. These aren’t marketing.',
           'We will only send you news, offers or other marketing if you say yes, and every marketing message will let you stop them easily.',
           'Session reminders are set on your phone. They show the session time and may show the other person’s name and the place.',
-          'We don’t send notifications from our servers. The notifications you see, such as session reminders and the rest timer, are set on your phone by the app.',
+          'If you turn on notifications on an Android phone, our servers also send them, for example about messages, calls and bookings. Google’s Firebase service delivers them, and may handle them outside South Africa. A notification from our servers says who it’s from, what happened and when. It never includes health form or check-in answers, notes, prices, payments, places, phone numbers or email addresses. A message notification shows what was written unless you turn off Show message text in Settings, under Notifications, where you can also choose which notifications come and set quiet hours.',
           'Notifications can show on your lock screen, where anyone who sees your phone can read them. You can hide them there, or turn them off, in your phone’s settings.',
-          'When we change these Terms, the app shows you the new version and asks you to accept it before you carry on. We won’t treat a message as received just because we sent it.',
+          'When we need to tell you something important, such as a change to these Terms or to your plan, we’ll tell you in the app. Messages about your account, such as a warning or why we removed something, are in Settings, under Messages from Voltrix. When we change these Terms, the app shows you the new version, with a short summary of what’s changed, and asks you to accept it before you carry on. We won’t treat a message as received just because we sent it.',
         ],
       },
       {
@@ -292,9 +293,9 @@ export const LEGAL_DOCS: LegalDoc[] = [
         title: '21. Keeping Voltrix running, and changing features',
         paragraphs: [
           'We work hard to keep Voltrix running and your information safe, and to fix problems quickly. Like all software, though, Voltrix may sometimes be unavailable, slow or wrong, for example during maintenance or when a service we rely on fails.',
-          'Now and then we may pause Voltrix for a short time to update it, or ask you to update the app when an older version can no longer work safely. If your version of the app is too old for our current Terms, it asks you to update it before you carry on.',
+          'Now and then we may pause Voltrix for a short time to update it, or ask you to update the app when an older version can no longer work safely. We’ll show a message in the app when we do.',
           'Keep your own copy of anything that matters to you, such as the client records you need for your business, insurance or tax. You can ask us for a copy of your information at any time, free, and we’ll send it to you.',
-          'We may improve, change or remove features. If we remove a feature you use, we’ll tell you before we do, and you can leave and delete your account at any time. If a change removes something important that trainers pay for, we’ll tell trainers at least 30 days before, unless we must act sooner for security or legal reasons. Trainers can then cancel and get a refund for any time they’ve paid for and won’t use.',
+          'We may improve, change or remove features. If we remove a feature you use, we’ll tell you in the app before we do, and you can leave and delete your account at any time. If a change removes something important that trainers pay for, we’ll tell trainers at least 30 days before, unless we must act sooner for security or legal reasons. Trainers can then cancel and get a refund for any time they’ve paid for and won’t use.',
           'If we decide to close Voltrix completely, we’ll give you at least 60 days’ notice and time to save your information, and refund trainers for any time paid for after the closing date.',
         ],
         contact: true,
@@ -349,11 +350,12 @@ export const LEGAL_DOCS: LegalDoc[] = [
         title: '26. Closing or suspending an account',
         paragraphs: [
           'You can stop using Voltrix and delete your account at any time, in Settings, or on the screen that asks you to accept new Terms. Section 28 explains what happens to your information, and section 49 what happens to a trainer’s subscription.',
-          'For most breaches of these Terms or the Community Rules, we’ll first warn you and give you a fair chance to put things right, normally 10 business days. If you don’t, we may suspend or close the account.',
-          'We may also close an account for another fair reason, such as closing a feature or the service, with at least 30 days’ notice. If we close a trainer’s account and it wasn’t because the trainer broke these Terms, we’ll refund any time they’ve paid for and can’t use.',
-          'If we suspend or close your account, we’ll tell you why. You can ask us to review a suspension or closure within 30 days, and you can still ask us for a copy of your information, or to delete it.',
-          'If we receive a report that a trainer may have harmed someone, we may hide them from the Trainers list while we look into it.',
-          'If we close an account for a serious breach, we may refuse a new account for the same person.',
+          'We decide who can use Voltrix. We may warn, suspend or close any account, at any time, in the ways this section sets out. A suspension lasts for the time we set, or until we lift it.',
+          'For most breaches of these Terms or the Community Rules, we’ll first warn you and give you a fair chance to put things right, normally 10 business days. If you’re a trainer who pays for Voltrix Coach, that chance is at least 20 business days. If you don’t put things right, we may suspend or close the account.',
+          'We may also close an account for another fair reason, such as closing a feature or the service, with at least 30 days’ notice. If we suspend or close a trainer’s account and it wasn’t because the trainer broke these Terms, we’ll refund any time they’ve paid for and can’t use.',
+          'While an account is suspended, it can’t be used in either app, and its stories, reels and comments are hidden. Nobody can book a suspended trainer or ask them for training. We’ll tell you why in the app. You can ask us to review a suspension or closure within 30 days, and you can still ask us for a copy of your information, or to delete it.',
+          'If we receive a report that a trainer may have harmed someone, or that their profile is untrue, we may hide them from the Trainers list while we look into it. We’ll tell them in the app.',
+          'To stop someone coming back after we suspend or close their account, we may block the phones it used and the email address and phone numbers linked to it. We may also block another email address, phone number or phone that we reasonably believe is being used to get around a block or to harm people on Voltrix. A blocked email address, number or phone can’t be used to make an account or to sign in. We keep blocks as codes that can’t be turned back into the details, with a short masked hint (such as the first two letters of an email address) so we can recognise them, and we remove them 30 days after the block ends.',
           'We may suspend or close an account straight away, without warning, only if:',
         ],
         points: [
@@ -367,8 +369,8 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         title: '27. People who work for us, and what they can see',
         paragraphs: [
-          'People who work for us, starting with the owner of Voltrix, can see in Voltrix Coach each trainer’s name, business name, email address, plan and number of clients, and can give or end free access. Through our hosting company’s dashboard, the owner can also reach everything stored in Voltrix, including reports, and remove content.',
-          'They use this to run Voltrix: to give free access, deal with reports, remove content, and suspend or close accounts under these Terms.',
+          'People who work for us, starting with the owner of Voltrix, can see each account’s name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the kind of phones it’s used on. For trainers, they can also see the plan and the number of clients. Through our hosting company’s dashboard, the owner can also reach everything else stored in Voltrix.',
+          'They use this to run Voltrix: to give free access, give Verified badges, deal with reports, remove content, send messages, and warn, suspend or close accounts and block phones, email addresses and numbers under these Terms.',
           'They look at other information, such as chats, health forms, progress or food diaries, only to help you when you ask, to keep Voltrix safe and working, to deal with a serious report, a complaint or a legal claim, or when the law requires it. Everyone who works for us must keep information confidential. The Privacy Policy explains more.',
         ],
       },
@@ -383,7 +385,8 @@ export const LEGAL_DOCS: LegalDoc[] = [
           'A trainer’s own record of training you stays with the trainer: your name and the contact details they have for you, your sessions with them, what was paid or owed, their notes, and any date they recorded for your doctor’s OK.',
           'Copies other people already have stay with them, such as chat photos you sent or reels someone saved or shared outside Voltrix.',
           'Our record of the Terms you accepted, with the email address your account had, stays for the time in section 29.',
-          'Anything we need for an open complaint, dispute or legal claim, or to report a crime, stays until it is no longer needed.',
+          'Short records of reports and our decisions stay for the times in the Privacy Policy. Anything we need for an open complaint, dispute or legal claim, or to report a crime, stays until it is no longer needed.',
+          'A suspension and its blocks stay until they end, so nobody can come back by deleting their account.',
           'Once card payments open, billing records for trainers’ subscriptions will stay for 5 years, because tax law requires it.',
           'Copies in our hosting company’s backups and logs are deleted automatically, within 7 days.',
         ],
@@ -400,7 +403,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         title: '30. Changes to these Terms',
         paragraphs: [
           'We may need to update these Terms, for example when we add features, when the law changes, or to make them clearer. Each version has a date, and we keep every earlier version, which we’ll send you free if you ask.',
-          'We’ll tell you about a change before it takes effect. For changes that affect your rights or what you pay, we’ll tell you at least 20 business days before, unless the law or someone’s safety requires a change sooner.',
+          'We’ll tell you about a change in the app before it takes effect, with a short summary of what’s changing. For changes that affect your rights or what you pay, we’ll tell you at least 20 business days before, unless the law or someone’s safety requires a change sooner.',
           'We’ll ask you to read and accept the new version before you carry on using Voltrix. We will never treat silence, or simply carrying on using the app, as you agreeing. If your version of the app is too old to show you new Terms, we’ll ask you to update it first.',
           'You don’t have to accept a new version. You can stop using Voltrix and delete your account at any time, at no charge, including from the screen that asks you to accept. A trainer who leaves because of a change gets a refund for any time they’ve paid for and won’t use.',
         ],
@@ -493,6 +496,8 @@ export const LEGAL_DOCS: LegalDoc[] = [
           'Your profile must be true and up to date, including your name, business, experience, specialties, qualifications and anything you say about results. Change or remove anything that stops being true.',
           'Only call yourself a dietitian, physiotherapist, biokineticist, doctor or other health professional if you are registered as one with the Health Professions Council of South Africa. Only offer help returning from injury, nutrition guidance, or pre- and postnatal training if you are properly qualified for it, and stay within what your training allows.',
           'If you have a business name and current access to Voltrix Coach, people without a trainer can find you in the Trainers list. They can sort it from A to Z, by distance, or by the years of experience you entered. Nobody can pay to be placed higher, and we don’t rate or review trainers.',
+          'If you turn on ghost mode in Settings, only your own clients can find you: you leave the Trainers list, and nobody new can open your profile or ask you to train them. Your clients see and use everything as before, and your invites still work. Ghost mode doesn’t hide your stories and reels: everyone on Voltrix can still see them.',
+          'Your clients, and people looking at your profile in the Trainers list, can see your week, up to 4 weeks ahead: the hours you set for online booking, and when you’re booked or free. They never see who a session is with, or anything else about it. To hide your week from everyone, turn off Show my free and booked times in Settings.',
           'If you add your location, it’s rounded to about 1 kilometre before it’s saved, and clients see how far away you are and your city, never your address. Someone who measures distances from several places might still work out your rough area, so set your location at the gym or studio where you train people, not at your home. You can remove your location in your profile at any time.',
           'We may remove, or ask you to change, anything in your profile that we reasonably believe is untrue, misleading or unlawful.',
         ],
@@ -658,7 +663,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         title: '53. Free or discounted access',
         paragraphs: [
           'We may give some trainers free or discounted access, for example while Voltrix is being tested. This is our choice, and it doesn’t mean we recommend or have checked you.',
-          'We may end free access at any time. While card payments aren’t open, you can then carry on in free periods (section 48). Free access never turns into a paid subscription on its own: you would need to choose to subscribe.',
+          'If we end your free access, you keep it for at least 30 days after we tell you, unless we suspend or close your account under section 26. While card payments aren’t open, you can then carry on in free periods (section 48). Free access never turns into a paid subscription on its own: you would need to choose to subscribe.',
         ],
       },
       {
@@ -698,9 +703,9 @@ export const LEGAL_DOCS: LegalDoc[] = [
         title: '57. Your trainer is independent',
         paragraphs: [
           'Trainers are independent businesses, not our staff. You choose your trainer, and your training agreement is directly with them.',
-          'We haven’t checked their qualifications, registration, insurance or experience. Before you train with someone, ask to see their qualifications and insurance, and agree on their prices, cancellation rules and what they’ll do for you.',
+          'Unless a trainer’s profile shows a Verified badge, we haven’t checked their qualifications, registration, insurance or experience, and even a Verified badge covers only what section 5 says. Before you train with someone, ask to see their qualifications and insurance, and agree on their prices, cancellation rules and what they’ll do for you.',
           'Your trainer is responsible for their sessions, programs, plans and advice, so questions or complaints about those go to your trainer first.',
-          'If a trainer has behaved unsafely, dishonestly or inappropriately, please contact us too. We’ll look into it and may act on the trainer’s account under these Terms. Where the law allows, we’ll give you the trainer’s name, business name and contact details if you need them for a complaint or claim.',
+          'If a trainer has behaved unsafely, dishonestly or inappropriately, please tell us too, using Report on their profile or in your chat with them, or by contacting us. We’ll look into it and may act on the trainer’s account under these Terms. Where the law allows, we’ll give you the trainer’s name, business name and contact details if you need them for a complaint or claim.',
         ],
         important: true,
         contact: true,
@@ -726,6 +731,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         paragraphs: [
           'Your trainer sets their own times, prices, booking rules and cancellation rules. The app shows the latest time you can cancel in the app. After that, message your trainer.',
           'Cancellation and no-show charges are between you and your trainer. By law they must be reasonable, and a trainer may not charge you if the session couldn’t go ahead because the person it was booked for died or was in hospital.',
+          'Your trainer’s week shows their free and booked times to their clients and to people looking at their profile, unless your trainer turns it off. Your sessions show there only as booked time: nobody sees that it’s you, or anything else about the session.',
           'Session reminders are set on your phone, and may not appear if your phone is off or silenced, or if the app was removed. Always confirm your sessions with your trainer.',
         ],
       },
@@ -894,7 +900,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         title: 'Your trainer’s role, and yours',
         paragraphs: [
-          'Your trainer is responsible for screening you, planning your training, supervising your sessions and telling you about the risks of what they ask you to do. We haven’t checked anything about them, and we never check their advice.',
+          'Your trainer is responsible for screening you, planning your training, supervising your sessions and telling you about the risks of what they ask you to do. Unless their profile shows a Verified badge, we haven’t checked anything about them, and we never check their advice.',
           'You’re responsible for telling your trainer the truth about your health, for following your doctor’s advice, and for deciding whether to do an exercise. You can say no at any time.',
         ],
       },
@@ -1049,9 +1055,9 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         title: 'How to report and block',
         points: [
-          'Tap Report on any story, reel or comment, or wherever else you see Report, and choose a reason. Reports are private: the person isn’t told who reported them.',
-          'Tap Block on a story, reel or comment to stop seeing that person’s stories, reels and comments. They aren’t told. Blocking doesn’t end coaching: to do that, leave your trainer in Settings.',
-          'To report a chat message, a call, a profile or a trainer’s conduct, contact us. We’ll keep your report confidential.',
+          'Tap Report on any story, reel, comment, profile, chat, call or request, and choose a reason. Reports are private: the person isn’t told who reported them.',
+          'Tap Block on a story, reel or comment, or after you report someone, so you no longer see each other’s stories, reels and comments. They aren’t told. Blocking doesn’t end coaching: to do that, leave your trainer in Settings.',
+          'To report a trainer’s conduct, or anything else where you don’t see Report, contact us. We’ll keep your report confidential.',
           'If someone is in immediate danger, call 10111 or 112 first.',
         ],
         contact: true,
@@ -1061,10 +1067,10 @@ export const LEGAL_DOCS: LegalDoc[] = [
         points: [
           'When several people report a story, reel or comment, it’s hidden automatically while we look at it.',
           'We review reports as quickly as we can, and we deal first with reports about children, intimate images and threats.',
-          'We may remove the content and tell you why, send you a warning, or suspend your account for a time or until we lift it. We may also refuse a new account for the same person.',
+          'We may remove the content and tell you why, send you a warning, or suspend your account for a time or until we lift it. We may also block the phones, email address and phone numbers the account used, so a new account can’t be made with them.',
           'Serious harm, such as sexual content involving anyone under 18, threats, selling banned substances or scams, can mean suspension straight away or permanent closure. People who keep breaking the rules lose their account.',
           'We’ll tell you what we did and why, unless the law or someone’s safety means we can’t.',
-          'You can ask us to look again within 30 days. A person will review it and tell you the outcome.',
+          'You can ask us to look again within 30 days. A person will review it and tell you the outcome, normally within 5 business days.',
           'We don’t check everything before it appears, and we may use automatic tools to find content that breaks these rules.',
         ],
         contact: true,
@@ -1099,11 +1105,15 @@ export const ACCEPT_SCREEN: {
     },
     {
       title: 'Trainers run their own businesses',
-      body: 'They’re responsible for their own sessions, advice and insurance. We haven’t checked them. Clients pay them directly.',
+      body: 'They’re responsible for their own sessions, advice and insurance. Unless you see a Verified badge, we haven’t checked them. Clients pay them directly.',
     },
     {
       title: 'You choose what you share',
       body: 'Stories and reels are seen by everyone on Voltrix. In the apps, what a client logs is seen only by them, and by their trainers while they train together.',
+    },
+    {
+      title: 'Rules that keep everyone safe',
+      body: 'We may remove anything that breaks our rules, and warn, suspend or close accounts. We can block the phones, email addresses and numbers a suspended account used.',
     },
   ],
   important: [
@@ -1125,6 +1135,19 @@ export const ACCEPT_SCREEN: {
   ],
   button: 'Agree and continue',
   declineNote: 'You need to agree to use {app}. You’re free to leave at any time.',
+};
+
+// What changed since the version in `from`: shown at the top of the acceptance screen to someone signed in whose
+// last accepted version is `from` or later and older than TERMS_VERSION, with the day this version takes
+// effect. Never to a new sign-up. Each new version writes its own (no points: nothing shows).
+export const WHATS_CHANGED: { from: string; title: string; points: string[] } = {
+  from: '2026-10-11',
+  title: 'We’ve updated our terms',
+  points: [
+    'Keeping Voltrix safe: you can report people too, and we can warn, suspend or close accounts and block the phones, email addresses and numbers they used. For this, we keep a coded id for each phone you use Voltrix on.',
+    'Phone notifications, if you turn them on, and what they may show.',
+    'Ghost mode for trainers, trainers’ free and booked times, and the Verified badge.',
+  ],
 };
 
 // The Voltrix Coach Subscribe screen's short list. 'start' lines are only for a trainer starting their free

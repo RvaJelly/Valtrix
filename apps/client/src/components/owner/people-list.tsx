@@ -4,7 +4,7 @@ import { FlatList, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { Chips } from '@/components/chips';
-import { LoadProblem, ownerProblem, planWords } from '@/components/owner/parts';
+import { activeWords, LoadProblem, ownerProblem, planWords } from '@/components/owner/parts';
 import { Sheet } from '@/components/sheet';
 import {
   Button,
@@ -19,7 +19,7 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
-import { ago, dayMonthShort } from '@/lib/format';
+import { dayMonthShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { ownerPeople, type PeopleFilter, type PersonRow } from '@/lib/owner';
 
@@ -232,13 +232,14 @@ function PersonRowView({ row, last }: { row: PersonRow; last: boolean }) {
       <StatusPill tone="muted" label="Hidden" />
     ) : row.last_active_at ? (
       <Text variant="footnote" tone="secondary">
-        {`Active ${ago(new Date(row.last_active_at))}`}
+        {activeWords(row.last_active_at)}
       </Text>
     ) : undefined;
   return (
     <ListRow
       title={name}
       subtitle={detail}
+      subtitleLines={2}
       leading={<Avatar url={row.avatar_url} name={name} size={40} />}
       status={pill}
       onPress={() => {

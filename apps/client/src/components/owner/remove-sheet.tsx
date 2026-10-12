@@ -6,6 +6,7 @@ import {
   CheckRow,
   Footnote,
   isSensitive,
+  MULTILINE,
   OwnerMedia,
   ownerProblem,
   ReasonChips,
@@ -253,6 +254,7 @@ function RemoveBody({
             setError(null);
           }}
           multiline
+          style={MULTILINE}
           maxLength={500}
           testID="remove-words"
         />
@@ -414,6 +416,7 @@ function ClearBody({
           setError(null);
         }}
         multiline
+        style={MULTILINE}
         maxLength={500}
         testID="clear-words"
       />

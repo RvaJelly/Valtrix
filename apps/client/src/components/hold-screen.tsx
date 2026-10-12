@@ -204,7 +204,7 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
         {kind === 'suspended' && contact ? (
           <View style={styles.links}>
             <TextLink
-              label="Ask for a copy of your information, or to delete it"
+              label={'Ask for a copy of your information, or\u00A0to\u00A0delete\u00A0it'}
               onPress={act(() => mail(contact, 'My information'))}
               testID="hold-information"
             />

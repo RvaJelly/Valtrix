@@ -133,22 +133,29 @@ export function OwnerHome() {
       />
 
       {n ? (
-        <StatStrip
-          items={[
-            { value: people, label: 'People', onPress: () => router.push('/owner/numbers') },
-            { value: n.active_7d, label: 'Active this week', onPress: () => router.push('/owner/numbers') },
-            { value: n.paying, label: 'Paying trainers', onPress: () => router.push('/owner/numbers') },
-            {
-              value: n.open_reports,
-              label: 'Open reports',
-              onPress: () => router.push('/owner/reports'),
-              testID: 'owner-stat-reports',
-            },
-          ]}
-        />
+        // Two rows of two (design 8.3), so each label keeps its room at 390 points.
+        <View style={{ gap: Spacing.two }} testID="owner-stats">
+          <StatStrip
+            items={[
+              { value: people, label: 'People', onPress: () => router.push('/owner/numbers') },
+              { value: n.active_7d, label: 'Active this week', onPress: () => router.push('/owner/numbers') },
+            ]}
+          />
+          <StatStrip
+            items={[
+              { value: n.paying, label: 'Paying trainers', onPress: () => router.push('/owner/numbers') },
+              {
+                value: n.open_reports,
+                label: 'Open reports',
+                onPress: () => router.push('/owner/reports'),
+                testID: 'owner-stat-reports',
+              },
+            ]}
+          />
+        </View>
       ) : !error ? (
         <Slow>
-          <Skeleton height={88} radius={16} />
+          <Skeleton height={184} radius={16} />
         </Slow>
       ) : null}
 

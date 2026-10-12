@@ -10,6 +10,7 @@ import {
   dayWords,
   Footnote,
   Line,
+  MULTILINE,
   ownerProblem,
   todaySA,
   useShown,
@@ -114,7 +115,15 @@ function MessageBody({
         </>
       }>
       <TextField label="Title" value={title} onChangeText={setTitle} maxLength={80} testID="message-title" />
-      <TextField label="Message" value={body} onChangeText={setBody} multiline maxLength={1000} testID="message-body" />
+      <TextField
+        label="Message"
+        value={body}
+        onChangeText={setBody}
+        multiline
+        maxLength={1000}
+        style={MULTILINE}
+        testID="message-body"
+      />
       <Footnote>They’ll see it in Messages from Voltrix.</Footnote>
     </Sheet>
   );
@@ -225,8 +234,13 @@ function DeleteBody({
 const APP_NAME = { coach: 'Voltrix Coach', client: 'Voltrix' } as const;
 const PLATFORM = { android: 'Android', ios: 'iPhone', web: 'Web browser' } as const;
 
-export const phoneTitle = (d: DeviceRow) =>
-  d.platform === 'web' ? 'Web browser' : [d.model, PLATFORM[d.platform]].filter(Boolean).join(' · ');
+// "Samsung SM-A155F · Android", "iPhone 13" (no "· iPhone" after a model that already says it).
+export function phoneTitle(d: DeviceRow) {
+  if (d.platform === 'web') return 'Web browser';
+  const kind = PLATFORM[d.platform];
+  if (!d.model) return kind;
+  return d.model.toLowerCase().includes(kind.toLowerCase()) ? d.model : `${d.model} · ${kind}`;
+}
 
 // "today", "yesterday", "3 days ago", "on 12 Oct"
 function lastUsed(iso: string) {
@@ -434,6 +448,7 @@ function HideBody({
           value={why}
           onChangeText={setWhy}
           multiline
+          style={MULTILINE}
           maxLength={500}
           testID="hide-why"
         />
@@ -603,6 +618,7 @@ function VerifiedBody({
         value={note}
         onChangeText={setNote}
         multiline
+        style={MULTILINE}
         maxLength={1000}
         placeholder="For example: HPCSA number checked online"
         testID="verified-note"
@@ -729,7 +745,16 @@ function FreeAccessBody({
       }>
       <DayRow label="Ends on" day={day} onPress={() => setPicking(true)} testID="free-day" />
       <View style={{ gap: Spacing.two }}>
-        <TextField label="Why" optional value={why} onChangeText={setWhy} multiline maxLength={500} testID="free-why" />
+        <TextField
+          label="Why"
+          optional
+          value={why}
+          onChangeText={setWhy}
+          multiline
+          maxLength={500}
+          style={MULTILINE}
+          testID="free-why"
+        />
         <Footnote>{`${first} reads this.`}</Footnote>
       </View>
       <Footnote>{`The Terms promise at least 30 days after you tell ${first}. ${first} is told now, in the app.`}</Footnote>
@@ -844,6 +869,7 @@ function EndTrialBody({
             setError(null);
           }}
           multiline
+          style={MULTILINE}
           maxLength={500}
           placeholder="For example: This business already had a free trial"
           testID="trial-why"

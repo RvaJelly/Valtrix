@@ -230,7 +230,7 @@ export function ActivityList() {
                     <ListRow
                       key={r.id}
                       title={`${time24(new Date(r.at))} · ${sentence(r)}`}
-                      titleLines={2}
+                      titleLines={3}
                       subtitle={detailLine(r) ?? undefined}
                       onPress={() => setOpen(r)}
                       compact

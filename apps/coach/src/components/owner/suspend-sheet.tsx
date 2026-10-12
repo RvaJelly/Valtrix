@@ -8,6 +8,7 @@ import {
   Footnote,
   Happens,
   LoadProblem,
+  MULTILINE,
   ownerProblem,
   ReasonChips,
   todaySA,
@@ -63,11 +64,12 @@ export type SuspendStart = {
 
 type Done = 'suspended' | 'changed' | 'lifted' | 'warned';
 
-const LENGTHS: { value: Length; label: string }[] = [
+// "Until you lift it" doesn't fit a quarter of the sheet at 390 points, so it shows as "Until lifted".
+const LENGTHS: { value: Length; label: string; accessibilityLabel?: string }[] = [
   { value: '1d', label: '1 day' },
   { value: '7d', label: '7 days' },
   { value: '30d', label: '30 days' },
-  { value: 'lifted', label: 'Until you lift it' },
+  { value: 'lifted', label: 'Until lifted', accessibilityLabel: 'Until you lift it' },
 ];
 
 type Form = {
@@ -372,12 +374,13 @@ function SuspendBody({
             value={form.warning}
             onChangeText={(warning) => change({ warning, warningEdited: true })}
             multiline
+            style={MULTILINE}
             maxLength={600}
             placeholder="What they need to change"
             testID="warn-words"
           />
           <DayRow
-            label="A suspension may follow from"
+            label={'A suspension may follow\u00A0from'}
             day={noticeDay}
             onPress={() => setPicking('notice')}
             testID="warn-day"
@@ -430,6 +433,7 @@ function SuspendBody({
             value={form.words}
             onChangeText={(words) => change({ words, wordsEdited: true })}
             multiline
+            style={MULTILINE}
             maxLength={500}
             placeholder="A sentence or two about why"
             testID="suspend-words"
@@ -441,6 +445,7 @@ function SuspendBody({
               value={form.note}
               onChangeText={(note) => change({ note })}
               multiline
+              style={MULTILINE}
               maxLength={2000}
               testID="suspend-note"
             />
@@ -650,6 +655,7 @@ function WarnBody({
           setError(null);
         }}
         multiline
+        style={MULTILINE}
         maxLength={600}
         placeholder="What they need to change"
         testID="warn-words"
@@ -662,7 +668,12 @@ function WarnBody({
         testID="warn-give-date"
       />
       {giveDate ? (
-        <DayRow label="A suspension may follow from" day={day} onPress={() => setPicking(true)} testID="warn-day" />
+        <DayRow
+          label={'A suspension may follow\u00A0from'}
+          day={day}
+          onPress={() => setPicking(true)}
+          testID="warn-day"
+        />
       ) : null}
       <Footnote>{`${first} reads this in Messages from Voltrix.`}</Footnote>
       <DaySheet

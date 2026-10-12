@@ -488,7 +488,7 @@ export function ReportView() {
               />
             ))}
           </Group>
-          <Footnote>Only you see who reported. The person reported never does.</Footnote>
+          <Footnote>{'Only you see who reported. The person reported never\u00A0does.'}</Footnote>
         </Section>
       ) : null}
 

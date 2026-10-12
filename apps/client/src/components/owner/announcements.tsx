@@ -9,6 +9,7 @@ import {
   FieldLabel,
   Footnote,
   LoadProblem,
+  MULTILINE,
   OwnerPage,
   ownerProblem,
   Slow,
@@ -119,9 +120,11 @@ export function AnnouncementsView() {
                               ? `From ${when(a.starts_at)}`
                               : `Ended ${shortDate(new Date(a.stopped_at ?? a.ends_at))}`
                         }`}
+                        titleLines={2}
+                        subtitleLines={2}
                         status={<StatusPill tone={STATE[state].tone} label={STATE[state].label} />}
                         trailing={
-                          state === 'ended' ? undefined : (
+                          state !== 'live' ? undefined : (
                             <Button
                               title="Stop"
                               variant="secondary"
@@ -196,6 +199,27 @@ function EditorBody({
   const toast = useToast();
   const [today] = useState(todaySA);
   const live = item?.state === 'live';
+  const [stopping, setStopping] = useState(false);
+
+  // A message that hasn't started yet has no Stop in the list (design 8.12): it stops from here.
+  async function stopScheduled() {
+    if (!item) return;
+    haptic.warning();
+    const sure = await confirm('Don’t show this message?', 'It won’t show on Home.', 'Don’t show it');
+    if (!sure) return;
+    setStopping(true);
+    try {
+      await ownerStopAnnouncement(item.id);
+      haptic.success();
+      onClose();
+      onDone();
+      toast('Stopped');
+    } catch (e) {
+      haptic.error();
+      setError(ownerProblem(e));
+    }
+    setStopping(false);
+  }
   const [audience, setAudience] = useState<Audience>(item?.audience ?? 'everyone');
   const [title, setTitle] = useState(item ? curly(item.title) : '');
   const [body, setBody] = useState(item ? curly(item.body) : '');
@@ -270,9 +294,20 @@ function EditorBody({
             title={item ? 'Save' : 'Show it'}
             size="large"
             loading={busy}
+            disabled={stopping}
             onPress={save}
             testID="announcement-save"
           />
+          {item?.state === 'scheduled' ? (
+            <Button
+              title="Don’t show it"
+              variant="ghost"
+              loading={stopping}
+              disabled={busy}
+              onPress={stopScheduled}
+              testID="announcement-cancel"
+            />
+          ) : null}
         </>
       }>
       <View style={{ gap: Spacing.two }}>
@@ -298,6 +333,7 @@ function EditorBody({
           value={body}
           onChangeText={setBody}
           multiline
+          style={MULTILINE}
           maxLength={280}
           testID="announcement-body"
         />

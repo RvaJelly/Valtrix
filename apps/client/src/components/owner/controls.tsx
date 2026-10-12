@@ -5,6 +5,7 @@ import { Chips } from '@/components/chips';
 import {
   Footnote,
   LoadProblem,
+  MULTILINE,
   OwnerPage,
   ownerProblem,
   Slow,
@@ -297,6 +298,7 @@ function SavedField({
         placeholder={placeholder}
         maxLength={maxLength}
         multiline={multiline}
+        style={multiline ? MULTILINE : undefined}
         keyboardType={keyboardType}
         autoCapitalize={keyboardType ? 'none' : 'sentences'}
         autoCorrect={!keyboardType}
@@ -380,7 +382,7 @@ function BuildRow({
       </View>
       <Footnote>
         {builds.length
-          ? `In use: ${builds.map(([b, n]) => `${b} (${n} ${n === 1 ? 'person' : 'people'})`).join(', ')}`
+          ? `In use: ${builds.map(([b, n]) => `${b}\u00A0(${n}\u00A0${n === 1 ? 'person' : 'people'})`).join(', ')}`
           : 'Not used in the last 30 days'}
       </Footnote>
       {mine ? <Footnote>{`Your build: ${mine}`}</Footnote> : null}

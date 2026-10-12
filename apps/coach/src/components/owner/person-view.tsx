@@ -5,6 +5,7 @@ import { Pressable, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import {
+  activeWords,
   dayWords,
   Footnote,
   Line,
@@ -53,7 +54,7 @@ import {
 } from '@/components/ui';
 import { Spacing, themed } from '@/constants/theme';
 import { confirm } from '@/lib/confirm';
-import { ago, dayMonthShort } from '@/lib/format';
+import { dayMonthShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import {
   curly,
@@ -314,7 +315,7 @@ export function PersonView() {
             </Pressable>
           ) : null}
           <Line icon="calendar-outline">
-            {`Joined ${dayMonthShort(joined)} ${joined.getFullYear()}${p.last_active_at ? ` · Active ${ago(new Date(p.last_active_at))}` : ''}`}
+            {`Joined ${dayMonthShort(joined)} ${joined.getFullYear()}${p.last_active_at ? ` · ${activeWords(p.last_active_at)}` : ''}`}
           </Line>
           <Line icon="phone-portrait-outline">
             {p.signed_in_sessions > 0
@@ -521,8 +522,9 @@ export function PersonView() {
               <ListRow
                 key={d.id}
                 title={phoneTitle(d)}
+                titleLines={2}
                 subtitle={phoneDetail(d)}
-                subtitleLines={2}
+                subtitleLines={3}
                 leading={<IconTile icon={d.platform === 'web' ? 'desktop-outline' : 'phone-portrait-outline'} />}
                 status={d.blocked ? <StatusPill tone="danger" label="Blocked" /> : undefined}
                 onPress={() => setPhone(d)}
@@ -623,6 +625,7 @@ export function PersonView() {
           ))}
           <ListRow
             title="See everything you did to this account"
+            titleLines={2}
             onPress={() => router.push({ pathname: '/owner/activity', params: { target: p.id, name } })}
             compact
             last

@@ -5,7 +5,7 @@ import { FlatList, View } from 'react-native';
 import { Footnote, LoadProblem, OwnerMedia, ownerProblem, useOwnerData } from '@/components/owner/parts';
 import { RemoveSheet, type RemoveTarget } from '@/components/owner/remove-sheet';
 import { SuspendSheet, type SuspendStart } from '@/components/owner/suspend-sheet';
-import { Button, EmptyState, groupedItem, ListRow, SkeletonRows, StatusPill, useDelayed } from '@/components/ui';
+import { Button, EmptyState, groupedItem, ListRow, SkeletonRows, useDelayed } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { dayMonthShort, time24 } from '@/lib/format';
 import { firstName, ownerPersonContent, type ContentItem, type ContentKind } from '@/lib/owner';
@@ -101,13 +101,12 @@ export function ContentList() {
                       : 'Reel'
               }
               titleLines={kind === 'comments' ? 3 : 2}
-              subtitle={`${dayMonthShort(new Date(item.created_at))}, ${time24(new Date(item.created_at))}`}
+              subtitle={`${dayMonthShort(new Date(item.created_at))}, ${time24(new Date(item.created_at))}${item.hidden ? ' · Hidden' : ''}`}
               leading={
                 kind === 'comments' ? undefined : (
                   <OwnerMedia path={item.media_path} type={item.media_type} height={72} style={styles.thumb} />
                 )
               }
-              status={item.hidden ? <StatusPill tone="muted" label="Hidden" /> : undefined}
               trailing={
                 <Button
                   title="Remove…"
@@ -177,6 +176,7 @@ const styles = themed(() => ({
   thumb: {
     width: 54,
     height: 72,
+    marginVertical: Spacing.tight,
     borderRadius: Radius.small,
   },
 }));

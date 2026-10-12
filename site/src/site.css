@@ -268,6 +268,7 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   font-weight: 600;
   color: var(--accent-ink);
   text-decoration: none;
@@ -374,7 +375,7 @@ ol {
 .brand {
   display: inline-flex;
   align-items: center;
-  padding-block: 6px;
+  min-height: 44px;
 }
 .wordmark img {
   height: 26px;
@@ -456,7 +457,9 @@ ol {
   margin-bottom: 8px;
 }
 .footer-links a {
-  padding-block: 7px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--text);
   text-decoration: none;
   font-size: 0.9375rem;
@@ -681,6 +684,11 @@ ol {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+.downloads .small a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .section-band {
@@ -1190,6 +1198,9 @@ ol {
   font-size: 0.875rem;
 }
 .to-top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--text2);
 }
 .legal-quote {
@@ -1346,9 +1357,13 @@ ol {
   text-wrap: balance;
 }
 .small-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   font-size: 0.875rem;
   color: var(--text2);
-  padding-block: 6px;
+  text-align: center;
 }
 .qr {
   display: flex;

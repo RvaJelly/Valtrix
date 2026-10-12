@@ -102,12 +102,12 @@ export function homePage(ctx) {
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="hero-tile hero-tile-coach">
-            ${appIcon('coach', 'Voltrix Coach')}
+            ${appIcon('coach')}
             <p><strong>Voltrix Coach</strong><span>For trainers</span></p>
           </div>
           <div class="hero-link"><span></span></div>
           <div class="hero-tile hero-tile-client">
-            ${appIcon('client', 'Voltrix')}
+            ${appIcon('client')}
             <p><strong>Voltrix</strong><span>For their clients</span></p>
           </div>
         </div>
@@ -121,7 +121,7 @@ export function homePage(ctx) {
         <div class="app-cards">
           <article class="app-card app-card-coach" aria-labelledby="coach-title">
             <div class="app-card-head">
-              ${appIcon('coach', 'Voltrix Coach icon')}
+              ${appIcon('coach')}
               <div>
                 <p class="eyebrow">For personal trainers</p>
                 <h3 id="coach-title">Voltrix Coach</h3>
@@ -138,7 +138,7 @@ export function homePage(ctx) {
           </article>
           <article class="app-card app-card-client" aria-labelledby="client-title">
             <div class="app-card-head">
-              ${appIcon('client', 'Voltrix icon')}
+              ${appIcon('client')}
               <div>
                 <p class="eyebrow">For their clients</p>
                 <h3 id="client-title">Voltrix</h3>
@@ -410,11 +410,11 @@ export function deletePage(ctx) {
         <h2 class="card-title" id="in-app-title">In the app: the quickest way</h2>
         <div class="app-steps">
           <div class="stack-sm">
-            <h3 class="steps-app">${appIcon('client', '')}<span>Voltrix</span></h3>
+            <h3 class="steps-app">${appIcon('client')}<span>Voltrix</span></h3>
             ${steps('Voltrix')}
           </div>
           <div class="stack-sm">
-            <h3 class="steps-app">${appIcon('coach', '')}<span>Voltrix Coach</span></h3>
+            <h3 class="steps-app">${appIcon('coach')}<span>Voltrix Coach</span></h3>
             ${steps('Voltrix Coach')}
             <p class="small muted">
               Deleting a trainer account also removes your clients, calendar, workouts and money records.

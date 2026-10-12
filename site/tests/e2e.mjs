@@ -1,9 +1,10 @@
 // The site in a real browser (Chromium through Playwright), served the way Cloudflare Pages serves it
 // (lib/serve.mjs): every page on a 360 px phone and a 1280 px computer, light and dark, the invite page in
 // English, Afrikaans and Arabic, on Android, iPhone and a computer, and every page with text at 1.3x.
-// For each it checks: no sideways scrolling or cut-off text, nothing loaded from anywhere else, no script
-// errors or blocked content (the real security headers apply), readable contrast, the fonts and images
-// loaded; and on the invite page what each button does. Screenshots go to SHOTS when it is set.
+// For each it checks: no sideways scrolling or cut-off text, links and buttons big enough to tap on a
+// phone, nothing loaded from anywhere else, no script errors or blocked content (the real security headers
+// apply), readable contrast, the fonts and images loaded; and on the invite page what each button does.
+// Screenshots go to SHOTS when it is set.
 //
 //   PLAYWRIGHT=<path to the playwright package> [CHROMIUM=<chromium binary>] [SHOTS=<folder>]
 //   [JSQR=<path to jsqr's dist/jsQR.js, to read the QR code back>] node site/tests/e2e.mjs
@@ -118,19 +119,21 @@ async function load(page, path, wantStatus) {
 }
 
 // What every page must get right, whatever the device.
-async function pageChecks(page, seen, label, { notFound = false } = {}) {
+// On a phone (`touch`), every link and button is at least 44 px tall, except a link inside a sentence.
+async function pageChecks(page, seen, label, { notFound = false, touch = false } = {}) {
   // The 404 page's own status shows in the console as a failed load: that one is expected.
   if (notFound) {
     const own = (e) => /status of 404/.test(e);
     seen.errors.splice(0, seen.errors.length, ...seen.errors.filter((e) => !own(e)));
   }
-  const r = await page.evaluate(() => {
+  const r = await page.evaluate((touch) => {
     const vw = document.documentElement.clientWidth;
     const out = {
       vw,
       scrollWidth: document.documentElement.scrollWidth,
       sticking: [],
       clipped: [],
+      small: [],
       images: [],
       fonts: [],
     };
@@ -152,15 +155,30 @@ async function pageChecks(page, seen, label, { notFound = false } = {}) {
         out.clipped.push(`${el.tagName.toLowerCase()}.${el.className} ${el.scrollWidth}>${el.clientWidth}`);
       }
     }
+    const inSentence = (el) =>
+      getComputedStyle(el).display === 'inline' &&
+      [...el.parentElement.childNodes].some((n) => n !== el && n.nodeType === 3 && n.textContent.trim());
+    if (touch) {
+      for (const el of document.body.querySelectorAll('a[href], button, summary, select')) {
+        if (hiddenByAncestor(el) || inSentence(el)) continue;
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) continue;
+        if (rect.height < 44 - 0.5) {
+          const name = (el.getAttribute('aria-label') || el.textContent).trim().replace(/\s+/g, ' ').slice(0, 40);
+          out.small.push(`${el.tagName.toLowerCase()} "${name}" ${Math.round(rect.height)} px`);
+        }
+      }
+    }
     for (const img of document.images)
       if (!img.complete || !img.naturalWidth) out.images.push(img.currentSrc || img.src);
     for (const f of document.fonts) if (f.status === 'loaded') out.fonts.push(`${f.family} ${f.weight}`);
     out.csp = window.__csp ?? [];
     return out;
-  });
+  }, touch);
   expect(r.scrollWidth <= r.vw, `${label}: no sideways scrolling`, `${r.scrollWidth} > ${r.vw}`);
   expect(!r.sticking.length, `${label}: everything inside the screen`, r.sticking.slice(0, 4).join('; '));
   expect(!r.clipped.length, `${label}: no cut-off text`, r.clipped.slice(0, 4).join('; '));
+  expect(!r.small.length, `${label}: links and buttons big enough to tap`, r.small.slice(0, 4).join('; '));
   expect(!r.images.length, `${label}: images loaded`, r.images.join(', '));
   expect(
     r.fonts.some((f) => f.startsWith('Inter')) || r.fonts.some((f) => f.startsWith('Chakra')),
@@ -333,7 +351,7 @@ for (const device of ['phone', 'desktop']) {
       expect(res.status() === (path === '/nothing-here' ? 404 : 200), `${label}: status`, String(res.status()));
       const csp = res.headers()['content-security-policy'] ?? '';
       expect(csp.startsWith("default-src 'none'"), `${label}: security policy sent`);
-      await pageChecks(page, seen, label, { notFound: path === '/nothing-here' });
+      await pageChecks(page, seen, label, { notFound: path === '/nothing-here', touch: device === 'phone' });
       if (path.startsWith('/i/')) await codeFits(page, label);
       await contrastCheck(page, label);
       await shoot(page, `${shotName(path)}-${device === 'phone' ? '360' : '1280'}-${scheme}`);
@@ -351,7 +369,7 @@ for (const scheme of ['light', 'dark']) {
     await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
     await page.waitForTimeout(50);
     const label = `${path} phone ${scheme} text 1.3x`;
-    await pageChecks(page, seen, label, { notFound: path === '/nothing-here' });
+    await pageChecks(page, seen, label, { notFound: path === '/nothing-here', touch: true });
     if (path.startsWith('/i/')) await codeFits(page, label);
     if (scheme === 'light') await shoot(page, `${shotName(path)}-360-text130`);
   }

@@ -53,12 +53,14 @@ export const MARK = raw(
   '<svg class="mark" viewBox="0 -20 85.8 120" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0,0 L22,0 L51,100 L29,100 Z"/><path fill="#FF5B14" d="M63.8,-20 L85.8,-20 L51,100 L29,100 Z"/></svg>',
 );
 
-// The two app icons, drawn from the apps' own icon sources (assets/source/icon.svg).
-export function appIcon(which, label) {
+// The two app icons, drawn from the apps' own icon sources (assets/source/icon.svg). Without a label the icon
+// is decoration next to the app's name, and screen readers skip it.
+export function appIcon(which, label = '') {
   const bg = which === 'coach' ? '#0A1630' : '#FFFFFF';
   const stroke = which === 'coach' ? '#FFFFFF' : '#0E0E0F';
+  const name = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true" focusable="false"';
   return raw(
-    `<svg class="app-icon app-icon-${which}" viewBox="0 0 1024 1024" role="img" aria-label="${esc(label)}"><rect width="1024" height="1024" rx="230" fill="${bg}"/><g transform="translate(307.15 321.00) scale(4.7750)"><path fill="${stroke}" d="M0,0 L22,0 L51,100 L29,100 Z"/><path fill="#FF5B14" d="M63.8,-20 L85.8,-20 L51,100 L29,100 Z"/></g></svg>`,
+    `<svg class="app-icon app-icon-${which}" viewBox="0 0 1024 1024" ${name}><rect width="1024" height="1024" rx="230" fill="${bg}"/><g transform="translate(307.15 321.00) scale(4.7750)"><path fill="${stroke}" d="M0,0 L22,0 L51,100 L29,100 Z"/><path fill="#FF5B14" d="M63.8,-20 L85.8,-20 L51,100 L29,100 Z"/></g></svg>`,
   );
 }
 

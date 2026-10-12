@@ -428,7 +428,9 @@ describe('a build with every store ID (as at launch)', () => {
       assert.ok(page.includes('href="mailto:hello@getvoltrix.app'), f);
       assert.ok(!textOf(page).includes('will be shown here'), f);
     }
-    assert.ok(full.read('support.html').includes('href="tel:+27530000000"'));
+    for (const f of ['index.html', 'support.html', 'terms.html', 'privacy.html']) {
+      assert.ok(full.read(f).includes('href="tel:+27530000000"'), `${f}: the phone number can be tapped to call`);
+    }
     assert.ok(
       full.read('delete-account.html').includes('mailto:hello@getvoltrix.app?subject=Delete%20my%20Voltrix%20account'),
     );

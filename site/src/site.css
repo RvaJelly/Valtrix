@@ -817,6 +817,13 @@ ol {
 .details a {
   color: var(--accent-ink);
 }
+/* An email address or phone number on a line of its own: a full-height place to tap. */
+.details dd a,
+.footer-address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .card-note {
   margin-top: 14px;
   padding-top: 14px;
@@ -1266,7 +1273,10 @@ ol {
   font: inherit;
   font-size: 0.875rem;
   font-weight: 500;
-  padding: 8px 2px;
+  /* The whole height of the pill is the place to tap (its 1 px border included). */
+  min-height: 44px;
+  margin-block: -1px;
+  padding: 0 2px;
   cursor: pointer;
 }
 .lang-pick select:focus {

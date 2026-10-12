@@ -215,7 +215,12 @@ export function homePage(ctx) {
             ['Registered address', business.address],
             ['Information Officer', business.informationOfficer],
             ['Email', business.email ? html`<a href="mailto:${business.email}">${business.email}</a>` : null],
-            ['Phone', business.phone],
+            [
+              'Phone',
+              business.phone
+                ? html`<a href="tel:${business.phone.replace(/[^+0-9]/g, '')}">${business.phone}</a>`
+                : null,
+            ],
           ])}
           ${business.email ? '' : html`<p class="small muted card-note">Our email address will be shown here soon.</p>`}
         </div>

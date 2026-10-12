@@ -170,7 +170,13 @@ export function makeParts({ business, version }) {
           ([label, value]) =>
             html`<div>
               <dt>${label}</dt>
-              <dd>${label === 'Email' ? html`<a href="mailto:${value}">${value}</a>` : value}</dd>
+              <dd>
+                ${label === 'Email'
+                  ? html`<a href="mailto:${value}">${value}</a>`
+                  : label === 'Phone'
+                    ? html`<a href="tel:${value.replace(/[^+0-9]/g, '')}">${value}</a>`
+                    : value}
+              </dd>
             </div>`,
         )}
       </dl>

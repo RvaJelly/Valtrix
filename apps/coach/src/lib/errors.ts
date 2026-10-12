@@ -55,6 +55,9 @@ const CODES: Record<string, string> = {
 // Developer language that must never reach the screen.
 const TECHNICAL =
   /row-level security|permission denied|violates|constraint|relation "|column |syntax|schema cache|JSON|uuid|null value|PGRST|TypeError|undefined|unexpected token|statusCode/i;
+// A gateway's or proxy's own page, which supabase-js hands over as `{ message: body }` with no code.
+const GATEWAY =
+  /<!doctype|<html|upstream|bad gateway|service unavailable|gateway time|internal server error|non-2xx|edge function/i;
 
 type Problem = {
   message?: unknown;
@@ -82,10 +85,15 @@ export function plainError(error: unknown, fallback = TRY_AGAIN): string {
     // A refused change the database explains itself (raise exception, or P0002 for something that's
     // gone: "That account no longer exists."), but not its row-level security wording. Its straight
     // apostrophes become curly ones, like the app's own words.
-    if (['P0001', 'P0002', '22023', '42501'].includes(code) && message && !TECHNICAL.test(message))
+    if (
+      ['P0001', 'P0002', '22023', '42501'].includes(code) &&
+      message &&
+      !TECHNICAL.test(message) &&
+      !GATEWAY.test(message)
+    )
       return message.replace(/'/g, '’');
     return CODES[code] ?? fallback;
   }
   // A message the app wrote itself.
-  return message && !TECHNICAL.test(message) ? message : fallback;
+  return message && !TECHNICAL.test(message) && !GATEWAY.test(message) ? message : fallback;
 }

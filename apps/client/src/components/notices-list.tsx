@@ -13,11 +13,19 @@ import { useNotices } from '@/lib/notices';
 const curly = (text: string) => text.replace(/'/g, '’');
 
 export function NoticesList() {
-  const { notices, ready, refresh, markSeen } = useNotices();
+  const { notices, ready, failed, refresh, markSeen } = useNotices();
   const [pulling, setPulling] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const slow = useDelayed();
   // The ones that were new when the page opened keep their "New" while it's open.
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
+
+  // Not loaded yet (the first try failed): try again each time the page shows.
+  useFocusEffect(
+    useCallback(() => {
+      if (!ready) refresh();
+    }, [ready, refresh]),
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -48,7 +56,22 @@ export function NoticesList() {
           }}
         />
       }>
-      {!ready ? (
+      {!ready && failed ? (
+        <Notice
+          tone="danger"
+          action={{
+            label: 'Try again',
+            loading: retrying,
+            onPress: async () => {
+              setRetrying(true);
+              await refresh();
+              setRetrying(false);
+            },
+            testID: 'notices-retry',
+          }}>
+          Couldn’t load your messages. Check your connection.
+        </Notice>
+      ) : !ready ? (
         slow ? (
           <SkeletonRows count={3} />
         ) : null

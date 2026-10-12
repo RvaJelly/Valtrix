@@ -76,7 +76,15 @@ export function NotificationSettings() {
           Couldn’t load your notification choices.
         </Notice>
       ) : loaded.state === 'ready' ? (
-        <ChoiceList choices={loaded.choices} change={change} pickTime={setPicking} />
+        <>
+          {/* Saved now, but nothing reaches a closed app on this version yet. */}
+          {status === 'later' ? (
+            <Text variant="footnote" tone="secondary" testID="push-later-note">
+              These choices start working when notifications arrive in an update.
+            </Text>
+          ) : null}
+          <ChoiceList choices={loaded.choices} change={change} pickTime={setPicking} />
+        </>
       ) : null}
 
       <ReminderPicker />

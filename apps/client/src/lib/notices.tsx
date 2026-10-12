@@ -36,6 +36,8 @@ type NoticesState = {
   notices: VoltrixNotice[];
   // False until the list has loaded once (or the database doesn't have it yet).
   ready: boolean;
+  // The last try failed (offline, a server error): the list says so, with Try again.
+  failed: boolean;
   unseen: number;
   // An unseen warning or removal: Home shows "You have a message from Voltrix".
   important: boolean;
@@ -53,6 +55,7 @@ export function NoticesProvider({ children }: PropsWithChildren) {
   const userId = session?.user.id ?? null;
   const [notices, setNotices] = useState<VoltrixNotice[]>([]);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const refresh = useCallback(
     async () =>
@@ -63,7 +66,8 @@ export function NoticesProvider({ children }: PropsWithChildren) {
             if (error.code === 'PGRST202') {
               setNotices([]);
               setReady(true);
-            }
+              setFailed(false);
+            } else setFailed(true);
             return;
           }
           const since = Date.now() - SHOWN_DAYS * 24 * 3600 * 1000;
@@ -72,8 +76,9 @@ export function NoticesProvider({ children }: PropsWithChildren) {
             .sort((a, b) => b.created_at.localeCompare(a.created_at));
           setNotices(list);
           setReady(true);
+          setFailed(false);
         },
-        () => {},
+        () => setFailed(true),
       ),
     [],
   );
@@ -106,12 +111,13 @@ export function NoticesProvider({ children }: PropsWithChildren) {
     return {
       notices,
       ready,
+      failed,
       unseen: fresh.length,
       important: fresh.some((n) => IMPORTANT.includes(n.kind)),
       refresh,
       markSeen,
     };
-  }, [notices, ready, refresh, markSeen]);
+  }, [notices, ready, failed, refresh, markSeen]);
 
   return <NoticesContext value={value}>{children}</NoticesContext>;
 }

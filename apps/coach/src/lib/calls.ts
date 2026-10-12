@@ -3,7 +3,8 @@ import { supabase } from '@/lib/supabase';
 
 // Voice and video calls between a trainer and their client. The database keeps
 // each call's state (ringing, answered, ended...) and tells both phones about every
-// change; the two phones then connect to each other directly over WebRTC.
+// change; the two phones then connect to each other over WebRTC: directly when they
+// can, or through the calls relay when the network between them doesn't allow it.
 
 export type Call = CallInfo & {
   chat_id: string;
@@ -22,39 +23,110 @@ export type Call = CallInfo & {
 
 export type CallAction = 'accept' | 'decline' | 'cancel' | 'missed' | 'end';
 
-// Public servers that help two phones find each other. Some mobile networks also
-// need a relay (TURN) server; add one here before launch.
-export const ICE_SERVERS = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+// Public servers (STUN) that tell each phone its own address on the internet, so the two
+// can find each other. Google runs them; they see the phones' IP addresses.
+export const STUN_SERVERS: RTCIceServer[] = [
+  { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
+];
+
+// How long a call waits for the relay's pass before going ahead without it.
+export const RELAY_WAIT_MS = 2500;
 
 // How long a call rings before it counts as missed.
 export const RING_SECONDS = 45;
 
+// The servers for one call: the STUN servers, then the calls relay (Cloudflare's TURN) when the
+// turn-credentials server function hands out a pass for this call (supabase/functions/turn-credentials).
+// Many mobile networks hide phones behind the carrier's own NAT, and calls between them only connect
+// through the relay. Asked once per call, just before it connects. Any problem (the relay isn't set up,
+// a server without the function, no answer within 2.5 seconds) means STUN only, which is how calls
+// always worked. The pass is short-lived and is kept only by this call, never stored.
+export async function iceServersFor(callId: string): Promise<RTCIceServer[]> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const tooSlow = new Promise<RTCIceServer[]>((resolve) => {
+    timer = setTimeout(() => resolve([]), RELAY_WAIT_MS);
+  });
+  const relay = await Promise.race([askRelay(callId), tooSlow]).catch(() => []);
+  clearTimeout(timer);
+  return [...STUN_SERVERS, ...relay];
+}
+
+async function askRelay(callId: string): Promise<RTCIceServer[]> {
+  const { data, error } = await supabase.functions.invoke('turn-credentials', {
+    body: { call: callId },
+    timeout: RELAY_WAIT_MS,
+  });
+  return error ? [] : relayServers(data);
+}
+
+// Only relay entries WebRTC can use: turn: and turns: addresses with their username and credential.
+export function relayServers(data: unknown): RTCIceServer[] {
+  const list = (data as { iceServers?: unknown } | null)?.iceServers;
+  if (!Array.isArray(list)) return [];
+  const out: RTCIceServer[] = [];
+  for (const entry of list) {
+    if (!entry || typeof entry !== 'object') continue;
+    const { urls, username, credential } = entry as { urls?: unknown; username?: unknown; credential?: unknown };
+    const all = (Array.isArray(urls) ? urls : [urls]).filter((u): u is string => typeof u === 'string');
+    const relay = all.filter((u) => /^turns?:\S+$/i.test(u));
+    if (relay.length && typeof username === 'string' && typeof credential === 'string') {
+      out.push({ urls: relay, username, credential });
+    }
+  }
+  return out;
+}
+
 const known = new Map<string, Call>();
 
-export function rememberCall(call: Call) {
+// How far a call has got. A call only ever moves forward: ringing, then answered, then over.
+function stage(status: Call['status']) {
+  return status === 'ringing' ? 0 : status === 'accepted' ? 1 : 2;
+}
+
+// Keeps the latest state of a call. News of it arrives from two places (the answer to this phone's
+// own request, and the live update to both phones) in either order, so an older state never replaces
+// a newer one: a call that has ended can't start ringing again here. Returns the call as it is now.
+export function rememberCall(call: Call): Call {
   const before = known.get(call.id);
-  // Names come with every update from the database; keep the latest state.
-  known.set(call.id, { ...before, ...call });
+  const next =
+    before && stage(before.status) > stage(call.status)
+      ? {
+          ...before,
+          ...call,
+          status: before.status,
+          answered_at: before.answered_at ?? call.answered_at,
+          ended_at: before.ended_at ?? call.ended_at,
+        }
+      : { ...before, ...call };
+  known.set(call.id, next);
+  return next;
 }
 
 export function knownCall(id: string) {
   return known.get(id) ?? null;
 }
 
+// A call to this person from the other one in the same chat that is still ringing (the two of them
+// called each other at the same moment).
+export function ringingFrom(chatId: string, callerId: string, except: string) {
+  for (const call of known.values()) {
+    if (call.id !== except && call.chat_id === chatId && call.caller_id === callerId && call.status === 'ringing') {
+      return call;
+    }
+  }
+  return null;
+}
+
 export async function startCall(chatId: string, video: boolean): Promise<Call> {
   const { data, error } = await supabase.rpc('start_call', { p_chat: chatId, p_video: video });
   if (error) throw error;
-  const call = data as Call;
-  rememberCall(call);
-  return call;
+  return rememberCall(data as Call);
 }
 
 export async function updateCall(id: string, action: CallAction): Promise<Call> {
   const { data, error } = await supabase.rpc('update_call', { p_call: id, p_action: action });
   if (error) throw error;
-  const call = data as Call;
-  rememberCall(call);
-  return call;
+  return rememberCall(data as Call);
 }
 
 const CALL_COLUMNS = 'id, chat_id, caller_id, callee_id, video, status, created_at, answered_at, ended_at';
@@ -81,13 +153,24 @@ export async function fetchCall(id: string): Promise<CallRow | null> {
 
 // The call this phone is on, so a second call doesn't open on top of it.
 let current: string | null = null;
+const freeListeners = new Set<() => void>();
 
 export function setCurrentCall(id: string | null) {
+  const was = current;
   current = id;
+  // The phone is free again: a call that rang meanwhile can ring now (chat-live).
+  if (was && !id) for (const listener of freeListeners) listener();
 }
 
 export function currentCall() {
   return current;
+}
+
+export function onCallFree(listener: () => void) {
+  freeListeners.add(listener);
+  return () => {
+    freeListeners.delete(listener);
+  };
 }
 
 export function isOver(status: Call['status']) {

@@ -3,9 +3,16 @@
 // The app passes it commands and gets events back; it never talks to Supabase.
 //
 // Commands (app -> page): start {role, video, iceServers, previewTop}, signal {data},
-//   offer, mute {on}, camera {on}, flip, stop.
+//   offer, mute {on}, camera {on}, flip, stop. iceServers are the STUN servers and, when the
+//   calls relay is set up, its short-lived pass (lib/calls.ts, iceServersFor); the page keeps
+//   them only for this call.
 // Events (page -> app): loaded, media {ok, error}, signal {data}, state {state},
-//   remote {video}, flip {ok}.
+//   remote {video}, flip {ok}. A media error is the browser's name for it (NotAllowedError...).
+//
+// When a call that was connected drops (the phone moved from Wi-Fi to mobile data, a tunnel),
+// the caller asks for a fresh route (an ICE restart) every few seconds, and the other phone
+// answers it, until the call is back; the app shows "Reconnecting…" meanwhile and gives up
+// after a while (call.tsx).
 
 export type CallCommand =
   | {
@@ -60,6 +67,7 @@ export const CALL_PAGE_HTML = `<!doctype html>
   var localVideo = document.getElementById('local');
   var pc = null, local = null, role = 'caller', wantVideo = false, iceServers = [];
   var pendingIce = [], remoteSet = false, facing = 'user', stopped = false, flipping = false;
+  var everConnected = false, restartTimer = null;
 
   function send(event) {
     var text = JSON.stringify(event);
@@ -98,16 +106,55 @@ export const CALL_PAGE_HTML = `<!doctype html>
       }
     };
     var report = function () {
-      var state = pc.connectionState;
-      if (!state) {
-        // Older WebViews only have the ICE state.
-        var ice = pc.iceConnectionState;
-        state = ice === 'checking' ? 'connecting' : ice === 'completed' ? 'connected' : ice;
+      if (!pc) return;
+      var state = stateNow();
+      if (state === 'connected') {
+        everConnected = true;
+        stopRestarts();
+      } else if ((state === 'disconnected' || state === 'failed') && everConnected && role === 'caller') {
+        restartSoon(state === 'failed' ? 0 : 2000);
       }
       send({ type: 'state', state: state });
     };
     pc.onconnectionstatechange = report;
     pc.oniceconnectionstatechange = report;
+  }
+
+  function stateNow() {
+    var state = pc.connectionState;
+    if (!state) {
+      // Older WebViews only have the ICE state.
+      var ice = pc.iceConnectionState;
+      state = ice === 'checking' ? 'connecting' : ice === 'completed' ? 'connected' : ice;
+    }
+    return state;
+  }
+
+  function stopRestarts() {
+    if (restartTimer) clearTimeout(restartTimer);
+    restartTimer = null;
+  }
+
+  // Only the caller restarts, so the two phones never both offer at once. While a fresh route is
+  // being tried (connecting), it waits; it tries again while the call is still down.
+  function restartSoon(delay) {
+    if (restartTimer || stopped) return;
+    restartTimer = setTimeout(function () {
+      restartTimer = null;
+      if (!pc || stopped) return;
+      var state = stateNow();
+      if (state === 'connected') return;
+      var tried = state === 'disconnected' || state === 'failed' ? restartIce() : Promise.resolve();
+      tried.catch(function () {}).then(function () { restartSoon(5000); });
+    }, delay);
+  }
+
+  async function restartIce() {
+    // The last fresh offer got no answer (the other phone was offline): send it again.
+    if (pc.signalingState === 'have-local-offer' && pc.localDescription) { sendDescription(); return; }
+    if (pc.signalingState !== 'stable') return;
+    await pc.setLocalDescription(await pc.createOffer({ iceRestart: true }));
+    sendDescription();
   }
 
   function flushIce() {
@@ -154,10 +201,13 @@ export const CALL_PAGE_HTML = `<!doctype html>
     if (data.description) {
       var d = data.description;
       if (d.type === 'offer' && role === 'callee') {
-        if (pc.remoteDescription) {
+        // The same offer again (the answer got lost): answer again. A new one is the caller asking
+        // for a fresh route after the call dropped.
+        if (pc.remoteDescription && pc.remoteDescription.sdp === d.sdp) {
           if (pc.localDescription) sendDescription();
           return;
         }
+        if (pc.signalingState === 'have-remote-offer') return;
         await pc.setRemoteDescription(d);
         remoteSet = true; flushIce();
         await pc.setLocalDescription(await pc.createAnswer());
@@ -208,6 +258,7 @@ export const CALL_PAGE_HTML = `<!doctype html>
 
   function stop() {
     stopped = true;
+    stopRestarts();
     if (local) local.getTracks().forEach(function (t) { t.stop(); });
     if (pc) pc.close();
     pc = null;

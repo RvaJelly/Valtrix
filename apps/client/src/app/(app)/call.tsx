@@ -3,11 +3,11 @@ import type { RealtimeChannel } from '@supabase/supabase-js';
 import { requestRecordingPermissionsAsync } from 'expo-audio';
 import * as ImagePicker from 'expo-image-picker';
 import { useKeepAwake } from 'expo-keep-awake';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams, useNavigation, useRoute } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import type { ComponentProps } from 'react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { Alert, BackHandler, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, BackHandler, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/avatar';
@@ -17,13 +17,17 @@ import { Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import type { CallPageEvent, CallSignal } from '@/lib/call-page';
 import {
+  currentCall,
   fetchCall,
-  ICE_SERVERS,
+  iceServersFor,
   isOver,
   knownCall,
+  rememberCall,
   RING_SECONDS,
+  ringingFrom,
   setCurrentCall,
   startCall,
+  STUN_SERVERS,
   updateCall,
   type Call,
   type CallRow,
@@ -50,10 +54,59 @@ async function askPermissions(video: boolean) {
   return null;
 }
 
-function close() {
-  if (router.canGoBack()) router.back();
-  else router.replace('/');
+// What went wrong when the call page couldn't use the camera or microphone (the browser's name for
+// it), in words, and whether the fix is in the phone's settings.
+function mediaProblem(error: string | undefined, video: boolean): { text: string; settings: boolean } {
+  if (error === 'NotAllowedError' || error === 'PermissionDeniedError' || error === 'SecurityError') {
+    if (Platform.OS === 'web') {
+      return {
+        text: video
+          ? 'Allow the camera and microphone for this site in your browser to make video calls.'
+          : 'Allow the microphone for this site in your browser to make calls.',
+        settings: false,
+      };
+    }
+    return {
+      text: video
+        ? 'Allow the camera and microphone in your phone settings to make video calls.'
+        : 'Allow the microphone in your phone settings to make calls.',
+      settings: true,
+    };
+  }
+  if (error === 'NotReadableError' || error === 'TrackStartError' || error === 'AbortError') {
+    return {
+      text: video
+        ? 'Your camera or microphone is in use by another app. Close it and try again.'
+        : 'Your microphone is in use by another app. Close it and try again.',
+      settings: false,
+    };
+  }
+  if (error === 'NotFoundError' || error === 'DevicesNotFoundError' || error === 'OverconstrainedError') {
+    return {
+      text: video
+        ? 'No camera or microphone was found. Check they are connected and try again.'
+        : 'No microphone was found. Check it is connected and try again.',
+      settings: false,
+    };
+  }
+  return {
+    text: video
+      ? 'Could not use your camera or microphone. Allow them in your settings and try again.'
+      : 'Could not use your microphone. Allow it in your settings and try again.',
+    settings: false,
+  };
 }
+
+// How long a call that was answered may take to connect, and how long a dropped call tries to
+// come back, before it ends with a few words.
+const CONNECT_SECONDS = 45;
+const RECONNECT_SECONDS = 30;
+const COULD_NOT_CONNECT = 'The call could not connect. Check your internet and try again.';
+const DROPPED = 'The call dropped. Check your internet and try again.';
+
+// Call screens open now, so a second one (a double tap on the call button) closes itself instead
+// of cutting off the first call.
+let openScreens = 0;
 
 // The same login can be open on two devices (a phone and a computer): both ring, and
 // whichever answers first takes the call.
@@ -92,6 +145,10 @@ export default function CallScreen() {
   const [reconnecting, setReconnecting] = useState(false);
   // A short note in place of the call time, like "Couldn't switch camera."
   const [notice, setNotice] = useState<string | null>(null);
+  // The call ended because the microphone or camera isn't allowed: an Open settings button shows.
+  const [fixInSettings, setFixInSettings] = useState(false);
+  const navigation = useNavigation();
+  const route = useRoute();
 
   const page = useRef<CallViewHandle>(null);
   const channel = useRef<RealtimeChannel | null>(null);
@@ -110,6 +167,12 @@ export default function CallScreen() {
   const helloTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const tickTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const dropTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const connectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const everConnected = useRef(false);
+  const heardHello = useRef(false);
+  // The servers for this call (STUN, and the relay's short-lived pass when it is set up), asked for
+  // once, before the call page connects. Dropped when the call ends.
+  const relay = useRef<Promise<RTCIceServer[]> | null>(null);
 
   const chatId = call?.chat_id ?? params.chat;
   const summary = chats.find((c) => c.chat_id === chatId);
@@ -136,6 +199,17 @@ export default function CallScreen() {
     return phaseNow.current === 'ended';
   }
 
+  // Closes this screen only: by now another one may be on top of it (a call that rang while this one
+  // was ending), and going back would close that one instead.
+  function close() {
+    const state = navigation.getState();
+    const index = state ? state.routes.findIndex((r) => r.key === route.key) : -1;
+    if (state && index > 0 && index !== state.index) {
+      navigation.dispatch({ type: 'POP', payload: { count: 1 }, source: route.key, target: state.key });
+    } else if (router.canGoBack()) router.back();
+    else router.replace('/');
+  }
+
   function later(fn: () => void, ms: number) {
     const timer = setTimeout(() => {
       timers.current.delete(timer);
@@ -157,19 +231,37 @@ export default function CallScreen() {
     if (current) setTimeout(() => supabase.removeChannel(current), 800);
   }
 
-  // Ends the call on this phone and closes the screen shortly after.
-  function finish(text: string, closeAfter = 1800) {
+  function clearConnectTimers() {
+    if (dropTimer.current) clearTimeout(dropTimer.current);
+    if (connectTimer.current) clearTimeout(connectTimer.current);
+    dropTimer.current = null;
+    connectTimer.current = null;
+  }
+
+  // Ends the call on this phone and closes the screen shortly after (or not at all when closeAfter is
+  // null: the person has something to do first, like opening the phone's settings).
+  function finish(text: string, closeAfter: number | null = 1800) {
     if (phaseNow.current === 'ended') return;
     go('ended');
     setEndText(text);
     stopTone();
     stopHello();
     if (tickTimer.current) clearInterval(tickTimer.current);
-    if (dropTimer.current) clearTimeout(dropTimer.current);
+    clearConnectTimers();
+    relay.current = null;
     page.current?.send({ type: 'stop' });
     leaveChannel();
     setCurrentCall(null);
-    later(close, closeAfter);
+    if (closeAfter !== null) later(close, closeAfter);
+  }
+
+  // A call that was answered must connect in time; it ends with words instead of "Connecting…" for ever.
+  function waitForConnection() {
+    if (connectTimer.current) clearTimeout(connectTimer.current);
+    connectTimer.current = setTimeout(() => {
+      connectTimer.current = null;
+      if (phaseNow.current === 'connecting') hangUp(COULD_NOT_CONNECT);
+    }, CONNECT_SECONDS * 1000);
   }
 
   function send(event: string, payload: object) {
@@ -192,24 +284,38 @@ export default function CallScreen() {
     }, 1500);
   }
 
-  function startPage() {
+  // Asks for this call's servers once (the relay's pass takes at most 2.5 seconds; without it, STUN only).
+  function askServers(id: string) {
+    if (!relay.current) relay.current = iceServersFor(id);
+    return relay.current;
+  }
+
+  async function startPage() {
     if (pageStarted.current || !pageLoaded.current || !page.current) return;
     pageStarted.current = true;
-    page.current.send({
+    const id = callId.current;
+    const iceServers = id ? await askServers(id) : STUN_SERVERS;
+    if (ended()) return;
+    page.current?.send({
       type: 'start',
       role: incoming ? 'callee' : 'caller',
       video,
-      iceServers: ICE_SERVERS,
+      iceServers,
       previewTop: insets.top + 96,
     });
   }
 
   function onHello() {
-    if (incoming) return;
+    if (incoming || ended()) return;
     // The other phone answered, even if the "answered" update hasn't arrived yet.
     if (phaseNow.current === 'ringing-out') {
       stopTone();
       go('connecting');
+    }
+    // It is ready now (it may have spent a while allowing the camera): the time to connect starts again.
+    if (!heardHello.current && phaseNow.current === 'connecting') {
+      heardHello.current = true;
+      waitForConnection();
     }
     if (mediaReady.current) page.current?.send({ type: 'offer' });
     else wantOffer.current = true;
@@ -242,7 +348,7 @@ export default function CallScreen() {
   }
 
   // Hangs up for both people. A reason is shown a little longer than a plain "Call ended".
-  function hangUp(reason?: string) {
+  function hangUp(reason?: string, closeAfter?: number | null) {
     const id = callId.current;
     hangingUp.current = true;
     if (id) {
@@ -251,7 +357,7 @@ export default function CallScreen() {
     }
     const plain =
       phaseNow.current === 'ringing-out' || phaseNow.current === 'starting' ? 'Call cancelled.' : 'Call ended.';
-    finish(reason ?? plain, reason ? 3500 : 900);
+    finish(reason ?? plain, closeAfter !== undefined ? closeAfter : reason ? 3500 : 900);
   }
 
   function onPageEvent(event: CallPageEvent) {
@@ -260,16 +366,16 @@ export default function CallScreen() {
       startPage();
     } else if (event.type === 'media') {
       if (!event.ok) {
-        hangUp(
-          video
-            ? 'Could not use your camera or microphone. Allow them in your settings and try again.'
-            : 'Could not use your microphone. Allow it in your settings and try again.',
-        );
+        const problem = mediaProblem(event.error, video);
+        if (problem.settings) setFixInSettings(true);
+        hangUp(problem.text, problem.settings ? null : undefined);
         return;
       }
       mediaReady.current = true;
-      if (incoming) sayHello();
-      else if (wantOffer.current) page.current?.send({ type: 'offer' });
+      if (incoming) {
+        if (phaseNow.current === 'connecting') waitForConnection();
+        sayHello();
+      } else if (wantOffer.current) page.current?.send({ type: 'offer' });
     } else if (event.type === 'signal') {
       send('signal', event.data);
     } else if (event.type === 'remote') {
@@ -280,12 +386,13 @@ export default function CallScreen() {
         later(() => setNotice(null), 3000);
       }
     } else if (event.type === 'state') {
+      if (ended()) return;
       if (event.state === 'connected') {
         stopHello();
         setReconnecting(false);
-        if (dropTimer.current) clearTimeout(dropTimer.current);
-        dropTimer.current = null;
-        if (phaseNow.current !== 'connected' && phaseNow.current !== 'ended') {
+        everConnected.current = true;
+        clearConnectTimers();
+        if (phaseNow.current !== 'connected') {
           stopTone();
           go('connected');
           connectedAt.current = Date.now();
@@ -294,13 +401,19 @@ export default function CallScreen() {
             1000,
           );
         }
-      } else if (event.state === 'disconnected') {
+      } else if (event.state === 'disconnected' || (event.state === 'failed' && everConnected.current)) {
+        // The call page tries a fresh route meanwhile. The other person may have hung up while this
+        // phone was offline: then it says so.
         setReconnecting(true);
+        checkCall();
         if (!dropTimer.current) {
-          dropTimer.current = setTimeout(() => hangUp('The call dropped. Check your internet and try again.'), 15_000);
+          dropTimer.current = setTimeout(() => {
+            dropTimer.current = null;
+            hangUp(DROPPED);
+          }, RECONNECT_SECONDS * 1000);
         }
       } else if (event.state === 'failed') {
-        hangUp('The call could not connect. Check your internet and try again.');
+        hangUp(COULD_NOT_CONNECT);
       }
     }
   }
@@ -311,24 +424,87 @@ export default function CallScreen() {
     return id && knownCall(id)?.answered_at ? ANSWERED_ELSEWHERE : 'Missed call.';
   }
 
-  // Updates from the database: answered, declined, ended on the other phone...
-  useChatEvents((event) => {
-    if (event.type !== 'call' || event.call.id !== callId.current) return;
-    const next = event.call;
-    setCall(next);
-    if (next.status === 'accepted' && phaseNow.current === 'ringing-out') {
-      stopTone();
-      go('connecting');
-    } else if (next.status === 'accepted' && incoming && phaseNow.current === 'ringing-in') {
-      // Answered on this person's other device: stop ringing here.
-      finish(ANSWERED_ELSEWHERE);
-    } else if (isOver(next.status) && !hangingUp.current) {
-      if (incoming && phaseNow.current === 'ringing-in') finish(next.answered_at ? ANSWERED_ELSEWHERE : 'Missed call.');
-      else if (next.status === 'declined') finish(`${next.callee_name} declined the call.`);
-      else if (next.status === 'busy') finish(`${next.callee_name} is on another call.`);
-      else if (next.status === 'missed') finish('No answer.');
-      else finish('Call ended.');
+  // The call as the database has it now (answered, declined, ended on the other phone...), from a live
+  // update, a check after the connection came back, or the answer to this phone's own request.
+  function applyState(next: Call | CallRow) {
+    if (next.id !== callId.current || ended()) return;
+    setCall((c) => (c ? ({ ...c, ...next } as Call | CallRow) : next));
+    if (next.status === 'accepted') {
+      if (!incoming && phaseNow.current === 'ringing-out') {
+        stopTone();
+        go('connecting');
+        waitForConnection();
+      } else if (incoming && phaseNow.current === 'ringing-in') {
+        // Answered on this person's other device: stop ringing here.
+        finish(ANSWERED_ELSEWHERE);
+      }
+      return;
     }
+    if (!isOver(next.status) || hangingUp.current) return;
+    if (incoming && phaseNow.current === 'ringing-in') finish(next.answered_at ? ANSWERED_ELSEWHERE : 'Missed call.');
+    else if (next.status === 'declined') finish(`${otherName} declined the call.`);
+    else if (next.status === 'busy') finish(`${otherName} is on another call.`, 3000);
+    else if (next.status === 'missed') finish(incoming ? 'Missed call.' : 'No answer.', 2500);
+    else finish('Call ended.');
+  }
+
+  // Asks the database how the call stands, for when live updates may have been missed (this phone
+  // was offline for a moment).
+  async function checkCall() {
+    const id = callId.current;
+    if (!id || ended()) return;
+    const row = await fetchCall(id).catch(() => null);
+    if (!row) return;
+    const before = knownCall(id);
+    applyState(before ? rememberCall({ ...before, ...row }) : row);
+  }
+
+  // The other person called this phone at the same moment it called them: both calls ring and neither
+  // phone shows the other's. Both phones see the same two calls and keep the older one (the smaller
+  // id): the phone whose call is newer stops it, and the other's call rings there instead.
+  function crossed(other: Call | CallRow) {
+    const mine = callId.current;
+    if (!mine || incoming || phaseNow.current !== 'ringing-out' || other.id >= mine) return false;
+    const me = knownCall(mine);
+    return (
+      !!me &&
+      other.status === 'ringing' &&
+      other.chat_id === me.chat_id &&
+      other.caller_id === me.callee_id &&
+      other.callee_id === me.caller_id
+    );
+  }
+
+  // Gives way only when the database says their call still rings. A call to this phone that was ringing
+  // before this phone started its own was ended by that start (start_call), and the news of it may still
+  // be on its way here: then this phone's call goes on and theirs is the one that stopped.
+  async function checkCrossed(other: Call | CallRow) {
+    if (!crossed(other)) return;
+    const row = await fetchCall(other.id).catch(() => null);
+    if (!row) return;
+    const before = knownCall(other.id);
+    if (crossed(before ? rememberCall({ ...before, ...row }) : row)) giveWay();
+  }
+
+  function giveWay() {
+    const id = callId.current;
+    hangingUp.current = true;
+    if (id) {
+      send('bye', {});
+      updateCall(id, 'cancel').catch(() => {});
+    }
+    // The phone is free now, so their call opens on top of this screen (chat-live), which then closes.
+    finish(`${otherName} is calling you.`, 900);
+  }
+
+  useChatEvents((event) => {
+    if (event.type === 'reconnected') {
+      checkCall();
+      return;
+    }
+    if (event.type !== 'call') return;
+    if (event.call.id === callId.current) applyState(event.call);
+    else checkCrossed(event.call);
   });
 
   async function begin() {
@@ -354,9 +530,19 @@ export default function CallScreen() {
       return;
     }
 
+    // A second call screen on top of a call that is on (a double tap on the call button): it closes
+    // and the call goes on.
+    if (openScreens > 1 && currentCall()) {
+      phaseNow.current = 'ended';
+      close();
+      return;
+    }
     setCurrentCall('starting');
     const problem = await askPermissions(video);
-    if (problem) return finish(problem, 3500);
+    if (problem) {
+      setFixInSettings(true);
+      return finish(problem, null);
+    }
     if (ended()) return;
     let started: Call;
     try {
@@ -373,9 +559,17 @@ export default function CallScreen() {
     }
     setCurrentCall(started.id);
     if (started.status === 'busy') return finish(`${started.callee_name} is on another call.`, 3000);
-    if (isOver(started.status)) return finish('Call ended.');
+    // News of this call may have come before the answer to starting it (the other person called at the
+    // same moment and their call ended this one): the latest state counts (rememberCall keeps it).
+    if (isOver(started.status)) return applyState(started);
     go('ringing-out');
-    playTone('outgoing');
+    // Their call to this phone rang while this one was starting.
+    const theirs = ringingFrom(started.chat_id, started.callee_id, started.id);
+    if (theirs) checkCrossed(theirs);
+    if (started.status === 'accepted') applyState(started);
+    else playTone('outgoing');
+    // The relay's pass is asked for now, while it rings, so it is ready when the other phone answers.
+    askServers(started.id);
     join(started.id);
     setPageOn(true);
     later(() => {
@@ -402,7 +596,8 @@ export default function CallScreen() {
     }
     stopHello();
     if (tickTimer.current) clearInterval(tickTimer.current);
-    if (dropTimer.current) clearTimeout(dropTimer.current);
+    clearConnectTimers();
+    relay.current = null;
     for (const timer of timers.current) clearTimeout(timer);
     timers.current.clear();
   }
@@ -426,9 +621,11 @@ export default function CallScreen() {
     return () => sub.remove();
   }, []);
   useEffect(() => {
+    openScreens++;
     // Start right after the screen appears, so it shows before the ringing and permission prompts.
     const timer = setTimeout(onOpen, 0);
     return () => {
+      openScreens--;
       clearTimeout(timer);
       onClose();
     };
@@ -439,15 +636,21 @@ export default function CallScreen() {
     if (!id || phaseNow.current !== 'ringing-in') return;
     stopTone();
     go('connecting');
+    // The relay's pass is asked for at once, alongside the rest.
+    askServers(id);
     const problem = await askPermissions(video);
+    if (ended()) return;
     if (problem) {
+      hangingUp.current = true;
       updateCall(id, 'decline').catch(() => {});
-      return finish(problem, 3500);
+      setFixInSettings(true);
+      return finish(problem, null);
     }
     // Already answered on another device (that news can arrive while this one asks).
     if (knownCall(id)?.status === 'accepted') return finish(ANSWERED_ELSEWHERE);
     try {
       const answered = await updateCall(id, 'accept');
+      if (ended()) return;
       setCall(answered);
       if (answered.status !== 'accepted') {
         return finish(
@@ -460,6 +663,7 @@ export default function CallScreen() {
     } catch {
       return finish('Could not answer. Check your internet and try again.', 3000);
     }
+    waitForConnection();
     join(id);
     setPageOn(true);
   }
@@ -546,7 +750,18 @@ export default function CallScreen() {
             <RoundButton icon={video ? 'videocam' : 'call'} color={GREEN} label="Answer" onPress={accept} />
           </>
         ) : phase === 'ended' ? (
-          <RoundButton icon="close" color="rgba(255,255,255,0.18)" label="Close" onPress={close} />
+          <>
+            {fixInSettings && Platform.OS !== 'web' ? (
+              <RoundButton
+                icon="settings-outline"
+                color="#FFFFFF"
+                iconColor="#0E0E0F"
+                label="Open settings"
+                onPress={() => Linking.openSettings().catch(() => {})}
+              />
+            ) : null}
+            <RoundButton icon="close" color="rgba(255,255,255,0.18)" label="Close" onPress={close} />
+          </>
         ) : (
           <>
             <RoundButton

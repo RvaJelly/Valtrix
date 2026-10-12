@@ -212,6 +212,7 @@
       var text = t(nodes[i].getAttribute('data-t'));
       if (text) nodes[i].textContent = text;
     }
+    document.title = t(state.code ? 'title' : 'badTitle') + ' · Voltrix';
     labelCopy();
     var get = $('get');
     var open = $('open');
@@ -306,8 +307,12 @@
     box.hidden = false;
   }
 
+  // Only the newest choice counts: a language file that answers after a later choice is ignored.
+  var asking = 0;
   function setLanguage(lang, explicit) {
+    var ask = ++asking;
     var apply = function (shownLang, strings, asked) {
+      if (ask !== asking) return;
       state.lang = shownLang;
       state.explicit = asked;
       state.strings = strings;
@@ -366,6 +371,10 @@
       copyCode();
       note(t('openNote'));
     });
+    // The APK for phones without Google Play: the app can offer Paste after the install too.
+    $('direct').addEventListener('click', function () {
+      copyCode();
+    });
     var select = $('lang');
     if (select) {
       select.addEventListener('change', function () {
@@ -375,6 +384,9 @@
     }
     var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
     var choice = pickLanguage(param('l'), wanted, CODES);
+    // The English page, buttons and all, is ready underneath: if another language is slow to arrive, the
+    // page shows in English after a moment, and changes language when it comes.
+    draw();
     setLanguage(choice.lang, choice.explicit);
   }
 

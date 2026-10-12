@@ -12,14 +12,14 @@
   "open": "Already have Voltrix? Open it",
   "openNote": "We’ve copied your code. In Voltrix, tap “I have an invite code” and paste it.",
   "noPlay": "No Google Play on this phone? Download the app directly",
-  "iosNote": "We’ve copied your code. After installing, tap Paste on the first screen.",
+  "iosNote": "We’ll copy your code when you tap. Once you’ve signed up, tap “I have an invite code” on Home and paste it.",
   "apkNote": "Voltrix isn’t on Google Play yet. Your phone may ask you to allow the install.",
-  "desktopNote": "On your phone, scan this code or open the same link.",
+  "desktopNote": "On your phone, scan this QR code or open the same link.",
   "qrLabel": "QR code of this invite link",
   "badTitle": "This invite link isn’t complete",
   "bad": "Ask your trainer to send it again.",
   "privacy": "Privacy",
-  "quiet": "This page uses no cookies and keeps nothing about you.",
-  "soon": "Voltrix for iPhone is on its way. Keep this link; the code in it still works.",
+  "quiet": "This page uses no cookies and no trackers.",
+  "soon": "Voltrix for iPhone is on its way. Your code lasts 30 days. After that, ask your trainer for a new one.",
   "language": "Language"
 }

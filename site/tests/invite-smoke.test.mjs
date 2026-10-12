@@ -65,7 +65,11 @@ class FakeElement {
 }
 
 // Runs the built script for one visit and returns what the visitor sees.
-async function visit(site, { path, ua, langs = ['en-ZA'], search = '', failLanguages = false, clipboard = true }) {
+// holdLanguages: language files answer only when release() is called, like on a slow connection.
+async function visit(
+  site,
+  { path, ua, langs = ['en-ZA'], search = '', failLanguages = false, holdLanguages = false, clipboard = true },
+) {
   const els = {};
   const el = (id, attrs) => (els[id] = new FakeElement(id, attrs));
   el('lang-pick', { hidden: true });
@@ -91,6 +95,8 @@ async function visit(site, { path, ua, langs = ['en-ZA'], search = '', failLangu
   let copied = null;
   let navigated = null;
   let qrSource = null;
+  let releaseLanguages;
+  const held = new Promise((r) => (releaseLanguages = r));
 
   const context = {
     location: {
@@ -116,6 +122,7 @@ async function visit(site, { path, ua, langs = ['en-ZA'], search = '', failLangu
         : undefined,
     },
     document: {
+      title: 'Your trainer invited you · Voltrix',
       readyState: 'complete',
       documentElement: root,
       head,
@@ -133,6 +140,7 @@ async function visit(site, { path, ua, langs = ['en-ZA'], search = '', failLangu
     },
     fetch: async (url) => {
       fetched.push(url);
+      if (holdLanguages) await held;
       if (failLanguages) return { ok: false, status: 500, json: async () => ({}) };
       return { ok: true, status: 200, json: async () => JSON.parse(site.read(url.slice(1))) };
     },
@@ -190,6 +198,14 @@ async function visit(site, { path, ua, langs = ['en-ZA'], search = '', failLangu
     get revealed() {
       return !/\bwait\b/.test(root.className);
     },
+    // The browser tab's title.
+    get docTitle() {
+      return context.document.title;
+    },
+    release: async () => {
+      releaseLanguages();
+      await new Promise((r) => setTimeout(r, 20));
+    },
     click: async (id, event = {}) => {
       let prevented = false;
       els[id].listeners.click?.({ preventDefault: () => (prevented = true), ...event });
@@ -242,7 +258,10 @@ describe('today: the APK on Android, "on its way" on iPhone', () => {
     assert.equal(v.get, null);
     assert.equal(v.open, null);
     assert.equal(v.note, en.soon);
-    assert.equal(v.note, 'Voltrix for iPhone is on its way. Keep this link; the code in it still works.');
+    assert.equal(
+      v.note,
+      'Voltrix for iPhone is on its way. Your code lasts 30 days. After that, ask your trainer for a new one.',
+    );
     assert.equal(v.qrSource, null);
   });
 
@@ -316,6 +335,15 @@ describe('languages', () => {
     assert.equal(v.revealed, true);
   });
 
+  test('the browser tab’s title follows the language, and says when a link is broken', async () => {
+    let v = await visit(now, { path: '/i/K7QM2XJ9', ua: ANDROID, search: '?l=ar' });
+    assert.equal(v.docTitle, `${ar.title} · Voltrix`);
+    v = await visit(now, { path: '/i/K7QM2XJ9', ua: ANDROID, langs: ['af'] });
+    assert.equal(v.docTitle, `${af.title} · Voltrix`);
+    v = await visit(now, { path: '/i/K7QM', ua: ANDROID });
+    assert.equal(v.docTitle, `${en.badTitle} · Voltrix`);
+  });
+
   test('choosing a language with the button redraws the page in it', async () => {
     const v = await visit(now, { path: '/i/K7QM2XJ9', ua: ANDROID, langs: ['en'] });
     assert.equal(v.root.lang, 'en');
@@ -334,6 +362,39 @@ describe('languages', () => {
   });
 });
 
+describe('a slow language file', () => {
+  test('the English page, buttons and all, is ready underneath, and changes language when the file comes', async () => {
+    const v = await visit(now, { path: '/i/K7QM2XJ9', ua: ANDROID, langs: ['af'], holdLanguages: true });
+    assert.equal(v.revealed, false, 'hidden for a moment, so English doesn’t flash first');
+    assert.equal(v.code, 'K7QM-2XJ9');
+    assert.equal(v.get, APK);
+    assert.equal(v.getText, en.getApk);
+    assert.equal(v.note, en.apkNote);
+    assert.equal(v.open, 'voltrix://');
+    await v.click('get');
+    assert.equal(v.copied, 'K7QM-2XJ9');
+    await v.release();
+    assert.equal(v.root.lang, 'af');
+    assert.equal(v.getText, af.getApk);
+    assert.equal(v.docTitle, `${af.title} · Voltrix`);
+    assert.equal(v.revealed, true);
+  });
+
+  test('a language file that answers after a later choice is ignored', async () => {
+    const v = await visit(now, { path: '/i/K7QM2XJ9', ua: ANDROID, langs: ['af'], holdLanguages: true });
+    v.els.lang.value = 'en';
+    v.els.lang.listeners.change();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(v.root.lang, 'en');
+    assert.equal(v.revealed, true);
+    await v.release();
+    assert.equal(v.root.lang, 'en');
+    assert.equal(v.els.lang.value, 'en');
+    assert.equal(v.getText, en.getApk);
+    assert.equal(v.title, en.title);
+  });
+});
+
 describe('at launch: the stores, and invite links that open the app', () => {
   test('Android: Google Play with the code for the app, the APK as a second way, and Open it with the code', async () => {
     const v = await visit(launched, { path: '/i/K7QM2XJ9', ua: ANDROID, search: '?l=af' });
@@ -344,6 +405,13 @@ describe('at launch: the stores, and invite links that open the app', () => {
     assert.equal(v.note, null);
     await v.click('open');
     assert.equal(v.copied, null, 'the link carries the code, nothing to copy');
+  });
+
+  test('the direct download, for phones without Google Play, copies the code too', async () => {
+    const v = await visit(launched, { path: '/i/K7QM2XJ9', ua: ANDROID });
+    assert.equal(await v.click('direct'), false, 'the download goes ahead');
+    assert.equal(v.copied, 'K7QM-2XJ9');
+    assert.equal(v.els.copy.textContent, en.copied);
   });
 
   test('a language from the phone is not passed on (only one the trainer asked for)', async () => {

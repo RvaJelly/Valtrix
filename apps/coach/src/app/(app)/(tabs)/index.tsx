@@ -157,6 +157,10 @@ export default function Home() {
   const hasOverview = useRef(false);
   // Tells the other tabs that something changed here (set once the freshness rule below exists).
   const othersChanged = useRef<() => void>(() => {});
+  // The next load is for news or the trainer's own change, which don't change the stories: they load again only
+  // if they couldn't load last time.
+  const keepStories = useRef(false);
+  const storiesFailed = useRef(false);
   const [stories, setStories] = useState<{ groups: StoryGroup[]; seen: Set<string> } | null>(null);
   // The time the screen was last drawn for, moved on every minute so a session that has
   // ended leaves "Up next".
@@ -179,7 +183,14 @@ export default function Home() {
     const at = new Date();
     loadedDay.current = dayKey(at);
     const parts = loads.current;
-    const n = { day: ++parts.day, overview: ++parts.overview, requests: ++parts.requests, stories: ++parts.stories };
+    const storiesToo = !keepStories.current || storiesFailed.current;
+    keepStories.current = false;
+    const n = {
+      day: ++parts.day,
+      overview: ++parts.overview,
+      requests: ++parts.requests,
+      stories: storiesToo ? ++parts.stories : parts.stories,
+    };
     const today = startOfDay(at);
     const week = startOfWeek(today);
     // Repeats are topped up to 12 weeks ahead now and then; new sessions load Home again, and the other tabs the
@@ -192,16 +203,20 @@ export default function Home() {
     });
     // Stories from clients and trainers. If they can't load, "Your story" still shows.
     let storiesOk = true;
-    const storiesShown = Promise.all([
-      loadStories().catch(() => {
-        storiesOk = false;
-        return [] as StoryGroup[];
-      }),
-      loadSeen(),
-    ]).then(([groups, seen]) => {
-      if (n.stories === parts.stories) setStories({ groups, seen });
-      return storiesOk;
-    });
+    const storiesShown = storiesToo
+      ? Promise.all([
+          loadStories().catch(() => {
+            storiesOk = false;
+            return [] as StoryGroup[];
+          }),
+          loadSeen(),
+        ]).then(([groups, seen]) => {
+          if (n.stories !== parts.stories) return true;
+          storiesFailed.current = !storiesOk;
+          setStories({ groups, seen });
+          return storiesOk;
+        })
+      : true;
     let partsOk = true;
     const answers = await Promise.all([
       loadOverview(dayKey(at)),
@@ -285,10 +300,28 @@ export default function Home() {
   // Home loads when it shows, when the app comes back and when the live connection comes back, but only what is
   // older than 30 seconds or was missed meanwhile (lib/screen-fresh.ts); something the trainer changed elsewhere,
   // or news while another screen showed, loads it the next time it shows.
-  const { reload, update, stale, changed, changedElsewhere } = useTabFresh(loadAll, { maxAge: 30, kinds: HOME_KINDS });
+  const {
+    reload,
+    update,
+    stale,
+    changed: changedAll,
+    changedElsewhere,
+  } = useTabFresh(loadAll, {
+    maxAge: 30,
+    kinds: HOME_KINDS,
+  });
   useEffect(() => {
     othersChanged.current = changedElsewhere;
   }, [changedElsewhere]);
+  // News and the trainer's own changes load the day again, not the stories.
+  const reloadDay = useCallback(() => {
+    keepStories.current = true;
+    return reload();
+  }, [reload]);
+  const changed = useCallback(() => {
+    keepStories.current = true;
+    return changedAll();
+  }, [changedAll]);
 
   // News of one kind loads only the part it changes.
   const loadRequestsAlone = useCallback(() => {
@@ -312,10 +345,10 @@ export default function Home() {
       },
       // It couldn't load: all of Home loads, and says so if that fails too.
       () => {
-        if (n === loads.current.overview) reload();
+        if (n === loads.current.overview) reloadDay();
       },
     );
-  }, [reload]);
+  }, [reloadDay]);
 
   // News from clients reloads Home a second after the last of a burst: a time asked for or someone asking to
   // train only the requests, a client logging something only the clients' overview (Needs you), anything else
@@ -326,14 +359,14 @@ export default function Home() {
       const parts = wanted.current;
       wanted.current = new Set();
       if (!focused.current) return stale();
-      if (parts.has('all') || (parts.has('overview') && !hasOverview.current)) reload();
+      if (parts.has('all') || (parts.has('overview') && !hasOverview.current)) reloadDay();
       else {
         if (parts.has('requests')) loadRequestsAlone();
         if (parts.has('overview')) loadOverviewAlone();
       }
     }, 1000);
     return () => clearTimeout(timer);
-  }, [news, reload, stale, loadRequestsAlone, loadOverviewAlone]);
+  }, [news, reloadDay, stale, loadRequestsAlone, loadOverviewAlone]);
   // A toast for news from a client while Home is open: "Cara booked Mon 12 Oct at 07:00".
   async function toastNews(id: string) {
     const { data } = await supabase.from('news').select(NEWS_COLUMNS).eq('id', id).maybeSingle();

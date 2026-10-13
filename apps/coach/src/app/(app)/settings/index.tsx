@@ -116,16 +116,17 @@ export default function Settings() {
     ),
   };
 
-  // The rows, in the order and groups lib/settings-rows.ts lists them.
+  // The rows, in the order and groups lib/settings-rows.ts lists them. Each key names its kind, so a group's section
+  // can share a name with a block or a part.
   return (
     <SettingsPage>
       {settingsLayout(ctx).map((item) =>
         item.kind === 'block' ? (
-          <Fragment key={item.id}>{blocks[item.id]}</Fragment>
+          <Fragment key={`block:${item.id}`}>{blocks[item.id]}</Fragment>
         ) : item.kind === 'part' ? (
-          <item.part key={item.id} />
+          <item.part key={`part:${item.id}`} />
         ) : (
-          <Rows key={item.section} rows={item.rows} ctx={ctx} />
+          <Rows key={`group:${item.section}`} rows={item.rows} ctx={ctx} />
         ),
       )}
     </SettingsPage>

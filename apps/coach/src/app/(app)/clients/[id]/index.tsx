@@ -1,4 +1,4 @@
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'react';
 import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
@@ -54,8 +54,8 @@ import { formatMoney, priceFor } from '@/lib/money';
 import { useGoBack } from '@/lib/nav';
 import { loadOverview, type ClientOverview as OverviewRow } from '@/lib/overview';
 import { loadOwed } from '@/lib/paid';
-import { useRefreshOnReturn } from '@/lib/refresh-on-return';
 import { saveError } from '@/lib/save-error';
+import { useStackFresh } from '@/lib/screen-fresh';
 import { dayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 import { waChat, waNumber } from '@/lib/whatsapp';
@@ -120,47 +120,53 @@ export default function ClientDetail() {
         : `Your reply to ${first}’s check-in isn’t sent.`,
   );
 
-  // Loaded each time the page shows or the app comes back, so it notices the client accepting the
-  // invite (Message and Call appear) while the page stays open.
-  const load = useCallback(() => {
+  // The client and their overview, each time the page loads. Answers whether both loaded.
+  const loadPage = useCallback(async () => {
     setReloads((n) => n + 1);
-    supabase
-      .from('clients')
-      .select(CLIENT_COLUMNS)
-      .eq('id', id)
-      .maybeSingle()
-      .then(({ data, error }) => {
-        if (data) {
-          loaded.current = true;
-          setClient(data as Client);
-        } else if (!loaded.current) {
-          setError(error ? plainError(error) : 'This client could not be found.');
-        }
-        // A failed reload keeps the page as it was.
-      });
-    loadOverview(dayKey(new Date()), id).then(
-      (rows) => {
-        if (rows?.[0]) setRow(rows[0]);
-      },
-      () => {},
-    );
+    const [person, overview] = await Promise.all([
+      supabase
+        .from('clients')
+        .select(CLIENT_COLUMNS)
+        .eq('id', id)
+        .maybeSingle()
+        .then(({ data, error }) => {
+          if (data) {
+            loaded.current = true;
+            setClient(data as Client);
+            return true;
+          }
+          if (!loaded.current) setError(error ? plainError(error) : 'This client could not be found.');
+          // A failed reload keeps the page as it was.
+          return false;
+        }),
+      loadOverview(dayKey(new Date()), id).then(
+        (rows) => {
+          if (rows?.[0]) setRow(rows[0]);
+          return true;
+        },
+        () => false,
+      ),
+    ]);
+    return person && overview;
   }, [id]);
-
-  useFocusEffect(load);
-  useRefreshOnReturn(load);
+  // Loaded each time the page shows, and when the app or the live connection comes back by the shared rule (older
+  // than 30 seconds, or news about clients missed meanwhile; lib/screen-fresh.ts), so it notices the client
+  // accepting the invite (Message and Call appear) while the page stays open.
+  const { reload: load, update } = useStackFresh(loadPage, {
+    maxAge: 30,
+    kinds: ['link', 'progress', 'news'],
+    key: id,
+  });
   // News about this client reloads the page a second after the last of a burst.
   const [news, setNews] = useState(0);
   useEffect(() => {
     if (!news) return;
-    const timer = setTimeout(load, 1000);
+    const timer = setTimeout(update, 1000);
     return () => clearTimeout(timer);
-  }, [news, load]);
+  }, [news, update]);
   // The client booked, cancelled, asked or saved their health form in Voltrix: news about this client.
   useChatEvents((event) => {
-    if (
-      ((event.type === 'link' || event.type === 'progress' || event.type === 'news') && event.client_id === id) ||
-      event.type === 'reconnected'
-    )
+    if ((event.type === 'link' || event.type === 'progress' || event.type === 'news') && event.client_id === id)
       setNews((n) => n + 1);
   });
 

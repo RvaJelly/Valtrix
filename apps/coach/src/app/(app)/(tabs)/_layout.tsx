@@ -1,23 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import { useEffect, useState, type ComponentProps } from 'react';
-import {
-  AppState,
-  Platform,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-  type ColorValue,
-  type ViewStyle,
-} from 'react-native';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
+import { Platform, StyleSheet, useWindowDimensions, View, type ColorValue, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Logo } from '@/components/logo';
 import { fitFont, Text } from '@/components/ui';
 import { Colors, Fonts, Layout, themed, Type } from '@/constants/theme';
+import { useFresh } from '@/lib/app-active';
 import { useChat, useChatEvents } from '@/lib/chat-live';
+import { steadyNow } from '@/lib/fresh-rule';
 import { useTabsShown } from '@/lib/nav';
-import { refreshWaitingCount, useWaitingCount } from '@/lib/requests';
+import { homeCounts, refreshWaitingCount, useWaitingCount } from '@/lib/requests';
+import { useTabsCovered } from '@/lib/screen-fresh';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -66,27 +61,41 @@ function tabLabel(sidebar: boolean, size: number) {
 // The bar's content: 4 above the item, then the item (5 + icon 28 + label 15 + 5).
 const BAR_CONTENT = 57;
 
+// The bar's count by the shared rule. It waits a moment first: a screen that loads the requests at the same
+// moment (the Calendar, on coming back to the app) starts its load, and the count waits for that one instead of
+// asking twice.
+async function countWaiting() {
+  const since = steadyNow();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  return homeCounts() || refreshWaitingCount(since);
+}
+
 export default function TabLayout() {
   const { unread } = useChat();
   useTabsShown();
-  // Requests waiting for an answer, on the Home tab: counted on start, on coming back to the app and
-  // a second after news, so it's right while another tab is open.
+  useTabsCovered();
+  // Requests waiting for an answer, on the Home tab, right while another tab is open too. Every load of the
+  // requests sets it, so the bar counts only when none did: while Home shows, Home counts them (on start, on
+  // coming back to the app, after news); otherwise the bar counts on start, on coming back to the app (by the
+  // shared rule) and after news that no screen loaded them for.
   const waiting = useWaitingCount();
+  useFresh(countWaiting, { maxAge: 30, kinds: ['news'] });
+  // News: when the first of a burst came, and a count once the screens have had their second to load them.
   const [news, setNews] = useState(0);
-  useEffect(() => {
-    refreshWaitingCount();
-    const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') refreshWaitingCount();
-    });
-    return () => sub.remove();
-  }, []);
+  const newsFrom = useRef<number | null>(null);
   useEffect(() => {
     if (!news) return;
-    const timer = setTimeout(refreshWaitingCount, 1000);
+    const timer = setTimeout(() => {
+      const since = newsFrom.current ?? steadyNow();
+      newsFrom.current = null;
+      refreshWaitingCount(since);
+    }, 1500);
     return () => clearTimeout(timer);
   }, [news]);
   useChatEvents((event) => {
-    if (event.type === 'news' || event.type === 'reconnected') setNews((n) => n + 1);
+    if (event.type !== 'news') return;
+    newsFrom.current ??= steadyNow();
+    setNews((n) => n + 1);
   });
   const insets = useSafeAreaInsets();
   const { width, fontScale } = useWindowDimensions();

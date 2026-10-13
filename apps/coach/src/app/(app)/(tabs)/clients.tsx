@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { FlatList, Platform, RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -27,6 +27,7 @@ import { useChatEvents } from '@/lib/chat-live';
 import { APP_STATUS_LABELS, CLIENT_COLUMNS, fullName, shownStatusOf, STATUS_LABELS, type Client } from '@/lib/clients';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
+import { useTabFresh } from '@/lib/screen-fresh';
 import { supabase } from '@/lib/supabase';
 
 const addClient = () => router.push('/clients/new');
@@ -42,15 +43,23 @@ export default function Clients() {
   const [restoring, setRestoring] = useState<string | null>(null);
   const showSkeleton = useDelayed(300);
 
+  // Answers whether the list loaded.
   const load = useCallback(async () => {
     const { data, error } = await supabase.from('clients').select(CLIENT_COLUMNS).order('first_name');
     if (error) {
       setError(plainError(error));
-    } else {
-      setError(null);
-      setAll(data as Client[]);
+      return false;
     }
+    setError(null);
+    setAll(data as Client[]);
+    return true;
   }, []);
+
+  // The list loads when the tab shows, when the app comes back and when the live connection comes back, but only
+  // when it is older than 30 seconds or an invite or link changed meanwhile; something the trainer changed
+  // elsewhere, or a client accepting while another tab showed, loads it the next time it shows
+  // (lib/screen-fresh.ts).
+  const { reload, update, changed } = useTabFresh(load, { maxAge: 30, kinds: ['link'] });
 
   const clients = useMemo(() => all?.filter((c) => c.status !== 'archived') ?? null, [all]);
   const archived = useMemo(() => all?.filter((c) => c.status === 'archived') ?? [], [all]);
@@ -62,24 +71,17 @@ export default function Clients() {
     if (error) return toast(plainError(error));
     haptic.success();
     toast(`${client.first_name} is back`);
-    load();
+    changed();
   }
 
-  useFocusEffect(
-    useCallback(() => {
-      load();
-    }, [load]),
-  );
-
-  // A client accepted, declined or left: their state changes here straight away. News sent
-  // while the connection was down is missed, so load again when it is back.
+  // A client accepted, declined or left: their state changes here straight away while the tab shows.
   useChatEvents((event) => {
-    if (event.type === 'link' || event.type === 'reconnected') load();
+    if (event.type === 'link') update();
   });
 
   async function refresh() {
     setRefreshing(true);
-    await load();
+    await reload();
     setRefreshing(false);
   }
 

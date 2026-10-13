@@ -38,6 +38,7 @@ Edge Functions (`supabase functions deploy <name>` reads `supabase/config.toml`)
 |---|---|---|
 | `send-push` | off (`verify_jwt = false`) | The database wakes it with its private cron key. Deployed any other way, turn JWT verification off by hand. |
 | `owner-actions` | on (`verify_jwt = true`) | Only a signed-in person reaches it; it then asks the database whether they are the owner. |
+| `turn-credentials` | on (`verify_jwt = true`) | New: the calls relay. Hands a short-lived Cloudflare relay pass only to someone on a call that is ringing or going. Until the secrets `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` exist it answers `{iceServers: []}` and calls connect exactly as before. |
 | `clean-expired-stories` | off, unchanged | New code: keeps stories that were reported and not decided on yet (`reported_story_ids`). Deploy after the owner centre migration (before it, the new code still works and holds nothing). |
 
 ## 0. Read-only preflight on live (right before step 1)
@@ -247,9 +248,11 @@ select md5(prosrc) from pg_proc where oid = 'public.list_trainers()'::regprocedu
 
 ## 4. Deploy `owner-actions` and `clean-expired-stories`
 
-`supabase functions deploy owner-actions` (JWT check on) and `supabase functions deploy clean-expired-stories`
-(settings unchanged). Called with a normal account's login, `owner-actions` answers 403 "Only the Voltrix
-owner can do that." The next hourly story clean-up answers 200:
+`supabase functions deploy owner-actions` (JWT check on), `supabase functions deploy turn-credentials` (JWT check
+on) and `supabase functions deploy clean-expired-stories` (settings unchanged). Called with a normal account's login, `owner-actions` answers 403 "Only the Voltrix
+owner can do that." Called with a normal account's login and a made-up call id,
+`turn-credentials` answers 403 (not on that call); the apps then simply use the free servers. The next hourly
+story clean-up answers 200:
 `select status_code, content from net._http_response order by created desc limit 5;`
 
 ## 5. The owner's own settings (SQL editor)
@@ -366,6 +369,9 @@ settings, Cloud Messaging, Manage API in Google Cloud Console, Enable); `SENDER_
 - **Firebase** (step 8): the project, `google-services.json` sent over, and the `FCM_SERVICE_ACCOUNT` secret
   pasted by him in the dashboard.
 - His own test accounts for the smoke test (step 7); optionally a second owner account (step 5.1).
+- **The calls relay** (any time after step 4): a TURN key in Cloudflare (Realtime, TURN Server), its key ID and
+  API token pasted by him as the secrets `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` in the same Secrets page. US$0.05
+  per GB, only for calls that can't connect directly.
 
 ## Checked locally before this was written
 

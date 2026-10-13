@@ -20,12 +20,20 @@ import { confirm } from '@/lib/confirm';
 import { buildNumber, platformName } from '@/lib/device';
 import { time24 } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
-import { curly, ownerAppControls, ownerSetAppControls, type AppControls, type BuildKey } from '@/lib/owner';
+import {
+  curly,
+  ownerAppControls,
+  ownerSetAppControls,
+  ownerSetEarlyAccess,
+  ownerSetEmailMode,
+  type AppControls,
+  type BuildKey,
+} from '@/lib/owner';
 import { ownerConfirm } from '@/lib/owner-confirm';
 
-// Controls (design 8.13): maintenance, the oldest app builds allowed, update links, the appeal email and
-// the authenticator app. Each change saves on its own. Identical in both apps; the route says which app this
-// is, for "Your build".
+// Controls (design 8.13): maintenance, the oldest app builds allowed, update links, the appeal email,
+// emails (link or code) and early access (release B+1), and the authenticator app. Each change saves on its
+// own. Identical in both apps; the route says which app this is, for "Your build".
 
 const BUILDS: {
   key: BuildKey;
@@ -50,6 +58,33 @@ const BACK_BY: Record<BackBy, string> = {
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type EmailMode = NonNullable<AppControls['email_mode']>;
+const EMAIL_MODES: Record<EmailMode, string> = { link: 'Link', both: 'Both', code: 'Code' };
+const EMAIL_MODE_NOW: Record<EmailMode, string> = {
+  link: 'Emails carry a link, as they always have. Every version of the apps works this way.',
+  both: 'Emails carry an 8-digit code and a link. New versions ask for the code; older ones use the link.',
+  code: 'Emails carry only the code. Older versions can’t use it, so they need to update first.',
+};
+// What to do in Supabase around each move (supabase/EMAIL-CODES.md): going on, the templates first; going back
+// to Link, the switch first.
+const EMAIL_MODE_ASK: Record<EmailMode, { title: string; words: string }> = {
+  link: {
+    title: 'Go back to Link?',
+    words:
+      'Switch first, then paste the link templates back into Supabase. From Code, go to Both first, so no email goes out without a link.',
+  },
+  both: {
+    title: 'Switch to Both?',
+    words:
+      'In Supabase first, set the code length to 8 and paste the “Both” templates, so every email carries the code. Then the apps ask for it.',
+  },
+  code: {
+    title: 'Switch to Code?',
+    words:
+      'Paste the code-only templates into Supabase first. Older versions can’t confirm an email without a link, so ask them to update first under App versions.',
+  },
+};
 
 export function ControlsView({ app }: { app: 'coach' | 'client' }) {
   const toast = useToast();
@@ -105,6 +140,52 @@ export function ControlsView({ app }: { app: 'coach' | 'client' }) {
       if (!sure) return;
     }
     await save('unknown', { block_unknown_builds: on });
+  }
+
+  async function emailMode(mode: EmailMode) {
+    if (mode === c?.email_mode) return;
+    haptic.warning();
+    if (!(await ownerConfirm('action', 'Change how emails confirm'))) return;
+    const ask = EMAIL_MODE_ASK[mode];
+    if (!(await confirm(ask.title, ask.words, 'Switch', false))) return;
+    setBusy('email');
+    try {
+      const next = await ownerSetEmailMode(mode);
+      set(() => next);
+      haptic.success();
+      toast(`Email mode: ${EMAIL_MODES[mode]}`);
+    } catch (e) {
+      haptic.error();
+      toast(ownerProblem(e));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function earlyAccess(on: boolean) {
+    if (on) {
+      haptic.warning();
+      if (!(await ownerConfirm('action', 'Turn on early access'))) return;
+      const sure = await confirm(
+        'Turn on early access?',
+        'Every trainer who signs up from now on gets Voltrix Coach free, until you turn it off.',
+        'Turn on',
+        false,
+      );
+      if (!sure) return;
+    }
+    setBusy('early');
+    try {
+      const next = await ownerSetEarlyAccess(on);
+      set(() => next);
+      haptic.success();
+      toast(on ? 'Early access is on' : 'Early access is off');
+    } catch (e) {
+      haptic.error();
+      toast(ownerProblem(e));
+    } finally {
+      setBusy(null);
+    }
   }
 
   if (!c) {
@@ -237,6 +318,52 @@ export function ControlsView({ app }: { app: 'coach' | 'client' }) {
           <Footnote>Shown on every refusal screen, so people can ask you to look again.</Footnote>
         </View>
       </Section>
+
+      {c.email_mode ? (
+        <Section title="Emails">
+          <View style={{ gap: Spacing.two }}>
+            <Text variant="footnote" tone="secondary">
+              Email mode
+            </Text>
+            <Chips
+              options={EMAIL_MODES}
+              value={c.email_mode}
+              onChange={(v) => {
+                if (v && busy !== 'email') emailMode(v);
+              }}
+              wrap
+              testIDPrefix="controls-email-"
+            />
+            <Footnote>{EMAIL_MODE_NOW[c.email_mode]}</Footnote>
+            <Footnote>
+              For sign-up, a new password and a new email address. Supabase’s templates write the emails, so they must
+              match this switch (supabase/EMAIL-CODES.md). Go from Link to Both, then to Code about a month later.
+            </Footnote>
+          </View>
+        </Section>
+      ) : null}
+
+      {typeof c.early_access === 'boolean' ? (
+        <Section title="Early access">
+          <View style={{ gap: Spacing.two }}>
+            <ToggleRow
+              title="Voltrix Coach free for new trainers"
+              subtitle={
+                c.early_access
+                  ? 'On. Every trainer who signs up gets free access.'
+                  : 'Off. New trainers get the free trial, then the plan.'
+              }
+              value={c.early_access}
+              onChange={earlyAccess}
+              disabled={busy === 'early'}
+              testID="controls-early-access"
+            />
+            <Footnote>
+              Turning it off takes free access from nobody. You can end it for one trainer on their page.
+            </Footnote>
+          </View>
+        </Section>
+      ) : null}
 
       <Section title="Security">
         <View style={{ gap: Spacing.two }}>

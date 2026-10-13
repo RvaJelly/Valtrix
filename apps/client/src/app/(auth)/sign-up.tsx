@@ -4,9 +4,11 @@ import { useState } from 'react';
 import { TermsGate } from '@/components/legal/terms-gate';
 import { TermsAcceptedLine } from '@/components/legal/terms-notes';
 import { AuthPage, CheckEmailActions } from '@/components/auth-page';
+import { EmailCodePage, RESEND_SECONDS, sentTo, waitSeconds } from '@/components/email-code';
 import { Button, ErrorText, Text, TextField, TextLink } from '@/components/ui';
 import { useAccountStatus, withContact } from '@/lib/account-status';
 import { deviceHashes } from '@/lib/device';
+import { currentEmailMode, emailModeOf, sendsLink, type EmailMode } from '@/lib/email-mode';
 import { CANT_MAKE_ACCOUNT, plainError } from '@/lib/errors';
 import { Spacing } from '@/constants/theme';
 import { emailRedirect } from '@/lib/links';
@@ -27,6 +29,8 @@ export default function SignUp() {
   const [password, setPassword] = useState('');
   const [problem, setProblem] = useState<Problem>(null);
   const [checkEmail, setCheckEmail] = useState(false);
+  // Email mode 'both' or 'code' (lib/email-mode.ts): the code went out at `at`, and this page asks for it.
+  const [code, setCode] = useState<{ mode: EmailMode; at: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [resend, setResend] = useState<{ busy: boolean; done: boolean; error: string | null }>({
     busy: false,
@@ -48,6 +52,8 @@ export default function SignUp() {
     }
     const accepted = ticks.payload;
     setBusy(true);
+    // Whether the email carries a link or a code, asked while the phone is checked.
+    const asking = currentEmailMode(emailModeOf(status.service));
     // This phone, hashed on it (lib/device.ts): a phone Voltrix has blocked can't make a new account. The
     // answer never says which detail matched.
     const device = await deviceHashes();
@@ -57,17 +63,24 @@ export default function SignUp() {
       setProblem({ field: 'form', text: withContact(CANT_MAKE_ACCOUNT, status.contact) });
       return;
     }
+    const mode = await asking;
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
         // The database reads `device` and takes it out before the account is saved; handle_new_user sees
-        // full_name, role and terms as before.
+        // full_name, role and terms as before. With codes only, the email has no link to come back to.
         data: { full_name: fullName.trim(), role: 'client', terms: accepted, device },
-        emailRedirectTo: emailRedirect(),
+        ...(sendsLink(mode) ? { emailRedirectTo: emailRedirect() } : null),
       },
     });
     setBusy(false);
+    // Signing up again within a minute of the last code (after "Use a different email"): that code still works.
+    const left = error && mode !== 'link' ? waitSeconds(error) : null;
+    if (left != null && left <= RESEND_SECONDS) {
+      setCode({ mode, at: Date.now() - (RESEND_SECONDS - left) * 1000 });
+      return;
+    }
     if (error) {
       const text = plainError(error);
       setProblem({ field: 'form', text: text === CANT_MAKE_ACCOUNT ? withContact(text, status.contact) : text });
@@ -81,8 +94,9 @@ export default function SignUp() {
         text: 'This email already has a Voltrix account. Sign in with it instead, including a Voltrix Coach login.',
       });
     } else if (!data.session) {
-      // Email confirmation is switched on for this project.
-      setCheckEmail(true);
+      // Email confirmation is switched on for this project: a link to open, or a code to enter here.
+      if (mode === 'link') setCheckEmail(true);
+      else setCode({ mode, at: Date.now() });
     }
   }
 
@@ -94,6 +108,29 @@ export default function SignUp() {
       options: { emailRedirectTo: emailRedirect() },
     });
     setResend({ busy: false, done: !error, error: error ? plainError(error) : null });
+  }
+
+  // The 8-digit code: once it checks out the account is confirmed and signed in, and the app moves on by itself.
+  if (code) {
+    const to = email.trim();
+    return (
+      <EmailCodePage
+        intro={sentTo(to)}
+        mode={code.mode}
+        sentAt={code.at}
+        verify={async (token) => (await supabase.auth.verifyOtp({ email: to, token, type: 'email' })).error}
+        resend={async () =>
+          (
+            await supabase.auth.resend({
+              type: 'signup',
+              email: to,
+              options: sendsLink(code.mode) ? { emailRedirectTo: emailRedirect() } : undefined,
+            })
+          ).error
+        }
+        back={{ label: 'Use a different email', onPress: () => setCode(null) }}
+      />
+    );
   }
 
   if (checkEmail) {

@@ -1,6 +1,8 @@
-// The same file in Voltrix and Voltrix Coach. app.json holds the settings; each module in config/ adds its own part
-// and hands the config on, so a feature changes its own module and never these lines. The order doesn't matter
-// today: each module only adds keys of its own.
+// The same file in Voltrix and Voltrix Coach. app.json holds the settings; each module in config/ takes the config so
+// far and Expo's context (projectRoot and the rest), and returns the config with its own part added. A feature changes
+// its own module and never these lines. A module keeps what the others added: it spreads a shared key such as android,
+// ios, extra or plugins and adds to it, never replaces it. The modules run in this order, so plugins two of them add
+// run in this order too.
 const i18n = require('./config/i18n');
 const stores = require('./config/stores');
 const links = require('./config/links');
@@ -16,4 +18,4 @@ const PARTS = [
   push, // Phone notifications (round 4; R10 adds the iPhone part)
 ];
 
-module.exports = ({ config, projectRoot }) => PARTS.reduce((next, part) => part(next, { projectRoot }), config);
+module.exports = (context) => PARTS.reduce((config, part) => part(config, context), context.config);

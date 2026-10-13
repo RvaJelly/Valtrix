@@ -19,6 +19,7 @@ import { BRAND, Fonts, Spacing, Tabular, withAlpha } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 import { authorName, mediaUrl, timeAgo, type Reel } from '@/lib/posts';
 import { compactCount } from '@/lib/social';
+import { cachedVideo } from '@/lib/video-cache';
 
 type Props = {
   reel: Reel;
@@ -61,7 +62,9 @@ export function ReelView({
   onAuthor,
   showMute = true,
 }: Props) {
-  const player = useVideoPlayer(mediaUrl(reel.media_path), (p) => {
+  // Kept on the phone once played: scrolling back to a reel, or seeing it again on another day,
+  // plays it from the phone with no new download.
+  const player = useVideoPlayer(cachedVideo(mediaUrl(reel.media_path)), (p) => {
     p.loop = true;
     p.muted = muted;
   });

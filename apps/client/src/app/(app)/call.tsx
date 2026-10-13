@@ -336,7 +336,7 @@ export default function CallScreen() {
       .channel(`call:${id}`, { config: { private: true } })
       .on('broadcast', { event: 'hello' }, () => onHello())
       .on('broadcast', { event: 'signal' }, ({ payload }) => onSignal(payload as CallSignal))
-      .on('broadcast', { event: 'bye' }, () => finish('Call ended.'))
+      .on('broadcast', { event: 'bye' }, () => onBye())
       .subscribe((status) => {
         if (status !== 'SUBSCRIBED') return;
         joined.current = true;
@@ -347,13 +347,26 @@ export default function CallScreen() {
       });
   }
 
+  // The other phone hung up, or its page closed (web). It normally ends the call in the database itself; ending
+  // it from here too (nothing happens to a call already over) makes sure it doesn't stay "on" there, which would
+  // make both people look busy, when that phone couldn't (a reload, a closed tab).
+  function onBye() {
+    const id = callId.current;
+    if (!id || ended()) return;
+    hangingUp.current = true;
+    updateCall(id, 'end').catch(() => {});
+    finish('Call ended.');
+  }
+
   // Hangs up for both people. A reason is shown a little longer than a plain "Call ended".
   function hangUp(reason?: string, closeAfter?: number | null) {
     const id = callId.current;
     hangingUp.current = true;
     if (id) {
       send('bye', {});
-      updateCall(id, phaseNow.current === 'ringing-out' ? 'cancel' : 'end').catch(() => {});
+      // 'end' even while it rings here: the other phone may have answered a moment ago (the news of it is still on
+      // its way), and only 'end' ends an answered call. A call still ringing is cancelled by it as before.
+      updateCall(id, 'end').catch(() => {});
     }
     const plain =
       phaseNow.current === 'ringing-out' || phaseNow.current === 'starting' ? 'Call cancelled.' : 'Call ended.';
@@ -572,12 +585,17 @@ export default function CallScreen() {
     askServers(started.id);
     join(started.id);
     setPageOn(true);
-    later(() => {
-      if (phaseNow.current === 'ringing-out') {
-        updateCall(started.id, 'missed').catch(() => {});
-        finish('No answer.', 2500);
-      }
-    }, RING_SECONDS * 1000);
+    later(() => noAnswer(started.id), RING_SECONDS * 1000);
+  }
+
+  // Rang out without an answer here. The other phone may have answered just now (the news of it still on its way):
+  // the database says so in its answer, and then the call connects instead.
+  async function noAnswer(id: string) {
+    if (phaseNow.current !== 'ringing-out') return;
+    const now = await updateCall(id, 'missed').catch(() => null);
+    if (phaseNow.current !== 'ringing-out') return;
+    if (now?.status === 'accepted') applyState(now);
+    else finish('No answer.', 2500);
   }
 
   function leave() {
@@ -619,6 +637,20 @@ export default function CallScreen() {
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => onBack());
     return () => sub.remove();
+  }, []);
+  // The page is closing or reloading (web): the other phone is told at once, instead of waiting for the line to
+  // drop. A call still ringing here is left to ring: the reloaded page rings again.
+  const onPageHide = useEffectEvent(() => {
+    const id = callId.current;
+    if (!id || ended() || phaseNow.current === 'ringing-in') return;
+    send('bye', {});
+    updateCall(id, 'end').catch(() => {});
+  });
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const hide = () => onPageHide();
+    window.addEventListener('pagehide', hide);
+    return () => window.removeEventListener('pagehide', hide);
   }, []);
   useEffect(() => {
     openScreens++;
@@ -671,7 +703,14 @@ export default function CallScreen() {
   function decline() {
     const id = callId.current;
     hangingUp.current = true;
-    if (id) updateCall(id, 'decline').catch(() => {});
+    if (id) {
+      updateCall(id, 'decline')
+        .then((now) => {
+          // Answered on this person's other device a moment before: it goes on there.
+          if (now.status === 'accepted') setEndText(ANSWERED_ELSEWHERE);
+        })
+        .catch(() => {});
+    }
     finish('Call declined.', 600);
   }
 

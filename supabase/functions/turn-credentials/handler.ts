@@ -20,18 +20,39 @@
 // Who may ask: Supabase checks the login before this code runs (verify_jwt = true in supabase/config.toml),
 // and the login must be a person's (the public app key alone is refused). The person must be one of the two
 // people on a call that is ringing or going: the calls table, read with their own login, only shows them
-// their own calls (calls_select_own). A person gets at most RATE_LIMIT passes in RATE_WINDOW_MS here.
+// their own calls (calls_select_own). That read is also what proves the login: the database checks its
+// signature, so a made-up login gets nothing even if the login check above were ever turned off (Supabase
+// asks for that after a move to its new JWT signing keys). The app's own X-Client-Info goes with it, so the
+// database's request gate (check_request) treats it like the app's other requests. A person gets at most
+// RATE_LIMIT passes in RATE_WINDOW_MS here.
 //
 // When the relay isn't set up (the two secrets aren't there), it answers {iceServers: []} with 200 at once,
 // and calls connect exactly as before, directly. The key, the token and the passes are never logged.
 //
 // No Deno globals here, so the same file runs under Node for tests (index.ts is the Deno entry).
 
-// url: SUPABASE_URL; anonKey: the publishable (anon) key; turnKeyId and turnToken: the TURN key's id and
+// url: SUPABASE_URL; anonKey: the public key (publicKey below); turnKeyId and turnToken: the TURN key's id and
 // API token from Cloudflare (Supabase secrets TURN_KEY_ID and TURN_KEY_API_TOKEN), missing until set up.
 export type Env = { url: string; anonKey: string; turnKeyId?: string | null; turnToken?: string | null };
 type Fetch = typeof fetch;
 type IceServer = { urls: string[]; username?: string; credential?: string };
+
+// The public key the function reads the database with: the project's publishable key (what the apps use),
+// else the older anon key. SUPABASE_PUBLISHABLE_KEYS is a JSON object of named keys.
+export function publicKey(publishable: string | null | undefined, anon: string | null | undefined): string {
+  try {
+    const keys = JSON.parse(publishable ?? '') as unknown;
+    if (keys && typeof keys === 'object') {
+      const named = keys as Record<string, unknown>;
+      const value =
+        typeof named.default === 'string' ? named.default : Object.values(named).find((v) => typeof v === 'string');
+      if (typeof value === 'string' && value.trim()) return value.trim();
+    }
+  } catch {
+    // Not there, or not JSON: the anon key.
+  }
+  return (anon ?? '').trim();
+}
 
 export const CLOUDFLARE = 'https://rtc.live.cloudflare.com/v1/turn/keys';
 export const TTL_SECONDS = 4 * 60 * 60;
@@ -41,10 +62,16 @@ export const RATE_LIMIT = 20;
 export const RATE_WINDOW_MS = 10 * 60_000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// The web apps call this from the browser, which asks first (a preflight) because of the login header.
+// The allowed headers are every one supabase-js can send (its own corsHeaders list), so a newer supabase-js
+// can't silently lose the relay on the web; the browser keeps the answer for a while (Max-Age), so later
+// calls skip that extra round trip.
 export const CORS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers':
+    'authorization, x-client-info, apikey, content-type, x-retry-count, traceparent, tracestate, baggage, x-region',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Max-Age': '7200',
 };
 
 function reply(status: number, body: Record<string, unknown>): Response {
@@ -98,11 +125,22 @@ function overLimit(person: string, now: number) {
 }
 
 // Is the person on this call, and is it still ringing or going? Read with their own login.
-async function onCall(env: Env, fetchFn: Fetch, auth: string, call: string): Promise<'yes' | 'no' | 'over'> {
-  const res = await fetchFn(`${env.url}/rest/v1/calls?select=id,status&id=eq.${call}`, {
-    headers: { apikey: env.anonKey, Authorization: auth, Accept: 'application/json' },
-  });
-  if (!res.ok) return 'no';
+async function onCall(
+  env: Env,
+  fetchFn: Fetch,
+  auth: string,
+  clientInfo: string | null,
+  call: string,
+): Promise<'yes' | 'no' | 'over'> {
+  const headers: Record<string, string> = { apikey: env.anonKey, Authorization: auth, Accept: 'application/json' };
+  if (clientInfo) headers['X-Client-Info'] = clientInfo.slice(0, 200);
+  const res = await fetchFn(`${env.url}/rest/v1/calls?select=id,status&id=eq.${call}`, { headers });
+  if (!res.ok) {
+    // A refusal by the request gate (suspended, signed out, an old build) is expected; anything else (a
+    // wrong key, the database down) would quietly turn the relay off for everyone, so it is logged.
+    if (res.status !== 401 && res.status !== 403) console.warn(`turn-credentials: the database answered ${res.status}`);
+    return 'no';
+  }
   const rows = (await res.json().catch(() => null)) as { id: string; status: string }[] | null;
   const row = Array.isArray(rows) ? rows.find((r) => r.id === call) : null;
   if (!row) return 'no';
@@ -149,7 +187,7 @@ export async function handle(req: Request, env: Env, fetchFn: Fetch = fetch, now
 
   let state: 'yes' | 'no' | 'over';
   try {
-    state = await onCall(env, fetchFn, auth, call);
+    state = await onCall(env, fetchFn, auth, req.headers.get('X-Client-Info'), call);
   } catch {
     return none(503, 'database');
   }

@@ -5,7 +5,16 @@
 import assert from 'node:assert/strict';
 import { test as nodeTest } from 'node:test';
 
-import { CLOUDFLARE, cleanServers, handle, RATE_LIMIT, resetRateLimit, TTL_SECONDS, type Env } from './handler.ts';
+import {
+  CLOUDFLARE,
+  cleanServers,
+  handle,
+  publicKey,
+  RATE_LIMIT,
+  resetRateLimit,
+  TTL_SECONDS,
+  type Env,
+} from './handler.ts';
 
 const ME = '0c000000-0000-4000-8000-000000000001';
 const CALL = '0e000000-0000-4000-8000-000000000001';
@@ -45,7 +54,7 @@ type Seen = { url: string; method: string; headers: Record<string, string>; body
 type World = {
   // The calls the database shows this person (the table's row-level security already applied).
   calls: { id: string; status: string }[];
-  database?: 'down' | 'error';
+  database?: 'down' | 'error' | number;
   cloudflare?: 'down' | number | 'junk' | 'no-relay';
 };
 
@@ -58,6 +67,7 @@ function fakeFetch(world: World, seen: Seen[]): typeof fetch {
       if (world.database === 'down') throw new TypeError('fetch failed');
       if (world.database === 'error')
         return new Response('{"code":"PGRST301","message":"JWT expired"}', { status: 401 });
+      if (typeof world.database === 'number') return new Response('{"message":"no"}', { status: world.database });
       const id = new URL(url).searchParams.get('id')?.replace(/^eq\./, '');
       return Response.json(world.calls.filter((k) => k.id === id));
     }
@@ -75,8 +85,8 @@ function fakeFetch(world: World, seen: Seen[]): typeof fetch {
   }) as typeof fetch;
 }
 
-function ask(auth: string | null, body: unknown = { call: CALL }, method = 'POST') {
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+function ask(auth: string | null, body: unknown = { call: CALL }, method = 'POST', extra: Record<string, string> = {}) {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', ...extra };
   if (auth) headers.Authorization = auth;
   return new Request('https://project.supabase.example/functions/v1/turn-credentials', {
     method,
@@ -127,6 +137,17 @@ test('the browser check before the request gets the CORS headers', async () => {
   assert.equal(r.seen.length, 0);
 });
 
+test('the preflight allows every header supabase-js can send, and the browser may keep it', async () => {
+  const r = await run(ask(null, null, 'OPTIONS'), ringing);
+  const allowed = (r.res.headers.get('Access-Control-Allow-Headers') ?? '').split(/,\s*/);
+  // supabase-js's own list (its corsHeaders), so a newer supabase-js doesn't lose the relay on the web.
+  for (const h of ['authorization', 'x-client-info', 'apikey', 'content-type', 'x-retry-count', 'traceparent']) {
+    assert.ok(allowed.includes(h), h);
+  }
+  assert.match(r.res.headers.get('Access-Control-Allow-Methods') ?? '', /POST/);
+  assert.ok(Number(r.res.headers.get('Access-Control-Max-Age')) >= 600);
+});
+
 test('only POST', async () => {
   const r = await run(ask(PERSON, null, 'GET'), ringing);
   assert.equal(r.res.status, 405);
@@ -172,6 +193,15 @@ test('not part of the call: refused, and Cloudflare is never asked', async () =>
   assert.match(r.seen[0].url, new RegExp(`id=eq.${OTHER_CALL}`));
 });
 
+test('the app’s X-Client-Info goes with the database read (the request gate reads it)', async () => {
+  const info = 'voltrix-client/android/24 supabase-js-react-native';
+  let r = await run(ask(PERSON, { call: CALL }, 'POST', { 'X-Client-Info': info }), ringing);
+  assert.equal(r.res.status, 200);
+  assert.equal(r.seen[0].headers['x-client-info'], info);
+  r = await run(ask(PERSON), ringing);
+  assert.equal(r.seen[0].headers['x-client-info'], undefined);
+});
+
 test('a call that is over gets no pass', async () => {
   for (const status of ['ended', 'declined', 'missed', 'cancelled', 'busy']) {
     const r = await run(ask(PERSON), { calls: [{ id: CALL, status }] });
@@ -183,6 +213,11 @@ test('a call that is over gets no pass', async () => {
 test('the database refuses or is down: no pass', async () => {
   let r = await run(ask(PERSON), { ...ringing, database: 'error' });
   assert.equal(r.res.status, 403);
+  assert.equal(r.logged.length, 0, 'a refusal (signed out, suspended, an old build) is not worth a log line');
+  r = await run(ask(PERSON), { ...ringing, database: 500 });
+  assert.equal(r.res.status, 403);
+  assert.deepEqual(r.logged, ['turn-credentials: the database answered 500']);
+  noSecretsIn(r);
   r = await run(ask(PERSON), { ...ringing, database: 'down' });
   assert.equal(r.res.status, 503);
   assert.deepEqual(r.body.iceServers, []);
@@ -272,4 +307,13 @@ test('cleanServers keeps only what WebRTC can use', () => {
     }),
     [{ urls: ['turn:turn.cloudflare.com:3478?transport=udp'], username: 'u', credential: 'c' }],
   );
+});
+
+test('the public key: the publishable key when there is one, else the anon key', () => {
+  assert.equal(publicKey('{"default":"sb_publishable_abc"}', 'anon-jwt'), 'sb_publishable_abc');
+  assert.equal(publicKey('{"web":"sb_publishable_web"}', 'anon-jwt'), 'sb_publishable_web');
+  for (const missing of [undefined, null, '', 'not json', '{}', '{"default":""}', '[]']) {
+    assert.equal(publicKey(missing, ' anon-jwt '), 'anon-jwt', String(missing));
+  }
+  assert.equal(publicKey(undefined, undefined), '');
 });

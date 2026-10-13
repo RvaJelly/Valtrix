@@ -6,11 +6,11 @@
 // (Supabase -> Edge Functions -> Secrets); until then it answers {iceServers: []} and calls connect
 // directly, as before.
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
-import { handle } from './handler.ts';
+import { handle, publicKey } from './handler.ts';
 
 const env = {
   url: Deno.env.get('SUPABASE_URL')!,
-  anonKey: Deno.env.get('SUPABASE_ANON_KEY')!,
+  anonKey: publicKey(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS'), Deno.env.get('SUPABASE_ANON_KEY')),
   turnKeyId: Deno.env.get('TURN_KEY_ID') ?? null,
   turnToken: Deno.env.get('TURN_KEY_API_TOKEN') ?? null,
 };

@@ -3,11 +3,12 @@
 // - The Terms of Service, the Health and Safety Notice and the Community Rules are data in the generated
 //   apps/client/src/components/legal/legal-content.ts (LEGAL_DOCS). It is read with TypeScript's own
 //   transpiler and rendered here, block by block, the way the apps' LegalDocument shows it.
-// - The Privacy Policy is a React component, apps/client/src/components/privacy-policy.tsx. The site runs the
-//   component itself: TypeScript turns its JSX into calls, and every component it uses (Text, Card,
-//   DocSection, Points, BusinessDetails...) is swapped for a small one that writes HTML. So every word in that
-//   file reaches the page, including its lists and its "Who is responsible" paragraph, and a component or
-//   import the site doesn't know stops the build with a clear message instead of leaving text out.
+// - The Privacy Policy's words are data in the same file (PRIVACY), laid out by a React component,
+//   apps/client/src/components/privacy-policy.tsx. The site runs the component itself: TypeScript turns its JSX
+//   into calls, and every component it uses (Text, Card, DocSection, Points, BusinessDetails...) is swapped for
+//   a small one that writes HTML. So every word the apps show reaches the page, including its lists and its
+//   "Who is responsible" paragraph, and a component or import the site doesn't know stops the build with a
+//   clear message instead of leaving text out.
 //
 // Business details come from site/config.json (the company), in the shape of the apps' BUSINESS.
 import { readFileSync } from 'node:fs';
@@ -83,7 +84,7 @@ function run(code, fileName, requireFn) {
   return module.exports;
 }
 
-// LEGAL_DOCS, TERMS_VERSION, BUSINESS... from legal-content.ts (a file with no imports).
+// LEGAL_DOCS, PRIVACY, TERMS_VERSION, BUSINESS... from legal-content.ts (a file with no imports).
 export function loadLegalContent(ts, repo) {
   const file = join(repo, LEGAL_CONTENT);
   const code = transpile(ts, readFileSync(file, 'utf8'), 'legal-content.ts');
@@ -106,6 +107,19 @@ export function loadLegalContent(ts, repo) {
           `"${block.title}" in legal-content.ts has ${extra.join(', ')}, which the site doesn't show yet.`,
         );
       }
+    }
+  }
+  const privacy = mod.PRIVACY;
+  if (!privacy || !Array.isArray(privacy.intro) || !Array.isArray(privacy.sections) || !privacy.sections.length) {
+    throw new Error('legal-content.ts has no Privacy Policy (PRIVACY).');
+  }
+  for (const section of privacy.sections) {
+    const known = new Set(['title', 'intro', 'points', 'after', 'contact']);
+    const extra = Object.keys(section).filter((k) => !known.has(k));
+    if (extra.length) {
+      throw new Error(
+        `"${section.title}" in the Privacy Policy has ${extra.join(', ')}, which the site doesn't show yet.`,
+      );
     }
   }
   return mod;

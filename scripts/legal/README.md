@@ -1,8 +1,8 @@
 # Legal text
 
-One source for the Terms of Service, the Health and Safety Notice, the Community Rules, the acceptance screen
-("Before you start"), the What's changed lines and the Voltrix Coach subscription summary. The build turns it
-into:
+One source for the Terms of Service, the Health and Safety Notice, the Community Rules, the Privacy Policy, the
+acceptance screen ("Before you start"), the What's changed lines and the Voltrix Coach subscription summary. The
+build turns it into:
 
 - `apps/coach/src/components/legal/legal-content.ts` and `apps/client/src/components/legal/legal-content.ts`,
   the module both apps show the text from. The two files are always the same bytes.
@@ -11,7 +11,8 @@ into:
 
 **Never edit `legal-content.ts` or anything in `out/` by hand.** Change the content, then build.
 
-The Privacy Policy is not built here yet: see [The Privacy Policy](#the-privacy-policy).
+The website (`site/`) shows the same words: it reads `legal-content.ts` and runs the apps' Privacy Policy
+component, so a rebuild here changes the site's legal pages on its next build too.
 
 ## Build and check
 
@@ -43,6 +44,7 @@ fix, or a merge that brought in another branch's change to `legal-content.ts`), 
    | `content/terms.mjs`         | Terms of Service                                                    |
    | `content/health.mjs`        | Health and Safety Notice                                            |
    | `content/community.mjs`     | Community Rules                                                     |
+   | `content/privacy.mjs`       | Privacy Policy                                                      |
    | `content/acceptance.mjs`    | The acceptance screen: key points, the Important box, ticks, button |
    | `content/whats-changed.mjs` | What's changed, shown to people accepting again                     |
    | `content/subscription.mjs`  | The short list on the Voltrix Coach Subscribe screen                |
@@ -50,10 +52,13 @@ fix, or a merge that brought in another branch's change to `legal-content.ts`), 
    | `content/version.mjs`       | `TERMS_VERSION` and `TERMS_UPDATED`                                 |
 
 2. Change it. The build refuses text that breaks these rules, and says where:
-   - Plain words, no Markdown, no email addresses (contact details come only from `BUSINESS`), and no
-     straight double quotes (write “ and ”).
+   - Plain words, no Markdown, no email addresses (contact details come only from `BUSINESS`; the one
+     exception is the Information Regulator's, in the Privacy Policy), and no straight double quotes (write “
+     and ”).
    - No em dashes, in the app text or in the notes for the attorney.
-   - `{app}` is the only placeholder. It shows as "Voltrix" or "Voltrix Coach".
+   - `{app}` is the only placeholder. It shows as "Voltrix" or "Voltrix Coach". (The Privacy Policy's "Who is
+     responsible" sentences also have `{name}`, `{registration}`, `{address}` and `{informationOfficer}`, filled
+     in from `BUSINESS`.)
    - Never type a section number. Write `{{ref:key}}`, where `key` is the Terms section's `key`; the build turns
      it into that section's number, so numbers stay right when a section is added or moved. It works in every
      document and note.
@@ -61,6 +66,7 @@ fix, or a merge that brought in another branch's change to `legal-content.ts`), 
      responsible for, risks a person accepts, costs they cover, facts they confirm). `contact: true` ends a
      block with the contact line.
    - `basis` (the legal basis) and `flag` (what must be built or decided) appear only in the attorney's copy.
+     In the Privacy Policy a single point can carry them too: write it as `{ text, basis, flag }`.
    - The Business details box and the acceptance screen's build spec in the attorney's copy are in
      `lib/markdown.mjs`.
 3. Decide whether the change is material (next section). If it is, set the new version first.
@@ -111,17 +117,32 @@ Every version's text stays in git: `out/*.md` and `legal-content.ts` at the comm
 
 ## The Privacy Policy
 
-The Privacy Policy is still kept by hand in `apps/coach/src/components/privacy-policy.tsx` and
-`apps/client/src/components/privacy-policy.tsx` (the same bytes in both apps). It reads `BUSINESS` and the
-version line from `legal-content.ts`, so the company details and the date stay in step. When you change it,
-change both files the same way and log each sentence in `history/` as for the Terms. A later release moves it
-into this build.
+The Privacy Policy is built here like the other documents, from `content/privacy.mjs`. Both apps show it with
+`components/privacy-policy.tsx` (the same bytes in both), which lays out `PRIVACY` from `legal-content.ts` and
+adds the version line, the Business details card and the links to the other documents. The website runs that
+same component. Every line must be true for the build that carries it: a feature that is built but switched off
+is worded so the line stays true before and after it is switched on ("if you turn on notifications"), and what a
+line will say once something not yet built ships goes in its `flag`.
+
+It isn't ticked on the acceptance screen, and it shows the version of the Terms (`TERMS_VERSION`). Its last
+section promises that a change that matters is announced in the app before it takes effect, with the new
+version to accept. So:
+
+- **Matters** (a new version, as for the Terms): collecting a new kind of information, using it for something
+  new, letting other people (or a company, for its own purposes) see something they couldn't before, anything
+  that needs a person's permission, or taking a promise out.
+- **Doesn't matter** (same version, nobody accepts again, What's changed unchanged): naming a company that does
+  a job for us the page already describes (sending email, connecting calls, delivering notifications), saying
+  more exactly what such a company sees, a line about a feature that is built but switched off, worded to be
+  true either way, and a line about our website, which people visit apart from the apps. Log it in `history/`
+  all the same, and ask the attorney when in doubt.
 
 ## For the attorney
 
-- **The documents:** `out/terms-of-service.md`, `out/health-and-safety.md`, `out/community-rules.md` and
-  `out/acceptance-screen.md` are the exact words the apps show. Blocks marked IMPORTANT are in a highlighted
-  box in the apps. The _Legal basis_ lines and **Ryan / build** notes appear only in these files.
+- **The documents:** `out/terms-of-service.md`, `out/health-and-safety.md`, `out/community-rules.md`,
+  `out/privacy-policy.md` and `out/acceptance-screen.md` are the exact words the apps show. Blocks marked
+  IMPORTANT are in a highlighted box in the apps. The _Legal basis_ lines and **Ryan / build** notes appear only
+  in these files.
 - **What changed and why:** `history/release-b-changes.json` (version 2026-10-13) and
   `history/release-a-changes.json` (version 2026-10-11) list every changed sentence with what it said before,
   what it says now and why. `history/*-privacy-changes.json` do the same for the Privacy Policy, and

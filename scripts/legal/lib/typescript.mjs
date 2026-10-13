@@ -46,8 +46,8 @@ const val = (v) => {
 // The module's text before formatting. `j` is the model's json.
 export function renderTypeScript(j) {
   if (Object.keys(j).join(',') !== TOP_KEYS.join(',')) fail('top keys ' + Object.keys(j).join(','));
-  return `// The Terms of Service, the Health and Safety Notice and the Community Rules, and the words on the
-// screen everyone accepts before they use the app. The same file in Voltrix and Voltrix Coach.
+  return `// The Terms of Service, the Health and Safety Notice, the Community Rules and the Privacy Policy, and the
+// words on the screen everyone accepts before they use the app. The same file in Voltrix and Voltrix Coach.
 //
 // Final text for attorney review, ${j.TERMS_UPDATED}. It is generated from the reviewed source that also
 // makes the attorney's copy, so the two always match: change the source and regenerate, never edit here.
@@ -81,6 +81,29 @@ export type LegalBlock = {
 export type LegalDoc = { id: 'terms' | 'health' | 'community'; title: string; intro: string[]; blocks: LegalBlock[] };
 
 export const LEGAL_DOCS: LegalDoc[] = ${val(j.LEGAL_DOCS)};
+
+// The Privacy Policy, as components/privacy-policy.tsx shows it (and the website, which runs that component).
+// It isn't ticked on the acceptance screen, and it shows the version above. A section's \`after\` lines sit
+// under its list; \`contact: true\` ends it with the contact line. In \`responsible\`, {name}, {registration},
+// {address} and {informationOfficer} are filled in from BUSINESS, and a sentence whose detail is empty is left
+// out.
+export type PrivacySection = { title: string; intro?: string; points: string[]; after?: string[]; contact?: boolean };
+export const PRIVACY: {
+  title: string;
+  intro: string[];
+  sections: PrivacySection[];
+  responsible: {
+    title: string;
+    who: string;
+    whoRegistered: string;
+    address: string;
+    officer: string;
+    ask: string;
+    trainers: string;
+    regulator: string;
+    regulatorLines: string[];
+  };
+} = ${val(j.PRIVACY)};
 
 export const ACCEPT_SCREEN: {
   title: string;
@@ -164,13 +187,14 @@ export function formatTypeScript(source) {
 }
 
 // Imports the formatted module and checks that it exports exactly the model (Node 22.18 or newer reads
-// TypeScript directly), and that the only @ in it is BUSINESS.email's.
+// TypeScript directly), and that the only @ in it are BUSINESS.email's and the Information Regulator's.
 export async function checkReadsBack(formatted, j) {
   if (!process.features.typescript)
     fail(`checking legal-content.ts needs Node 22.18 or newer (this is ${process.version})`);
-  const email = j.BUSINESS.email;
-  const rest = email ? formatted.split(lit(email)).join('') : formatted;
-  if (/@/.test(rest)) fail('an @ in legal-content.ts outside BUSINESS.email');
+  const allowed = [j.BUSINESS.email, ...j.PRIVACY.responsible.regulatorLines.filter((l) => l.includes('@'))];
+  let rest = formatted;
+  for (const email of allowed) if (email) rest = rest.split(lit(email)).join('');
+  if (/@/.test(rest)) fail("an @ in legal-content.ts outside BUSINESS.email and the Information Regulator's email");
   const dir = mkdtempSync(join(tmpdir(), 'voltrix-legal-'));
   try {
     const file = join(dir, 'legal-content.ts');

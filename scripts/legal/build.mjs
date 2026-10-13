@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Builds the legal text from scripts/legal/content: both apps' legal-content.ts (the same bytes in each) and
-// the attorney's copy in scripts/legal/out. Needs Node 22.18 or newer, and npx (or LEGAL_PRETTIER) for prettier.
+// Builds the legal text from scripts/legal/content (the Terms, the Health and Safety Notice, the Community Rules,
+// the Privacy Policy and the acceptance screen): both apps' legal-content.ts (the same bytes in each) and the
+// attorney's copy in scripts/legal/out. Needs Node 22.18 or newer, and npx (or LEGAL_PRETTIER) for prettier.
 //
 //   node scripts/legal/build.mjs            write every file
 //   node scripts/legal/build.mjs --check    change nothing; exit 1 if any file differs from a fresh build
@@ -109,7 +110,7 @@ async function main() {
   };
   console.log(
     `${doc('terms', 'Terms')}; ${doc('health', 'Health and Safety')}; ${doc('community', 'Community Rules')}; ` +
-      `acceptance screen ${s.gateWords} words.`,
+      `Privacy Policy ${s.privacy.sections} sections, ${s.privacy.words} words; acceptance screen ${s.gateWords} words.`,
   );
   if (appTextChanged && sameVersion) {
     console.log(

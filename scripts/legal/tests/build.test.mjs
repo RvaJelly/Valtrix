@@ -29,6 +29,7 @@ test("the attorney's copy in scripts/legal/out is up to date", () => {
     `${OUT_DIR}/community-rules.md`,
     `${OUT_DIR}/health-and-safety.md`,
     `${OUT_DIR}/legal-content.json`,
+    `${OUT_DIR}/privacy-policy.md`,
     `${OUT_DIR}/terms-of-service.md`,
   ]);
   for (const path of out) assert.ok(Buffer.from(files.get(path), 'utf8').equals(committed(path)), path);
@@ -44,10 +45,11 @@ test('legal-content.ts exports exactly the model, and the JSON copy matches it',
   assert.deepEqual(JSON.parse(files.get(`${OUT_DIR}/legal-content.json`)), model.json);
 });
 
-test('the only @ that may appear in legal-content.ts is the business email', async () => {
+test("the only @ that may appear in legal-content.ts are the business email and the Information Regulator's", async () => {
   const json = structuredClone(model.json);
   json.BUSINESS.email = 'hello@getvoltrix.app';
   const text = renderTypeScript(json);
+  assert.ok(text.includes("'POPIAComplaints@inforegulator.org.za'"));
   await checkReadsBack(text, json);
   await assert.rejects(checkReadsBack(text.replace('// Rules for the text:', '// Rules @ the text:'), json), /an @/);
 });

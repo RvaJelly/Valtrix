@@ -20,7 +20,8 @@ saves screenshots. It needs Playwright; see the top of the file.
 
 - **Legal pages:** straight from the apps, never copied by hand. The Terms of Service, the Health and Safety
   Notice and the Community Rules come from `apps/client/src/components/legal/legal-content.ts`; the Privacy Policy
-  is the app's own `privacy-policy.tsx`, run by the build. Change the text in the apps and the site follows.
+  is the app's own `privacy-policy.tsx`, run by the build, showing `PRIVACY` from the same file. That file is
+  built by `scripts/legal` (change the text there), and the site follows.
 - **Invite page:** English is in the HTML; other languages are `src/i/l/<code>.json`, listed in
   `src/i/l/index.json`. A new language needs every key of `en.json` (the build checks).
 - **Everything else:** `lib/pages.mjs`.

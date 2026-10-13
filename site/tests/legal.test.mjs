@@ -1,6 +1,7 @@
 // The legal pages say exactly what the apps say. The expected words are read from the apps' files here, on
-// their own (LEGAL_DOCS as data, the Privacy Policy through TypeScript's syntax tree), not through the code
-// that writes the pages, so a word the page leaves out or changes fails the test.
+// their own (LEGAL_DOCS and PRIVACY as data, the Privacy Policy component's own words through TypeScript's
+// syntax tree), not through the code that writes the pages, so a word the page leaves out or changes fails the
+// test.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -75,27 +76,14 @@ describe('Terms of Service, Health and Safety Notice, Community Rules', () => {
   });
 });
 
-// ---------- The Privacy Policy, read from privacy-policy.tsx's syntax tree ----------
+// ---------- The Privacy Policy: PRIVACY as data, and the words written in privacy-policy.tsx itself ----------
 
-function privacyWords() {
+function componentWords() {
   const file = join(REPO, PRIVACY_POLICY);
   const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-  const sections = [];
   const jsxText = [];
   const docTitles = [];
   const visit = (node) => {
-    if (ts.isVariableDeclaration(node) && node.name.getText() === 'SECTIONS') {
-      for (const el of node.initializer.elements) {
-        const s = { points: [], after: [] };
-        for (const prop of el.properties) {
-          const key = prop.name.getText();
-          if (key === 'title' || key === 'intro') s[key] = prop.initializer.text;
-          if (key === 'points' || key === 'after') s[key] = prop.initializer.elements.map((e) => e.text);
-          if (key === 'contact') s.contact = prop.initializer.kind === ts.SyntaxKind.TrueKeyword;
-        }
-        sections.push(s);
-      }
-    }
     if (ts.isVariableDeclaration(node) && node.name.getText() === 'OTHER_DOCS') {
       for (const el of node.initializer.elements) {
         for (const prop of el.properties) if (prop.name.getText() === 'title') docTitles.push(prop.initializer.text);
@@ -113,24 +101,43 @@ function privacyWords() {
     ts.forEachChild(node, visit);
   };
   visit(source);
-  return { sections, jsxText, docTitles };
+  return { jsxText, docTitles };
 }
 
 describe('Privacy Policy', () => {
   const page = site.read('privacy.html');
   const text = textOf(page);
-  const { sections, jsxText, docTitles } = privacyWords();
+  const { intro, sections, responsible } = legal.PRIVACY;
+  const { jsxText, docTitles } = componentWords();
 
-  test('the syntax tree was read (the test would pass on nothing otherwise)', () => {
+  test('the words were read (the test would pass on nothing otherwise)', () => {
     assert.ok(sections.length >= 5, `${sections.length} sections`);
-    assert.ok(jsxText.length >= 8, `${jsxText.length} bits of text`);
+    assert.ok(responsible.regulatorLines.length >= 3);
+    assert.ok(jsxText.includes('Our other documents'), 'the component still has its own heading');
     assert.deepEqual(docTitles, ['Terms of Service', 'Health and Safety Notice', 'Community Rules']);
   });
 
   test('every section, in order, word for word', () => {
-    const expected = [];
-    for (const s of sections) expected.push(s.title, ...(s.intro ? [s.intro] : []), ...s.points, ...s.after);
+    const expected = [...intro, `Version ${versionDate(legal.TERMS_VERSION)}`];
+    for (const s of sections) {
+      expected.push(s.title, ...(s.intro ? [s.intro] : []), ...s.points, ...(s.after ?? []));
+    }
+    expected.push(responsible.title);
     assert.equal(missingInOrder(text, expected.map(words)), null);
+  });
+
+  test('who is responsible, and how to complain to the Information Regulator, in order', () => {
+    const expected = [
+      responsible.title,
+      'Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our address is 2 Topaas Street, Kathu, 8446, Northern Cape, South Africa. Our Information Officer is Ryan van Antwerp.',
+      responsible.ask,
+      responsible.trainers,
+      responsible.regulator,
+      ...responsible.regulatorLines,
+      'Our other documents',
+    ];
+    assert.equal(missingInOrder(text, expected.map(words)), null);
+    assert.ok(text.includes(`Version ${versionDate(legal.TERMS_VERSION)}`));
   });
 
   test('every line written in the component itself', () => {
@@ -141,15 +148,6 @@ describe('Privacy Policy', () => {
     const article = page.slice(page.indexOf('<article'), page.indexOf('</article>'));
     const points = sections.reduce((n, s) => n + s.points.length, 0);
     assert.equal((article.match(/<li>/g) ?? []).length, points);
-  });
-
-  test('who is responsible, with the company’s details', () => {
-    assert.ok(
-      text.includes(
-        'Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our address is 2 Topaas Street, Kathu, 8446, Northern Cape, South Africa. Our Information Officer is Ryan van Antwerp.',
-      ),
-    );
-    assert.ok(text.includes(`Version ${versionDate(legal.TERMS_VERSION)}`));
   });
 
   test('links the other documents to their pages', () => {

@@ -134,11 +134,93 @@ export function renderMarkdown(model) {
     '',
   ].join('\n');
 
+  // The Privacy Policy: the words from the app format (json.PRIVACY), the notes from the model's privacy (with
+  // their references resolved). A note on one point sits under it, indented.
+  const P = json.PRIVACY;
+  const notes = (o, indent = '') => {
+    const lines = [];
+    if (o.basis) lines.push(`${indent}*Legal basis:* ${o.basis}`);
+    if (o.flag) lines.push(`${indent}**Ryan / build:** ${o.flag}`);
+    return lines;
+  };
+  const R = P.responsible;
+  const fill = (sentence) =>
+    sentence
+      .split('{name}')
+      .join(BUSINESS.name ?? 'Voltrix')
+      .split('{registration}')
+      .join(BUSINESS.registration ?? '')
+      .split('{address}')
+      .join(BUSINESS.address ?? '')
+      .split('{informationOfficer}')
+      .join(BUSINESS.informationOfficer ?? '');
+  const who = [
+    BUSINESS.registration ? R.whoRegistered : R.who,
+    BUSINESS.address ? R.address : null,
+    BUSINESS.informationOfficer ? R.officer : null,
+  ]
+    .filter((x) => x !== null)
+    .map(fill)
+    .join(' ');
+  const privacyLines = [
+    `# ${P.title}`,
+    '',
+    STATUS.trimEnd(),
+    '>',
+    `> The Privacy Policy isn't ticked on the acceptance screen: the screen, sign-up, Settings and Help link to it, and the website shows the same words. It shows the version line of the Terms ("Version ${TERMS_UPDATED}") and the Business details card (see the box at the top of terms-of-service.md). A change that matters to people is announced in the app before it takes effect (its last section); scripts/legal/README.md says when a change needs a new version.`,
+    '',
+    ...P.intro.flatMap((x) => [x, '']),
+    '*[Version line, then the Business details card]*',
+    '',
+  ];
+  P.sections.forEach((section, i) => {
+    const from = model.privacy.sections[i];
+    privacyLines.push(`### ${section.title}`, '');
+    if (section.intro) privacyLines.push(section.intro, '');
+    section.points.forEach((x, j) => {
+      privacyLines.push(`- ${x}`);
+      const point = from.points[j];
+      if (typeof point !== 'string') privacyLines.push(...notes(point, '  - '));
+    });
+    privacyLines.push('');
+    for (const line of section.after ?? []) privacyLines.push(line, '');
+    if (section.contact) {
+      privacyLines.push('*[Contact line: how to reach us, from Business details; see the box at the top]*', '');
+    }
+    const sectionNotes = notes(from);
+    if (sectionNotes.length) privacyLines.push(...sectionNotes.flatMap((l) => [l, '']));
+  });
+  privacyLines.push(
+    `### ${R.title}`,
+    '',
+    who,
+    '',
+    R.ask,
+    '',
+    '*[Contact line: how to reach us, from Business details; see the box at the top]*',
+    '',
+    R.trainers,
+    '',
+    R.regulator,
+    '',
+    ...R.regulatorLines.map((x) => `- ${x}`),
+    '',
+    "**Ryan / build:** the first paragraph is built from `BUSINESS` with these sentences, leaving out a sentence whose detail is empty (without a name it says Voltrix). The Information Regulator's details each show on their own line, a size smaller.",
+    '',
+    ...[R.who, R.whoRegistered, R.address, R.officer].map((x) => `- ${x}`),
+    '',
+    '### Our other documents',
+    '',
+    '*[Links to the Terms of Service, the Health and Safety Notice and the Community Rules]*',
+    '',
+  );
+
   const out = {
     'terms-of-service.md': mdDoc(termsDoc, businessBox),
     'health-and-safety.md': mdDoc(healthDoc),
     'community-rules.md': mdDoc(communityDoc),
     'acceptance-screen.md': accept,
+    'privacy-policy.md': privacyLines.join('\n'),
   };
   // The attorney's notes follow the same rule as the app text: no em dash (lib/model.mjs checks the app text).
   for (const [name, text] of Object.entries(out)) {

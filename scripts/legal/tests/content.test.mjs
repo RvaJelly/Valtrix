@@ -167,11 +167,19 @@ test('no em dash in anything the apps show or the attorney reads', () => {
 });
 
 test('the apps get plain words: curly apostrophes, only the {app} placeholder, no Markdown', () => {
+  // "Who is responsible" in the Privacy Policy is filled in from BUSINESS, each sentence with its own blanks.
+  const blanks = {
+    'legal-content.PRIVACY.responsible.who': ['{name}'],
+    'legal-content.PRIVACY.responsible.whoRegistered': ['{name}', '{registration}'],
+    'legal-content.PRIVACY.responsible.address': ['{address}'],
+    'legal-content.PRIVACY.responsible.officer': ['{informationOfficer}'],
+  };
   for (const [s, path] of appStrings()) {
     if (path === 'legal-content.BUSINESS.email') continue;
     assert.ok(!s.includes("'"), `straight apostrophe in ${path}`);
     assert.doesNotMatch(s, /[*_#`<>[\]]/, `Markdown in ${path}`);
-    for (const p of s.match(/\{[^}]*\}/g) ?? []) assert.equal(p, '{app}', `placeholder in ${path}`);
+    if (blanks[path]) assert.deepEqual(s.match(/\{[^}]*\}/g), blanks[path], path);
+    else for (const p of s.match(/\{[^}]*\}/g) ?? []) assert.equal(p, '{app}', `placeholder in ${path}`);
   }
   assert.throws(() => buildModel(change((x) => (x.acceptScreen.button = 'Agree {now}'))), /unknown placeholder/);
 });
@@ -226,6 +234,66 @@ test('a straight double quote in the app text, or an em dash in a note for the a
   assert.throws(() => buildModel(quoted), /a straight double quote/);
   const dashed = buildModel(change((x) => (x.terms.blocks[5].basis = 'CPA s49 — drawn to attention.')));
   assert.throws(() => renderMarkdown(dashed), /an em dash in terms-of-service\.md, line \d+/);
+});
+
+test('the Privacy Policy reaches the apps as plain lines, with its notes only in the attorney copy', () => {
+  const P = json.PRIVACY;
+  assert.ok(P.sections.length >= 9, `${P.sections.length} sections`);
+  for (const s of P.sections) for (const p of s.points) assert.equal(typeof p, 'string', s.title);
+  const md = markdown['privacy-policy.md'];
+  for (const s of P.sections) {
+    assert.ok(md.includes(`\n### ${s.title}\n`), s.title);
+    for (const p of [...s.points, ...(s.after ?? [])]) assert.ok(md.includes(p), p.slice(0, 60));
+  }
+  // A note on one point shows under it in the Markdown, and never in the apps.
+  const noted = change((x) => {
+    x.privacy.sections[0].points[0] = { text: x.privacy.sections[0].points[0], flag: 'Checked in {{ref:who}}.' };
+  });
+  const m = buildModel(noted);
+  assert.deepEqual(m.json.PRIVACY, json.PRIVACY);
+  assert.ok(!JSON.stringify(m.json).includes('Checked in'));
+  const first = curly(CONTENT.privacy.sections[0].points[0]);
+  assert.ok(
+    renderMarkdown(m)['privacy-policy.md'].includes(
+      `- ${first}\n  - **Ryan / build:** Checked in ${model.sections.who}.`,
+    ),
+  );
+});
+
+test("the Privacy Policy shows no email address but the Information Regulator's", () => {
+  const regulator = json.PRIVACY.responsible.regulatorLines;
+  assert.ok(regulator.includes('POPIAComplaints@inforegulator.org.za'));
+  const mail = change((x) => x.privacy.sections[0].points.push('Write to hello@getvoltrix.app.'));
+  assert.throws(() => buildModel(mail), /email-like text in PRIVACY\.sections/);
+  const other = change((x) => (x.privacy.responsible.regulatorLines[1] = 'complaints@example.com'));
+  assert.throws(() => buildModel(other), /email-like text in PRIVACY\.responsible\.regulatorLines/);
+});
+
+test('Business details blanks only in "Who is responsible", each sentence with its own', () => {
+  const r = json.PRIVACY.responsible;
+  assert.equal(
+    r.whoRegistered,
+    '{name}, registration number {registration}, is responsible for your information in Voltrix and Voltrix Coach.',
+  );
+  const inSection = change((x) => x.privacy.sections[0].points.push('{name} keeps this.'));
+  assert.throws(() => buildModel(inSection), /unknown placeholder \{name\}/);
+  const missing = change((x) => (x.privacy.responsible.address = 'Our address is in Kathu.'));
+  assert.throws(() => buildModel(missing), /responsible\.address must have \{address\}/);
+  const wrong = change((x) => (x.privacy.responsible.who = '{name} at {address} is responsible.'));
+  assert.throws(() => buildModel(wrong), /responsible\.who must have \{name\}/);
+});
+
+test('the Privacy Policy keeps its agreed shape, or the build stops', () => {
+  const typo = change((x) => (x.privacy.sections[1].contcat = true));
+  assert.throws(() => buildModel(typo), /unknown field 'contcat'/);
+  const bare = change((x) => (x.privacy.sections[1].points[0] = { text: x.privacy.sections[1].points[0] }));
+  assert.throws(() => buildModel(bare), /write it as plain text when it has no note/);
+  const empty = change((x) => (x.privacy.sections[2].points = []));
+  assert.throws(() => buildModel(empty), /a section needs points/);
+  const twice = change((x) => (x.privacy.sections[3].title = x.privacy.sections[2].title));
+  assert.throws(() => buildModel(twice), /two sections have this title/);
+  const extra = change((x) => (x.privacy.responsible.fax = 'none'));
+  assert.throws(() => buildModel(extra), /responsible must have exactly these fields/);
 });
 
 test('the history keeps every changed sentence with its reason', () => {

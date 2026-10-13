@@ -14,7 +14,7 @@ const outFiles = readdirSync(join(REPO_ROOT, OUT_DIR)).map((name) => `${OUT_DIR}
 test('--check passes on the repository as committed', () => {
   const r = build('--check');
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  assert.match(r.stdout, /all 7 files match a fresh build/);
+  assert.match(r.stdout, /all 8 files match a fresh build/);
 });
 
 test('--check finds a hand edit and a missing file; a build puts both right', () => {
@@ -35,7 +35,7 @@ test('--check finds a hand edit and a missing file; a build puts both right', ()
 
     const check = build('--check', '--root', root);
     assert.equal(check.status, 1, check.stdout + check.stderr);
-    assert.match(check.stdout, /3 of 7 files differ/);
+    assert.match(check.stdout, /3 of 8 files differ/);
     assert.match(
       check.stdout,
       /apps\/client\/src\/components\/legal\/legal-content\.ts: first difference at line \d+, character \d+/,
@@ -70,7 +70,7 @@ test('a build into an empty folder writes every file, and says nothing about the
   try {
     const write = build('--root', root);
     assert.equal(write.status, 0, write.stdout + write.stderr);
-    assert.equal(write.stdout.match(/^ {2}written {4}/gm)?.length, 7, write.stdout);
+    assert.equal(write.stdout.match(/^ {2}written {4}/gm)?.length, 8, write.stdout);
     assert.doesNotMatch(write.stdout, /TERMS_VERSION is still/);
     for (const path of [...APP_FILES, ...outFiles]) {
       assert.ok(readFileSync(join(root, path)).equals(readFileSync(join(REPO_ROOT, path))), path);

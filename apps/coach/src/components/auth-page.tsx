@@ -21,8 +21,8 @@ export function AuthPage({
   intro?: ReactNode;
   // "Step 1 of 2", above the title.
   step?: string;
-  // A tile above the title, for "Check your email".
-  icon?: 'mail-outline' | 'key-outline';
+  // A tile above the title, for "Check your email" or "Waiting for a connection".
+  icon?: 'mail-outline' | 'key-outline' | 'cloud-offline-outline';
   footer: ReactNode;
 }>) {
   return (

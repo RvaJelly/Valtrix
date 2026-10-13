@@ -7,7 +7,7 @@ import { confirm, notice } from '@/lib/confirm';
 import { authLink, takeHeldLink, type AuthLink } from '@/lib/links';
 import { replaceReminders } from '@/lib/notify';
 import { stopPush } from '@/lib/push';
-import { linkChecker, supabase } from '@/lib/supabase';
+import { linkChecker, savedLogin, supabase } from '@/lib/supabase';
 
 // A link from a sign-up or password email opens the app (see emailRedirect), on a phone and on the web
 // (where it was taken out of the address as the app started: see takeHeldLink). This signs the person in
@@ -53,7 +53,9 @@ async function openLink(url: string, onRecovery: (recovering: boolean) => void) 
   }
   const recovery = link.type === 'recovery';
   const { data } = await supabase.auth.getSession();
-  const current = data.session;
+  // While the login can't be renewed (no signal), getSession() answers "no session" but the person is still
+  // signed in here, so the link is checked as if they were (lib/supabase.ts savedLogin).
+  const current = data.session ?? (await savedLogin());
   let signIn: () => Promise<AuthResponse>;
   if (!current) {
     signIn = () =>

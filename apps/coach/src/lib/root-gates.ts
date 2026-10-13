@@ -14,7 +14,7 @@
 import type { ComponentProps } from 'react';
 import type { Stack } from 'expo-router';
 
-import type { Profile } from '@/lib/auth';
+import type { Profile, ProfileStatus } from '@/lib/auth';
 import type { TermsStatus } from '@/lib/terms';
 
 // What the root layout reads from the account, its standing and the Terms.
@@ -27,6 +27,8 @@ export type GateInput = {
   // A reset-password link was opened.
   recovering: boolean;
   profile: Pick<Profile, 'role' | 'business_name' | 'older_database'> | null;
+  // Where that profile comes from (lib/auth.tsx): the server's, the phone's copy, or none yet.
+  profileStatus: ProfileStatus;
   // lib/access.ts: the trainer is on a trial, a plan or free access.
   hasAccess: boolean;
 };
@@ -42,6 +44,9 @@ export type GateFacts = {
   setUp: boolean;
   hasAccess: boolean;
   waiting: boolean;
+  // The profile is the server's. Only the server's profile can send a trainer to Set up or the paywall: with
+  // none yet, or only the phone's copy, a missing business name or plan may just be the signal.
+  fresh: boolean;
 };
 
 export function gateFacts(input: GateInput): GateFacts {
@@ -69,6 +74,7 @@ export function gateFacts(input: GateInput): GateFacts {
     setUp,
     hasAccess: input.hasAccess,
     waiting,
+    fresh: input.profileStatus === 'fresh',
   };
 }
 
@@ -94,6 +100,13 @@ export const ROOT_GATES: readonly RootGate[] = [
   { id: 'auth', screen: '(auth)', open: (f) => !f.held && !f.update && !f.session },
 
   { id: 'new-password', screen: 'new-password', open: (f) => !f.held && !f.gated && f.session && f.recovering },
+
+  {
+    id: 'connecting',
+    screen: 'connecting',
+    open: (f) => f.signedIn && !f.waiting && !f.fresh && !(f.setUp && f.hasAccess),
+    closesLater: true,
+  },
 
   { id: 'setup', screen: '(setup)', open: (f) => f.signedIn && !f.waiting && !f.setUp },
 

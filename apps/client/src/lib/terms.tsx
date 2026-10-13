@@ -214,7 +214,7 @@ type TermsState = {
 const TermsContext = createContext<TermsState | null>(null);
 
 export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId }>) {
-  const { session, profile } = useAuth();
+  const { session, profile, profileStatus } = useAuth();
   const [stored, setStored] = useState<Stored | null>(null);
   const [pending, setPending] = useState<Pending[]>([]);
   const [server, setServer] = useState<string | null>(null);
@@ -352,18 +352,23 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
     return () => sub.remove();
   }, [flush, applyCurrent]);
 
-  // The account's version: what accept_terms just answered, else the profile, else (the profile
-  // couldn't load, for example offline) what the phone last knew. undefined: nobody says.
+  // The account's version: what accept_terms just answered, else the server's profile, else (the profile
+  // couldn't load, for example offline) what the phone last knew, else the phone's copy of the profile
+  // (lib/auth.tsx). undefined: nobody says.
   const profileLoaded = !!profile && profile.id === userId;
-  const profileVersion = profileLoaded ? profile.terms_version : undefined;
+  const profileFresh = profileLoaded && profileStatus === 'fresh';
+  const profileVersion = profileFresh ? profile.terms_version : undefined;
   const knownVersion =
-    !profileLoaded && stored?.known && stored.known.userId === userId ? stored.known.version : undefined;
+    !profileFresh && stored?.known && stored.known.userId === userId ? stored.known.version : undefined;
+  const copyVersion = profileLoaded && !profileFresh ? profile.terms_version : undefined;
   const accountVersion =
     recorded && recorded.userId === userId
       ? recorded.version
       : profileVersion !== undefined
         ? profileVersion
-        : knownVersion;
+        : knownVersion !== undefined
+          ? knownVersion
+          : copyVersion;
 
   // Keep what the account has accepted on the phone, for a start without a connection.
   useEffect(() => {
@@ -387,6 +392,9 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
 
   const ready = !!stored && (stored.current !== null || askedOnce);
   const signedIn = !!session;
+  // The app opens before the profile arrives (lib/auth.tsx): with nothing yet saying what this account accepted,
+  // wait for the profile's first answer instead of asking again.
+  const accountUnknown = accountVersion === undefined && profileStatus === 'loading';
   const status = useMemo((): TermsStatus => {
     if (!ready) return 'loading';
     if (TERMS_VERSION < current) return 'update';
@@ -396,8 +404,9 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
       (x) =>
         x.version >= current && (x.olderDb || (x.early && x.version > current) || now - Date.parse(x.since) < DAY_MS),
     );
-    return waiting ? 'in' : 'accept';
-  }, [ready, current, userId, accountVersion, mine, now]);
+    if (waiting) return 'in';
+    return accountUnknown ? 'loading' : 'accept';
+  }, [ready, current, userId, accountVersion, accountUnknown, mine, now]);
 
   const accept = useCallback(
     async (checks: TermsChecks): Promise<AcceptResult> => {

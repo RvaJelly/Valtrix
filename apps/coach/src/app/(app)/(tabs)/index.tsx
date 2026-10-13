@@ -157,8 +157,8 @@ export default function Home() {
   const hasOverview = useRef(false);
   // Tells the other tabs that something changed here (set once the freshness rule below exists).
   const othersChanged = useRef<() => void>(() => {});
-  // The next load is for news or the trainer's own change, which don't change the stories: they load again only
-  // if they couldn't load last time.
+  // The next load is for news (live or missed) or the trainer's own change, which don't change the stories: they
+  // load again only if they couldn't load last time.
   const keepStories = useRef(false);
   const storiesFailed = useRef(false);
   const [stories, setStories] = useState<{ groups: StoryGroup[]; seen: Set<string> } | null>(null);
@@ -296,6 +296,17 @@ export default function Home() {
     }));
     return partsOk && (await storiesShown);
   }, [want]);
+
+  // News missed while the live connection was down doesn't change the stories either. When it comes back, the
+  // freshness rule below starts the load at once, in the same turn, and this listener hears it first (it is declared
+  // first): that load leaves the stories. When no load starts, the flag goes straight after.
+  useChatEvents((event) => {
+    if (event.type !== 'reconnected') return;
+    keepStories.current = true;
+    setTimeout(() => {
+      keepStories.current = false;
+    }, 0);
+  });
 
   // Home loads when it shows, when the app comes back and when the live connection comes back, but only what is
   // older than 30 seconds or was missed meanwhile (lib/screen-fresh.ts); something the trainer changed elsewhere,

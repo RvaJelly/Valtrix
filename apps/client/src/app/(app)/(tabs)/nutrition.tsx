@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { AppState, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
@@ -39,6 +38,7 @@ import {
   type Targets,
 } from '@/lib/food';
 import { longDate } from '@/lib/format';
+import { Ionicons } from '@/lib/ionicons';
 import { changeAmount, hasTrainer, loadDay, loadPlans, removeFromDiary, type NutritionPlan } from '@/lib/nutrition';
 
 type AddOption = 'scan' | 'search' | 'recent' | 'custom';

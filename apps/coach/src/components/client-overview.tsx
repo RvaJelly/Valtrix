@@ -1,5 +1,4 @@
 import * as Clipboard from 'expo-clipboard';
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
@@ -31,6 +30,7 @@ import { Colors, Spacing, Tabular } from '@/constants/theme';
 import { APP_STATUS_LABELS, fullName, type AppStatus, type Client } from '@/lib/clients';
 import { loadRules } from '@/lib/booking-rules';
 import { dayMonth, longDate, monthYear, time24, timeRange, weekdayLong } from '@/lib/format';
+import { Ionicons } from '@/lib/ionicons';
 import { formatMoney, priceFor, spokenMoney } from '@/lib/money';
 import { waitedFor } from '@/lib/needs-you';
 import type { ClientOverview as OverviewRow } from '@/lib/overview';

@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 
 import { Sheet } from '@/components/sheet';
 import { Group, IconTile, ListRow } from '@/components/ui';
 import { Colors } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 
 export type PickerOption<T extends string> = {
   value: T;

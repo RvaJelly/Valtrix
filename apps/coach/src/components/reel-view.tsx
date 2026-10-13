@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useEventListener } from 'expo';
 import { useVideoPlayer, VideoView, type VideoPlayer } from 'expo-video';
 import { useEffect, useState, type ComponentProps } from 'react';
@@ -17,6 +16,7 @@ import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
 import { BRAND, Fonts, Spacing, Tabular, withAlpha } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { authorName, mediaUrl, timeAgo, type Reel } from '@/lib/posts';
 import { compactCount } from '@/lib/social';
 

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { Image } from 'expo-image';
 import { router, Stack, useIsFocused, useLocalSearchParams } from 'expo-router';
@@ -44,6 +43,7 @@ import {
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { ChatPhotoError, pickChatPhoto, type ChatPhoto } from '@/lib/chat-photo';
 import { confirm } from '@/lib/confirm';
+import { Ionicons } from '@/lib/ionicons';
 import { authorName, type Reel } from '@/lib/posts';
 import { askForPush, dismissPush, setOpenChat } from '@/lib/push';
 import { isReelMessage, loadReelsByIds } from '@/lib/social';

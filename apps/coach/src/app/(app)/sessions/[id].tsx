@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { cloneElement, useEffect, useRef, useState, type ReactElement } from 'react';
 import { ScrollView, View } from 'react-native';
@@ -35,6 +34,7 @@ import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { ago, dayMonth, longDate, shortDate, time24, timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { formatMoney, moneyInput, parseMoney, priceFor, priceLabel } from '@/lib/money';
 import { useGoBack } from '@/lib/nav';
 import { loadOverview } from '@/lib/overview';

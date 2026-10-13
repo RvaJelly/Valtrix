@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Fragment, memo, useRef, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
@@ -10,6 +9,7 @@ import { newId } from '@/lib/chat';
 import { haptic } from '@/lib/haptics';
 import { dayMonth } from '@/lib/days';
 import { isNewBest, plannedReps, type ActiveExercise, type ActiveSet } from '@/lib/active-workout';
+import { Ionicons } from '@/lib/ionicons';
 import { formatWeight, parseNumber, restLabel, trim, weightLabel, type WeightUnit } from '@/lib/units';
 
 type ExerciseCardProps = {

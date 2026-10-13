@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState, type PropsWithChildren } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
@@ -26,6 +25,7 @@ import { biometricName, confirmIdentity } from '@/lib/biometrics';
 import { useChatEvents } from '@/lib/chat-live';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { askPermission } from '@/lib/notify';
 import { pickProfilePhoto, removeProfilePhoto } from '@/lib/photo';
 import { loadBlocked, unblockPerson, type Blocked } from '@/lib/posts';

@@ -2,7 +2,6 @@
 // quiet hours, and session reminders. The same file in Voltrix and Voltrix Coach (the words that
 // differ come from push-app.ts). The choices live on the account, so they are shown and saved on
 // the web too, where they apply to the person's phones.
-import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 
@@ -12,6 +11,7 @@ import { useToast } from '@/components/toast';
 import { Button, Card, Group, ListRow, Notice, Section, SkeletonRows, Text, Toggle, useDelayed } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { loadChoices, openPhoneSettings, saveChoices, turnOnPush, usePushStatus } from '@/lib/push';
 import { APP_NAME, SWITCHES } from '@/lib/push-app';
 import { HALF_HOURS, quietLine, type Choices, type PushStatus } from '@/lib/push-rules';

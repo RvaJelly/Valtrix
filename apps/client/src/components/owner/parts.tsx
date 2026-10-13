@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, useFocusEffect } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
@@ -32,6 +31,7 @@ import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed } from '@/const
 import { plainError } from '@/lib/errors';
 import { dayMonthShort, longDate, monthYear, shortDate, time24 } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { OWNER_ONLY, OwnerError, type Plan } from '@/lib/owner';
 import { REASONS, type ReasonCode } from '@/lib/owner-rules';
 import { mediaUrl } from '@/lib/posts';

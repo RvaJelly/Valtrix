@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { View } from 'react-native';
 
 import { JoinCall } from '@/components/join-call';
 import { Divider, Group, ListRow, StatusPill, Text, type StatusTone } from '@/components/ui';
 import { Colors, Spacing, Tabular } from '@/constants/theme';
 import { dayMonthShort, shortDate, weekdayShort } from '@/lib/format';
+import { Ionicons } from '@/lib/ionicons';
 import { endOf, formatTime, SESSION_STATUS, trainerName, type Session, type SessionStatus } from '@/lib/sessions';
 
 const PILLS: Partial<Record<SessionStatus, StatusTone>> = {

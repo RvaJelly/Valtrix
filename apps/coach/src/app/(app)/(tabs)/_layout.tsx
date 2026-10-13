@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { useEffect, useState, type ComponentProps } from 'react';
 import {
@@ -16,6 +15,7 @@ import { Logo } from '@/components/logo';
 import { fitFont, Text } from '@/components/ui';
 import { Colors, Fonts, Layout, themed, Type } from '@/constants/theme';
 import { useChat, useChatEvents } from '@/lib/chat-live';
+import { Ionicons } from '@/lib/ionicons';
 import { useTabsShown } from '@/lib/nav';
 import { refreshWaitingCount, useWaitingCount } from '@/lib/requests';
 

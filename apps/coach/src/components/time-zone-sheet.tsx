@@ -1,9 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
 
 import { Sheet } from '@/components/sheet';
 import { Group, ListRow, SearchField, Text } from '@/components/ui';
 import { Colors } from '@/constants/theme';
+import { Ionicons } from '@/lib/ionicons';
 import { allZones, COMMON_ZONES, deviceZone, sameZone, zoneCity } from '@/lib/zones';
 
 // The trainer's time zone: this phone's zone first when it differs, a short list, and a search over

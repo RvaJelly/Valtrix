@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Clipboard from 'expo-clipboard';
 import { router, useFocusEffect } from 'expo-router';
@@ -60,6 +59,7 @@ import { plainError } from '@/lib/errors';
 import { ago, longDate, relative, shortDate, timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import type { HealthForm } from '@/lib/health';
+import { Ionicons } from '@/lib/ionicons';
 import { loadMyForm } from '@/lib/my-health';
 import { pruneOldNews } from '@/lib/news';
 import { loadSeen, loadStories, type StoryGroup } from '@/lib/posts';

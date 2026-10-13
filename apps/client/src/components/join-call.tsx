@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, type StyleProp, type ViewStyle } from 'react-native';
@@ -7,6 +6,7 @@ import { Button, Text } from '@/components/ui';
 import { BRAND, Colors, Radius, Spacing, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { currentCall, ringingCalls } from '@/lib/calls';
+import { Ionicons } from '@/lib/ionicons';
 import { trainerName, type Session } from '@/lib/sessions';
 
 // Both people can join an online session's video call from this long before it

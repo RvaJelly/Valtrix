@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
@@ -6,6 +5,7 @@ import { canJoin, JoinCall } from '@/components/join-call';
 import { Group, ListRow, StatusPill, Text, type StatusTone } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
 import { shortDate } from '@/lib/format';
+import { Ionicons } from '@/lib/ionicons';
 import { priceLabel } from '@/lib/money';
 import {
   endOf,

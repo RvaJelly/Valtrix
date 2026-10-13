@@ -17,7 +17,17 @@ import { useAppLocked } from '@/components/app-lock';
 import { useAuth } from '@/lib/auth';
 import { CHAT_ROLE } from '@/lib/chat-role';
 import { loadChats, type ChatSummary, type Message } from '@/lib/chat';
-import { currentCall, fetchCall, isOver, rememberCall, RING_SECONDS, ringingCalls, type Call } from '@/lib/calls';
+import {
+  currentCall,
+  fetchCall,
+  isOver,
+  knownCall,
+  onCallFree,
+  rememberCall,
+  RING_SECONDS,
+  ringingCalls,
+  type Call,
+} from '@/lib/calls';
 import { notifyGate } from '@/lib/gate-events';
 import type { NewsKind } from '@/lib/news';
 import { dismissPush } from '@/lib/push';
@@ -90,6 +100,10 @@ export function ChatProvider({ children }: PropsWithChildren) {
   // opens for one that is still ringing.
   const waiting = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const wasLocked = useRef(false);
+  // Calls that rang while this phone was starting or ringing out a call of its own (the two people
+  // called each other at the same moment), with when they came. Once the phone is free, one still
+  // ringing opens its call screen.
+  const deferred = useRef(new Map<string, number>());
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reminderTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -165,10 +179,29 @@ export function ChatProvider({ children }: PropsWithChildren) {
     }
     // The call screen does the ringing from here.
     stopWaiting();
-    if (rang.current.has(call.id) || currentCall()) return;
+    if (rang.current.has(call.id)) return;
+    if (currentCall()) {
+      deferred.current.set(call.id, Date.now());
+      return;
+    }
+    deferred.current.delete(call.id);
     rang.current.add(call.id);
     router.push({ pathname: '/call', params: { id: call.id, incoming: '1' } });
   });
+
+  // The phone's own call ended: a call that rang meanwhile and still rings opens now.
+  const onFree = useEffectEvent(() => {
+    for (const [id, at] of [...deferred.current]) {
+      const call = knownCall(id);
+      if (!call || call.status !== 'ringing' || Date.now() - at > RING_SECONDS * 1000) {
+        deferred.current.delete(id);
+        continue;
+      }
+      ring(call);
+      if (currentCall() || rang.current.has(id)) break;
+    }
+  });
+  useEffect(() => onCallFree(() => onFree()), []);
 
   const onCall = useEffectEvent((call: Call) => {
     rememberCall(call);

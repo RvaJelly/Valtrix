@@ -149,7 +149,9 @@ version to accept. So:
   `history/release-a-decisions.md` records how each finding of the three reviews before Release A was dealt
   with. `history/release-a-privacy-policy.md` describes the Release A Privacy Policy. These two name some
   working notes from that time (the three reviews, `for-ryan.md`, the restore notes) that were never in the
-  repository.
+  repository. `history/release-b1-privacy-changes.json` lists the Privacy Policy lines Release B+1 added or
+  changed within version 2026-10-13: none of them needs a new acceptance (see
+  [The Privacy Policy](#the-privacy-policy)).
 - **Corrections:** mark up the Markdown. A developer changes `content/` to match and builds, and the Markdown
   then shows the corrected text, so the attorney's copy and the apps can't drift apart.
 

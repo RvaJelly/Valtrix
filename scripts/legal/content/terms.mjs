@@ -310,7 +310,7 @@ export const terms = {
       ],
       basis:
         'Open Food Facts terms (ODbL attribution and licence notice); Apple custom EULA minimum term 9 (third-party terms); POPIA s18(1)(h).',
-      flag: 'This build: Supabase\'s built-in email service sends account emails (it delivers only to project team members, 2 messages an hour, "not meant for production use"). SHIPS WITH (before public launch): a custom email provider set as SMTP in Supabase Auth, named here and in the Privacy Policy.',
+      flag: "This build: Supabase's built-in email service sends account emails (it delivers only to project team members, 2 messages an hour, \"not meant for production use\"). SHIPS WITH (before anyone outside the team signs up): Resend set as the custom SMTP server in Supabase Auth (Ryan's B+1 step). The first point stays true then (Supabase sends the emails, through Resend), and the Privacy Policy names Resend from B+1 (R9). At the next Terms version, name Resend in the first point, and Cloudflare's call relay next to Google's servers (package T1), as the Privacy Policy does.",
     },
     {
       key: 'notices',
@@ -325,7 +325,7 @@ export const terms = {
       ],
       basis:
         'POPIA s18(1)(g), s26, s69 and reg 6 (opt-in electronic direct marketing), s72 (FCM may process outside South Africa); CPA s41 (round 4 shows message text by default and local reminders show names and places, so the old "never contains health information" promise could not be kept); CPA reg 44(3)(w) (no deemed receipt).',
-      flag: 'Release B: round 4 phone notifications (Android, through Firebase; inert until the Firebase project, google-services.json and the FCM_SERVICE_ACCOUNT secret exist), Settings, Notifications with four switches, Show message text (on by default) and quiet hours; Messages from Voltrix and the announcement banner. No email channel: "and by email" stays out until one exists. When iPhone notifications ship, add "and Apple\'s service does so on iPhones" here and in section 18. DECIDE (recommended): Show message text off by default in the Voltrix app. BUILD (later): a "Hide names and places in reminders" switch. No marketing opt-in exists: send no marketing.',
+      flag: 'Release B: round 4 phone notifications (Android, through Firebase; inert until the Firebase project, google-services.json and the FCM_SERVICE_ACCOUNT secret exist), Settings, Notifications with four switches, Show message text (on by default) and quiet hours; Messages from Voltrix and the announcement banner. No email channel: "and by email" stays out until one exists. When iPhone notifications ship (package R10), add "and Apple\'s service does so on iPhones" here and in section {{ref:thirdparty}} at the next Terms version; until then this stays true, and the Privacy Policy already names Apple\'s Push Notification service (R9, B+1). DECIDE (recommended): Show message text off by default in the Voltrix app. BUILD (later): a "Hide names and places in reminders" switch. No marketing opt-in exists: send no marketing.',
     },
     {
       key: 'ip',

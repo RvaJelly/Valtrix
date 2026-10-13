@@ -1,6 +1,6 @@
 # Apple: App Privacy answers
 
-The answers for App Store Connect, App Privacy, one set for each app. They match the apps at commit ff35ab3 and the Privacy Policy inside the apps.
+The answers for App Store Connect, App Privacy, one set for each app. They match the apps at commit ff35ab3, the companies that help run Voltrix from Release B+1, and the Privacy Policy the apps and the website show (written in `scripts/legal/content/privacy.mjs`).
 
 How Apple counts things:
 
@@ -36,7 +36,7 @@ How Apple counts things:
 | Contacts                              | No        | The app never reads the phone's contacts.                                                                                                                                                                                               |
 | User Content: Emails or Text Messages | Yes       | Chat messages, the note sent when asking a trainer, and the note added when booking a session. Apple puts in-app messages here.                                                                                                         |
 | User Content: Photos or Videos        | Yes       | Profile photo, progress photos, chat photos, stories and reels.                                                                                                                                                                         |
-| User Content: Audio Data              | No        | Calls go straight between the two phones, encrypted end to end, and are never recorded.                                                                                                                                                 |
+| User Content: Audio Data              | No        | Calls go straight between the two phones, or through a call relay when they can't, encrypted end to end either way, and are never recorded.                                                                                             |
 | User Content: Customer Support        | No        | Questions to Voltrix go by email, outside the app.                                                                                                                                                                                      |
 | User Content: Other User Content      | Yes       | Captions, comments, check-in wins and struggles, and reports with their notes.                                                                                                                                                          |
 | Browsing History                      | No        |                                                                                                                                                                                                                                         |
@@ -80,7 +80,8 @@ How Apple counts things:
 
 ## Notes
 
-- **Notifications on iPhone** aren't built yet (package R10). When they are, the push token is a Device ID, which is already declared, so nothing above changes.
+- **Notifications on iPhone** aren't built yet (package R10). When they are, the push token is a Device ID, which is already declared, so nothing above changes. The Privacy Policy already names Apple's Push Notification service (Release B+1).
+- **Companies that work for us** (Supabase, Resend for account emails, Cloudflare's call relay, Apple's and Google's push services) have no code in the app and use the data only for us, so they don't change any answer above. Cloudflare's relay sees internet addresses and times, never the call.
 - **Face ID and Touch ID** happen on the iPhone. Voltrix never receives a face or fingerprint, so nothing is declared for them.
 - **Why Search History differs from Google:** Google counts anything that leaves the phone, so `data-safety.md` declares food lookups. Apple counts only what Voltrix, or code from another company inside the app, can keep. Food lookups go straight to Open Food Facts, which has no code in the app, so they are not declared here.
 - **The iPhone privacy manifest** (`PrivacyInfo.xcprivacy`, made by package R1) must list the same data types as this page, with tracking off.

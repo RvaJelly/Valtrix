@@ -296,6 +296,28 @@ test('the Privacy Policy keeps its agreed shape, or the build stops', () => {
   assert.throws(() => buildModel(extra), /responsible must have exactly these fields/);
 });
 
+test('the Privacy Policy names the companies Release B+1 uses, and nothing that is not built yet', () => {
+  const text = JSON.stringify(json.PRIVACY);
+  for (const name of [
+    'Resend',
+    'Cloudflare’s call relay',
+    'getvoltrix.app',
+    'Apple’s Push Notification service',
+    'Google Play tells the app the invite code',
+  ]) {
+    assert.ok(text.includes(name), name);
+  }
+  // WhatsApp reminders through Meta are release C: only a draft in the attorney's notes until they ship.
+  assert.doesNotMatch(text, /\bMeta\b|WhatsApp reminders|session reminders on WhatsApp/);
+  assert.match(markdown['privacy-policy.md'], /DRAFT for the release that ships them/);
+  // Each B+1 line is logged with what it said before.
+  const log = JSON.parse(readFileSync(join(LEGAL_DIR, 'history', 'release-b1-privacy-changes.json'), 'utf8'));
+  for (const e of log) {
+    const section = json.PRIVACY.sections.find((s) => s.title === e.section);
+    assert.ok(section?.points.includes(e.after), `${e.section}: ${e.after.slice(0, 60)}`);
+  }
+});
+
 test('the history keeps every changed sentence with its reason', () => {
   const dir = join(LEGAL_DIR, 'history');
   const logs = readdirSync(dir).filter((f) => f.endsWith('.json'));
@@ -304,6 +326,7 @@ test('the history keeps every changed sentence with its reason', () => {
     'release-a-privacy-changes.json',
     'release-b-changes.json',
     'release-b-privacy-changes.json',
+    'release-b1-privacy-changes.json',
   ]) {
     assert.ok(logs.includes(f), `history/${f} is kept`);
   }

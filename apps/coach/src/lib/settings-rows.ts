@@ -9,9 +9,9 @@
 //   * a block (`block`): drawn by the Settings page itself, because it needs the page's own state.
 // `show` hides a line when it answers false. A row's subtitle is words, or worked out from the context.
 //
-// Lines that change later, each by its own package: WP0b adds Language (its placeholder) and renames Workouts and
-// units to "Units and formats" (design-worldwide §2.3); R7 may add WhatsApp reminders (its placeholder). R4's email
-// change lives on the Account and password page, not here.
+// Lines that change later, each by its own package: WP0b adds Language (its placeholder; the language it shows comes
+// through useRowState) and renames Workouts and units to "Units and formats" (design-worldwide §2.3); R7 may add
+// WhatsApp reminders (its placeholder). R4's email change lives on the Account and password page, not here.
 import type { ComponentType } from 'react';
 import type { Href } from 'expo-router';
 
@@ -26,8 +26,11 @@ import { settingsLine, type PushStatus } from '@/lib/push-rules';
 import { leadLabel } from '@/lib/reminders';
 import type { Settings } from '@/lib/settings';
 
-// What the rows read, gathered by the Settings page each time it draws.
-export type SettingsContext = {
+// What the rows read: what the Settings page gathers each time it draws, and the rows' own state (useRowState below).
+export type SettingsContext = PageState & RowState;
+
+// Gathered by the Settings page.
+type PageState = {
   settings: Settings;
   profile: Profile | null;
   email: string;
@@ -41,6 +44,15 @@ export type SettingsContext = {
   linkOn: boolean | null;
   signOut: () => void;
 };
+
+// State a row needs that the page doesn't gather, each read from its own hook: a package adds one line here, such as
+// WP0b's current language for its Language row, and its row reads it from the context, so the Settings page never
+// changes. Empty for now. The page calls this once each time it draws, so every hook here runs each time, in the same
+// order.
+export function useRowState() {
+  return {};
+}
+type RowState = ReturnType<typeof useRowState>;
 
 type Base = { id: string; section: string; show?: (c: SettingsContext) => boolean };
 export type SettingsRow = Base & {

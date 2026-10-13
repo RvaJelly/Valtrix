@@ -21,6 +21,7 @@ import { useSettings } from '@/lib/settings';
 import {
   settingsLayout,
   subtitleOf,
+  useRowState,
   type SettingsBlockId,
   type SettingsContext,
   type SettingsRow,
@@ -43,6 +44,8 @@ export default function Settings() {
   // or when they can't be loaded.
   const [health, setHealth] = useState<HealthForm | null | undefined>(undefined);
   const [calendarOn, setCalendarOn] = useState<boolean | undefined>(undefined);
+  // What the rows read from their own hooks (lib/settings-rows.ts).
+  const rowState = useRowState();
 
   // Loaded each time Settings shows, so coming back from either page shows what changed.
   useFocusEffect(
@@ -74,6 +77,7 @@ export default function Settings() {
     health,
     calendarOn,
     signOut,
+    ...rowState,
   };
   // The parts lib/settings-rows.ts leaves to this page: they need its own state.
   const blocks: Record<SettingsBlockId, ReactNode> = {

@@ -20,6 +20,7 @@ import { useSettings } from '@/lib/settings';
 import {
   settingsLayout,
   subtitleOf,
+  useRowState,
   type SettingsBlockId,
   type SettingsContext,
   type SettingsRow,
@@ -44,6 +45,8 @@ export default function Settings() {
   // failed read leaves the plain subtitle.
   const [bookingMode, setBookingMode] = useState<string | null>(null);
   const [linkOn, setLinkOn] = useState<boolean | null>(null);
+  // What the rows read from their own hooks (lib/settings-rows.ts).
+  const rowState = useRowState();
 
   useFocusEffect(
     useCallback(() => {
@@ -70,6 +73,7 @@ export default function Settings() {
     bookingMode,
     linkOn,
     signOut,
+    ...rowState,
   };
   // The parts lib/settings-rows.ts leaves to this page: they need its own state.
   const blocks: Record<SettingsBlockId, ReactNode> = {

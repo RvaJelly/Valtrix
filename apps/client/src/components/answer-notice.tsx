@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { EnterUp, Notice } from '@/components/ui';
+import { useFreshScreen } from '@/lib/app-active';
+import { useAuth } from '@/lib/auth';
 import { answerLine } from '@/lib/book-times';
 import { useChatEvents } from '@/lib/chat-live';
 import { shortDate, time24 } from '@/lib/format';
@@ -15,43 +17,69 @@ const KINDS: NewsKind[] = ['booking_answered', 'training_answered'];
 // action is used; the next unseen one shows the next time. `place` is where it sits: on Plan › Sessions
 // an approved time needs no "See sessions".
 export function AnswerNotice({ place, testID }: { place: 'home' | 'plan'; testID: string }) {
+  const { session } = useAuth();
   const [shown, setShown] = useState<News | null>(null);
   const current = useRef<News | null>(null);
   const focused = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // An answer was shown: the next one, if any, shows the next time the screen does.
+  const showedOne = useRef(false);
 
   const load = useCallback(async () => {
     try {
       const [top] = await loadNews({ kinds: KINDS, unseen: true, limit: 5 });
-      if (!top || !focused.current || current.current) return;
+      if (!top || !focused.current || current.current) return true;
       current.current = top;
+      showedOne.current = true;
       setShown(top);
       // Shown once: the answer is seen now, whatever happens next.
       markSeen([top.id]).catch(() => {});
+      return true;
     } catch {
       // An answer that can't load now shows the next time.
+      return false;
     }
   }, []);
 
   useFocusEffect(
     useCallback(() => {
       focused.current = true;
-      load();
       return () => {
         focused.current = false;
         current.current = null;
         setShown(null);
       };
-    }, [load]),
+    }, []),
   );
 
-  // A trainer answered while the screen is open: show it, a second after the news stops.
+  // Answers come as news: the notice looks when the screen shows, and again when the app comes back, only when an
+  // answer came meanwhile (or was missed while the live connection was down), it showed one last time, or it last
+  // looked more than 30 seconds ago (lib/app-active.ts).
+  const { update, stale } = useFreshScreen(load, {
+    maxAge: 30,
+    kinds: ['news'],
+    key: session?.user.id ?? null,
+    whileHidden: 'later',
+  });
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        if (showedOne.current) {
+          showedOne.current = false;
+          stale();
+        }
+      },
+      [stale],
+    ),
+  );
+
+  // A trainer answered: show it a second after the news stops, or the next time the screen shows.
   useChatEvents((event) => {
     if (event.type !== 'news' || !KINDS.includes(event.kind as NewsKind)) return;
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       timer.current = null;
-      load();
+      update();
     }, 1000);
   });
   useEffect(

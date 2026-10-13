@@ -1,10 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useIsFocused } from 'expo-router';
+import { router, useFocusEffect, useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useEffectEvent, useRef, useState, type ComponentProps } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'react';
 import {
   ActivityIndicator,
-  AppState,
   FlatList,
   Platform,
   Pressable,
@@ -22,6 +21,8 @@ import { ReelView } from '@/components/reel-view';
 import { ShareSheet } from '@/components/share-sheet';
 import { Button, Text, useDelayed } from '@/components/ui';
 import { BRAND, Spacing, withAlpha } from '@/constants/theme';
+import { useFreshScreen } from '@/lib/app-active';
+import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
 import { loadReels, setLiked, sharedCount, type Reel } from '@/lib/posts';
 import { loadCounts, type PostCounts } from '@/lib/social';
@@ -41,6 +42,7 @@ function openTrainer(id: string) {
 // Swipe up for the next one; tap to turn the sound on or off.
 export default function Reels() {
   const insets = useSafeAreaInsets();
+  const { session } = useAuth();
   const focused = useIsFocused();
   const [reels, setReels] = useState<Reel[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -64,6 +66,7 @@ export default function Reels() {
   const toTop = useRef(false);
   const slow = useDelayed(400);
 
+  // True when the feed loaded.
   const load = useCallback(async () => {
     try {
       const [first, trainers] = await Promise.all([loadReels(), listTrainers().catch(() => [])]);
@@ -74,8 +77,10 @@ export default function Reels() {
       onScreen.current = 0;
       toTop.current = true;
       setError(null);
+      return true;
     } catch (e) {
       setError(plainError(e, 'Could not load reels.'));
+      return false;
     }
   }, []);
 
@@ -89,10 +94,12 @@ export default function Reels() {
     );
   }
 
-  // Each time the tab (or the app) is opened again, show what changed meanwhile. At the
-  // first reel the feed loads again, so new reels come in on top. Further down only the
-  // likes and comments are updated, so the reel being watched stays where it is.
-  const catchUp = useEffectEvent(async () => {
+  // Each time the tab is opened again, show what changed meanwhile: likes, comments, reels posted or someone
+  // blocked elsewhere in the app don't come as news, so the tab always looks. Coming back to the app (or the live
+  // connection coming back) looks only when it last did more than 30 seconds ago, or live updates are down
+  // (lib/app-active.ts). At the first reel the feed loads again, so new reels come in on top. Further down only
+  // the likes and comments are updated, so the reel being watched stays where it is. False when it failed.
+  async function catchUp() {
     if (loadedAt.current !== sharedCount() || !reels) {
       // The first time, after this phone shares something, or after it failed.
       loadedAt.current = sharedCount();
@@ -112,27 +119,19 @@ export default function Reels() {
       } else {
         updateCounts(await loadCounts(reels.map((r) => r.id)));
       }
+      return true;
     } catch {
       // The feed stays as it was; pulling down (or Refresh on a computer) tries again.
+      return false;
     }
-  });
+  }
 
-  useEffect(() => {
-    if (!focused) return;
+  const { stale } = useFreshScreen(
     // Just after the tab appears, so switching tabs stays quick.
-    const timer = setTimeout(() => catchUp(), 0);
-    return () => clearTimeout(timer);
-  }, [focused]);
-
-  const backInApp = useEffectEvent(() => {
-    if (focused) catchUp();
-  });
-  useEffect(() => {
-    const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') backInApp();
-    });
-    return () => sub.remove();
-  }, []);
+    () => new Promise((resolve) => setTimeout(resolve, 0)).then(() => catchUp()),
+    { maxAge: 30, kinds: [], key: session?.user.id ?? null, whileHidden: 'later' },
+  );
+  useFocusEffect(useCallback(() => () => stale(), [stale]));
 
   // Done once the new list is drawn: a browser otherwise keeps the reel that was on
   // screen in view when new ones appear above it.

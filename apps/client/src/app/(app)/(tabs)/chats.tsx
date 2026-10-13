@@ -1,11 +1,13 @@
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
 
 import { ChatList } from '@/components/chat-list';
 import { Button } from '@/components/ui';
 import { Layout } from '@/constants/theme';
+import { useFreshScreen } from '@/lib/app-active';
+import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
-import { serial } from '@/lib/serial';
+import { serialLoad } from '@/lib/serial';
 import { loadInvites, loadTrainers, trainerTitle, type Invite, type Trainer } from '@/lib/trainers';
 
 export default function Chats() {
@@ -14,27 +16,33 @@ export default function Chats() {
   // The person's trainers: "Find a trainer" is only for someone without one. Null until known.
   const [trainers, setTrainers] = useState<Trainer[] | null>(null);
 
-  // One load at a time, so a slow older answer can't bring back an answered invite.
+  const { session } = useAuth();
+  // One load at a time, so a slow older answer can't bring back an answered invite. It answers whether the
+  // invites and the trainers both loaded.
   const load = useMemo(
     () =>
-      serial((current) =>
-        Promise.all([loadInvites(), loadTrainers().catch(() => null)]).then(([list, linked]) => {
-          if (!current()) return;
-          setInvites(list);
-          if (linked) setTrainers(linked);
-        }),
-      ),
+      serialLoad(async (current) => {
+        const [list, linked] = await Promise.all([loadInvites(), loadTrainers().catch(() => null)]);
+        if (!current()) return false;
+        setInvites(list);
+        if (linked) setTrainers(linked);
+        return linked !== null;
+      }),
     [],
   );
 
-  useFocusEffect(
-    useCallback(() => {
-      load();
-    }, [load]),
-  );
-  // News sent while the connection was down is missed, so load again when it is back.
+  // Invites and trainers change only with a link, and the live connection says when (news missed while it was
+  // down included): the tab loads when it shows, and again when the app comes back, only when that news came or
+  // what it shows is more than 30 seconds old (lib/app-active.ts). News while another tab shows waits for this
+  // one to show.
+  const { update } = useFreshScreen(() => load(), {
+    maxAge: 30,
+    kinds: ['link'],
+    key: session?.user.id ?? null,
+    whileHidden: 'later',
+  });
   useChatEvents((event) => {
-    if (event.type === 'link' || event.type === 'reconnected') load();
+    if (event.type === 'link') update();
   });
 
   const first = invites[0];

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Platform, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Platform, RefreshControl, SectionList, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AnswerNotice } from '@/components/answer-notice';
@@ -13,6 +13,7 @@ import {
   Card,
   EmptyState,
   Group,
+  groupedItem,
   IconTile,
   ListRow,
   Notice,
@@ -27,9 +28,11 @@ import {
 } from '@/components/ui';
 import { WaitingSheet } from '@/components/waiting-sheet';
 import { Colors, Fonts, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { useFreshScreen } from '@/lib/app-active';
+import { useAuth } from '@/lib/auth';
 import { firstOf } from '@/lib/book-times';
 import {
-  loadBookingInfo,
+  loadInfosFor,
   loadMyPacks,
   loadMyTimeRequests,
   type BookingInfo,
@@ -56,6 +59,7 @@ import {
 } from '@/lib/plan';
 import { addDays, dayKey, endOf, loadSessions, sameDay, type Session } from '@/lib/sessions';
 import { loadTrainers, trainerTitle, type Trainer } from '@/lib/trainers';
+import { useVisits } from '@/lib/visits';
 import { dayFromKey } from '@/lib/zones';
 
 type Tab = 'workouts' | 'sessions';
@@ -71,21 +75,40 @@ const DAYS = 180;
 type Booking = { infos: Record<string, BookingInfo>; requests: MyTimeRequest[]; packs: MyPack[] };
 const NO_BOOKING: Booking = { infos: {}, requests: [], packs: [] };
 
-// The trainers the person has, and what each allows, or null when they couldn't load.
-async function loadLinked() {
-  try {
-    const linked = await loadTrainers();
-    const answers = await Promise.all(linked.map((t) => loadBookingInfo(t.trainer_id).catch(() => null)));
-    const infos: Record<string, BookingInfo> = {};
-    linked.forEach((t, i) => {
-      const info = answers[i];
-      if (info) infos[t.trainer_id] = info;
-    });
-    return { linked, infos };
-  } catch {
-    return null;
-  }
-}
+// Plan loads again when it shows, or the app comes back, only when what it shows is more than 30 seconds old,
+// news of these kinds came while it was hidden (or was missed while the live connection was down), or the
+// person went somewhere that may have changed it (lib/visits.ts): a trainer changed the plan or a session,
+// answered a time the person asked for, or a trainer link changed.
+const PLAN_KINDS = ['plan', 'session', 'news', 'link'];
+// Places that can't change the plan, its ticks, the sessions, the trainers or the booking. Any other place
+// (Home's sheets, a workout started or logged, booking, someone blocked, a new screen) makes Plan load again when
+// it shows.
+const PLAN_SAFE = new Set([
+  'settings/index',
+  'settings/appearance',
+  'settings/units',
+  'settings/help',
+  'settings/legal/[doc]',
+  'settings/privacy-policy',
+  'settings/notifications',
+  'settings/calendar',
+  'settings/messages',
+  'settings/profile',
+  'rules',
+  '(tabs)/chats',
+  '(tabs)/nutrition',
+  'nutrition/custom',
+  'nutrition/scan',
+  'nutrition/search',
+  'habits',
+  'progress/index',
+  'progress/check-in',
+  'progress/photos',
+  'health',
+  'posts/new',
+  'trainers/index',
+  'call',
+]);
 
 function openWorkout(item: PlanItem) {
   router.push({ pathname: '/workouts/[id]', params: { id: item.plan_item_id } });
@@ -100,6 +123,8 @@ function startWorkout(item: PlanItem) {
 export default function Plan() {
   const params = useLocalSearchParams<{ view?: string }>();
   const tab: Tab = params.view === 'sessions' ? 'sessions' : 'workouts';
+  const { session } = useAuth();
+  const userId = session?.user.id ?? null;
   const [plan, setPlan] = useState<PlanItem[] | null>(null);
   // Only when nothing is planned this week: the first workout in the next 8 weeks, if any.
   const [next, setNext] = useState<Ahead>(null);
@@ -111,6 +136,9 @@ export default function Plan() {
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [retrying, setRetrying] = useState(false);
+  // The session or time asked for open in its sheet, by id, so a reload shows what is true now.
+  const [openSession, setOpenSession] = useState<string | null>(null);
+  const [openRequest, setOpenRequest] = useState<string | null>(null);
   const showSkeleton = useDelayed(300);
   // The day the plan was loaded for: its ticks and "Today" belong to that day.
   const loadedFor = useRef('');
@@ -119,45 +147,62 @@ export default function Plan() {
   const newsTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // The plan and the sessions load on their own, so one failing doesn't hide the other,
-  // and a failed refresh keeps what was already on screen.
+  // and a failed refresh keeps what was already on screen. True when every part loaded.
   const load = useCallback(async () => {
     const mine = ++loads.current;
     const now = new Date();
     loadedFor.current = dayKey(now);
+    const trainersAsked = loadTrainers().catch(() => null);
     // A failed call is undefined (what was shown stays); null is an older database (the part hides).
-    const [items, list, linked, requests, packs] = await Promise.all([
+    const [items, list, linked, infos, requests, packs] = await Promise.all([
       loadPlan(now).catch(() => null),
       loadSessions(addDays(now, -DAYS), addDays(now, DAYS)).catch(() => null),
-      loadLinked(),
+      trainersAsked,
+      loadInfosFor(trainersAsked),
       loadMyTimeRequests().catch(() => undefined),
       loadMyPacks().catch(() => undefined),
     ]);
     // A week with nothing in it asks once what comes later.
     const ahead = items && !items.length ? await loadNextPlanned(now).catch(() => null) : null;
-    if (mine !== loads.current) return;
+    if (mine !== loads.current) return false;
     if (items) {
       setPlan(items);
       setNext(ahead);
     }
     if (list) setSessions(list);
-    if (linked) setTrainers(linked.linked);
+    if (linked) setTrainers(linked);
     setBooking((old) => ({
-      infos: linked ? linked.infos : old.infos,
+      infos: infos ?? old.infos,
       requests: requests === undefined ? old.requests : (requests ?? []),
       packs: packs === undefined ? old.packs : (packs ?? []),
     }));
     setError(items && list ? null : 'Could not load your plan. Check your internet connection.');
+    return Boolean(items && list && linked && infos && requests !== undefined && packs !== undefined);
   }, []);
 
+  // Loaded when the tab shows and when the app comes back, by the freshness rule (PLAN_KINDS).
+  const { reload, update, stale } = useFreshScreen(load, {
+    maxAge: 30,
+    kinds: PLAN_KINDS,
+    key: userId,
+    whileHidden: 'later',
+  });
+
+  // Somewhere else in the app the person may have changed what Plan shows (lib/visits.ts): it loads again the
+  // next time it shows.
+  useVisits('(tabs)/plan', (place) => {
+    if (!PLAN_SAFE.has(place)) stale();
+  });
+
   // A trainer changed the plan or a session, answered a time the person asked for, or a trainer link
-  // changed (or news may have been missed while the connection was down): load again once the news
-  // stops, a second after the last.
+  // changed: load again once the news stops, a second after the last, or, while another tab shows, the
+  // next time this one does.
   useChatEvents((event) => {
-    if (!['plan', 'session', 'news', 'link', 'reconnected'].includes(event.type)) return;
+    if (!PLAN_KINDS.includes(event.type)) return;
     if (newsTimer.current) clearTimeout(newsTimer.current);
     newsTimer.current = setTimeout(() => {
       newsTimer.current = null;
-      load();
+      update();
     }, 1000);
   });
   useEffect(
@@ -169,76 +214,98 @@ export default function Plan() {
 
   useFocusEffect(
     useCallback(() => {
-      load();
-      // Tabs stay open in the background: load again when the app comes back, and when
-      // the date moves on (past midnight) while this tab shows.
-      const sub = AppState.addEventListener('change', (state) => {
-        if (state === 'active') load();
-      });
-      const timer = setInterval(() => {
-        if (dayKey(new Date()) !== loadedFor.current) load();
-      }, 60_000);
-      return () => {
-        sub.remove();
-        clearInterval(timer);
+      // Tabs stay open in the background: load again when the date moves on (past midnight).
+      const check = () => {
+        if (dayKey(new Date()) !== loadedFor.current) update();
       };
-    }, [load]),
+      check();
+      const timer = setInterval(check, 60_000);
+      return () => clearInterval(timer);
+    }, [update]),
   );
 
   async function refresh() {
     setRefreshing(true);
-    await load();
+    await reload();
     setRefreshing(false);
   }
 
   async function retry() {
     setRetrying(true);
-    await load();
+    await reload();
     setRetrying(false);
   }
 
+  // Sessions: everything above the months sits with the page's top; the months' rows are a list drawn as they
+  // come into view.
+  const view = tab === 'sessions' && sessions ? sessionsView(sessions, trainers, booking, when) : null;
+  const openedSession = openSession ? (sessions?.find((s) => s.id === openSession) ?? null) : null;
+  const openedRequest = openRequest ? (booking.requests.find((r) => r.id === openRequest) ?? null) : null;
+
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
-      <ScrollView
+      <SectionList
+        sections={view?.months ?? []}
+        keyExtractor={(s) => s.id}
+        stickySectionHeadersEnabled={false}
         contentContainerStyle={styles.content}
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={Colors.textSecondary} />
-        }>
-        <PageHeader title="Plan" />
-        <Segmented
-          options={[
-            { value: 'workouts', label: 'Workouts' },
-            { value: 'sessions', label: 'Sessions' },
-          ]}
-          value={tab}
-          onChange={(view) => router.setParams({ view })}
-        />
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={Colors.textSecondary} />}
+        ListHeaderComponent={
+          <View style={styles.top}>
+            <PageHeader title="Plan" />
+            <Segmented
+              options={[
+                { value: 'workouts', label: 'Workouts' },
+                { value: 'sessions', label: 'Sessions' },
+              ]}
+              value={tab}
+              onChange={(v) => router.setParams({ view: v })}
+            />
 
-        {/* A web page can't be pulled down to refresh, so there's always a button. */}
-        {error ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            {error}
-          </Notice>
-        ) : null}
-        {tab === 'workouts' ? (
-          plan ? (
-            <Workouts plan={plan} next={next} trainers={trainers} />
-          ) : !error && showSkeleton ? (
-            <SkeletonRows count={3} />
-          ) : null
-        ) : sessions ? (
-          <Sessions
-            sessions={sessions}
-            trainers={trainers}
-            booking={booking}
-            when={when}
-            onWhen={setWhen}
-            onChanged={load}
-          />
-        ) : !error && showSkeleton ? (
-          <SkeletonRows count={3} />
-        ) : null}
-      </ScrollView>
+            {/* A web page can't be pulled down to refresh, so there's always a button. */}
+            {error ? (
+              <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
+                {error}
+              </Notice>
+            ) : null}
+            {tab === 'workouts' ? (
+              plan ? (
+                <Workouts plan={plan} next={next} trainers={trainers} />
+              ) : !error && showSkeleton ? (
+                <SkeletonRows count={3} />
+              ) : null
+            ) : view ? (
+              <SessionsTop
+                view={view}
+                trainers={trainers}
+                booking={booking}
+                when={when}
+                onWhen={setWhen}
+                onRequest={setOpenRequest}
+              />
+            ) : !error && showSkeleton ? (
+              <SkeletonRows count={3} />
+            ) : null}
+          </View>
+        }
+        renderSectionHeader={({ section }) => <Section title={monthYear(section.date)} style={styles.month} />}
+        renderItem={({ item, index, section }) => (
+          <View style={[groupedItem(index, section.data.length), styles.groupedRow]}>
+            <SessionRow
+              session={item}
+              variant="grouped"
+              showDay
+              showTrainer={view?.manyTrainers ?? false}
+              muted={when === 'past'}
+              join={when === 'upcoming'}
+              last={index === section.data.length - 1}
+              onPress={() => setOpenSession(item.id)}
+            />
+          </View>
+        )}
+      />
+      <SessionSheet session={openedSession} onClose={() => setOpenSession(null)} onChanged={reload} />
+      <WaitingSheet request={openedRequest} onClose={() => setOpenRequest(null)} onChanged={reload} />
     </SafeAreaView>
   );
 }
@@ -578,24 +645,9 @@ function WeekRow({
   );
 }
 
-function Sessions({
-  sessions,
-  trainers,
-  booking,
-  when,
-  onWhen,
-  onChanged,
-}: {
-  sessions: Session[];
-  trainers: Trainer[] | null;
-  booking: Booking;
-  when: When;
-  onWhen: (when: When) => void;
-  onChanged: () => void;
-}) {
-  // The open sheets, by id, so a reload shows what is true now.
-  const [openSession, setOpenSession] = useState<string | null>(null);
-  const [openRequest, setOpenRequest] = useState<string | null>(null);
+// What the Sessions view shows: the months of sessions (Upcoming or Past), what waits for an answer or was
+// declined, and the booking parts.
+function sessionsView(sessions: Session[], trainers: Trainer[] | null, booking: Booking, when: When) {
   const now = new Date();
   // Past is what has ended. A session cancelled before its time stays with the ones to come, struck
   // through and saying who cancelled it, so a trainer's cancel is seen where the person looks.
@@ -605,23 +657,13 @@ function Sessions({
   const manyTrainers = new Set(sessions.map((s) => s.client_id)).size > 1 || (trainers?.length ?? 0) > 1;
 
   // Group by month, keeping the order; each row carries its day.
-  const months: { key: string; date: Date; items: Session[] }[] = [];
+  const months: { key: string; date: Date; data: Session[] }[] = [];
   for (const s of shown) {
     const date = new Date(s.starts_at);
     const key = `${date.getFullYear()}-${date.getMonth()}`;
-    if (months.at(-1)?.key !== key) months.push({ key, date, items: [] });
-    months.at(-1)!.items.push(s);
+    if (months.at(-1)?.key !== key) months.push({ key, date, data: [] });
+    months.at(-1)!.data.push(s);
   }
-  const single = trainers?.length === 1 ? firstName(trainerTitle(trainers[0])) : null;
-  // The only trainer paused this person's sessions: they can't book, so the empty state says so.
-  const paused = !!single && booking.infos[trainers![0].trainer_id]?.reason === 'paused';
-
-  // The trainers who take bookings in the app from this person, in the order of their links.
-  const bookable = (trainers ?? []).filter((t) => booking.infos[t.trainer_id]?.can_book);
-  const bookFirst =
-    bookable.length === 1 ? firstOf(booking.infos[bookable[0].trainer_id], firstName(trainerTitle(bookable[0]))) : null;
-  const openBook = () =>
-    router.push(bookable.length === 1 ? { pathname: '/book', params: { trainer: bookable[0].trainer_id } } : '/book');
   const waiting = booking.requests
     .filter((r) => r.status === 'pending' || r.status === 'expired')
     .sort((a, b) => (a.starts_at < b.starts_at ? -1 : a.starts_at > b.starts_at ? 1 : 0));
@@ -634,11 +676,41 @@ function Sessions({
   // Nothing coming up and nothing waiting: the empty state holds the Book button instead of the card. A
   // cancelled session still to come keeps the list (and the card), so it is seen at the top.
   const empty = ahead.length === 0 && waiting.length === 0;
+  return { months, manyTrainers, waiting, declined, empty };
+}
+
+type SessionsView = ReturnType<typeof sessionsView>;
+
+// Everything on Sessions above the months: a trainer's answer, booking, packs, Upcoming or Past, what waits
+// for an answer or was declined, and the empty states.
+function SessionsTop({
+  view,
+  trainers,
+  booking,
+  when,
+  onWhen,
+  onRequest,
+}: {
+  view: SessionsView;
+  trainers: Trainer[] | null;
+  booking: Booking;
+  when: When;
+  onWhen: (when: When) => void;
+  onRequest: (id: string) => void;
+}) {
+  const { months, manyTrainers, waiting, declined, empty } = view;
+  const single = trainers?.length === 1 ? firstName(trainerTitle(trainers[0])) : null;
+  // The only trainer paused this person's sessions: they can't book, so the empty state says so.
+  const paused = !!single && booking.infos[trainers![0].trainer_id]?.reason === 'paused';
+
+  // The trainers who take bookings in the app from this person, in the order of their links.
+  const bookable = (trainers ?? []).filter((t) => booking.infos[t.trainer_id]?.can_book);
+  const bookFirst =
+    bookable.length === 1 ? firstOf(booking.infos[bookable[0].trainer_id], firstName(trainerTitle(bookable[0]))) : null;
+  const openBook = () =>
+    router.push(bookable.length === 1 ? { pathname: '/book', params: { trainer: bookable[0].trainer_id } } : '/book');
   const showCard = bookable.length > 0 && !(when === 'upcoming' && empty);
   const packs = booking.packs;
-
-  const openedSession = openSession ? (sessions.find((s) => s.id === openSession) ?? null) : null;
-  const openedRequest = openRequest ? (booking.requests.find((r) => r.id === openRequest) ?? null) : null;
 
   return (
     <>
@@ -664,7 +736,7 @@ function Sessions({
                 request={r}
                 showTrainer={manyTrainers}
                 last={i === waiting.length - 1}
-                onPress={() => setOpenRequest(r.id)}
+                onPress={() => onRequest(r.id)}
               />
             ))}
           </Group>
@@ -679,7 +751,7 @@ function Sessions({
                 request={r}
                 showTrainer={manyTrainers}
                 last={i === declined.length - 1}
-                onPress={() => setOpenRequest(r.id)}
+                onPress={() => onRequest(r.id)}
               />
             ))}
           </Group>
@@ -709,28 +781,6 @@ function Sessions({
       ) : months.length === 0 && !declined.length ? (
         <EmptyState compact icon="time-outline" title="No past sessions" message="Finished sessions show up here." />
       ) : null}
-      {months.map((m) => (
-        <Section key={m.key} title={monthYear(m.date)}>
-          <Group>
-            {m.items.map((s, i) => (
-              <SessionRow
-                key={s.id}
-                session={s}
-                variant="grouped"
-                showDay
-                showTrainer={manyTrainers}
-                muted={when === 'past'}
-                join={when === 'upcoming'}
-                last={i === m.items.length - 1}
-                onPress={() => setOpenSession(s.id)}
-              />
-            ))}
-          </Group>
-        </Section>
-      ))}
-
-      <SessionSheet session={openedSession} onClose={() => setOpenSession(null)} onChanged={onChanged} />
-      <WaitingSheet request={openedRequest} onClose={() => setOpenRequest(null)} onChanged={onChanged} />
     </>
   );
 }
@@ -828,6 +878,7 @@ const styles = themed(() => ({
     flex: 1,
     backgroundColor: Colors.background,
   },
+  // The months' rows are list cells, so the space between the page's parts is set on each part, not as a gap.
   content: {
     width: '100%',
     maxWidth: Layout.maxClient,
@@ -835,7 +886,18 @@ const styles = themed(() => ({
     paddingHorizontal: Spacing.gutter,
     paddingTop: Platform.OS === 'web' ? Spacing.four : Spacing.tight,
     paddingBottom: Spacing.hero,
+  },
+  top: {
     gap: Spacing.section,
+  },
+  // A month's title, as a Section's, with the page's space above it.
+  month: {
+    marginTop: Spacing.section,
+    marginBottom: Spacing.tight,
+  },
+  // A row of a month's card, cut with the card's corners.
+  groupedRow: {
+    borderCurve: 'continuous',
   },
   cardTop: {
     flexDirection: 'row',

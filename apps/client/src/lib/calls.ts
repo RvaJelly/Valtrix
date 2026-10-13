@@ -1,6 +1,8 @@
 import { Platform } from 'react-native';
 
 import type { CallInfo } from '@/lib/chat';
+import { CHAT_ROLE } from '@/lib/chat-role';
+import { clientInfo } from '@/lib/device';
 import { supabase } from '@/lib/supabase';
 
 // Voice and video calls between a trainer and their client. The database keeps
@@ -129,6 +131,27 @@ export async function updateCall(id: string, action: CallAction): Promise<Call> 
   const { data, error } = await supabase.rpc('update_call', { p_call: id, p_action: action });
   if (error) throw error;
   return rememberCall(data as Call);
+}
+
+// The page is closing or reloading (web): ends the call in the database with a request the browser still sends
+// once the page is gone (keepalive). The app's usual requests are cut off then, and so is its live connection, so
+// the other phone would otherwise wait for the line to drop. The same request the app makes, with its login.
+export function endCallAsPageCloses(id: string) {
+  const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+  const key = process.env.EXPO_PUBLIC_SUPABASE_KEY;
+  const token = supabase.realtime.accessTokenValue;
+  if (Platform.OS !== 'web' || typeof fetch === 'undefined' || !url || !key || !token) return;
+  fetch(`${url}/rest/v1/rpc/update_call`, {
+    method: 'POST',
+    keepalive: true,
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'X-Client-Info': `${clientInfo(CHAT_ROLE === 'trainer' ? 'coach' : 'client')} supabase-js-react-native`,
+    },
+    body: JSON.stringify({ p_call: id, p_action: 'end' }),
+  }).catch(() => {});
 }
 
 const CALL_COLUMNS = 'id, chat_id, caller_id, callee_id, video, status, created_at, answered_at, ended_at';

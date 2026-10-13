@@ -19,6 +19,7 @@ import type { CallPageEvent, CallSignal } from '@/lib/call-page';
 import {
   callScreenFromBrowser,
   currentCall,
+  endCallAsPageCloses,
   fetchCall,
   iceServersFor,
   isOver,
@@ -646,13 +647,17 @@ export default function CallScreen() {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => onBack());
     return () => sub.remove();
   }, []);
-  // The page is closing or reloading (web): the other phone is told at once, instead of waiting for the line to
-  // drop. A call still ringing here is left to ring: the reloaded page rings again.
+  // The page is closing or reloading (web): the call ends in the database at once, and the other phone hears it
+  // from there instead of waiting for the line to drop. By now the live connection is already closed (the browser
+  // closes it first), so the goodbye goes with a request the browser still sends. A call still ringing here is
+  // left to ring: the reloaded page rings again.
   const onPageHide = useEffectEvent(() => {
     const id = callId.current;
     if (!id || ended() || phaseNow.current === 'ringing-in') return;
-    send('bye', {});
-    updateCall(id, 'end').catch(() => {});
+    hangingUp.current = true;
+    endCallAsPageCloses(id);
+    // The screen ends too, for a page the browser keeps in memory and shows again (its back button).
+    finish('Call ended.');
   });
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof window === 'undefined') return;

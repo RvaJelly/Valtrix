@@ -1,37 +1,31 @@
-import { router, useFocusEffect, type Href } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { Fragment, useCallback, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { CountBadge } from '@/components/count-badge';
 import { InviteCodeSheet } from '@/components/invite-code-sheet';
 import { DeleteAccount } from '@/components/delete-account';
-import { OwnerCentreRow } from '@/components/owner-entry';
-import { APPEARANCE, LENGTHS, SettingsPage, UNITS, useMyTrainers } from '@/components/settings-parts';
-import {
-  Group,
-  IconTile,
-  ListRow,
-  Notice,
-  Section,
-  SkeletonRows,
-  StatusPill,
-  Text,
-  type IconName,
-} from '@/components/ui';
-import { ACCENTS, Spacing } from '@/constants/theme';
+import { SettingsPage, useMyTrainers } from '@/components/settings-parts';
+import { Group, IconTile, ListRow, Notice, Section, SkeletonRows, StatusPill, Text } from '@/components/ui';
+import { Spacing } from '@/constants/theme';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import type { CalendarLink } from '@/lib/calendar-link';
-import { dayMonth } from '@/lib/format';
 import type { HealthForm } from '@/lib/health';
 import { loadMyForm } from '@/lib/my-health';
 import { useNotices } from '@/lib/notices';
 import { usePushStatus } from '@/lib/push';
-import { settingsLine } from '@/lib/push-rules';
-import { leadLabel } from '@/lib/reminders';
 import { callRpc } from '@/lib/rpc';
 import { useSettings } from '@/lib/settings';
+import {
+  settingsLayout,
+  subtitleOf,
+  useRowState,
+  type SettingsBlockId,
+  type SettingsContext,
+  type SettingsRow,
+} from '@/lib/settings-rows';
 import { trainerTitle } from '@/lib/trainers';
 
 // Settings: a short list of rows that open their own pages. The trainer rows open a page with
@@ -50,6 +44,8 @@ export default function Settings() {
   // or when they can't be loaded.
   const [health, setHealth] = useState<HealthForm | null | undefined>(undefined);
   const [calendarOn, setCalendarOn] = useState<boolean | undefined>(undefined);
+  // What the rows read from their own hooks (lib/settings-rows.ts).
+  const rowState = useRowState();
 
   // Loaded each time Settings shows, so coming back from either page shows what changed.
   useFocusEffect(
@@ -71,75 +67,22 @@ export default function Settings() {
     }, []),
   );
 
-  const rows: { icon: IconName; title: string; subtitle: string; href: Href; testID?: string; badge?: number }[] = [
-    ...(health !== undefined
-      ? [
-          {
-            icon: 'medkit-outline' as const,
-            title: 'Health form',
-            subtitle: health ? `Signed ${dayMonth(new Date(health.signed_at))}` : 'Not filled in',
-            href: '/health' as const,
-            testID: 'settings-health',
-          },
-        ]
-      : []),
-    ...(calendarOn !== undefined
-      ? [
-          {
-            icon: 'link-outline' as const,
-            title: 'Calendar link',
-            // A trainer's link is the one in Voltrix Coach.
-            subtitle: profile?.role === 'trainer' ? 'In Voltrix Coach' : calendarOn ? 'On' : 'Off',
-            href: '/settings/calendar' as const,
-            testID: 'settings-calendar',
-          },
-        ]
-      : []),
-    {
-      icon: 'notifications-outline',
-      title: 'Notifications',
-      subtitle: settingsLine(push, settings.reminder ? leadLabel(settings.reminder) : null),
-      href: '/settings/notifications',
-    },
-    {
-      icon: 'mail-outline',
-      title: 'Messages from Voltrix',
-      subtitle: notices.unseen ? `${notices.unseen} new` : 'About your account, from Voltrix',
-      href: '/settings/messages',
-      testID: 'settings-messages',
-      badge: notices.unseen,
-    },
-    {
-      icon: 'barbell-outline',
-      title: 'Workouts and units',
-      subtitle: `${UNITS[settings.units]} · ${LENGTHS[settings.lengths]}`,
-      href: '/settings/units',
-    },
-    {
-      icon: 'contrast-outline',
-      title: 'Appearance',
-      subtitle: `${APPEARANCE[settings.appearance]} · ${ACCENTS[settings.accent].label}`,
-      href: '/settings/appearance',
-    },
-    {
-      icon: 'hand-left-outline',
-      title: 'Privacy',
-      subtitle: 'Blocked people and who sees what you share',
-      href: '/settings/privacy',
-    },
-    {
-      icon: 'key-outline',
-      title: 'Account and password',
-      subtitle: email || 'Email and password',
-      href: '/settings/account',
-    },
-    { icon: 'help-circle-outline', title: 'Help', subtitle: 'Terms, privacy and app version', href: '/settings/help' },
-  ];
-
-  return (
-    <SettingsPage>
-      {!profile ? <ProfileRetry onRetry={refreshProfile} /> : null}
-
+  const ctx: SettingsContext = {
+    settings,
+    profile,
+    email,
+    owner,
+    unseen: notices.unseen,
+    push,
+    health,
+    calendarOn,
+    signOut,
+    ...rowState,
+  };
+  // The parts lib/settings-rows.ts leaves to this page: they need its own state.
+  const blocks: Record<SettingsBlockId, ReactNode> = {
+    'profile-retry': <ProfileRetry onRetry={refreshProfile} />,
+    profile: (
       <Group>
         <ListRow
           title={name}
@@ -150,7 +93,8 @@ export default function Settings() {
           last
         />
       </Group>
-
+    ),
+    trainers: (
       <Section title="My trainers">
         {trainers ? (
           trainers.length ? (
@@ -197,38 +141,9 @@ export default function Settings() {
           <SkeletonRows count={1} avatar />
         )}
       </Section>
-
-      <Group>
-        {rows.map((row, i) => (
-          <ListRow
-            key={row.title}
-            title={row.title}
-            subtitle={row.subtitle}
-            // Two lines when a phone is narrow or its text is large, so nothing is cut off.
-            subtitleLines={2}
-            leading={<IconTile icon={row.icon} />}
-            trailing={row.badge ? <CountBadge count={row.badge} /> : undefined}
-            onPress={() => router.push(row.href)}
-            testID={row.testID}
-            last={i === rows.length - 1}
-          />
-        ))}
-      </Group>
-
-      {owner ? <OwnerCentreRow /> : null}
-
-      <Group>
-        <ListRow
-          title="Sign out"
-          leading={<IconTile icon="log-out-outline" />}
-          chevron={false}
-          onPress={signOut}
-          last
-        />
-      </Group>
-
-      <InviteCodeSheet visible={codeOpen} onClose={() => setCodeOpen(false)} onJoined={reload} />
-
+    ),
+    'code-sheet': <InviteCodeSheet visible={codeOpen} onClose={() => setCodeOpen(false)} onJoined={reload} />,
+    footer: (
       <View style={{ gap: Spacing.three }}>
         {/* Only a known client account can be deleted here; a trainer's would take their clients and calendar with it. */}
         {profile?.role === 'client' || owner ? <DeleteAccount /> : null}
@@ -238,7 +153,48 @@ export default function Settings() {
           </Text>
         ) : null}
       </View>
+    ),
+  };
+
+  // The rows, in the order and groups lib/settings-rows.ts lists them. Each key names its kind, so a group's section
+  // can share a name with a block or a part.
+  return (
+    <SettingsPage>
+      {settingsLayout(ctx).map((item) =>
+        item.kind === 'block' ? (
+          <Fragment key={`block:${item.id}`}>{blocks[item.id]}</Fragment>
+        ) : item.kind === 'part' ? (
+          <item.part key={`part:${item.id}`} />
+        ) : (
+          <Rows key={`group:${item.section}`} rows={item.rows} ctx={ctx} />
+        ),
+      )}
     </SettingsPage>
+  );
+}
+
+function Rows({ rows, ctx }: { rows: SettingsRow[]; ctx: SettingsContext }) {
+  return (
+    <Group>
+      {rows.map((row, i) => {
+        const badge = row.badge?.(ctx);
+        return (
+          <ListRow
+            key={row.id}
+            title={row.title}
+            subtitle={subtitleOf(row, ctx)}
+            // Two lines when a phone is narrow or its text is large, so nothing is cut off.
+            subtitleLines={2}
+            leading={<IconTile icon={row.icon} />}
+            trailing={badge ? <CountBadge count={badge} /> : undefined}
+            chevron={row.chevron}
+            onPress={() => (row.href ? router.push(row.href) : row.action?.(ctx))}
+            testID={row.testID}
+            last={i === rows.length - 1}
+          />
+        );
+      })}
+    </Group>
   );
 }
 

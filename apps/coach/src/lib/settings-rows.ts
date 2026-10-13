@@ -1,0 +1,223 @@
+// Voltrix Coach's Settings page (app/(app)/settings/index.tsx), top to bottom: one line per row or part. The page
+// draws this list; a feature adds or changes its own line here, never the page. Rows next to each other with the
+// same section share one rounded group. A line kept for a planned feature (`planned`) shows nothing until that
+// feature replaces it. Keep a blank line between lines, so two features never change neighbouring lines.
+//
+// Three kinds of line:
+//   * a row: an icon, a title and a subtitle, opening a page (`href`) or doing something (`action`);
+//   * a part (`part`): a component that draws itself, in its own group;
+//   * a block (`block`): drawn by the Settings page itself, because it needs the page's own state.
+// `show` hides a line when it answers false. A row's subtitle is words, or worked out from the context.
+//
+// Lines that change later, each by its own package: WP0b adds Language (its placeholder; the language it shows comes
+// through useRowState) and renames Workouts and units to "Units and formats" (design-worldwide §2.3); R7 may add
+// WhatsApp reminders (its placeholder). R4's email change lives on the Account and password page, not here.
+import type { ComponentType } from 'react';
+import type { Href } from 'expo-router';
+
+import { OwnerCentreRow } from '@/components/owner-entry';
+import { APPEARANCE, LENGTHS, UNITS } from '@/components/settings-parts';
+import type { IconName } from '@/components/ui';
+import { VisibilitySettings } from '@/components/visibility';
+import { ACCENTS } from '@/constants/theme';
+import type { Profile } from '@/lib/auth';
+import { priceLabel } from '@/lib/money';
+import { settingsLine, type PushStatus } from '@/lib/push-rules';
+import { leadLabel } from '@/lib/reminders';
+import type { Settings } from '@/lib/settings';
+
+// What the rows read: what the Settings page gathers each time it draws, and the rows' own state (useRowState below).
+export type SettingsContext = PageState & RowState;
+
+// Gathered by the Settings page.
+type PageState = {
+  settings: Settings;
+  profile: Profile | null;
+  email: string;
+  // The Voltrix owner's account.
+  owner: boolean;
+  // Messages from Voltrix not seen yet.
+  unseen: number;
+  push: PushStatus | null;
+  // Online booking's mode in words, and whether the calendar link is on (null until read, or when the read failed).
+  bookingMode: string | null;
+  linkOn: boolean | null;
+  signOut: () => void;
+};
+
+// State a row needs that the page doesn't gather, each read from its own hook: a package adds one line here, such as
+// WP0b's current language for its Language row, and its row reads it from the context, so the Settings page never
+// changes. Empty for now. The page calls this once each time it draws, so every hook here runs each time, in the same
+// order.
+export function useRowState() {
+  return {};
+}
+type RowState = ReturnType<typeof useRowState>;
+
+type Base = { id: string; section: string; show?: (c: SettingsContext) => boolean };
+export type SettingsRow = Base & {
+  icon: IconName;
+  title: string;
+  subtitle?: string | ((c: SettingsContext) => string);
+  href?: Href;
+  action?: (c: SettingsContext) => void;
+  testID?: string;
+  badge?: (c: SettingsContext) => number;
+  chevron?: boolean;
+};
+type SettingsPart = Base & { part: ComponentType };
+export type SettingsBlockId = 'profile' | 'subscription' | 'footer';
+type SettingsBlock = Base & { id: SettingsBlockId; block: true };
+type Planned = { id: string; planned: string };
+export type SettingsEntry = SettingsRow | SettingsPart | SettingsBlock | Planned;
+
+export const SETTINGS_ROWS: readonly SettingsEntry[] = [
+  { id: 'profile', section: 'profile', block: true },
+
+  // Ghost mode and "Show my free and booked times".
+  { id: 'visibility', section: 'visibility', part: VisibilitySettings },
+
+  {
+    id: 'notifications',
+    section: 'preferences',
+    icon: 'notifications-outline',
+    title: 'Notifications',
+    subtitle: (c) => settingsLine(c.push, c.settings.reminder ? leadLabel(c.settings.reminder) : null),
+    href: '/settings/notifications',
+  },
+
+  {
+    id: 'messages',
+    section: 'preferences',
+    icon: 'mail-outline',
+    title: 'Messages from Voltrix',
+    subtitle: (c) => (c.unseen ? `${c.unseen} new` : 'About your account, from Voltrix'),
+    href: '/settings/messages',
+    testID: 'settings-messages',
+    badge: (c) => c.unseen,
+  },
+
+  {
+    id: 'units',
+    section: 'preferences',
+    icon: 'barbell-outline',
+    title: 'Workouts and units',
+    subtitle: (c) => `${UNITS[c.settings.units]} · ${LENGTHS[c.settings.lengths]}`,
+    href: '/settings/units',
+  },
+
+  {
+    id: 'prices',
+    section: 'preferences',
+    icon: 'cash-outline',
+    title: 'Sessions and prices',
+    subtitle: (c) =>
+      c.profile?.session_price_cents != null
+        ? `${priceLabel(c.profile.session_price_cents, c.profile.currency)} a session`
+        : 'No price set',
+    href: '/settings/prices',
+    testID: 'settings-prices',
+  },
+
+  {
+    id: 'booking',
+    section: 'preferences',
+    icon: 'calendar-number-outline',
+    title: 'Online booking',
+    subtitle: (c) => c.bookingMode ?? 'Clients book your open times',
+    href: '/settings/booking',
+    testID: 'settings-booking',
+  },
+
+  { id: 'whatsapp', planned: 'R7: WhatsApp reminders, if they get a row here (design-reach §1.9)' },
+
+  {
+    id: 'calendar',
+    section: 'preferences',
+    icon: 'link-outline',
+    title: 'Calendar link',
+    subtitle: (c) => (c.linkOn == null ? 'Your sessions in your calendar app' : c.linkOn ? 'On' : 'Off'),
+    href: '/settings/calendar',
+    testID: 'settings-calendar',
+  },
+
+  { id: 'language', planned: 'WP0b: Language, above Appearance (design-worldwide §2.3)' },
+
+  {
+    id: 'appearance',
+    section: 'preferences',
+    icon: 'contrast-outline',
+    title: 'Appearance',
+    subtitle: (c) => `${APPEARANCE[c.settings.appearance]} · ${ACCENTS[c.settings.accent].label}`,
+    href: '/settings/appearance',
+  },
+
+  {
+    id: 'privacy',
+    section: 'preferences',
+    icon: 'hand-left-outline',
+    title: 'Privacy',
+    subtitle: 'Blocked people and what clients see',
+    href: '/settings/privacy',
+  },
+
+  { id: 'subscription', section: 'subscription', block: true },
+
+  { id: 'owner', section: 'owner', part: OwnerCentreRow, show: (c) => c.owner },
+
+  {
+    id: 'account',
+    section: 'account',
+    icon: 'key-outline',
+    title: 'Account and password',
+    subtitle: (c) => c.email || 'Email and password',
+    href: '/settings/account',
+  },
+
+  {
+    id: 'help',
+    section: 'account',
+    icon: 'help-circle-outline',
+    title: 'Help',
+    subtitle: 'Terms, privacy and app version',
+    href: '/settings/help',
+  },
+
+  {
+    id: 'sign-out',
+    section: 'sign-out',
+    icon: 'log-out-outline',
+    title: 'Sign out',
+    action: (c) => c.signOut(),
+    chevron: false,
+  },
+
+  // Delete account and the app's version.
+  { id: 'footer', section: 'footer', block: true },
+];
+
+// A row's subtitle for this context.
+export const subtitleOf = (row: SettingsRow, c: SettingsContext) =>
+  typeof row.subtitle === 'function' ? row.subtitle(c) : row.subtitle;
+
+export type SettingsItem =
+  | { kind: 'group'; section: string; rows: SettingsRow[] }
+  | { kind: 'part'; id: string; part: ComponentType }
+  | { kind: 'block'; id: SettingsBlockId };
+
+// The page, top to bottom: the lines shown for this context, rows next to each other in the same section put
+// together in one group; planned lines are left out.
+export function settingsLayout(c: SettingsContext, entries: readonly SettingsEntry[] = SETTINGS_ROWS): SettingsItem[] {
+  const items: SettingsItem[] = [];
+  for (const entry of entries) {
+    if ('planned' in entry || (entry.show && !entry.show(c))) continue;
+    if ('part' in entry) items.push({ kind: 'part', id: entry.id, part: entry.part });
+    else if ('block' in entry) items.push({ kind: 'block', id: entry.id });
+    else {
+      const last = items.at(-1);
+      if (last?.kind === 'group' && last.section === entry.section) last.rows.push(entry);
+      else items.push({ kind: 'group', section: entry.section, rows: [entry] });
+    }
+  }
+  return items;
+}

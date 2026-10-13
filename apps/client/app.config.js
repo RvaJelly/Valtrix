@@ -1,15 +1,21 @@
-// The same file in Voltrix and Voltrix Coach. app.json holds the settings; this adds Firebase to the
-// Android build only when google-services.json is next to it, so a build without Firebase still
-// works (it just can't get phone notifications, and the app says so). extra.pushReady tells the
-// app which kind of build it is.
-const fs = require('node:fs');
-const path = require('node:path');
+// The same file in Voltrix and Voltrix Coach. app.json holds the settings; each module in config/ takes the config so
+// far and Expo's context (projectRoot and the rest), and returns the config with its own part added. A feature changes
+// its own module and never these lines. A module keeps what the others added: it spreads a shared key such as android,
+// ios, extra or plugins and adds to it, never replaces it. The modules run in this order, so plugins two of them add
+// run in this order too.
+const i18n = require('./config/i18n');
+const stores = require('./config/stores');
+const links = require('./config/links');
+const push = require('./config/push');
 
-module.exports = ({ config, projectRoot }) => {
-  const firebase = fs.existsSync(path.join(projectRoot, 'google-services.json'));
-  return {
-    ...config,
-    android: { ...config.android, ...(firebase ? { googleServicesFile: './google-services.json' } : {}) },
-    extra: { ...config.extra, pushReady: firebase },
-  };
-};
+const PARTS = [
+  i18n, // Languages (WP0b)
+
+  stores, // Store builds (R1)
+
+  links, // The invite link (R3)
+
+  push, // Phone notifications (round 4; R10 adds the iPhone part)
+];
+
+module.exports = (context) => PARTS.reduce((config, part) => part(config, context), context.config);

@@ -88,6 +88,9 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const turn = useRef(0);
   const status = useRef<ProfileStatus>('none');
   const running = useRef<{ turn: number; task: Promise<Profile | null | undefined> } | null>(null);
+  // Counts the asks for the profile, and the latest one answered, so an older answer never replaces a newer one.
+  const asked = useRef(0);
+  const answered = useRef(0);
   // A sign-up or password link from an email, opening the app on a phone.
   useAuthLinks(setRecovering);
 
@@ -96,14 +99,17 @@ export function AuthProvider({ children }: PropsWithChildren) {
     setProfileStatus(next);
   }, []);
 
-  // Asks the server for the profile of the person shown (one ask at a time). Answers the profile, null when the
-  // server has none, or undefined when it couldn't be reached; then what's shown stays.
+  // Asks the server for the profile of the person shown. Answers the profile, null when the server has none, or
+  // undefined when it couldn't be reached; then what's shown stays. An ask made while one is running shares its
+  // answer, unless something was just saved (`again`): then a new ask starts, so the answer includes the change.
   const loadFresh = useCallback(
-    (userId: string, mine: number) => {
-      if (running.current?.turn === mine) return running.current.task;
+    (userId: string, mine: number, again = false) => {
+      if (!again && running.current?.turn === mine) return running.current.task;
+      const nth = ++asked.current;
       const task = fetchProfile(userId).then(
         (loaded) => {
-          if (turn.current !== mine) return undefined;
+          if (turn.current !== mine || nth < answered.current) return undefined;
+          answered.current = nth;
           setProfile(loaded);
           setStatus('fresh');
           if (loaded) keepCopy(loaded, COPY_COLUMNS);
@@ -111,7 +117,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
           return loaded;
         },
         () => {
-          if (turn.current === mine && status.current === 'loading') setStatus('failed');
+          if (turn.current === mine && nth === asked.current && status.current === 'loading') setStatus('failed');
           return undefined;
         },
       );
@@ -124,10 +130,13 @@ export function AuthProvider({ children }: PropsWithChildren) {
     [setStatus],
   );
 
-  const retry = useCallback(() => {
-    const userId = shown.current;
-    return userId ? loadFresh(userId, turn.current) : Promise.resolve(undefined);
-  }, [loadFresh]);
+  const retry = useCallback(
+    (again = false) => {
+      const userId = shown.current;
+      return userId ? loadFresh(userId, turn.current, again) : Promise.resolve(undefined);
+    },
+    [loadFresh],
+  );
 
   // Shows this person: their profile from the server if it comes within the start-up wait (counted from
   // `since`), else the phone's copy of it until the server's comes.
@@ -214,7 +223,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
       }
       setSession(next);
       // A renewed login can reach the server: the profile, if the one shown isn't the server's.
-      if (status.current !== 'fresh') setTimeout(retry, 0);
+      if (status.current !== 'fresh') setTimeout(() => retry(), 0);
     });
     return () => {
       live = false;
@@ -222,8 +231,9 @@ export function AuthProvider({ children }: PropsWithChildren) {
     };
   }, [open, signedOut, retry]);
 
+  // Also after a change was saved, so it asks again even while an ask is running.
   const refreshProfile = useCallback(async () => {
-    await retry();
+    await retry(true);
   }, [retry]);
 
   // While the profile shown isn't the server's (no signal when the app opened), ask again now and then, and

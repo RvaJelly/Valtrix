@@ -64,6 +64,7 @@ type AuthState = {
   // True after the trainer opens a reset-password link, until they set a new password.
   recovering: boolean;
   finishRecovery: () => void;
+  // Loads the profile again after a change was saved; offline, what's shown stays.
   refreshProfile: () => Promise<void>;
   // Loads the profile again but keeps the one already shown when the phone is offline. Answers the
   // fresh profile, or null when it couldn't load.
@@ -137,6 +138,9 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const turn = useRef(0);
   const status = useRef<ProfileStatus>('none');
   const running = useRef<{ turn: number; task: Promise<Profile | null | undefined> } | null>(null);
+  // Counts the asks for the profile, and the latest one answered, so an older answer never replaces a newer one.
+  const asked = useRef(0);
+  const answered = useRef(0);
   // A sign-up or password link from an email, opening the app on a phone.
   useAuthLinks(setRecovering);
 
@@ -145,17 +149,20 @@ export function AuthProvider({ children }: PropsWithChildren) {
     setProfileStatus(next);
   }, []);
 
-  // Asks the server for the profile of the person shown (one ask at a time). Answers the profile, null when the
-  // server has none, or undefined when it couldn't be reached; then what's shown stays. That includes the
-  // database's gate turning the read away (suspended, signed out, maintenance, an old build): that isn't "no
-  // profile yet", so it never sends anyone to Set up. The hold screen shows first, and the profile loads again
-  // once the account is allowed back (lib/account-status.tsx).
+  // Asks the server for the profile of the person shown. Answers the profile, null when the server has none, or
+  // undefined when it couldn't be reached; then what's shown stays. That includes the database's gate turning
+  // the read away (suspended, signed out, maintenance, an old build): that isn't "no profile yet", so it never
+  // sends anyone to Set up. The hold screen shows first, and the profile loads again once the account is
+  // allowed back (lib/account-status.tsx). An ask made while one is running shares its answer, unless something
+  // was just saved or refused (`again`): then a new ask starts, so the answer includes the change.
   const loadFresh = useCallback(
-    (userId: string, mine: number) => {
-      if (running.current?.turn === mine) return running.current.task;
+    (userId: string, mine: number, again = false) => {
+      if (!again && running.current?.turn === mine) return running.current.task;
+      const nth = ++asked.current;
       const task = fetchProfile(userId).then(
         (loaded) => {
-          if (turn.current !== mine) return undefined;
+          if (turn.current !== mine || nth < answered.current) return undefined;
+          answered.current = nth;
           setProfile(loaded);
           setStatus('fresh');
           if (loaded) keepCopy(loaded, COPY_COLUMNS);
@@ -163,7 +170,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
           return loaded;
         },
         () => {
-          if (turn.current === mine && status.current === 'loading') setStatus('failed');
+          if (turn.current === mine && nth === asked.current && status.current === 'loading') setStatus('failed');
           return undefined;
         },
       );
@@ -176,14 +183,25 @@ export function AuthProvider({ children }: PropsWithChildren) {
     [setStatus],
   );
 
+  const ask = useCallback(
+    async (again: boolean) => {
+      const userId = shown.current;
+      if (!userId) return null;
+      return (await loadFresh(userId, turn.current, again)) ?? null;
+    },
+    [loadFresh],
+  );
+
   // Loads the signed-in trainer's profile again, so a trial or plan that ended, or free
   // access switched on or off, takes them to the Subscribe screen or back into the app.
   // Offline, the profile already shown stays.
-  const recheckProfile = useCallback(async () => {
-    const userId = shown.current;
-    if (!userId) return null;
-    return (await loadFresh(userId, turn.current)) ?? null;
-  }, [loadFresh]);
+  const recheckProfile = useCallback(() => ask(false), [ask]);
+
+  // The same after a change was saved, or the database turned something away for lack of a plan: it asks again
+  // even while an ask is running.
+  const refreshProfile = useCallback(async () => {
+    await ask(true);
+  }, [ask]);
 
   // Shows this person: their profile from the server if it comes within the start-up wait (counted from
   // `since`), else the phone's copy of it until the server's comes.
@@ -289,12 +307,12 @@ export function AuthProvider({ children }: PropsWithChildren) {
       last = Date.now();
       recheckProfile();
     });
-    const stopListening = onAccessRefused(recheckProfile);
+    const stopListening = onAccessRefused(refreshProfile);
     return () => {
       appState.remove();
       stopListening();
     };
-  }, [recheckProfile]);
+  }, [recheckProfile, refreshProfile]);
 
   // While the profile shown isn't the server's (no signal when the app opened), ask again now and then.
   const signedIn = !!session;
@@ -305,10 +323,6 @@ export function AuthProvider({ children }: PropsWithChildren) {
     }, RETRY_MS);
     return () => clearInterval(timer);
   }, [signedIn, profileStatus, recheckProfile]);
-
-  const refreshProfile = useCallback(async () => {
-    await recheckProfile();
-  }, [recheckProfile]);
 
   const finishRecovery = useCallback(() => setRecovering(false), []);
 

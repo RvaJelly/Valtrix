@@ -18,6 +18,17 @@ import { useAuth } from '@/lib/auth';
 import { CHAT_ROLE } from '@/lib/chat-role';
 import { loadChats, type ChatSummary, type Message } from '@/lib/chat';
 import { currentCall, fetchCall, isOver, rememberCall, RING_SECONDS, ringingCalls, type Call } from '@/lib/calls';
+import {
+  AWAY_MS,
+  COMMIT_MS,
+  DETECT_MS,
+  FreshRule,
+  missedAll,
+  missedFrom,
+  steadyNow,
+  windowSeconds,
+  type Missed,
+} from '@/lib/fresh-rule';
 import { notifyGate } from '@/lib/gate-events';
 import type { NewsKind } from '@/lib/news';
 import { dismissPush } from '@/lib/push';
@@ -36,6 +47,13 @@ import { supabase } from '@/lib/supabase';
 // the Plan tab can load again. 'news' says a trainer answered a request for a time or a
 // request to train (kept in the news table until seen), or that a request was settled
 // elsewhere (kind 'withdrawn'). Reminders follow every change to the person's sessions.
+//
+// When the live connection comes back, and when it first connects after the app opens, the server says what was
+// sent to this person meanwhile (my_inbox_since), and 'reconnected' tells the screens what was missed (any doubt,
+// such as an error or an older database: everything) so they load again (lib/app-active.ts). On the first
+// connection after the app opens it comes only when something was missed: the screens have only just loaded.
+// Later (and when the first connection only came after failing), it always comes, with nothing missed when nothing
+// was, because it also means "the connection is back" (a workout that didn't save tries again).
 
 export type ChatEvent =
   | { type: 'message'; message: Message }
@@ -57,7 +75,9 @@ export type ChatEvent =
   // report in the Owner centre (urgent: a child, an intimate image, a threat or self-harm).
   | { type: 'notice'; id: string | null; kind: string | null }
   | { type: 'owner'; report_id: string | null; kind: string | null; urgent: boolean }
-  | { type: 'reconnected' };
+  // The live connection is back, with what was sent while it was down (kinds null: unknown, so anything;
+  // empty: nothing).
+  | { type: 'reconnected'; missed: Missed };
 
 export type ProgressKind = 'workout' | 'weight' | 'measurements' | 'photo' | 'check_in' | 'reply';
 
@@ -73,6 +93,27 @@ type ChatState = {
 };
 
 const ChatContext = createContext<ChatState | null>(null);
+
+// The chat list loads again when the app comes back only when it is older than this (seconds), or live updates are
+// down. While they come in, every new message, read and call reloads it.
+const CHATS_MAX_AGE = 60;
+// Missed news of these kinds changes the chat list.
+const CHAT_KINDS = ['message', 'message_deleted', 'read', 'link', 'call'];
+
+// What was sent to this person after needFrom (on the steady clock) that the live connection may not have brought.
+// null: nothing. Any doubt: everything, just now.
+async function missedSince(needFrom: number): Promise<Missed | null> {
+  const sentAt = steadyNow();
+  const seconds = windowSeconds(needFrom, sentAt);
+  if (seconds === null) return missedAll(sentAt);
+  try {
+    const { data, error } = await supabase.rpc('my_inbox_since', { p_seconds: seconds });
+    const answeredAt = steadyNow();
+    return error ? missedAll(answeredAt) : missedFrom(data, needFrom, sentAt, answeredAt);
+  } catch {
+    return missedAll(steadyNow());
+  }
+}
 
 export function ChatProvider({ children }: PropsWithChildren) {
   const { session } = useAuth();
@@ -92,20 +133,40 @@ export function ChatProvider({ children }: PropsWithChildren) {
   const wasLocked = useRef(false);
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reminderTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The chat list: when it last loaded, the newest one, and the first load after signing in.
+  const [chatsRule] = useState(() => new FreshRule(CHATS_MAX_AGE, CHAT_KINDS));
+  const latestList = useRef<ChatSummary[] | null>(null);
+  const firstLoad = useRef<Promise<ChatSummary[] | null> | null>(null);
+  // The live connection, on the steady clock: when this person's app started, whether it has connected yet (and
+  // failed before it did), when it last stopped, and when the app left the front while it was up (and came back).
+  const startedAt = useRef(0);
+  const connectedOnce = useRef(false);
+  const failedFirst = useRef(false);
+  const subscribed = useRef(false);
+  const lostAt = useRef<number | null>(null);
+  const awayAt = useRef<number | null>(null);
+  const backAt = useRef<number | null>(null);
+  // When the app last went to the background.
+  const leftAt = useRef<number | null>(null);
 
-  const refresh = useCallback(
-    () =>
-      loadChats().then(
-        (list) => {
-          setChats(list);
-          setReady(true);
-          return list;
-        },
-        // Keep what is on screen; the next update or pull-to-refresh tries again.
-        () => null,
-      ),
-    [],
-  );
+  // null: it failed, or it was for someone who has since signed out.
+  const refresh = useCallback(() => {
+    const at = chatsRule.started(steadyNow());
+    return loadChats().then(
+      (list) => {
+        if (!chatsRule.finished(at, true)) return null;
+        latestList.current = list;
+        setChats(list);
+        setReady(true);
+        return list;
+      },
+      // Keep what is on screen; the next update or pull-to-refresh tries again.
+      () => {
+        chatsRule.finished(at, false);
+        return null;
+      },
+    );
+  }, [chatsRule]);
 
   const listen = useCallback((listener: (event: ChatEvent) => void) => {
     listeners.current.add(listener);
@@ -197,15 +258,88 @@ export function ChatProvider({ children }: PropsWithChildren) {
     return true;
   });
 
+  // The chat list to check calls against: the one loaded, else the first load still under way, else a new one.
+  const chatList = useEffectEvent(async () => latestList.current ?? (await firstLoad.current) ?? (await refresh()));
+
+  // The connection was still up well after the app came back from being away, so it lasted through it.
+  const lastedAway = (now: number) =>
+    awayAt.current !== null && backAt.current !== null && backAt.current >= awayAt.current
+      ? now - backAt.current >= DETECT_MS
+      : false;
+
   const onConnected = useEffectEvent(async () => {
     setLive(true);
-    const list = await refresh();
-    emit({ type: 'reconnected' });
-    checkRinging(list);
+    const now = steadyNow();
+    // Since when news may not have reached this phone: the first time, since the app opened (its screens loaded
+    // after that); later, since the connection was last surely up (it can die unnoticed for a while, and while the
+    // app is away the phone may stop it).
+    const lost = lostAt.current ?? now;
+    const away = awayAt.current === null || lastedAway(lost) ? now : awayAt.current;
+    const needFrom = connectedOnce.current ? Math.min(lost, away) - DETECT_MS : startedAt.current - COMMIT_MS;
+    // The first connection right after the app opened: the screens have only just loaded.
+    const fresh = !connectedOnce.current && !failedFirst.current;
+    connectedOnce.current = true;
+    subscribed.current = true;
+    lostAt.current = null;
+    awayAt.current = AppState.currentState === 'active' ? null : now;
+    // Someone may be calling now: check at once, against the chat list already here.
+    const ringing = chatList().then((list) => {
+      checkRinging(list);
+      return list;
+    });
+    const missed = await missedSince(needFrom);
+    if (!missed && fresh) return;
+    const news = missed ?? { kinds: [], at: steadyNow() };
+    // The chat list loads again when the news is about chats (unless a load since has it) or the list is old.
+    const list = chatsRule.missed(news) || chatsRule.due(steadyNow(), true) ? await refresh() : null;
+    emit({ type: 'reconnected', missed: news });
+    // A new chat came with the news: its calls too.
+    const before = await ringing;
+    if (list && list.some((c) => !before?.some((b) => b.chat_id === c.chat_id))) checkRinging(list);
+    if (news.kinds?.includes('account')) notifyGate('account');
+    if (news.kinds?.some((k) => k === 'session' || k === 'news')) remindSoon();
+  });
+
+  // gone: the channel was closed on purpose (signed out, another account).
+  const onDisconnected = useEffectEvent((gone: boolean) => {
+    setLive(false);
+    if (gone) return;
+    if (!connectedOnce.current) failedFirst.current = true;
+    if (!subscribed.current) return;
+    subscribed.current = false;
+    lostAt.current = steadyNow();
+  });
+
+  const onAway = useEffectEvent((state: string) => {
+    const now = steadyNow();
+    if (state === 'background' && leftAt.current === null) leftAt.current = now;
+    if (subscribed.current && (awayAt.current === null || lastedAway(now))) awayAt.current = now;
+  });
+
+  // Back in front: calls ring at once; the chat list loads again only when it is old, the app was away long enough
+  // to have lost the live connection unnoticed, or live updates are down.
+  const onFront = useEffectEvent(() => {
+    const now = steadyNow();
+    const away = leftAt.current === null ? 0 : now - leftAt.current;
+    leftAt.current = null;
+    backAt.current = now;
+    const list = chatsRule.due(now, live && away < AWAY_MS) ? refresh() : Promise.resolve(latestList.current);
+    list.then((l) => checkRinging(l));
   });
 
   useEffect(() => {
     if (!userId) return;
+    // A new person: nothing loaded or connected for them yet.
+    startedAt.current = steadyNow();
+    connectedOnce.current = false;
+    failedFirst.current = false;
+    subscribed.current = false;
+    lostAt.current = null;
+    awayAt.current = null;
+    backAt.current = null;
+    leftAt.current = null;
+    latestList.current = null;
+    chatsRule.reset(steadyNow());
     let channel: RealtimeChannel | null = null;
     let stopped = false;
     (async () => {
@@ -272,20 +406,21 @@ export function ChatProvider({ children }: PropsWithChildren) {
         })
         .subscribe((status) => {
           if (status === 'SUBSCRIBED') onConnected();
-          else setLive(false);
+          else onDisconnected(stopped);
         });
     })();
     return () => {
       stopped = true;
       if (channel) supabase.removeChannel(channel);
     };
-  }, [userId]);
+  }, [userId, chatsRule]);
 
   useEffect(() => {
     if (!userId) return;
-    refresh();
+    firstLoad.current = refresh();
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') refresh().then((list) => checkRinging(list));
+      if (state === 'active') onFront();
+      else onAway(state);
     });
     return () => sub.remove();
   }, [userId, refresh]);

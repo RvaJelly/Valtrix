@@ -188,6 +188,24 @@ async function fetchCurrent(): Promise<string | 'none' | null> {
   }
 }
 
+// The start, a sign-in and a return to the app often ask at almost the same moment: they share one question, and
+// an answer counts for 5 seconds (no answer, offline, doesn't: the next ask tries again). now: Check again, which
+// asks anew unless a question is already on its way.
+const ANSWER_MS = 5000;
+let asked: { answer: Promise<string | 'none' | null>; at: number | null } | null = null;
+
+function askCurrent(now = false): Promise<string | 'none' | null> {
+  if (asked && (asked.at === null || (!now && Date.now() - asked.at < ANSWER_MS))) return asked.answer;
+  const entry: { answer: Promise<string | 'none' | null>; at: number | null } = { answer: fetchCurrent(), at: null };
+  asked = entry;
+  entry.answer.then((answer) => {
+    if (asked !== entry) return;
+    if (answer === null) asked = null;
+    else entry.at = Date.now();
+  });
+  return entry.answer;
+}
+
 type Known = { userId: string; version: string | null };
 type Stored = { known: Known | null; current: string | null };
 
@@ -267,13 +285,13 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
     else writeJson(CURRENT_KEY, answer);
   }, []);
 
-  const checkVersion = useCallback(() => fetchCurrent().then(applyCurrent), [applyCurrent]);
+  const checkVersion = useCallback(() => askCurrent(true).then(applyCurrent), [applyCurrent]);
 
   // Ask at start, waiting at most 3 seconds when the phone has never had an answer.
   useEffect(() => {
     let live = true;
     const timer = setTimeout(() => setAskedOnce(true), 3000);
-    fetchCurrent().then((answer) => {
+    askCurrent().then((answer) => {
       if (!live) return;
       applyCurrent(answer);
       setAskedOnce(true);
@@ -338,7 +356,7 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
   useEffect(() => {
     if (!stored || !userId) return;
     flush();
-    fetchCurrent().then(applyCurrent);
+    askCurrent().then(applyCurrent);
   }, [stored, userId, flush, applyCurrent]);
 
   // Try again, and measure the 24 hours again, each time the app comes back to the front.
@@ -347,7 +365,7 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
       if (state !== 'active') return;
       setNow(Date.now());
       flush();
-      fetchCurrent().then(applyCurrent);
+      askCurrent().then(applyCurrent);
     });
     return () => sub.remove();
   }, [flush, applyCurrent]);

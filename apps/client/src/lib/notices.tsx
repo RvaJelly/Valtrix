@@ -1,12 +1,14 @@
-import { createContext, use, useCallback, useEffect, useMemo, useState, type PropsWithChildren } from 'react';
-import { AppState } from 'react-native';
+import { createContext, use, useCallback, useMemo, useState, type PropsWithChildren } from 'react';
 
+import { useFresh } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
 import { supabase } from '@/lib/supabase';
 
 // Messages from Voltrix: what the owner told this person (a warning, a removal and why, an answer to their
 // report, a change to their listing or plan). Kept on the server; shown for 180 days, newest first.
+// A new one arrives live ('notice'); otherwise the list loads again when the app comes back or the live connection
+// returns, if it is more than a minute old or a message was sent meanwhile (lib/app-active.ts).
 // Identical in both apps.
 
 export type NoticeKind =
@@ -57,7 +59,8 @@ export function NoticesProvider({ children }: PropsWithChildren) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const refresh = useCallback(
+  // True when the list loaded (or the database doesn't have it yet).
+  const load = useCallback(
     async () =>
       await supabase.rpc('my_notices').then(
         ({ data, error }) => {
@@ -67,8 +70,10 @@ export function NoticesProvider({ children }: PropsWithChildren) {
               setNotices([]);
               setReady(true);
               setFailed(false);
-            } else setFailed(true);
-            return;
+              return true;
+            }
+            setFailed(true);
+            return false;
           }
           const since = Date.now() - SHOWN_DAYS * 24 * 3600 * 1000;
           const list = ((data ?? []) as VoltrixNotice[])
@@ -77,11 +82,21 @@ export function NoticesProvider({ children }: PropsWithChildren) {
           setNotices(list);
           setReady(true);
           setFailed(false);
+          return true;
         },
-        () => setFailed(true),
+        () => {
+          setFailed(true);
+          return false;
+        },
       ),
     [],
   );
+
+  const { reload } = useFresh(load, { maxAge: 60, kinds: ['notice'], key: userId });
+  // Pull to refresh and Try again load now.
+  const refresh = useCallback(async () => {
+    await reload();
+  }, [reload]);
 
   const markSeen = useCallback(async (ids: string[]) => {
     if (!ids.length) return;
@@ -93,17 +108,9 @@ export function NoticesProvider({ children }: PropsWithChildren) {
     );
   }, []);
 
-  useEffect(() => {
-    if (!userId) return;
-    refresh();
-    const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') refresh();
-    });
-    return () => sub.remove();
-  }, [userId, refresh]);
-
+  // A new message from Voltrix.
   useChatEvents((event) => {
-    if (event.type === 'notice' || event.type === 'reconnected') refresh();
+    if (event.type === 'notice' && userId) reload();
   });
 
   const value = useMemo(() => {

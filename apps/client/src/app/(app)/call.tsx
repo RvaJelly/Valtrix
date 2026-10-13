@@ -17,6 +17,7 @@ import { Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import type { CallPageEvent, CallSignal } from '@/lib/call-page';
 import {
+  callScreenFromBrowser,
   currentCall,
   fetchCall,
   iceServersFor,
@@ -521,6 +522,10 @@ export default function CallScreen() {
   });
 
   async function begin() {
+    // On the web, a reload, a restored tab or the browser's back and forward buttons open this screen again from
+    // its address: it never calls by itself, and a call this page was on has ended (the page that ran it is gone).
+    // Once a call starts, its id goes into the address (below), so such an address is never a new call.
+    const fromBrowser = callScreenFromBrowser();
     if (incoming) {
       const id = params.id!;
       setCurrentCall(id);
@@ -529,6 +534,7 @@ export default function CallScreen() {
         current = await fetchCall(id);
         if (current) setCall((c) => c ?? current);
       }
+      if (fromBrowser && current?.answered_at) return finish('Call ended.');
       if (!current || isOver(current.status)) {
         return finish(current ? (current.answered_at ? ANSWERED_ELSEWHERE : 'Missed call.') : 'This call has ended.');
       }
@@ -550,6 +556,7 @@ export default function CallScreen() {
       close();
       return;
     }
+    if (fromBrowser || params.id) return finish('Call ended.');
     setCurrentCall('starting');
     const problem = await askPermissions(video);
     if (problem) {
@@ -566,6 +573,7 @@ export default function CallScreen() {
     }
     callId.current = started.id;
     setCall(started);
+    navigation.dispatch({ type: 'SET_PARAMS', payload: { params: { id: started.id } }, source: route.key });
     if (hangingUp.current || ended()) {
       updateCall(started.id, 'cancel').catch(() => {});
       return;

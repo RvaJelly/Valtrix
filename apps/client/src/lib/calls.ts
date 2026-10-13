@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 import type { CallInfo } from '@/lib/chat';
 import { supabase } from '@/lib/supabase';
 
@@ -149,6 +151,21 @@ export async function ringingCalls(myId: string): Promise<CallRow[]> {
 export async function fetchCall(id: string): Promise<CallRow | null> {
   const { data } = await supabase.from('calls').select(CALL_COLUMNS).eq('id', id).maybeSingle();
   return (data as CallRow | null) ?? null;
+}
+
+// On the web, the address the page was loaded at. A reload or a restored tab during a call opens the call screen
+// straight away, from its address, with no tap.
+const loadedAt = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.pathname : null;
+let loadSeen = false;
+
+// True (once) when this call screen is the page the browser opened by itself (a reload, a restored tab), not one a
+// tap in the app opened: it then never calls anyone, and says the call ended. Web only; the phones always open
+// the call screen from a tap or the call's own notification.
+export function callScreenFromBrowser() {
+  if (loadSeen || !loadedAt || !/\/call\/?$/.test(loadedAt)) return false;
+  loadSeen = true;
+  // Opened at the start (the page shows the call screen first), not long after from a tap.
+  return typeof performance === 'undefined' || performance.now() < 20_000;
 }
 
 // The call this phone is on, so a second call doesn't open on top of it.

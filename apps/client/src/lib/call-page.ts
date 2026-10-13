@@ -259,6 +259,8 @@ export const CALL_PAGE_HTML = `<!doctype html>
   function stop() {
     stopped = true;
     stopRestarts();
+    // The relay's pass is for this call only.
+    iceServers = [];
     if (local) local.getTracks().forEach(function (t) { t.stop(); });
     if (pc) pc.close();
     pc = null;

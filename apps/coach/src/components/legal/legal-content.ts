@@ -1189,7 +1189,7 @@ export const PRIVACY: {
         'Google Play and Apple’s App Store, if you download the apps or subscribe through them, and our payment provider once card payments start.',
         'If you install Voltrix from Google Play through an invite link, Google Play tells the app the invite code, and the invite page’s language if one was picked, so the app can show you the invite. The link holds nothing else about you.',
         'GitHub hosts our app downloads for now. It doesn’t receive your account information.',
-        'If you visit our website, getvoltrix.app, or open an invite link, Cloudflare, which hosts the website, sees your internet (IP) address, your browser and the page you open, including the code in an invite link. It uses them to show you the page and keep the site safe. The website has no cookies, ads or trackers, and the invite page doesn’t send the code to us.',
+        'If you visit our website, getvoltrix.app, open an invite link, or use Voltrix or Voltrix Coach on the web (app.getvoltrix.app and coach.getvoltrix.app), Cloudflare, which hosts them, sees your internet (IP) address, your browser and the page you open, including the code in an invite link. It uses them to show you the page and keep the sites safe. The website has no cookies, ads or trackers, and the invite page doesn’t send the code to us. On the web, the apps keep your sign-in in your browser’s storage until you sign out, as the phone apps do on your phone.',
       ],
     },
     {

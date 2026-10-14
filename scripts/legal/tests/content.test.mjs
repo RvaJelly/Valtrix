@@ -304,6 +304,9 @@ test('the Privacy Policy names the companies Release B+1 uses, and nothing that 
     'getvoltrix.app',
     'Apple’s Push Notification service',
     'Google Play tells the app the invite code',
+    // Package R1's web apps, on Cloudflare like the website, keep the sign-in in the browser.
+    'use Voltrix or Voltrix Coach on the web (app.getvoltrix.app and coach.getvoltrix.app)',
+    'On the web, the apps keep your sign-in in your browser’s storage until you sign out',
   ]) {
     assert.ok(text.includes(name), name);
   }

@@ -20,7 +20,7 @@ import { OwnerCentreRow } from '@/components/owner-entry';
 import { APPEARANCE, LENGTHS, UNITS } from '@/components/settings-parts';
 import type { IconName } from '@/components/ui';
 import { ACCENTS } from '@/constants/theme';
-import type { Profile } from '@/lib/auth';
+import { useAuth, type Profile } from '@/lib/auth';
 import { dayMonth } from '@/lib/format';
 import type { HealthForm } from '@/lib/health';
 import { settingsLine, type PushStatus } from '@/lib/push-rules';
@@ -49,10 +49,12 @@ type PageState = {
 
 // State a row needs that the page doesn't gather, each read from its own hook: a package adds one line here, such as
 // WP0b's current language for its Language row, and its row reads it from the context, so the Settings page never
-// changes. Empty for now. The page calls this once each time it draws, so every hook here runs each time, in the same
-// order.
+// changes. The page calls this once each time it draws, so every hook here runs each time, in the same order.
 export function useRowState() {
-  return {};
+  return {
+    // Whether the account details are still on their first load (a slow start with no copy on the phone).
+    profileStatus: useAuth().profileStatus,
+  };
 }
 type RowState = ReturnType<typeof useRowState>;
 
@@ -74,8 +76,8 @@ type Planned = { id: string; planned: string };
 export type SettingsEntry = SettingsRow | SettingsPart | SettingsBlock | Planned;
 
 export const SETTINGS_ROWS: readonly SettingsEntry[] = [
-  // The account details didn't load: Try again.
-  { id: 'profile-retry', section: 'profile', block: true, show: (c) => !c.profile },
+  // The account details didn't load: Try again. Not while they are still loading.
+  { id: 'profile-retry', section: 'profile', block: true, show: (c) => !c.profile && c.profileStatus !== 'loading' },
 
   { id: 'profile', section: 'profile', block: true },
 

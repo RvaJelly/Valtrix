@@ -156,7 +156,7 @@ function loadsInOrder(loadOnce: (current: Current) => Promise<boolean>) {
 }
 
 export default function Home() {
-  const { session, profile, refreshProfile } = useAuth();
+  const { session, profile, profileStatus, refreshProfile } = useAuth();
   const [data, setData] = useState<HomeData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -442,7 +442,8 @@ export default function Home() {
             {error}
           </Notice>
         ) : null}
-        {data && !profile ? (
+        {/* Not while the first load of the profile is still running with no copy on the phone (a slow start). */}
+        {data && !profile && profileStatus !== 'loading' ? (
           <Notice
             tone="danger"
             action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'home-profile-retry' }}>

@@ -38,8 +38,8 @@
   {
     "section": "Other companies that help run Voltrix",
     "before": "(new)",
-    "after": "If you install Voltrix from Google Play through an invite link, Google Play tells the app the invite code and language in that link, so the app can show you the invite. The link holds nothing else about you.",
-    "why": "The invite page (site/src/invite.js, playLink) gives Google Play the invite code and language as the install referrer once the Play link exists, and package R3 reads it once on the first launch so the invite opens. The sentence is the one design-reach 3.7 asks for, with the language added."
+    "after": "If you install Voltrix from Google Play through an invite link, Google Play tells the app the invite code, and the invite page’s language if one was picked, so the app can show you the invite. The link holds nothing else about you.",
+    "why": "The invite page (site/src/invite.js, playLink) gives Google Play the invite code as the install referrer once the Play link exists, with the page’s language when the link (?l=) or the visitor (the language button) picked one, and package R3 reads it once on the first launch so the invite opens. The sentence is the one design-reach 3.7 asks for, with the language added."
   },
   {
     "section": "Other companies that help run Voltrix",

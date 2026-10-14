@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { useState } from 'react';
 import { Linking, Platform } from 'react-native';
 
@@ -7,11 +8,22 @@ import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 import { useTerms, versionDate } from '@/lib/terms';
 
-// The latest Android builds (the release workflow names them by app). The hold screen's Update uses them too.
+// The latest Android builds (the release workflows name them by app). The hold screen's Update uses them too.
 export const DOWNLOADS = {
   coach: 'https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix-coach.apk',
   client: 'https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix.apk',
 } as const;
+
+// A store build (extra.storeBuild, which config/stores.js sets only for the store workflows) is updated through
+// Google Play, which allows no other way; every other Android build updates from the download.
+const STORE_BUILD = Constants.expoConfig?.extra?.storeBuild === true;
+const PACKAGES = { coach: 'com.voltrix.coach', client: 'com.voltrix.client' } as const;
+
+export function androidUpdate(app: keyof typeof DOWNLOADS) {
+  return STORE_BUILD
+    ? { url: `https://play.google.com/store/apps/details?id=${PACKAGES[app]}`, store: true }
+    : { url: DOWNLOADS[app], store: false };
+}
 
 // Shown when our Terms are newer than this build knows: it can't show them, so it asks for the update
 // first. Calm, with one thing to do. The same file in Voltrix and Voltrix Coach.
@@ -21,6 +33,7 @@ export function UpdateApp() {
   const [busy, setBusy] = useState(false);
   const [tried, setTried] = useState(false);
   const name = terms.appName;
+  const android = androidUpdate(terms.app);
 
   async function act() {
     if (Platform.OS === 'web') {
@@ -28,7 +41,7 @@ export function UpdateApp() {
       return;
     }
     if (Platform.OS === 'android') {
-      Linking.openURL(DOWNLOADS[terms.app]).catch(() => {});
+      Linking.openURL(android.url).catch(() => {});
       return;
     }
     // iPhone: check again, in case the version was a mistake that has been put right.
@@ -46,7 +59,15 @@ export function UpdateApp() {
       footer={
         <>
           <Button
-            title={Platform.OS === 'web' ? 'Reload' : Platform.OS === 'android' ? 'Download the update' : 'Check again'}
+            title={
+              Platform.OS === 'web'
+                ? 'Reload'
+                : Platform.OS !== 'android'
+                  ? 'Check again'
+                  : android.store
+                    ? 'Open Google Play'
+                    : 'Download the update'
+            }
             icon={Platform.OS === 'android' ? 'download-outline' : 'refresh-outline'}
             onPress={act}
             loading={busy}
@@ -55,7 +76,11 @@ export function UpdateApp() {
           {session ? <TextLink lead="Not your account?" label={'Sign\u00A0out'} onPress={signOut} /> : null}
         </>
       }>
-      {Platform.OS === 'android' ? (
+      {Platform.OS === 'android' && android.store ? (
+        <Text variant="footnote" tone="secondary">
+          Google Play opens at {name}. Tap Update there, then open {name} again.
+        </Text>
+      ) : Platform.OS === 'android' ? (
         <Text variant="footnote" tone="secondary">
           The download opens in your browser. Open the file when it has finished, then tap Update.
         </Text>

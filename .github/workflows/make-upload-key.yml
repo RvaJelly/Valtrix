@@ -1,0 +1,107 @@
+# Makes the Android upload key once, inside GitHub, so nobody needs Java on a PC and nobody ever sees the key or its
+# password. Started by hand: Actions, Make the Android upload key, Run workflow. store/PIPELINE.md has every step.
+#
+# It needs the SECRETS_WRITER secret: a fine-grained GitHub token for this repository only, with "Secrets: Read and
+# write" and a 1-day expiry. Without it, it stops at once with a note. Delete the token and the secret afterwards.
+#
+# What it does:
+#   - stops, changing nothing, if ANDROID_UPLOAD_KEYSTORE_B64 already exists (one upload key serves both apps; if it
+#     is ever lost or leaked, Google Play support resets it, and only then is the old secret deleted for a new one);
+#   - makes a 4096-bit RSA key, valid for about 27 years, with a random password that is hidden in the log;
+#   - saves ANDROID_UPLOAD_STORE_PASSWORD, ANDROID_UPLOAD_KEY_PASSWORD, ANDROID_UPLOAD_KEY_ALIAS and, last,
+#     ANDROID_UPLOAD_KEYSTORE_B64 as repository secrets (the values go in through stdin, never on a command line);
+#   - prints only the certificate's SHA-256 fingerprint, which is public: save it as the ANDROID_UPLOAD_SHA256
+#     repository variable; the run's summary also shows the certificate itself (public too), which Google Play asks
+#     for only if the upload key is ever reset;
+#   - destroys the key file on the runner.
+name: Make the Android upload key
+
+on:
+  workflow_dispatch:
+
+# GitHub's own token only reads the code; the secrets are written with SECRETS_WRITER.
+permissions:
+  contents: read
+
+concurrency:
+  group: make-upload-key
+  cancel-in-progress: false
+
+jobs:
+  key:
+    name: Make the upload key
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HAS_WRITER: ${{ secrets.SECRETS_WRITER != '' }}
+    steps:
+      - name: Check what is set up
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_WRITER }}
+        run: |
+          if [ "$HAS_WRITER" != true ]; then
+            echo "::notice title=Not set up yet::Nothing was made. Add the SECRETS_WRITER secret first (store/PIPELINE.md, the Android upload key)."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! names=$(gh secret list --repo "$GITHUB_REPOSITORY" --json name --jq '.[].name'); then
+            echo "::error title=The SECRETS_WRITER token can't read this repository's secrets::Make the token again for this repository only, with Secrets: Read and write, and save it as SECRETS_WRITER."
+            exit 1
+          fi
+          if printf '%s\n' "$names" | grep -qx ANDROID_UPLOAD_KEYSTORE_B64; then
+            echo "::warning title=There is already an upload key::Nothing was changed. One upload key serves both apps. Delete the SECRETS_WRITER secret and its token now."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+      - name: Make the key and save it as secrets
+        if: steps.check.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_WRITER }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir=$(mktemp -d)
+          trap 'find "$dir" -type f -exec shred -u {} +; rm -rf "$dir"' EXIT
+          keytool=$(command -v keytool || echo "$JAVA_HOME/bin/keytool")
+          PW=$(openssl rand -hex 24)
+          echo "::add-mask::$PW"
+          export PW
+          # A PKCS12 key store has one password for the store and the key, so both secrets get the same one.
+          "$keytool" -genkeypair -storetype PKCS12 -keystore "$dir/upload.p12" -alias upload -keyalg RSA \
+            -keysize 4096 -validity 10000 -dname "CN=Voltrix upload key" -storepass:env PW -keypass:env PW > /dev/null
+          # The public parts are read before anything is saved, so a failure here leaves no secret behind.
+          sha=$("$keytool" -list -v -keystore "$dir/upload.p12" -storepass:env PW -alias upload | sed -n 's/^[[:space:]]*SHA256: //p')
+          # The certificate is the public half of the key: Google Play asks for it only when an upload key is reset.
+          cert=$("$keytool" -exportcert -rfc -keystore "$dir/upload.p12" -storepass:env PW -alias upload)
+          if ! printf '%s' "$sha" | grep -Eqx '([0-9A-F]{2}:){31}[0-9A-F]{2}'; then
+            echo "::error title=Nothing was saved::The new key's fingerprint couldn't be read. Run the workflow again."
+            exit 1
+          fi
+          case "$cert" in
+            "-----BEGIN CERTIFICATE-----"*"-----END CERTIFICATE-----") ;;
+            *) echo "::error title=Nothing was saved::The new key's certificate couldn't be read. Run the workflow again."; exit 1 ;;
+          esac
+          printf '%s' "$PW" | gh secret set ANDROID_UPLOAD_STORE_PASSWORD --repo "$GITHUB_REPOSITORY"
+          printf '%s' "$PW" | gh secret set ANDROID_UPLOAD_KEY_PASSWORD --repo "$GITHUB_REPOSITORY"
+          printf '%s' upload | gh secret set ANDROID_UPLOAD_KEY_ALIAS --repo "$GITHUB_REPOSITORY"
+          # Last, because its presence is what says "the key exists".
+          base64 -w0 "$dir/upload.p12" | gh secret set ANDROID_UPLOAD_KEYSTORE_B64 --repo "$GITHUB_REPOSITORY"
+          echo "The upload key is saved. Its fingerprint (public) is:"
+          echo "SHA256: $sha"
+          {
+            echo "The upload key is saved as four repository secrets."
+            echo ""
+            echo "Save this fingerprint as the repository variable ANDROID_UPLOAD_SHA256:"
+            echo ""
+            echo "    $sha"
+            echo ""
+            echo "Then delete the SECRETS_WRITER secret and its token."
+            echo ""
+            echo "Only if Google Play is resetting the upload key: copy the certificate below into Notepad, save it as upload_certificate.pem, and upload that file in Play Console. It is public."
+            echo ""
+            echo '```'
+            printf '%s\n' "$cert"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

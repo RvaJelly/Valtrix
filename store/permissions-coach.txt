@@ -1,0 +1,49 @@
+# The Android permissions a store build of Voltrix Coach may ask for. Each was checked against the code that uses it, and the
+# Google Play Data safety answers (data-safety.md) rely on this list. The store workflow reads the finished app and
+# stops when it asks for anything not listed here (scripts/store-check.mjs permissions).
+#
+# One permission per line; {package} stands for the app's id; everything after # is a note.
+# Permissions the app must never have are blocked in apps/coach/config/stores.js, with the reasons.
+
+# Using Voltrix
+android.permission.INTERNET                                   # Talking to Voltrix's servers.
+android.permission.ACCESS_NETWORK_STATE                       # Knowing when the phone is offline (images, Firebase).
+android.permission.CAMERA                                     # Photos, videos, food barcodes and video calls.
+android.permission.RECORD_AUDIO                               # Calls, and sound on recorded videos.
+android.permission.MODIFY_AUDIO_SETTINGS                      # Switching between earpiece and speaker in calls.
+android.permission.ACCESS_COARSE_LOCATION                     # Approximate location only (about 1 km); precise is blocked.
+android.permission.USE_BIOMETRIC                              # Unlocking the app with a fingerprint or face.
+android.permission.USE_FINGERPRINT                            # The same, on Android 9 and earlier.
+android.permission.VIBRATE                                    # Taps you can feel, and the rest timer's buzz.
+android.permission.WRITE_EXTERNAL_STORAGE                     # Saving a video to the gallery, Android 12 and earlier only.
+
+# Notifications
+android.permission.POST_NOTIFICATIONS                        # Asking to show notifications (Android 13 and later).
+android.permission.SCHEDULE_EXACT_ALARM                       # Rest timer and reminders on time, not minutes late.
+android.permission.RECEIVE_BOOT_COMPLETED                     # Keeping set reminders after the phone restarts.
+android.permission.WAKE_LOCK                                  # Firebase delivering a notification while the phone sleeps.
+com.google.android.c2dm.permission.RECEIVE                    # Receiving notifications from Firebase.
+android.permission.READ_APP_BADGE                             # The unread count on the app icon (Samsung and others).
+com.sec.android.provider.badge.permission.READ                # The unread count on older launchers, from here down.
+com.sec.android.provider.badge.permission.WRITE
+com.htc.launcher.permission.READ_SETTINGS
+com.htc.launcher.permission.UPDATE_SHORTCUT
+com.sonyericsson.home.permission.BROADCAST_BADGE
+com.sonymobile.home.permission.PROVIDER_INSERT_BADGE
+com.anddoes.launcher.permission.UPDATE_COUNT
+com.majeur.launcher.permission.UPDATE_BADGE
+com.huawei.android.launcher.permission.CHANGE_BADGE
+com.huawei.android.launcher.permission.READ_SETTINGS
+com.huawei.android.launcher.permission.WRITE_SETTINGS
+com.oppo.launcher.permission.READ_SETTINGS
+com.oppo.launcher.permission.WRITE_SETTINGS
+me.everything.badger.permission.BADGE_COUNT_READ
+me.everything.badger.permission.BADGE_COUNT_WRITE
+
+# Added by Android's own libraries
+{package}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION            # Android's private signal inside the app itself.
+com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE  # Google Play's install referrer.
+# A normal permission with no store form. No library in today's build asks for it; it is listed so a media library
+# update that adds it alone doesn't stop a release. Its typed forms (FOREGROUND_SERVICE_MEDIA_PLAYBACK and the
+# others), which Google Play does ask about, are not allowed.
+android.permission.FOREGROUND_SERVICE

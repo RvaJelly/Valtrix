@@ -16,6 +16,8 @@ Everything the Google Play, Apple App Store and Microsoft Store forms ask for, i
 | `review-notes.md`   | Notes for the people who review the apps, with the demo accounts and where to find each feature.                                                                                                     |
 | `countries.md`      | Where to list the apps, now and later.                                                                                                                                                               |
 | `check.mjs`         | Checks every length limit and store rule, that each proof in `claims.md` still holds, and that the numbers match the apps. Run `node store/check.mjs` after any change to the text or the apps.      |
+| `PIPELINE.md`       | How the store builds are made and sent, and the steps to set them up, click by click.                                                                                                                |
+| `permissions-*.txt` | The Android permissions each app may ask for. A store build that asks for anything else stops.                                                                                                       |
 
 ## What to paste where
 
@@ -59,7 +61,7 @@ To print any one field ready to copy, run for example `node store/check.mjs --pr
 3. **Developer accounts as a company.** So the stores show "Voltrix (Pty) Ltd" instead of your own name, sign up to Google Play and Apple as an organisation. Both ask for the company's D-U-N-S number (a business ID from Dun & Bradstreet).
 4. **Demo accounts for the reviewers.** Make one demo trainer and one demo client, as described at the top of `review-notes.md`, and fill in the details there.
 5. **Countries.** South Africa first, then worldwide after the worldwide release, as in `countries.md`.
-6. **Before you submit,** these must be done by other packages: the website pages for privacy, support and account deletion are live (R2); the coach app no longer shows a price or trial (R11); store builds no longer send people to the Android download on GitHub, from the update screen or the trainer's invite (R1, R3, R11), because Google Play only allows updates through Play; the iPhone privacy manifest and the web app manifest exist (R1); and the small app settings changes listed for R1.
+6. **Before you submit,** these must be done by other packages: the website pages for privacy, support and account deletion are live (R2); the coach app no longer shows a price or trial (R11); and store builds no longer send people to the Android download on GitHub from the trainer's invite (R3, R11), because Google Play only allows updates through Play. The update screen already sends store builds to Google Play, and the iPhone privacy manifest, the web app manifest and the app settings the stores need are in place (R1).
 7. **After launch,** look at reports at least once a day. Apple expects reports about posts to be dealt with quickly (usually within 24 hours).
 8. **Screenshots** and Google Play's feature graphic are made separately; they aren't in this pack.
 

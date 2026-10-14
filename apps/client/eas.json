@@ -11,7 +11,13 @@
       }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "VOLTRIX_STORE_BUILD": "1"
+      },
+      "ios": {
+        "resourceClass": "default"
+      }
     }
   },
   "submit": {

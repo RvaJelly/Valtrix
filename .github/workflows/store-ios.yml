@@ -1,0 +1,152 @@
+# Builds both iPhone apps on Expo's servers (EAS Build, no Mac needed) and sends them to App Store Connect, where
+# they appear in TestFlight about an hour later. Started by hand: Actions, Store builds (iPhone), Run workflow.
+# Main only.
+#
+# Until it is set up it stops at once, with a note saying what is missing (store/PIPELINE.md has the steps):
+#   - the EXPO_TOKEN secret (an Expo access token);
+#   - the App Store Connect API key: the ASC_API_KEY_P8, ASC_KEY_ID and ASC_ISSUER_ID secrets (the same key is also
+#     added in Expo, for the upload to Apple);
+#   - the APPLE_TEAM_ID variable;
+#   - in the repository: each app's Expo account and project id (owner and extra.eas.projectId in app.json) and its
+#     App Store Connect app id (submit.production.ios.ascAppId in eas.json). They are public; Ryan sends them and
+#     they are added by a normal change.
+#
+# Before anything goes to Expo, each app is prepared here as Expo will prepare it, and checked: the privacy manifest
+# matches store/app-privacy.md and lists every API the libraries use, the export answer is "no non-exempt
+# encryption", the app is for iPhone only, and it has the push entitlement. Expo then builds with the production
+# profile in eas.json (VOLTRIX_STORE_BUILD=1, the build number counted up by Expo) and uploads to Apple.
+name: Store builds (iPhone)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-ios
+  cancel-in-progress: false
+
+jobs:
+  ready:
+    name: Ready check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    env:
+      HAS_EXPO: ${{ secrets.EXPO_TOKEN != '' }}
+      HAS_ASC: ${{ secrets.ASC_API_KEY_P8 != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' }}
+      HAS_TEAM: ${{ vars.APPLE_TEAM_ID != '' }}
+      ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check what is set up
+        id: check
+        run: |
+          missing=()
+          [ "$HAS_EXPO" = true ] || missing+=("the EXPO_TOKEN secret")
+          [ "$HAS_ASC" = true ] || missing+=("the App Store Connect key (ASC_API_KEY_P8, ASC_KEY_ID and ASC_ISSUER_ID secrets)")
+          [ "$HAS_TEAM" = true ] || missing+=("the APPLE_TEAM_ID variable")
+          for app in client coach; do
+            ids=$(node -e "
+              const app = require('./apps/$app/app.json').expo;
+              const eas = require('./apps/$app/eas.json');
+              const gaps = [];
+              if (!app.owner || !app.extra?.eas?.projectId) gaps.push('the Expo project id');
+              if (!eas.submit?.production?.ios?.ascAppId) gaps.push('the App Store Connect app id');
+              process.stdout.write(gaps.join(' and '));
+            ")
+            [ -z "$ids" ] || missing+=("$ids for $app in the repository")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            list=$(printf '%s, ' "${missing[@]}")
+            echo "::notice title=Store builds (iPhone) aren't set up yet::Nothing was built. Still needed: ${list%, }. store/PIPELINE.md has the steps."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [ "$ON_MAIN" != true ]; then
+            echo "::notice title=Store builds come from main only::Nothing was built. Run this workflow on main."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    name: Build ${{ matrix.app }}
+    needs: ready
+    if: needs.ready.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [coach, client]
+    env:
+      VOLTRIX_STORE_BUILD: '1'
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/${{ matrix.app }}/package-lock.json
+      # A store build is for everyone, so it stops while the business details in the legal text are empty (ECTA s43).
+      - name: Check the business details
+        env:
+          FILE: apps/${{ matrix.app }}/src/components/legal/legal-content.ts
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const file = process.env.FILE;
+          const text = fs.readFileSync(require('path').join(process.env.GITHUB_WORKSPACE, file), 'utf8');
+          const block = (text.split('export const BUSINESS')[1] || '').split('};')[0];
+          const empty = ['name', 'address', 'email'].filter((k) => new RegExp('\\b' + k + ': null\\b').test(block));
+          if (!block) console.log(`::error file=${file},title=Business details not found::BUSINESS is missing from ${file}.`);
+          else if (empty.length)
+            console.log(
+              `::error file=${file},title=Business details are empty::BUSINESS ${empty.join(', ')} ${empty.length > 1 ? 'are' : 'is'} null. Fill them in before a store build.`,
+            );
+          else console.log('Business name, address and email are filled in.');
+          if (!block || empty.length) process.exit(1);
+          EOF
+      - run: npm ci
+      - name: Prepare and check the iPhone project
+        run: |
+          npx expo prebuild --platform ios --no-install
+          node ../../scripts/store-check.mjs ios --app ${{ matrix.app }} --dir ios
+          node ../../scripts/store-check.mjs privacy --app ${{ matrix.app }}
+          # Expo prepares its own copy from app.json and config/, as here; this one was only for the checks.
+          rm -rf ios
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: 24.7.0
+          token: ${{ secrets.EXPO_TOKEN }}
+          packager: npm
+      # The App Store Connect key lets Expo make and renew the signing certificate and profile without a login. It is
+      # written to a file only the runner can read, and removed after.
+      - name: Start the build on Expo
+        env:
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          EXPO_APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          EXPO_APPLE_TEAM_TYPE: COMPANY_OR_ORGANIZATION
+        run: |
+          umask 077
+          export EXPO_ASC_API_KEY_PATH="$RUNNER_TEMP/asc-api-key.p8"
+          printf '%s\n' "$ASC_API_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
+          eas build --platform ios --profile production --non-interactive --no-wait --auto-submit
+          echo "${{ matrix.app }}: building on Expo; it goes to TestFlight by itself when done (about an hour). Follow it on expo.dev, Builds." >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove the App Store Connect key from the runner
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/asc-api-key.p8" ]; then shred -u "$RUNNER_TEMP/asc-api-key.p8"; fi

@@ -83,5 +83,5 @@ How Apple counts things:
 - **Notifications on iPhone** go from Voltrix's server straight to Apple's push service (package R10). The push token is a Device ID, which is already declared, so nothing above changes.
 - **Face ID and Touch ID** happen on the iPhone. Voltrix never receives a face or fingerprint, so nothing is declared for them.
 - **Why Search History differs from Google:** Google counts anything that leaves the phone, so `data-safety.md` declares food lookups. Apple counts only what Voltrix, or code from another company inside the app, can keep. Food lookups go straight to Open Food Facts, which has no code in the app, so they are not declared here.
-- **The iPhone privacy manifest** (`PrivacyInfo.xcprivacy`, made by package R1) must list the same data types as this page, with tracking off.
+- **The iPhone privacy manifest** (`PrivacyInfo.xcprivacy`) is made from each app's `config/stores.js`. It lists the same data types as this page, with tracking off, and `node scripts/store-check.mjs privacy` checks that the two still agree.
 - **Correction to the design notes:** the design (§2.9) put chat messages under "Other User Content" and left out Sensitive Info. The table above uses Apple's own types: "Emails or Text Messages", and Sensitive Info for the pregnancy question.

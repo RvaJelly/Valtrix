@@ -4,7 +4,9 @@
 #   https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix-coach.apk
 #   https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix.apk
 # These are test builds signed with the standard Expo test key. Google Play and the
-# App Store get their own signed builds later.
+# App Store get their own signed builds (store-android.yml, store-ios.yml). Once the first
+# Google Play build is out, the links above serve that build, and these test-key builds
+# go to debug-<n> releases instead, never the "latest" download.
 # The repository is public, so these downloads are public too: anyone with the link can install
 # them. Share the links only with the named test group until the business details are filled in.
 #
@@ -130,6 +132,20 @@ jobs:
         run: |
           notes="Voltrix Coach (voltrix-coach.apk) is the trainer app and Voltrix (voltrix.apk) is the client app. Open the file on an Android phone to install it."
           if [ "$PUBLIC" != true ]; then notes="Test build for the Voltrix test group only. $notes"; fi
+          # Once the store workflow has published a Google Play build (a store-<n> release), that build is the
+          # "latest" download, and these test-key builds never replace it: they are kept as debug-<n> releases.
+          if ! store=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/store-" --jq 'length'); then
+            echo "::error title=Couldn't check for Google Play builds::Nothing was published. Run the workflow again."
+            exit 1
+          fi
+          if [ "$store" != 0 ]; then
+            notes="Signed with the test key, not the Google Play key: installing it over a Google Play install needs an uninstall first. $notes"
+            gh release create "debug-${GITHUB_RUN_NUMBER}" apks/*.apk \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title "Android test-key apps, build ${GITHUB_RUN_NUMBER}" \
+              --notes "$notes"
+            exit 0
+          fi
           gh release create "android-${GITHUB_RUN_NUMBER}" apks/*.apk \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
             --title "Android apps, build ${GITHUB_RUN_NUMBER}" \

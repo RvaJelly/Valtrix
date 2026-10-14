@@ -1,5 +1,5 @@
 import * as Clipboard from 'expo-clipboard';
-import { useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Platform, View } from 'react-native';
 
 import { InviteCard } from '@/components/invite-card';
@@ -30,12 +30,17 @@ type CodeAnswer = Invite | { already_connected: true } | null;
 // For people a trainer reached on WhatsApp: they type (or paste) the 8-character code from the
 // message, then see the trainer's invite with everything the trainer will see, and accept it or
 // leave it for now. onJoined runs once they are connected, so the screen behind loads again.
+//
+// With `code` (from an invite link, or pasted on Home) the sheet opens with it filled in and checks it at
+// once. Then "already connected" isn't an error: the sheet closes with a short note instead.
 export function InviteCodeSheet({
   visible,
+  code,
   onClose,
   onJoined,
 }: {
   visible: boolean;
+  code?: string | null;
   onClose: () => void;
   onJoined: () => void;
 }) {
@@ -44,12 +49,15 @@ export function InviteCodeSheet({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [invite, setInvite] = useState<Invite | null>(null);
-  // Each opening starts with an empty code.
-  const [shownFor, setShownFor] = useState(visible);
-  if (visible !== shownFor) {
-    setShownFor(visible);
-    if (visible) {
-      setText('');
+  // Each opening starts afresh: empty, or with the code it was opened with (kept while the sheet slides away).
+  const openedFor = visible ? (code ?? '') : null;
+  const [shownFor, setShownFor] = useState<string | null>(null);
+  const [openedWith, setOpenedWith] = useState<string | null>(null);
+  if (openedFor !== shownFor) {
+    setShownFor(openedFor);
+    if (openedFor !== null) {
+      setOpenedWith(openedFor || null);
+      setText(formatCode(openedFor));
       setError(null);
       setBusy(false);
       setInvite(null);
@@ -83,18 +91,26 @@ export function InviteCodeSheet({
     else setError(EMPTY_CLIPBOARD);
   }
 
-  async function next() {
-    if (!ready || busy) return;
+  function next() {
+    if (ready && !busy) check(text, false);
+  }
+
+  // `opened`: the code the sheet was opened with, checked without a tap.
+  async function check(value: string, opened: boolean) {
     const mine = ++asked.current;
     setBusy(true);
     setError(null);
     try {
-      const answer = await callRpc<CodeAnswer>('invite_by_code', { p_code: normalizeCode(text) });
+      const answer = await callRpc<CodeAnswer>('invite_by_code', { p_code: normalizeCode(value) });
       if (mine !== asked.current) return;
       const found = answer.data;
       if (answer.missing) fail(OLD_DATABASE);
       else if (!found) fail(NO_MATCH);
-      else if ('already_connected' in found) fail(ALREADY);
+      else if ('already_connected' in found && opened) {
+        close();
+        toast(ALREADY);
+        return;
+      } else if ('already_connected' in found) fail(ALREADY);
       else setInvite(found);
     } catch (e) {
       // The database's own sentences: "Confirm your email first…", "Too many tries…".
@@ -102,6 +118,13 @@ export function InviteCodeSheet({
     }
     if (mine === asked.current) setBusy(false);
   }
+
+  const checkOpened = useEffectEvent((value: string) => {
+    if (isCode(value)) check(value, true);
+  });
+  useEffect(() => {
+    if (visible && code) checkOpened(code);
+  }, [visible, code]);
 
   function answered(joined: boolean) {
     const first = invite ? invite.trainer_name?.split(' ')[0] || trainerTitle(invite) : null;
@@ -118,7 +141,9 @@ export function InviteCodeSheet({
       ) : (
         <>
           <Text variant="callout" tone="secondary">
-            It’s in the WhatsApp message from your trainer: 8 letters and numbers.
+            {openedWith
+              ? 'The code from your trainer’s invite.'
+              : 'It’s in the WhatsApp message from your trainer: 8 letters and numbers.'}
           </Text>
           <View style={{ gap: Spacing.two }}>
             <View style={styles.fieldRow}>

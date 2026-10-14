@@ -2,10 +2,14 @@ import { router } from 'expo-router';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { InvitePaste } from '@/components/invite-paste';
 import { Logo } from '@/components/logo';
-import { Button, Text, TextLink } from '@/components/ui';
+import { Button, Card, IconTile, Notice, Text, TextLink } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
-import { Colors, Fonts, Layout, Spacing, themed } from '@/constants/theme';
+import { Colors, Fonts, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { formatCode } from '@/lib/invite-code';
+import { BROKEN_INVITE } from '@/lib/invite-link';
+import { dismissBrokenInvite, savePendingInvite, usePendingInvite } from '@/lib/pending-invite';
 
 const HIGHLIGHTS = [
   { title: 'Your sessions', text: 'Every booking, with a reminder.' },
@@ -15,6 +19,8 @@ const HIGHLIGHTS = [
 
 export default function Welcome() {
   const wide = useWindowDimensions().width >= Layout.wide;
+  // A trainer's invite that came with a link (or was pasted below) waits here until the person is signed in.
+  const { invite, broken } = usePendingInvite();
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       {/* A faint Rising V behind everything: atmosphere without photos. It runs off the right and
@@ -34,25 +40,60 @@ export default function Welcome() {
           </Text>
         </View>
 
-        <View style={[styles.list, !wide && styles.listLow]}>
-          {HIGHLIGHTS.map((h, i) => (
-            <View key={h.title} style={styles.item}>
-              <Text style={styles.number}>{String(i + 1).padStart(2, '0')}</Text>
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text variant="rowTitle">{h.title}</Text>
-                <Text variant="callout" tone="secondary">
-                  {h.text}
-                </Text>
+        {invite ? null : (
+          <View style={[styles.list, !wide && styles.listLow]}>
+            {HIGHLIGHTS.map((h, i) => (
+              <View key={h.title} style={styles.item}>
+                <Text style={styles.number}>{String(i + 1).padStart(2, '0')}</Text>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text variant="rowTitle">{h.title}</Text>
+                  <Text variant="callout" tone="secondary">
+                    {h.text}
+                  </Text>
+                </View>
               </View>
-            </View>
-          ))}
-        </View>
+            ))}
+          </View>
+        )}
       </ScrollView>
 
       {/* The two ways in stay on screen, whatever the phone's height. */}
       <View style={styles.footer}>
+        {/* A trainer's invite (or the note about a broken invite link) sits with the buttons, so it shows on
+            any phone, however short or with however large text, without scrolling. */}
+        {invite ? (
+          <Card style={[styles.invite, styles.aboveButtons]} testID="welcome-invite">
+            <View style={styles.inviteTop}>
+              <IconTile icon="mail-open-outline" color={Colors.accentText} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text variant="headline">Your trainer’s invite is ready</Text>
+                <Text variant="callout" tone="secondary">
+                  Create your account or sign in, and it opens on Home.
+                </Text>
+              </View>
+            </View>
+            <View style={styles.codeRow}>
+              <Text variant="label" tone="secondary">
+                Invite code
+              </Text>
+              <Text style={styles.code} testID="welcome-invite-code" selectable>
+                {formatCode(invite.code)}
+              </Text>
+            </View>
+          </Card>
+        ) : broken ? (
+          <View style={styles.aboveButtons} testID="welcome-invite-broken">
+            <Notice action={{ label: 'OK', onPress: dismissBrokenInvite, testID: 'welcome-invite-broken-ok' }}>
+              {BROKEN_INVITE}
+            </Notice>
+          </View>
+        ) : null}
         <Button title="Create your account" onPress={() => router.push('/sign-up')} />
         <Button title="I already have an account" variant="secondary" onPress={() => router.push('/sign-in')} />
+        {/* The invite page copied the code, for a phone the link couldn't carry it to. */}
+        {invite ? null : (
+          <InvitePaste onCode={(code) => savePendingInvite(code, null, 'paste')} testID="welcome-paste" />
+        )}
         {/* Trainers use the same login here as in Voltrix Coach. */}
         <TextLink
           lead="Personal trainer?"
@@ -102,6 +143,37 @@ const styles = themed(() => ({
   // On a phone the list sits just above the buttons and the spare room goes under the headline.
   listLow: {
     marginTop: 'auto',
+  },
+  // A trainer’s invite, in place of the list.
+  invite: {
+    gap: Spacing.gutter,
+  },
+  // The invite, or the note, a little apart from the buttons under it.
+  aboveButtons: {
+    marginBottom: Spacing.two,
+  },
+  inviteTop: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: Spacing.three,
+  },
+  codeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+    paddingTop: Spacing.three,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: Colors.border,
+  },
+  code: {
+    ...Tabular,
+    fontFamily: Fonts.displaySemi,
+    fontSize: 22,
+    lineHeight: 28,
+    letterSpacing: 1.5,
+    color: Colors.text,
   },
   tagline: {
     marginTop: Spacing.three,

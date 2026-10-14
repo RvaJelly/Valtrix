@@ -67,11 +67,8 @@ export type MyPack = {
 
 const num = (v: unknown) => (v == null ? null : Number(v));
 
-// What the trainer allows this person, or null on an older database (no booking in the app yet).
-export async function loadBookingInfo(trainerId: string): Promise<BookingInfo | null> {
-  const answer = await callRpc<BookingInfo | null>('booking_info', { p_trainer: trainerId });
-  if (answer.missing || !answer.data) return null;
-  const d = answer.data;
+// One trainer's answer as the screens read it: numbers as numbers, no reason as null.
+function readInfo(d: BookingInfo): BookingInfo {
   return {
     ...d,
     reason: d.reason ?? null,
@@ -82,6 +79,66 @@ export async function loadBookingInfo(trainerId: string): Promise<BookingInfo | 
     step_minutes: num(d.step_minutes),
     max_ahead: num(d.max_ahead),
   };
+}
+
+// What the trainer allows this person, or null on an older database (no booking in the app yet).
+export async function loadBookingInfo(trainerId: string): Promise<BookingInfo | null> {
+  const answer = await callRpc<BookingInfo | null>('booking_info', { p_trainer: trainerId });
+  if (answer.missing || !answer.data) return null;
+  return readInfo(answer.data);
+}
+
+export type BookingInfos = Record<string, BookingInfo>;
+
+// The database has no my_booking_infos() yet: once it says so, this app run asks each trainer instead.
+let infosMissing = false;
+
+// What every one of the person's trainers allows them, by trainer id, in one call: the same answers as
+// booking_info() for each trainer my_trainers_v2() lists, archived links left out. Null on a database that
+// doesn't have it yet (ask each trainer with loadBookingInfosOf). Throws when it fails or answers something else
+// than agreed (then each trainer is asked, as before).
+export async function loadBookingInfos(): Promise<BookingInfos | null> {
+  if (infosMissing) return null;
+  const answer = await callRpc<unknown>('my_booking_infos');
+  if (answer.missing) {
+    infosMissing = true;
+    return null;
+  }
+  const data = answer.data;
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('my_booking_infos: no answers');
+  const infos: BookingInfos = {};
+  for (const [id, info] of Object.entries(data as Record<string, unknown>)) {
+    // No answer for a trainer leaves them out, as booking_info() answering nothing does.
+    if (info === null) continue;
+    if (typeof info !== 'object' || Array.isArray(info)) throw new Error('my_booking_infos: an odd answer');
+    infos[id] = readInfo(info as BookingInfo);
+  }
+  return infos;
+}
+
+// The same, one call per trainer (an older database, or when the one call failed). A trainer whose answer
+// couldn't load is left out.
+export async function loadBookingInfosOf(trainerIds: string[]): Promise<BookingInfos> {
+  const ids = [...new Set(trainerIds)];
+  const answers = await Promise.all(ids.map((id) => loadBookingInfo(id).catch(() => null)));
+  const infos: BookingInfos = {};
+  ids.forEach((id, i) => {
+    const info = answers[i];
+    if (info) infos[id] = info;
+  });
+  return infos;
+}
+
+// What each of the trainers allows: one call for all of them, or, on an older database or when that call
+// failed, one per trainer once `linked` (the person's trainers) is in. Undefined when it couldn't load.
+export async function loadInfosFor(
+  linked: Promise<{ trainer_id: string }[] | null>,
+): Promise<BookingInfos | undefined> {
+  const all = await loadBookingInfos().catch(() => undefined);
+  if (all) return all;
+  const trainers = await linked;
+  if (!trainers) return undefined;
+  return loadBookingInfosOf(trainers.map((t) => t.trainer_id));
 }
 
 // Open start times from `from` (the trainer's day) for `days` days (1 to 31), for a session of `minutes`.

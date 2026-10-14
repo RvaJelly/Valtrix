@@ -44,13 +44,15 @@ import {
 } from '@/components/ui';
 import { WaitingSheet } from '@/components/waiting-sheet';
 import { BRAND, Colors, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { firstOf, packForDay } from '@/lib/book-times';
 import {
-  loadBookingInfo,
+  loadInfosFor,
   loadMyPacks,
   loadMyTimeRequests,
   type BookingInfo,
+  type BookingInfos,
   type MyPack,
   type MyTimeRequest,
 } from '@/lib/booking';
@@ -58,13 +60,14 @@ import { useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { ago, longDate, relative, shortDate, timeRange } from '@/lib/format';
+import { steadyNow } from '@/lib/fresh-rule';
 import { haptic } from '@/lib/haptics';
 import type { HealthForm } from '@/lib/health';
 import { loadMyForm } from '@/lib/my-health';
 import { pruneOldNews } from '@/lib/news';
 import { loadSeen, loadStories, type StoryGroup } from '@/lib/posts';
 import { refreshReminders } from '@/lib/reminders';
-import { serial, type Current } from '@/lib/serial';
+import { serial, serialLoad, type Current } from '@/lib/serial';
 import { addDays, dayKey, endOf, formatDay, loadSessions, trainerName, type Session } from '@/lib/sessions';
 import { loadToday, mergeToday, type TodayData } from '@/lib/today';
 import {
@@ -79,6 +82,7 @@ import {
   type PublicTrainer,
   type Trainer,
 } from '@/lib/trainers';
+import { useVisits } from '@/lib/visits';
 
 // When the health card was put away ("Not now"): it stays away for 30 days.
 const HEALTH_HIDDEN_KEY = 'voltrix.healthCardHiddenAt';
@@ -123,36 +127,126 @@ async function loadEveryone(): Promise<PublicTrainer[]> {
   return [...listed.filter((t) => t.accepting_clients), ...listed.filter((t) => !t.accepting_clients)];
 }
 
-// The trainers the person has, and what each allows them in the app.
-async function loadLinked() {
-  const linked = await loadTrainers().catch(() => null);
-  if (!linked) return { linked, infos: null };
-  const answers = await Promise.all(linked.map((t) => loadBookingInfo(t.trainer_id).catch(() => null)));
-  const infos: Record<string, BookingInfo> = {};
-  linked.forEach((t, i) => {
-    const info = answers[i];
-    if (info) infos[t.trainer_id] = info;
-  });
-  return { linked, infos };
+// The trainer directory (Trainers on Voltrix) is kept this long between Home's loads. A link that starts or
+// ends, pull to refresh, Try again, and a visit to a place where someone can be blocked load it again at once.
+const DIRECTORY_FOR = 5 * 60_000;
+
+// The directory kept between loads: what it was, when it was asked for, and for whom. A drop also stops an
+// answer still on its way from being kept.
+const directory: { kept: { list: PublicTrainer[]; at: number; user: string | undefined } | null; drops: number } = {
+  kept: null,
+  drops: 0,
+};
+
+function dropDirectory() {
+  directory.kept = null;
+  directory.drops += 1;
 }
+
+async function directoryFor(user: string | undefined): Promise<PublicTrainer[]> {
+  const kept = directory.kept;
+  if (kept && kept.user === user && steadyNow() - kept.at < DIRECTORY_FOR) return kept.list;
+  const drops = directory.drops;
+  const at = steadyNow();
+  const list = await loadEveryone();
+  if (directory.drops === drops) directory.kept = { list, at, user };
+  return list;
+}
+
+// Home loads again when it shows, or the app comes back, only when what it shows is more than 30 seconds old,
+// news of these kinds came while it was hidden (or was missed while the live connection was down), or the
+// person went somewhere that may have changed it (lib/visits.ts). Pull to refresh, Try again and Home's own
+// cards and sheets load at once.
+const HOME_KINDS = ['link', 'session', 'news'];
+// The Today card: a trainer changed the plan or replied to a check-in.
+const TODAY_KINDS = ['plan', 'progress'];
+
+// Pages that only show things or change nothing Home shows.
+const SETTINGS_READ = [
+  'settings/index',
+  'settings/appearance',
+  'settings/units',
+  'settings/help',
+  'settings/legal/[doc]',
+  'settings/privacy-policy',
+  'settings/notifications',
+  'settings/calendar',
+  'settings/messages',
+  'rules',
+];
+// Places that can't change Home's trainers, invites, sessions, stories, booking, requests and health card. Any
+// other place (asking for a time, a request to train, the health form, a story seen or posted, Plan's sheets,
+// someone blocked, a new screen) makes Home load again when it shows.
+const HOME_SAFE = new Set([
+  ...SETTINGS_READ,
+  '(tabs)/chats',
+  '(tabs)/nutrition',
+  'nutrition/custom',
+  'nutrition/scan',
+  'nutrition/search',
+  'habits',
+  'progress/index',
+  'progress/check-in',
+  'progress/photos',
+  'workouts/[id]',
+  'workouts/history',
+  'workouts/live',
+  'workouts/log/[id]',
+  'call',
+  'trainers/index',
+]);
+// Places that can't change the Today card: today's workouts, food, habits, check-in and a workout on the phone.
+const TODAY_SAFE = new Set([
+  ...SETTINGS_READ,
+  'settings/profile',
+  '(tabs)/chats',
+  'call',
+  'book',
+  'health',
+  'posts/new',
+  'trainers/index',
+]);
+// Places where nobody can be blocked or hidden, so the directory stays as it was.
+const DIRECTORY_SAFE = new Set([
+  ...HOME_SAFE,
+  'settings/profile',
+  '(tabs)/plan',
+  'book',
+  'health',
+  'posts/new',
+  'sessions',
+]);
 
 // Home's loads overlap (focus, coming back to the app, live news), so they run one at a
 // time, in order: an older answer can't bring back an invite a newer one removed. A load
 // asked to refresh reminders leaves that to the next load that gets the sessions (a newly
 // linked trainer may have sessions booked already).
-// `now` starts a fresh load straight away when the person asked for it (see serial).
+// `now` starts a fresh load straight away when the person asked for it (see serial). It answers
+// whether the trainers and sessions loaded (by this load, or a newer one it waited for).
 function loadsInOrder(loadOnce: (current: Current) => Promise<boolean>) {
-  let wantReminders = false;
+  // The first load sets the reminders.
+  let wantReminders = true;
+  let ok = false;
   const inOrder = serial(async (current) => {
-    if ((await loadOnce(current)) && wantReminders) {
+    ok = false;
+    const loaded = await loadOnce(current);
+    if (current(false)) ok = loaded;
+    if (loaded && wantReminders) {
       wantReminders = false;
       refreshReminders();
     }
   });
-  return (reminders = true, now = false) => {
+  const load = async (reminders = true, now = false) => {
     if (reminders) wantReminders = true;
-    return inOrder(now);
+    await inOrder(now);
+    return ok;
   };
+  // The next load that gets the sessions also sets the reminders again.
+  return Object.assign(load, {
+    askReminders: () => {
+      wantReminders = true;
+    },
+  });
 }
 
 export default function Home() {
@@ -189,35 +283,44 @@ export default function Home() {
   }, []);
 
   // The Today card loads on its own, so the rest of Home never waits for it. A part that
-  // fails keeps the last answer for the same day.
+  // fails keeps the last answer for the same day. It answers whether every part loaded.
   const [today, setToday] = useState<TodayData | null>(null);
   const userId = session?.user.id;
   const loadTodayInOrder = useMemo(
     () =>
-      serial(async (current) => {
-        if (!userId) return;
+      serialLoad(async (current) => {
+        if (!userId) return false;
         const t = await loadToday(userId).catch(() => null);
-        if (t && current()) setToday((old) => mergeToday(old, t));
+        if (!t || !current()) return false;
+        setToday((old) => mergeToday(old, t));
+        return Boolean(t.plan && t.nutrition && t.habits && t.targets && t.checkIns);
       }),
     [userId],
   );
-  const todayChanged = useCallback(() => loadTodayInOrder(true), [loadTodayInOrder]);
 
   // Each part loads on its own, so stories and trainers still show when the sessions
-  // can't be loaded, and a failed refresh keeps what was already on screen. True when the
-  // trainers and sessions loaded and were shown.
-  const loadOnce = useCallback(async (current: Current) => {
-    const start = new Date();
-    const monthStart = new Date(start.getFullYear(), start.getMonth(), 1);
-    // Old news is tidied once a day.
-    pruneOldNews();
-    // Booking, request and health calls answer undefined when they fail, so what was shown stays.
-    const [{ linked: trainers, infos }, invites, sessions, everyone, stories, seen, requests, packs, asks, health] =
-      await Promise.all([
-        loadLinked(),
+  // can't be loaded, and a failed refresh keeps what was already on screen. Home draws as
+  // soon as these are in; the Book buttons come when the booking info lands, if it is later.
+  // True when the trainers and sessions loaded and were shown.
+  const loadOnce = useCallback(
+    async (current: Current) => {
+      const start = new Date();
+      const monthStart = new Date(start.getFullYear(), start.getMonth(), 1);
+      // Old news is tidied once a day.
+      pruneOldNews();
+      const everyoneAsked = directoryFor(userId).catch(() => null);
+      const trainersAsked = loadTrainers().catch(() => null);
+      const booking: { done: boolean; infos: BookingInfos | undefined } = { done: false, infos: undefined };
+      const bookingAsked = loadInfosFor(trainersAsked).then((infos) => {
+        booking.done = true;
+        booking.infos = infos;
+      });
+      // Booking, request and health calls answer undefined when they fail, so what was shown stays.
+      const [trainers, invites, sessions, everyone, stories, seen, requests, packs, asks, health] = await Promise.all([
+        trainersAsked,
         loadInvites().catch(() => null),
         loadSessions(monthStart, addDays(start, 90)).catch(() => null),
-        loadEveryone().catch(() => null),
+        everyoneAsked,
         loadStories().catch(() => null),
         loadSeen(),
         loadMyTimeRequests().catch(() => undefined),
@@ -225,77 +328,137 @@ export default function Home() {
         loadMyAsks().catch(() => undefined),
         loadMyForm().catch(() => undefined),
       ]);
-    const failed = 'Could not load everything. Check your internet connection.';
-    // Nothing came back: say so, but leave the screen to an older load that may still answer.
-    if (!trainers && !invites && !sessions && !everyone && !stories) {
-      if (current(false)) setError(failed);
-      return false;
-    }
-    // A newer load has shown its answer already, so this one's is older.
-    if (!current()) return false;
-    setNow(new Date());
-    setError(trainers && sessions ? null : failed);
-    setData((old) => ({
-      // A trainer who added the client twice shows once.
-      trainers:
-        trainers?.filter((t, i) => trainers.findIndex((x) => x.trainer_id === t.trainer_id) === i) ??
-        old?.trainers ??
-        null,
-      invites: invites ?? old?.invites ?? [],
-      everyone: everyone ?? old?.everyone ?? [],
-      sessions: sessions
-        ? sessions.filter((s) => s.status === 'scheduled' && endOf(s) > start)
-        : (old?.sessions ?? null),
-      cancelled: sessions
-        ? sessions.filter((s) => s.status === 'cancelled' && !s.cancelled_by_me && new Date(s.starts_at) > start)
-        : (old?.cancelled ?? []),
-      doneThisMonth: sessions ? sessions.filter((s) => s.status === 'completed').length : (old?.doneThisMonth ?? 0),
-      stories: stories ?? old?.stories ?? [],
-      seen,
-      infos: infos ?? old?.infos ?? {},
-      requests: requests === undefined ? (old?.requests ?? []) : (requests ?? []),
-      packs: packs === undefined ? (old?.packs ?? []) : (packs ?? []),
-      ask: asks === undefined ? (old?.ask ?? null) : ((asks ?? []).find((a) => a.status === 'pending') ?? null),
-      // An older database (undefined from loadMyForm) hides the card, as does a failed first load.
-      health: health === undefined ? old?.health : health,
-    }));
-    return Boolean(trainers && sessions);
-  }, []);
+      const failed = 'Could not load everything. Check your internet connection.';
+      // Nothing came back: say so, but leave the screen to an older load that may still answer.
+      if (!trainers && !invites && !sessions && !everyone && !stories) {
+        if (current(false)) setError(failed);
+        return false;
+      }
+      // A newer load has shown its answer already, so this one's is older.
+      if (!current()) return false;
+      // Booking info that is in already shows with the rest; otherwise what was shown stays until it lands.
+      const infosNow = booking.done ? booking.infos : undefined;
+      setNow(new Date());
+      setError(trainers && sessions ? null : failed);
+      setData((old) => ({
+        // A trainer who added the client twice shows once.
+        trainers:
+          trainers?.filter((t, i) => trainers.findIndex((x) => x.trainer_id === t.trainer_id) === i) ??
+          old?.trainers ??
+          null,
+        invites: invites ?? old?.invites ?? [],
+        everyone: everyone ?? old?.everyone ?? [],
+        sessions: sessions
+          ? sessions.filter((s) => s.status === 'scheduled' && endOf(s) > start)
+          : (old?.sessions ?? null),
+        cancelled: sessions
+          ? sessions.filter((s) => s.status === 'cancelled' && !s.cancelled_by_me && new Date(s.starts_at) > start)
+          : (old?.cancelled ?? []),
+        doneThisMonth: sessions ? sessions.filter((s) => s.status === 'completed').length : (old?.doneThisMonth ?? 0),
+        stories: stories ?? old?.stories ?? [],
+        seen,
+        infos: infosNow ?? old?.infos ?? {},
+        requests: requests === undefined ? (old?.requests ?? []) : (requests ?? []),
+        packs: packs === undefined ? (old?.packs ?? []) : (packs ?? []),
+        ask: asks === undefined ? (old?.ask ?? null) : ((asks ?? []).find((a) => a.status === 'pending') ?? null),
+        // An older database (undefined from loadMyForm) hides the card, as does a failed first load.
+        health: health === undefined ? old?.health : health,
+      }));
+      if (!booking.done) {
+        await bookingAsked;
+        const infos = booking.infos;
+        if (infos && current()) setData((old) => (old ? { ...old, infos } : old));
+      }
+      return Boolean(trainers && sessions);
+    },
+    [userId],
+  );
 
   const load = useMemo(() => loadsInOrder(loadOnce), [loadOnce]);
-  // An invite was answered here: load now, without waiting for a stuck load.
-  const answered = useCallback(() => load(true, true), [load]);
+  // Home's data: loaded when it shows and when the app comes back, by the freshness rule (HOME_KINDS). A load
+  // the person asked for starts straight away, without waiting for a stuck load.
+  const nowNext = useRef(false);
+  const { reload, update, stale } = useFreshScreen(
+    () => {
+      const now = nowNext.current;
+      nowNext.current = false;
+      return load(false, now);
+    },
+    { maxAge: 30, kinds: HOME_KINDS, key: userId ?? null, whileHidden: 'later' },
+  );
+  const loadNow = useCallback(
+    (reminders = true) => {
+      if (reminders) load.askReminders();
+      nowNext.current = true;
+      return reload();
+    },
+    [load, reload],
+  );
+  // An invite was answered here: load now, the directory too.
+  const answered = useCallback(() => {
+    dropDirectory();
+    return loadNow();
+  }, [loadNow]);
 
-  // A trainer invited this person, or an invite or link changed on another phone. One
-  // answer can send several pieces of news at once, so load once they have stopped.
+  // The Today card's data, by the same rule (TODAY_KINDS). It is asked for after Home's own data, so the next
+  // session and the trainers come first. A change made on the Today card itself loads at once, without waiting
+  // for a stuck load.
+  const todayNow = useRef(false);
+  const {
+    reload: reloadToday,
+    update: updateToday,
+    stale: staleToday,
+  } = useFreshScreen(
+    () => {
+      const now = todayNow.current;
+      todayNow.current = false;
+      return loadTodayInOrder(now);
+    },
+    { maxAge: 30, kinds: TODAY_KINDS, key: userId ?? null, whileHidden: 'later' },
+  );
+  const todayChanged = useCallback(() => {
+    todayNow.current = true;
+    return reloadToday();
+  }, [reloadToday]);
+
+  // Somewhere else in the app the person may have changed what Home shows (lib/visits.ts): it loads again the
+  // next time it shows.
+  useVisits('(tabs)/index', (place) => {
+    if (!HOME_SAFE.has(place)) stale();
+    if (!TODAY_SAFE.has(place)) staleToday();
+    if (!DIRECTORY_SAFE.has(place)) dropDirectory();
+  });
+
+  // Live news. While Home is hidden it only marks what it changed, to load the next time Home shows.
   useChatEvents((event) => {
     if (event.type === 'link') {
+      // A trainer invited this person, or an invite or link changed on another phone. One answer can send
+      // several pieces of news at once, so load once they have stopped. A newly linked trainer may have
+      // sessions booked already (reminders), and the directory is only for someone without a trainer.
+      dropDirectory();
+      load.askReminders();
       if (linkTimer.current) clearTimeout(linkTimer.current);
       linkTimer.current = setTimeout(() => {
         linkTimer.current = null;
-        load();
+        update();
       }, 250);
-    } else if (event.type === 'reconnected') {
-      // News sent while the connection was down is missed, and may have changed sessions.
-      load();
-      loadTodayInOrder();
     } else if (event.type === 'progress') {
       // A trainer replied to a check-in.
-      loadTodayInOrder();
+      updateToday();
     } else if (event.type === 'session' || event.type === 'news') {
       // A trainer booked, moved, cancelled or marked a session, or answered a time the person asked
       // for or their request to train: the next session or a waiting request may have changed.
       if (sessionTimer.current) clearTimeout(sessionTimer.current);
       sessionTimer.current = setTimeout(() => {
         sessionTimer.current = null;
-        load(false);
+        update();
       }, 1000);
     } else if (event.type === 'plan') {
       // The plan changed: today's workouts on the Today card may have too.
       if (planTimer.current) clearTimeout(planTimer.current);
       planTimer.current = setTimeout(() => {
         planTimer.current = null;
-        loadTodayInOrder();
+        updateToday();
       }, 1000);
     }
   });
@@ -310,35 +473,39 @@ export default function Home() {
 
   useFocusEffect(
     useCallback(() => {
-      load();
-      loadTodayInOrder();
-      // Coming back to the app doesn't refocus Home, so load again then: the next session
-      // may have ended and stories may have expired while the phone was locked. The app's
-      // layout already refreshes the reminders then.
+      // The time moves on when Home shows, every minute, and when the app comes back, so a session that has
+      // ended leaves "Next session" whether or not anything loads.
+      const tick = () => setNow(new Date());
+      tick();
       const sub = AppState.addEventListener('change', (state) => {
-        if (state === 'active') {
-          load(false);
-          loadTodayInOrder();
-        }
+        if (state === 'active') tick();
       });
-      const timer = setInterval(() => setNow(new Date()), 60_000);
+      const timer = setInterval(tick, 60_000);
       return () => {
         sub.remove();
         clearInterval(timer);
       };
-    }, [load, loadTodayInOrder]),
+    }, []),
   );
+
+  // A new day: the Today card loads that day's workouts, food and habits.
+  const todayDay = today?.day;
+  useEffect(() => {
+    if (todayDay && dayKey(now) > todayDay) updateToday();
+  }, [now, todayDay, updateToday]);
 
   async function refresh() {
     setRefreshing(true);
-    await Promise.all([load(true, true), loadTodayInOrder(true), profile ? null : refreshProfile()]);
+    dropDirectory();
+    await Promise.all([loadNow(), todayChanged(), profile ? null : refreshProfile()]);
     setRefreshing(false);
   }
 
   // Also asks for the person's account again when it couldn't be loaded.
   async function retry() {
     setRetrying(true);
-    await Promise.all([load(true, true), loadTodayInOrder(true), profile ? null : refreshProfile()]);
+    dropDirectory();
+    await Promise.all([loadNow(), todayChanged(), profile ? null : refreshProfile()]);
     setRetrying(false);
   }
 
@@ -398,7 +565,7 @@ export default function Home() {
     setWithdrawing(true);
     try {
       toast((await withdrawAsk(ask.id)) ? 'Request withdrawn.' : `${who} has answered already.`);
-      load(false, true);
+      loadNow(false);
     } catch (e) {
       haptic.warning();
       toast(plainError(e, 'Couldn’t withdraw. Check your connection and try again.'));
@@ -716,8 +883,8 @@ export default function Home() {
         ) : null}
       </ScrollView>
       <InviteCodeSheet visible={codeOpen} onClose={() => setCodeOpen(false)} onJoined={answered} />
-      <SessionSheet session={openedSession} onClose={() => setOpenSession(null)} onChanged={() => load(true, true)} />
-      <WaitingSheet request={openedRequest} onClose={() => setOpenRequest(null)} onChanged={() => load(false, true)} />
+      <SessionSheet session={openedSession} onClose={() => setOpenSession(null)} onChanged={() => loadNow()} />
+      <WaitingSheet request={openedRequest} onClose={() => setOpenRequest(null)} onChanged={() => loadNow(false)} />
     </SafeAreaView>
   );
 }

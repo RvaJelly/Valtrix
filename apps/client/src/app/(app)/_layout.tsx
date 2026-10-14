@@ -1,9 +1,11 @@
 import { Stack } from 'expo-router';
-import { useEffect } from 'react';
-import { AppState, Platform, useWindowDimensions } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Platform, useWindowDimensions } from 'react-native';
 
 import { PushAskHost, PushNotes } from '@/components/push-ask';
 import { Colors, Fonts, Layout } from '@/constants/theme';
+import { useFresh } from '@/lib/app-active';
+import { useAuth } from '@/lib/auth';
 import { ChatProvider } from '@/lib/chat-live';
 import { NoticesProvider } from '@/lib/notices';
 import { useOpenFromReminder } from '@/lib/notify';
@@ -129,12 +131,24 @@ function ReminderSync() {
     if (ready) setReminderLead(settings.reminder);
   }, [ready, settings.reminder, allowed]);
 
-  useEffect(() => {
-    const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') refreshReminders();
-    });
-    return () => sub.remove();
-  }, []);
+  // Coming back to the app after 30 seconds or more away sets the reminders again, as does news of a session or
+  // a link missed while the live connection was down, and any return while live updates are down
+  // (lib/app-active.ts). A quicker return, or the live connection coming back with nothing missed, sets them
+  // only when they are more than ten minutes old: news that comes while the app is open sets them already
+  // (lib/chat-live.tsx). At the start Home's first load sets them, so the first call here only counts as done.
+  const { session } = useAuth();
+  const started = useRef(false);
+  useFresh(
+    async () => {
+      if (!started.current) {
+        started.current = true;
+        return true;
+      }
+      await refreshReminders();
+      return true;
+    },
+    { maxAge: 600, kinds: ['session', 'link'], key: session?.user.id ?? null },
+  );
 
   return null;
 }

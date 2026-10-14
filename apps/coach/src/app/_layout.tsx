@@ -21,7 +21,7 @@ import { hideWebSplash } from '@/lib/web-splash';
 SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
-  const { loading: authLoading, session, profile, recovering } = useAuth();
+  const { loading: authLoading, session, profile, profileStatus, recovering } = useAuth();
   const { ready } = useSettings();
   const terms = useTerms();
   const status = useAccountStatus();
@@ -60,6 +60,7 @@ function RootNavigator() {
     session: !!session,
     recovering,
     profile,
+    profileStatus,
     hasAccess: coachAccess(profile).kind !== 'none',
   });
   return (

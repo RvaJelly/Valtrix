@@ -4,8 +4,10 @@ import { AppState } from 'react-native';
 
 import { useAuthLinks } from '@/lib/auth-links';
 import { replaceReminders } from '@/lib/notify';
+import { forgetCopies, keepCopy, readCopy } from '@/lib/profile-copy';
 import { stopPush } from '@/lib/push';
-import { supabase } from '@/lib/supabase';
+import { couldNotReach, START_WAIT_MS } from '@/lib/start-rules';
+import { forgetSavedLogin, savedLogin, supabase } from '@/lib/supabase';
 
 export type Profile = {
   id: string;
@@ -22,14 +24,22 @@ export type Profile = {
   terms_accepted_at?: string | null;
 };
 
+// Where the profile on screen comes from: 'fresh' is the server's since the app started (or the server said
+// there is none), 'saved' is the phone's copy while the server can't be reached, 'loading' is none yet with the
+// first try still going, 'failed' is none after that try failed, and 'none' is nobody signed in.
+export type ProfileStatus = 'none' | 'fresh' | 'saved' | 'loading' | 'failed';
+
 type AuthState = {
-  // True until the stored session and the client's profile have been loaded.
+  // True until the login and the client's profile (or the phone's copy of it) are known, 3 seconds at most
+  // when there's a copy.
   loading: boolean;
   session: Session | null;
   profile: Profile | null;
+  profileStatus: ProfileStatus;
   // True after the client opens a reset-password link, until they set a new password.
   recovering: boolean;
   finishRecovery: () => void;
+  // Loads the profile from the server again; offline, what's shown stays.
   refreshProfile: () => Promise<void>;
   signOut: () => Promise<void>;
   // Signs out every other phone and computer signed in to this account; this one stays signed in.
@@ -42,13 +52,13 @@ type AuthState = {
 const AuthContext = createContext<AuthState | null>(null);
 
 const PROFILE_COLUMNS = 'id, role, full_name, avatar_url, preferences, is_admin';
+// The phone's copy of the profile is kept with these columns, and one kept with others isn't used.
+const COPY_COLUMNS = `${PROFILE_COLUMNS}, terms_version, terms_accepted_at`;
+// While the profile shown isn't the server's, it's asked for again this often (and each time the app comes back).
+const RETRY_MS = 20000;
 
 async function fetchProfile(userId: string): Promise<Profile | null> {
-  let { data, error } = await supabase
-    .from('profiles')
-    .select(`${PROFILE_COLUMNS}, terms_version, terms_accepted_at`)
-    .eq('id', userId)
-    .maybeSingle();
+  let { data, error } = await supabase.from('profiles').select(COPY_COLUMNS).eq('id', userId).maybeSingle();
   // A database without the Terms columns yet: the rest loads as before, and the Terms acceptance kept
   // on the phone is sent once the database has them (lib/terms.tsx).
   if (error?.code === '42703') {
@@ -58,71 +68,190 @@ async function fetchProfile(userId: string): Promise<Profile | null> {
   return data as Profile | null;
 }
 
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+// The login and the profile on weak or no signal. The app opens with the login saved on the phone, after 3
+// seconds at most, even while supabase-js is still renewing it (an hour after the last use) or can't reach the
+// server to renew it; the renewal finishes behind. Only the server saying the login is gone signs the client out
+// (supabase-js then removes it and sends SIGNED_OUT). The profile waits 3 seconds too, then the phone's copy of
+// it shows until the server's arrives.
 export function AuthProvider({ children }: PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [profileStatus, setProfileStatus] = useState<ProfileStatus>('none');
   const [loading, setLoading] = useState(true);
   const [recovering, setRecovering] = useState(false);
   const [locked, setLocked] = useState(true);
-  const loadedUserId = useRef<string | null>(null);
+  // The person shown: undefined while the app starts, null when signed out.
+  const shown = useRef<string | null | undefined>(undefined);
+  // Goes up at each sign-in and sign-out, so an answer for an earlier one is dropped.
+  const turn = useRef(0);
+  const status = useRef<ProfileStatus>('none');
+  const running = useRef<{ turn: number; task: Promise<Profile | null | undefined> } | null>(null);
+  // Counts the asks for the profile, and the latest one answered, so an older answer never replaces a newer one.
+  const asked = useRef(0);
+  const answered = useRef(0);
   // A sign-up or password link from an email, opening the app on a phone.
   useAuthLinks(setRecovering);
 
-  const loadProfile = useCallback(async (next: Session | null) => {
-    if (!next) {
-      loadedUserId.current = null;
-      setProfile(null);
-      return;
-    }
-    try {
-      const loaded = await fetchProfile(next.user.id);
-      loadedUserId.current = loaded?.id ?? null;
-      setProfile(loaded);
-    } catch {
-      // On a bad connection keep what we already know about this person.
-      setProfile((current) => (current?.id === next.user.id ? current : null));
-    }
+  const setStatus = useCallback((next: ProfileStatus) => {
+    status.current = next;
+    setProfileStatus(next);
   }, []);
 
-  useEffect(() => {
-    supabase.auth.getSession().then(async ({ data }) => {
-      setSession(data.session);
-      await loadProfile(data.session);
+  // Asks the server for the profile of the person shown. Answers the profile, null when the server has none, or
+  // undefined when it couldn't be reached; then what's shown stays. An ask made while one is running shares its
+  // answer, unless something was just saved (`again`): then a new ask starts, so the answer includes the change.
+  const loadFresh = useCallback(
+    (userId: string, mine: number, again = false) => {
+      if (!again && running.current?.turn === mine) return running.current.task;
+      const nth = ++asked.current;
+      const task = fetchProfile(userId).then(
+        (loaded) => {
+          if (turn.current !== mine || nth < answered.current) return undefined;
+          answered.current = nth;
+          setProfile(loaded);
+          setStatus('fresh');
+          if (loaded) keepCopy(loaded, COPY_COLUMNS);
+          else forgetCopies();
+          return loaded;
+        },
+        () => {
+          if (turn.current === mine && nth === asked.current && status.current === 'loading') setStatus('failed');
+          return undefined;
+        },
+      );
+      running.current = { turn: mine, task };
+      task.finally(() => {
+        if (running.current?.task === task) running.current = null;
+      });
+      return task;
+    },
+    [setStatus],
+  );
+
+  const retry = useCallback(
+    (again = false) => {
+      const userId = shown.current;
+      return userId ? loadFresh(userId, turn.current, again) : Promise.resolve(undefined);
+    },
+    [loadFresh],
+  );
+
+  // Shows this person: their profile from the server if it comes within the start-up wait (counted from
+  // `since`), else the phone's copy of it until the server's comes.
+  const open = useCallback(
+    async (next: Session, since: number) => {
+      const mine = ++turn.current;
+      shown.current = next.user.id;
+      setSession(next);
+      setProfile(null);
+      setStatus('loading');
+      setLoading(true);
+      const fresh = loadFresh(next.user.id, mine);
+      const copy = readCopy<Profile>(next.user.id, COPY_COLUMNS);
+      await Promise.race([fresh, wait(since + START_WAIT_MS - Date.now())]);
+      const saved = status.current === 'fresh' ? null : await copy;
+      if (turn.current !== mine) return;
+      // Unless the server's profile came while the copy was read.
+      if (saved && status.current !== 'fresh') {
+        setProfile(saved);
+        setStatus('saved');
+      }
       setLoading(false);
-    });
+    },
+    [loadFresh, setStatus],
+  );
+
+  const signedOut = useCallback(() => {
+    turn.current += 1;
+    shown.current = null;
+    setSession(null);
+    setProfile(null);
+    setStatus('none');
+    setLoading(false);
+    forgetCopies();
+  }, [setStatus]);
+
+  useEffect(() => {
+    let live = true;
+    const since = Date.now();
+    const answer = supabase.auth.getSession().then(
+      ({ data, error }) => ({ session: data.session, error, thrown: false }),
+      (error: unknown) => ({ session: null, error, thrown: true }),
+    );
+    (async () => {
+      const first = await Promise.race([answer, wait(START_WAIT_MS).then(() => 'late' as const)]);
+      if (!live || shown.current !== undefined) return;
+      // No answer yet, or "no session" because the server couldn't be reached: the login saved on the phone.
+      const late = first === 'late';
+      const keep = late || (!first.session && (first.thrown || couldNotReach(first.error)));
+      const next = !late && first.session ? first.session : keep ? await savedLogin() : null;
+      if (!live || shown.current !== undefined) return;
+      if (next) open(next, since);
+      else signedOut();
+      if (!late) return;
+      const opened = turn.current;
+      const later = await answer;
+      if (!live || turn.current !== opened) return;
+      if (later.session && later.session.user.id === shown.current) setSession(later.session);
+      else if (later.session && !shown.current) open(later.session, Date.now());
+      // The server ended the login (supabase-js removed it and sends SIGNED_OUT as well).
+      else if (!later.session && !(await savedLogin()) && live && turn.current === opened) signedOut();
+    })();
 
     const { data: listener } = supabase.auth.onAuthStateChange((event, next) => {
-      // SIGNED_IN also fires when a web tab regains focus; only reload for a new user.
-      if ((event === 'SIGNED_IN' || event === 'PASSWORD_RECOVERY') && next && next.user.id !== loadedUserId.current) {
-        setLoading(true);
-        // They just signed in with their password, so there is no need to lock.
-        setLocked(false);
-        // Supabase advises against awaiting other calls inside this callback.
-        setTimeout(async () => {
-          await loadProfile(next);
-          setLoading(false);
-        }, 0);
-      } else if (event === 'SIGNED_OUT') {
-        loadedUserId.current = null;
-        setProfile(null);
+      // The start above reads the same answer, and treats "couldn't reach the server" as signed in.
+      if (event === 'INITIAL_SESSION') return;
+      if (event === 'SIGNED_OUT') {
         setRecovering(false);
+        signedOut();
+        return;
       }
       if (event === 'PASSWORD_RECOVERY') setRecovering(true);
+      // While the app starts, the start reads the login itself.
+      if (!next || shown.current === undefined) return;
+      if (next.user.id !== shown.current) {
+        // Someone signed in (SIGNED_IN also fires when a web tab regains focus, for the same person).
+        if (event === 'SIGNED_IN' || event === 'PASSWORD_RECOVERY') {
+          // They just signed in with their password, so there is no need to lock.
+          setLocked(false);
+          // Supabase advises against awaiting other calls inside this callback.
+          setTimeout(() => open(next, Date.now()), 0);
+        }
+        return;
+      }
       setSession(next);
+      // A renewed login can reach the server: the profile, if the one shown isn't the server's.
+      if (status.current !== 'fresh') setTimeout(() => retry(), 0);
     });
-    return () => listener.subscription.unsubscribe();
-  }, [loadProfile]);
+    return () => {
+      live = false;
+      listener.subscription.unsubscribe();
+    };
+  }, [open, signedOut, retry]);
 
-  const refreshProfile = useCallback(() => loadProfile(session), [loadProfile, session]);
+  // Also after a change was saved, so it asks again even while an ask is running.
+  const refreshProfile = useCallback(async () => {
+    await retry(true);
+  }, [retry]);
 
-  // If the profile couldn't load (no signal when the app opened), try again when the app comes back.
+  // While the profile shown isn't the server's (no signal when the app opened), ask again now and then, and
+  // when the app comes back.
+  const signedIn = !!session;
   useEffect(() => {
-    if (!session || profile) return;
+    if (!signedIn || profileStatus === 'fresh' || profileStatus === 'none') return;
+    const timer = setInterval(() => {
+      if (AppState.currentState === 'active') retry();
+    }, RETRY_MS);
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') loadProfile(session);
+      if (state === 'active') retry();
     });
-    return () => sub.remove();
-  }, [session, profile, loadProfile]);
+    return () => {
+      clearInterval(timer);
+      sub.remove();
+    };
+  }, [signedIn, profileStatus, retry]);
 
   const finishRecovery = useCallback(() => setRecovering(false), []);
 
@@ -133,8 +262,14 @@ export function AuthProvider({ children }: PropsWithChildren) {
     await stopPush().catch(() => {});
     await replaceReminders([]).catch(() => {});
     // Only this app signs out: the same login may also be open in Voltrix Coach.
-    await supabase.auth.signOut({ scope: 'local' });
-  }, []);
+    const { error } = await supabase.auth.signOut({ scope: 'local' }).catch((thrown: unknown) => ({ error: thrown }));
+    // supabase-js keeps a login it couldn't renew (no signal) when asked to sign out: the phone forgets it here.
+    if (error && (await savedLogin())) {
+      await forgetSavedLogin();
+      signedOut();
+    }
+    await forgetCopies();
+  }, [signedOut]);
 
   const signOutOthers = useCallback(async () => {
     const { error } = await supabase.auth.signOut({ scope: 'others' });
@@ -147,6 +282,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
         loading,
         session,
         profile,
+        profileStatus,
         recovering,
         finishRecovery,
         refreshProfile,

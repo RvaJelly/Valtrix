@@ -81,7 +81,7 @@ function schemeFor(settings: Settings, phoneScheme: ColorSchemeName | null | und
 // account. Changing the theme redraws every screen, and the open screens are put
 // back so the client stays where they were.
 export function SettingsProvider({ children }: PropsWithChildren) {
-  const { profile } = useAuth();
+  const { profile, profileStatus } = useAuth();
   const [settings, setSettings] = useState<Settings>(DEFAULTS);
   const [ready, setReady] = useState(false);
   const phoneScheme = useColorScheme();
@@ -121,7 +121,8 @@ export function SettingsProvider({ children }: PropsWithChildren) {
 
   // After sign-in, take the settings saved with the account. A trainer using
   // Voltrix keeps these settings on the phone, so their Voltrix Coach settings stay as they are.
-  if (ready && profile?.role === 'client' && syncedFor !== profile.id) {
+  // Only from the server's profile: the phone's copy of it (lib/auth.tsx) may be older than this phone's settings.
+  if (ready && profileStatus === 'fresh' && profile?.role === 'client' && syncedFor !== profile.id) {
     setSyncedFor(profile.id);
     const fromAccount = clean(profile.preferences);
     delete fromAccount.biometric;

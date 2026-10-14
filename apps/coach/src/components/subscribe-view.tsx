@@ -4,15 +4,16 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { DeleteAccountLink } from '@/components/delete-account';
 import { SUBSCRIPTION_LINES } from '@/components/legal/legal-content';
-import { Points, sectionNumber } from '@/components/legal/legal-document';
+import { legalDoc, Points, sectionNumber } from '@/components/legal/legal-document';
 import { LegalReader, type ReaderDoc } from '@/components/legal/legal-reader';
 import { Logo } from '@/components/logo';
 import { StickyFooter } from '@/components/sticky-footer';
 import { Button, Card, Divider, ErrorText, Notice, StatusPill, Text, TextLink, type IconName } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
-import { PRICE_LABEL, startTrial, trialLeft, TRIAL_DAYS } from '@/lib/access';
+import { EARLY_ACCESS, freeDaysLeft, PRICE_LABEL, startTrial, STORE_BUILD, trialLeft, TRIAL_DAYS } from '@/lib/access';
+import { useAccountStatus, withContact } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
-import { plainError } from '@/lib/errors';
+import { NO_MORE_FREE_DAYS, plainError } from '@/lib/errors';
 import { dayMonth } from '@/lib/format';
 import { NOT_YET } from '@/lib/rpc';
 
@@ -25,6 +26,12 @@ const BENEFITS: { icon: IconName; text: string }[] = [
 
 // "Subscription terms" opens the Terms at the section on the subscription (47), not at the top of Part B.
 const SUBSCRIPTION_SECTION = sectionNumber('terms', 'The Voltrix Coach subscription');
+
+// A store build (lib/store-build.ts) shows no price and no word about paying: the card says Voltrix Coach is free
+// during early access, the trainer starts 14 free days, and 14 more when they end, as the Terms say, and the Terms and
+// the Privacy Policy are a tap away. When the server refuses more free days (the owner ended them, or a plan once ran
+// out), its answer asks the trainer to subscribe, which a store build can't offer: plainError says so calmly instead
+// (NO_MORE_FREE_DAYS), with how to reach Voltrix.
 
 type Props = {
   // 'start' before the free trial, 'trial' while it runs, 'ended' once it has run out.
@@ -46,6 +53,7 @@ type Props = {
 // says what the Terms say (sections 47 and 48); the subscription in brief is the Terms' own list.
 export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, onSignOut }: Props) {
   const { refreshProfile } = useAuth();
+  const { contact } = useAccountStatus();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reading, setReading] = useState<ReaderDoc | null>(null);
@@ -62,15 +70,21 @@ export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, o
       ? `Build your business, ${first}`
       : 'Build your business'
     : inTrial
-      ? (daysLeft ?? TRIAL_DAYS) <= 0
-        ? 'Last day of your trial'
-        : `${trialLeft(daysLeft ?? TRIAL_DAYS)} in your trial`
+      ? STORE_BUILD
+        ? freeDaysLeft(daysLeft ?? TRIAL_DAYS)
+        : (daysLeft ?? TRIAL_DAYS) <= 0
+          ? 'Last day of your trial'
+          : `${trialLeft(daysLeft ?? TRIAL_DAYS)} in your trial`
       : `Welcome back, ${first || 'coach'}`;
   const intro = starting
     ? 'Win clients, keep them and grow your business.'
     : inTrial
-      ? `Your free trial runs until ${endDate}.`
-      : 'Your trial has ended. Everything is saved.';
+      ? STORE_BUILD
+        ? `Your free days run until ${endDate}.`
+        : `Your free trial runs until ${endDate}.`
+      : STORE_BUILD
+        ? 'Your free days have ended. Everything is saved.'
+        : 'Your trial has ended. Everything is saved.';
 
   // Starts the trial (or 14 more days); the root layout then opens the app.
   async function start() {
@@ -81,7 +95,8 @@ export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, o
       if (!(await startTrial())) throw new Error(NOT_YET);
       await refreshProfile();
     } catch (e) {
-      setError(plainError(e));
+      const words = plainError(e);
+      setError(words === NO_MORE_FREE_DAYS ? withContact(words, contact) : words);
     }
     setBusy(false);
   }
@@ -97,7 +112,9 @@ export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, o
               Step 2 of 2
             </Text>
           ) : null}
-          {starting ? <StatusPill tone="success" label={`${TRIAL_DAYS} days free`} /> : null}
+          {starting ? (
+            <StatusPill tone="success" label={STORE_BUILD ? 'Early access' : `${TRIAL_DAYS} days free`} />
+          ) : null}
           {inTrial ? <StatusPill tone="success" label={`Free until ${endDate}`} /> : null}
           <Text variant="largeTitle" accessibilityRole="header" style={{ textAlign: 'center' }}>
             {headline}
@@ -113,7 +130,7 @@ export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, o
             <Text variant="title" style={{ flex: 1 }}>
               Voltrix Coach
             </Text>
-            {starting ? (
+            {starting && !STORE_BUILD ? (
               <Text variant="footnote" tone="secondary">
                 {TRIAL_DAYS}-day free trial
               </Text>
@@ -121,10 +138,10 @@ export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, o
           </View>
           <View style={styles.price}>
             <Text variant="stat" style={Tabular}>
-              {PRICE_LABEL}
+              {STORE_BUILD ? 'Free' : PRICE_LABEL}
             </Text>
             <Text variant="callout" tone="secondary">
-              / month
+              {STORE_BUILD ? 'during early access' : '/ month'}
             </Text>
           </View>
           <Divider style={{ marginVertical: Spacing.one }} />
@@ -142,17 +159,29 @@ export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, o
 
         {starting ? (
           <View style={styles.timeline} accessibilityRole="list">
-            <Step icon="lock-open-outline" title="Today" text="Full access to everything. No card needed." />
+            <Step
+              icon="lock-open-outline"
+              title="Today"
+              text={STORE_BUILD ? 'Full access to everything.' : 'Full access to everything. No card needed.'}
+            />
             {/* What happens on the day the trial ends, as the Terms say (section 48): no card, no charge. */}
             <Step
               icon="calendar-outline"
               title={endDate}
-              text={`Your free trial ends. Until card payments open, you can start ${TRIAL_DAYS} more days free.`}
+              text={
+                STORE_BUILD
+                  ? `Your ${TRIAL_DAYS} free days end. You can start ${TRIAL_DAYS} more here.`
+                  : `Your free trial ends. Until card payments open, you can start ${TRIAL_DAYS} more days free.`
+              }
               last
             />
           </View>
         ) : null}
-        {inTrial || ended ? (
+        {STORE_BUILD ? (
+          <Notice>
+            {inTrial ? `${EARLY_ACCESS} When these days end, you can start ${TRIAL_DAYS} more here.` : EARLY_ACCESS}
+          </Notice>
+        ) : inTrial || ended ? (
           <Notice>
             {inTrial
               ? `Card payments open soon. Until then there’s nothing to pay, and you can keep going free when your trial ends.`
@@ -160,17 +189,25 @@ export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, o
           </Notice>
         ) : null}
 
-        {/* What the subscription terms say in brief, before the trainer decides, and both documents in full. */}
-        <View style={styles.summary} testID="subscription-summary">
-          <Text variant="label" tone="secondary" accessibilityRole="header">
-            The subscription in brief
-          </Text>
-          <Points items={summary} />
-          <View style={styles.links}>
-            <TextLink label="Subscription terms" onPress={() => setReading('terms')} testID="subscription-terms" />
-            <TextLink label="Privacy Policy" onPress={() => setReading('privacy')} testID="subscription-privacy" />
+        {STORE_BUILD ? (
+          // The Terms and the Privacy Policy in full, without the subscription's summary.
+          <View style={styles.links} testID="early-access-links">
+            <TextLink label={legalDoc('terms').title} onPress={() => setReading('terms')} testID="early-access-terms" />
+            <TextLink label="Privacy Policy" onPress={() => setReading('privacy')} testID="early-access-privacy" />
           </View>
-        </View>
+        ) : (
+          // What the subscription terms say in brief, before the trainer decides, and both documents in full.
+          <View style={styles.summary} testID="subscription-summary">
+            <Text variant="label" tone="secondary" accessibilityRole="header">
+              The subscription in brief
+            </Text>
+            <Points items={summary} />
+            <View style={styles.links}>
+              <TextLink label="Subscription terms" onPress={() => setReading('terms')} testID="subscription-terms" />
+              <TextLink label="Privacy Policy" onPress={() => setReading('privacy')} testID="subscription-privacy" />
+            </View>
+          </View>
+        )}
 
         {/* Two quiet links, as on every screen before the app. */}
         {standalone && onSignOut ? (
@@ -185,19 +222,25 @@ export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, o
         <StickyFooter>
           <ErrorText>{error}</ErrorText>
           <Button
-            title={starting ? 'Start my free trial' : 'Keep going free'}
+            title={starting ? (STORE_BUILD ? 'Start free' : 'Start my free trial') : 'Keep going free'}
             onPress={start}
             loading={busy}
             testID="start-trial"
           />
           <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-            {starting ? `No card needed. Free until ${endDate}.` : `${TRIAL_DAYS} more days, free. No card needed.`}
+            {STORE_BUILD
+              ? starting
+                ? `Free until ${endDate}.`
+                : `${TRIAL_DAYS} more days, free.`
+              : starting
+                ? `No card needed. Free until ${endDate}.`
+                : `${TRIAL_DAYS} more days, free. No card needed.`}
           </Text>
         </StickyFooter>
       )}
       <LegalReader
         doc={reading}
-        section={reading === 'terms' ? SUBSCRIPTION_SECTION : undefined}
+        section={reading === 'terms' && !STORE_BUILD ? SUBSCRIPTION_SECTION : undefined}
         onClose={() => setReading(null)}
       />
     </View>

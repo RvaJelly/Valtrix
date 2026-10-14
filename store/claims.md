@@ -89,6 +89,6 @@ Where a claim appears: **P** Google Play, **A** Apple App Store, **M** Microsoft
 ## What the store text deliberately leaves out
 
 - **Phone notifications for messages, calls and bookings.** Android gets them only when the build includes Firebase, and an iPhone only once the Apple push key is in Supabase (`apps/client/src/lib/push.ts`, `apps/client/config/push.js`, `supabase/functions/send-push/apns.ts`). Both stay off until Ryan adds those keys, so the text promises only session reminders, which the phone sets itself on both. Add them to the text once both work.
-- **Prices, the free trial and the subscription.** The coach app still shows them at ff35ab3; they are to be hidden before submission (package R11).
+- **Prices, the free trial and the subscription.** A store build of the coach app (made with `VOLTRIX_STORE_BUILD=1`) shows none of them: there Voltrix Coach is free during early access, and a trainer starts 14 free days, and 14 more, on the Early access screen (`apps/coach/src/lib/store-build.ts`, `STORE_BUILD`; package R11). The tester APK and the web app still show them.
 - **Anything the web app can't do** is left out of the Microsoft text: reminders, Face ID or fingerprint, saving to the phone, starting a workout with weak signal, and sorting trainers by distance.
 - **No AI, no in-app payments, no "best" or "number one", no other platforms** in Apple text (no Android or Google), and no iPhone in Google Play text. `store/check.mjs` checks these words.

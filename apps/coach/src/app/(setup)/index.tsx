@@ -5,7 +5,7 @@ import { AuthPage } from '@/components/auth-page';
 import { DeleteAccountLink } from '@/components/delete-account';
 import { Button, Text, TextField, TextLink } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
-import { coachAccess, TRIAL_DAYS } from '@/lib/access';
+import { coachAccess, STORE_BUILD, TRIAL_DAYS } from '@/lib/access';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
@@ -46,7 +46,9 @@ export default function BusinessSetup() {
         <>
           {twoSteps ? (
             <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-              Next: start your {TRIAL_DAYS}-day free trial.
+              {STORE_BUILD
+                ? 'Next: start using Voltrix Coach, free.'
+                : `Next: start your ${TRIAL_DAYS}-day free trial.`}
             </Text>
           ) : null}
           <Button title="Continue" onPress={createBusiness} loading={busy} />

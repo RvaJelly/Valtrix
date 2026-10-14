@@ -6,7 +6,7 @@ import { Logo } from '@/components/logo';
 import { Button, Text } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
 import { Colors, Fonts, Layout, Spacing, themed } from '@/constants/theme';
-import { TRIAL_DAYS } from '@/lib/access';
+import { STORE_BUILD, TRIAL_DAYS } from '@/lib/access';
 
 const HIGHLIGHTS = [
   { title: 'All your clients', text: 'Goals, notes and progress together.' },
@@ -52,7 +52,11 @@ export default function Welcome() {
 
       {/* The two ways in stay on screen, whatever the phone's height. */}
       <View style={styles.footer}>
-        <Button title={`Start your ${TRIAL_DAYS}-day free trial`} onPress={() => router.push('/sign-up')} />
+        {/* A store build names no trial (lib/access.ts). */}
+        <Button
+          title={STORE_BUILD ? 'Create your free account' : `Start your ${TRIAL_DAYS}-day free trial`}
+          onPress={() => router.push('/sign-up')}
+        />
         <Button title="I already have an account" variant="secondary" onPress={() => router.push('/sign-in')} />
       </View>
     </SafeAreaView>

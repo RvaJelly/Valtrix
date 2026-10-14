@@ -21,6 +21,7 @@ import {
   checkPages,
   checkPermissions,
   checkPrivacy,
+  checkPlaySigner,
   checkSigner,
   loadStoreConfig,
   parseAapt2Permissions,
@@ -323,6 +324,26 @@ test('signer: the expected certificate passes; the test key, another key or none
   assert.throws(() => checkSigner('jar is unsigned.', 'ab'.repeat(32)), /not signed/);
   assert.throws(() => checkSigner(KEYTOOL, 'nope'), /isn't a SHA-256 fingerprint/);
   assert.deepEqual(signerFingerprints(KEYTOOL + APKSIGNER).length, 2);
+});
+
+// apksigner on an APK signed by a newer key for Android 13 and later, as Google Play's hybrid signing does.
+const PLAY_APK = `${APKSIGNER}Signer (minSdkVersion=33, maxSdkVersion=2147483647) certificate DN: CN=Android\nSigner (minSdkVersion=33, maxSdkVersion=2147483647) certificate SHA-256 digest: ${'ef'.repeat(32)}\n`;
+
+test("play-signer: Google Play's certificate among several signers passes; the test key or another key fails", () => {
+  const cd = `${'CD:'.repeat(31)}CD`;
+  const ef = `${'EF:'.repeat(31)}EF`;
+  assert.deepEqual(checkPlaySigner(PLAY_APK, 'cd'.repeat(32)), [cd, ef]);
+  assert.deepEqual(checkPlaySigner(PLAY_APK, ef), [cd, ef]);
+  assert.deepEqual(checkPlaySigner(APKSIGNER, cd), [cd]);
+  // The plain signer check still wants exactly one, so it can't be used on Google Play's copy.
+  assert.throws(() => checkSigner(PLAY_APK, cd), /not the expected/);
+  assert.throws(() => checkPlaySigner(PLAY_APK, 'ab'.repeat(32)), /none of them is Google Play's/);
+  assert.throws(
+    () => checkPlaySigner(`${PLAY_APK}Signer #2 certificate SHA-256 digest: ${DEBUG_KEY.replace(/:/g, '')}\n`, cd),
+    /public React Native test key/,
+  );
+  assert.throws(() => checkPlaySigner('DOES NOT VERIFY', cd), /not signed/);
+  assert.throws(() => checkPlaySigner(PLAY_APK, ''), /isn't a SHA-256 fingerprint/);
 });
 
 const hasJava = spawnSync('keytool', ['-help']).status === 0 && spawnSync('jarsigner', ['-help']).status === 0;

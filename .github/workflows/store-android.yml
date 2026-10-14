@@ -288,16 +288,17 @@ jobs:
           result=$(node scripts/play-publish.mjs universal-apk --package ${{ matrix.package }} --version-code "$VERSION_CODE" --out ${{ matrix.apk }})
           echo "sha256=$(node -p "JSON.parse(process.argv[1]).certificateSha256" "$result")" >> "$GITHUB_OUTPUT"
       # Signed by Google Play's app signing key (not the upload key, never the test key), and the same permissions
-      # and 16 KB checks as the bundle.
+      # and 16 KB checks as the bundle. Google Play's copy can carry more than one of its keys (new apps get three),
+      # so its reported key must be among the signers, and the summary lists them all.
       - name: Check it
         env:
           EXPECT: ${{ steps.download.outputs.sha256 }}
         run: |
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          node scripts/store-check.mjs signer --file ${{ matrix.apk }} --expect "$EXPECT" --apksigner "$tools/apksigner"
+          signers=$(node scripts/store-check.mjs play-signer --file ${{ matrix.apk }} --expect "$EXPECT" --apksigner "$tools/apksigner")
           node scripts/store-check.mjs permissions --app ${{ matrix.app }} --apk ${{ matrix.apk }}
           node scripts/store-check.mjs pages --apk ${{ matrix.apk }}
-          echo "${{ matrix.app }}: Google Play signs with $EXPECT (for the App Links file, site/config.json)" >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ matrix.app }}: Google Play signs with ${signers//$'\n'/ and } (for the App Links file, site/config.json)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.apk }}

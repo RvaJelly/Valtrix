@@ -12,6 +12,9 @@
 //   node scripts/store-check.mjs signer --file app-release.aab --expect AA:BB:... [--apksigner <path>]
 //     The file is signed with the expected certificate (SHA-256), and never with the public React Native test key.
 //     Bundles are read with keytool, APKs with apksigner.
+//   node scripts/store-check.mjs play-signer --file voltrix.apk --expect AA:BB:... [--apksigner <path>]
+//     For Google Play's own copy of an app, which can carry more than one of Play's keys: the certificate Google Play
+//     reports is one of the signers, and none is the test key. Prints every signer's SHA-256, for the App Links file.
 //   node scripts/store-check.mjs privacy [--app client]
 //     The iPhone privacy manifest in config/stores.js matches store/app-privacy.md (for both apps, or one), and lists
 //     every "required reason" API that the app's libraries say they use (their PrivacyInfo.xcprivacy files in
@@ -286,6 +289,20 @@ export function checkSigner(text, expect) {
   if (found.length !== 1 || found[0] !== want)
     throw new CheckError(`The file is signed with ${found.join(' and ')}, not the expected ${want}.`);
   return want;
+}
+
+// Google Play's own copy of an app can be signed by more than one of Play's keys: new apps get "hybrid" signing with
+// three keys, and a newer key signs alongside an older one for older phones. So the certificate Google Play reports
+// must be among the signers rather than the only one. Returns every signer, for the App Links file.
+export function checkPlaySigner(text, expect) {
+  const found = signerFingerprints(text);
+  if (!found.length) throw new CheckError('The file is not signed (no certificate found).');
+  if (found.includes(DEBUG_KEY))
+    throw new CheckError('The file is signed with the public React Native test key. A store build must never be.');
+  const want = normalizeFingerprint(expect);
+  if (!found.includes(want))
+    throw new CheckError(`The file is signed with ${found.join(' and ')}, and none of them is Google Play's ${want}.`);
+  return found;
 }
 
 // ---------- Apple: privacy manifest ----------
@@ -579,6 +596,13 @@ export function main(argv = process.argv.slice(2)) {
       : execFileSync('keytool', ['-printcert', '-jarfile', opts.file], { encoding: 'utf8' });
     return `Signed with ${checkSigner(text, opts.expect)}.`;
   }
+  if (command === 'play-signer') {
+    if (!opts.expect) throw new CheckError('--expect is empty: set the fingerprint Google Play reported.');
+    const text = execFileSync(opts.apksigner || 'apksigner', ['verify', '--print-certs', opts.file], {
+      encoding: 'utf8',
+    });
+    return checkPlaySigner(text, opts.expect).join('\n');
+  }
   if (command === 'privacy') {
     checkPrivacy({ apps: opts.app ? [appOption(opts)] : undefined });
     return 'The privacy manifests match store/app-privacy.md and list every API the libraries use.';
@@ -587,7 +611,7 @@ export function main(argv = process.argv.slice(2)) {
     checkIos({ app: appOption(opts), dir: opts.dir });
     return 'The iPhone project has the privacy manifest, the export answer, iPhone only, the push entitlement and the call ringtone.';
   }
-  throw new CheckError('Usage: store-check.mjs permissions|pages|signer|privacy|ios ...');
+  throw new CheckError('Usage: store-check.mjs permissions|pages|signer|play-signer|privacy|ios ...');
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

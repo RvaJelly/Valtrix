@@ -36,6 +36,7 @@ import {
 } from '@/lib/posts';
 import { compactCount, loadCounts, type PostCounts } from '@/lib/social';
 import { listTrainers } from '@/lib/trainers';
+import { cachedVideo } from '@/lib/video-cache';
 
 // How long a photo story stays on screen.
 const PHOTO_MS = 5000;
@@ -357,7 +358,8 @@ function VideoStory({
   onProgress: (fraction: number) => void;
   onEnd: () => void;
 }) {
-  const player = useVideoPlayer(url, (p) => {
+  // Kept on the phone once played, so going back to a story needs no new download.
+  const player = useVideoPlayer(cachedVideo(url), (p) => {
     p.timeUpdateEventInterval = 0.1;
   });
   useEventListener(player, 'statusChange', ({ status }) => {

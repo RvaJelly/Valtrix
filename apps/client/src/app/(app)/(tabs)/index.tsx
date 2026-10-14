@@ -8,10 +8,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AnnouncementBanner } from '@/components/announcement-banner';
 import { AnswerNotice } from '@/components/answer-notice';
+import { useAppLocked } from '@/components/app-lock';
 import { Avatar } from '@/components/avatar';
 import { CancelledNotice } from '@/components/cancelled-notice';
 import { InviteCard } from '@/components/invite-card';
 import { InviteCodeSheet } from '@/components/invite-code-sheet';
+import { InvitePaste } from '@/components/invite-paste';
 import { canJoin, JoinCall } from '@/components/join-call';
 import { NoticeLine } from '@/components/notices-list';
 import { ReminderOffer } from '@/components/reminder-offer';
@@ -60,8 +62,10 @@ import { plainError } from '@/lib/errors';
 import { ago, longDate, relative, shortDate, timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import type { HealthForm } from '@/lib/health';
+import { BROKEN_INVITE } from '@/lib/invite-link';
 import { loadMyForm } from '@/lib/my-health';
 import { pruneOldNews } from '@/lib/news';
+import { clearPendingInvite, dismissBrokenInvite, usePendingInvite } from '@/lib/pending-invite';
 import { loadSeen, loadStories, type StoryGroup } from '@/lib/posts';
 import { refreshReminders } from '@/lib/reminders';
 import { serial, type Current } from '@/lib/serial';
@@ -174,6 +178,13 @@ export default function Home() {
   const planTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // "I have an invite code": the sheet for a code from a trainer's WhatsApp message.
   const [codeOpen, setCodeOpen] = useState(false);
+  // A code taken from the clipboard with Paste: the sheet opens with it and checks it.
+  const [pastedCode, setPastedCode] = useState<string | null>(null);
+  // An invite that came with a link (lib/pending-invite.ts) opens the same sheet by itself, while Home is in
+  // front and the app isn't locked.
+  const pending = usePendingInvite();
+  const locked = useAppLocked();
+  const [focused, setFocused] = useState(false);
   // The session or waiting request opened in its sheet, by id, so a reload shows what is true now.
   const [openSession, setOpenSession] = useState<string | null>(null);
   const [openRequest, setOpenRequest] = useState<string | null>(null);
@@ -310,6 +321,7 @@ export default function Home() {
 
   useFocusEffect(
     useCallback(() => {
+      setFocused(true);
       load();
       loadTodayInOrder();
       // Coming back to the app doesn't refocus Home, so load again then: the next session
@@ -323,11 +335,23 @@ export default function Home() {
       });
       const timer = setInterval(() => setNow(new Date()), 60_000);
       return () => {
+        setFocused(false);
         sub.remove();
         clearInterval(timer);
       };
     }, [load, loadTodayInOrder]),
   );
+
+  // The code the sheet opens with: one pasted here, else the invite from a link. Opened with "I have an
+  // invite code", it starts empty.
+  const linkCode = focused && !locked && !codeOpen && !pastedCode ? (pending.invite?.code ?? null) : null;
+  const sheetCode = codeOpen ? null : (pastedCode ?? linkCode);
+  // Answered or put away, the invite from the link is gone too.
+  function closeCode() {
+    if (linkCode) clearPendingInvite(linkCode);
+    setCodeOpen(false);
+    setPastedCode(null);
+  }
 
   async function refresh() {
     setRefreshing(true);
@@ -435,6 +459,13 @@ export default function Home() {
 
         {isClient ? <AnswerNotice place="home" testID="home-answer" /> : null}
         <CancelledNotice sessions={data?.cancelled ?? null} testID="home-cancelled" />
+        {pending.broken ? (
+          <View testID="home-invite-broken">
+            <Notice action={{ label: 'OK', onPress: dismissBrokenInvite, testID: 'home-invite-broken-ok' }}>
+              {BROKEN_INVITE}
+            </Notice>
+          </View>
+        ) : null}
 
         {/* A web page can't be pulled down to refresh, so there's always a button. */}
         {error && !sessionsMissing ? (
@@ -477,6 +508,7 @@ export default function Home() {
             </Text>
             <EnterCode onPress={() => setCodeOpen(true)} />
             <Button title="Check again" icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
+            <InvitePaste onCode={setPastedCode} testID="home-paste" />
           </Card>
         ) : null}
 
@@ -512,6 +544,7 @@ export default function Home() {
             <EmailRow email={session?.user.email ?? ''} />
             <EnterCode onPress={() => setCodeOpen(true)} />
             <Button title="Check again" icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
+            <InvitePaste onCode={setPastedCode} testID="home-paste" />
           </Card>
         ) : null}
 
@@ -716,7 +749,7 @@ export default function Home() {
           </Section>
         ) : null}
       </ScrollView>
-      <InviteCodeSheet visible={codeOpen} onClose={() => setCodeOpen(false)} onJoined={answered} />
+      <InviteCodeSheet visible={codeOpen || !!sheetCode} code={sheetCode} onClose={closeCode} onJoined={answered} />
       <SessionSheet session={openedSession} onClose={() => setOpenSession(null)} onChanged={() => load(true, true)} />
       <WaitingSheet request={openedRequest} onClose={() => setOpenRequest(null)} onChanged={() => load(false, true)} />
     </SafeAreaView>

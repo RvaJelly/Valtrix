@@ -1,0 +1,110 @@
+import * as Clipboard from 'expo-clipboard';
+import { useEffect, useState } from 'react';
+import { AppState, Platform, View } from 'react-native';
+
+import { useToast } from '@/components/toast';
+import { Text, TextLink } from '@/components/ui';
+import { Colors, Spacing, themed } from '@/constants/theme';
+import { haptic } from '@/lib/haptics';
+import { findCode } from '@/lib/invite-code';
+
+// "Have an invite? Paste", on Welcome and on Home before a trainer is connected: for the times the invite link
+// can't carry the code into the app (an iPhone, a phone without Google Play, the web), the invite page copied it,
+// and this takes it from the clipboard. It reads the clipboard only when it is tapped.
+//   * iPhone: Apple's own Paste button (UIPasteControl), which pastes without asking; shown while there is text
+//     to paste. Where it isn't available (before iOS 16) an ordinary Paste link, which iOS asks about.
+//   * Android: an ordinary Paste link; Android shows its own note that the app pasted.
+//   * The web: the same link, where the browser lets a page read the clipboard (it may ask first).
+// findCode takes the code out of whatever was copied: the code, the link or the whole message.
+const NATIVE_BUTTON = Platform.OS === 'ios' && Clipboard.isPasteButtonAvailable;
+const CAN_READ =
+  Platform.OS !== 'web' || (typeof navigator !== 'undefined' && typeof navigator.clipboard?.readText === 'function');
+
+export const NOTHING_TO_PASTE =
+  'No invite code on your clipboard. Copy it from your trainer’s message, then tap Paste.';
+
+export function InvitePaste({ onCode, testID }: { onCode: (code: string) => void; testID?: string }) {
+  const toast = useToast();
+  const hasText = useClipboardHasText(NATIVE_BUTTON);
+
+  function pasted(text: string) {
+    const code = findCode(text);
+    if (code) {
+      haptic.success();
+      onCode(code);
+    } else {
+      haptic.warning();
+      toast(NOTHING_TO_PASTE);
+    }
+  }
+
+  async function paste() {
+    pasted((await Clipboard.getStringAsync().catch(() => '')) ?? '');
+  }
+
+  if (NATIVE_BUTTON) {
+    if (!hasText) return null;
+    return (
+      <View style={styles.row} testID={testID}>
+        <Text variant="callout" tone="secondary">
+          Have an invite?
+        </Text>
+        <Clipboard.ClipboardPasteButton
+          onPress={(data) => pasted(data.type === 'text' ? data.text : '')}
+          acceptedContentTypes={['plain-text']}
+          displayMode="labelOnly"
+          cornerStyle="capsule"
+          backgroundColor={Colors.tint}
+          foregroundColor={Colors.text}
+          style={styles.native}
+        />
+      </View>
+    );
+  }
+  if (!CAN_READ) return null;
+  return (
+    <View testID={testID}>
+      <TextLink lead="Have an invite?" label="Paste" onPress={paste} />
+    </View>
+  );
+}
+
+// Whether the clipboard holds text, asked again whenever the app comes back to the front (after the person
+// copied the code on the invite page). Asking doesn't show iOS's paste question.
+function useClipboardHasText(active: boolean) {
+  const [has, setHas] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    let alive = true;
+    const ask = () =>
+      Clipboard.hasStringAsync().then(
+        (yes) => alive && setHas(yes),
+        () => alive && setHas(false),
+      );
+    ask();
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') ask();
+    });
+    return () => {
+      alive = false;
+      sub.remove();
+    };
+  }, [active]);
+  return has;
+}
+
+const styles = themed(() => ({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+    minHeight: 44,
+  },
+  // Apple's control needs a size of its own.
+  native: {
+    width: 96,
+    height: 36,
+  },
+}));

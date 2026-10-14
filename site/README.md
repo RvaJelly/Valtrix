@@ -43,6 +43,23 @@ the site hides what it has no value for. The build refuses a value that looks wr
 
 `node site/build.mjs --strict` fails while anything on the launch list is still missing.
 
+### Invite links that open the app
+
+Voltrix (from the R3 build on) claims `https://getvoltrix.app/i/...` (`apps/*/config/links.js`). A phone only lets
+it open those links once this site serves the matching `/.well-known` file, and these are the placeholders for
+them (the build writes each file only once its value is filled in, and `tests/app-links.test.mjs` checks the IDs
+against the apps' `app.json`):
+
+1. **`client.playSigningSha256`: `[]` until Ryan fills it.** Play Console, Voltrix, Test and release, App
+   integrity, App signing: copy the **SHA-256 certificate fingerprint** of the app signing key (and of the upload
+   key, if Android testers install builds signed with it), like `AB:CD:...` (32 pairs).
+2. **`appleTeamId`: `null` until Ryan fills it.** developer.apple.com, Account, Membership details: the 10-character
+   **Team ID**.
+3. **`client.opensInviteLinks`: `false` until** a Voltrix version that opens `/i/` links is out (the R3 build or
+   later). Then the invite page's "Open it" button opens the invite itself.
+
+Until then a tapped invite link opens this page, which still works: it offers the app and shows the code.
+
 ## Publishing
 
 `.github/workflows/site-deploy.yml` builds and tests the site on every pull request and every change to `main`

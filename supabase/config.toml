@@ -29,3 +29,10 @@ verify_jwt = false
 # `supabase functions deploy` reads this; deploying another way must leave JWT verification on.
 [functions.owner-actions]
 verify_jwt = true
+
+# Calls relay (Voltrix Coach and Voltrix). Keeps Supabase's login check: only a signed-in person reaches the
+# code, which then makes sure they are on the call before asking Cloudflare for a short-lived relay pass. Off
+# until the secrets TURN_KEY_ID and TURN_KEY_API_TOKEN are added. `supabase functions deploy` reads this;
+# deploying another way must leave JWT verification on.
+[functions.turn-credentials]
+verify_jwt = true

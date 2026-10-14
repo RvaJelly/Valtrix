@@ -34,14 +34,15 @@ after it matches what the email carries.
 | **Both**       | The code first, then "Using an older version of the app? Confirm here" with the link | Ask for the code                   | Use the link                          |
 | **Code**       | The code only                                                                        | Ask for the code                   | Can't confirm: they must update first |
 
-- A database without this migration, or one that can't be reached, counts as **Link** in the apps.
+- A database without this migration counts as **Link** in the apps. When Voltrix can't be reached, the apps use
+  the mode they heard last.
 - The switch does not write the emails: **Supabase's templates do**, so the templates must match the switch.
   - **Going on (Link to Both, Both to Code): paste the templates first, then move the switch.**
-  - **Going back to Link: move the switch first, then paste the link templates.** From Code, go to Both first,
-    so no email goes out without a link.
+  - **Going back to Link: move the switch first, then paste the link templates.** From Code, first paste the
+    "Both" templates and move the switch to Both, so no email goes out without a link; then go to Link.
 - Order: **Link, then Both** on the day the code builds are out, **then Code about a month later**, when
-  Controls, App versions shows almost nobody on an older version (then set the minimum version there, so the
-  rest are asked to update).
+  Controls, App versions shows almost nobody on an older version. Set the minimum version there first, so the
+  rest are asked to update before their emails lose the link.
 - In Both, a mail scanner that opens the link uses up the same token, and the code then fails once. "Send a new
   code" is one tap away. This is why Both is for the move only.
 
@@ -180,9 +181,12 @@ nothing, if it isn't there), and Resend is set up as Supabase's SMTP (design-rea
    3. Try it with your own spare email: sign up in the new web app, the email shows a code and a link.
    4. Owner centre, Controls, Email mode, **Both**. Sign up again with another spare email: the app now asks
       for the code.
-3. **About a month later**, when Controls, App versions shows almost nobody on an older version: paste the
-   **"Code"** set, then Email mode, **Code**. Set the minimum versions under App versions so the rest update.
-4. **Going back** at any point: Email mode first (from Code, to Both, then Link), then paste the matching set.
+3. **About a month later**, when Controls, App versions shows almost nobody on an older version: set the
+   minimum versions under App versions to the code builds, so the rest are asked to update. Then paste the
+   **"Code"** set, then Email mode, **Code**.
+4. **Going back** at any point:
+   1. From Code: paste the **"Both"** set, then Email mode, **Both**.
+   2. From Both: Email mode, **Link**, then paste the **"Link"** set (or Supabase's own templates).
 
 ## Early access (for R11)
 

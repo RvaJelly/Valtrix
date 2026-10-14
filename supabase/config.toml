@@ -24,7 +24,15 @@ verify_jwt = false
 [functions.send-push]
 verify_jwt = false
 
-# Owner centre (Voltrix Coach and Voltrix). Unlike the three above it keeps Supabase's login check: only
+# Sign-in emails written by Voltrix (the Send Email Hook; see functions/send-email/handler.ts). Supabase Auth
+# calls it without a login, so it runs without the JWT check and checks the hook's signature itself. Off: it
+# sends nothing until the secrets SEND_EMAIL_HOOK_SECRET, RESEND_API_KEY and SEND_EMAIL_FROM are added and the
+# hook is turned on (EMAIL-CODES.md). `supabase functions deploy` reads this; deploying another way (the
+# dashboard or an MCP tool) needs JWT verification turned off by hand.
+[functions.send-email]
+verify_jwt = false
+
+# Owner centre (Voltrix Coach and Voltrix). Unlike the ones above it keeps Supabase's login check: only
 # a signed-in person reaches the code, which then asks the database whether they are the owner.
 # `supabase functions deploy` reads this; deploying another way must leave JWT verification on.
 [functions.owner-actions]

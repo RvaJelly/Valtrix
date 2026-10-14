@@ -93,3 +93,9 @@ export function ago(d: Date, now = new Date()): string {
   if (days < 7) return `${days} days ago`;
   return `on ${dayMonthShort(d)}`;
 }
+
+// A countdown in minutes and seconds: '0:42', '1:00', '10:00'. Never below '0:00'.
+export function minutesSeconds(totalSeconds: number): string {
+  const s = Math.max(0, Math.ceil(totalSeconds));
+  return `${Math.floor(s / 60)}:${two(s % 60)}`;
+}

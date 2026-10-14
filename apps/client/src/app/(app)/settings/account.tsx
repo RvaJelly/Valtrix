@@ -1,22 +1,16 @@
+import { EmailRow } from '@/components/change-email';
 import { BiometricRow, PasswordForm, SettingsPage } from '@/components/settings-parts';
 import { SignOutOthersRow } from '@/components/sign-out-others';
-import { Group, IconTile, ListRow, Section, Text } from '@/components/ui';
+import { Section, Text } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 
-// The email the client signs in with, the app lock and a new password.
+// The email the client signs in with (changed by code once email codes are on), the app lock and a new password.
 export default function AccountSettings() {
-  const { session, profile } = useAuth();
+  const { profile } = useAuth();
   return (
     <SettingsPage>
       <Section title="Sign-in">
-        <Group>
-          <ListRow
-            title="Email"
-            subtitle={session?.user.email ?? '–'}
-            leading={<IconTile icon="mail-outline" />}
-            last
-          />
-        </Group>
+        <EmailRow />
         <BiometricRow />
         <SignOutOthersRow />
         <Text variant="footnote" tone="secondary">

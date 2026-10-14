@@ -296,6 +296,9 @@ export type AppControls = {
   builds_30d: Partial<Record<BuildKey, Record<string, number>>>;
   unknown_build_people_7d: number;
   aal: string;
+  // Release B+1 (20261016210000_email_codes.sql); a database from before has neither.
+  email_mode?: 'link' | 'both' | 'code';
+  early_access?: boolean;
 };
 
 export type AuditRow = {
@@ -448,6 +451,12 @@ export const ownerStopAnnouncement = (id: string) =>
 
 export const ownerSetAppControls = (changes: Partial<AppControls>) =>
   call<AppControls>('owner_set_app_controls', { p_changes: changes });
+
+// The two switches of release B+1 have their own functions (owner_set_app_controls refuses keys it doesn't know).
+export const ownerSetEmailMode = (mode: 'link' | 'both' | 'code') =>
+  call<AppControls>('owner_set_email_mode', { p_mode: mode });
+
+export const ownerSetEarlyAccess = (on: boolean) => call<AppControls>('owner_set_early_access', { p_on: on });
 
 // ---------- The Edge Function ----------
 

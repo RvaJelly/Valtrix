@@ -23,6 +23,10 @@ export type ServiceStatus = {
   update_required: boolean;
   update_url: string | null;
   contact: string | null;
+  // Release B+1 (lib/email-mode.ts): how emails confirm, and whether Voltrix Coach is free during early
+  // access. A database from before answers neither.
+  email_mode?: string;
+  early_access?: boolean;
 };
 
 export type BanInfo = {

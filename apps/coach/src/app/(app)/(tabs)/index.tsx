@@ -43,7 +43,7 @@ import {
 } from '@/components/ui';
 import { GhostNote } from '@/components/visibility';
 import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
-import { coachAccess, trialLeft } from '@/lib/access';
+import { coachAccess, freeDaysLeft, STORE_BUILD, trialLeft } from '@/lib/access';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { useChat, useChatEvents } from '@/lib/chat-live';
@@ -399,7 +399,12 @@ export default function Home() {
   if (access.kind === 'trial') {
     account.push({
       key: 'trial',
-      title: access.daysLeft === 0 ? 'Last day of your free trial' : `${trialLeft(access.daysLeft)} in your free trial`,
+      // A store build names no trial (lib/access.ts).
+      title: STORE_BUILD
+        ? freeDaysLeft(access.daysLeft)
+        : access.daysLeft === 0
+          ? 'Last day of your free trial'
+          : `${trialLeft(access.daysLeft)} in your free trial`,
       subtitle: `Free until ${dayMonth(access.endsAt)}`,
       icon: 'time-outline',
       color: access.daysLeft <= 3 ? Colors.warning : undefined,

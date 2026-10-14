@@ -59,6 +59,23 @@ const TECHNICAL =
 const GATEWAY =
   /<!doctype|<html|upstream|bad gateway|service unavailable|gateway time|internal server error|non-2xx|edge function/i;
 
+// A store build (lib/store-build.ts, which turns this on) names no plan, trial or subscription, so the database's
+// sentences about paying for Voltrix Coach read as plain words instead: when it won't start more free days (the owner
+// ended them, or a plan once ran out), and when the trainer can't add things because their free days have ended.
+export const NO_MORE_FREE_DAYS = 'Voltrix can’t start more free days for this account.';
+export const COACH_NOT_ACTIVE = 'Voltrix Coach isn’t active on your account right now.';
+const STORE_WORDS: Record<string, string> = {
+  'Your Voltrix Coach plan isn’t active.': COACH_NOT_ACTIVE,
+  'Your plan has ended. Subscribe again to carry on.': NO_MORE_FREE_DAYS,
+  'Your free trial has ended. Subscribe to carry on.': NO_MORE_FREE_DAYS,
+  'Only a Voltrix Coach account has a free trial.': 'Only a Voltrix Coach account can start free days.',
+};
+let storeWords = false;
+export function setStoreWords(on: boolean) {
+  storeWords = on;
+}
+const forBuild = (words: string) => (storeWords ? (STORE_WORDS[words] ?? words) : words);
+
 type Problem = {
   message?: unknown;
   error_description?: unknown;
@@ -91,7 +108,7 @@ export function plainError(error: unknown, fallback = TRY_AGAIN): string {
       !TECHNICAL.test(message) &&
       !GATEWAY.test(message)
     )
-      return message.replace(/'/g, '’');
+      return forBuild(message.replace(/'/g, '’'));
     return CODES[code] ?? fallback;
   }
   // A message the app wrote itself.

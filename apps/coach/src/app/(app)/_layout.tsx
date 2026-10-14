@@ -4,6 +4,7 @@ import { AppState, Platform, useWindowDimensions } from 'react-native';
 
 import { PushAskHost, PushNotes } from '@/components/push-ask';
 import { Colors, Fonts, Layout } from '@/constants/theme';
+import { STORE_BUILD } from '@/lib/access';
 import { ChatProvider } from '@/lib/chat-live';
 import { NoticesProvider } from '@/lib/notices';
 import { useOpenFromReminder } from '@/lib/notify';
@@ -100,7 +101,10 @@ export default function AppLayout() {
             <Stack.Screen name="owed" options={{ title: 'Who owes you' }} />
             <Stack.Screen name="requests" options={{ title: 'Requests' }} />
             <Stack.Screen name="news" options={{ title: 'Updates' }} />
-            <Stack.Screen name="subscribe" options={{ title: 'Subscription', presentation: 'modal' }} />
+            <Stack.Screen
+              name="subscribe"
+              options={{ title: STORE_BUILD ? 'Early access' : 'Subscription', presentation: 'modal' }}
+            />
             <Stack.Screen name="workouts/new" options={{ title: 'New workout', presentation: 'modal' }} />
             <Stack.Screen name="workouts/[id]" options={{ title: 'Workout', headerTitle: '' }} />
             <Stack.Screen name="programs/new" options={{ title: 'New program', presentation: 'modal' }} />

@@ -72,7 +72,7 @@ const EMAIL_MODE_ASK: Record<EmailMode, { title: string; words: string }> = {
   link: {
     title: 'Go back to Link?',
     words:
-      'Switch first, then paste the link templates back into Supabase. From Code, go to Both first, so no email goes out without a link.',
+      'Switch first, then paste the link templates back into Supabase. From Code, switch to Both and paste the “Both” templates first, so no email goes out without a link.',
   },
   both: {
     title: 'Switch to Both?',
@@ -168,7 +168,7 @@ export function ControlsView({ app }: { app: 'coach' | 'client' }) {
       if (!(await ownerConfirm('action', 'Turn on early access'))) return;
       const sure = await confirm(
         'Turn on early access?',
-        'Every trainer who signs up from now on gets Voltrix Coach free, until you turn it off.',
+        'Every trainer who signs up while it’s on gets Voltrix Coach free. They keep it when you turn early access off, until you end it on their page.',
         'Turn on',
         false,
       );

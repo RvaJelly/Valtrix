@@ -124,8 +124,11 @@ export async function loadReels(before?: string): Promise<Reel[]> {
       if (rows.every((r) => r.comment_count != null)) return rows.map((r) => asReel(r, Number(r.comment_count)));
       return withCounts(rows.map((r) => asReel(r, 0)));
     }
-    if (!OLDER_DATABASE.includes(error.code ?? '')) throw error;
-    reelsWithCounts = false;
+    // No answer at all (no connection): the old way would fail the same way.
+    if (!error.code) throw error;
+    // A database without it: the old way from now on. Any other refusal: the old way this time, as the reels
+    // showed before even when their counts couldn't load.
+    if (OLDER_DATABASE.includes(error.code)) reelsWithCounts = false;
   }
   const { data, error } = await supabase.rpc('feed_reels', args);
   if (error) throw error;

@@ -367,7 +367,7 @@ export default function CallScreen() {
     if (id) {
       send('bye', {});
       // 'end' even while it rings here: the other phone may have answered a moment ago (the news of it is still on
-      // its way), and only 'end' ends an answered call. A call still ringing is cancelled by it as before.
+      // its way), and only 'end' ends an answered call on every database. A call still ringing is cancelled by it.
       updateCall(id, 'end').catch(() => {});
     }
     const plain =
@@ -506,7 +506,8 @@ export default function CallScreen() {
     hangingUp.current = true;
     if (id) {
       send('bye', {});
-      updateCall(id, 'cancel').catch(() => {});
+      // 'end', not 'cancel': if they answered this phone's call a moment ago, only 'end' ends it on every database.
+      updateCall(id, 'end').catch(() => {});
     }
     // The phone is free now, so their call opens on top of this screen (chat-live), which then closes.
     finish(`${otherName} is calling you.`, 900);
@@ -576,7 +577,8 @@ export default function CallScreen() {
     setCall(started);
     navigation.dispatch({ type: 'SET_PARAMS', payload: { params: { id: started.id } }, source: route.key });
     if (hangingUp.current || ended()) {
-      updateCall(started.id, 'cancel').catch(() => {});
+      // Hung up while the call was starting: 'end' cancels it while it rings, and ends it if it was answered already.
+      updateCall(started.id, 'end').catch(() => {});
       return;
     }
     setCurrentCall(started.id);

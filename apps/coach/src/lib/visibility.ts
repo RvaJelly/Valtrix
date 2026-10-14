@@ -2,6 +2,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useSyncExternalStore } from 'react';
 
 import { useAuth } from '@/lib/auth';
+import { steadyNow } from '@/lib/fresh-rule';
 import { supabase } from '@/lib/supabase';
 
 // Who can find the trainer in Voltrix: ghost mode (only their own clients find them; off by default) and
@@ -19,10 +20,13 @@ const OLDER = ['42703', 'PGRST204', 'PGRST202', '42883'];
 type Known = { user: string; value: Visibility | null };
 
 let known: Known | null = null;
+// When `known` was last set (steadyNow).
+let knownAt = 0;
 const listeners = new Set<() => void>();
 
 function publish(next: Known) {
   known = next;
+  knownAt = steadyNow();
   for (const listener of listeners) listener();
 }
 
@@ -51,9 +55,10 @@ async function fetchVisibility(user: string): Promise<Visibility | null> {
 let changes = 0;
 
 // The signed-in trainer's switches: undefined until loaded (and while one can't be), null on an older
-// database. Loaded again each time the screen using it comes into view. `change` turns one on or off
-// straight away and saves it; a failed save puts back what the database has and throws.
-export function useVisibility() {
+// database. Loaded again each time the screen using it comes into view, or with maxAge (seconds) only when
+// what is known is older than that. `change` turns one on or off straight away and saves it; a failed save
+// puts back what the database has and throws.
+export function useVisibility(maxAge = 0) {
   const { session } = useAuth();
   const user = session?.user.id ?? null;
   const snapshot = useSyncExternalStore(
@@ -66,6 +71,7 @@ export function useVisibility() {
   useFocusEffect(
     useCallback(() => {
       if (!user) return;
+      if (maxAge && known?.user === user && steadyNow() - knownAt < maxAge * 1000) return;
       const at = changes;
       fetchVisibility(user).then(
         (fresh) => {
@@ -74,7 +80,7 @@ export function useVisibility() {
         },
         () => {},
       );
-    }, [user]),
+    }, [user, maxAge]),
   );
 
   const change = useCallback(

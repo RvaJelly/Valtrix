@@ -1,5 +1,5 @@
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { router } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, View } from 'react-native';
 
 import { AddToPlanSheet } from '@/components/add-to-plan-sheet';
@@ -32,8 +32,8 @@ import { haptic } from '@/lib/haptics';
 import { addDaysTo, daysBetween, mondayOf, programWeek, runsOn, timesThisWeek } from '@/lib/plan-dates';
 import { PLAN_COLUMNS, WEEKDAYS, weekProgress, type PlanItem } from '@/lib/plans';
 import { ASSIGNMENT_COLUMNS, NAME_MAX, saveAsProgram, type PlanAssignment } from '@/lib/programs';
-import { useRefreshOnReturn } from '@/lib/refresh-on-return';
 import { addFailure } from '@/lib/save-error';
+import { useStackFresh } from '@/lib/screen-fresh';
 import { dayKey, fromDayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 
@@ -92,15 +92,19 @@ export function ClientPlan({
   const thisMonday = mondayOf(today);
   const monday = addDaysTo(thisMonday, offset * 7);
 
-  const load = useCallback(async () => {
+  // Answers false when it failed, so the next chance tries again.
+  const loadPlan = useCallback(async () => {
     const id = ++loads.current;
     const week = addDaysTo(mondayOf(dayKey(new Date())), offset * 7);
     const [plan, programs] = await Promise.all([
       supabase.from('plan_items').select(PLAN_COLUMNS).eq('client_id', client.id).order('position').order('created_at'),
       supabase.from('plan_assignments').select(ASSIGNMENT_COLUMNS).eq('client_id', client.id).order('starts_on'),
     ]);
-    if (id !== loads.current) return;
-    if (plan.error) return setError(plainError(plan.error));
+    if (id !== loads.current) return true;
+    if (plan.error) {
+      setError(plainError(plan.error));
+      return false;
+    }
     const list = (plan.data ?? []) as unknown as PlanItem[];
     const done = list.length
       ? await supabase
@@ -113,7 +117,7 @@ export function ClientPlan({
           .gte('done_on', week)
           .lte('done_on', addDaysTo(week, 6))
       : { data: [] };
-    if (id !== loads.current) return;
+    if (id !== loads.current) return true;
     const byItem = new Map<string, string[]>();
     for (const row of (done.data ?? []) as { plan_item_id: string; done_on: string }[]) {
       byItem.set(row.plan_item_id, [...(byItem.get(row.plan_item_id) ?? []), row.done_on]);
@@ -123,20 +127,20 @@ export function ClientPlan({
     // An older database has no programs on plans.
     setAssignments(programs.error ? [] : ((programs.data ?? []) as PlanAssignment[]));
     setTicks(byItem);
+    return true;
   }, [client.id, offset]);
 
-  useFocusEffect(
-    useCallback(() => {
-      load();
-    }, [load]),
-  );
-  useRefreshOnReturn(load);
+  // Loads when the page shows (again after a screen on top of it), and by the shared rule (lib/screen-fresh.ts).
+  const { reload: load, update } = useStackFresh(loadPlan, { maxAge: 30, kinds: ['progress'], key: client.id });
+  // Another week: it loads at once.
+  const shownOffset = useRef(offset);
+  useEffect(() => {
+    if (shownOffset.current === offset) return;
+    shownOffset.current = offset;
+    update();
+  }, [offset, update]);
   useChatEvents((event) => {
-    if (
-      (event.type === 'progress' && event.client_id === client.id && event.kind === 'workout') ||
-      event.type === 'reconnected'
-    )
-      load();
+    if (event.type === 'progress' && event.client_id === client.id && event.kind === 'workout') update();
   });
 
   function openAfter(action: () => void) {

@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -29,6 +29,7 @@ import { haptic } from '@/lib/haptics';
 import { daysPerWeek } from '@/lib/plan-dates';
 import { daysLabelShort, duplicateWorkout, weeksLabel } from '@/lib/programs';
 import { addFailure } from '@/lib/save-error';
+import { useTabFresh } from '@/lib/screen-fresh';
 import { dayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 import { templateSubtitle, type Template } from '@/lib/templates';
@@ -136,8 +137,11 @@ export default function Programs() {
         .select('id, slug, kind, name, summary, level, equipment, weeks, days_per_week, minutes, position')
         .order('position'),
     ]);
-    if (id !== loads.current) return;
-    if (workouts.error) return setFailed(true);
+    if (id !== loads.current) return false;
+    if (workouts.error) {
+      setFailed(true);
+      return false;
+    }
     const clients = new Map<string, Set<string>>();
     for (const a of (assignments.data ?? []) as { program_id: string | null; client_id: string }[]) {
       if (!a.program_id) continue;
@@ -151,23 +155,23 @@ export default function Programs() {
       workouts: (workouts.data ?? []) as unknown as WorkoutRow[],
       templates: templates.error ? [] : ((templates.data ?? []) as Template[]),
     });
+    return true;
   }, []);
 
-  useFocusEffect(
-    useCallback(() => {
-      load();
-    }, [load]),
-  );
+  // Loads when the tab shows, when the app comes back and when the live connection comes back, but only when older
+  // than 30 seconds; something the trainer changed elsewhere loads it the next time it shows (lib/screen-fresh.ts).
+  // Clients on a program change with links.
+  const { reload, changed, changedElsewhere } = useTabFresh(load, { maxAge: 30, kinds: ['link'] });
 
   async function refresh() {
     setRefreshing(true);
-    await load();
+    await reload();
     setRefreshing(false);
   }
 
   async function retry() {
     setRetrying(true);
-    await load();
+    await reload();
     setRetrying(false);
   }
 
@@ -185,7 +189,7 @@ export default function Programs() {
       toast('Copy made', {
         action: { label: 'View', onPress: () => router.push({ pathname: '/workouts/[id]', params: { id } }) },
       });
-      load();
+      changed();
     } catch (e) {
       haptic.warning();
       toast(await addFailure(e));
@@ -206,7 +210,7 @@ export default function Programs() {
     }
     await removeUnusedVideos([w.video_path, ...(w.workout_exercises ?? []).map((e) => e.video_path)]);
     toast(`${w.name} deleted`);
-    load();
+    changed();
   }
 
   const templates = (data?.templates ?? []).filter((t) =>
@@ -452,7 +456,15 @@ export default function Programs() {
         ) : null}
       </Sheet>
 
-      <AddToPlanSheet visible={!!giving} onClose={() => setGiving(null)} workout={giving} />
+      <AddToPlanSheet
+        visible={!!giving}
+        onClose={() => {
+          setGiving(null);
+          // A workout given to a client changes their plan, which Home's Needs you reads.
+          changedElsewhere();
+        }}
+        workout={giving}
+      />
     </SafeAreaView>
   );
 }

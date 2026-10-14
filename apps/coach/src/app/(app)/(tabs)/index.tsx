@@ -56,7 +56,8 @@ import { loadNews, markAllSeen, markSeen, pruneOldNews, type News, type NewsKind
 import { loadOverview, type ClientOverview } from '@/lib/overview';
 import { loadSeen, loadStories, type StoryGroup } from '@/lib/posts';
 import { topUpRepeats } from '@/lib/repeats';
-import { loadRequests, type PersonRequest, type TimeRequest } from '@/lib/requests';
+import { loadRequests, setHomeShows, type PersonRequest, type TimeRequest } from '@/lib/requests';
+import { useTabFresh } from '@/lib/screen-fresh';
 import {
   addDays,
   dayKey,
@@ -78,6 +79,10 @@ const NONE_SEEN = new Set<string>();
 const UPDATE_KINDS: NewsKind[] = ['booked', 'cancelled', 'health'];
 // News that also shows a toast while Home is open.
 const TOAST_KINDS: string[] = ['booked', 'requested', 'cancelled', 'training_request'];
+// News that changes only the requests: a time asked for, someone asking to train, a request settled elsewhere.
+const REQUEST_KINDS: string[] = ['requested', 'training_request', 'withdrawn'];
+// Kinds of live message whose news Home shows, so it loads again when one was missed.
+const HOME_KINDS = ['news', 'progress', 'link'];
 const NEWS_COLUMNS = 'id, kind, client_id, payload, created_at, seen_at';
 
 function greeting() {
@@ -105,6 +110,9 @@ type Stats = {
 };
 
 type Requests = { times: TimeRequest[]; people: PersonRequest[] };
+
+// What news makes Home load again.
+type Wanted = 'requests' | 'overview' | 'all';
 
 // One word each, so the five labels never run into each other; screen readers hear the full name.
 const SHORTCUTS: { icon: IconName; label: string; name: string; href: Href }[] = [
@@ -135,13 +143,24 @@ export default function Home() {
   const [selling, setSelling] = useState<Need | null>(null);
   // Toasts for news only while Home is the screen showing.
   const focused = useRef(false);
-  // Counts news (and repeats topped up) so Home reloads a second after the last of a burst.
+  // Counts news (and repeats topped up) so Home loads again a second after the last of a burst; what it loads
+  // waits in `wanted`.
   const [news, setNews] = useState(0);
+  const wanted = useRef(new Set<Wanted>());
   // The day's numbers could not be loaded; what was on screen stays.
   const [failed, setFailed] = useState(false);
   const [retrying, setRetrying] = useState(false);
-  // Only the newest load may show its answer.
-  const loads = useRef(0);
+  // Each part's loads are numbered: only the newest answer for a part may show (a full load counts for all).
+  const loads = useRef({ day: 0, overview: 0, requests: 0, stories: 0 });
+  // The day the last full load was for, and whether the database has the clients' overview.
+  const loadedDay = useRef<string | null>(null);
+  const hasOverview = useRef(false);
+  // Tells the other tabs that something changed here (set once the freshness rule below exists).
+  const othersChanged = useRef<() => void>(() => {});
+  // The next load is for news (live or missed) or the trainer's own change, which don't change the stories: they
+  // load again only if they couldn't load last time.
+  const keepStories = useRef(false);
+  const storiesFailed = useRef(false);
   const [stories, setStories] = useState<{ groups: StoryGroup[]; seen: Set<string> } | null>(null);
   // The time the screen was last drawn for, moved on every minute so a session that has
   // ended leaves "Up next".
@@ -152,17 +171,53 @@ export default function Home() {
   const firstName = profile?.full_name?.split(' ')[0];
   const access = coachAccess(profile);
 
-  // RLS limits every query to the signed-in trainer's own rows. Every answer is checked: a failed
-  // load says so and keeps what was shown, and never passes for a new trainer with no clients.
-  const loadStats = useCallback(async () => {
-    const id = ++loads.current;
+  const want = useCallback((part: Wanted) => {
+    wanted.current.add(part);
+    setNews((n) => n + 1);
+  }, []);
+
+  // Everything on Home. RLS limits every query to the signed-in trainer's own rows. Every answer is checked: a
+  // failed load says so and keeps what was shown, and never passes for a new trainer with no clients. Answers
+  // whether all of it loaded (if not, the next chance loads again).
+  const loadAll = useCallback(async () => {
     const at = new Date();
+    loadedDay.current = dayKey(at);
+    const parts = loads.current;
+    const storiesToo = !keepStories.current || storiesFailed.current;
+    keepStories.current = false;
+    const n = {
+      day: ++parts.day,
+      overview: ++parts.overview,
+      requests: ++parts.requests,
+      stories: storiesToo ? ++parts.stories : parts.stories,
+    };
     const today = startOfDay(at);
     const week = startOfWeek(today);
-    // Repeats are topped up to 12 weeks ahead now and then; new sessions today reload the day.
+    // Repeats are topped up to 12 weeks ahead now and then; new sessions load Home again, and the other tabs the
+    // next time they show.
     topUpRepeats().then((made) => {
-      if (made > 0) setNews((n) => n + 1);
+      if (made > 0) {
+        othersChanged.current();
+        want('all');
+      }
     });
+    // Stories from clients and trainers. If they can't load, "Your story" still shows.
+    let storiesOk = true;
+    const storiesShown = storiesToo
+      ? Promise.all([
+          loadStories().catch(() => {
+            storiesOk = false;
+            return [] as StoryGroup[];
+          }),
+          loadSeen(),
+        ]).then(([groups, seen]) => {
+          if (n.stories !== parts.stories) return true;
+          storiesFailed.current = !storiesOk;
+          setStories({ groups, seen });
+          return storiesOk;
+        })
+      : true;
+    let partsOk = true;
     const answers = await Promise.all([
       loadOverview(dayKey(at)),
       // Round 3's money_totals, else round 2's session totals on an older database.
@@ -192,43 +247,137 @@ export default function Home() {
         .order('starts_at')
         .limit(50),
       // Each of these hides only its own section when it fails.
-      loadRequests().catch(() => null),
-      loadNews({ kinds: UPDATE_KINDS, unseen: true, limit: 100 }).catch(() => undefined),
+      loadRequests().catch(() => {
+        partsOk = false;
+        return null;
+      }),
+      loadNews({ kinds: UPDATE_KINDS, unseen: true, limit: 100 }).catch(() => {
+        partsOk = false;
+        return undefined;
+      }),
     ]).catch(() => null);
-    if (id !== loads.current) return;
-    if (!answers) return setFailed(true);
+    // A newer load is on its way: its answer shows.
+    if (n.day !== parts.day) return false;
+    if (!answers) {
+      setFailed(true);
+      return false;
+    }
     const [overview, sums, workouts, todays, thisWeek, started, waiting, unseen] = answers;
-    setRequests(waiting);
+    if (n.requests === parts.requests) setRequests(waiting);
     if (unseen) setUpdates(unseen);
-    if (workouts.error || todays.error || thisWeek.error || started.error) return setFailed(true);
+    if (workouts.error || todays.error || thisWeek.error || started.error) {
+      setFailed(true);
+      return false;
+    }
     // An older database: the active clients are counted the old way.
     let activeClients = overview?.filter((c) => c.status === 'active').length ?? 0;
     if (!overview) {
       const active = await supabase.from('clients').select('id', { count: 'exact', head: true }).eq('status', 'active');
-      if (id !== loads.current) return;
-      if (active.error) return setFailed(true);
+      if (n.day !== parts.day) return false;
+      if (active.error) {
+        setFailed(true);
+        return false;
+      }
       activeClients = active.count ?? 0;
     }
     setFailed(false);
-    setStats({
-      activeClients,
+    hasOverview.current = !!overview;
+    // The clients' overview alone may have loaded again since this load started: the newer one stays.
+    const ownOverview = n.overview === parts.overview;
+    setStats((old) => ({
+      activeClients: ownOverview || !old ? activeClients : old.activeClients,
       workouts: workouts.count ?? 0,
       thisWeek: thisWeek.count ?? 0,
       today: (todays.data as unknown as Session[]) ?? [],
       started: (started.data as unknown as Session[]) ?? [],
-      overview,
+      overview: ownOverview || !old ? overview : old.overview,
       totals: sums.totals,
       money: sums.money,
-    });
-  }, []);
+    }));
+    return partsOk && (await storiesShown);
+  }, [want]);
 
-  // News from clients (a check-in, a workout, a booking, an invite answered) reloads Home a second
-  // after the last of a burst.
+  // News missed while the live connection was down doesn't change the stories either. When it comes back, the
+  // freshness rule below starts the load at once, in the same turn, and this listener hears it first (it is declared
+  // first): that load leaves the stories. When no load starts, the flag goes straight after.
+  useChatEvents((event) => {
+    if (event.type !== 'reconnected') return;
+    keepStories.current = true;
+    setTimeout(() => {
+      keepStories.current = false;
+    }, 0);
+  });
+
+  // Home loads when it shows, when the app comes back and when the live connection comes back, but only what is
+  // older than 30 seconds or was missed meanwhile (lib/screen-fresh.ts); something the trainer changed elsewhere,
+  // or news while another screen showed, loads it the next time it shows.
+  const {
+    reload,
+    update,
+    stale,
+    changed: changedAll,
+    changedElsewhere,
+  } = useTabFresh(loadAll, {
+    maxAge: 30,
+    kinds: HOME_KINDS,
+  });
+  useEffect(() => {
+    othersChanged.current = changedElsewhere;
+  }, [changedElsewhere]);
+  // News and the trainer's own changes load the day again, not the stories.
+  const reloadDay = useCallback(() => {
+    keepStories.current = true;
+    return reload();
+  }, [reload]);
+  const changed = useCallback(() => {
+    keepStories.current = true;
+    return changedAll();
+  }, [changedAll]);
+
+  // News of one kind loads only the part it changes.
+  const loadRequestsAlone = useCallback(() => {
+    const n = ++loads.current.requests;
+    loadRequests().then(
+      (waiting) => {
+        if (n === loads.current.requests) setRequests(waiting);
+      },
+      () => {
+        if (n === loads.current.requests) setRequests(null);
+      },
+    );
+  }, []);
+  const loadOverviewAlone = useCallback(() => {
+    const n = ++loads.current.overview;
+    loadOverview(dayKey(new Date())).then(
+      (overview) => {
+        if (n !== loads.current.overview || !overview) return;
+        const activeClients = overview.filter((c) => c.status === 'active').length;
+        setStats((s) => (s ? { ...s, overview, activeClients } : s));
+      },
+      // It couldn't load: all of Home loads, and says so if that fails too.
+      () => {
+        if (n === loads.current.overview) reloadDay();
+      },
+    );
+  }, [reloadDay]);
+
+  // News from clients reloads Home a second after the last of a burst: a time asked for or someone asking to
+  // train only the requests, a client logging something only the clients' overview (Needs you), anything else
+  // all of it. While another screen shows, all of it loads the next time Home shows.
   useEffect(() => {
     if (!news) return;
-    const timer = setTimeout(loadStats, 1000);
+    const timer = setTimeout(() => {
+      const parts = wanted.current;
+      wanted.current = new Set();
+      if (!focused.current) return stale();
+      if (parts.has('all') || (parts.has('overview') && !hasOverview.current)) reloadDay();
+      else {
+        if (parts.has('requests')) loadRequestsAlone();
+        if (parts.has('overview')) loadOverviewAlone();
+      }
+    }, 1000);
     return () => clearTimeout(timer);
-  }, [news, loadStats]);
+  }, [news, reloadDay, stale, loadRequestsAlone, loadOverviewAlone]);
   // A toast for news from a client while Home is open: "Cara booked Mon 12 Oct at 07:00".
   async function toastNews(id: string) {
     const { data } = await supabase.from('news').select(NEWS_COLUMNS).eq('id', id).maybeSingle();
@@ -243,9 +392,10 @@ export default function Home() {
   }
 
   useChatEvents((event) => {
-    if (event.type === 'progress' || event.type === 'link' || event.type === 'reconnected') setNews((n) => n + 1);
-    if (event.type === 'news') {
-      setNews((n) => n + 1);
+    if (event.type === 'progress') want('overview');
+    else if (event.type === 'link') want('all');
+    else if (event.type === 'news') {
+      want(REQUEST_KINDS.includes(event.kind) ? 'requests' : 'all');
       if (event.kind === 'withdrawn' && event.request_id) setGoneId(event.request_id);
       if (focused.current && event.id && TOAST_KINDS.includes(event.kind)) toastNews(event.id);
     }
@@ -254,31 +404,27 @@ export default function Home() {
   useFocusEffect(
     useCallback(() => {
       focused.current = true;
+      // While Home shows, its own loads keep the Home tab's badge right.
+      setHomeShows(true);
       pruneOldNews();
-      setNow(new Date());
-      const timer = setInterval(() => setNow(new Date()), 60_000);
-      loadStats();
-      // Stories from clients and trainers. If they can't load, "Your story" still shows.
-      const refreshStories = () =>
-        Promise.all([loadStories().catch(() => [] as StoryGroup[]), loadSeen()]).then(([groups, seen]) =>
-          setStories({ groups, seen }),
-        );
-      refreshStories();
-      // Coming back to the app doesn't refocus Home, so check again then: stories
-      // that ended while the phone was locked disappear, and new ones show up.
+      // The clock moves on every minute and when the app comes back; on a new day, today's sessions load.
+      const tick = () => {
+        const at = new Date();
+        setNow(at);
+        if (loadedDay.current !== null && dayKey(at) !== loadedDay.current) update();
+      };
+      tick();
+      const timer = setInterval(tick, 60_000);
       const sub = AppState.addEventListener('change', (state) => {
-        if (state === 'active') {
-          refreshStories();
-          setNow(new Date());
-          loadStats();
-        }
+        if (state === 'active') tick();
       });
       return () => {
         focused.current = false;
+        setHomeShows(false);
         sub.remove();
         clearInterval(timer);
       };
-    }, [loadStats]),
+    }, [update]),
   );
 
   function invite(need: Need) {
@@ -294,7 +440,7 @@ export default function Home() {
 
   async function retry() {
     setRetrying(true);
-    await loadStats();
+    await reload();
     setRetrying(false);
   }
 
@@ -333,7 +479,7 @@ export default function Home() {
 
   function approved(id: string) {
     setRequests((r) => (r ? { ...r, times: r.times.filter((t) => t.id !== id) } : r));
-    loadStats();
+    changed();
   }
 
   function openUpdate(n: News) {
@@ -703,34 +849,34 @@ export default function Home() {
         ) : null}
       </ScrollView>
 
-      <ToMarkSheet visible={markOpen} sessions={marking} onClose={() => setMarkOpen(false)} onChanged={loadStats} />
-      <InviteSheet client={inviting} onClose={() => setInviting(null)} onShared={loadStats} onConnected={loadStats} />
+      <ToMarkSheet visible={markOpen} sessions={marking} onClose={() => setMarkOpen(false)} onChanged={changed} />
+      <InviteSheet client={inviting} onClose={() => setInviting(null)} onShared={changed} onConnected={changed} />
       <RequestSheet
         request={openTime?.request ?? null}
         opening={openTime?.opening}
         gone={!!openTime && goneId === openTime.request.id}
         clashName={clashName(openTime?.request)}
         onClose={() => setOpenTime(null)}
-        onAnswered={loadStats}
+        onAnswered={changed}
       />
       <PersonSheet
         request={openPerson}
         gone={!!openPerson && goneId === openPerson.id}
         onClose={() => setOpenPerson(null)}
-        onAnswered={loadStats}
+        onAnswered={changed}
       />
       <MarkPaidSheet
         clientId={paying?.client.client_id ?? null}
         first={paying?.client.first_name ?? ''}
         onClose={() => setPaying(null)}
-        onDone={loadStats}
+        onDone={changed}
       />
       <SellPackSheet
         clientId={selling?.client.client_id ?? null}
         first={selling?.client.first_name ?? ''}
         clientPriceCents={selling?.client.session_price_cents ?? null}
         onClose={() => setSelling(null)}
-        onSold={loadStats}
+        onSold={changed}
       />
     </SafeAreaView>
   );

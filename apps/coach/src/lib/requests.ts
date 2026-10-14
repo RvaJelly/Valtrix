@@ -1,9 +1,11 @@
 import { useSyncExternalStore } from 'react';
 
+import { steadyNow } from '@/lib/fresh-rule';
 import { callRpc, rpcOrThrow } from '@/lib/rpc';
 
 // Requests waiting for the trainer's answer: clients asking for a time in Voltrix, and people asking
-// to train with them. The Home tab's badge counts the ones still waiting.
+// to train with them. The Home tab's badge counts the ones still waiting: every load of the two lists sets it
+// (Home's, the Calendar's, the Requests page's), and the tab bar counts only when none of them has.
 
 export type TimeRequest = {
   id: string;
@@ -69,34 +71,74 @@ function countWaiting(times: TimeRequest[], people: PersonRequest[], now = Date.
   );
 }
 
-// Both lists, waiting ones first, or null on an older database (nothing to show). Errors are thrown.
-// Also sets the waiting count.
-export async function loadRequests(): Promise<{ times: TimeRequest[]; people: PersonRequest[] } | null> {
+// Loads of the two lists, numbered: only the newest answer sets the count, and a request answered here
+// (answeredOne) isn't put back by an answer that was already on its way.
+let started = 0;
+let countedBy = 0;
+// When the newest load that answered started, and the loads still on their way (on the steady clock).
+let answeredFrom = -Infinity;
+const running = new Set<{ at: number; done: Promise<boolean> }>();
+
+// Home counts them itself while it shows (it loads them at the same moments), so the tab bar doesn't.
+let homeShows = false;
+export function setHomeShows(shows: boolean) {
+  homeShows = shows;
+}
+export function homeCounts() {
+  return homeShows;
+}
+
+async function fetchRequests(): Promise<{ times: TimeRequest[]; people: PersonRequest[] } | null> {
   const [times, people] = await Promise.all([
     callRpc<TimeRequest[]>('booking_requests_for_me'),
     callRpc<PersonRequest[]>('training_requests_for_me'),
   ]);
-  if (times.missing && people.missing) {
-    setWaiting(0);
-    return null;
-  }
+  if (times.missing && people.missing) return null;
   const t = (times.data ?? []).map((r) => ({
     ...r,
     duration_minutes: Number(r.duration_minutes),
     clashes: !!r.clashes,
   }));
-  const p = people.data ?? [];
-  setWaiting(countWaiting(t, p));
-  return { times: t, people: p };
+  return { times: t, people: people.data ?? [] };
 }
 
-// Counts again (the tab bar calls it on start, on return to the app and after news). Failures keep
-// the last count.
-export async function refreshWaitingCount(): Promise<void> {
+// Both lists, waiting ones first, or null on an older database (nothing to show). Errors are thrown.
+// Also sets the waiting count.
+export function loadRequests(): Promise<{ times: TimeRequest[]; people: PersonRequest[] } | null> {
+  const n = ++started;
+  const at = steadyNow();
+  const answer = fetchRequests().then((lists) => {
+    if (n > countedBy) {
+      countedBy = n;
+      setWaiting(lists ? countWaiting(lists.times, lists.people) : 0);
+    }
+    answeredFrom = Math.max(answeredFrom, at);
+    return lists;
+  });
+  const run = {
+    at,
+    done: answer.then(
+      () => true,
+      () => false,
+    ),
+  };
+  running.add(run);
+  run.done.then(() => running.delete(run));
+  return answer;
+}
+
+// Counts again, unless a load that started at `since` or later (on the steady clock) already has or is on its
+// way (then its answer is awaited, and if it fails this one asks). Answers whether the count is that fresh;
+// failures keep the last count.
+export async function refreshWaitingCount(since: number): Promise<boolean> {
+  if (answeredFrom >= since) return true;
+  for (const run of running) if (run.at >= since && (await run.done)) return true;
   try {
     await loadRequests();
+    return true;
   } catch {
     // The badge keeps what it showed.
+    return false;
   }
 }
 
@@ -127,7 +169,9 @@ export function isBusy(e: unknown): boolean {
   return !!e && typeof e === 'object' && (e as { hint?: unknown }).hint === 'busy';
 }
 
-// Removes one request from the count straight away (it was answered here).
+// Removes one request from the count straight away (it was answered here). Answers already on their way don't
+// count it again; the next load does.
 export function answeredOne() {
+  countedBy = started;
   setWaiting(Math.max(0, waiting - 1));
 }

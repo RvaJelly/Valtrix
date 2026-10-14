@@ -88,7 +88,8 @@ export function VisibilitySettings() {
 // Home's quiet note while ghost mode is on: a small soft box that opens Settings, where it turns off. One
 // line on a phone at standard text size; it wraps calmly at large text.
 export function GhostNote() {
-  const { value } = useVisibility();
+  // Home shows often: what Settings or Home loaded in the last 30 seconds is fresh enough.
+  const { value } = useVisibility(30);
   const [hovered, setHovered] = useState(false);
   if (!value?.ghost) return null;
   return (

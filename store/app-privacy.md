@@ -80,7 +80,7 @@ How Apple counts things:
 
 ## Notes
 
-- **Notifications on iPhone** aren't built yet (package R10). When they are, the push token is a Device ID, which is already declared, so nothing above changes.
+- **Notifications on iPhone** go from Voltrix's server straight to Apple's push service (package R10). The push token is a Device ID, which is already declared, so nothing above changes.
 - **Face ID and Touch ID** happen on the iPhone. Voltrix never receives a face or fingerprint, so nothing is declared for them.
 - **Why Search History differs from Google:** Google counts anything that leaves the phone, so `data-safety.md` declares food lookups. Apple counts only what Voltrix, or code from another company inside the app, can keep. Food lookups go straight to Open Food Facts, which has no code in the app, so they are not declared here.
 - **The iPhone privacy manifest** (`PrivacyInfo.xcprivacy`, made by package R1) must list the same data types as this page, with tracking off.

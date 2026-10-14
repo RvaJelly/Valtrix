@@ -191,15 +191,16 @@ function StatusBody({ status }: { status: Exclude<PushStatus, 'on'> }) {
   if (status === 'unavailable')
     return (
       <Notice>
-        This phone can’t get notifications when {APP_NAME} is closed. It needs Google Play services, which some phones
-        don’t have. Everything still shows when you open the app.
+        {Platform.OS === 'ios'
+          ? `This iPhone couldn’t set up notifications just now. ${APP_NAME} tries again each time you open it.`
+          : `This phone can’t get notifications when ${APP_NAME} is closed. It needs Google Play services, which some phones don’t have. Everything still shows when you open the app.`}
       </Notice>
     );
   if (status === 'web')
     return (
       <Notice>
-        Notifications come to the {APP_NAME} app on your Android phone. What you choose here applies to every phone
-        you’re signed in on.
+        Notifications come to the {APP_NAME} app on your phone. What you choose here applies to every phone you’re
+        signed in on.
       </Notice>
     );
   if (status === 'expo-go') return <Notice>Notifications when the app is closed don’t work in Expo Go.</Notice>;

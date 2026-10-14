@@ -3,9 +3,11 @@
 // fetch and crypto. It signs in as the Play service account whose JSON key is in PLAY_SERVICE_ACCOUNT_JSON (a GitHub
 // secret), and never prints the key or the access token.
 //
-//   node scripts/play-publish.mjs next-version --package com.voltrix.client [--floor 1042]
+//   node scripts/play-publish.mjs next-version --package com.voltrix.client [--floor 1042] [--json yes]
 //     Prints the next free version code: one more than the highest Google Play has on any track or in any upload,
-//     and never below --floor.
+//     and never below --floor. With --json, prints {"versionCode", "onPlay"} instead, and an app Google Play doesn't
+//     have yet is no error: it gets the floor and "onPlay": false, because Google Play takes an app's very first
+//     bundle only by hand, in Play Console (store/PIPELINE.md, step 5).
 //   node scripts/play-publish.mjs upload --package com.voltrix.client --aab app-release.aab --track internal
 //       --notes store/whats-new --title "Voltrix: Personal Training" [--version-code 1042] [--release-name 1.0.0]
 //     Uploads the bundle to the track and commits it, with the release notes from store/whats-new/<language>.txt
@@ -186,12 +188,14 @@ export function playClient(token, pkg) {
 function explain(pkg, status, message) {
   const said = message ? `Google Play said: ${message}` : `Google Play answered ${status}.`;
   if (status === 404 && /package not found/i.test(message))
-    return `${said} The app ${pkg} doesn't exist in Play Console yet. Create it there first (store/PIPELINE.md).`;
+    return `${said} Google Play doesn't have ${pkg} yet. An app's very first bundle goes in by hand, in Play Console (store/PIPELINE.md, step 5).`;
   if (status === 401 || status === 403)
     return `${said} The service account can't reach ${pkg}. In Play Console, Users and permissions, give it access to the app (store/PIPELINE.md).`;
   return said;
 }
 
+const isMissingApp = (error) =>
+  error instanceof PlayError && error.status === 404 && /package not found/i.test(error.reason);
 const isDraftRule = (error) => error instanceof PlayError && /draft app/i.test(error.reason);
 const needsNotForReview = (error) => error instanceof PlayError && /changesNotSentForReview/.test(error.reason);
 
@@ -209,6 +213,18 @@ export async function nextVersion(play, floor = 1) {
     return Math.max(highest + 1, floor);
   } finally {
     await play.deleteEdit(id).catch(() => {});
+  }
+}
+
+// For the workflow: the next code, and whether Google Play has the app at all. Until its first bundle is uploaded by
+// hand in Play Console, the API answers "Package not found" for it, so the run builds it with the floor and keeps the
+// bundle for that upload.
+export async function nextVersionOrFirst(play, floor = 1) {
+  try {
+    return { versionCode: await nextVersion(play, floor), onPlay: true };
+  } catch (error) {
+    if (!isMissingApp(error)) throw error;
+    return { versionCode: floor, onPlay: false };
   }
 }
 
@@ -370,7 +386,10 @@ export async function main(argv = process.argv.slice(2)) {
   if (command === 'universal-apk') need(opts, 'version-code', 'out');
   const account = readServiceAccount();
   const play = playClient(await accessToken(account), opts.package);
-  if (command === 'next-version') return String(await nextVersion(play, Number(opts.floor || 1)));
+  if (command === 'next-version')
+    return opts.json === 'yes'
+      ? JSON.stringify(await nextVersionOrFirst(play, Number(opts.floor || 1)))
+      : String(await nextVersion(play, Number(opts.floor || 1)));
   if (command === 'upload')
     return JSON.stringify(
       await upload(play, {

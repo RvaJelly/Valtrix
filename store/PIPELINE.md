@@ -93,11 +93,19 @@ After the Play developer account is open and both apps are created (`design-reac
    5. Open the file in Notepad → select all → copy → GitHub → **New repository secret** → name `PLAY_SERVICE_ACCOUNT_JSON` → paste → **Add secret**. Then **delete the downloaded file** (and empty the recycle bin).
    6. Play Console → **Users and permissions** → **Invite new users** → paste the service account's email → **App permissions** → **Add app** → both apps → tick **Release to production, exclude devices, and use Play App Signing**, **Release apps to testing tracks**, **Manage testing tracks and edit tester lists**, **Manage store presence** and **View app information** → **Apply** → **Invite user** → **Send invite**.
 2. Tell us "Play is ready" and we'll check the business details in the apps are filled in. Then **Actions** → **Store builds (Android)** → **Run workflow**. It takes under an hour.
-3. **The first build is a draft.** Google Play only takes drafts until an app has been published once, so the summary says "in Internal testing as a draft". In Play Console, for each app: **Test and release** → **Testing** → **Internal testing** → the draft release → **Next** → **Save and publish**.
-4. **The fingerprints for app links.** Each app → **Test and release** → **App integrity** → **App signing** → copy every **SHA-256 certificate fingerprint** under "App signing key certificate" into chat (they're public; there may be more than one). We put them in the website's settings, and the invite links start opening the app.
-5. **Testers:** **Internal testing** → **Testers** → **Create email list** → your team's emails → **Save** → copy the **join link** to the team.
-6. **Testers on the old test build** uninstall it once and install from the join link or the GitHub download (their data is kept on the server). From now on `voltrix.apk` and `voltrix-coach.apk` on GitHub are Google Play's own copies, so Google Play can update them.
-7. **Going public,** when we agree it's ready: **Production** → **Countries / regions** → **Add countries / regions** (as decided in `countries.md`) → **Create new release** → **Add from library** → the build → **Next** → **Save** → **Send for review**. Google says reviews can take up to 7 days.
+3. **The first bundle goes in by hand.** Google Play takes an app's very first bundle only in Play Console, so the first run builds and checks both apps but uploads nothing, and its summary says "Google Play doesn't have this app yet". For each app:
+   1. The run's page → **Artifacts** at the bottom → `client-<number>.aab` (Voltrix) or `coach-<number>.aab` (Voltrix Coach). A zip downloads: open it and drag `app-release.aab` onto the desktop.
+   2. Play Console → the app → **Test and release** → **Testing** → **Internal testing** → **Create new release**.
+   3. **Upload** → `app-release.aab` → wait until it shows the version → **Next** → **Save and publish**.
+   4. Delete `app-release.aab` and the zip.
+
+   Then run **Store builds (Android)** again. From now on it uploads by itself, and puts Google Play's own copy on GitHub.
+
+4. **If a build is a draft.** Until an app has been published once, Google Play may take uploads only as drafts, and the summary says "in Internal testing as a draft". In Play Console, for that app: **Test and release** → **Testing** → **Internal testing** → the draft release → **Next** → **Save and publish**.
+5. **The fingerprints for app links.** Each app → **Test and release** → **App integrity** → **App signing** → copy every **SHA-256 certificate fingerprint** under "App signing key certificate" into chat (they're public; there may be more than one). We put them in the website's settings, and the invite links start opening the app.
+6. **Testers:** **Internal testing** → **Testers** → **Create email list** → your team's emails → **Save** → copy the **join link** to the team.
+7. **Testers on the old test build** uninstall it once and install from the join link or the GitHub download (their data is kept on the server). From now on `voltrix.apk` and `voltrix-coach.apk` on GitHub are Google Play's own copies, so Google Play can update them.
+8. **Going public,** when we agree it's ready: **Production** → **Countries / regions** → **Add countries / regions** (as decided in `countries.md`) → **Create new release** → **Add from library** → the build → **Next** → **Save** → **Send for review**. Google says reviews can take up to 7 days.
 
 Each later release: we change the version and the release notes, then you run **Store builds (Android)** again. The new version lands in Internal testing straight away (no draft), ready to promote.
 

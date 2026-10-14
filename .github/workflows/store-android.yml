@@ -17,6 +17,9 @@
 #      permissions in store/permissions-<app>.txt; and every native library is ready for 16 KB pages.
 #   4. Uploads the bundle to Internal testing with the release notes in store/whats-new/. Until the app has been
 #      published once, Google Play keeps it as a draft, to be sent out from Play Console.
+#      Google Play takes an app's very first bundle only by hand, in Play Console. So for an app Google Play doesn't
+#      have yet, the run uploads nothing: it keeps the bundle on the run, and its summary says what to click
+#      (store/PIPELINE.md, step 5.3). Steps 5 and later wait until Google Play has both apps.
 #   5. Downloads Google Play's universal APK of the same version (signed with Play's app signing key), checks it,
 #      and publishes both on a GitHub release named store-<version code>, which becomes the "latest" download.
 name: Store builds (Android)
@@ -41,6 +44,8 @@ jobs:
       ready: ${{ steps.check.outputs.ready }}
       version_code: ${{ steps.version.outputs.code }}
       version: ${{ steps.version.outputs.name }}
+      # The packages Google Play doesn't have yet (their first bundle goes in by hand), or empty.
+      new: ${{ steps.version.outputs.new }}
     env:
       HAS_KEY: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 != '' && secrets.ANDROID_UPLOAD_STORE_PASSWORD != '' && secrets.ANDROID_UPLOAD_KEY_PASSWORD != '' && secrets.ANDROID_UPLOAD_KEY_ALIAS != '' }}
       HAS_SHA256: ${{ vars.ANDROID_UPLOAD_SHA256 != '' }}
@@ -86,11 +91,17 @@ jobs:
             exit 1
           fi
           floor=$((1000 + GITHUB_RUN_NUMBER))
-          client=$(node scripts/play-publish.mjs next-version --package com.voltrix.client --floor "$floor")
-          coach=$(node scripts/play-publish.mjs next-version --package com.voltrix.coach --floor "$floor")
-          code=$(( client > coach ? client : coach ))
+          code=$floor
+          new=''
+          for package in com.voltrix.client com.voltrix.coach; do
+            result=$(node scripts/play-publish.mjs next-version --package "$package" --floor "$floor" --json yes)
+            next=$(node -p "JSON.parse(process.argv[1]).versionCode" "$result")
+            code=$(( next > code ? next : code ))
+            if [ "$(node -p "JSON.parse(process.argv[1]).onPlay" "$result")" != true ]; then new="$new $package"; fi
+          done
           echo "code=$code" >> "$GITHUB_OUTPUT"
           echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "new=${new# }" >> "$GITHUB_OUTPUT"
           echo "Version $name, version code $code" >> "$GITHUB_STEP_SUMMARY"
 
   build:
@@ -212,6 +223,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Upload to Google Play (Internal testing)
+        if: ${{ !contains(needs.ready.outputs.new, matrix.package) }}
         working-directory: .
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
@@ -225,10 +237,28 @@ jobs:
           else
             echo "${{ matrix.app }}: version $VERSION ($VERSION_CODE) is out to Internal testing." >> "$GITHUB_STEP_SUMMARY"
           fi
+      # Google Play's API can't add an app's very first bundle; that one is uploaded in Play Console.
+      - name: Say how to upload the first bundle by hand
+        if: ${{ contains(needs.ready.outputs.new, matrix.package) }}
+        env:
+          ARTIFACT: ${{ matrix.app }}-${{ needs.ready.outputs.version_code }}.aab
+        run: |
+          echo "::notice title=Upload the first ${{ matrix.app }} bundle by hand::Google Play takes an app's very first bundle only in Play Console. Download $ARTIFACT from this run's Artifacts and follow store/PIPELINE.md, step 5.3. Then run this workflow again."
+          {
+            echo "${{ matrix.app }}: Google Play doesn't have this app yet, so nothing was uploaded. Its first bundle goes in by hand:"
+            echo ""
+            echo "1. At the bottom of this page, under Artifacts, download $ARTIFACT. Open the zip and take out app-release.aab."
+            echo "2. Play Console, the app ${{ matrix.package }}: Test and release, Testing, Internal testing, Create new release."
+            echo "3. Upload app-release.aab, then Next, then Save and publish."
+            echo "4. Run Store builds (Android) again. From then on it uploads by itself."
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
 
   tester-apk:
     name: Google Play's APK of ${{ matrix.app }}
     needs: [ready, build]
+    # Only once Google Play has both apps (the tester download holds both).
+    if: needs.ready.outputs.new == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:

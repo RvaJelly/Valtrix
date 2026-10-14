@@ -256,6 +256,29 @@ test('next-version: one more than the highest code on any track or upload, never
   }
 });
 
+test('next-version --json: an app Google Play has, and one it does not have yet (its first bundle goes in by hand)', async () => {
+  const { state, server, root } = await fakePlay();
+  try {
+    let result = await run(root, ['next-version', '--package', PKG, '--floor', '1002', '--json', 'yes']);
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), { versionCode: 1004, onPlay: true });
+    // Until the first bundle is uploaded in Play Console, the API says "Package not found": the run gets the floor.
+    state.missingApp = true;
+    result = await run(root, ['next-version', '--package', PKG, '--floor', '1002', '--json', 'yes']);
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), { versionCode: 1002, onPlay: false });
+    assertNoSecrets(result);
+    // Anything else still stops the run, such as Google being down for good.
+    state.missingApp = false;
+    state.flaky = 99;
+    result = await run(root, ['next-version', '--package', PKG, '--json', 'yes']);
+    assert.equal(result.code, 1);
+    assert.match(result.stderr, /answered 503/);
+  } finally {
+    server.close();
+  }
+});
+
 test('next-version tries again when Google is briefly unavailable', async () => {
   const { state, server, root } = await fakePlay();
   try {
@@ -275,7 +298,7 @@ test('a missing app or a key without access gets a plain message', async () => {
     state.missingApp = true;
     let result = await run(root, ['next-version', '--package', PKG]);
     assert.equal(result.code, 1);
-    assert.match(result.stderr, /doesn't exist in Play Console yet/);
+    assert.match(result.stderr, /very first bundle goes in by hand, in Play Console/);
     assertNoSecrets(result);
     result = await run(root, ['next-version', '--package', PKG], {
       PLAY_SERVICE_ACCOUNT_JSON: account(root, { private_key: generateOtherKey() }),

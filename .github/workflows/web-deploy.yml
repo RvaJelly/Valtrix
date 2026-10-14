@@ -1,0 +1,132 @@
+# Builds the web versions of both apps and publishes them to Cloudflare Pages: Voltrix at app.getvoltrix.app
+# (Pages project voltrix-app) and Voltrix Coach at coach.getvoltrix.app (voltrix-coach). The Microsoft Store lists
+# these web apps as they are (the manifest and the offline page are in each app's public/ folder), so a change here
+# reaches computers the next time someone opens the app, with no new store package.
+#
+# It runs when an app changes on main, and can be started by hand (Actions, Web apps, Run workflow). Only main
+# publishes. Publishing needs the CLOUDFLARE_API_TOKEN secret (permission "Cloudflare Pages: Edit") and the
+# CLOUDFLARE_ACCOUNT_ID variable, the same two the website uses. Until then it stops at once with a note. The first
+# run makes the two Pages projects; their addresses are added once by hand. store/PIPELINE.md has the steps.
+name: Web apps
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/client/**'
+      - 'apps/coach/**'
+      - '.github/workflows/web-deploy.yml'
+
+permissions:
+  contents: read
+
+# One publish at a time, in order: a newer run waits instead of cancelling one half way.
+concurrency:
+  group: web-deploy
+  cancel-in-progress: false
+
+jobs:
+  ready:
+    name: Ready check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && (vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID) != '' }}
+      ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
+    steps:
+      - name: Check what is set up
+        id: check
+        run: |
+          if [ "$HAS_CLOUDFLARE" != true ]; then
+            echo "::notice title=Web apps aren't set up yet::Nothing was published. Still needed: the CLOUDFLARE_API_TOKEN secret and the CLOUDFLARE_ACCOUNT_ID variable. store/PIPELINE.md has the steps."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [ "$ON_MAIN" != true ]; then
+            echo "::notice title=Web apps are published from main only::Nothing was published. Run this workflow on main."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    name: Publish ${{ matrix.app }}
+    needs: ready
+    if: needs.ready.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: client
+            project: voltrix-app
+          - app: coach
+            project: voltrix-coach
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            apps/${{ matrix.app }}/package-lock.json
+            site/deploy/package-lock.json
+      - name: Build the web app
+        working-directory: apps/${{ matrix.app }}
+        run: |
+          npm ci
+          npx expo export --platform web --output-dir dist
+      # The web app manifest and the offline page come from public/; the app's own page must link both.
+      - name: Check the web app files
+        working-directory: apps/${{ matrix.app }}/dist
+        run: |
+          set -e
+          node -e "const m = JSON.parse(require('fs').readFileSync('manifest.webmanifest', 'utf8')); if (!m.name || !m.icons?.length || m.display !== 'standalone') process.exit(1)"
+          test -f sw.js
+          grep -q 'rel="manifest"' index.html
+          grep -q "serviceWorker" index.html
+      # Cloudflare Pages reads _headers: the service worker and the manifest are always checked for a newer copy, so
+      # an update reaches everyone on their next visit.
+      - name: Add the caching rules
+        working-directory: apps/${{ matrix.app }}/dist
+        run: |
+          printf '%s\n' \
+            '/sw.js' '  Cache-Control: no-cache' \
+            '/manifest.webmanifest' '  Cache-Control: no-cache' '  Content-Type: application/manifest+json' \
+            '/index.html' '  Cache-Control: no-cache' > _headers
+      # Wrangler, Cloudflare's own tool, at the exact version in site/deploy/package-lock.json (as the website uses).
+      - name: Install the Cloudflare tool
+        run: npm ci --prefix site/deploy --ignore-scripts --no-audit --no-fund
+      # The first run makes the Pages project, so there is nothing to create by hand. Its address on the domain is
+      # added once in Cloudflare (store/PIPELINE.md).
+      - name: Make the Pages project the first time
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          PROJECT: ${{ matrix.project }}
+        run: |
+          set -euo pipefail
+          list=$(site/deploy/node_modules/.bin/wrangler pages project list --json)
+          if printf '%s' "$list" | node -e '
+            const list = JSON.parse(require("fs").readFileSync(0, "utf8"));
+            process.exit(list.some((p) => p["Project Name"] === process.argv[1]) ? 0 : 1);
+          ' "$PROJECT"; then
+            echo "The Pages project $PROJECT is there."
+          else
+            site/deploy/node_modules/.bin/wrangler pages project create "$PROJECT" --production-branch main
+            echo "${{ matrix.app }}: made the Pages project $PROJECT. Give it its address in Cloudflare (store/PIPELINE.md, the web apps)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          site/deploy/node_modules/.bin/wrangler pages deploy apps/${{ matrix.app }}/dist \
+            --project-name ${{ matrix.project }} --branch main --commit-dirty=true
+          echo "${{ matrix.app }}: published to the Pages project ${{ matrix.project }}." >> "$GITHUB_STEP_SUMMARY"

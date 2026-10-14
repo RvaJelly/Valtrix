@@ -5,6 +5,14 @@
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>%WEB_TITLE%</title>
+    <!-- Installing the web app (name, icons, colours), and a friendly page when it opens offline. sw.js keeps nothing. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      if ('serviceWorker' in navigator)
+        addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+    </script>
     <!-- The brand fonts, Latin subsets (about 90 KB in all, SIL Open Font License). The page draws
          at once in the system font and swaps these in, so a slow connection never holds the app. -->
     <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin />

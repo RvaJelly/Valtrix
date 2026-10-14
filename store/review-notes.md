@@ -104,5 +104,5 @@ Sign in with the demo trainer account. On "Before you start", tick the three box
 ## If a reviewer asks
 
 - **Why two apps?** Trainers and clients do different jobs. Putting a business tool and a client app into one app would give each person screens they never use. Each app works on its own with a real account, and the client app is useful from the first day: the food diary, habits, progress and the Trainers list need no trainer.
-- **Calls:** calls are made with WebRTC inside a web view, and go straight between the two phones. Nothing is recorded.
+- **Calls:** calls are made with WebRTC inside a web view, and go straight between the two phones. When a network blocks that, and the call relay is set up, a call goes through Cloudflare's relay instead, still encrypted end to end. Nothing is recorded.
 - **Location:** only "Nearest to me" in the Trainers list (Voltrix) and the trainer's own profile location (Voltrix Coach) use it, and both round it to about 1 km.

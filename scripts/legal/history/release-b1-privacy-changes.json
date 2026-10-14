@@ -1,0 +1,50 @@
+[
+  {
+    "section": "What Voltrix keeps",
+    "before": "Phone notifications: if you allow them, a code from Google that lets Voltrix reach your phone, which app it is for, the phone’s time zone, and what you chose in Settings, Notifications. A short record of each notification sent (what it was about, and whether it arrived) is kept for 2 days.",
+    "after": "Phone notifications: if you allow them, a code from Google or Apple that lets Voltrix reach your phone, which app it is for, the phone’s time zone, and what you chose in Settings, Notifications. A short record of each notification sent (what it was about, and whether it arrived) is kept for 2 days.",
+    "why": "iPhone notifications (package R10) send through Apple’s Push Notification service, so the code that reaches a phone can come from Apple. True before R10 too: until then no iPhone registers (apps/*/src/lib/push.ts), so only Google’s codes are kept."
+  },
+  {
+    "section": "Who sees what",
+    "before": "Calls go straight between the two phones, so each phone sees the other’s internet (IP) address. To connect them, the phones also use Google’s connection servers, which see both addresses but not the call.",
+    "after": "Calls go straight between the two phones when they can, and each phone sees the other’s internet (IP) address. To connect them, the phones also use Google’s connection servers, which see both addresses but not the call.",
+    "why": "With the calls relay (package T1), a call goes straight between the phones only when it can. Each phone still learns the other’s address while the call connects."
+  },
+  {
+    "section": "Who sees what",
+    "before": "(new)",
+    "after": "If two phones can’t reach each other directly, as happens on some mobile networks, a call may go through Cloudflare’s call relay instead. It stays encrypted end to end, so only the two phones can hear and see it. Each phone may also contact the relay as a call starts. Cloudflare sees the phones’ internet addresses and when they use the relay, never the call itself.",
+    "why": "Package T1: supabase/functions/turn-credentials and apps/*/src/lib/calls.ts give each call a short-lived pass for Cloudflare’s TURN relay. Each phone reserves an address on the relay as a call starts; sound and video go through it only when no direct path works, still encrypted end to end. Off until the TURN_KEY_ID and TURN_KEY_API_TOKEN secrets exist, which “may” covers."
+  },
+  {
+    "section": "Other companies that help run Voltrix",
+    "before": "Supabase also sends our account emails, such as sign-up confirmations and password resets. It gets your email address.",
+    "after": "Supabase also sends our account emails, such as sign-up confirmations and password resets. It gets your email address. It may send them through our email provider, Resend, which then gets your email address and what the email says, and may handle them outside South Africa.",
+    "why": "The email provider the design chose (Resend, region Ireland) sends Supabase’s account emails once Ryan sets it as custom SMTP in Supabase Auth, before anyone outside the team signs up. Until then Supabase’s own sender reaches only the project team, so the line says “may”."
+  },
+  {
+    "section": "Other companies that help run Voltrix",
+    "before": "Google’s connection servers help connect calls (see Who sees what).",
+    "after": "Google’s connection servers, and Cloudflare’s call relay when a call needs it, help connect calls (see Who sees what). They may do this outside South Africa.",
+    "why": "Package T1: Cloudflare’s call relay is a company that helps connect calls for us, and it may do so outside South Africa."
+  },
+  {
+    "section": "Other companies that help run Voltrix",
+    "before": "If you turn on notifications on an Android phone, Google’s Firebase Cloud Messaging delivers the ones our servers send. It handles them only to deliver them, possibly outside South Africa (for example in the United States). So a notification says only who it’s from, what happened and when: never health form or check-in answers, notes, prices, payments, places, phone numbers or email addresses. Message text shows unless you turn it off in Settings, Notifications, and your phone’s own settings decide whether it shows on the lock screen.",
+    "after": "If you turn on notifications, the ones our servers send are delivered by Google’s Firebase Cloud Messaging on an Android phone and by Apple’s Push Notification service on an iPhone. They handle them only to deliver them, possibly outside South Africa (for example in the United States). So a notification says only who it’s from, what happened and when: never health form or check-in answers, notes, prices, payments, places, phone numbers or email addresses. Message text shows unless you turn it off in Settings, Notifications, and your phone’s own settings decide whether it shows on the lock screen.",
+    "why": "Package R10 sends iPhone notifications straight to Apple’s Push Notification service. The rules on what a notification may say apply to both. True before R10: an iPhone gets no notifications from our servers yet, so Apple receives nothing."
+  },
+  {
+    "section": "Other companies that help run Voltrix",
+    "before": "(new)",
+    "after": "If you install Voltrix from Google Play through an invite link, Google Play tells the app the invite code, and the invite page’s language if one was picked, so the app can show you the invite. The link holds nothing else about you.",
+    "why": "The invite page (site/src/invite.js, playLink) gives Google Play the invite code as the install referrer once the Play link exists, with the page’s language when the link (?l=) or the visitor (the language button) picked one, and package R3 reads it once on the first launch so the invite opens. The sentence is the one design-reach 3.7 asks for, with the language added."
+  },
+  {
+    "section": "Other companies that help run Voltrix",
+    "before": "(new)",
+    "after": "If you visit our website, getvoltrix.app, or open an invite link, Cloudflare, which hosts the website, sees your internet (IP) address, your browser and the page you open, including the code in an invite link. It uses them to show you the page and keep the site safe. The website has no cookies, ads or trackers, and the invite page doesn’t send the code to us.",
+    "why": "The website (site/) is published on Cloudflare Pages. Cloudflare sees each visitor’s address, browser and page, including the code in an invite link. The site sets no cookies, stores nothing, has no analytics and never asks a server about a code (site/src/invite.js, site/_headers)."
+  }
+]

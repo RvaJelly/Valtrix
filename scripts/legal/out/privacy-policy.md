@@ -1,0 +1,175 @@
+# Privacy Policy
+
+> **Final text for attorney review.** Version 2026-10-13 (13 October 2026). Generated from the same source as legal-content.json and legal-content.ts, so the wording is exactly what the apps show.
+>
+> Blocks marked **IMPORTANT** are shown in a highlighted box in the app: the terms the Consumer Protection Act s49 says must be drawn to the reader's attention (limits on liability or risk, risks the user accepts, indemnities, facts the user confirms). *Legal basis* lines and **Ryan / build** notes appear only here, not in the app. **SHIPS WITH** means the sentence is true only if that item is in the same release.
+>
+> The Privacy Policy isn't ticked on the acceptance screen: the screen, sign-up, Settings and Help link to it, and the website shows the same words. It shows the version line of the Terms ("Version 13 October 2026") and the Business details card (see the box at the top of terms-of-service.md). A change that matters to people is announced in the app before it takes effect (its last section); scripts/legal/README.md says when a change needs a new version.
+
+Voltrix and Voltrix Coach keep what you put in them so the apps work for you and the people you train with. This Privacy Policy says what we keep, why, who sees it, how long we keep it, and how to change or remove it.
+
+*[Version line, then the Business details card]*
+
+### What Voltrix keeps
+
+What you, the people you train with, and the apps themselves put in Voltrix:
+
+- Your account: your name, email address and password. Your password is stored scrambled, so nobody at Voltrix can read it.
+- Your profile: your photo and time zone and, for trainers, your business name, specialties, bio, city, years of experience, whether you’re taking clients, rough location (to about 1 km) and prices.
+- What a trainer adds about you: if a trainer adds you as a client, the name, email address, phone number, goal and notes they type in. This comes from your trainer, not from you.
+- Sessions: when and where they are, notes, and the times you ask for or book. For trainers, also prices, packs and whether each was paid.
+- Asking a trainer to train you: the note and phone number you choose to send.
+- Chats: the messages and photos you send, and who called whom, whether it was a voice or video call, and when it started and ended. Calls aren’t recorded.
+- Workouts: your plan, the workouts you log, and the sets and weights in them.
+- Progress: weight, measurements, check-ins and habits.
+- Photos: progress photos, and the stories, reels and posts you share.
+- Nutrition: your food diary and the foods you save.
+- Health form: your answers to the health questions, anything else you add, an emergency contact and your typed name.
+- Doctor’s OK: if your trainer records that your doctor said training is fine, the date they recorded.
+- Calendar link: if you turn it on, a private link that lets your calendar app show your sessions.
+- Safety: the stories, reels, comments and people you report, why, and any note you add; the people you block; if you are reported, a copy of what was reported; and our warnings, removals, suspensions and blocks, and the messages we send you about them.
+- Your settings: appearance, units and how long before a session you’re reminded. The reminders themselves, and the rest timer, are set on your phone.
+- Your phones: a coded version of an id the app makes and of your phone’s own id for the app, the phone’s model, system and app version, and when it was first and last used. We use these to keep Voltrix safe, for example to stop someone we suspended from making a new account. We can’t turn the codes back into the ids, and we never collect your IMEI or advertising id.
+- Phone notifications: if you allow them, a code from Google or Apple that lets Voltrix reach your phone, which app it is for, the phone’s time zone, and what you chose in Settings, Notifications. A short record of each notification sent (what it was about, and whether it arrived) is kept for 2 days.
+  - **Ryan / build:** R9 (B+1): 'or Apple' added. True before and after package R10 (iPhone notifications straight from send-push through Apple, design-reach 2.13). Today an iPhone never registers (`apps/*/src/lib/push.ts`, buildCanPush returns 'later' on anything but Android) and supabase/functions/send-push/send.ts sends to Android only, so only Google's codes are kept. With R10, an iPhone's Apple token goes into the same table (public.push_devices, platform 'ios', supabase/migrations/20261012090000_round4_notifications.sql) and is removed by the same rules (Where it's kept).
+- Our agreement: each time you accept our Terms, the version, the date and time, which app, whether you used Android, an iPhone or the web, and the boxes you ticked.
+- For trainers: when your free trial or free period ends, your plan status, any free access we gave you, any Verified badge with what we checked, whether we’ve hidden you from the Trainers list, and whether ghost mode and Show my free and booked times are on. No card details are taken. Once card payments open, they will be kept by Google, Apple or our payment provider, never by Voltrix.
+- Messages you send us, such as questions, complaints and requests.
+
+### Why we keep it
+
+- To run the apps for you and the people you train with, as our Terms describe. You need to give your name, email address and a password to have an account. Everything else is your choice, but a part of the app won’t work without what it needs.
+- Your health information, only with your permission: your health form, weight, measurements, progress photos, check-ins and food diary. You give it by signing and saving your health form, and by choosing to add the others. You don’t have to, but your trainer may not be able to train you safely without them. You can remove your health form and delete those entries at any time, or ask us to delete them all.
+- To keep Voltrix safe: to stop misuse, deal with reports, enforce our Terms and protect people, including stopping someone we suspended from coming back.
+- To show what was agreed, and to deal with complaints and legal claims.
+- Because the law requires it, for example a court order, and tax records for trainers’ subscriptions once card payments open.
+- Marketing, such as news and offers from Voltrix, only if you say yes. You can say no at any time, and every message tells you how. Account emails, reminders, notifications about your messages, calls and bookings, and our messages about your account aren’t marketing.
+
+### Who sees what
+
+- Every trainer who coaches you, only while they coach you: your food diary, workouts, progress and progress photos, check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.
+- Your health form: in the apps, only the trainers who coach you, and only while they do. Their updates in Voltrix Coach say only that you filled it in, changed it or removed it, never your answers. It is never in a calendar link or anything another client sees.
+- When you leave a trainer, or delete your account, the trainer keeps their own record of training you: your name and the email address and phone number they have for you, your goal and their notes, any date they recorded for your doctor’s OK, your sessions with them (with any note you wrote when booking), what was paid or owed, and their updates about you. They no longer see anything you log.
+- Money: prices, packs and payments are a trainer’s own record. Clients see how many sessions are left on a pack, never prices or payments.
+- Asking a trainer: they see your name, photo, and the note and number you send while your request waits. If you withdraw it or they say no, your note and number are removed. They see your email only once they accept.
+- Your stories, reels, comments and likes: everyone signed in to Voltrix or Voltrix Coach, except people you’ve blocked or who have blocked you. Anyone with the web link to a photo or video in a story, reel or profile picture can open it without signing in, and people can share reels outside Voltrix or save them.
+- Trainers’ profiles (name, business, photo, specialties, bio, city, years of experience, whether they’re taking clients, any Verified badge and how far away they are): people looking for a trainer, and everyone who sees their posts. Ghost mode hides a trainer from the Trainers list and search: only their own clients can then find them or open their profile, though their name and photo still show on their stories and reels.
+- A trainer’s week: their working hours and when they’re booked or free, up to 4 weeks ahead, never who a session is with or anything else about it. Their own clients see it, and so do people looking at their profile in the Trainers list, unless the trainer turns off Show my free and booked times in Settings. If you train with them, your sessions show there only as booked time.
+- A trainer who has your email address can see whether you have a Voltrix account.
+- Finding a trainer near you: if you sort trainers by distance, your phone sends your rough location (to about 1 km) to work out the distances. We use it only for that and don’t keep it.
+- Your calendar link: anyone who has the link sees your session times and places. A trainer’s link shows each client’s first name and last initial, and the names of blocked-off time. It never has notes, prices, payments, phone numbers, email addresses or health answers. Once you add it to Google Calendar, Apple Calendar or Outlook, that company keeps a copy too.
+- Calls go straight between the two phones when they can, and each phone sees the other’s internet (IP) address. To connect them, the phones also use Google’s connection servers, which see both addresses but not the call.
+- If two phones can’t reach each other directly, as happens on some mobile networks, a call may go through Cloudflare’s call relay instead. It stays encrypted end to end, so only the two phones can hear and see it. Each phone may also contact the relay as a call starts. Cloudflare sees the phones’ internet addresses and when they use the relay, never the call itself.
+  - **Ryan / build:** R9 (B+1). SHIPS WITH package T1 (branch b1-calls; branch release-b-calls merges it into Release B), merged in the same release or earlier: without T1 there is no relay, and these two lines and the calls line under Other companies must go back to the version before R9 (history/release-b1-privacy-changes.json). Source, on b1-calls: supabase/functions/turn-credentials/handler.ts gives a relay pass that lasts 4 hours only to one of the two people on a ringing or accepted call, asks Cloudflare for it with nothing but how long it should last (never who is calling), keeps its rate limit in memory and never logs the key, the token or a pass; `apps/*/src/lib/calls.ts` (iceServersFor) asks for the pass once per call, adds it to Google's STUN servers and never stores it; `apps/*/src/lib/call-page.ts` opens the connection with the standard setting, so each phone reserves an address on the relay as a call starts (hence 'may also contact the relay'), and sound and video go through the relay only when no direct path works, still encrypted end to end by WebRTC (DTLS-SRTP). Switched off until Ryan adds the TURN_KEY_ID and TURN_KEY_API_TOKEN secrets in Supabase: until then the function answers with no relay and calls connect directly as before, which 'may' keeps true. Cloudflare Realtime TURN answers from Cloudflare's network around the world. RYAN: add the two secrets only once this text is live (the B+1 builds and getvoltrix.app/privacy): the Release B text says calls go straight between the two phones and names no relay.
+- People who work for Voltrix, starting with the owner: they see each account’s name, email address and any phone number it gave us, its public profile and posts, reports and suspensions about it, and the phones it’s used on (model, system, app version, when they were last used, and whether another account uses the same phone, never the ids), and for trainers the plan and number of clients. Through our hosting company’s dashboard, the owner can also reach everything else stored in Voltrix. They look at chats, health forms, progress or food diaries only to help you when you ask, to keep Voltrix safe and working, to deal with a serious report, a complaint or a legal claim, or when the law requires it. Everyone who works for Voltrix must keep information confidential.
+- If you report someone, or something they posted, only people who work for Voltrix see that it was you.
+- If a client or a regulator has a complaint or claim about a trainer, we may give them the trainer’s name, business name and contact details, where the law allows.
+- The police, courts and regulators, when the law requires it. We report child sexual abuse material to the police and the Film and Publication Board.
+- Voltrix doesn’t sell your information, use it for advertising, or use your health or fitness information for marketing.
+
+### Other companies that help run Voltrix
+
+Companies that store or send your information for us do so under written agreements that require them to protect it, giving it the same or equal protection as this page describes. Services you choose to use follow their own privacy policies. Each gets only what it needs:
+
+- Supabase hosts the apps and stores everything, in Frankfurt, Germany, under a written data processing agreement. Supabase’s contracting company is in Singapore.
+- Supabase also sends our account emails, such as sign-up confirmations and password resets. It gets your email address. It may send them through our email provider, Resend, which then gets your email address and what the email says, and may handle them outside South Africa.
+  - **Ryan / build:** R9 (B+1). Worded 'may', so it is true before and after Ryan's B+1 step that sets Resend as the custom SMTP server in Supabase Auth (design-reach 5.6: domain auth.getvoltrix.app, region Ireland, eu-west-1), done before anyone outside the project team signs up. Before it, Supabase's own sender sends account emails and delivers only to members of the project team; after it, every account email goes through Resend. Package R4 (branch b1-email-codes, not merged yet) adds a Send Email Hook, supabase/functions/send-email/handler.ts, that also sends through Resend's API, off until its secrets exist and the hook is turned on: the sentence covers it too. The design chose Resend and left the final say to Ryan; it stands. If Ryan picks another provider, change the name here, in the history and in store/data-safety.md before release. Terms section 18 says Supabase sends our account emails, which stays true: name Resend there at the next Terms version. RYAN: this page promises a written agreement with every company that handles information for us; Resend's data processing addendum must be in place (Resend, Settings, Legal) before the switch, and the switch comes once this text is live (the B+1 builds and getvoltrix.app/privacy), because the Release B text names no email provider.
+- Google’s connection servers, and Cloudflare’s call relay when a call needs it, help connect calls (see Who sees what). They may do this outside South Africa.
+  - **Ryan / build:** R9 (B+1). SHIPS WITH package T1, as in Who sees what. RYAN: Cloudflare's data processing addendum is part of its self-serve terms; check it covers the account (Cloudflare dashboard, Manage Account, Configurations, or its Legal page).
+- If you turn on notifications, the ones our servers send are delivered by Google’s Firebase Cloud Messaging on an Android phone and by Apple’s Push Notification service on an iPhone. They handle them only to deliver them, possibly outside South Africa (for example in the United States). So a notification says only who it’s from, what happened and when: never health form or check-in answers, notes, prices, payments, places, phone numbers or email addresses. Message text shows unless you turn it off in Settings, Notifications, and your phone’s own settings decide whether it shows on the lock screen.
+  - **Ryan / build:** R9 (B+1): Apple's Push Notification service named. True before and after package R10: until R10, an iPhone gets no notifications from our servers (`apps/*/src/lib/push.ts`; supabase/functions/send-push/send.ts marks iPhone rows 'unsupported'), so Apple receives nothing; R10 sends the same notification text straight to Apple (design-reach 2.13). Terms section 19 still names only Firebase on Android, which stays true: add Apple there and in section 18 at the next Terms version.
+- Open Food Facts, in France: the barcodes and food names you search for, with your phone’s internet address. Never your name or account.
+- Your phone’s map service (Google on Android, Apple on iPhone): a trainer’s rounded location, to find the name of their town.
+- Services you choose: WhatsApp, for invites trainers send from their own WhatsApp; your calendar app, if you add your calendar link; and the apps you choose to share a reel to.
+  - **Ryan / build:** Unchanged in R9. WhatsApp reminders from Voltrix (release C, packages R5 to R7, through Meta's WhatsApp Business Platform) aren't built, so nothing about them is in the app text: every line must be true for the build that carries it. DRAFT for the release that ships them (design-reach 1.8), under Other companies: "If you turn on session reminders on WhatsApp, Meta, which runs WhatsApp, delivers them for us. It gets your WhatsApp number, taken from the message you send us to turn them on, and what each reminder says, and may handle them outside South Africa. Tap Stop reminders, or send STOP, to stop them." Under What Voltrix keeps: "WhatsApp reminders: if you turn them on, your WhatsApp number, which trainers' reminders you get, when you turned them on or off, and a record of each message, kept for 90 days." Meta acts as a processor under the WhatsApp Business Data Processing Terms; store the messages in South Africa where Meta offers it (design-reach 1.8). A new kind of message, and a number taken from WhatsApp: treat that release's change as one that matters (a new version).
+- Google Play and Apple’s App Store, if you download the apps or subscribe through them, and our payment provider once card payments start.
+- If you install Voltrix from Google Play through an invite link, Google Play tells the app the invite code, and the invite page’s language if one was picked, so the app can show you the invite. The link holds nothing else about you.
+  - **Ryan / build:** R9 (B+1), the sentence design-reach 3.7 asks for. Source: site/src/invite.js (playLink adds `referrer=invite=<code>&l=<language>` to the Google Play link, the language only when one was picked: by the link itself (`?l=`, the trainer's message language) or by the visitor with the page's language button, never the browser's own setting; and only once site/config.json has the app's playUrl; today it is null, so no such link exists yet). The app reads it with package R3 (lib/install-referrer.ts: expo-application's getInstallReferrerAsync, the text only, once on the first launch, Android only; not built yet). Before R3, Google Play keeps the text for the app (for up to 90 days) and the app doesn't read it, so the sentence stays true. 'Voltrix' is the client app: invite links are for clients.
+- GitHub hosts our app downloads for now. It doesn’t receive your account information.
+- If you visit our website, getvoltrix.app, or open an invite link, Cloudflare, which hosts the website, sees your internet (IP) address, your browser and the page you open, including the code in an invite link. It uses them to show you the page and keep the site safe. The website has no cookies, ads or trackers, and the invite page doesn’t send the code to us.
+  - **Ryan / build:** R9 (B+1). Worded “If you visit”, so it is true before the site is published and after. Source: site/ (site/build.mjs; .github/workflows/site-deploy.yml publishes it to Cloudflare Pages once the CLOUDFLARE_API_TOKEN secret and CLOUDFLARE_ACCOUNT_ID exist); site/_headers (a Content-Security-Policy that allows only the site itself, Referrer-Policy no-referrer, invite pages not indexed); site/src/invite.js (reads the code from the address and shows it: no cookies, no storage, no analytics, no requests to anyone else, never asks a server whether a code exists). Cloudflare Web Analytics stays off (design-reach 3.7), and so do Cloudflare features that set a cookie on visitors, such as Bot Fight Mode and challenge pages. Turning one on needs this line changed first. So does publishing the web apps on Cloudflare Pages (app.getvoltrix.app and coach.getvoltrix.app): package R1 does that in B+1 (.github/workflows/web-deploy.yml, not merged yet), so when R1 merges, this line must also name Voltrix on the web, which keeps the sign-in in browser storage. The website shows this same page at getvoltrix.app/privacy.
+
+### Where it’s kept, and for how long
+
+- Your information is stored outside South Africa, in Frankfurt, Germany, where the European Union’s data protection law (the GDPR) protects it. Some of the companies above may handle what they need in other countries. We send information abroad only when the company receiving it is bound by law or a written agreement to protect it in a way substantially similar to South Africa’s law, or when it’s needed to provide the service you asked for.
+- Your information stays while your account is open.
+- Updates in the apps are cleared after 90 days, the next time you open the app.
+- When you delete your account, we delete your profile and what you added, apart from a trainer’s own record of training you (above) and copies other people already have, such as chat photos you sent or reels they saved. If a technical problem leaves a file behind, we delete it as soon as we find it. Your phones’ codes go with your account.
+- After you delete your account, we keep a short record of the Terms you accepted, with the email address the account had, for 3 years in case of a legal claim, or longer while a complaint, dispute or claim is open (we mark the record so it is kept) or the law still allows one. Then we remove anything in it that could identify you.
+- Reports lose their details, including any note and the copy of what was reported, a year after they are decided. The people you block are forgotten when either account is deleted. Suspensions, and our blocks on phones, email addresses and numbers, are kept while they last, even if the account is deleted, so a suspended person can’t come back by deleting their account. Afterwards, blocks lose their codes after 30 days, and a suspension’s details are removed after 3 years. A record of what people who work for Voltrix did is kept for 3 years, then made anonymous. Messages from Voltrix in the app lose their words a year after we send them.
+- A phone’s notification code is removed when you sign out on it, when you delete your account, and after 9 months without opening the app.
+- Once card payments open, trainers’ billing records will be kept for 5 years, because tax law requires it.
+- Copies in our hosting company’s backups and logs are deleted automatically within 7 days.
+- Voltrix is only for people aged 18 or older. If we learn that someone younger has an account, we close it and delete their information, apart from our record of what they told us when they signed up.
+
+### Your rights
+
+You can ask us, free of charge and in any way that suits you, to:
+
+- tell you whether we hold information about you, give you a copy of it, and tell you who has had access to it
+- correct or delete information that is wrong, out of date, incomplete or misleading, or that we shouldn’t have or no longer need
+- stop using your information in a particular way, if you object to it
+- stop sending you marketing, at any time
+- stop using your health information and delete it, because you take back your permission (this doesn’t undo what was done before)
+
+We’ll answer within 30 days and confirm what we did. If your account is suspended, you can still ask us for a copy of your information, or for it to be deleted, by email.
+
+We don’t make decisions about you by computer alone that have legal or similarly serious effects. When several people report a story, reel or comment, it is hidden automatically until we look at it. A sign-up or sign-in is refused automatically only on a phone, email address or number that a person at Voltrix blocked.
+
+You can also complain to the Information Regulator (details below).
+
+*[Contact line: how to reach us, from Business details; see the box at the top]*
+
+### Changing or removing things
+
+- Most of what you add can be changed or deleted where you added it: your profile, workouts, progress, photos, check-ins, habits, posts and messages.
+- Change or remove your health form any time. Your trainers stop seeing it at once.
+- Take back your permission for health information by removing your health form and deleting those entries, or ask us to delete them all.
+- Withdraw a request to a trainer while it waits. They no longer have your note or number.
+- Leave your trainer in Settings. From then on they no longer see what you log.
+- Make a new calendar link or turn it off in Settings. The old link stops working at once.
+- Trainers: turn on ghost mode, or turn off Show my free and booked times, in Settings.
+- Choose which notifications come, hide message text, set quiet hours and choose your session reminders in Settings, Notifications. Turn notifications off completely in your phone’s settings.
+- Delete your account in Settings. A trainer who deletes their account removes their clients, calendar, workouts and money records too.
+- Can’t get into the app? Ask us to delete your account.
+
+*[Contact line: how to reach us, from Business details; see the box at the top]*
+
+### Keeping it safe
+
+- Everything travels encrypted between your phone and Voltrix.
+- The database checks every request, so each person reaches only what they’re allowed to see.
+- We check new accounts, sign-ins and changes of email address or phone number against the email addresses, phone numbers and phones we’ve blocked, using codes that can’t be turned back into the details.
+- Face ID and fingerprint unlock happen on your phone. Voltrix never receives your face or fingerprint.
+- If we believe someone has got into your information without permission, we’ll tell the Information Regulator and you as soon as we reasonably can, and explain what you can do to protect yourself.
+
+### Changes to this page
+
+- When we change this page in a way that matters, we tell you in the app before the change takes effect, and the app asks you to accept the new version. If something new needs your permission, we ask for it again.
+
+### Who is responsible
+
+Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our address is 2 Topaas Street, Kathu, 8446, Northern Cape, South Africa. Our Information Officer is Ryan van Antwerp.
+
+To ask what we keep about you, to have something corrected or removed, to take back your permission or to complain, contact us. To ask for records under the Promotion of Access to Information Act, contact us the same way.
+
+*[Contact line: how to reach us, from Business details; see the box at the top]*
+
+Trainers: for the client records you keep in Voltrix Coach, you are responsible for following the Protection of Personal Information Act, and we store them for you, as our Terms explain.
+
+You can also complain to South Africa’s Information Regulator:
+
+- inforegulator.org.za
+- POPIAComplaints@inforegulator.org.za
+- 010 023 5200 or toll-free 0800 017 160
+
+**Ryan / build:** the first paragraph is built from `BUSINESS` with these sentences, leaving out a sentence whose detail is empty (without a name it says Voltrix). The Information Regulator's details each show on their own line, a size smaller.
+
+- {name} is responsible for your information in Voltrix and Voltrix Coach.
+- {name}, registration number {registration}, is responsible for your information in Voltrix and Voltrix Coach.
+- Our address is {address}.
+- Our Information Officer is {informationOfficer}.
+
+### Our other documents
+
+*[Links to the Terms of Service, the Health and Safety Notice and the Community Rules]*

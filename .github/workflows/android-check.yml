@@ -1,7 +1,8 @@
 # Checks that both Android apps still build, with Firebase (google-services.json) and without it, on
 # every pull request that touches an app and whenever started by hand. It builds the APKs to prove
-# they build, then throws them away: nothing is uploaded and no release is made (the Android apps
-# workflow does that, from main only).
+# they build, checks their permissions and 16 KB pages as a store build would, then throws them
+# away: nothing is uploaded and no release is made (the Android apps workflow does that, from main
+# only).
 name: Android build check
 
 on:
@@ -9,6 +10,8 @@ on:
     paths:
       - 'apps/**'
       - '.github/workflows/android-*.yml'
+      - 'store/permissions-*.txt'
+      - 'scripts/store-check.mjs'
   workflow_dispatch:
 
 permissions:
@@ -84,3 +87,13 @@ jobs:
       - name: Build the APK (not kept)
         working-directory: apps/${{ matrix.app }}/android
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+      # The same checks as a store build (store-android.yml), so a new library that asks for a permission Google
+      # Play would question, or ships code that doesn't fit 16 KB memory pages, shows up on the pull request.
+      - name: Check permissions and 16 KB pages
+        working-directory: .
+        env:
+          APK: apps/${{ matrix.app }}/android/app/build/outputs/apk/release/app-release.apk
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          node scripts/store-check.mjs permissions --app ${{ matrix.app }} --apk "$APK" --aapt2 "$tools/aapt2"
+          node scripts/store-check.mjs pages --apk "$APK"

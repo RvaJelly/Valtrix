@@ -1,8 +1,8 @@
-// Sends waiting phone notifications to Firebase Cloud Messaging (HTTP v1). The database wakes this
-// function (pg_net, once per change, and a job every minute) with the private cron key; it takes
-// what is due with push_claim() (service role only, and it checks the key too), sends each to
-// Firebase and records what happened with push_done(). The words were made by the database at
-// claim time, from what is true now; this file only delivers them.
+// Sends waiting phone notifications: Android ones to Firebase Cloud Messaging (HTTP v1), iPhone ones
+// straight to Apple (apns.ts). The database wakes this function (pg_net, once per change, and a job
+// every minute) with the private cron key; it takes what is due with push_claim() (service role
+// only, and it checks the key too), sends each one and records what happened with push_done(). The
+// words were made by the database at claim time, from what is true now; this file only delivers them.
 //
 // Anyone on the internet can reach this URL (it is deployed without Supabase's login check). A
 // request without the 64-hex cron key is refused before anything else happens; with the key, the
@@ -11,16 +11,26 @@
 // Signing in to Google: the FCM_SERVICE_ACCOUNT secret (the service account key Ryan downloads
 // from Firebase, as one line of JSON) signs a short-lived token request (RS256, Web Crypto). The
 // key is only ever read from that secret: never logged, stored or sent anywhere but Google's
-// token endpoint as a signature. Without it the function sends nothing and says so.
+// token endpoint as a signature. Without it no Android notification is sent, and without Apple's key
+// (APNS_KEY_P8) no iPhone one; without either the function sends nothing and says so.
 //
-// Logs: counts and Firebase's error codes only. Never a device token, the key, Google's access
-// token, a title or a message.
+// Logs: counts and Firebase's and Apple's error codes only. Never a device token, a key, Google's
+// access token, Apple's token, a title or a message.
 //
 // No Deno globals here, so the same file runs under Node for tests (index.ts is the Deno entry).
+import { readAppleKey, sendToApple, type AppleRun } from './apns.ts';
 
 // rest: the PostgREST base URL (SUPABASE_URL + '/rest/v1'); key: the service role key;
-// serviceAccount: the FCM_SERVICE_ACCOUNT secret (unset until Ryan adds it).
-export type Env = { rest: string; key: string; serviceAccount?: string | null };
+// serviceAccount: the FCM_SERVICE_ACCOUNT secret (unset until Ryan adds it); apnsKey, apnsKeyId,
+// apnsTeamId: the APNS_KEY_P8, APNS_KEY_ID and APNS_TEAM_ID secrets (unset until Ryan adds them).
+export type Env = {
+  rest: string;
+  key: string;
+  serviceAccount?: string | null;
+  apnsKey?: string | null;
+  apnsKeyId?: string | null;
+  apnsTeamId?: string | null;
+};
 
 export type Ready = {
   id: number;
@@ -249,28 +259,39 @@ export async function handle(
   }
 
   // Not set up yet: nothing is taken, so what waits is sent once the secret is added (if it is
-  // still true then) or dropped by the minute job when it expires.
+  // still true then) or dropped by the minute job when it expires. With Apple's key but not
+  // Firebase's (or the other way round), what is due is taken and the side that can't be sent
+  // waits to be tried again (Android) or ends as not_set_up (iPhone).
   const account = readAccount(env.serviceAccount);
-  if (!account) {
-    console.error('send-push: FCM_SERVICE_ACCOUNT is not set, or is not a service account key');
-    return reply(503, { error: 'not_set_up' });
-  }
-  let bearer: string;
-  try {
-    bearer = await accessToken(account, fetchFn, now);
-  } catch (error) {
-    console.error('send-push: Google sign-in failed', error instanceof AuthError ? error.code : 'error');
-    return reply(503, { error: 'google_sign_in', code: error instanceof AuthError ? error.code : 'error' });
+  const apple = readAppleKey({ p8: env.apnsKey, keyId: env.apnsKeyId, teamId: env.apnsTeamId });
+  if (!account) console.error('send-push: FCM_SERVICE_ACCOUNT is not set, or is not a service account key');
+  if (!account && !apple) return reply(503, { error: 'not_set_up' });
+  let bearer: string | null = null;
+  let googleProblem = 'not_set_up';
+  if (account) {
+    try {
+      bearer = await accessToken(account, fetchFn, now);
+    } catch (error) {
+      googleProblem = error instanceof AuthError ? error.code : 'error';
+      console.error('send-push: Google sign-in failed', googleProblem);
+      if (!apple) return reply(503, { error: 'google_sign_in', code: googleProblem });
+    }
   }
 
-  const url = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(account.projectId)}/messages:send`;
+  const url = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(account?.projectId ?? '')}/messages:send`;
   const totals = { sent: 0, gone: 0, retry: 0, failed: 0, codes: {} as Record<string, number> };
   const started = now();
   let refreshed = false;
+  const appleRun: AppleRun = { fresh: null, refused: false };
 
   const sendOne = async (item: Ready): Promise<Outcome> => {
-    // iPhones need Apple's push service, which comes later; Android goes through Firebase.
+    // iPhones go straight to Apple (apns.ts); Android goes through Firebase.
+    if (item.platform === 'ios')
+      return apple
+        ? sendToApple(item, apple, appleRun, fetchFn, now, limits.timeoutMs)
+        : { id: item.id, result: 'failed', code: 'not_set_up' };
     if (item.platform !== 'android') return { id: item.id, result: 'failed', code: 'unsupported' };
+    if (!account || !bearer) return { id: item.id, result: 'retry', code: googleProblem };
     const body = JSON.stringify(message(item));
     for (let attempt = 0; attempt < 2; attempt++) {
       let res: Response;

@@ -1,0 +1,342 @@
+# Builds both Android apps for Google Play and sends them to the Internal testing track, then puts Google Play's own
+# copy of each app on a GitHub release, so the tester download (voltrix.apk, voltrix-coach.apk) is the same app as the
+# Play Store one and Play can update it. Started by hand: Actions, Store builds (Android), Run workflow. Main only.
+#
+# Until it is set up it stops at once, with a note saying what is missing (store/PIPELINE.md has the steps):
+#   - the upload key: the ANDROID_UPLOAD_KEYSTORE_B64, ANDROID_UPLOAD_STORE_PASSWORD, ANDROID_UPLOAD_KEY_PASSWORD and
+#     ANDROID_UPLOAD_KEY_ALIAS secrets, which "Make the Android upload key" writes;
+#   - the ANDROID_UPLOAD_SHA256 variable: the upload key's fingerprint, which that workflow prints;
+#   - the PLAY_SERVICE_ACCOUNT_JSON secret: the Google Play service account's key.
+#
+# What a run does, for each app:
+#   1. Works out the next version code from Google Play (one more than the highest it has, and never below 1000 plus
+#      the run number), the same for both apps.
+#   2. Builds the app bundle (for Google Play) and an APK from the same build (for the checks), signed with the upload
+#      key, with VOLTRIX_STORE_BUILD=1 so the apps know they are store builds.
+#   3. Stops unless: the bundle is signed with the upload key (never the public test key); the app asks only for the
+#      permissions in store/permissions-<app>.txt; and every native library is ready for 16 KB pages.
+#   4. Uploads the bundle to Internal testing with the release notes in store/whats-new/. Until the app has been
+#      published once, Google Play keeps it as a draft, to be sent out from Play Console.
+#      Google Play takes an app's very first bundle only by hand, in Play Console. So for an app Google Play doesn't
+#      have yet, the run uploads nothing: it keeps the bundle on the run, and its summary says what to click
+#      (store/PIPELINE.md, step 5.3). Steps 5 and later wait until Google Play has both apps.
+#   5. Downloads Google Play's universal APK of the same version (signed with Play's app signing key), checks it,
+#      and publishes both on a GitHub release named store-<version code>, which becomes the "latest" download.
+name: Store builds (Android)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One store build at a time, and never cancelled half way through an upload.
+concurrency:
+  group: store-android
+  cancel-in-progress: false
+
+jobs:
+  ready:
+    name: Ready check and version
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+      version_code: ${{ steps.version.outputs.code }}
+      version: ${{ steps.version.outputs.name }}
+      # The packages Google Play doesn't have yet (their first bundle goes in by hand), or empty.
+      new: ${{ steps.version.outputs.new }}
+    env:
+      HAS_KEY: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 != '' && secrets.ANDROID_UPLOAD_STORE_PASSWORD != '' && secrets.ANDROID_UPLOAD_KEY_PASSWORD != '' && secrets.ANDROID_UPLOAD_KEY_ALIAS != '' }}
+      HAS_SHA256: ${{ vars.ANDROID_UPLOAD_SHA256 != '' }}
+      HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+      ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check what is set up
+        id: check
+        run: |
+          missing=()
+          [ "$HAS_KEY" = true ] || missing+=("the upload key (run Make the Android upload key)")
+          [ "$HAS_SHA256" = true ] || missing+=("the ANDROID_UPLOAD_SHA256 variable")
+          [ "$HAS_PLAY" = true ] || missing+=("the PLAY_SERVICE_ACCOUNT_JSON secret")
+          if [ ${#missing[@]} -gt 0 ]; then
+            list=$(printf '%s, ' "${missing[@]}")
+            echo "::notice title=Store builds (Android) aren't set up yet::Nothing was built. Still needed: ${list%, }. store/PIPELINE.md has the steps."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [ "$ON_MAIN" != true ]; then
+            echo "::notice title=Store builds come from main only::Nothing was built. Run this workflow on main."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test the store scripts
+        if: steps.check.outputs.ready == 'true'
+        run: node --test scripts/tests/*.test.mjs
+      - name: Work out the version
+        id: version
+        if: steps.check.outputs.ready == 'true'
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          name=$(node -p "require('./apps/client/app.json').expo.version")
+          coach=$(node -p "require('./apps/coach/app.json').expo.version")
+          if [ "$name" != "$coach" ]; then
+            echo "::error title=The two apps have different versions::Voltrix is $name and Voltrix Coach is $coach in app.json. Give both the same version."
+            exit 1
+          fi
+          floor=$((1000 + GITHUB_RUN_NUMBER))
+          code=$floor
+          new=''
+          for package in com.voltrix.client com.voltrix.coach; do
+            result=$(node scripts/play-publish.mjs next-version --package "$package" --floor "$floor" --json yes)
+            next=$(node -p "JSON.parse(process.argv[1]).versionCode" "$result")
+            code=$(( next > code ? next : code ))
+            if [ "$(node -p "JSON.parse(process.argv[1]).onPlay" "$result")" != true ]; then new="$new $package"; fi
+          done
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "new=${new# }" >> "$GITHUB_OUTPUT"
+          echo "Version $name, version code $code" >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    name: Build ${{ matrix.app }}
+    needs: ready
+    if: needs.ready.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: coach
+            package: com.voltrix.coach
+          - app: client
+            package: com.voltrix.client
+    env:
+      # config/stores.js reads this (extra.storeBuild), during prebuild and again when Gradle writes the app's config.
+      VOLTRIX_STORE_BUILD: '1'
+      VERSION_CODE: ${{ needs.ready.outputs.version_code }}
+      VERSION: ${{ needs.ready.outputs.version }}
+      AAB: apps/${{ matrix.app }}/android/app/build/outputs/bundle/release/app-release.aab
+      APK: apps/${{ matrix.app }}/android/app/build/outputs/apk/release/app-release.apk
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/${{ matrix.app }}/package-lock.json
+      # A store build is for everyone, so it stops while the business details in the legal text are empty
+      # (ECTA s43), as a public build of the Android apps workflow does.
+      - name: Check the business details
+        env:
+          FILE: apps/${{ matrix.app }}/src/components/legal/legal-content.ts
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const file = process.env.FILE;
+          const text = fs.readFileSync(require('path').join(process.env.GITHUB_WORKSPACE, file), 'utf8');
+          const block = (text.split('export const BUSINESS')[1] || '').split('};')[0];
+          const empty = ['name', 'address', 'email'].filter((k) => new RegExp('\\b' + k + ': null\\b').test(block));
+          if (!block) console.log(`::error file=${file},title=Business details not found::BUSINESS is missing from ${file}.`);
+          else if (empty.length)
+            console.log(
+              `::error file=${file},title=Business details are empty::BUSINESS ${empty.join(', ')} ${empty.length > 1 ? 'are' : 'is'} null. Fill them in before a store build.`,
+            );
+          else console.log('Business name, address and email are filled in.');
+          if (!block || empty.length) process.exit(1);
+          EOF
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Set the version code
+        run: |
+          node -e "
+            const fs = require('fs');
+            const app = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+            app.expo.android = { ...app.expo.android, versionCode: Number(process.env.VERSION_CODE) };
+            fs.writeFileSync('app.json', JSON.stringify(app, null, 2));
+          "
+      - run: npx expo prebuild --platform android --no-install
+      - name: Say whether notifications are in this build
+        run: |
+          if [ -f android/app/google-services.json ]; then
+            echo "${{ matrix.app }}: phone notifications on" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=No phone notifications in this build::apps/${{ matrix.app }}/google-services.json isn't there, so this store build of ${{ matrix.app }} can't get phone notifications."
+          fi
+      # The upload key goes to a file only the runner can read, for this step only; Gradle reads the passwords from
+      # the environment (ORG_GRADLE_PROJECT_...), so none of them is ever on a command line or in a file.
+      - name: Build the bundle and the check APK
+        working-directory: apps/${{ matrix.app }}/android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
+          ORG_GRADLE_PROJECT_VOLTRIX_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_VOLTRIX_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+          ORG_GRADLE_PROJECT_VOLTRIX_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+        run: |
+          umask 077
+          keystore="$RUNNER_TEMP/upload-key.p12"
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$keystore"
+          export ORG_GRADLE_PROJECT_VOLTRIX_UPLOAD_STORE_FILE="$keystore"
+          ./gradlew bundleRelease assembleRelease --no-daemon
+      - name: Remove the upload key from the runner
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/upload-key.p12" ]; then shred -u "$RUNNER_TEMP/upload-key.p12"; fi
+      - name: Check the signature
+        working-directory: .
+        env:
+          EXPECT: ${{ vars.ANDROID_UPLOAD_SHA256 }}
+        run: node scripts/store-check.mjs signer --file "$AAB" --expect "$EXPECT"
+      - name: Check the permissions
+        working-directory: .
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          node scripts/store-check.mjs permissions --app ${{ matrix.app }} --apk "$APK" --aapt2 "$tools/aapt2"
+      - name: Check 16 KB pages
+        working-directory: .
+        run: |
+          node scripts/store-check.mjs pages --apk "$APK"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/zipalign" -c -P 16 -v 4 "$APK" > "$RUNNER_TEMP/zipalign.txt" || { tail -40 "$RUNNER_TEMP/zipalign.txt"; exit 1; }
+          echo "zipalign: $(tail -1 "$RUNNER_TEMP/zipalign.txt")"
+      - name: Keep the bundle on this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-${{ needs.ready.outputs.version_code }}.aab
+          path: ${{ env.AAB }}
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload to Google Play (Internal testing)
+        if: ${{ !contains(needs.ready.outputs.new, matrix.package) }}
+        working-directory: .
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          title=$(node -p "require('./store/listings/en.json').apps['${{ matrix.app }}'].play.title")
+          result=$(node scripts/play-publish.mjs upload --package ${{ matrix.package }} --aab "$AAB" --track internal \
+            --notes store/whats-new --title "$title" --version-code "$VERSION_CODE" --release-name "$VERSION ($VERSION_CODE)")
+          status=$(node -p "JSON.parse(process.argv[1]).status" "$result")
+          if [ "$status" = draft ]; then
+            echo "${{ matrix.app }}: version $VERSION ($VERSION_CODE) is in Internal testing as a draft. Send it to testers in Play Console (Test and release, Internal testing)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "${{ matrix.app }}: version $VERSION ($VERSION_CODE) is out to Internal testing." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      # Google Play's API can't add an app's very first bundle; that one is uploaded in Play Console.
+      - name: Say how to upload the first bundle by hand
+        if: ${{ contains(needs.ready.outputs.new, matrix.package) }}
+        env:
+          ARTIFACT: ${{ matrix.app }}-${{ needs.ready.outputs.version_code }}.aab
+        run: |
+          echo "::notice title=Upload the first ${{ matrix.app }} bundle by hand::Google Play takes an app's very first bundle only in Play Console. Download $ARTIFACT from this run's Artifacts and follow store/PIPELINE.md, step 5.3. Then run this workflow again."
+          {
+            echo "${{ matrix.app }}: Google Play doesn't have this app yet, so nothing was uploaded. Its first bundle goes in by hand:"
+            echo ""
+            echo "1. At the bottom of this page, under Artifacts, download $ARTIFACT. Open the zip and take out app-release.aab."
+            echo "2. Play Console, the app ${{ matrix.package }}: Test and release, Testing, Internal testing, Create new release."
+            echo "3. Upload app-release.aab, then Next, then Save and publish."
+            echo "4. Run Store builds (Android) again. From then on it uploads by itself."
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  tester-apk:
+    name: Google Play's APK of ${{ matrix.app }}
+    needs: [ready, build]
+    # Only once Google Play has both apps (the tester download holds both).
+    if: needs.ready.outputs.new == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: coach
+            package: com.voltrix.coach
+            apk: voltrix-coach.apk
+          - app: client
+            package: com.voltrix.client
+            apk: voltrix.apk
+    env:
+      VERSION_CODE: ${{ needs.ready.outputs.version_code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download it from Google Play
+        id: download
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          result=$(node scripts/play-publish.mjs universal-apk --package ${{ matrix.package }} --version-code "$VERSION_CODE" --out ${{ matrix.apk }})
+          echo "sha256=$(node -p "JSON.parse(process.argv[1]).certificateSha256" "$result")" >> "$GITHUB_OUTPUT"
+      # Signed by Google Play's app signing key (not the upload key, never the test key), and the same permissions
+      # and 16 KB checks as the bundle. Google Play's copy can carry more than one of its keys (new apps get three),
+      # so its reported key must be among the signers, and the summary lists them all.
+      - name: Check it
+        env:
+          EXPECT: ${{ steps.download.outputs.sha256 }}
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          signers=$(node scripts/store-check.mjs play-signer --file ${{ matrix.apk }} --expect "$EXPECT" --apksigner "$tools/apksigner")
+          node scripts/store-check.mjs permissions --app ${{ matrix.app }} --apk ${{ matrix.apk }}
+          node scripts/store-check.mjs pages --apk ${{ matrix.apk }}
+          echo "${{ matrix.app }}: Google Play signs with ${signers//$'\n'/ and } (for the App Links file, site/config.json)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.apk }}
+          path: ${{ matrix.apk }}
+          if-no-files-found: error
+
+  release:
+    name: Publish the tester download
+    needs: [ready, tester-apk]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION_CODE: ${{ needs.ready.outputs.version_code }}
+      VERSION: ${{ needs.ready.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*.apk'
+          path: apks
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Voltrix Coach (voltrix-coach.apk) is the trainer app and Voltrix (voltrix.apk) is the client app, version $VERSION. These are Google Play's own copies, so Google Play can update them. If you have a test build from before, uninstall it first: your data is kept on the server."
+          gh release create "store-$VERSION_CODE" apks/*.apk \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "Android apps $VERSION (Google Play build $VERSION_CODE)" \
+            --notes "$notes"
+      # The commit the stores got, as v<version>, once (a rebuild of the same version keeps the first tag).
+      - name: Tag the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" > /dev/null 2>&1; then
+            echo "Tag v$VERSION already exists; left as it is."
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/v$VERSION" -f "sha=$GITHUB_SHA" > /dev/null
+            echo "Tagged v$VERSION."
+          fi

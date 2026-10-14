@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Linking, Modal, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { DOWNLOADS } from '@/components/legal/update-app';
+import { androidUpdate } from '@/components/legal/update-app';
 import { Button, Card, Text, TextLink, type IconName } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { useAccountStatus, type BanInfo, type HoldKind } from '@/lib/account-status';
@@ -69,9 +69,10 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
     ? `If you think this is a mistake, email ${contact} within 30 days, from the email address you sign in with. A person reads every request.`
     : 'Tap Check again to see if this has changed.';
   const blockedAppeal = contact ? ` If you think this is a mistake, email ${contact}.` : '';
-  // Voltrix isn't in Google Play or the App Store: without the owner's link, Android gets this app's own
-  // download.
-  const updateUrl = service?.update_url || (Platform.OS === 'android' ? DOWNLOADS[app] : null);
+  // Without the owner's link, Android gets this app's own download. A store build on Android always goes to
+  // Google Play, which allows no other way to update.
+  const android = Platform.OS === 'android' ? androidUpdate(app) : null;
+  const updateUrl = (android?.store ? android.url : service?.update_url) || android?.url || null;
 
   let body: string;
   let extra: string | null = null;

@@ -13,10 +13,12 @@ export type PushData = {
 
 // Where this phone stands, as Settings, Notifications shows it.
 //   on: allowed, and this phone is registered.
-//   ask: Android 13 and later, not asked yet (or asked and dismissed): we may ask.
+//   ask: an iPhone, or Android 13 and later, not asked yet (or asked and dismissed): we may ask.
 //   blocked: turned off for the app in the phone's settings; only the person can turn it on there.
-//   unavailable: allowed, but this phone can't get them (no Google Play services, or it failed).
-//   later: a build without Firebase, an iPhone build, or a database without round 4.
+//   unavailable: allowed, but this phone can't get them (no Google Play services, or it failed;
+//     on an iPhone, Apple gave no token this time).
+//   later: an Android build without Firebase, an iPhone build without extra.pushReadyIos, or a
+//     database without round 4.
 //   expo-go / web: never in Expo Go or a browser.
 export type PushStatus = 'on' | 'ask' | 'blocked' | 'unavailable' | 'later' | 'expo-go' | 'web';
 

@@ -2,15 +2,14 @@
   "expo": {
     "name": "Voltrix Coach",
     "slug": "voltrix-coach",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "voltrixcoach",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#0A1630",
     "ios": {
-      "bundleIdentifier": "com.voltrix.coach",
-      "supportsTablet": true
+      "bundleIdentifier": "com.voltrix.coach"
     },
     "android": {
       "package": "com.voltrix.coach",
@@ -21,14 +20,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
-      "blockedPermissions": [
-        "android.permission.READ_MEDIA_IMAGES",
-        "android.permission.READ_MEDIA_VIDEO",
-        "android.permission.READ_MEDIA_AUDIO",
-        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
-        "android.permission.SYSTEM_ALERT_WINDOW"
-      ]
+      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"]
     },
     "web": {
       "output": "single",

@@ -1,11 +1,12 @@
 // Phone notifications when the app is closed, the same file in Voltrix and Voltrix Coach (what
-// differs is in push-app.ts). The phone registers its Firebase token with the database
-// (register_push_device) once notifications are allowed; the database sends through the send-push
-// Edge Function; Android shows them by itself when the app is closed. This file also decides what
-// happens when one comes in while the app is open, and where a tap goes.
+// differs is in push-app.ts). The phone registers its token (Firebase's on Android, Apple's on an
+// iPhone) with the database (register_push_device) once notifications are allowed; the database
+// sends through the send-push Edge Function; the phone shows them by itself when the app is closed.
+// This file also decides what happens when one comes in while the app is open, and where a tap goes.
 //
-// Never in Expo Go or on the web (push.web.ts), and nothing at all in a build without Firebase
-// (app.config.js sets extra.pushReady only when google-services.json is there).
+// Never in Expo Go or on the web (push.web.ts), and nothing at all on an Android build without
+// Firebase (config/push.js sets extra.pushReady only when google-services.json is there) or an
+// iPhone build without extra.pushReadyIos.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Notifications from 'expo-notifications';
@@ -48,9 +49,10 @@ export const refreshPushStatus = changed;
 
 function buildCanPush() {
   if (Constants.executionEnvironment === ExecutionEnvironment.StoreClient) return 'expo-go' as const;
-  // iPhones need Apple's push service, which comes in a later round.
+  const extra = Constants.expoConfig?.extra;
+  if (Platform.OS === 'ios') return extra?.pushReadyIos ? null : ('later' as const);
   if (Platform.OS !== 'android') return 'later' as const;
-  if (!Constants.expoConfig?.extra?.pushReady) return 'later' as const;
+  if (!extra?.pushReady) return 'later' as const;
   return null;
 }
 
@@ -175,7 +177,8 @@ export function registerPush(force = false, replaces?: string): Promise<void> {
         const t = await Notifications.getDevicePushTokenAsync();
         token = String(t.data);
       } catch {
-        // No Google Play services, or Firebase isn't in this build after all.
+        // Android: no Google Play services, or Firebase isn't in this build after all. iPhone:
+        // Apple didn't give a token this time (the next start or return to the app tries again).
         problem = 'unavailable';
         changed();
         return;
@@ -184,7 +187,7 @@ export function registerPush(force = false, replaces?: string): Promise<void> {
       if (!force && !needsRegister(saved, token, person)) return;
       const answer = await callRpc<string>('register_push_device', {
         p_app: APP,
-        p_platform: 'android',
+        p_platform: Platform.OS === 'ios' ? 'ios' : 'android',
         p_token: token,
         p_time_zone: deviceZone(),
         p_replaces: replaces ?? (saved && saved.token !== token ? saved.token : null),
@@ -209,7 +212,8 @@ export function registerPush(force = false, replaces?: string): Promise<void> {
   return registering;
 }
 
-// Asks Android (13 and later) for permission, then registers. Only from a button the person pressed.
+// Asks the phone for permission (Android 13 and later, and every iPhone), then registers. Only
+// from a button the person pressed.
 export async function turnOnPush(): Promise<PushStatus> {
   await setUpChannels();
   try {
@@ -220,8 +224,10 @@ export async function turnOnPush(): Promise<PushStatus> {
   return pushStatus();
 }
 
-// Opens this app's page in the phone's notification settings (or its app page on older phones).
+// Opens this app's page in the phone's notification settings (or its app page on older phones and
+// on an iPhone, where Notifications is one of the rows).
 export async function openPhoneSettings() {
+  if (Platform.OS === 'ios') return Linking.openSettings().catch(() => {});
   try {
     await Linking.sendIntent('android.settings.APP_NOTIFICATION_SETTINGS', [
       { key: 'android.provider.extra.APP_PACKAGE', value: Constants.expoConfig?.android?.package ?? '' },
@@ -232,10 +238,10 @@ export async function openPhoneSettings() {
 }
 
 // Signing out: this phone stops getting this person's notifications. The token is removed from
-// the database and from Firebase (so even a copy left behind can't reach the phone). When the
-// database can't be reached, the next start finishes the job.
+// the database and from Firebase or Apple (so even a copy left behind can't reach the phone).
+// When the database can't be reached, the next start finishes the job.
 export async function stopPush() {
-  // Expo Go, a build without Firebase and iPhones never registered, so there is nothing to undo
+  // Expo Go and a build that can't get notifications never registered, so there is nothing to undo
   // (and Firebase isn't there to ask).
   if (buildCanPush()) return;
   const saved = await readJson<Saved>(TOKEN_KEY);
@@ -253,7 +259,7 @@ export async function stopPush() {
   if (!forgotten) await AsyncStorage.setItem(FORGET_KEY, '1').catch(() => {});
 }
 
-// At start, signed out after an offline sign-out: drop the Firebase token once more.
+// At start, signed out after an offline sign-out: drop the phone's token once more.
 export async function finishStoppingPush() {
   if (buildCanPush()) return;
   if (!(await AsyncStorage.getItem(FORGET_KEY).catch(() => null))) return;
@@ -302,7 +308,7 @@ export function onInAppPush(listener: (n: InApp) => void) {
 }
 
 // Removes notifications already in the tray: a chat's when it is opened, a call's when it rings in
-// the app or ends.
+// the app or ends. Android only for now: an iPhone keeps them until the person clears them.
 export function dismissPush(tag: string) {
   if (Platform.OS !== 'android') return;
   Notifications.dismissNotificationAsync(tag).catch(() => {});
@@ -339,7 +345,7 @@ export function usePushTaps() {
 // ---------- Keeping it registered ----------
 
 // In the signed-in part of the app: channels at start, registration on start and on return
-// (at most every 12 hours unless something changed), a new token whenever Firebase gives one, and
+// (at most every 12 hours unless something changed), a new token whenever the phone gives one, and
 // at once when another account signs in here (Switch account from a sign-in link).
 export function usePushSync() {
   useEffect(() => {

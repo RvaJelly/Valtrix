@@ -19,7 +19,7 @@ import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { authorName, mediaUrl, timeAgo, type Reel } from '@/lib/posts';
 import { compactCount } from '@/lib/social';
-import { cachedVideo } from '@/lib/video-cache';
+import { cachedVideo } from '@/lib/media-cache';
 
 type Props = {
   reel: Reel;
@@ -64,7 +64,7 @@ export function ReelView({
 }: Props) {
   // Kept on the phone once played: scrolling back to a reel, or seeing it again on another day,
   // plays it from the phone with no new download.
-  const player = useVideoPlayer(cachedVideo(mediaUrl(reel.media_path)), (p) => {
+  const player = useVideoPlayer(cachedVideo(mediaUrl(reel.media_path), reel.id), (p) => {
     p.loop = true;
     p.muted = muted;
   });

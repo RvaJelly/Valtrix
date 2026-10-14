@@ -44,6 +44,7 @@ import { useChat, useChatEvents } from '@/lib/chat-live';
 import { ChatPhotoError, pickChatPhoto, type ChatPhoto } from '@/lib/chat-photo';
 import { confirm } from '@/lib/confirm';
 import { Ionicons } from '@/lib/ionicons';
+import { chatPhotoKey } from '@/lib/media-cache';
 import { authorName, type Reel } from '@/lib/posts';
 import { askForPush, dismissPush, setOpenChat } from '@/lib/push';
 import { isReelMessage, loadReelsByIds } from '@/lib/social';
@@ -52,16 +53,12 @@ import { supabase } from '@/lib/supabase';
 type Row = { type: 'message'; message: Message } | { type: 'day'; key: string; label: string };
 type PhotoSource = { uri: string; cacheKey?: string };
 
-// Chat photos are shown through private links that change every time the app starts, so the phone
-// keeps each photo under its place in storage instead: opening the chat again shows the photos from
-// the phone, with no new download. (The web ignores this; there the browser keeps photos by link.)
-const photoKey = (path: string) => `chat/${path}`;
-
-// A photo this phone has just sent is already on it: keep it under the photo's key, so showing it
-// in the chat needs no download. If this doesn't work, the photo downloads once, as before.
-function keepSentPhoto(uri: string, path: string) {
+// A photo this phone has just sent is already on it: keep it under the photo's name (chatPhotoKey), so showing
+// it in the chat needs no download. If this doesn't work, the photo downloads once, as before. (The web keeps
+// photos the browser's way, by link.)
+function keepSentPhoto(uri: string, message: { sender_id: string; id: string; media_path: string }) {
   if (Platform.OS === 'web') return;
-  Image.writeToCacheAsync(uri, photoKey(path)).catch(() => {});
+  Image.writeToCacheAsync(uri, chatPhotoKey(message)).catch(() => {});
 }
 
 // Newest first, one copy of each message; a saved copy replaces the one shown while sending.
@@ -325,7 +322,7 @@ export default function ChatScreen() {
     try {
       if (picked && path) {
         await sendPhoto(chatId, message.id, picked, message.body);
-        keepSentPhoto(picked.uri, path);
+        keepSentPhoto(picked.uri, { sender_id: message.sender_id, id: message.id, media_path: path });
       } else await sendText(chatId, message.id, message.body ?? '');
       unsentPhotos.current.delete(message.id);
       setMessages((current) =>
@@ -644,9 +641,12 @@ function Bubble({
   onLongPress: () => void;
 }) {
   const uri = message.kind === 'image' ? (url ?? message.local_uri) : undefined;
-  // The private link's photo is kept under its place in storage; a photo still on this phone needs no key.
+  // The photo behind a private link is kept on the phone under its own name; one still on this phone needs none.
   const photo = uri
-    ? { uri, cacheKey: url && message.media_path ? photoKey(message.media_path) : undefined }
+    ? {
+        uri,
+        cacheKey: url && message.media_path ? chatPhotoKey({ ...message, media_path: message.media_path }) : undefined,
+      }
     : undefined;
   const sharedReel = isReelMessage(message);
   const said = sharedReel

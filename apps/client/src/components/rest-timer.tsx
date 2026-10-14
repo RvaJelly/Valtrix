@@ -1,9 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useEffectEvent } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, ProgressBar, Text } from '@/components/ui';
 import { Colors, Fonts, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { Ionicons } from '@/lib/ionicons';
 import { LATE_MS, useCountdown } from '@/lib/rest-timer';
 
 type RestTimerProps = {

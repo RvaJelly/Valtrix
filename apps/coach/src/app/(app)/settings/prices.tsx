@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
@@ -28,6 +27,7 @@ import { confirm } from '@/lib/confirm';
 import { fillPrices, loadTotals, unpricedOf } from '@/lib/earnings';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { useLeaveGuard } from '@/lib/leave-guard';
 import { CURRENCIES, currencyOf, formatMoney, moneyInput, parseMoney, priceLabel } from '@/lib/money';
 import { addDays } from '@/lib/sessions';

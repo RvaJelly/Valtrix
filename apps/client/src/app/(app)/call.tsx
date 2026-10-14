@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { requestRecordingPermissionsAsync } from 'expo-audio';
 import * as ImagePicker from 'expo-image-picker';
@@ -30,6 +29,7 @@ import {
 } from '@/lib/calls';
 import { formatSeconds } from '@/lib/chat';
 import { useChat, useChatEvents } from '@/lib/chat-live';
+import { Ionicons } from '@/lib/ionicons';
 import { playTone, stopTone } from '@/lib/ring';
 import { supabase } from '@/lib/supabase';
 

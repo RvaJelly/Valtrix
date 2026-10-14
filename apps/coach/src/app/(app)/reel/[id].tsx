@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useIsFocused, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
@@ -12,6 +11,7 @@ import { ReelView } from '@/components/reel-view';
 import { ShareSheet } from '@/components/share-sheet';
 import { Text, useDelayed } from '@/components/ui';
 import { BRAND, Spacing } from '@/constants/theme';
+import { Ionicons } from '@/lib/ionicons';
 import { useGoBack } from '@/lib/nav';
 import { setLiked, type Reel } from '@/lib/posts';
 import { loadReelsByIds } from '@/lib/social';

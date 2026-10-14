@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, useWindowDimensions, View } from 'react-native';
@@ -8,6 +7,7 @@ import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/the
 import { dayMonth, longDate, weekdayLong, weekdayShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { loadBookingInfo } from '@/lib/booking';
+import { Ionicons } from '@/lib/ionicons';
 import {
   addDays,
   blockLength,

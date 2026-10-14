@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useState, type PropsWithChildren, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 
@@ -25,6 +24,7 @@ import { useAuth, type Profile } from '@/lib/auth';
 import { biometricName, confirmIdentity } from '@/lib/biometrics';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { askPermission } from '@/lib/notify';
 import { loadBlocked, unblockPerson, type Blocked } from '@/lib/posts';
 import { closeReminderOffer, leadLabel, refreshReminders, REMINDER_OPTIONS } from '@/lib/reminders';

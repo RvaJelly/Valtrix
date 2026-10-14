@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState, type ReactNode } from 'react';
 import { FlatList, Platform, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
@@ -19,6 +18,7 @@ import { Colors, Fonts, Spacing, Tabular, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { previewOf, shortWhen, type ChatSummary } from '@/lib/chat';
 import { useChat } from '@/lib/chat-live';
+import { Ionicons } from '@/lib/ionicons';
 
 // Everyone this person can chat with, newest conversation first, like WhatsApp's Chats tab.
 // Unread chats are marked in the text colour (bold time, filled count), never in orange.

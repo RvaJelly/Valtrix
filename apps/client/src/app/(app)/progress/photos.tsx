@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
@@ -14,6 +13,7 @@ import { useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
 import { dayMonth, weekdayDayMonth } from '@/lib/days';
 import { shiftDay } from '@/lib/food';
+import { Ionicons } from '@/lib/ionicons';
 import {
   addProgressPhoto,
   deleteProgressPhoto,

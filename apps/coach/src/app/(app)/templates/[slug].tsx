@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -24,6 +23,7 @@ import {
 } from '@/components/ui';
 import { Colors, Fonts, Layout, Spacing, Tabular, themed } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { useGoBack } from '@/lib/nav';
 import { weekRanges } from '@/lib/plan-dates';
 import { daysLabel } from '@/lib/plans';

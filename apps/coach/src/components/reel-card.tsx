@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
 import { Colors, Spacing, themed } from '@/constants/theme';
+import { Ionicons } from '@/lib/ionicons';
 import { authorName, type Reel } from '@/lib/posts';
 
 // A reel sent in a chat, shown in the message bubble. Tapping the bubble opens it.

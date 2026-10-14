@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
@@ -40,6 +39,7 @@ import {
   type HabitDay,
   type HabitTargets,
 } from '@/lib/habits';
+import { Ionicons } from '@/lib/ionicons';
 import { serial } from '@/lib/serial';
 import { dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';

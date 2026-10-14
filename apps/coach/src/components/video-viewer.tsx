@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
@@ -7,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
+import { Ionicons } from '@/lib/ionicons';
 import { videoLink } from '@/lib/workout-videos';
 
 type Props = {

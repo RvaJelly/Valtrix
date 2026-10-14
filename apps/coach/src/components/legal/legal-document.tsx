@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRef, type PropsWithChildren } from 'react';
 import { Linking, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 
 import { BUSINESS, LEGAL_DOCS, TERMS_VERSION, type LegalBlock, type LegalDoc } from '@/components/legal/legal-content';
 import { Card, Group, ListRow, Text } from '@/components/ui';
 import { BRAND, Colors, Fonts, Layout, mix, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
+import { Ionicons } from '@/lib/ionicons';
 import { fillApp, useTerms, versionDate } from '@/lib/terms';
 
 // One legal document (Terms of Service, Health and Safety Notice, Community Rules) as a calm, readable

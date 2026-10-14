@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 
 import { Notice, Skeleton, Text, useDelayed } from '@/components/ui';
@@ -7,6 +6,7 @@ import { useClientData } from '@/lib/client-data';
 import type { Client } from '@/lib/clients';
 import { weekdayOf } from '@/lib/days';
 import { shiftDay } from '@/lib/food';
+import { Ionicons } from '@/lib/ionicons';
 import { loadClientHabits, loadClientHabitTargets, type HabitDay, type HabitTargets } from '@/lib/progress';
 import { addDays, dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';

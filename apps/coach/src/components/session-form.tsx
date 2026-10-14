@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
@@ -38,6 +37,7 @@ import { useAuth } from '@/lib/auth';
 import { fullName, type Client } from '@/lib/clients';
 import { dayMonth, dayMonthShort, shortDate, time24 } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { formatMoney, moneyInput, parseMoney, priceFor } from '@/lib/money';
 import { packFor } from '@/lib/pack-rules';
 import { loadPacks, type Pack } from '@/lib/packs';

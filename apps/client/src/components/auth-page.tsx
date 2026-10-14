@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { KeyboardAvoidingView, Linking, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -6,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Logo } from '@/components/logo';
 import { Button, ErrorText, Text, Title } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { Ionicons } from '@/lib/ionicons';
 
 // iPhone's Mail opens on its inbox with message://. "mailto:" would start a blank new email instead,
 // and Android and the web have no link to an inbox, so there "Send it again" is the main button.

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type ComponentProps } from 'react';
 import { AppState, Platform, Pressable, RefreshControl, ScrollView, View } from 'react-native';
@@ -10,6 +9,7 @@ import { Button, Card, EmptyState, Notice, SearchField, Skeleton, StatusPill, Te
 import { TrainerFootnote, useIsVerified, VerifiedMark } from '@/components/verified-badge';
 import { Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
+import { Ionicons } from '@/lib/ionicons';
 import { findMe } from '@/lib/location';
 import {
   displayName,

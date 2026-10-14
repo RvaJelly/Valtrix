@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
@@ -11,6 +10,7 @@ import { Button, ErrorText, Text, TextField } from '@/components/ui';
 import { BRAND, Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
+import { Ionicons } from '@/lib/ionicons';
 import { MediaError, pickMedia, REEL_LENGTH_HINT, type PickedMedia } from '@/lib/media';
 import { useGoBack } from '@/lib/nav';
 import { acceptRules, createPost, hasAcceptedRules } from '@/lib/posts';

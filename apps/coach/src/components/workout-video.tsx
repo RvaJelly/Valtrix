@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, View } from 'react-native';
 
@@ -7,6 +6,7 @@ import { VideoViewer } from '@/components/video-viewer';
 import { Colors, Radius, Spacing, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { confirm } from '@/lib/confirm';
+import { Ionicons } from '@/lib/ionicons';
 import {
   pickWorkoutVideo,
   removeUnusedVideos,

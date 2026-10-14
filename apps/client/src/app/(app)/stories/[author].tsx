@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useEventListener } from 'expo';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -23,6 +22,7 @@ import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
 import { BRAND, Fonts, Spacing, withAlpha } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
+import { Ionicons } from '@/lib/ionicons';
 import {
   authorName,
   loadSeen,

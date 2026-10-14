@@ -112,6 +112,8 @@ export function useEmailCode({
     setNotice(null);
   }
   const checking = useRef(false);
+  // One new code at a time, even with two quick taps before the page has redrawn.
+  const asking = useRef(false);
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
@@ -178,11 +180,13 @@ export function useEmailCode({
   }
 
   async function sendAgain() {
-    if (resending || busy || now < sent.waitUntil) return;
+    if (asking.current || resending || busy || now < sent.waitUntil) return;
+    asking.current = true;
     setResending(true);
     setError(null);
     setNotice(null);
     const problem = await resend().catch(failed);
+    asking.current = false;
     if (!mounted.current) return;
     setResending(false);
     const at = Date.now();

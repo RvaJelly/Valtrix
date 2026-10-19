@@ -60,6 +60,22 @@ export function serial(load: (current: Current) => Promise<unknown>): (now?: boo
   };
 }
 
+// serial() for a load that answers whether it worked (false, or a throw, when it didn't): the returned function
+// answers the same for the run it waited for, so a freshness rule can count it (lib/app-active.ts). A run stuck
+// for STUCK_MS answers false.
+export function serialLoad(load: (current: Current) => Promise<boolean>): (now?: boolean) => Promise<boolean> {
+  let ok = false;
+  const inOrder = serial(async (current) => {
+    ok = false;
+    const loaded = await load(current);
+    if (current(false)) ok = loaded;
+  });
+  return async (now = false) => {
+    await inOrder(now);
+    return ok;
+  };
+}
+
 // Gives up on a request after `ms`. Supabase requests have no time limit of their own, and on a
 // weak gym connection one can hang for minutes; this makes it fail like a dropped connection,
 // so the screen falls back (to the copy on the phone, or "Check your connection").

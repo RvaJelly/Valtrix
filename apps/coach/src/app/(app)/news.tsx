@@ -1,4 +1,4 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 
@@ -12,6 +12,7 @@ import { longDate } from '@/lib/format';
 import { loadNews, markAllSeen, type News } from '@/lib/news';
 import { loadOverview } from '@/lib/overview';
 import { loadRequests, type PersonRequest, type TimeRequest } from '@/lib/requests';
+import { useStackFresh } from '@/lib/screen-fresh';
 import { dayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 
@@ -49,7 +50,8 @@ export default function Updates() {
   const showSkeleton = useDelayed(300);
   const loads = useRef(0);
 
-  const load = useCallback(() => {
+  // Answers whether the page loaded.
+  const loadPage = useCallback(() => {
     const n = ++loads.current;
     return Promise.all([
       loadNews({ days: 30, limit: PAGE }),
@@ -58,7 +60,7 @@ export default function Updates() {
       loadOverview(dayKey(new Date())).catch(() => null),
     ]).then(
       ([items, clients, requests, overview]) => {
-        if (n !== loads.current) return;
+        if (n !== loads.current) return false;
         setFailed(false);
         const names = new Map(
           ((clients.data ?? []) as { id: string; first_name: string }[]).map((c) => [c.id, c.first_name]),
@@ -76,28 +78,27 @@ export default function Updates() {
           };
         });
         if (items.some((i) => !i.seen_at)) markAllSeen().catch(() => {});
+        return true;
       },
       () => {
         if (n === loads.current) setFailed(true);
+        return false;
       },
     );
   }, []);
-
-  useFocusEffect(
-    useCallback(() => {
-      load();
-    }, [load]),
-  );
+  // Loads each time the page shows, and when the app or the live connection comes back by the shared rule (older
+  // than 30 seconds, or news missed meanwhile; lib/screen-fresh.ts).
+  const { reload: load, update } = useStackFresh(loadPage, { maxAge: 30, kinds: ['news'] });
 
   // News reloads a second after the last of a burst.
   const [news, setNews] = useState(0);
   useEffect(() => {
     if (!news) return;
-    const timer = setTimeout(load, 1000);
+    const timer = setTimeout(update, 1000);
     return () => clearTimeout(timer);
-  }, [load, news]);
+  }, [update, news]);
   useChatEvents((event) => {
-    if (event.type === 'news' || event.type === 'reconnected') setNews((n) => n + 1);
+    if (event.type === 'news') setNews((n) => n + 1);
   });
 
   async function retry() {

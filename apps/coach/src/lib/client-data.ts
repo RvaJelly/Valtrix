@@ -1,15 +1,14 @@
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useChatEvents, type ProgressKind } from '@/lib/chat-live';
-import { useRefreshOnReturn } from '@/lib/refresh-on-return';
+import { useStackFresh } from '@/lib/screen-fresh';
 
-// Loads one part of a client's page (their workouts, progress or habits) and keeps it fresh:
-// each time the page shows, when the app or browser window comes back, when the connection is
-// back, and a second after the client saves something of these kinds (a burst of news gives
-// one reload). A reload never blanks what is on screen, and a failed one keeps it, so a reply
-// being typed is never lost and the page doesn't jump. A newer load marks the older one dead,
-// so an older answer never shows over a newer one.
+// Loads one part of a client's page (their workouts, progress or habits) and keeps it fresh: when the page shows
+// (again after a screen on top of it), by the shared rule (lib/screen-fresh.ts: coming back to the app or the
+// connection coming back loads when it is older than 30 seconds or news was missed), and a second after the client
+// saves something of these kinds (a burst of news gives one reload). A reload never blanks what is on screen, and a
+// failed one keeps it, so a reply being typed is never lost and the page doesn't jump. A newer load marks the older
+// one dead, so an older answer never shows over a newer one.
 export function useClientData<T>(
   clientId: string,
   load: (clientId: string) => Promise<T>,
@@ -19,42 +18,42 @@ export function useClientData<T>(
 ) {
   const [data, setData] = useState<T | null>(null);
   const [failed, setFailed] = useState(false);
-  const [version, setVersion] = useState(0);
   const [news, setNews] = useState(0);
-  const again = useCallback(() => setVersion((v) => v + 1), []);
+  const loads = useRef(0);
 
-  // Each time the page shows, load again. The load waits for that first showing.
-  useFocusEffect(again);
+  const loadPart = useCallback(async () => {
+    const id = ++loads.current;
+    try {
+      const next = await load(clientId);
+      if (id !== loads.current) return true;
+      setData((old) => (merge ? merge(old, next) : next));
+      setFailed(false);
+      return true;
+    } catch {
+      if (id === loads.current) setFailed(true);
+      return false;
+    }
+  }, [clientId, load, merge]);
 
+  const { reload: again, update } = useStackFresh(loadPart, { maxAge: 30, kinds: ['progress'], key: clientId });
+
+  // Asked for something else (more workouts): it loads at once.
+  const asked = useRef({ load, merge });
   useEffect(() => {
-    if (!version) return;
-    let alive = true;
-    load(clientId).then(
-      (next) => {
-        if (!alive) return;
-        setData((old) => (merge ? merge(old, next) : next));
-        setFailed(false);
-      },
-      () => {
-        if (alive) setFailed(true);
-      },
-    );
-    return () => {
-      alive = false;
-    };
-  }, [clientId, load, merge, version]);
-  useRefreshOnReturn(again);
+    if (asked.current.load === load && asked.current.merge === merge) return;
+    asked.current = { load, merge };
+    update();
+  }, [load, merge, update]);
 
   // Reload once, a second after the last news of a burst.
   useEffect(() => {
     if (!news) return;
-    const timer = setTimeout(again, 1000);
+    const timer = setTimeout(update, 1000);
     return () => clearTimeout(timer);
-  }, [news, again]);
+  }, [news, update]);
 
   useChatEvents((event) => {
-    if (event.type === 'reconnected') again();
-    else if (event.type === 'progress' && event.client_id === clientId && kinds.includes(event.kind)) {
+    if (event.type === 'progress' && event.client_id === clientId && kinds.includes(event.kind)) {
       setNews((n) => n + 1);
     }
   });

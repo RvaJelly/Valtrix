@@ -1,6 +1,15 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DarkTheme, DefaultTheme, ThemeProvider, useNavigationContainerRef } from 'expo-router';
-import { createContext, use, useCallback, useEffect, useLayoutEffect, useState, type PropsWithChildren } from 'react';
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PropsWithChildren,
+} from 'react';
 import { Appearance, useColorScheme, type ColorSchemeName } from 'react-native';
 
 import { ACCENTS, applyTheme, Colors, type AccentName, type Scheme } from '@/constants/theme';
@@ -64,6 +73,15 @@ function synced(settings: Settings): Synced {
   };
 }
 
+// JSON with every object's keys in order, so the same settings always read the same.
+function canonical(value: unknown): string {
+  return JSON.stringify(value ?? null, (_key, v: unknown) =>
+    v && typeof v === 'object' && !Array.isArray(v)
+      ? Object.fromEntries(Object.entries(v).sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0)))
+      : v,
+  );
+}
+
 type SettingsState = {
   settings: Settings;
   ready: boolean;
@@ -93,8 +111,10 @@ export function SettingsProvider({ children }: PropsWithChildren) {
     key: themeKey,
     navState: null,
   });
-  // The account whose saved settings have been brought onto this phone.
-  const [syncedFor, setSyncedFor] = useState<string | null>(null);
+  // The account whose saved settings have been brought onto this phone, and what it held then.
+  const [syncedFor, setSyncedFor] = useState<{ id: string; held: string } | null>(null);
+  // What the account holds as far as this phone knows (what it held then, or what was sent since), for one sync.
+  const sent = useRef<{ sync: object; json: string | null } | null>(null);
 
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
@@ -117,13 +137,13 @@ export function SettingsProvider({ children }: PropsWithChildren) {
   }, []);
 
   // Signed out or a different person signed in: their saved settings have to be fetched first.
-  if (syncedFor !== null && profile?.id !== syncedFor) setSyncedFor(null);
+  if (syncedFor !== null && profile?.id !== syncedFor.id) setSyncedFor(null);
 
   // After sign-in, take the settings saved with the account. A trainer using
   // Voltrix keeps these settings on the phone, so their Voltrix Coach settings stay as they are.
   // Only from the server's profile: the phone's copy of it (lib/auth.tsx) may be older than this phone's settings.
-  if (ready && profileStatus === 'fresh' && profile?.role === 'client' && syncedFor !== profile.id) {
-    setSyncedFor(profile.id);
+  if (ready && profileStatus === 'fresh' && profile?.role === 'client' && syncedFor?.id !== profile.id) {
+    setSyncedFor({ id: profile.id, held: canonical(profile.preferences) });
     const fromAccount = clean(profile.preferences);
     delete fromAccount.biometric;
     if (profile.preferences?.v !== THEME_VERSION) delete fromAccount.appearance;
@@ -133,21 +153,31 @@ export function SettingsProvider({ children }: PropsWithChildren) {
   }
 
   // Keep this phone's copy and the account's copy up to date. An account with
-  // nothing saved yet gets this phone's settings.
+  // nothing saved yet gets this phone's settings. The account's copy is only written when it would change.
   const stored = JSON.stringify({ ...settings, v: THEME_VERSION });
   useEffect(() => {
     if (ready) AsyncStorage.setItem(STORAGE_KEY, stored).catch(() => {});
   }, [ready, stored]);
 
   const profileId = profile?.id;
-  const forAccount = JSON.stringify(synced(settings));
+  const forAccount = canonical(synced(settings));
   useEffect(() => {
-    if (!profileId || syncedFor !== profileId) return;
+    if (!profileId || syncedFor?.id !== profileId) return;
+    if (sent.current?.sync !== syncedFor) sent.current = { sync: syncedFor, json: syncedFor.held };
+    const holds = sent.current;
+    if (holds.json === forAccount) return;
+    holds.json = forAccount;
+    // Not saved: unknown, so the next change is written whatever it is.
+    const failed = () => {
+      if (holds.json === forAccount) holds.json = null;
+    };
     supabase
       .from('profiles')
       .update({ preferences: JSON.parse(forAccount) })
       .eq('id', profileId)
-      .then(() => {});
+      .then(({ error }) => {
+        if (error) failed();
+      }, failed);
   }, [profileId, syncedFor, forAccount]);
 
   // Swap the palette before the redraw, remembering which screens were open.

@@ -26,9 +26,9 @@ import { useChatEvents } from '@/lib/chat-live';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { dayMonth, dayMonthShort, longDate, time24, timeRange, weekdayShort } from '@/lib/format';
-import { refreshReminders } from '@/lib/reminders';
 import { topUpRepeats } from '@/lib/repeats';
 import { loadRequests, type TimeRequest } from '@/lib/requests';
+import { useTabFresh } from '@/lib/screen-fresh';
 import {
   addDays,
   dayKey,
@@ -84,58 +84,73 @@ export default function CalendarScreen() {
   );
 
   // Only the newest load may show its answer: a late answer for a week no longer shown must not
-  // replace the shown week's sessions.
+  // replace the shown week's sessions. Answers whether the week (and the times asked for) loaded.
   const loads = useRef(0);
-  const loadWeek = useCallback(() => {
+  const loadWeek = useCallback(async () => {
     const id = ++loads.current;
     const start = fromDayKey(weekKey);
-    supabase
+    const week = supabase
       .from('sessions')
       .select(SESSION_COLUMNS)
       .gte('starts_at', start.toISOString())
       .lt('starts_at', addDays(start, 7).toISOString())
       .order('starts_at')
       .then(({ data, error }) => {
-        if (id !== loads.current) return;
-        if (error) return setError(plainError(error));
+        if (id !== loads.current) return false;
+        if (error) {
+          setError(plainError(error));
+          return false;
+        }
         setError(null);
         setLoaded({ week: weekKey, list: data as unknown as Session[] });
+        return true;
       });
     // A failed read of the requests only leaves them out.
-    loadRequests()
-      .then((found) => {
+    const asking = loadRequests().then(
+      (found) => {
         if (id === loads.current) setAsked((found?.times ?? []).filter((t) => t.status === 'pending'));
-      })
-      .catch(() => {});
+        return true;
+      },
+      () => false,
+    );
+    const [weekOk, askingOk] = await Promise.all([week, asking]);
+    return weekOk && askingOk;
   }, [weekKey]);
 
-  // New bookings, cancellations and requests from clients show without leaving the screen.
+  // The week loads when the Calendar shows, when the app comes back and when the live connection comes back, but
+  // only when it is older than 30 seconds or news was missed meanwhile; something the trainer changed elsewhere, or
+  // news while another tab showed, loads it the next time it shows (lib/screen-fresh.ts).
+  const { update, changed } = useTabFresh(loadWeek, { maxAge: 30, kinds: ['news'] });
+
+  // Another week: it loads now (or the next time the Calendar shows).
+  const shownWeek = useRef(weekKey);
+  useEffect(() => {
+    if (shownWeek.current === weekKey) return;
+    shownWeek.current = weekKey;
+    update();
+  }, [weekKey, update]);
+
+  // New bookings, cancellations and requests from clients show without leaving the screen, a second after the
+  // last of a burst; while another tab shows, the next time the Calendar shows.
   const [news, setNews] = useState(0);
   useEffect(() => {
     if (!news) return;
-    const timer = setTimeout(loadWeek, 1000);
+    const timer = setTimeout(update, 1000);
     return () => clearTimeout(timer);
-  }, [news, loadWeek]);
+  }, [news, update]);
   useChatEvents((event) => {
-    if (event.type === 'news') {
-      if (event.kind === 'withdrawn' && event.request_id) setGoneId(event.request_id);
-      if (event.kind === 'booked' || event.kind === 'cancelled') refreshReminders();
-      setNews((n) => n + 1);
-    } else if (event.type === 'reconnected') setNews((n) => n + 1);
+    if (event.type !== 'news') return;
+    if (event.kind === 'withdrawn' && event.request_id) setGoneId(event.request_id);
+    setNews((n) => n + 1);
   });
 
-  // Load the visible week whenever the screen is shown or the week changes.
+  // Repeats are made 12 weeks ahead; topping them up (at most every 6 hours) may add to the shown week.
   useFocusEffect(
     useCallback(() => {
-      loadWeek();
-      // Repeats are made 12 weeks ahead; topping them up may add to the shown week.
       topUpRepeats().then((made) => {
-        if (made > 0) loadWeek();
+        if (made > 0) changed();
       });
-      return () => {
-        loads.current++;
-      };
-    }, [loadWeek]),
+    }, [changed]),
   );
 
   const dayList = (sessions ?? []).filter((s) => sameDay(new Date(s.starts_at), selected));
@@ -311,11 +326,11 @@ export default function CalendarScreen() {
           ) : null}
         </Section>
       </ScrollView>
-      <ToMarkSheet visible={marking} sessions={unmarked} onClose={() => setMarking(false)} onChanged={loadWeek} />
+      <ToMarkSheet visible={marking} sessions={unmarked} onClose={() => setMarking(false)} onChanged={changed} />
       <RequestSheet
         request={request}
         onClose={() => setRequest(null)}
-        onAnswered={loadWeek}
+        onAnswered={changed}
         gone={!!request && goneId === request.id}
         clashName={clashWith ? sessionName(clashWith) : null}
       />

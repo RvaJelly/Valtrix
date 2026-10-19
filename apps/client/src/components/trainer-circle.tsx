@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
 import { Colors, Fonts, Spacing, themed } from '@/constants/theme';
+import { Ionicons } from '@/lib/ionicons';
 import { displayName, distanceLabel, yearsLabel, type PublicTrainer } from '@/lib/trainers';
 
 // A trainer as a round photo with their name and main specialty. Opens their profile.

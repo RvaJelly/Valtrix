@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, View } from 'react-native';
 
@@ -8,6 +7,7 @@ import { Button, EmptyState, Group, IconTile, ListRow, Notice, Section, Skeleton
 import { Colors, Radius, Spacing, themed } from '@/constants/theme';
 import type { ChatSummary } from '@/lib/chat';
 import { useChat } from '@/lib/chat-live';
+import { Ionicons } from '@/lib/ionicons';
 import { mediaUrl, type Reel } from '@/lib/posts';
 import { canShareLink, CopyFailedError, shareReelToApps } from '@/lib/share-reel';
 import { sendReelInChat } from '@/lib/social';

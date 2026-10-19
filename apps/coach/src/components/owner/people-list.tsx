@@ -55,7 +55,9 @@ const EMPTY: Partial<Record<PeopleFilter, string>> = {
 
 const isFilter = (v: unknown): v is PeopleFilter => typeof v === 'string' && (v === 'all' || v in MAIN || v in MORE);
 
-type Page = { rows: PersonRow[]; done: boolean };
+// key: the filter and search the rows were loaded for.
+type Page = { rows: PersonRow[]; done: boolean; key: string };
+const PAGE = 50;
 
 export function PeopleList() {
   const params = useLocalSearchParams<{ filter?: string; q?: string }>();
@@ -68,6 +70,8 @@ export function PeopleList() {
   const [loadingMore, setLoadingMore] = useState(false);
   // The answer for the latest search and filter wins; an older one that arrives late is dropped.
   const asked = useRef(0);
+  // The rows on screen, for the loads below (which don't start again each time they change).
+  const shown = useRef<Page | null>(null);
 
   // Searches 300 ms after typing stops.
   useEffect(() => {
@@ -77,18 +81,36 @@ export function PeopleList() {
 
   const load = useCallback(async () => {
     const n = ++asked.current;
-    await ownerPeople({ search: query, filter }).then(
-      (rows) => {
+    const key = `${filter}:${query}`;
+    // Back on the list (or Try again) with more than the first 50 loaded: the same number of rows is asked for
+    // again, 50 at a time from the top, and they replace the list in one go, so it keeps its place. Until then
+    // the rows already there stay. A new search or filter starts from the top.
+    const wanted = () => (shown.current?.key === key ? shown.current.rows.length : 0);
+    try {
+      let rows: PersonRow[] = [];
+      let done = false;
+      do {
+        const last = rows.at(-1);
+        const next = await ownerPeople({
+          search: query,
+          filter,
+          after: last ? { joined_at: last.joined_at, id: last.id } : null,
+        });
         if (n !== asked.current) return;
-        setPage({ rows, done: rows.length < 50 });
-        setError(null);
-      },
-      (e) => {
-        if (n !== asked.current) return;
-        haptic.error();
-        setError(ownerProblem(e));
-      },
-    );
+        const have = new Set(rows.map((r) => r.id));
+        const added = next.filter((r) => !have.has(r.id));
+        rows = [...rows, ...added];
+        done = next.length < PAGE;
+        if (!added.length) break;
+      } while (!done && rows.length < wanted());
+      shown.current = { rows, done, key };
+      setPage(shown.current);
+      setError(null);
+    } catch (e) {
+      if (n !== asked.current) return;
+      haptic.error();
+      setError(ownerProblem(e));
+    }
   }, [query, filter]);
 
   // Again on every visit, so someone suspended a moment ago shows as suspended, and for each new search or
@@ -105,13 +127,17 @@ export function PeopleList() {
   }, [load]);
 
   async function loadMore() {
-    if (!page || page.done || loadingMore) return;
-    const last = page.rows[page.rows.length - 1];
+    const from = shown.current;
+    const last = from?.rows.at(-1);
+    if (!from || !last || from.done || loadingMore) return;
     setLoadingMore(true);
     const n = asked.current;
     try {
       const rows = await ownerPeople({ search: query, filter, after: { joined_at: last.joined_at, id: last.id } });
-      if (n === asked.current) setPage({ rows: [...page.rows, ...rows], done: rows.length < 50 });
+      if (n === asked.current && shown.current === from) {
+        shown.current = { rows: [...from.rows, ...rows], done: rows.length < PAGE, key: from.key };
+        setPage(shown.current);
+      }
     } catch (e) {
       setError(ownerProblem(e));
     }
@@ -120,6 +146,7 @@ export function PeopleList() {
 
   const choose = (next: PeopleFilter) => {
     setFilter(next);
+    shown.current = null;
     setPage(null);
   };
 

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -6,6 +5,7 @@ import { Sheet } from '@/components/sheet';
 import { Button, Text } from '@/components/ui';
 import { Colors, Fonts, Spacing, themed } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { supabase } from '@/lib/supabase';
 
 // Verified trainers (design 8.15): a small shield after the name in the Trainers list, on a trainer's

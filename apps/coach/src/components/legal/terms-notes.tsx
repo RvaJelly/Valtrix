@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -6,6 +5,7 @@ import { LegalReader } from '@/components/legal/legal-reader';
 import { Text } from '@/components/ui';
 import { Colors, Fonts, Spacing } from '@/constants/theme';
 import { dayMonth } from '@/lib/format';
+import { Ionicons } from '@/lib/ionicons';
 import { useTerms, versionDate } from '@/lib/terms';
 
 // '11 October 2026'.

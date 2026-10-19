@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult, type BarcodeType } from 'expo-camera';
 import Constants from 'expo-constants';
 import { StatusBar } from 'expo-status-bar';
@@ -9,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Body, Button, EmptyState, ErrorText, IconButton, Text, TextField } from '@/components/ui';
 import { BRAND, Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { isBarcode } from '@/lib/food';
+import { Ionicons } from '@/lib/ionicons';
 
 // This file is the same in both apps: the camera setting to change is the one under this app's own name.
 const APP_NAME = Constants.expoConfig?.name ?? 'Voltrix';

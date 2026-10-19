@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -7,6 +6,7 @@ import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
 import { Colors, Spacing, themed } from '@/constants/theme';
+import { Ionicons } from '@/lib/ionicons';
 import { authorName, type StoryGroup } from '@/lib/posts';
 
 const SIZE = 56;

@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui';
 import { Colors, Spacing, themed } from '@/constants/theme';
 import { relativeDay } from '@/lib/days';
 import { shiftDay } from '@/lib/food';
+import { Ionicons } from '@/lib/ionicons';
 import { dayKey } from '@/lib/sessions';
 
 type DaySwitcherProps = {

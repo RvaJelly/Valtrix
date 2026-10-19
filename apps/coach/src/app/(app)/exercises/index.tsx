@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState, type ComponentProps } from 'react';
 import { ActivityIndicator, FlatList, Platform, View } from 'react-native';
@@ -19,6 +18,7 @@ import {
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
+import { Ionicons } from '@/lib/ionicons';
 import { supabase } from '@/lib/supabase';
 import { EQUIPMENT, EXERCISE_COLUMNS, MUSCLE_GROUPS, type Exercise, type MuscleGroup } from '@/lib/workouts';
 

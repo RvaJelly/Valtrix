@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Linking, Modal, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,6 +8,7 @@ import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { useAccountStatus, type BanInfo, type HoldKind } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { shortDate, time24 } from '@/lib/format';
+import { Ionicons } from '@/lib/ionicons';
 import { useTerms } from '@/lib/terms';
 
 // What someone sees when Voltrix can't let them in: a suspension, a blocked phone or email address, a login

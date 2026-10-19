@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
@@ -32,6 +31,7 @@ import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { ago, dayMonth } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { loadReels, timeAgo, type Reel } from '@/lib/posts';
 import { serial, type Current } from '@/lib/serial';
 import {

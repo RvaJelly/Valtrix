@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -33,6 +32,7 @@ import { weekdayDayMonth } from '@/lib/days';
 import { saveError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { DEFAULT_TARGETS, logHabit, newer, type HabitDay } from '@/lib/habits';
+import { Ionicons } from '@/lib/ionicons';
 import { isoWeekday, trainerLabel, type PlanItem } from '@/lib/plan';
 import { dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';

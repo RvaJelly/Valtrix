@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Platform, StyleSheet, useWindowDimensions, View, type ColorValue, type ViewStyle } from 'react-native';
@@ -8,6 +7,7 @@ import { Logo } from '@/components/logo';
 import { Text } from '@/components/ui';
 import { Colors, Fonts, Layout, themed } from '@/constants/theme';
 import { useChat } from '@/lib/chat-live';
+import { Ionicons } from '@/lib/ionicons';
 import { useTabsShown } from '@/lib/nav';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];

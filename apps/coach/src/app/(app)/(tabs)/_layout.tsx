@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { Platform, StyleSheet, useWindowDimensions, View, type ColorValue, type ViewStyle } from 'react-native';
@@ -10,6 +9,7 @@ import { Colors, Fonts, Layout, themed, Type } from '@/constants/theme';
 import { useFresh } from '@/lib/app-active';
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { steadyNow } from '@/lib/fresh-rule';
+import { Ionicons } from '@/lib/ionicons';
 import { useTabsShown } from '@/lib/nav';
 import { homeCounts, refreshWaitingCount, useWaitingCount } from '@/lib/requests';
 import { useTabsCovered } from '@/lib/screen-fresh';

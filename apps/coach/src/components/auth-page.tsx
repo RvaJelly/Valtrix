@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -6,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Logo } from '@/components/logo';
 import { Text, Title } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { Ionicons } from '@/lib/ionicons';
 
 // A sign-in page: the logo and a big title at the top, the fields under them, and the main button with
 // its links held at the bottom, above the keyboard.

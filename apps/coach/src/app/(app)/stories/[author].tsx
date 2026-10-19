@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useEventListener } from 'expo';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -23,6 +22,7 @@ import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
 import { BRAND, Fonts, Spacing, withAlpha } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
+import { Ionicons } from '@/lib/ionicons';
 import {
   authorName,
   loadSeen,
@@ -35,6 +35,7 @@ import {
   type StoryGroup,
 } from '@/lib/posts';
 import { compactCount, loadCounts, type PostCounts } from '@/lib/social';
+import { cachedVideo } from '@/lib/media-cache';
 
 // How long a photo story stays on screen.
 const PHOTO_MS = 5000;
@@ -238,6 +239,7 @@ export default function StoryViewer() {
           <VideoStory
             key={`${story.id}-${replay}`}
             url={url}
+            postId={story.id}
             paused={paused}
             onReady={() => setReadyId(story.id)}
             onProgress={(f) => setProgress({ id: story.id, fraction: f })}
@@ -334,18 +336,21 @@ export default function StoryViewer() {
 
 function VideoStory({
   url,
+  postId,
   paused,
   onReady,
   onProgress,
   onEnd,
 }: {
   url: string;
+  postId: string;
   paused: boolean;
   onReady: () => void;
   onProgress: (fraction: number) => void;
   onEnd: () => void;
 }) {
-  const player = useVideoPlayer(url, (p) => {
+  // Kept on the phone once played, so going back to a story needs no new download.
+  const player = useVideoPlayer(cachedVideo(url, postId), (p) => {
     p.timeUpdateEventInterval = 0.1;
   });
   useEventListener(player, 'statusChange', ({ status }) => {

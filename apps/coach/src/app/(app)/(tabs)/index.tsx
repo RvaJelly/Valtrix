@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
@@ -50,6 +49,7 @@ import { useChat, useChatEvents } from '@/lib/chat-live';
 import { earnedFrom, loadMoneyTotals, loadTotals, totalsIn, type MoneyTotals, type Totals } from '@/lib/earnings';
 import { dayMonth, longDate, relative, timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { formatMoney, spokenMoney } from '@/lib/money';
 import { NEEDS_EMPTY, needsYou, type Need } from '@/lib/needs-you';
 import { loadNews, markAllSeen, markSeen, pruneOldNews, type News, type NewsKind } from '@/lib/news';

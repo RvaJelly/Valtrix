@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -7,6 +6,7 @@ import { Colors, Fonts, Radius, Spacing, Tabular, themed, Type } from '@/constan
 import { useClientData } from '@/lib/client-data';
 import type { Client } from '@/lib/clients';
 import { dayMonth, weekdayDayMonth } from '@/lib/days';
+import { Ionicons } from '@/lib/ionicons';
 import {
   durationLabel,
   exerciseKey,

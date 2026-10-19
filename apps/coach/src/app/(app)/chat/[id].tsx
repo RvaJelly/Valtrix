@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { Image } from 'expo-image';
 import { router, Stack, useIsFocused, useLocalSearchParams } from 'expo-router';
@@ -44,12 +43,23 @@ import {
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { ChatPhotoError, pickChatPhoto, type ChatPhoto } from '@/lib/chat-photo';
 import { confirm } from '@/lib/confirm';
+import { Ionicons } from '@/lib/ionicons';
+import { chatPhotoKey } from '@/lib/media-cache';
 import { authorName, type Reel } from '@/lib/posts';
 import { askForPush, dismissPush, setOpenChat } from '@/lib/push';
 import { isReelMessage, loadReelsByIds } from '@/lib/social';
 import { supabase } from '@/lib/supabase';
 
 type Row = { type: 'message'; message: Message } | { type: 'day'; key: string; label: string };
+type PhotoSource = { uri: string; cacheKey?: string };
+
+// A photo this phone has just sent is already on it: keep it under the photo's name (chatPhotoKey), so showing
+// it in the chat needs no download. If this doesn't work, the photo downloads once, as before. (The web keeps
+// photos the browser's way, by link.)
+function keepSentPhoto(uri: string, message: { sender_id: string; id: string; media_path: string }) {
+  if (Platform.OS === 'web') return;
+  Image.writeToCacheAsync(uri, chatPhotoKey(message)).catch(() => {});
+}
 
 // Newest first, one copy of each message; a saved copy replaces the one shown while sending.
 function merge(list: Message[], incoming: Message[]) {
@@ -87,7 +97,7 @@ export default function ChatScreen() {
   // On the web the message box is a one-row text area that grows with what is typed (up to 140).
   const [webHeight, setWebHeight] = useState(INPUT_MIN);
   const [photo, setPhoto] = useState<ChatPhoto | null>(null);
-  const [viewing, setViewing] = useState<string | null>(null);
+  const [viewing, setViewing] = useState<PhotoSource | null>(null);
   const [typing, setTyping] = useState(false);
   const [active, setActive] = useState(AppState.currentState === 'active');
   // While the keyboard is up it covers the phone's bottom bar, so the message box needs no room for it.
@@ -308,16 +318,15 @@ export default function ChatScreen() {
   }
 
   async function deliver(message: Message, picked: ChatPhoto | null) {
+    const path = picked ? `${chatId}/${message.id}.${picked.extension}` : null;
     try {
-      if (picked) await sendPhoto(chatId, message.id, picked, message.body);
-      else await sendText(chatId, message.id, message.body ?? '');
+      if (picked && path) {
+        await sendPhoto(chatId, message.id, picked, message.body);
+        keepSentPhoto(picked.uri, { sender_id: message.sender_id, id: message.id, media_path: path });
+      } else await sendText(chatId, message.id, message.body ?? '');
       unsentPhotos.current.delete(message.id);
       setMessages((current) =>
-        current.map((m) =>
-          m.id === message.id && m.pending
-            ? { ...m, pending: undefined, media_path: picked ? `${chatId}/${message.id}.${picked.extension}` : null }
-            : m,
-        ),
+        current.map((m) => (m.id === message.id && m.pending ? { ...m, pending: undefined, media_path: path } : m)),
       );
       if (!live) loadLatest();
       // Just sent a message: the moment a reply notification makes sense.
@@ -502,9 +511,9 @@ export default function ChatScreen() {
                   mine={item.message.sender_id === me}
                   url={item.message.media_path ? urls[item.message.media_path] : undefined}
                   reel={item.message.post_id ? reels[item.message.post_id] : null}
-                  onPress={(url) => {
+                  onPress={(source) => {
                     if (item.message.pending === 'failed') retry(item.message);
-                    else if (url) setViewing(url);
+                    else if (source) setViewing(source);
                     else if (item.message.post_id && reels[item.message.post_id])
                       router.push({ pathname: '/reel/[id]', params: { id: item.message.post_id } });
                   }}
@@ -588,7 +597,7 @@ export default function ChatScreen() {
       <Modal visible={!!viewing} transparent animationType="fade" onRequestClose={() => setViewing(null)}>
         <View style={styles.viewer}>
           {viewing ? (
-            <Image source={{ uri: viewing }} style={{ flex: 1 }} contentFit="contain" accessibilityLabel="Photo" />
+            <Image source={viewing} style={{ flex: 1 }} contentFit="contain" accessibilityLabel="Photo" />
           ) : null}
           <Pressable
             onPress={() => setViewing(null)}
@@ -628,10 +637,17 @@ function Bubble({
   url?: string;
   // For a reel sent in the chat: undefined while it loads, null when it is gone.
   reel?: Reel | null;
-  onPress: (url: string | undefined) => void;
+  onPress: (photo: PhotoSource | undefined) => void;
   onLongPress: () => void;
 }) {
-  const photo = message.kind === 'image' ? (url ?? message.local_uri) : undefined;
+  const uri = message.kind === 'image' ? (url ?? message.local_uri) : undefined;
+  // The photo behind a private link is kept on the phone under its own name; one still on this phone needs none.
+  const photo = uri
+    ? {
+        uri,
+        cacheKey: url && message.media_path ? chatPhotoKey({ ...message, media_path: message.media_path }) : undefined,
+      }
+    : undefined;
   const sharedReel = isReelMessage(message);
   const said = sharedReel
     ? `shared a reel${reel ? ` by ${authorName(reel)}` : reel === null ? ' that is no longer available' : ''}`
@@ -658,7 +674,7 @@ function Bubble({
         accessibilityLabel={`${mine ? 'You' : 'They'} ${said}, ${timeOf(message.created_at)}${mine ? `, ${status}` : ''}`}>
         {message.kind === 'image' ? (
           photo ? (
-            <Image source={{ uri: photo }} style={styles.photo} contentFit="cover" transition={150} />
+            <Image source={photo} style={styles.photo} contentFit="cover" transition={150} />
           ) : (
             <View style={[styles.photo, styles.photoLoading]}>
               <Ionicons name="image-outline" size={28} color={Colors.textTertiary} />

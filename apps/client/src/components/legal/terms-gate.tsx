@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -26,6 +25,7 @@ import { VMark } from '@/components/v-mark';
 import { Colors, Fonts, Layout, Spacing, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { fillApp, useTerms, versionDate, type CheckId, type TermsChecks } from '@/lib/terms';
 
 const DOC_ICONS: Record<ReaderDoc, IconName> = {

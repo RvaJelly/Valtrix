@@ -95,17 +95,48 @@ export async function loadStories(): Promise<StoryGroup[]> {
   return groups;
 }
 
+// A database without feed_reels_v2 yet (no such function, or not the columns this build expects) is asked the
+// way it always was, feed_reels and then post_counts, for as long as the app stays open.
+const OLDER_DATABASE = ['PGRST202', 'PGRST203', '42883', '42703'];
+let reelsWithCounts = true;
+
+type ReelRow = Omit<Reel, 'like_count' | 'comment_count' | 'duration_seconds'> & {
+  like_count: number | string;
+  comment_count?: number | string | null;
+  duration_seconds: number | string | null;
+};
+
+const asReel = (r: ReelRow, comments: number): Reel => ({
+  ...r,
+  like_count: Number(r.like_count),
+  comment_count: comments,
+  duration_seconds: r.duration_seconds == null ? null : Number(r.duration_seconds),
+});
+
 // Newest first, 20 at a time. Pass the oldest reel's time to get the next 20.
 export async function loadReels(before?: string): Promise<Reel[]> {
-  const { data, error } = await supabase.rpc('feed_reels', before ? { before } : {});
+  const args = before ? { before } : {};
+  if (reelsWithCounts) {
+    // The reels with their likes and comment counts, in one call.
+    const { data, error } = await supabase.rpc('feed_reels_v2', args);
+    if (!error) {
+      const rows = (data ?? []) as ReelRow[];
+      if (rows.every((r) => r.comment_count != null)) return rows.map((r) => asReel(r, Number(r.comment_count)));
+      return withCounts(rows.map((r) => asReel(r, 0)));
+    }
+    // No answer at all (no connection): the old way would fail the same way.
+    if (!error.code) throw error;
+    // A database without it: the old way from now on. Any other refusal: the old way this time, as the reels
+    // showed before even when their counts couldn't load.
+    if (OLDER_DATABASE.includes(error.code)) reelsWithCounts = false;
+  }
+  const { data, error } = await supabase.rpc('feed_reels', args);
   if (error) throw error;
-  const reels = ((data ?? []) as Reel[]).map((r) => ({
-    ...r,
-    like_count: Number(r.like_count),
-    comment_count: 0,
-    duration_seconds: r.duration_seconds == null ? null : Number(r.duration_seconds),
-  }));
-  // Comment counts come separately. Without them the reels still show.
+  return withCounts(((data ?? []) as ReelRow[]).map((r) => asReel(r, 0)));
+}
+
+// Comment counts come separately. Without them the reels still show.
+async function withCounts(reels: Reel[]) {
   const counts = await loadCounts(reels.map((r) => r.id)).catch(() => null);
   return reels.map((r) => {
     const c = counts?.get(r.id);

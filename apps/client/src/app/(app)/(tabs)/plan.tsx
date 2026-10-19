@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, RefreshControl, SectionList, useWindowDimensions, View } from 'react-native';
@@ -41,6 +40,7 @@ import {
 } from '@/lib/booking';
 import { useChatEvents } from '@/lib/chat-live';
 import { ago, dayMonth, longDate, monthYear, shortDate, timeRange } from '@/lib/format';
+import { Ionicons } from '@/lib/ionicons';
 import {
   dateOf,
   daysLabel,

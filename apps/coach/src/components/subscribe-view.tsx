@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
@@ -14,6 +13,7 @@ import { PRICE_LABEL, startTrial, trialLeft, TRIAL_DAYS } from '@/lib/access';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
 import { dayMonth } from '@/lib/format';
+import { Ionicons } from '@/lib/ionicons';
 import { NOT_YET } from '@/lib/rpc';
 
 const BENEFITS: { icon: IconName; text: string }[] = [

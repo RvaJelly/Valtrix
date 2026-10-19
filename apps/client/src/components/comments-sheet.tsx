@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useEffectEvent, useState } from 'react';
 import {
   Animated,
@@ -39,6 +38,7 @@ import { useAuth } from '@/lib/auth';
 import { newId } from '@/lib/chat';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
+import { Ionicons } from '@/lib/ionicons';
 import { authorName, blockPerson, timeAgo } from '@/lib/posts';
 import {
   addComment,

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'react';
@@ -24,6 +23,7 @@ import { BRAND, Spacing, withAlpha } from '@/constants/theme';
 import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
+import { Ionicons } from '@/lib/ionicons';
 import { loadReels, setLiked, sharedCount, type Reel } from '@/lib/posts';
 import { loadCounts, type PostCounts } from '@/lib/social';
 import { listTrainers } from '@/lib/trainers';

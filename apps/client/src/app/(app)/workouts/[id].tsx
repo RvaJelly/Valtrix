@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -31,6 +30,7 @@ import {
 import { useAuth } from '@/lib/auth';
 import { confirm } from '@/lib/confirm';
 import { plainError, saveError } from '@/lib/errors';
+import { Ionicons } from '@/lib/ionicons';
 import {
   daysLabel,
   EQUIPMENT,

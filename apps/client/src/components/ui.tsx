@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import {
   createContext,
   useContext,
@@ -42,6 +41,7 @@ import {
   type TypeName,
 } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 

@@ -45,8 +45,13 @@ export function AnswerNotice({ place, testID }: { place: 'home' | 'plan'; testID
     }, [load]),
   );
 
-  // A trainer answered while the screen is open: show it, a second after the news stops.
+  // A trainer answered while the screen is open: show it, a second after the news stops. An answer that came
+  // while the live connection was still opening (just after the app starts) or was down shows once it is back.
   useChatEvents((event) => {
+    if (event.type === 'reconnected') {
+      load();
+      return;
+    }
     if (event.type !== 'news' || !KINDS.includes(event.kind as NewsKind)) return;
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => {

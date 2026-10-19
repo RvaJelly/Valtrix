@@ -14,15 +14,19 @@ import { readPending, type InviteFrom, type PendingInvite } from '@/lib/invite-l
 // calmly, until it is put away. That is only kept while the app runs.
 const KEY = 'voltrix.pendingInvite';
 
-type State = { ready: boolean; invite: PendingInvite | null; broken: boolean };
+type State = { invite: PendingInvite | null; broken: boolean };
 
-let state: State = { ready: false, invite: null, broken: false };
+let state: State = { invite: null, broken: false };
 // The invite changed since the app started (a link, a paste, an answer), so what was kept from before is older.
 let changed = false;
 const listeners = new Set<() => void>();
 
+// Screens that show the invite (Home among them) draw again only when it really changed, so starting the app
+// with nothing kept costs them nothing.
 function set(next: Partial<State>) {
-  state = { ...state, ...next };
+  const merged = { ...state, ...next };
+  if (merged.invite === state.invite && merged.broken === state.broken) return;
+  state = merged;
   listeners.forEach((listener) => listener());
 }
 
@@ -41,11 +45,11 @@ export function loadPendingInvite(): Promise<void> {
     const raw = await AsyncStorage.getItem(KEY).catch(() => null);
     const kept = readPending(raw, Date.now());
     if (raw && !kept) AsyncStorage.removeItem(KEY).catch(() => {});
-    set({ ready: true, invite: changed ? state.invite : kept });
+    if (!changed) set({ invite: kept });
     if (state.invite) return;
     const referred = await installReferrerInvite();
     if (referred && !changed) savePendingInvite(referred.code, referred.lang, 'referrer');
-  })().catch(() => set({ ready: true }));
+  })().catch(() => {});
   return loading;
 }
 
@@ -73,7 +77,7 @@ export function dismissBrokenInvite() {
   if (state.broken) set({ broken: false });
 }
 
-// The invite waiting for an answer and whether a broken link was opened; `ready` once what was kept is read.
+// The invite waiting for an answer and whether a broken link was opened.
 export function usePendingInvite(): State {
   const current = useSyncExternalStore(
     subscribe,

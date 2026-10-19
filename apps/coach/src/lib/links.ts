@@ -18,7 +18,14 @@ export type AuthLink =
   | { kind: 'token'; tokenHash: string; type: string }
   | { kind: 'error'; code: string | null; description: string | null };
 
+// A trainer's invite link: getvoltrix.app/i/K7QM2XJ9 (or the web app's own /i/K7QM2XJ9) or voltrix://i/K7QM2XJ9,
+// where "i" takes the place of a site's name.
+const INVITE_LINK = /^[a-z][a-z0-9+.-]*:\/\/(?:i|[^/?#]*\/i)(?:[/?#]|$)/i;
+
 export function authLink(url: string): AuthLink | null {
+  // A trainer's invite link never signs anyone in, whatever it carries: anyone can write one, and the links in our
+  // emails never point there.
+  if (INVITE_LINK.test(url)) return null;
   const params: Record<string, string> = {};
   const hash = url.indexOf('#');
   const query = url.indexOf('?');

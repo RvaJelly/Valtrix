@@ -53,8 +53,8 @@ export function AnswerNotice({ place, testID }: { place: 'home' | 'plan'; testID
   );
 
   // Answers come as news: the notice looks when the screen shows, and again when the app comes back, only when an
-  // answer came meanwhile (or was missed while the live connection was down), it showed one last time, or it last
-  // looked more than 30 seconds ago (lib/app-active.ts).
+  // answer came meanwhile (or was missed while the live connection was still opening or was down: it looks once the
+  // connection is up), it showed one last time, or it last looked more than 30 seconds ago (lib/app-active.ts).
   const { update, stale } = useFreshScreen(load, {
     maxAge: 30,
     kinds: ['news'],

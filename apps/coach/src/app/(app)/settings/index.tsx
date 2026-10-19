@@ -9,7 +9,7 @@ import { DeleteAccount } from '@/components/delete-account';
 import { planLabel, SettingsPage } from '@/components/settings-parts';
 import { Group, IconTile, ListRow, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
-import { coachAccess } from '@/lib/access';
+import { coachAccess, STORE_BUILD } from '@/lib/access';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { loadRules, modeLabel } from '@/lib/booking-rules';
@@ -89,18 +89,21 @@ export default function Settings() {
         />
       </Group>
     ),
+    // A store build calls it Early access, with no card on its icon (lib/access.ts).
     subscription: (
       <Group>
         <ListRow
-          title="Subscription"
+          title={STORE_BUILD ? 'Early access' : 'Subscription'}
           // The plan may take two lines: the trial's end and the price both matter.
           subtitle={
             <Text variant="footnote" tone="secondary" numberOfLines={2}>
               {planLabel(profile)}
             </Text>
           }
-          leading={<IconTile icon="card-outline" />}
-          accessibilityLabel={canSubscribe ? `Subscription: ${planLabel(profile)}` : undefined}
+          leading={<IconTile icon={STORE_BUILD ? 'sparkles-outline' : 'card-outline'} />}
+          accessibilityLabel={
+            canSubscribe ? `${STORE_BUILD ? 'Early access' : 'Subscription'}: ${planLabel(profile)}` : undefined
+          }
           onPress={canSubscribe ? () => router.push('/subscribe') : undefined}
           last
         />

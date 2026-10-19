@@ -1,11 +1,12 @@
-import { plainError } from '@/lib/errors';
+import { COACH_NOT_ACTIVE, plainError } from '@/lib/errors';
+import { STORE_BUILD } from '@/lib/store-build';
 import { supabase } from '@/lib/supabase';
 
 type DbError = { code?: string; message: string };
 
-// It leads to the plan screen, where (until card payments open) Keep going free starts it again.
-export const PLAN_NOT_ACTIVE =
-  'Your Voltrix Coach plan isn’t active. Keep going free to add clients, workouts and sessions again.';
+// It leads to the plan screen, where (until card payments open) Keep going free starts it again. A store build names
+// no plan (lib/store-build.ts).
+export const PLAN_NOT_ACTIVE = `${STORE_BUILD ? COACH_NOT_ACTIVE : 'Your Voltrix Coach plan isn’t active.'} Keep going free to add clients, workouts and sessions again.`;
 
 // A plain message for a refused save. A broken check (23514) means something is too long
 // or not allowed, which the form should normally stop before it gets that far.

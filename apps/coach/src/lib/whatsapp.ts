@@ -99,6 +99,9 @@ export type InviteMessage = {
   // The email on the client, if any.
   email: string | null;
   status: AppStatus;
+  // Where invite links start, "https://getvoltrix.app/i/" (config/links.js, INVITE_BASE), once the invite page is
+  // live; null until then, and the message keeps the download links and the code.
+  inviteBase?: string | null;
 };
 
 // "K7QM-2XJ9" (the same as formatCode in lib/invite-code, kept here so this file has no imports).
@@ -107,19 +110,53 @@ function shown(code: string) {
   return clean.length > 4 ? `${clean.slice(0, 4)}-${clean.slice(4, 8)}` : clean;
 }
 
+// Where invite links start, when it is one: an https address ending in /i/ ("https://getvoltrix.app/i/").
+export function inviteBaseOf(base: unknown): string | null {
+  const start = typeof base === 'string' ? base.trim() : '';
+  return /^https:\/\/[a-z0-9.-]+\/i\/$/i.test(start) ? start : null;
+}
+
+// The trainer's invite link, "https://getvoltrix.app/i/K7QM2XJ9" (the code without its dash), or null without a
+// usable start or code.
+export function inviteLink(base: unknown, code: string): string | null {
+  const start = inviteBaseOf(base);
+  const clean = code.toUpperCase().replace(/[^0-9A-Z]/g, '');
+  return start && clean.length === 8 ? `${start}${clean}` : null;
+}
+
 // The message for the client, in plain words with curly apostrophes, no emoji and no exclamation
-// marks. Built from what is on screen when the trainer presses the button.
-export function inviteMessage({ first, trainerFirst, business, code, email, status }: InviteMessage): string {
+// marks. Built from what is on screen when the trainer presses the button. With an invite link, one tap gets
+// the app and opens the invite (the invite page, getvoltrix.app/i/...); the code stays in it for anyone who
+// has to type it.
+export function inviteMessage({
+  first,
+  trainerFirst,
+  business,
+  code,
+  email,
+  status,
+  inviteBase,
+}: InviteMessage): string {
   const from = business && business.trim() && business.trim().toLowerCase() !== trainerFirst.trim().toLowerCase();
   const who = `Hi ${first}, it’s ${trainerFirst}${from ? ` from ${business!.trim()}` : ''}.`;
   const formatted = shown(code);
+  const link = inviteLink(inviteBase, code);
   // Someone who has Voltrix already (invited with their account's email, or who declined or left before)
   // only needs to open it: no download or sign-up steps.
   const again = status === 'declined' || status === 'left';
   if ((status === 'invited' && email) || again) {
     return [
       `${who} I’ve invited you ${again ? 'again ' : ''}to connect in Voltrix.`,
-      `Open Voltrix and accept my invite on Home. If it isn’t there, tap “I have an invite code” and enter ${formatted}.`,
+      link
+        ? `Open Voltrix and accept my invite on Home, or tap ${link}`
+        : `Open Voltrix and accept my invite on Home. If it isn’t there, tap “I have an invite code” and enter ${formatted}.`,
+    ].join('\n\n');
+  }
+  if (link) {
+    return [
+      `${who} I’ll be planning your training in Voltrix, the app I use with my clients.`,
+      `Tap to get the app and connect with me: ${link}`,
+      `If it asks for a code, enter ${formatted} under “I have an invite code” on Home. It works for 30 days.`,
     ].join('\n\n');
   }
   const iphone = IPHONE_LINK

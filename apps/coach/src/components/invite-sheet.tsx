@@ -1,4 +1,5 @@
 import * as Clipboard from 'expo-clipboard';
+import Constants from 'expo-constants';
 import { useEffect, useEffectEvent, useState } from 'react';
 import { Linking, Platform, Pressable, Share, View } from 'react-native';
 
@@ -14,7 +15,11 @@ import { formatCode } from '@/lib/invite-code';
 import { askForPush } from '@/lib/push';
 import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
-import { countryOf, inviteMessage, waLink, waNumber } from '@/lib/whatsapp';
+import { countryOf, inviteBaseOf, inviteMessage, waLink, waNumber } from '@/lib/whatsapp';
+
+// Where invite links start once the invite page is live (config/links.js, INVITE_BASE); until then null, and the
+// message keeps the download links and the code.
+const INVITE_BASE = inviteBaseOf(Constants.expoConfig?.extra?.inviteBase);
 
 export type InviteClient = {
   id: string;
@@ -134,6 +139,7 @@ function InviteBody({
         code,
         email: client.email,
         status: client.app_status,
+        inviteBase: INVITE_BASE,
       })
     : '';
   const savedPhone = client.phone?.trim() || null;
@@ -225,7 +231,9 @@ function InviteBody({
   return (
     <View testID="invite-sheet" style={{ gap: Spacing.three }}>
       <Text variant="callout" tone="secondary">
-        {client.first_name} gets your message on WhatsApp, with the app and a code to connect with you.
+        {INVITE_BASE
+          ? `${client.first_name} gets your message on WhatsApp, with a link that gets the app and connects you.`
+          : `${client.first_name} gets your message on WhatsApp, with the app and a code to connect with you.`}
       </Text>
       <Card style={styles.message}>
         {code ? (

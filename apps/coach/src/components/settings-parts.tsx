@@ -19,7 +19,7 @@ import {
   Toggle,
 } from '@/components/ui';
 import { ACCENTS, Colors, Layout, Spacing, themed, type AccentName } from '@/constants/theme';
-import { coachAccess, PRICE_LABEL, trialLeft } from '@/lib/access';
+import { coachAccess, PRICE_LABEL, STORE_BUILD, trialLeft } from '@/lib/access';
 import { useAuth, type Profile } from '@/lib/auth';
 import { biometricName, confirmIdentity } from '@/lib/biometrics';
 import { plainError } from '@/lib/errors';
@@ -52,7 +52,8 @@ function options<T extends string>(record: Record<T, string>) {
   return (Object.keys(record) as T[]).map((value) => ({ value, label: record[value] }));
 }
 
-// The trainer's plan in one line, as the Subscription row shows it.
+// The trainer's plan in one line, as the Subscription row shows it. A store build (lib/access.ts) names no price,
+// plan or trial: its row is Early access.
 export function planLabel(profile: Profile | null) {
   const access = coachAccess(profile);
   switch (access.kind) {
@@ -61,11 +62,11 @@ export function planLabel(profile: Profile | null) {
     case 'free':
       return 'Free access';
     case 'subscribed':
-      return `Voltrix Coach, ${PRICE_LABEL} a month`;
+      return STORE_BUILD ? 'Voltrix Coach, active' : `Voltrix Coach, ${PRICE_LABEL} a month`;
     case 'trial':
-      return `Free trial, ${trialLeft(access.daysLeft).toLowerCase()}`;
+      return `${STORE_BUILD ? 'Free' : 'Free trial'}, ${trialLeft(access.daysLeft).toLowerCase()}`;
     default:
-      return 'No active plan';
+      return STORE_BUILD ? 'Free days ended' : 'No active plan';
   }
 }
 

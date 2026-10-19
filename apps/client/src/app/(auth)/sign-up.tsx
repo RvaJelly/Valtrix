@@ -12,6 +12,7 @@ import { currentEmailMode, emailModeOf, sendsLink, type EmailMode } from '@/lib/
 import { CANT_MAKE_ACCOUNT, plainError } from '@/lib/errors';
 import { Spacing } from '@/constants/theme';
 import { emailRedirect } from '@/lib/links';
+import { usePendingInvite } from '@/lib/pending-invite';
 import { supabase } from '@/lib/supabase';
 import { SIGN_UP_TICKS_MS, termsPayload, useTerms, type TermsPayload } from '@/lib/terms';
 
@@ -21,6 +22,9 @@ type Problem = { field: Field; text: string } | null;
 export default function SignUp() {
   const terms = useTerms();
   const status = useAccountStatus();
+  // An invite that came with a link (or was pasted on Welcome) waits on this phone and opens on Home once the
+  // account is ready.
+  const { invite } = usePendingInvite();
   // The Terms ticked on this screen: for this sign-up only, kept in memory, and good for 15 minutes.
   const [ticks, setTicks] = useState<{ at: number; payload: TermsPayload } | null>(null);
   const [tickAgain, setTickAgain] = useState(false);
@@ -166,7 +170,16 @@ export default function SignUp() {
   return (
     <AuthPage
       title="Create your account"
-      intro="Use the email your personal trainer has for you, so we can connect you to them."
+      intro={
+        // With a trainer's invite waiting, the code connects them, so any email does.
+        invite ? (
+          <Text variant="callout" tone="secondary" testID="sign-up-invite-note">
+            Your trainer’s invite is ready. Sign up with any email, and it opens on Home.
+          </Text>
+        ) : (
+          'Use the email your personal trainer has for you, so we can connect you to them.'
+        )
+      }
       footer={
         <>
           <Button title="Create account" onPress={signUp} loading={busy} />
@@ -194,9 +207,11 @@ export default function SignUp() {
         error={errorFor('email')}
       />
       {/* People a trainer reached on WhatsApp have no email on the trainer's side: any email works. */}
-      <Text variant="footnote" tone="secondary" style={{ marginTop: -Spacing.two }}>
-        Got an invite code from your trainer? Sign up with any email, then enter the code on Home.
-      </Text>
+      {invite ? null : (
+        <Text variant="footnote" tone="secondary" style={{ marginTop: -Spacing.two }} testID="sign-up-invite-note">
+          Got an invite code from your trainer? Sign up with any email, then enter the code on Home.
+        </Text>
+      )}
       <TextField
         password
         label="Password"

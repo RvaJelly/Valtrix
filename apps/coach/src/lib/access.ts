@@ -2,8 +2,20 @@ import type { Profile } from '@/lib/auth';
 import { callRpc } from '@/lib/rpc';
 import { HOME_ZONE, zonedParts } from '@/lib/zones';
 
+// Whether this is a store build, which names no price, plan or trial (lib/store-build.ts).
+export { STORE_BUILD } from '@/lib/store-build';
+
 export const PRICE_LABEL = '$50';
 export const TRIAL_DAYS = 14;
+
+// What a store build says where the price would be.
+export const EARLY_ACCESS = 'Voltrix Coach is free during early access.';
+
+// A store build's words for the free days left: 'Last free day', '1 free day left', '10 free days left'.
+export function freeDaysLeft(daysLeft: number): string {
+  if (daysLeft <= 0) return 'Last free day';
+  return daysLeft === 1 ? '1 free day left' : `${daysLeft} free days left`;
+}
 
 type Access =
   | { kind: 'owner' }

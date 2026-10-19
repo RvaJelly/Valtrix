@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { createContext, use, useCallback, useMemo, useState, type PropsWithChildren } from 'react';
 
 import { useFresh } from '@/lib/app-active';
@@ -52,6 +53,27 @@ const NoticesContext = createContext<NoticesState | null>(null);
 const SHOWN_DAYS = 180;
 const IMPORTANT: string[] = ['warning', 'content_removed', 'profile_changed', 'trial_ended', 'free_access'];
 
+// A store build of Voltrix Coach (extra.storeBuild, Voltrix Coach's lib/store-build.ts) names no plan, trial or
+// subscription, so in the messages a trainer gets when their free days or free access end, the database's words about
+// subscribing read as plain words there. Voltrix gets no such messages; the tester APK and the web app keep the
+// database's words.
+const STORE_BUILD = Constants.expoConfig?.extra?.storeBuild === true;
+const STORE_WORDS: readonly (readonly [string, string])[] = [
+  ['Your free trial has ended', 'Your free days have ended'],
+  ['Subscribe to keep adding clients, workouts and sessions.', 'Your clients, sessions and records stay.'],
+  ['After that, subscribe to keep using Voltrix Coach. ', ''],
+  ['Subscribe to keep using Voltrix Coach. ', ''],
+];
+function forBuild(notice: VoltrixNotice): VoltrixNotice {
+  if (!STORE_BUILD || (notice.kind !== 'trial_ended' && notice.kind !== 'free_access')) return notice;
+  let { title, body } = notice;
+  for (const [from, to] of STORE_WORDS) {
+    title = title.split(from).join(to);
+    body = body.split(from).join(to);
+  }
+  return { ...notice, title, body };
+}
+
 export function NoticesProvider({ children }: PropsWithChildren) {
   const { session } = useAuth();
   const userId = session?.user.id ?? null;
@@ -78,6 +100,7 @@ export function NoticesProvider({ children }: PropsWithChildren) {
           const since = Date.now() - SHOWN_DAYS * 24 * 3600 * 1000;
           const list = ((data ?? []) as VoltrixNotice[])
             .filter((n) => Date.parse(n.created_at) > since)
+            .map(forBuild)
             .sort((a, b) => b.created_at.localeCompare(a.created_at));
           setNotices(list);
           setReady(true);

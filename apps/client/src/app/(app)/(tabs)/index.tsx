@@ -10,8 +10,9 @@ import { AnswerNotice } from '@/components/answer-notice';
 import { Avatar } from '@/components/avatar';
 import { CancelledNotice } from '@/components/cancelled-notice';
 import { InviteCard } from '@/components/invite-card';
-import { InviteCodeSheet } from '@/components/invite-code-sheet';
+import { InvitePaste } from '@/components/invite-paste';
 import { canJoin, JoinCall } from '@/components/join-call';
+import { BrokenInviteNotice, LinkInviteSheet } from '@/components/link-invite';
 import { NoticeLine } from '@/components/notices-list';
 import { ReminderOffer } from '@/components/reminder-offer';
 import { SessionRow } from '@/components/session-row';
@@ -268,6 +269,9 @@ export default function Home() {
   const planTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // "I have an invite code": the sheet for a code from a trainer's WhatsApp message.
   const [codeOpen, setCodeOpen] = useState(false);
+  // A code taken from the clipboard with Paste: the sheet opens with it and checks it. An invite that came with a
+  // link opens the same sheet by itself (components/link-invite.tsx).
+  const [pastedCode, setPastedCode] = useState<string | null>(null);
   // The session or waiting request opened in its sheet, by id, so a reload shows what is true now.
   const [openSession, setOpenSession] = useState<string | null>(null);
   const [openRequest, setOpenRequest] = useState<string | null>(null);
@@ -602,6 +606,7 @@ export default function Home() {
 
         {isClient ? <AnswerNotice place="home" testID="home-answer" /> : null}
         <CancelledNotice sessions={data?.cancelled ?? null} testID="home-cancelled" />
+        <BrokenInviteNotice testID="home-invite-broken" />
 
         {/* A web page can't be pulled down to refresh, so there's always a button. */}
         {error && !sessionsMissing ? (
@@ -644,6 +649,7 @@ export default function Home() {
             </Text>
             <EnterCode onPress={() => setCodeOpen(true)} />
             <Button title="Check again" icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
+            <InvitePaste onCode={setPastedCode} testID="home-paste" />
           </Card>
         ) : null}
 
@@ -679,6 +685,7 @@ export default function Home() {
             <EmailRow email={session?.user.email ?? ''} />
             <EnterCode onPress={() => setCodeOpen(true)} />
             <Button title="Check again" icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
+            <InvitePaste onCode={setPastedCode} testID="home-paste" />
           </Card>
         ) : null}
 
@@ -883,7 +890,15 @@ export default function Home() {
           </Section>
         ) : null}
       </ScrollView>
-      <InviteCodeSheet visible={codeOpen} onClose={() => setCodeOpen(false)} onJoined={answered} />
+      <LinkInviteSheet
+        open={codeOpen}
+        pasted={pastedCode}
+        onClose={() => {
+          setCodeOpen(false);
+          setPastedCode(null);
+        }}
+        onJoined={answered}
+      />
       <SessionSheet session={openedSession} onClose={() => setOpenSession(null)} onChanged={() => loadNow()} />
       <WaitingSheet request={openedRequest} onClose={() => setOpenRequest(null)} onChanged={() => loadNow(false)} />
     </SafeAreaView>

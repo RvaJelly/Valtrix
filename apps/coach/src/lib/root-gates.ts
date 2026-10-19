@@ -10,7 +10,8 @@
 //   * the "Turn on notifications" sheet (components/push-ask.tsx) lives in app/(app)/_layout.tsx and shows only
 //     when the app asks for it, inside the app;
 //   * email codes (R4) and the age check (D2) are steps inside (auth)'s sign-up; early access for store builds
-//     (R11) changes lib/access.ts, which `hasAccess` below reads.
+//     (R11) changes lib/access.ts, which `hasAccess` below reads;
+//   * invite links (R3) open Voltrix, never Voltrix Coach, so they need no line here.
 import type { ComponentProps } from 'react';
 import type { Stack } from 'expo-router';
 
@@ -121,8 +122,6 @@ export const ROOT_GATES: readonly RootGate[] = [
     screen: 'wrong-app',
     open: (f) => !f.held && !f.gated && f.session && !f.recovering && f.isClient,
   },
-
-  { id: 'invite-link', planned: 'R3: i/[code], only if it needs a rule; a route not listed here is always open' },
 ];
 
 export type OpenGate = { id: string; screen: string; guard: boolean; options?: Gate['options'] };

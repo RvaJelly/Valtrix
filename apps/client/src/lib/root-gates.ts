@@ -11,7 +11,7 @@
 //     when the app asks for it, inside the app;
 //   * email codes (R4) and the age check (D2) are steps inside (auth)'s sign-up; the health consent (D1) is asked
 //     inside the app;
-//   * a trainer's invite link (R3) needs no rule: app/i/[code].tsx (and app/i/index.tsx, a link cut off before
+//   * a trainer's invite link (R3) needs no rule: app/i/[...code].tsx (and app/i/index.tsx, a link cut off before
 //     the code) is open to everyone, like any route not listed here, and only keeps the invite
 //     (lib/pending-invite.ts) before going on to the start, where Welcome or Home shows it.
 import type { ComponentProps } from 'react';

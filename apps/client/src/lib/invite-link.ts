@@ -35,7 +35,8 @@ export function languageOf(value: string | null | undefined): string | null {
   return /^[a-z]{2,3}(-[a-z0-9]{1,8}){0,3}$/i.test(tag) ? tag : null;
 }
 
-// The part after /i/ and the ?l= value, as Expo Router hands them to app/i/[code].tsx.
+// The part after /i/ and the ?l= value, as Expo Router hands them to app/i/[...code].tsx
+// (every part after /i/; only the first is the code).
 export function inviteFromParts(
   part: string | string[] | null | undefined,
   lang?: string | string[] | null,

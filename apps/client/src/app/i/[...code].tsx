@@ -12,7 +12,7 @@ import { markBrokenInvite, savePendingInvite, usePendingInvite } from '@/lib/pen
 // the invite is waiting, or Home, which opens the code sheet already filled (lib/pending-invite.ts). A code
 // that is cut short or mistyped goes there too, with a calm word about it. On a phone the same link is
 // handled before any screen opens (app/+native-intent.ts); this screen is the fallback for anything that
-// reaches it there.
+// reaches it there. Anything after the code (/i/K7QM2XJ9/more) is left aside, as on a phone.
 export default function InviteLink() {
   const { code, l } = useLocalSearchParams<{ code: string | string[]; l?: string | string[] }>();
   const invite = inviteFromParts(code, l);

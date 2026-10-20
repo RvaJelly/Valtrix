@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useEffectEvent, useState, type PropsWithChildren } from 'react';
+import { createContext, useContext, useEffect, useEffectEvent, useRef, useState, type PropsWithChildren } from 'react';
 import { AccessibilityInfo, Animated, Platform, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -7,16 +7,21 @@ import { Duration, Ease, NATIVE_DRIVER, useReducedMotion } from '@/constants/mot
 import { Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
 
 type ToastAction = { label: string; onPress: () => void };
-type ShownToast = { id: number; message: string; action?: ToastAction; duration?: number };
-type ShowToast = (message: string, options?: { action?: ToastAction; duration?: number }) => void;
+// A band of the screen (its top and bottom, as measureInWindow gives them) the toast must not cover.
+export type ToastBand = { top: number; bottom: number };
+type ToastOptions = { action?: ToastAction; duration?: number; avoid?: ToastBand };
+type ShownToast = ToastOptions & { id: number; message: string };
+// Shows a toast, and returns a function that takes that toast away at once (if it is still showing).
+type ShowToast = (message: string, options?: ToastOptions) => () => void;
 
-const ToastContext = createContext<ShowToast>(() => {});
+const ToastContext = createContext<ShowToast>(() => () => {});
 
 // Shows a short confirmation at the bottom of the screen: "Saved", "Copied", or an undo.
 //   const toast = useToast();
 //   toast('Saved');
 //   toast('Removed', { action: { label: 'Undo', onPress: undo } });
 //   toast('Suspended', { action: { label: 'Undo', onPress: undo }, duration: UNDO_MS });
+//   const hide = toast('No code', { avoid: { top, bottom } });  // never over that band; hide() takes it away
 export function useToast() {
   return useContext(ToastContext);
 }
@@ -26,8 +31,11 @@ let nextId = 1;
 // One toast at a time: a new one replaces the one showing.
 export function ToastProvider({ children }: PropsWithChildren) {
   const [toast, setToast] = useState<ShownToast | null>(null);
-  const show: ShowToast = (message, options) =>
-    setToast({ id: nextId++, message, action: options?.action, duration: options?.duration });
+  const show: ShowToast = (message, options) => {
+    const id = nextId++;
+    setToast({ id, message, action: options?.action, duration: options?.duration, avoid: options?.avoid });
+    return () => setToast((t) => (t?.id === id ? null : t));
+  };
   return (
     <ToastContext.Provider value={show}>
       {children}
@@ -46,8 +54,27 @@ function ToastView({ toast, onDone }: { toast: ShownToast; onDone: () => void })
   const reduceMotion = useReducedMotion();
   const [shown] = useState(() => new Animated.Value(0));
   const done = useEffectEvent(onDone);
+  // With a band to keep clear, the toast first measures itself and the screen, then comes in where it
+  // covers nothing in the band.
+  const frame = useRef<View>(null);
+  const [screen, setScreen] = useState<{ top: number; bottom: number } | null>(null);
+  const [height, setHeight] = useState(0);
+  // If measuring takes too long, the toast comes in at its usual place.
+  const [late, setLate] = useState(false);
+  // Above the tab bar on a phone; the sidebar leaves the bottom free on a wide window.
+  const usual = insets.bottom + (width >= Layout.wide ? Spacing.four : 80);
+  const spot = toast.avoid ? placed(toast.avoid, screen, height, usual, insets) : usual;
+  const bottom = spot ?? (late ? usual : null);
+  const ready = bottom !== null;
 
   useEffect(() => {
+    if (!toast.avoid) return;
+    const timer = setTimeout(() => setLate(true), 400);
+    return () => clearTimeout(timer);
+  }, [toast.avoid]);
+
+  useEffect(() => {
+    if (!ready) return;
     if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(toast.message);
     const enter = Animated.timing(shown, {
       toValue: 1,
@@ -68,39 +95,81 @@ function ToastView({ toast, onDone }: { toast: ShownToast; onDone: () => void })
       enter.stop();
       exit.stop();
     };
-  }, [shown, toast.message, toast.duration]);
+  }, [ready, shown, toast.message, toast.duration]);
 
   const rise = shown.interpolate({ inputRange: [0, 1], outputRange: [reduceMotion ? 0 : 8, 0] });
-  // Above the tab bar on a phone; the sidebar leaves the bottom free on a wide window.
-  const bottom = insets.bottom + (width >= Layout.wide ? Spacing.four : 80);
   return (
-    <View pointerEvents="box-none" style={[styles.layer, { bottom }]}>
-      <Animated.View
-        accessibilityLiveRegion="polite"
-        style={[styles.toast, { opacity: shown, transform: [{ translateY: rise }] }]}>
-        <Text variant="callout" style={styles.message}>
-          {toast.message}
-        </Text>
-        {toast.action ? (
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => {
-              toast.action?.onPress();
-              onDone();
-            }}
-            hitSlop={8}
-            style={styles.action}>
-            <Text variant="callout" style={styles.actionText}>
-              {toast.action.label}
-            </Text>
-          </Pressable>
-        ) : null}
-      </Animated.View>
+    <View
+      ref={frame}
+      pointerEvents="box-none"
+      style={styles.frame}
+      onLayout={() => frame.current?.measureInWindow((x, y, w, h) => setScreen({ top: y, bottom: y + h }))}>
+      <View pointerEvents="box-none" style={[styles.layer, { bottom: bottom ?? usual }]}>
+        {/* A note kept clear of a band has nothing to tap, so taps go through it to whatever is under it. */}
+        <Animated.View
+          accessibilityLiveRegion="polite"
+          pointerEvents={toast.avoid && !toast.action ? 'none' : 'auto'}
+          onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
+          style={[styles.toast, { opacity: shown, transform: [{ translateY: rise }] }]}>
+          <Text variant="callout" style={styles.message}>
+            {toast.message}
+          </Text>
+          {toast.action ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {
+                toast.action?.onPress();
+                onDone();
+              }}
+              hitSlop={8}
+              style={styles.action}>
+              <Text variant="callout" style={styles.actionText}>
+                {toast.action.label}
+              </Text>
+            </Pressable>
+          ) : null}
+        </Animated.View>
+      </View>
     </View>
   );
 }
 
+// Where the toast's bottom edge goes, as a distance from the bottom of the screen: the usual place if the toast
+// covers nothing in the band there, else just above the band, else just below it (never lower than the usual
+// place, so never over the tab bar). Null until the screen and the toast are measured.
+function placed(
+  band: ToastBand,
+  screen: { top: number; bottom: number } | null,
+  height: number,
+  usual: number,
+  insets: { top: number; bottom: number },
+): number | null {
+  if (!screen || !height) return null;
+  const gap = Spacing.two;
+  const clear = (from: number) => {
+    const end = screen.bottom - from;
+    return (
+      from >= usual &&
+      end - height >= screen.top + insets.top &&
+      (end <= band.top - gap || end - height >= band.bottom + gap)
+    );
+  };
+  if (clear(usual)) return usual;
+  const above = screen.bottom - (band.top - gap);
+  if (clear(above)) return above;
+  const below = screen.bottom - (band.bottom + gap + height);
+  if (clear(below)) return below;
+  return usual;
+}
+
 const styles = themed(() => ({
+  frame: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+  },
   layer: {
     position: 'absolute',
     left: Spacing.gutter,

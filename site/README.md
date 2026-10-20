@@ -62,11 +62,28 @@ Until then a tapped invite link opens this page, which still works: it offers th
 
 ## Publishing
 
-`.github/workflows/site-deploy.yml` builds and tests the site on every pull request and every change to `main`
-that touches it. A run on `main` publishes it to the Cloudflare Pages project `voltrix-site` (production branch
-`main`) once the repository has the `CLOUDFLARE_API_TOKEN` secret and the `CLOUDFLARE_ACCOUNT_ID` variable (a
-secret works too). Until then each run keeps the built site as a download (`voltrix-site`) that can be dragged
-into Cloudflare Pages by hand.
+`.github/workflows/site-deploy.yml` (Actions, **Website**) builds and tests the site on every pull request and
+every change to `main` that touches it or the apps' legal text, and can be started by hand. A run on `main`
+publishes it to the Cloudflare Pages project `voltrix-site` (production branch `main`) once the repository has the
+`CLOUDFLARE_API_TOKEN` secret and the `CLOUDFLARE_ACCOUNT_ID` variable (a secret works too). Until then each run
+keeps the built site as a download (`voltrix-site`) that can be dragged into Cloudflare Pages by hand.
+
+The workflow doesn't make the Pages project or give it its address, so the first time, in this order:
+
+1. **The domain.** If `getvoltrix.app` isn't bought yet: dash.cloudflare.com, **Domain Registration**, **Register
+   Domains**, `getvoltrix.app`, **Purchase**.
+2. **A first copy of the site.** GitHub, **Actions**, **Website**, **Run workflow**, branch `main`. When it is
+   green, download `voltrix-site` from the bottom of the run's page and unzip it.
+3. **The Pages project.** Cloudflare, **Workers & Pages**, **Create**, **Pages**, **Upload assets**: project name
+   `voltrix-site` (exactly this name: the workflow publishes to it), drag the unzipped folder in, **Deploy**.
+4. **Its address.** The `voltrix-site` project, **Custom domains**, **Set up a custom domain**: `getvoltrix.app`,
+   **Activate**.
+5. **Publishing from GitHub.** A Cloudflare API token with **Cloudflare Pages: Edit** as the repository secret
+   `CLOUDFLARE_API_TOKEN`, and the account ID as the repository variable `CLOUDFLARE_ACCOUNT_ID`
+   (`store/PIPELINE.md`, step 1, parts 1 to 3; the web apps use the same two).
+6. **Run the Website workflow once more by hand.** This run publishes `main` to `voltrix-site`. From then on the
+   site publishes by itself whenever it or the apps' legal text changes on `main`. Check `https://getvoltrix.app`
+   and `https://getvoltrix.app/privacy`.
 
 The publish uses Wrangler, Cloudflare's tool, pinned with its lockfile in `deploy/`. To move to a newer version:
 `cd site/deploy && npm install --save-exact --ignore-scripts wrangler@<version>`, then commit both files.

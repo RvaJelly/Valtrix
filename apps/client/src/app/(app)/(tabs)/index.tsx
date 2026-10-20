@@ -272,6 +272,8 @@ export default function Home() {
   // A code taken from the clipboard with Paste: the sheet opens with it and checks it. An invite that came with a
   // link opens the same sheet by itself (components/link-invite.tsx).
   const [pastedCode, setPastedCode] = useState<string | null>(null);
+  // The connect card's ways in (the email, the code, Check again and Paste): Paste's note never covers them.
+  const waysIn = useRef<View>(null);
   // The session or waiting request opened in its sheet, by id, so a reload shows what is true now.
   const [openSession, setOpenSession] = useState<string | null>(null);
   const [openRequest, setOpenRequest] = useState<string | null>(null);
@@ -647,9 +649,11 @@ export default function Home() {
               Training with someone yourself? When a trainer adds you as a client with {session?.user.email}, their
               invite shows up here for you to accept.
             </Text>
-            <EnterCode onPress={() => setCodeOpen(true)} />
-            <Button title="Check again" icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
-            <InvitePaste onCode={setPastedCode} testID="home-paste" />
+            <View ref={waysIn} style={styles.connect}>
+              <EnterCode onPress={() => setCodeOpen(true)} />
+              <Button title="Check again" icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
+              <InvitePaste onCode={setPastedCode} keepClear={waysIn} testID="home-paste" />
+            </View>
           </Card>
         ) : null}
 
@@ -682,10 +686,12 @@ export default function Home() {
               Your trainer can send you an invite code on WhatsApp, or add you in Voltrix Coach with this email. Their
               invite shows up here.
             </Text>
-            <EmailRow email={session?.user.email ?? ''} />
-            <EnterCode onPress={() => setCodeOpen(true)} />
-            <Button title="Check again" icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
-            <InvitePaste onCode={setPastedCode} testID="home-paste" />
+            <View ref={waysIn} style={styles.connect}>
+              <EmailRow email={session?.user.email ?? ''} />
+              <EnterCode onPress={() => setCodeOpen(true)} />
+              <Button title="Check again" icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
+              <InvitePaste onCode={setPastedCode} keepClear={waysIn} testID="home-paste" />
+            </View>
           </Card>
         ) : null}
 

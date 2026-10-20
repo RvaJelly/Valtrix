@@ -38,7 +38,7 @@ Edge Functions (`supabase functions deploy <name>` reads `supabase/config.toml`)
 |---|---|---|
 | `send-push` | off (`verify_jwt = false`) | The database wakes it with its private cron key. Deployed any other way, turn JWT verification off by hand. |
 | `owner-actions` | on (`verify_jwt = true`) | Only a signed-in person reaches it; it then asks the database whether they are the owner. |
-| `turn-credentials` | on (`verify_jwt = true`) | New: the calls relay. Hands a short-lived Cloudflare relay pass only to someone on a call that is ringing or going. Until the secrets `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` exist it answers `{iceServers: []}` and calls connect exactly as before. |
+| `turn-credentials` | on (`verify_jwt = true`) | New: the calls relay. Hands a short-lived Cloudflare relay pass only to someone on a call that is ringing or going. Until the secrets `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` exist it answers `{iceServers: []}` and calls connect exactly as before. The secrets are not added with Release B (see What needs Ryan). |
 | `clean-expired-stories` | off, unchanged | New code: keeps stories that were reported and not decided on yet (`reported_story_ids`). Deploy after the owner centre migration (before it, the new code still works and holds nothing). |
 
 ## 0. Read-only preflight on live (right before step 1)
@@ -369,9 +369,14 @@ settings, Cloud Messaging, Manage API in Google Cloud Console, Enable); `SENDER_
 - **Firebase** (step 8): the project, `google-services.json` sent over, and the `FCM_SERVICE_ACCOUNT` secret
   pasted by him in the dashboard.
 - His own test accounts for the smoke test (step 7); optionally a second owner account (step 5.1).
-- **The calls relay** (any time after step 4): a TURN key in Cloudflare (Realtime, TURN Server), its key ID and
-  API token pasted by him as the secrets `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` in the same Secrets page. US$0.05
-  per GB, only for calls that can't connect directly.
+- **The calls relay: not with Release B.** Release B's Privacy Policy and Terms say calls go straight between
+  the two phones and name no relay. So `turn-credentials` is deployed in step 4 but stays off (it answers
+  `{iceServers: []}` and calls connect exactly as before) until all three of these are true: the B+1 builds
+  are out, getvoltrix.app/privacy shows the B+1 Privacy Policy, and a Terms version that no longer says calls
+  always connect directly between the two phones is live (the B+1 release notes have this step). Only then: a
+  TURN key in Cloudflare (Realtime, TURN Server), its key ID and API token pasted by him as the secrets
+  `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` in the same Secrets page. US$0.05 per GB, only for calls that can't
+  connect directly.
 
 ## Checked locally before this was written
 

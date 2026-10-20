@@ -1,8 +1,8 @@
 import * as Clipboard from 'expo-clipboard';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { AppState, Platform, View } from 'react-native';
 
-import { useToast } from '@/components/toast';
+import { useToast, type ToastBand } from '@/components/toast';
 import { Text, TextLink } from '@/components/ui';
 import { Colors, Spacing, themed } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
@@ -16,6 +16,9 @@ import { findCode } from '@/lib/invite-code';
 //   * Android: an ordinary Paste link; Android shows its own note that the app pasted.
 //   * The web: the same link, where the browser lets a page read the clipboard (it may ask first).
 // findCode takes the code out of whatever was copied: the code, the link or the whole message.
+// When the clipboard holds no code, a toast says so without covering this line (or `keepClear`: on Welcome the
+// buttons with it, on Home the connect card's ways in), and a paste that then finds a code, or leaving the screen,
+// takes that toast away.
 const NATIVE_BUTTON = Platform.OS === 'ios' && Clipboard.isPasteButtonAvailable;
 const CAN_READ =
   Platform.OS !== 'web' || (typeof navigator !== 'undefined' && typeof navigator.clipboard?.readText === 'function');
@@ -23,18 +26,43 @@ const CAN_READ =
 export const NOTHING_TO_PASTE =
   'No invite code on your clipboard. Copy it from your trainer’s message, then tap Paste.';
 
-export function InvitePaste({ onCode, testID }: { onCode: (code: string) => void; testID?: string }) {
+export function InvitePaste({
+  onCode,
+  keepClear,
+  testID,
+}: {
+  onCode: (code: string) => void;
+  keepClear?: RefObject<View | null>;
+  testID?: string;
+}) {
   const toast = useToast();
   const hasText = useClipboardHasText(NATIVE_BUTTON);
+  const line = useRef<View>(null);
+  const hideNote = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    const note = hideNote;
+    return () => note.current?.();
+  }, []);
+
+  function nothingToPaste() {
+    const show = (avoid?: ToastBand) => {
+      hideNote.current = toast(NOTHING_TO_PASTE, { avoid });
+    };
+    const area = keepClear?.current ?? line.current;
+    if (!area) return show();
+    area.measureInWindow((x, y, width, height) => show(height > 0 ? { top: y, bottom: y + height } : undefined));
+  }
 
   function pasted(text: string) {
     const code = findCode(text);
     if (code) {
+      hideNote.current?.();
+      hideNote.current = null;
       haptic.success();
       onCode(code);
     } else {
       haptic.warning();
-      toast(NOTHING_TO_PASTE);
+      nothingToPaste();
     }
   }
 
@@ -45,7 +73,7 @@ export function InvitePaste({ onCode, testID }: { onCode: (code: string) => void
   if (NATIVE_BUTTON) {
     if (!hasText) return null;
     return (
-      <View style={styles.row} testID={testID}>
+      <View style={styles.row} testID={testID} ref={line}>
         <Text variant="callout" tone="secondary">
           Have an invite?
         </Text>
@@ -63,7 +91,7 @@ export function InvitePaste({ onCode, testID }: { onCode: (code: string) => void
   }
   if (!CAN_READ) return null;
   return (
-    <View testID={testID}>
+    <View testID={testID} ref={line}>
       <TextLink lead="Have an invite?" label="Paste" onPress={paste} />
     </View>
   );

@@ -56,7 +56,7 @@ after it matches what the email carries.
 | Secure email change    | same                                       | **On** (as today): a change of email needs a code from both addresses            |
 | Secure password change | same                                       | **Off** (as today)                                                               |
 | Templates              | Authentication, Emails, Templates          | Below                                                                            |
-| Custom SMTP            | Authentication, Emails, SMTP Settings      | Resend (design-reach §4.6). Supabase's own sender only reaches the project team. |
+| Custom SMTP            | Authentication, Emails, SMTP Settings      | Resend (below). Supabase's own sender only reaches the project team.             |
 | Emails per hour        | Authentication, Rate Limits                | **100** once on Resend Pro                                                       |
 | Token verifications    | same                                       | 30 per 5 minutes per IP (the default; keep it)                                   |
 | CAPTCHA                | Authentication, Attack Protection          | **Off**. Turning it on before the apps have CAPTCHA screens stops every sign-up. |
@@ -164,16 +164,56 @@ Supabase's own default templates work, or these.
 <p>If you didn't ask for this, sign in to Voltrix and change your password.</p>
 ```
 
+## Resend, Supabase's email sender
+
+Supabase's own sender reaches only the project team, 2 emails an hour. So Resend comes before anyone outside the
+team signs up, and before Both. It waits until the B+1 builds are out and getvoltrix.app/privacy shows the B+1
+Privacy Policy: Release B's Privacy Policy names no email provider, and B+1's names Resend. Resend Pro is US$20 a
+month.
+
+1. resend.com: **Sign up** (a strong password and two-step login). Then **Settings**, **Legal**: accept Resend's
+   data processing agreement. The Privacy Policy promises a written agreement with every company that handles
+   information for us.
+2. **Domains**, **Add domain**: `auth.getvoltrix.app`, region **Ireland (eu-west-1)**.
+3. For each record Resend shows: Cloudflare, `getvoltrix.app`, **DNS**, **Records**, **Add record**, with the same
+   type, name and value (proxy off), **Save**. Then in Resend, **Verify DNS records**.
+4. Cloudflare, **Add record**: type TXT, name `_dmarc`, content
+   `v=DMARC1; p=none; rua=mailto:dmarc@getvoltrix.app`. That address must reach you: Cloudflare, `getvoltrix.app`,
+   **Email**, **Email Routing** can forward `dmarc@getvoltrix.app` to your own inbox.
+5. Resend, **API Keys**, **Create API key**: name "Supabase", **Sending access**, domain `auth.getvoltrix.app`,
+   **Add**, copy it. It shows once; never paste it into a chat or a file.
+6. supabase.com, the Voltrix project, **Authentication**, **Emails**, **SMTP Settings**, **Enable custom SMTP**:
+
+   | Field                     | Value                          |
+   | ------------------------- | ------------------------------ |
+   | Sender email              | `no-reply@auth.getvoltrix.app` |
+   | Sender name               | Voltrix                        |
+   | Host                      | `smtp.resend.com`              |
+   | Port                      | 465                            |
+   | Username                  | `resend`                       |
+   | Password                  | the key from step 5            |
+   | Minimum interval per user | 60 seconds (the default)       |
+
+   **Save**.
+
+7. Resend, **Settings**, **Billing**: **Pro**. The free plan stops at 100 emails a day. Then Supabase,
+   **Authentication**, **Rate Limits**, emails per hour **100**, **Save**.
+8. Check: sign up in the web app with a spare email that isn't on the Supabase team. The email arrives from
+   `no-reply@auth.getvoltrix.app`.
+9. After 4 weeks of clean DMARC reports, change the `_dmarc` record to `p=quarantine`; after another 4, to
+   `p=reject`.
+
 ## Ryan's steps
 
 **Before**: Release B is live (this migration checks for Release B's `service_status()` and stops, changing
-nothing, if it isn't there), and Resend is set up as Supabase's SMTP (design-reach §5.6, steps 1 to 7).
+nothing, if it isn't there). Before step 2: the B+1 builds are out, getvoltrix.app/privacy shows the B+1 Privacy
+Policy, and Resend is set up as Supabase's email sender (Resend, above).
 
 1. **The database** (any day; it changes nothing anyone sees). Check
    `md5sum supabase/migrations/20261016210000_email_codes.sql` gives `85700288d99d4ce2ae0b64f7cb926d2b`, then
    apply it whole, as one transaction, as connector name `email_codes`. Then Owner centre, Controls shows
    "Emails: Link" and "Early access: off".
-2. **Release day of the code builds**, in this order:
+2. **Once Resend is set up** (the code builds are the B+1 builds, already out), in this order:
    1. Authentication, Sign In / Providers, Email: **Email OTP Length** `8`, **Email OTP Expiration** `600`,
       **Save**.
    2. Authentication, Emails, Templates: paste the **"Both"** set into Confirm sign up, Reset password and

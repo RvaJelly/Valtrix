@@ -336,8 +336,9 @@ export function ControlsView({ app }: { app: 'coach' | 'client' }) {
             />
             <Footnote>{EMAIL_MODE_NOW[c.email_mode]}</Footnote>
             <Footnote>
-              For sign-up, a new password and a new email address. Supabase’s templates write the emails, so they must
-              match this switch (supabase/EMAIL-CODES.md). Go from Link to Both, then to Code about a month later.
+              For sign-up, a new password and a new email address. The email templates in Supabase must match this
+              switch: your release notes say what to paste there, and when. Go from Link to Both, then to Code about a
+              month later.
             </Footnote>
           </View>
         </Section>

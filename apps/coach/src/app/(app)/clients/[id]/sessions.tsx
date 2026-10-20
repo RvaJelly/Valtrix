@@ -64,7 +64,7 @@ export default function ClientSessions() {
     const [person, list, overview, cancelled, ahead] = await Promise.all([
       supabase.from('clients').select('first_name, last_name, status').eq('id', id).maybeSingle(),
       query(0),
-      loadOverview(dayKey(new Date()), id).catch(() => null),
+      loadOverview(dayKey(new Date()), id).catch(() => 'failed' as const),
       supabase
         .from('sessions')
         .select('id', { count: 'exact', head: true })
@@ -88,8 +88,10 @@ export default function ClientSessions() {
     const rows = (list.data ?? []) as unknown as Session[];
     setSessions(rows);
     setMore(rows.length === PAGE);
+    // A count that couldn't be read keeps the line shown (none on a first load): a missing part reads as none.
+    if (overview === 'failed' || cancelled.error || cancelled.count == null) return;
     const row = overview?.[0];
-    setCounts(row ? { done: row.sessions_done, noShows: row.no_shows, cancelled: cancelled.count ?? 0 } : null);
+    setCounts(row ? { done: row.sessions_done, noShows: row.no_shows, cancelled: cancelled.count } : null);
   }, [id, query, show]);
 
   useFocusEffect(

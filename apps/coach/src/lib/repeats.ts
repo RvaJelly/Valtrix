@@ -52,20 +52,21 @@ export async function bookRepeat(input: {
   return { ...answer, booked: Number(answer.booked ?? 0) };
 }
 
-// The trainer's sessions that overlap the next 12 weeks of a repeat (leaving out the repeat itself).
+// The trainer's sessions that overlap the next 12 weeks of a repeat (leaving out the repeat itself), or null on an
+// older database that can't check (never read as "no clashes"). Errors are thrown.
 export async function repeatClashes(
   startsAt: Date,
   minutes: number,
   until: string | null,
   repeatId?: string,
-): Promise<Clash[]> {
+): Promise<Clash[] | null> {
   const answer = await callRpc<Clash[]>('series_clashes', {
     p_starts_at: startsAt.toISOString(),
     p_duration: minutes,
     p_until: until,
     p_series: repeatId ?? null,
   });
-  return answer.missing ? [] : (answer.data ?? []);
+  return answer.missing ? null : (answer.data ?? []);
 }
 
 export async function loadRepeat(id: string): Promise<Repeat | null> {

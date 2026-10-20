@@ -45,18 +45,21 @@ the site hides what it has no value for. The build refuses a value that looks wr
 
 ### Invite links that open the app
 
-Voltrix (from the R3 build on) claims `https://getvoltrix.app/i/...` (`apps/*/config/links.js`). A phone only lets
+Voltrix (from B+1 on) claims `https://getvoltrix.app/i/...` (`apps/*/config/links.js`). A phone only lets
 it open those links once this site serves the matching `/.well-known` file, and these are the placeholders for
 them (the build writes each file only once its value is filled in, and `tests/app-links.test.mjs` checks the IDs
 against the apps' `app.json`):
 
-1. **`client.playSigningSha256`: `[]` until Ryan fills it.** Play Console, Voltrix, Test and release, App
-   integrity, App signing: copy the **SHA-256 certificate fingerprint** of the app signing key (and of the upload
-   key, if Android testers install builds signed with it), like `AB:CD:...` (32 pairs).
-2. **`appleTeamId`: `null` until Ryan fills it.** developer.apple.com, Account, Membership details: the 10-character
-   **Team ID**.
-3. **`client.opensInviteLinks`: `false` until** a Voltrix version that opens `/i/` links is out (the R3 build or
-   later). Then the invite page's "Open it" button opens the invite itself.
+Ryan sends the first two once the store accounts exist, and we fill them in here and publish the site. He never
+edits this file.
+
+1. **`client.playSigningSha256`: `[]` until it is filled in.** Play Console, Voltrix, Test and release, App
+   integrity, App signing: the **SHA-256 certificate fingerprint** of the app signing key (and of the upload key,
+   if Android testers install builds signed with it), like `AB:CD:...` (32 pairs).
+2. **`appleTeamId`: `null` until it is filled in.** developer.apple.com, Account, Membership details: the
+   10-character **Team ID**.
+3. **`client.opensInviteLinks`: `false` until** a Voltrix version that opens `/i/` links (B+1 or later) is in
+   people's hands. Then the invite page's "Open it" button opens the invite itself.
 
 Until then a tapped invite link opens this page, which still works: it offers the app and shows the code.
 

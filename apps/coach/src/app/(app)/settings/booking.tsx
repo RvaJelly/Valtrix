@@ -5,7 +5,7 @@ import { BookingPreviewSheet } from '@/components/booking-preview-sheet';
 import { Chips } from '@/components/chips';
 import { HoursSheet } from '@/components/hours-sheet';
 import { LengthsSheet } from '@/components/lengths-sheet';
-import { SettingsPage } from '@/components/settings-parts';
+import { ProfileWait, SettingsPage } from '@/components/settings-parts';
 import { Sheet } from '@/components/sheet';
 import { Stepper } from '@/components/stepper';
 import { StickyFooter } from '@/components/sticky-footer';
@@ -89,6 +89,17 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 // Settings › Online booking: whether clients you train can book your open times in Voltrix, your
 // weekly hours, and the rules for what they can book. Saved together with the button at the bottom.
 export default function OnlineBooking() {
+  const { profileStatus } = useAuth();
+  if (profileStatus !== 'fresh')
+    return (
+      <SettingsPage>
+        <ProfileWait what="Your booking settings" />
+      </SettingsPage>
+    );
+  return <BookingForm />;
+}
+
+function BookingForm() {
   const large = useWindowDimensions().fontScale > 1.15;
   const { profile, refreshProfile } = useAuth();
   const toast = useToast();

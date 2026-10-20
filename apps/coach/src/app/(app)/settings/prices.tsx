@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { PriceField } from '@/components/price-field';
-import { SettingsPage } from '@/components/settings-parts';
+import { ProfileWait, SettingsPage } from '@/components/settings-parts';
 import { Sheet } from '@/components/sheet';
 import { StickyFooter } from '@/components/sticky-footer';
 import { useToast } from '@/components/toast';
@@ -39,6 +39,17 @@ type OwnPrice = { id: string; first_name: string; last_name: string | null; sess
 // The trainer's usual price per session, its currency, and the country that sets the code for
 // WhatsApp numbers. Clients with their own price are listed under it.
 export default function PriceSettings() {
+  const { profileStatus } = useAuth();
+  if (profileStatus !== 'fresh')
+    return (
+      <SettingsPage>
+        <ProfileWait what="Your prices" />
+      </SettingsPage>
+    );
+  return <PriceForm />;
+}
+
+function PriceForm() {
   const { profile, refreshProfile } = useAuth();
   const toast = useToast();
   const savedPrice = profile?.session_price_cents ?? null;

@@ -1,15 +1,15 @@
 import { ProfileEditor } from '@/components/profile-editor';
-import { SkeletonRows } from '@/components/ui';
-import { SettingsPage } from '@/components/settings-parts';
+import { ProfileWait, SettingsPage } from '@/components/settings-parts';
 import { useAuth } from '@/lib/auth';
 
 // The trainer's profile, as clients see it in the Voltrix app.
 export default function ProfileSettings() {
-  const { profile, refreshProfile } = useAuth();
-  if (!profile) {
+  const { profile, profileStatus, refreshProfile } = useAuth();
+  // The editor copies the profile once, so it waits for the server's (lib/auth.tsx may show the phone's copy).
+  if (!profile || profileStatus !== 'fresh') {
     return (
       <SettingsPage>
-        <SkeletonRows count={3} />
+        <ProfileWait what="Your profile" />
       </SettingsPage>
     );
   }

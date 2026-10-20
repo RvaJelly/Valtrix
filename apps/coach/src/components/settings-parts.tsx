@@ -11,6 +11,7 @@ import {
   Group,
   IconTile,
   ListRow,
+  Notice,
   Section,
   Segmented,
   SkeletonRows,
@@ -80,6 +81,47 @@ export function SettingsPage({ children, footer }: PropsWithChildren<{ footer?: 
       </ScrollView>
       {footer}
     </KeyboardAvoidingView>
+  );
+}
+
+// In place of a form copied from the trainer's profile until the server's profile has come. On a weak connection the
+// app opens with the phone's copy, which can be older (changed on another phone), and saving that form would write
+// the old values back. `what` names it: "Your prices couldn't be loaded."
+export function ProfileWait({ what }: { what: string }) {
+  const { recheckProfile } = useAuth();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    // Shares an ask already on its way. The form shows once the profile is the server's.
+    recheckProfile().then((fresh) => {
+      if (alive && !fresh) setFailed(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [recheckProfile, attempt]);
+  if (failed)
+    return (
+      <View testID="profile-wait-failed">
+        <Notice
+          tone="danger"
+          action={{
+            label: 'Try again',
+            onPress: () => {
+              setFailed(false);
+              setAttempt((n) => n + 1);
+            },
+            testID: 'profile-wait-retry',
+          }}>
+          {`${what} couldn’t be loaded.`}
+        </Notice>
+      </View>
+    );
+  return (
+    <View testID="profile-wait">
+      <SkeletonRows count={3} />
+    </View>
   );
 }
 
@@ -201,15 +243,27 @@ export function AppearancePickers() {
 
 export function BlockedList() {
   const [blocked, setBlocked] = useState<Blocked[] | null>(null);
+  // The list couldn't be loaded: never "No one blocked".
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const toast = useToast();
 
   useEffect(() => {
-    loadBlocked()
-      .then(setBlocked)
-      .catch(() => setBlocked([]));
-  }, []);
+    let alive = true;
+    loadBlocked().then(
+      (list) => {
+        if (alive) setBlocked(list);
+      },
+      () => {
+        if (alive) setFailed(true);
+      },
+    );
+    return () => {
+      alive = false;
+    };
+  }, [attempt]);
 
   async function unblock(person: Blocked) {
     setError(null);
@@ -224,6 +278,21 @@ export function BlockedList() {
     setBusy(null);
   }
 
+  if (failed)
+    return (
+      <Notice
+        tone="danger"
+        action={{
+          label: 'Try again',
+          onPress: () => {
+            setFailed(false);
+            setAttempt((n) => n + 1);
+          },
+          testID: 'blocked-retry',
+        }}>
+        Your blocked list couldn’t be loaded.
+      </Notice>
+    );
   if (!blocked) return <SkeletonRows count={1} avatar />;
   return (
     <View style={{ gap: Spacing.two }}>

@@ -16,8 +16,9 @@ import { findCode } from '@/lib/invite-code';
 //   * Android: an ordinary Paste link; Android shows its own note that the app pasted.
 //   * The web: the same link, where the browser lets a page read the clipboard (it may ask first).
 // findCode takes the code out of whatever was copied: the code, the link or the whole message.
-// When the clipboard holds no code, a toast says so without covering this line (or `keepClear`, on Welcome the
-// buttons with it), and a paste that then finds a code, or leaving the screen, takes that toast away.
+// When the clipboard holds no code, a toast says so without covering this line (or `keepClear`: on Welcome the
+// buttons with it, on Home the connect card's ways in), and a paste that then finds a code, or leaving the screen,
+// takes that toast away.
 const NATIVE_BUTTON = Platform.OS === 'ios' && Clipboard.isPasteButtonAvailable;
 const CAN_READ =
   Platform.OS !== 'web' || (typeof navigator !== 'undefined' && typeof navigator.clipboard?.readText === 'function');

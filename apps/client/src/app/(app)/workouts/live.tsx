@@ -51,6 +51,7 @@ import {
   startWorkout,
   tickAll,
   tickSet,
+  withLastSets,
   type ActiveExercise,
   type ActiveWorkout,
 } from '@/lib/active-workout';
@@ -87,7 +88,6 @@ import {
   recordLabel,
   topRecords,
   volumeKg,
-  type LastSet,
   type NewRecord,
   type PersonalBest,
 } from '@/lib/workout-log';
@@ -202,7 +202,7 @@ async function freshWorkout(userId: string, planItemId: string, unit: WeightUnit
   if (!exercises.length) return { kind: 'noExercises' };
   const names = exercises.map((e) => e.exercise_name);
   const [last, bests] = await Promise.all([
-    within(loadLastSets(names), EXTRAS_MS).catch(() => new Map<string, LastSet[]>()),
+    within(loadLastSets(names), EXTRAS_MS).catch(() => null),
     within(loadPersonalBests(), EXTRAS_MS).catch((): PersonalBest[] => []),
   ]);
   return { kind: 'ready', workout: startWorkout({ userId, item, exercises, last, bests, unit }), fromPhone };
@@ -298,6 +298,26 @@ export default function LiveWorkout() {
     saveActiveWorkout(workout);
   }, [workout, saved]);
 
+  // Last time's numbers that couldn't be loaded at the start are asked for again here, and
+  // when the connection comes back.
+  const workoutId = workout?.id;
+  const needsLast = !!workout && workout.finishedAt === null && workout.exercises.some((e) => e.lastUnknown);
+  const [lastTry, setLastTry] = useState(0);
+  useEffect(() => {
+    if (!needsLast || !workoutId) return;
+    let alive = true;
+    const names = (latest.current?.exercises ?? []).filter((e) => e.lastUnknown).map((e) => e.name);
+    loadLastSets(names).then(
+      (last) => {
+        if (alive) setWorkout((w) => (w && w.id === workoutId ? withLastSets(w, last) : w));
+      },
+      () => {},
+    );
+    return () => {
+      alive = false;
+    };
+  }, [needsLast, workoutId, lastTry]);
+
   useEffect(() => {
     let alive = true;
     loadRestSound().then((on) => {
@@ -376,7 +396,9 @@ export default function LiveWorkout() {
   }
 
   useChatEvents((event) => {
-    if (event.type === 'reconnected') retrySave();
+    if (event.type !== 'reconnected') return;
+    retrySave();
+    if (needsLast) setLastTry((n) => n + 1);
   });
 
   const onAppState = useEffectEvent((state: AppStateStatus) => {

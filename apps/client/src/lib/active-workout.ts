@@ -51,6 +51,9 @@ export type ActiveExercise = {
   // The rest after each set: the plan's, else 90 s. A rest of 0 stays 0.
   restSeconds: number;
   last: { day: string; sets: { weight_kg: number | null; reps: number | null }[] } | null;
+  // Set when last time's numbers couldn't be loaded at the start, so the card makes no claim
+  // about them. Cleared when they arrive.
+  lastUnknown?: true;
   // The best before this workout, for "New best!" on a ticked set; null the first time.
   best: { weightKg: number | null; e1rmKg: number | null; reps: number | null } | null;
   sets: ActiveSet[];
@@ -252,13 +255,36 @@ export function plannedReps(reps: string): number | null {
   return n <= 1000 ? n : null;
 }
 
-// A new workout (untouched): one set per planned set, each prefilled with last time's same
-// set, else last time's last set, else the planned weight and plain reps.
+// One set per planned set, each prefilled with last time's same set, else last time's last
+// set, else the planned weight and plain reps.
+function prefill(count: number, before: LastSet[], planned: number | null, plainReps: number | null, unit: WeightUnit) {
+  return Array.from({ length: count }, (_, i): ActiveSet => {
+    const source = before[i] ?? before.at(-1) ?? null;
+    const kg = source ? source.weight_kg : planned;
+    const reps = source ? source.reps : plainReps;
+    return {
+      key: newId(),
+      weight: weightInput(kg, unit),
+      kg,
+      reps: reps === null ? '' : String(reps),
+      done: false,
+      doneAt: null,
+    };
+  });
+}
+
+function lastOf(before: LastSet[]): ActiveExercise['last'] {
+  return before.length
+    ? { day: before[0].day, sets: before.map((s) => ({ weight_kg: s.weight_kg, reps: s.reps })) }
+    : null;
+}
+
+// A new workout (untouched). `last` is null when last time's numbers couldn't be loaded.
 export function startWorkout(args: {
   userId: string;
   item: PlanItem;
   exercises: PlanExercise[];
-  last: Map<string, LastSet[]>;
+  last: Map<string, LastSet[]> | null;
   bests?: PersonalBest[];
   unit: WeightUnit;
   now?: Date;
@@ -271,7 +297,7 @@ export function startWorkout(args: {
     .slice(0, MAX_EXERCISES)
     .map((ex): ActiveExercise => {
       const weightUnit = ex.weight_unit ?? item.trainer_units;
-      const before = last.get(exerciseKey(ex.exercise_name)) ?? [];
+      const before = last?.get(exerciseKey(ex.exercise_name)) ?? [];
       const planned = plannedWeightKg(ex.weight, weightUnit);
       const plainReps = plannedReps(ex.reps);
       const count = Math.min(Math.max(Math.round(ex.sets) || 1, 1), MAX_SETS);
@@ -290,23 +316,10 @@ export function startWorkout(args: {
           videoPath: ex.video_path,
         },
         restSeconds: ex.rest_seconds ?? DEFAULT_REST_SECONDS,
-        last: before.length
-          ? { day: before[0].day, sets: before.map((s) => ({ weight_kg: s.weight_kg, reps: s.reps })) }
-          : null,
+        last: lastOf(before),
+        ...(last ? {} : { lastUnknown: true as const }),
         best: best ? { weightKg: best.best_weight_kg, e1rmKg: best.best_e1rm_kg, reps: best.most_reps } : null,
-        sets: Array.from({ length: count }, (_, i): ActiveSet => {
-          const source = before[i] ?? before.at(-1) ?? null;
-          const kg = source ? source.weight_kg : planned;
-          const reps = source ? source.reps : plainReps;
-          return {
-            key: newId(),
-            weight: weightInput(kg, unit),
-            kg,
-            reps: reps === null ? '' : String(reps),
-            done: false,
-            doneAt: null,
-          };
-        }),
+        sets: prefill(count, before, planned, plainReps, unit),
       };
     });
   return {
@@ -327,6 +340,29 @@ export function startWorkout(args: {
     note: '',
     touched: false,
     finishedAt: null,
+  };
+}
+
+// Fills in last time's numbers that couldn't be loaded at the start. The sets are prefilled
+// again only while nothing has been ticked or typed.
+export function withLastSets(workout: ActiveWorkout, last: Map<string, LastSet[]>): ActiveWorkout {
+  if (workout.finishedAt !== null || !workout.exercises.some((e) => e.lastUnknown)) return workout;
+  return {
+    ...workout,
+    exercises: workout.exercises.map((ex) => {
+      if (!ex.lastUnknown) return ex;
+      const before = last.get(exerciseKey(ex.name)) ?? [];
+      const sets = workout.touched
+        ? ex.sets
+        : prefill(
+            ex.sets.length,
+            before,
+            plannedWeightKg(ex.target.weight, ex.target.weightUnit),
+            plannedReps(ex.target.reps),
+            workout.unit,
+          );
+      return { ...ex, last: lastOf(before), lastUnknown: undefined, sets };
+    }),
   };
 }
 

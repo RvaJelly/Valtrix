@@ -138,7 +138,11 @@ function ExerciseCardView({ exercise, index, unit, locked, current, onChange, on
           {targetLine(exercise, unit)}
         </Text>
         <Text variant="footnote" tone="secondary">
-          {exercise.last ? lastTimeLine(exercise.last, unit) : 'First time: today sets your baseline.'}
+          {exercise.last
+            ? lastTimeLine(exercise.last, unit)
+            : exercise.lastUnknown
+              ? 'Last time’s numbers couldn’t be loaded.'
+              : 'First time: today sets your baseline.'}
         </Text>
       </View>
 

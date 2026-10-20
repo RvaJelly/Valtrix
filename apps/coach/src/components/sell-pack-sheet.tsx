@@ -7,7 +7,7 @@ import { PriceField } from '@/components/price-field';
 import { Sheet } from '@/components/sheet';
 import { Stepper } from '@/components/stepper';
 import { useToast } from '@/components/toast';
-import { Button, ErrorText, Group, ListRow, Text, TextField, Toggle } from '@/components/ui';
+import { Button, ErrorText, Group, ListRow, Notice, SkeletonRows, Text, TextField, Toggle } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { dayMonthShort } from '@/lib/format';
@@ -102,8 +102,12 @@ function SellForm({
   const [order, setOrder] = useState<PayMethod[]>(methodsInOrder(null));
   const [useBooked, setUseBooked] = useState(true);
   const [useUnpaid, setUseUnpaid] = useState(false);
-  const [booked, setBooked] = useState(0);
-  const [unpaid, setUnpaid] = useState(0);
+  // How many booked, and done but not paid, sessions could move onto the pack: null until known. Selling waits for
+  // both, so the choices (booked ones are on by default) are always offered before a pack is sold.
+  const [booked, setBooked] = useState<number | null>(null);
+  const [unpaid, setUnpaid] = useState<number | null>(null);
+  const [counts, setCounts] = useState<'loading' | 'failed' | 'known'>('loading');
+  const [attempt, setAttempt] = useState(0);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -111,22 +115,39 @@ function SellForm({
   useEffect(() => {
     let live = true;
     lastMethod().then((m) => live && setOrder(methodsInOrder(m)));
-    supabase
-      .from('sessions')
-      .select('id', { count: 'exact', head: true })
-      .eq('client_id', clientId)
-      .eq('status', 'scheduled')
-      .is('pack_id', null)
-      .is('paid_on', null)
-      .then(({ count }) => live && setBooked(count ?? 0));
-    loadOwed(clientId).then(
-      (items) => live && setUnpaid(items.filter((i) => i.kind === 'session').length),
-      () => {},
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let live = true;
+    Promise.all([
+      supabase
+        .from('sessions')
+        .select('id', { count: 'exact', head: true })
+        .eq('client_id', clientId)
+        .eq('status', 'scheduled')
+        .is('pack_id', null)
+        .is('paid_on', null)
+        .then(({ count, error }) => {
+          if (error || count == null) throw error ?? new Error('No count');
+          return count;
+        }),
+      loadOwed(clientId).then((items) => items.filter((i) => i.kind === 'session').length),
+    ]).then(
+      ([b, u]) => {
+        if (!live) return;
+        setBooked(b);
+        setUnpaid(u);
+        setCounts('known');
+      },
+      () => live && setCounts('failed'),
     );
     return () => {
       live = false;
     };
-  }, [clientId]);
+  }, [clientId, attempt]);
 
   function chooseSize(next: SizeKey) {
     setSize(next);
@@ -143,7 +164,7 @@ function SellForm({
   const expires = endKey === 'none' ? null : endKey === 'pick' ? picked : packEnd(today, Number(endKey));
 
   async function sell() {
-    if (busy) return;
+    if (busy || counts !== 'known' || booked == null || unpaid == null) return;
     setError(null);
     if (parsed.error || parsed.cents == null) return setError(parsed.error ?? 'Enter the price of the whole pack.');
     if (paidNow && !method) return setError('Pick how it was paid.');
@@ -302,6 +323,25 @@ function SellForm({
           />
         ) : null}
       </Group>
+      {counts === 'loading' ? (
+        <View testID="sell-booked-loading">
+          <SkeletonRows count={1} />
+        </View>
+      ) : counts === 'failed' ? (
+        <Notice
+          tone="danger"
+          onCard
+          action={{
+            label: 'Try again',
+            onPress: () => {
+              setCounts('loading');
+              setAttempt((n) => n + 1);
+            },
+            testID: 'sell-booked-retry',
+          }}>
+          {`${first}’s sessions couldn’t be checked.`}
+        </Notice>
+      ) : null}
       <TextField
         label="Note"
         optional
@@ -314,7 +354,7 @@ function SellForm({
         testID="sell-note"
       />
       <ErrorText>{error}</ErrorText>
-      <Button title="Sell pack" onPress={sell} loading={busy} testID="sell-save" />
+      <Button title="Sell pack" onPress={sell} loading={busy} disabled={counts !== 'known'} testID="sell-save" />
       <DayPickSheet
         visible={picking}
         title="Pack ends"

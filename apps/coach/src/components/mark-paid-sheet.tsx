@@ -59,9 +59,13 @@ export function MarkPaidSheet({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [tries, setTries] = useState(0);
-  if (clientId && clientId !== shown) {
+  // Fresh each time it opens, or opens for another client: what was owed last time may be paid by now.
+  const [wasOpen, setWasOpen] = useState(!!clientId);
+  if (!!clientId !== wasOpen) setWasOpen(!!clientId);
+  if (clientId && (clientId !== shown || !wasOpen)) {
     setShown(clientId);
     setItems(null);
+    setFailed(false);
     setOff([]);
     setDay(today);
     setMethod(null);
@@ -85,7 +89,8 @@ export function MarkPaidSheet({
     };
   }, [clientId, tries]);
 
-  const on = (items ?? []).filter((i) => !off.includes(i.id));
+  // Only what this open has loaded: nothing is offered (and Save stays off) while it loads or after it failed.
+  const on = !failed && items ? items.filter((i) => !off.includes(i.id)) : [];
   const mine = on.filter((i) => i.currency === currency);
   const others = (items ?? []).filter((i) => i.currency !== currency);
   const total = mine.reduce((sum, i) => sum + i.cents, 0);
@@ -173,7 +178,17 @@ export function MarkPaidSheet({
         />
       </View>
       {failed ? (
-        <Notice tone="danger" onCard action={{ label: 'Try again', onPress: () => setTries((t) => t + 1) }}>
+        <Notice
+          tone="danger"
+          onCard
+          action={{
+            label: 'Try again',
+            onPress: () => {
+              setFailed(false);
+              setTries((t) => t + 1);
+            },
+            testID: 'mark-paid-retry',
+          }}>
           {`What ${first} owes couldn’t be loaded.`}
         </Notice>
       ) : !items ? (

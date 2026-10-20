@@ -48,7 +48,8 @@ export default function CheckInScreen() {
   const { settings } = useSettings();
   const week = checkInWeekKey();
   const [checkIns, setCheckIns] = useState<CheckIn[] | null>(null);
-  const [weights, setWeights] = useState<BodyWeight[]>([]);
+  // Null until loaded: the form waits for them, so a weight already logged today is never written over.
+  const [weights, setWeights] = useState<BodyWeight[] | null>(null);
   const [trainers, setTrainers] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -68,7 +69,7 @@ export default function CheckInScreen() {
         if (c) setCheckIns(c);
         if (t !== null) setTrainers(t);
         if (w) setWeights(w);
-        setError(c ? null : 'Couldn’t load your check-ins. Check your connection and try again.');
+        setError(c && w ? null : 'Couldn’t load your check-ins. Check your connection and try again.');
         const newest = (c ?? [])
           .flatMap((x) => x.replies)
           .map((r) => r.updated_at)
@@ -99,8 +100,8 @@ export default function CheckInScreen() {
   const existing = checkIns?.find((c) => c.week_start === week) ?? null;
   // The latest weight logged in the check-in week.
   const weekEnd = shiftDay(week, 6);
-  const weekWeight = weights.filter((w) => w.day >= week && w.day <= weekEnd).at(-1) ?? null;
-  const todayHasWeight = weights.some((w) => w.day === dayKey(new Date()));
+  const weekWeight = (weights ?? []).filter((w) => w.day >= week && w.day <= weekEnd).at(-1) ?? null;
+  const todayHasWeight = (weights ?? []).some((w) => w.day === dayKey(new Date()));
 
   return (
     <ScrollView
@@ -112,7 +113,7 @@ export default function CheckInScreen() {
           {error}
         </Notice>
       ) : null}
-      {checkIns === null ? (
+      {checkIns === null || weights === null ? (
         !error ? (
           <Loading />
         ) : null
@@ -136,13 +137,16 @@ export default function CheckInScreen() {
               load(true);
             }}
           />
-          <Text variant="footnote" tone="secondary">
-            {trainers?.length === 0
-              ? 'When you have a trainer, they’ll see your check-ins.'
-              : trainers?.length === 1
-                ? `${trainers[0]} sees your check-in and can reply.`
-                : 'Your trainers see your check-in and can reply.'}
-          </Text>
+          {/* Only once the trainers are known: who sees it depends on them. */}
+          {trainers ? (
+            <Text variant="footnote" tone="secondary">
+              {trainers.length === 0
+                ? 'When you have a trainer, they’ll see your check-ins.'
+                : trainers.length === 1
+                  ? `${trainers[0]} sees your check-in and can reply.`
+                  : 'Your trainers see your check-in and can reply.'}
+            </Text>
+          ) : null}
 
           {checkIns.length ? (
             <Section title="Past check-ins" style={{ marginTop: Spacing.three }}>

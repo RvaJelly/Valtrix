@@ -211,8 +211,11 @@ export default function Habits() {
         testIDPrefix="habit-day"
       />
       <ErrorText>{problem}</ErrorText>
-      {!loaded && !error ? (
-        <Loading />
+      {/* The cards wait for both: no "0 / 2 500 ml" or goals that aren't the person's own. */}
+      {!loaded ? (
+        error ? null : (
+          <Loading />
+        )
       ) : (
         <>
           <HabitCard
@@ -303,11 +306,13 @@ export default function Habits() {
         </>
       )}
 
+      {/* Not before the person's own targets are known: the form would start from the defaults and save them. */}
       <Button
         title="Targets"
         variant="secondary"
         icon="options-outline"
         onPress={() => open('targets')}
+        disabled={!targets}
         testID="habit-targets"
       />
       <SeenBy trainer={trainer} />

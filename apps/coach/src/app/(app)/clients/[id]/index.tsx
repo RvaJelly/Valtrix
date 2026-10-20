@@ -7,7 +7,7 @@ import { Avatar } from '@/components/avatar';
 import { ClientForm } from '@/components/client-form';
 import { ClientHabits } from '@/components/client-habits';
 import { ClientNutrition } from '@/components/client-nutrition';
-import { ClientOverview, type OverviewTab } from '@/components/client-overview';
+import { ClientOverview, type OverviewTab, type RowLoad } from '@/components/client-overview';
 import { ClientPlan } from '@/components/client-plan';
 import { ClientProgress } from '@/components/client-progress';
 import { ClientTrainingLog } from '@/components/client-training-log';
@@ -82,6 +82,8 @@ export default function ClientDetail() {
   const { session, profile } = useAuth();
   const [client, setClient] = useState<Client | null>(null);
   const [row, setRow] = useState<OverviewRow | null>(null);
+  // Until the overview row has come: still loading, failed, or missing on an older database.
+  const [rowLoad, setRowLoad] = useState<RowLoad>('loading');
   const [error, setError] = useState<string | null>(null);
   const [reloads, setReloads] = useState(0);
   const tab = tabOf(params.tab);
@@ -141,10 +143,18 @@ export default function ClientDetail() {
         }),
       loadOverview(dayKey(new Date()), id).then(
         (rows) => {
-          if (rows?.[0]) setRow(rows[0]);
-          return true;
+          if (rows?.[0]) {
+            setRow(rows[0]);
+            return true;
+          }
+          // An older database without the overview can't say; an answer without this client is a failed load.
+          setRowLoad(rows ? 'failed' : 'missing');
+          return !rows;
         },
-        () => false,
+        () => {
+          setRowLoad('failed');
+          return false;
+        },
       ),
     ]);
     return person && overview;
@@ -415,6 +425,7 @@ export default function ClientDetail() {
               <ClientOverview
                 client={client}
                 row={row}
+                rowLoad={rowLoad}
                 status={shown}
                 linked={linked}
                 usual={usual}
@@ -427,6 +438,7 @@ export default function ClientDetail() {
                 onTab={show}
                 onEdit={() => setEditing(true)}
                 onChanged={load}
+                onRetry={load}
               />
             </View>
           ) : null}

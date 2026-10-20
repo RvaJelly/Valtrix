@@ -113,54 +113,58 @@ export default function Welcome() {
         )}
       </ScrollView>
 
-      {/* The two ways in stay on screen, whatever the phone's height. */}
-      <View style={styles.footer} ref={footer}>
-        {/* A trainer's invite (or the note about a broken invite link) sits with the buttons, so it shows on
-            any phone, however short or with however large text, without scrolling. */}
-        {invite ? (
-          <Card style={[styles.invite, styles.aboveButtons]} testID="welcome-invite">
-            <View style={styles.inviteTop}>
-              <IconTile icon="mail-open-outline" color={Colors.accentText} />
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text variant="headline">Your trainer’s invite is ready</Text>
-                <Text variant="callout" tone="secondary">
-                  Create your account or sign in, and it opens on Home.
+      {/* The two ways in stay on screen, whatever the phone's height. With very large text on a small phone they
+          (with a trainer's invite) can need more than the whole screen: then they scroll on their own, so every
+          button can still be reached. */}
+      <ScrollView style={styles.footerArea} alwaysBounceVertical={false}>
+        <View style={styles.footer} ref={footer}>
+          {/* A trainer's invite (or the note about a broken invite link) sits with the buttons, so it shows with
+              them on any phone, however short. */}
+          {invite ? (
+            <Card style={[styles.invite, styles.aboveButtons]} testID="welcome-invite">
+              <View style={styles.inviteTop}>
+                <IconTile icon="mail-open-outline" color={Colors.accentText} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text variant="headline">Your trainer’s invite is ready</Text>
+                  <Text variant="callout" tone="secondary">
+                    Create your account or sign in, and it opens on Home.
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.codeRow}>
+                <Text variant="label" tone="secondary">
+                  Invite code
+                </Text>
+                <Text style={styles.code} testID="welcome-invite-code" selectable>
+                  {formatCode(invite.code)}
                 </Text>
               </View>
+            </Card>
+          ) : broken ? (
+            <View style={styles.aboveButtons} testID="welcome-invite-broken">
+              <Notice action={{ label: 'OK', onPress: dismissBrokenInvite, testID: 'welcome-invite-broken-ok' }}>
+                {BROKEN_INVITE}
+              </Notice>
             </View>
-            <View style={styles.codeRow}>
-              <Text variant="label" tone="secondary">
-                Invite code
-              </Text>
-              <Text style={styles.code} testID="welcome-invite-code" selectable>
-                {formatCode(invite.code)}
-              </Text>
-            </View>
-          </Card>
-        ) : broken ? (
-          <View style={styles.aboveButtons} testID="welcome-invite-broken">
-            <Notice action={{ label: 'OK', onPress: dismissBrokenInvite, testID: 'welcome-invite-broken-ok' }}>
-              {BROKEN_INVITE}
-            </Notice>
-          </View>
-        ) : null}
-        <Button title="Create your account" onPress={() => router.push('/sign-up')} />
-        <Button title="I already have an account" variant="secondary" onPress={() => router.push('/sign-in')} />
-        {/* The invite page copied the code, for a phone the link couldn't carry it to. */}
-        {invite ? null : (
-          <InvitePaste
-            onCode={(code) => savePendingInvite(code, null, 'paste')}
-            keepClear={footer}
-            testID="welcome-paste"
+          ) : null}
+          <Button title="Create your account" onPress={() => router.push('/sign-up')} />
+          <Button title="I already have an account" variant="secondary" onPress={() => router.push('/sign-in')} />
+          {/* The invite page copied the code, for a phone the link couldn't carry it to. */}
+          {invite ? null : (
+            <InvitePaste
+              onCode={(code) => savePendingInvite(code, null, 'paste')}
+              keepClear={footer}
+              testID="welcome-paste"
+            />
+          )}
+          {/* Trainers use the same login here as in Voltrix Coach. */}
+          <TextLink
+            lead="Personal trainer?"
+            label="Sign in with your Coach login"
+            onPress={() => router.push('/sign-in')}
           />
-        )}
-        {/* Trainers use the same login here as in Voltrix Coach. */}
-        <TextLink
-          lead="Personal trainer?"
-          label="Sign in with your Coach login"
-          onPress={() => router.push('/sign-in')}
-        />
-      </View>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -268,6 +272,11 @@ const styles = themed(() => ({
     fontSize: 15,
     lineHeight: 22,
     color: Colors.textTertiary,
+  },
+  // Only as tall as the footer, and no taller than the screen: it scrolls only when it can't fit.
+  footerArea: {
+    flexGrow: 0,
+    flexShrink: 1,
   },
   footer: {
     width: '100%',

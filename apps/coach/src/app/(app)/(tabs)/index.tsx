@@ -131,7 +131,7 @@ export default function Home() {
   const { chats } = useChat();
   const toast = useToast();
   const [stats, setStats] = useState<Stats | null>(null);
-  // Requests waiting for an answer; null until loaded, or when they couldn't be (the section hides).
+  // Requests waiting for an answer; null until loaded (the section hides). A failed reload keeps what was shown.
   const [requests, setRequests] = useState<Requests | null>(null);
   // Unseen updates (booked, cancelled, health form); null until loaded.
   const [updates, setUpdates] = useState<News[] | null>(null);
@@ -220,10 +220,12 @@ export default function Home() {
     let partsOk = true;
     const answers = await Promise.all([
       loadOverview(dayKey(at)),
-      // Round 3's money_totals, else round 2's session totals on an older database.
-      loadMoneyTotals(week, addDays(week, 7))
-        .catch(() => null)
-        .then(async (money) => ({ money, totals: money ? null : await loadTotals(week, addDays(week, 7)) })),
+      // Round 3's money_totals, else round 2's session totals on an older database. A failure fails the load: the
+      // older rule leaves out charged no-shows, so its figure would be too low.
+      loadMoneyTotals(week, addDays(week, 7)).then(async (money) => ({
+        money,
+        totals: money ? null : await loadTotals(week, addDays(week, 7)),
+      })),
       libraryOnly(supabase.from('workouts').select('id', { count: 'exact', head: true })),
       supabase
         .from('sessions')
@@ -246,7 +248,7 @@ export default function Home() {
         .lt('starts_at', at.toISOString())
         .order('starts_at')
         .limit(50),
-      // Each of these hides only its own section when it fails.
+      // Each of these keeps its own section as it was when it fails.
       loadRequests().catch(() => {
         partsOk = false;
         return null;
@@ -263,7 +265,7 @@ export default function Home() {
       return false;
     }
     const [overview, sums, workouts, todays, thisWeek, started, waiting, unseen] = answers;
-    if (n.requests === parts.requests) setRequests(waiting);
+    if (n.requests === parts.requests && waiting) setRequests(waiting);
     if (unseen) setUpdates(unseen);
     if (workouts.error || todays.error || thisWeek.error || started.error) {
       setFailed(true);
@@ -341,11 +343,12 @@ export default function Home() {
       (waiting) => {
         if (n === loads.current.requests) setRequests(waiting);
       },
+      // What was shown stays, and the next chance loads all of Home again.
       () => {
-        if (n === loads.current.requests) setRequests(null);
+        if (n === loads.current.requests) stale();
       },
     );
-  }, []);
+  }, [stale]);
   const loadOverviewAlone = useCallback(() => {
     const n = ++loads.current.overview;
     loadOverview(dayKey(new Date())).then(

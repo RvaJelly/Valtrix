@@ -46,6 +46,7 @@ import {
   type Program,
   type ProgramSlot,
 } from '@/lib/programs';
+import { readFailed } from '@/lib/rpc';
 import { addError, addFailure, saveError } from '@/lib/save-error';
 import { dayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
@@ -109,7 +110,8 @@ export default function ProgramPage() {
     setProgram(found);
     setSlots((s.data ?? []) as unknown as Slot[]);
     // A failed count keeps the one shown: no count is never "on no clients".
-    if (!a.error) setClients(new Set(((a.data ?? []) as { client_id: string }[]).map((r) => r.client_id)).size);
+    const on = readFailed(a.error) ? null : ((a.data ?? []) as { client_id: string }[]);
+    if (on) setClients(new Set(on.map((r) => r.client_id)).size);
     if (!filled.current) {
       filled.current = true;
       setName(found.name);

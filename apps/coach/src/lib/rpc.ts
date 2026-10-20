@@ -17,6 +17,17 @@ export async function callRpc<T>(name: string, args?: Record<string, unknown>): 
 
 export const NOT_YET = 'That isn’t ready yet. Try again later.';
 
+// A table the database doesn't have yet (an older database): PGRST205, or 42P01 from an older PostgREST. That part
+// of the screen is just empty, as it was before the table came.
+export function missingTable(error: { code?: string } | null | undefined): boolean {
+  return !!error && (error.code === 'PGRST205' || error.code === '42P01');
+}
+
+// A read that failed for real: any error except a table the database doesn't have yet.
+export function readFailed(error: { code?: string } | null | undefined): boolean {
+  return !!error && !missingTable(error);
+}
+
 // The same for a function the screen can't do without: missing reads as an error too.
 export async function rpcOrThrow<T>(name: string, args?: Record<string, unknown>): Promise<T> {
   const answer = await callRpc<T>(name, args);

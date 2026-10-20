@@ -23,6 +23,7 @@ import {
 import { Colors, Spacing } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 import { duplicateWorkout, giveWorkout } from '@/lib/programs';
+import { readFailed } from '@/lib/rpc';
 import { addFailure } from '@/lib/save-error';
 import { supabase } from '@/lib/supabase';
 import { startFromTemplate, templateSubtitle, type Template } from '@/lib/templates';
@@ -211,8 +212,9 @@ export function WorkoutPicker({
     ]).then(([own, voltrix]) => {
       if (!alive) return;
       if (!own.error) setWorkouts((own.data ?? []) as unknown as LibraryWorkout[]);
-      if (!voltrix.error) setTemplates((voltrix.data ?? []) as Template[]);
-      setFailed(!!own.error || !!voltrix.error);
+      // An older database has no Voltrix templates yet (no such table): none show.
+      if (!readFailed(voltrix.error)) setTemplates((voltrix.data ?? []) as Template[]);
+      setFailed(!!own.error || readFailed(voltrix.error));
       setLoading(false);
     });
     return () => {

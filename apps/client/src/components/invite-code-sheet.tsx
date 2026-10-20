@@ -2,10 +2,10 @@ import * as Clipboard from 'expo-clipboard';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Platform, View } from 'react-native';
 
-import { InviteCard } from '@/components/invite-card';
+import { InviteAnswer, InviteDetails } from '@/components/invite-card';
 import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
-import { Button, ErrorText, Text, TextField, TextLink } from '@/components/ui';
+import { Button, Card, ErrorText, Text, TextField, TextLink } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
@@ -134,10 +134,21 @@ export function InviteCodeSheet({
     if (joined) askForPush('joined');
   }
 
+  // The trainer's invite: the details scroll, and Accept and Not now stay pinned under them.
   return (
-    <Sheet visible={visible} onClose={close} title={invite ? 'Your trainer’s invite' : 'Enter your invite code'}>
+    <Sheet
+      visible={visible}
+      onClose={close}
+      title={invite ? 'Your trainer’s invite' : 'Enter your invite code'}
+      footer={
+        invite ? (
+          <InviteAnswer invite={invite} code={normalizeCode(text)} onAnswered={answered} onNotNow={close} pinned />
+        ) : undefined
+      }>
       {invite ? (
-        <InviteCard invite={invite} code={normalizeCode(text)} onAnswered={answered} onNotNow={close} />
+        <Card style={styles.invite}>
+          <InviteDetails invite={invite} code={normalizeCode(text)} />
+        </Card>
       ) : (
         <>
           <Text variant="callout" tone="secondary">
@@ -188,6 +199,10 @@ export function InviteCodeSheet({
 }
 
 const styles = themed(() => ({
+  // As the invite card on Home.
+  invite: {
+    gap: Spacing.tight,
+  },
   fieldRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',

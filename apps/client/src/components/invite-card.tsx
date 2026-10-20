@@ -22,24 +22,74 @@ const ACCEPT_FAILED = 'Could not accept. Check your connection and try again.';
 // With `code` (an invite code typed in the code sheet) the card says who the trainer invited
 // ("Invited as Lebo"), so a code meant for someone else is noticed before anything is shared, and
 // "Not now" takes Decline's place: nothing is sent, and the code still works later.
-export function InviteCard({
-  invite,
-  onAnswered,
-  code,
-  onNotNow,
-}: {
+//
+// The card is InviteDetails and InviteAnswer together. The code sheet shows them apart: the details in a card
+// that scrolls, and the answer pinned under it, so Accept is always in reach, however large the text.
+type InviteProps = {
   invite: Invite;
   onAnswered: (joined: boolean) => void;
   code?: string;
   onNotNow?: () => void;
-}) {
-  const { refresh } = useChat();
-  const [busy, setBusy] = useState<'accept' | 'decline' | null>(null);
-  const [error, setError] = useState<string | null>(null);
+};
+
+export function InviteCard(props: InviteProps) {
+  return (
+    <Card style={styles.card}>
+      <InviteDetails invite={props.invite} code={props.code} />
+      <InviteAnswer {...props} />
+    </Card>
+  );
+}
+
+// Who is asking, and everything they will see once accepted.
+export function InviteDetails({ invite, code }: { invite: Invite; code?: string }) {
   const name = trainerTitle(invite);
   const firstName = invite.trainer_name?.split(' ')[0] || name;
   const business = invite.trainer_name && invite.business_name ? invite.business_name : null;
   const invitedAs = code ? invite.client_first_name?.trim() || null : null;
+  return (
+    <>
+      <View
+        style={{ gap: Spacing.tight }}
+        accessible
+        accessibilityLabel={`${name}${business ? ` (${business})` : ''} wants to be your trainer${
+          invitedAs ? `, invited as ${invitedAs}` : ''
+        }`}>
+        <Text variant="label" tone="secondary">
+          Wants to be your trainer
+        </Text>
+        <View style={styles.top}>
+          <Avatar url={invite.trainer_avatar} name={name} size={48} />
+          <View style={{ flex: 1 }}>
+            <Text variant="headline">{name}</Text>
+            {business ? (
+              <Text variant="footnote" tone="secondary">
+                {business}
+              </Text>
+            ) : null}
+            {invitedAs ? (
+              <Text variant="footnote" tone="secondary" testID="invite-invited-as">
+                Invited as {invitedAs}
+              </Text>
+            ) : null}
+          </View>
+        </View>
+      </View>
+      <Text variant="callout" tone="secondary">
+        If you accept, {firstName} can see your food diary, workouts, progress (weight, measurements and photos),
+        check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with
+        them and your chats. You can message and call each other. You can leave any time in Settings.
+      </Text>
+    </>
+  );
+}
+
+// Accept, and Decline (or Not now, with a code), with what went wrong under them. `pinned`: in a sheet's footer.
+export function InviteAnswer({ invite, onAnswered, code, onNotNow, pinned }: InviteProps & { pinned?: boolean }) {
+  const { refresh } = useChat();
+  const [busy, setBusy] = useState<'accept' | 'decline' | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const firstName = invite.trainer_name?.split(' ')[0] || trainerTitle(invite);
 
   // Withdrawn, archived or answered on another phone while this card was on screen. The
   // card goes when the screen loads again, so the notice says why.
@@ -117,39 +167,8 @@ export function InviteCard({
   }
 
   return (
-    <Card style={styles.card}>
-      <View
-        style={{ gap: Spacing.tight }}
-        accessible
-        accessibilityLabel={`${name}${business ? ` (${business})` : ''} wants to be your trainer${
-          invitedAs ? `, invited as ${invitedAs}` : ''
-        }`}>
-        <Text variant="label" tone="secondary">
-          Wants to be your trainer
-        </Text>
-        <View style={styles.top}>
-          <Avatar url={invite.trainer_avatar} name={name} size={48} />
-          <View style={{ flex: 1 }}>
-            <Text variant="headline">{name}</Text>
-            {business ? (
-              <Text variant="footnote" tone="secondary">
-                {business}
-              </Text>
-            ) : null}
-            {invitedAs ? (
-              <Text variant="footnote" tone="secondary" testID="invite-invited-as">
-                Invited as {invitedAs}
-              </Text>
-            ) : null}
-          </View>
-        </View>
-      </View>
-      <Text variant="callout" tone="secondary">
-        If you accept, {firstName} can see your food diary, workouts, progress (weight, measurements and photos),
-        check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with
-        them and your chats. You can message and call each other. You can leave any time in Settings.
-      </Text>
-      <View style={styles.buttons}>
+    <>
+      <View style={[styles.buttons, !pinned && styles.buttonsInCard]}>
         <Button
           title="Accept"
           size="medium"
@@ -182,7 +201,7 @@ export function InviteCard({
         )}
       </View>
       <ErrorText>{error}</ErrorText>
-    </Card>
+    </>
   );
 }
 
@@ -199,6 +218,8 @@ const styles = themed(() => ({
   buttons: {
     flexDirection: 'row',
     gap: Spacing.tight,
+  },
+  buttonsInCard: {
     marginTop: Spacing.one,
   },
 }));

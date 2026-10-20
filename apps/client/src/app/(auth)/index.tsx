@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -21,6 +22,8 @@ export default function Welcome() {
   const wide = useWindowDimensions().width >= Layout.wide;
   // A trainer's invite that came with a link (or was pasted below) waits here until the person is signed in.
   const { invite, broken } = usePendingInvite();
+  // A note from Paste shows above the buttons, never over them.
+  const footer = useRef<View>(null);
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       {/* A faint Rising V behind everything: atmosphere without photos. It runs off the right and
@@ -58,7 +61,7 @@ export default function Welcome() {
       </ScrollView>
 
       {/* The two ways in stay on screen, whatever the phone's height. */}
-      <View style={styles.footer}>
+      <View style={styles.footer} ref={footer}>
         {/* A trainer's invite (or the note about a broken invite link) sits with the buttons, so it shows on
             any phone, however short or with however large text, without scrolling. */}
         {invite ? (
@@ -92,7 +95,11 @@ export default function Welcome() {
         <Button title="I already have an account" variant="secondary" onPress={() => router.push('/sign-in')} />
         {/* The invite page copied the code, for a phone the link couldn't carry it to. */}
         {invite ? null : (
-          <InvitePaste onCode={(code) => savePendingInvite(code, null, 'paste')} testID="welcome-paste" />
+          <InvitePaste
+            onCode={(code) => savePendingInvite(code, null, 'paste')}
+            keepClear={footer}
+            testID="welcome-paste"
+          />
         )}
         {/* Trainers use the same login here as in Voltrix Coach. */}
         <TextLink

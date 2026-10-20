@@ -22,7 +22,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatar';
 import { ReelCard } from '@/components/reel-card';
 import { PersonMenu } from '@/components/report-sheet';
-import { IconButton, Skeleton, Text } from '@/components/ui';
+import { IconButton, Notice, Skeleton, Text } from '@/components/ui';
 import { BRAND, Colors, Fonts, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import {
@@ -87,6 +87,9 @@ export default function ChatScreen() {
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
+  // The messages have loaded once: until then an empty list says nothing about the chat (never "Say hi").
+  const [loaded, setLoaded] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -117,6 +120,7 @@ export default function ChatScreen() {
           setMessages((current) => merge(current, page));
           setHasMore((more) => more || page.length === MESSAGES_PER_PAGE);
           setError(null);
+          setLoaded(true);
           setLoading(false);
         },
         () => {
@@ -130,6 +134,12 @@ export default function ChatScreen() {
   useEffect(() => {
     loadLatest();
   }, [loadLatest]);
+
+  async function retryLoad() {
+    setRetrying(true);
+    await loadLatest();
+    setRetrying(false);
+  }
 
   // Someone Voltrix has suspended can't use the app for now: a line above the message box says so,
   // without saying why (paused_people only answers for people this person is linked to).
@@ -489,14 +499,24 @@ export default function ChatScreen() {
               ) : null
             }
             ListEmptyComponent={
-              <View style={styles.empty}>
-                <Avatar url={otherAvatar} name={otherName} size={72} />
-                <Text style={styles.emptyTitle}>Say hi to {otherName.split(' ')[0] || otherName}</Text>
-                <Text style={styles.emptyText}>
-                  Messages and calls here are just between the two of you.
-                  {canCall ? ' Tap the phone or camera at the top to call.' : ''}
-                </Text>
-              </View>
+              !loaded ? (
+                <View style={styles.loadFailed} testID="chat-load-failed">
+                  <Notice
+                    tone="danger"
+                    action={{ label: 'Try again', onPress: retryLoad, loading: retrying, testID: 'chat-load-retry' }}>
+                    Your messages couldn’t be loaded.
+                  </Notice>
+                </View>
+              ) : (
+                <View style={styles.empty}>
+                  <Avatar url={otherAvatar} name={otherName} size={72} />
+                  <Text style={styles.emptyTitle}>Say hi to {otherName.split(' ')[0] || otherName}</Text>
+                  <Text style={styles.emptyText}>
+                    Messages and calls here are just between the two of you.
+                    {canCall ? ' Tap the phone or camera at the top to call.' : ''}
+                  </Text>
+                </View>
+              )
             }
             renderItem={({ item }) =>
               item.type === 'day' ? (
@@ -524,8 +544,15 @@ export default function ChatScreen() {
           />
         )}
 
-        {error ? (
-          <Pressable onPress={() => setError(null)} style={styles.errorBar} accessibilityRole="button">
+        {/* Before the first load the notice above says it; a tap on the bar loads the messages again. */}
+        {error && (loaded || messages.length > 0) ? (
+          <Pressable
+            onPress={() => {
+              setError(null);
+              loadLatest();
+            }}
+            style={styles.errorBar}
+            accessibilityRole="button">
             <Text style={styles.errorText}>{error}</Text>
           </Pressable>
         ) : null}
@@ -779,6 +806,9 @@ const styles = themed(() => ({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.three,
     gap: Spacing.one,
+  },
+  loadFailed: {
+    padding: Spacing.gutter,
   },
   empty: {
     flex: 1,

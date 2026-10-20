@@ -136,7 +136,9 @@ function ToastView({ toast, onDone }: { toast: ShownToast; onDone: () => void })
 
 // Where the toast's bottom edge goes, as a distance from the bottom of the screen: the usual place if the toast
 // covers nothing in the band there, else just above the band, else just below it (never lower than the usual
-// place, so never over the tab bar). Null until the screen and the toast are measured.
+// place, so never over the tab bar). Where nothing is clear (very large text on a small phone), as high as the
+// screen allows if that covers less of the band than the usual place. Null until the screen and the toast are
+// measured.
 function placed(
   band: ToastBand,
   screen: { top: number; bottom: number } | null,
@@ -159,7 +161,12 @@ function placed(
   if (clear(above)) return above;
   const below = screen.bottom - (band.bottom + gap + height);
   if (clear(below)) return below;
-  return usual;
+  const covers = (from: number) => {
+    const end = screen.bottom - from;
+    return Math.max(0, Math.min(end, band.bottom) - Math.max(end - height, band.top));
+  };
+  const highest = screen.bottom - (screen.top + insets.top + height);
+  return highest > usual && covers(highest) < covers(usual) ? highest : usual;
 }
 
 const styles = themed(() => ({

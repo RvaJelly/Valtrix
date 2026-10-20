@@ -116,11 +116,20 @@ export async function loadBookingInfos(): Promise<BookingInfos | null> {
   return infos;
 }
 
-// The same, one call per trainer (an older database, or when the one call failed). A trainer whose answer
-// couldn't load is left out.
-export async function loadBookingInfosOf(trainerIds: string[]): Promise<BookingInfos> {
+// The same, one call per trainer (an older database, or when the one call failed). Undefined when any answer
+// couldn't load: a trainer left out would read as one who doesn't take bookings.
+export async function loadBookingInfosOf(trainerIds: string[]): Promise<BookingInfos | undefined> {
   const ids = [...new Set(trainerIds)];
-  const answers = await Promise.all(ids.map((id) => loadBookingInfo(id).catch(() => null)));
+  let failed = false;
+  const answers = await Promise.all(
+    ids.map((id) =>
+      loadBookingInfo(id).catch(() => {
+        failed = true;
+        return null;
+      }),
+    ),
+  );
+  if (failed) return undefined;
   const infos: BookingInfos = {};
   ids.forEach((id, i) => {
     const info = answers[i];

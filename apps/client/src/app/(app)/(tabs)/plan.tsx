@@ -72,8 +72,13 @@ const DAYS = 180;
 
 // Booking in the app: what each trainer allows (by trainer id), the times the person asked for, and
 // their packs. Empty on an older database, which hides each part.
-type Booking = { infos: Record<string, BookingInfo>; requests: MyTimeRequest[]; packs: MyPack[] };
-const NO_BOOKING: Booking = { infos: {}, requests: [], packs: [] };
+// Infos and requests are undefined until they have loaded: no trainer reads as "books for you" before then.
+type Booking = {
+  infos: Record<string, BookingInfo> | undefined;
+  requests: MyTimeRequest[] | undefined;
+  packs: MyPack[];
+};
+const NO_BOOKING: Booking = { infos: undefined, requests: undefined, packs: [] };
 
 // Plan loads again when it shows, or the app comes back, only when what it shows is more than 30 seconds old,
 // news of these kinds came while it was hidden (or was missed while the live connection was down), or the
@@ -126,8 +131,9 @@ export default function Plan() {
   const { session } = useAuth();
   const userId = session?.user.id ?? null;
   const [plan, setPlan] = useState<PlanItem[] | null>(null);
-  // Only when nothing is planned this week: the first workout in the next 8 weeks, if any.
-  const [next, setNext] = useState<Ahead>(null);
+  // Only when nothing is planned this week: the first workout in the next 8 weeks, if any; undefined when that
+  // couldn't be loaded (never "No workouts yet" then).
+  const [next, setNext] = useState<Ahead | undefined>(undefined);
   const [sessions, setSessions] = useState<Session[] | null>(null);
   // Only for the empty states' "Message {trainer}": a failure just leaves the action out.
   const [trainers, setTrainers] = useState<Trainer[] | null>(null);
@@ -163,11 +169,12 @@ export default function Plan() {
       loadMyPacks().catch(() => undefined),
     ]);
     // A week with nothing in it asks once what comes later.
-    const ahead = items && !items.length ? await loadNextPlanned(now).catch(() => null) : null;
+    const ahead = items && !items.length ? await loadNextPlanned(now).catch(() => undefined) : null;
     if (mine !== loads.current) return false;
     if (items) {
       setPlan(items);
-      setNext(ahead);
+      // A failed look ahead keeps what was shown (unknown on a first load).
+      setNext((old) => (ahead === undefined ? old : ahead));
     }
     if (list) setSessions(list);
     if (linked) setTrainers(linked);
@@ -176,8 +183,16 @@ export default function Plan() {
       requests: requests === undefined ? old.requests : (requests ?? []),
       packs: packs === undefined ? old.packs : (packs ?? []),
     }));
-    setError(items && list ? null : 'Could not load your plan. Check your internet connection.');
-    return Boolean(items && list && linked && infos && requests !== undefined && packs !== undefined);
+    setError(
+      !items || !list
+        ? 'Could not load your plan. Check your internet connection.'
+        : !linked || !infos || requests === undefined || ahead === undefined
+          ? 'Could not load everything. Check your internet connection.'
+          : null,
+    );
+    return Boolean(
+      items && list && linked && infos && requests !== undefined && packs !== undefined && ahead !== undefined,
+    );
   }, []);
 
   // Loaded when the tab shows and when the app comes back, by the freshness rule (PLAN_KINDS).
@@ -240,7 +255,7 @@ export default function Plan() {
   // come into view.
   const view = tab === 'sessions' && sessions ? sessionsView(sessions, trainers, booking, when) : null;
   const openedSession = openSession ? (sessions?.find((s) => s.id === openSession) ?? null) : null;
-  const openedRequest = openRequest ? (booking.requests.find((r) => r.id === openRequest) ?? null) : null;
+  const openedRequest = openRequest ? (booking.requests?.find((r) => r.id === openRequest) ?? null) : null;
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
@@ -364,7 +379,7 @@ function WeekAhead({ next, monday }: { next: { item: PlanItem; day: string }; mo
   );
 }
 
-function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead; trainers: Trainer[] | null }) {
+function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead | undefined; trainers: Trainer[] | null }) {
   const today = new Date();
   const todayKey = dayKey(today);
   const week = startOfWeek(today);
@@ -383,7 +398,7 @@ function Workouts({ plan, next, trainers }: { plan: PlanItem[]; next: Ahead; tra
       <View style={{ gap: Spacing.three }}>
         {next ? (
           <WeekAhead next={next} monday={dayKey(week)} />
-        ) : (
+        ) : next === undefined ? null : (
           <EmptyState
             icon="barbell-outline"
             title="No workouts yet"
@@ -664,11 +679,11 @@ function sessionsView(sessions: Session[], trainers: Trainer[] | null, booking: 
     if (months.at(-1)?.key !== key) months.push({ key, date, data: [] });
     months.at(-1)!.data.push(s);
   }
-  const waiting = booking.requests
+  const waiting = (booking.requests ?? [])
     .filter((r) => r.status === 'pending' || r.status === 'expired')
     .sort((a, b) => (a.starts_at < b.starts_at ? -1 : a.starts_at > b.starts_at ? 1 : 0));
   // Times a trainer declined in the last 14 days, newest first, so an answer seen once can be found again.
-  const declined = booking.requests
+  const declined = (booking.requests ?? [])
     .filter(
       (r) => r.status === 'declined' && now.getTime() - Date.parse(r.answered_at ?? r.created_at) < 14 * 86_400_000,
     )
@@ -701,12 +716,16 @@ function SessionsTop({
   const { months, manyTrainers, waiting, declined, empty } = view;
   const single = trainers?.length === 1 ? firstName(trainerTitle(trainers[0])) : null;
   // The only trainer paused this person's sessions: they can't book, so the empty state says so.
-  const paused = !!single && booking.infos[trainers![0].trainer_id]?.reason === 'paused';
+  const paused = !!single && booking.infos?.[trainers![0].trainer_id]?.reason === 'paused';
+  // Who books is known once the trainers and what each allows have loaded.
+  const known = !!trainers && !!booking.infos;
 
   // The trainers who take bookings in the app from this person, in the order of their links.
-  const bookable = (trainers ?? []).filter((t) => booking.infos[t.trainer_id]?.can_book);
+  const bookable = (trainers ?? []).filter((t) => booking.infos?.[t.trainer_id]?.can_book);
   const bookFirst =
-    bookable.length === 1 ? firstOf(booking.infos[bookable[0].trainer_id], firstName(trainerTitle(bookable[0]))) : null;
+    bookable.length === 1
+      ? firstOf(booking.infos![bookable[0].trainer_id], firstName(trainerTitle(bookable[0])))
+      : null;
   const openBook = () =>
     router.push(bookable.length === 1 ? { pathname: '/book', params: { trainer: bookable[0].trainer_id } } : '/book');
   const showCard = bookable.length > 0 && !(when === 'upcoming' && empty);
@@ -767,14 +786,16 @@ function SessionsTop({
                 ? `Your sessions with ${single} are paused. Sessions ${single} books for you show here.`
                 : bookable.length
                   ? `Sessions you book, or ${single ?? 'your trainer'} books for you, show here.`
-                  : `Sessions ${single ?? 'your trainer'} books for you show here.`
+                  : !known
+                    ? 'Your booked sessions show here.'
+                    : `Sessions ${single ?? 'your trainer'} books for you show here.`
             }
             action={
               bookable.length ? (
                 <Button title="Book a session" size="medium" onPress={openBook} testID="plan-book" />
-              ) : (
+              ) : known ? (
                 <TrainerAction trainers={trainers} />
-              )
+              ) : undefined
             }
           />
         ) : null

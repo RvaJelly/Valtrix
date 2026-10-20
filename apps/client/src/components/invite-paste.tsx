@@ -1,5 +1,6 @@
 import * as Clipboard from 'expo-clipboard';
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { AppState, Platform, View } from 'react-native';
 
 import { useToast, type ToastBand } from '@/components/toast';
@@ -39,10 +40,17 @@ export function InvitePaste({
   const hasText = useClipboardHasText(NATIVE_BUTTON);
   const line = useRef<View>(null);
   const hideNote = useRef<(() => void) | null>(null);
-  useEffect(() => {
-    const note = hideNote;
-    return () => note.current?.();
-  }, []);
+  // Leaving the screen takes the note away, even when the screen stays underneath (Create your account opens over
+  // Welcome, and Home stays put behind another tab), so it never sits over the next screen.
+  useFocusEffect(
+    useCallback(() => {
+      const note = hideNote;
+      return () => {
+        note.current?.();
+        note.current = null;
+      };
+    }, []),
+  );
 
   function nothingToPaste() {
     const show = (avoid?: ToastBand) => {

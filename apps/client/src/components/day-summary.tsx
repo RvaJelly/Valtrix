@@ -1,24 +1,27 @@
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, View, type ColorValue } from 'react-native';
 
-import { Card, EnterUp, ProgressBar, Text } from '@/components/ui';
+import { Card, EnterUp, ProgressBar, Skeleton, Text } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
 import { formatGrams, formatKcal, formatNumber, type Targets, type Totals } from '@/lib/food';
 
 type Props = {
   totals: Totals;
-  // A trainer's targets, or null when nobody set any.
-  targets: Targets | null;
+  // A trainer's targets, null when nobody set any, or undefined while they aren't known (still loading, or they
+  // couldn't be loaded): then it says nothing about a target either way.
+  targets: Targets | null | undefined;
 };
 
 // Calories eaten against the daily target in a ring, with protein, carbs and fat below. The ring
 // is the screen's main progress, so it is the one orange mark; the macro bars are text-coloured.
 export function DaySummary({ totals, targets }: Props) {
+  const known = targets !== undefined;
   const target = targets?.kcal ?? null;
   const left = target === null ? null : Math.round(target) - Math.round(totals.kcal);
   const over = left !== null && left < 0;
-  const summary =
-    target === null
+  const summary = !known
+    ? `${formatKcal(totals.kcal)} eaten.`
+    : target === null
       ? `${formatKcal(totals.kcal)} eaten. No daily target set.`
       : `${formatKcal(totals.kcal)} eaten of ${formatKcal(target)}. ${formatKcal(Math.abs(left!))} ${over ? 'over' : 'left'}.`;
 
@@ -54,7 +57,11 @@ export function DaySummary({ totals, targets }: Props) {
               <Text variant="label" tone="secondary">
                 Target
               </Text>
-              {target === null ? (
+              {!known ? (
+                <View style={styles.targetLoading} testID="day-summary-target-loading">
+                  <Skeleton width={88} height={14} radius={7} />
+                </View>
+              ) : target === null ? (
                 <Text variant="callout" tone="secondary">
                   Not set yet
                 </Text>
@@ -173,6 +180,11 @@ const styles = themed(() => ({
   },
   center: {
     alignItems: 'center',
+    justifyContent: 'center',
+  },
+  // The height of the line it stands in for.
+  targetLoading: {
+    height: 21,
     justifyContent: 'center',
   },
   macros: {

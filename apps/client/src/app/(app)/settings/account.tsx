@@ -13,11 +13,14 @@ export default function AccountSettings() {
         <EmailRow />
         <BiometricRow />
         <SignOutOthersRow />
-        <Text variant="footnote" tone="secondary">
-          {profile?.role === 'trainer'
-            ? 'These settings stay on this phone, so Voltrix Coach is not changed.'
-            : 'Your training and settings are saved to your account, so a new phone brings everything back.'}
-        </Text>
+        {/* Left out until the profile says whether this is a trainer. */}
+        {profile ? (
+          <Text variant="footnote" tone="secondary">
+            {profile.role === 'trainer'
+              ? 'These settings stay on this phone, so Voltrix Coach is not changed.'
+              : 'Your training and settings are saved to your account, so a new phone brings everything back.'}
+          </Text>
+        ) : null}
       </Section>
       <Section title="Password">
         <PasswordForm />

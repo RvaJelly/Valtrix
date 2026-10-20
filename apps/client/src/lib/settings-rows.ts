@@ -62,7 +62,7 @@ type Base = { id: string; section: string; show?: (c: SettingsContext) => boolea
 export type SettingsRow = Base & {
   icon: IconName;
   title: string;
-  subtitle?: string | ((c: SettingsContext) => string);
+  subtitle?: string | ((c: SettingsContext) => string | undefined);
   href?: Href;
   action?: (c: SettingsContext) => void;
   testID?: string;
@@ -100,8 +100,9 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     section: 'general',
     icon: 'link-outline',
     title: 'Calendar link',
-    // A trainer's link is the one in Voltrix Coach.
-    subtitle: (c) => (c.profile?.role === 'trainer' ? 'In Voltrix Coach' : c.calendarOn ? 'On' : 'Off'),
+    // A trainer's link is the one in Voltrix Coach. Nothing until the profile says which.
+    subtitle: (c) =>
+      !c.profile ? undefined : c.profile.role === 'trainer' ? 'In Voltrix Coach' : c.calendarOn ? 'On' : 'Off',
     href: '/settings/calendar',
     testID: 'settings-calendar',
     show: (c) => c.calendarOn !== undefined,

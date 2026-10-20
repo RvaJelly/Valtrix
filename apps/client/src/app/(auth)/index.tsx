@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { useRef } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { InvitePaste } from '@/components/invite-paste';
@@ -18,33 +18,86 @@ const HIGHLIGHTS = [
   { title: 'Your progress', text: 'Watch the work add up, week after week.' },
 ];
 
+// The parts of the top area, each measured where it ends (the hero's own parts inside the hero, which starts
+// at heroTop).
+type Part = 'logo' | 'heroTop' | 'eyebrow' | 'heading' | 'tagline' | 'list';
+const IN_HERO: Part[] = ['eyebrow', 'heading', 'tagline'];
+
+// On a short phone, or with large text, the buttons (and a trainer's invite) leave the top area little room,
+// and its bottom edge would cut through a line of text. A part that doesn't fit whole stays hidden while the
+// area is at rest, so there is never a strip of chopped letters; scrolling shows everything. Until the sizes
+// are known, everything shows, as before.
+function useWholeParts() {
+  const [room, setRoom] = useState<number | null>(null);
+  const [ends, setEnds] = useState<Partial<Record<Part, number>>>({});
+  const [scrolled, setScrolled] = useState(false);
+  const measure = (part: Part) => (e: LayoutChangeEvent) => {
+    const { y, height } = e.nativeEvent.layout;
+    const at = part === 'heroTop' ? y : y + height;
+    setEnds((old) => (old[part] === at ? old : { ...old, [part]: at }));
+  };
+  const hidden = (part: Part) => {
+    const end = ends[part];
+    const top = IN_HERO.includes(part) ? ends.heroTop : 0;
+    if (scrolled || room === null || end === undefined || top === undefined) return false;
+    return top + end > room + 1;
+  };
+  const area = {
+    onLayout: (e: LayoutChangeEvent) => setRoom(e.nativeEvent.layout.height),
+    onScroll: (e: { nativeEvent: { contentOffset: { y: number } } }) => {
+      const now = e.nativeEvent.contentOffset.y > 0;
+      if (now !== scrolled) setScrolled(now);
+    },
+    scrollEventThrottle: 16,
+  };
+  return { area, measure, hidden };
+}
+
 export default function Welcome() {
   const wide = useWindowDimensions().width >= Layout.wide;
   // A trainer's invite that came with a link (or was pasted below) waits here until the person is signed in.
   const { invite, broken } = usePendingInvite();
+  const { area, measure, hidden } = useWholeParts();
   // A note from Paste shows above the buttons, never over them.
   const footer = useRef<View>(null);
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       {/* A faint Rising V behind everything: atmosphere without photos. It runs off the right and
-          bottom edges, so no edge of it shows. */}
-      <VMark height={640} mono style={styles.watermark} />
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.content, wide && styles.contentWide]}>
-        <Logo style={styles.logo} />
-        <View style={styles.hero}>
-          <Text variant="label" tone="secondary">
+          bottom edges, so no edge of it shows; its own frame clips it, so the page never moves sideways. */}
+      <View style={styles.watermarkFrame} pointerEvents="none">
+        <VMark height={640} mono style={styles.watermark} />
+      </View>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.content, wide && styles.contentWide]} {...area}>
+        <View onLayout={measure('logo')} style={hidden('logo') && styles.unseen}>
+          <Logo style={styles.logo} />
+        </View>
+        <View style={styles.hero} onLayout={measure('heroTop')}>
+          <Text
+            variant="label"
+            tone="secondary"
+            onLayout={measure('eyebrow')}
+            style={hidden('eyebrow') && styles.unseen}>
             With your personal trainer
           </Text>
-          <Text variant="display" accessibilityRole="header" style={{ marginTop: Spacing.tight }}>
+          <Text
+            variant="display"
+            accessibilityRole="header"
+            onLayout={measure('heading')}
+            style={[{ marginTop: Spacing.tight }, hidden('heading') && styles.unseen]}>
             Rise with{'\n'}your trainer.
           </Text>
-          <Text tone="secondary" style={styles.tagline}>
+          <Text
+            tone="secondary"
+            onLayout={measure('tagline')}
+            style={[styles.tagline, hidden('tagline') && styles.unseen]}>
             Your sessions, workouts and food from your trainer, in one calm place.
           </Text>
         </View>
 
         {invite ? null : (
-          <View style={[styles.list, !wide && styles.listLow]}>
+          <View
+            onLayout={measure('list')}
+            style={[styles.list, !wide && styles.listLow, hidden('list') && styles.unseen]}>
             {HIGHLIGHTS.map((h, i) => (
               <View key={h.title} style={styles.item}>
                 <Text style={styles.number}>{String(i + 1).padStart(2, '0')}</Text>
@@ -118,11 +171,23 @@ const styles = themed(() => ({
     backgroundColor: Colors.background,
     overflow: 'hidden',
   },
+  watermarkFrame: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    overflow: 'hidden',
+  },
   watermark: {
     position: 'absolute',
     right: -180,
     bottom: -200,
     opacity: Colors.scheme === 'light' ? 0.04 : 0.05,
+  },
+  // A part of the top area that would show cut, while the area is at rest.
+  unseen: {
+    opacity: 0,
   },
   content: {
     flexGrow: 1,

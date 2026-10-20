@@ -77,8 +77,12 @@ export function ClientPlan({
   const [assignments, setAssignments] = useState<PlanAssignment[]>([]);
   // Days ticked in the shown week, by plan row.
   const [ticks, setTicks] = useState<Map<string, string[]>>(new Map());
+  // The Monday of the week the ticks are for: another week's ticks say nothing about this one.
+  const [ticksWeek, setTicksWeek] = useState<string | null>(null);
   const [offset, setOffset] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  // The last load failed: what was shown stays, with Try again.
+  const [failed, setFailed] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const [sheet, setSheet] = useState<SheetState | null>(null);
   const [lastSheet, setLastSheet] = useState<SheetState | null>(null);
   if (sheet && sheet !== lastSheet) setLastSheet(sheet);
@@ -101,8 +105,9 @@ export function ClientPlan({
       supabase.from('plan_assignments').select(ASSIGNMENT_COLUMNS).eq('client_id', client.id).order('starts_on'),
     ]);
     if (id !== loads.current) return true;
-    if (plan.error) {
-      setError(plainError(plan.error));
+    // Programs come from round 2, so a failed read is a failure, never "no programs".
+    if (plan.error || programs.error) {
+      setFailed(true);
       return false;
     }
     const list = (plan.data ?? []) as unknown as PlanItem[];
@@ -116,17 +121,22 @@ export function ClientPlan({
           )
           .gte('done_on', week)
           .lte('done_on', addDaysTo(week, 6))
-      : { data: [] };
+      : { data: [], error: null };
     if (id !== loads.current) return true;
+    // Without the ticks every workout would read as not done.
+    if (done.error) {
+      setFailed(true);
+      return false;
+    }
     const byItem = new Map<string, string[]>();
     for (const row of (done.data ?? []) as { plan_item_id: string; done_on: string }[]) {
       byItem.set(row.plan_item_id, [...(byItem.get(row.plan_item_id) ?? []), row.done_on]);
     }
-    setError(null);
+    setFailed(false);
     setItems(list);
-    // An older database has no programs on plans.
-    setAssignments(programs.error ? [] : ((programs.data ?? []) as PlanAssignment[]));
+    setAssignments((programs.data ?? []) as PlanAssignment[]);
     setTicks(byItem);
+    setTicksWeek(week);
     return true;
   }, [client.id, offset]);
 
@@ -160,7 +170,8 @@ export function ClientPlan({
   const past = assignments.filter((a) => a.ends_on < today);
   const singles = (items ?? []).filter((i) => !i.assignment_id);
   const thisWeek = (items ?? []).filter((i) => timesThisWeek(i, monday, endOf(i)) > 0);
-  const progress = items && offset === 0 ? weekProgress(thisWeek, ticks, monday, ends) : null;
+  const ticksKnown = ticksWeek === monday;
+  const progress = items && offset === 0 && ticksKnown ? weekProgress(thisWeek, ticks, monday, ends) : null;
 
   // Each day's workouts, then the any-day ones.
   const days = WEEKDAYS.map((d) => {
@@ -280,11 +291,26 @@ export function ClientPlan({
   const shown = sheet ?? lastSheet;
   const empty = !!items && items.length === 0 && current.length === 0;
 
+  async function retry() {
+    setRetrying(true);
+    await load();
+    setRetrying(false);
+  }
+  const failedNotice = failed ? (
+    <View testID="client-plan-failed">
+      <Notice
+        tone="danger"
+        action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'client-plan-retry' }}>
+        {`${client.first_name}’s plan couldn’t be loaded.`}
+      </Notice>
+    </View>
+  ) : null;
+
   if (!items) {
     return (
       <View style={{ gap: Spacing.tight }}>
-        <ErrorText>{error}</ErrorText>
-        {!error && showSkeleton ? (
+        {failedNotice}
+        {!failed && showSkeleton ? (
           <Group>
             <SkeletonRows count={3} />
           </Group>
@@ -300,7 +326,7 @@ export function ClientPlan({
           {client.first_name} sees this once they join.
         </Notice>
       ) : null}
-      <ErrorText>{error}</ErrorText>
+      {failedNotice}
 
       {empty ? (
         <EmptyState
@@ -371,7 +397,7 @@ export function ClientPlan({
                       <PlanRow
                         key={item.id}
                         item={item}
-                        done={linked && !!ticks.get(item.id)?.includes(d.day)}
+                        done={linked && ticksKnown && !!ticks.get(item.id)?.includes(d.day)}
                         last={i === d.rows.length - 1}
                         onMenu={item.assignment_id ? undefined : () => setSheet({ kind: 'row', item })}
                       />
@@ -389,7 +415,7 @@ export function ClientPlan({
                       <PlanRow
                         key={item.id}
                         item={item}
-                        done={linked && !!ticks.get(item.id)?.length}
+                        done={linked && ticksKnown && !!ticks.get(item.id)?.length}
                         last={i === anyDay.length - 1}
                         onMenu={item.assignment_id ? undefined : () => setSheet({ kind: 'row', item })}
                       />

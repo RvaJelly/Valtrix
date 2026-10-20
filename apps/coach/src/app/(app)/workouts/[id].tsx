@@ -24,7 +24,7 @@ import {
 } from '@/components/ui';
 import { WorkoutVideo } from '@/components/workout-video';
 import { Colors, Fonts, Spacing, Tabular, themed } from '@/constants/theme';
-import { confirm } from '@/lib/confirm';
+import { confirm, notice } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { useGoBack } from '@/lib/nav';
@@ -103,8 +103,9 @@ export default function WorkoutEditor() {
       const { data } = await supabase.from('programs').select('name').eq('id', found.program_id).maybeSingle();
       setOwner({ program: (data as { name: string } | null)?.name ?? 'a program', direct: 0 });
     } else {
-      const { data } = await supabase.from('plan_items').select('client_id').eq('workout_id', id);
-      setOwner({ direct: new Set(((data ?? []) as { client_id: string }[]).map((r) => r.client_id)).size });
+      // A failed read leaves what was known (nothing on a first load): never "on no plans".
+      const direct = await countDirect(id);
+      if (direct != null) setOwner({ direct });
     }
     setName((current) => current || w.data!.name);
     setItems(rows.data as unknown as WorkoutExercise[]);
@@ -180,12 +181,23 @@ export default function WorkoutEditor() {
   }
 
   async function deleteWorkout() {
+    let direct = owner?.direct;
+    if (!owner && workout && !workout.client_id && !workout.program_id) {
+      // Without the plans that use it, the warning could leave out that it comes off them.
+      const counted = await countDirect(id);
+      if (counted == null) {
+        notice('Couldn’t check the plans that use it', 'Check your connection and try again.');
+        return;
+      }
+      direct = counted;
+      setOwner({ direct });
+    }
     const message = owner?.client
       ? `It comes off ${owner.client}’s plan. This can’t be undone.`
       : owner?.program
         ? `It comes out of ${owner.program}. This can’t be undone.`
         : `Clients who have it keep their own copy.${
-            owner?.direct ? ' It also comes off the plans that use it directly.' : ''
+            direct ? ' It also comes off the plans that use it directly.' : ''
           } This can’t be undone.`;
     if (!(await confirm(`Delete ${workout?.name ?? 'workout'}?`, message, 'Delete'))) return;
     const { error } = await supabase.from('workouts').delete().eq('id', id);
@@ -670,3 +682,10 @@ const styles = themed(() => ({
     borderTopColor: Colors.border,
   },
 }));
+
+// How many clients have a library workout on their plan directly, or null when that couldn't be read.
+async function countDirect(workoutId: string) {
+  const { data, error } = await supabase.from('plan_items').select('client_id').eq('workout_id', workoutId);
+  if (error) return null;
+  return new Set(((data ?? []) as { client_id: string }[]).map((r) => r.client_id)).size;
+}

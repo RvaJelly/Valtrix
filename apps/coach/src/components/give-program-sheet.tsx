@@ -384,12 +384,15 @@ function StartForm({
   }, [client.id, attempt]);
 
   const cut = cutDate(start, today);
-  // What ends on the cut: running past it and started by then. Programs starting on or after the
-  // chosen Monday run alongside.
+  // What ends on the cut, as assign_program ends it: started before the chosen Monday and running past
+  // the cut. Programs starting on or after the chosen Monday (one from this Monday, given again later
+  // this week) stay and run alongside.
   const ending = running
     ? {
-        programs: running.assignments.filter((a) => a.starts_on <= cut && a.ends_on > cut),
-        singles: running.singles.filter((s) => (!s.ends_on || s.ends_on > cut) && (!s.starts_on || s.starts_on <= cut)),
+        programs: running.assignments.filter((a) => a.starts_on < start && a.ends_on > cut),
+        singles: running.singles.filter(
+          (s) => (!s.ends_on || s.ends_on > cut) && (!s.starts_on || s.starts_on < start),
+        ),
       }
     : null;
   const alongside = running?.assignments.filter((a) => a.starts_on >= start) ?? [];

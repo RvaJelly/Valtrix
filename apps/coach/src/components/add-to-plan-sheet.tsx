@@ -291,7 +291,7 @@ export function WorkoutPicker({
       ) : null}
       {!workouts ? (
         showSkeleton && !failed ? (
-          <SkeletonRows count={4} />
+          <SkeletonRows count={4} icon onCard />
         ) : null
       ) : (
         <>

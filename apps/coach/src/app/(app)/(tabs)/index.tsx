@@ -150,6 +150,10 @@ export default function Home() {
   // The day's numbers could not be loaded; what was on screen stays.
   const [failed, setFailed] = useState(false);
   const [retrying, setRetrying] = useState(false);
+  // This week's money alone could not be loaded: the rest of Home shows, and the money keeps what was shown (a
+  // dash the first time).
+  const [moneyFailed, setMoneyFailed] = useState(false);
+  const [retryingMoney, setRetryingMoney] = useState(false);
   // Each part's loads are numbered: only the newest answer for a part may show (a full load counts for all).
   const loads = useRef({ day: 0, overview: 0, requests: 0, stories: 0 });
   // The day the last full load was for, and whether the database has the clients' overview.
@@ -220,12 +224,18 @@ export default function Home() {
     let partsOk = true;
     const answers = await Promise.all([
       loadOverview(dayKey(at)),
-      // Round 3's money_totals, else round 2's session totals on an older database. A failure fails the load: the
-      // older rule leaves out charged no-shows, so its figure would be too low.
-      loadMoneyTotals(week, addDays(week, 7)).then(async (money) => ({
-        money,
-        totals: money ? null : await loadTotals(week, addDays(week, 7)),
-      })),
+      // Round 3's money_totals, else round 2's session totals on an older database. A failure leaves the money
+      // unknown, never the older rule's figure (it leaves out charged no-shows, so it would be too low), and fails
+      // only the money: the rest of Home shows.
+      loadMoneyTotals(week, addDays(week, 7))
+        .then(async (money) => ({
+          money,
+          totals: money ? null : await loadTotals(week, addDays(week, 7)),
+        }))
+        .catch(() => {
+          partsOk = false;
+          return null;
+        }),
       libraryOnly(supabase.from('workouts').select('id', { count: 'exact', head: true })),
       supabase
         .from('sessions')
@@ -283,6 +293,7 @@ export default function Home() {
       activeClients = active.count ?? 0;
     }
     setFailed(false);
+    setMoneyFailed(!sums);
     hasOverview.current = !!overview;
     // The clients' overview alone may have loaded again since this load started: the newer one stays.
     const ownOverview = n.overview === parts.overview;
@@ -293,8 +304,8 @@ export default function Home() {
       today: (todays.data as unknown as Session[]) ?? [],
       started: (started.data as unknown as Session[]) ?? [],
       overview: ownOverview || !old ? overview : old.overview,
-      totals: sums.totals,
-      money: sums.money,
+      totals: sums ? sums.totals : (old?.totals ?? null),
+      money: sums ? sums.money : (old?.money ?? null),
     }));
     return partsOk && (await storiesShown);
   }, [want]);
@@ -447,6 +458,12 @@ export default function Home() {
     setRetrying(false);
   }
 
+  async function retryMoney() {
+    setRetryingMoney(true);
+    await reloadDay();
+    setRetryingMoney(false);
+  }
+
   // The first booked session today that hasn't ended leads; the rest of the day sits under it.
   const next = stats?.today.find((s) => s.status === 'scheduled' && endOf(s) > now);
   const rest = stats?.today.filter((s) => s !== next) ?? [];
@@ -516,6 +533,8 @@ export default function Home() {
   };
   // Earned shows once the trainer has a usual price or a session this week has one.
   const showEarned = !!earned && (profile?.session_price_cents != null || earned.priced);
+  // The money has never loaded: Earned shows a dash, never a figure or the workouts in its place.
+  const moneyUnknown = moneyFailed && !earned;
 
   const account: {
     key: string;
@@ -799,38 +818,60 @@ export default function Home() {
               </Group>
             </Section>
           ) : (
-            <StatStrip
-              items={[
-                {
-                  value: stats.activeClients,
-                  label: 'Active clients',
-                  onPress: () => router.navigate('/clients'),
-                  testID: 'stat-active',
-                },
-                {
-                  value: stats.thisWeek,
-                  label: 'This week',
-                  spoken: `${stats.thisWeek} ${stats.thisWeek === 1 ? 'session' : 'sessions'} this week`,
-                  onPress: () => router.navigate('/calendar'),
-                  testID: 'stat-week',
-                },
-                showEarned && earned
-                  ? {
-                      value: formatMoney(earned.cents, currency),
-                      plain: earned.cents === 0,
-                      label: 'Earned this week',
-                      spoken: `${spokenMoney(earned.cents, currency)} earned this week`,
-                      onPress: () => router.push('/earnings'),
-                      testID: 'stat-earned',
-                    }
-                  : {
-                      value: stats.workouts,
-                      label: 'Workouts',
-                      onPress: () => router.navigate('/programs'),
-                      testID: 'stat-workouts',
-                    },
-              ]}
-            />
+            <View style={{ gap: Spacing.tight }}>
+              <StatStrip
+                items={[
+                  {
+                    value: stats.activeClients,
+                    label: 'Active clients',
+                    onPress: () => router.navigate('/clients'),
+                    testID: 'stat-active',
+                  },
+                  {
+                    value: stats.thisWeek,
+                    label: 'This week',
+                    spoken: `${stats.thisWeek} ${stats.thisWeek === 1 ? 'session' : 'sessions'} this week`,
+                    onPress: () => router.navigate('/calendar'),
+                    testID: 'stat-week',
+                  },
+                  showEarned && earned
+                    ? {
+                        value: formatMoney(earned.cents, currency),
+                        plain: earned.cents === 0,
+                        label: 'Earned this week',
+                        spoken: `${spokenMoney(earned.cents, currency)} earned this week`,
+                        onPress: () => router.push('/earnings'),
+                        testID: 'stat-earned',
+                      }
+                    : moneyUnknown
+                      ? {
+                          value: '–',
+                          label: 'Earned this week',
+                          spoken: 'Earned this week couldn’t be loaded',
+                          onPress: () => router.push('/earnings'),
+                          testID: 'stat-earned',
+                        }
+                      : {
+                          value: stats.workouts,
+                          label: 'Workouts',
+                          onPress: () => router.navigate('/programs'),
+                          testID: 'stat-workouts',
+                        },
+                ]}
+              />
+              {moneyFailed ? (
+                <Notice
+                  tone="danger"
+                  action={{
+                    label: 'Try again',
+                    onPress: retryMoney,
+                    loading: retryingMoney,
+                    testID: 'home-money-retry',
+                  }}>
+                  {earned ? 'Couldn’t refresh this week’s money.' : 'Couldn’t load this week’s money.'}
+                </Notice>
+              ) : null}
+            </View>
           )
         ) : !failed && showSkeleton ? (
           <Skeleton height={64} radius={Radius.medium} />

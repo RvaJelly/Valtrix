@@ -925,10 +925,12 @@ function MoneyLoading() {
               <View style={moneyLoading.title}>
                 <Skeleton width={pack ? '55%' : '40%'} height={12} radius={6} />
               </View>
-              <View style={[moneyLoading.footnote, pack && { marginTop: 2 }]}>
-                <Skeleton width={pack ? '45%' : '35%'} height={10} radius={5} />
+              <View style={pack && moneyLoading.pack}>
+                <View style={moneyLoading.footnote}>
+                  <Skeleton width={pack ? '45%' : '35%'} height={10} radius={5} />
+                </View>
+                {pack ? <Skeleton height={4} radius={2} /> : null}
               </View>
-              {pack ? <Skeleton height={4} radius={2} style={{ marginTop: Spacing.two }} /> : null}
             </View>
           </View>
         ))}
@@ -945,4 +947,6 @@ const moneyLoading = themed(() => ({
   line: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
   title: { height: 22, justifyContent: 'center' },
   footnote: { height: 18, justifyContent: 'center' },
+  // The pack's line and bar sit together, as in the loaded row.
+  pack: { gap: Spacing.two, marginTop: 2 },
 }));

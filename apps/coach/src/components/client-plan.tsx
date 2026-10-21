@@ -33,6 +33,7 @@ import { addDaysTo, daysBetween, mondayOf, programWeek, runsOn, timesThisWeek } 
 import { PLAN_COLUMNS, WEEKDAYS, weekProgress, type PlanItem } from '@/lib/plans';
 import { ASSIGNMENT_COLUMNS, NAME_MAX, saveAsProgram, type PlanAssignment } from '@/lib/programs';
 import { useRefreshOnReturn } from '@/lib/refresh-on-return';
+import { readFailed } from '@/lib/rpc';
 import { addFailure } from '@/lib/save-error';
 import { dayKey, fromDayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
@@ -104,8 +105,8 @@ export function ClientPlan({
       supabase.from('plan_assignments').select(ASSIGNMENT_COLUMNS).eq('client_id', client.id).order('starts_on'),
     ]);
     if (id !== loads.current) return;
-    // Programs come from round 2, so a failed read is a failure, never "no programs".
-    if (plan.error || programs.error) return setFailed(true);
+    // A failed read is a failure, never "no programs". An older database has no programs on plans (no such table).
+    if (plan.error || readFailed(programs.error)) return setFailed(true);
     const list = (plan.data ?? []) as unknown as PlanItem[];
     const done = list.length
       ? await supabase

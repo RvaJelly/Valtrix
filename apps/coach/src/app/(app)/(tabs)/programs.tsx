@@ -28,6 +28,7 @@ import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { daysPerWeek } from '@/lib/plan-dates';
 import { daysLabelShort, duplicateWorkout, weeksLabel } from '@/lib/programs';
+import { readFailed } from '@/lib/rpc';
 import { addFailure } from '@/lib/save-error';
 import { dayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
@@ -137,8 +138,10 @@ export default function Programs() {
         .order('position'),
     ]);
     if (id !== loads.current) return;
-    // Every list comes from round 2, so any failed read is a failure: what was shown stays, never "No programs yet".
-    if (workouts.error || programs.error || templates.error || assignments.error) return setFailed(true);
+    // A failed read is a failure: what was shown stays, never "No programs yet". An older database has no programs,
+    // templates or programs on plans yet (no such table): those parts are just empty.
+    if (workouts.error || readFailed(programs.error) || readFailed(templates.error) || readFailed(assignments.error))
+      return setFailed(true);
     const clients = new Map<string, Set<string>>();
     for (const a of (assignments.data ?? []) as { program_id: string | null; client_id: string }[]) {
       if (!a.program_id) continue;

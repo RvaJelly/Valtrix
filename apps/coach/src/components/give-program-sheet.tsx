@@ -29,6 +29,7 @@ import { dayMonth, shortDate } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { addDaysTo, cutDate, daysPerWeek, mondayOf, startChoices } from '@/lib/plan-dates';
 import { daysLabelShort, giveProgram, weeksLabel } from '@/lib/programs';
+import { readFailed } from '@/lib/rpc';
 import { addFailure } from '@/lib/save-error';
 import { dayKey, fromDayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
@@ -130,9 +131,10 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
         .order('position'),
     ]).then(([own, voltrix]) => {
       if (!alive) return;
-      if (!own.error) setPrograms((own.data ?? []) as ProgramRow[]);
-      if (!voltrix.error) setTemplates((voltrix.data ?? []) as Template[]);
-      setFailed(!!own.error || !!voltrix.error);
+      // An older database has no programs or Voltrix templates yet (no such table): none show.
+      if (!readFailed(own.error)) setPrograms((own.data ?? []) as ProgramRow[]);
+      if (!readFailed(voltrix.error)) setTemplates((voltrix.data ?? []) as Template[]);
+      setFailed(readFailed(own.error) || readFailed(voltrix.error));
       setLoading(false);
     });
     return () => {
@@ -372,7 +374,8 @@ function StartForm({
     ]).then(([a, s]) => {
       if (!alive) return;
       setLoading(false);
-      if (a.error || s.error) return setLoadFailed(true);
+      // An older database has no programs on plans (no such table): nothing from a program is running.
+      if (readFailed(a.error) || s.error) return setLoadFailed(true);
       setRunning({
         assignments: (a.data ?? []) as Running['assignments'],
         singles: (s.data ?? []) as Running['singles'],

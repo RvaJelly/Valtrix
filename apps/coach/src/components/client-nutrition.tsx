@@ -349,7 +349,13 @@ export function ClientNutrition({
       ) : null}
 
       {/* Until the plan is known the ring says nothing about a target. */}
-      {client.user_id ? <FoodDiary client={client} targets={plan === undefined ? undefined : targetsOf(plan)} /> : null}
+      {client.user_id ? (
+        <FoodDiary
+          client={client}
+          targets={plan === undefined ? undefined : targetsOf(plan)}
+          targetsFailed={loadFailed && plan === undefined}
+        />
+      ) : null}
     </Section>
   );
 }
@@ -397,7 +403,16 @@ function PlanView({ plan, client, onEdit }: { plan: NutritionPlan; client: Clien
     </Card>
   );
 }
-function FoodDiary({ client, targets }: { client: Client; targets: Targets | null | undefined }) {
+function FoodDiary({
+  client,
+  targets,
+  targetsFailed,
+}: {
+  client: Client;
+  targets: Targets | null | undefined;
+  // The plan couldn't be loaded: the ring shows a still dash for the target, not a loading line.
+  targetsFailed: boolean;
+}) {
   // The date on the phone, checked again when the page shows or the app comes back.
   const [today, setToday] = useState(() => dayKey(new Date()));
   // The day picked with the arrows; null is today, whichever day that is.
@@ -500,7 +515,7 @@ function FoodDiary({ client, targets }: { client: Client; targets: Targets | nul
               );
             })}
           </View>
-          <DaySummary totals={totalsOf(onDay)} targets={targets} />
+          <DaySummary totals={totalsOf(onDay)} targets={targets} failed={targetsFailed} />
           {onDay.length === 0 ? (
             <Text variant="callout" tone="secondary">
               {client.first_name} hasn’t logged any food on this day.

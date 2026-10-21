@@ -17,6 +17,7 @@ import {
   Notice,
   PageHeader,
   Skeleton,
+  SkeletonRows,
   Text,
   useDelayed,
   type IconName,
@@ -263,6 +264,13 @@ export default function Nutrition() {
           <View style={{ height: 260 }} />
         )}
 
+        {/* The first time, a trainer's plan is kept a place (most people with targets have one), so the food below
+            doesn't move down when it comes; with no plan the place closes once. */}
+        {!plans && !plansFailed ? (
+          <View style={{ minHeight: 64 }} testID="nutrition-plan-loading">
+            {showSkeleton ? <SkeletonRows count={1} icon /> : null}
+          </View>
+        ) : null}
         {(plans ?? []).map((plan) => (
           <PlanCard
             key={plan.id}

@@ -197,7 +197,7 @@ export function MarkPaidSheet({
           {`What ${first} owes couldn’t be loaded.`}
         </Notice>
       ) : !items ? (
-        <SkeletonRows count={Math.min(6, Math.max(1, expected ?? 3))} compact oneLine onCard />
+        <SkeletonRows count={Math.min(6, Math.max(1, expected ?? 3))} compact oneLine onCard toggle />
       ) : items.length ? (
         <>
           {items.some((i) => i.currency === currency) ? (

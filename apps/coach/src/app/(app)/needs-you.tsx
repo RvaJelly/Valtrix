@@ -104,6 +104,7 @@ export default function NeedsYou() {
       <MarkPaidSheet
         clientId={paying?.client.client_id ?? null}
         first={paying?.client.first_name ?? ''}
+        expected={paying?.client.owed_count}
         onClose={() => setPaying(null)}
         onDone={load}
       />

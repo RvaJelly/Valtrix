@@ -369,7 +369,13 @@ export default function ClientMoney() {
             : null
         }
       />
-      <MarkPaidSheet clientId={marking ? id : null} first={first} onClose={() => setMarking(false)} onDone={load} />
+      <MarkPaidSheet
+        clientId={marking ? id : null}
+        first={first}
+        expected={data.owed.length}
+        onClose={() => setMarking(false)}
+        onDone={load}
+      />
       <SellPackSheet
         clientId={selling ? id : null}
         first={first}

@@ -35,12 +35,15 @@ export function owedLabel(i: OwedItem) {
 export function MarkPaidSheet({
   clientId,
   first,
+  expected,
   onClose,
   onDone,
 }: {
   // The client, or null when the sheet is closed.
   clientId: string | null;
   first: string;
+  // How many items the opener thinks are owed, so the loading rows are about as tall as the list that comes.
+  expected?: number;
   onClose: () => void;
   // The opener reloads, after a save and after an Undo.
   onDone: () => void;
@@ -194,9 +197,7 @@ export function MarkPaidSheet({
           {`What ${first} owes couldn’t be loaded.`}
         </Notice>
       ) : !items ? (
-        <Group style={{ backgroundColor: Colors.tint }}>
-          <SkeletonRows count={3} />
-        </Group>
+        <SkeletonRows count={Math.min(6, Math.max(1, expected ?? 3))} compact oneLine onCard />
       ) : items.length ? (
         <>
           {items.some((i) => i.currency === currency) ? (

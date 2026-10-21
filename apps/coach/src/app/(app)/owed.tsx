@@ -136,6 +136,7 @@ export default function WhoOwes() {
       <MarkPaidSheet
         clientId={marking?.client_id ?? null}
         first={marking?.first_name ?? ''}
+        expected={marking?.owed_count}
         onClose={() => setMarking(null)}
         onDone={load}
       />

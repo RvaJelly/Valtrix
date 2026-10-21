@@ -135,6 +135,9 @@ export default function SessionDetail() {
   const [editScope, setEditScope] = useState<'ask' | 'later'>('ask');
   const [scope, setScope] = useState<{ kind: 'edit'; input: SessionInput } | { kind: 'remove' } | null>(null);
   const [laterLine, setLaterLine] = useState<string | null>(null);
+  // The later sessions' clash check couldn't be done; Try again runs it once more.
+  const [laterClashFailed, setLaterClashFailed] = useState(false);
+  const [recounting, setRecounting] = useState(false);
   // The scope sheet's latest count, so an answer from an earlier opening can't replace it.
   const laterAsk = useRef(0);
   // "This and later" was refused for a day outside the week: the scope sheet says why next time.
@@ -259,11 +262,15 @@ export default function SessionDetail() {
   }
 
   // How many booked sessions of the repeat this one and the later ones are, for the scope sheet. A count or clash
-  // check that couldn't be done says so, never "0 booked sessions" or no clashes.
-  async function countLater(input?: SessionInput) {
+  // check that couldn't be done says so, never "0 booked sessions" or no clashes. Asked `again` (Try again), the
+  // line shown stays until the new answer.
+  async function countLater(input?: SessionInput, again = false) {
     if (!session?.series_id) return;
     const ask = ++laterAsk.current;
-    setLaterLine(null);
+    if (!again) {
+      setLaterLine(null);
+      setLaterClashFailed(false);
+    }
     const from = dayMonth(new Date(session.starts_at));
     const [{ count, error: countError }, clashes] = await Promise.all([
       supabase
@@ -285,9 +292,17 @@ export default function SessionDetail() {
     const booked =
       countError || count == null ? 'Booked sessions' : count === 1 ? '1 booked session' : `${count} booked sessions`;
     const days = Array.isArray(clashes) ? new Set(clashes.map((c) => c.day)).size : 0;
-    const clashWords =
-      clashes === 'failed' ? ' · Couldn’t check for clashes' : days ? ` · ${days} clash with something else` : '';
+    const clashWords = days ? ` · ${days} clash with something else` : '';
     setLaterLine(`${booked} from ${from}${clashWords}`);
+    // A clash check that couldn't be done shows as its own notice, which large text never cuts off.
+    setLaterClashFailed(clashes === 'failed');
+  }
+
+  async function recountLater() {
+    if (scope?.kind !== 'edit') return;
+    setRecounting(true);
+    await countLater(scope.input, true);
+    setRecounting(false);
   }
 
   // Only this session changes.
@@ -837,6 +852,9 @@ export default function SessionDetail() {
         visible={!!scope}
         title={scope?.kind === 'remove' ? 'Remove which sessions?' : 'Change which sessions?'}
         laterSubtitle={laterLine}
+        clashCheck={
+          scope?.kind === 'edit' ? { failed: laterClashFailed, retrying: recounting, onRetry: recountLater } : undefined
+        }
         note={scope?.kind === 'edit' && laterRefused ? SAME_WEEK : undefined}
         danger={scope?.kind === 'remove'}
         onOnly={() => chooseScope(false)}

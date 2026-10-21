@@ -11,6 +11,7 @@ import {
   Group,
   IconTile,
   ListRow,
+  Notice,
   SearchField,
   Section,
   SkeletonRows,
@@ -45,7 +46,10 @@ export default function SearchFood() {
   const day = isDayKey(params.day) ? params.day : dayKey(new Date());
   const recentFirst = params.mode === 'recent';
   const [query, setQuery] = useState('');
+  // Null until loaded; a failed load says so (never "No recent foods").
   const [recent, setRecent] = useState<Food[] | null>(null);
+  const [recentFailed, setRecentFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [mine, setMine] = useState<Food[]>([]);
   const [results, setResults] = useState<{ query: string; foods: Food[] } | null>(null);
   const [searching, setSearching] = useState(false);
@@ -55,11 +59,17 @@ export default function SearchFood() {
   const insets = useSafeAreaInsets();
 
   useEffect(() => {
-    Promise.all([loadRecent().catch(() => [] as Food[]), loadMyFoods().catch(() => [] as Food[])]).then(([r, m]) => {
-      setRecent(r);
+    let alive = true;
+    Promise.all([loadRecent().catch(() => null), loadMyFoods().catch(() => [] as Food[])]).then(([r, m]) => {
+      if (!alive) return;
+      if (r) setRecent(r);
+      else setRecentFailed(true);
       setMine(m);
     });
-  }, []);
+    return () => {
+      alive = false;
+    };
+  }, [attempt]);
 
   async function search() {
     const q = query.trim();
@@ -104,6 +114,31 @@ export default function SearchFood() {
   const sections = !recentFirst && query.trim() ? [mineSection, recentSection] : [recentSection, mineSection];
   // The one orange button: search for what's typed, until it has been searched.
   const canSearch = !!query.trim() && results?.query !== query.trim();
+
+  // Recent foods first: in their place while they load or after they failed (never "No recent foods" then).
+  const recentWait =
+    recentFirst && !recent && !query.trim() ? (
+      recentFailed ? (
+        <Notice
+          tone="danger"
+          action={{
+            label: 'Try again',
+            onPress: () => {
+              setRecentFailed(false);
+              setAttempt((n) => n + 1);
+            },
+            testID: 'food-recent-retry',
+          }}>
+          Your recent foods couldn’t be loaded.
+        </Notice>
+      ) : (
+        <View testID="food-recent-loading">
+          <Section title="Recent foods">
+            <SkeletonRows count={3} avatar />
+          </Section>
+        </View>
+      )
+    ) : null;
 
   const list = (title: string, key: string, foods: Food[]) =>
     foods.length ? (
@@ -154,7 +189,9 @@ export default function SearchFood() {
 
         <ErrorText>{error}</ErrorText>
 
-        {sections.map((s) => list(s.title, s.key, s.foods))}
+        {sections.map((s) =>
+          s.key === 'recent' && recentWait ? <View key="recent">{recentWait}</View> : list(s.title, s.key, s.foods),
+        )}
 
         {searching ? (
           <Section title="Products">

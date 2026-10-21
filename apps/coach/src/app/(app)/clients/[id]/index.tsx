@@ -101,6 +101,11 @@ export default function ClientDetail() {
   // What the More menu does once it has slid away: an iPhone shows one sheet or alert at a time.
   const afterMore = useRef<(() => void) | null>(null);
   const loaded = useRef(false);
+  // Loads can overlap (a focus reload, news, Try again): each is numbered, and an answer older than one already shown
+  // is dropped, so a slow earlier answer never puts back old money ("Paid up" while the client owes).
+  const pageLoads = useRef(0);
+  const shownClient = useRef(0);
+  const shownRow = useRef(0);
   const scroll = useRef<ScrollView>(null);
   const scrolled = useRef(0);
   const tabsY = useRef(0);
@@ -124,7 +129,8 @@ export default function ClientDetail() {
 
   // The client and their overview, each time the page loads. Answers whether both loaded.
   const loadPage = useCallback(async () => {
-    setReloads((n) => n + 1);
+    const n = ++pageLoads.current;
+    setReloads((count) => count + 1);
     const [person, overview] = await Promise.all([
       supabase
         .from('clients')
@@ -132,27 +138,35 @@ export default function ClientDetail() {
         .eq('id', id)
         .maybeSingle()
         .then(({ data, error }) => {
+          const newest = n > shownClient.current;
           if (data) {
-            loaded.current = true;
-            setClient(data as Client);
+            if (newest) {
+              shownClient.current = n;
+              loaded.current = true;
+              setClient(data as Client);
+            }
             return true;
           }
-          if (!loaded.current) setError(error ? plainError(error) : 'This client could not be found.');
+          if (newest && !loaded.current) setError(error ? plainError(error) : 'This client could not be found.');
           // A failed reload keeps the page as it was.
           return false;
         }),
       loadOverview(dayKey(new Date()), id).then(
         (rows) => {
+          const newest = n > shownRow.current;
           if (rows?.[0]) {
-            setRow(rows[0]);
+            if (newest) {
+              shownRow.current = n;
+              setRow(rows[0]);
+            }
             return true;
           }
           // An older database without the overview can't say; an answer without this client is a failed load.
-          setRowLoad(rows ? 'failed' : 'missing');
+          if (newest) setRowLoad(rows ? 'failed' : 'missing');
           return !rows;
         },
         () => {
-          setRowLoad('failed');
+          if (n > shownRow.current) setRowLoad('failed');
           return false;
         },
       ),

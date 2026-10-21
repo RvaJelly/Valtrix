@@ -242,7 +242,11 @@ export function SessionForm({
   // The repeat's clashes for the day, time, length and Until shown: 'loading' until their answer comes.
   const clashKey = repeatOn && startIso ? `${startIso} ${minutes} ${until ?? ''} ${clashTries}` : null;
   const clashes = !clashKey ? null : clashAnswer?.key === clashKey ? clashAnswer.value : 'loading';
-  const found = Array.isArray(clashes) ? clashes : [];
+  // While the check runs again (a new time, length or Until, or Try again), the last answer stays on screen, quieter,
+  // so nothing jumps; Book waits for the new one. Only the very first check shows "Checking".
+  const checking = clashes === 'loading';
+  const shownClashes = checking && clashAnswer ? clashAnswer.value : clashes;
+  const found = Array.isArray(shownClashes) ? shownClashes : [];
   const clashDays = [...new Set(found.map((c) => c.day))];
   const skip = bookAnyway ? [] : clashDays;
   const count = seriesCount(firstDay, until, today, skip);
@@ -267,6 +271,8 @@ export function SessionForm({
   }, [clashKey, minutes, startIso, until]);
   // Booking every week waits for the clash check of the time shown (none is needed before a time is picked).
   const clashWait = repeatOn && !!startIso && (clashes === null || clashes === 'loading' || clashes === 'failed');
+  // How many sessions it books is known from a clash answer (the last one, while it checks again).
+  const counted = Array.isArray(shownClashes) || shownClashes === 'missing';
 
   // The client's packs, for the price line.
   const packClient = !editing && who && who !== NO_CLIENT ? who : null;
@@ -373,7 +379,7 @@ export function SessionForm({
     <Button
       title={
         repeatOn
-          ? clashWait
+          ? !counted
             ? 'Book sessions'
             : count === 1
               ? 'Book 1 session'
@@ -411,7 +417,7 @@ export function SessionForm({
       ? untilChoice === 'pick'
         ? 'Pick a day'
         : 'No end date'
-      : clashWait
+      : !counted
         ? `Until ${dayMonth(dayFromKeyLocal(until))}`
         : `Until ${dayMonth(dayFromKeyLocal(until))} · ${count === 1 ? '1 session' : `${count} sessions`}`;
 
@@ -444,7 +450,11 @@ export function SessionForm({
             <ListRow
               title="Until"
               trailing={
-                <Text variant="callout" tone="secondary" numberOfLines={2} style={[Tabular, { textAlign: 'right' }]}>
+                <Text
+                  variant="callout"
+                  tone={checking && counted ? 'tertiary' : 'secondary'}
+                  numberOfLines={2}
+                  style={[Tabular, { textAlign: 'right' }]}>
                   {untilValue}
                 </Text>
               }
@@ -462,7 +472,10 @@ export function SessionForm({
                 : 'Pick a start time to see the weeks.'}
             </Text>
             {clashDays.length ? (
-              <View style={{ gap: Spacing.two }}>
+              <View
+                style={[{ gap: Spacing.two }, checking && { opacity: 0.5 }]}
+                accessibilityState={{ busy: checking }}
+                testID={checking ? 'session-form-clash-rechecking' : undefined}>
                 <Notice
                   tone="warning"
                   onCard={inSheet}
@@ -506,22 +519,23 @@ export function SessionForm({
                   )}
                 </View>
               </View>
-            ) : clashes === 'failed' ? (
+            ) : shownClashes === 'failed' ? (
               <Notice
                 tone="danger"
                 onCard={inSheet}
                 action={{
                   label: 'Try again',
                   onPress: () => setClashTries((n) => n + 1),
+                  loading: checking,
                   testID: 'session-form-clash-retry',
                 }}>
-                Couldn’t check for clashes.
+                Couldn’t check for clashes, so these can’t be booked yet.
               </Notice>
-            ) : Array.isArray(clashes) && onClock ? (
+            ) : Array.isArray(shownClashes) && !checking && onClock ? (
               <Text variant="footnote" tone="secondary" testID="session-form-no-clashes">
                 No clashes in the next 12 weeks.
               </Text>
-            ) : clashWait && onClock ? (
+            ) : (Array.isArray(shownClashes) || shownClashes === 'loading') && checking && onClock ? (
               <Text variant="footnote" tone="secondary" testID="session-form-clash-checking">
                 Checking the next 12 weeks…
               </Text>

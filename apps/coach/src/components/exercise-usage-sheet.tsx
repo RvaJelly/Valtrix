@@ -76,9 +76,17 @@ export function ExerciseUsageSheet({
   return (
     <Sheet visible={visible} onClose={onClose} title="Where it’s used">
       <View testID="exercise-usage" style={{ gap: Spacing.three }}>
-        <Text variant="callout" tone="secondary">
-          Remove it from these workouts first, then delete it.
-        </Text>
+        {/* Only above a list it can point at: kept while the rows load (it was refused for being in use), gone
+            when the list couldn't be loaded or came back empty. */}
+        {failed ? null : uses && !uses.length ? (
+          <Text variant="callout" tone="secondary" testID="exercise-usage-none">
+            It isn’t in any of your workouts now. Try deleting it again.
+          </Text>
+        ) : (
+          <Text variant="callout" tone="secondary" testID="exercise-usage-lead">
+            Remove it from these workouts first, then delete it.
+          </Text>
+        )}
         {failed ? (
           <Notice
             tone="danger"
@@ -95,7 +103,7 @@ export function ExerciseUsageSheet({
           </Notice>
         ) : !uses ? (
           <SkeletonRows count={3} icon onCard />
-        ) : (
+        ) : !uses.length ? null : (
           <Group style={{ backgroundColor: Colors.tint }}>
             {uses.map((u, i) => (
               <ListRow

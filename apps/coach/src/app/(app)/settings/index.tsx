@@ -94,7 +94,8 @@ export default function Settings() {
     {
       icon: 'calendar-number-outline',
       title: 'Online booking',
-      subtitle: bookingMode ?? 'Clients book your open times',
+      // Until the rules are known it says what the page is for, never that clients can book.
+      subtitle: bookingMode ?? 'Let clients book your open times',
       href: '/settings/booking',
       testID: 'settings-booking',
     },

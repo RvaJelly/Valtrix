@@ -1,5 +1,5 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
@@ -62,20 +62,36 @@ export function useVisibility() {
     () => null,
   );
   const value = snapshot && snapshot.user === user ? snapshot.value : undefined;
+  // The last load failed (what was known stays known); retry loads again.
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useFocusEffect(
     useCallback(() => {
       if (!user) return;
       const at = changes;
+      let alive = true;
       fetchVisibility(user).then(
         (fresh) => {
+          if (alive) setFailed(false);
           // Not over a change made meanwhile.
           if (at === changes) publish({ user, value: fresh });
         },
-        () => {},
+        () => {
+          if (alive) setFailed(true);
+        },
       );
-    }, [user]),
+      return () => {
+        alive = false;
+      };
+      // attempt: Try again loads again.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [user, attempt]),
   );
+  const retry = useCallback(() => {
+    setFailed(false);
+    setAttempt((n) => n + 1);
+  }, []);
 
   const change = useCallback(
     async (patch: Partial<Visibility>) => {
@@ -100,5 +116,5 @@ export function useVisibility() {
     [user],
   );
 
-  return { value, change };
+  return { value, change, failed, retry };
 }

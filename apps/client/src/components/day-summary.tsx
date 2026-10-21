@@ -18,6 +18,9 @@ type Props = {
 // is the screen's main progress, so it is the one orange mark; the macro bars are text-coloured.
 export function DaySummary({ totals, targets, failed }: Props) {
   const known = targets !== undefined;
+  // While they load, the card has the shape it takes with a target (Eaten above it, a bar under each amount), so
+  // nothing moves when one comes; with no target it narrows once.
+  const waiting = !known && !failed;
   const target = targets?.kcal ?? null;
   const left = target === null ? null : Math.round(target) - Math.round(totals.kcal);
   const over = left !== null && left < 0;
@@ -45,7 +48,7 @@ export function DaySummary({ totals, targets, failed }: Props) {
             </Text>
           </Ring>
           <View style={{ flex: 1, gap: Spacing.three }}>
-            {target !== null ? (
+            {target !== null || waiting ? (
               <View style={{ gap: 2 }}>
                 <Text variant="label" tone="secondary">
                   Eaten
@@ -59,7 +62,7 @@ export function DaySummary({ totals, targets, failed }: Props) {
               <Text variant="label" tone="secondary">
                 Target
               </Text>
-              {!known && !failed ? (
+              {waiting ? (
                 <View style={styles.targetLoading} testID="day-summary-target-loading">
                   <Skeleton width={88} height={14} radius={7} />
                 </View>
@@ -80,16 +83,27 @@ export function DaySummary({ totals, targets, failed }: Props) {
           </View>
         </View>
         <View style={styles.macros}>
-          <MacroBar label="Protein" grams={totals.protein} target={targets?.protein_g ?? null} />
-          <MacroBar label="Carbs" grams={totals.carbs} target={targets?.carbs_g ?? null} />
-          <MacroBar label="Fat" grams={totals.fat} target={targets?.fat_g ?? null} />
+          <MacroBar label="Protein" grams={totals.protein} target={targets?.protein_g ?? null} waiting={waiting} />
+          <MacroBar label="Carbs" grams={totals.carbs} target={targets?.carbs_g ?? null} waiting={waiting} />
+          <MacroBar label="Fat" grams={totals.fat} target={targets?.fat_g ?? null} waiting={waiting} />
         </View>
       </Card>
     </EnterUp>
   );
 }
 
-function MacroBar({ label, grams, target }: { label: string; grams: number; target: number | null }) {
+function MacroBar({
+  label,
+  grams,
+  target,
+  waiting,
+}: {
+  label: string;
+  grams: number;
+  target: number | null;
+  // The target is still loading: a still loading bar where its bar goes.
+  waiting?: boolean;
+}) {
   return (
     <View
       style={{ flex: 1 }}
@@ -110,6 +124,10 @@ function MacroBar({ label, grams, target }: { label: string; grams: number; targ
       {target ? (
         <View style={{ marginTop: Spacing.two }}>
           <ProgressBar progress={grams / target} color={grams > target * 1.05 ? Colors.warning : Colors.text} />
+        </View>
+      ) : waiting ? (
+        <View style={{ marginTop: Spacing.two }}>
+          <Skeleton width="100%" height={4} radius={2} />
         </View>
       ) : null}
     </View>

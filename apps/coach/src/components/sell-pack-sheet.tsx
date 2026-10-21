@@ -259,7 +259,7 @@ function SellForm({
             <Toggle accessibilityLabel="Paid now" value={paidNow} onValueChange={setPaidNow} testID="sell-paid-now" />
           }
           compact
-          last={!paidNow && !booked && !unpaid}
+          last={!paidNow && !booked && !unpaid && counts !== 'loading'}
         />
         {paidNow ? (
           <View style={{ gap: Spacing.two, paddingHorizontal: Spacing.gutter, paddingBottom: Spacing.three }}>
@@ -277,6 +277,12 @@ function SellForm({
               wrap
               testIDPrefix="sell-paid-day-"
             />
+          </View>
+        ) : null}
+        {counts === 'loading' ? (
+          // The choices about booked and done sessions come with the counts: one row stands in for them.
+          <View testID="sell-booked-loading">
+            <SkeletonRows count={1} compact inGroup />
           </View>
         ) : null}
         {booked ? (
@@ -323,11 +329,7 @@ function SellForm({
           />
         ) : null}
       </Group>
-      {counts === 'loading' ? (
-        <View testID="sell-booked-loading">
-          <SkeletonRows count={1} />
-        </View>
-      ) : counts === 'failed' ? (
+      {counts === 'failed' ? (
         <Notice
           tone="danger"
           onCard

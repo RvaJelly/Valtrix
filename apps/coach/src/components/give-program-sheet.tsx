@@ -18,6 +18,7 @@ import {
   Notice,
   Section,
   SearchField,
+  Skeleton,
   SkeletonRows,
   Text,
   Toggle,
@@ -180,7 +181,7 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
       ) : null}
       {!programs ? (
         showSkeleton && !failed ? (
-          <SkeletonRows count={4} />
+          <SkeletonRows count={4} icon onCard />
         ) : null
       ) : (
         <>
@@ -297,7 +298,7 @@ export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice)
       ) : null}
       {!clients ? (
         showSkeleton && !failed ? (
-          <SkeletonRows count={4} avatar />
+          <SkeletonRows count={4} avatar onCard />
         ) : null
       ) : clients.length === 0 ? (
         <EmptyState
@@ -518,10 +519,13 @@ function StartForm({
             {`${client.first_name}’s plan couldn’t be loaded.`}
           </Notice>
         ) : (
-          <View testID="give-current-loading">
-            <Group style={{ backgroundColor: Colors.tint }}>
-              <SkeletonRows count={1} />
-            </Group>
+          // What ends shows as a line of text with its switch: one line stands in for it.
+          <View
+            testID="give-current-loading"
+            accessible
+            accessibilityLabel="Loading"
+            style={{ minHeight: 30, justifyContent: 'center' }}>
+            <Skeleton width="60%" height={14} radius={7} />
           </View>
         )
       ) : anyEnding ? (

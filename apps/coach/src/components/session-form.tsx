@@ -1023,9 +1023,7 @@ function ClientPicker({
         </Notice>
       ) : null}
       {!clients && !failed ? (
-        <Group style={{ backgroundColor: Colors.tint }}>
-          <SkeletonRows count={3} avatar />
-        </Group>
+        <SkeletonRows count={3} avatar compact oneLine onCard />
       ) : (
         <Group style={{ backgroundColor: Colors.tint }}>
           {shown.map((c) => (

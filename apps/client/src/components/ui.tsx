@@ -1391,29 +1391,52 @@ export function Skeleton({
   );
 }
 
-// Placeholder rows shaped like ListRows, inside a Group.
-export function SkeletonRows({ count, avatar }: { count: number; avatar?: boolean }) {
-  return (
-    <Group>
-      <View accessible accessibilityLabel="Loading">
-        {Array.from({ length: count }, (_, i) => (
-          <View key={i} style={styles.row}>
-            {avatar ? (
-              <View style={styles.rowLeading}>
-                <Skeleton width={44} height={44} radius={22} />
-              </View>
-            ) : null}
-            <View style={[styles.rowBody, { minHeight: 64 }, i < count - 1 && styles.rowLine]}>
-              <View style={{ flex: 1, gap: Spacing.two }}>
-                <Skeleton width="45%" height={12} radius={6} />
-                <Skeleton width="70%" height={10} radius={5} />
-              </View>
+// Placeholder rows shaped like ListRows, inside a Group. Shaped like the rows they stand in for: `avatar` (a person)
+// or `icon` (an IconTile) on the left, `compact` rows, and `oneLine` for rows with a title only. In a sheet or on a
+// card, `onCard` gives the group the see-through fill the sheet's own groups have; `inGroup` gives just the rows, as
+// the last rows of a Group already there.
+export function SkeletonRows({
+  count,
+  avatar,
+  icon,
+  compact,
+  oneLine,
+  onCard,
+  inGroup,
+}: {
+  count: number;
+  avatar?: boolean;
+  icon?: boolean;
+  compact?: boolean;
+  oneLine?: boolean;
+  onCard?: boolean;
+  inGroup?: boolean;
+}) {
+  const rows = (
+    <View accessible accessibilityLabel="Loading">
+      {Array.from({ length: count }, (_, i) => (
+        <View key={i} style={styles.row}>
+          {avatar ? (
+            <View style={styles.rowLeading}>
+              <Skeleton width={44} height={44} radius={22} />
+            </View>
+          ) : icon ? (
+            <View style={styles.rowLeading}>
+              <Skeleton width={36} height={36} radius={10} />
+            </View>
+          ) : null}
+          <View style={[styles.rowBody, { minHeight: compact ? 56 : 64 }, i < count - 1 && styles.rowLine]}>
+            <View style={{ flex: 1, gap: Spacing.two }}>
+              <Skeleton width="45%" height={12} radius={6} />
+              {oneLine ? null : <Skeleton width="70%" height={10} radius={5} />}
             </View>
           </View>
-        ))}
-      </View>
-    </Group>
+        </View>
+      ))}
+    </View>
   );
+  if (inGroup) return rows;
+  return <Group style={onCard ? { backgroundColor: Colors.tint } : undefined}>{rows}</Group>;
 }
 
 // ---------- Empty states ----------

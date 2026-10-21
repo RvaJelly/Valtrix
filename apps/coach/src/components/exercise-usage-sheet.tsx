@@ -94,7 +94,7 @@ export function ExerciseUsageSheet({
             Couldn’t check where it’s used.
           </Notice>
         ) : !uses ? (
-          <SkeletonRows count={3} />
+          <SkeletonRows count={3} icon onCard />
         ) : (
           <Group style={{ backgroundColor: Colors.tint }}>
             {uses.map((u, i) => (

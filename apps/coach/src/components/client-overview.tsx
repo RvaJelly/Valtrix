@@ -703,6 +703,7 @@ export function ClientOverview({
       <MarkPaidSheet
         clientId={paying ? client.id : null}
         first={first}
+        expected={row?.owed_count}
         onClose={() => setPaying(false)}
         onDone={onChanged}
       />

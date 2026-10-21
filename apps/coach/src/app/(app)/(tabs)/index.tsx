@@ -724,6 +724,7 @@ export default function Home() {
       <MarkPaidSheet
         clientId={paying?.client.client_id ?? null}
         first={paying?.client.first_name ?? ''}
+        expected={paying?.client.owed_count}
         onClose={() => setPaying(null)}
         onDone={loadStats}
       />

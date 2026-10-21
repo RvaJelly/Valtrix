@@ -101,6 +101,11 @@ export default function ClientDetail() {
   // What the More menu does once it has slid away: an iPhone shows one sheet or alert at a time.
   const afterMore = useRef<(() => void) | null>(null);
   const loaded = useRef(false);
+  // Loads can overlap (the page showing again, the app coming back, news, Try again): each is numbered, and an answer
+  // older than one already shown is dropped, so a slow earlier answer never puts back old money ("Paid up" while the
+  // client owes).
+  const clientLoads = useRef({ asked: 0, shown: 0 });
+  const rowLoads = useRef({ asked: 0, shown: 0 });
   const scroll = useRef<ScrollView>(null);
   const scrolled = useRef(0);
   const tabsY = useRef(0);
@@ -123,33 +128,45 @@ export default function ClientDetail() {
   );
 
   // The client's overview row (Money, stats). Money's Try again waits for it.
-  const loadRow = useCallback(
-    () =>
-      loadOverview(dayKey(new Date()), id).then(
-        (rows) => {
-          if (rows?.[0]) setRow(rows[0]);
-          // An older database without the overview can't say; an answer without this client is a failed load.
-          else setRowLoad(rows ? 'failed' : 'missing');
-        },
-        () => setRowLoad('failed'),
-      ),
-    [id],
-  );
+  const loadRow = useCallback(() => {
+    const n = ++rowLoads.current.asked;
+    return loadOverview(dayKey(new Date()), id).then(
+      (rows) => {
+        const newest = n > rowLoads.current.shown;
+        if (rows?.[0]) {
+          if (newest) {
+            rowLoads.current.shown = n;
+            setRow(rows[0]);
+          }
+        }
+        // An older database without the overview can't say; an answer without this client is a failed load.
+        else if (newest) setRowLoad(rows ? 'failed' : 'missing');
+      },
+      () => {
+        if (n > rowLoads.current.shown) setRowLoad('failed');
+      },
+    );
+  }, [id]);
 
   // Loaded each time the page shows or the app comes back, so it notices the client accepting the
   // invite (Message and Call appear) while the page stays open.
   const load = useCallback(() => {
-    setReloads((n) => n + 1);
+    setReloads((count) => count + 1);
+    const n = ++clientLoads.current.asked;
     supabase
       .from('clients')
       .select(CLIENT_COLUMNS)
       .eq('id', id)
       .maybeSingle()
       .then(({ data, error }) => {
+        const newest = n > clientLoads.current.shown;
         if (data) {
-          loaded.current = true;
-          setClient(data as Client);
-        } else if (!loaded.current) {
+          if (newest) {
+            clientLoads.current.shown = n;
+            loaded.current = true;
+            setClient(data as Client);
+          }
+        } else if (newest && !loaded.current) {
           setError(error ? plainError(error) : 'This client could not be found.');
         }
         // A failed reload keeps the page as it was.

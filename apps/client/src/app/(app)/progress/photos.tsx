@@ -67,7 +67,9 @@ export default function ProgressPhotos() {
   const userId = session?.user.id ?? null;
   const today = dayKey(new Date());
   const [photos, setPhotos] = useState<ProgressPhoto[] | null>(null);
-  const [firsts, setFirsts] = useState<ProgressPhoto[]>([]);
+  // The first photo of each pose, from the database; null until it has answered (the photos
+  // load with it, so a null here after they arrive means it failed).
+  const [firsts, setFirsts] = useState<ProgressPhoto[] | null>(null);
   // Where the next "Show older" page starts; null when there is nothing older.
   const [before, setBefore] = useState<string | null>(null);
   const [links, setLinks] = useState<Map<string, SignedPhoto>>(new Map());
@@ -165,6 +167,7 @@ export default function ProgressPhotos() {
         [...(old ?? []).filter((p) => !(p.day === saved.day && p.pose === saved.pose)), saved].sort(newestFirst),
       );
       setFirsts((old) => {
+        if (!old) return old;
         const first = old.find((p) => p.pose === saved.pose);
         if (first && first.day < saved.day) return old;
         return [...old.filter((p) => p.pose !== saved.pose), saved];
@@ -199,8 +202,8 @@ export default function ProgressPhotos() {
       setViewing(null);
       setPhotos((old) => (old ?? []).filter((p) => p.id !== photo.id));
       // The first photo of that pose may have been this one.
-      if (firsts.some((p) => p.id === photo.id)) {
-        loadFirstPhotos().then(setFirsts, () => setFirsts((old) => old.filter((p) => p.id !== photo.id)));
+      if (firsts?.some((p) => p.id === photo.id)) {
+        loadFirstPhotos().then(setFirsts, () => setFirsts(null));
       }
     } catch {
       setViewing(null);
@@ -225,7 +228,12 @@ export default function ProgressPhotos() {
 
   const posePhotos = (photos ?? []).filter((p) => p.pose === compare);
   const latest = posePhotos[0] ?? null;
-  const first = firsts.find((p) => p.pose === compare) ?? posePhotos.at(-1) ?? null;
+  // Only the database's first photos, or the oldest one here once every photo is loaded, can
+  // be called First. Undefined while that isn't known.
+  const first =
+    firsts !== null || before === null
+      ? ((firsts ?? []).find((p) => p.pose === compare) ?? posePhotos.at(-1) ?? null)
+      : undefined;
 
   return (
     <ScrollView
@@ -237,42 +245,63 @@ export default function ProgressPhotos() {
         </Notice>
       ) : null}
 
-      <Section title="Today">
-        <View style={styles.row}>
-          {todays.map(({ pose, photo }) => {
-            const link = photo ? links.get(photo.path) : undefined;
-            const loading = uploading?.day === today && uploading.pose === pose.key;
-            return (
-              <Pressable
-                key={pose.key}
-                testID={`photo-slot-${pose.key}`}
-                accessibilityRole="button"
-                accessibilityLabel={
-                  photo ? `${pose.label} photo, ${dayMonth(photo.day)}` : `Add ${pose.label.toLowerCase()} photo`
-                }
-                disabled={!photos || loading}
-                onPress={() => (photo ? setViewing(photo) : setTarget({ day: today, pose: pose.key, replacing: null }))}
-                style={styles.slotWrap}>
-                <View style={[styles.slot, !photo && styles.emptySlot]}>
-                  {loading ? (
-                    <ActivityIndicator color={Colors.textSecondary} />
-                  ) : photo && link ? (
-                    <Image source={{ uri: link.url, cacheKey: photo.path }} style={styles.fill} contentFit="cover" />
-                  ) : photo ? (
-                    <Ionicons name="image-outline" size={28} color={Colors.textSecondary} />
-                  ) : (
-                    <Ionicons name="add" size={28} color={Colors.text} />
-                  )}
+      {photos === null ? (
+        error ? null : (
+          <Section title="Today">
+            <View style={styles.row} accessible accessibilityLabel="Loading" testID="photos-today-loading">
+              {POSES.map((pose) => (
+                <View key={pose.key} style={styles.slotWrap}>
+                  <View style={styles.slot}>
+                    <Skeleton height={0} radius={0} style={styles.fill} />
+                  </View>
+                  <Text variant="footnote" tone="secondary" style={styles.slotLabel}>
+                    {pose.label}
+                  </Text>
                 </View>
-                <Text variant="footnote" tone="secondary" style={styles.slotLabel}>
-                  {pose.label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-        <ErrorText>{problem}</ErrorText>
-      </Section>
+              ))}
+            </View>
+          </Section>
+        )
+      ) : (
+        <Section title="Today">
+          <View style={styles.row}>
+            {todays.map(({ pose, photo }) => {
+              const link = photo ? links.get(photo.path) : undefined;
+              const loading = uploading?.day === today && uploading.pose === pose.key;
+              return (
+                <Pressable
+                  key={pose.key}
+                  testID={`photo-slot-${pose.key}`}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    photo ? `${pose.label} photo, ${dayMonth(photo.day)}` : `Add ${pose.label.toLowerCase()} photo`
+                  }
+                  disabled={loading}
+                  onPress={() =>
+                    photo ? setViewing(photo) : setTarget({ day: today, pose: pose.key, replacing: null })
+                  }
+                  style={styles.slotWrap}>
+                  <View style={[styles.slot, !photo && styles.emptySlot]}>
+                    {loading ? (
+                      <ActivityIndicator color={Colors.textSecondary} />
+                    ) : photo && link ? (
+                      <Image source={{ uri: link.url, cacheKey: photo.path }} style={styles.fill} contentFit="cover" />
+                    ) : photo ? (
+                      <Ionicons name="image-outline" size={28} color={Colors.textSecondary} />
+                    ) : (
+                      <Ionicons name="add" size={28} color={Colors.text} />
+                    )}
+                  </View>
+                  <Text variant="footnote" tone="secondary" style={styles.slotLabel}>
+                    {pose.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          <ErrorText>{problem}</ErrorText>
+        </Section>
+      )}
 
       {photos === null ? (
         !error ? (
@@ -283,7 +312,14 @@ export default function ProgressPhotos() {
           <Section title="Compare">
             <Card style={{ gap: Spacing.gutter }}>
               <Segmented options={POSE_OPTIONS} value={compare} onChange={setCompare} />
-              {latest && first && first.id !== latest.id ? (
+              {first === undefined ? (
+                <Notice
+                  tone="danger"
+                  onCard
+                  action={{ label: 'Try again', onPress: refresh, loading: refreshing, testID: 'photos-first-retry' }}>
+                  Your first photos couldn’t be loaded.
+                </Notice>
+              ) : latest && first && first.id !== latest.id ? (
                 <View style={styles.row}>
                   {[first, latest].map((photo, i) => (
                     <Thumb

@@ -46,7 +46,7 @@ import {
   type Client,
   type ClientStatus,
 } from '@/lib/clients';
-import { confirm } from '@/lib/confirm';
+import { confirm, notice } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { useLeaveGuard } from '@/lib/leave-guard';
@@ -204,7 +204,7 @@ export default function ClientDetail() {
   // Says what archiving leaves behind (money owed, sessions still booked), so nothing is a surprise later.
   async function archive() {
     const first = client?.first_name ?? 'This client';
-    const [{ count }, owed] = await Promise.all([
+    const [{ count, error: countError }, owed] = await Promise.all([
       supabase
         .from('sessions')
         .select('id', { count: 'exact', head: true })
@@ -214,7 +214,12 @@ export default function ClientDetail() {
       // Everything owed, sessions and packs, in every currency (without a connection, the overview's figures).
       loadOwed(id).catch(() => null),
     ]);
-    const booked = count ?? 0;
+    // A confirm without these lines reads as "nothing left behind", so it waits until both are known.
+    if (countError || count == null || (!owed && !row)) {
+      notice(`Couldn’t check ${first}’s sessions and money`, 'Check your connection and try again.');
+      return;
+    }
+    const booked = count;
     const lines = [`${first} leaves your client list. Restore them any time from Archived, at the end of Clients.`];
     const currency = profile?.currency ?? 'ZAR';
     const totals = new Map<string, number>();

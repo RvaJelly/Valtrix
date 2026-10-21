@@ -22,6 +22,7 @@ import {
   Notice,
   ProgressBar,
   Section,
+  Skeleton,
   SkeletonRows,
   StatStrip,
   StatusPill,
@@ -96,6 +97,9 @@ export function ClientOverview({
 }) {
   const toast = useToast();
   const [sessions, setSessions] = useState<Sessions | null>(null);
+  // The last sessions load failed: a first load stays unknown (never "Nothing booked"), a reload keeps what was shown.
+  const [sessionsFailed, setSessionsFailed] = useState(false);
+  const [retryingSessions, setRetryingSessions] = useState(false);
   const [marking, setMarking] = useState(false);
   const [phoneSheet, setPhoneSheet] = useState(false);
   const [paying, setPaying] = useState(false);
@@ -142,11 +146,12 @@ export function ClientOverview({
         .limit(50),
     ]).then(([next, past, open]) => {
       if (id !== loads.current) return;
-      if (next.error || past.error) {
-        // A failed reload keeps what was shown.
-        setSessions((s) => s ?? { next: [], past: [], open: [] });
+      if (next.error || past.error || open.error) {
+        // A failed reload keeps what was shown; a failed first load says so.
+        setSessionsFailed(true);
         return;
       }
+      setSessionsFailed(false);
       setSessions({
         next: (next.data ?? []) as unknown as Session[],
         past: (past.data ?? []) as unknown as Session[],
@@ -185,7 +190,8 @@ export function ClientOverview({
     };
   }, []);
 
-  const booksInApp = selfBooking ?? row?.self_booking ?? true;
+  // Only what the database has said: unknown (null) until the overview row has come.
+  const booksInApp: boolean | null = selfBooking ?? (row ? row.self_booking : null);
   async function switchSelfBooking(next: boolean) {
     setSelfBooking(next);
     const { error } = await supabase.from('clients').update({ self_booking: next }).eq('id', client.id);
@@ -204,46 +210,46 @@ export function ClientOverview({
   const toMarkCount = sessions?.open.length ?? row?.open_sessions ?? 0;
   const listed = sessions ? [...sessions.next, ...sessions.past] : [];
 
+  // Until the overview row has come, each figure is a dash, read as loading (or as not loaded), never "None yet" or 0.
+  const unknown = (label: string) => ({
+    value: '–',
+    spoken:
+      rowLoad === 'loading'
+        ? `${label}: loading`
+        : rowLoad === 'failed'
+          ? `${label} couldn’t be loaded`
+          : `${label} not shown yet`,
+  });
+  const done = {
+    ...(row ? { value: row.sessions_done, spoken: `${row.sessions_done} sessions done` } : unknown('Done')),
+    label: 'Done',
+    onPress: () => router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id } }),
+  };
+  const noShows = {
+    ...(row
+      ? { value: row.no_shows, spoken: `${row.no_shows} no-shows, ${row.no_shows_30d} in the last 30 days` }
+      : unknown('No-shows')),
+    label: 'No-shows',
+    onPress: () => router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id, show: 'no_show' } }),
+  };
   const stats = linked
     ? [
+        done,
+        noShows,
         {
-          value: row?.sessions_done ?? '–',
-          label: 'Done',
-          spoken: `${row?.sessions_done ?? 0} sessions done`,
-          onPress: () => router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id } }),
-        },
-        {
-          value: row?.no_shows ?? '–',
-          label: 'No-shows',
-          spoken: `${row?.no_shows ?? 0} no-shows, ${row?.no_shows_30d ?? 0} in the last 30 days`,
-          onPress: () =>
-            router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id, show: 'no_show' } }),
-        },
-        {
-          ...lastWorkout(row?.last_workout_on ?? null, today),
+          ...(row ? lastWorkout(row.last_workout_on, today) : unknown('Last workout')),
           label: 'Last workout',
           onPress: () => onTab('plan'),
         },
         {
-          ...lastCheckIn(checkInWeek, checkedInAt, today),
+          ...(row ? lastCheckIn(checkInWeek, checkedInAt, today) : unknown('Last check-in')),
           label: 'Last check-in',
           onPress: () => onTab('progress'),
         },
       ]
     : [
-        {
-          value: row?.sessions_done ?? '–',
-          label: 'Done',
-          spoken: `${row?.sessions_done ?? 0} sessions done`,
-          onPress: () => router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id } }),
-        },
-        {
-          value: row?.no_shows ?? '–',
-          label: 'No-shows',
-          spoken: `${row?.no_shows ?? 0} no-shows, ${row?.no_shows_30d ?? 0} in the last 30 days`,
-          onPress: () =>
-            router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id, show: 'no_show' } }),
-        },
+        done,
+        noShows,
         {
           value: price.cents == null ? '–' : price.cents === 0 ? 'Free' : formatMoney(price.cents, currency),
           label: 'Price',
@@ -267,6 +273,11 @@ export function ClientOverview({
     setRetrying(true);
     await onRetry();
     setRetrying(false);
+  }
+  async function retrySessions() {
+    setRetryingSessions(true);
+    await loadSessions();
+    setRetryingSessions(false);
   }
   const owed = row?.owed_cents ?? 0;
   const owedLine = row ? owedWords(itemCount(row.owed_count), row.owed_since, row.owed_other) : '';
@@ -427,7 +438,20 @@ export function ClientOverview({
       {moneySection}
 
       <Section title="Next session">
-        {!sessions ? (
+        {!sessions && sessionsFailed ? (
+          <View testID="overview-sessions-failed">
+            <Notice
+              tone="danger"
+              action={{
+                label: 'Try again',
+                onPress: retrySessions,
+                loading: retryingSessions,
+                testID: 'overview-sessions-retry',
+              }}>
+              {`${first}’s sessions couldn’t be loaded.`}
+            </Notice>
+          </View>
+        ) : !sessions ? (
           <Group>
             <SkeletonRows count={1} />
           </Group>
@@ -504,7 +528,7 @@ export function ClientOverview({
         </Section>
       ) : null}
 
-      {sessions && !listed.length ? null : (
+      {(sessions && !listed.length) || (!sessions && sessionsFailed) ? null : (
         <Section
           title="Sessions"
           action={{
@@ -585,7 +609,21 @@ export function ClientOverview({
             compact
           />
           {healthRow}
-          {linked && bookingOn && !archived ? (
+          {linked && bookingOn && !archived && !paused && booksInApp == null && rowLoad === 'loading' ? (
+            // Whether they book stays unsaid, and the switch away, until the overview row says.
+            <ListRow
+              title="Books in Voltrix"
+              subtitle={
+                <View style={{ marginTop: Spacing.one }}>
+                  <Skeleton width="70%" height={10} radius={5} />
+                </View>
+              }
+              leading={<IconTile icon="calendar-number-outline" />}
+              accessibilityLabel="Books in Voltrix: loading"
+              testID="overview-self-booking-loading"
+              compact
+            />
+          ) : linked && bookingOn && !archived && (paused || booksInApp != null) ? (
             <ListRow
               title="Books in Voltrix"
               subtitle={
@@ -600,7 +638,7 @@ export function ClientOverview({
               trailing={
                 <Toggle
                   accessibilityLabel="Books in Voltrix"
-                  value={booksInApp && !paused}
+                  value={!!booksInApp && !paused}
                   disabled={paused}
                   onValueChange={switchSelfBooking}
                   testID="overview-self-booking"

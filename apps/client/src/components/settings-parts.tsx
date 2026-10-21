@@ -13,6 +13,7 @@ import {
   Group,
   IconTile,
   ListRow,
+  Notice,
   Section,
   Segmented,
   SkeletonRows,
@@ -64,6 +65,27 @@ export function SettingsPage({ children }: PropsWithChildren) {
         {children}
       </ScrollView>
     </KeyboardAvoidingView>
+  );
+}
+
+// Stands in for a page that needs the profile while it isn't loaded (no signal when the app opened): a notice with
+// Try again. `what` names it: "Your profile couldn't be loaded."
+export function ProfileWait({ what }: { what: string }) {
+  const { refreshProfile } = useAuth();
+  const [busy, setBusy] = useState(false);
+  async function retry() {
+    setBusy(true);
+    await refreshProfile();
+    setBusy(false);
+  }
+  return (
+    <View testID="profile-wait-failed">
+      <Notice
+        tone="danger"
+        action={{ label: 'Try again', onPress: retry, loading: busy, testID: 'profile-wait-retry' }}>
+        {`${what} couldn’t be loaded.`}
+      </Notice>
+    </View>
   );
 }
 
@@ -413,15 +435,27 @@ export function AppearancePickers() {
 
 export function BlockedList() {
   const [blocked, setBlocked] = useState<Blocked[] | null>(null);
+  // The list couldn't be loaded: never "No one blocked".
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const toast = useToast();
 
   useEffect(() => {
-    loadBlocked()
-      .then(setBlocked)
-      .catch(() => setBlocked([]));
-  }, []);
+    let alive = true;
+    loadBlocked().then(
+      (list) => {
+        if (alive) setBlocked(list);
+      },
+      () => {
+        if (alive) setFailed(true);
+      },
+    );
+    return () => {
+      alive = false;
+    };
+  }, [attempt]);
 
   async function unblock(person: Blocked) {
     setError(null);
@@ -436,6 +470,21 @@ export function BlockedList() {
     setBusy(null);
   }
 
+  if (failed)
+    return (
+      <Notice
+        tone="danger"
+        action={{
+          label: 'Try again',
+          onPress: () => {
+            setFailed(false);
+            setAttempt((n) => n + 1);
+          },
+          testID: 'blocked-retry',
+        }}>
+        Your blocked list couldn’t be loaded.
+      </Notice>
+    );
   if (!blocked) return <SkeletonRows count={2} avatar />;
   return (
     <View style={{ gap: Spacing.two }}>

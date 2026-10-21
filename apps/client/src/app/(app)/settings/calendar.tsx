@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
 import { CalendarLinkPage } from '@/components/calendar-link-page';
-import { SettingsPage } from '@/components/settings-parts';
+import { ProfileWait, SettingsPage } from '@/components/settings-parts';
 import { Notice } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 
@@ -10,7 +10,14 @@ import { useAuth } from '@/lib/auth';
 // their own training), so it is managed there: a new link or Turn off here would change it in Coach too.
 export default function CalendarLinkSettings() {
   const { profile } = useAuth();
-  if (profile?.role === 'trainer') {
+  // Until the profile says who this is, neither page shows: a trainer must never get the client one.
+  if (!profile)
+    return (
+      <SettingsPage>
+        <ProfileWait what="Your calendar link" />
+      </SettingsPage>
+    );
+  if (profile.role === 'trainer') {
     return (
       <SettingsPage>
         <View testID="calendar-in-coach">

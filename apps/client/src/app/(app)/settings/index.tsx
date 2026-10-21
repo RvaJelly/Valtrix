@@ -71,7 +71,7 @@ export default function Settings() {
     }, []),
   );
 
-  const rows: { icon: IconName; title: string; subtitle: string; href: Href; testID?: string; badge?: number }[] = [
+  const rows: { icon: IconName; title: string; subtitle?: string; href: Href; testID?: string; badge?: number }[] = [
     ...(health !== undefined
       ? [
           {
@@ -88,8 +88,14 @@ export default function Settings() {
           {
             icon: 'link-outline' as const,
             title: 'Calendar link',
-            // A trainer's link is the one in Voltrix Coach.
-            subtitle: profile?.role === 'trainer' ? 'In Voltrix Coach' : calendarOn ? 'On' : 'Off',
+            // A trainer's link is the one in Voltrix Coach. Nothing until the profile says which.
+            subtitle: !profile
+              ? undefined
+              : profile.role === 'trainer'
+                ? 'In Voltrix Coach'
+                : calendarOn
+                  ? 'On'
+                  : 'Off',
             href: '/settings/calendar' as const,
             testID: 'settings-calendar',
           },

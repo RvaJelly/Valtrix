@@ -32,7 +32,7 @@ import { confirm } from '@/lib/confirm';
 import { weekdayDayMonth } from '@/lib/days';
 import { saveError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
-import { DEFAULT_TARGETS, logHabit, newer, type HabitDay } from '@/lib/habits';
+import { logHabit, newer, type HabitDay } from '@/lib/habits';
 import { isoWeekday, trainerLabel, type PlanItem } from '@/lib/plan';
 import { dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';
@@ -67,7 +67,8 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
   const [waterError, setWaterError] = useState<string | null>(null);
 
   const habits = added && added.day === today.day ? newer(today.habits, added) : today.habits;
-  const targets = today.targets ?? DEFAULT_TARGETS;
+  // Null when the person's own targets couldn't be loaded: the tiles then show no goal (never the defaults).
+  const targets = today.targets;
   const active = today.active;
   const due = today.plan?.due ?? [];
   const weekday = isoWeekday(new Date());
@@ -86,7 +87,7 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
     logHabit(day, 'water', waterStep(unit)).then(
       (row) => {
         setAdded((prev) => (prev && prev.day === row.day ? newer(prev, row) : row));
-        if (before < targets.water_ml && row.water_ml >= targets.water_ml) haptic.success();
+        if (targets && before < targets.water_ml && row.water_ml >= targets.water_ml) haptic.success();
         if (day !== today.day) onChanged();
       },
       () => setWaterError('Couldn’t add water. Check your connection.'),
@@ -94,12 +95,14 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
   }
 
   const water = habits ? formatNumber(waterValue(habits.water_ml, unit)) : '–';
-  const waterGoal = `${formatNumber(waterValue(targets.water_ml, unit))} ${waterUnit(unit)}`;
+  const waterGoal = targets ? `${formatNumber(waterValue(targets.water_ml, unit))} ${waterUnit(unit)}` : null;
   const steps = habits ? formatNumber(habits.steps) : '–';
   // A dash rather than "Not logged", which doesn't fit a narrow tile on a phone's browser.
   const sleepMinutes = habits?.sleep_minutes ?? null;
   const sleep = sleepMinutes === null ? '–' : formatSleep(sleepMinutes);
-  const sleepGoal = formatSleep(targets.sleep_minutes);
+  const sleepGoal = targets ? formatSleep(targets.sleep_minutes) : null;
+  const stepsGoal = targets ? formatNumber(targets.steps) : null;
+  const of = (goal: string | null) => (goal ? ` of ${goal}` : '');
   const stepLabel = unit === 'lb' ? '8 oz' : '250 ml';
   const waterTile = (
     <HabitTile
@@ -107,8 +110,8 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
       title="Water"
       value={water}
       goal={waterGoal}
-      share={habits ? habits.water_ml / targets.water_ml : 0}
-      label={`Water, ${water} of ${waterGoal}`}>
+      share={habits && targets ? habits.water_ml / targets.water_ml : 0}
+      label={`Water, ${water}${of(waterGoal)}`}>
       <Button
         title={`+${stepLabel}`}
         variant="secondary"
@@ -125,9 +128,9 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
       icon="footsteps-outline"
       title="Steps"
       value={steps}
-      goal={formatNumber(targets.steps)}
-      share={habits ? habits.steps / targets.steps : 0}
-      label={`Steps, ${steps} of ${formatNumber(targets.steps)}`}
+      goal={stepsGoal}
+      share={habits && targets ? habits.steps / targets.steps : 0}
+      label={`Steps, ${steps}${of(stepsGoal)}`}
     />
   );
   const sleepTile = (
@@ -136,8 +139,8 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
       title="Sleep"
       value={sleep}
       goal={sleepGoal}
-      share={sleepMinutes ? sleepMinutes / targets.sleep_minutes : 0}
-      label={`Sleep, ${sleepMinutes !== null ? sleep : 'not logged'} of ${sleepGoal}`}
+      share={sleepMinutes && targets ? sleepMinutes / targets.sleep_minutes : 0}
+      label={`Sleep, ${sleepMinutes !== null ? sleep : 'not logged'}${of(sleepGoal)}`}
     />
   );
   const checkIn = hasTrainers && today.checkIns?.checkedIn === false && (weekday >= 5 || weekday === 1);
@@ -421,8 +424,9 @@ function HabitTile({
   icon: IconName;
   title: string;
   value: string;
-  // Smaller, under the value: "750" over "/ 2 500 ml".
-  goal?: string;
+  // Smaller, under the value: "750" over "/ 2 500 ml". Null when the person's goal couldn't be loaded (the tile keeps
+  // its height).
+  goal: string | null;
   share: number;
   label: string;
   // A button of its own under the tile (the water quick add), outside the tile's button so

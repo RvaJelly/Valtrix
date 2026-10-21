@@ -15,6 +15,7 @@ import {
   IconButton,
   IconTile,
   ListRow,
+  Notice,
   Section,
   SearchField,
   SkeletonRows,
@@ -24,7 +25,6 @@ import {
 } from '@/components/ui';
 import { Colors, Spacing, Tabular } from '@/constants/theme';
 import { fullName, shownStatusOf, type AppStatus } from '@/lib/clients';
-import { plainError } from '@/lib/errors';
 import { dayMonth, shortDate } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { addDaysTo, cutDate, daysPerWeek, mondayOf, startChoices } from '@/lib/plan-dates';
@@ -108,8 +108,12 @@ type ProgramRow = {
 
 // The trainer's programs, then the Voltrix program templates.
 export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => void }) {
+  // Null until loaded; a failed read keeps what was there (nothing on a first load) and says so.
   const [programs, setPrograms] = useState<ProgramRow[] | null>(null);
   const [templates, setTemplates] = useState<Template[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
   const [search, setSearch] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [using, setUsing] = useState<string | null>(null);
@@ -126,14 +130,15 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
         .order('position'),
     ]).then(([own, voltrix]) => {
       if (!alive) return;
-      if (own.error) setError(plainError(own.error));
-      setPrograms((own.data ?? []) as ProgramRow[]);
-      setTemplates((voltrix.data ?? []) as Template[]);
+      if (!own.error) setPrograms((own.data ?? []) as ProgramRow[]);
+      if (!voltrix.error) setTemplates((voltrix.data ?? []) as Template[]);
+      setFailed(!!own.error || !!voltrix.error);
+      setLoading(false);
     });
     return () => {
       alive = false;
     };
-  }, []);
+  }, [attempt]);
 
   async function pickTemplate(t: Template) {
     setUsing(t.id);
@@ -155,8 +160,24 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
     <View style={{ gap: Spacing.three }}>
       <SearchField value={search} onChangeText={setSearch} placeholder="Search programs" />
       <ErrorText>{error}</ErrorText>
+      {failed ? (
+        <Notice
+          tone="danger"
+          onCard
+          action={{
+            label: 'Try again',
+            onPress: () => {
+              setLoading(true);
+              setAttempt((n) => n + 1);
+            },
+            loading,
+            testID: 'give-programs-retry',
+          }}>
+          {programs ? 'Voltrix templates couldn’t be loaded.' : 'Your programs couldn’t be loaded.'}
+        </Notice>
+      ) : null}
       {!programs ? (
-        showSkeleton ? (
+        showSkeleton && !failed ? (
           <SkeletonRows count={4} />
         ) : null
       ) : (
@@ -180,7 +201,7 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
             </Group>
           ) : programs.length ? null : (
             <Text variant="callout" tone="secondary">
-              No programs yet. Start from a Voltrix template below.
+              {templates?.length ? 'No programs yet. Start from a Voltrix template below.' : 'No programs yet.'}
             </Text>
           )}
           {theirs.length ? (
@@ -220,9 +241,12 @@ type ClientRow = {
 
 // Active clients to choose from.
 export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice) => void; title?: string }) {
+  // Null until loaded: a failed read says so, never "No active clients".
   const [clients, setClients] = useState<ClientRow[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
   const [search, setSearch] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const showSkeleton = useDelayed(300);
 
   useEffect(() => {
@@ -234,13 +258,14 @@ export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice)
       .order('first_name')
       .then(({ data, error }) => {
         if (!alive) return;
-        if (error) setError(plainError(error));
-        setClients((data ?? []) as ClientRow[]);
+        if (!error) setClients((data ?? []) as ClientRow[]);
+        setFailed(!!error);
+        setLoading(false);
       });
     return () => {
       alive = false;
     };
-  }, []);
+  }, [attempt]);
 
   const term = search.trim().toLowerCase();
   const shown = (clients ?? []).filter((c) => !term || fullName(c).toLowerCase().includes(term));
@@ -252,9 +277,24 @@ export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice)
         </Text>
       ) : null}
       <SearchField value={search} onChangeText={setSearch} placeholder="Search clients" />
-      <ErrorText>{error}</ErrorText>
+      {failed ? (
+        <Notice
+          tone="danger"
+          onCard
+          action={{
+            label: 'Try again',
+            onPress: () => {
+              setLoading(true);
+              setAttempt((n) => n + 1);
+            },
+            loading,
+            testID: 'give-clients-retry',
+          }}>
+          Your clients couldn’t be loaded.
+        </Notice>
+      ) : null}
       {!clients ? (
-        showSkeleton ? (
+        showSkeleton && !failed ? (
           <SkeletonRows count={4} avatar />
         ) : null
       ) : clients.length === 0 ? (
@@ -316,7 +356,11 @@ function StartForm({
   const [start, setStart] = useState(choices[0]);
   const [picking, setPicking] = useState(false);
   const [endCurrent, setEndCurrent] = useState(true);
+  // What the client is on now: null until both reads have answered, so Give waits for the End switch.
   const [running, setRunning] = useState<Running | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -327,6 +371,8 @@ function StartForm({
       supabase.from('plan_items').select('id, starts_on, ends_on').eq('client_id', client.id).is('assignment_id', null),
     ]).then(([a, s]) => {
       if (!alive) return;
+      setLoading(false);
+      if (a.error || s.error) return setLoadFailed(true);
       setRunning({
         assignments: (a.data ?? []) as Running['assignments'],
         singles: (s.data ?? []) as Running['singles'],
@@ -335,7 +381,7 @@ function StartForm({
     return () => {
       alive = false;
     };
-  }, [client.id]);
+  }, [client.id, attempt]);
 
   const cut = cutDate(start, today);
   // What ends on the cut: running past it and started by then. Programs starting on or after the
@@ -389,6 +435,7 @@ function StartForm({
   }
 
   async function give() {
+    if (!running) return;
     setBusy(true);
     setError(null);
     try {
@@ -448,7 +495,30 @@ function StartForm({
         ) : null}
       </View>
 
-      {anyEnding ? (
+      {!running ? (
+        loadFailed ? (
+          <Notice
+            tone="danger"
+            onCard
+            action={{
+              label: 'Try again',
+              onPress: () => {
+                setLoading(true);
+                setAttempt((n) => n + 1);
+              },
+              loading,
+              testID: 'give-current-retry',
+            }}>
+            {`${client.first_name}’s plan couldn’t be loaded.`}
+          </Notice>
+        ) : (
+          <View testID="give-current-loading">
+            <Group style={{ backgroundColor: Colors.tint }}>
+              <SkeletonRows count={1} />
+            </Group>
+          </View>
+        )
+      ) : anyEnding ? (
         <View style={{ gap: Spacing.two }}>
           <Pressable
             onPress={() => setEndCurrent((v) => !v)}
@@ -485,7 +555,13 @@ function StartForm({
 
       <View style={{ gap: Spacing.tight }}>
         <ErrorText>{error}</ErrorText>
-        <Button title={`Give to ${client.first_name}`} onPress={give} loading={busy} testID="give-confirm" />
+        <Button
+          title={`Give to ${client.first_name}`}
+          onPress={give}
+          loading={busy}
+          disabled={!running}
+          testID="give-confirm"
+        />
       </View>
     </View>
   );

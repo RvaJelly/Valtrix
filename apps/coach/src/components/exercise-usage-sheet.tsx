@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { Sheet } from '@/components/sheet';
-import { Group, IconTile, ListRow, SkeletonRows, Text } from '@/components/ui';
+import { Group, IconTile, ListRow, Notice, SkeletonRows, Text } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
 import { supabase } from '@/lib/supabase';
 
@@ -29,6 +29,17 @@ export function ExerciseUsageSheet({
   onClose: () => void;
 }) {
   const [uses, setUses] = useState<Use[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  // Each opening looks again: the list from last time may have changed since.
+  const [wasOpen, setWasOpen] = useState(visible);
+  if (visible !== wasOpen) {
+    setWasOpen(visible);
+    if (visible) {
+      setUses(null);
+      setFailed(false);
+    }
+  }
 
   useEffect(() => {
     if (!visible || !exerciseId) return;
@@ -38,8 +49,9 @@ export function ExerciseUsageSheet({
       .select('workout_id, workouts(name, client_id, program_id, clients(first_name), programs(name))')
       .eq('exercise_id', exerciseId)
       .limit(20)
-      .then(({ data }) => {
+      .then(({ data, error }) => {
         if (!alive) return;
+        if (error) return setFailed(true);
         const seen = new Set<string>();
         setUses(
           ((data ?? []) as unknown as Use[]).filter((u) => {
@@ -52,7 +64,7 @@ export function ExerciseUsageSheet({
     return () => {
       alive = false;
     };
-  }, [visible, exerciseId]);
+  }, [visible, exerciseId, attempt]);
 
   function where(u: Use) {
     const w = u.workouts;
@@ -67,7 +79,21 @@ export function ExerciseUsageSheet({
         <Text variant="callout" tone="secondary">
           Remove it from these workouts first, then delete it.
         </Text>
-        {!uses ? (
+        {failed ? (
+          <Notice
+            tone="danger"
+            onCard
+            action={{
+              label: 'Try again',
+              onPress: () => {
+                setFailed(false);
+                setAttempt((n) => n + 1);
+              },
+              testID: 'exercise-usage-retry',
+            }}>
+            Couldn’t check where it’s used.
+          </Notice>
+        ) : !uses ? (
           <SkeletonRows count={3} />
         ) : (
           <Group style={{ backgroundColor: Colors.tint }}>

@@ -108,7 +108,8 @@ export default function ProgramPage() {
     const found = p.data as Program;
     setProgram(found);
     setSlots((s.data ?? []) as unknown as Slot[]);
-    setClients(new Set(((a.data ?? []) as { client_id: string }[]).map((r) => r.client_id)).size);
+    // A failed count keeps the one shown: no count is never "on no clients".
+    if (!a.error) setClients(new Set(((a.data ?? []) as { client_id: string }[]).map((r) => r.client_id)).size);
     if (!filled.current) {
       filled.current = true;
       setName(found.name);

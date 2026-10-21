@@ -13,6 +13,7 @@ import {
   Group,
   IconTile,
   ListRow,
+  Notice,
   SearchField,
   Section,
   SkeletonRows,
@@ -20,7 +21,6 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
-import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { duplicateWorkout, giveWorkout } from '@/lib/programs';
 import { addFailure } from '@/lib/save-error';
@@ -188,8 +188,12 @@ export function WorkoutPicker({
   onClose: () => void;
   program?: string;
 }) {
+  // Null until loaded; a failed read keeps what was there (nothing on a first load) and says so.
   const [workouts, setWorkouts] = useState<LibraryWorkout[] | null>(null);
-  const [templates, setTemplates] = useState<Template[]>([]);
+  const [templates, setTemplates] = useState<Template[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
   const [search, setSearch] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [using, setUsing] = useState<string | null>(null);
@@ -206,14 +210,15 @@ export function WorkoutPicker({
         .order('position'),
     ]).then(([own, voltrix]) => {
       if (!alive) return;
-      if (own.error) setError(plainError(own.error));
-      setWorkouts((own.data ?? []) as unknown as LibraryWorkout[]);
-      setTemplates((voltrix.data ?? []) as Template[]);
+      if (!own.error) setWorkouts((own.data ?? []) as unknown as LibraryWorkout[]);
+      if (!voltrix.error) setTemplates((voltrix.data ?? []) as Template[]);
+      setFailed(!!own.error || !!voltrix.error);
+      setLoading(false);
     });
     return () => {
       alive = false;
     };
-  }, []);
+  }, [attempt]);
 
   async function pickTemplate(t: Template) {
     setUsing(t.id);
@@ -249,7 +254,7 @@ export function WorkoutPicker({
 
   const term = search.trim().toLowerCase();
   const mine = (workouts ?? []).filter((w) => !term || w.name.toLowerCase().includes(term));
-  const theirs = templates.filter((t) => !term || t.name.toLowerCase().includes(term));
+  const theirs = (templates ?? []).filter((t) => !term || t.name.toLowerCase().includes(term));
   return (
     <View style={{ gap: Spacing.three }}>
       {program ? (
@@ -266,13 +271,29 @@ export function WorkoutPicker({
       ) : null}
       <SearchField value={search} onChangeText={setSearch} placeholder="Search workouts" />
       <ErrorText>{error}</ErrorText>
+      {failed ? (
+        <Notice
+          tone="danger"
+          onCard
+          action={{
+            label: 'Try again',
+            onPress: () => {
+              setLoading(true);
+              setAttempt((n) => n + 1);
+            },
+            loading,
+            testID: 'add-workouts-retry',
+          }}>
+          {workouts ? 'Voltrix templates couldn’t be loaded.' : 'Your workouts couldn’t be loaded.'}
+        </Notice>
+      ) : null}
       {!workouts ? (
-        showSkeleton ? (
+        showSkeleton && !failed ? (
           <SkeletonRows count={4} />
         ) : null
       ) : (
         <>
-          {workouts.length === 0 && !theirs.length && !program ? (
+          {workouts.length === 0 && templates && !theirs.length && !program ? (
             <EmptyState
               compact
               icon="barbell-outline"

@@ -137,7 +137,8 @@ export default function Programs() {
         .order('position'),
     ]);
     if (id !== loads.current) return;
-    if (workouts.error) return setFailed(true);
+    // Every list comes from round 2, so any failed read is a failure: what was shown stays, never "No programs yet".
+    if (workouts.error || programs.error || templates.error || assignments.error) return setFailed(true);
     const clients = new Map<string, Set<string>>();
     for (const a of (assignments.data ?? []) as { program_id: string | null; client_id: string }[]) {
       if (!a.program_id) continue;
@@ -145,11 +146,10 @@ export default function Programs() {
     }
     setFailed(false);
     setData({
-      // An older database has no programs or templates yet: those segments are just empty.
-      programs: programs.error ? [] : ((programs.data ?? []) as ProgramRow[]),
+      programs: (programs.data ?? []) as ProgramRow[],
       onProgram: new Map([...clients].map(([k, v]) => [k, v.size])),
       workouts: (workouts.data ?? []) as unknown as WorkoutRow[],
-      templates: templates.error ? [] : ((templates.data ?? []) as Template[]),
+      templates: (templates.data ?? []) as Template[],
     });
   }, []);
 
@@ -238,7 +238,9 @@ export default function Programs() {
         </View>
 
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
+          <Notice
+            tone="danger"
+            action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'programs-retry' }}>
             {data ? 'Couldn’t refresh your programs.' : 'Your programs couldn’t be loaded.'}
           </Notice>
         ) : null}

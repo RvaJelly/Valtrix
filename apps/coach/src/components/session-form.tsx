@@ -27,6 +27,7 @@ import {
   ListRow,
   Notice,
   SearchField,
+  Skeleton,
   SkeletonRows,
   Text,
   TextField,
@@ -138,7 +139,10 @@ export function SessionForm({
   children,
 }: Props) {
   const initialStart = initial?.starts_at ? new Date(initial.starts_at) : null;
+  // Null until loaded: a failed read says so, never "no active clients".
   const [clients, setClients] = useState<ClientChoice[] | null>(null);
+  const [clientsFailed, setClientsFailed] = useState(false);
+  const [clientsLoad, setClientsLoad] = useState(0);
   const [who, setWho] = useState<string | null>(initial?.client_id ?? (initial?.title ? NO_CLIENT : null));
   const [picking, setPicking] = useState(false);
   const [title, setTitle] = useState(initial?.title ?? '');
@@ -155,7 +159,9 @@ export function SessionForm({
   // Booking: empty until typed. Editing: the price the session keeps.
   const [price, setPrice] = useState(editing ? moneyInput(initial?.price_cents ?? null) : '');
   const [priceTouched, setPriceTouched] = useState(false);
-  const [dayBookings, setDayBookings] = useState<Session[] | null>(null);
+  // The day's other bookings: null while they load, 'failed' when they couldn't be checked.
+  const [dayBookings, setDayBookings] = useState<Session[] | null | 'failed'>(null);
+  const [dayLoad, setDayLoad] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // Repeat every week (booking only).
@@ -165,32 +171,51 @@ export function SessionForm({
   const [untilPicked, setUntilPicked] = useState<string | null>(null);
   const [untilOpen, setUntilOpen] = useState(false);
   const [pickingUntil, setPickingUntil] = useState(false);
-  const [clashes, setClashes] = useState<Clash[] | null>(null);
+  // The clash check's answer and what it was asked about: 'failed' when the check couldn't be done, 'missing' on an
+  // older database that can't check. Only a real answer for what is shown says "No clashes".
+  const [clashAnswer, setClashAnswer] = useState<{ key: string; value: Clash[] | 'failed' | 'missing' } | null>(null);
+  const [clashTries, setClashTries] = useState(0);
   const [showClashes, setShowClashes] = useState(false);
   const [bookAnyway, setBookAnyway] = useState(false);
-  const clashLoads = useRef(0);
-  // The picked client's packs, read once per client (booking only).
-  const [packs, setPacks] = useState<{ client: string; list: Pack[] } | null>(null);
+  // The picked client's packs, read once per client (booking only); 'failed' when they couldn't be read.
+  const [packs, setPacks] = useState<{ client: string; list: Pack[] | 'failed' } | null>(null);
+  const [packsLoad, setPacksLoad] = useState(0);
 
   useEffect(() => {
+    let live = true;
     supabase
       .from('clients')
       .select('id, first_name, last_name, session_price_cents')
       .eq('status', 'active')
       .order('first_name')
-      .then(({ data }) => setClients((data as ClientChoice[]) ?? []));
-  }, []);
+      .then(({ data, error }) => {
+        if (!live) return;
+        setClientsFailed(!!error);
+        if (!error) setClients((data as ClientChoice[]) ?? []);
+      });
+    return () => {
+      live = false;
+    };
+  }, [clientsLoad]);
 
   // The day's other bookings, to warn about double-booking.
   useEffect(() => {
+    let live = true;
     supabase
       .from('sessions')
       .select(SESSION_COLUMNS)
       .eq('status', 'scheduled')
       .gte('starts_at', day.toISOString())
       .lt('starts_at', addDays(day, 1).toISOString())
-      .then(({ data }) => setDayBookings(((data as unknown as Session[]) ?? []).filter((s) => s.id !== initial?.id)));
-  }, [day, initial?.id]);
+      .then(({ data, error }) => {
+        if (!live) return;
+        setDayBookings(error ? 'failed' : ((data as unknown as Session[]) ?? []).filter((s) => s.id !== initial?.id));
+      });
+    return () => {
+      live = false;
+    };
+  }, [day, initial?.id, dayLoad]);
+  const known = Array.isArray(dayBookings) ? dayBookings : null;
 
   // ---------- Repeat every week ----------
 
@@ -206,29 +231,36 @@ export function SessionForm({
       : untilChoice === 'pick'
         ? untilPicked
         : untilDay(firstDay, Number(untilChoice.slice(1)));
-  const clashDays = [...new Set((clashes ?? []).map((c) => c.day))];
+  const repeatOn = !!repeatable && !editing && repeat;
+  const startIso = startsAt?.toISOString() ?? null;
+  // The repeat's clashes for the day, time, length and Until shown: 'loading' until their answer comes.
+  const clashKey = repeatOn && startIso ? `${startIso} ${minutes} ${until ?? ''} ${clashTries}` : null;
+  const clashes = !clashKey ? null : clashAnswer?.key === clashKey ? clashAnswer.value : 'loading';
+  const found = Array.isArray(clashes) ? clashes : [];
+  const clashDays = [...new Set(found.map((c) => c.day))];
   const skip = bookAnyway ? [] : clashDays;
   const count = seriesCount(firstDay, until, today, skip);
   const phoneZone = deviceZone();
   const otherZone = !!phoneZone && !sameZone(phoneZone, zone);
-  const repeatOn = !!repeatable && !editing && repeat;
-  const startIso = startsAt?.toISOString() ?? null;
 
-  // The clashes of the next 12 weeks, 400 ms after the day, time, length or Until last changed.
+  // The clashes of the next 12 weeks, 400 ms after the day, time, length or Until last changed. Until the answer
+  // for what is shown comes, the form says it is checking and doesn't book.
   useEffect(() => {
-    if (!repeatOn || !startIso) return;
-    const id = ++clashLoads.current;
+    if (!clashKey || !startIso) return;
+    let live = true;
     const timer = setTimeout(() => {
-      repeatClashes(new Date(startIso), minutes, until)
-        .then((found) => {
-          if (id === clashLoads.current) setClashes(found);
-        })
-        .catch(() => {
-          if (id === clashLoads.current) setClashes([]);
-        });
+      repeatClashes(new Date(startIso), minutes, until).then(
+        (answer) => live && setClashAnswer({ key: clashKey, value: answer ?? 'missing' }),
+        () => live && setClashAnswer({ key: clashKey, value: 'failed' }),
+      );
     }, 400);
-    return () => clearTimeout(timer);
-  }, [minutes, repeatOn, startIso, until]);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [clashKey, minutes, startIso, until]);
+  // Booking every week waits for the clash check of the time shown (none is needed before a time is picked).
+  const clashWait = repeatOn && !!startIso && (clashes === null || clashes === 'loading' || clashes === 'failed');
 
   // The client's packs, for the price line.
   const packClient = !editing && who && who !== NO_CLIENT ? who : null;
@@ -237,11 +269,19 @@ export function SessionForm({
     let live = true;
     loadPacks(packClient)
       .then((list) => live && setPacks({ client: packClient, list }))
-      .catch(() => live && setPacks({ client: packClient, list: [] }));
+      .catch(() => live && setPacks({ client: packClient, list: 'failed' }));
     return () => {
       live = false;
     };
-  }, [packClient]);
+  }, [packClient, packsLoad]);
+  // Until the packs are known, the price says nothing about what the database will charge.
+  const packState = !packClient
+    ? 'none'
+    : packs?.client !== packClient
+      ? 'loading'
+      : packs.list === 'failed'
+        ? 'failed'
+        : 'ready';
 
   const clientName =
     who === NO_CLIENT
@@ -249,30 +289,35 @@ export function SessionForm({
       : (() => {
           const c = clients?.find((x) => x.id === who);
           // A paused or archived client stays on their own session while it is edited.
-          return c ? fullName(c) : who ? 'Current client' : null;
+          return c ? fullName(c) : who && clients ? 'Current client' : null;
         })();
+  // A client is chosen but the list with their name hasn't come yet.
+  const nameLoading = !!who && who !== NO_CLIENT && !clients;
 
   const times = time && !START_TIMES.includes(time) ? [...START_TIMES, time].sort() : START_TIMES;
-  const scrollTo = time ?? (dayBookings ? sensibleTime(day, Number(duration ?? 60), dayBookings) : null);
+  const scrollTo = time ?? (known ? sensibleTime(day, Number(duration ?? 60), known) : null);
 
   const mine =
     time && duration ? { starts_at: combine(day, time).toISOString(), duration_minutes: Number(duration) } : null;
-  const clash = mine ? ((dayBookings ?? []).find((s) => overlaps(mine, s)) ?? null) : null;
+  const clash = mine && known ? (known.find((s) => overlaps(mine, s)) ?? null) : null;
 
   const parsedPrice = parseMoney(price, currency);
   const picked = clients?.find((x) => x.id === who) ?? null;
   // What the database will use when no price is typed. The field shows the currency, so only the amount.
   const amount = (cents: number) => (cents === 0 ? 'Free' : moneyInput(cents));
-  const pack = packClient && packs?.client === packClient ? packFor(packs.list, firstDay) : null;
+  const pack =
+    packClient && packs?.client === packClient && packs.list !== 'failed' ? packFor(packs.list, firstDay) : null;
   const pricePlaceholder = pack
     ? `From ${picked?.first_name ?? 'their'}’s pack`
     : editing && (priceTouched || who === initial?.client_id)
       ? 'No price'
-      : picked?.session_price_cents != null
-        ? `${amount(picked.session_price_cents)} · ${picked.first_name}’s price`
-        : usual != null
-          ? `${amount(usual)} · your usual price`
-          : 'No price set';
+      : packState === 'loading' || packState === 'failed' || !clients
+        ? 'Price'
+        : picked?.session_price_cents != null
+          ? `${amount(picked.session_price_cents)} · ${picked.first_name}’s price`
+          : usual != null
+            ? `${amount(usual)} · your usual price`
+            : 'No price set';
 
   // The price to send, if any: a typed one; on an edit, a cleared one (null), or null for a new client
   // so the database prices it for them.
@@ -291,6 +336,7 @@ export function SessionForm({
     if (!time) return setError('Pick a start time.');
     if (who !== NO_CLIENT && parsedPrice.error) return setError(parsedPrice.error);
     if (repeatOn && untilChoice === 'pick' && !untilPicked) return setError('Pick the last day of the repeat.');
+    if (clashWait) return setError('Checking for clashes. Try again in a moment.');
     if (repeatOn && count === 0)
       return setError('Every week clashes with something else. Pick another time, or book them anyway.');
     setBusy(true);
@@ -317,9 +363,18 @@ export function SessionForm({
 
   const button = (
     <Button
-      title={repeatOn ? (count === 1 ? 'Book 1 session' : `Book ${count} sessions`) : submitLabel}
+      title={
+        repeatOn
+          ? clashWait
+            ? 'Book sessions'
+            : count === 1
+              ? 'Book 1 session'
+              : `Book ${count} sessions`
+          : submitLabel
+      }
       onPress={submit}
       loading={busy}
+      disabled={clashWait}
       testID="session-form-submit"
     />
   );
@@ -348,7 +403,9 @@ export function SessionForm({
       ? untilChoice === 'pick'
         ? 'Pick a day'
         : 'No end date'
-      : `Until ${dayMonth(dayFromKeyLocal(until))} · ${count === 1 ? '1 session' : `${count} sessions`}`;
+      : clashWait
+        ? `Until ${dayMonth(dayFromKeyLocal(until))}`
+        : `Until ${dayMonth(dayFromKeyLocal(until))} · ${count === 1 ? '1 session' : `${count} sessions`}`;
 
   const repeatBlock =
     repeatable && !editing ? (
@@ -366,7 +423,6 @@ export function SessionForm({
                   setRepeat(on);
                   setError(null);
                   if (!on) {
-                    setClashes(null);
                     setShowClashes(false);
                     setBookAnyway(false);
                   }
@@ -415,7 +471,7 @@ export function SessionForm({
                 </Notice>
                 {showClashes ? (
                   <Group style={inSheet ? { backgroundColor: Colors.tint } : undefined}>
-                    {(clashes ?? []).map((c, i, all) => (
+                    {found.map((c, i, all) => (
                       <ListRow
                         key={`${c.day}-${c.starts_at}-${i}`}
                         title={`${shortDate(new Date(c.starts_at))} · ${time24(new Date(c.starts_at))} · ${c.name}`}
@@ -442,9 +498,24 @@ export function SessionForm({
                   )}
                 </View>
               </View>
-            ) : clashes && onClock ? (
+            ) : clashes === 'failed' ? (
+              <Notice
+                tone="danger"
+                onCard={inSheet}
+                action={{
+                  label: 'Try again',
+                  onPress: () => setClashTries((n) => n + 1),
+                  testID: 'session-form-clash-retry',
+                }}>
+                Couldn’t check for clashes.
+              </Notice>
+            ) : Array.isArray(clashes) && onClock ? (
               <Text variant="footnote" tone="secondary" testID="session-form-no-clashes">
                 No clashes in the next 12 weeks.
+              </Text>
+            ) : clashWait && onClock ? (
+              <Text variant="footnote" tone="secondary" testID="session-form-clash-checking">
+                Checking the next 12 weeks…
               </Text>
             ) : null}
             {otherZone && onClock ? (
@@ -470,7 +541,9 @@ export function SessionForm({
               ? 'Client: no client, blocked time. Change'
               : clientName
                 ? `Client: ${clientName}. Change`
-                : 'Choose a client'
+                : nameLoading
+                  ? 'Client: loading. Change'
+                  : 'Choose a client'
           }
           onPress={() => setPicking(true)}
           style={({ pressed }) => [styles.picker, pressed && { backgroundColor: Colors.tintPressed }]}>
@@ -479,16 +552,33 @@ export function SessionForm({
           ) : clientName ? (
             <Avatar name={clientName} size={28} />
           ) : null}
-          <Text
-            variant="body"
-            tone={who ? 'primary' : 'secondary'}
-            numberOfLines={1}
-            style={{ flex: 1, fontFamily: who ? Fonts.textMedium : Fonts.text }}>
-            {who === NO_CLIENT ? 'No client (block time)' : (clientName ?? 'Choose a client')}
-          </Text>
+          {nameLoading ? (
+            <View style={{ flex: 1 }} testID="session-form-client-loading">
+              <Skeleton width="45%" height={14} radius={7} />
+            </View>
+          ) : (
+            <Text
+              variant="body"
+              tone={who ? 'primary' : 'secondary'}
+              numberOfLines={1}
+              style={{ flex: 1, fontFamily: who ? Fonts.textMedium : Fonts.text }}>
+              {who === NO_CLIENT ? 'No client (block time)' : (clientName ?? 'Choose a client')}
+            </Text>
+          )}
           <Ionicons name="chevron-down" size={18} color={Colors.textSecondary} />
         </Pressable>
-        {clients && clients.length === 0 && !initial?.client_id ? (
+        {clientsFailed && !clients ? (
+          <Notice
+            tone="danger"
+            onCard={inSheet}
+            action={{
+              label: 'Try again',
+              onPress: () => setClientsLoad((n) => n + 1),
+              testID: 'session-form-clients-retry',
+            }}>
+            Your clients couldn’t be loaded.
+          </Notice>
+        ) : clients && clients.length === 0 && !initial?.client_id ? (
           <Text variant="footnote" tone="secondary">
             You have no active clients yet. Add one first, or block time without a client.
           </Text>
@@ -545,7 +635,7 @@ export function SessionForm({
           times={times}
           value={time}
           scrollTo={scrollTo}
-          booked={dayBookings ?? []}
+          booked={known ?? []}
           day={day}
           duration={Number(duration ?? 60)}
           background={inSheet ? Colors.surfaceHigh : undefined}
@@ -554,6 +644,20 @@ export function SessionForm({
         {clash ? (
           <Notice tone="warning" onCard={inSheet}>
             This overlaps with {sessionName(clash)} at {formatTime(new Date(clash.starts_at))}.
+          </Notice>
+        ) : dayBookings === 'failed' ? (
+          <Notice
+            tone="danger"
+            onCard={inSheet}
+            action={{
+              label: 'Try again',
+              onPress: () => {
+                setDayBookings(null);
+                setDayLoad((n) => n + 1);
+              },
+              testID: 'session-form-day-retry',
+            }}>
+            This day’s bookings couldn’t be checked, so a clash won’t show.
           </Notice>
         ) : null}
       </View>
@@ -590,8 +694,19 @@ export function SessionForm({
             <Text variant="footnote" tone="secondary" testID="session-form-pack">
               {packLine + packEnds}
             </Text>
+          ) : packState === 'failed' ? (
+            <Notice
+              tone="danger"
+              onCard={inSheet}
+              action={{
+                label: 'Try again',
+                onPress: () => setPacksLoad((n) => n + 1),
+                testID: 'session-form-packs-retry',
+              }}>
+              {first ? `Couldn’t check ${first}’s packs.` : 'Couldn’t check their packs.'}
+            </Notice>
           ) : null}
-          {usual == null && !inSheet && !pack ? (
+          {usual == null && !inSheet && !pack && packState !== 'loading' && packState !== 'failed' ? (
             <View style={{ alignItems: 'flex-start' }}>
               <TextLink label="Set your usual price" onPress={() => router.push('/settings/prices')} />
             </View>
@@ -681,6 +796,8 @@ export function SessionForm({
     <ClientPicker
       visible={picking}
       clients={clients}
+      failed={clientsFailed}
+      onRetry={() => setClientsLoad((n) => n + 1)}
       selected={who}
       onClose={() => setPicking(false)}
       onPick={(id) => {
@@ -846,12 +963,17 @@ function TimeChips({
 function ClientPicker({
   visible,
   clients,
+  failed,
+  onRetry,
   selected,
   onClose,
   onPick,
 }: {
   visible: boolean;
   clients: ClientChoice[] | null;
+  // The list couldn't be loaded: it says so (blocking time still works).
+  failed: boolean;
+  onRetry: () => void;
   selected: string | null;
   onClose: () => void;
   onPick: (id: string) => void;
@@ -865,7 +987,12 @@ function ClientPicker({
       {(clients?.length ?? 0) > 6 ? (
         <SearchField value={query} onChangeText={setQuery} placeholder="Search clients" />
       ) : null}
-      {!clients ? (
+      {!clients && failed ? (
+        <Notice tone="danger" onCard action={{ label: 'Try again', onPress: onRetry, testID: 'client-picker-retry' }}>
+          Your clients couldn’t be loaded.
+        </Notice>
+      ) : null}
+      {!clients && !failed ? (
         <Group style={{ backgroundColor: Colors.tint }}>
           <SkeletonRows count={3} avatar />
         </Group>

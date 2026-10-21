@@ -81,6 +81,13 @@ function loadSession(id: string) {
   return supabase.from('sessions').select(SESSION_COLUMNS).eq('id', id).maybeSingle();
 }
 
+// The client's own price (null when they have none). Errors are thrown, so a failed read is never "no price".
+async function loadClientPrice(clientId: string) {
+  const { data, error } = await supabase.from('clients').select('session_price_cents').eq('id', clientId).maybeSingle();
+  if (error) throw error;
+  return (data as { session_price_cents: number | null } | null)?.session_price_cents ?? null;
+}
+
 // The database's answer when "This and later" moves to a day outside the session's week.
 const SAME_WEEK = 'Pick a day in the same week to move every session to.';
 
@@ -116,8 +123,8 @@ export default function SessionDetail() {
   const { chats } = useChat();
   const { profile } = useAuth();
   const [pricing, setPricing] = useState(false);
-  // The client's own price, for "Use {first}’s price".
-  const [clientPrice, setClientPrice] = useState<number | null>(null);
+  // The client's own price, for "Use {first}’s price", with whose it is: null when they have none.
+  const [loadedPrice, setLoadedPrice] = useState<{ client: string; cents: number | null } | null>(null);
   // The repeat this session belongs to, the client's packs, and the sheets that change them.
   const [repeat, setRepeat] = useState<Repeat | null>(null);
   const [packs, setPacks] = useState<Pack[] | null>(null);
@@ -128,6 +135,8 @@ export default function SessionDetail() {
   const [editScope, setEditScope] = useState<'ask' | 'later'>('ask');
   const [scope, setScope] = useState<{ kind: 'edit'; input: SessionInput } | { kind: 'remove' } | null>(null);
   const [laterLine, setLaterLine] = useState<string | null>(null);
+  // The scope sheet's latest count, so an answer from an earlier opening can't replace it.
+  const laterAsk = useRef(0);
   // "This and later" was refused for a day outside the week: the scope sheet says why next time.
   const [laterRefused, setLaterRefused] = useState(false);
   const [stopping, setStopping] = useState(false);
@@ -166,17 +175,15 @@ export default function SessionDetail() {
   }
 
   const clientId = session?.client_id ?? null;
+  // Undefined until this client's price has loaded.
+  const clientPrice = clientId && loadedPrice?.client === clientId ? loadedPrice.cents : undefined;
   useEffect(() => {
     if (!clientId) return;
     let alive = true;
-    supabase
-      .from('clients')
-      .select('session_price_cents')
-      .eq('id', clientId)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (alive) setClientPrice((data as { session_price_cents: number | null } | null)?.session_price_cents ?? null);
-      });
+    loadClientPrice(clientId).then(
+      (cents) => alive && setLoadedPrice({ client: clientId, cents }),
+      () => {},
+    );
     loadPacks(clientId)
       .then((list) => alive && setPacks(list))
       .catch(() => {});
@@ -187,6 +194,16 @@ export default function SessionDetail() {
 
   function reloadPacks() {
     if (clientId) loadPacks(clientId).then(setPacks, () => {});
+  }
+
+  // The price sheet offers the client's price only once it is known; a read that failed is tried again here.
+  function openPrice() {
+    setPricing(true);
+    if (clientId && clientPrice === undefined)
+      loadClientPrice(clientId).then(
+        (cents) => setLoadedPrice({ client: clientId, cents }),
+        () => {},
+      );
   }
 
   // The status changes at once and is saved behind it; a failure puts it back. The toast offers Undo,
@@ -241,12 +258,14 @@ export default function SessionDetail() {
     goBack('/calendar');
   }
 
-  // How many booked sessions of the repeat this one and the later ones are, for the scope sheet.
+  // How many booked sessions of the repeat this one and the later ones are, for the scope sheet. A count or clash
+  // check that couldn't be done says so, never "0 booked sessions" or no clashes.
   async function countLater(input?: SessionInput) {
     if (!session?.series_id) return;
+    const ask = ++laterAsk.current;
     setLaterLine(null);
     const from = dayMonth(new Date(session.starts_at));
-    const [{ count }, clashes] = await Promise.all([
+    const [{ count, error: countError }, clashes] = await Promise.all([
       supabase
         .from('sessions')
         .select('id', { count: 'exact', head: true })
@@ -259,14 +278,16 @@ export default function SessionDetail() {
             input.duration_minutes,
             repeat?.ends_on ?? null,
             session.series_id,
-          ).catch(() => [])
+          ).catch(() => 'failed' as const)
         : Promise.resolve([]),
     ]);
-    const n = count ?? 0;
-    const days = new Set(clashes.map((c) => c.day)).size;
-    setLaterLine(
-      `${n === 1 ? '1 booked session' : `${n} booked sessions`} from ${from}${days ? ` · ${days} clash with something else` : ''}`,
-    );
+    if (ask !== laterAsk.current) return;
+    const booked =
+      countError || count == null ? 'Booked sessions' : count === 1 ? '1 booked session' : `${count} booked sessions`;
+    const days = Array.isArray(clashes) ? new Set(clashes.map((c) => c.day)).size : 0;
+    const clashWords =
+      clashes === 'failed' ? ' · Couldn’t check for clashes' : days ? ` · ${days} clash with something else` : '';
+    setLaterLine(`${booked} from ${from}${clashWords}`);
   }
 
   // Only this session changes.
@@ -627,7 +648,7 @@ export default function SessionDetail() {
                     {price ?? 'No price'}
                   </Text>
                 }
-                onPress={() => setPricing(true)}
+                onPress={openPrice}
                 accessibilityLabel={`Price: ${price ?? 'no price'}${session.pack_id ? `, from ${first}’s pack` : ''}. Change`}
                 testID="session-price"
                 compact
@@ -756,7 +777,11 @@ export default function SessionDetail() {
           key={pricing ? 'open' : 'closed'}
           session={session}
           currency={session.currency ?? currency}
-          clientPrice={session.client_id ? priceFor(clientPrice, profile?.session_price_cents ?? null) : null}
+          clientPrice={
+            session.client_id && clientPrice !== undefined
+              ? priceFor(clientPrice, profile?.session_price_cents ?? null)
+              : null
+          }
           first={first}
           onPack={!!session.pack_id}
           usablePack={usablePack}

@@ -10,11 +10,13 @@ type Props = {
   // A trainer's targets, null when nobody set any, or undefined while they aren't known (still loading, or they
   // couldn't be loaded): then it says nothing about a target either way.
   targets: Targets | null | undefined;
+  // The targets couldn't be loaded: a still dash where the target goes, not a loading line that never ends.
+  failed?: boolean;
 };
 
 // Calories eaten against the daily target in a ring, with protein, carbs and fat below. The ring
 // is the screen's main progress, so it is the one orange mark; the macro bars are text-coloured.
-export function DaySummary({ totals, targets }: Props) {
+export function DaySummary({ totals, targets, failed }: Props) {
   const known = targets !== undefined;
   const target = targets?.kcal ?? null;
   const left = target === null ? null : Math.round(target) - Math.round(totals.kcal);
@@ -57,10 +59,14 @@ export function DaySummary({ totals, targets }: Props) {
               <Text variant="label" tone="secondary">
                 Target
               </Text>
-              {!known ? (
+              {!known && !failed ? (
                 <View style={styles.targetLoading} testID="day-summary-target-loading">
                   <Skeleton width={88} height={14} radius={7} />
                 </View>
+              ) : !known ? (
+                <Text variant="callout" tone="secondary" testID="day-summary-target-failed">
+                  –
+                </Text>
               ) : target === null ? (
                 <Text variant="callout" tone="secondary">
                   Not set yet

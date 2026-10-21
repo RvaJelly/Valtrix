@@ -249,7 +249,7 @@ export default function Nutrition() {
           </Notice>
         ) : null}
         {entries ? (
-          <DaySummary totals={totalsOf(entries)} targets={targets} />
+          <DaySummary totals={totalsOf(entries)} targets={targets} failed={plansFailed && !plans} />
         ) : failed ? (
           <EmptyState
             icon="cloud-offline-outline"

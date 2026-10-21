@@ -47,7 +47,7 @@ import { within } from '@/lib/serial';
 import { dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';
 import { restLabel, weightLabel, type WeightUnit } from '@/lib/units';
-import { loadLastSets, loadPersonalBests, loggedOn, type LastSet, type PersonalBest } from '@/lib/workout-log';
+import { loadLastSets, loadPersonalBests, loggedOn, type PersonalBest } from '@/lib/workout-log';
 
 // How long Start waits for last time's numbers and the bests before starting without them.
 const EXTRAS_MS = 4_000;
@@ -121,7 +121,7 @@ export default function PlanWorkout() {
     // Last time's numbers and the bests are extras: a slow connection doesn't hold up the start.
     const names = exercises.map((e) => e.exercise_name);
     const [last, bests] = await Promise.all([
-      within(loadLastSets(names), EXTRAS_MS).catch(() => new Map<string, LastSet[]>()),
+      within(loadLastSets(names), EXTRAS_MS).catch(() => null),
       within(loadPersonalBests(), EXTRAS_MS).catch((): PersonalBest[] => []),
     ]);
     await saveActiveWorkout(startWorkout({ userId, item, exercises, last, bests, unit: settings.units }));

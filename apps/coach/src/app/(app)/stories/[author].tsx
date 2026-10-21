@@ -218,7 +218,8 @@ export default function StoryViewer() {
   const url = mediaUrl(story.media_path);
   const name = authorName(group);
   const liked = !!counts.get(story.id)?.liked_by_me;
-  const likes = counts.get(story.id)?.like_count ?? 0;
+  // Unknown until the counts come (or if they can't): never "No likes yet" then.
+  const likes = counts.get(story.id)?.like_count;
 
   return (
     <View style={styles.screen}>
@@ -300,13 +301,21 @@ export default function StoryViewer() {
         {group.is_mine ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`See who liked your story, ${likes} ${likes === 1 ? 'like' : 'likes'}`}
+            accessibilityLabel={
+              likes === undefined
+                ? 'See who liked your story'
+                : `See who liked your story, ${likes} ${likes === 1 ? 'like' : 'likes'}`
+            }
             onPress={() => setLikersFor(story.id)}
             hitSlop={8}
             style={styles.likesPill}>
             <Ionicons name="heart" size={18} color={BRAND.white} />
             <Text variant="callout" style={styles.likesText}>
-              {likes ? `${compactCount(likes)} ${likes === 1 ? 'like' : 'likes'}` : 'No likes yet'}
+              {likes === undefined
+                ? 'See likes'
+                : likes
+                  ? `${compactCount(likes)} ${likes === 1 ? 'like' : 'likes'}`
+                  : 'No likes yet'}
             </Text>
           </Pressable>
         ) : (

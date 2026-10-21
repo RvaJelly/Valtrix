@@ -295,7 +295,8 @@ export function ClientPlan({
       <Notice
         tone="danger"
         action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'client-plan-retry' }}>
-        {`${client.first_name}’s plan couldn’t be loaded.`}
+        {/* With the plan still shown, a refresh failed: what is shown is the last plan that loaded. */}
+        {items ? `Couldn’t refresh ${client.first_name}’s plan.` : `${client.first_name}’s plan couldn’t be loaded.`}
       </Notice>
     </View>
   ) : null;

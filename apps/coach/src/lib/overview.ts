@@ -70,6 +70,9 @@ export type ClientOverview = {
   // Repeat bookings still running, and booking requests waiting for an answer.
   series_count: number;
   booking_requests: number;
+  // The owed and pack fields came from the database (clients_overview_v2). False on an older database, where they
+  // read as nothing and say nothing about what the client owes.
+  money_known: boolean;
 };
 
 // Every active or paused client (or just one, archived too), or null when the database doesn't
@@ -78,6 +81,7 @@ export type ClientOverview = {
 export async function loadOverview(today: string, clientId?: string): Promise<ClientOverview[] | null> {
   const args = clientId ? { p_today: today, p_client: clientId } : { p_today: today };
   let answer = await callRpc<ClientOverview[]>('clients_overview_v2', args);
+  const moneyKnown = !answer.missing;
   if (answer.missing) answer = await callRpc<ClientOverview[]>('clients_overview', args);
   if (answer.missing) return null;
   return (answer.data ?? []).map((row) => ({
@@ -105,6 +109,7 @@ export async function loadOverview(today: string, clientId?: string): Promise<Cl
     pack_paid: !!row.pack_paid,
     series_count: Number(row.series_count ?? 0),
     booking_requests: Number(row.booking_requests ?? 0),
+    money_known: moneyKnown,
   }));
 }
 

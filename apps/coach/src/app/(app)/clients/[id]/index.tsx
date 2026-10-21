@@ -7,7 +7,7 @@ import { Avatar } from '@/components/avatar';
 import { ClientForm } from '@/components/client-form';
 import { ClientHabits } from '@/components/client-habits';
 import { ClientNutrition } from '@/components/client-nutrition';
-import { ClientOverview, type OverviewTab } from '@/components/client-overview';
+import { ClientOverview, type OverviewTab, type RowLoad } from '@/components/client-overview';
 import { ClientPlan } from '@/components/client-plan';
 import { ClientProgress } from '@/components/client-progress';
 import { ClientTrainingLog } from '@/components/client-training-log';
@@ -82,6 +82,8 @@ export default function ClientDetail() {
   const { session, profile } = useAuth();
   const [client, setClient] = useState<Client | null>(null);
   const [row, setRow] = useState<OverviewRow | null>(null);
+  // Until the overview row has come: still loading, failed, or missing on an older database.
+  const [rowLoad, setRowLoad] = useState<RowLoad>('loading');
   const [error, setError] = useState<string | null>(null);
   const [reloads, setReloads] = useState(0);
   const tab = tabOf(params.tab);
@@ -120,6 +122,20 @@ export default function ClientDetail() {
         : `Your reply to ${first}’s check-in isn’t sent.`,
   );
 
+  // The client's overview row (Money, stats). Money's Try again waits for it.
+  const loadRow = useCallback(
+    () =>
+      loadOverview(dayKey(new Date()), id).then(
+        (rows) => {
+          if (rows?.[0]) setRow(rows[0]);
+          // An older database without the overview can't say; an answer without this client is a failed load.
+          else setRowLoad(rows ? 'failed' : 'missing');
+        },
+        () => setRowLoad('failed'),
+      ),
+    [id],
+  );
+
   // Loaded each time the page shows or the app comes back, so it notices the client accepting the
   // invite (Message and Call appear) while the page stays open.
   const load = useCallback(() => {
@@ -138,13 +154,8 @@ export default function ClientDetail() {
         }
         // A failed reload keeps the page as it was.
       });
-    loadOverview(dayKey(new Date()), id).then(
-      (rows) => {
-        if (rows?.[0]) setRow(rows[0]);
-      },
-      () => {},
-    );
-  }, [id]);
+    loadRow();
+  }, [id, loadRow]);
 
   useFocusEffect(load);
   useRefreshOnReturn(load);
@@ -409,6 +420,7 @@ export default function ClientDetail() {
               <ClientOverview
                 client={client}
                 row={row}
+                rowLoad={rowLoad}
                 status={shown}
                 linked={linked}
                 usual={usual}
@@ -421,6 +433,7 @@ export default function ClientDetail() {
                 onTab={show}
                 onEdit={() => setEditing(true)}
                 onChanged={load}
+                onRetry={loadRow}
               />
             </View>
           ) : null}

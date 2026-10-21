@@ -19,6 +19,7 @@ import {
   Group,
   IconTile,
   ListRow,
+  Notice,
   ProgressBar,
   Section,
   SkeletonRows,
@@ -46,11 +47,16 @@ type Sessions = { next: Session[]; past: Session[]; open: Session[] };
 
 export type OverviewTab = 'overview' | 'plan' | 'progress';
 
+// Where the overview row is while the page has none: still loading, failed (an error, or an answer without this
+// client), or missing (an older database without the overview).
+export type RowLoad = 'loading' | 'failed' | 'missing';
+
 // The client page's first tab: the invite while they aren't in Voltrix, a summary, sessions to mark,
 // the next session, the plan this week, a check-in waiting, recent sessions, about and notes.
 export function ClientOverview({
   client,
   row,
+  rowLoad,
   status,
   linked,
   usual,
@@ -63,10 +69,13 @@ export function ClientOverview({
   onTab,
   onEdit,
   onChanged,
+  onRetry,
 }: {
   client: Client;
   // clients_overview's row, or null while it loads or on an older database.
   row: OverviewRow | null;
+  // Why there is no row yet (only read while row is null).
+  rowLoad: RowLoad;
   // Where they are with Voltrix as the page shows it (a shared invite reads as sent).
   status: AppStatus;
   linked: boolean;
@@ -82,6 +91,8 @@ export function ClientOverview({
   onTab: (tab: OverviewTab, checkIn?: string) => void;
   onEdit: () => void;
   onChanged: () => void;
+  // Loads the page again (Try again when the money couldn't be loaded).
+  onRetry: () => Promise<unknown>;
 }) {
   const toast = useToast();
   const [sessions, setSessions] = useState<Sessions | null>(null);
@@ -89,6 +100,7 @@ export function ClientOverview({
   const [phoneSheet, setPhoneSheet] = useState(false);
   const [paying, setPaying] = useState(false);
   const [selling, setSelling] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   // Online booking is on for the trainer: the Books in Voltrix row shows. Its value saves at once.
   const [bookingOn, setBookingOn] = useState(false);
   const [selfBooking, setSelfBooking] = useState<boolean | null>(null);
@@ -248,6 +260,14 @@ export function ClientOverview({
   const toMoney = () => router.push({ pathname: '/clients/[id]/money', params: { id: client.id } });
 
   // ---------- Money: what's owed and the pack ----------
+  // Only what the database has said. Until then (still loading, couldn't be loaded, or an older database that can't
+  // say) Money says so, never "Paid up" or "No pack".
+  const moneyState: 'known' | RowLoad = row ? (row.money_known ? 'known' : 'missing') : rowLoad;
+  async function retry() {
+    setRetrying(true);
+    await onRetry();
+    setRetrying(false);
+  }
   const owed = row?.owed_cents ?? 0;
   const owedLine = row ? owedWords(itemCount(row.owed_count), row.owed_since, row.owed_other) : '';
   const packEnds = row?.pack_expires_on ? `Ends ${dayMonth(dayFromKey(row.pack_expires_on))}` : 'No end date';
@@ -262,56 +282,79 @@ export function ClientOverview({
   ) : null;
   const moneySection = (
     <Section title="Money" action={{ label: 'Money', onPress: toMoney, accessibilityLabel: `${first}’s money` }}>
-      <View testID="overview-money">
-        <Group>
-          {owed > 0 || row?.owed_other ? (
-            <ListRow
-              title={owed > 0 ? `Owes ${formatMoney(owed, currency)}` : 'Owes money'}
-              subtitle={owedLine}
-              subtitleLines={2}
-              leading={<IconTile icon="wallet-outline" />}
-              trailing={
-                <Button
-                  title="Mark paid"
-                  variant="secondary"
-                  size="small"
-                  onPress={() => setPaying(true)}
-                  testID="overview-mark-paid"
-                />
-              }
-              compact
-            />
-          ) : (
-            <ListRow title="Paid up" leading={<IconTile icon="checkmark-circle-outline" />} onPress={toMoney} compact />
-          )}
-          {row?.pack_id && row.pack_left > 0 ? (
-            <ListRow
-              title={`Pack · ${row.pack_left} of ${row.pack_total} left${row.pack_booked ? ` · ${row.pack_booked} booked` : ''}`}
-              titleLines={2}
-              subtitle={
-                <View style={{ gap: Spacing.two, marginTop: 2 }}>
-                  <Text variant="footnote" tone="secondary">
-                    {`${packEnds} · ${row.pack_paid ? 'paid' : 'not paid yet'}`}
-                  </Text>
-                  <ProgressBar progress={(row.pack_used + row.pack_booked) / Math.max(1, row.pack_total)} />
-                </View>
-              }
-              leading={<IconTile icon="albums-outline" />}
-              onPress={toMoney}
-              compact
-              last
-            />
-          ) : (
-            <ListRow
-              title={row?.pack_id ? 'Pack used up' : 'No pack'}
-              leading={<IconTile icon="albums-outline" />}
-              trailing={sellButton}
-              compact
-              last
-            />
-          )}
-        </Group>
-      </View>
+      {moneyState === 'loading' ? (
+        <View testID="overview-money-loading">
+          <SkeletonRows count={2} />
+        </View>
+      ) : moneyState === 'failed' ? (
+        <View testID="overview-money-failed">
+          <Notice
+            tone="danger"
+            action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'overview-money-retry' }}>
+            {`${first}’s money couldn’t be loaded.`}
+          </Notice>
+        </View>
+      ) : moneyState === 'missing' ? (
+        <View testID="overview-money-missing">
+          <Notice>{`${first}’s money shows here after the next update of Voltrix Coach.`}</Notice>
+        </View>
+      ) : (
+        <View testID="overview-money">
+          <Group>
+            {owed > 0 || row?.owed_other ? (
+              <ListRow
+                title={owed > 0 ? `Owes ${formatMoney(owed, currency)}` : 'Owes money'}
+                subtitle={owedLine}
+                subtitleLines={2}
+                leading={<IconTile icon="wallet-outline" />}
+                trailing={
+                  <Button
+                    title="Mark paid"
+                    variant="secondary"
+                    size="small"
+                    onPress={() => setPaying(true)}
+                    testID="overview-mark-paid"
+                  />
+                }
+                compact
+              />
+            ) : (
+              <ListRow
+                title="Paid up"
+                leading={<IconTile icon="checkmark-circle-outline" />}
+                onPress={toMoney}
+                compact
+              />
+            )}
+            {row?.pack_id && row.pack_left > 0 ? (
+              <ListRow
+                title={`Pack · ${row.pack_left} of ${row.pack_total} left${row.pack_booked ? ` · ${row.pack_booked} booked` : ''}`}
+                titleLines={2}
+                subtitle={
+                  <View style={{ gap: Spacing.two, marginTop: 2 }}>
+                    <Text variant="footnote" tone="secondary">
+                      {`${packEnds} · ${row.pack_paid ? 'paid' : 'not paid yet'}`}
+                    </Text>
+                    <ProgressBar progress={(row.pack_used + row.pack_booked) / Math.max(1, row.pack_total)} />
+                  </View>
+                }
+                leading={<IconTile icon="albums-outline" />}
+                onPress={toMoney}
+                compact
+                last
+              />
+            ) : (
+              <ListRow
+                title={row?.pack_id ? 'Pack used up' : 'No pack'}
+                leading={<IconTile icon="albums-outline" />}
+                trailing={sellButton}
+                compact
+                last
+              />
+            )}
+          </Group>
+        </View>
+      )}
     </Section>
   );
 

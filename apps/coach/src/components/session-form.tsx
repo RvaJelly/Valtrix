@@ -326,7 +326,7 @@ export function SessionForm({
     : editing && (priceTouched || who === initial?.client_id)
       ? 'No price'
       : packState === 'loading' || packState === 'failed' || !clients
-        ? 'Price'
+        ? ''
         : picked?.session_price_cents != null
           ? `${amount(picked.session_price_cents)} · ${picked.first_name}’s price`
           : usual != null
@@ -727,7 +727,7 @@ export function SessionForm({
                 loading: retryingPacks,
                 testID: 'session-form-packs-retry',
               }}>
-              {first ? `Couldn’t check ${first}’s packs.` : 'Couldn’t check their packs.'}
+              {`Couldn’t check ${first ? `${first}’s` : 'their'} packs. If one has sessions left, it’s used unless you type a price.`}
             </Notice>
           ) : null}
           {usual == null && !inSheet && !pack && packState !== 'loading' && packState !== 'failed' ? (

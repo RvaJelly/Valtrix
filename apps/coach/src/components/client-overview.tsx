@@ -1,7 +1,7 @@
 import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { canJoin, JoinCall } from '@/components/join-call';
 import { openOutside } from '@/components/invite-sheet';
@@ -28,7 +28,7 @@ import {
   Text,
   Toggle,
 } from '@/components/ui';
-import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { APP_STATUS_LABELS, fullName, type AppStatus, type Client } from '@/lib/clients';
 import { loadRules } from '@/lib/booking-rules';
 import { dayMonth, longDate, monthYear, time24, timeRange, weekdayLong } from '@/lib/format';
@@ -115,6 +115,8 @@ export function ClientOverview({
   const archived = client.status === 'archived';
   // The database refuses a paused client's bookings, so the page never says they can book.
   const paused = client.status === 'paused';
+  // A line of footnote text as tall as the phone's text size makes it, for loading lines that stand in for one.
+  const footnoteLine = (Type.footnote.lineHeight ?? 18) * useWindowDimensions().fontScale;
 
   const loadSessions = useCallback(() => {
     const id = ++loads.current;
@@ -610,14 +612,20 @@ export function ClientOverview({
           />
           {healthRow}
           {linked && bookingOn && !archived && !paused && booksInApp == null && rowLoad === 'loading' ? (
-            // Whether they book stays unsaid, and the switch away, until the overview row says.
+            // Whether they book stays unsaid, and the switch away, until the overview row says. Two lines and the
+            // switch's room stand in for them, so the row is already the height it will be.
             <ListRow
               title="Books in Voltrix"
               subtitle={
-                <View style={{ marginTop: Spacing.one }}>
-                  <Skeleton width="70%" height={10} radius={5} />
+                <View>
+                  {(['85%', '50%'] as const).map((width) => (
+                    <View key={width} style={{ height: footnoteLine, justifyContent: 'center' }}>
+                      <Skeleton width={width} height={10} radius={5} />
+                    </View>
+                  ))}
                 </View>
               }
+              trailing={<Skeleton width={50} height={30} radius={15} />}
               leading={<IconTile icon="calendar-number-outline" />}
               accessibilityLabel="Books in Voltrix: loading"
               testID="overview-self-booking-loading"

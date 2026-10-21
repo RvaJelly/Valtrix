@@ -1196,7 +1196,8 @@ export function StatStrip({
     testID?: string;
   }[];
 }) {
-  const grid = useWindowDimensions().fontScale > 1.2 && items.length > 2;
+  const { fontScale } = useWindowDimensions();
+  const grid = fontScale > 1.2 && items.length > 2;
   // A long value ("R12 400", "35–55" in a strip of three, "2 200" in four) makes every number in the
   // strip a little smaller, so none breaks over two lines and they still match. Narrower columns
   // take fewer characters at full size.
@@ -1204,23 +1205,28 @@ export function StatStrip({
   const room = grid || items.length <= 2 ? 5 : items.length === 3 ? 4 : 3;
   const over = longest - room;
   const size = over <= 0 ? null : over === 1 ? 24 : over === 2 ? 21 : 18;
+  // The numbers' line keeps its full height whatever their size, so a strip of dashes (still loading) is as tall as
+  // the strip that replaces it, however long its values are. Stat text grows to 1.3 at most.
+  const line = (Type.stat.lineHeight ?? 32) * Math.min(fontScale, 1.3);
   return (
     <View style={[styles.statStrip, grid && styles.statGrid]}>
       {items.map((item, i) => {
         const content = (
           <>
-            <Text
-              variant="stat"
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.7}
-              style={[
-                Tabular,
-                size ? { fontSize: size, lineHeight: size + 4 } : null,
-                item.plain && { fontFamily: Fonts.textSemi },
-              ]}>
-              {item.value ?? '–'}
-            </Text>
+            <View style={{ minHeight: line, justifyContent: 'center' }}>
+              <Text
+                variant="stat"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+                style={[
+                  Tabular,
+                  size ? { fontSize: size, lineHeight: size + 4 } : null,
+                  item.plain && { fontFamily: Fonts.textSemi },
+                ]}>
+                {item.value ?? '–'}
+              </Text>
+            </View>
             <Text variant="footnote" tone="secondary" numberOfLines={2} style={{ fontFamily: Fonts.textMedium }}>
               {item.label}
             </Text>

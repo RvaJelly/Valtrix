@@ -125,6 +125,8 @@ export default function SessionDetail() {
   const [pricing, setPricing] = useState(false);
   // The client's own price, for "Use {first}’s price", with whose it is: null when they have none.
   const [loadedPrice, setLoadedPrice] = useState<{ client: string; cents: number | null } | null>(null);
+  // The client whose price couldn't be read (the sheet then offers no price of theirs, and stops waiting for one).
+  const [priceFailedFor, setPriceFailedFor] = useState<string | null>(null);
   // The repeat this session belongs to, the client's packs, and the sheets that change them.
   const [repeat, setRepeat] = useState<Repeat | null>(null);
   const [packs, setPacks] = useState<Pack[] | null>(null);
@@ -185,7 +187,7 @@ export default function SessionDetail() {
     let alive = true;
     loadClientPrice(clientId).then(
       (cents) => alive && setLoadedPrice({ client: clientId, cents }),
-      () => {},
+      () => alive && setPriceFailedFor(clientId),
     );
     loadPacks(clientId)
       .then((list) => alive && setPacks(list))
@@ -202,11 +204,13 @@ export default function SessionDetail() {
   // The price sheet offers the client's price only once it is known; a read that failed is tried again here.
   function openPrice() {
     setPricing(true);
-    if (clientId && clientPrice === undefined)
+    if (clientId && clientPrice === undefined) {
+      setPriceFailedFor(null);
       loadClientPrice(clientId).then(
         (cents) => setLoadedPrice({ client: clientId, cents }),
-        () => {},
+        () => setPriceFailedFor(clientId),
       );
+    }
   }
 
   // The status changes at once and is saved behind it; a failure puts it back. The toast offers Undo,
@@ -797,6 +801,7 @@ export default function SessionDetail() {
               ? priceFor(clientPrice, profile?.session_price_cents ?? null)
               : null
           }
+          priceLoading={!!session.client_id && clientPrice === undefined && priceFailedFor !== session.client_id}
           first={first}
           onPack={!!session.pack_id}
           usablePack={usablePack}
@@ -887,6 +892,7 @@ function SessionPrice({
   session,
   currency,
   clientPrice,
+  priceLoading,
   first,
   onPack,
   usablePack,
@@ -896,6 +902,8 @@ function SessionPrice({
   session: Session;
   currency: string;
   clientPrice: { cents: number | null; own: boolean } | null;
+  // The client's price is still loading: its "Use … price" line keeps a place.
+  priceLoading: boolean;
   first: string;
   // On a pack now; or a pack it could use.
   onPack: boolean;
@@ -954,6 +962,14 @@ function SessionPrice({
             label={`Use ${clientPrice.own ? `${first}’s price` : 'your usual price'} (${formatMoney(clientPrice.cents, currency)})`}
             onPress={() => setText(moneyInput(clientPrice.cents))}
           />
+        </View>
+      ) : priceLoading ? (
+        <View
+          style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: Spacing.two }}
+          accessible
+          accessibilityLabel="Loading"
+          testID="price-suggestion-loading">
+          <Skeleton width={180} height={14} radius={7} />
         </View>
       ) : null}
       <Text variant="footnote" tone="secondary">

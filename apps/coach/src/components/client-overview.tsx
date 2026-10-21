@@ -2,7 +2,7 @@ import * as Clipboard from 'expo-clipboard';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { canJoin, JoinCall } from '@/components/join-call';
 import { openOutside } from '@/components/invite-sheet';
@@ -29,7 +29,7 @@ import {
   Text,
   Toggle,
 } from '@/components/ui';
-import { Colors, Spacing, Tabular } from '@/constants/theme';
+import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
 import { APP_STATUS_LABELS, fullName, type AppStatus, type Client } from '@/lib/clients';
 import { loadRules } from '@/lib/booking-rules';
 import { dayMonth, longDate, monthYear, time24, timeRange, weekdayLong } from '@/lib/format';
@@ -295,7 +295,7 @@ export function ClientOverview({
     <Section title="Money" action={{ label: 'Money', onPress: toMoney, accessibilityLabel: `${first}’s money` }}>
       {moneyState === 'loading' ? (
         <View testID="overview-money-loading">
-          <SkeletonRows count={2} />
+          <MoneyLoading />
         </View>
       ) : moneyState === 'failed' ? (
         <View testID="overview-money-failed">
@@ -908,3 +908,41 @@ function InviteCard({
     </View>
   );
 }
+
+// Money's placeholder, shaped like its two rows when the client owes and has a pack (a line under the first
+// title; a line and the pack's bar under the second), so the page doesn't move when the money comes. It reads
+// as "Loading".
+function MoneyLoading() {
+  return (
+    <Group>
+      <View accessible accessibilityLabel="Loading">
+        {[false, true].map((pack) => (
+          <View key={String(pack)} style={moneyLoading.row}>
+            <View style={moneyLoading.leading}>
+              <Skeleton width={36} height={36} radius={10} />
+            </View>
+            <View style={[moneyLoading.body, !pack && moneyLoading.line]}>
+              <View style={moneyLoading.title}>
+                <Skeleton width={pack ? '55%' : '40%'} height={12} radius={6} />
+              </View>
+              <View style={[moneyLoading.footnote, pack && { marginTop: 2 }]}>
+                <Skeleton width={pack ? '45%' : '35%'} height={10} radius={5} />
+              </View>
+              {pack ? <Skeleton height={4} radius={2} style={{ marginTop: Spacing.two }} /> : null}
+            </View>
+          </View>
+        ))}
+      </View>
+    </Group>
+  );
+}
+
+// The sizes of a compact ListRow in ui.tsx: a title line of 22, a footnote line of 18, 10 above and below.
+const moneyLoading = themed(() => ({
+  row: { flexDirection: 'row', paddingLeft: Spacing.gutter },
+  leading: { justifyContent: 'center', marginRight: Spacing.tight },
+  body: { flex: 1, gap: 2, paddingVertical: 10, paddingRight: Spacing.gutter },
+  line: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
+  title: { height: 22, justifyContent: 'center' },
+  footnote: { height: 18, justifyContent: 'center' },
+}));

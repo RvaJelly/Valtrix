@@ -143,6 +143,8 @@ export function SessionForm({
   const [clients, setClients] = useState<ClientChoice[] | null>(null);
   const [clientsFailed, setClientsFailed] = useState(false);
   const [clientsLoad, setClientsLoad] = useState(0);
+  // The load the last answer was for: Try again shows it is trying until the new answer comes.
+  const [clientsAnswered, setClientsAnswered] = useState(0);
   const [who, setWho] = useState<string | null>(initial?.client_id ?? (initial?.title ? NO_CLIENT : null));
   const [picking, setPicking] = useState(false);
   const [title, setTitle] = useState(initial?.title ?? '');
@@ -177,12 +179,14 @@ export function SessionForm({
   const [clashTries, setClashTries] = useState(0);
   const [showClashes, setShowClashes] = useState(false);
   const [bookAnyway, setBookAnyway] = useState(false);
-  // The picked client's packs, read once per client (booking only); 'failed' when they couldn't be read.
-  const [packs, setPacks] = useState<{ client: string; list: Pack[] | 'failed' } | null>(null);
+  // The picked client's packs, read once per client (booking only); 'failed' when they couldn't be read. `load` is
+  // the load it answers, so Try again shows it is trying until the new answer comes.
+  const [packs, setPacks] = useState<{ client: string; list: Pack[] | 'failed'; load: number } | null>(null);
   const [packsLoad, setPacksLoad] = useState(0);
 
   useEffect(() => {
     let live = true;
+    const load = clientsLoad;
     supabase
       .from('clients')
       .select('id, first_name, last_name, session_price_cents')
@@ -191,6 +195,7 @@ export function SessionForm({
       .then(({ data, error }) => {
         if (!live) return;
         setClientsFailed(!!error);
+        setClientsAnswered(load);
         if (!error) setClients((data as ClientChoice[]) ?? []);
       });
     return () => {
@@ -216,6 +221,7 @@ export function SessionForm({
     };
   }, [day, initial?.id, dayLoad]);
   const known = Array.isArray(dayBookings) ? dayBookings : null;
+  const retryingClients = clientsFailed && clientsAnswered !== clientsLoad;
 
   // ---------- Repeat every week ----------
 
@@ -267,9 +273,10 @@ export function SessionForm({
   useEffect(() => {
     if (!packClient) return;
     let live = true;
+    const load = packsLoad;
     loadPacks(packClient)
-      .then((list) => live && setPacks({ client: packClient, list }))
-      .catch(() => live && setPacks({ client: packClient, list: 'failed' }));
+      .then((list) => live && setPacks({ client: packClient, list, load }))
+      .catch(() => live && setPacks({ client: packClient, list: 'failed', load }));
     return () => {
       live = false;
     };
@@ -282,6 +289,7 @@ export function SessionForm({
       : packs.list === 'failed'
         ? 'failed'
         : 'ready';
+  const retryingPacks = packState === 'failed' && packs?.load !== packsLoad;
 
   const clientName =
     who === NO_CLIENT
@@ -574,6 +582,7 @@ export function SessionForm({
             action={{
               label: 'Try again',
               onPress: () => setClientsLoad((n) => n + 1),
+              loading: retryingClients,
               testID: 'session-form-clients-retry',
             }}>
             Your clients couldn’t be loaded.
@@ -701,6 +710,7 @@ export function SessionForm({
               action={{
                 label: 'Try again',
                 onPress: () => setPacksLoad((n) => n + 1),
+                loading: retryingPacks,
                 testID: 'session-form-packs-retry',
               }}>
               {first ? `Couldn’t check ${first}’s packs.` : 'Couldn’t check their packs.'}
@@ -797,6 +807,7 @@ export function SessionForm({
       visible={picking}
       clients={clients}
       failed={clientsFailed}
+      retrying={retryingClients}
       onRetry={() => setClientsLoad((n) => n + 1)}
       selected={who}
       onClose={() => setPicking(false)}
@@ -964,6 +975,7 @@ function ClientPicker({
   visible,
   clients,
   failed,
+  retrying,
   onRetry,
   selected,
   onClose,
@@ -971,8 +983,9 @@ function ClientPicker({
 }: {
   visible: boolean;
   clients: ClientChoice[] | null;
-  // The list couldn't be loaded: it says so (blocking time still works).
+  // The list couldn't be loaded: it says so (blocking time still works). `retrying` while Try again's load runs.
   failed: boolean;
+  retrying: boolean;
   onRetry: () => void;
   selected: string | null;
   onClose: () => void;
@@ -988,7 +1001,10 @@ function ClientPicker({
         <SearchField value={query} onChangeText={setQuery} placeholder="Search clients" />
       ) : null}
       {!clients && failed ? (
-        <Notice tone="danger" onCard action={{ label: 'Try again', onPress: onRetry, testID: 'client-picker-retry' }}>
+        <Notice
+          tone="danger"
+          onCard
+          action={{ label: 'Try again', onPress: onRetry, loading: retrying, testID: 'client-picker-retry' }}>
           Your clients couldn’t be loaded.
         </Notice>
       ) : null}

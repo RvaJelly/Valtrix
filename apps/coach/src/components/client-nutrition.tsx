@@ -10,6 +10,7 @@ import {
   ErrorText,
   Group,
   IconButton,
+  Notice,
   Section,
   Skeleton,
   StatStrip,
@@ -86,14 +87,26 @@ export function ClientNutrition({
   onUnsavedChange?: (unsaved: boolean) => void;
 }) {
   const [plan, setPlan] = useState<NutritionPlan | null | undefined>(undefined);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [draft, setDraftState] = useState<Draft | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    loadPlan(client.id).then(setPlan, () => setLoadError('Could not load the nutrition plan. Try again later.'));
-  }, [client.id]);
+    let alive = true;
+    loadPlan(client.id).then(
+      (loaded) => {
+        if (alive) setPlan(loaded);
+      },
+      () => {
+        if (alive) setLoadFailed(true);
+      },
+    );
+    return () => {
+      alive = false;
+    };
+  }, [client.id, attempt]);
 
   function setDraft(next: Draft | null) {
     setDraftState(next);
@@ -174,14 +187,27 @@ export function ClientNutrition({
         onPress: () => router.push('/nutrition/check'),
         accessibilityLabel: 'Check a food: look up calories and macros',
       }}>
-      {plan === undefined && !loadError ? (
+      {plan === undefined && !loadFailed ? (
         <Card style={{ gap: Spacing.tight }}>
           <Skeleton width="40%" height={14} />
           <Skeleton width="60%" height={28} />
           <Skeleton width="100%" height={14} />
         </Card>
       ) : null}
-      <ErrorText>{loadError}</ErrorText>
+      {loadFailed && plan === undefined ? (
+        <Notice
+          tone="danger"
+          action={{
+            label: 'Try again',
+            onPress: () => {
+              setLoadFailed(false);
+              setAttempt((n) => n + 1);
+            },
+            testID: 'client-nutrition-retry',
+          }}>
+          {`${client.first_name}’s nutrition plan couldn’t be loaded.`}
+        </Notice>
+      ) : null}
 
       {draft ? (
         <Card style={{ gap: Spacing.three }}>
@@ -322,7 +348,8 @@ export function ClientNutrition({
         </Card>
       ) : null}
 
-      {client.user_id ? <FoodDiary client={client} targets={targetsOf(plan)} /> : null}
+      {/* Until the plan is known the ring says nothing about a target. */}
+      {client.user_id ? <FoodDiary client={client} targets={plan === undefined ? undefined : targetsOf(plan)} /> : null}
     </Section>
   );
 }
@@ -370,7 +397,7 @@ function PlanView({ plan, client, onEdit }: { plan: NutritionPlan; client: Clien
     </Card>
   );
 }
-function FoodDiary({ client, targets }: { client: Client; targets: Targets | null }) {
+function FoodDiary({ client, targets }: { client: Client; targets: Targets | null | undefined }) {
   // The date on the phone, checked again when the page shows or the app comes back.
   const [today, setToday] = useState(() => dayKey(new Date()));
   // The day picked with the arrows; null is today, whichever day that is.

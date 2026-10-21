@@ -65,7 +65,10 @@ export default function Nutrition() {
   // Foods by day, so a slow answer for one day can't take the place of another.
   const [diaries, setDiaries] = useState<Record<string, DiaryEntry[]>>({});
   const [failedDay, setFailedDay] = useState<string | null>(null);
-  const [plans, setPlans] = useState<NutritionPlan[]>([]);
+  // Null until loaded: until then the trainer's targets aren't known (never "Not set yet").
+  const [plans, setPlans] = useState<NutritionPlan[] | null>(null);
+  const [plansFailed, setPlansFailed] = useState(false);
+  const [retryingPlans, setRetryingPlans] = useState(false);
   const [trainer, setTrainer] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [retrying, setRetrying] = useState(false);
@@ -94,7 +97,9 @@ export default function Nutrition() {
 
   const loadMore = useCallback(async () => {
     const [loaded, linked] = await Promise.all([loadPlans().catch(() => null), hasTrainer().catch(() => false)]);
+    // A failed load keeps the plans shown.
     if (loaded) setPlans(loaded);
+    setPlansFailed(!loaded);
     setTrainer(linked);
   }, []);
 
@@ -139,6 +144,12 @@ export default function Nutrition() {
     setRetrying(false);
   }
 
+  async function retryPlans() {
+    setRetryingPlans(true);
+    await loadMore();
+    setRetryingPlans(false);
+  }
+
   // Going back to today's date follows today from then on.
   function go(key: string) {
     setPicked(key === today ? null : key);
@@ -146,7 +157,7 @@ export default function Nutrition() {
 
   const entries = diaries[day] ?? null;
   const failed = failedDay === day;
-  const targets = targetsOf(plans.find((p) => targetsOf(p)));
+  const targets = plans ? targetsOf(plans.find((p) => targetsOf(p))) : undefined;
   const title = dayTitle(day, fromDayKey(today));
 
   function openAdd(option: AddOption, meal: Meal) {
@@ -225,6 +236,18 @@ export default function Nutrition() {
             Could not refresh your food diary.
           </Notice>
         ) : null}
+        {plansFailed && !plans ? (
+          <Notice
+            tone="danger"
+            action={{
+              label: 'Try again',
+              onPress: retryPlans,
+              loading: retryingPlans,
+              testID: 'nutrition-plans-retry',
+            }}>
+            Your daily targets couldn’t be loaded.
+          </Notice>
+        ) : null}
         {entries ? (
           <DaySummary totals={totalsOf(entries)} targets={targets} />
         ) : failed ? (
@@ -240,7 +263,7 @@ export default function Nutrition() {
           <View style={{ height: 260 }} />
         )}
 
-        {plans.map((plan) => (
+        {(plans ?? []).map((plan) => (
           <PlanCard
             key={plan.id}
             plan={plan}

@@ -1409,6 +1409,7 @@ export function SkeletonRows({
   oneLine,
   onCard,
   inGroup,
+  toggle,
 }: {
   count: number;
   avatar?: boolean;
@@ -1417,6 +1418,8 @@ export function SkeletonRows({
   oneLine?: boolean;
   onCard?: boolean;
   inGroup?: boolean;
+  // Rows that end in a switch: the switch's place, so each row is as tall as the one it stands in for.
+  toggle?: boolean;
 }) {
   const rows = (
     <View accessible accessibilityLabel="Loading">
@@ -1436,6 +1439,11 @@ export function SkeletonRows({
               <Skeleton width="45%" height={12} radius={6} />
               {oneLine ? null : <Skeleton width="70%" height={10} radius={5} />}
             </View>
+            {toggle ? (
+              <View style={styles.toggleTarget}>
+                <Skeleton width={50} height={30} radius={15} />
+              </View>
+            ) : null}
           </View>
         </View>
       ))}

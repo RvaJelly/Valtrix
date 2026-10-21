@@ -282,7 +282,7 @@ function SellForm({
         {counts === 'loading' ? (
           // The choices about booked and done sessions come with the counts: one row stands in for them.
           <View testID="sell-booked-loading">
-            <SkeletonRows count={1} compact inGroup />
+            <SkeletonRows count={1} compact inGroup toggle />
           </View>
         ) : null}
         {booked ? (

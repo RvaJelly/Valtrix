@@ -94,8 +94,10 @@ export function MarkPaidSheet({
   const mine = on.filter((i) => i.currency === currency);
   const others = (items ?? []).filter((i) => i.currency !== currency);
   const total = mine.reduce((sum, i) => sum + i.cents, 0);
-  const label =
-    !on.length || mine.length !== on.length
+  // With nothing on (still loading, couldn't load, or every item switched off) Save just says what it does.
+  const label = !on.length
+    ? 'Mark paid'
+    : mine.length !== on.length
       ? on.length === 1
         ? 'Mark 1 item paid'
         : `Mark ${on.length} items paid`

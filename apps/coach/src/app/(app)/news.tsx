@@ -55,7 +55,8 @@ export default function Updates() {
       loadNews({ days: 30, limit: PAGE }),
       supabase.from('clients').select('id, first_name'),
       loadRequests().catch(() => null),
-      loadOverview(dayKey(new Date())).catch(() => null),
+      // Without it a health update would lose its "Check with a doctor" pill, so a failure fails the load (as on Home).
+      loadOverview(dayKey(new Date())),
     ]).then(
       ([items, clients, requests, overview]) => {
         if (n !== loads.current) return;
@@ -179,7 +180,9 @@ export default function Updates() {
       <Stack.Screen options={{ title: 'Updates' }} />
       <ScrollView contentContainerStyle={styles.content} onScroll={onScroll} scrollEventThrottle={200}>
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
+          <Notice
+            tone="danger"
+            action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'news-retry' }}>
             {data ? 'Couldn’t refresh your updates.' : 'Your updates couldn’t be loaded.'}
           </Notice>
         ) : null}

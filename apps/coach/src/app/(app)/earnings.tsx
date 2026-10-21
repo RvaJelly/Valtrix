@@ -114,7 +114,8 @@ export default function Earnings() {
           .order('starts_at', { ascending: false })
           .range(0, PAGE - 1),
         supabase.from('clients').select('id', { count: 'exact', head: true }).not('session_price_cents', 'is', null),
-        loadMoneyTotals(from, to).catch(() => null),
+        // Null only on an older database; a failure fails the load rather than showing the older rule's figures.
+        loadMoneyTotals(from, to),
       ]);
       if (id !== loads.current) return;
       if (list.error) throw list.error;
@@ -257,7 +258,9 @@ export default function Earnings() {
         </View>
 
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
+          <Notice
+            tone="danger"
+            action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'earnings-retry' }}>
             {done ? 'Couldn’t refresh your earnings.' : 'Your earnings couldn’t be loaded.'}
           </Notice>
         ) : null}

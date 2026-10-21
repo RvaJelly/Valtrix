@@ -94,8 +94,8 @@ function greeting() {
 type HomeData = {
   // Null when they couldn't be loaded.
   trainers: Trainer[] | null;
-  // Trainers waiting for a yes or no.
-  invites: Invite[];
+  // Trainers waiting for a yes or no; null when they couldn't be loaded (and none were known).
+  invites: Invite[] | null;
   everyone: PublicTrainer[];
   // Booked sessions that hadn't ended when they were loaded; null when they couldn't be loaded.
   sessions: Session[] | null;
@@ -105,13 +105,13 @@ type HomeData = {
   stories: StoryGroup[];
   seen: Set<string>;
   // Booking in the app. Each part is empty when it couldn't load or the database is older.
-  // What each trainer allows, by trainer id.
-  infos: Record<string, BookingInfo>;
+  // What each trainer allows, by trainer id; undefined until known (no "books your sessions" before then).
+  infos: Record<string, BookingInfo> | undefined;
   // Times asked for: waiting, or answered lately (the waiting sheet shows what became of one).
   requests: MyTimeRequest[];
   packs: MyPack[];
-  // A request to train sent to a trainer, while it waits.
-  ask: MyPersonRequest | null;
+  // A request to train sent to a trainer, while it waits; undefined when it couldn't be loaded.
+  ask: MyPersonRequest | null | undefined;
   // The person's health form: null when not filled in, undefined when it isn't known.
   health: HealthForm | null | undefined;
 };
@@ -123,11 +123,21 @@ async function loadEveryone(): Promise<PublicTrainer[]> {
   return [...listed.filter((t) => t.accepting_clients), ...listed.filter((t) => !t.accepting_clients)];
 }
 
-// The trainers the person has, and what each allows them in the app.
+// The trainers the person has, and what each allows them in the app. Infos are undefined when any trainer's answer
+// couldn't load: a trainer left out would read as one who doesn't take bookings.
 async function loadLinked() {
   const linked = await loadTrainers().catch(() => null);
-  if (!linked) return { linked, infos: null };
-  const answers = await Promise.all(linked.map((t) => loadBookingInfo(t.trainer_id).catch(() => null)));
+  if (!linked) return { linked, infos: undefined };
+  let failed = false;
+  const answers = await Promise.all(
+    linked.map((t) =>
+      loadBookingInfo(t.trainer_id).catch(() => {
+        failed = true;
+        return null;
+      }),
+    ),
+  );
+  if (failed) return { linked, infos: undefined };
   const infos: Record<string, BookingInfo> = {};
   linked.forEach((t, i) => {
     const info = answers[i];
@@ -234,14 +244,15 @@ export default function Home() {
     // A newer load has shown its answer already, so this one's is older.
     if (!current()) return false;
     setNow(new Date());
-    setError(trainers && sessions ? null : failed);
+    // Invites and a request to train decide the Get started card, so a failure there says so too.
+    setError(trainers && sessions && invites && asks !== undefined ? null : failed);
     setData((old) => ({
       // A trainer who added the client twice shows once.
       trainers:
         trainers?.filter((t, i) => trainers.findIndex((x) => x.trainer_id === t.trainer_id) === i) ??
         old?.trainers ??
         null,
-      invites: invites ?? old?.invites ?? [],
+      invites: invites ?? old?.invites ?? null,
       everyone: everyone ?? old?.everyone ?? [],
       sessions: sessions
         ? sessions.filter((s) => s.status === 'scheduled' && endOf(s) > start)
@@ -252,14 +263,14 @@ export default function Home() {
       doneThisMonth: sessions ? sessions.filter((s) => s.status === 'completed').length : (old?.doneThisMonth ?? 0),
       stories: stories ?? old?.stories ?? [],
       seen,
-      infos: infos ?? old?.infos ?? {},
+      infos: infos ?? old?.infos,
       requests: requests === undefined ? (old?.requests ?? []) : (requests ?? []),
       packs: packs === undefined ? (old?.packs ?? []) : (packs ?? []),
-      ask: asks === undefined ? (old?.ask ?? null) : ((asks ?? []).find((a) => a.status === 'pending') ?? null),
+      ask: asks === undefined ? old?.ask : ((asks ?? []).find((a) => a.status === 'pending') ?? null),
       // An older database (undefined from loadMyForm) hides the card, as does a failed first load.
       health: health === undefined ? old?.health : health,
     }));
-    return Boolean(trainers && sessions);
+    return Boolean(trainers && sessions && invites && asks !== undefined);
   }, []);
 
   const load = useMemo(() => loadsInOrder(loadOnce), [loadOnce]);
@@ -353,18 +364,21 @@ export default function Home() {
   // The trainers loaded but the sessions didn't: the Next session card says so instead.
   const sessionsMissing = !!data?.trainers && !upcoming;
 
-  const waiting = !!data?.trainers && data.trainers.length === 0 && !data.invites.length;
+  // Only once the invites and any request to train are known: "Connect with your trainer" never shows over them.
+  const waiting =
+    !!data?.trainers && data.trainers.length === 0 && !!data.invites && !data.invites.length && data.ask !== undefined;
 
   // Booking in the app: the trainers who take bookings from this person.
-  const bookable = (data?.trainers ?? []).filter((t) => data?.infos[t.trainer_id]?.can_book);
+  const infosKnown = !!data?.infos;
+  const bookable = (data?.trainers ?? []).filter((t) => data?.infos?.[t.trainer_id]?.can_book);
   const bookOne = bookable.length === 1 ? bookable[0] : null;
-  const bookFirst = bookOne ? firstOf(data!.infos[bookOne.trainer_id], firstOf(bookOne)) : null;
+  const bookFirst = bookOne ? firstOf(data!.infos![bookOne.trainer_id], firstOf(bookOne)) : null;
   const openBook = () =>
     router.push(bookOne ? { pathname: '/book', params: { trainer: bookOne.trainer_id } } : '/book');
   const soleFirst = data?.trainers?.length === 1 ? firstOf(data.trainers[0]) : null;
   const bookPack =
     bookOne && data
-      ? packForDay(data.packs, bookOne.trainer_id, data.infos[bookOne.trainer_id]?.today ?? dayKey(now))
+      ? packForDay(data.packs, bookOne.trainer_id, data.infos?.[bookOne.trainer_id]?.today ?? dayKey(now))
       : null;
   const requests =
     data?.requests
@@ -456,7 +470,7 @@ export default function Home() {
           </View>
         ) : null}
 
-        {data?.invites.map((invite) => (
+        {data?.invites?.map((invite) => (
           <InviteCard key={invite.client_id} invite={invite} onAnswered={answered} />
         ))}
 
@@ -544,7 +558,9 @@ export default function Home() {
                 message={
                   bookable.length
                     ? `Book a time with ${bookFirst ?? 'your trainer'}.`
-                    : `${soleFirst ?? 'Your trainer'} books your sessions.`
+                    : !infosKnown
+                      ? 'Your next session shows here.'
+                      : `${soleFirst ?? 'Your trainer'} books your sessions.`
                 }
                 action={
                   bookable.length ? (

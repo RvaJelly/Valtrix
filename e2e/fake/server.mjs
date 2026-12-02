@@ -1,0 +1,432 @@
+// A fake Supabase (DESIGN 12.1): Auth, a PostgREST subset, RPC, Storage, Functions and Realtime, answering from
+// fixture modules. A fixture module exports { tables, rpc, storage, functions } (and, when it needs live messages,
+// `realtime`): rows per table, a handler per RPC `(args, ctx) => result` (ctx.user, ctx.uid, ctx.now, ctx.db,
+// ctx.refuse), stored files, and Edge Function handlers `(body, ctx) => result`.
+//
+// One fake answers one screen state: `createFake({ fixtures })` copies the rows, so whatever a screen writes is gone
+// for the next. The harness plugs a fake into a browser context with `attach()` (Playwright answers the requests to
+// the fake's address in the page, so parallel screens never share a server or a port); `listen()` serves the same
+// fake on 127.0.0.1:54321 for tools and tests (`node e2e/fake/server.mjs [fixtures...]`).
+//
+// Everything a screen asked that the fixtures did not have (an RPC with no handler, a table nobody declared, a
+// stored file that is not there, a function with no handler, a handler that threw) is kept in `fake.notes`, so a
+// sweep can say why a screen shows an error.
+import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+import { REPO } from '../lib/paths.mjs';
+import { createAuth } from './auth.mjs';
+import { createDb } from './db.mjs';
+import { migrationSchema } from './migrations.mjs';
+import { createRest, RestError } from './postgrest.mjs';
+import { createRealtime } from './realtime.mjs';
+import { createStorage } from './storage.mjs';
+
+export const FAKE_ORIGIN = 'http://127.0.0.1:54321';
+export const FAKE_KEY = 'e2e-publishable-key';
+// The fixtures' clock: Monday 16 November 2026, 09:00 in Johannesburg (DESIGN 12.1).
+export const CLOCK = '2026-11-16T07:00:00.000Z';
+
+// Merges fixture modules; a primary key, RPC, stored file or function defined twice is an error.
+export function mergeFixtures(modules, { schema } = {}) {
+  const out = { tables: {}, rpc: {}, storage: [], functions: {}, realtime: [], names: [] };
+  const seenKeys = new Map();
+  const seenStore = new Map();
+  for (const mod of modules) {
+    const name = mod.name ?? mod.__name ?? '(fixture)';
+    out.names.push(name);
+    for (const [table, rows] of Object.entries(mod.tables ?? {})) {
+      const list = (out.tables[table] ??= []);
+      const pk = schema?.tables?.[table]?.primaryKey?.length ? schema.tables[table].primaryKey : ['id'];
+      for (const row of rows) {
+        if (pk.every((c) => row[c] !== undefined)) {
+          const key = `${table}:${pk.map((c) => row[c]).join('|')}`;
+          if (seenKeys.has(key)) {
+            throw new Error(`Fixture ${name}: ${table} row ${pk.map((c) => row[c]).join(', ')} is already in ${seenKeys.get(key)}`);
+          }
+          seenKeys.set(key, name);
+        }
+        list.push(row);
+      }
+    }
+    for (const [fn, handler] of Object.entries(mod.rpc ?? {})) {
+      if (out.rpc[fn]) throw new Error(`Fixture ${name}: RPC ${fn} is already defined by ${out.rpc[fn].__fixture}`);
+      out.rpc[fn] = Object.assign((args, ctx) => handler(args, ctx), { __fixture: name });
+    }
+    for (const [fn, handler] of Object.entries(mod.functions ?? {})) {
+      if (out.functions[fn]) throw new Error(`Fixture ${name}: function ${fn} is already defined by ${out.functions[fn].__fixture}`);
+      out.functions[fn] = Object.assign((body, ctx) => handler(body, ctx), { __fixture: name });
+    }
+    if (mod.storage) {
+      for (const key of Object.keys(mod.storage)) {
+        if (seenStore.has(key)) throw new Error(`Fixture ${name}: stored file ${key} is already in ${seenStore.get(key)}`);
+        seenStore.set(key, name);
+      }
+      out.storage.push(mod.storage);
+    }
+    if (mod.realtime) out.realtime.push(mod.realtime);
+  }
+  return out;
+}
+
+// Imports fixture modules by name (e2e/fixtures/<name>.mjs), or takes module objects as they are.
+export async function loadFixtures(list) {
+  const mods = [];
+  for (const item of list) {
+    if (typeof item === 'string') {
+      const file = item.includes('/') ? item : join(REPO, 'e2e', 'fixtures', `${item}.mjs`);
+      const mod = await import(pathToFileURL(file).href);
+      mods.push({ ...mod, __name: item });
+    } else mods.push(item);
+  }
+  return mods;
+}
+
+// The English sentence of a server error key (i18n/en/errors/server.json, DESIGN 7.9), so a fixture names the key
+// and never retypes the words.
+let serverErrors = null;
+export function serverSentence(key, args = {}) {
+  if (!serverErrors) {
+    try {
+      serverErrors = JSON.parse(readFileSync(join(REPO, 'i18n', 'en', 'errors', 'server.json'), 'utf8'));
+    } catch {
+      throw new Error(`A fixture refused with ${key}, but i18n/en/errors/server.json is not there yet (F3 writes it)`);
+    }
+  }
+  const short = key.replace(/^errors\.server\./, '');
+  const entry = serverErrors[key] ?? serverErrors[short] ?? serverErrors.messages?.[short];
+  const text = typeof entry === 'string' ? entry : entry?.text ?? entry?.message;
+  if (typeof text !== 'string') throw new Error(`No sentence for ${key} in i18n/en/errors/server.json`);
+  return text.replace(/\{(\w+)[^}]*\}/g, (m, name) => (name in args ? String(args[name]) : m));
+}
+
+export class Refusal extends Error {
+  constructor(status, body) {
+    super(body.message);
+    this.status = status;
+    this.body = body;
+  }
+}
+
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers':
+    'authorization, x-client-info, apikey, content-type, prefer, accept, accept-profile, content-profile, range, x-upsert, cache-control, x-retry-count',
+  'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS',
+  'access-control-expose-headers': 'content-range, content-length, x-supabase-api-version',
+};
+
+export function createFake({ fixtures = [], now = CLOCK, hooks = {}, strict = null } = {}) {
+  const fake = {
+    now: new Date(now),
+    notes: [],
+    requests: [],
+    inflight: 0,
+    hooks,
+  };
+  const merged = mergeFixtures(fixtures, { schema: migrationSchema() });
+  fake.fixtures = merged;
+  fake.db = createDb({ tables: merged.tables, now: fake.now });
+  fake.note = (kind, detail) => {
+    fake.notes.push({ kind, detail });
+  };
+  fake.auth = createAuth(fake);
+  fake.storage = createStorage(fake);
+  fake.realtime = createRealtime(fake);
+  // A sign-up makes the profile, as the trigger on_auth_user_created does (trainers_and_clients.sql:52-70).
+  fake.onSignUp = (u) => {
+    const meta = u.raw_user_meta_data ?? {};
+    const name = typeof meta.full_name === 'string' ? meta.full_name.trim() : '';
+    fake.db.insert('profiles', fake.db.withDefaults('profiles', {
+      id: u.id,
+      full_name: name || null,
+      role: meta.role === 'client' ? 'client' : 'trainer',
+    }, { uid: u.id }));
+  };
+  if (strict) strict(fake);
+  const rest = createRest({ db: fake.db, rpc: merged.rpc, hooks: fake.hooks });
+
+  function context(token) {
+    const user = fake.auth.userForToken(token);
+    const uid = user?.id ?? null;
+    const ctx = {
+      uid,
+      user: user ? fake.auth.publicUser(user) : null,
+      profile: uid ? (fake.db.rows('profiles').find((p) => p.id === uid) ?? null) : null,
+      role: token === 'service-role' ? 'service_role' : uid ? 'authenticated' : 'anon',
+      now: fake.now,
+      db: fake.db,
+      fake,
+      // A refusal with the English sentence of a server error key; `hint: true` adds `vt:<key>` and the arguments
+      // as JSON in `details`, as Release C's raises do (DESIGN 7.9).
+      refuse(key, { args = {}, code = '22023', status = 400, hint = false } = {}) {
+        throw new Refusal(status, {
+          code,
+          message: serverSentence(key, args),
+          details: hint ? JSON.stringify(args) : null,
+          hint: hint ? `vt:${key.replace(/^errors\.server\./, '')}` : null,
+        });
+      },
+      // Any other database error, for states that need one (42703 for a column an older database lacks).
+      fail(status, body) {
+        throw new Refusal(status, { code: null, details: null, hint: null, ...body });
+      },
+    };
+    return ctx;
+  }
+
+  // Answers one request: { method, url, headers (a Headers or plain object), body (Buffer or string) }.
+  fake.handle = function handle(request) {
+    const url = new URL(request.url, FAKE_ORIGIN);
+    const headers = request.headers instanceof Headers ? request.headers : new Headers(request.headers ?? {});
+    const method = request.method.toUpperCase();
+    const raw = request.body === undefined || request.body === null ? null : Buffer.from(request.body);
+    let body = null;
+    if (raw && raw.length && /json/.test(headers.get('content-type') ?? 'application/json')) {
+      try {
+        body = JSON.parse(raw.toString('utf8'));
+      } catch {
+        body = null;
+      }
+    }
+    const auth = headers.get('authorization') ?? '';
+    const token = auth.startsWith('Bearer ') ? auth.slice(7) : null;
+    const ctx = context(token);
+    const entry = { method, path: url.pathname + url.search, status: 0 };
+    fake.requests.push(entry);
+    const finish = (res) => {
+      entry.status = res.status;
+      const out = { status: res.status, headers: { ...CORS, ...(res.headers ?? {}) }, body: res.body };
+      if (out.body !== undefined && out.body !== null && !Buffer.isBuffer(out.body) && typeof out.body !== 'string') {
+        out.body = JSON.stringify(out.body);
+        out.headers['content-type'] ??= 'application/json; charset=utf-8';
+      }
+      return out;
+    };
+    if (method === 'OPTIONS') return finish({ status: 204 });
+    const path = url.pathname;
+    try {
+      if (path.startsWith('/rest/v1/')) {
+        const name = decodeURIComponent(path.slice('/rest/v1/'.length));
+        const rpcName = name.startsWith('rpc/') ? name.slice(4) : undefined;
+        const res = rest.handle({
+          method,
+          table: rpcName === undefined ? name : undefined,
+          fn: rpcName,
+          params: url.searchParams,
+          headers,
+          body,
+          ctx,
+        });
+        if (res.status === 404 && res.body?.code === 'PGRST202') fake.note('rpc', `no handler for ${rpcName}`);
+        if (res.status === 404 && res.body?.code === 'PGRST205') fake.note('table', `no table ${name}`);
+        if (res.status >= 400 && res.body?.code && /^PGRST(1|2)/.test(res.body.code) && !['PGRST116', 'PGRST202', 'PGRST205'].includes(res.body.code)) {
+          fake.note('rest', `${method} ${name}: ${res.body.code} ${res.body.message}`);
+        }
+        return finish(res);
+      }
+      if (path.startsWith('/auth/v1/')) {
+        const res = fake.auth.handle({ method, path: path.slice('/auth/v1/'.length), params: url.searchParams, body, token });
+        if (res) return finish(res);
+        fake.note('auth', `${method} ${path}`);
+        return finish({ status: 404, body: { code: 404, error_code: 'not_found', msg: 'Not found' } });
+      }
+      if (path.startsWith('/storage/v1/')) {
+        const res = fake.storage.handle({ method, path: path.slice('/storage/v1/'.length), body, raw, headers, ctx });
+        if (res) return finish(res);
+        fake.note('storage', `${method} ${path}`);
+        return finish({ status: 400, body: { statusCode: '400', error: 'invalid', message: 'Not supported by the fake' } });
+      }
+      if (path.startsWith('/functions/v1/')) {
+        const name = path.slice('/functions/v1/'.length).split('/')[0];
+        const handler = merged.functions[name];
+        if (!handler) {
+          fake.note('function', `no handler for ${name}`);
+          return finish({ status: 404, body: { code: 'NOT_FOUND', message: 'Requested function was not found' } });
+        }
+        const result = handler(body ?? (raw ? raw.toString('utf8') : null), ctx);
+        if (result && typeof result === 'object' && 'status' in result && 'body' in result) return finish(result);
+        return finish({ status: 200, body: result ?? {} });
+      }
+      fake.note('path', `${method} ${path}`);
+      return finish({ status: 404, body: { message: 'Not found' } });
+    } catch (e) {
+      if (e instanceof Refusal || e instanceof RestError) return finish({ status: e.status, body: e.body });
+      fake.note('error', `${method} ${path}: ${e.stack ?? e.message}`);
+      return finish({ status: 500, body: { code: 'XX000', message: e.message, details: null, hint: null } });
+    }
+  };
+
+  return fake;
+}
+
+// ---------- In a browser: Playwright answers the fake's address ----------
+
+// Routes every request and socket to the fake's address in this browser context to `fake`. Counts open requests
+// so the harness can wait until the fake has none (the ready condition of DESIGN 12.1).
+export async function attach(context, fake, { origin = FAKE_ORIGIN } = {}) {
+  const host = new URL(origin).host;
+  await context.route(
+    (u) => u.host === host && u.protocol === 'http:',
+    async (route) => {
+      const req = route.request();
+      if (fake.hooks.abort?.(req.method(), new URL(req.url()).pathname)) {
+        fake.requests.push({ method: req.method(), path: new URL(req.url()).pathname, status: 'aborted' });
+        await route.abort('failed').catch(() => {});
+        return;
+      }
+      fake.inflight += 1;
+      try {
+        const res = fake.handle({
+          method: req.method(),
+          url: req.url(),
+          headers: await req.allHeaders(),
+          body: req.postDataBuffer(),
+        });
+        const delay = fake.hooks.delay?.(req.method(), new URL(req.url()).pathname) ?? 0;
+        if (delay) await new Promise((r) => setTimeout(r, delay));
+        await route.fulfill({
+          status: res.status,
+          headers: res.headers,
+          body: res.body === undefined || res.body === null ? '' : res.body,
+        });
+      } catch (e) {
+        if (!/Target page, context or browser has been closed|Route is already handled/.test(String(e))) {
+          fake.note('error', `route: ${e.message}`);
+        }
+      } finally {
+        fake.inflight -= 1;
+      }
+    },
+  );
+  await context.routeWebSocket(
+    (u) => u.host === host,
+    (ws) => {
+      const conn = fake.realtime.connect({
+        url: ws.url(),
+        send: (text) => {
+          try {
+            ws.send(text);
+          } catch {
+            // The page has gone.
+          }
+        },
+        close: () => ws.close(),
+      });
+      ws.onMessage((m) => {
+        try {
+          conn.message(m);
+        } catch (e) {
+          fake.note('realtime', e.message);
+        }
+      });
+      ws.onClose(() => conn.closed());
+    },
+  );
+}
+
+// ---------- On a port: for tools and tests ----------
+
+// A minimal WebSocket server side (RFC 6455): handshake, text and binary frames, ping, close.
+function upgradeSocket(fake, req, socket) {
+  const key = req.headers['sec-websocket-key'];
+  const accept = createHash('sha1').update(`${key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`).digest('base64');
+  socket.write(
+    `HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`,
+  );
+  const frame = (opcode, payload) => {
+    const len = payload.length;
+    const head = len < 126 ? Buffer.from([0x80 | opcode, len]) : len < 65536 ? Buffer.alloc(4) : Buffer.alloc(10);
+    if (len >= 126 && len < 65536) {
+      head[0] = 0x80 | opcode;
+      head[1] = 126;
+      head.writeUInt16BE(len, 2);
+    } else if (len >= 65536) {
+      head[0] = 0x80 | opcode;
+      head[1] = 127;
+      head.writeBigUInt64BE(BigInt(len), 2);
+    }
+    socket.write(Buffer.concat([head, payload]));
+  };
+  const conn = fake.realtime.connect({
+    url: req.url,
+    send: (data) => frame(typeof data === 'string' ? 1 : 2, Buffer.from(data)),
+    close: () => socket.end(),
+  });
+  let buf = Buffer.alloc(0);
+  socket.on('data', (chunk) => {
+    buf = Buffer.concat([buf, chunk]);
+    while (buf.length >= 2) {
+      const opcode = buf[0] & 0x0f;
+      let len = buf[1] & 0x7f;
+      let at = 2;
+      if (len === 126) {
+        if (buf.length < 4) return;
+        len = buf.readUInt16BE(2);
+        at = 4;
+      } else if (len === 127) {
+        if (buf.length < 10) return;
+        len = Number(buf.readBigUInt64BE(2));
+        at = 10;
+      }
+      const masked = (buf[1] & 0x80) !== 0;
+      const mask = masked ? buf.subarray(at, at + 4) : null;
+      if (masked) at += 4;
+      if (buf.length < at + len) return;
+      const payload = Buffer.from(buf.subarray(at, at + len));
+      if (mask) for (let i = 0; i < payload.length; i += 1) payload[i] ^= mask[i % 4];
+      buf = buf.subarray(at + len);
+      if (opcode === 8) {
+        frame(8, Buffer.alloc(0));
+        socket.end();
+        return;
+      }
+      if (opcode === 9) frame(10, payload);
+      else if (opcode === 1) conn.message(payload.toString('utf8'));
+      else if (opcode === 2) conn.message(payload);
+    }
+  });
+  socket.on('close', () => conn.closed());
+  socket.on('error', () => conn.closed());
+}
+
+export function listen(fake, { port = 54321, host = '127.0.0.1' } = {}) {
+  const server = createServer((req, res) => {
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => {
+      fake.inflight += 1;
+      const out = fake.handle({
+        method: req.method,
+        url: req.url,
+        headers: Object.fromEntries(Object.entries(req.headers).map(([k, v]) => [k, Array.isArray(v) ? v.join(', ') : v])),
+        body: chunks.length ? Buffer.concat(chunks) : null,
+      });
+      fake.inflight -= 1;
+      res.writeHead(out.status, out.headers);
+      res.end(out.body === undefined || out.body === null ? undefined : out.body);
+    });
+  });
+  server.on('upgrade', (req, socket) => {
+    if (new URL(req.url, 'http://x').pathname === '/realtime/v1/websocket') upgradeSocket(fake, req, socket);
+    else socket.destroy();
+  });
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, host, () => resolve(server));
+  });
+}
+
+// node e2e/fake/server.mjs [fixture ...] [--port <n>]: the fake with the base fixtures (or those named) on a port.
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const args = process.argv.slice(2);
+  const portAt = args.indexOf('--port');
+  const port = portAt >= 0 ? Number(args.splice(portAt, 2)[1]) : 54321;
+  const names = args.length ? args : ['base'];
+  const fake = createFake({ fixtures: await loadFixtures(names) });
+  await listen(fake, { port });
+  console.log(`Fake Supabase on http://127.0.0.1:${port} with ${names.join(', ')}. Publishable key: ${FAKE_KEY}`);
+}

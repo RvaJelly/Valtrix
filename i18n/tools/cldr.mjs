@@ -877,6 +877,8 @@ const ZA_HOUSE = {
   'months.standalone.abbr.m9': 'Sep',
   'numbers.latn.decimal': '.',
   'numbers.latn.group': NB,
+  'numbers.latn.moneyDecimal': '.',
+  'numbers.latn.moneyGroup': NB,
   'numbers.latn.minus': '-',
   'numbers.latn.money': '¤#,##0.00;¤−#,##0.00',
   'numbers.latn.moneyAlpha': `¤${NB}#,##0.00;¤${NB}−#,##0.00`, // "KSh 1 250", "AED 80" (lib/money.ts:18,20,64)

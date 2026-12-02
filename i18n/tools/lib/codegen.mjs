@@ -31,13 +31,19 @@ export function argTypes(entry, nodes) {
   return { props, tags };
 }
 
-export function keysTs(keys, en, compiler, hash) {
+// peek: the peek bundles' key list (messages marked `peek`) and its hash.
+export function keysTs(keys, en, compiler, hash, peek) {
   const lines = [HEADER('from the English catalogues'), "import type { ReactNode } from 'react';", ''];
   lines.push(`export const KEY_COUNT = ${keys.length};`);
   lines.push(`export const KEY_HASH = ${q(hash)};`);
   lines.push('');
   lines.push(keys.length ? 'export type Key =' : 'export type Key = never;');
   keys.forEach((k, i) => lines.push(`  | ${q(k)}${i === keys.length - 1 ? ';' : ''}`));
+  lines.push('');
+  lines.push('// The peek bundles (bundles/peek/): their own key list, in key order, and its hash, which readBundle expects.');
+  lines.push(`export const PEEK_HASH = ${q(peek.hash)};`);
+  lines.push(peek.keys.length ? 'export const PEEK_KEYS: readonly Key[] = [' : 'export const PEEK_KEYS: readonly Key[] = [];');
+  if (peek.keys.length) lines.push(...peek.keys.map((k) => `  ${q(k)},`), '];');
   lines.push('');
   const args = [];
   const tags = [];
@@ -72,7 +78,20 @@ export function enTs(bundle) {
   ].join('\n');
 }
 
+// platform: 'web', 'native', or 'fallback' for loaders.ts, which lists no language.
 export function loadersTs(platform, codes) {
+  if (platform === 'fallback') {
+    return [
+      HEADER('as the fallback of loaders.web.ts and loaders.native.ts').trimEnd(),
+      '// Metro always takes loaders.web.ts or loaders.native.ts before this file, so no app build uses it. TypeScript',
+      '// (no moduleSuffixes in the apps\' tsconfig) and Node tests resolve ./loaders here: English only, which is in',
+      '// the JavaScript bundle, with the same exports and types as the platform files.',
+      'export const bundles: Record<string, number> = {};',
+      'export const peeks: Record<string, number> = {};',
+      'export const locales: readonly string[] = [];',
+      '',
+    ].join('\n');
+  }
   const lines = [HEADER(`for ${platform === 'web' ? 'the web' : 'phones'}`).trimEnd()];
   // Only when there is a require(): ESLint reports a directive that turns off nothing.
   if (codes.length) lines.unshift('/* eslint-disable @typescript-eslint/no-require-imports -- Metro turns require() of an asset into its module id */');

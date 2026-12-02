@@ -76,11 +76,12 @@ another root (tests); `--root <dir>` reads another repository (tests). Generated
 
 | File | Holds |
 |---|---|
-| `keys.ts` | `KEY_COUNT`, `KEY_HASH`, the `Key` union, `Args` (each key's argument types: `number` for plurals, numbers and compact; `Date \| string` for dates, times and relative times; the union of its values for a code; `string` otherwise) and `Tags` |
+| `keys.ts` | `KEY_COUNT`, `KEY_HASH`, the `Key` union, `PEEK_KEYS` and `PEEK_HASH` (the peek bundles' key list and the hash `readBundle` expects of them), `Args` (each key's argument types: `number` for plurals, numbers and compact; `Date \| string` for dates, times and relative times; the union of its values for a code; `string` otherwise) and `Tags` |
 | `en.ts` | English as a `BundleData`, with its key list and format pack |
 | `bundles/<code>.i18n` | each language listed by a loader: `{ v, locale, dir, hash, messages, format, missing, stale }` (JSON) |
 | `bundles/peek/<code>.i18n` | the `peek: true` messages: `{ v, locale, dir, hash, keys, messages }` |
 | `loaders.web.ts`, `loaders.native.ts` | `bundles` and `peeks` (code to asset module) and `locales`: the web lists `visible` languages, phones `visibleOnPhones` ones |
+| `loaders.ts` | the fallback with the same exports, listing no language: Metro always takes the platform file first, while TypeScript (the apps' tsconfig sets no `moduleSuffixes`) and Node tests resolve `./generated/loaders` to this one |
 | `languages.ts` | `LANGUAGES`: English and every listed language with its names, direction, script, `machine`, `legalShort`, `healthNative`, `web`, `phones`, `pseudo` |
 | `core/` | a copy of `i18n/core` with relative imports written without `.ts` |
 | `data/` | `text-tables.json` (computed by `tools/lib/text-tables.mjs` from Node's Unicode data), and when they exist `regions.json`, `zones.json`, `plurals.ts`, `plural-categories.json`, `error-map.json` |

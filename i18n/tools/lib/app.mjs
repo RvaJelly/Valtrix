@@ -45,14 +45,14 @@ export function buildApp(ctx) {
 
   // English, in the JavaScript bundle.
   files.set('en.ts', enTs({ v: 1, locale: 'en', dir: 'ltr', hash, keys, messages: english.messages, format: packFor('en'), missing: 0, stale: 0 }));
-  files.set('keys.ts', keysTs(keys, en, compiler, hash));
+  const peekKeys = keys.filter((k) => en.get(k).peek === true);
+  const peekHash = keyListHash(peekKeys);
+  files.set('keys.ts', keysTs(keys, en, compiler, hash, { keys: peekKeys, hash: peekHash }));
 
   // Every other language listed by either loader.
   const lists = loaderLists({ locales, tr, i18nDir, all, pseudo });
   const codes = locales.map((l) => l.code).filter((c) => lists.web.includes(c) || lists.phones.includes(c));
-  const peekKeys = keys.filter((k) => en.get(k).peek === true);
   const index = new Map(keys.map((k, i) => [k, i]));
-  const peekHash = keyListHash(peekKeys);
   const summary = [];
   for (const code of codes) {
     const l = locales.find((x) => x.code === code);
@@ -82,6 +82,7 @@ export function buildApp(ctx) {
   }
   files.set('loaders.web.ts', loadersTs('web', lists.web));
   files.set('loaders.native.ts', loadersTs('native', lists.phones));
+  files.set('loaders.ts', loadersTs('fallback', []));
 
   // languages.ts: English and every language in either loader.
   const rows = [];

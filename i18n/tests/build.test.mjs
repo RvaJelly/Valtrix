@@ -34,7 +34,7 @@ before(async () => {
 after(() => rmSync(out, { recursive: true, force: true }));
 
 test('the generated folder holds what DESIGN 1.5 lists and ignores itself', () => {
-  for (const f of ['keys.ts', 'en.ts', 'languages.ts', 'loaders.web.ts', 'loaders.native.ts', 'core/index.ts', 'core/render.ts', 'data/text-tables.json', 'data/plural-categories.json', 'bundles/zu.i18n', 'bundles/peek/zu.i18n']) {
+  for (const f of ['keys.ts', 'en.ts', 'languages.ts', 'loaders.web.ts', 'loaders.native.ts', 'loaders.ts', 'core/index.ts', 'core/render.ts', 'data/text-tables.json', 'data/plural-categories.json', 'bundles/zu.i18n', 'bundles/peek/zu.i18n']) {
     assert.ok(existsSync(join(gen, f)), f);
   }
   assert.equal(read(gen, '.gitignore'), '*\n');
@@ -105,11 +105,22 @@ test('two loaders by visibility: the web lists visible languages, phones visible
   assert.match(langs, /"code": "zu",[^}]*"web": true,\s*"phones": false/);
 });
 
-test('peek bundles hold only peek messages, with their keys', () => {
+test('peek bundles hold only peek messages, with their keys; keys.ts gives their key list and hash', () => {
   const p = JSON.parse(read(gen, 'bundles/peek/zu.i18n'));
   assert.deepEqual(p.keys, ['coach.settings.offer', 'coach.settings.save']);
   assert.deepEqual(p.messages, ['Use Voltrix in this language?', 'Londoloza']);
   assert.equal(p.hash, keyListHash(p.keys));
+  const ts = read(gen, 'keys.ts');
+  assert.ok(ts.includes(`export const PEEK_HASH = '${p.hash}';`));
+  assert.ok(ts.includes("export const PEEK_KEYS: readonly Key[] = [\n  'coach.settings.offer',\n  'coach.settings.save',\n];"));
+});
+
+test('loaders.ts: the fallback TypeScript and Node resolve, with the platform files\' exports and no language', () => {
+  const ts = read(gen, 'loaders.ts');
+  for (const e of ['export const bundles: Record<string, number> = {};', 'export const peeks: Record<string, number> = {};', 'export const locales: readonly string[] = [];']) {
+    assert.ok(ts.includes(e), e);
+  }
+  assert.doesNotMatch(ts, /require\(/);
 });
 
 test('EXPO_PUBLIC_I18N_ALL lists every language with translations; EXPO_PUBLIC_I18N_PSEUDO adds the pseudo-locales', async () => {

@@ -26,12 +26,13 @@ export function functionsOutDir(root) {
   return join(root, 'supabase', 'functions', '_shared', 'i18n');
 }
 
-async function formatModule() {
-  const path = join(I18N_DIR, 'core', 'format', 'index.ts');
+// A function F1b exports from i18n/core/format/<file>, or null before it exists.
+async function formatExport(file, name) {
+  const path = join(I18N_DIR, 'core', 'format', file);
   if (!existsSync(path)) return null;
   try {
     const m = await import(pathToFileURL(path).href);
-    return typeof m.createFormatters === 'function' ? m.createFormatters : null;
+    return typeof m[name] === 'function' ? m[name] : null;
   } catch {
     return null;
   }
@@ -90,7 +91,9 @@ export async function buildFunctions(ctx) {
     }
     return m;
   });
-  const createFormatters = await formatModule();
+  const createFormatters = await formatExport('index.ts', 'createFormatters');
+  // The server's format rule reads the pack too (its default digits), so pruning runs it as well.
+  const serverPrefs = await formatExport('server.ts', 'serverPrefs');
   const plural = await pluralFn();
   const regionsBuf = readData(i18nDir, 'regions.json');
   const regions = regionsBuf ? JSON.parse(regionsBuf.toString('utf8')) : {};
@@ -102,8 +105,8 @@ export async function buildFunctions(ctx) {
     const p = readPack(i18nDir, code, locales);
     const full = p ? fillGaps(p.pack, code, compiler, problems) : null;
     const dirn = locales.find((l) => l.code === code)?.dir || dirOf(code);
-    const pr = prunePack({ pack: full, locale: code, dir: dirn, messages: r.messages, args, regions, text, createFormatters, plural });
-    notes.push(`${code}: format ${pr.pruned ? 'pruned, ' + pr.reason : 'kept whole (' + pr.reason + ')'}`);
+    const pr = prunePack({ pack: full, locale: code, dir: dirn, messages: r.messages, args, regions, text, createFormatters, plural, serverPrefs });
+    notes.push(`${code}: format ${pr.pruned ? 'pruned: ' + pr.reason : 'kept whole (' + pr.reason + ')'}`);
     const json = JSON.stringify({ v: 1, locale: code, dir: dirn, hash, keys, messages: r.messages, format: pr.pack, missing: r.missing.length + r.broken.length, stale: r.stale.length });
     const size = Buffer.byteLength(json);
     if (size > PACK_MAX) problems.push(`functions pack ${code} is ${Math.round(size / 1024)} KB, over the 40 KB budget (DESIGN 7.1)`);

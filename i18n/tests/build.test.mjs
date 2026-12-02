@@ -10,10 +10,12 @@ import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { compileText } from '../core/message.ts';
+import { renderText } from '../core/render.ts';
 import { main } from '../tools/lib/build-main.mjs';
 import { APP_NAMESPACES, keysOf, loadAll } from '../tools/lib/catalog.mjs';
+import { prunePack } from '../tools/lib/prune.mjs';
 import { keyListHash } from '../tools/lib/util.mjs';
-import { REPO, output, read, tmpRepo } from './fixtures/engine/helpers.mjs';
+import { REPO, output, read, stubPlural, tmpRepo } from './fixtures/engine/helpers.mjs';
 
 const BUILD = fileURLToPath(new URL('../tools/build.mjs', import.meta.url));
 let out;
@@ -154,6 +156,149 @@ test('a functions pack over 40 KB fails', async () => {
     assert.match(o.out.error.join('\n'), /functions pack en is \d+ KB, over the 40 KB budget/);
   } finally {
     r.done();
+  }
+});
+
+// A stand-in for F1b's formatters that keys its data as F1b's packs do: an overlay per region ("^" names the region it
+// builds on), digits per numbering system, and month names that only one region's pattern needs.
+function stubCreate(pack, _regions, prefs) {
+  const layers = [];
+  for (let r = prefs.region, n = 0; typeof r === 'string' && n < 5; n++) {
+    const o = pack.overlays[r];
+    if (!o) break;
+    layers.push(o);
+    r = o['^'];
+  }
+  layers.push(pack);
+  const get = (path) => {
+    for (const l of layers) {
+      let v = l;
+      for (const s of path.split('.')) v = v && typeof v === 'object' ? v[s] : undefined;
+      if (v !== undefined) return v;
+    }
+    return undefined;
+  };
+  const chars = prefs.digits === 'latn' ? null : pack.digitChars[prefs.digits];
+  const dig = (s) => (chars ? s.replace(/[0-9]/g, (c) => [...chars][Number(c)]) : s);
+  const pad = (n) => String(n).padStart(2, '0');
+  return {
+    number: (n) => dig(String(n).replace('.', get('numbers.decimal'))),
+    operand: (n) => String(n),
+    date: (d) => {
+      const t = new Date(d);
+      const tokens = { y: String(t.getUTCFullYear()), MMM: () => pack.months[t.getUTCMonth()], MM: pad(t.getUTCMonth() + 1), M: String(t.getUTCMonth() + 1), dd: pad(t.getUTCDate()), d: String(t.getUTCDate()) };
+      return dig(get('dates.short').replace(/y+|M+|d+/g, (k) => (typeof tokens[k] === 'function' ? tokens[k]() : tokens[k])));
+    },
+    time: (d) => {
+      const t = new Date(d);
+      return dig(`${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}`);
+    },
+    relative: () => 'soon',
+  };
+}
+
+// The server rule's use of a pack: a region's overlay may name its digits, else the pack's default.
+const stubServerPrefs = (input, _regions, pack) => ({
+  locale: input.locale, region: input.country, hourCycle: 'h23', firstDay: 1,
+  digits: pack.overlays[input.country]?.digits || pack.digits, timeZone: input.zone,
+});
+
+const STUB_PACK = {
+  lang: 'xx',
+  gaps: [],
+  digits: 'latn',
+  dates: { short: 'M/d/y' },
+  numbers: { decimal: '.' },
+  months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  overlays: {
+    '001': { dates: { short: 'd/M/y' } },
+    GB: { '^': '001', dates: { short: 'dd/MM/y' } },
+    AU: { '^': 'GB' },
+    CA: { dates: { short: 'y-MM-dd' } },
+    SE: { dates: { short: 'y-MM-dd' }, numbers: { decimal: ',' } },
+    XK: { dates: { short: 'd MMM y' } },
+    BD: { digits: 'beng' },
+  },
+  digitChars: { gujr: '૦૧૨૩૪૫૬૭૮૯', beng: '০১২৩৪৫৬৭৮৯' },
+  regionNames: { AU: 'Australia', CA: 'Canada', SE: 'Sweden', XK: 'Kosovo' },
+};
+
+test('functions packs: pruning drops unread fields only, never data keyed by region or numbering system', () => {
+  const messages = [compileText('{who} booked {day, date, short} at {at, time, short}, {n, number}', { who: 'name' })];
+  const args = [new Map([['who', { type: 'text' }], ['day', { type: 'date' }], ['at', { type: 'date' }], ['n', { type: 'number' }]])];
+  const regions = { regions: { ZA: {}, US: {}, AU: {}, BD: {} } };
+  const now = new Date('2026-11-16T07:00:00Z');
+  const base = { pack: STUB_PACK, locale: 'xx', dir: 'ltr', messages, args, regions, text: null, createFormatters: stubCreate, plural: stubPlural() };
+  const pr = prunePack({ ...base, serverPrefs: stubServerPrefs });
+  assert.equal(pr.pruned, true, pr.reason);
+  assert.deepEqual(pr.dropped, ['regionNames']);
+  assert.deepEqual(pr.pack.overlays, STUB_PACK.overlays, 'every overlay, those of regions no fixed list names too');
+  assert.deepEqual(pr.pack.digitChars, STUB_PACK.digitChars, 'every numbering system');
+  assert.deepEqual(pr.pack.months, STUB_PACK.months, 'only the XK overlay needs month names');
+  const values = { who: 'Thabo', day: '2026-11-03T10:00:00Z', at: '2026-11-03T10:00:00Z', n: 1234.5 };
+  const show = (pack, region, digits) => renderText(messages[0], values, { locale: 'xx', rtl: false, plural: stubPlural(), formatters: stubCreate(pack, regions, { locale: 'xx', region, hourCycle: 'h23', firstDay: 1, digits }), now: () => now }, 'plain');
+  for (const [region, digits, want] of [
+    ['AU', 'latn', 'Thabo booked 03/11/2026 at 10:00, 1234.5'],
+    ['CA', 'latn', 'Thabo booked 2026-11-03 at 10:00, 1234.5'],
+    ['SE', 'latn', 'Thabo booked 2026-11-03 at 10:00, 1234,5'],
+    ['XK', 'latn', 'Thabo booked 3 Nov 2026 at 10:00, 1234.5'],
+    ['NZ', 'gujr', 'Thabo booked ૧૧/૩/૨૦૨૬ at ૧૦:૦૦, ૧૨૩૪.૫'],
+    ['AU', 'beng', 'Thabo booked ০৩/১১/২০২৬ at ১০:০০, ১২৩৪.৫'],
+  ]) {
+    assert.equal(show(STUB_PACK, region, digits), want);
+    assert.equal(show(pr.pack, region, digits), want, `${region} ${digits}`);
+  }
+  // The server rule reads the default digits, and the pruned pack gives it the same answers.
+  for (const country of ['BD', 'AU', 'ZA']) {
+    const input = { locale: 'xx', country, zone: 'Africa/Johannesburg' };
+    assert.deepEqual(stubServerPrefs(input, regions, pr.pack), stubServerPrefs(input, regions, STUB_PACK));
+  }
+  assert.ok(prunePack(base).dropped.includes('digits'), 'without serverPrefs nothing reads the default digits');
+});
+
+test('functions packs: the whole pack is kept when the formatters list its fields or fail', () => {
+  const messages = [compileText('{n, number}')];
+  const args = [new Map([['n', { type: 'number' }]])];
+  const base = { pack: STUB_PACK, locale: 'xx', dir: 'ltr', messages, args, regions: {}, text: null, plural: stubPlural() };
+  const listing = prunePack({ ...base, createFormatters: (pack, r, prefs) => (Object.keys(pack), stubCreate(pack, r, prefs)) });
+  assert.equal(listing.pruned, false);
+  assert.equal(listing.pack, STUB_PACK);
+  const failing = prunePack({ ...base, createFormatters: (pack, r, prefs) => (prefs.region === 'XK' ? null.x : stubCreate(pack, r, prefs)) });
+  assert.equal(failing.pruned, false);
+  assert.match(failing.reason, /createFormatters failed for XK/);
+  assert.deepEqual(prunePack({ ...base, createFormatters: undefined }), { pack: STUB_PACK, pruned: false, reason: 'F1b formatters not present', dropped: [] });
+});
+
+// After wave 0.1 merges, the same comparison with F1b's own formatters and packs, in every region of regions.json and
+// every numbering system a pack has digits for.
+const F1B = existsSync(new URL('../core/format/index.ts', import.meta.url)) && existsSync(new URL('../data/regions.json', import.meta.url));
+test("functions packs pruned with F1b's formatters format like the whole pack everywhere", { skip: !F1B && 'F1b formatters not present yet' }, async () => {
+  const { createFormatters } = await import('../core/format/index.ts');
+  const { serverPrefs } = await import('../core/format/server.ts');
+  const { pluralCategory } = await import('../core/plural.ts');
+  const { textOps } = await import('../core/text.ts');
+  const { computeTextTables } = await import('../tools/lib/text-tables.mjs');
+  const text = textOps(computeTextTables());
+  const regions = JSON.parse(readFileSync(new URL('../data/regions.json', import.meta.url), 'utf8'));
+  const source = '{who} booked a session on {day, date, short} at {at, time, short}: {n, number}, {r, relative}';
+  const messages = [compileText(source, { who: 'name' })];
+  const args = [new Map([['who', { type: 'text' }], ['day', { type: 'date' }], ['at', { type: 'date' }], ['n', { type: 'number' }], ['r', { type: 'date' }]])];
+  const values = { who: 'Thabo', day: '2026-11-03T19:00:00Z', at: '2026-11-03T19:00:00Z', n: 1234.5, r: '2026-11-13T07:00:00Z' };
+  const now = new Date('2026-11-16T07:00:00Z');
+  for (const code of ['en', 'gu', 'ta', 'bn', 'ar', 'fr', 'zh-Hant']) {
+    const pack = JSON.parse(readFileSync(new URL(`../data/cldr/${code}.json`, import.meta.url), 'utf8'));
+    const pr = prunePack({ pack, locale: code, dir: 'ltr', messages, args, regions, text, createFormatters, plural: pluralCategory, serverPrefs });
+    assert.equal(pr.pruned, true, `${code}: ${pr.reason}`);
+    const systems = ['latn', ...Object.keys(pack.digitChars || {})];
+    for (const region of Object.keys(regions.regions)) {
+      for (const digits of systems) {
+        const prefs = { locale: code, region, hourCycle: 'h12', firstDay: 1, digits, timeZone: 'Asia/Kolkata' };
+        const show = (p) => renderText(messages[0], values, { locale: code, rtl: false, plural: pluralCategory, formatters: createFormatters(p, regions, prefs, text), now: () => now }, 'plain');
+        assert.equal(show(pr.pack), show(pack), `${code} ${region} ${digits}`);
+      }
+      const input = { locale: code, country: region };
+      assert.deepEqual(serverPrefs(input, regions, pr.pack), serverPrefs(input, regions, pack), `${code} serverPrefs ${region}`);
+    }
   }
 });
 

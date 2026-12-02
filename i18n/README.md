@@ -114,12 +114,20 @@ The apps lint this folder with the rest of `src` (`npx expo lint`), so the gener
 one literal `import('./<code>.json', { with: { type: 'json' } })` per language so the deploy bundles each and a cold
 start parses one. A pack over 40 KB fails (DESIGN 7.1).
 
-A pack keeps only the format data its server messages use. The pack's layout belongs to F1b, so nothing names its
-fields: the server messages are rendered through F1b's `createFormatters` over a battery of values (numbers, dates
-around a fixed now, every select code, ten regions, both hour cycles, Latin and native digits) with the pack behind a
-proxy that records which fields are read, two levels deep. The pack keeps those fields; the battery is rendered again
-with the smaller pack, and if anything differs or throws the whole pack is kept. Before F1b's formatters exist the
-whole pack is kept (`tools/lib/prune.mjs`).
+A pack keeps only the format data its server messages use (`tools/lib/prune.mjs`). The pack's layout belongs to F1b,
+so nothing names its fields. The pack goes behind a proxy that records which top-level fields are read, and is
+exercised through F1b's own code:
+
+- the server messages, rendered through `createFormatters` over a battery of values (numbers, dates around a fixed
+  now, every select code), in the language's region with both hour cycles and every numbering system the pack names;
+- every formatter call those renders made, replayed under every region the pack's read fields name (the overlays),
+  every numbering system Intl knows, every first day and a few time zones;
+- F1b's `serverPrefs` for every region, since the server rule reads the pack's default digits (DESIGN 4.1).
+
+The pack keeps every field that was read, whole: only whole top-level fields are dropped (region and language names,
+zone cities, units, currencies and the like), never a child of a field that is read, because those are keyed by
+region or numbering system. The replays run again on the smaller pack, and if anything differs or fails the whole pack
+is kept. The build prints, per language, the fields it dropped. Before F1b's formatters exist the whole pack is kept.
 
 ### The target context (W1)
 

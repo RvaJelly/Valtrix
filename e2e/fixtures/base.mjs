@@ -30,6 +30,7 @@ export const ids = {
   zanele: id(0x24), // a trainer who accepted an older version of the Terms: the Terms screen
   ayesha: id(0x25), // a suspended client: the hold screen in Voltrix
   thabo: id(0x26), // a client who accepted an older version of the Terms: the Terms screen in Voltrix
+  lindiwe: id(0x27), // a trainer in her free trial, set up: the plan she can subscribe to
   // Thandi's client list (clients rows; a chat is the link's id).
   linkSipho: id(0x101),
   linkLerato: id(0x102),
@@ -82,6 +83,7 @@ export const people = {
   zanele: 'zanele@example.com',
   ayesha: 'ayesha@example.com',
   thabo: 'thabo@example.com',
+  lindiwe: 'lindiwe@example.com',
 };
 
 const user = (key, meta) => ({
@@ -149,6 +151,7 @@ export const tables = {
     user('zanele', { full_name: 'Zanele Mthembu', role: 'trainer' }),
     user('ayesha', { full_name: 'Ayesha Patel', role: 'client' }),
     user('thabo', { full_name: 'Thabo Sithole', role: 'client' }),
+    user('lindiwe', { full_name: 'Lindiwe Zulu', role: 'trainer' }),
   ],
   profiles: [
     trainer('thandi', {
@@ -195,6 +198,13 @@ export const tables = {
     trainer('zanele', { full_name: 'Zanele Mthembu', business_name: 'Zanele Moves', terms_version: '2026-10-11' }),
     client('ayesha', { full_name: 'Ayesha Patel' }),
     client('thabo', { full_name: 'Thabo Sithole', terms_version: '2026-10-11' }),
+    trainer('lindiwe', {
+      full_name: 'Lindiwe Zulu',
+      business_name: 'Lindiwe Active',
+      subscription_status: 'none',
+      subscription_expires_at: null,
+      trial_ends_at: '2026-11-27T08:00:00.000Z',
+    }),
   ],
   clients: [
     link('linkSipho', {
@@ -512,6 +522,12 @@ export const tables = {
   ],
   health_forms: [],
   notification_settings: [],
+  // Ruan and Ayesha are suspended for a week (the hold screen); Thandi is a verified trainer.
+  'private.account_bans': [
+    { id: id(0xe01), person_id: ids.ruan, until: '2026-11-21T10:00:00.000Z', reason_code: 'harassment', reason: 'Repeated rude messages to other people.', created_at: '2026-11-14T10:00:00.000Z' },
+    { id: id(0xe02), person_id: ids.ayesha, until: '2026-11-21T10:00:00.000Z', reason_code: 'harassment', reason: 'Repeated rude messages to other people.', created_at: '2026-11-14T10:00:00.000Z' },
+  ],
+  'private.trainer_flags': [{ trainer_id: ids.thandi, verified_at: '2026-10-25T08:00:00.000Z', verified_checks: ['id', 'qualification'] }],
   calls: [
     // Yesterday evening Sipho called and Thandi missed it (a call ringing now is fixtures/call-ringing.mjs).
     { id: ids.call, chat_id: ids.linkSipho, caller_id: ids.sipho, callee_id: ids.thandi, video: false, status: 'missed', created_at: at(15, '18:02'), ended_at: at(15, '18:03') },
@@ -527,9 +543,6 @@ export const storage = {
   [`posts/${ids.johan}/reel.mp4`]: { file: 'reel.webm', type: 'video/webm' },
   [`posts/${ids.thandi}/story.png`]: { file: 'story.png' },
 };
-
-// Release C's account state for each person, as my_account_status() answers it.
-const SUSPENDED = new Set([ids.ruan, ids.ayesha]);
 
 // ---------- Functions ----------
 
@@ -547,21 +560,6 @@ export const rpc = {
     email_mode: 'code',
     early_access: false,
   }),
-  my_account_status: (_args, ctx) => {
-    if (!ctx.uid) return { status: 'signed_out', contact: 'support@getvoltrix.app' };
-    if (SUSPENDED.has(ctx.uid)) {
-      return {
-        status: 'suspended',
-        permanent: false,
-        reason: 'Repeated rude messages to other people.',
-        reason_code: 'harassment',
-        since: '2026-11-14T10:00:00+00:00',
-        until: '2026-11-21T10:00:00+00:00',
-        contact: 'support@getvoltrix.app',
-      };
-    }
-    return { status: 'active', owner: false, contact: 'support@getvoltrix.app' };
-  },
   register_device: () => ({ status: 'ok' }),
   signup_check: () => 'ok',
   has_coach_access: (_args, ctx) => ctx.profile?.role === 'trainer',

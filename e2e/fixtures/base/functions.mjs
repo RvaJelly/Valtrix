@@ -105,6 +105,16 @@ function coachAccess(ctx, id) {
   return Boolean(p.trial_ends_at && ms(p.trial_ends_at) > ms(ctx.now));
 }
 
+// The ban that holds a person now (private.account_bans), or null.
+function banOf(ctx, id) {
+  return (
+    rows(ctx, 'private.account_bans').find(
+      (b) => b.person_id === id && !b.lifted_at && (!b.until || ms(b.until) > ms(ctx.now)),
+    ) ?? null
+  );
+}
+const CONTACT = 'support@getvoltrix.app';
+
 // ---------- Booking times ----------
 
 function busyFor(ctx, trainer, from, to) {
@@ -577,6 +587,14 @@ function report(ctx, kind, target, reason, note) {
 
 export const rpc = {
   // Both apps.
+  my_account_status: (_a, ctx) => {
+    if (!ctx.uid) return { status: 'signed_out', contact: CONTACT };
+    const b = banOf(ctx, ctx.uid);
+    if (b) {
+      return { status: 'suspended', permanent: !b.until, reason: b.reason, reason_code: b.reason_code, since: b.created_at, until: b.until ?? null, contact: CONTACT };
+    }
+    return { status: 'active', owner: Boolean(profileOf(ctx, ctx.uid)?.is_admin), contact: CONTACT };
+  },
   my_notices: (_a, ctx) =>
     ctx.uid
       ? sortBy(rows(ctx, 'private.owner_notices').filter((n) => n.person_id === ctx.uid), desc((n) => n.created_at)).map((n) => ({
@@ -672,12 +690,12 @@ export const rpc = {
     }),
   paused_people: ({ p_ids }, ctx) =>
     (p_ids ?? [])
-      .filter((id) => {
-        const p = profileOf(ctx, id);
-        return p && (p.suspended_until ? ms(p.suspended_until) > ms(ctx.now) : false);
-      })
+      .filter((id) => banOf(ctx, id))
       .map((id) => ({ id })),
-  verified_trainers: (_a, ctx) => rows(ctx, 'profiles').filter((p) => p.role === 'trainer' && p.verified).map((p) => ({ id: p.id })),
+  verified_trainers: (_a, ctx) =>
+    rows(ctx, 'private.trainer_flags')
+      .filter((f) => f.verified_at && !f.hidden_at && !banOf(ctx, f.trainer_id))
+      .map((f) => ({ id: f.trainer_id })),
   my_notification_settings: ({ p_app }, ctx) => {
     signedIn(ctx);
     if (p_app !== 'coach' && p_app !== 'client') ctx.fail(400, { code: '22023', message: 'Unknown app.' });
@@ -1750,7 +1768,8 @@ function listTrainers(ctx) {
         p.role === 'trainer' &&
         p.business_name &&
         !p.ghost &&
-        !p.suspended_until &&
+        !banOf(ctx, p.id) &&
+        !rows(ctx, 'private.trainer_flags').some((f) => f.trainer_id === p.id && f.hidden_at) &&
         coachAccess(ctx, p.id) &&
         !blockedWith(ctx, p.id),
     ),

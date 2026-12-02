@@ -8,7 +8,7 @@
 import { ids, people } from '../../fixtures/base.mjs';
 import { call } from '../../fixtures/call-ringing.mjs';
 import { olderDatabase, profileUnreachable } from '../../lib/hooks.mjs';
-import { termsKnown } from '../../lib/phone.mjs';
+import { termsKnown, termsPending } from '../../lib/phone.mjs';
 
 const thandi = people.thandi;
 
@@ -24,7 +24,8 @@ export default [
   { name: 'terms', route: 'terms.tsx', path: '/', as: people.zanele },
   { name: 'wrong-app', route: 'wrong-app.tsx', path: '/', as: people.sipho },
   { name: 'connecting', route: 'connecting.tsx', path: '/', as: thandi, hooks: profileUnreachable, storage: termsKnown(ids.thandi) },
-  { name: 'update-pending', route: 'update-pending.tsx', path: '/', as: thandi, hooks: olderDatabase, storage: termsKnown(ids.thandi) },
+  // A database older than this build: the Terms were accepted on this phone while it had no Terms columns.
+  { name: 'update-pending', route: 'update-pending.tsx', path: '/', as: thandi, hooks: olderDatabase, storage: termsPending(ids.thandi, { olderDb: true }) },
   // A password email's link (lib/links.ts): the fake takes `e2e:<person>` as the token.
   { name: 'new-password', route: 'new-password.tsx', path: `/?token_hash=e2e:${ids.thandi}&type=recovery`, as: null },
   { name: 'not-found', route: '+not-found.tsx', path: '/no-such-page', as: thandi },
@@ -77,7 +78,8 @@ export default [
   { name: 'settings-profile', route: '(app)/settings/profile.tsx', path: '/settings/profile', as: thandi },
   { name: 'settings-units', route: '(app)/settings/units.tsx', path: '/settings/units', as: thandi },
   { name: 'stories', route: '(app)/stories/[author].tsx', path: `/stories/${ids.thandi}`, as: thandi, masks: ['video'] },
-  { name: 'subscribe', route: '(app)/subscribe.tsx', path: '/subscribe', as: thandi },
+  // The plan is for a trainer in the free trial (Thandi already pays).
+  { name: 'subscribe', route: '(app)/subscribe.tsx', path: '/subscribe', as: people.lindiwe },
   { name: 'template', route: '(app)/templates/[slug].tsx', path: '/templates/beginner-full-body', as: thandi },
   { name: 'workout', route: '(app)/workouts/[id].tsx', path: `/workouts/${ids.workoutA}`, as: thandi },
   { name: 'workout-new', route: '(app)/workouts/new.tsx', path: '/workouts/new', as: thandi },

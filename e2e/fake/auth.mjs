@@ -77,7 +77,8 @@ export function createAuth(fake) {
         session_id: `e2e-session-${u.id}-${serial}`,
         is_anonymous: false,
       }),
-      'e2e-signature',
+      // Not a real signature (nothing checks it), but base64url as auth-js requires.
+      Buffer.from('e2e-signature').toString('base64url'),
     ].join('.');
     const refresh = `e2e-refresh-${u.id}-${serial}`;
     tokens.set(access, u.id);

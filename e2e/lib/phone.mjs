@@ -7,3 +7,11 @@ import { TERMS } from '../fixtures/base/functions.mjs';
 export const termsKnown = (userId, version = TERMS) => ({
   'voltrix.termsKnown': JSON.stringify({ userId, version }),
 });
+
+// An acceptance of the Terms made on this phone and not yet recorded by the server (lib/terms.tsx PENDING_KEY).
+// `olderDb`: the server's database had no Terms columns yet, so it waits for the update without asking again.
+export const termsPending = (userId, { app = 'coach', version = TERMS, at = '2026-11-15T18:00:00.000Z', olderDb = false } = {}) => ({
+  'voltrix.termsPending': JSON.stringify([
+    { userId, version, acceptedAt: at, since: at, app, platform: 'web', checks: { age: true, terms: true, health: true }, olderDb },
+  ]),
+});

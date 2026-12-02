@@ -103,6 +103,39 @@ export function pseudoTarget(len, fit, max) {
   return Math.ceil(target - 1e-9);
 }
 
+// The longest text a compiled message can show, arguments left out: its strings, the longest branch of each plural
+// or select, tag contents. What the length, word and `max` checks measure (DESIGN 13.3).
+export function longestLiteral(c) {
+  if (typeof c === 'string') return c;
+  let s = '';
+  for (const p of c) {
+    if (typeof p === 'string') s += p;
+    else if (p[0] === 4 || p[0] === 5) {
+      let best = '';
+      for (const b of Object.values(p[2])) {
+        const t = longestLiteral(b);
+        if (graphemes(t) > graphemes(best)) best = t;
+      }
+      s += best;
+    } else if (p[0] === 6) s += longestLiteral(p[2]);
+  }
+  return s;
+}
+
+// Every branch's text of a compiled message, an argument as a space: for checks that read every letter (script
+// letters, same-as-English).
+export function allLiteral(c) {
+  if (typeof c === 'string') return c;
+  let s = '';
+  for (const p of c) {
+    if (typeof p === 'string') s += p;
+    else if (p[0] === 4 || p[0] === 5) s += Object.values(p[2]).map(allLiteral).join(' ');
+    else if (p[0] === 6) s += allLiteral(p[2]);
+    else s += ' ';
+  }
+  return s;
+}
+
 export function longestWord(s) {
   let best = '';
   for (const w of s.split(/[\s  ​/—–-]+/)) if (graphemes(w) > graphemes(best)) best = w;

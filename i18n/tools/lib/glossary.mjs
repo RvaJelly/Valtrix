@@ -1,0 +1,155 @@
+// Glossaries (DESIGN 13.2): i18n/glossary/en.json, made at the freeze, and i18n/glossary/<locale>.json per language.
+// i18n/README.md gives both formats.
+//
+//   en.json:       { "terms": { "<id>": { "word", "forms"?, "definition", "shows": [keys], "differs"?: [keys] } },
+//                    "names": ["Voltrix", "Voltrix Coach", ...] }
+//   <locale>.json: { "terms": { "<id>": { "term", "forms"?, "note"? } }, "same": [words], "quotes"?: "„“" }
+
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fold } from '../../core/fold.ts';
+import { parseJsonStrict } from './util.mjs';
+
+// Names that stay as they are even before en.json exists.
+export const BRAND_NAMES = ['Voltrix Coach', 'Voltrix'];
+
+const ID_RE = /^[a-z][a-zA-Z0-9]*$/;
+
+function readStrict(path, file, problems) {
+  let parsed;
+  try {
+    parsed = parseJsonStrict(readFileSync(path, 'utf8'));
+  } catch (e) {
+    problems.error(file, null, `not valid JSON: ${e.message}`, { code: 'glossary' });
+    return null;
+  }
+  for (const d of parsed.duplicates) problems.error(file, d.path.join(' › '), `key appears twice (line ${d.line})`, { code: 'glossary' });
+  return parsed.value;
+}
+
+const strings = (v) => Array.isArray(v) && v.every((s) => typeof s === 'string' && s.trim() !== '');
+
+// The English glossary, checked; null when it does not exist. problems: a catalog.mjs Problems.
+export function readEnglishGlossary(i18nDir, en, problems) {
+  const path = join(i18nDir, 'glossary', 'en.json');
+  if (!existsSync(path)) return null;
+  const file = 'i18n/glossary/en.json';
+  const g = readStrict(path, file, problems);
+  if (!g) return null;
+  if (typeof g !== 'object' || Array.isArray(g) || !g.terms || typeof g.terms !== 'object' || Array.isArray(g.terms)) {
+    problems.error(file, null, 'the English glossary is { "terms": { ... }, "names": [...] }', { code: 'glossary' });
+    return null;
+  }
+  for (const k of Object.keys(g)) if (k !== 'terms' && k !== 'names') problems.error(file, k, `unknown field "${k}"`, { code: 'glossary' });
+  if (g.names !== undefined && !strings(g.names)) problems.error(file, 'names', '"names" is a list of names that stay as they are', { code: 'glossary' });
+  const terms = new Map();
+  for (const [id, t] of Object.entries(g.terms)) {
+    const where = `terms.${id}`;
+    if (!ID_RE.test(id)) problems.error(file, where, 'a term id is [a-z][a-zA-Z0-9]*', { code: 'glossary' });
+    if (!t || typeof t !== 'object' || Array.isArray(t)) {
+      problems.error(file, where, 'a term is { "word", "definition", "shows" }', { code: 'glossary' });
+      continue;
+    }
+    for (const k of Object.keys(t)) {
+      if (!['word', 'forms', 'definition', 'shows', 'differs'].includes(k)) problems.error(file, where, `unknown field "${k}"`, { code: 'glossary' });
+    }
+    if (typeof t.word !== 'string' || t.word.trim() === '') problems.error(file, where, '"word" is the English word every catalogue uses', { code: 'glossary' });
+    if (t.forms !== undefined && !strings(t.forms)) problems.error(file, where, '"forms" is a list of other English forms', { code: 'glossary' });
+    if (typeof t.definition !== 'string' || t.definition.trim() === '') problems.error(file, where, '"definition" is required', { code: 'glossary' });
+    if (!strings(t.shows) || t.shows.length === 0) problems.error(file, where, '"shows" lists at least one key where the term shows', { code: 'glossary' });
+    else if (en) for (const k of t.shows) if (!en.has(k)) problems.error(file, where, `"shows" names ${k}, which no English message has`, { code: 'glossary' });
+    if (t.differs !== undefined) {
+      if (!strings(t.differs)) problems.error(file, where, '"differs" is a list of keys', { code: 'glossary' });
+      else if (en) for (const k of t.differs) if (!en.has(k)) problems.error(file, where, `"differs" names ${k}, which no English message has`, { code: 'glossary' });
+    }
+    if (typeof t.word === 'string') terms.set(id, { id, word: t.word, forms: strings(t.forms) ? t.forms : [] });
+  }
+  return { terms, names: strings(g.names) ? g.names : [] };
+}
+
+// A language's glossary, checked against the English one (`--glossary <code>`); null when it does not exist.
+export function readGlossary(i18nDir, code, english, problems) {
+  const path = join(i18nDir, 'glossary', `${code}.json`);
+  const file = `i18n/glossary/${code}.json`;
+  if (!existsSync(path)) return null;
+  const g = readStrict(path, file, problems);
+  if (!g) return null;
+  if (typeof g !== 'object' || Array.isArray(g) || !g.terms || typeof g.terms !== 'object' || Array.isArray(g.terms)) {
+    problems.error(file, null, 'a glossary is { "terms": { ... }, "same": [...] }', { code: 'glossary' });
+    return null;
+  }
+  for (const k of Object.keys(g)) if (!['terms', 'same', 'quotes'].includes(k)) problems.error(file, k, `unknown field "${k}"`, { code: 'glossary' });
+  if (g.same !== undefined && !strings(g.same)) problems.error(file, 'same', '"same" is a list of words that stay as in English', { code: 'glossary' });
+  if (g.quotes !== undefined && (typeof g.quotes !== 'string' || [...g.quotes].length !== 2)) {
+    problems.error(file, 'quotes', '"quotes" is the opening and the closing quotation mark, two characters', { code: 'glossary' });
+  }
+  const terms = new Map();
+  for (const [id, t] of Object.entries(g.terms)) {
+    const where = `terms.${id}`;
+    if (english && !english.terms.has(id)) problems.error(file, where, 'no term of i18n/glossary/en.json has this id', { code: 'glossary' });
+    if (!t || typeof t !== 'object' || Array.isArray(t)) {
+      problems.error(file, where, 'a term is { "term", "forms"?, "note"? }', { code: 'glossary' });
+      continue;
+    }
+    for (const k of Object.keys(t)) if (!['term', 'forms', 'note'].includes(k)) problems.error(file, where, `unknown field "${k}"`, { code: 'glossary' });
+    if (typeof t.term !== 'string' || t.term.trim() === '') {
+      problems.error(file, where, '"term" is the chosen word', { code: 'glossary' });
+      continue;
+    }
+    if (t.forms !== undefined && !strings(t.forms)) problems.error(file, where, '"forms" is a list of the term\'s forms', { code: 'glossary' });
+    if (t.note !== undefined && typeof t.note !== 'string') problems.error(file, where, '"note" is a string', { code: 'glossary' });
+    terms.set(id, { id, term: t.term, forms: strings(t.forms) ? t.forms : [] });
+  }
+  if (english) {
+    for (const id of english.terms.keys()) if (!terms.has(id) && !(id in g.terms)) problems.error(file, `terms.${id}`, 'this term of i18n/glossary/en.json has no entry', { code: 'glossary' });
+  }
+  return { terms, same: strings(g.same) ? g.same : [], quotes: typeof g.quotes === 'string' ? [...g.quotes] : null };
+}
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Whether `text` holds `word` as a whole word (not inside a longer word), ignoring case.
+export function hasWord(text, word) {
+  return new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escape(word)}(?![\\p{L}\\p{M}\\p{N}])`, 'iu').test(text);
+}
+
+function commonPrefix(list) {
+  if (list.length === 0) return '';
+  let p = [...list[0]];
+  for (const s of list.slice(1)) {
+    const c = [...s];
+    let i = 0;
+    while (i < p.length && i < c.length && p[i] === c[i]) i++;
+    p = p.slice(0, i);
+  }
+  return p.join('');
+}
+
+// What counts as the chosen term in a translation (a stem match, DESIGN 13.3): any of its forms, their common
+// prefix when it has three letters or more, and each form of six letters or more without its last two.
+export function stems(entry, locale, tables) {
+  const forms = [entry.term, ...entry.forms].map((f) => fold(f, locale, tables));
+  const out = new Set(forms);
+  const p = commonPrefix(forms);
+  if ([...p].length >= 3) out.add(p);
+  for (const f of forms) {
+    const c = [...f];
+    if (c.length >= 6) out.add(c.slice(0, -2).join(''));
+  }
+  return [...out].filter((s) => s.trim() !== '');
+}
+
+// The glossary terms an English text uses whose chosen term the translation lacks.
+export function missingTerms(english, translation, enGlossary, glossary, locale, tables) {
+  if (!enGlossary || !glossary) return [];
+  const out = [];
+  const folded = fold(translation, locale, tables);
+  for (const [id, t] of enGlossary.terms) {
+    const chosen = glossary.terms.get(id);
+    if (!chosen) continue;
+    if (![t.word, ...t.forms].some((w) => hasWord(english, w))) continue;
+    if (stems(chosen, locale, tables).some((s) => folded.includes(s))) continue;
+    out.push({ id, word: t.word, term: chosen.term });
+  }
+  return out;
+}

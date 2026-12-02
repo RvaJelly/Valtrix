@@ -574,8 +574,6 @@ const UNITS = {
   minute: 'duration-minute', second: 'duration-second',
 };
 const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-// Which numbering systems each pack needs: latn, the default and the native one (DESIGN 2.3 "Digits").
-const NUMBER_KEYS = ['decimal', 'group', 'minus', 'plus', 'percent', 'time'];
 const LISTS = { and: 'standard', or: 'or', unit: 'unit', unitShort: 'unit-short', unitNarrow: 'unit-narrow' };
 const RELATIVE = { minute: 'minute-short', hour: 'hour', day: 'day', week: 'week', month: 'month', year: 'year' };
 const NOT_REGIONS = new Set(['EU', 'EZ', 'UN', 'QO', 'ZZ', 'XA', 'XB']);
@@ -860,7 +858,7 @@ const ZA_HOUSE = {
   'numbers.latn.group': NB,
   'numbers.latn.minus': '-',
   'numbers.latn.money': '¤#,##0.00;¤−#,##0.00',
-  'numbers.latn.moneyAlpha': '¤ #,##0.00;¤ −#,##0.00',
+  'numbers.latn.moneyAlpha': `¤${NB}#,##0.00;¤${NB}−#,##0.00`, // "KSh 1 250", "AED 80" (lib/money.ts:18,20,64)
   'currencies.ZAR.symbol': 'R',
   'currencies.NAD.symbol': 'N$',
   'currencies.BWP.symbol': 'P',

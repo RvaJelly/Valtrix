@@ -24,9 +24,11 @@
 import { spawn, spawnSync } from 'node:child_process';
 import {
   chownSync,
+  closeSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
+  openSync,
   readFileSync,
   readdirSync,
   rmSync,
@@ -371,9 +373,25 @@ function osUser(name) {
   return { uid: Number(uid.stdout), gid: Number(gid.stdout) };
 }
 
+// Databases started and not yet stopped, and every child process (the servers, psql) still running, so
+// an interrupted run stops its servers, waits for its children (reaping them) and removes its folders.
 const running = new Set();
+const children = new Set();
 const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'];
-function onSignal(signal) {
+let keepWaiter = null; // --keep: Ctrl-C ends the wait instead of the process
+let interrupted = false;
+async function onSignal(signal) {
+  if (keepWaiter) {
+    const done = keepWaiter;
+    keepWaiter = null;
+    done();
+    return;
+  }
+  if (interrupted) return;
+  interrupted = true;
+  for (const db of running) db.halt();
+  const until = Date.now() + 10000;
+  while (children.size && Date.now() < until) await new Promise((r) => setTimeout(r, 20));
   for (const db of running) db.stopNow();
   process.exit(signal === 'SIGINT' ? 130 : 143);
 }
@@ -426,8 +444,39 @@ export async function startDatabase(options = {}) {
   const data = join(dir, 'data');
   const port = 40000 + Math.floor(Math.random() * 20000);
   const asOwner = (cmd, args) => (root ? ['runuser', ['-u', 'postgres', '--', cmd, ...args]] : [cmd, args]);
-  let started = false;
+  // The server runs as a child of this process (through runuser under root), not as a daemon, so it is
+  // reaped here and never left to whatever init the machine has.
+  let server = null;
+  let serverExit = null;
   let stopped = false;
+  const serverRunning = () => server !== null && server.exitCode === null && server.signalCode === null;
+  // The postmaster's pid, from its lock file (null before it has written it).
+  const postmasterPid = () => {
+    try {
+      const pid = Number(readFileSync(join(data, 'postmaster.pid'), 'utf8').split('\n')[0]);
+      return pid > 0 ? pid : null;
+    } catch {
+      return null;
+    }
+  };
+  const signalServer = (signal) => {
+    const pid = postmasterPid();
+    try {
+      if (pid) process.kill(pid, signal);
+      else if (serverRunning()) server.kill(signal);
+    } catch {
+      // already gone
+    }
+  };
+  const alive = (pid) => {
+    try {
+      process.kill(pid, 0);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
   const db = {
     dir,
@@ -435,22 +484,32 @@ export async function startDatabase(options = {}) {
     port,
     version: pg.version,
     migrations: [],
+    // Asks the server to stop at once (it ends every session, so running psql ends too).
+    halt() {
+      if (serverRunning()) signalServer('SIGQUIT');
+    },
+    // Stops the server at once and removes the folder. Synchronous, so it also works while the process
+    // is exiting (an error, Ctrl-C).
     stopNow() {
       if (stopped) return;
       stopped = true;
       untrack(db);
-      if (started) {
-        const [cmd, args] = asOwner(join(pg.dir, 'pg_ctl'), ['-D', data, '-m', 'immediate', '-w', '-s', 'stop']);
-        spawnSync(cmd, args, { cwd: dir, stdio: 'ignore' });
+      const pid = postmasterPid();
+      if (serverRunning()) {
+        signalServer('SIGQUIT'); // PostgreSQL's immediate shutdown
+        const until = Date.now() + 10000;
+        while (pid && alive(pid) && Date.now() < until) pause(20);
+        if (pid && alive(pid)) process.kill(pid, 'SIGKILL');
       }
       rmSync(dir, { recursive: true, force: true });
     },
     async stop() {
       if (stopped) return;
-      if (started) {
-        const [cmd, args] = asOwner(join(pg.dir, 'pg_ctl'), ['-D', data, '-m', 'fast', '-w', '-t', '60', '-s', 'stop']);
-        const r = await run(cmd, args, { cwd: dir });
-        if (r.code !== 0) log(`pg_ctl stop: ${r.stderr.trim()}`);
+      if (serverRunning()) {
+        signalServer('SIGINT'); // a fast shutdown: sessions end, then the server exits
+        const timer = setTimeout(() => signalServer('SIGQUIT'), 30000);
+        await serverExit;
+        clearTimeout(timer);
       }
       db.stopNow();
     },
@@ -500,12 +559,29 @@ export async function startDatabase(options = {}) {
     ];
     writeFileSync(join(data, 'postgresql.conf'), `${readFileSync(join(data, 'postgresql.conf'), 'utf8')}\n${conf.join('\n')}\n`);
     {
-      const [cmd, args] = asOwner(join(pg.dir, 'pg_ctl'), ['-D', data, '-l', join(dir, 'postgres.log'), '-w', '-t', '60', '-s', 'start']);
-      started = true;
-      const r = await run(cmd, args, { cwd: dir });
-      if (r.code !== 0) {
-        const serverLog = existsSync(join(dir, 'postgres.log')) ? readFileSync(join(dir, 'postgres.log'), 'utf8') : '';
-        throw new Error(`PostgreSQL did not start:\n${r.stderr}${serverLog}`);
+      const logFile = join(dir, 'postgres.log');
+      const fd = openSync(logFile, 'a');
+      const [cmd, args] = asOwner(join(pg.dir, 'postgres'), ['-D', data]);
+      server = spawn(cmd, args, { cwd: dir, stdio: ['ignore', fd, fd] });
+      closeSync(fd);
+      children.add(server);
+      serverExit = new Promise((resolvePromise) =>
+        server.once('exit', () => {
+          children.delete(server);
+          resolvePromise();
+        }),
+      );
+      server.on('error', () => {});
+      const serverLog = () => (existsSync(logFile) ? readFileSync(logFile, 'utf8') : '');
+      const until = Date.now() + 60000;
+      for (;;) {
+        if (server.exitCode !== null || server.signalCode !== null) {
+          throw new Error(`PostgreSQL did not start:\n${serverLog()}`);
+        }
+        const ready = await run(join(pg.dir, 'pg_isready'), ['-q', '-h', dir, '-p', String(port), '-U', 'postgres', '-d', 'postgres']);
+        if (ready.code === 0) break;
+        if (Date.now() > until) throw new Error(`PostgreSQL was not ready after 60 s:\n${serverLog()}`);
+        await new Promise((r) => setTimeout(r, 50));
       }
     }
     log(`cluster: ${pg.version.replace(/^postgres \(PostgreSQL\) /, 'PostgreSQL ')} in ${Date.now() - t} ms`);
@@ -579,13 +655,18 @@ function psqlEnv() {
 function run(cmd, args, { cwd, input, env } = {}) {
   return new Promise((resolvePromise, reject) => {
     const child = spawn(cmd, args, { cwd, env: env ?? process.env, stdio: ['pipe', 'pipe', 'pipe'] });
+    children.add(child);
     let stdout = '';
     let stderr = '';
     child.stdout.setEncoding('utf8');
     child.stderr.setEncoding('utf8');
     child.stdout.on('data', (d) => (stdout += d));
     child.stderr.on('data', (d) => (stderr += d));
-    child.on('error', reject);
+    child.on('error', (error) => {
+      children.delete(child);
+      reject(error);
+    });
+    child.on('exit', () => children.delete(child));
     child.on('close', (code, signal) => resolvePromise({ code: code ?? (signal ? 1 : 0), stdout, stderr }));
     child.stdin.on('error', () => {});
     child.stdin.end(input ?? '');
@@ -637,16 +718,11 @@ export async function runTest(db, name) {
     .filter((l) => l.trim() && !l.startsWith('tests.end '))
     .join('\n');
   if (r.code !== 0 || !endLine) {
-    const failed = [...r.stderr.matchAll(/WARNING: {2}(not ok \d+ - [^\n]*(?:\n(?!psql:)[^\n]*)*)/g)].map((m) => m[1]);
-    return {
-      name,
-      ok: false,
-      count: null,
-      failures: failed,
-      output,
-      error: r.stderr.replaceAll(path, relative(ROOT, path)).trim() || `psql exited with ${r.code}`,
-      ms,
-    };
+    // The file stopped: the failures so far are in the warnings tests.record() raised.
+    const warning = /^psql:[^\n]*WARNING: {2}(not ok \d+ - [^\n]*(?:\n(?!psql:)[^\n]*)*)\n?/gm;
+    const failed = [...r.stderr.matchAll(warning)].map((m) => m[1]);
+    const rest = r.stderr.replace(warning, '').replaceAll(path, relative(ROOT, path)).trim();
+    return { name, ok: false, count: null, failures: failed, output, error: rest || `psql exited with ${r.code}`, ms, stderr: r.stderr };
   }
   const summary = JSON.parse(endLine.slice('tests.end '.length));
   const failures = summary.failures.map((f) => `not ok ${f.n} - ${f.message}${f.diag ? `\n${f.diag}` : ''}`);
@@ -692,8 +768,9 @@ async function main() {
     return 2;
   }
   if (opts.help) {
-    const head = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n\n')[0];
-    console.log(head.replace(/^\/\/ ?/gm, ''));
+    const lines = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n');
+    const head = lines.slice(0, lines.findIndex((line) => !line.startsWith('//')));
+    console.log(head.map((line) => line.replace(/^\/\/ ?/, '')).join('\n'));
     return 0;
   }
   const all = listTests();
@@ -726,8 +803,11 @@ async function main() {
         console.log(`ok    ${name}: ${result.count} assertions (${time})`);
       } else {
         failed += 1;
-        const count = result.count === null ? 'stopped' : `${result.failures.length} of ${result.count} assertions failed`;
-        console.log(`FAIL  ${name}: ${count} (${time})`);
+        let what = 'stopped by an error';
+        if (result.count !== null) {
+          what = result.failures.length ? `${result.failures.length} of ${result.count} assertions failed` : `${result.count} assertions`;
+        }
+        console.log(`FAIL  ${name}: ${what} (${time})`);
         for (const f of result.failures) console.log(indent(f));
         if (result.error) console.log(indent(result.error));
       }
@@ -742,7 +822,7 @@ async function main() {
           'Press Ctrl-C to stop it and remove its folder.',
       );
       await new Promise((resolvePromise) => {
-        for (const s of signals) process.once(s, resolvePromise);
+        keepWaiter = resolvePromise;
       });
     }
   } finally {

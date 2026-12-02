@@ -1,0 +1,297 @@
+# Release C's checks (docs/worldwide/DESIGN.md 12.4, PLAN.md F2d). Every push to the worldwide branches runs
+# scripts/worldwide-gate.mjs, the same gate the conductor and every package run by hand:
+#
+#   worldwide              the gate with --train, and both Android apps built as the Android build check
+#                          (android-check.yml) builds them; the sweep report is kept on the run
+#   worldwide-<id>         a package's branch (and the conductor's worldwide-merge-<wave>): the gate. It reports and
+#                          blocks nothing; the conductor's own run of the handover commit decides (PLAN rules 10 to 12)
+#   worldwide-gl-*, -tr-*, -rv-*, -tf-*, -sr-*, -sf-*, -gt-*, -ni-*
+#                          a translation package: only node i18n/tools/check.mjs --locale <l>, for each language the
+#                          branch names or changes
+#
+# Node is the exact version in .nvmrc, so ICU and CLDR match the tests. A newer push to the same branch cancels the
+# older run. Started by hand (Actions, Worldwide checks, Run workflow), "train" runs the train checks on any branch;
+# "strict" (or the repository variable WORLDWIDE_GATE_STRICT set to 1, once Train 0 has merged) adds --strict, which
+# fails on any check skipped because its package has not landed. Nothing here publishes, deploys or needs a secret.
+name: Worldwide checks
+
+on:
+  push:
+    branches:
+      - worldwide
+      - 'worldwide-*'
+  workflow_dispatch:
+    inputs:
+      train:
+        description: Run the train checks (--train), as on the worldwide branch
+        type: boolean
+        default: false
+      strict:
+        description: Fail on any check skipped because its package has not landed (--strict)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worldwide-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  route:
+    name: Which checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.route.outputs.mode }}
+      strict: ${{ steps.route.outputs.strict }}
+    steps:
+      - name: Read the branch
+        id: route
+        env:
+          BRANCH: ${{ github.ref_name }}
+          TRAIN: ${{ inputs.train }}
+          STRICT: ${{ inputs.strict || vars.WORLDWIDE_GATE_STRICT == '1' }}
+        run: |
+          case "$BRANCH" in
+            worldwide) mode=train ;;
+            worldwide-gl-* | worldwide-tr-* | worldwide-rv-* | worldwide-tf-* | worldwide-sr-* | worldwide-sf-* | \
+              worldwide-gt-* | worldwide-ni-*) mode=translation ;;
+            *) mode=package ;;
+          esac
+          if [ "$TRAIN" = true ]; then mode=train; fi
+          strict=false
+          if [ "$STRICT" = true ]; then strict=true; fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "strict=$strict" >> "$GITHUB_OUTPUT"
+          echo "$BRANCH: $mode checks$([ "$strict" = true ] && echo ', --strict')" >> "$GITHUB_STEP_SUMMARY"
+
+  gate:
+    name: Gate${{ needs.route.outputs.mode == 'train' && ' --train' || '' }}
+    needs: route
+    if: needs.route.outputs.mode != 'translation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ needs.route.outputs.mode == 'train' && 240 || 120 }}
+    steps:
+      # The whole history: the legal step compares with the pinned commit (i18n/legal-pin.json).
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            apps/coach/package-lock.json
+            apps/client/package-lock.json
+            site/package-lock.json
+            e2e/package-lock.json
+            i18n/package-lock.json
+      # The database tests (supabase/tests/run.mjs) make their own cluster with the runner's PostgreSQL 16, which the
+      # Ubuntu 24.04 image has installed and stopped.
+      - name: PostgreSQL 16
+        run: |
+          if [ ! -x /usr/lib/postgresql/16/bin/initdb ]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-16
+          fi
+          /usr/lib/postgresql/16/bin/postgres --version
+      # Each folder that has a lock file; a folder whose package has not landed yet has none. The apps' install runs
+      # their language build (postinstall) once it exists.
+      - name: Install
+        run: |
+          set -euo pipefail
+          for dir in i18n e2e site apps/coach apps/client; do
+            if [ -f "$dir/package-lock.json" ]; then
+              echo "::group::npm ci in $dir"
+              (cd "$dir" && npm ci --no-audit --no-fund)
+              echo "::endgroup::"
+            else
+              echo "$dir has no package-lock.json yet: nothing to install"
+            fi
+          done
+      # Playwright's Chromium at the version e2e/package.json pins; the harness draws only with its own Noto fonts
+      # from e2e/node_modules (e2e/fonts/fonts.conf).
+      - name: Chromium for the harness
+        if: hashFiles('e2e/package-lock.json') != ''
+        run: e2e/node_modules/.bin/playwright install --with-deps chromium
+      - name: Gate
+        env:
+          MODE: ${{ needs.route.outputs.mode }}
+          STRICT: ${{ needs.route.outputs.strict }}
+        run: |
+          args=()
+          if [ "$MODE" = train ]; then args+=(--train); fi
+          if [ "$STRICT" = true ]; then args+=(--strict); fi
+          node scripts/worldwide-gate.mjs "${args[@]}"
+      # The sweep's screenshots, text and report.html (e2e/out), and whatever the other harness runs wrote there.
+      - name: Keep the sweep report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worldwide-report
+          path: e2e/out
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # The same builds as the Android build check (android-check.yml), which runs on pull requests only: both apps,
+  # with Firebase and without, arm64 only, then the store's permission and 16 KB checks. Nothing is kept.
+  android:
+    name: Android ${{ matrix.app }}, ${{ matrix.firebase }} Firebase
+    needs: route
+    if: needs.route.outputs.mode == 'train'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [coach, client]
+        firebase: [with, without]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/${{ matrix.app }}/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      # "without": as if Firebase had never been set up. "with": the real file when the repo has one, otherwise a
+      # made-up one for both packages (it builds; it just can't receive anything).
+      - name: Firebase file (${{ matrix.firebase }})
+        run: |
+          if [ "${{ matrix.firebase }}" = without ]; then
+            rm -f google-services.json
+          elif [ ! -f google-services.json ]; then
+            node -e "
+              const app = (n, pkg) => ({
+                client_info: { mobilesdk_app_id: '1:000000000000:android:00000000000000000000' + n, android_client_info: { package_name: pkg } },
+                oauth_client: [], api_key: [{ current_key: 'AIzaSyCheckCheckCheckCheckCheckCheck000' }],
+                services: { appinvite_service: { other_platform_oauth_client: [] } },
+              });
+              require('fs').writeFileSync('google-services.json', JSON.stringify({
+                project_info: { project_number: '000000000000', project_id: 'voltrix-build-check', storage_bucket: 'voltrix-build-check.firebasestorage.app' },
+                client: [app('01', 'com.voltrix.coach'), app('02', 'com.voltrix.client')],
+                configuration_version: '1',
+              }, null, 2));
+            "
+          fi
+      - run: npx expo prebuild --platform android --no-install
+      - name: Check the notification wiring
+        run: |
+          set -e
+          test -f android/app/src/main/res/raw/ring_long.wav
+          grep -q 'default_notification_channel_id' android/app/src/main/AndroidManifest.xml
+          grep -q 'notification_icon_color' android/app/src/main/res/values/colors.xml
+          if [ "${{ matrix.firebase }}" = with ]; then
+            test -f android/app/google-services.json
+            grep -q "com.google.gms.google-services" android/app/build.gradle
+            grep -q "com.google.gms:google-services" android/build.gradle
+          else
+            test ! -f android/app/google-services.json
+            ! grep -q "com.google.gms.google-services" android/app/build.gradle
+          fi
+      - name: Build the APK (not kept)
+        working-directory: apps/${{ matrix.app }}/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+      - name: Check permissions and 16 KB pages
+        working-directory: .
+        env:
+          APK: apps/${{ matrix.app }}/android/app/build/outputs/apk/release/app-release.apk
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          node scripts/store-check.mjs permissions --app ${{ matrix.app }} --apk "$APK" --aapt2 "$tools/aapt2"
+          node scripts/store-check.mjs pages --apk "$APK"
+
+  # A translation package changes only its language's files, so only the catalogue checks for that language run
+  # (DESIGN 12.4); the conductor runs the whole gate after each step's merge. The languages are the one the branch
+  # names (tr-<l>-g<n>, rv-, tf-, sr-<l>-<app>, sf-<l>, gt-<l>, ni-<l>) and every language whose files the branch
+  # changes since it left worldwide (a glossary batch, gl-<wave>-<n>, names none).
+  translation:
+    name: Language checks
+    needs: route
+    if: needs.route.outputs.mode == 'translation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Which languages
+        id: languages
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          node - <<'EOF'
+          const { execFileSync } = require('node:child_process');
+          const fs = require('node:fs');
+          const branch = process.env.BRANCH;
+          let codes = [];
+          try {
+            codes = JSON.parse(fs.readFileSync('i18n/locales.json', 'utf8')).map((l) => l.code);
+          } catch {
+            console.log('::error title=No language list::i18n/locales.json could not be read.');
+            process.exit(1);
+          }
+          const known = new Map(codes.map((c) => [c.toLowerCase(), c]));
+          const found = new Set();
+          const id = branch.replace(/^worldwide-/, '');
+          const named =
+            /^(?:tr|rv|tf)-(.+)-g\d+$/.exec(id) ?? /^sr-(.+)-(?:coach|client)$/.exec(id) ?? /^(?:sf|gt|ni)-(.+)$/.exec(id);
+          if (named) {
+            if (known.has(named[1].toLowerCase())) found.add(known.get(named[1].toLowerCase()));
+            else console.log(`::warning title=Unknown language::${branch} names ${named[1]}, which i18n/locales.json does not list.`);
+          }
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+          let base = '';
+          try {
+            base = git('merge-base', 'HEAD', 'origin/worldwide');
+          } catch {
+            console.log('::warning title=No merge base::origin/worldwide is not an ancestor; only the branch name is read.');
+          }
+          if (base) {
+            for (const path of git('diff', '--name-only', base, 'HEAD').split('\n')) {
+              const m =
+                /^i18n\/(?:tr|review|kits)\/([^/]+)\//.exec(path) ?? /^i18n\/(?:glossary|status)\/([^/]+)\.json$/.exec(path) ??
+                /^i18n\/style\/([^/]+)\.md$/.exec(path);
+              if (m && known.has(m[1].toLowerCase())) found.add(known.get(m[1].toLowerCase()));
+            }
+          }
+          const list = [...found].sort();
+          console.log(list.length ? `Languages: ${list.join(' ')}` : 'No language named by the branch or changed on it.');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `list=${list.join(' ')}\n`);
+          EOF
+      - name: node i18n/tools/check.mjs --locale <l>
+        env:
+          LANGUAGES: ${{ steps.languages.outputs.list }}
+        run: |
+          if [ -z "$LANGUAGES" ]; then
+            echo "::notice title=Nothing to check::No language is named by this branch or changed on it."
+            exit 0
+          fi
+          failed=()
+          for l in $LANGUAGES; do
+            echo "::group::node i18n/tools/check.mjs --locale $l"
+            if node i18n/tools/check.mjs --locale "$l"; then result=passed; else result=failed; failed+=("$l"); fi
+            echo "::endgroup::"
+            echo "check.mjs --locale $l: $result" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          if [ ${#failed[@]} -gt 0 ]; then
+            echo "::error title=Language checks failed::${failed[*]}"
+            exit 1
+          fi

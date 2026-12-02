@@ -14,7 +14,13 @@
 # Without it the apps still build and work; Settings, Notifications then says notifications come
 # in a later version. Only a run on main publishes a release: a run started on any other branch
 # builds and keeps the APKs as files on that run, and never touches the "latest" download.
+#
+# "tester" makes test builds for the phone checks of Release C (docs/worldwide/DESIGN.md Appendix B): every
+# language with any translation and the two pseudo-locales (EXPO_PUBLIC_I18N_ALL=1, EXPO_PUBLIC_I18N_PSEUDO=1, set
+# for the install, the language build right before Gradle and the bundle). A tester run never publishes, on main
+# either: its APKs stay as files on the run.
 name: Android apps
+run-name: Android apps${{ inputs.tester && ' (tester)' || '' }}
 
 on:
   workflow_dispatch:
@@ -23,14 +29,19 @@ on:
         description: For people outside the test group (refused while the business details are empty)
         type: boolean
         default: false
+      tester:
+        description: Tester build with every language and the pseudo-locales (kept on the run, never published)
+        type: boolean
+        default: false
 
 # Read only by default; only the release job (main only) may write.
 permissions:
   contents: read
 
-# One run per branch at a time: a run on another branch never cancels a release from main.
+# One run per branch at a time: a run on another branch never cancels a release from main, and a tester run
+# never cancels a release build (or the other way round).
 concurrency:
-  group: android-apps-${{ github.ref }}
+  group: android-apps-${{ github.ref }}${{ inputs.tester && '-tester' || '' }}
   cancel-in-progress: true
 
 jobs:
@@ -84,6 +95,15 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+      # A tester build: the language build (DESIGN 1.5) lists every language with any translation and adds the
+      # pseudo-locales en-XA and ar-XB. Set for every later step: npm ci (whose postinstall runs the language
+      # build), the language build again right before Gradle, and Gradle's bundle, which inlines EXPO_PUBLIC_*.
+      - name: Tester build settings
+        if: inputs.tester
+        run: |
+          echo "EXPO_PUBLIC_I18N_ALL=1" >> "$GITHUB_ENV"
+          echo "EXPO_PUBLIC_I18N_PSEUDO=1" >> "$GITHUB_ENV"
+          echo "${{ matrix.app }}: tester build (every language and the pseudo-locales; kept on this run, not published)" >> "$GITHUB_STEP_SUMMARY"
       - run: npm ci
       # Each build gets a higher version number, so a new APK installs over the old one.
       - name: Set the version number
@@ -102,6 +122,15 @@ jobs:
           else
             echo "${{ matrix.app }}: phone notifications not in this build (no google-services.json)" >> "$GITHUB_STEP_SUMMARY"
           fi
+      # The language build again, with the tester settings, right before Gradle bundles the app.
+      - name: Language build for the tester
+        if: inputs.tester
+        run: |
+          if [ "$(npm pkg get scripts.i18n)" = "{}" ]; then
+            echo "::error title=No language build::apps/${{ matrix.app }}/package.json has no i18n script on this branch, so a tester build would have no languages. Run it on a branch with Release C (worldwide)."
+            exit 1
+          fi
+          npm run i18n
       # Phone chips only (64-bit and older 32-bit), which keeps the download small.
       - name: Build the APK
         working-directory: apps/${{ matrix.app }}/android
@@ -115,8 +144,8 @@ jobs:
 
   release:
     needs: build
-    # Only main becomes the "latest" download people install from.
-    if: github.ref == 'refs/heads/main'
+    # Only main becomes the "latest" download people install from, and never a tester build.
+    if: github.ref == 'refs/heads/main' && !inputs.tester
     permissions:
       contents: write
     runs-on: ubuntu-latest

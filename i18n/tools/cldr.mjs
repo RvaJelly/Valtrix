@@ -794,8 +794,16 @@ function languageRecord(lang, english, root) {
       if (v === null && kind === 'name' && english[p] !== null && !p.startsWith('zoneCities.')) {
         record[p] = english[p];
         coverage[p] = 'en';
-      } else if ((kind === 'word' || kind === 'wordPattern') && v === root[p] && v !== null && english[p] !== v && /[A-Za-z]{2}/.test(v)) {
-        // English words that only root gives: a gap, translated like any other message.
+      } else if (
+        (kind === 'word' || kind === 'wordPattern') &&
+        v === root[p] &&
+        v !== null &&
+        /[A-Za-z]{2}/.test(v) &&
+        (english[p] !== v || (p.startsWith('relative.') && lang.code !== 'en'))
+      ) {
+        // English words that only root gives ("now", "next month"): a gap, translated like any other message. Names
+        // of days and AM and PM that English shares with root stay: languages write them so ("Sat" in ig, "AM" in de),
+        // and resolved data cannot tell those from inherited ones.
         if (kind === 'word') {
           record[p] = english[p];
           gaps.push(p);
@@ -1108,7 +1116,7 @@ function makePack(lang, english, root) {
       pack.overlays[region] = { ...(parent ? { '^': parent } : {}), ...unflatten(flat) };
     }
   }
-  return { pack: sortPack(pack), coverage, gaps };
+  return { pack: sortPack(pack), coverage, gaps, fields: Object.keys(record) };
 }
 
 function sortPack(pack) {
@@ -1283,28 +1291,22 @@ function gapCatalogue(allGaps, english) {
 
 // ---------- Coverage ----------
 
-function compactCoverage(coverage) {
-  // Collapse paths with one source under a common prefix ("months.format.wide": "format.cldr").
-  const bySource = {};
-  for (const [p, s] of Object.entries(coverage)) (bySource[s] ??= []).push(p);
+function compactCoverage(coverage, fields) {
+  // A path's shortest prefix with more than three fields, all of one source, stands for them ("units.*": "root").
+  const prefixes = (p) => {
+    const parts = splitPath(p);
+    return parts.slice(1).map((_, i) => parts.slice(0, i + 1).join('.'));
+  };
+  const total = new Map();
+  for (const p of new Set([...fields, ...Object.keys(coverage)])) for (const x of prefixes(p)) total.set(x, (total.get(x) ?? 0) + 1);
+  const fromSource = new Map();
+  for (const [p, s] of Object.entries(coverage)) for (const x of prefixes(p)) fromSource.set(`${s} ${x}`, (fromSource.get(`${s} ${x}`) ?? 0) + 1);
   const out = {};
-  for (const [source, paths] of Object.entries(bySource)) {
-    const set = new Set(paths);
-    const groups = new Map();
-    for (const p of paths) {
-      const parts = splitPath(p);
-      const prefix = parts.slice(0, Math.max(1, parts.length - 1)).join('.');
-      if (!groups.has(prefix)) groups.set(prefix, []);
-      groups.get(prefix).push(p);
-    }
-    const list = [];
-    for (const [prefix, members] of groups) {
-      if (members.length > 3 && members.every((m) => set.has(m))) list.push(`${prefix}.*`);
-      else list.push(...members);
-    }
-    out[source] = list.sort();
+  for (const [p, s] of Object.entries(coverage)) {
+    const whole = prefixes(p).find((x) => total.get(x) > 3 && fromSource.get(`${s} ${x}`) === total.get(x));
+    (out[s] ??= new Set()).add(whole ? `${whole}.*` : p);
   }
-  return out;
+  return Object.fromEntries(Object.entries(out).map(([s, list]) => [s, [...list].sort()]));
 }
 
 // ---------- Main ----------
@@ -1340,7 +1342,7 @@ async function build() {
   const coverage = {};
   const allGaps = new Set();
   for (const lang of locales.languages) {
-    const { pack, coverage: cov, gaps } = makePack(lang, english, root);
+    const { pack, coverage: cov, gaps, fields } = makePack(lang, english, root);
     const text = `${JSON.stringify(pack)}\n`;
     const size = Buffer.byteLength(text);
     if (size > PACK_BUDGET) fail(`data/cldr/${lang.code}.json would be ${size} bytes, over the 40 KB budget.`);
@@ -1349,7 +1351,7 @@ async function build() {
     const entry = { cldr: pack.cldr };
     if (lang.formatsFrom) entry.formatsFrom = lang.formatsFrom;
     if (lang.pluralFrom) entry.pluralFrom = lang.pluralFrom;
-    entry.from = compactCoverage(cov);
+    entry.from = compactCoverage(cov, fields);
     coverage[lang.code] = entry;
   }
   files.set('data/regions.json', `${JSON.stringify(makeRegions(), null, 1)}\n`);

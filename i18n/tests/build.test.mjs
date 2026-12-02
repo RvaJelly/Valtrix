@@ -94,6 +94,10 @@ test('two loaders by visibility: the web lists visible languages, phones visible
   assert.match(nat, /export const locales: readonly string\[\] = \['ru'\];/);
   assert.match(web, /'zu': require\('\.\/bundles\/zu\.i18n'\)/);
   assert.doesNotMatch(nat, /zu\.i18n/);
+  // The apps lint their generated folder (expo lint): no blanket disable, which ESLint reports as unused, and the
+  // one rule-specific directive only where a require() is there.
+  for (const f of ['keys.ts', 'en.ts', 'languages.ts', 'core/message.ts', 'loaders.web.ts']) assert.doesNotMatch(read(gen, f), /eslint-disable \*\//, f);
+  assert.match(web, /^\/\* eslint-disable @typescript-eslint\/no-require-imports /);
   assert.equal(existsSync(join(gen, 'bundles', 'ar.i18n')), false, 'ar has translations but is not visible');
   const langs = read(gen, 'languages.ts');
   assert.match(langs, /"code": "zu",[^}]*"web": true,\s*"phones": false/);

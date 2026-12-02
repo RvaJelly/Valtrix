@@ -340,7 +340,7 @@ export type Shape = {
 
 export function describe(nodes: Node[]): Shape {
   const shape: Shape = { args: new Map(), tags: [], refs: [] };
-  const use = (name: string, u: Use) => {
+  const note = (name: string, u: Use) => {
     const list = shape.args.get(name);
     if (list) list.push(u);
     else shape.args.set(name, [u]);
@@ -351,26 +351,26 @@ export function describe(nodes: Node[]): Shape {
         case 'text':
           break;
         case 'arg':
-          use(n.name, { kind: 'text' });
+          note(n.name, { kind: 'text' });
           break;
         case 'number':
-          use(n.name, { kind: 'number', style: n.style });
+          note(n.name, { kind: 'number', style: n.style });
           break;
         case 'date':
-          use(n.name, { kind: 'date', style: n.style });
+          note(n.name, { kind: 'date', style: n.style });
           break;
         case 'time':
-          use(n.name, { kind: 'time' });
+          note(n.name, { kind: 'time' });
           break;
         case 'relative':
-          use(n.name, { kind: 'relative' });
+          note(n.name, { kind: 'relative' });
           break;
         case 'pound':
-          use(n.name, { kind: 'pound' });
+          note(n.name, { kind: 'pound' });
           break;
         case 'plural':
         case 'select':
-          use(n.name, { kind: n.type, cases: Object.keys(n.cases) });
+          note(n.name, { kind: n.type, cases: Object.keys(n.cases) });
           for (const k of Object.keys(n.cases)) walk(n.cases[k]);
           break;
         case 'tag':

@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { loadAll } from './catalog.mjs';
 import { Compiler } from './compile.mjs';
 import { importReturned, kitCsv, kitHtml, kitLocales, kitPaths, kitRows } from './kits.mjs';
+import { neededKeys } from './sources.mjs';
 import { I18N_DIR, ROOT, UsageError, parseArgs } from './util.mjs';
 import { Writer } from './writer.mjs';
 
@@ -74,7 +75,7 @@ export async function main(argv, { log = console.log, error = console.error } = 
     }
     for (const code of codes) {
       const l = catalog.locales.find((x) => x.code === code);
-      const rows = kitRows(catalog, compiler, code, kit);
+      const rows = kitRows(catalog, compiler, code, kit, neededKeys(i18nDir, code, catalog.locales));
       const paths = kitPaths(code, kit);
       writer.write(join(outRoot, paths.csv), kitCsv(rows), paths.csv);
       writer.write(join(outRoot, paths.html), kitHtml(rows, { locale: code, own: l.own, english: l.english, dir: l.dir, kit }), paths.html);

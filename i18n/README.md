@@ -231,15 +231,16 @@ key must lead from its locked hash to its current one.
   "screens": { "coach": "pass", "client": "pass" }, "checkedAt": "2027-01-10" }
 ```
 
-`missing` and `stale` count over both apps' keys and the server's, `format.cldr` included. `errors` and
-`openWarnings` are `--locale <code>`'s. A group is `pass` when its review file exists and has no open high finding,
-`fail` otherwise, `missing` without a file; an app's screens likewise over `screens-<app>.json` and
-`layout-<app>.json`. `visible` holds when all of those are clean, there is at least one group and every group and
-both apps pass. `machine` is true while any message is not `by: "native"`; `legalShort` is `summary` once every
-`legal.short.*` message is native, `healthNative` once every `content.health.*` one is. `visibleOnPhones` is
-`visible` and `status/rtl-phone.json` (REL-3, Appendix B): `{ "items": { "1": "pass", …, "14": "pass" }, "scripts":
-{ "Mymr": "fail" } }`: item 11 passed, the language's script not failed (item 9), and for a right-to-left language
-items 1 to 7 (and 8 for Urdu).
+`missing` and `stale` count over both apps' keys and the server's, and of `format.cldr.*` only the paths in the
+language's own pack's `gaps` (a language with full CLDR data needs none of them). `--locale <code>` and the kits leave
+out the other `format.cldr.*` messages the same way. `errors` and `openWarnings` are `--locale <code>`'s. A group is
+`pass` when its review file exists and has no open high finding, `fail` otherwise, `missing` without a file; an app's
+screens likewise over `screens-<app>.json` and `layout-<app>.json`. `visible` holds when all of those are clean,
+there is at least one group and every group and both apps pass. `machine` is true while any message is not `by:
+"native"`; `legalShort` is `summary` once every `legal.short.*` message is native, `healthNative` once every
+`content.health.*` one is. `visibleOnPhones` is `visible` and `status/rtl-phone.json` (REL-3, Appendix B): `{
+"items": { "1": "pass", …, "14": "pass" }, "scripts": { "Mymr": "fail" } }`: item 11 passed, the language's script
+not failed (item 9), and for a right-to-left language items 1 to 7 (and 8 for Urdu).
 
 ## Native checking kits: `node i18n/tools/kit.mjs`
 

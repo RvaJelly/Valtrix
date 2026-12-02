@@ -30,9 +30,10 @@ function hasName(e) {
   return Object.values(e.args || {}).some((k) => k === 'name');
 }
 
-// The keys of a kit, in key order; only messages that are translated at all (not `translate: false`).
-export function kitKeys(en, kit) {
-  const translatable = (k) => en.get(k).translate !== false;
+// The keys of a kit, in key order; only messages that are translated at all (not `translate: false`) and that the
+// language needs (`needed`, from sources.mjs neededKeys: of format.cldr.*, only its pack's gaps).
+export function kitKeys(en, kit, needed = () => true) {
+  const translatable = (k) => en.get(k).translate !== false && needed(k);
   const all = keysOf(en, [...new Set([...APP_NAMESPACES.coach, ...APP_NAMESPACES.client, ...SERVER_NAMESPACES])], { exclude: [] }).filter(translatable);
   const one = all.filter((k) => k.startsWith('legal.short.') || k.startsWith('content.health.') || hasName(en.get(k)));
   if (kit === 1) return one;
@@ -41,9 +42,9 @@ export function kitKeys(en, kit) {
 }
 
 // Rows of a kit: the current translation when it is usable, empty otherwise.
-export function kitRows(catalog, compiler, locale, kit) {
+export function kitRows(catalog, compiler, locale, kit, needed) {
   const { en } = catalog;
-  return kitKeys(en, kit).map((key) => {
+  return kitKeys(en, kit, needed).map((key) => {
     const e = en.get(key);
     const s = compiler.source(locale, key);
     return { key, english: e.text, translation: s.state === 'ok' ? s.entry.t : '', note: translatorNote(e), correction: '' };

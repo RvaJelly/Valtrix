@@ -167,6 +167,37 @@ test('the native mark needs a returned checking CSV holding the text', async () 
   }
 });
 
+test('of format.cldr.*, a language answers only for its own pack\'s gaps: status, --locale --group and kits', async () => {
+  const en = {
+    'coach/a.json': { one: n('One thing') },
+    'format/cldr.json': { 'words.today': n('Today'), 'words.now': n('Now') },
+  };
+  const r = tmpRepo({
+    en,
+    tr: { ru: { 'coach/a.json': { one: { t: 'Одна вещь' } } }, fr: { 'coach/a.json': { one: { t: 'Une chose' } } } },
+    files: {
+      'i18n/data/cldr/ru.json': { lang: 'ru', gaps: ['words.today'], words: {} },
+      'i18n/data/cldr/fr.json': { lang: 'fr', gaps: [], words: { today: 'aujourd’hui', now: 'maintenant' } },
+      'i18n/groups.json': { groups: [{ id: 'g1', files: ['coach/a.json', 'format/cldr.json'], messages: 3 }] },
+    },
+  });
+  try {
+    const ctx = await ctxOf(r);
+    assert.equal(computeStatus(ctx, 'fr').missing, 0, 'fr has full CLDR data: no gap to translate');
+    assert.equal(computeStatus(ctx, 'ru').missing, 1, 'ru needs its one gap');
+    assert.deepEqual(codes(checkLocale(ctx, 'fr', { group: 'g1' }), 'error'), []);
+    const ru = checkLocale(ctx, 'ru', { group: 'g1' });
+    assert.deepEqual(ru.list.filter((p) => p.code === 'missing').map((p) => p.key), ['format.cldr.words.today']);
+    assert.deepEqual(ru.counts, { ok: 1, missing: 1, stale: 0, broken: 0 });
+    const { kitKeys } = await import('../tools/lib/kits.mjs');
+    const { neededKeys } = await import('../tools/lib/sources.mjs');
+    assert.deepEqual(kitKeys(ctx.catalog.en, 2, neededKeys(r.i18n, 'fr', ctx.catalog.locales)), ['coach.a.one']);
+    assert.deepEqual(kitKeys(ctx.catalog.en, 2, neededKeys(r.i18n, 'ru', ctx.catalog.locales)), ['coach.a.one', 'format.cldr.words.today']);
+  } finally {
+    r.done();
+  }
+});
+
 test('--group limits a run to one group, and a group\'s untranslated messages are errors', async () => {
   const en = { 'coach/a.json': { one: n('One thing') }, 'coach/b.json': { two: n('Two things') } };
   const r = tmpRepo({ en, tr: { ru: { 'coach/a.json': { one: { t: 'Одна вещь' } } } }, files: { 'i18n/groups.json': { groups: [{ id: 'g1', files: ['coach/a.json'], messages: 1 }, { id: 'g2', files: ['coach/b.json'], messages: 1 }] } } });

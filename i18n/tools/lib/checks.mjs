@@ -36,6 +36,7 @@ import { BRAND_NAMES, hasWord, missingTerms, readEnglishGlossary, readGlossary }
 import { groupKeys, groupProblems, readGroups } from './groups.mjs';
 import { loadPlurals } from './plurals.mjs';
 import { missingSelectCases, plurals, showsCount } from './shape.mjs';
+import { neededKeys } from './sources.mjs';
 import { isDir, listFiles, parseJsonStrict, posix, textHash } from './util.mjs';
 
 // Namespaces whose keys the apps' code names directly (DESIGN 10.3); the others are read by key from data or by
@@ -598,8 +599,11 @@ export function checkLocale(ctx, locale, { group = null } = {}) {
   }
   P.list.push(...E.errors);
   const counts = { ok: 0, missing: 0, stale: 0, broken: 0 };
+  // Of format.cldr.*, a language answers only for the gaps of its own pack.
+  const needed = neededKeys(ctx.i18nDir, locale, ctx.catalog.locales);
   for (const key of ctx.catalog.en.keys()) {
     if (only && !only.has(key)) continue;
+    if (!needed(key)) continue;
     const s = checkTranslation(ctx, locale, key, P, { full: true, requireAll: !!group });
     if (s in counts) counts[s]++;
   }
@@ -687,7 +691,9 @@ export function computeStatus(ctx, locale, { today = new Date().toISOString().sl
   const P = checkLocale(ctx, locale);
   const { en } = ctx.catalog;
   const namespaces = [...new Set([...APP_NAMESPACES.coach, ...APP_NAMESPACES.client, ...SERVER_NAMESPACES])];
-  const keys = keysOf(en, namespaces, { exclude: [] });
+  // The bundles' and the server catalogue's keys, and of format.cldr.* the gaps of this language's pack, which fill
+  // its format data in those bundles.
+  const keys = keysOf(en, namespaces, { exclude: [] }).filter(neededKeys(ctx.i18nDir, locale, ctx.catalog.locales));
   let missing = 0;
   let stale = 0;
   let machine = false;

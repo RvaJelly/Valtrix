@@ -65,6 +65,14 @@ export function readPack(i18nDir, code, locales) {
   return null;
 }
 
+// Which keys a language needs translated: every key, except that of `format.cldr.*` only the paths its own pack lists
+// in `gaps` (DESIGN 3). A language with full CLDR data needs none of them, and none is needed before F1b's data exists.
+export function neededKeys(i18nDir, code, locales) {
+  const p = readPack(i18nDir, code, locales);
+  const gaps = new Set((p && Array.isArray(p.pack.gaps) ? p.pack.gaps : []).map((g) => `format.cldr.${g}`));
+  return (key) => !key.startsWith('format.cldr.') || gaps.has(key);
+}
+
 // Replaces the value at each `gaps` path with the language's message `format.cldr.<path>`, English when it has no
 // usable translation (DESIGN 3, PLAN wave 0.1 contract). A message with no arguments gives its compiled string;
 // one with arguments (a CLDR pattern such as "in {0} days") gives its text as written.

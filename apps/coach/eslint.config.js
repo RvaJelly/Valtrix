@@ -30,7 +30,7 @@ module.exports = defineConfig([
   {
     // Warnings until the freeze, errors after it (DESIGN 10.2, 14).
     files: scope.files,
-    ignores: scope.ignores(__dirname),
+    ignores: scope.ignores(module.path),
     plugins: { voltrix },
     rules: {
       'voltrix/no-literal-text': 'warn',

@@ -1,0 +1,15 @@
+{
+  "name": "voltrix-i18n",
+  "private": true,
+  "type": "module",
+  "description": "Voltrix languages: catalogues, the shared core and its tools. The devDependencies serve tools/cldr.mjs only.",
+  "devDependencies": {
+    "cldr-core": "48.0.0",
+    "cldr-dates-full": "48.0.0",
+    "cldr-localenames-full": "48.0.0",
+    "cldr-misc-full": "48.0.0",
+    "cldr-numbers-full": "48.0.0",
+    "cldr-units-full": "48.0.0",
+    "make-plural": "8.2.0"
+  }
+}

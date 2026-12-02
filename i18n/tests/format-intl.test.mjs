@@ -340,6 +340,16 @@ compare('relative times', (c, eq) => {
   eq('tomorrow', f.relative(at(D), now), words.format(1, 'day'));
   eq('yesterday', f.relative(at(-D), now), words.format(-1, 'day'));
   eq('now', f.relative(now, now), words.format(0, 'second'));
+  // Calendar days: the date of now on the wall clock of the zone is "today".
+  const today = Date.UTC(2026, 5, 15) / D;
+  const dayOf = (k) => new Date((today + k) * D).toISOString().slice(0, 10);
+  eq('today (a day)', f.relative(dayOf(0), now), words.format(0, 'day'));
+  eq('tomorrow (a day)', f.relative(dayOf(1), now), words.format(1, 'day'));
+  eq('yesterday (a day)', f.relative(dayOf(-1), now), words.format(-1, 'day'));
+  for (const n of [2, 5, 30]) {
+    eq(`in ${n} days (a day)`, f.relative(dayOf(n), now), long.format(n, 'day'));
+    eq(`${n} days ago (a day)`, f.relative(dayOf(-n), now), long.format(-n, 'day'));
+  }
 }, Intl.RelativeTimeFormat);
 
 // Names follow the language, not the region (the packs keep them out of the regional overlays), so they are compared

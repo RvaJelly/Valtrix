@@ -143,6 +143,27 @@ test('a chosen digit system: the language\'s native digits or ASCII, in numbers,
   }
 });
 
+test('a calendar day in relative() counts in days from the date on the wall clock of now, in any zone', () => {
+  const ny = createFormatters(pack('en'), regions, prefsOf('en', 'US', 'latn', 'America/New_York', 'h12'), textOps, () => NOW);
+  const noon = new Date('2026-10-09T16:00:00Z'); // 9 October, 12:00 in New York
+  assert.equal(ny.relative('2026-10-10', noon), 'tomorrow');
+  assert.equal(ny.relative('2026-10-09', noon), 'today');
+  assert.equal(ny.relative('2026-10-08', noon), 'yesterday');
+  assert.equal(ny.relative('2026-10-12', noon), 'in 3 days');
+  assert.equal(ny.relative('2026-10-05', noon), '4 days ago');
+  assert.equal(ny.relative(' 2026-10-10 ', noon), 'tomorrow');
+  const late = new Date('2026-10-09T03:00:00Z'); // still 8 October, 23:00, in New York
+  assert.equal(ny.relative('2026-10-09', late), 'tomorrow');
+  const tokyo = createFormatters(pack('en'), regions, { ...ZA, timeZone: 'Asia/Tokyo' }, textOps, () => NOW);
+  assert.equal(tokyo.relative('2026-10-10', new Date('2026-10-09T20:00:00Z')), 'today'); // 10 October, 05:00 in Tokyo
+  const ru = createFormatters(pack('ru'), regions, prefsOf('ru', 'RU', 'latn', 'America/New_York'), textOps, () => NOW);
+  assert.equal(ru.relative('2026-10-10', noon, 'standalone'), 'Завтра');
+  assert.equal(ru.relative('2026-10-09', noon), 'сегодня');
+  // An instant keeps today's thresholds; text that is no date at all is empty.
+  assert.equal(ny.relative('2026-10-10T02:00:00Z', noon), 'in 10 hours');
+  assert.equal(ny.relative('not a day', noon), '');
+});
+
 test('dates as Date, as a calendar day "YYYY-MM-DD" (any zone), and as an ISO instant', () => {
   const tokyo = createFormatters(pack('en'), regions, { ...ZA, timeZone: 'Asia/Tokyo' }, textOps, () => NOW);
   const la = createFormatters(pack('en'), regions, { ...ZA, timeZone: 'America/Los_Angeles' }, textOps, () => NOW);

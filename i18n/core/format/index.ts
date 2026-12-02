@@ -111,11 +111,13 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
     const t = d.getTime();
     return Number.isNaN(t) ? null : wallOf(t, prefs.timeZone);
   };
-  const toMs = (d: Date | string): number => {
-    if (typeof d !== 'string') return d.getTime();
+  // A calendar day "YYYY-MM-DD" is that day in every zone; anything else is an instant.
+  const calendarDay = (d: Date | string): Wall | null => {
+    if (typeof d !== 'string') return null;
     const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.trim());
-    return day ? Date.UTC(Number(day[1]), Number(day[2]) - 1, Number(day[3])) : Date.parse(d);
+    return day ? wallOfDay(Number(day[1]), Number(day[2]), Number(day[3])) : null;
   };
+  const toMs = (d: Date | string): number => (typeof d === 'string' ? Date.parse(d) : d.getTime());
   const datePattern = (key: string) => view.text(`dates.${key}`) ?? DATE_FALLBACK[key];
 
   const show = (n: number, style: NumberStyle = 'decimal', opts: { min?: number; max?: number; sign?: Sign } = {}): Shown => {
@@ -193,13 +195,23 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
       return fallback.replace(/\{([01])\}/g, (_m, k: string) => formatPattern(ctx, timePattern, k === '0' ? a : b));
     },
     relative(d, now, context: TextContext = 'middle') {
-      const t = toMs(d);
       const nowMs = now.getTime();
-      if (Number.isNaN(t) || Number.isNaN(nowMs)) return '';
+      if (Number.isNaN(nowMs)) return '';
       const word = (path: string) => view.text(path) ?? '';
+      const day = calendarDay(d);
+      const t = day ? nowMs : toMs(d); // an instant; a calendar day is counted below by its date alone
+      if (Number.isNaN(t)) return '';
       const diff = t - nowMs;
       let out: string;
-      if (diff > 0) {
+      if (day) {
+        // A calendar day counts in days from today's date on the wall clock of now, as date() reads it: "today",
+        // "tomorrow", "yesterday", "in 3 days", "3 days ago".
+        const days = dayNumber(day) - dayNumber(wallOf(nowMs, prefs.timeZone));
+        if (days === 0) out = word('relative.day.this');
+        else if (days === 1) out = word('relative.day.next');
+        else if (days === -1) out = word('relative.day.prev');
+        else out = relativeUnit('day', days > 0 ? 'future' : 'past', Math.abs(days));
+      } else if (diff > 0) {
         const minutes = Math.round(diff / 60000);
         if (minutes <= 0) out = word('relative.now');
         else if (minutes < 60) out = relativeUnit('minute', 'future', minutes);

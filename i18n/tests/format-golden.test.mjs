@@ -59,18 +59,18 @@ test('the named styles of DESIGN 4.3 for English in ZA', () => {
   const d = new Date('2026-10-09T18:00:00+02:00');
   const expected = {
     short: '09/10/2026',
-    medium: 'Fri 9 Oct',
-    long: 'Friday 9 October',
-    full: 'Friday 9 October 2026',
-    dayMonth: '9 October',
-    dayMonthShort: '9 Oct',
+    medium: 'Fri 9\u00a0Oct',
+    long: 'Friday 9\u00a0October',
+    full: 'Friday 9\u00a0October\u00a02026',
+    dayMonth: '9\u00a0October',
+    dayMonthShort: '9\u00a0Oct',
     monthYear: 'October 2026',
     monthYearGenitive: 'October 2026',
     weekday: 'Friday',
     weekdayShort: 'Fri',
   };
   for (const [style, value] of Object.entries(expected)) assert.equal(f.date(d, style), value, style);
-  assert.equal(f.date('2026-10-08', 'weekdayDayMonth'), 'Thu 8 Oct');
+  assert.equal(f.date('2026-10-08', 'weekdayDayMonth'), 'Thu 8\u00a0Oct');
   assert.equal(f.firstDay(), 1);
   assert.equal(f.hourCycle(), 'h23');
 });

@@ -188,7 +188,7 @@ test('kilocalories, which Intl cannot format, follow cldr-units-full where it is
       if (theirs && !(l.code === 'en' && p.region === 'ZA')) assert.equal(view.read(`units.kilocalorie.${width}.other`), theirs, `${l.code} ${width}`);
     }
   }
-  assert.equal(viewOf(pack('en'), 'ZA').read('units.kilocalorie.short.other'), '{0} kcal');
+  assert.equal(viewOf(pack('en'), 'ZA').read('units.kilocalorie.short.other'), '{0}\u00a0kcal');
 });
 
 test('pinned versions: CLDR 48.0.0 for every cldr package, make-plural exactly, node_modules ignored', () => {

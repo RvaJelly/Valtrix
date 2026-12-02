@@ -1,0 +1,156 @@
+// The formatters use no Intl but for time-zone offsets (PLAN F1b; DESIGN 4.2: nothing is displayed through Hermes'
+// Intl), relative times by context (DESIGN 4.3), chosen digit systems, and the date and time inputs they accept.
+// Intl is replaced before the core is loaded: every service throws, and DateTimeFormat answers only the zone lookup.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { I18N, pack, regions, requireCldr48, textOps, ZA } from './fixtures/cldr/helpers.mjs';
+
+requireCldr48();
+
+const RealIntl = globalThis.Intl;
+const zoneLookups = [];
+const refuse = (name) =>
+  function () {
+    throw new Error(`the formatters called Intl.${name}`);
+  };
+const fake = {};
+for (const name of Object.getOwnPropertyNames(RealIntl)) {
+  if (typeof RealIntl[name] === 'function') fake[name] = refuse(name);
+}
+fake.DateTimeFormat = function DateTimeFormat(locale, options) {
+  zoneLookups.push({ locale, options });
+  if (locale !== 'en-US' || !options?.timeZone) throw new Error(`the formatters called Intl.DateTimeFormat(${JSON.stringify(locale)}) for display`);
+  return new RealIntl.DateTimeFormat(locale, options);
+};
+globalThis.Intl = fake;
+const saved = {
+  numberLocale: Number.prototype.toLocaleString,
+  dateLocale: Date.prototype.toLocaleString,
+  dateLocaleDate: Date.prototype.toLocaleDateString,
+  dateLocaleTime: Date.prototype.toLocaleTimeString,
+  localeCompare: String.prototype.localeCompare,
+  toLocaleUpperCase: String.prototype.toLocaleUpperCase,
+  toLocaleLowerCase: String.prototype.toLocaleLowerCase,
+};
+Number.prototype.toLocaleString = refuse('(Number.prototype.toLocaleString)');
+Date.prototype.toLocaleString = refuse('(Date.prototype.toLocaleString)');
+Date.prototype.toLocaleDateString = refuse('(Date.prototype.toLocaleDateString)');
+Date.prototype.toLocaleTimeString = refuse('(Date.prototype.toLocaleTimeString)');
+String.prototype.localeCompare = refuse('(String.prototype.localeCompare)');
+String.prototype.toLocaleUpperCase = refuse('(String.prototype.toLocaleUpperCase)');
+String.prototype.toLocaleLowerCase = refuse('(String.prototype.toLocaleLowerCase)');
+
+const { createFormatters } = await import('../core/format/index.ts');
+const { pluralCategory } = await import('../core/plural.ts');
+const { serverPrefs } = await import('../core/format/server.ts');
+
+function restore() {
+  globalThis.Intl = RealIntl;
+  Number.prototype.toLocaleString = saved.numberLocale;
+  Date.prototype.toLocaleString = saved.dateLocale;
+  Date.prototype.toLocaleDateString = saved.dateLocaleDate;
+  Date.prototype.toLocaleTimeString = saved.dateLocaleTime;
+  String.prototype.localeCompare = saved.localeCompare;
+  String.prototype.toLocaleUpperCase = saved.toLocaleUpperCase;
+  String.prototype.toLocaleLowerCase = saved.toLocaleLowerCase;
+}
+
+const NOW = new Date('2026-10-09T10:00:00Z');
+const prefsOf = (locale, region, digits, timeZone = 'UTC', hourCycle = 'h23') => ({ locale, region, hourCycle, firstDay: 1, digits, timeZone });
+
+function everything(f) {
+  const d = new Date('2026-10-09T18:05:00Z');
+  const out = [];
+  for (const style of ['short', 'medium', 'weekdayDayMonth', 'long', 'full', 'dayMonth', 'dayMonthShort', 'monthYear', 'monthYearGenitive', 'weekday', 'weekdayShort']) out.push(f.date(d, style), f.date('2026-10-09', style));
+  out.push(f.time(d), f.timeRange(d, new Date('2026-10-09T19:30:00Z')), f.relative(new Date(NOW.getTime() - 3 * 3600000), NOW, 'start'));
+  out.push(f.number(1234.5), f.number(0.25, 'percent'), f.number(12345, 'compact'), f.number(-3, 'integer', { sign: 'always' }), f.operand(1234, 'compact'));
+  out.push(f.unit(2, 'kilocalorie'), f.duration(3725, 'long'), f.money(125050, 'ZAR'), f.list(['a', 'b', 'c'], 'or'));
+  out.push(f.regionName('ZA'), f.languageName('fr'), f.currencyName('EUR', 2), String(f.zoneCity('America/Argentina/Salta')), String(f.parseNumber('1 250,5')), f.digits('2026'));
+  out.push(pluralCategory('ar', 3), pluralCategory('ru', '1.5'));
+  return out;
+}
+
+test('no Intl, Number or Date locale method, and no locale-sensitive string method: only the zone offsets', () => {
+  try {
+    const cases = [
+      [pack('en'), ZA],
+      [pack('en'), prefsOf('en', 'US', 'latn', 'America/New_York', 'h12')],
+      [pack('ar'), prefsOf('ar', 'EG', 'arab', 'Africa/Cairo', 'h12')],
+      [pack('fa'), prefsOf('fa', 'IR', 'arabext', 'Asia/Tehran')],
+      [pack('ru'), prefsOf('ru', 'RU', 'latn', 'Europe/Moscow')],
+      [pack('ja'), prefsOf('ja', 'JP', 'latn', 'Asia/Tokyo')],
+      [pack('hi'), prefsOf('hi', 'IN', 'deva', 'Asia/Kolkata', 'h12')],
+      [pack('ss'), prefsOf('ss', 'ZA', 'latn', 'Africa/Johannesburg')],
+    ];
+    for (const [p, prefs] of cases) {
+      const f = createFormatters(p, regions, prefs, textOps, () => NOW);
+      for (const x of everything(f)) assert.equal(typeof x, 'string');
+    }
+    assert.equal(serverPrefs({ locale: 'ar', country: 'EG' }, regions, pack('ar')).digits, 'arab');
+  } finally {
+    restore();
+  }
+  assert.ok(zoneLookups.length > 0);
+  assert.ok(zoneLookups.every((z) => z.locale === 'en-US' && z.options.timeZone));
+});
+
+test('only zone.ts names Intl among the core\'s formatter sources', () => {
+  const dir = path.join(I18N, 'core', 'format');
+  const files = [...fs.readdirSync(dir).map((f) => path.join(dir, f)), path.join(I18N, 'core', 'plural.ts')];
+  for (const file of files) {
+    const code = fs.readFileSync(file, 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    const uses = /\bIntl\s*\.|\btoLocale\w*\(|\blocaleCompare\(/.test(code);
+    assert.equal(uses, path.basename(file) === 'zone.ts', path.relative(I18N, file));
+  }
+});
+
+test('relative times by context: middle as CLDR gives it, start with a capital, standalone by CLDR contextTransforms', () => {
+  const at = (h) => new Date(NOW.getTime() + h * 3600000);
+  const f = (lang, region) => createFormatters(pack(lang), regions, prefsOf(lang, region, 'latn'), textOps, () => NOW);
+  const ru = f('ru', 'RU'); // contextTransforms: stand-alone relative times capitalised
+  assert.equal(ru.relative(at(24), NOW), 'завтра');
+  assert.equal(ru.relative(at(24), NOW, 'middle'), 'завтра');
+  assert.equal(ru.relative(at(24), NOW, 'start'), 'Завтра');
+  assert.equal(ru.relative(at(24), NOW, 'standalone'), 'Завтра');
+  const de = f('de', 'DE'); // German has no such transform; "morgen" stays lower case standing alone
+  assert.equal(de.relative(at(24), NOW, 'standalone'), 'morgen');
+  assert.equal(de.relative(at(24), NOW, 'start'), 'Morgen');
+  assert.equal(de.relative(at(-3), NOW, 'start'), 'Vor 3 Stunden');
+  const tr = f('tr', 'TR');
+  assert.equal(tr.relative(at(24), NOW, 'start'), 'Yarın');
+  const ar = f('ar', 'EG'); // no case in Arabic script
+  assert.equal(ar.relative(at(24), NOW, 'start'), ar.relative(at(24), NOW, 'middle'));
+  const za = createFormatters(pack('en'), regions, ZA, textOps, () => NOW);
+  assert.equal(za.relative(at(3), NOW), 'in 3 h');
+  assert.equal(za.relative(at(3), NOW, 'start'), 'In 3 h');
+});
+
+test('a chosen digit system: the language\'s native digits or ASCII, in numbers, dates and times', () => {
+  const nf = (tag, digits) => new Intl.NumberFormat(`${tag}-u-nu-${digits}`);
+  for (const [lang, region, digits] of [['ar', 'EG', 'latn'], ['ar', 'MA', 'arab'], ['fa', 'IR', 'latn'], ['hi', 'IN', 'deva'], ['bn', 'BD', 'latn'], ['mr', 'IN', 'latn'], ['my', 'MM', 'latn'], ['ne', 'NP', 'latn'], ['ps', 'AF', 'latn']]) {
+    const f = createFormatters(pack(lang), regions, prefsOf(lang, region, digits), textOps, () => NOW);
+    const tag = `${lang}-${region}`;
+    const space = (s) => s.replace(/[\u00a0\u202f]/g, ' ');
+    assert.equal(space(f.number(1234567.891)), space(nf(tag, digits).format(1234567.891)), `${tag} ${digits} number`);
+    assert.equal(f.digits('0123456789'), [...Array(10).keys()].map((n) => nf(tag, digits).format(n)).join(''), `${tag} ${digits} digits`);
+    const d = new Date('2026-10-09T18:05:00Z');
+    const intlDate = new Intl.DateTimeFormat(`${tag}-u-ca-gregory-nu-${digits}`, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(d);
+    assert.equal(space(f.date(d, 'long')), space(intlDate), `${tag} ${digits} date`);
+    const intlTime = new Intl.DateTimeFormat(`${tag}-u-nu-${digits}`, { hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZone: 'UTC' }).format(d);
+    assert.equal(space(f.time(d)), space(intlTime), `${tag} ${digits} time`);
+  }
+});
+
+test('dates as Date, as a calendar day "YYYY-MM-DD" (any zone), and as an ISO instant', () => {
+  const tokyo = createFormatters(pack('en'), regions, { ...ZA, timeZone: 'Asia/Tokyo' }, textOps, () => NOW);
+  const la = createFormatters(pack('en'), regions, { ...ZA, timeZone: 'America/Los_Angeles' }, textOps, () => NOW);
+  // A calendar day is that day in every zone.
+  assert.equal(tokyo.date('2026-10-09', 'long'), 'Friday 9\u00a0October');
+  assert.equal(la.date('2026-10-09', 'long'), 'Friday 9\u00a0October');
+  // An instant is the wall clock of the zone.
+  assert.equal(tokyo.date('2026-10-09T20:00:00Z', 'long'), 'Saturday 10\u00a0October');
+  assert.equal(la.date(new Date('2026-10-09T03:00:00Z'), 'long'), 'Thursday 8\u00a0October');
+  assert.equal(tokyo.time('2026-10-09T20:00:00Z'), '05:00');
+});

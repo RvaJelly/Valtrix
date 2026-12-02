@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { I18N, pack, regions, requireCldr48, textOps, ZA } from './fixtures/cldr/helpers.mjs';
+import { I18N, localeList, pack, regions, requireCldr48, textOps, ZA, zones } from './fixtures/cldr/helpers.mjs';
 
 requireCldr48();
 
@@ -42,7 +42,7 @@ String.prototype.localeCompare = refuse('(String.prototype.localeCompare)');
 String.prototype.toLocaleUpperCase = refuse('(String.prototype.toLocaleUpperCase)');
 String.prototype.toLocaleLowerCase = refuse('(String.prototype.toLocaleLowerCase)');
 
-const { createFormatters } = await import('../core/format/index.ts');
+const { cldrZone, createFormatters, ZONE_ALIASES } = await import('../core/format/index.ts');
 const { pluralCategory } = await import('../core/plural.ts');
 const { serverPrefs } = await import('../core/format/server.ts');
 
@@ -153,4 +153,42 @@ test('dates as Date, as a calendar day "YYYY-MM-DD" (any zone), and as an ISO in
   assert.equal(tokyo.date('2026-10-09T20:00:00Z', 'long'), 'Saturday 10\u00a0October');
   assert.equal(la.date(new Date('2026-10-09T03:00:00Z'), 'long'), 'Thursday 8\u00a0October');
   assert.equal(tokyo.time('2026-10-09T20:00:00Z'), '05:00');
+});
+
+test('zone cities for the IANA names phones report ("Asia/Kolkata"), through the aliases of zones.json', () => {
+  // The core's table is the one tools/cldr.mjs writes into zones.json.
+  assert.deepEqual({ ...ZONE_ALIASES }, zones.aliases);
+  assert.equal(cldrZone('Asia/Kolkata'), 'Asia/Calcutta');
+  assert.equal(cldrZone('Asia/Calcutta'), 'Asia/Calcutta');
+  assert.equal(cldrZone('toString'), 'toString');
+  const city = (lang, zone) => {
+    const p = pack(lang);
+    return createFormatters(p, regions, prefsOf(lang, p.region, 'latn'), textOps, () => NOW).zoneCity(zone);
+  };
+  const cases = [
+    ['ru', 'Asia/Kolkata', 'Калькутта'],
+    ['de', 'Asia/Kolkata', 'Kalkutta'],
+    ['ja', 'Asia/Kolkata', 'コルカタ'],
+    ['ar', 'Asia/Kolkata', 'كالكتا'],
+    ['en', 'Asia/Kolkata', 'Kolkata'],
+    ['ru', 'Europe/Kyiv', 'Киев'],
+    ['uk', 'Europe/Kyiv', 'Київ'],
+    ['de', 'Europe/Kyiv', 'Kiew'],
+    ['en', 'Europe/Kyiv', 'Kyiv'],
+    ['vi', 'Asia/Ho_Chi_Minh', 'TP Hồ Chí Minh'],
+    ['de', 'Asia/Ho_Chi_Minh', 'Ho-Chi-Minh-Stadt'],
+    ['ja', 'America/Nuuk', 'ヌーク'],
+    ['hi', 'Asia/Kathmandu', city('hi', 'Asia/Katmandu')],
+  ];
+  for (const [lang, zone, want] of cases) {
+    assert.notEqual(want, null, `${lang} ${zone}`);
+    assert.equal(city(lang, zone), want, `${lang} ${zone}`);
+  }
+  // Every alias reads as its CLDR id, in every language; an id that is neither has no city.
+  for (const l of localeList().filter((x) => !x.pseudo)) {
+    const p = pack(l.code);
+    const f = createFormatters(p, regions, prefsOf(l.code, p.region, 'latn'), textOps, () => NOW);
+    for (const [name, id] of Object.entries(zones.aliases)) assert.equal(f.zoneCity(name), f.zoneCity(id), `${l.code} ${name}`);
+    assert.equal(f.zoneCity('Mars/Olympus_Mons'), null, l.code);
+  }
 });

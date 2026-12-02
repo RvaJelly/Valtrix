@@ -21,6 +21,9 @@ import type { Shown } from './numbers.ts';
 import { viewOf } from './pack.ts';
 import { wallOf, wallOfDay } from './zone.ts';
 import type { Wall } from './zone.ts';
+import { cldrZone } from './zone-ids.ts';
+
+export { cldrZone, ZONE_ALIASES } from './zone-ids.ts';
 
 export type Clock = () => Date;
 
@@ -259,7 +262,8 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
       return view.text(`currencies.${code}.${plural(show(count).operand)}`) ?? code;
     },
     zoneCity(zone) {
-      return view.zoneCity(zone);
+      // The packs key cities by CLDR id; a phone may report the IANA name ("Asia/Kolkata" for "Asia/Calcutta").
+      return view.zoneCity(cldrZone(zone));
     },
     parseNumber(input) {
       const { primary, secondary } = parsePattern(decimalPattern);

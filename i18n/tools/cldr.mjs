@@ -1205,7 +1205,9 @@ function makeRegions() {
   };
 }
 
-// IANA names phones and browsers may report for a CLDR zone id (Node canonicalises each to the CLDR id).
+// IANA names phones and browsers may report for a CLDR zone id (Node canonicalises each to the CLDR id). The aliases
+// of zones.json are also core/format/zone-ids.ts, which zoneCity reads; tests/format-core.test.mjs fails when the two
+// differ, so a change here updates that table too.
 const IANA_NAMES = [
   'Africa/Asmara', 'America/Argentina/Buenos_Aires', 'America/Argentina/Catamarca', 'America/Argentina/Cordoba',
   'America/Argentina/Jujuy', 'America/Argentina/Mendoza', 'America/Atikokan', 'America/Indiana/Indianapolis',

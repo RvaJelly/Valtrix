@@ -50,9 +50,12 @@ export function normalise(raw) {
 
 export const fixtureLocales = () => normalise(JSON.parse(fs.readFileSync(path.join(I18N, 'tests/fixtures/cldr/locales.json'), 'utf8')));
 
-// The TextOps of the tests (PLAN F1b): ASCII stays, Arabic-Indic, Persian and full-width digits become ASCII, and
-// full-width punctuation becomes plain.
-const RANGES = [0x0660, 0x06f0, 0xff10];
+// The TextOps of the tests (PLAN F1b): ASCII stays, the Nd digits of every digit system a pack carries (Arabic-Indic,
+// Persian, the Indic scripts, Thai, Myanmar, Khmer) and full-width digits become ASCII, and full-width punctuation
+// becomes plain. F1a's TextOps.plain maps every Nd digit.
+const RANGES = [
+  0x0660, 0x06f0, 0x0966, 0x09e6, 0x0a66, 0x0ae6, 0x0b66, 0x0be6, 0x0c66, 0x0ce6, 0x0d66, 0x0e50, 0x1040, 0x17e0, 0xff10,
+];
 export const textOps = {
   plain(text) {
     let out = '';

@@ -16,7 +16,7 @@ import type {
 import { pluralCategory } from '../plural.ts';
 import { formatInterval, formatPattern } from './dates.ts';
 import type { DateContext } from './dates.ts';
-import { compact, decimal, localDigits, money, patternOf, symbolsOf } from './numbers.ts';
+import { compact, decimal, localDigits, money, parsePattern, patternOf, symbolsOf } from './numbers.ts';
 import type { Shown } from './numbers.ts';
 import { viewOf } from './pack.ts';
 import { wallOf, wallOfDay } from './zone.ts';
@@ -262,7 +262,15 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
       return view.zoneCity(zone);
     },
     parseNumber(input) {
-      return parseLocalNumber(text.plain(input), symbols.decimal, symbols.group, view.text('numbers.latn.decimal') ?? '.', view.text('numbers.latn.group') ?? ',');
+      const { primary, secondary } = parsePattern(decimalPattern);
+      return parseLocalNumber(
+        text.plain(input),
+        symbols.decimal,
+        symbols.group,
+        view.text('numbers.latn.decimal') ?? '.',
+        view.text('numbers.latn.group') ?? ',',
+        { primary, secondary },
+      );
     },
     digits(input) {
       return localDigits(input, symbols.digits);
@@ -280,8 +288,17 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
 // A typed number (DESIGN 4.4), after TextOps.plain has made every digit ASCII and every compatibility form plain:
 // U+066B and the locale's decimal mark are decimal marks; a single "." or "," followed by exactly three digits is a
 // group mark when it is the locale's group mark, else a decimal mark; spaces, U+066C and the locale's group mark
-// between digit groups are ignored. Null when it is not a number.
-export function parseLocalNumber(input: string, decimal: string, group: string, latnDecimal = '.', latnGroup = ','): number | null {
+// between digit groups are ignored. A "." or "," repeated with no other mark separates groups of three digits, or,
+// when it is the locale's group mark, the groups of the locale's own pattern (`grouping`: Indian "12,34,567" is
+// primary 3, secondary 2). Null when it is not a number.
+export function parseLocalNumber(
+  input: string,
+  decimal: string,
+  group: string,
+  latnDecimal = '.',
+  latnGroup = ',',
+  grouping: { primary: number; secondary: number } = { primary: 3, secondary: 3 },
+): number | null {
   const marks = (s: string) => s.replace(BIDI, '');
   let s = marks(input).trim();
   let negative = false;
@@ -319,11 +336,22 @@ export function parseLocalNumber(input: string, decimal: string, group: string, 
       if (extra !== undefined) return null;
       normal = `${int}.${frac}`;
     } else if (dots + commas > 1) {
-      // "1,250,000": groups only when every group after the first has three digits.
+      // "1,250,000": groups only when every group after the first has three digits, or, for the locale's own group
+      // mark, when the groups follow its pattern ("1,25,000" and "12,34,567" in hi-IN: the last group has the
+      // primary size, the ones before it the secondary size, the first at most that).
       const mark = dots ? '.' : ',';
-      const parts = s.split(mark);
-      if (!parts[0] || !parts.slice(1).every((p) => p.length === 3)) return null;
-      normal = parts.join('');
+      const [head, ...tail] = s.split(mark);
+      const { primary, secondary } = grouping;
+      const threes = tail.every((p) => p.length === 3);
+      const own =
+        mark === groupMark &&
+        primary > 0 &&
+        secondary > 0 &&
+        head.length <= secondary &&
+        tail[tail.length - 1].length === primary &&
+        tail.slice(0, -1).every((p) => p.length === secondary);
+      if (!head || !(threes || own)) return null;
+      normal = head + tail.join('');
     } else if (dots + commas === 1) {
       const mark = dots ? '.' : ',';
       const [int, frac] = s.split(mark);

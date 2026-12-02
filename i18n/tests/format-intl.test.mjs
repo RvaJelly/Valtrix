@@ -378,9 +378,9 @@ compare('digits and the typed numbers they come back from', (c, eq) => {
   const { f, intlTag } = formattersFor(c);
   const nf = new Intl.NumberFormat(intlTag);
   eq('digits', f.digits('0123456789'), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => nf.format(d)).join(''));
-  // The tests' TextOps reads ASCII, Arabic-Indic and Persian digits only (PLAN F1b).
-  if (!['latn', 'arab', 'arabext'].includes(defaultDigits(c.p, c.region))) return;
-  for (const n of [0, 1.5, 62.5, 1250.5, 1234567.891, -12.25, 1000, 10000]) {
+  // The tests' TextOps reads the Nd digits the packs carry; hanidec's are letters, not Nd (PLAN F1b).
+  if (defaultDigits(c.p, c.region) === 'hanidec') return;
+  for (const n of [0, 1.5, 62.5, 1250.5, 1234567.891, -12.25, 1000, 10000, 125000, 1234567]) {
     const shown = f.number(n);
     const back = f.parseNumber(shown);
     eq(`parse ${shown}`, String(back), String(n));

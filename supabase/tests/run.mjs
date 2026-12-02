@@ -616,7 +616,7 @@ async function applyFile(db, path, text, extra = '') {
 
 // Runs one test file in a transaction that is rolled back. Resolves to { name, ok, count, failures,
 // output, error, ms }.
-export async function runTest(db, name, { verbose = false } = {}) {
+export async function runTest(db, name) {
   const path = join(TESTS_DIR, name);
   const t = Date.now();
   const input = [
@@ -629,10 +629,7 @@ export async function runTest(db, name, { verbose = false } = {}) {
     'rollback;',
     '',
   ].join('\n');
-  const r = await db.psql(input, {
-    args: ['-A', '-t', '-f', '-'],
-    env: verbose ? { PGOPTIONS: '-c tests.verbose=on' } : {},
-  });
+  const r = await db.psql(input, { args: ['-A', '-t', '-f', '-'] });
   const ms = Date.now() - t;
   const endLine = r.stdout.split('\n').find((l) => l.startsWith('tests.end '));
   const output = r.stdout
@@ -723,7 +720,7 @@ async function main() {
         (dropped.length ? `; create extension lines dropped: ${dropped.join(' ')}` : ''),
     );
     for (const name of tests) {
-      const result = await runTest(db, name, { verbose: opts.verbose });
+      const result = await runTest(db, name);
       const time = `${(result.ms / 1000).toFixed(1)} s`;
       if (result.ok) {
         console.log(`ok    ${name}: ${result.count} assertions (${time})`);

@@ -221,9 +221,9 @@ function parseArgs(argv) {
 const HELP = `node i18n/tools/literals.mjs [--check [--zero] | --write | --init | --file <path>... | --keys | --json]
   [--root <dir>] [--baseline <path>]`;
 
-// The repository path of a --file argument: relative to the current folder, or to the root.
+// The repository path of a --file argument: relative to the root, or to the current folder.
 function repoPathOf(root, arg) {
-  const candidates = [path.resolve(arg), path.resolve(root, arg)];
+  const candidates = [path.resolve(root, arg), path.resolve(arg)];
   for (const abs of candidates) {
     if (fs.existsSync(abs)) return path.relative(root, abs).split(path.sep).join('/');
   }

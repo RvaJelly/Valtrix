@@ -456,8 +456,13 @@ export function literalsOf(fileName, text) {
 // ---------------------------------------------------------------------------------------------------------------
 // The check
 
+// A path as the repository names it: relative to the root first (where the base commit has it, whether or not the
+// working tree still does), else relative to the current folder.
 function toRepoPath(root, p) {
-  const abs = path.isAbsolute(p) ? p : fs.existsSync(path.resolve(p)) ? path.resolve(p) : path.resolve(root, p);
+  let abs;
+  if (path.isAbsolute(p)) abs = p;
+  else if (fs.existsSync(path.resolve(root, p)) || !fs.existsSync(path.resolve(p))) abs = path.resolve(root, p);
+  else abs = path.resolve(p);
   return path.relative(root, abs).split(path.sep).join('/');
 }
 

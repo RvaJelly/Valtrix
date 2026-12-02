@@ -19,7 +19,7 @@ const client = () => createClient(url, FAKE_KEY, { auth: { persistSession: false
 let thandi;
 
 before(async () => {
-  const extra = { name: 'test-extra', functions: { 'turn-credentials': (body, ctx) => ({ for: ctx.uid, asked: body }) } };
+  const extra = { name: 'test-extra', functions: { echo: (body, ctx) => ({ for: ctx.uid, asked: body }) } };
   fake = createFake({ fixtures: [...(await loadFixtures(['base'])), extra] });
   server = await listen(fake, { port: 0 });
   url = `http://127.0.0.1:${server.address().port}`;
@@ -167,10 +167,15 @@ test('storage: public and signed addresses, upload, download, list and remove', 
   assert.deepEqual((await thandi.storage.from('avatars').list(ids.thandi)).data, []);
 });
 
-test('functions: a fixture handler answers with the caller', async () => {
-  const { data, error } = await thandi.functions.invoke('turn-credentials', { body: { call: ids.call } });
-  assert.equal(error, null);
-  assert.deepEqual(data, { for: ids.thandi, asked: { call: ids.call } });
+test('functions: a fixture handler answers with the caller; base answers turn-credentials; others are not found', async () => {
+  const echo = await thandi.functions.invoke('echo', { body: { call: ids.call } });
+  assert.equal(echo.error, null);
+  assert.deepEqual(echo.data, { for: ids.thandi, asked: { call: ids.call } });
+  const turn = await thandi.functions.invoke('turn-credentials', { body: { call: ids.call } });
+  assert.equal(turn.error, null);
+  assert.deepEqual(turn.data, { iceServers: [] });
+  const none = await thandi.functions.invoke('send-push', { body: {} });
+  assert.equal(none.error?.context?.status, 404);
 });
 
 test('realtime: a private inbox channel reaches SUBSCRIBED and gets a broadcast', async () => {

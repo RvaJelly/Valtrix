@@ -6,7 +6,7 @@
 // A screen state loads this file and its own area's fixture only (PLAN rule 9). Ids start with `ba5e`
 // (fixtures/ids.mjs). RPC handlers answer what the real function answers for these rows, with the same keys and
 // types (F2c's contract test compares them with the real functions on the database harness).
-import { rpc as functions, TERMS } from './base/functions.mjs';
+import { rpc as databaseFunctions, TERMS } from './base/functions.mjs';
 import { fixtureId } from './ids.mjs';
 
 export const name = 'base';
@@ -547,7 +547,7 @@ export const storage = {
 // ---------- Functions ----------
 
 export const rpc = {
-  ...functions,
+  ...databaseFunctions,
   current_terms_version: () => TERMS,
   service_status: () => ({
     maintenance: false,
@@ -563,4 +563,13 @@ export const rpc = {
   register_device: () => ({ status: 'ok' }),
   signup_check: () => 'ok',
   has_coach_access: (_args, ctx) => ctx.profile?.role === 'trainer',
+};
+
+// ---------- Edge Functions ----------
+
+// The apps call one Edge Function outside the owner centre: turn-credentials, just before a call connects
+// (lib/calls.ts). It answers as it does while the relay's secrets are not set (supabase/functions/turn-credentials):
+// no relay, so the call uses STUN only and nothing leaves the machine.
+export const functions = {
+  'turn-credentials': () => ({ iceServers: [] }),
 };

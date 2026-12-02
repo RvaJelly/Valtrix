@@ -64,8 +64,10 @@ What differs from live, so a test does not lean on it:
 - pg_cron and pg_net are not installed: `pg_extension` has neither, so the files that schedule a job only
   "where Supabase Cron is installed" skip it (only `clean-expired-stories` is scheduled), and no job runs.
 - No GoTrue, PostgREST, Storage or Realtime server runs: tests call SQL as the roles those servers use.
-  `auth.identities`, refresh tokens and the MFA tables are not there; nor are pg_graphql, Vault and the
-  other extensions the migrations do not use.
+  PostgREST's pre-request check (`public.check_request()`, which the owner centre's switch-on sets on
+  `authenticator`) does not run by itself: a test that needs it sets `request.headers` and `request.path`
+  with `set_config` and calls it. `auth.identities`, refresh tokens and the MFA tables are not there; nor are
+  pg_graphql, Vault and the other extensions the migrations do not use.
 - `realtime.messages` is one table (on live, one partition per day); the collation is `C.UTF-8`, so sort
   order follows code points.
 

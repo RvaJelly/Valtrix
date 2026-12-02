@@ -100,9 +100,9 @@ select tests.is(storage.foldername('a0000000-0000-4000-8000-0000000000a1/photos/
                 array['a0000000-0000-4000-8000-0000000000a1', 'photos'], 'storage.foldername() gives the folders');
 select tests.is(storage.filename('x/y/me.jpg') || ' ' || storage.extension('x/y/me.jpg'), 'me.jpg jpg',
                 'storage.filename() and storage.extension()');
-select tests.is((select array_agg(b.id order by b.id) from storage.buckets b),
-                array['avatars', 'chat', 'moderation-hold', 'posts', 'progress-photos', 'workout-videos'],
-                'the migrations made their six buckets');
+select tests.ok((select array_agg(b.id order by b.id) from storage.buckets b)
+                  @> array['avatars', 'chat', 'moderation-hold', 'posts', 'progress-photos', 'workout-videos'],
+                'the migrations made their buckets in the shim''s storage.buckets (six before Release C)');
 
 select from set_config('realtime.topic', 'chat:a0000000-0000-4000-8000-0000000000a4', true);
 select tests.is(realtime.topic(), 'chat:a0000000-0000-4000-8000-0000000000a4', 'realtime.topic() reads the channel Realtime sets');
@@ -161,6 +161,38 @@ select tests.ok(
                 g.object, coalesce('.' || g.column_name, ''), g.source))
   from tests.migration_grants g
  order by g.kind, g.object, g.column_name, g.role, g.privilege;
+
+-- And the other way round, so no statement was missed: in public every function and table starts with every
+-- privilege for the three (section 2), so whatever one of them may not do there was taken away by a
+-- statement the harness read.
+with g as (
+  select tests.function_named(m.object)::oid as fn, m.role from tests.migration_grants m where m.kind = 'function'
+)
+select tests.is(
+         (select array_agg(format('%s for %s', p.oid::regprocedure, r) order by p.oid::regprocedure::text, r)
+            from pg_catalog.pg_proc p
+            join pg_catalog.pg_namespace n on n.oid = p.pronamespace
+            cross join unnest(array['anon', 'authenticated', 'service_role']) r
+           where n.nspname = 'public'
+             and not has_function_privilege(r, p.oid, 'execute')
+             and not exists (select 1 from g where g.fn = p.oid and g.role = r)),
+         null::text[],
+         'every function in public an API role may not run was narrowed by a statement the harness read');
+
+with g as (
+  select to_regclass(m.object)::oid as rel, m.role, m.privilege from tests.migration_grants m where m.kind = 'table'
+)
+select tests.is(
+         (select array_agg(format('%s %s for %s', c.oid::regclass, pr, r) order by c.oid::regclass::text, pr, r)
+            from pg_catalog.pg_class c
+            join pg_catalog.pg_namespace n on n.oid = c.relnamespace
+            cross join unnest(array['anon', 'authenticated', 'service_role']) r
+            cross join unnest(array['select', 'insert', 'update', 'delete', 'truncate', 'references', 'trigger']) pr
+           where n.nspname = 'public' and c.relkind in ('r', 'p', 'v', 'm', 'f')
+             and not has_table_privilege(r, c.oid, pr)
+             and not exists (select 1 from g where g.rel = c.oid and g.role = r and g.privilege = pr)),
+         null::text[],
+         'every table in public an API role may not use fully was narrowed by a statement the harness read');
 
 -- Anon, the apps before sign-in: refused wherever today's grants refuse it. Each such function is called
 -- (nulls for its arguments) and each such table read; the privilege check stops them before anything runs.

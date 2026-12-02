@@ -1,0 +1,4 @@
+{
+  "commit": "e074a3fa82795e7f04107b132de0d6ffd376c044",
+  "why": "The wave 0.1 base of Release C. The binding legal files must equal this commit: apps/*/src/components/legal/legal-content.ts, scripts/legal/content, scripts/legal/history and scripts/legal/out (DESIGN 8.1). scripts/worldwide-gate.mjs checks them. Only the conductor moves the pin, in the same reviewed commit as a new legal version."
+}

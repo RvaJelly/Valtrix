@@ -249,11 +249,14 @@ export function plan(opts, root = REPO) {
     label: 'node i18n/tools/build.mjs --site --store --native --check',
     ...node('i18n/tools/build.mjs', '--site', '--store', '--native', '--check'),
   });
-  // build.mjs prints "skipped: <target>" for a target W1 has not written; the gate counts it as a skip too.
+  // build.mjs itself prints "skipped: <target>" for a target W1 has not written. W1 lands in Train 1, beside the
+  // first packages that run --strict, so a missing target is listed as not run, which --strict accepts.
   if (build) {
     for (const target of ['site', 'store', 'native']) {
       const file = `i18n/tools/lib/targets/${target}.mjs`;
-      if (!has(file, root)) add(1, { id: `targets-${target}`, label: `build.mjs --${target} --check`, owner: 'W1', state: 'skip', why: `${file} is not there yet: W1` });
+      if (!has(file, root)) {
+        add(1, { id: `targets-${target}`, label: `build.mjs --${target} --check`, owner: 'W1', state: 'off', why: `build.mjs skips it until W1 writes ${file}` });
+      }
     }
   }
   const cldr = has('i18n/tools/cldr.mjs', root);
@@ -339,8 +342,7 @@ export function plan(opts, root = REPO) {
     label: 'node i18n/tools/build.mjs --functions',
     ...node('i18n/tools/build.mjs', '--functions'),
   });
-  const functionTests = findFiles('supabase/functions', /\.test\.ts$/, root);
-  tool(3, functionTests.length > 0, 'the server functions', 'supabase/functions/**/*.test.ts', {
+  add(3, {
     id: 'functions-tests',
     label: "node --test --experimental-strip-types --no-warnings 'supabase/functions/**/*.test.ts'",
     ...node('--test', ...testConcurrency, '--experimental-strip-types', '--no-warnings', 'supabase/functions/**/*.test.ts'),
@@ -574,13 +576,33 @@ export function coreScript(generated, ts) {
     '    return module.exports;',
     '  }',
   ];
+  // Where each module's code sits in the script (1-based lines), to name the module in hermesc's messages.
+  const where = [];
+  let count = lines.length;
   for (const [id, code] of modules) {
-    lines.push(`  defs[${JSON.stringify(id)}] = function (require, module, exports) {`, code, '  };');
+    const body = code.replace(/\n+$/, '');
+    lines.push(`  defs[${JSON.stringify(id)}] = function (require, module, exports) {`, body, '  };');
+    const first = count + 2;
+    count += 2 + body.split('\n').length;
+    where.push({ id, first, last: count - 1 });
   }
   for (const [key, id] of edges) lines.push(`  links[${JSON.stringify(key)}] = ${JSON.stringify(id)};`);
   for (const id of modules.keys()) if (id.startsWith('core/')) lines.push(`  load(${JSON.stringify(id)});`);
   lines.push('})();', '');
-  return { script: lines.join('\n'), modules: [...modules.keys()] };
+  return { script: lines.join('\n'), modules: [...modules.keys()], where };
+}
+
+// "<script>:<line>:<col>" in hermesc's output, written as the module and its line in the JavaScript made from it.
+export function locate(text, script, where, prefix) {
+  return text.split(`${script}:`).map((part, k) => {
+    if (k === 0) return part;
+    const m = /^(\d+):(\d+)/.exec(part);
+    if (!m) return `${script}:${part}`;
+    const line = Number(m[1]);
+    const w = where.find((x) => line >= x.first && line <= x.last);
+    const at = w ? `${prefix}/${w.id}, line ${line - w.first + 1}:${m[2]} of its JavaScript` : `the bundled core, line ${line}:${m[2]}`;
+    return `${at}${part.slice(m[0].length)}`;
+  }).join('');
 }
 
 function hermesCore(app, ctx, root = REPO) {
@@ -591,7 +613,7 @@ function hermesCore(app, ctx, root = REPO) {
   const hermesc = hermescPath(app, root);
   if (!hermesc || !existsSync(hermesc)) throw new Error(`no hermesc for this platform in apps/${app}/node_modules/hermes-compiler`);
   const ts = createRequire(join(root, 'apps', app, 'package.json'))('typescript');
-  const { script, modules } = coreScript(generated, ts);
+  const { script, modules, where } = coreScript(generated, ts);
   const dir = mkdtempSync(join(tmpdir(), `voltrix-gate-hermes-${app}-`));
   try {
     const js = join(dir, 'core.js');
@@ -599,7 +621,7 @@ function hermesCore(app, ctx, root = REPO) {
     ctx.log(`hermesc -emit-binary over ${modules.length} modules: ${modules.join(', ')}`);
     const r = spawnSync(hermesc, ['-emit-binary', '-out', join(dir, 'core.hbc'), js], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     const output = `${r.stdout ?? ''}${r.stderr ?? ''}`.trim();
-    if (output) ctx.log(output.split(js).join(`apps/${app}/src/i18n/generated (bundled)`));
+    if (output) ctx.log(locate(output, js, where, `apps/${app}/src/i18n/generated`));
     if (r.error) throw new Error(`hermesc did not run: ${r.error.message}`);
     if (r.status !== 0) throw new Error(`hermesc refused the generated core (exit ${r.status ?? r.signal})`);
     ctx.log(`Compiled: ${statSync(join(dir, 'core.hbc')).size} bytes of Hermes bytecode.`);
@@ -719,6 +741,7 @@ export async function main(argv = process.argv.slice(2)) {
   }
 
   if (opts.list) {
+    const width = Math.max(...checks.map((c) => c.id.length));
     for (const step of [1, 2, 3, 4, 5]) {
       const mine = checks.filter((c) => c.step === step);
       if (!mine.length) continue;
@@ -726,7 +749,7 @@ export async function main(argv = process.argv.slice(2)) {
       say(`Step ${step}. ${STEP_TITLES[step]}`);
       for (const c of mine) {
         const state = c.state === 'run' ? 'run    ' : c.state === 'skip' ? 'skipped' : 'not run';
-        say(`  ${state}  ${c.id.padEnd(18)} ${c.label}${c.why ? ` (${c.why})` : ''}`);
+        say(`  ${state}  ${c.id.padEnd(width)}  ${c.label}${c.why ? ` (${c.why})` : ''}`);
       }
     }
     const skips = checks.filter((c) => c.state === 'skip').length;

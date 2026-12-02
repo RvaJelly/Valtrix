@@ -63,10 +63,10 @@ select tests.ok(not exists (select 1 from aclexplode((select p.proacl from pg_ca
 -- 3. auth.uid(), auth.jwt() and auth.role() follow request.jwt.claims
 -- ---------------------------------------------------------------------------------------------------------
 
-select set_config('request.jwt.claims', '', true);
+select from set_config('request.jwt.claims', '', true);
 select tests.is(auth.uid(), null::uuid, 'auth.uid() is null with no claims (the SQL editor)');
 select tests.is(auth.jwt(), null::jsonb, 'auth.jwt() too');
-select set_config('request.jwt.claims',
+select from set_config('request.jwt.claims',
                   '{"sub": "a0000000-0000-4000-8000-0000000000a1", "role": "authenticated", "aal": "aal2", "session_id": "a0000000-0000-4000-8000-0000000000a2"}',
                   true);
 select tests.is(auth.uid(), 'a0000000-0000-4000-8000-0000000000a1'::uuid, 'auth.uid() is the sub claim of request.jwt.claims');
@@ -74,11 +74,11 @@ select tests.is(auth.role(), 'authenticated', 'auth.role() is its role claim');
 select tests.is(auth.jwt() ->> 'aal', 'aal2', 'auth.jwt() is the whole object (aal)');
 select tests.is(public.uuid_or_null(auth.jwt() ->> 'session_id'), 'a0000000-0000-4000-8000-0000000000a2'::uuid,
                 'and its session_id, as the owner centre reads it');
-select set_config('request.jwt.claim.sub', 'a0000000-0000-4000-8000-0000000000a3', true);
+select from set_config('request.jwt.claim.sub', 'a0000000-0000-4000-8000-0000000000a3', true);
 select tests.is(auth.uid(), 'a0000000-0000-4000-8000-0000000000a3'::uuid,
                 'the older one-claim setting request.jwt.claim.sub comes first, as in GoTrue''s auth.uid()');
-select set_config('request.jwt.claim.sub', '', true);
-select set_config('request.jwt.claims', '', true);
+select from set_config('request.jwt.claim.sub', '', true);
+select from set_config('request.jwt.claims', '', true);
 
 select tests.act_as('a0000000-0000-4000-8000-0000000000a1');
 select tests.is(current_user::text, 'authenticated', 'tests.act_as() switches to authenticated');
@@ -104,17 +104,17 @@ select tests.is((select array_agg(b.id order by b.id) from storage.buckets b),
                 array['avatars', 'chat', 'moderation-hold', 'posts', 'progress-photos', 'workout-videos'],
                 'the migrations made their six buckets');
 
-select set_config('realtime.topic', 'chat:a0000000-0000-4000-8000-0000000000a4', true);
+select from set_config('realtime.topic', 'chat:a0000000-0000-4000-8000-0000000000a4', true);
 select tests.is(realtime.topic(), 'chat:a0000000-0000-4000-8000-0000000000a4', 'realtime.topic() reads the channel Realtime sets');
-select set_config('realtime.topic', '', true);
-select realtime.send('{"n": 1}', 'smoke', 'inbox:a0000000-0000-4000-8000-0000000000a1', true);
+select from set_config('realtime.topic', '', true);
+select from realtime.send('{"n": 1}', 'smoke', 'inbox:a0000000-0000-4000-8000-0000000000a1', true);
 select tests.ok(exists (select 1 from realtime.messages m
                          where m.topic = 'inbox:a0000000-0000-4000-8000-0000000000a1' and m.event = 'smoke'
                            and m.extension = 'broadcast' and m.private and m.payload = '{"n": 1}'),
                 'realtime.send() stores a private broadcast in realtime.messages');
 
-select cron.schedule('tests-smoke', '*/5 * * * *', 'select 1');
-select cron.schedule('tests-smoke', '10 * * * *', 'select 2');
+select from cron.schedule('tests-smoke', '*/5 * * * *', 'select 1');
+select from cron.schedule('tests-smoke', '10 * * * *', 'select 2');
 select tests.is((select array_agg(j.schedule || ' ' || j.command) from cron.job j where j.jobname = 'tests-smoke'),
                 array['10 * * * * select 2'], 'cron.schedule() with the same name changes that job');
 select tests.ok(cron.unschedule('tests-smoke'), 'cron.unschedule() answers true');
@@ -264,7 +264,7 @@ select tests.throws($$insert into storage.objects (bucket_id, name)
                     '42501', 'and not in someone else''s');
 
 select tests.act_as_postgres();
-select public.send_to_inbox('c1000000-0000-4000-8000-000000000001', 'smoke', '{}');
+select from public.send_to_inbox('c1000000-0000-4000-8000-000000000001', 'smoke', '{}');
 select tests.act_as('c1000000-0000-4000-8000-000000000001');
 select tests.is(public.my_inbox_since(60) -> 'kinds' -> 'smoke' ->> 'count', '1',
                 'my_inbox_since() finds what send_to_inbox() sent them through realtime.send()');

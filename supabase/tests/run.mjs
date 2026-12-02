@@ -349,7 +349,10 @@ export function findPostgres() {
   const config = spawnSync('pg_config', ['--bindir'], { encoding: 'utf8' });
   if (!config.error && config.status === 0) candidates.push(config.stdout.trim());
   for (const dir of candidates) {
-    if (!existsSync(join(dir, 'postgres')) || !existsSync(join(dir, 'initdb'))) continue;
+    if (!existsSync(join(dir, 'postgres')) || !existsSync(join(dir, 'initdb'))) {
+      if (dir === process.env.PG_BIN) throw new Error(`PG_BIN=${dir} has no postgres and initdb`);
+      continue;
+    }
     const version = sh(join(dir, 'postgres'), ['--version']).stdout.trim();
     const major = /\s(\d+)(\.\d+)?/.exec(version)?.[1];
     if (major !== PG_MAJOR) {

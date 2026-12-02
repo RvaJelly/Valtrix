@@ -3,7 +3,9 @@
 // proves the files are what CLDR 48 gives; this checks what they promise to their readers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { coverage, fixtureLocales, gapEnglish, I18N, localeList, normalise, pack, regions, requireCldr48, zones } from './fixtures/cldr/helpers.mjs';
 
@@ -201,4 +203,27 @@ test('pinned versions: CLDR 48.0.0 for every cldr package, make-plural exactly, 
   assert.equal(lock.packages['node_modules/cldr-core'].version, '48.0.0');
   assert.equal(lock.packages['node_modules/make-plural'].version, pkg.devDependencies['make-plural']);
   assert.match(fs.readFileSync(path.join(I18N, '.gitignore'), 'utf8'), /^node_modules\/$/m);
+});
+
+test('cldr.mjs refuses a language with neither CLDR data nor formatsFrom, or neither plural rules nor pluralFrom', (t) => {
+  if (!fs.existsSync(path.join(I18N, 'node_modules', 'cldr-core'))) {
+    t.skip('i18n/node_modules is not installed (npm ci in i18n/)');
+    return;
+  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cldr-refuse-'));
+  try {
+    const run = (languages) => {
+      fs.writeFileSync(path.join(dir, 'locales.json'), JSON.stringify({ languages }));
+      return spawnSync(process.execPath, [path.join(I18N, 'tools', 'cldr.mjs'), '--locales', path.join(dir, 'locales.json'), '--out', path.join(dir, 'out')], { encoding: 'utf8', timeout: 60000 });
+    };
+    const noFormats = run([{ code: 'xx', pluralFrom: 'sw' }, { code: 'en' }]);
+    assert.equal(noFormats.status, 1);
+    assert.match(noFormats.stderr + noFormats.stdout, /xx has no CLDR data and no formatsFrom/);
+    const noPlurals = run([{ code: 'xx', formatsFrom: 'en-ZA' }, { code: 'en' }]);
+    assert.equal(noPlurals.status, 1);
+    assert.match(noPlurals.stderr + noPlurals.stdout, /xx has no CLDR plural rules and no pluralFrom/);
+    assert.ok(!fs.existsSync(path.join(dir, 'out', 'data')), 'nothing written');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

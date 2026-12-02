@@ -4,6 +4,7 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { BuildError } from './app.mjs';
 import { catalogText, textHash } from './util.mjs';
 
 const RANK = { native: 3, review: 2, mt: 1, memory: 0 };
@@ -22,7 +23,7 @@ export function fillMemory(ctx) {
   let total = 0;
   for (const locale of targets) {
     const l = locales.find((x) => x.code === locale);
-    if (!l || l.pseudo || locale === 'en') throw new Error(`--memory: "${locale}" is not a language that takes translations`);
+    if (!l || l.pseudo || locale === 'en') throw new BuildError(`--memory: "${locale}" is not a language that takes translations`);
     const have = tr.get(locale) || new Map();
     // English text -> best usable translation.
     const memory = new Map();

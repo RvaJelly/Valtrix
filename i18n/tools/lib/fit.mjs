@@ -85,11 +85,14 @@ export function width(s, locale, script) {
   return graphemes(s) * widthFactor(locale, script);
 }
 
-// The budget of a message in width units, from its English literal text.
+// The budget of a message in width units, from its English literal text: the class's ratio and floor (DESIGN
+// 13.3). Body and long text, which 13.3 gives no ratio, take what en-XA fills them to (DESIGN 11): 1.4 times the
+// English, twice for ten characters or fewer, so a translation within its budget fits wherever en-XA did.
 export function budget(englishLiteral, fit) {
   const f = FIT[fit] || FIT[DEFAULT_FIT];
   const w = width(englishLiteral, 'en', 'Latn');
-  return Math.max(f.ratio * w, f.floor);
+  const short = (fit === 'body' || fit === 'long' || !FIT[fit]) && graphemes(englishLiteral) <= 10;
+  return Math.max((short ? Math.max(f.ratio, 2) : f.ratio) * w, f.floor);
 }
 
 // en-XA's target length in graphemes for an English literal of `len` graphemes (DESIGN 11): the class's budget, at
@@ -122,16 +125,16 @@ export function longestLiteral(c) {
   return s;
 }
 
-// Every branch's text of a compiled message, an argument as a space: for checks that read every letter (script
-// letters, same-as-English).
-export function allLiteral(c) {
+// Every branch's text of a compiled message, an argument as `arg` (a space by default): for checks that read every
+// letter (script letters, same-as-English, punctuation).
+export function allLiteral(c, arg = ' ') {
   if (typeof c === 'string') return c;
   let s = '';
   for (const p of c) {
     if (typeof p === 'string') s += p;
-    else if (p[0] === 4 || p[0] === 5) s += Object.values(p[2]).map(allLiteral).join(' ');
-    else if (p[0] === 6) s += allLiteral(p[2]);
-    else s += ' ';
+    else if (p[0] === 4 || p[0] === 5) s += Object.values(p[2]).map((b) => allLiteral(b, arg)).join(' ');
+    else if (p[0] === 6) s += allLiteral(p[2], arg);
+    else s += arg;
   }
   return s;
 }

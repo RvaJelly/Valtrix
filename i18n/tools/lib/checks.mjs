@@ -310,8 +310,9 @@ export function punctuationProblems(enText, trText, enC, trC, glossary) {
   if (ef && !tf && tail(enC) !== '' && tail(trC) !== '') out.push(`the English ends with "${ef}" and the translation has no final mark`);
   if (!ef && tf && tf !== ':' && tail(enC) !== '') out.push(`the translation ends with "${tf}" and the English has no final mark`);
   if (/^\s/.test(enText) !== /^\s/.test(trText) || /\s$/.test(enText) !== /\s$/.test(trText)) out.push('spaces at the start or end differ from the English');
-  const enAll = allLiteral(enC);
-  const trAll = allLiteral(trC);
+  // An argument stands as U+FFFC, so the spaces around it count as they will show.
+  const enAll = allLiteral(enC, '￼');
+  const trAll = allLiteral(trC, '￼');
   if (/\S {2,}\S/.test(trAll) && !/\S {2,}\S/.test(enAll)) out.push('two spaces in a row');
   for (const [o, c] of [['(', ')'], ['[', ']']]) {
     const bal = (s) => s.split(o).length - s.split(c).length;

@@ -100,4 +100,4 @@ export function supports(Service, tag) {
 }
 
 // Spaces ICU and the packs may write differently (DESIGN 4.3).
-export const spaces = (s) => s.replace(/[  ]/g, ' ');
+export const spaces = (s) => s.replace(/[\u00a0\u202f]/g, ' ');

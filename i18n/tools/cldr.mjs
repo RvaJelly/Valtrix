@@ -683,7 +683,7 @@ function extract(id) {
     r[`${p}.percentPattern`] = pct.standard;
     r[`${p}.money`] = cur.standard;
     r[`${p}.moneyAlpha`] = cur['standard-alphaNextToNumber'] ?? null;
-    r[`${p}.moneySpace`] = cur.currencySpacing?.beforeCurrency?.insertBetween ?? ' ';
+    r[`${p}.moneySpace`] = cur.currencySpacing?.beforeCurrency?.insertBetween ?? '\u00a0';
     for (const [key, value] of Object.entries(dec.short.decimalFormat)) {
       const m = /^1(0*)-count-([a-z]+)$/.exec(key);
       if (m) r[`${p}.compact.${m[1].length}.${m[2]}`] = value;
@@ -857,7 +857,7 @@ function languageRecord(lang, english, root) {
 // South African house rules for English in region ZA (DESIGN 4.1): en-GB date patterns with today's no-break spaces,
 // "." as the decimal mark, a no-break space between thousands, and today's units, money and relative words, so a
 // person who used Voltrix before keeps today's look byte for byte (golden.json).
-const NB = ' ';
+const NB = '\u00a0';
 const ZA_HOUSE = {
   'dates.short': 'dd/MM/y',
   'dates.medium': `EEE d${NB}MMM`,

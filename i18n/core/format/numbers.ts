@@ -454,7 +454,7 @@ export function money(
   };
   let digits = body(int, frac, p, marks);
   if (spacing) {
-    const space = view.text(`numbers.${symbols.system}.moneySpace`) ?? ' ';
+    const space = view.text(`numbers.${symbols.system}.moneySpace`) ?? '\u00a0';
     digits = symbolFirst ? space + digits : digits + space;
   }
   return assemble(digits, p, symbols, signOf(amount < 0, zero, sign), symbol);

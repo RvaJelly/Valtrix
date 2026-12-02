@@ -77,8 +77,8 @@ function upperFirst(text: string, lang: string): string {
   return ([...up].length === 1 ? up : ch) + rest;
 }
 
-const SPACES = /[\s    ٬]/g;
-const BIDI = /[‎‏؜]/g;
+const SPACES = /[\s\u00a0\u202f\u2009\u2007\u066c]/g;
+const BIDI = /[\u200e\u200f\u061c]/g;
 
 function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: TextOps, clock: Clock = () => new Date()): Formatters {
   const lang = prefs.locale;

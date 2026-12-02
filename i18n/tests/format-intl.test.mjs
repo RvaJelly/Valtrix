@@ -164,6 +164,11 @@ test('the table covers every language Node supports', () => {
   assert.ok(all.length >= 300, `${all.length} language and region pairs`);
 });
 
+test('each language and region has the default digits ICU resolves', () => {
+  const differ = all.filter((c) => defaultDigits(c.p, c.region) !== new Intl.NumberFormat(c.tag).resolvedOptions().numberingSystem);
+  assert.deepEqual(differ.map((c) => c.tag), []);
+});
+
 compare('dates in every named style', (c, eq) => {
   const { f, intlTag } = formattersFor(c);
   for (const [style, [thisYear, otherYear]] of Object.entries(DATE_OPTIONS)) {

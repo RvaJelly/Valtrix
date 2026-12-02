@@ -2,10 +2,13 @@
 // in its default state (PLAN F2a). Area packages add further states in their own files (e2e/screens/coach/<area>.mjs).
 //
 // A state: { name, route (the route file, from src/app), path, as (who is signed in: a fixtures/base.mjs person, or
-// null), fixtures (more fixture modules, base is always first), act (optional: steps after the screen is ready),
-// masks (optional: selectors whose pixels are not compared) }.
+// null), fixtures (more fixture modules, base is always first), hooks (lib/hooks.mjs: the fake answering otherwise),
+// storage (lib/phone.mjs: what the phone kept), act (optional: steps after the screen is ready), masks (optional:
+// selectors whose pixels are not compared) }.
 import { ids, people } from '../../fixtures/base.mjs';
+import { call } from '../../fixtures/call-ringing.mjs';
 import { olderDatabase, profileUnreachable } from '../../lib/hooks.mjs';
+import { termsKnown } from '../../lib/phone.mjs';
 
 const thandi = people.thandi;
 
@@ -20,8 +23,8 @@ export default [
   { name: 'hold', route: 'hold.tsx', path: '/', as: people.ruan },
   { name: 'terms', route: 'terms.tsx', path: '/', as: people.zanele },
   { name: 'wrong-app', route: 'wrong-app.tsx', path: '/', as: people.sipho },
-  { name: 'connecting', route: 'connecting.tsx', path: '/', as: thandi, hooks: profileUnreachable },
-  { name: 'update-pending', route: 'update-pending.tsx', path: '/', as: thandi, hooks: olderDatabase },
+  { name: 'connecting', route: 'connecting.tsx', path: '/', as: thandi, hooks: profileUnreachable, storage: termsKnown(ids.thandi) },
+  { name: 'update-pending', route: 'update-pending.tsx', path: '/', as: thandi, hooks: olderDatabase, storage: termsKnown(ids.thandi) },
   // A password email's link (lib/links.ts): the fake takes `e2e:<person>` as the token.
   { name: 'new-password', route: 'new-password.tsx', path: `/?token_hash=e2e:${ids.thandi}&type=recovery`, as: null },
   { name: 'not-found', route: '+not-found.tsx', path: '/no-such-page', as: thandi },
@@ -36,7 +39,7 @@ export default [
 
   // Screens inside the app.
   { name: 'admin', route: '(app)/admin.tsx', path: '/admin', as: thandi },
-  { name: 'call', route: '(app)/call.tsx', path: `/call?id=${ids.call}&incoming=1&chat=${ids.linkSipho}&name=Sipho%20Ndlovu`, as: thandi },
+  { name: 'call', route: '(app)/call.tsx', path: `/call?id=${call}&incoming=1&chat=${ids.linkSipho}&name=Sipho%20Ndlovu`, as: thandi, fixtures: ['call-ringing'] },
   { name: 'chat', route: '(app)/chat/[id].tsx', path: `/chat/${ids.linkSipho}`, as: thandi },
   { name: 'client', route: '(app)/clients/[id]/index.tsx', path: `/clients/${ids.linkSipho}`, as: thandi },
   { name: 'client-health', route: '(app)/clients/[id]/health.tsx', path: `/clients/${ids.linkSipho}/health`, as: thandi },

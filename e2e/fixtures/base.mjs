@@ -6,6 +6,7 @@
 // A screen state loads this file and its own area's fixture only (PLAN rule 9). Ids start with `ba5e`
 // (fixtures/ids.mjs). RPC handlers answer what the real function answers for these rows, with the same keys and
 // types (F2c's contract test compares them with the real functions on the database harness).
+import { rpc as functions, TERMS } from './base/functions.mjs';
 import { fixtureId } from './ids.mjs';
 
 export const name = 'base';
@@ -28,11 +29,12 @@ export const ids = {
   ruan: id(0x23), // a suspended trainer: the hold screen
   zanele: id(0x24), // a trainer who accepted an older version of the Terms: the Terms screen
   ayesha: id(0x25), // a suspended client: the hold screen in Voltrix
+  thabo: id(0x26), // a client who accepted an older version of the Terms: the Terms screen in Voltrix
   // Thandi's client list (clients rows; a chat is the link's id).
   linkSipho: id(0x101),
   linkLerato: id(0x102),
   linkLayla: id(0x103),
-  linkPieter: id(0x104), // invited, not signed up
+  linkPieter: id(0x104), // invited, not signed up; his invite code is K7QM2XJ9
   linkKaren: id(0x105), // archived
   linkSiphoJohan: id(0x106), // Sipho with Johan
   // Thandi's work.
@@ -58,14 +60,13 @@ export const ids = {
   reel: id(0x601),
   story: id(0x602),
   reelJohan: id(0x603),
-  call: id(0x701),
+  call: id(0x701), // a missed call, yesterday
   pack: id(0x801),
   nutrition: id(0x901),
   checkIn: id(0xa01),
   log: id(0xb01),
 };
 
-const CLOCK = '2026-11-16T07:00:00.000Z';
 const at = (day, time) => new Date(`2026-11-${String(day).padStart(2, '0')}T${time}:00+02:00`).toISOString();
 
 export const people = {
@@ -80,6 +81,7 @@ export const people = {
   ruan: 'ruan@example.com',
   zanele: 'zanele@example.com',
   ayesha: 'ayesha@example.com',
+  thabo: 'thabo@example.com',
 };
 
 const user = (key, meta) => ({
@@ -88,8 +90,6 @@ const user = (key, meta) => ({
   raw_user_meta_data: meta,
   created_at: '2026-10-20T08:00:00.000Z',
 });
-
-const TERMS = '2026-10-13';
 
 const trainer = (key, fields) => ({
   id: ids[key],
@@ -148,6 +148,7 @@ export const tables = {
     user('ruan', { full_name: 'Ruan Pretorius', role: 'trainer' }),
     user('zanele', { full_name: 'Zanele Mthembu', role: 'trainer' }),
     user('ayesha', { full_name: 'Ayesha Patel', role: 'client' }),
+    user('thabo', { full_name: 'Thabo Sithole', role: 'client' }),
   ],
   profiles: [
     trainer('thandi', {
@@ -193,6 +194,7 @@ export const tables = {
     trainer('ruan', { full_name: 'Ruan Pretorius', business_name: 'Ruan PT' }),
     trainer('zanele', { full_name: 'Zanele Mthembu', business_name: 'Zanele Moves', terms_version: '2026-10-11' }),
     client('ayesha', { full_name: 'Ayesha Patel' }),
+    client('thabo', { full_name: 'Thabo Sithole', terms_version: '2026-10-11' }),
   ],
   clients: [
     link('linkSipho', {
@@ -227,6 +229,8 @@ export const tables = {
       email: 'pieter@example.com',
       phone: '+27 83 555 0101',
       goal: 'Lose 5 kg',
+      invite_code: 'K7QM2XJ9',
+      invite_code_at: '2026-11-14T08:00:00.000Z',
       invite_status: 'waiting',
       invite_answered_at: null,
       user_id: null,
@@ -411,6 +415,7 @@ export const tables = {
     { id: id(0xb12), log_id: ids.log, user_id: ids.sipho, position: 0, exercise_name: 'Dumbbell row', set_number: 2, weight_kg: 16, reps: 8 },
   ],
   messages: [
+    { id: id(0xc00), chat_id: ids.linkSipho, sender_id: ids.sipho, kind: 'call', call_id: ids.call, created_at: at(15, '18:02'), read_at: at(15, '19:00') },
     { id: id(0xc01), chat_id: ids.linkSipho, sender_id: ids.sipho, kind: 'text', body: 'Morning! See you at 10 at the park?', created_at: at(16, '07:40') },
     { id: id(0xc02), chat_id: ids.linkSipho, sender_id: ids.thandi, kind: 'text', body: 'Yes, by the boathouse. Bring water.', created_at: at(16, '07:45'), read_at: at(16, '07:50') },
     { id: id(0xc03), chat_id: ids.linkLerato, sender_id: ids.lerato, kind: 'text', body: 'Can we move Thursday to 6?', created_at: at(15, '19:12') },
@@ -476,7 +481,15 @@ export const tables = {
       trainer_id: ids.thandi,
       enabled: true,
       mode: 'approve',
-      hours: { 1: [['06:00', '12:00'], ['16:00', '19:00']], 2: [['06:00', '12:00']], 3: [['06:00', '12:00'], ['16:00', '19:00']], 4: [['06:00', '12:00']], 5: [['06:00', '10:00']] },
+      hours: [
+        { day: 1, from: '06:00', to: '12:00' },
+        { day: 1, from: '16:00', to: '19:00' },
+        { day: 2, from: '06:00', to: '12:00' },
+        { day: 3, from: '06:00', to: '12:00' },
+        { day: 3, from: '16:00', to: '19:00' },
+        { day: 4, from: '06:00', to: '12:00' },
+        { day: 5, from: '06:00', to: '10:00' },
+      ],
       lengths: [45, 60],
       location: 'Zoo Lake park',
     },
@@ -485,7 +498,7 @@ export const tables = {
     { id: ids.nutrition, trainer_id: ids.thandi, client_id: ids.linkSipho, kcal: 2400, protein_g: 150, carbs_g: 260, fat_g: 80, meals: {}, notes: 'Protein with every meal.' },
   ],
   check_ins: [
-    { id: ids.checkIn, user_id: ids.sipho, week_start: '2026-11-09', rating: 4, energy: 4, sleep: 3, stress: 2, wins: 'Ran 6 km without stopping', struggles: 'Late nights', weight_kg: 78.4 },
+    { id: ids.checkIn, user_id: ids.sipho, week_start: '2026-11-09', rating: 4, energy: 4, sleep: 3, stress: 2, wins: 'Ran 6 km without stopping', struggles: 'Late nights', weight_kg: 78.4, created_at: at(15, '20:10'), updated_at: at(15, '20:10') },
   ],
   body_weights: [
     { user_id: ids.sipho, day: '2026-11-02', weight_kg: 79.1 },
@@ -500,7 +513,8 @@ export const tables = {
   health_forms: [],
   notification_settings: [],
   calls: [
-    { id: ids.call, chat_id: ids.linkSipho, caller_id: ids.sipho, callee_id: ids.thandi, video: false, status: 'ringing', created_at: CLOCK },
+    // Yesterday evening Sipho called and Thandi missed it (a call ringing now is fixtures/call-ringing.mjs).
+    { id: ids.call, chat_id: ids.linkSipho, caller_id: ids.sipho, callee_id: ids.thandi, video: false, status: 'missed', created_at: at(15, '18:02'), ended_at: at(15, '18:03') },
   ],
 };
 
@@ -510,6 +524,7 @@ const SUSPENDED = new Set([ids.ruan, ids.ayesha]);
 // ---------- Functions ----------
 
 export const rpc = {
+  ...functions,
   current_terms_version: () => TERMS,
   service_status: () => ({
     maintenance: false,

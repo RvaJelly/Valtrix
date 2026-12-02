@@ -56,7 +56,9 @@ const NAMESPACES = 'shared|coach|client|format|language|errors|server|content|le
 // A catalogue key: <namespace>.<area>.<path>, segments of [a-z][a-zA-Z0-9]* (DESIGN 1.4).
 const KEY_SHAPE = new RegExp(`^(?:${NAMESPACES})(?:\\.[a-z][a-zA-Z0-9]*){2,}$`);
 const COLOR_SHAPE = /^(?:#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?)\([^()]*\))$/;
-// A CSS value: lengths, colours, functions such as linear-gradient(), and the keywords that go with them.
+// A CSS value: lengths, colours, functions such as linear-gradient(), and the keywords that go with them. Only a value
+// with a length, a colour or a function counts: keywords and bare numbers ("left", "2 left") may be words; their place
+// decides.
 const CSS_TOKEN = String.raw`(?:-?[\d.]+(?:px|em|rem|%|deg|ms|s|vh|vw)?|#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?|linear-gradient|radial-gradient|url|calc|var|cubic-bezier)\((?:[^()]|\([^()]*\))*\)|inset|solid|dashed|dotted|to|top|bottom|left|right|center|transparent|ease|ease-in|ease-out|ease-in-out|linear|none|auto|currentColor)`;
 const CSS_SHAPE = new RegExp(`^\\s*${CSS_TOKEN}(?:\\s*,?\\s*${CSS_TOKEN})*\\s*$`);
 // Route and file paths ("/clients/[id]", "./x"), and URLs ("https://...", "mailto:...").
@@ -211,7 +213,7 @@ const ROUTER_OBJECTS = /^(?:router|navigation|navigator)$/;
 // Calls whose arguments are shown: toasts, alerts and confirms, error setters, Error constructors, plural helpers.
 const TEXT_SINKS = new Set(['toast', 'alert', 'prompt', 'confirm', 'notice', 'announceForAccessibility',
   'announceForAccessibilityWithOptions', 'showToast', 'showError', 'plural', 'pluralize', 'setOptions']);
-const TEXT_SETTER = /^set[A-Z]\w*?(?:Error|Message|Text|Title|Label|Hint|Problem|Notice|Note|Caption|Subtitle|Placeholder|Prompt|Words|Line|Summary)$/;
+const TEXT_SETTER = /^set(?:[A-Z]\w*?)?(?:Error|Message|Text|Title|Label|Hint|Problem|Notice|Note|Caption|Subtitle|Placeholder|Prompt|Words|Line|Summary)$/;
 
 // ---------------------------------------------------------------------------------------------------------------
 
@@ -865,7 +867,7 @@ function walk(ts, sf, { explain = false } = {}) {
     const shape = shapeOf(value);
     // Brand names, catalogue keys, colours, CSS values, paths and URLs are not text wherever they stand.
     if (BRANDS.has(shape)) return null;
-    if (KEY_SHAPE.test(shape) || COLOR_SHAPE.test(shape) || CSS_SHAPE.test(shape) || PATH_SHAPE.test(shape) || URL_SHAPE.test(shape) ||
+    if (KEY_SHAPE.test(shape) || COLOR_SHAPE.test(shape) || (CSS_SHAPE.test(shape) && /\d(?:px|em|rem|%|deg|ms|s|vh|vw)(?![a-zA-Z])|#[0-9a-fA-F]{3}|\(/.test(shape)) || PATH_SHAPE.test(shape) || URL_SHAPE.test(shape) ||
       ICON_SHAPE.test(shape) || columnList(shape)) return null;
     let place = placeOf(slot);
     if (place === null) return null;

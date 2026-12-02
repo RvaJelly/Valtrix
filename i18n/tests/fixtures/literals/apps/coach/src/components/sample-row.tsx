@@ -1,0 +1,32 @@
+// Sample 2 of the literal-guard tests: JSX texts and props, plural ternaries, mixed children, and places that are not
+// text. Hand count (i18n/tests/literals-scanner.test.mjs): no-literal-text 11 [1]-[11], no-plural-ternary 3 (P1-P3),
+// no-concat-text 1 (C1).
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Stack } from 'expo-router';
+import { Ionicons } from '@/lib/ionicons';
+
+export function SampleRow({ count, names, onPress }: { count: number; names: string[]; onPress: () => void }) {
+  const label = count === 1 ? '1 client' : `${count} clients`; // P1 [1] [2]
+  return (
+    <View testID="sample-row" style={styles.row}>
+      <Stack.Screen options={{ headerBackTitle: 'Back', title: label }} />
+      <Ionicons name="chevron-forward" size={16} />
+      <Text accessibilityLabel={`Open ${names[0]}`}>Clients</Text>
+      <Text>
+        {count} {count === 1 ? 'session' : 'sessions'} left
+      </Text>
+      <Text>{names.join(', ')}</Text>
+      <Pressable onPress={onPress} accessibilityRole="button" hitSlop={{ left: 8, right: 8 }} />
+      {count > 1 && <Text>Many clients</Text>}
+      {count > 1 && 'Several'}
+    </View>
+  );
+}
+// [3] 'Back' (headerBackTitle). [4] the template of accessibilityLabel. [5] Clients. C1 and P2 the Text with
+// {count} ... left, [6] 'session', [7] 'sessions', [8] left. [9] Many clients. P3 and [10] 'Several'.
+
+export function SampleNote() {
+  return <Text style={{ fontWeight: '600' }}>{'Nothing yet'}</Text>; // [11]
+}
+
+const styles = StyleSheet.create({ row: { flexDirection: 'row', paddingHorizontal: 16 } });

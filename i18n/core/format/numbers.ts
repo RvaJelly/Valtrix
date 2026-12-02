@@ -439,9 +439,10 @@ export function money(
     if (symbolFirst) return /[#0]/.test(pos[at + 1] ?? '');
     return /[#0]/.test(pos[at - 1] ?? '');
   };
-  // ICU takes the alphaNextToNumber pattern only for a symbol before the number; after it, currency spacing.
+  // ICU takes the alphaNextToNumber pattern only for a symbol before the number; then, where the symbol still
+  // touches the digits (en-ZA's is "¤#,##0.00" too), currency spacing ("R 1 250,50").
   if (alpha && symbolFirst && flags & 1 && touches(standard)) pattern = alpha;
-  else if (touches(standard) && (symbolFirst ? flags & 4 : flags & 8)) spacing = true;
+  if (touches(pattern) && (symbolFirst ? flags & 4 : flags & 8)) spacing = true;
   const p = parsePattern(pattern);
   const dec = plain(Math.abs(amount));
   const { int, frac } = fixed(dec, fractionDigits, fractionDigits);

@@ -10,6 +10,6 @@
     "cldr-misc-full": "48.0.0",
     "cldr-numbers-full": "48.0.0",
     "cldr-units-full": "48.0.0",
-    "make-plural": "8.2.0"
+    "make-plural": "8.1.0"
   }
 }

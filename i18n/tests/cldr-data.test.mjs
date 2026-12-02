@@ -169,8 +169,21 @@ test('the language list fixture agrees with i18n/locales.json when F1a has writt
     return;
   }
   const theirs = normalise(JSON.parse(fs.readFileSync(real, 'utf8')));
-  const pick = (list) => list.map((l) => ({ code: l.code, formatsFrom: l.formatsFrom ?? null, pluralFrom: l.pluralFrom ?? null, pseudo: Boolean(l.pseudo) })).sort((a, b) => (a.code < b.code ? -1 : 1));
+  // The languages agree exactly. A pseudo-locale's formatsFrom picks the pack F1a's build gives it, and F1b writes
+  // no pack for it, so only its code and its plural source (DESIGN 1.8: en-XA as en, ar-XB as ar) are compared.
+  const byCode = (a, b) => (a.code < b.code ? -1 : 1);
+  const pick = (list) =>
+    list
+      .filter((l) => !l.pseudo)
+      .map((l) => ({ code: l.code, formatsFrom: l.formatsFrom ?? null, pluralFrom: l.pluralFrom ?? null }))
+      .sort(byCode);
   assert.deepEqual(pick(theirs), pick(fixture));
+  const pseudo = (list) => list.filter((l) => l.pseudo).map((l) => l.code).sort();
+  assert.deepEqual(pseudo(theirs), pseudo(fixture));
+  const PSEUDO_PLURALS = { 'en-XA': 'en', 'ar-XB': 'ar' };
+  for (const l of theirs.filter((x) => x.pseudo)) {
+    if (l.pluralFrom !== undefined) assert.equal(l.pluralFrom, PSEUDO_PLURALS[l.code], `${l.code} pluralFrom (DESIGN 1.8)`);
+  }
 });
 
 test('kilocalories, which Intl cannot format, follow cldr-units-full where it is installed', (t) => {

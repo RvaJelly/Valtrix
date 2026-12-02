@@ -22,6 +22,7 @@
     { "code": "ne" },
     { "code": "zh-Hans" }, { "code": "zh-Hant" }, { "code": "ja" }, { "code": "ko" }, { "code": "th" }, { "code": "vi" },
     { "code": "id" }, { "code": "ms" }, { "code": "fil" }, { "code": "km" }, { "code": "my" },
-    { "code": "en-XA", "pseudo": true }, { "code": "ar-XB", "pseudo": true }
+    { "code": "en-XA", "pseudo": true, "formatsFrom": "en", "pluralFrom": "en" },
+    { "code": "ar-XB", "pseudo": true, "formatsFrom": "en", "pluralFrom": "ar" }
   ]
 }

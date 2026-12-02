@@ -290,9 +290,13 @@ async function makePlurals(locales) {
     if (!name) fail(`${l.code} has no CLDR plural rules and no pluralFrom.`);
     appTable[l.code] = name;
   }
+  // A pseudo-locale's pluralFrom when the list gives one (F1a's does), else DESIGN 1.8's source. Its formatsFrom is
+  // the pack F1a's build gives it; this tool writes no pack for a pseudo-locale.
   for (const p of locales.pseudo) {
-    const source = p.code === 'en-XA' ? 'en' : p.code === 'ar-XB' ? 'ar' : p.code.split('-')[0];
-    appTable[p.code] = appTable[source] ?? lookup(source);
+    const source = p.pluralFrom ?? (p.code === 'en-XA' ? 'en' : p.code === 'ar-XB' ? 'ar' : p.code.split('-')[0]);
+    const name = appTable[source] ?? lookup(source);
+    if (!name) fail(`${p.code} takes its plural rules from ${source}, which has none.`);
+    appTable[p.code] = name;
   }
   const all = { ...table };
   for (const [code, name] of Object.entries(appTable)) all[code] = name;

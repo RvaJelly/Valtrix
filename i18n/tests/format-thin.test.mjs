@@ -256,7 +256,11 @@ test('the language list names these sources (DESIGN 3)', () => {
     { ts: 'en-ZA', ss: 'zu', ve: 'en-ZA', nr: 'zu', ny: 'en-MW' },
   );
   assert.equal(byCode.rw.pluralFrom, 'sw');
-  const others = localeList().filter((l) => (l.formatsFrom || l.pluralFrom) && !['ts', 'ss', 've', 'nr', 'ny', 'rw'].includes(l.code));
+  // The pseudo-locales name sources too (en-XA from en; ar-XB with Arabic plurals), but they are made from English at
+  // build time (DESIGN 11) and need no CLDR expectations of their own.
+  const others = localeList().filter(
+    (l) => !l.pseudo && (l.formatsFrom || l.pluralFrom) && !['ts', 'ss', 've', 'nr', 'ny', 'rw'].includes(l.code),
+  );
   assert.deepEqual(others.map((l) => l.code), [], 'a thin language without hand-written expectations');
 });
 

@@ -50,7 +50,9 @@ export function coverage(apps, { repo = REPO } = {}) {
     const missing = files.filter((f) => !states.has(f));
     const stale = [...states.keys()].filter((r) => !files.includes(r));
     lines.push(`${app}: ${files.length - missing.length} of ${files.length} routes have a screen state`);
-    for (const f of missing) lines.push(`  no screen state: apps/${app}/src/app/${f}`);
+    for (const f of files) {
+      lines.push(states.has(f) ? `  covered: apps/${app}/src/app/${f} (${[...new Set(states.get(f))].join(', ')})` : `  no screen state: apps/${app}/src/app/${f}`);
+    }
     for (const r of stale) lines.push(`  state for a route that is not there: ${r} (${states.get(r).join(', ')})`);
     if (missing.length || stale.length) ok = false;
   }

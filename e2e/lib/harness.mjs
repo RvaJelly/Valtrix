@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { bidiCheck, fixtureValues } from '../checks/bidi.mjs';
 import { fontsCheck } from '../checks/fonts.mjs';
 import { layoutCheck } from '../checks/layout.mjs';
-import { loadFixtures } from '../fake/server.mjs';
+import { CLOCK, loadFixtures } from '../fake/server.mjs';
 import { openScreen, waitReady } from './browser.mjs';
 import { exportApp } from './export.mjs';
 import { E2E } from './paths.mjs';
@@ -83,7 +83,7 @@ export function stateUrl(origin, path, locale = 'en') {
 }
 
 // Opens a state and waits for it to be ready (and runs its act steps). Returns the screen with `ready`.
-export async function openState(browser, origin, state, { locale = 'en', width = 360 } = {}) {
+export async function openState(browser, origin, state, { locale = 'en', width = 360, pause = true } = {}) {
   const fixtures = [...(await loadFixtures(['base'])), ...(await loadFixtures(state.fixtures ?? []))];
   const s = await openScreen(browser, {
     origin,
@@ -102,8 +102,21 @@ export async function openState(browser, origin, state, { locale = 'en', width =
     await state.act(s.page, s);
     s.ready = await waitReady(s.page, s.fake);
   }
+  if (pause) {
+    // Every screen is recorded at the same moment, 20 seconds after the fixtures' clock: the page's timers and
+    // animation frames run up to it, then stop, so a story's progress bar or a workout's stopwatch shows the same
+    // on every run.
+    const at = new Date(state.clock ?? CLOCK).getTime() + RECORD_AFTER_MS;
+    const now = await s.page.evaluate(() => Date.now());
+    await s.page.clock.pauseAt(new Date(Math.max(at, now + 1)));
+    const settled = await waitReady(s.page, s.fake, { timeout: 5000, quiet: 200 });
+    if (!settled.ready) s.ready = { ready: false, ms: s.ready.ms + settled.ms };
+  }
   return s;
 }
+
+// When a sweep records a screen, in the page's time after the fixtures' clock.
+export const RECORD_AFTER_MS = 20000;
 
 // Every check of a screen: ready, layout, console and requests, fonts, and in ar-XB the bidi check.
 export async function checkScreen(s, state, { locale = 'en' } = {}) {

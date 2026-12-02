@@ -80,13 +80,15 @@ export async function layoutCheck(page, seen, { expectConsole = [] } = {}) {
   for (const kind of ['sideways', 'outside', 'clipped']) for (const f of r[kind]) out.push({ check: kind, ...f });
   for (const line of [...seen.console, ...seen.errors.map((e) => `pageerror: ${e}`)]) {
     if (matchesAny(line, expectConsole)) continue;
-    out.push({ check: 'console', element: 'console', detail: line.split('\n')[0].slice(0, 300) });
+    // Named by the line itself (without the numbers that change), so known.json can list one line.
+    const first = line.split('\n')[0];
+    out.push({ check: 'console', element: first.replace(/\d+/g, '#').slice(0, 160), detail: first.slice(0, 300) });
   }
   for (const url of seen.outside) out.push({ check: 'request', element: new URL(url).origin, detail: url.slice(0, 200) });
   // The same element failing the same way twice is one failure.
   const seenKeys = new Set();
   return out.filter((f) => {
-    const key = `${f.check}|${f.element}|${f.check === 'console' ? f.detail : ''}`;
+    const key = `${f.check}|${f.element}`;
     if (seenKeys.has(key)) return false;
     seenKeys.add(key);
     return true;

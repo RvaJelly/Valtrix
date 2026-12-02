@@ -17,6 +17,7 @@ import { join } from 'node:path';
 import { launch } from './browser.mjs';
 import { loadStates, pool, serveApp, shard } from './harness.mjs';
 import { CACHE, E2E, OUT, REPO, appDir } from './paths.mjs';
+import { inputHash } from './export.mjs';
 import { comparePng } from './record.mjs';
 import { writeReport } from './report.mjs';
 import { sweepOne, WIDTHS } from '../suites/sweep.mjs';
@@ -91,17 +92,19 @@ export function compareEnglish(was, now, changes, { pixels = true } = {}) {
   return out;
 }
 
-// The base commit checked out in e2e/.cache/base/<sha>, with each app's node_modules.
-function baseCheckout(sha, apps, log) {
+// The base commit checked out in e2e/.cache/base/<sha>. `modules(app)` gives an app its node_modules, needed only
+// when its build is not cached already (the same inputs as this checkout's make the same build).
+function baseCheckout(sha, log) {
   const dir = join(CACHE, 'base', sha.slice(0, 12));
   if (!existsSync(join(dir, '.git'))) {
     rmSync(dir, { recursive: true, force: true });
     git(['worktree', 'add', '--detach', dir, sha]);
   }
-  for (const app of apps) {
+  const modules = (app) => {
+    if (existsSync(join(CACHE, 'export', app, inputHash(app, dir), '.done'))) return;
     const mine = appDir(app);
     const theirs = appDir(app, dir);
-    if (existsSync(join(theirs, 'node_modules'))) continue;
+    if (existsSync(join(theirs, 'node_modules'))) return;
     const same =
       existsSync(join(mine, 'package-lock.json')) &&
       existsSync(join(theirs, 'package-lock.json')) &&
@@ -116,9 +119,10 @@ function baseCheckout(sha, apps, log) {
       const r = spawnSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd: theirs, stdio: 'inherit' });
       if (r.status !== 0) throw new Error(`npm ci failed in ${theirs}`);
     }
-  }
+  };
   return {
     dir,
+    modules,
     remove() {
       spawnSync('git', ['worktree', 'remove', '--force', dir], { cwd: REPO });
       rmSync(dir, { recursive: true, force: true });
@@ -142,7 +146,7 @@ export async function english(h) {
   if (mode === 'base') {
     const sha = git(['rev-parse', '--verify', `${h.base}^{commit}`]);
     h.log(`english: base ${sha}, changes from ${changes.length ? [...new Set(changes.map((c) => c.from))].join(', ') : 'no english-changes file'}`);
-    base = baseCheckout(sha, h.apps, h.log);
+    base = baseCheckout(sha, h.log);
   }
   const failures = [];
   const results = [];
@@ -153,6 +157,7 @@ export async function english(h) {
       const jobs = shard(states.flatMap((state) => widths.map((width) => ({ state, width }))), h.shard);
       if (!jobs.length) continue;
       const head = await serveApp(app, { log: h.verbose ? h.log : null });
+      if (base) base.modules(app);
       const was = base ? await serveApp(app, { repo: base.dir, log: h.verbose ? h.log : null }) : null;
       h.log(`${app}: ${jobs.length} screens; this checkout ${head.hash}${was ? `, base ${was.hash}${was.hash === head.hash ? ' (the same inputs)' : ''}` : ''}`);
       const written = new Map();

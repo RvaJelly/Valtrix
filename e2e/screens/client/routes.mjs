@@ -7,6 +7,7 @@
 // selectors whose pixels are not compared) }.
 import { ids, people } from '../../fixtures/base.mjs';
 import { call } from '../../fixtures/call-ringing.mjs';
+import { STORY_BARS } from '../../lib/record.mjs';
 
 const sipho = people.sipho;
 const kagiso = people.kagiso;
@@ -62,7 +63,7 @@ export default [
   { name: 'settings-profile', route: '(app)/settings/profile.tsx', path: '/settings/profile', as: sipho },
   { name: 'settings-trainer', route: '(app)/settings/trainer/[id].tsx', path: `/settings/trainer/${ids.thandi}`, as: sipho },
   { name: 'settings-units', route: '(app)/settings/units.tsx', path: '/settings/units', as: sipho },
-  { name: 'stories', route: '(app)/stories/[author].tsx', path: `/stories/${ids.thandi}`, as: sipho, masks: ['video'] },
+  { name: 'stories', route: '(app)/stories/[author].tsx', path: `/stories/${ids.thandi}`, as: sipho, masks: [STORY_BARS] },
   // Finding a trainer is for people without one.
   { name: 'trainers', route: '(app)/trainers/index.tsx', path: '/trainers', as: kagiso },
   { name: 'trainer', route: '(app)/trainers/[id].tsx', path: `/trainers/${ids.thandi}`, as: kagiso },

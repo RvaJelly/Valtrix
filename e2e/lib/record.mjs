@@ -5,6 +5,11 @@ import pixelmatch from 'pixelmatch';
 
 // Regions never compared: a video or camera picture, and the state's own list.
 export const DEFAULT_MASKS = ['video', 'canvas'];
+
+// The row of a story's progress bars: a photo story's bars fill from the moment the photo loaded, which is not the
+// same page time on every run, so the stories states mask them. Matched by shape (a row of bars, each holding a fill
+// whose width is a percentage), not by text, so it holds in every locale.
+export const STORY_BARS = 'div:has(> div > div[style^="width:"][style$="%;"])';
 const MAX_HEIGHT = 12000;
 
 // The extra height the screen's main vertical scroll view needs to show all of its content, or 0.

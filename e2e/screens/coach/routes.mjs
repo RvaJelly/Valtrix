@@ -9,6 +9,7 @@ import { ids, people } from '../../fixtures/base.mjs';
 import { call } from '../../fixtures/call-ringing.mjs';
 import { olderDatabase, profileUnreachable } from '../../lib/hooks.mjs';
 import { termsKnown, termsPending } from '../../lib/phone.mjs';
+import { STORY_BARS } from '../../lib/record.mjs';
 
 const thandi = people.thandi;
 
@@ -77,7 +78,7 @@ export default [
   { name: 'settings-privacy', route: '(app)/settings/privacy.tsx', path: '/settings/privacy', as: thandi },
   { name: 'settings-profile', route: '(app)/settings/profile.tsx', path: '/settings/profile', as: thandi },
   { name: 'settings-units', route: '(app)/settings/units.tsx', path: '/settings/units', as: thandi },
-  { name: 'stories', route: '(app)/stories/[author].tsx', path: `/stories/${ids.thandi}`, as: thandi, masks: ['video'] },
+  { name: 'stories', route: '(app)/stories/[author].tsx', path: `/stories/${ids.thandi}`, as: thandi, masks: [STORY_BARS] },
   // The plan is for a trainer in the free trial (Thandi already pays).
   { name: 'subscribe', route: '(app)/subscribe.tsx', path: '/subscribe', as: people.lindiwe },
   { name: 'template', route: '(app)/templates/[slug].tsx', path: '/templates/beginner-full-body', as: thandi },

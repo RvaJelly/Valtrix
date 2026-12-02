@@ -518,6 +518,16 @@ export const tables = {
   ],
 };
 
+// ---------- Stored files ----------
+
+// The posts' media (e2e/fixtures/files): a two-second clip (VP9 in WebM, which Playwright's Chromium plays; the
+// path keeps the app's .mp4 name) and a still for the story.
+export const storage = {
+  [`posts/${ids.thandi}/reel.mp4`]: { file: 'reel.webm', type: 'video/webm' },
+  [`posts/${ids.johan}/reel.mp4`]: { file: 'reel.webm', type: 'video/webm' },
+  [`posts/${ids.thandi}/story.png`]: { file: 'story.png' },
+};
+
 // Release C's account state for each person, as my_account_status() answers it.
 const SUSPENDED = new Set([ids.ruan, ids.ayesha]);
 

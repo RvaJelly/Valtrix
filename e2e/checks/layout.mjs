@@ -28,6 +28,9 @@ function measure() {
     const text = (ownText(el) || el.textContent.replace(/\s+/g, ' ').trim()).slice(0, 40);
     return `${holder ? `[data-testid="${holder.getAttribute('data-testid')}"] ` : ''}${own}${text ? ` "${text}"` : ''}`;
   };
+  // A line cut off below a clamp is at least half a line high; a glyph's ascent or descent spilling a pixel or two
+  // past the line box is not a hidden line.
+  const hiddenLine = (s) => Math.max(2, (parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.2) / 2);
   const scrollsSideways = (s) => ['auto', 'scroll'].includes(s.overflowX);
   const scrollsDown = (s) => ['auto', 'scroll'].includes(s.overflowY);
   if (out.scrollWidth > vw) out.sideways.push({ element: 'html', detail: `the page is ${out.scrollWidth} px wide on a ${vw} px screen` });
@@ -60,7 +63,7 @@ function measure() {
     const cutsLine = ['hidden', 'clip'].includes(style.overflowX) || style.textOverflow === 'ellipsis';
     if (cutsLine && el.scrollWidth > el.clientWidth + 1) {
       out.clipped.push({ element: name(el), detail: `${el.scrollWidth} px of text in ${el.clientWidth} px` });
-    } else if (style.webkitLineClamp !== 'none' && style.webkitLineClamp && el.scrollHeight > el.clientHeight + 1) {
+    } else if (style.webkitLineClamp !== 'none' && style.webkitLineClamp && el.scrollHeight > el.clientHeight + hiddenLine(style)) {
       out.clipped.push({ element: name(el), detail: `${el.scrollHeight} px of lines in ${el.clientHeight} px` });
     }
   }

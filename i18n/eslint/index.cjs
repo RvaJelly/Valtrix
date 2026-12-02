@@ -94,7 +94,15 @@ function makeRule(name) {
 
 const rules = Object.fromEntries(RULES.map((name) => [name, makeRule(name)]));
 
+// ESLint's cache (expo lint keeps one in .expo/cache) keys on the plugin's name and version: a version that changes
+// with the rules' code makes a changed rule re-lint every file.
+const version = `1.0.0+${require('node:crypto')
+  .createHash('sha256')
+  .update(['index.cjs', 'walk.cjs', 'scope.cjs'].map((f) => require('node:fs').readFileSync(path.join(__dirname, f), 'utf8')).join('\0'))
+  .digest('hex')
+  .slice(0, 12)}`;
+
 module.exports = {
-  meta: { name: 'voltrix', version: '1.0.0' },
+  meta: { name: 'voltrix', version },
   rules,
 };

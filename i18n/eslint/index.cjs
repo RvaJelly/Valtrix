@@ -69,6 +69,8 @@ function makeRule(name) {
         url: 'https://github.com/RvaJelly/Valtrix/blob/worldwide/docs/worldwide/DESIGN.md#102-the-eslint-plugin',
       },
       schema: [],
+      // walk.cjs words each finding for its place (which key to use instead, which DESIGN section to read).
+      messages: { found: '{{message}}' },
     },
     create(context) {
       const filename = context.physicalFilename || context.filename || '';
@@ -80,7 +82,8 @@ function makeRule(name) {
             if (f.rule !== name) continue;
             context.report({
               loc: { start: sourceCode.getLocFromIndex(f.start), end: sourceCode.getLocFromIndex(f.end) },
-              message: f.message,
+              messageId: 'found',
+              data: { message: f.message },
             });
           }
         },

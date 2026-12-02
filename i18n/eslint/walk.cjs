@@ -688,6 +688,16 @@ function walk(ts, sf, { explain = false } = {}) {
     })(test);
     return found;
   };
+  // A conditional whose two branches are a word and its plural: 'set' and 'sets', 'match' and 'matches'.
+  const wordAndPlural = (n) => {
+    if (n.kind !== K.ConditionalExpression) return false;
+    const a = unwrap(n.whenTrue);
+    const b = unwrap(n.whenFalse);
+    const lit = (e) => e && (e.kind === K.StringLiteral || e.kind === K.NoSubstitutionTemplateLiteral);
+    if (!lit(a) || !lit(b) || !hasLetters(a.text) || !hasLetters(b.text)) return false;
+    const [x, y] = a.text.length <= b.text.length ? [a.text, b.text] : [b.text, a.text];
+    return y === `${x}s` || y === `${x}es` || (x.endsWith('y') && y === `${x.slice(0, -1)}ies`);
+  };
   const isPluralChoice = (n) =>
     n.kind === K.ConditionalExpression ? readsNumber(n.condition) : n.kind === K.BinaryExpression ? readsNumber(n.left) : false;
 
@@ -875,7 +885,9 @@ function walk(ts, sf, { explain = false } = {}) {
     // A piece of a sentence (joined with +, or a template's part) is text unless it carries a code mark; a branch of a
     // plural chosen in code is text when nothing else says what it is.
     if (slot.marks.pieces && !strongCode(shape)) place = 'text';
+    // Anywhere, a word and its plural as the two branches ('set' and 'sets') are text.
     if (place === 'neutral' && slot.marks.branches.some(isPluralChoice)) place = 'text';
+    if (place !== 'text' && slot.marks.branches.some((b) => isPluralChoice(b) && wordAndPlural(b))) place = 'text';
     const why = `${slot.kind}${slot.name ? ' ' + slot.name : ''}${slot.tag ? ' on ' + slot.tag : ''}: ${place}`;
     if (place === 'text') return why;
     if (place === 'code') {

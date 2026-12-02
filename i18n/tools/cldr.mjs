@@ -576,6 +576,8 @@ const UNITS = {
 const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const LISTS = { and: 'standard', or: 'or', unit: 'unit', unitShort: 'unit-short', unitNarrow: 'unit-narrow' };
 const RELATIVE = { minute: 'minute-short', hour: 'hour', day: 'day', week: 'week', month: 'month', year: 'year' };
+// Languages whose day periods ICU 78 takes from the wide set (checked against Node's Intl in format-intl.test.mjs).
+const WIDE_PERIODS = new Set(['ko', 'ps']);
 const NOT_REGIONS = new Set(['EU', 'EZ', 'UN', 'QO', 'ZZ', 'XA', 'XB']);
 
 let REGION_CODES;
@@ -625,8 +627,12 @@ function extract(id) {
       for (const d of WEEKDAYS) r[`days.${ctx}.${w}.${d}`] = g.days[cctx][cw][d];
     }
   }
-  r['periods.am'] = g.dayPeriods.format.abbreviated.am;
-  r['periods.pm'] = g.dayPeriods.format.abbreviated.pm;
+  // Day periods: the abbreviated ones, except where CLDR 48's XML gives a language none and ICU reads the wide ones in
+  // their place; cldr-json resolves those to root's "AM" and "PM", which no Korean or Pashto clock shows.
+  const periods = g.dayPeriods.format;
+  const width = WIDE_PERIODS.has(subtags(id).lang) ? 'wide' : 'abbreviated';
+  r['periods.am'] = periods[width].am;
+  r['periods.pm'] = periods[width].pm;
 
   const gen = makeGenerator(g);
   const best = (s) => gen.best(s);
@@ -670,6 +676,9 @@ function extract(id) {
     r[`${p}.plus`] = sym.plusSign;
     r[`${p}.percent`] = sym.percentSign;
     r[`${p}.time`] = sym.timeSeparator;
+    // Marks of amounts where they differ from a number's (de-AT groups amounts with ".", fr-CH writes "12.50 CHF").
+    r[`${p}.moneyDecimal`] = sym.currencyDecimal ?? sym.decimal;
+    r[`${p}.moneyGroup`] = sym.currencyGroup ?? sym.group;
     r[`${p}.pattern`] = dec.standard;
     r[`${p}.percentPattern`] = pct.standard;
     r[`${p}.money`] = cur.standard;
@@ -685,6 +694,10 @@ function extract(id) {
     const c = currencies[code] ?? {};
     r[`currencies.${code}.symbol`] = c.symbol ?? code;
     r[`currencies.${code}.name`] = c.displayName ?? null;
+    // A currency's own pattern and marks, where the locale has them (EUR in the en-150 family: "€1,250.50").
+    if (c.pattern) r[`currencies.${code}.pattern`] = c.pattern;
+    if (c.decimal) r[`currencies.${code}.decimal`] = c.decimal;
+    if (c.group) r[`currencies.${code}.group`] = c.group;
     for (const cat of CATEGORY_ORDER) {
       if (c[`displayName-count-${cat}`]) r[`currencies.${code}.${cat}`] = c[`displayName-count-${cat}`];
     }
@@ -919,6 +932,7 @@ function fallbackOf(p) {
   if ((m = /^units\.([\w-]+)\.narrow\.other$/.exec(p))) return `units.${m[1]}.short.other`;
   if ((m = /^months\.standalone\.(\w+)\.(m\d+)$/.exec(p))) return `months.format.${m[1]}.${m[2]}`;
   if ((m = /^days\.format\.(\w+)\.(\w+)$/.exec(p))) return `days.standalone.${m[1]}.${m[2]}`;
+  if ((m = /^numbers\.(\w+)\.money(Decimal|Group)$/.exec(p))) return `numbers.${m[1]}.${m[2].toLowerCase()}`;
   if ((m = /^numbers\.(\w+)\.(.+)$/.exec(p)) && m[1] !== 'latn' && m[1] !== 'minGroup') return `numbers.latn.${m[2]}`;
   if ((m = /^lists\.(\w+)\.start$/.exec(p))) return `lists.${m[1]}.middle`;
   if ((m = /^lists\.unitNarrow\.(\w+)$/.exec(p))) return `lists.unitShort.${m[1]}`;
@@ -1004,8 +1018,20 @@ function regionalLocales(baseId) {
     if (!region) continue;
     if (!out.has(region) || t.region) out.set(region, id);
   }
-  out.delete(subtags(baseId).region ?? likely(baseId).region);
+  // The base's own region: its region subtag, or the region of the locale it is the default content of ("en" is
+  // en-US, "ar" is ar-001, so ar-EG keeps an overlay).
+  out.delete(subtags(baseId).region ?? defaultContentRegion(baseId));
   return out;
+}
+
+function defaultContentRegion(id) {
+  for (const dc of DEFAULT_CONTENT) {
+    if (!dc.startsWith(`${id}-`) || dc.split('-').length !== id.split('-').length + 1) continue;
+    const t = subtags(dc);
+    if (t.region) return t.region;
+    if (t.script && !subtags(id).script) return defaultContentRegion(dc);
+  }
+  return null;
 }
 
 function makePack(lang, english, root) {

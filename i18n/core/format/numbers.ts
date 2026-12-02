@@ -302,8 +302,8 @@ function shift(dec: string, k: number): string {
 }
 
 // Compact (DESIGN 4.4): CLDR's short patterns, rounded toward zero to whole numbers of the shown unit but at least
-// two significant digits (ICU's compact default), grouped only from five digits; the plural form by the compact
-// operand ("1.2c3").
+// two significant digits (ICU's compact default), grouped only from five digits; the operand of a message's plural
+// carries CLDR's compact exponent ("1.2c3").
 export function compact(
   n: number,
   view: View,
@@ -330,7 +330,8 @@ export function compact(
     other = view.text(`numbers.${symbols.system}.compact.${key}.other`);
     if (other) break;
   }
-  const zeros = other ? (/0+/.exec(other.replace(/'[^']*'/g, ''))?.[0].length ?? 0) : 0;
+  // A pattern of "0" alone means no compact form at that magnitude (CLDR): the number as it is.
+  const zeros = other && other !== '0' ? (/0+/.exec(other.replace(/'[^']*'/g, ''))?.[0].length ?? 0) : 0;
   if (key < 3 || !other || !zeros) {
     const { int, frac } = round(dec);
     return shown(int, frac, p, frac ? `${int}.${frac}` : int);
@@ -339,12 +340,19 @@ export function compact(
   const { int, frac } = round(unshift(dec, divisor));
   const value = frac ? `${int}.${frac}` : int;
   const operand = `${value}c${divisor}`;
-  const chosen = view.text(`numbers.${symbols.system}.compact.${key}.${plural(operand)}`) ?? other;
-  if (!/0/.test(chosen.replace(/'[^']*'/g, ''))) return shown(int, frac, p, operand);
-  const bare: NumberPattern = { ...p, pos: { prefix: '', suffix: '' }, neg: null };
+  // The pattern goes by the plural form of the number as shown ("1 мян." for 1K in Mongolian), as ICU chooses it
+  // before it sets the exponent; the operand returned for messages carries the exponent (DESIGN 1.8).
+  const chosen = view.text(`numbers.${symbols.system}.compact.${key}.${plural(value)}`) ?? other;
+  if (chosen === '0') return shown(int, frac, p, operand);
   const zero = /^0*$/.test(int + frac);
-  const text = assemble(fillCompact(chosen, body(int, frac, p, symbols, 2)), bare, symbols, signOf(n < 0, zero, opts.sign ?? 'auto'));
-  return { text, operand };
+  const sign = signOf(n < 0, zero, opts.sign ?? 'auto');
+  const digits = body(int, frac, p, symbols, 2);
+  const [posPattern, negPattern] = splitUnquoted(chosen, ';');
+  if (sign === 'none') return { text: fillCompact(posPattern, digits, '-'), operand };
+  const mark = sign === 'minus' ? symbols.minus : symbols.plus;
+  // A negative subpattern ("elfu 0;elfu -0") places the sign; else it goes first.
+  if (negPattern !== undefined && /-/.test(negPattern.replace(/'[^']*'/g, ''))) return { text: fillCompact(negPattern, digits, mark), operand };
+  return { text: mark + fillCompact(posPattern, digits, '-'), operand };
 }
 
 // A decimal string divided by 10^k.
@@ -356,8 +364,9 @@ function unshift(dec: string, k: number): string {
   return frac ? `${int}.${frac}` : int;
 }
 
-// A compact pattern ("0K", "00 тыс.", "0万", "'0'0") with its run of zeros replaced by the digits.
-function fillCompact(pattern: string, digits: string): string {
+// A compact pattern ("0K", "00 тыс.", "0万", "elfu -0") with its run of zeros replaced by the digits and an unquoted
+// "-" by the sign.
+function fillCompact(pattern: string, digits: string, sign: string): string {
   let out = '';
   let done = false;
   let quoted = false;
@@ -373,6 +382,10 @@ function fillCompact(pattern: string, digits: string): string {
     if (ch === '0' && !quoted) {
       if (!done) out += digits;
       done = true;
+      continue;
+    }
+    if (ch === '-' && !quoted) {
+      out += sign;
       continue;
     }
     out += ch;
@@ -406,8 +419,13 @@ export function money(
 ): string {
   const symbol = view.text(`currencies.${code}.symbol`) ?? code;
   const flags = flagsOf(view, code, symbol);
-  const standard = patternOf(view, symbols, 'money', '¤#,##0.00');
-  const alpha = view.text(`numbers.${symbols.system}.moneyAlpha`) ?? (symbols.system === 'latn' ? null : view.text('numbers.latn.moneyAlpha'));
+  // A currency's own pattern (EUR in the en-150 family) takes the place of the locale's, as in ICU, which then looks
+  // for no alphaNextToNumber variant.
+  const own = view.text(`currencies.${code}.pattern`);
+  const standard = own ?? patternOf(view, symbols, 'money', '¤#,##0.00');
+  const alpha = own
+    ? null
+    : (view.text(`numbers.${symbols.system}.moneyAlpha`) ?? (symbols.system === 'latn' ? null : view.text('numbers.latn.moneyAlpha')));
   const before = (pattern: string) => {
     const pos = pattern.split(';')[0];
     return pos.indexOf('¤') < pos.search(/[#0]/);
@@ -421,13 +439,19 @@ export function money(
     if (symbolFirst) return /[#0]/.test(pos[at + 1] ?? '');
     return /[#0]/.test(pos[at - 1] ?? '');
   };
-  if (alpha && (symbolFirst ? flags & 1 : flags & 2) && touches(standard)) pattern = alpha;
+  // ICU takes the alphaNextToNumber pattern only for a symbol before the number; after it, currency spacing.
+  if (alpha && symbolFirst && flags & 1 && touches(standard)) pattern = alpha;
   else if (touches(standard) && (symbolFirst ? flags & 4 : flags & 8)) spacing = true;
   const p = parsePattern(pattern);
   const dec = plain(Math.abs(amount));
   const { int, frac } = fixed(dec, fractionDigits, fractionDigits);
   const zero = /^0*$/.test(int + frac);
-  let digits = body(int, frac, p, symbols);
+  const marks: Symbols = {
+    ...symbols,
+    decimal: view.text(`currencies.${code}.decimal`) ?? view.text(`numbers.${symbols.system}.moneyDecimal`) ?? symbols.decimal,
+    group: view.text(`currencies.${code}.group`) ?? view.text(`numbers.${symbols.system}.moneyGroup`) ?? symbols.group,
+  };
+  let digits = body(int, frac, p, marks);
   if (spacing) {
     const space = view.text(`numbers.${symbols.system}.moneySpace`) ?? ' ';
     digits = symbolFirst ? space + digits : digits + space;

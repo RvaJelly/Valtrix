@@ -22,6 +22,7 @@ export function fallbackOf(p: string): string | null {
   if ((m = /^units\.([\w-]+)\.narrow\.other$/.exec(p))) return `units.${m[1]}.short.other`;
   if ((m = /^months\.standalone\.(\w+)\.(m\d+)$/.exec(p))) return `months.format.${m[1]}.${m[2]}`;
   if ((m = /^days\.format\.(\w+)\.(\w+)$/.exec(p))) return `days.standalone.${m[1]}.${m[2]}`;
+  if ((m = /^numbers\.(\w+)\.money(Decimal|Group)$/.exec(p))) return `numbers.${m[1]}.${m[2].toLowerCase()}`;
   if ((m = /^numbers\.(\w+)\.(.+)$/.exec(p)) && m[1] !== 'latn') return `numbers.latn.${m[2]}`;
   if ((m = /^lists\.(\w+)\.start$/.exec(p))) return `lists.${m[1]}.middle`;
   if ((m = /^lists\.unitNarrow\.(\w+)$/.exec(p))) return `lists.unitShort.${m[1]}`;

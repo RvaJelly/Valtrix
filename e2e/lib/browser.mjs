@@ -1,5 +1,5 @@
 // Opening one screen state in Chromium the same way every time (DESIGN 12.1): the fake plugged into the context,
-// en-ZA, Africa/Johannesburg, reduced motion, time frozen at the fixtures' clock, the person signed in by the saved
+// en-ZA, Africa/Johannesburg, reduced motion, time starting at the fixtures' clock, the person signed in by the saved
 // login, every outside request stopped and noted, console errors, page errors and dialogs recorded, and a ready
 // condition (the fake has no open request, no Loading skeleton, fonts loaded, the start-up V gone, the page quiet).
 import { createRequire } from 'node:module';
@@ -98,7 +98,11 @@ export async function openScreen(browser, state) {
     { entries: storage },
   );
   const page = await context.newPage();
-  await page.clock.setFixedTime(new Date(state.clock ?? CLOCK));
+  // The page's clock starts at the fixtures' clock and runs from there. setFixedTime (DESIGN 12.1) would stop
+  // Date.now, and react-native's Animated times its fades with Date.now, so a card fading in would stay at
+  // opacity 0 for ever; a screen is ready and recorded within seconds of the start, so what it shows of the time
+  // ("in 1 h", "12 h ago") is the same on every run.
+  await page.clock.install({ time: new Date(state.clock ?? CLOCK) });
   page.on('console', (msg) => {
     const type = msg.type();
     if (type === 'error' || type === 'warning') seen.console.push(`${type}: ${msg.text()}`);

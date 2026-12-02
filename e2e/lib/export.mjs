@@ -91,7 +91,10 @@ export async function exportApp(app, { repo = REPO, cache = CACHE, force = false
   rmSync(dir, { recursive: true, force: true });
   await run('npx', ['expo', 'export', '--platform', 'web', '--output-dir', dir, '--clear'], { cwd, env, log });
   writeFileSync(join(dir, '.done'), `${new Date().toISOString()}\n`);
-  // Only the newest build of each app is kept.
-  for (const old of readdirSync(root)) if (old !== hash) rmSync(join(root, old), { recursive: true, force: true });
+  // The two newest builds of each app are kept (english --base serves a base build beside this checkout's).
+  const builds = readdirSync(root)
+    .map((name) => ({ name, at: existsSync(join(root, name, '.done')) ? statSync(join(root, name, '.done')).mtimeMs : 0 }))
+    .sort((a, b) => b.at - a.at);
+  for (const old of builds.slice(2)) if (old.name !== hash) rmSync(join(root, old.name), { recursive: true, force: true });
   return { dir, hash, cached: false };
 }

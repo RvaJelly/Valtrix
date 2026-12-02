@@ -1,0 +1,1377 @@
+# Release C (worldwide languages): work plan
+
+The steps that build Release C as designed in `docs/worldwide/DESIGN.md`, for a conductor and a team of agents
+working in parallel. Ryan's picks are in `docs/worldwide/DECISIONS.md`; the facts about today's code are in
+`docs/worldwide/inventory/`. Written 2 December 2026 on branch `worldwide` and revised the same day after three
+reviews (DESIGN.md, "Review answers"); line numbers are as of commit `0873c49`.
+
+Order: P0, then Train 0 (foundation, three waves, reviewed), Train 1 (shared screens, server, web), Train 2 (coach
+screens), Train 3 (client screens), Train 4 (English freeze, four waves), Trains 5 to 8 (translation waves A to D),
+Train 9 (sweeps and release), Train 10 (WhatsApp reminders, later). Every train ends with a merge and a verification.
+A package is sized for one agent session: 300 to 800 strings, or about 3,000 to 6,000 lines read and changed.
+
+## Rules for every package
+
+1. **Branch.** Start from `worldwide` at the commit the conductor names for the train or wave. Work on
+   `worldwide-<id>` (lower case, for example `worldwide-f1a`). Not `worldwide/<id>`: git cannot hold a branch
+   `worldwide` and a branch under `worldwide/` at once.
+2. **Read first.** `docs/worldwide/DECISIONS.md`, the DESIGN.md sections the package names, and the inventory sections
+   it names. Read every file before changing it.
+3. **Own only what is listed.** A package changes only the files it owns and creates new files only at the paths it
+   lists. `apps/*/x` means both apps' copies. Within one wave no two packages own the same file (the conductor checks
+   this before the wave starts). A file identical in both apps (listed in `i18n/twins.json`) has one owner, who
+   changes both copies the same way; `node i18n/tools/check.mjs --twins` fails otherwise. Where a package owns only
+   part of a file ("the units page only"), it changes nothing else in it. Everything else is read-only. A file may
+   have owners in several trains, one after another (F6b and C2 both change coach `(tabs)/_layout.tsx`): trains merge
+   in order, so each starts from the last one's result.
+4. **Catalogues.** A package writes only the catalogue files it owns (`i18n/en/<namespace>/<area>.json`). If it needs
+   a word another catalogue has, it adds its own key; identical English is merged by translation memory, not by
+   sharing keys across owners. A sentence that quotes a label of another catalogue uses a `{@key}` reference (DESIGN
+   1.3).
+5. **Never touch:** `apps/*/src/components/legal/legal-content.ts`; an existing migration (new files only); the live
+   Supabase project; any network service other than the npm registry (packages that add a dependency or fetch font
+   files) and GitHub (pushes and, in Train 9, workflow runs); the owner centre (`apps/*/src/components/owner/**`,
+   `apps/*/src/app/(app)/owner/**`, `apps/*/src/lib/owner*.ts*`, `apps/*/src/components/owner-entry.tsx`) unless
+   listed. Generated files (DESIGN.md appendix A) change only through the tool that makes them; `e2e/fake/schema.json`
+   is generated and never committed. These belong to the conductor once their first version has merged, and change
+   only at merges: `i18n/core/types.ts`, `i18n/tsconfig.json`, `i18n/legal-pin.json`, `i18n/literals-baseline.json`,
+   `i18n/twins.json`, `i18n/en/errors/server.json`, `i18n/data/error-map.json`, `e2e/snapshots/en/**`,
+   `e2e/known.json` (entries are only removed), `site/src/i/l/*.json`, `store/listings/*.json` and
+   `store/whats-new/*.txt` other than `en`, `apps/*/config/locales/*.json`, and `docs/worldwide/TRAINS.md`.
+6. **Signatures.** Never change an export that files you do not own use, unless the change is backwards compatible.
+   An exported English constant that others' files pass or compare (for example `TRY_AGAIN`,
+   `apps/coach/src/lib/errors.ts:89`) keeps its name and text; the function that receives it translates it.
+7. **Dependencies.** Only the packages that say so add dependencies: in the apps with `npx expo install <package>`
+   (`apps/*/AGENTS.md`), elsewhere with an exact version. Never install anything globally. Within one wave, at most
+   one package changes an app's `package.json` and `package-lock.json`.
+8. **English.** Moving a text into a catalogue keeps its English exactly, except what the package is told to change.
+   Any other change to English wording, any screen whose pixels change, and any sentence built from pieces that
+   becomes one message goes into `docs/worldwide/english-changes/<id>.json` (owned by that package), in the shape of
+   DESIGN 12.1: `[{ "app", "screen", "key", "before", "after", "why", "kind": "change" | "pixels" | "assembled" }]`.
+   The English diff reads only the package's own file and fails on anything not listed.
+9. **Screens in the harness.** From Train 1 on, a package that owns screens adds their states to
+   `e2e/screens/<app>/<area>.mjs` and their data to `e2e/fixtures/<app>-<area>.mjs` (both owned by that package), in a
+   first commit that changes no app code, so the English diff compares the same states before and after. A screen
+   state loads `e2e/fixtures/base.mjs` and its own area's fixture only. Ids are UUIDs that start with the area's
+   prefix. An RPC handler is defined once across all fixtures. An error answer names a key, and its sentence comes
+   from `i18n/en/errors/server.json`, never retyped (DESIGN 12.1).
+10. **Checks.** Before the handover (rule 12), run the package's own checks and `node scripts/worldwide-gate.mjs`
+    (from wave 0.2 on; from Train 1 on with `--strict`). Packages that change screens also run `node e2e/run.mjs
+    english --base <base commit>`: in `en`, any text, dialog, accessibility-tree or pixel difference fails unless
+    `english-changes/<id>.json` lists it.
+11. **Push often.** Push work in progress to `worldwide-<id>` after every working step, with no checks needed
+    (`DECISIONS.md:69`: a container can disappear). CI on a package branch reports and blocks nothing (DESIGN 12.4).
+    Small commits with plain messages, ending with the attribution lines your session gives you. Never force-push.
+    Never commit secrets, `.env` files, `node_modules` or generated folders.
+12. **Hand over.** The handover is a commit on which rule 10's checks passed. After it, commit
+    `docs/worldwide/reports/<id>.md` alone (what changed, each check with its result and time, anything left, any
+    English change, and the SHA of the commit the checks passed on), push, and give the conductor the SHA of that
+    report commit in the final message. Translation packages of Trains 5 to 8 write no report file: their review and
+    status files are the record, and the handover commit's message carries the check results.
+
+## The conductor
+
+The conductor runs P0, starts each wave, merges and verifies, and keeps `docs/worldwide/TRAINS.md` (a log it owns:
+date, base commit, packages and their handover SHAs, merge commit, gate result with times, follow-ups). For every
+wave or train:
+
+1. **Start.** Name the base commit of `worldwide`. Check that no two of the wave's packages list the same file. Add
+   the base commit and the packages it starts to `TRAINS.md`, commit and push `worldwide`. Then start the packages,
+   in parallel where the wave says so, giving each this file's section for it.
+2. **Merge.** For each handover SHA, check that `git diff --name-only <base> <sha>` lists only files the package owns,
+   its english-changes file and its report. Make `worldwide-merge-<wave>` (for example `worldwide-merge-0.2`) from the
+   base, merge each SHA into it with `git merge --no-ff`, in the order listed, and push it. A conflict or a file
+   outside a package's list goes back to that package.
+3. **Check, then regenerate.** On the merged tree, first the checks, each once its tool exists: `node
+   i18n/tools/check.mjs --twins`; `node i18n/tools/literals.mjs --check`; `node e2e/run.mjs english --train`. A
+   failure goes back to the package that owns the file. Only when they pass, the write modes, each once its tool
+   exists: `node i18n/tools/raises.mjs --write`; `node i18n/tools/check.mjs --twins --write` (it adds files and
+   refuses to remove one unless given `--allow <path>`, which the conductor uses only with the reason written into
+   `TRAINS.md`); `node i18n/tools/literals.mjs --write` (it only lowers counts); in translation trains `node
+   i18n/tools/build.mjs --memory`; `node i18n/tools/build.mjs --site --store --native`; `node e2e/run.mjs english
+   --write`. Commit these as "Merge step: regenerate" and push `worldwide-merge-<wave>`.
+4. **Gate.** `node scripts/worldwide-gate.mjs --train --strict` (waves 0.1 and 0.2: without `--strict`). Fix nothing
+   by hand: a failure goes back to the package that owns the file, which pushes a fix and a new handover SHA, and the
+   conductor merges again.
+5. **Review.** Foundation waves: review each package's diff against DESIGN.md. A difference from the design is either
+   sent back or, when the design was wrong, recorded in `TRAINS.md` with the reason.
+6. **Publish.** Fast-forward `worldwide` to `worldwide-merge-<wave>`, `git push origin worldwide`, and complete the
+   entry in `TRAINS.md` (pushed too). `worldwide` moves only here, after the gate.
+
+## P0. Keep the design on GitHub (conductor)
+
+- **Goal.** The design, the plan, the inventories and the contract of wave 0.1 are on GitHub before any package
+  starts. Today `docs/worldwide/DESIGN.md`, `docs/worldwide/PLAN.md` and `docs/worldwide/inventory/` are untracked
+  on `worldwide` (`git status` shows them as `??`), the way the first build was lost (`DECISIONS.md:3-6,69`).
+- **Owns.** `docs/worldwide/DESIGN.md`, `docs/worldwide/PLAN.md`, `docs/worldwide/inventory/*`,
+  `docs/worldwide/TRAINS.md` (new), `i18n/core/types.ts` (the contract below, verbatim), `i18n/tsconfig.json` (checks
+  `core/` and `data/*.ts` with `allowImportingTsExtensions` and `noEmit`, through the apps' TypeScript).
+- **Steps.** Commit these on `worldwide` and push, before anything else in this plan.
+- **Checks.** `git status --porcelain docs/worldwide i18n` prints nothing; after `git fetch`, `git rev-parse HEAD`
+  equals `git rev-parse origin/worldwide`; `node apps/coach/node_modules/typescript/bin/tsc -p i18n/tsconfig.json`
+  passes.
+- **Push.** `git push origin worldwide`. Wave 0.1 starts from this commit.
+
+## Train 0. Foundation
+
+Three waves. A wave's packages run in parallel from the same base; the conductor merges them, reviews every diff
+against DESIGN.md (conductor step 5) and runs the gate before the next wave starts. Until a step's package has
+landed, the gate skips that step and prints `skipped: <step>`; `--strict` turns any skip into a failure.
+
+### Wave 0.1: F1a, F1b, F1c, F2a, F2b, F2d (parallel)
+
+**The contract between F1a and F1b.** They start from the same commit and cannot read each other's code. P0 commits
+`i18n/core/types.ts` with exactly these exports; neither package changes it (if it is wrong, tell the conductor, who
+changes it between waves). F1b imports from it with `import type` only (Node erases type-only imports, so F1b's tests
+run on its own branch). F1a never imports F1b's files: the apps (F4) pass F1b's functions into F1a's `createI18n`,
+and F1a's text operations into F1b's `createFormatters`.
+
+```ts
+// i18n/core/types.ts
+export type Category = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
+// n: a number, or the number as shown, in ASCII digits with its visible fraction digits ("1.0"), and for a compact
+// number CLDR's compact exponent ("1.2c3") (DESIGN 1.8).
+export type PluralFn = (locale: string, n: number | string) => Category;
+export type NumberStyle = 'decimal' | 'integer' | 'percent' | 'compact';
+export type DateStyle =
+  | 'short' | 'medium' | 'long' | 'full' | 'dayMonth' | 'dayMonthShort'
+  | 'weekdayDayMonth' | 'monthYear' | 'monthYearGenitive' | 'weekday' | 'weekdayShort';
+export type TextContext = 'start' | 'middle' | 'standalone'; // where a relative time sits (DESIGN 4.3)
+export type UnitId =
+  | 'kilogram' | 'pound' | 'centimeter' | 'inch' | 'milliliter' | 'fluid-ounce' | 'gram'
+  | 'kilocalorie' | 'kilometer' | 'mile' | 'hour' | 'minute' | 'second';
+export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7; // ISO: 1 is Monday, 7 is Sunday
+export type FormatPrefs = {
+  locale: string; // the app language, a code from i18n/locales.json
+  region: string; // ISO 3166 region, already resolved (DESIGN 4.1)
+  hourCycle: 'h12' | 'h23';
+  firstDay: Weekday;
+  digits: string; // CLDR numbering system: 'latn', 'arab', 'deva', ...
+  timeZone?: string; // IANA zone; the device's when absent
+};
+export type FormatPack = { lang: string; gaps: string[]; [field: string]: unknown };
+export interface TextOps {
+  plain(text: string): string; // compatibility forms to plain forms, every Nd digit to ASCII (DESIGN 4.4, 4.9)
+}
+export type Part =
+  | string
+  | [0, string]
+  | [0, string, 'ltr']
+  | [1, string, NumberStyle]
+  | [2, string, DateStyle]
+  | [3, string, 'short']
+  | [4, string, Record<string, Part[]>]
+  | [4, string, Record<string, Part[]>, 'compact']
+  | [5, string, Record<string, Part[]>]
+  | [6, string, Part[]]
+  | [7, string];
+export type Compiled = string | Part[];
+export type Sign = 'auto' | 'always' | 'exceptZero';
+export interface Formatters {
+  number(n: number, style?: NumberStyle, opts?: { min?: number; max?: number; sign?: Sign }): string;
+  operand(n: number, style?: NumberStyle, opts?: { min?: number; max?: number }): string; // DESIGN 1.8
+  date(d: Date | string, style: DateStyle): string;
+  time(d: Date | string): string;
+  timeRange(start: Date | string, end: Date | string): string;
+  relative(d: Date | string, now: Date, context?: TextContext): string;
+  unit(n: number, unit: UnitId, width?: 'short' | 'long' | 'narrow'): string;
+  duration(seconds: number, width?: 'short' | 'long' | 'narrow'): string;
+  money(cents: number, currency: string, opts?: { sign?: Sign }): string;
+  list(items: string[], type?: 'and' | 'or' | 'unit'): string;
+  regionName(region: string): string;
+  languageName(code: string): string;
+  currencyName(currency: string, count?: number): string;
+  zoneCity(zone: string): string | null;
+  parseNumber(text: string): number | null;
+  digits(text: string): string;
+  firstDay(): Weekday;
+  hourCycle(): 'h12' | 'h23';
+}
+export type CreateFormatters = (
+  pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: TextOps,
+) => Formatters;
+```
+
+F1b exports `pluralCategory: PluralFn` and `pluralCategories(locale: string): Category[]` from `i18n/core/plural.ts`,
+`createFormatters: CreateFormatters` from `i18n/core/format/index.ts`, and `serverPrefs` from
+`i18n/core/format/server.ts` (the server rule of DESIGN 4.1). F1a exports `createI18n({ locale, dir, bundle, plural,
+formatters })` from `i18n/core/index.ts`, which returns `{ t, plain, parts, locale, dir }`, and `textOps(tables):
+TextOps` with the grapheme functions from `i18n/core/text.ts`. F1b's tests pass a small `TextOps` stub (ASCII,
+Arabic-Indic, Persian and full-width digits). A format pack is `i18n/data/cldr/<lang>.json`. Its `gaps` lists paths,
+relative to the key prefix `format.cldr`, of the fields CLDR lacks for that language; every path segment is a valid
+key segment (DESIGN 1.4); `build.mjs` replaces the value at each path with that locale's message
+`format.cldr.<path>`, English when untranslated.
+
+#### F1a. Engine, build and checks
+
+- **Goal.** The parser, compiled form and renderer; isolation marks; locale matching; search folding with a cached
+  collator; graphemes and text tables; `createI18n`; the build driver for every target; the checks of DESIGN 13.3 and
+  14; the pseudo-locales; the native kits.
+- **Read.** DESIGN 0 to 3, 4.9, 4.11, 7.1, 9.2 to 9.4, 11, 12.2, 13, 14, appendices A and C; `tooling.md` sections 2
+  and 8.
+- **Owns.**
+  - `i18n/locales.json` (every field of DESIGN 3 except `fonts`, which F7 adds), `i18n/README.md`, `i18n/twins.json`
+    (first version: the 133 identical files of `coach-texts.md` "Files shared byte-for-byte").
+  - `i18n/core/message.ts`, `render.ts`, `bidi.ts`, `locale.ts`, `fold.ts`, `text.ts`, `index.ts`.
+  - `i18n/tools/build.mjs`, `check.mjs`, `pseudo.mjs`, `kit.mjs`, `i18n/tools/lib/**` except `lib/targets/**` (W1).
+  - `i18n/tests/{message,render,bidi,locale,fold,text,build,check,pseudo,kit,twins}.test.*`,
+    `i18n/tests/fixtures/engine/**`.
+- **Build targets.** `build.mjs` stops with a clear message under Node 22.18 (DESIGN 1.1). `--app coach|client` writes
+  `apps/<app>/src/i18n/generated/` as DESIGN 1.5: `keys.ts`, `en.ts`, `bundles/` and `bundles/peek/`,
+  `loaders.web.ts` (languages `visible` on the web) and `loaders.native.ts` (`visibleOnPhones`), `languages.ts`,
+  `core/` (a copy with relative imports written without `.ts`) and `data/` as siblings (`regions.json`, `zones.json`,
+  `plurals.ts`, `plural-categories.json`, `text-tables.json` computed by `tools/lib/text-tables.mjs`, and once they
+  exist `error-map.json`), and in pseudo builds `checks.json` from F1b's `golden.json`. It reads
+  `EXPO_PUBLIC_I18N_ALL` and `EXPO_PUBLIC_I18N_PSEUDO` when it runs. `--functions` writes
+  `supabase/functions/_shared/i18n/` (DESIGN 7.1: the core, one pack per visible language with only the data its
+  server messages use, and `packs.ts` with one literal JSON import per language; a pack over 40 KB fails). `--site`,
+  `--store` and `--native` call `i18n/tools/lib/targets/{site,store,native}.mjs` when they exist (W1 writes them) and
+  print `skipped: <target>` otherwise; `--check` makes any target compare instead of write. `--memory [--locale
+  <code>]` fills messages whose English equals an already translated message of the same language (`by: "memory"`).
+  `--out <dir>` redirects output for tests. Every git-ignored folder the tool writes gets a `.gitignore` holding `*`,
+  written by the tool, so no package owns an ignore rule for it.
+- **Check modes.** `check.mjs` checks every catalogue (DESIGN 1.2 shape, keys, `{@key}` references, parsing, argument
+  kinds, plural categories from `i18n/data/plural-categories.json` once present, select branches, tags, `max`);
+  `--locale <code>` adds DESIGN 13.3 for one language, including the native-mark check against the CSVs in
+  `i18n/kits/<code>/`; `--locale en` the English checks of 13.3; `--twins` fails when a path in `twins.json` differs
+  between the apps, and `--twins --write` adds every new file identical in both apps and removes a path only with
+  `--allow <path>`; `--group <n>` limits a run to one group of `i18n/groups.json`; `--glossary <code>` checks a
+  language's glossary against `i18n/glossary/en.json`; `--status <code> [--write]` computes the fields of DESIGN
+  13.6 from the checks and review files; `--lock` writes `i18n/en.lock.json` (used once, by FZ-lock); once
+  `en.lock.json` exists it enforces DESIGN 14 (notes, the lock, unused keys as errors in the namespaces of 10.3).
+- **Not.** `i18n/core/types.ts` (P0), `i18n/core/plural.ts`, `i18n/core/format/**`, `i18n/data/**` (F1b); anything
+  under `apps/`, except the generated folders its build writes and never commits.
+- **Checks.**
+  - `node --test 'i18n/tests/**/*.test.*'`: every form of DESIGN 1.3 parses and every refused form is refused;
+    references resolve and a cycle or unknown key is an error; FSI, PDI and LRI placement (1.7), and LRM around `ltr`
+    arguments from `plain` in a right-to-left language; plurals through a stub `PluralFn` taking the operand string,
+    compact plurals, nested select and tags; every matching rule of DESIGN 2.2; Turkish dotted and dotless i, width
+    and digit folding (4.9); graphemes against Node's `Intl.Segmenter` on a sample of every script, with the known
+    differences listed (4.11); build fixtures: bundles in key order with the key-list hash, missing keys filled with
+    English and counted, stale hashes found, argument types in `keys.ts`, gap filling, the two loaders by visibility;
+    every error and warning of 13.3, including a plural branch that drops the count; `en-XA` growth per `fit` class
+    and to `max`; `ar-XB`: RLM first, the override on literal parts only, formatter output and `#` in LRI and PDI,
+    Arabic's six categories with prefixed branches (11); kit HTML and CSV (13.5).
+  - `node i18n/tools/build.mjs --app coach` and `--app client`, then `npx tsc --noEmit` in both apps: no error.
+  - `node apps/coach/node_modules/typescript/bin/tsc -p i18n/tsconfig.json`: no error.
+  - `node i18n/tools/check.mjs` and `node i18n/tools/check.mjs --twins`: pass.
+- **Push.** `git push origin worldwide-f1a`.
+
+#### F1b. CLDR data, plurals and formatters
+
+- **Goal.** Pinned CLDR 48 data for the 99 languages, plural rules, and the formatters behind every date, time,
+  number, unit, amount, list and name the apps show, and the server's format rule (DESIGN 1.8, 3 "Where CLDR is
+  thin", 4).
+- **Read.** DESIGN 1.8, 3, 4; `formats.md`, all of it.
+- **Owns.** `i18n/package.json` and `i18n/package-lock.json` (devDependencies at exact versions: `cldr-core`,
+  `cldr-dates-full`, `cldr-numbers-full`, `cldr-localenames-full`, `cldr-units-full`, `cldr-misc-full` at `48.0.0`, and
+  `make-plural`), `i18n/.gitignore` (`node_modules/`), `i18n/tools/cldr.mjs`, `i18n/data/**` except `error-map.json`
+  (`plurals.ts`, `plural-categories.json`, `cldr/<lang>.json`, `regions.json`, `zones.json`, `coverage.json`),
+  `i18n/core/plural.ts`, `i18n/core/format/**` (with `server.ts`), `i18n/en/format/cldr.json`,
+  `i18n/tests/{plural,format,cldr}-*.test.*`, `i18n/tests/fixtures/cldr/**` (with `golden.json`, the on-device
+  vectors of DESIGN 12.2).
+- **Data rules.** `data/cldr/<lang>.json` holds the fields of DESIGN 4.2, Gregorian only, compact patterns included,
+  plus each CLDR regional locale of the language as an overlay of the fields that differ, the region `ZA` overrides
+  of DESIGN 4.1, and `gaps` as in the contract; at most 40 KB per file. A language with no CLDR data takes it from its
+  `formatsFrom` (`ss` and `nr` from `zu`, `ve` and `ts` from `en-ZA`, `ny` from `en-MW`), and `rw` its plurals from
+  `pluralFrom` (DESIGN 3); `cldr.mjs` fails on a language with neither data nor `formatsFrom`. `i18n/en/format/cldr.json`
+  has the English for every gap path of any language. `coverage.json` lists, per language, every field filled from
+  root, from another locale or from `format.cldr`.
+- **Formatters.** `createFormatters` implements `Formatters` with no `Intl` except for time-zone offsets (DESIGN 4.2):
+  the skeletons and named styles of 4.3 (`monthYearGenitive` included), relative times by context, units of 4.4,
+  compact numbers rounded toward zero, signs, money of 4.5 (cents only when not whole,
+  `apps/coach/src/lib/money.ts:55-60`), the number parser of 4.4 through `TextOps.plain`, digits by `digits`.
+  `serverPrefs` implements the server rule of 4.1, today's look for a null locale.
+- **Not.** Anything outside `i18n/`; `i18n/core/types.ts` (if the contract is wrong, tell the conductor).
+- **Checks.**
+  - The tests first assert `process.versions.cldr === '48.0'` and stop with a clear message otherwise.
+  - `node --test 'i18n/tests/**/*.test.*'`: `pluralCategory` equals `Intl.PluralRules` for every locale Node's ICU
+    has rules for, on 0 to 10,000, 1,000,000 and its multiples, and decimals with one to three fraction digits; the
+    counts 0, 1, 2, 3, 11, 100, 101 and 1.5 in `ar`, `ru`, `pl`, `cy` and `lv`; for every language Node's ICU supports
+    (`supportedLocalesOf`) except those with `formatsFrom` or `pluralFrom` (hand-written expectations instead), the
+    formatters equal Node's `Intl` (ICU 78.3, CLDR 48.0) on a fixed table of dates, times, ranges, numbers,
+    percentages, compact numbers, units, amounts, lists and names, with U+00A0 and U+202F mapped to U+0020 on both
+    sides, except fields recorded as overrides (region `ZA`, a chosen digit system, gaps); `en` with region `ZA`
+    gives today's outputs byte for byte (the golden table, `golden.json`, recorded from today's `lib/format.ts`,
+    `lib/units.ts` and `lib/money.ts`); the parser examples of DESIGN 4.4; every branch of `serverPrefs`.
+  - `node i18n/tools/cldr.mjs --check`: the installed packages are `48.0.0`, and `i18n/data/**` regenerated in memory
+    shows no difference.
+  - Every `i18n/data/cldr/*.json` is under 40 KB.
+- **Push.** `git push origin worldwide-f1b`.
+
+#### F1c. Literal guards
+
+- **Goal.** The `voltrix` ESLint plugin with its six rules, the counting scanner with its first baseline, and the
+  provenance tool (DESIGN 10, 12.1), loaded by both apps as warnings.
+- **Read.** DESIGN 1.6, 1.9, 5.2, 5.6, 6.2, 10, 12.1 ("What the web never shows"); the "patterns" sections of
+  `coach-texts.md` and `client-texts.md`; `tooling.md` sections 4 and 11.
+- **Owns.** `i18n/eslint/**` (`index.cjs`, `walk.cjs`, `scope.cjs`), `i18n/tools/literals.mjs`,
+  `i18n/tools/provenance.mjs`, `i18n/literals-baseline.json` (first version), `apps/*/eslint.config.js` (identical:
+  loads `../../i18n/eslint/index.cjs` as `voltrix`, the six rules at `warn`, the files of `scope.cjs`),
+  `i18n/tests/{eslint,literals,provenance}-*.test.*`, `i18n/tests/fixtures/literals/**`.
+- **Rule detail.** The six rules of DESIGN 10.2: `no-literal-text` flags every literal with letters outside the listed
+  places that are not text; `no-plural-ternary` and `no-concat-text` in their widened forms; `no-top-level-t`;
+  `no-physical-sides` (a file that draws only inside `<LtrOnly>` opts out with a first-line comment `// voltrix:
+  ltr-only, <reason>`; there is no central list); `no-static-fonts`. `literals.mjs` counts, per file and per rule,
+  all six rules through `walk.cjs`, plus `i18n-ignore` comments and `eslint-disable` comments that name a `voltrix/`
+  rule; it takes `--check`, `--write` (conductor; it refuses to raise a count or add a file with counts) and `--file
+  <path>`. `provenance.mjs --base <commit> --files <paths>` checks every catalogue text a package added against the
+  string and template literals of those files at the base commit (DESIGN 12.1).
+- **Not.** Any source file the rules flag: area packages fix them.
+- **Checks.**
+  - `node --test 'i18n/tests/**/*.test.*'`: every rule of DESIGN 10.2 through ESLint's `RuleTester`
+    (`apps/coach/node_modules/eslint`), valid and invalid cases taken from the inventories' patterns (`setError`,
+    `return`, `throw`, `plainError` fallbacks, `headerBackTitle`, module constants, `=== 0`, `> 1`, `.length`
+    ternaries, mixed JSX children, `.join()`), the allowed places, `i18n-ignore`, the owner-centre exemption, the
+    `ltr-only` comment; the scanner's counts for five sample files equal hand counts written in the test; the scanner
+    and ESLint report the same places on the samples; `provenance.mjs` on a planted base and change.
+  - `npx expo lint` in both apps: exit code 0 (warnings allowed).
+  - `node i18n/tools/literals.mjs --check`: passes.
+- **Push.** `git push origin worldwide-f1c`.
+
+#### F2a. Web app harness
+
+- **Goal.** Playwright on web exports against a fake Supabase held to determinism, smoke, sweep and suite runs,
+  coverage, layout, bidi and font checks, and the English diff (DESIGN 11, 12.1).
+- **Read.** DESIGN 11, 12.1; `tooling.md` sections 3 and 5 to 9; `site/tests/e2e.mjs:120-288`;
+  `.github/workflows/web-deploy.yml`.
+- **Owns.** `e2e/**` except `e2e/snapshots/en/**` (conductor), `e2e/fake/strict.mjs`, `e2e/tools/**` and the
+  `e2e/tests/` files F2c adds, and the files later packages add under `e2e/screens/`, `e2e/fixtures/` and
+  `e2e/suites/` with their own names.
+- **What it builds.**
+  - `e2e/package.json` (exact versions: `playwright` 1.63.0, `prettier` 3.8.1, which the gate passes to the legal
+    tests as `LEGAL_PRETTIER`, `tooling.md` section 5; `pngjs` and `pixelmatch`; one `@expo-google-fonts/noto-*`
+    package per script class of DESIGN 6.2) and `e2e/.gitignore` (`node_modules/`, `out/`, `.cache/`,
+    `fake/schema.json`).
+  - `run.mjs` with `export` (cached by a hash of the app's inputs; runs `npm run i18n` with the test environment
+    first), `smoke`, `sweep`, `english`, `suite <name>` and `coverage`; options `--app`, `--locale` (repeatable),
+    `--width`, `--screens <glob>`, `--shard <i>/<n>`, `--workers <n>`. When `e2e/tools/schema.mjs` exists and a
+    migration is newer than `fake/schema.json`, it runs it first.
+  - The fake server, the PostgREST subset with every builder form the apps use, and `fake/realtime.mjs` (DESIGN
+    12.1). A fixture module exports `{ tables, rpc, storage, functions }`: rows per table, a handler per RPC `(args,
+    ctx) => result` (`ctx.user`, `ctx.now`), stored files, and Edge Function handlers. `fixtures/base.mjs` as DESIGN
+    12.1, with the names of DESIGN 1.9.
+  - Determinism as DESIGN 12.1: `en-ZA`, `Africa/Johannesburg`, `reducedMotion: 'reduce'`, `setFixedTime`, the ready
+    condition, full-height shots, `pixelmatch` at 0.1 after the listed masks.
+  - Every sweep records each screen's screenshot, visible text, dialogs (`page.on('dialog')`) and accessibility tree
+    (`ariaSnapshot()`).
+  - `checks/layout.mjs`, `checks/bidi.mjs` (DESIGN 11), `checks/fonts.mjs` and `fonts/fonts.conf` (DESIGN 12.1),
+    which `run.mjs` sets as `FONTCONFIG_FILE`.
+  - `e2e/screens/<app>/routes.mjs`: every route under `apps/<app>/src/app/` except the owner centre, opened by URL
+    with the base fixtures, in its default state. Area packages add further states in their own files.
+  - `run.mjs english --base <commit>`: exports the base commit from a `git worktree` (reusing `node_modules` when
+    `package-lock.json` is unchanged), sweeps the same screens in `en` on both, and fails on any text, dialog,
+    accessibility-tree or pixel difference not listed in the package's `english-changes/<id>.json`; `english --train`
+    reads the files of the train's packages and compares with `snapshots/en`; `english --write` (conductor) writes
+    them.
+  - `run.mjs coverage`: fails when a route file (not a layout, not the owner centre, not `+native-intent`) has no
+    screen state.
+  - `e2e/known.json`: layout failures today's screens already have, keyed by element (test id, or selector and text)
+    and check. The checks report them and do not fail on them.
+  - `e2e/suites/smoke.mjs` and `sweep.mjs`.
+- **Not.** `apps/**`, `site/**`, `i18n/**`, `supabase/**`, `scripts/**`, `.github/**`.
+- **Checks.**
+  - `node e2e/run.mjs smoke --app coach` and `--app client` pass on today's apps in `en`; a signed-in screen reaches
+    Realtime `SUBSCRIBED` with a clean console.
+  - `node e2e/run.mjs sweep --app coach --locale en` and the same for the client: every route at three widths, no
+    failure outside `known.json`; two runs give identical screenshots.
+  - `node e2e/run.mjs coverage` lists today's routes (62 coach, 50 client, counting `+not-found`) as covered.
+  - `node --test 'e2e/tests/**/*.test.mjs'`: the layout checks catch a planted page with sideways scroll, clipped
+    text, an outside request and a console error; the bidi check catches a planted unisolated value; the font check
+    catches a planted system font; the fake answers every builder form the apps use; duplicate fixture ids and RPC
+    names fail.
+  - `node e2e/run.mjs english --base <wave base>`: no difference (no app changed).
+- **Push.** `git push origin worldwide-f2a`.
+
+#### F2b. Database harness
+
+- **Goal.** Every migration applied to a throwaway Postgres 16 with a Supabase shim, and SQL tests run as real roles
+  (DESIGN 12.3).
+- **Read.** DESIGN 12.3, 15; `server-texts.md` sections 1 and 12; `supabase/RELEASE-B-DEPLOY.md`.
+- **Owns.** `supabase/tests/**`: `run.mjs`, `shim.sql`, `lib.sql` (`tests.ok`), `README.md`, `smoke.sql`.
+- **What it builds.** As DESIGN 12.3: the cluster under `runuser -u postgres --` when run as uid 0; the shim with the
+  roles, `auth.users` with every column a trigger or function reads, `auth.sessions`, `auth.uid()`, `jwt()` and
+  `role()`, `realtime.messages`, `realtime.send()` and `realtime.topic()`, `cron.job`, `cron.job_run_details`,
+  `cron.schedule()`, `cron.unschedule()`, `net.http_post()`, the `storage` tables and `storage.foldername()`; the two
+  `create extension` lines of `20261008170000_clean_expired_stories.sql:8-9` dropped while applying.
+- **Not.** `supabase/migrations/**`, `supabase/functions/**`.
+- **Checks.**
+  - `node supabase/tests/run.mjs`: the 40 migrations apply in name order, each in one transaction; `smoke.sql` passes:
+    every function granted to `authenticated` exists with its grants, `anon` is refused where today's grants refuse
+    it, `auth.uid()` follows `request.jwt.claims`, a signed-in person reads their own profile and calls
+    `record_terms`, and a sign-up insert into `auth.users` makes a profile through `on_auth_user_created`.
+  - It runs in under two minutes and leaves no process or folder behind.
+- **Push.** `git push origin worldwide-f2b`.
+
+#### F2d. The gate, the workflows and the pins
+
+- **Goal.** One gate script, the checks workflow, the tester build of the Android workflow, the Node pin and the first
+  legal pin (DESIGN 1.1, 8.1, 12.4).
+- **Read.** DESIGN 1.5, 8.1, 12.4, Appendix B; `tooling.md` sections 1 and 3; `.github/workflows/android-apps.yml`,
+  `android-check.yml`, `web-deploy.yml`.
+- **Owns.** `scripts/worldwide-gate.mjs`, `.github/workflows/worldwide-checks.yml`, `.nvmrc` (`22.23.4`),
+  `.github/workflows/android-apps.yml` (the `tester` input and what it switches only), `i18n/legal-pin.json` (first
+  version: this wave's base commit).
+- **What it builds.**
+  - The gate of DESIGN 12.4 with its five steps, `--train` and `--strict`, printing each step and its time; each step
+    skipped until its tool exists. The legal step runs `git diff --exit-code <pinned commit> --` on
+    `apps/*/src/components/legal/legal-content.ts`, `scripts/legal/content`, `scripts/legal/history` and
+    `scripts/legal/out`.
+  - The workflow of DESIGN 12.4: Node from `.nvmrc`; on `worldwide` the gate with `--train` and both Android builds as
+    `android-check.yml` does; on `worldwide-<id>` the gate, reporting only; on translation branches (`worldwide-gl-*`,
+    `-tr-*`, `-rv-*`, `-tf-*`, `-sf-*`, `-gt-*`, `-ni-*`) only `node i18n/tools/check.mjs --locale <l>`; `concurrency`
+    per branch with `cancel-in-progress: true`; the sweep report kept as an artifact.
+  - `android-apps.yml` gains a boolean input `tester`: when true, both apps are built with `EXPO_PUBLIC_I18N_PSEUDO=1`
+    and `EXPO_PUBLIC_I18N_ALL=1` set for `npm ci` and for an `npm run i18n` right before Gradle, the release job does
+    not run, and the APKs stay as files on the run (today's rule for runs off `main`, `android-apps.yml:15-16`).
+- **Not.** Everything the gate runs.
+- **Checks.** `node scripts/worldwide-gate.mjs` runs end to end, skipping what has not landed; with `--strict` it
+  fails on the skips; both workflows parse with `apps/coach/node_modules/yaml`; on the pinned commit the legal step
+  passes, and a planted change to `legal-content.ts` fails it.
+- **Push.** `git push origin worldwide-f2d`.
+
+### Wave 0.2: F2c, F3, F4 (parallel)
+
+#### F2c. The fake held to the real schema
+
+- **Goal.** The fake backend answers only what the real database has, and every call the apps make is one the fake
+  supports (DESIGN 12.1, "Held to the real schema").
+- **Read.** DESIGN 12.1, 12.3, 15.4; `tooling.md` section 7.
+- **Owns.** `e2e/fake/strict.mjs`, `e2e/tools/schema.mjs`, `e2e/tools/contract.mjs`,
+  `e2e/tests/{strict,contract}-*.test.mjs`, and in `e2e/fake/server.mjs` the lines that load `strict.mjs` only.
+- **What it builds.** `schema.mjs` applies the migrations through F2b's harness and writes the git-ignored
+  `e2e/fake/schema.json` (tables, columns, foreign keys, functions with their arguments). `strict.mjs` makes the fake
+  answer an unknown column with `42703` and an unknown function with `PGRST202`, and embeds from the foreign keys.
+  `contract.mjs` scans `apps/*/src` for builder, Auth, Storage and function calls and fails on a table, column or
+  function not in `schema.json`, or a call form the fake does not support; for each fixture RPC it seeds the harness
+  from the same fixture rows, runs the real function and compares the result's keys and types with the fake's.
+- **Not.** The rest of `e2e/**`; `supabase/**`.
+- **Checks.** `node supabase/tests/run.mjs`; `node e2e/tools/schema.mjs`; `node --test 'e2e/tests/**/*.test.mjs'`
+  (a planted unknown column and function are refused); `node e2e/tools/contract.mjs` passes on today's apps;
+  `node e2e/run.mjs smoke` for both apps; `node scripts/worldwide-gate.mjs`.
+- **Push.** `git push origin worldwide-f2c`.
+
+#### F3. Server language foundation and the error map
+
+- **Goal.** The first Release C migration (DESIGN 15.1, file 1) and the map from database refusals to keys (DESIGN
+  7.9).
+- **Read.** DESIGN 2.5, 7.3, 7.9, 7.10, 8.3, 15; `server-texts.md` sections 1, 2 and 12;
+  `supabase/migrations/20261011130000_terms.sql`; `supabase/migrations/20261011120000_round3.sql:2788-2878`;
+  `supabase/migrations/20261007160000_trainers_and_clients.sql:1-80`.
+- **Owns.** `supabase/migrations/20261203100000_release_c_language.sql`, `supabase/tests/release-c-language.sql`,
+  `i18n/tools/raises.mjs`, the first versions of `i18n/data/error-map.json` and `i18n/en/errors/server.json`,
+  `i18n/tests/raises-*.test.*`.
+- **raises.mjs.** `--write`: from migrations dated before `20261203000000`, every people-facing sentence (DESIGN 7.9;
+  the 15 developer-wording strings to `errors.server.generic`) with a note naming its functions, and for patterns
+  that capture a person's name two keys, with and without the name; from every migration, the English sentence of
+  each raise that carries `hint 'vt:<key>'`, under that key. Existing keys are kept from run to run. Owner-only
+  functions (DESIGN 7.10) are skipped. `--check`: fails when a migration dated `20261203000000` or later has a
+  people-facing raise without a `vt:` hint. `--check-map`: rebuilds the map in memory, compares it with the
+  committed files, and tests both keys of every name-capturing pattern with a name, an empty capture, `<NULL>` and
+  each stand-in of DESIGN 7.8. After this package, only the conductor runs `--write`.
+- **Not.** Existing migrations; `apps/**` (X1 wires `plainError` in Train 1).
+- **Checks.**
+  - `node supabase/tests/run.mjs`: the file applies after the 40; `release-c-language.sql` tests `set_my_language`
+    (newest choice wins, `p_chosen_at` clamped to `now()`, any well-formed tag taken, a malformed one refused with its
+    hint, only the caller's row), the sign-up trigger on `profiles` (well-formed metadata `locale` copied, malformed
+    ignored, profile still made, `handle_new_user` unchanged), `record_terms` with and without `locale` and `shown`
+    (an old payload answers exactly as before), `save_health_form_v2` (stores the locale, answers as v1), a form
+    signed with v2 in `zu` and then with v1 ending with `locale` null, the guard (the file stops with nothing changed
+    when `record_terms` differs), and grants.
+  - `node --test 'i18n/tests/**/*.test.*'`: the `%` patterns, the two-key patterns, the generic key, stable keys.
+  - `node i18n/tools/raises.mjs --check` and `--check-map`, `node i18n/tools/check.mjs`, `node
+    scripts/worldwide-gate.mjs`.
+- **Push.** `git push origin worldwide-f3`.
+
+#### F4 (WP0b). App runtime and the language picker
+
+- **Goal.** The i18n runtime in both apps (DESIGN 1.5, 1.6, 1.11, 1.12), the language gate, picker and Language page,
+  the offer card with peek bundles, storage on the phone and the account, switching and direction (DESIGN 2, 5.1,
+  5.2), the pre-paint `lang` and `dir` (9.1), the pseudo-locale and key-map switches of test builds (11), the native
+  config of DESIGN 2.7, and the apps' unit-test loader (12.2).
+- **Read.** DESIGN 1, 2, 5.1, 5.2, 9.1, 11, 12.1, 12.2, 15.4; `tooling.md` sections 6 to 9; `apps/*/AGENTS.md`.
+- **Owns** (both apps unless marked):
+  - New: `src/i18n/runtime.ts` (`t`, `fmt()`, `peek()`, `onLanguageChange(listener)`, `isRTL()`, `dirSign()`; no
+    React, React Native or Expo imports), `src/i18n/index.tsx` (re-exports the runtime; `<T>`, `useI18n` with
+    `setLanguage` and `setFormats`, the `Key` type), `src/i18n/provider.tsx`, `src/i18n/direction.tsx` (the web root's
+    `dir` and `lang`, `align()`, `langProps()`, the start check and the direction path of DESIGN 2.6),
+    `src/i18n/storage.ts` (the `voltrix.language` record and the rules of 2.4, 2.5 and 2.8; no `@/`, React Native or
+    Expo imports, so Node tests it), `src/i18n/restart.tsx` (the screen of DESIGN 2.6), `src/i18n/offline.ts` (a
+    function the provider calls after every language load; a no-op until W1), `src/app/language.tsx`,
+    `src/app/(app)/settings/language.tsx`, `src/components/language-list.tsx`, `src/components/language-offer.tsx`,
+    `metro.config.js` (Expo's default config plus the `i18n` asset extension), `tests/loader.mjs` (DESIGN 12.2),
+    `tests/language-*.test.ts`.
+  - Changed: `config/i18n.js` (identical; the `expo-localization` plugin, `supportedLocales` from the committed
+    `config/locales/*.json`, and "allow RTL" off natively; `expo.locales` comes with W1); `plugins/with-app-direction.js`
+    (new, identical, only if the installed `expo-localization` has no option that sets "allow" alone, DESIGN 2.7);
+    `eas.json` (`build.base.node` `22.23.4`, DESIGN 1.1); `package.json` and `package-lock.json` (`npx expo install
+    expo-localization`; scripts `"i18n": "node ../../i18n/tools/build.mjs --app <app>"`, `"postinstall": "npm run
+    i18n"`, `"test": "node --import ./tests/loader.mjs --test 'tests/**/*.test.ts'"`); `public/index.html` (the
+    pre-paint script only, `:24-34`); `src/app/_layout.tsx` (provider, the start check before the splash hides,
+    restoring `voltrix.navAfterReload`); `src/lib/settings.tsx` (loading, the remount key, `LocaleProvider` beside
+    `ThemeProvider`, DESIGN 1.12, 2.6, 5.2); `src/lib/root-gates.ts` (the gate, 2.1); `src/lib/settings-rows.ts` (the
+    Language row, and the units row's title "Units and formats", 2.3); `src/lib/auth.tsx` (`LANGUAGE_COLUMNS` as a new
+    first tier, adopting and sending the choice, 2.5); `src/app/(auth)/sign-up.tsx` (the `locale` metadata only);
+    `src/app/(app)/(tabs)/index.tsx` (the offer card only, 2.8); `src/app/(app)/_layout.tsx` (the Language page's
+    stack entry only).
+  - Outside the apps: `i18n/en/language/*.json`, the language steps of `e2e/suites/smoke.mjs`,
+    `e2e/suites/language.mjs`, `e2e/screens/*/language.mjs` (with a state where the fake answers `42703` for the
+    language columns), `e2e/fixtures/*-language.mjs` (with `set_my_language`), `docs/worldwide/english-changes/f4.json`
+    (the units row title, coach `settings-rows.ts:100-107`, client `:133-140`).
+- **Not.** `i18n/core/**` and `i18n/tools/**`; the formats page (F5); styles in screens (F6a to F6c); fonts (F7).
+- **Checks.**
+  - In both apps: `npm run i18n`, `npx tsc --noEmit`, `npx expo lint`, `npm test` (the loader resolves `@/` and
+    extensionless imports; storage rules: the newest choice wins; the epoch and today's look kept for existing
+    people; a phone with no formats takes the account's; a changed `systemLocale` never adopted, only offered; a
+    region-only change does nothing; unknown or hidden locales ignored; pseudo-locales never sent).
+  - `node e2e/run.mjs smoke` and `node e2e/run.mjs suite language` in `en`, `en-XA` and `ar-XB`, both apps: the gate
+    shows before sign-in with the browser's language preselected; choosing switches at once; the choice survives a
+    reload; Settings › Language; `ar-XB` mirrors at once on the web, the header's back chevron points right and the
+    wide-window sidebar sits on the right, and back; with `42703` for the language columns the app signs in with
+    today's profile and the Terms columns; in the client app a `/i/<code>?l=af` invite puts Afrikaans first in
+    Suggested.
+  - `npx expo config --json` in both apps shows `supportedLocales` and the direction setting.
+  - `node e2e/run.mjs english --base <wave base>`: only what `english-changes/f4.json` lists.
+  - `node scripts/worldwide-gate.mjs`.
+- **Push.** `git push origin worldwide-f4`.
+
+### Wave 0.3: F5, F6a, F6b, F6c, F7 (parallel)
+
+#### F5. Region formats
+
+- **Goal.** Today's core format helpers rebuilt on `fmt()` with their names and signatures kept; the Units and
+  formats page; phone numbers; money; time zones; the on-device check page (DESIGN 2.3, 4, 12.2).
+- **Read.** DESIGN 2.3, 2.8, 4, 12.2; `formats.md`, all of it.
+- **Owns.**
+  - Identical files: `src/lib/format.ts`, `src/lib/zones.ts` (with `zoneWorks()`, DESIGN 4.7), `src/lib/phone.ts`
+    (new, DESIGN 4.6).
+  - Both apps: `src/lib/units.ts`; `src/app/(app)/settings/units.tsx` (with the "Kept as before this update" line);
+    `src/app/i18n-check.tsx` (new: the golden vectors of `generated/checks.json` and `zoneWorks()`, pass or fail for
+    each; renders nothing unless `EXPO_PUBLIC_I18N_PSEUDO` is `1`); `src/components/settings-parts.tsx` (`UNITS`,
+    `LENGTHS` and `UnitPickers` only); `package.json` and `package-lock.json` (`npx expo install libphonenumber-js`);
+    `tests/format-*.test.ts`, `tests/phone-*.test.ts`.
+  - Coach: `src/lib/money.ts`, `src/lib/hours.ts`, `src/components/time-zone-sheet.tsx` (with "Times on this phone's
+    clock" where DESIGN 4.7 says).
+  - Outside the apps: `i18n/en/format/app.json` (every word these files make: "just now", "midnight", counted words),
+    `e2e/screens/*/formats.mjs`, `e2e/fixtures/*-formats.mjs`, `docs/worldwide/english-changes/f5.json`.
+- **Rules.** Every helper in these files keeps its export name and signature (`formats.md` appendix A). In English
+  with region `ZA` its output is byte for byte today's (DESIGN 4.1); "midnight" shows only on a 12-hour clock, which
+  only a person's choice turns on. `lib/format.ts` gains what the other packages need to rebuild the helpers in their
+  own files (`formats.md` A.1 and A.2: `lib/days.ts`, `lib/sessions.ts`, `lib/chat.ts`, `lib/food.ts` and the rest):
+  `duration`, `unitText`, `listText`, `relativeDay`, and the signed number of DESIGN 4.4. The places of `formats.md`
+  3.7 are fixed by the owners of those files.
+- **Not.** `src/i18n/**` (F5 uses `fmt()`, `useI18n().formats` and `setFormats`); every other `lib/` file.
+- **Checks.**
+  - `npm test` in both apps: for region `ZA` in English, every helper equals a golden table recorded from today's code
+    in the package's first commit; other locales against Node's `Intl` where a helper maps to a skeleton, with spaces
+    normalised (DESIGN 4.3); `parseNumber` and `parseMoney` with every example of DESIGN 4.4; phone parsing and
+    display for numbers from ZA, NG, GB, US, IN and EG; `waNumber`-style output for ZA numbers equal to today's.
+  - `node e2e/run.mjs sweep --screens 'formats*'` in `en`, `en-XA`, `ar-XB`: the page, with its example line following
+    every choice and the kept line for an existing person; `/i18n-check` in a test export shows every vector passing.
+  - `npx tsc --noEmit` and `npx expo lint` in both apps; `node e2e/run.mjs english --base <wave base>`: only what
+    `english-changes/f5.json` lists; `node scripts/worldwide-gate.mjs`.
+- **Push.** `git push origin worldwide-f5`.
+
+#### F6a. Right-to-left: identical files
+
+- **Goal.** Logical style keys, `DirIcon`, `LtrOnly`, signed animations, mirrored charts and logical scroll offsets in
+  the files identical in both apps; fixed sheets that use `Fonts` moved to `themed()` (DESIGN 5, 6.2).
+- **Read.** DESIGN 5, 6.2, 6.4; `tooling.md` section 11 and appendices A and B.
+- **Owns** (both copies): `src/components/dir.tsx` (new: `LtrOnly`, `DirIcon`, `logicalScroll()`, `scrollToStart()`),
+  `src/components/ui.tsx`, `chat-list.tsx`, `chips.tsx`, `comments-sheet.tsx`, `day-summary.tsx`, `email-code.tsx`,
+  `legal/terms-gate.tsx`, `legal/legal-reader.tsx`, `line-chart.tsx`, `reel-card.tsx`, `reel-view.tsx` (and its fixed
+  sheet, `:202,247,266`), `stories-row.tsx`, `v-mark.tsx`, `video-viewer.tsx`, `announcement-banner.tsx`;
+  `src/app/(app)/call.tsx`, `src/app/(app)/chat/[id].tsx`, `src/app/(app)/owner/_layout.tsx` (wraps only the owner
+  centre's `Stack`, `:56` on, in `LtrOnly`; nothing else of the owner centre changes); `e2e/suites/rtl.mjs`.
+- **Not.** Text (Train 1 extracts it); any file not listed.
+- **Checks** (the same for F6b and F6c, on their own files).
+  - `npx tsc --noEmit`, `npx expo lint` (no `voltrix/no-physical-sides` or `voltrix/no-static-fonts` warning left in
+    owned files), `npm test` (`logicalScroll` for Android, web and the identity on left-to-right).
+  - `node e2e/run.mjs suite rtl` (and `rtl-coach`, `rtl-client`) at three widths: the geometry of DESIGN 12.1 (an
+    element at x with width w in `en` sits at W − x − w, ±2 px, in `ar-XB`, except inside `LtrOnly`); no
+    `chevron-forward` glyph outside `LtrOnly`; the segmented pill and the toggle move the right way; charts run right
+    to left; the V mark, logos and email code boxes do not flip; the chips scroll the chosen chip into view.
+  - `node e2e/run.mjs english --base <wave base>`: no text and no pixel difference in `en`.
+  - `node scripts/worldwide-gate.mjs`.
+- **Push.** `git push origin worldwide-f6a`.
+
+#### F6b. Right-to-left: coach files
+
+- **Goal.** As F6a, in the coach app's own files.
+- **Owns** (coach): `src/app/(app)/_layout.tsx`, `(tabs)/_layout.tsx` (sidebar and the tab indicator in `LtrOnly`),
+  `(tabs)/programs.tsx`, `(tabs)/reels.tsx`, `(tabs)/calendar.tsx`, `(tabs)/index.tsx`, `clients/[id]/index.tsx`,
+  `exercises/index.tsx`, `programs/[id].tsx`, `stories/[author].tsx` (tap zones; the fixed sheet, `:402,465,503`),
+  `templates/[slug].tsx`, `workouts/[id].tsx`, `earnings.tsx`, `reel/[id].tsx`, all under `src/app/(app)/`;
+  `src/app/(auth)/index.tsx`; `src/components/auth-page.tsx`, `client-nutrition.tsx`, `client-overview.tsx`,
+  `client-plan.tsx`, `header-button.tsx`, `needs-you-row.tsx`, `row-action.tsx`, `session-form.tsx` (edge fades and
+  the scroll to the chosen time on `logicalScroll`), `session-row.tsx`, `visibility.tsx`, `day-pick-sheet.tsx`;
+  `e2e/suites/rtl-coach.mjs`.
+- **Checks.** As F6a.
+- **Push.** `git push origin worldwide-f6b`.
+
+#### F6c. Right-to-left: client files
+
+- **Goal.** As F6a, in the client app's own files.
+- **Owns** (client): `src/app/(app)/_layout.tsx`, `(tabs)/_layout.tsx`, `(tabs)/index.tsx`, `(tabs)/nutrition.tsx`,
+  `(tabs)/plan.tsx`, `(tabs)/reels.tsx`, `progress/index.tsx`, `stories/[author].tsx` (tap zones; the fixed sheet,
+  `:414,477,515`), `workouts/[id].tsx`, `workouts/live.tsx`, `workouts/log/[id].tsx`, `reel/[id].tsx`, all under
+  `src/app/(app)/`; `src/app/(auth)/index.tsx`; `src/components/auth-page.tsx`, `day-strip.tsx` (scroll to the chosen
+  day and loading near the end on `logicalScroll`), `elapsed-clock.tsx`, `exercise-card.tsx`, `plan-video.tsx`,
+  `today-card.tsx`, `waiting-sheet.tsx`, `day-switcher.tsx`, `trainer-week.tsx`; `e2e/suites/rtl-client.mjs` (with
+  the test that the day strip asks for no more days when it first draws in `ar-XB`).
+- **Checks.** As F6a.
+- **Push.** `git push origin worldwide-f6c`.
+
+#### F7. Scripts and fonts
+
+- **Goal.** Type per script, the Arabic heading and Urdu fonts, the web subsets, the coverage tool and the width
+  factors (DESIGN 6).
+- **Read.** DESIGN 6, 9.2; `tooling.md` section 10.
+- **Owns.**
+  - Both apps: `src/constants/theme.ts` (`applyScript`, which rebuilds `Type` and `Fonts`, and `scriptInfo`),
+    `assets/fonts/**` (new files and `SOURCES.md`), `public/fonts/**`, `public/index.html` (the font declarations
+    only), `src/i18n/provider.tsx` (the `applyScript` and font-loading calls only), `src/app/scripts-check.tsx` (new:
+    every script class in headings and body; renders nothing unless `EXPO_PUBLIC_I18N_PSEUDO` is `1`).
+  - Identical files: `src/constants/fonts.ts`, `src/constants/fonts.web.ts`.
+  - Outside the apps: `i18n/tools/fonts.mjs` (reads exemplar characters from `i18n/node_modules/cldr-misc-full`
+    after `npm ci --prefix i18n`), `i18n/locales.json` (the `fonts` field only), `i18n/tests/fonts-*.test.*`,
+    `e2e/suites/scripts.mjs`.
+- **Fetching fonts.** `npm pack <package>@<exact version>` into a scratch folder outside the repository, for
+  `@expo-google-fonts/noto-kufi-arabic`, `@expo-google-fonts/noto-nastaliq-urdu`, `@fontsource/noto-kufi-arabic`,
+  `@fontsource/noto-nastaliq-urdu`, `@fontsource/inter` and `@fontsource/chakra-petch`; copy only the files DESIGN 6.3
+  names, with their licences; record versions and file hashes in `SOURCES.md`. No package is added to the apps.
+- **Not.** `src/components/ui.tsx` (X1 uses `scriptInfo()` there in Train 1); `site/**` (W1 copies the new subsets).
+- **Checks.**
+  - `node --test 'i18n/tests/**/*.test.*'`: the character-map reader on every shipped font; the coverage table.
+  - `node i18n/tools/fonts.mjs --budget`: Noto Kufi Arabic 600 and 700 under 1 MB together, Noto Nastaliq Urdu 400 and
+    700 under 1.5 MB (else only the lighter weight ships, DESIGN 6.3).
+  - `node e2e/run.mjs suite scripts` in `ar-XB` and `en-XA`, and `/scripts-check` in a test export: every script class
+    draws in the intended font (`checks/fonts.mjs`), without clipping, no uppercase where DESIGN 6.2 says no; after a
+    switch to Urdu, reels and stories draw in Noto Nastaliq Urdu.
+  - `npx tsc --noEmit`, `npx expo lint`; `node e2e/run.mjs english --base <wave base>`: no difference in `en`;
+    `node scripts/worldwide-gate.mjs`.
+- **Push.** `git push origin worldwide-f7`.
+
+## How an extraction package works (Trains 1 to 3)
+
+Every X, C and K package does the same steps in its own files, in this order.
+
+- **Read** (every extraction package): DESIGN 1, 4.3 to 4.11, 5.6, 6.4, 7.8, 7.9 and 10; its areas in
+  `coach-texts.md` or `client-texts.md`; `formats.md` appendix A for the helpers its files define and call;
+  `tooling.md` appendices A and B for its files.
+- **Not** (every extraction package): any file not in its list, in particular `src/i18n/**`, the format core
+  (`lib/format.ts`, `lib/zones.ts`, `lib/units.ts`, `lib/phone.ts`, coach `lib/money.ts` and `lib/hours.ts`), other
+  packages' catalogues, the owner centre and `legal-content.ts`. A needed change there goes to the conductor.
+
+1. **Screens first.** A first commit adds the package's screen states to `e2e/screens/<app>/<area>.mjs` and their
+   data to `e2e/fixtures/<app>-<area>.mjs` (rule 9): every page, sheet, empty state, error and banner the owned files
+   draw, reached by URL and by actions on `testID`s. It changes no app code. `node e2e/run.mjs sweep --screens
+   '<area>*' --locale en` must pass on it.
+2. **Texts to catalogues.** Every user-visible English text of the owned files, accessibility labels and hints, alert
+   and confirm texts included, goes into the package's catalogues (DESIGN 1.2 to 1.4): whole sentences, never pieces;
+   a `plural` wherever a count shows (no comparison with a number choosing a text, DESIGN 10.2); `select` where a
+   sentence changes with a kind; a `code` argument for every value from a closed set (pay methods, kinds, weekdays,
+   1.9); numbers as arguments, never digits in the text (4.4); dates formatted inside the message, relative times as
+   `{when, relative}` (4.3); a `{@key}` reference where a sentence quotes another label (1.3); `note` on every
+   message with arguments or of three words or fewer; `fit` on every message; `max` where a width is fixed; `ltr` for
+   phone numbers, codes, email addresses and URLs; `name` for people's names.
+3. **Code to keys.** Each text becomes `t()` or `<T>`; module constants hold keys (DESIGN 1.6); providers keep keys or
+   codes; text that leaves the app (share text, clipboard, WhatsApp, calendar) uses `t.plain()`.
+4. **Formats and server words.** The format helpers defined in owned files (`formats.md` appendix A) are rebuilt on
+   `fmt()` and `lib/format.ts` with their signatures kept; the places of `formats.md` section 3.7 in owned files
+   compare dates or parts, not formatted text; database sentences and stand-in words are compared as keys (DESIGN
+   7.8, 7.9), and each place that compares one gets a unit test that reads the sentences from the migrations through
+   `error-map.json` and asserts the key the code compares.
+5. **No warnings left.** No `voltrix/*` warning remains in owned files. `// i18n-ignore: <reason>` is only for text
+   that is not language (a brand name inside a URL, a test value).
+
+Checks of every extraction package, besides its own:
+
+- In both apps: `npm run i18n`, `npx tsc --noEmit`, `npx expo lint`, `npm test`; `npx eslint --max-warnings 0
+  <owned files>`.
+- `node i18n/tools/check.mjs`; `node i18n/tools/literals.mjs --check`, and `--file` gives 0 for every owned file;
+  `node i18n/tools/provenance.mjs --base <train base> --files <owned files>`.
+- `node e2e/run.mjs sweep --screens '<area>*'` in `en`, `en-XA` and `ar-XB` at the three widths: no layout failure
+  outside `e2e/known.json`; in `en-XA` every unaccented text is an argument, a brand name, or text from a file another
+  package owns (named in the package's report); in `ar-XB` `checks/bidi.mjs` passes (DESIGN 11).
+- `node e2e/run.mjs english --base <train base>`: no text, dialog, accessibility-tree or pixel difference in `en`
+  except what `docs/worldwide/english-changes/<id>.json` lists.
+- `node scripts/worldwide-gate.mjs --strict`.
+- **Push:** `git push origin worldwide-<id>`, then the handover of rule 12.
+
+In the lists below, "Harness `<area>`" means `e2e/screens/<app>/<area>.mjs` and `e2e/fixtures/<app>-<area>.mjs` for
+each app the package touches, and every package also owns `docs/worldwide/english-changes/<id>.json` and
+`docs/worldwide/reports/<id>.md`.
+
+## Train 1. Shared screens, server texts, web (parallel: X1, X2, X3, X4, X5, V1, V2, W1)
+
+The identical files (changed in both apps the same way), the Edge Functions and their migrations, and the web shell,
+invite page, store and permission texts. Before Train 2, the conductor checks that `i18n/twins.json` still lists every
+file identical in both apps.
+
+#### X1. Shared blocks, account, holds and app errors
+
+- **Goal.** The texts of the shared building blocks, account pieces, hold screens and the not-found page; the
+  not-available page for people who are not owners (DESIGN 5.4); hold reasons by code and English mail subjects with
+  codes (DESIGN 7.5); the error lookup of DESIGN 7.9 inside `plainError`; `fitFont` and `StatStrip` by script and
+  grapheme (DESIGN 6.4); uppercase and hyphenation in the shared `Text` (DESIGN 6.2, 6.4).
+- **Read.** DESIGN 5.4, 6.2, 6.4, 7.5, 7.8, 7.9; `coach-texts.md` areas 1 and 15 and "Files shared byte-for-byte";
+  `client-texts.md` the same; `server-texts.md` sections 1.1, 1.2, 2 and 4.
+- **Owns.** Identical files: `src/components/ui.tsx`, `sheet.tsx`, `sticky-footer.tsx`, `toast.tsx`, `chips.tsx`,
+  `count-badge.tsx`, `avatar.tsx` (initials by grapheme, DESIGN 4.11), `email-code.tsx`, `change-email.tsx`,
+  `hold-screen.tsx`, `sign-out-others.tsx`, `verified-badge.tsx`, `not-available.tsx` (new); `src/lib/account-status.tsx`,
+  `auth-links.ts`, `biometrics.ts`, `biometrics.web.ts`, `confirm.ts`, `device.ts`, `device.web.ts`, `leave-guard.ts`,
+  `links.ts`, `email-mode.ts`, `invite-code.ts`, `error-lookup.ts` (new: the lookup order of DESIGN 7.9 over
+  `error-map.json`, with no `@/` imports, so Node tests it); `src/app/+not-found.tsx`, `src/app/hold.tsx`,
+  `src/app/(auth)/_layout.tsx`, `src/app/(app)/owner/_layout.tsx` (the answer to someone who is not an owner,
+  `:41-53`, only: it renders `not-available.tsx`). Both apps: `src/lib/errors.ts`, `tests/errors-*.test.ts`,
+  `tests/hold-*.test.ts`. Catalogues: `i18n/en/shared/blocks.json`, `shared/account.json`, `shared/hold.json` (one
+  sentence per `reason_code`), `errors/app.json`. Harness `blocks`.
+- **Size.** About 136 strings in the identical files, 51 in the two `errors.ts`, 17 hold reasons and the not-available
+  page: about 210; about 5,000 lines.
+- **Also.** `plainError(error, fallback = TRY_AGAIN)` keeps its signature (coach `lib/errors.ts:89`, client `:77`)
+  and finds words in the order of DESIGN 7.9; an exported English constant passed as `fallback` is translated inside
+  (rule 6). The request-gate marker and Auth's English (`AUTH`, coach `errors.ts:12-37`) and `CODES` (`:41-53`) become
+  keys; an error with `code: 'timeout'` maps to its own key. The hold screen shows the reason code's sentence first
+  and `ban.reason` below under "Note from Voltrix" with `langProps('en')`; its email subjects stay English with
+  `[hold-suspended]`, `[hold-blocked]` and `[my-information]` (`hold-screen.tsx:157-160,215`). Its dates use `fmt()`,
+  and its `toDateString()` comparisons compare dates (`formats.md` 4.1). The shared `Text` upper-cases in JavaScript
+  on Android when the phone's language is `tr` or `az` and keeps the original as the accessibility label, and sets
+  `android_hyphenationFrequency="normal"` on body and long texts in every language except English.
+- **Push.** `git push origin worldwide-x1`.
+
+#### X2. Legal chrome and short legal texts
+
+- **Goal.** DESIGN 8: the legal screens' own words; the note that the English is the agreement; the documents inside
+  `LtrOnly` with `langProps('en')`; `i18n/en/legal/short.json` from `scripts/legal`; the `legalShort` display
+  (`english` or `summary`, with the marker of DESIGN 8.2); `TermsPayload` sending `locale` and `shown`.
+- **Read.** DESIGN 8, 15.1 (file 1); `legal-site-store.md` sections 1 and 2 and "For the design";
+  `scripts/legal/README.md`.
+- **Owns.** Identical files: `src/components/legal/legal-document.tsx`, `legal-reader.tsx`, `terms-gate.tsx`,
+  `terms-notes.tsx`, `update-app.tsx`; `src/components/privacy-policy.tsx`, `community-rules.tsx`; `src/lib/terms.tsx`,
+  `gate-events.ts`; `src/app/terms.tsx`, `src/app/(app)/settings/legal/[doc].tsx`,
+  `src/app/(app)/settings/privacy-policy.tsx`, `src/app/(app)/rules.tsx`. Also `scripts/legal/build.mjs` and
+  `scripts/legal/lib/**` (the `short.json` output only), `scripts/legal/README.md`, new test files under
+  `scripts/legal/tests/` (`short.test.mjs`); `i18n/en/legal/short.json` (written by `node scripts/legal/build.mjs`),
+  `i18n/en/legal/chrome.json`. Harness `legal`.
+- **Size.** 88 strings in the legal chrome and about 50 generated short texts; about 2,400 lines.
+- **Also.** `scripts/legal/content/**`, `scripts/legal/history/**`, `scripts/legal/out/**` and `legal-content.ts` do
+  not change by one byte: `scripts/legal/build.mjs --check`, `scripts/legal/tests/build.test.mjs:15-36` (not edited)
+  and the gate's legal pin (DESIGN 8.1) hold that. The new test requires every text of `short.json` to equal its
+  string in `legal-content.ts`. The version date (`lib/terms.tsx:81-105`, `versionDate` at `:100`) uses `fmt()`. The
+  sentence pieces of `legal-site-store.md` "For the design" item 9 become whole sentences; document names in the
+  chrome become keys (item 10).
+- **Push.** `git push origin worldwide-x2`.
+
+#### X3. Chat and calls
+
+- **Goal.** The texts of chat, calls and the chat list; stand-in words (DESIGN 7.8); call control labels with `max`
+  (DESIGN 6.4).
+- **Read.** DESIGN 6.4, 7.8, 7.9; `coach-texts.md` area 9; `server-texts.md` sections 1.2 and 6.
+- **Owns.** Identical files: `src/app/(app)/call.tsx`, `src/app/(app)/chat/[id].tsx`, `src/components/call-view.tsx`,
+  `call-view.web.tsx`, `chat-list.tsx`; `src/lib/call-page.ts`, `calls.ts`, `chat-photo.ts`, `chat.ts`, `ring.ts`,
+  `stand-ins.ts` (new: recognises the server's stand-in words in the fields DESIGN 7.8 names and gives the key of the
+  no-name sentence; no `@/` imports). Both apps: `tests/stand-ins.test.ts`, `tests/call-keys.test.ts`. Catalogue
+  `i18n/en/shared/chat.json`. Harness `chat`.
+- **Size.** 145 strings; 3,214 lines.
+- **Also.** `lib/chat.ts:276-277` compares dates, not "Today" and "Yesterday"; the helpers `dayLabel` (`:262`),
+  `shortWhen` (`:274`), `formatSeconds` (`:201`) and `callLabel` (`:210`) are rebuilt on `fmt()`; the call pattern
+  of `server-texts.md` section 1.2 (`call.tsx:573`) compares keys, with its unit test.
+- **Push.** `git push origin worldwide-x3`.
+
+#### X4. Reels, stories, comments and reports
+
+- **Goal.** The texts of the social pieces both apps share, compact counts (DESIGN 4.4), and report reasons by key
+  (DESIGN 7.7).
+- **Read.** DESIGN 4.4, 7.7, 7.8; `coach-texts.md` area 10.
+- **Owns.** Identical files: `src/components/comments-sheet.tsx`, `likers-sheet.tsx`, `post-menu.tsx`,
+  `reel-card.tsx`, `reel-view.tsx`, `report-sheet.tsx`, `share-sheet.tsx`, `stories-row.tsx`, `video-viewer.tsx`,
+  `on-video-button.tsx`; `src/lib/media-cache.ts`, `share-reel.ts`, `social.ts`. Both apps: `tests/social-*.test.ts`.
+  Catalogues `i18n/en/shared/social.json` and `i18n/en/content/reportReasons.json` (one entry per code of
+  `REPORT_REASONS`, `lib/owner-rules.ts:203-232`, with `stored` set to the code). Harness `social`.
+- **Size.** About 150 strings; about 3,700 lines.
+- **Also.** `compactCount` (`lib/social.ts:41-46`) becomes `fmt().number(n, 'compact')`, and the counts it feeds
+  become `{n, number, compact}` arguments with `compact` plurals; English stays byte for byte. The report sheet shows
+  `content.reportReasons.<code>` and the English label for an unknown code, and uses its own key instead of
+  `NOT_READY` (`report-sheet.tsx:14,52`); `lib/owner.ts` and `lib/owner-rules.ts` do not change. A shared reel is
+  recognised by `shared_reel` (`lib/social.ts:37-38`), not by the stored "🎬 Reel" text. The share pattern
+  (`share-sheet.tsx:73`) compares keys, with its unit test.
+- **Push.** `git push origin worldwide-x4`.
+
+#### X5. Notifications, notices, food and the calendar link
+
+- **Goal.** The texts of notification settings and prompts, the push and reminder channels in the app language,
+  each phone's formats sent to its device row (DESIGN 7.2), Messages from Voltrix rendered from `kind` and `ref`
+  (DESIGN 7.5), announcements' frame, food logging pieces with food search in the person's language and region
+  (DESIGN 4.10) and default meal names (DESIGN 7.7), day summaries and charts, and the calendar link page.
+- **Read.** DESIGN 2.6 (step 6), 4.4, 4.8, 4.10, 7.2, 7.5, 7.6, 7.7; `coach-texts.md` areas 2, 4, 5 and 14;
+  `server-texts.md` sections 4 and 9.
+- **Owns.** Identical files: `src/components/announcement-banner.tsx`, `notices-list.tsx`,
+  `notification-settings.tsx`, `push-ask.tsx`, `reminder-offer.tsx`, `barcode-scanner.tsx`, `day-summary.tsx`,
+  `food-sheet.tsx`, `line-chart.tsx`, `calendar-link-page.tsx`; `src/lib/notices.tsx`, `app-active.ts`, `news.ts`,
+  `food.ts` (with `mealName()`), `calendar-link.ts`, `push-choices.ts`, `push-rules.ts`, `push.ts`, `push.web.ts`;
+  `src/app/(app)/settings/notifications.tsx`, `src/app/(app)/settings/messages.tsx`. Each app's own copy (they
+  differ): `src/lib/push-app.ts`, `src/lib/notify.ts`, `src/lib/notify.web.ts`. Both apps: `tests/food-*.test.ts`,
+  `tests/notices-*.test.ts`. Catalogues `i18n/en/shared/notify.json`, `shared/notices.json`, `shared/food.json`,
+  `shared/calendarLink.json`. Harness `notify`.
+- **Size.** About 300 strings with 37 notice sentences; about 4,300 lines.
+- **Also.** The store-build swaps of `lib/notices.tsx:56-75` become keys. `onLanguageChange()` resets `channelsReady`
+  (`lib/push.ts:93-147`) and `channelReady` (`lib/notify.ts`, coach `:11-22`) and calls `setNotificationChannelAsync`
+  again with the same ids and the new names; it reschedules the local reminders; and `lib/push.ts` calls
+  `set_push_device_formats` with the device id `register_push_device` returned (`:188`), after registering and after
+  each change of language or formats (falling back to nothing on `PGRST202`). `push-app.ts`'s constants
+  (`CHANNEL_NAMES`, `:9-16`, and the rest) hold keys. Quiet hours show in the person's hour cycle
+  (`lib/push-rules.ts:131-134`). Food: the number helpers (`lib/food.ts:191-214`) use `fmt()`; the kJ input stays
+  (`:311-317`); meal names are translated and their hours unchanged (`:45-51`); search and names follow DESIGN 4.10;
+  `mealName()` shows a stored name matching `^Meal \d+$` as `shared.food.mealDefault`. `day-summary.tsx:118` stops
+  cutting "g" off formatted text; `dayTitle` (`lib/food.ts:242`) and `line-chart.tsx`'s own `shortDate` (`:35`) use
+  `fmt()`. The relative times in `calendar-link-page.tsx:224` and `notices-list.tsx:98` become `{when, relative}`
+  (DESIGN 4.3).
+- **Push.** `git push origin worldwide-x5`.
+
+#### V1. Push words and the calendar feed
+
+- **Goal.** DESIGN 7.2 and 7.4, and migration 2 of DESIGN 15.1.
+- **Read.** DESIGN 4.1, 7.1, 7.2, 7.4, 15; `server-texts.md` sections 3, 6 and 9;
+  `supabase/migrations/20261012090000_round4_notifications.sql:42-60,418-839,864-926,1071-1138`;
+  `supabase/functions/send-push/send.ts`, `apns.ts`; `supabase/functions/calendar-feed/feed.ts`.
+- **Owns.** `supabase/migrations/20261203110000_release_c_push_calendar.sql`,
+  `supabase/tests/release-c-push-calendar.sql`, `supabase/functions/send-push/**` (in `send.ts` only the `localize`
+  call at the top of `sendOne`, `:287`, before the platform branch, `:289-292`; new `localize.ts` and
+  `localize.test.ts`), `supabase/functions/calendar-feed/**` (`feed.ts`; new `feed.test.ts`),
+  `i18n/en/server/push.json`, `i18n/en/server/calendar.json`.
+- **Size.** 69 push strings and 9 calendar texts; `push_render` (about 420 lines of SQL) re-created.
+- **Not.** `apps/**`; `supabase/functions/send-email/**` (V2); other migrations; `i18n/core/**` (it uses F1b's
+  `serverPrefs` and F1a's packs).
+- **Checks.**
+  - `node supabase/tests/run.mjs`: golden `push_render` output for every kind, recorded before the change: `data`
+    byte for byte the same, `i18n` added with the device's, the account's and the country's formats, dates in `args`
+    as ISO timestamps with the zone; `set_push_device_formats` changes only the caller's own device and refuses a
+    malformed object; `calendar_feed_v2` facts and grants (service role only); the guard stops the file when
+    `push_render` differs.
+  - `node i18n/tools/build.mjs --functions`, then `node --test 'supabase/functions/**/*.test.ts'`: `localize` with a
+    null locale or null formats gives exactly the golden English `data` words and today's look for every kind; `en`
+    with formats sent by an `en-US` phone gives that phone's look; another language through its pack; an unknown or
+    hidden locale gives English; an `ios` item through `applePayload` carries the translated title and body; `i18n`
+    is gone from what is sent; the chat preview cut at 300 graphemes; `feed.ts` in English writes today's calendar
+    text; `PGRST202` falls back to `calendar_feed`.
+  - `node i18n/tools/raises.mjs --check`; `node scripts/worldwide-gate.mjs --strict`.
+- **Push.** `git push origin worldwide-v1`.
+
+#### V2. Emails and content shown by key
+
+- **Goal.** DESIGN 7.3 and 7.7, and migration 3 of DESIGN 15.1.
+- **Read.** DESIGN 7.3, 7.7, 8.2, 15; `server-texts.md` sections 7, 8 and 10;
+  `supabase/migrations/20261007170000_exercises_and_workouts.sql:10-60,117-167`;
+  `supabase/migrations/20261010120000_round2.sql:1134-1201,1621-1890`; `supabase/functions/send-email/handler.ts`,
+  `index.ts`.
+- **Owns.** `supabase/migrations/20261203120000_release_c_content.sql`, `supabase/tests/release-c-content.sql`,
+  `supabase/functions/send-email/**` (the profile read with the service role key, 1.5 seconds at most, the metadata
+  fallback), `i18n/en/server/email.json`, `i18n/en/content/exercises.json`, `content/templates.json`,
+  `content/health.json`. Identical files: `src/lib/health.ts` (questions by key) and `src/lib/content.ts` (new:
+  `exerciseName(row)`, `templateTexts(slug)` for the `p_texts` of `use_voltrix_template_v2`, `healthQuestion(key,
+  fallback)`, which returns the server's English with `english: true` until the language's `healthNative` is true).
+  Both apps: `tests/content-*.test.ts`.
+- **Size.** 40 email strings, 132 exercise and template texts, 8 health questions.
+- **Not.** The apps' screens (C3, C5, C6, K2 and K4 use `lib/content.ts` later); `supabase/functions/send-push/**` and
+  `calendar-feed/**` (V1); other migrations; the 50 exercises' English names (DESIGN 7.7).
+- **Checks.**
+  - `node supabase/tests/run.mjs`: the 50 keys set where `trainer_id is null`, a seeded trainer exercise named
+    "Barbell squat" keeping a null key, and the file stopping with nothing changed when a library name is missing;
+    `use_voltrix_template_v2` writes the passed texts field by field and English where one is missing, with v1's
+    result and grants.
+  - A test reads the seed migrations and requires each catalogue `text` to equal the server's English exactly.
+  - `node --test 'supabase/functions/**/*.test.ts'`: `handler.test.ts` keeps its English assertions (`:105`,
+    `:187-205`) and adds a right-to-left language, a plural, the profile read timing out, and the metadata fallback;
+    `npm test` in both apps (`healthQuestion` in English until `healthNative`).
+  - `node i18n/tools/raises.mjs --check`; `node scripts/worldwide-gate.mjs --strict`.
+- **Push.** `git push origin worldwide-v2`.
+
+#### W1. Web shell, invite page, store and permission texts
+
+- **Goal.** DESIGN 9.1 to 9.4 and Appendix C, beyond the pre-paint script F4 added.
+- **Read.** DESIGN 6.3, 9, Appendix C; `legal-site-store.md` sections 3 to 5 and "For the design" items 12 to 17.
+- **Owns.** Both apps: `public/sw.js`, `public/index.html` (the comment at `:8` only), `src/i18n/offline.ts` and
+  `src/i18n/offline.web.ts` (new), `config/i18n.js` (`expo.locales` from `config/locales/*.json`).
+  `.github/workflows/web-deploy.yml` (the `_headers` rule for `/assets/src/i18n/generated/bundles/*` and `i18n/**` in
+  the paths). Generators: `i18n/tools/lib/targets/site.mjs`, `store.mjs`, `native.mjs` (Appendix C). Site:
+  `site/src/invite.js`, `site/src/site.css`, `site/build.mjs` (the font list, `:24-31`), `site/lib/pages.mjs` (the
+  invite page's language list, and the support and delete-account steps, `:336-356,414-420,454`, only),
+  `site/tests/invite-core.test.mjs`, the invite part of `site/tests/e2e.mjs`, new files under `site/tests/`,
+  `site/README.md`. Store and scripts: `store/check.mjs`, `store/README.md`, `scripts/play-publish.mjs` (uploading
+  the listings), `scripts/tests/play-publish.test.mjs`, `scripts/tests/web-app.test.mjs`.
+  Catalogues: `i18n/en/site/invite.json` (the English of today's `site/src/i/l/en.json`), `i18n/tr/af/site/invite.json`
+  and `i18n/tr/ar/site/invite.json` (seeded from today's files, `by: "review"`), `i18n/en/store/listing.json` and
+  `i18n/en/store/whatsNew.json` (the English of the `play` fields of `store/listings/en.json` and of
+  `store/whats-new/en.txt`), `i18n/en/native/permissions.json` (from `apps/*/app.json:35-81`). The first outputs of
+  `node i18n/tools/build.mjs --site --store --native`. Test `i18n/tests/native-locales.test.mjs` (Expo's writer on
+  every generated file, DESIGN 9.4).
+- **Size.** About 100 strings; about 2,800 lines.
+- **Not.** `i18n/tools/*.mjs` and `i18n/core/**`; the apps' screens; `site/` pages other than the lines named;
+  `site/tests/legal.test.mjs`; `apps/*/public/manifest.webmanifest` (stays English, DESIGN 9.1);
+  `store/listings/en.json` and `store/whats-new/en.txt`.
+- **Also.** After each language load the app posts the offline page's texts, `lang` and `dir` to the service worker
+  (DESIGN 9.1). `invite.js` matches languages through `index.json`'s `aliases` (so `zh-TW` finds `zh-Hant`); the `rtl`
+  list gains `ps` and `ckb`; `:lang()` rules stop uppercase and letter spacing for the scripts of DESIGN 6.2's
+  no-uppercase rows. The invite messages quote the client app's button and tab through `{@key}` references. Today's
+  `af` and `ar` invite files stay as they are until those languages are visible (DESIGN 9.2). The support and
+  delete-account steps name each icon and its place, and say that labels are quoted as they read in English.
+- **Checks.** `npm test --prefix site`; `node site/tests/e2e.mjs`; `node --test scripts/tests/*.test.mjs`; `node
+  store/check.mjs`; `node i18n/tools/build.mjs --site --store --native --check` (English's store files reproduced);
+  the escaping test; `npx expo config --json` in both apps; a web export in `ar-XB` whose service worker serves the
+  offline page with `dir="rtl"`; `web-deploy.yml` parses with `apps/coach/node_modules/yaml` and its `_headers` step
+  writes the bundle rule; `node scripts/worldwide-gate.mjs --strict`.
+- **Push.** `git push origin worldwide-w1`.
+
+## Train 2. Coach screens (parallel: C1 to C7, O1)
+
+Coach-only files and coach copies of files that differ between the apps. Area numbers are those of `coach-texts.md`.
+Each package owns the coach catalogues named, `i18n/en/coach/<area>.json`, and the harness `<area>` for the coach app.
+
+#### C1. Start, sign-in, set-up, subscription and clients (areas 1 and 3)
+
+- **Owns** (`apps/coach/`): `src/app/_layout.tsx`, `src/app/connecting.tsx`, `src/app/new-password.tsx`,
+  `src/app/update-pending.tsx`, `src/app/wrong-app.tsx`; `src/app/(auth)/index.tsx`, `sign-in.tsx`, `sign-up.tsx`,
+  `forgot-password.tsx`; `src/app/(setup)/index.tsx`, `src/app/(paywall)/index.tsx`; `src/app/(app)/subscribe.tsx`,
+  `src/app/(app)/(tabs)/clients.tsx`, `src/app/(app)/clients/new.tsx`; `src/components/app-lock.tsx`,
+  `app-status.tsx`, `auth-page.tsx`, `client-form.tsx`, `invite-sheet.tsx`, `logo.tsx`, `person-sheet.tsx`,
+  `subscribe-view.tsx`; `src/lib/access.ts`, `auth.tsx`, `clients.ts`, `root-gates.ts`, `save-error.ts`,
+  `store-build.ts`, `whatsapp.ts`; `tests/whatsapp-*.test.ts`, `tests/sheet-keys.test.ts`. Catalogues
+  `coach/start.json`, `coach/clients.json`. Harness `start`.
+- **Size.** 327 strings, 29 files, 3,792 lines.
+- **Also.** The invite sheet gains "Message language" (DESIGN 9.2), set to the trainer's app language at first; the
+  WhatsApp invite (`lib/whatsapp.ts:130-179`) is written in that language from its peek bundle with `t.plain()`, and
+  its link carries `?l=<language>` (`:121-125`); `waNumber` (`:53-79`) on `lib/phone.ts` with the trainer's country;
+  `trialLeft` (`lib/access.ts:62`) and `freeDaysLeft` (`:15`) as catalogue plurals; initials by grapheme
+  (`lib/clients.ts:37-39`, DESIGN 4.11); the relative time in the person sheet (`person-sheet.tsx:190`) as `{when,
+  relative}` (DESIGN 4.3); the person and invite sheets compare refusal keys (`server-texts.md` section 1.2), with
+  the unit test of extraction step 4; `addFailure` and `saveError` through the lookup of DESIGN 7.9.
+- **Push.** `git push origin worldwide-c1`.
+
+#### C2. Home, messages, needs-you, news, requests and the app frame (areas 2, 9, 14 and 15)
+
+- **Owns** (`apps/coach/`): `src/app/(app)/_layout.tsx` (header titles), `(tabs)/_layout.tsx` (tab labels; the tab
+  bar sized to the longest translated label, DESIGN 6.4), `(tabs)/index.tsx`, `(tabs)/messages.tsx`, `needs-you.tsx`,
+  `news.tsx`, `requests.tsx`, all under `src/app/(app)/`; `src/components/header-button.tsx`, `join-call.tsx`,
+  `needs-you-row.tsx`, `request-rows.tsx`, `request-sheet.tsx`, `row-action.tsx` (fixed width becomes a maximum with
+  an ellipsis), `update-row.tsx`; `src/lib/chat-live.tsx`, `chat-role.ts`, `needs-you.ts`, `requests.ts`, `rpc.ts`,
+  `screen-fresh.ts`, `update-words.ts`; `tests/request-keys.test.ts`. Catalogues `coach/home.json`,
+  `coach/frame.json`. Harness `home`.
+- **Size.** About 255 strings, 21 files, about 4,100 lines.
+- **Also.** The greeting's hour boundaries stay (`(tabs)/index.tsx:88-93`); the home shortcuts sized to the longest
+  label (`:126,997`); `waitedFor` (`lib/needs-you.ts:89`) on `fmt()`; "Asked {when, relative}" in the request sheet
+  (`request-sheet.tsx:141`, DESIGN 4.3); the request sheets compare keys (`request-sheet.tsx:22-28`), with the unit
+  test of extraction step 4. `lib/push-app.ts`, `lib/notify.ts` and `lib/notify.web.ts` are X5's.
+- **Push.** `git push origin worldwide-c2`.
+
+#### C3. Client records (area 4)
+
+- **Owns** (`apps/coach/`): `src/app/(app)/clients/[id]/index.tsx`, `clients/[id]/health.tsx`, `nutrition/check.tsx`,
+  `nutrition/scan.tsx`, all under `src/app/(app)/`; `src/components/client-habits.tsx`, `client-nutrition.tsx`,
+  `client-overview.tsx`, `client-plan.tsx`, `client-progress.tsx`, `client-training-log.tsx`, `doctor-ok-sheet.tsx`,
+  `photo-viewer.tsx`; `src/lib/client-data.ts`, `client-health.ts`, `nutrition.ts`, `overview.ts`, `photo.ts`,
+  `plans.ts`, `progress.ts`. Catalogues `coach/records.json`, `coach/nutrition.json`. Harness `records`.
+- **Size.** About 610 strings, 19 files, about 6,100 lines (the largest; split `client-overview.tsx` and
+  `client-plan.tsx` into separate commits).
+- **Also.** Health answers shown with `healthQuestion(key)` (`lib/content.ts`): in English with `langProps('en')`
+  under the translated line of DESIGN 7.7 until the language's `healthNative`; meals shown with `mealName()`
+  (DESIGN 7.7), still saved as "Meal N" (`client-nutrition.tsx:136-138`); "Daily calories should be between {min,
+  number} and {max, number}." (`:131`, DESIGN 4.4); the signed progress change (`client-progress.tsx:76`) with the
+  sign option; `daysLabel` (`lib/plans.ts:39`) and `durationLabel` (`lib/progress.ts:204`) as catalogue plurals and
+  units; "Client since {since, date, monthYear}", which a translation may write with `monthYearGenitive` (DESIGN
+  1.9).
+- **Push.** `git push origin worldwide-c3`.
+
+#### C4. Calendar, sessions, booking and reminders (area 5)
+
+- **Owns** (`apps/coach/`): `src/app/(app)/(tabs)/calendar.tsx`, `clients/[id]/sessions.tsx`, `sessions/[id].tsx`,
+  `sessions/new.tsx`, `settings/booking.tsx`, `settings/calendar.tsx`, all under `src/app/(app)/`;
+  `src/components/booking-preview-sheet.tsx`, `day-pick-sheet.tsx`, `hours-sheet.tsx`, `lengths-sheet.tsx`,
+  `repeat-sheet.tsx`, `scope-sheet.tsx`, `session-form.tsx`, `session-row.tsx`, `to-mark-sheet.tsx`;
+  `src/lib/booking-rules.ts`, `days.ts`, `plan-dates.ts`, `reminders.ts`, `repeat-rules.ts`, `repeats.ts`,
+  `sessions.ts`; `tests/session-keys.test.ts`. Catalogues `coach/calendar.json`, `coach/booking.json`. Harness
+  `calendar`.
+- **Size.** About 500 strings, 22 files, about 5,500 lines.
+- **Also.** The places of `formats.md` 3.7 at `sessions/[id].tsx:601`, `settings/booking.tsx:302` and
+  `session-row.tsx:109-112`; the session sheet's `startsWith` (`sessions/[id].tsx:92`) compares keys, with the unit
+  test of extraction step 4; week strips and month grids start on `fmt().firstDay()` (DESIGN 4.8); start times
+  (`lib/sessions.ts:75-78`) in the person's hour cycle, stored values unchanged; session-time columns sized from a
+  formatted sample (DESIGN 6.4); weekdays passed as codes `mon` to `sun` in "every {weekday}" sentences, so a
+  translation may `select` on them (DESIGN 1.9); `repeatLabel` (`lib/repeat-rules.ts:37`), `weekdayName` (`:42`),
+  `formatTime` and `formatDay` (`lib/sessions.ts:136,141`), and `dayMonth`, `weekdayDayMonth` and `weekdayOf`
+  (`lib/days.ts:9-20`) on `fmt()`; `leadLabel` (`lib/reminders.ts:34`) as a plural; "Session" and "Busy" through
+  `lib/stand-ins.ts`; "Times on this phone's clock" in the Calendar header when `zoneWorks()` is false (DESIGN 4.7);
+  local reminders rescheduled through `onLanguageChange()`.
+- **Push.** `git push origin worldwide-c4`.
+
+#### C5. Money and exercises (areas 6 and 8)
+
+- **Owns** (`apps/coach/`): `src/app/(app)/clients/[id]/money.tsx`, `earnings.tsx`, `owed.tsx`,
+  `settings/prices.tsx`, `exercises/index.tsx`, `exercises/new.tsx`, all under `src/app/(app)/`;
+  `src/components/exercise-usage-sheet.tsx`, `mark-paid-sheet.tsx`, `pack-sheet.tsx`, `paid-on.tsx`, `pay-sheet.tsx`,
+  `price-field.tsx`, `price-sheet.tsx`, `sell-pack-sheet.tsx`; `src/lib/earnings.ts`, `pack-rules.ts`, `packs.ts`,
+  `paid.ts`. Catalogues `coach/money.json`, `coach/exercises.json`. Harness `money`.
+- **Size.** About 340 strings, 18 files, about 3,600 lines.
+- **Also.** Pay methods pass as a `code` argument (`cash`, `card`, `eft`), never as their English label
+  (`pay-sheet.tsx:95,133,160`, DESIGN 1.9); `earnings.tsx:226` stops splitting `monthYear` text (`formats.md` 3.7)
+  and its local `rangeLabel` (`:67-73`) uses `fmt().timeRange` or a date interval; built-in exercises shown with
+  `exerciseName(row)` and the library sorted by the shown name with the core's collator (DESIGN 4.9, 7.7).
+- **Push.** `git push origin worldwide-c5`.
+
+#### C6. Programs, workouts and templates (area 7)
+
+- **Owns** (`apps/coach/`): `src/app/(app)/(tabs)/programs.tsx`, `programs/[id].tsx`, `programs/new.tsx`,
+  `templates/[slug].tsx`, `workouts/[id].tsx`, `workouts/new.tsx`, all under `src/app/(app)/`;
+  `src/components/add-to-plan-sheet.tsx`, `days-form.tsx`, `give-program-sheet.tsx`, `stepper.tsx`,
+  `workout-video.tsx`; `src/lib/programs.ts`, `templates.ts`, `workout-videos.ts`, `workouts.ts`. Catalogue
+  `coach/programs.json`. Harness `programs`.
+- **Size.** 394 strings, 15 files, 4,373 lines.
+- **Also.** Template pages from `content.templates.<slug>.*`; "Use this template" calls `use_voltrix_template_v2` with
+  `templateTexts(slug)` and falls back to `use_voltrix_template` on `PGRST202` (DESIGN 15.4); `daysLabelShort`,
+  `weeksLabel` (`lib/programs.ts:101-110`) and `templateSubtitle` (`lib/templates.ts:75`) as catalogue plurals.
+- **Push.** `git push origin worldwide-c6`.
+
+#### C7. Reels, posts, stories, profile and Settings (areas 10 and 11)
+
+- **Owns** (`apps/coach/`): `src/app/(app)/(tabs)/reels.tsx`, `posts/new.tsx`, `reel/[id].tsx`,
+  `stories/[author].tsx`, `settings/index.tsx`, `settings/account.tsx`, `settings/appearance.tsx`,
+  `settings/help.tsx`, `settings/privacy.tsx`, `settings/profile.tsx`, all under `src/app/(app)/`;
+  `src/components/delete-account.tsx`, `profile-editor.tsx`, `settings-parts.tsx` (all but F5's units parts),
+  `visibility.tsx`; `src/constants/theme.ts` (the accent names, `:10-59`, only); `src/lib/location.ts`, `media.ts`,
+  `posts.ts`, `settings-rows.ts`, `settings.tsx`, `specialties.ts`, `visibility.ts`. Catalogues `coach/settings.json`,
+  `coach/social.json`, `i18n/en/content/specialties.json` (with `stored`, DESIGN 7.7). Harness `settings`.
+- **Size.** 263 strings, 22 files, about 4,100 lines.
+- **Also.** `settings-parts.tsx:68` stops lowercasing `trialLeft()` inside a sentence (`formats.md` 3.7): a whole
+  sentence with its own plural; `timeAgo` (`lib/posts.ts:69`) on `fmt()`; `lib/location.ts:30` throws an error with
+  `code: 'timeout'` instead of `'Timed out'` (DESIGN 7.9); specialties shown by key for a known stored value, free
+  text as typed.
+- **Push.** `git push origin worldwide-c7`.
+
+#### O1. Announcement translations (decision 20)
+
+- **Goal.** DESIGN 7.6 and migration 4 of DESIGN 15.1.
+- **Read.** DESIGN 7.6, 15; `server-texts.md` section 5;
+  `supabase/migrations/20261015090000_owner_centre.sql:1527-1565,3262`.
+- **Owns.** `supabase/migrations/20261203130000_release_c_announcements.sql`,
+  `supabase/tests/release-c-announcements.sql`; identical files `src/components/owner/announcements.tsx` (the form's
+  "Add a translation", in English), `src/lib/owner.ts` (`ownerSaveAnnouncementTranslations` added; nothing else),
+  `src/components/announcement-banner.tsx` (the `current_announcements_v2` call, `current_announcements` on
+  `PGRST202`); harness `announcements` in both apps.
+- **Not.** The rest of the owner centre; `lib/owner-rules.ts`; the banner's texts (X5's keys).
+- **Checks.** `node supabase/tests/run.mjs` (the owner-only function refuses everyone else; v2 returns the caller's
+  language when present, English otherwise; v1 unchanged); `npm test`, `npx tsc --noEmit`, `npx expo lint` in both
+  apps; `node e2e/run.mjs sweep --screens 'announcements*'` in `en` and `ar-XB`; `node scripts/worldwide-gate.mjs
+  --strict`.
+- **Push.** `git push origin worldwide-o1`.
+
+## Train 3. Client screens (parallel: K1 to K5)
+
+Client-only files and client copies of files that differ between the apps. Area numbers are those of
+`client-texts.md`. Each package owns the client catalogues named, `i18n/en/client/<area>.json`, and the harness
+`<area>` for the client app.
+
+#### K1. Start, sign-in, invites and Home (areas 1 and 2)
+
+- **Owns** (`apps/client/`): `src/app/_layout.tsx`, `src/app/+native-intent.ts`, `src/app/new-password.tsx`,
+  `src/app/i/index.tsx`, `src/app/i/[...code].tsx`; `src/app/(auth)/index.tsx`, `sign-in.tsx`, `sign-up.tsx`,
+  `forgot-password.tsx`; `src/app/(app)/_layout.tsx`, `(app)/(tabs)/_layout.tsx`, `(app)/(tabs)/index.tsx`;
+  `src/components/answer-notice.tsx`, `app-lock.tsx`, `auth-page.tsx`, `invite-paste.tsx`, `link-invite.tsx`,
+  `to-start.tsx`, `today-card.tsx`; `src/lib/auth.tsx`, `install-referrer.ts`, `install-referrer.web.ts`,
+  `invite-link.ts`, `pending-invite.ts`, `root-gates.ts`, `today.ts`, `visits.ts`. Catalogues `client/start.json`,
+  `client/home.json`. Harness `start`.
+- **Size.** 253 strings, 27 files, 4,515 lines.
+- **Also.** The tab labels keep today's English ("Nutrition" becomes "Food" only at the freeze, DESIGN 14); the Home
+  email fit (`(tabs)/index.tsx:1065-1066`) uses the script factor (DESIGN 6.4); the relative time on Home
+  (`(tabs)/index.tsx:812`) as `{when, relative}` (DESIGN 4.3).
+- **Push.** `git push origin worldwide-k1`.
+
+#### K2. Plan and workouts (areas 3 and 4)
+
+- **Owns** (`apps/client/`): `src/app/(app)/(tabs)/plan.tsx`, `workouts/[id].tsx`, `workouts/history.tsx`,
+  `workouts/live.tsx`, `workouts/log/[id].tsx`, all under `src/app/(app)/`; `src/components/elapsed-clock.tsx`,
+  `exercise-card.tsx`, `plan-video.tsx`, `rest-timer.tsx`; `src/lib/active-workout.ts`, `plan-dates.ts`, `plan.ts`,
+  `rest-timer.ts`, `save-video.ts`, `save-video.web.ts`, `serial.ts`, `workout-log.ts`, `workout-videos.ts`. Catalogue
+  `client/workouts.json`. Harness `workouts`.
+- **Size.** 308 strings, 18 files, 5,205 lines.
+- **Also.** Exercise names with `exerciseName(row)` where a row has a key; `daysLabel` (`lib/plan.ts:129`),
+  `durationLabel` (`lib/workout-log.ts:138`), `weekdayOf` (`lib/plan-dates.ts:34`) and the rest timer's words on
+  `fmt()` and catalogue plurals; the relative time on the plan (`(tabs)/plan.tsx:826`) as `{when, relative}`.
+- **Push.** `git push origin worldwide-k2`.
+
+#### K3. Booking, sessions and trainers (areas 5 and 6)
+
+- **Owns** (`apps/client/`): `src/app/(app)/book.tsx`, `sessions.tsx`, `settings/trainer/[id].tsx`,
+  `trainers/[id].tsx`, `trainers/index.tsx`, all under `src/app/(app)/`; `src/components/ask-sheet.tsx`,
+  `cancelled-notice.tsx`, `day-strip.tsx`, `invite-card.tsx`, `invite-code-sheet.tsx`, `picker-sheet.tsx`,
+  `session-row.tsx`, `session-sheet.tsx`, `trainer-circle.tsx`, `trainer-week.tsx`, `waiting-sheet.tsx`;
+  `src/lib/book-times.ts`, `booking.ts`, `location.ts`, `reminders.ts`, `sessions.ts`, `trainer-week.ts`, `trainers.ts`;
+  `tests/booking-keys.test.ts`. Catalogues `client/booking.json`, `client/trainers.json`. Harness `booking`.
+- **Size.** 383 strings, 23 files, 5,180 lines.
+- **Also.** `session-row.tsx:79` stops splitting `dayMonthShort` text (`formats.md` 3.7); the booking time sent as
+  `'HH24:MI'` (`book.tsx:555`) is parsed and shown in the person's hour cycle; the booking patterns
+  (`lib/booking.ts:219-223`) compare keys, with the unit test of extraction step 4; `bookLabel` and `cancelLabel`
+  (`lib/book-times.ts:36,43`) as plurals (no `minutes === 1440` text choice, `:45-47`); part-of-day labels translated
+  with the hours unchanged (`:21-31`); `isPhoneNumber` (`lib/trainers.ts:296-316`) on `lib/phone.ts` with the format
+  region; the trainer sorts (`lib/trainers.ts:86,129,139`) through the core's cached collator (DESIGN 4.9);
+  `distanceLabel` (`:61`) in km or miles by the weight unit (DESIGN 4.4); `yearsLabel` (`:65`) and `durationWords`
+  (`lib/trainer-week.ts:263`) as plurals; the relative time on a trainer's page (`trainers/[id].tsx:490`) as
+  `{when, relative}`; "Times on this phone's clock" in the trainer week when `zoneWorks()` is false (DESIGN 4.7);
+  `lib/location.ts:30` throws an error with `code: 'timeout'` (DESIGN 7.9); `leadLabel` (`lib/reminders.ts:33`) as a
+  plural and local reminders rescheduled through `onLanguageChange()`.
+- **Push.** `git push origin worldwide-k3`.
+
+#### K4. Food, habits, health and progress (areas 7, 8 and 12)
+
+- **Owns** (`apps/client/`): `src/app/(app)/(tabs)/nutrition.tsx`, `habits.tsx`, `health.tsx`, `nutrition/custom.tsx`,
+  `nutrition/scan.tsx`, `nutrition/search.tsx`, `progress/check-in.tsx`, `progress/index.tsx`, `progress/photos.tsx`,
+  all under `src/app/(app)/`; `src/components/day-switcher.tsx`, `photo-viewer.tsx`, `scale-choice.tsx`,
+  `seen-by.tsx`; `src/lib/habits.ts`, `my-health.ts`, `nutrition.ts`, `photo.ts`, `progress.ts`. Catalogues
+  `client/food.json`, `client/progress.json`. Harness `food`.
+- **Size.** 360 strings, 18 files, 5,242 lines.
+- **Also.** The health form shows `healthQuestion(key)`: in English with `langProps('en')` under the translated line
+  of DESIGN 7.7 until the language's `healthNative`; it saves with `save_health_form_v2` and the language the
+  questions were shown in (`en` while English), falling back to `save_health_form` on `PGRST202` (DESIGN 8.3, 15.4).
+  Meals the trainer did not name show with `mealName()` (DESIGN 7.7). The signed changes
+  (`progress/index.tsx:85`, `habits.tsx:239`) use the sign option (DESIGN 4.4).
+- **Push.** `git push origin worldwide-k4`.
+
+#### K5. Chats tab, reels, Settings and the rest (areas 9, 10, 11, 14, 15 and 16)
+
+- **Owns** (`apps/client/`): `src/app/(app)/(tabs)/chats.tsx`, `(tabs)/reels.tsx`, `posts/new.tsx`, `reel/[id].tsx`,
+  `stories/[author].tsx`, `settings/index.tsx`, `settings/account.tsx`, `settings/appearance.tsx`,
+  `settings/calendar.tsx`, `settings/help.tsx`, `settings/privacy.tsx`, `settings/profile.tsx`, all under
+  `src/app/(app)/`; `src/components/delete-account.tsx`, `join-call.tsx`, `logo.tsx`, `settings-parts.tsx` (all but
+  F5's units parts); `src/constants/theme.ts` (the accent names only); `src/lib/chat-live.tsx`, `chat-role.ts`,
+  `days.ts`, `media.ts`, `posts.ts`, `rpc.ts`, `settings-rows.ts`, `settings.tsx`, `supabase.ts`. Catalogues
+  `client/settings.json`, `client/social.json`. Harness `settings`.
+- **Size.** About 215 strings, 27 files, about 4,650 lines.
+- **Also.** `dayMonth`, `weekdayDayMonth`, `relativeDay`, `weekdayLetter` and `clockTime` of `lib/days.ts`
+  (`:9-33`) and `timeAgo` (`lib/posts.ts:68`) on `fmt()`; the invite count on the Chats tab (`(tabs)/chats.tsx:60,63`)
+  as a plural. `lib/push-app.ts`, `lib/notify.ts` and `lib/notify.web.ts` are X5's.
+- **Push.** `git push origin worldwide-k5`.
+
+## Train 4. English freeze (DESIGN 14)
+
+Starts after Train 3 has merged and `node scripts/worldwide-gate.mjs --train --strict` passes. Nothing is translated
+before this train ends. Four waves, each merged by the conductor before the next starts.
+
+### Wave 4.0: FZ-g
+
+#### FZ-g. The English glossary
+
+- **Goal.** `i18n/glossary/en.json` (DESIGN 13.2): about 150 terms, each with a definition, where it shows, and the
+  English word every catalogue uses for it; the names that stay as they are.
+- **Read.** DESIGN 13.2, 14; every `i18n/en/**` catalogue; `coach-texts.md` "Names that stay as they are" (`:756`).
+- **Owns.** `i18n/glossary/en.json`.
+- **Not.** Any catalogue: where two catalogues use different words for one thing, the glossary names the word to keep
+  and lists the keys that differ, for the reviews of wave 4.1.
+- **Checks.** The file parses; every term names at least one key where it shows; `node i18n/tools/check.mjs`.
+- **Push.** `git push origin worldwide-fz-g`.
+
+### Wave 4.1: FZ-a, FZ-b, FZ-c, FZ-s (parallel)
+
+#### FZ-a, FZ-b, FZ-c. English review
+
+- **Goal.** One review of every English message (DESIGN 14): the wording defaults of `DECISIONS.md:60-62` (real
+  plurals, curly apostrophes, "midnight" on 12-hour clocks, "Bank transfer" instead of EFT, "Paid in cash" and "Paid by
+  card", "Final week", short header titles, "{count} characters left", "5 years of experience"); the glossary's word
+  for each term; a `note` on every message with arguments or of three words or fewer, `fit` everywhere, `max` where
+  widths are fixed, `select` where a sentence changes with a kind, `code` arguments for closed sets; numbers as
+  arguments (the English check of DESIGN 13.3); `{@key}` references wherever a sentence quotes a label.
+- **Owns.**
+  - FZ-a: `i18n/en/{shared,errors,content,format,language,native,server,site,store}/**` and
+    `i18n/en/legal/chrome.json`, except the generated `i18n/en/errors/server.json` and `i18n/en/legal/short.json`
+    (binding English); `docs/worldwide/english-changes/fz-a.json`.
+  - FZ-b: `i18n/en/coach/**`; `docs/worldwide/english-changes/fz-b.json`.
+  - FZ-c: `i18n/en/client/**`, including the client tab "Food" (client `app/(app)/(tabs)/_layout.tsx:128-142`);
+    `docs/worldwide/english-changes/fz-c.json`.
+- **Not.** Any code file; the glossary; the `text` of a `content` message whose English must equal a stored or server
+  value (V2's test; DESIGN 7.7), which gets notes only.
+- **Checks.** `node i18n/tools/check.mjs` and `--locale en`; `node e2e/run.mjs english --base <wave base>` lists
+  exactly the changes in the package's `english-changes` file; `node scripts/worldwide-gate.mjs --strict`.
+- **Push.** `git push origin worldwide-fz-a` (and `-fz-b`, `-fz-c`).
+
+#### FZ-s. Pseudo-locale sweeps
+
+- **Goal.** Every screen of both apps in `en-XA` and `ar-XB` at the three widths (DESIGN 11, 14), with key-map runs
+  listing the keys each screen shows.
+- **Owns.** `docs/worldwide/freeze/defects.md` (each defect: screen, width, locale, file and line, and the package that
+  fixes it: FX-a for identical files, FX-b for coach files, FX-c for client files), `docs/worldwide/freeze/unused.md`
+  (catalogue keys no screen showed, each marked "used off screen" with the place, or "unused").
+- **Checks.** `node e2e/run.mjs coverage` passes; every route of `e2e/screens/*/routes.mjs` and every area state was
+  run, in shards; the report lists the run's totals and times.
+- **Push.** `git push origin worldwide-fz-s`.
+
+### Wave 4.2: FX-a, FX-b, FX-c (parallel)
+
+- **Goal.** Fix the code defects of `docs/worldwide/freeze/defects.md`: text not from a catalogue, text cut short,
+  layouts that do not stretch to the `en-XA` budgets, sides that do not mirror, arguments not isolated; remove the keys
+  marked "unused".
+- **Owns.** FX-a: the identical files `defects.md` assigns to it (both copies) and additions to
+  `i18n/en/shared/**`; FX-b: the coach files and additions to `i18n/en/coach/**`; FX-c: the client files and
+  additions to `i18n/en/client/**`; each also `docs/worldwide/english-changes/fx-<x>.json` (every addition and change
+  listed) and the catalogue entries it removes.
+- **Checks.** The extraction checks for the screens it touched; each fixed defect re-run in its locale and width.
+- **Push.** `git push origin worldwide-fx-a` (and `-fx-b`, `-fx-c`).
+
+### Wave 4.3: FZ-lock
+
+- **Goal.** Lock English (DESIGN 14).
+- **Owns.** `i18n/en.lock.json` (written by `node i18n/tools/check.mjs --lock`), `i18n/en-changes.json` (an empty
+  list), `i18n/groups.json` (groups of 300 to 800 messages made of whole catalogue files, the same groups for every
+  language; a distinct English text counts in the group of its first occurrence), `apps/*/eslint.config.js` (the six
+  `voltrix` rules at `error`), `docs/worldwide/ENGLISH-CHANGES.md` (every entry of
+  `docs/worldwide/english-changes/*.json`, grouped by screen, for Ryan).
+- **Checks.** `node i18n/tools/check.mjs` in its locked mode (notes required; unused keys as errors in `shared`,
+  `coach`, `client`, `language`, `errors.app` and `format.app`, minus `dynamic` keys); `node i18n/tools/check.mjs
+  --locale en`; `node i18n/tools/literals.mjs --check` with every count 0 in scope, except `i18n-ignore` lines with a
+  reason; `npx expo lint` with no problem in both apps; `node scripts/worldwide-gate.mjs --train --strict`.
+- **Push.** `git push origin worldwide-fz-lock`. The conductor then publishes `ENGLISH-CHANGES.md` as a private page
+  for Ryan (DESIGN 16).
+
+## Trains 5 to 8. Translation waves A to D (DESIGN 13)
+
+Train 5 is wave A (10 languages), Train 6 wave B (20), Train 7 wave C (36), Train 8 wave D (32) (DESIGN 13.1). Each
+wave runs the steps below in order; within a step the packages run in parallel, and the conductor merges after each
+step (conductor steps 1 to 6). `<l>` is a language code, `g<n>` a group of `i18n/groups.json`; package ids join them
+(`tr-zu-g3`). After the freeze, a change to English goes through `i18n/en-changes.json` only (DESIGN 14).
+
+Every translation package reads DESIGN 1.2, 1.3, 1.9, 13, `i18n/glossary/<l>.json`, `i18n/style/<l>.md` and each
+message's `note`, `fit` and `max`; uses the friendly "you", polite for `ja`, `ko` and `hi` (decision 15); keeps
+brand names as they are; touches nothing outside its "Owns" cell (no code, no English, no other language); runs the
+checks in its row rather than the whole gate, which the conductor runs after each step's merge; and hands over by rule
+12. CI runs only `node i18n/tools/check.mjs --locale <l>` on these branches (DESIGN 12.4).
+
+| Step | Package | Goal | Owns | Checks |
+|---|---|---|---|---|
+| 1 | `gl-<wave>-<n>`, up to five languages each | Glossary and style guide (DESIGN 13.2), with the language's constructions for named people and for names that would need an affix (DESIGN 1.9) | `i18n/glossary/<l>.json`, `i18n/style/<l>.md` for its languages | `node i18n/tools/check.mjs --glossary <l>`: every term of `glossary/en.json` has an entry; the style guide has every section DESIGN 13.2 lists |
+| 2 | `tr-<l>-g<n>` | Translate the group's messages, `by: "mt"` | `i18n/tr/<l>/<the group's files>` | `node i18n/tools/check.mjs --locale <l> --group <n>`: no error |
+| 3 | `rv-<l>-g<n>` | Review every message of the group against English and its note: meaning, grammar, tone, terms, gender-free constructions; edits nothing | `i18n/review/<l>/g<n>.json` (key, problem, suggestion, severity) | every message of the group read; the file parses |
+| 4 | `tf-<l>-g<n>` | Apply accepted findings, record why any other is rejected, clear or record every warning; `by: "review"` | the group's files and the dispositions in `i18n/review/<l>/g<n>.json` | no error; every finding and warning has a disposition |
+| 5 | `sr-<l>-<app>` | Look at every screen in the language: clipped or overflowing text, wrong glyphs, mixed directions, English left over, bad line breaks | `i18n/review/<l>/screens-<app>.json`, `i18n/review/<l>/layout-<app>.json` (problems that need code) | `node e2e/run.mjs sweep --app <app> --locale <l>` with the harness's fonts (DESIGN 12.1), at 360 px, and at three widths for a right-to-left language; every screen looked at |
+| 6 | `sf-<l>` | Shorten or reword what the screenshot reviews found | `i18n/tr/<l>/**`, dispositions in `screens-*.json` | step 4's checks for the whole language |
+| 6 | `cf-<wave>` | Fix the layout problems of the wave's `layout-*.json` in code, English unchanged | the code files the conductor names from those files | the extraction checks for the screens touched |
+| 7 | `gt-<l>` | The gate: every check, every review read | `i18n/status/<l>.json` (`node i18n/tools/check.mjs --status <l> --write`) | the status fields of DESIGN 13.6 hold |
+
+- Before step 2, the conductor gives each translator the group's files and the glossary; after step 2's merge it runs
+  `node i18n/tools/build.mjs --memory` for the wave's languages, so every repeated English text carries one
+  translation into step 3 (DESIGN 13.4).
+- Right-to-left languages (`ps` and `ckb` in wave B; `ar`, `he`, `fa` and `ur` in wave D) can pass on the web; they
+  stay hidden on phones until REL-3 (DESIGN 13.6). No language shows on phones before REL-3's on-device check page
+  passes (Appendix B item 11).
+- After step 7's merge: `node i18n/tools/build.mjs --site --store --native`, `node scripts/worldwide-gate.mjs --train
+  --strict`, and a short report for Ryan as a private page: which languages passed, which stay hidden and why, with
+  screenshots (DESIGN 16).
+- Wave A only, after its gate: **KIT-A** (`node i18n/tools/kit.mjs`) makes the checking kits of DESIGN 13.5 in
+  `i18n/kits/<l>/`: for the 10 South African languages other than English the short legal texts, the 8 health
+  questions with their answer choices and every message with a `name` argument; and the whole app for `zu`, `af` and
+  `xh`. It owns `i18n/kits/**` except returned CSVs; check: every kit opens and its CSV has every message of its scope.
+  The conductor hands the kits to Ryan (Needs Ryan, item 2).
+- When a checker's CSV comes back: **NI-<l>** commits it as `i18n/kits/<l>/returned-<date>.csv` and applies it with
+  `by: "native"` (owns that file and `i18n/tr/<l>/**` for the kit's keys); `node i18n/tools/check.mjs --locale <l>`
+  confirms that every `native` mark is backed by a committed CSV. Then `gt-<l>` runs again and sets `legalShort` to
+  `summary` once that language's short legal texts are all `native`, and `healthNative` to true once its health
+  questions are (DESIGN 8.2, 13.5).
+- Size: about 9 groups per language, so about 31 packages per language (9 translate, 9 review, 9 fix, 2 screenshot
+  reviews, 1 screenshot fix, 1 gate): about 3,040 for the 98 languages, plus 21 glossary batches, 4 code fixers and
+  KIT-A.
+
+## Train 9. Sweeps and release
+
+#### REL-1. Full sweep and release report
+
+- **Goal.** Every screen of both apps on the final `worldwide`: every visible language at 360 px, and `en-XA`,
+  `ar-XB` and the right-to-left languages at the three widths, in shards (DESIGN 12.1); `node
+  scripts/worldwide-gate.mjs --train --strict`; a release report for Ryan as a private page (DESIGN 16).
+- **Owns.** `docs/worldwide/release/report.md`.
+- **Checks.** No failure outside `e2e/known.json`; any finding becomes a follow-up package the conductor names, and
+  REL-1 runs again after it.
+- **Push.** `git push origin worldwide-rel-1`.
+
+#### REL-2. Deploy file
+
+- **Goal.** `supabase/RELEASE-C-DEPLOY.md` (DESIGN 15.3), in the style of `supabase/RELEASE-B-DEPLOY.md`: a read-only
+  preflight in SQL (Release B's migrations present on live; `record_terms` and `push_render` checksums as the guards
+  expect; each of the 50 library exercise names found exactly once where `trainer_id is null`), the md5 of each of the
+  four files, then in order: the migrations; `node i18n/tools/build.mjs --functions`; `send-push`, `calendar-feed`
+  and `send-email`; the web apps; the Android apps; and a roll-back line for each step.
+- **Owns.** `supabase/RELEASE-C-DEPLOY.md`.
+- **Checks.** The preflight and the four migrations run on the local harness (`node supabase/tests/run.mjs`) give the
+  answers the file expects; every md5 matches.
+- **Push.** `git push origin worldwide-rel-2`.
+
+#### REL-3. Phone check with Ryan
+
+- **Goal.** Appendix B of DESIGN on a real Android phone, with the tester APK: the conductor starts `android-apps.yml`
+  on `worldwide` with `tester` on (`gh api -X POST
+  repos/{owner}/{repo}/actions/workflows/android-apps.yml/dispatches -f ref=worldwide -f 'inputs[tester]=true'`) and
+  gives Ryan the run's APKs; about 30 minutes of his time (Needs Ryan, item 4).
+- **Owns.** `docs/worldwide/release/phone-check.md` (each item of Appendix B, its answer and what it decided),
+  `i18n/status/rtl-phone.json`, and the `visibleOnPhones` field of every status file.
+- **Checks.** Every item of Appendix B answered. Item 11 passed, or no language other than English gets
+  `visibleOnPhones` and REL-4 waits for a fix. A right-to-left language gets `visibleOnPhones` only when items 1 to 7
+  passed (and item 8 for `ur`); a language whose script fails item 9 gets `visibleOnPhones: false`. `node
+  scripts/worldwide-gate.mjs --strict`; the conductor's merge then rebuilds the phone outputs (conductor step 3).
+- **Push.** `git push origin worldwide-rel-3`.
+
+#### REL-4. Release (the only step that touches live)
+
+- **Goal.** Release C live, under Ryan's rule of 2026-11-04 (`DECISIONS.md:13`): when a release is done and tested,
+  put it live and update his PC and phone without asking.
+- **Steps.** Run REL-2's preflight on live (read-only). If Release B is not on live, apply it first by
+  `supabase/RELEASE-B-DEPLOY.md`. Then `supabase/RELEASE-C-DEPLOY.md` in order. Then merge `worldwide` into `main`
+  through a pull request whose checks pass; the merge runs the web deploy (`web-deploy.yml`, whose paths now include
+  `i18n/**`), and the web apps on Ryan's PC take the new version at their next start. `android-apps.yml` runs only
+  when started (`android-apps.yml:19-25`), so start it on `main` (`gh api -X POST
+  repos/{owner}/{repo}/actions/workflows/android-apps.yml/dispatches -f ref=main`) and wait for the release.
+  Check the bundles' headers on both live web apps: `curl -I -H 'Accept-Encoding: br, gzip'` on one bundle URL each
+  shows `Content-Type: application/json` and a compressed encoding (DESIGN 9.1). Send Ryan the two APK links: the
+  apps have no over-the-air updates, so his phone takes Release C only when he installs them (Needs Ryan, item 6).
+  Watch the first push notifications, emails (if the hook is on) and calendar refreshes.
+- **Owns.** `docs/worldwide/release/deploy-log.md` (each step, its time and answer) and the TRAINS.md entry.
+- **Checks.** Every preflight answer as expected before any change. After the release, read-only: both live web apps
+  open in English and in one visible language with no console error, the bundle headers as above, and the Android
+  release published.
+- **Push.** `git push origin worldwide-rel-4` (the log), then `main` is pushed by the merged pull request.
+
+## Train 10. WhatsApp reminders (later, its own release)
+
+Decisions 23 to 26 (`DECISIONS.md:34-37`). Both apps hold a planned line for it (coach `src/lib/settings-rows.ts:133`,
+client `:120`), which cites "design-reach §1.9", a document that is not in the repository.
+
+- **WA0. WhatsApp design.** Writes `docs/worldwide/WHATSAPP.md`: Meta's Cloud API directly (decision 25), message
+  templates per language from the server catalogue, timing (decision 23), "Can't make it" telling the trainer only
+  (decision 26), the US$5 per-trainer cap and the monthly budget (decision 24), the opt-in and the Privacy Policy
+  wording it needs, and the work packages (named R5 to R7 in the code's comments). Owns only that file. Starts when
+  Ryan has the Meta business account (Needs Ryan, item 5).
+- The packages WA0 names follow this file's rules and come after REL-4.
+
+## Needs Ryan
+
+The same six items as DESIGN 17; nothing else in this plan waits on him.
+
+1. The attorney's answers to `legal-site-store.md` "For the attorney" questions 1 to 5. REL-4 waits on 4 and 5; the
+   translated short legal texts (`legalShort: "summary"`) wait on 1 to 3, and question 2 decides whether the first of
+   them needs a new `TERMS_VERSION`. If question 5 needs new wording, a new Privacy Policy version made with
+   `scripts/legal` and approved by the attorney ships with Release C, and the conductor moves the legal pin.
+2. Native speakers for decision 12, with the kits KIT-A makes.
+3. Turning on the Send Email Hook and adding its secret (`supabase/EMAIL-CODES.md:238-259`).
+4. About 30 minutes with an Android phone and the tester APK for REL-3.
+5. Later, for Train 10: the Meta business account, message template approval, and the Privacy Policy version they
+   need.
+6. Installing the two new Android apps from the links REL-4 sends.
+
+## Package count
+
+| Train | Packages | Count |
+|---|---|---|
+| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F5, F6a, F6b, F6c, F7 | 14 |
+| 1 | X1, X2, X3, X4, X5, V1, V2, W1 | 8 |
+| 2 | C1 to C7, O1 | 8 |
+| 3 | K1 to K5 | 5 |
+| 4 | FZ-g, FZ-a, FZ-b, FZ-c, FZ-s, FX-a, FX-b, FX-c, FZ-lock | 9 |
+| 5 to 8 | `cf-A` to `cf-D` (step 6 code fixers), KIT-A (engineering); about 3,040 translation packages and 21 glossary batches | 5 |
+| 9 | REL-1 to REL-4 | 4 |
+| Total engineering packages | | 53 |
+
+Plus P0 and the merges (conductor), NI packages as checkers answer, and Train 10's packages.

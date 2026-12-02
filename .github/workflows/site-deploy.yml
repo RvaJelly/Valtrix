@@ -62,8 +62,16 @@ jobs:
           cache-dependency-path: |
             site/package-lock.json
             site/deploy/package-lock.json
+            apps/client/package-lock.json
+            apps/coach/package-lock.json
       - name: Install (TypeScript, to read the apps' legal text)
         run: npm ci --prefix site --ignore-scripts --no-audit --no-fund
+      # tests/app-links.test.mjs reads each app's settings through its app.config.js, which loads Expo's config
+      # plugins (config/push.js), so the apps' own packages must be there too.
+      - name: Install the apps' packages (for their app.config.js)
+        run: |
+          npm ci --prefix apps/client --ignore-scripts --no-audit --no-fund
+          npm ci --prefix apps/coach --ignore-scripts --no-audit --no-fund
       - name: Test
         run: npm test --prefix site
       # Fails if config.json has a mistake or the apps' legal files changed in a way the site can't show.

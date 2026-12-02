@@ -1,6 +1,9 @@
 // https://docs.expo.dev/guides/using-eslint/
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
+// The voltrix rules (docs/worldwide/DESIGN.md 10.2) and their one scope list (10.1). This file is the same in both apps.
+const voltrix = require('../../i18n/eslint/index.cjs');
+const scope = require('../../i18n/eslint/scope.cjs');
 
 module.exports = defineConfig([
   expoConfig,
@@ -22,6 +25,20 @@ module.exports = defineConfig([
           ],
         },
       ],
+    },
+  },
+  {
+    // Warnings until the freeze, errors after it (DESIGN 10.2, 14).
+    files: scope.files,
+    ignores: scope.ignores(__dirname),
+    plugins: { voltrix },
+    rules: {
+      'voltrix/no-literal-text': 'warn',
+      'voltrix/no-plural-ternary': 'warn',
+      'voltrix/no-concat-text': 'warn',
+      'voltrix/no-top-level-t': 'warn',
+      'voltrix/no-physical-sides': 'warn',
+      'voltrix/no-static-fonts': 'warn',
     },
   },
 ]);

@@ -62,6 +62,15 @@ const CSS_SHAPE = new RegExp(`^\\s*${CSS_TOKEN}(?:\\s*,?\\s*${CSS_TOKEN})*\\s*$`
 // Route and file paths ("/clients/[id]", "./x"), and URLs ("https://...", "mailto:...").
 const PATH_SHAPE = /^\.{0,2}\/\S*$/;
 const URL_SHAPE = /^(?:[a-zA-Z][a-zA-Z0-9+.-]*:\/\/\S*|(?:mailto|tel|sms|smsto|data|blob|intent|geo|about):\S*)$/;
+// Icon names of the icon set ("body-outline", "chevron-forward-sharp").
+const ICON_SHAPE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*-(?:outline|sharp)$/;
+// A PostgREST column list ("id, starts_on, clients(first_name)", "*, programs!inner(name)"): identifiers, nested
+// lists, aliases and foreign-key hints, with an underscore, a parenthesis or a star English does not have.
+function columnList(s) {
+  if (!/[_(*]/.test(s) || !/[,(]/.test(s)) return false;
+  const parts = s.split(/[(),]/).map((x) => x.trim()).filter(Boolean);
+  return parts.length > 1 && parts.every((x) => /^(?:\*|[a-z_][a-z0-9_]*(?:[!:.][a-z_][a-z0-9_]*)*(?:->>?'?[a-z0-9_]+'?)*)$/.test(x));
+}
 // Placeholder joining the parts of a template literal when its shape is tested ("calendar-asked-x").
 const HOLE = '\x00';
 
@@ -387,7 +396,7 @@ function walk(ts, sf, { explain = false } = {}) {
       while (o && (o.kind === K.ParenthesizedExpression || o.kind === K.NonNullExpression)) o = o.expression;
       const object =
         o.kind === K.Identifier ? o.text : o.kind === K.PropertyAccessExpression ? o.name.text : o.kind === K.ThisKeyword ? 'this' : null;
-      return { name: e.name.text, object };
+      return { name: e.name.text, object: object || (o.kind === K.CallExpression ? '()' : null) };
     }
     return { name: null, object: null };
   };
@@ -791,6 +800,8 @@ function walk(ts, sf, { explain = false } = {}) {
   };
   const exemptName = (name, slot) =>
     isIdName(name) ||
+    /(?:^|[a-z_])(?:columns|COLUMNS|Columns|select|SELECT|Select)$/.test(name) ||
+    (slot.kind === 'jsx-attr' && /^(?:allow|sandbox|rel|referrerPolicy|crossOrigin|autoComplete|autoCapitalize|inputMode|keyboardType|returnKeyType)$/.test(name)) ||
     isStyleName(name) ||
     isIconName(name) ||
     (slot.kind === 'jsx-attr' && name === 'name' && (isIconTag(slot.tag) || /(?:^|\.)Screen$/.test(slot.tag))) ||
@@ -840,7 +851,7 @@ function walk(ts, sf, { explain = false } = {}) {
       case 'default':
       case 'class-prop': {
         if (typeKind(slot.type) === 'code') return null;
-        if (slot.kind === 'default' && slot.name && exemptName(slot.name, slot)) return null;
+        if (slot.name && exemptName(slot.name, slot)) return null;
         return named(slot.name);
       }
       default:
@@ -854,7 +865,8 @@ function walk(ts, sf, { explain = false } = {}) {
     const shape = shapeOf(value);
     // Brand names, catalogue keys, colours, CSS values, paths and URLs are not text wherever they stand.
     if (BRANDS.has(shape)) return null;
-    if (KEY_SHAPE.test(shape) || COLOR_SHAPE.test(shape) || CSS_SHAPE.test(shape) || PATH_SHAPE.test(shape) || URL_SHAPE.test(shape)) return null;
+    if (KEY_SHAPE.test(shape) || COLOR_SHAPE.test(shape) || CSS_SHAPE.test(shape) || PATH_SHAPE.test(shape) || URL_SHAPE.test(shape) ||
+      ICON_SHAPE.test(shape) || columnList(shape)) return null;
     let place = placeOf(slot);
     if (place === null) return null;
     if (inStyle(node)) return null;

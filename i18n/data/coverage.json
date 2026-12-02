@@ -1297,16 +1297,7 @@
      "relative.day.next",
      "relative.day.prev",
      "relative.day.this",
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ]
    }
   },
@@ -1322,16 +1313,7 @@
      "relative.day.next",
      "relative.day.prev",
      "relative.day.this",
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ],
     "en-ZA": [
      "currencies.AED.symbol",
@@ -1417,12 +1399,6 @@
      "relative.hour.past.other",
      "relative.minute.future.other",
      "relative.minute.past.other",
-     "relative.month.future.other",
-     "relative.month.past.other",
-     "relative.week.future.other",
-     "relative.week.past.other",
-     "relative.year.future.other",
-     "relative.year.past.other",
      "units.*"
     ]
    }
@@ -1440,16 +1416,7 @@
      "relative.day.next",
      "relative.day.prev",
      "relative.day.this",
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ],
     "zu": [
      "currencies.AED.symbol",
@@ -1888,12 +1855,6 @@
      "relative.hour.past.other",
      "relative.minute.future.other",
      "relative.minute.past.other",
-     "relative.month.future.other",
-     "relative.month.past.other",
-     "relative.week.future.other",
-     "relative.week.past.other",
-     "relative.year.future.other",
-     "relative.year.past.other",
      "units.*"
     ]
    }
@@ -1911,16 +1872,7 @@
      "relative.day.next",
      "relative.day.prev",
      "relative.day.this",
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ],
     "en-ZA": [
      "currencies.AED.symbol",
@@ -2004,12 +1956,6 @@
      "relative.hour.past.other",
      "relative.minute.future.other",
      "relative.minute.past.other",
-     "relative.month.future.other",
-     "relative.month.past.other",
-     "relative.week.future.other",
-     "relative.week.past.other",
-     "relative.year.future.other",
-     "relative.year.past.other",
      "units.*"
     ]
    }
@@ -2027,16 +1973,7 @@
      "relative.day.next",
      "relative.day.prev",
      "relative.day.this",
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ],
     "zu": [
      "currencies.AED.symbol",
@@ -2120,12 +2057,6 @@
      "relative.hour.past.other",
      "relative.minute.future.other",
      "relative.minute.past.other",
-     "relative.month.future.other",
-     "relative.month.past.other",
-     "relative.week.future.other",
-     "relative.week.past.other",
-     "relative.year.future.other",
-     "relative.year.past.other",
      "units.*"
     ]
    }
@@ -2705,16 +2636,7 @@
      "units.pound.narrow.other"
     ],
     "format.cldr": [
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ]
    }
   },
@@ -2778,16 +2700,7 @@
      "relative.day.next",
      "relative.day.prev",
      "relative.day.this",
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ]
    }
   },
@@ -2859,16 +2772,7 @@
      "relative.day.next",
      "relative.day.prev",
      "relative.day.this",
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ],
     "en-MW": [
      "currencies.AED.symbol",
@@ -3041,12 +2945,6 @@
      "relative.hour.past.other",
      "relative.minute.future.other",
      "relative.minute.past.other",
-     "relative.month.future.other",
-     "relative.month.past.other",
-     "relative.week.future.other",
-     "relative.week.past.other",
-     "relative.year.future.other",
-     "relative.year.past.other",
      "units.*"
     ]
    }
@@ -3177,16 +3075,7 @@
      "units.pound.narrow.other"
     ],
     "format.cldr": [
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ]
    }
   },
@@ -3316,16 +3205,7 @@
      "units.pound.narrow.other"
     ],
     "format.cldr": [
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ]
    }
   },
@@ -3489,16 +3369,7 @@
      "units.pound.narrow.other"
     ],
     "format.cldr": [
-     "relative.month.next",
-     "relative.month.prev",
-     "relative.month.this",
-     "relative.now",
-     "relative.week.next",
-     "relative.week.prev",
-     "relative.week.this",
-     "relative.year.next",
-     "relative.year.prev",
-     "relative.year.this"
+     "relative.now"
     ]
    }
   },

@@ -84,6 +84,8 @@ function field(ctx: DateContext, f: string, w: Wall): string {
       const standalone = ch === 'L';
       if (n === 3) return monthName(ctx, w.month, standalone, 'abbr');
       if (n === 4) return monthName(ctx, w.month, standalone, 'wide');
+      // MMMMM: the packs carry no narrow month names, as no skeleton of DESIGN 4.3 uses them (each would be one more
+      // gap message for the languages CLDR lacks); the first letter of the abbreviated name stands in.
       return [...monthName(ctx, w.month, standalone, 'abbr')][0] ?? '';
     }
     case 'd':

@@ -232,6 +232,13 @@ test('cldr.mjs refuses a language with neither CLDR data nor formatsFrom, or nei
     const noFormats = run([{ code: 'xx', pluralFrom: 'sw' }, { code: 'en' }]);
     assert.equal(noFormats.status, 1);
     assert.match(noFormats.stderr + noFormats.stdout, /xx has no CLDR data and no formatsFrom/);
+    // cldr-json lists ss, but only as a stub with root's month names: without its formatsFrom it is refused too.
+    const stub = run([{ code: 'ss' }, { code: 'en' }]);
+    assert.equal(stub.status, 1);
+    assert.match(stub.stderr + stub.stdout, /ss has no CLDR data and no formatsFrom/);
+    const stubSource = run([{ code: 'zu' }, { code: 'xh', formatsFrom: 'nr' }, { code: 'en' }]);
+    assert.equal(stubSource.status, 1);
+    assert.match(stubSource.stderr + stubSource.stdout, /xh: formatsFrom nr has no CLDR data/);
     const noPlurals = run([{ code: 'xx', formatsFrom: 'en-ZA' }, { code: 'en' }]);
     assert.equal(noPlurals.status, 1);
     assert.match(noPlurals.stderr + noPlurals.stdout, /xx has no CLDR plural rules and no pluralFrom/);

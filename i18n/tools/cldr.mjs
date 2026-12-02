@@ -102,6 +102,14 @@ function cldrIdOf(code) {
   return AVAILABLE.has(id) ? id : null;
 }
 
+// Whether a CLDR locale holds format data of its own. cldr-json lists some languages as stubs whose Gregorian month
+// names are root's ("M01"): ss, ve, nr and ny in CLDR 48, which ICU leaves out (Intl resolves them to en-US, DESIGN 3).
+// Such a language counts as having no CLDR data, so it needs a formatsFrom.
+function hasOwnData(id) {
+  const months = (x) => JSON.stringify(mainOf('cldr-dates-full', x, 'ca-gregorian.json')?.dates.calendars.gregorian.months ?? null);
+  return months(id) !== months('und');
+}
+
 function likely(id) {
   const t = subtags(id);
   const tag = LIKELY[id] ?? (t.script ? LIKELY[`und-${t.script}`] : null) ?? LIKELY[t.lang] ?? LIKELY[`${t.lang}-${t.region}`];
@@ -579,7 +587,8 @@ const UNITS = {
 };
 const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const LISTS = { and: 'standard', or: 'or', unit: 'unit', unitShort: 'unit-short', unitNarrow: 'unit-narrow' };
-const RELATIVE = { minute: 'minute-short', hour: 'hour', day: 'day', week: 'week', month: 'month', year: 'year' };
+// The units relative() counts in (today's thresholds: minutes, hours, then days, never weeks, DESIGN 4.3).
+const RELATIVE = { minute: 'minute-short', hour: 'hour', day: 'day' };
 // Languages whose day periods ICU 78 takes from the wide set (checked against Node's Intl in format-intl.test.mjs).
 const WIDE_PERIODS = new Set(['ko', 'ps']);
 const NOT_REGIONS = new Set(['EU', 'EZ', 'UN', 'QO', 'ZZ', 'XA', 'XB']);
@@ -726,7 +735,8 @@ function extract(id) {
         if (pattern) r[`relative.${unit}.${dir}.${cat}`] = pattern;
       }
     }
-    if (['day', 'week', 'month', 'year'].includes(unit)) {
+    if (unit === 'day') {
+      // yesterday, today (a calendar day that is today's date), tomorrow
       r[`relative.${unit}.prev`] = f['relative-type--1'];
       r[`relative.${unit}.this`] = f['relative-type-0'];
       r[`relative.${unit}.next`] = f['relative-type-1'];
@@ -784,8 +794,9 @@ function kindOf(p) {
 // The fields of an app language: CLDR's own, then (for a language with formatsFrom) the fallbacks of DESIGN 3.
 function languageRecord(lang, english, root) {
   const id = cldrIdOf(lang.code);
-  if (!id) {
-    if (!lang.formatsFrom) fail(`${lang.code} has no CLDR data and no formatsFrom (DESIGN 3).`);
+  if (!lang.formatsFrom && (!id || !hasOwnData(id))) {
+    const stub = id ? ': CLDR lists it, but only with root\'s month names ("M01")' : '';
+    fail(`${lang.code} has no CLDR data and no formatsFrom (DESIGN 3)${stub}.`);
   }
   const own = id ? extract(id) : null;
   const record = {};
@@ -818,7 +829,7 @@ function languageRecord(lang, english, root) {
     return { id, record, coverage, gaps };
   }
   const fromId = cldrIdOf(lang.formatsFrom);
-  if (!fromId) fail(`${lang.code}: formatsFrom ${lang.formatsFrom} has no CLDR data.`);
+  if (!fromId || !hasOwnData(fromId)) fail(`${lang.code}: formatsFrom ${lang.formatsFrom} has no CLDR data.`);
   const from = extract(fromId);
   for (const p of Object.keys(english)) {
     const mine = own?.[p] ?? null;

@@ -444,54 +444,9 @@
     "note": "A time relative to now, on its own: day this. CLDR has no data for some languages; this is shown in their dates.",
     "fit": "row"
   },
-  "relative.month.next": {
-    "text": "next month",
-    "note": "A time relative to now, on its own: month next. CLDR has no data for some languages; this is shown in their dates.",
-    "fit": "row"
-  },
-  "relative.month.prev": {
-    "text": "last month",
-    "note": "A time relative to now, on its own: month prev. CLDR has no data for some languages; this is shown in their dates.",
-    "fit": "row"
-  },
-  "relative.month.this": {
-    "text": "this month",
-    "note": "A time relative to now, on its own: month this. CLDR has no data for some languages; this is shown in their dates.",
-    "fit": "row"
-  },
   "relative.now": {
     "text": "now",
     "note": "A time relative to now, on its own: this moment. CLDR has no data for some languages; this is shown in their dates.",
-    "fit": "row"
-  },
-  "relative.week.next": {
-    "text": "next week",
-    "note": "A time relative to now, on its own: week next. CLDR has no data for some languages; this is shown in their dates.",
-    "fit": "row"
-  },
-  "relative.week.prev": {
-    "text": "last week",
-    "note": "A time relative to now, on its own: week prev. CLDR has no data for some languages; this is shown in their dates.",
-    "fit": "row"
-  },
-  "relative.week.this": {
-    "text": "this week",
-    "note": "A time relative to now, on its own: week this. CLDR has no data for some languages; this is shown in their dates.",
-    "fit": "row"
-  },
-  "relative.year.next": {
-    "text": "next year",
-    "note": "A time relative to now, on its own: year next. CLDR has no data for some languages; this is shown in their dates.",
-    "fit": "row"
-  },
-  "relative.year.prev": {
-    "text": "last year",
-    "note": "A time relative to now, on its own: year prev. CLDR has no data for some languages; this is shown in their dates.",
-    "fit": "row"
-  },
-  "relative.year.this": {
-    "text": "this year",
-    "note": "A time relative to now, on its own: year this. CLDR has no data for some languages; this is shown in their dates.",
     "fit": "row"
   }
 }

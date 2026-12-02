@@ -1,0 +1,12 @@
+{
+  "en": ["one", "other"],
+  "af": ["one", "other"],
+  "zu": ["one", "other"],
+  "xh": ["one", "other"],
+  "fr": ["one", "many", "other"],
+  "ru": ["one", "few", "many", "other"],
+  "ar": ["zero", "one", "two", "few", "many", "other"],
+  "tr": ["one", "other"],
+  "ur": ["one", "other"],
+  "ja": ["other"]
+}

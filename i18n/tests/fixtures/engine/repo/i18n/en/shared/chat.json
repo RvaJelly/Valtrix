@@ -1,0 +1,4 @@
+{
+  "send": { "text": "Send", "note": "Sends a chat message.", "fit": "button" },
+  "typing": { "text": "{who} is typing", "args": { "who": "name" }, "note": "Under the chat header.", "fit": "row" }
+}

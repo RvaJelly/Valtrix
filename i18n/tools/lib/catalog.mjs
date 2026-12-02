@@ -246,3 +246,15 @@ export const APP_NAMESPACES = {
   client: ['shared', 'client', 'format', 'language', 'errors', 'content', 'legal'],
 };
 export const SERVER_NAMESPACES = ['server'];
+
+// The note added for every argument declared `name` (DESIGN 1.9, item 1).
+export const NAME_NOTE = 'A person\'s name. Their gender is unknown: use a construction that does not show it.';
+
+// What a translator reads beside a message: its note, then the automatic note for each `name` argument.
+export function translatorNote(entry) {
+  const names = Object.entries(entry.args || {}).filter(([, k]) => k === 'name').map(([n]) => n);
+  const parts = [];
+  if (entry.note) parts.push(entry.note);
+  for (const n of names) parts.push(`{${n}}: ${NAME_NOTE}`);
+  return parts.join(' ');
+}

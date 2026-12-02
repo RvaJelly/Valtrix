@@ -1,0 +1,4 @@
+{
+  "inviteCode": { "text": "Enter invite code", "note": "A button on the client's home page.", "fit": "button" },
+  "welcome": { "text": "Welcome back, {name}.", "args": { "name": "name" }, "note": "Top of the client's home page.", "fit": "header" }
+}

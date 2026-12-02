@@ -1,0 +1,3 @@
+{
+  "words.today": { "text": "Today", "note": "Fills the format pack where CLDR has no word for today." }
+}

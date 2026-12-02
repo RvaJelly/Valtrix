@@ -1,0 +1,4 @@
+{
+  "title": { "t": "الإعدادات", "h": "74a883a0", "by": "mt" },
+  "clients.count": { "t": "{count, plural, zero {لا عملاء} one {عميل واحد} two {عميلان} few {# عملاء} many {# عميلًا} other {# عميل}}", "h": "96873641", "by": "mt" }
+}

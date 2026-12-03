@@ -613,19 +613,29 @@ export function withFonts(list, coverage, root = REPO) {
 // The apps' own decisions: constants/theme.ts scriptInfo() for every language
 // ---------------------------------------------------------------------------------------------------------------
 
+// theme.ts names the families by these ids (its FontId).
+export const FONT_IDS = {
+  'chakra-petch': 'Chakra Petch',
+  inter: 'Inter',
+  'noto-kufi-arabic': 'Noto Kufi Arabic',
+  'noto-nastaliq-urdu': 'Noto Nastaliq Urdu',
+  system: 'system',
+};
+
 // Runs the app's theme.ts under its unit-test loader (tests/loader.mjs: react-native and Expo answered by stubs) and
-// returns, for every code, what scriptInfo(code) says: { class, heading, body }. `platform`: the Platform.OS the
-// stub reports ('web' in the loader).
+// returns, for every code, what scriptInfo(code) says: { class, heading, body } with the families' names, and the
+// whole ScriptInfo as `info`.
 export function appDecisions(app, codes, root = REPO) {
   const dir = appDir(app, root);
   const loader = pathToFileURL(path.join(dir, 'tests', 'loader.mjs')).href;
   const theme = pathToFileURL(path.join(dir, 'src', 'constants', 'theme.ts')).href;
   const script = `
     const { scriptInfo } = await import(${JSON.stringify(theme)});
+    const ids = ${JSON.stringify(FONT_IDS)};
     const out = {};
     for (const code of ${JSON.stringify(codes)}) {
       const i = scriptInfo(code);
-      out[code] = { class: i.scriptClass, heading: i.heading, body: i.body };
+      out[code] = { class: i.scriptClass, heading: ids[i.headingFont] ?? i.headingFont, body: ids[i.bodyFont] ?? i.bodyFont, info: i };
     }
     process.stdout.write(JSON.stringify(out));
   `;
@@ -648,7 +658,8 @@ export function appDifferences(list, root = REPO) {
       const got = theirs[l.code];
       if (!want) continue;
       for (const k of ['class', 'heading', 'body']) {
-        if (got?.[k] !== want[k]) out.push(`apps/${app} scriptInfo('${l.code}').${k === 'class' ? 'scriptClass' : k} is ${JSON.stringify(got?.[k])}; locales.json says ${JSON.stringify(want[k])}`);
+        const field = { class: 'scriptClass', heading: 'headingFont', body: 'bodyFont' }[k];
+        if (got?.[k] !== want[k]) out.push(`apps/${app} scriptInfo('${l.code}').${field} is ${JSON.stringify(got?.info?.[field])}; locales.json says ${JSON.stringify(want[k])}`);
       }
     }
   }

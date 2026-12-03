@@ -243,16 +243,245 @@ export function mix(hex: string, toward: string, amount: number): string {
 const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 const family = (name: string) => (Platform.OS === 'web' ? `${name}, ${SANS}` : name);
 
-export const Fonts = {
-  display: family('ChakraPetch-Bold'),
-  displaySemi: family('ChakraPetch-SemiBold'),
-  text: family('Inter-Regular'),
-  textMedium: family('Inter-Medium'),
-  textSemi: family('Inter-SemiBold'),
+// ---------- Scripts (design-worldwide §6.2) ----------
+
+// Each language draws in the fonts of its script class, with that class's case, letter spacing and line height.
+// i18n/locales.json `fonts` holds the same decisions, made by i18n/tools/fonts.mjs from the fonts' character maps and
+// CLDR's letters; `fonts.mjs --check` and i18n/tests/fonts-app.test.mjs hold scriptInfo() to it.
+export type ScriptClass =
+  | 'latin'
+  | 'cyrillic-greek'
+  | 'armenian-georgian'
+  | 'arabic'
+  | 'nastaliq'
+  | 'hebrew'
+  | 'ethiopic'
+  | 'indic'
+  | 'thai-khmer-myanmar'
+  | 'cjk';
+
+// The bundled families, and 'system': the phone's or the browser's own font, which also draws, glyph by glyph,
+// whatever a bundled font lacks.
+export type FontId = 'chakra-petch' | 'inter' | 'noto-kufi-arabic' | 'noto-nastaliq-urdu' | 'system';
+
+export type ScriptInfo = {
+  locale: string;
+  scriptClass: ScriptClass;
+  // The family of display, largeTitle, title and stat, and of every other style.
+  headingFont: FontId;
+  bodyFont: FontId;
+  // display, largeTitle, title and label in capitals.
+  uppercase: boolean;
+  // English's letter spacing; false: none, which joined and complex scripts need.
+  letterSpacing: boolean;
+  // Line heights are English's times this.
+  lineHeight: number;
+  // Marks reach above and below the line: on Android the font keeps its padding, so `tight` does not clip them.
+  tall: boolean;
+  // An average character's width as a share of the font size, for fitting words in a fixed width (§6.4).
+  width: number;
+  // The faces this language draws in that load only when a language needs them (constants/fonts.ts).
+  faces: readonly FaceName[];
 };
+
+// The face names of the bundled families, by weight: the fontFamily names of assets/fonts (constants/fonts.ts) and of
+// public/index.html. Inter has no bold here: its headings are SemiBold.
+type FaceName = `${'ChakraPetch' | 'Inter' | 'NotoKufiArabic' | 'NotoNastaliqUrdu'}-${'Regular' | 'Medium' | 'SemiBold' | 'Bold'}`;
+type Weight = 400 | 500 | 600 | 700;
+const FACES: Record<Exclude<FontId, 'system'>, Partial<Record<Weight, FaceName>>> = {
+  'chakra-petch': { 600: 'ChakraPetch-SemiBold', 700: 'ChakraPetch-Bold' },
+  inter: { 400: 'Inter-Regular', 500: 'Inter-Medium', 600: 'Inter-SemiBold', 700: 'Inter-SemiBold' },
+  'noto-kufi-arabic': { 600: 'NotoKufiArabic-SemiBold', 700: 'NotoKufiArabic-Bold' },
+  'noto-nastaliq-urdu': { 400: 'NotoNastaliqUrdu-Regular', 500: 'NotoNastaliqUrdu-Regular', 600: 'NotoNastaliqUrdu-Bold', 700: 'NotoNastaliqUrdu-Bold' },
+};
+// Bundled with the app and loaded before the first screen (constants/fonts.ts FONT_FILES); the others load on demand.
+const AT_START: readonly FontId[] = ['chakra-petch', 'inter'];
+
+// The class of a script subtag (ISO 15924), and of each language whose code has none and is not written in Latin.
+const CLASS_OF_SCRIPT: Record<string, ScriptClass> = {
+  Latn: 'latin',
+  Cyrl: 'cyrillic-greek',
+  Grek: 'cyrillic-greek',
+  Armn: 'armenian-georgian',
+  Geor: 'armenian-georgian',
+  Arab: 'arabic',
+  Hebr: 'hebrew',
+  Ethi: 'ethiopic',
+  Deva: 'indic',
+  Beng: 'indic',
+  Guru: 'indic',
+  Gujr: 'indic',
+  Taml: 'indic',
+  Telu: 'indic',
+  Knda: 'indic',
+  Mlym: 'indic',
+  Orya: 'indic',
+  Sinh: 'indic',
+  Thai: 'thai-khmer-myanmar',
+  Khmr: 'thai-khmer-myanmar',
+  Mymr: 'thai-khmer-myanmar',
+  Hans: 'cjk',
+  Hant: 'cjk',
+  Jpan: 'cjk',
+  Kore: 'cjk',
+};
+const CLASS_OF_LANGUAGE: Record<string, ScriptClass> = {
+  sr: 'cyrillic-greek',
+  mk: 'cyrillic-greek',
+  bg: 'cyrillic-greek',
+  uk: 'cyrillic-greek',
+  ru: 'cyrillic-greek',
+  kk: 'cyrillic-greek',
+  mn: 'cyrillic-greek',
+  el: 'cyrillic-greek',
+  hy: 'armenian-georgian',
+  ka: 'armenian-georgian',
+  ar: 'arabic',
+  fa: 'arabic',
+  ps: 'arabic',
+  ckb: 'arabic',
+  ur: 'nastaliq',
+  he: 'hebrew',
+  am: 'ethiopic',
+  ti: 'ethiopic',
+  hi: 'indic',
+  bn: 'indic',
+  pa: 'indic',
+  gu: 'indic',
+  mr: 'indic',
+  ta: 'indic',
+  te: 'indic',
+  kn: 'indic',
+  ml: 'indic',
+  or: 'indic',
+  si: 'indic',
+  ne: 'indic',
+  th: 'thai-khmer-myanmar',
+  km: 'thai-khmer-myanmar',
+  my: 'thai-khmer-myanmar',
+  zh: 'cjk',
+  ja: 'cjk',
+  ko: 'cjk',
+};
+
+type ClassRules = Omit<ScriptInfo, 'locale' | 'scriptClass' | 'faces'>;
+const CLASSES: Record<ScriptClass, ClassRules> = {
+  latin: { headingFont: 'chakra-petch', bodyFont: 'inter', uppercase: true, letterSpacing: true, lineHeight: 1, tall: false, width: 0.62 },
+  'cyrillic-greek': { headingFont: 'inter', bodyFont: 'inter', uppercase: true, letterSpacing: true, lineHeight: 1, tall: false, width: 0.64 },
+  // Georgian's letters are about a tenth wider than Armenian's, which are as wide as Cyrillic (the harness's Noto
+  // fonts); `hy` takes 0.64 below.
+  'armenian-georgian': { headingFont: 'system', bodyFont: 'system', uppercase: true, letterSpacing: false, lineHeight: 1.1, tall: false, width: 0.7 },
+  arabic: { headingFont: 'noto-kufi-arabic', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.25, tall: false, width: 0.55 },
+  nastaliq: { headingFont: 'noto-nastaliq-urdu', bodyFont: 'noto-nastaliq-urdu', uppercase: false, letterSpacing: false, lineHeight: 1.8, tall: true, width: 0.6 },
+  hebrew: { headingFont: 'system', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.1, tall: false, width: 0.58 },
+  ethiopic: { headingFont: 'system', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.2, tall: false, width: 0.75 },
+  indic: { headingFont: 'system', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.35, tall: true, width: 0.7 },
+  'thai-khmer-myanmar': { headingFont: 'system', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.35, tall: true, width: 0.7 },
+  cjk: { headingFont: 'system', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.2, tall: false, width: 1 },
+};
+
+// What a language changes in its class's rules. Latin headings stay in Inter where Chakra Petch lacks the language's
+// letters (locales.json `fonts`). No capitals in Turkish and Azerbaijani (the platform cannot upper-case i to İ by
+// language), Irish (initial mutations), Greek (accents) and Georgian (it would switch to Mtavruli).
+const LANGUAGE_RULES: Record<string, Partial<ClassRules>> = {
+  ve: { headingFont: 'inter' },
+  ha: { headingFont: 'inter' },
+  ln: { headingFont: 'inter' },
+  ak: { headingFont: 'inter' },
+  tr: { uppercase: false },
+  az: { uppercase: false },
+  ga: { uppercase: false },
+  el: { uppercase: false },
+  ka: { uppercase: false },
+  hy: { width: 0.64 },
+  vi: { lineHeight: 1.1 },
+  my: { lineHeight: 1.6 },
+};
+
+// A BCP 47 tag's class: its script subtag's, else its language's, else Latin. The pseudo-locales (en-XA, ar-XB,
+// design-worldwide §11) are English text, so Latin.
+function classOf(locale: string): ScriptClass {
+  const [language, ...rest] = locale.split('-');
+  if (rest.some((p) => /^X[AB]$/.test(p))) return 'latin';
+  const script = rest.find((p) => /^[A-Z][a-z]{3}$/.test(p));
+  const byScript = script ? CLASS_OF_SCRIPT[script] : undefined;
+  // Urdu in Arabic script is written in the Nastaliq style.
+  if (byScript === 'arabic' && CLASS_OF_LANGUAGE[language] === 'nastaliq') return 'nastaliq';
+  return byScript ?? CLASS_OF_LANGUAGE[language] ?? 'latin';
+}
+
+let activeLocale = 'en';
+
+// How a language's text draws: the active language's without an argument.
+export function scriptInfo(locale: string = activeLocale): ScriptInfo {
+  const scriptClass = classOf(locale);
+  const [language, ...rest] = locale.split('-');
+  const own = rest.some((p) => /^X[AB]$/.test(p)) ? undefined : (LANGUAGE_RULES[locale] ?? LANGUAGE_RULES[language]);
+  const rules = { ...CLASSES[scriptClass], ...own };
+  const faces = new Set<FaceName>();
+  for (const id of [rules.headingFont, rules.bodyFont]) {
+    if (id === 'system' || AT_START.includes(id)) continue;
+    for (const face of Object.values(FACES[id])) faces.add(face);
+  }
+  return { locale, scriptClass, ...rules, faces: [...faces] };
+}
+
+// Faces that failed to load or took too long (constants/fonts.ts): their text draws in the system font instead.
+const missingFaces = new Set<string>();
+export function setFaceLoaded(face: string, loaded: boolean) {
+  if (loaded) missingFaces.delete(face);
+  else missingFaces.add(face);
+}
+
+export type FontRole = 'display' | 'displaySemi' | 'text' | 'textMedium' | 'textSemi';
+const ROLE_WEIGHT: Record<FontRole, Weight> = { display: 700, displaySemi: 600, text: 400, textMedium: 500, textSemi: 600 };
+
+// The system font's family names: Android names its medium weight, iOS takes the weight from fontWeight.
+const ANDROID_SANS: TextStyle['fontFamily'] = 'sans-serif';
+const ANDROID_MEDIUM: TextStyle['fontFamily'] = 'sans-serif-medium';
+const IOS_SYSTEM: TextStyle['fontFamily'] = 'System';
+
+// The phone's or the browser's own font at a weight.
+function systemFont(weight: Weight): TextStyle {
+  if (Platform.OS === 'android' && weight <= 500) return { fontFamily: weight === 500 ? ANDROID_MEDIUM : ANDROID_SANS };
+  const name = Platform.OS === 'android' ? ANDROID_MEDIUM : Platform.OS === 'ios' ? IOS_SYSTEM : SANS;
+  return weight === 400 ? { fontFamily: name } : { fontFamily: name, fontWeight: `${weight}` as TextStyle['fontWeight'] };
+}
+
+// A font in a language: a heading's or the body's family at a weight, as the face's name (its weight is in the name),
+// or as the system font and its weight.
+function fontIn(info: ScriptInfo, heading: boolean, weight: Weight): TextStyle {
+  const id = heading ? info.headingFont : info.bodyFont;
+  const face = id === 'system' ? undefined : FACES[id][weight];
+  return face && !missingFaces.has(face) ? { fontFamily: family(face) } : systemFont(weight);
+}
+
+// The font of a role in the active language (or `locale`'s), with its weight where the font is the system's: for a
+// style that names a font itself rather than taking a Type style. `fontFamily: Fonts.textSemi` alone loses the weight
+// where the language draws in the system font.
+export function fontOf(role: FontRole, locale?: string): TextStyle {
+  return fontIn(scriptInfo(locale), role === 'display' || role === 'displaySemi', ROLE_WEIGHT[role]);
+}
+
+function fontsFor(info: ScriptInfo): Record<FontRole, string> {
+  const name = (heading: boolean, weight: Weight) => fontIn(info, heading, weight).fontFamily ?? SANS;
+  return {
+    display: name(true, 700),
+    displaySemi: name(true, 600),
+    text: name(false, 400),
+    textMedium: name(false, 500),
+    textSemi: name(false, 600),
+  };
+}
+
+// The active language's font families (rebuilt by applyScript). Where the language draws in the system font, a
+// family alone has no weight: see fontOf().
+export const Fonts: Record<FontRole, string> = fontsFor(scriptInfo());
 
 // Android adds space above and below the glyphs; without it buttons and pills centre truly.
 const tight: TextStyle = Platform.OS === 'android' ? { includeFontPadding: false } : {};
+// Tall scripts keep it, so their marks are not cut off.
+const padded: TextStyle = Platform.OS === 'android' ? { includeFontPadding: true } : {};
 
 export type TypeName =
   | 'display'
@@ -269,58 +498,73 @@ export type TypeName =
   | 'tab'
   | 'timer';
 
-// Chakra Petch (display, largeTitle, title, stat) is for short uppercase words and static numbers
-// only. Everything else is Inter.
-export const Type: Record<TypeName, TextStyle> = {
-  display: {
-    fontFamily: Fonts.display,
-    fontSize: 40,
-    lineHeight: 46,
-    letterSpacing: 0.4,
-    textTransform: 'uppercase',
-    ...tight,
-  },
-  largeTitle: {
-    fontFamily: Fonts.displaySemi,
-    fontSize: 28,
-    lineHeight: 32,
-    letterSpacing: 0.3,
-    textTransform: 'uppercase',
-    ...tight,
-  },
-  title: {
-    fontFamily: Fonts.displaySemi,
-    fontSize: 22,
-    lineHeight: 26,
-    letterSpacing: 0.2,
-    textTransform: 'uppercase',
-    ...tight,
-  },
-  stat: { fontFamily: Fonts.displaySemi, fontSize: 28, lineHeight: 32, letterSpacing: 0, ...tight },
-  headline: { fontFamily: Fonts.textSemi, fontSize: 17, lineHeight: 22, letterSpacing: -0.2 },
-  rowTitle: { fontFamily: Fonts.textMedium, fontSize: 16, lineHeight: 22, letterSpacing: -0.1 },
-  body: { fontFamily: Fonts.text, fontSize: 16, lineHeight: 24, letterSpacing: -0.1 },
-  callout: { fontFamily: Fonts.text, fontSize: 15, lineHeight: 21, letterSpacing: -0.1 },
-  footnote: { fontFamily: Fonts.text, fontSize: 13, lineHeight: 18, letterSpacing: 0 },
-  label: {
-    fontFamily: Fonts.textSemi,
-    fontSize: 12,
-    lineHeight: 16,
-    letterSpacing: 1,
-    textTransform: 'uppercase',
-    ...tight,
-  },
-  button: { fontFamily: Fonts.textSemi, fontSize: 16, lineHeight: 20, letterSpacing: -0.1, ...tight },
+// A style's size: from the headings' family (`heading`) or the body's, at a weight; its size, line height and letter
+// spacing in English; capitals, tight lines on Android, tabular figures.
+type Scale = { heading: boolean; weight: Weight; size: number; line: number; spacing: number; caps?: true; tight?: true; tabular?: true };
+
+// English's type scale. Chakra Petch (display, largeTitle, title, stat) is for short uppercase words and static
+// numbers only; everything else is Inter. Other languages change the fonts, the capitals, the letter spacing and the
+// line heights (scriptInfo); the sizes stay.
+const SCALE: Record<TypeName, Scale> = {
+  display: { heading: true, weight: 700, size: 40, line: 46, spacing: 0.4, caps: true, tight: true },
+  largeTitle: { heading: true, weight: 600, size: 28, line: 32, spacing: 0.3, caps: true, tight: true },
+  title: { heading: true, weight: 600, size: 22, line: 26, spacing: 0.2, caps: true, tight: true },
+  stat: { heading: true, weight: 600, size: 28, line: 32, spacing: 0, tight: true },
+  headline: { heading: false, weight: 600, size: 17, line: 22, spacing: -0.2 },
+  rowTitle: { heading: false, weight: 500, size: 16, line: 22, spacing: -0.1 },
+  body: { heading: false, weight: 400, size: 16, line: 24, spacing: -0.1 },
+  callout: { heading: false, weight: 400, size: 15, line: 21, spacing: -0.1 },
+  footnote: { heading: false, weight: 400, size: 13, line: 18, spacing: 0 },
+  label: { heading: false, weight: 600, size: 12, line: 16, spacing: 1, caps: true, tight: true },
+  button: { heading: false, weight: 600, size: 16, line: 20, spacing: -0.1, tight: true },
   // 15 so g, p and y keep their descenders in the tab bar.
-  tab: { fontFamily: Fonts.textMedium, fontSize: 11, lineHeight: 15, letterSpacing: 0.1, ...tight },
-  timer: {
-    fontFamily: Fonts.textSemi,
-    fontSize: 56,
-    lineHeight: 60,
-    letterSpacing: -1,
-    fontVariant: ['tabular-nums'],
-  },
+  tab: { heading: false, weight: 500, size: 11, line: 15, spacing: 0.1, tight: true },
+  timer: { heading: false, weight: 600, size: 56, line: 60, spacing: -1, tabular: true },
 };
+
+const UPPERCASE: TextStyle = { textTransform: 'uppercase' };
+const TABULAR: TextStyle = { fontVariant: ['tabular-nums'] };
+
+// The type styles of a language (the active one's without an argument). In English, exactly the styles of the
+// scale above.
+export function typeFor(locale?: string): Record<TypeName, TextStyle> {
+  const info = scriptInfo(locale);
+  const out = {} as Record<TypeName, TextStyle>;
+  for (const name of Object.keys(SCALE) as TypeName[]) {
+    const s = SCALE[name];
+    out[name] = {
+      ...fontIn(info, s.heading, s.weight),
+      fontSize: s.size,
+      lineHeight: Math.round(s.line * info.lineHeight),
+      letterSpacing: info.letterSpacing ? s.spacing : 0,
+      ...(s.caps && info.uppercase ? UPPERCASE : null),
+      ...(s.tabular ? TABULAR : null),
+      ...(s.tight ? (info.tall ? padded : tight) : null),
+    };
+  }
+  return out;
+}
+
+// The active language's type styles (rebuilt by applyScript).
+export const Type: Record<TypeName, TextStyle> = typeFor();
+
+// The width of an average character of a style, as a share of its font size: the class's factor, times 1.2 for the
+// spaced capitals of display, largeTitle, title and label where the language keeps capitals (§6.4).
+export function charWidth(variant?: TypeName, locale?: string): number {
+  const info = scriptInfo(locale);
+  const caps = variant !== undefined && SCALE[variant].caps === true && info.uppercase;
+  return caps ? info.width * 1.2 : info.width;
+}
+
+// Makes a language's type the app's: rebuilds Type and Fonts in place and redraws the themed() sheets, as
+// applyTheme does for Colors. The language provider calls it at the start and before each switch, after loading the
+// language's faces (constants/fonts.ts).
+export function applyScript(locale: string) {
+  activeLocale = locale;
+  Object.assign(Fonts, fontsFor(scriptInfo(locale)));
+  Object.assign(Type, typeFor(locale));
+  version++;
+}
 
 // Times and counts that change in place (session times, kcal) keep their width.
 export const Tabular: TextStyle = { fontVariant: ['tabular-nums'] };

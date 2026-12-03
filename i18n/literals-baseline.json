@@ -1,0 +1,1323 @@
+{
+  "about": "Counts per file in scope of the six voltrix rules, i18n-ignore comments and eslint-disable comments that name a voltrix rule (docs/worldwide/DESIGN.md 10.3). Written by i18n/tools/literals.mjs: --init once (F1c), then --write by the conductor at train merges, which only lowers counts. Packages never edit this file.",
+  "rules": [
+    "no-literal-text",
+    "no-plural-ternary",
+    "no-concat-text",
+    "no-top-level-t",
+    "no-physical-sides",
+    "no-static-fonts",
+    "i18n-ignore",
+    "eslint-disable"
+  ],
+  "totals": {
+    "no-literal-text": 5855,
+    "no-plural-ternary": 228,
+    "no-concat-text": 152,
+    "no-top-level-t": 0,
+    "no-physical-sides": 313,
+    "no-static-fonts": 8,
+    "i18n-ignore": 0,
+    "eslint-disable": 0
+  },
+  "files": {
+    "apps/client/src/app/(app)/(tabs)/_layout.tsx": {
+      "no-literal-text": 5,
+      "no-physical-sides": 3
+    },
+    "apps/client/src/app/(app)/(tabs)/chats.tsx": {
+      "no-literal-text": 13,
+      "no-plural-ternary": 2
+    },
+    "apps/client/src/app/(app)/(tabs)/index.tsx": {
+      "no-literal-text": 77,
+      "no-plural-ternary": 4,
+      "no-concat-text": 4,
+      "no-physical-sides": 3
+    },
+    "apps/client/src/app/(app)/(tabs)/nutrition.tsx": {
+      "no-literal-text": 35,
+      "no-plural-ternary": 2,
+      "no-concat-text": 1,
+      "no-physical-sides": 4
+    },
+    "apps/client/src/app/(app)/(tabs)/plan.tsx": {
+      "no-literal-text": 77,
+      "no-plural-ternary": 4,
+      "no-physical-sides": 3
+    },
+    "apps/client/src/app/(app)/(tabs)/reels.tsx": {
+      "no-literal-text": 10,
+      "no-physical-sides": 6
+    },
+    "apps/client/src/app/(app)/_layout.tsx": {
+      "no-literal-text": 26,
+      "no-physical-sides": 2
+    },
+    "apps/client/src/app/(app)/book.tsx": {
+      "no-literal-text": 50,
+      "no-plural-ternary": 3,
+      "no-concat-text": 4
+    },
+    "apps/client/src/app/(app)/call.tsx": {
+      "no-literal-text": 64,
+      "no-physical-sides": 1
+    },
+    "apps/client/src/app/(app)/chat/[id].tsx": {
+      "no-literal-text": 45,
+      "no-concat-text": 2,
+      "no-physical-sides": 3
+    },
+    "apps/client/src/app/(app)/habits.tsx": {
+      "no-literal-text": 61,
+      "no-plural-ternary": 3,
+      "no-concat-text": 1
+    },
+    "apps/client/src/app/(app)/health.tsx": {
+      "no-literal-text": 34,
+      "no-plural-ternary": 3,
+      "no-concat-text": 3
+    },
+    "apps/client/src/app/(app)/nutrition/custom.tsx": {
+      "no-literal-text": 40,
+      "no-concat-text": 2
+    },
+    "apps/client/src/app/(app)/nutrition/scan.tsx": {
+      "no-literal-text": 2
+    },
+    "apps/client/src/app/(app)/nutrition/search.tsx": {
+      "no-literal-text": 22,
+      "no-concat-text": 1
+    },
+    "apps/client/src/app/(app)/posts/new.tsx": {
+      "no-literal-text": 20
+    },
+    "apps/client/src/app/(app)/progress/check-in.tsx": {
+      "no-literal-text": 23,
+      "no-plural-ternary": 2,
+      "no-concat-text": 4
+    },
+    "apps/client/src/app/(app)/progress/index.tsx": {
+      "no-literal-text": 45,
+      "no-concat-text": 3,
+      "no-physical-sides": 2
+    },
+    "apps/client/src/app/(app)/progress/photos.tsx": {
+      "no-literal-text": 26,
+      "no-plural-ternary": 1
+    },
+    "apps/client/src/app/(app)/reel/[id].tsx": {
+      "no-literal-text": 6,
+      "no-physical-sides": 4
+    },
+    "apps/client/src/app/(app)/settings/account.tsx": {
+      "no-literal-text": 4
+    },
+    "apps/client/src/app/(app)/settings/calendar.tsx": {
+      "no-literal-text": 3
+    },
+    "apps/client/src/app/(app)/settings/help.tsx": {
+      "no-literal-text": 7,
+      "no-concat-text": 1
+    },
+    "apps/client/src/app/(app)/settings/index.tsx": {
+      "no-literal-text": 14
+    },
+    "apps/client/src/app/(app)/settings/privacy-policy.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/app/(app)/settings/privacy.tsx": {
+      "no-literal-text": 7,
+      "no-plural-ternary": 2
+    },
+    "apps/client/src/app/(app)/settings/profile.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/app/(app)/settings/trainer/[id].tsx": {
+      "no-literal-text": 24,
+      "no-concat-text": 2
+    },
+    "apps/client/src/app/(app)/stories/[author].tsx": {
+      "no-literal-text": 19,
+      "no-plural-ternary": 2,
+      "no-physical-sides": 8,
+      "no-static-fonts": 2
+    },
+    "apps/client/src/app/(app)/trainers/[id].tsx": {
+      "no-literal-text": 52,
+      "no-concat-text": 8,
+      "no-physical-sides": 2
+    },
+    "apps/client/src/app/(app)/trainers/index.tsx": {
+      "no-literal-text": 42,
+      "no-plural-ternary": 4
+    },
+    "apps/client/src/app/(app)/workouts/[id].tsx": {
+      "no-literal-text": 30,
+      "no-plural-ternary": 4,
+      "no-concat-text": 2,
+      "no-physical-sides": 6
+    },
+    "apps/client/src/app/(app)/workouts/history.tsx": {
+      "no-literal-text": 24,
+      "no-plural-ternary": 3,
+      "no-concat-text": 4
+    },
+    "apps/client/src/app/(app)/workouts/live.tsx": {
+      "no-literal-text": 58,
+      "no-plural-ternary": 3,
+      "no-concat-text": 3,
+      "no-physical-sides": 3
+    },
+    "apps/client/src/app/(app)/workouts/log/[id].tsx": {
+      "no-literal-text": 20,
+      "no-plural-ternary": 1,
+      "no-concat-text": 1,
+      "no-physical-sides": 4
+    },
+    "apps/client/src/app/(auth)/forgot-password.tsx": {
+      "no-literal-text": 14
+    },
+    "apps/client/src/app/(auth)/index.tsx": {
+      "no-literal-text": 18,
+      "no-physical-sides": 4
+    },
+    "apps/client/src/app/(auth)/sign-in.tsx": {
+      "no-literal-text": 17,
+      "no-concat-text": 1
+    },
+    "apps/client/src/app/(auth)/sign-up.tsx": {
+      "no-literal-text": 23
+    },
+    "apps/client/src/app/+not-found.tsx": {
+      "no-literal-text": 3
+    },
+    "apps/client/src/app/_layout.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/app/new-password.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/client/src/components/announcement-banner.tsx": {
+      "no-literal-text": 1,
+      "no-physical-sides": 1
+    },
+    "apps/client/src/components/answer-notice.tsx": {
+      "no-literal-text": 6
+    },
+    "apps/client/src/components/app-lock.tsx": {
+      "no-literal-text": 9,
+      "no-concat-text": 1,
+      "no-physical-sides": 2
+    },
+    "apps/client/src/components/ask-sheet.tsx": {
+      "no-literal-text": 13,
+      "no-concat-text": 2
+    },
+    "apps/client/src/components/auth-page.tsx": {
+      "no-literal-text": 3,
+      "no-physical-sides": 1
+    },
+    "apps/client/src/components/avatar.tsx": {
+      "no-literal-text": 3
+    },
+    "apps/client/src/components/barcode-scanner.tsx": {
+      "no-literal-text": 30,
+      "no-physical-sides": 4
+    },
+    "apps/client/src/components/calendar-link-page.tsx": {
+      "no-literal-text": 30,
+      "no-concat-text": 3
+    },
+    "apps/client/src/components/call-view.web.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/components/cancelled-notice.tsx": {
+      "no-literal-text": 5,
+      "no-plural-ternary": 2
+    },
+    "apps/client/src/components/change-email.tsx": {
+      "no-literal-text": 19
+    },
+    "apps/client/src/components/chat-list.tsx": {
+      "no-literal-text": 9,
+      "no-plural-ternary": 1,
+      "no-physical-sides": 3
+    },
+    "apps/client/src/components/chips.tsx": {
+      "no-physical-sides": 1
+    },
+    "apps/client/src/components/comments-sheet.tsx": {
+      "no-literal-text": 34,
+      "no-plural-ternary": 1,
+      "no-concat-text": 1,
+      "no-physical-sides": 13
+    },
+    "apps/client/src/components/community-rules.tsx": {
+      "no-literal-text": 2
+    },
+    "apps/client/src/components/day-strip.tsx": {
+      "no-literal-text": 4,
+      "no-plural-ternary": 3,
+      "no-physical-sides": 1
+    },
+    "apps/client/src/components/day-summary.tsx": {
+      "no-literal-text": 17,
+      "no-plural-ternary": 3,
+      "no-physical-sides": 7
+    },
+    "apps/client/src/components/day-switcher.tsx": {
+      "no-literal-text": 2
+    },
+    "apps/client/src/components/delete-account.tsx": {
+      "no-literal-text": 9
+    },
+    "apps/client/src/components/elapsed-clock.tsx": {
+      "no-literal-text": 1,
+      "no-physical-sides": 1
+    },
+    "apps/client/src/components/email-code.tsx": {
+      "no-literal-text": 19,
+      "no-physical-sides": 5
+    },
+    "apps/client/src/components/exercise-card.tsx": {
+      "no-literal-text": 28,
+      "no-plural-ternary": 2,
+      "no-concat-text": 1,
+      "no-physical-sides": 3
+    },
+    "apps/client/src/components/food-sheet.tsx": {
+      "no-literal-text": 33,
+      "no-plural-ternary": 1
+    },
+    "apps/client/src/components/hold-screen.tsx": {
+      "no-literal-text": 33,
+      "no-physical-sides": 2
+    },
+    "apps/client/src/components/invite-card.tsx": {
+      "no-literal-text": 19,
+      "no-concat-text": 2
+    },
+    "apps/client/src/components/invite-code-sheet.tsx": {
+      "no-literal-text": 13
+    },
+    "apps/client/src/components/invite-paste.tsx": {
+      "no-literal-text": 4
+    },
+    "apps/client/src/components/join-call.tsx": {
+      "no-literal-text": 4
+    },
+    "apps/client/src/components/legal/legal-document.tsx": {
+      "no-literal-text": 17,
+      "no-concat-text": 2
+    },
+    "apps/client/src/components/legal/legal-reader.tsx": {
+      "no-literal-text": 3
+    },
+    "apps/client/src/components/legal/terms-gate.tsx": {
+      "no-literal-text": 16,
+      "no-concat-text": 4,
+      "no-physical-sides": 4
+    },
+    "apps/client/src/components/legal/terms-notes.tsx": {
+      "no-literal-text": 6,
+      "no-concat-text": 2
+    },
+    "apps/client/src/components/legal/update-app.tsx": {
+      "no-literal-text": 15,
+      "no-concat-text": 2
+    },
+    "apps/client/src/components/likers-sheet.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/client/src/components/line-chart.tsx": {
+      "no-literal-text": 1,
+      "no-physical-sides": 9
+    },
+    "apps/client/src/components/link-invite.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/components/notices-list.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/client/src/components/notification-settings.tsx": {
+      "no-literal-text": 42,
+      "no-concat-text": 3
+    },
+    "apps/client/src/components/photo-viewer.tsx": {
+      "no-literal-text": 5
+    },
+    "apps/client/src/components/plan-video.tsx": {
+      "no-literal-text": 11,
+      "no-physical-sides": 1
+    },
+    "apps/client/src/components/post-menu.tsx": {
+      "no-literal-text": 16
+    },
+    "apps/client/src/components/privacy-policy.tsx": {
+      "no-literal-text": 9
+    },
+    "apps/client/src/components/push-ask.tsx": {
+      "no-literal-text": 5
+    },
+    "apps/client/src/components/reel-card.tsx": {
+      "no-literal-text": 2,
+      "no-physical-sides": 4
+    },
+    "apps/client/src/components/reel-view.tsx": {
+      "no-literal-text": 9,
+      "no-physical-sides": 7,
+      "no-static-fonts": 2
+    },
+    "apps/client/src/components/reminder-offer.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/client/src/components/report-sheet.tsx": {
+      "no-literal-text": 28,
+      "no-concat-text": 1
+    },
+    "apps/client/src/components/rest-timer.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/client/src/components/seen-by.tsx": {
+      "no-literal-text": 4
+    },
+    "apps/client/src/components/session-row.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/client/src/components/session-sheet.tsx": {
+      "no-literal-text": 25,
+      "no-concat-text": 2
+    },
+    "apps/client/src/components/settings-parts.tsx": {
+      "no-literal-text": 52,
+      "no-concat-text": 1
+    },
+    "apps/client/src/components/share-sheet.tsx": {
+      "no-literal-text": 24
+    },
+    "apps/client/src/components/sheet.tsx": {
+      "no-literal-text": 1,
+      "no-physical-sides": 2
+    },
+    "apps/client/src/components/sign-out-others.tsx": {
+      "no-literal-text": 6
+    },
+    "apps/client/src/components/stories-row.tsx": {
+      "no-literal-text": 6,
+      "no-physical-sides": 1
+    },
+    "apps/client/src/components/toast.tsx": {
+      "no-physical-sides": 4
+    },
+    "apps/client/src/components/today-card.tsx": {
+      "no-literal-text": 51,
+      "no-plural-ternary": 3,
+      "no-concat-text": 4,
+      "no-physical-sides": 2
+    },
+    "apps/client/src/components/trainer-week.tsx": {
+      "no-literal-text": 20,
+      "no-plural-ternary": 1,
+      "no-concat-text": 2
+    },
+    "apps/client/src/components/ui.tsx": {
+      "no-literal-text": 7,
+      "no-concat-text": 2,
+      "no-physical-sides": 21
+    },
+    "apps/client/src/components/v-mark.tsx": {
+      "no-physical-sides": 2
+    },
+    "apps/client/src/components/verified-badge.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/client/src/components/video-viewer.tsx": {
+      "no-literal-text": 3,
+      "no-physical-sides": 1
+    },
+    "apps/client/src/components/waiting-sheet.tsx": {
+      "no-literal-text": 17,
+      "no-concat-text": 3,
+      "no-physical-sides": 3
+    },
+    "apps/client/src/constants/theme.ts": {
+      "no-literal-text": 9
+    },
+    "apps/client/src/lib/account-status.tsx": {
+      "no-literal-text": 2
+    },
+    "apps/client/src/lib/active-workout.ts": {
+      "no-literal-text": 2
+    },
+    "apps/client/src/lib/auth-links.ts": {
+      "no-literal-text": 9
+    },
+    "apps/client/src/lib/auth.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/biometrics.ts": {
+      "no-literal-text": 6
+    },
+    "apps/client/src/lib/book-times.ts": {
+      "no-literal-text": 35,
+      "no-plural-ternary": 3
+    },
+    "apps/client/src/lib/booking.ts": {
+      "no-literal-text": 2
+    },
+    "apps/client/src/lib/call-page.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/chat-live.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/chat-photo.ts": {
+      "no-literal-text": 2
+    },
+    "apps/client/src/lib/chat.ts": {
+      "no-literal-text": 15
+    },
+    "apps/client/src/lib/confirm.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/days.ts": {
+      "no-literal-text": 2
+    },
+    "apps/client/src/lib/device.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/device.web.ts": {
+      "no-literal-text": 9
+    },
+    "apps/client/src/lib/errors.ts": {
+      "no-literal-text": 25
+    },
+    "apps/client/src/lib/food.ts": {
+      "no-literal-text": 25,
+      "no-plural-ternary": 2
+    },
+    "apps/client/src/lib/format.ts": {
+      "no-literal-text": 33,
+      "no-plural-ternary": 2
+    },
+    "apps/client/src/lib/habits.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/invite-link.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/leave-guard.ts": {
+      "no-literal-text": 3
+    },
+    "apps/client/src/lib/location.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/media.ts": {
+      "no-literal-text": 10
+    },
+    "apps/client/src/lib/notices.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/client/src/lib/notify.ts": {
+      "no-literal-text": 4
+    },
+    "apps/client/src/lib/nutrition.ts": {
+      "no-literal-text": 6
+    },
+    "apps/client/src/lib/photo.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/plan.ts": {
+      "no-literal-text": 36,
+      "no-plural-ternary": 1
+    },
+    "apps/client/src/lib/posts.ts": {
+      "no-literal-text": 11
+    },
+    "apps/client/src/lib/progress.ts": {
+      "no-literal-text": 44
+    },
+    "apps/client/src/lib/push-app.ts": {
+      "no-literal-text": 26
+    },
+    "apps/client/src/lib/push-choices.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/push-rules.ts": {
+      "no-literal-text": 10
+    },
+    "apps/client/src/lib/reminders.ts": {
+      "no-literal-text": 15,
+      "no-plural-ternary": 2
+    },
+    "apps/client/src/lib/root-gates.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/save-video.web.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/serial.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/sessions.ts": {
+      "no-literal-text": 8
+    },
+    "apps/client/src/lib/settings-rows.ts": {
+      "no-literal-text": 22
+    },
+    "apps/client/src/lib/settings.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/share-reel.ts": {
+      "no-literal-text": 4
+    },
+    "apps/client/src/lib/social.ts": {
+      "no-literal-text": 4
+    },
+    "apps/client/src/lib/start-rules.ts": {
+      "no-literal-text": 1
+    },
+    "apps/client/src/lib/supabase.ts": {
+      "no-literal-text": 4
+    },
+    "apps/client/src/lib/terms.tsx": {
+      "no-literal-text": 13
+    },
+    "apps/client/src/lib/trainer-week.ts": {
+      "no-literal-text": 44,
+      "no-plural-ternary": 5
+    },
+    "apps/client/src/lib/trainers.ts": {
+      "no-literal-text": 6,
+      "no-plural-ternary": 2
+    },
+    "apps/client/src/lib/units.ts": {
+      "no-literal-text": 12,
+      "no-plural-ternary": 1
+    },
+    "apps/client/src/lib/workout-log.ts": {
+      "no-literal-text": 6
+    },
+    "apps/client/src/lib/workout-videos.ts": {
+      "no-literal-text": 3
+    },
+    "apps/coach/src/app/(app)/(tabs)/_layout.tsx": {
+      "no-literal-text": 10,
+      "no-plural-ternary": 1,
+      "no-physical-sides": 3
+    },
+    "apps/coach/src/app/(app)/(tabs)/calendar.tsx": {
+      "no-literal-text": 24,
+      "no-plural-ternary": 4
+    },
+    "apps/coach/src/app/(app)/(tabs)/clients.tsx": {
+      "no-literal-text": 26,
+      "no-plural-ternary": 3
+    },
+    "apps/coach/src/app/(app)/(tabs)/index.tsx": {
+      "no-literal-text": 77,
+      "no-plural-ternary": 4
+    },
+    "apps/coach/src/app/(app)/(tabs)/messages.tsx": {
+      "no-literal-text": 4
+    },
+    "apps/coach/src/app/(app)/(tabs)/programs.tsx": {
+      "no-literal-text": 47,
+      "no-plural-ternary": 2,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/app/(app)/(tabs)/reels.tsx": {
+      "no-literal-text": 10,
+      "no-physical-sides": 6
+    },
+    "apps/coach/src/app/(app)/_layout.tsx": {
+      "no-literal-text": 39,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/app/(app)/call.tsx": {
+      "no-literal-text": 64,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/app/(app)/chat/[id].tsx": {
+      "no-literal-text": 45,
+      "no-concat-text": 2,
+      "no-physical-sides": 3
+    },
+    "apps/coach/src/app/(app)/clients/[id]/health.tsx": {
+      "no-literal-text": 26
+    },
+    "apps/coach/src/app/(app)/clients/[id]/index.tsx": {
+      "no-literal-text": 71,
+      "no-plural-ternary": 5,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/app/(app)/clients/[id]/money.tsx": {
+      "no-literal-text": 42,
+      "no-plural-ternary": 5
+    },
+    "apps/coach/src/app/(app)/clients/[id]/sessions.tsx": {
+      "no-literal-text": 21,
+      "no-plural-ternary": 4
+    },
+    "apps/coach/src/app/(app)/clients/new.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/coach/src/app/(app)/earnings.tsx": {
+      "no-literal-text": 58,
+      "no-plural-ternary": 8,
+      "no-concat-text": 2
+    },
+    "apps/coach/src/app/(app)/exercises/index.tsx": {
+      "no-literal-text": 12,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/app/(app)/exercises/new.tsx": {
+      "no-literal-text": 23,
+      "no-concat-text": 1
+    },
+    "apps/coach/src/app/(app)/needs-you.tsx": {
+      "no-literal-text": 4
+    },
+    "apps/coach/src/app/(app)/news.tsx": {
+      "no-literal-text": 11
+    },
+    "apps/coach/src/app/(app)/nutrition/check.tsx": {
+      "no-literal-text": 12,
+      "no-concat-text": 2
+    },
+    "apps/coach/src/app/(app)/nutrition/scan.tsx": {
+      "no-literal-text": 2
+    },
+    "apps/coach/src/app/(app)/owed.tsx": {
+      "no-literal-text": 13,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/app/(app)/posts/new.tsx": {
+      "no-literal-text": 20
+    },
+    "apps/coach/src/app/(app)/programs/[id].tsx": {
+      "no-literal-text": 66,
+      "no-plural-ternary": 5,
+      "no-concat-text": 1,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/app/(app)/programs/new.tsx": {
+      "no-literal-text": 6
+    },
+    "apps/coach/src/app/(app)/reel/[id].tsx": {
+      "no-literal-text": 6,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/app/(app)/requests.tsx": {
+      "no-literal-text": 18
+    },
+    "apps/coach/src/app/(app)/sessions/[id].tsx": {
+      "no-literal-text": 107,
+      "no-plural-ternary": 5,
+      "no-concat-text": 2
+    },
+    "apps/coach/src/app/(app)/sessions/new.tsx": {
+      "no-literal-text": 9,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/app/(app)/settings/account.tsx": {
+      "no-literal-text": 3
+    },
+    "apps/coach/src/app/(app)/settings/booking.tsx": {
+      "no-literal-text": 85,
+      "no-plural-ternary": 5,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/app/(app)/settings/help.tsx": {
+      "no-literal-text": 7,
+      "no-concat-text": 1
+    },
+    "apps/coach/src/app/(app)/settings/index.tsx": {
+      "no-literal-text": 6,
+      "no-concat-text": 1
+    },
+    "apps/coach/src/app/(app)/settings/prices.tsx": {
+      "no-literal-text": 37,
+      "no-plural-ternary": 3
+    },
+    "apps/coach/src/app/(app)/settings/privacy-policy.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/app/(app)/settings/privacy.tsx": {
+      "no-literal-text": 9
+    },
+    "apps/coach/src/app/(app)/settings/profile.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/app/(app)/stories/[author].tsx": {
+      "no-literal-text": 18,
+      "no-plural-ternary": 2,
+      "no-physical-sides": 8,
+      "no-static-fonts": 2
+    },
+    "apps/coach/src/app/(app)/templates/[slug].tsx": {
+      "no-literal-text": 27,
+      "no-plural-ternary": 1,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/app/(app)/workouts/[id].tsx": {
+      "no-literal-text": 80,
+      "no-plural-ternary": 4,
+      "no-concat-text": 2,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/app/(app)/workouts/new.tsx": {
+      "no-literal-text": 6
+    },
+    "apps/coach/src/app/(auth)/forgot-password.tsx": {
+      "no-literal-text": 14
+    },
+    "apps/coach/src/app/(auth)/index.tsx": {
+      "no-literal-text": 13,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/app/(auth)/sign-in.tsx": {
+      "no-literal-text": 16
+    },
+    "apps/coach/src/app/(auth)/sign-up.tsx": {
+      "no-literal-text": 28
+    },
+    "apps/coach/src/app/(setup)/index.tsx": {
+      "no-literal-text": 11
+    },
+    "apps/coach/src/app/+not-found.tsx": {
+      "no-literal-text": 3
+    },
+    "apps/coach/src/app/connecting.tsx": {
+      "no-literal-text": 5
+    },
+    "apps/coach/src/app/new-password.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/coach/src/app/update-pending.tsx": {
+      "no-literal-text": 5
+    },
+    "apps/coach/src/app/wrong-app.tsx": {
+      "no-literal-text": 3,
+      "no-concat-text": 1
+    },
+    "apps/coach/src/components/add-to-plan-sheet.tsx": {
+      "no-literal-text": 30
+    },
+    "apps/coach/src/components/announcement-banner.tsx": {
+      "no-literal-text": 1,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/components/app-lock.tsx": {
+      "no-literal-text": 6,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/components/app-status.tsx": {
+      "no-literal-text": 6
+    },
+    "apps/coach/src/components/auth-page.tsx": {
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/components/avatar.tsx": {
+      "no-literal-text": 3
+    },
+    "apps/coach/src/components/barcode-scanner.tsx": {
+      "no-literal-text": 30,
+      "no-physical-sides": 4
+    },
+    "apps/coach/src/components/booking-preview-sheet.tsx": {
+      "no-literal-text": 8,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/components/calendar-link-page.tsx": {
+      "no-literal-text": 30,
+      "no-concat-text": 3
+    },
+    "apps/coach/src/components/call-view.web.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/components/change-email.tsx": {
+      "no-literal-text": 19
+    },
+    "apps/coach/src/components/chat-list.tsx": {
+      "no-literal-text": 9,
+      "no-plural-ternary": 1,
+      "no-physical-sides": 3
+    },
+    "apps/coach/src/components/chips.tsx": {
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/components/client-form.tsx": {
+      "no-literal-text": 17
+    },
+    "apps/coach/src/components/client-habits.tsx": {
+      "no-literal-text": 24,
+      "no-plural-ternary": 3,
+      "no-concat-text": 3
+    },
+    "apps/coach/src/components/client-nutrition.tsx": {
+      "no-literal-text": 63,
+      "no-plural-ternary": 3,
+      "no-concat-text": 1,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/components/client-overview.tsx": {
+      "no-literal-text": 158,
+      "no-plural-ternary": 6,
+      "no-concat-text": 3,
+      "no-physical-sides": 3
+    },
+    "apps/coach/src/components/client-plan.tsx": {
+      "no-literal-text": 74,
+      "no-plural-ternary": 4,
+      "no-concat-text": 1,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/components/client-progress.tsx": {
+      "no-literal-text": 44,
+      "no-plural-ternary": 4,
+      "no-concat-text": 7,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/components/client-training-log.tsx": {
+      "no-literal-text": 36,
+      "no-plural-ternary": 5,
+      "no-concat-text": 5
+    },
+    "apps/coach/src/components/comments-sheet.tsx": {
+      "no-literal-text": 34,
+      "no-plural-ternary": 1,
+      "no-concat-text": 1,
+      "no-physical-sides": 13
+    },
+    "apps/coach/src/components/community-rules.tsx": {
+      "no-literal-text": 2
+    },
+    "apps/coach/src/components/day-pick-sheet.tsx": {
+      "no-literal-text": 9
+    },
+    "apps/coach/src/components/day-summary.tsx": {
+      "no-literal-text": 17,
+      "no-plural-ternary": 3,
+      "no-physical-sides": 7
+    },
+    "apps/coach/src/components/days-form.tsx": {
+      "no-literal-text": 10,
+      "no-plural-ternary": 2
+    },
+    "apps/coach/src/components/delete-account.tsx": {
+      "no-literal-text": 8
+    },
+    "apps/coach/src/components/doctor-ok-sheet.tsx": {
+      "no-literal-text": 8
+    },
+    "apps/coach/src/components/email-code.tsx": {
+      "no-literal-text": 19,
+      "no-physical-sides": 5
+    },
+    "apps/coach/src/components/exercise-usage-sheet.tsx": {
+      "no-literal-text": 10
+    },
+    "apps/coach/src/components/food-sheet.tsx": {
+      "no-literal-text": 33,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/components/give-program-sheet.tsx": {
+      "no-literal-text": 44,
+      "no-plural-ternary": 2,
+      "no-concat-text": 4
+    },
+    "apps/coach/src/components/header-button.tsx": {
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/components/hold-screen.tsx": {
+      "no-literal-text": 33,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/components/hours-sheet.tsx": {
+      "no-literal-text": 11
+    },
+    "apps/coach/src/components/invite-sheet.tsx": {
+      "no-literal-text": 30,
+      "no-plural-ternary": 1,
+      "no-concat-text": 1
+    },
+    "apps/coach/src/components/join-call.tsx": {
+      "no-literal-text": 4,
+      "no-concat-text": 1
+    },
+    "apps/coach/src/components/legal/legal-document.tsx": {
+      "no-literal-text": 17,
+      "no-concat-text": 2
+    },
+    "apps/coach/src/components/legal/legal-reader.tsx": {
+      "no-literal-text": 3
+    },
+    "apps/coach/src/components/legal/terms-gate.tsx": {
+      "no-literal-text": 16,
+      "no-concat-text": 4,
+      "no-physical-sides": 4
+    },
+    "apps/coach/src/components/legal/terms-notes.tsx": {
+      "no-literal-text": 6,
+      "no-concat-text": 2
+    },
+    "apps/coach/src/components/legal/update-app.tsx": {
+      "no-literal-text": 15,
+      "no-concat-text": 2
+    },
+    "apps/coach/src/components/lengths-sheet.tsx": {
+      "no-literal-text": 6,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/components/likers-sheet.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/coach/src/components/line-chart.tsx": {
+      "no-literal-text": 1,
+      "no-physical-sides": 9
+    },
+    "apps/coach/src/components/mark-paid-sheet.tsx": {
+      "no-literal-text": 20,
+      "no-plural-ternary": 4
+    },
+    "apps/coach/src/components/needs-you-row.tsx": {
+      "no-literal-text": 6,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/components/notices-list.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/coach/src/components/notification-settings.tsx": {
+      "no-literal-text": 42,
+      "no-concat-text": 3
+    },
+    "apps/coach/src/components/pack-sheet.tsx": {
+      "no-literal-text": 32,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/components/paid-on.tsx": {
+      "no-literal-text": 4
+    },
+    "apps/coach/src/components/pay-sheet.tsx": {
+      "no-literal-text": 14
+    },
+    "apps/coach/src/components/person-sheet.tsx": {
+      "no-literal-text": 27,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/components/photo-viewer.tsx": {
+      "no-literal-text": 5
+    },
+    "apps/coach/src/components/post-menu.tsx": {
+      "no-literal-text": 16
+    },
+    "apps/coach/src/components/price-sheet.tsx": {
+      "no-literal-text": 9
+    },
+    "apps/coach/src/components/privacy-policy.tsx": {
+      "no-literal-text": 9
+    },
+    "apps/coach/src/components/profile-editor.tsx": {
+      "no-literal-text": 37,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/components/push-ask.tsx": {
+      "no-literal-text": 5
+    },
+    "apps/coach/src/components/reel-card.tsx": {
+      "no-literal-text": 2,
+      "no-physical-sides": 4
+    },
+    "apps/coach/src/components/reel-view.tsx": {
+      "no-literal-text": 9,
+      "no-physical-sides": 7,
+      "no-static-fonts": 2
+    },
+    "apps/coach/src/components/reminder-offer.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/coach/src/components/repeat-sheet.tsx": {
+      "no-literal-text": 31,
+      "no-plural-ternary": 4
+    },
+    "apps/coach/src/components/report-sheet.tsx": {
+      "no-literal-text": 28,
+      "no-concat-text": 1
+    },
+    "apps/coach/src/components/request-rows.tsx": {
+      "no-literal-text": 11
+    },
+    "apps/coach/src/components/request-sheet.tsx": {
+      "no-literal-text": 19
+    },
+    "apps/coach/src/components/row-action.tsx": {
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/components/scope-sheet.tsx": {
+      "no-literal-text": 4
+    },
+    "apps/coach/src/components/sell-pack-sheet.tsx": {
+      "no-literal-text": 44,
+      "no-plural-ternary": 4
+    },
+    "apps/coach/src/components/session-form.tsx": {
+      "no-literal-text": 103,
+      "no-plural-ternary": 9,
+      "no-concat-text": 2,
+      "no-physical-sides": 4
+    },
+    "apps/coach/src/components/session-row.tsx": {
+      "no-literal-text": 5,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/components/settings-parts.tsx": {
+      "no-literal-text": 51,
+      "no-concat-text": 1
+    },
+    "apps/coach/src/components/share-sheet.tsx": {
+      "no-literal-text": 24
+    },
+    "apps/coach/src/components/sheet.tsx": {
+      "no-literal-text": 1,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/components/sign-out-others.tsx": {
+      "no-literal-text": 6
+    },
+    "apps/coach/src/components/stepper.tsx": {
+      "no-literal-text": 2
+    },
+    "apps/coach/src/components/stories-row.tsx": {
+      "no-literal-text": 6,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/components/subscribe-view.tsx": {
+      "no-literal-text": 44,
+      "no-plural-ternary": 1,
+      "no-concat-text": 1
+    },
+    "apps/coach/src/components/time-zone-sheet.tsx": {
+      "no-literal-text": 6,
+      "no-concat-text": 1
+    },
+    "apps/coach/src/components/to-mark-sheet.tsx": {
+      "no-literal-text": 14
+    },
+    "apps/coach/src/components/toast.tsx": {
+      "no-physical-sides": 4
+    },
+    "apps/coach/src/components/ui.tsx": {
+      "no-literal-text": 7,
+      "no-concat-text": 2,
+      "no-physical-sides": 21
+    },
+    "apps/coach/src/components/update-row.tsx": {
+      "no-literal-text": 5
+    },
+    "apps/coach/src/components/v-mark.tsx": {
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/components/verified-badge.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/coach/src/components/video-viewer.tsx": {
+      "no-literal-text": 3,
+      "no-physical-sides": 1
+    },
+    "apps/coach/src/components/visibility.tsx": {
+      "no-literal-text": 15,
+      "no-concat-text": 1,
+      "no-physical-sides": 2
+    },
+    "apps/coach/src/components/workout-video.tsx": {
+      "no-literal-text": 21
+    },
+    "apps/coach/src/constants/theme.ts": {
+      "no-literal-text": 9
+    },
+    "apps/coach/src/lib/access.ts": {
+      "no-literal-text": 7,
+      "no-plural-ternary": 2
+    },
+    "apps/coach/src/lib/account-status.tsx": {
+      "no-literal-text": 2
+    },
+    "apps/coach/src/lib/auth-links.ts": {
+      "no-literal-text": 9
+    },
+    "apps/coach/src/lib/auth.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/biometrics.ts": {
+      "no-literal-text": 6
+    },
+    "apps/coach/src/lib/booking-rules.ts": {
+      "no-literal-text": 3
+    },
+    "apps/coach/src/lib/call-page.ts": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/chat-live.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/chat-photo.ts": {
+      "no-literal-text": 2
+    },
+    "apps/coach/src/lib/chat.ts": {
+      "no-literal-text": 15
+    },
+    "apps/coach/src/lib/clients.ts": {
+      "no-literal-text": 9
+    },
+    "apps/coach/src/lib/confirm.ts": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/device.ts": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/device.web.ts": {
+      "no-literal-text": 9
+    },
+    "apps/coach/src/lib/errors.ts": {
+      "no-literal-text": 26
+    },
+    "apps/coach/src/lib/food.ts": {
+      "no-literal-text": 25,
+      "no-plural-ternary": 2
+    },
+    "apps/coach/src/lib/format.ts": {
+      "no-literal-text": 33,
+      "no-plural-ternary": 2
+    },
+    "apps/coach/src/lib/hours.ts": {
+      "no-literal-text": 21,
+      "no-plural-ternary": 5
+    },
+    "apps/coach/src/lib/leave-guard.ts": {
+      "no-literal-text": 3
+    },
+    "apps/coach/src/lib/location.ts": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/media.ts": {
+      "no-literal-text": 10
+    },
+    "apps/coach/src/lib/money.ts": {
+      "no-literal-text": 43,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/lib/needs-you.ts": {
+      "no-literal-text": 40,
+      "no-plural-ternary": 2
+    },
+    "apps/coach/src/lib/notices.tsx": {
+      "no-literal-text": 7
+    },
+    "apps/coach/src/lib/notify.ts": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/nutrition.ts": {
+      "no-literal-text": 2
+    },
+    "apps/coach/src/lib/paid.ts": {
+      "no-literal-text": 8,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/lib/photo.ts": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/plans.ts": {
+      "no-literal-text": 16
+    },
+    "apps/coach/src/lib/posts.ts": {
+      "no-literal-text": 11
+    },
+    "apps/coach/src/lib/programs.ts": {
+      "no-literal-text": 6,
+      "no-plural-ternary": 2
+    },
+    "apps/coach/src/lib/progress.ts": {
+      "no-literal-text": 44
+    },
+    "apps/coach/src/lib/push-app.ts": {
+      "no-literal-text": 25
+    },
+    "apps/coach/src/lib/push-choices.ts": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/push-rules.ts": {
+      "no-literal-text": 10
+    },
+    "apps/coach/src/lib/reminders.ts": {
+      "no-literal-text": 15,
+      "no-plural-ternary": 2
+    },
+    "apps/coach/src/lib/repeat-rules.ts": {
+      "no-literal-text": 8
+    },
+    "apps/coach/src/lib/repeats.ts": {
+      "no-literal-text": 3,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/lib/root-gates.ts": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/rpc.ts": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/save-error.ts": {
+      "no-literal-text": 5
+    },
+    "apps/coach/src/lib/sessions.ts": {
+      "no-literal-text": 14
+    },
+    "apps/coach/src/lib/settings-rows.ts": {
+      "no-literal-text": 24
+    },
+    "apps/coach/src/lib/settings.tsx": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/share-reel.ts": {
+      "no-literal-text": 4
+    },
+    "apps/coach/src/lib/social.ts": {
+      "no-literal-text": 4
+    },
+    "apps/coach/src/lib/specialties.ts": {
+      "no-literal-text": 17
+    },
+    "apps/coach/src/lib/start-rules.ts": {
+      "no-literal-text": 1
+    },
+    "apps/coach/src/lib/supabase.ts": {
+      "no-literal-text": 4
+    },
+    "apps/coach/src/lib/templates.ts": {
+      "no-literal-text": 12,
+      "no-plural-ternary": 2
+    },
+    "apps/coach/src/lib/terms.tsx": {
+      "no-literal-text": 13
+    },
+    "apps/coach/src/lib/units.ts": {
+      "no-literal-text": 12,
+      "no-plural-ternary": 1
+    },
+    "apps/coach/src/lib/update-words.ts": {
+      "no-literal-text": 8
+    },
+    "apps/coach/src/lib/whatsapp.ts": {
+      "no-literal-text": 37
+    },
+    "apps/coach/src/lib/workout-videos.ts": {
+      "no-literal-text": 11
+    },
+    "apps/coach/src/lib/workouts.ts": {
+      "no-literal-text": 21,
+      "no-plural-ternary": 1
+    }
+  },
+  "ignores": {}
+}

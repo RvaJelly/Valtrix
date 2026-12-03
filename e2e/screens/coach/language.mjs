@@ -27,7 +27,7 @@ export default [
   // Welcome once a language is saved on this phone: the gate stays closed.
   { name: 'welcome-language-saved', route: '(auth)/index.tsx', path: '/', as: null, storage: languageSaved('en') },
   // Settings › Language (src/app/(app)/settings/language.tsx).
-  { name: 'settings-language', route: '(app)/settings/language.tsx', path: '/settings/language', as: thandi, fixtures: ['shared-language'] },
+  { name: 'language-settings', route: '(app)/settings/language.tsx', path: '/settings/language', as: thandi, fixtures: ['shared-language'] },
   // A database without the language columns, after a language was chosen on the gate: the profile read falls back
   // to today's columns, Terms included (no Terms screen), Home opens as before and nothing is sent (2.5, 15.4).
   {

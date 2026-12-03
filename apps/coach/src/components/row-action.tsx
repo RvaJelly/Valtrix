@@ -1,10 +1,12 @@
 import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { logicalStart, useRTL } from '@/components/dir';
 import { ListRow } from '@/components/ui';
 import { Spacing, themed } from '@/constants/theme';
 
-type Box = { x: number; y: number; width: number; height: number };
+// Where the gap sits in the row, from the row's left edge, and the row's width (null until it is known).
+type Box = { x: number; y: number; width: number; height: number; outer: number | null };
 
 // A row with its own small button at the end ("Approve", "Mark paid", "Sell"), beside the row's
 // rather than inside it, so a screen reader reaches both and a tap on one never opens the other. The
@@ -22,6 +24,8 @@ export function RowWithAction({
 }) {
   const wrap = useRef<View>(null);
   const gap = useRef<View>(null);
+  const wrapWidth = useRef<number | null>(null);
+  const rtl = useRTL();
   // The button's own size, then where the gap sits in the row.
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
   const [at, setAt] = useState<Box | null>(null);
@@ -30,18 +34,29 @@ export function RowWithAction({
     if (!gap.current || !wrap.current) return;
     gap.current.measureLayout(
       wrap.current,
-      (x, y, width, height) =>
+      (x, y, width, height) => {
+        const outer = wrapWidth.current;
         setAt((old) =>
-          old && old.x === x && old.y === y && old.width === width && old.height === height
+          old && old.x === x && old.y === y && old.width === width && old.height === height && old.outer === outer
             ? old
-            : { x, y, width, height },
-        ),
+            : { x, y, width, height, outer },
+        );
+      },
       () => {},
     );
   }
 
+  // measureLayout counts from the row's left edge on every platform; the button is placed from its start edge,
+  // which is the right one in a right-to-left language (and needs the row's width there).
+  const start = !at ? null : !rtl ? at.x : at.outer === null ? null : logicalStart(at.x, at.width, at.outer, { rtl });
+
   return (
-    <View ref={wrap} onLayout={place}>
+    <View
+      ref={wrap}
+      onLayout={(e) => {
+        wrapWidth.current = e.nativeEvent.layout.width;
+        place();
+      }}>
       <ListRow
         {...row}
         chevron={false}
@@ -58,7 +73,7 @@ export function RowWithAction({
           const { width, height } = e.nativeEvent.layout;
           setSize((old) => (old && old.width === width && old.height === height ? old : { width, height }));
         }}
-        style={[styles.action, at ? { left: at.x, top: at.y } : styles.unplaced]}>
+        style={[styles.action, at && start !== null ? { start, top: at.y } : styles.unplaced]}>
         {action}
       </View>
     </View>

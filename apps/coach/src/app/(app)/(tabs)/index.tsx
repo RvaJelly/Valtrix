@@ -4,6 +4,7 @@ import { AppState, Platform, Pressable, ScrollView, useWindowDimensions, View } 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AnnouncementBanner } from '@/components/announcement-banner';
+import { DirIcon } from '@/components/dir';
 import { InviteSheet, type InviteClient } from '@/components/invite-sheet';
 import { canJoin, JoinCall } from '@/components/join-call';
 import { MarkPaidSheet } from '@/components/mark-paid-sheet';
@@ -967,7 +968,7 @@ function UpNext({ session, now, avatar }: { session: Session; now: Date; avatar?
             {relative(start, now)}
           </Text>
         ) : null}
-        <Ionicons name="chevron-forward" size={16} color={Colors.textTertiary} />
+        <DirIcon name="chevron-forward" size={16} color={Colors.textTertiary} />
       </View>
       <Text variant="title" numberOfLines={2} style={{ marginTop: Spacing.two }}>
         {name}

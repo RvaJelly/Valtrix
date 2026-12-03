@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { Platform, StyleSheet, useWindowDimensions, View, type ColorValue, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { LtrOnly } from '@/components/dir';
 import { Logo } from '@/components/logo';
 import { fitFont, Text } from '@/components/ui';
 import { Colors, Fonts, Layout, themed, Type } from '@/constants/theme';
@@ -19,12 +20,17 @@ type IconName = ComponentProps<typeof Ionicons>['name'];
 // Outline icons, filled for the open tab. In the bottom bar a short slanted orange bar (the angle
 // of the V's rising stroke) sits inside the bar above the open tab's icon; in the sidebar the
 // tinted pill marks the open tab. The tab bar draws the open tab's icon on top of the other one and
-// fades between them, so the bar only shows on the open tab.
+// fades between them, so the bar only shows on the open tab. The bar is part of the brand's V, so it
+// slants the same way in every language (in an LtrOnly, DESIGN 5.4).
 function tabIcon(name: IconName, sidebar: boolean) {
   return function TabIcon({ focused, color }: { focused: boolean; color: ColorValue }) {
     return (
       <View style={styles.icon}>
-        {focused && !sidebar ? <View style={styles.indicator} /> : null}
+        {focused && !sidebar ? (
+          <LtrOnly style={StyleSheet.absoluteFill} pointerEvents="none">
+            <View style={styles.indicator} />
+          </LtrOnly>
+        ) : null}
         <Ionicons name={focused ? name : (`${name}-outline` as IconName)} size={24} color={color} />
       </View>
     );
@@ -108,13 +114,18 @@ export default function TabLayout() {
   const labelSize = fitFont('Calendar', width / 5 - 10, Type.tab.fontSize ?? 11, Platform.OS === 'ios' ? 1 : fontScale);
   // The web and phones without a home indicator get a little room under the labels.
   const bottom = insets.bottom > 0 ? insets.bottom : 7;
+  // The sidebar's line is on its end side, against the screens: on the right in English, on the left in a
+  // right-to-left language, where the sidebar sits on the right. The tab bar draws its own line on a fixed side on
+  // the web (the right, for a sidebar on the start side), so that one is kept clear and this one drawn instead.
   const bar: ViewStyle = sidebar
     ? {
         width: Layout.sidebar,
         minWidth: Layout.sidebar,
         paddingTop: 96,
         backgroundColor: Colors.background,
-        borderRightColor: Colors.border,
+        borderColor: 'transparent',
+        borderEndWidth: StyleSheet.hairlineWidth,
+        borderEndColor: Colors.border,
       }
     : {
         height: BAR_CONTENT + labelGrow + bottom,
@@ -128,7 +139,7 @@ export default function TabLayout() {
       };
   // The Reels tab shows full-screen video, so the bar goes dark there.
   const darkBar = {
-    tabBarStyle: [bar, { backgroundColor: '#000000', borderColor: 'rgba(255,255,255,0.08)' }],
+    tabBarStyle: [bar, { backgroundColor: '#000000' }, sidebar ? null : { borderColor: 'rgba(255,255,255,0.08)' }],
     tabBarActiveTintColor: '#FFFFFF',
     tabBarInactiveTintColor: 'rgba(255,255,255,0.6)',
     tabBarActiveBackgroundColor: 'rgba(255,255,255,0.08)',
@@ -207,13 +218,13 @@ const styles = themed(() => ({
     width: 24,
     height: 24,
   },
-  // 3 under the bar's top hairline and clear of the icon.
+  // 3 under the bar's top hairline and clear of the icon; inside an LtrOnly, so the start is the left.
   indicator: {
     position: 'absolute',
     width: 16,
     height: 3,
     top: -8,
-    left: 4,
+    start: 4,
     borderRadius: 1,
     // Light themes use the deeper ink, so yellow or teal still reads against white.
     backgroundColor: Colors.accentText,

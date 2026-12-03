@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { DirIcon } from '@/components/dir';
 import { canJoin, JoinCall } from '@/components/join-call';
 import { openOutside } from '@/components/invite-sheet';
 import { MarkPaidSheet } from '@/components/mark-paid-sheet';
@@ -824,7 +825,7 @@ function NextSession({ session, name, onApp, now }: { session: Session; name: st
         <Text variant="headline" style={{ flex: 1 }}>
           {longDate(start)}
         </Text>
-        <Ionicons name="chevron-forward" size={16} color={Colors.textTertiary} />
+        <DirIcon name="chevron-forward" size={16} color={Colors.textTertiary} />
       </View>
       <Text variant="callout" style={[Tabular, { marginTop: Spacing.one }]}>
         {timeRange(start, end)}

@@ -2,10 +2,33 @@
 
 Package F1c of wave 0.1 (PLAN.md "#### F1c."), branch `worldwide-f1c`, base `e074a3f`.
 
-Handover commit (all checks passed on it): `16887f0f7cba0d3a9626a3f0b99776b9313f71c2`. It replaces the first
-handover `d18e9c5`, after the review fixes below.
+Handover commit (all checks passed on it): `4cc3122ca93fe524d4bc96e9d341a09c5b30f5d7`. It replaces the handovers
+`d18e9c5` (first) and `16887f0` (after the first review), after the second review's fixes below.
 
-## Review fixes
+## Second review fixes
+
+Each finding was checked on today's code before it was fixed. All five were right, and all five were fixed as the
+reviewer suggested. Finding 3 also covers the two codes it listed without a suggested fix: `type: 'POP'` and the
+injected script.
+
+| Finding | Fix | Effect on today's code |
+|---|---|---|
+| 1 (blocking). The config test fixed the six rules at `warn`. FZ-lock sets them to `error` and its gate runs this test, and FZ-lock does not own the test, so it could not pass. | The test now checks that the six voltrix rules (and only they) are set, all at `error` when `i18n/en.lock.json` exists and all at `warn` before. FZ-lock writes that file and sets `error` in the same package, as DESIGN 10.2 and 14 say. The level is read in every form ESLint takes (`'error'`, `2`, `['error', {...}]`), with a test of its own. The test title says this. | None. Checked both ways: with a planted `i18n/en.lock.json` the test fails while the configs say `warn`, and passes once they say `error`. |
+| 2 (minor). `const empty = !items.length` was not recorded as a number test, so `empty ? 'No items' : 'Items'` was missed while the inline form was flagged. | A constant is recorded when its true-or-false value holds a `.length` or `.size` under `!`, alone or with `&&` and `\|\|` (`!owed.length && !packs.length`), or a recorded constant under `!` (`const full = !empty`). A count-named value under `!` still does not make one (`!clients`, `!data.items`), as it may be an array. | None. Client `components/trainer-week.tsx:194` and coach `clients/[id]/money.tsx:170` are now recorded, but neither chooses a text yet. A planted `empty ? 'No items' : 'Items'` in `trainer-week.tsx` fails `--check` (`no-plural-ternary 1 -> 2`). |
+| 3 (minor). Some codes in code places were findings. | ISO codes are read by the last word of the name (`savedCountry`, `savedCurrency`, `regionCode`), and also where a code stands in for a value so named, as the right of `??` or `\|\|` (`s.currency ?? 'ZAR'`, `profile?.country ?? 'ZA'`). HTTP methods (`GET`, `POST` and the rest) under a name whose last word is `method` are codes. So are the `type` of an object passed to `dispatch()` (`navigation.dispatch({ type: 'POP' })`) and the argument of `injectJavaScript()`. | -12 no-literal-text: coach `settings/prices.tsx:56-57`, `earnings.tsx:473` and `:488`, `session-row.tsx:59`, `person-sheet.tsx:70`; `lib/calls.ts:145`, `call.tsx:210` and `components/call-view.tsx:17` in both apps. Four files drop out of the baseline: both `lib/calls.ts` and both `components/call-view.tsx`. |
+| 4 (minor). `--file <path> --json` printed a summary line after the JSON, so stdout did not parse. | With `--json`, `--file` prints one JSON document for all the files: `{ "found": n, "files": [{ "file", "inScope", "found", "counts", "findings", "ignores", "disables", "keys", "ltrOnly" }] }`. A file out of scope is `{ "file", "inScope": false, "found": 0 }`. The exit code is unchanged: 1 while there is a finding. | None. |
+| 5 (minor). no-concat-text missed Text runs built with `.map()`, and a run in a conditional whose other branch is a text. | In `childKinds()`, a `.map()` or `.flatMap()` whose callback returns a `*Text` element counts as two runs, because one such child is already runs side by side. The callback may have an expression body or a block of returns. A conditional that can give a `*Text` element counts as a run whatever its other branch is. | +2 no-concat-text, both real: client `progress/check-in.tsx:294` (a name, then `{... ? '' : <Text> · {date}</Text>}`) and coach `client-progress.tsx:453` (answers joined with `' · '` in runs built with `.map()`). |
+
+- **New RuleTester cases** cover every fix. The seven cases the fixes change fail on the walker of `16887f0` and pass now. The cases that pin what must not change (the invalid no-literal-text shapes, `!data.items`, the `.map()` cases that stay valid) pass on both:
+  - **no-literal-text, valid:** `savedCurrency`, `savedCountry`, `s.currency ?? 'ZAR'` in a call, `profile?.country || 'ZA'`, `method: 'POST'`, `const method = 'GET'`, `navigation.dispatch({ type: 'POP' })` and `injectJavaScript(...)`.
+  - **no-literal-text, invalid:** words that stay text, `'NEW'` as a badge, `s.currency ?? 'Rand'` as a label, `{ type: 'POP' }` outside `dispatch()` and `{ method: 'Card' }`.
+  - **no-plural-ternary:** `const empty = !items.length`; `!a.length && !b.length && !c?.size` with `const full = !empty`; and `!data.items` not followed.
+  - **no-concat-text:** `{label}{x ? <Text>a</Text> : 'b'}`, `.map()` runs with an expression body and with a block body, and a `.map()` of other elements, or of runs outside a Text, which stay valid.
+- **Sample 2** (`sample-row.tsx`) gained one case for each finding of the walker, with its hand count: no-literal-text 20, no-plural-ternary 5, no-concat-text 4. So the scanner-equals-ESLint test covers them too.
+- **The scanner test** checks `--file ... --json` on three files (one with findings, one clean, one out of scope): the output parses, and the exit codes are 1 and 0.
+- **Today's tree:** the fixes remove 12 findings and add 2. Every other finding is unchanged.
+
+## First review fixes
 
 Each finding was checked on today's code before it was fixed. All seven were right.
 
@@ -51,7 +74,7 @@ Each finding was checked on today's code before it was fixed. All seven were rig
   - Each rule re-parses `sourceCode.text` with the TypeScript the linted app has installed, and reports `walk.cjs` findings at the same offsets. One walk serves all six rules.
   - A file `scope.cjs` leaves out gets no report, even when a config lints it.
   - The plugin's version is a hash of its code, so ESLint's cache (`expo lint` keeps one in `.expo/cache`) never keeps old findings after a rule changes.
-- **`apps/coach/eslint.config.js` and `apps/client/eslint.config.js`** (identical): they load `../../i18n/eslint/index.cjs` as `voltrix` and set the six rules to `warn` on `scope.files`, with `scope.ignores(module.path)`. The existing `no-restricted-imports` rule is unchanged.
+- **`apps/coach/eslint.config.js` and `apps/client/eslint.config.js`** (identical): they load `../../i18n/eslint/index.cjs` as `voltrix` and set the six rules to `warn` on `scope.files`, with `scope.ignores(module.path)`. The existing `no-restricted-imports` rule is unchanged. The config test expects `error` instead once `i18n/en.lock.json` exists (FZ-lock).
 - **`i18n/tools/literals.mjs`**: the counting scanner (DESIGN 10.3). It counts per file and per rule:
   - the six rules
   - `i18n-ignore` comments
@@ -66,15 +89,15 @@ Each finding was checked on today's code before it was fixed. All seven were rig
   | `--check --zero` | Also fails on any count other than `i18n-ignore`. This is the freeze check of PLAN FZ-lock. |
   | `--write` | For the conductor. Only lowers counts: it refuses to raise one or to add a file with counts, and drops files that are gone or at zero. |
   | `--init` | Writes the first baseline, and refuses when one exists. |
-  | `--file <path>` | Lists every finding with its line, column, rule and place. Exits 1 while there is one, and prints `<path>: 0` when clean. |
+  | `--file <path>` | Lists every finding with its line, column, rule and place. Exits 1 while there is one, and prints `<path>: 0` when clean. With `--json`, one JSON document for all the files given (second review, finding 4). |
   | `--keys` | The keys the code names, as JSON, for `check.mjs`. |
   | `--json` | The counts per file, as JSON. |
   | `--root` and `--baseline` | Point at another tree or baseline. The tests use them. |
 
-- **`i18n/literals-baseline.json`**: the first version, written with `--init` (deleted and rewritten after the review fixes).
-  - 357 of the 480 files in scope have counts.
-  - Totals: no-literal-text 5867, no-plural-ternary 228, no-concat-text 150, no-top-level-t 0, no-physical-sides 313, no-static-fonts 8, i18n-ignore 0, eslint-disable 0.
-  - `expo lint` reports the same total: 3880 warnings in coach and 2686 in client, together 6566, the sum of the six rule counts.
+- **`i18n/literals-baseline.json`**: the first version, written with `--init` (deleted and rewritten after each review's fixes).
+  - 353 of the 480 files in scope have counts.
+  - Totals: no-literal-text 5855, no-plural-ternary 228, no-concat-text 152, no-top-level-t 0, no-physical-sides 313, no-static-fonts 8, i18n-ignore 0, eslint-disable 0.
+  - `expo lint` reports the same total: 3872 warnings in coach and 2684 in client, together 6556, the sum of the six rule counts.
   - The file also lists each file's `i18n-ignore` lines with their reasons. There are none yet; these are the "listed i18n-ignore lines" of DESIGN 10.3.
 - **`i18n/tools/provenance.mjs`**: `--base <commit> --files <paths or globs>... [--changes <file>...] [--head <commit>] [--json]` (DESIGN 12.1).
   - **Texts it checks:** every `text` in `i18n/en/**/*.json` that is new or different from the base. These are read from the working tree, or from `--head`.
@@ -122,18 +145,19 @@ Each finding was checked on today's code before it was fixed. All seven were rig
     - keys of `t()` and `<T k>`
     - `console.*` arguments
     - types, and values asserted to a code type (`as Mode`). `as const` is not one of these: the place beyond it decides.
+    - the `type` of an object passed to `dispatch()`, and the script passed to `injectJavaScript()`
     - a line with `// i18n-ignore: <reason>`, on the same line or alone on the line before; JSX `{/* */}` counts
   - **Not text by value:** the brand names, wherever they stand.
   - The inventory patterns are all caught: `setError`, `return`, `throw new Error`, `plainError` fallbacks, `headerBackTitle`, `tabBarAccessibilityLabel`, and module constants such as `CHANNEL_NAMES`.
 - **no-plural-ternary**: a conditional or `&&` whose test reads a number, with a branch that is a text or a `t()` call. Reading a number means:
   - a comparison with a number, `.length`, `.size` or a count-named value, or
   - a bare count, including under `!`, or
-  - a constant whose true-or-false value holds such a comparison (`const one = a + b === 1`).
+  - a constant whose true-or-false value holds such a comparison (`const one = a + b === 1`), or a `.length` or `.size` under `!` (`const empty = !items.length`), or another such constant under `!`.
 - **no-concat-text**: each of these:
   - a `+` chain or a template literal holding a translated text; variables holding `t()` results are followed within a function
   - JSX children of one element that mix a `t()` result with letters, punctuation, another `t()`, an expression or a run
   - an expression next to letters
-  - `Text` runs side by side inside a `*Text` element, including a run inside a conditional (`{x && <Text>...</Text>}`)
+  - `Text` runs side by side inside a `*Text` element, including a run inside a conditional whatever its other branch (`{x && <Text>...</Text>}`, `{x ? <Text>...</Text> : 'b'}`), and runs built with `.map()` or `.flatMap()`, which count as runs side by side even alone
   - `.join()` on an array holding a `t()` result, including one built with `.push`
   - a `t()` result passed in the arguments of `t()` or in `<T args>`
 - **no-top-level-t**: `t()`, `t.plain()`, `x.t()` or `x.t.plain()` outside any function. A static class property counts as top level.
@@ -179,7 +203,8 @@ Each was chosen to fit DESIGN, and each is tested.
    - Ionicons `*-outline` and `*-sharp` names
    - PostgREST column lists (`'id, starts_on, clients(first_name)'`)
    - request `headers`
-   - two- and three-letter ISO codes under `code`, `country` or `currency` names
+   - two- and three-letter ISO codes under a name whose last word is `code`, `country`, `currency`, `region`, `locale`, `lang`, `language`, `iso`, `iso2` or `iso3`, or standing in for a value so named (`s.currency ?? 'ZAR'`)
+   - HTTP methods under a name whose last word is `method`
    - HTML token attributes (`allow`, `rel`, `autoComplete` and the like)
    - values of variables, props and keys whose last word is `key` (`LOGIN_KEY`, `sortKey`), and arguments of the storage methods (`getItem`, `multiRemove` and the like) on an object of any name
 4. **`i18n-ignore` in `--check` and `--write`.**
@@ -205,14 +230,14 @@ Each was chosen to fit DESIGN, and each is tested.
 
 ## Checks
 
-All of these ran on the handover commit `16887f0`.
+All of these ran on the handover commit `4cc3122`.
 
 | Check | Command | Result | Time |
 |---|---|---|---|
-| Tests | `node --test --test-concurrency=2 'i18n/tests/**/*.test.*'` | pass: 155 tests, 25 suites, 0 failures | 3.0 s |
-| Lint, coach | `npx expo lint` in `apps/coach` | exit 0: 0 errors, 3880 warnings (all `voltrix/*`) | 34.2 s |
-| Lint, client | `npx expo lint` in `apps/client` | exit 0: 0 errors, 2686 warnings (all `voltrix/*`) | 27.7 s |
-| Literal counts | `node i18n/tools/literals.mjs --check` | pass: 480 files in scope, no count above the baseline | 1.5 s |
+| Tests | `node --test --test-concurrency=2 'i18n/tests/**/*.test.*'` | pass: 167 tests, 25 suites, 0 failures | 3.0 s |
+| Lint, coach | `npx expo lint` in `apps/coach` | exit 0: 0 errors, 3872 warnings (all `voltrix/*`) | 36.6 s |
+| Lint, client | `npx expo lint` in `apps/client` | exit 0: 0 errors, 2684 warnings (all `voltrix/*`) | 29.0 s |
+| Literal counts | `node i18n/tools/literals.mjs --check` | pass: 480 files in scope, no count above the baseline | 1.7 s |
 | Contract (extra) | `node apps/coach/node_modules/typescript/bin/tsc -p i18n/tsconfig.json` | pass (the P0 contract check still holds) | 0.3 s |
 
 About these runs:
@@ -229,8 +254,8 @@ About these runs:
   - **`i18n-ignore`:** on the line, on the line before, and in JSX. Without a reason, or too far away, it does not count.
   - **Scope exclusions:** the owner centre (three of its patterns), `src/i18n` and `legal-content.ts`.
   - **The ltr-only comment:** with a reason, without one, not on the first line, and with `I18nManager`.
-  - **The review's cases:** see "Review fixes" above.
-- **The apps' configs** are identical and load the plugin with the six rules at `warn` on the scope's files and ignores.
+  - **The reviews' cases:** see "Second review fixes" and "First review fixes" above.
+- **The apps' configs** are identical and load the plugin with the six rules on the scope's files and ignores, all at `warn` before the freeze and all at `error` once `i18n/en.lock.json` exists.
 - **Scanner counts on the five samples** equal the hand counts in the test, file by file and rule by rule. Sample 1 also has its finding lines and its ignore checked.
 - **Scanner and ESLint report the same places** (rule, start and end line and column) on all five samples. On the real tree both give 6566.
 - **Scanner behaviour:**
@@ -238,7 +263,7 @@ About these runs:
   - `--init` writes only the first baseline.
   - `--check` passes on no change. It fails on a raised count, a new file with counts (an `i18n-ignore` line alone included), a new `eslint-disable`, and an `i18n-ignore` on top of a literal; it passes an `i18n-ignore` in place of one.
   - `--write` lowers counts, drops gone files and refuses raises.
-  - `--check --zero`, `--file` and `--keys` behave as described above.
+  - `--check --zero`, `--file` (also with `--json`) and `--keys` behave as described above.
 - **The committed baseline** is well formed.
 - **provenance.mjs on a planted base and change** (a throwaway git repository). A base commit with:
   - a screen: an `Alert`, a plural ternary, a nested-`Text` sentence, a template, a quoted label and `&nbsp;`
@@ -276,13 +301,14 @@ None. No user-visible text changed, and there is no english-changes file.
   4. **no-static-fonts also counts `Type.*`**, because DESIGN 6.2's `applyScript` rebuilds `Type` like `Fonts` (reading 7). Today all 8 findings are `Fonts.*`.
   5. **A bare `eslint-disable`**, with no rule list, is counted, because it silences the voltrix rules too (reading 5).
   6. **no-literal-text reads a value's place beyond the list in DESIGN 10.2.** A code-shaped value in a code place is not text, and more shapes and names are never text (readings 2 and 3). Otherwise every `variant="primary"` would need an `i18n-ignore`, which PLAN extraction step 5 forbids for codes.
-- **Baseline growth from the review:** the rewritten baseline has 77 more findings than the first: no-literal-text +62, no-plural-ternary +12, no-concat-text +3.
-  - Each one was read by hand. Each is English the person sees or hears, or a text chosen by a number.
-  - None of the first baseline's findings went away.
-  - The largest additions are coach `lib/specialties.ts` (17, a file the first baseline did not list) and coach `lib/money.ts` (`SPOKEN`, 16).
+- **Baseline changes from the reviews:**
+  - After the first review, the baseline had 77 more findings than the first one: no-literal-text +62, no-plural-ternary +12, no-concat-text +3. Each one was read by hand. Each is English the person sees or hears, or a text chosen by a number. None of the first baseline's findings went away. The largest additions are coach `lib/specialties.ts` (17, a file the first baseline did not list) and coach `lib/money.ts` (`SPOKEN`, 16).
+  - After the second review: no-literal-text -12 (ISO codes, HTTP methods, a dispatched action type and an injected script, all codes) and no-concat-text +2 (client `progress/check-in.tsx:294`, coach `client-progress.tsx:453`, both real). Four files left the baseline. Totals now: 6556 findings in 353 files.
 - **For F1a's `check.mjs`:** `node i18n/tools/literals.mjs --keys` prints `{ "keys": [{ "key", "file", "line", "dynamic"? }] }`. Today it lists no keys, because the apps call no `t()` yet.
-- **For FZ-lock:** use `node i18n/tools/literals.mjs --check --zero`.
+- **For FZ-lock:**
+  - Use `node i18n/tools/literals.mjs --check --zero`.
+  - `i18n/tests/eslint-rules.test.cjs` expects the six rules at `error` once `i18n/en.lock.json` exists, and at `warn` before. FZ-lock does both in one package, so its gate passes with no change to F1c's files.
 - **For extraction packages:**
-  - `node i18n/tools/literals.mjs --file <path>` prints `<path>: 0` for a clean file.
+  - `node i18n/tools/literals.mjs --file <path>` prints `<path>: 0` for a clean file. Add `--json` for one parseable document over every `--file` given.
   - `provenance.mjs --files` takes globs (`'apps/coach/src/components/**'`), which it expands against the base commit's files and the working tree.
 - **The contract:** `i18n/core/types.ts` was not touched, and nothing in it needed working around.

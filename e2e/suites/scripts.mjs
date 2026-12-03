@@ -409,6 +409,34 @@ async function drawsNastaliq(page, text, what) {
   return `${marked.length} in Noto Nastaliq Urdu`;
 }
 
+// Runs in the page: counts the play() calls of <video> and <audio> still waiting for their media
+// (window.__scriptsSuitePlays). An element removed while its play() waits rejects it with an AbortError (a DOMException,
+// which carries no stack). `paused` turns false as play() is called, long before it settles on a busy machine. The
+// promise the app gets is the browser's own, so a rejection the app leaves unhandled is still reported.
+function watchPlays() {
+  if (window.__scriptsSuitePlays !== undefined) return;
+  window.__scriptsSuitePlays = 0;
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function (...args) {
+    const started = play.apply(this, args);
+    window.__scriptsSuitePlays += 1;
+    const settled = () => {
+      window.__scriptsSuitePlays -= 1;
+    };
+    started.then(settled, settled);
+    return started;
+  };
+}
+
+// Before leaving a reel: its video plays and no play() waits any more.
+async function reelPlaying(page) {
+  await page.waitForFunction(
+    () => window.__scriptsSuitePlays === 0 && [...document.querySelectorAll('video')].some((v) => !v.paused),
+    null,
+    { timeout: 15000 },
+  );
+}
+
 async function goInApp(page, to) {
   await page.evaluate((p) => {
     window.history.pushState(null, '', p);
@@ -438,6 +466,8 @@ async function urduCase(browser, app, origin, { failures, log, fixed }) {
     p.caption = UR_CAPTION;
     p.author_id = author;
   }
+  const thrown = [];
+  page.on('pageerror', (e) => thrown.push(`${e.name}: ${e.message}`));
   const step = async (what, fn) => {
     let note = '';
     try {
@@ -448,10 +478,16 @@ async function urduCase(browser, app, origin, { failures, log, fixed }) {
     const ready = await waitReady(page, fake);
     if (!ready.ready) failures.push({ app, locale, check: 'ready', element: what, detail: `not ready after ${ready.ms} ms` });
     const bad = (await layoutCheck(page, seen)).filter((f) => f.check === 'console' || f.check === 'request');
-    for (const f of bad) failures.push({ ...f, app, locale, element: `${what}: ${f.element}` });
+    for (const f of bad) {
+      // The harness keeps an error's stack, which is empty for one without a stack (a DOMException): its name and
+      // message say what it was.
+      const detail = f.detail.trim() === 'pageerror:' && thrown.length ? `pageerror: ${thrown.join('; ')}` : f.detail;
+      failures.push({ ...f, app, locale, element: `${what}: ${f.element}`, detail });
+    }
     seen.console.length = 0;
     seen.errors.length = 0;
     seen.outside.length = 0;
+    thrown.length = 0;
     log(`  ${app} ur: ${what}${note ? ` (${note})` : ''}`);
   };
   const names = fixed ? null : UR_NAME;
@@ -463,10 +499,10 @@ async function urduCase(browser, app, origin, { failures, log, fixed }) {
       await page.goto(new URL('/settings/language', origin).href);
       await page.locator('[data-testid="language-ur"]').waitFor({ timeout: 15000 });
       await page.evaluate(() => (window.__scriptsSuiteMark = true));
+      await page.evaluate(watchPlays);
       await goInApp(page, `/reel/${ids.reel}`);
       await shows(UR_CAPTION);
-      // Playing, before leaving: a reel left while its play() is pending throws AbortError (media removed).
-      await page.waitForFunction(() => [...document.querySelectorAll('video')].some((v) => !v.paused), null, { timeout: 15000 });
+      await reelPlaying(page);
       await goInApp(page, `/stories/${author}`);
       await shows(UR_NAME);
       await goInApp(page, '/settings/language');
@@ -485,6 +521,7 @@ async function urduCase(browser, app, origin, { failures, log, fixed }) {
       await goInApp(page, `/reel/${ids.reel}`);
       const notes = [`caption ${await drawsNastaliq(page, UR_CAPTION, 'the caption')}`];
       if (names) notes.push(`name ${await drawsNastaliq(page, names, "the author's name")}`);
+      await reelPlaying(page);
       return notes.join('; ');
     });
     await step(`the stories /stories/${author}`, async () => {

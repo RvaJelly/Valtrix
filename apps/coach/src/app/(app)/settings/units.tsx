@@ -1,9 +1,10 @@
-// Settings › Units and formats (design-worldwide 2.3, 4.1): the region whose formats dates, times and numbers follow
-// (Automatic, or any region by its CLDR name), the clock, the first day of the week, the digits for a language with
-// its own, and the weight and length units. A line at the top shows a date, a time, a number and a weight as they will
-// look (its date the first day of this week, so it follows that choice too); for someone whose formats were kept from
-// before this update (2.8), a line says so until they change one. Each choice saves by itself. The same file in both
-// apps.
+// Settings › Units and formats (design-worldwide 2.3, 4.1), titled so in its header: the region whose formats dates,
+// times and numbers follow (Automatic, or any region by its CLDR name), the clock, the first day of the week, the
+// digits for a language with its own, and the weight and length units. A line at the top shows a date, a time, a number
+// and a weight as they will look (its date the first day of this week, so it follows that choice too); for someone
+// whose formats were kept from before this update (2.8), a line says so until they change one. Each choice saves by
+// itself. The same file in both apps.
+import { Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -84,6 +85,7 @@ export default function UnitSettings() {
 
   return (
     <SettingsPage>
+      <Stack.Screen options={{ title: t('format.app.page.title') }} />
       <Group>
         <View style={styles.example}>
           <Text variant="headline" testID="formats-example">

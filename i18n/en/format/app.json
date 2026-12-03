@@ -152,6 +152,11 @@
     "note": "A length of time in the booking rules, in minutes (“30 min”). The short word for minutes.",
     "fit": "chip"
   },
+  "page.title": {
+    "text": "Units and formats",
+    "note": "Title of the Settings page where the region, the clock, the first day of the week, digits and units are chosen; the same words as its row in Settings.",
+    "fit": "header"
+  },
   "page.example": {
     "text": "{date} · {time} · {number} · {weight}",
     "args": { "date": "text", "time": "text", "number": "text", "weight": "text" },

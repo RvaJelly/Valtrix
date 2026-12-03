@@ -35,6 +35,11 @@ const bad = (code, errors, filename = FILE) => ({ code, filename, errors });
 // n findings of the rule under test.
 const n = (count) => Array.from({ length: count }, () => ({ messageId: 'found' }));
 const where = (line, column, extra = {}) => ({ messageId: 'found', line, column, ...extra });
+// A rule's level as ESLint reads it: 'warn', 1, ['warn', options] and the like.
+const severity = (setting) => {
+  const level = Array.isArray(setting) ? setting[0] : setting;
+  return { 0: 'off', 1: 'warn', 2: 'error' }[level] || level;
+};
 
 describe('the plugin', () => {
   it('has the six rules of DESIGN 10.2', () => {
@@ -46,7 +51,9 @@ describe('the plugin', () => {
     }
   });
 
-  it('is loaded the same way by both apps, as warnings, on the files of scope.cjs', () => {
+  // The six rules warn until the freeze and are errors after it (DESIGN 10.2, 14). FZ-lock writes i18n/en.lock.json
+  // and sets the rules to `error` in the same package, so the lock file says which level the configs must have.
+  it('is loaded the same way by both apps, on the files of scope.cjs, as warnings before the freeze and errors after', () => {
     const fs = require('node:fs');
     const coach = fs.readFileSync(path.join(ROOT, 'apps', 'coach', 'eslint.config.js'), 'utf8');
     const client = fs.readFileSync(path.join(ROOT, 'apps', 'client', 'eslint.config.js'), 'utf8');
@@ -57,7 +64,18 @@ describe('the plugin', () => {
     assert.equal(entry.plugins.voltrix, plugin);
     assert.deepEqual(entry.files, scope.files);
     for (const ex of scope.EXCLUDED) assert.ok(entry.ignores.includes(ex), `${ex} not ignored`);
-    assert.deepEqual(entry.rules, Object.fromEntries(RULES.map((r) => [`voltrix/${r}`, 'warn'])));
+    assert.deepEqual(Object.keys(entry.rules).sort(), RULES.map((r) => `voltrix/${r}`).sort());
+    const frozen = fs.existsSync(path.join(ROOT, 'i18n', 'en.lock.json'));
+    const want = frozen ? 'error' : 'warn';
+    for (const [rule, setting] of Object.entries(entry.rules)) {
+      assert.equal(severity(setting), want, `${rule} is not at ${want} (${frozen ? 'after' : 'before'} the freeze)`);
+    }
+  });
+
+  it('reads a rule level in any form ESLint takes', () => {
+    for (const s of ['warn', 1, ['warn'], ['warn', {}]]) assert.equal(severity(s), 'warn');
+    for (const s of ['error', 2, ['error'], [2, {}]]) assert.equal(severity(s), 'error');
+    for (const s of ['off', 0, ['off']]) assert.equal(severity(s), 'off');
   });
 });
 

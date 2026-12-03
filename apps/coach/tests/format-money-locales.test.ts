@@ -126,7 +126,10 @@ test('parseMoney keeps its rules in every locale', () => {
 
 test('spokenMoney says CLDR’s plural names, in English region ZA', () => {
   inLocale('en', 'ZA');
-  assert.equal(money.spokenMoney(125000, 'ZAR'), '1 250 South African rand');
+  // The amount as before Release C: plain spaces between thousands, and the minus sign money shows (U+2212, 'R\u22125').
+  assert.equal(money.spokenMoney(125000, 'ZAR'), '1 250 South African rand');
+  assert.equal(money.spokenMoney(-125050, 'ZAR'), '\u22121 250.50 South African rand');
+  assert.equal(money.formatMoney(-500, 'ZAR'), 'R\u22125');
   assert.equal(money.spokenMoney(100, 'USD'), '1 US dollar');
   assert.equal(money.spokenMoney(8000, 'USD'), '80 US dollars');
   assert.equal(money.spokenMoney(45050, 'GBP'), '450.50 British pounds');

@@ -96,10 +96,19 @@ export function formatMoney(cents: number, currency: string): string {
   return fmt().money(cents, currency);
 }
 
+// The amount a screen reader says, as before: plain spaces between thousands ("1 250"), and a negative amount with
+// the minus sign amounts of money show ("−5", as "R−5"; the number's own minus where money has none).
+function spokenAmount(cents: number, currency: string): string {
+  const whole = Math.round(cents);
+  const minus = whole < 0 ? /[-−]/.exec(fmt().money(-100, currency).replace(BIDI_MARKS, ''))?.[0] : '';
+  const shown = minus === undefined ? amount(whole) : `${minus}${amount(Math.abs(whole))}`;
+  return shown.replace(/[  ]/g, ' ');
+}
+
 // What a screen reader says: "1 250 South African rand", "80 US dollars", else "5 XYZ".
 export function spokenMoney(cents: number, currency: string): string {
   return t.plain('format.app.money.spoken', {
-    amount: amount(cents),
+    amount: spokenAmount(cents, currency),
     currency: fmt().currencyName(currency, Math.round(cents) / 100),
   });
 }

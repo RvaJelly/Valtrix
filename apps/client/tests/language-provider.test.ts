@@ -1,9 +1,8 @@
 /// <reference types="node" />
 // src/i18n/provider.tsx (design-worldwide §2.5, §2.8): what Home offers, through the provider's own code. Node cannot
 // load a .tsx file or React Native, so the test compiles provider.tsx with the app's TypeScript into a temporary
-// module whose imports are small stand-ins (React's hooks, Expo, the runtime, the direction work, the account,
-// AsyncStorage); the rules it calls (storage.ts) are the real ones. One app, one language: the provider keeps its state
-// in the module, so each test loads a copy of its own. The same file in both apps.
+// module whose imports are stand-ins; the rules it calls (storage.ts) are the real ones. One app, one language: the
+// provider keeps its state in the module, so each test loads a copy of its own. The same file in both apps.
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -33,18 +32,28 @@ type Harness = {
   rpcs: { fn: string; args: unknown }[];
   hook: number;
   deps: (readonly unknown[] | undefined)[];
+  slots: unknown[];
 };
 
 type Value = { locale: string; offer: string | null; ready: boolean; chosen: boolean };
 type Provider = { LanguageProvider: (props: { app: string; children: null }) => { props: { value: Value } } };
 
-// The stand-ins, one module each. useEffect runs an effect during the render when its dependencies changed, as
-// React would after it; the test renders again until nothing changes.
+// The stand-ins written by hand, by the name provider.tsx imports: only what the offer rules depend on (React's
+// hooks and elements, AsyncStorage, the device's languages, the platform, the account, set_my_language, the start's
+// direction check and the runtime's languages). useEffect runs an effect during the render when its dependencies
+// changed, as React would after it; the test renders again until nothing changes. Any other import, and any name a
+// stand-in here lacks, gets a function that does nothing (loadProvider), as tests/loader.mjs answers Expo: a change of
+// the provider's other calls (the toast, the offline page, assets, navigation, F7's applyScript and font loading)
+// needs nothing here.
 const STUBS: Record<string, string> = {
   react: `
 const h = globalThis.__provider;
+const slot = (make) => {
+  const i = h.hook++;
+  if (!(i in h.slots)) h.slots[i] = make();
+  return h.slots[i];
+};
 export const createContext = (value) => ({ value });
-export const use = (context) => context.value;
 export const useSyncExternalStore = (subscribe, get) => get();
 export function useEffect(effect, deps) {
   const i = h.hook++;
@@ -52,30 +61,32 @@ export function useEffect(effect, deps) {
   if (before && deps && before.length === deps.length && deps.every((d, k) => Object.is(d, before[k]))) return;
   h.deps[i] = deps;
   effect();
-}`,
-  'jsx-runtime': `
+}
+export function useState(initial) {
+  const cell = slot(() => ({ value: typeof initial === 'function' ? initial() : initial }));
+  return [cell.value, (next) => void (cell.value = typeof next === 'function' ? next(cell.value) : next)];
+}
+export const useRef = (current) => slot(() => ({ current }));
+export const useMemo = (make) => make();
+export const useCallback = (callback) => callback;`,
+  'react/jsx-runtime': `
 export const jsx = (type, props) => ({ type, props });
-export const jsxs = jsx;
-export const Fragment = 'Fragment';`,
-  'async-storage': `
+export const jsxs = jsx;`,
+  '@react-native-async-storage/async-storage': `
 const h = globalThis.__provider;
 export default {
   getItem: async (key) => (h.storage.has(key) ? h.storage.get(key) : null),
   setItem: async (key, value) => void h.storage.set(key, String(value)),
 };`,
-  'expo-asset': `export const Asset = { fromModule() { throw new Error('no assets here'); } };`,
-  'expo-file-system': `export class File {}`,
   'expo-localization': `
 const h = globalThis.__provider;
 export const getLocales = () => h.device.map((languageTag) => ({ languageTag, regionCode: null }));
 export const getCalendars = () => [];`,
-  'expo-router': `export const useNavigationContainerRef = () => ({ isReady: () => false, getRootState: () => null });`,
   'react-native': `export const Platform = { OS: 'ios' };`,
-  toast: `export const useToast = () => () => {};`,
-  auth: `
+  '@/lib/auth': `
 const h = globalThis.__provider;
 export const useAuth = () => h.auth;`,
-  supabase: `
+  '@/lib/supabase': `
 const h = globalThis.__provider;
 export const supabase = {
   rpc(fn, args) {
@@ -83,63 +94,121 @@ export const supabase = {
     return Promise.resolve({ data: { locale: args.p_locale, locale_chosen_at: args.p_chosen_at, formats: args.p_formats }, error: null });
   },
 };`,
-  direction: `
-export const DirectionRoot = ({ children }) => children;
+  './direction': `
 export const needsReload = () => false;
-export const setDocumentLanguage = () => {};
 export const startCheck = async () => 'ok';
-export const switchDirection = async () => true;
 export const urlSwitches = () => ({ locale: null, keys: false });`,
-  offline: `export const offlinePage = () => {};`,
-  runtime: `
+  './runtime': `
 const h = globalThis.__provider;
 const prefs = { locale: 'en', region: 'ZA', hourCycle: 'h23', firstDay: 1, digits: 'latn' };
-export const configure = () => {};
-export const activate = () => {};
-export const applyFormats = () => {};
 export const formatPrefs = () => prefs;
 export const languageOf = (code) => h.languages.find((l) => l.code === code);
 export const listed = () => h.languages;
 export const listedCodes = () => h.languages.map(({ code, dir, pseudo }) => ({ code, dir, pseudo }));
-export const loadLanguage = async (code) => (languageOf(code) ? { locale: code, dir: languageOf(code).dir } : null);
-export const t = (key) => key;`,
+export const loadLanguage = async (code) => (languageOf(code) ? { locale: code, dir: languageOf(code).dir } : null);`,
 };
 
-const SPECIFIERS: Record<string, string> = {
-  react: './react.mjs',
-  'react/jsx-runtime': './jsx-runtime.mjs',
-  '@react-native-async-storage/async-storage': './async-storage.mjs',
-  'expo-asset': './expo-asset.mjs',
-  'expo-file-system': './expo-file-system.mjs',
-  'expo-localization': './expo-localization.mjs',
-  'expo-router': './expo-router.mjs',
-  'react-native': './react-native.mjs',
-  '@/components/toast': './toast.mjs',
-  '@/lib/auth': './auth.mjs',
-  '@/lib/supabase': './supabase.mjs',
-  './direction': './direction.mjs',
-  './offline': './offline.mjs',
-  './runtime': './runtime.mjs',
-  './storage': pathToFileURL(join(I18N, 'storage.ts')).href,
-};
+// The real modules: the rules.
+const REAL: Record<string, string> = { './storage': pathToFileURL(join(I18N, 'storage.ts')).href };
+
+// What the compiled provider imports: for each module, the names it takes ('default' for a default import) and where
+// its name is written. A namespace (import * as Font, or a variable an import() is awaited into) takes the names read
+// from it (Font.loadAsync); an import() taken apart takes those names.
+function importsOf(code: string) {
+  const file = ts.createSourceFile('provider.mjs', code, ts.ScriptTarget.ES2022, true, ts.ScriptKind.JS);
+  const wants = new Map<string, Set<string>>();
+  const written: { start: number; end: number; spec: string }[] = [];
+  const namespaces = new Map<string, Set<string>>();
+  const want = (literal: ts.StringLiteral) => {
+    written.push({ start: literal.getStart(file), end: literal.getEnd(), spec: literal.text });
+    const names = wants.get(literal.text) ?? new Set<string>();
+    wants.set(literal.text, names);
+    return names;
+  };
+  const visit = (node: ts.Node) => {
+    if (
+      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+      node.moduleSpecifier &&
+      ts.isStringLiteral(node.moduleSpecifier)
+    ) {
+      const names = want(node.moduleSpecifier);
+      const clause = ts.isImportDeclaration(node) ? node.importClause : undefined;
+      if (clause?.name) names.add('default');
+      const bindings = ts.isImportDeclaration(node) ? clause?.namedBindings : node.exportClause;
+      if (bindings && ts.isNamespaceImport(bindings)) namespaces.set(bindings.name.text, names);
+      else if (bindings && (ts.isNamedImports(bindings) || ts.isNamedExports(bindings))) {
+        for (const e of bindings.elements) names.add((e.propertyName ?? e.name).text);
+      }
+    } else if (
+      ts.isCallExpression(node) &&
+      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+      node.arguments[0] !== undefined &&
+      ts.isStringLiteral(node.arguments[0])
+    ) {
+      const names = want(node.arguments[0]).add('default');
+      let user = node.parent;
+      while (ts.isAwaitExpression(user) || ts.isParenthesizedExpression(user)) user = user.parent;
+      if (ts.isVariableDeclaration(user) && ts.isIdentifier(user.name)) namespaces.set(user.name.text, names);
+      else if (ts.isVariableDeclaration(user) && ts.isObjectBindingPattern(user.name)) {
+        for (const e of user.name.elements) {
+          const key = e.propertyName ?? e.name;
+          if (ts.isIdentifier(key)) names.add(key.text);
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  const read = (node: ts.Node) => {
+    if (ts.isPropertyAccessExpression(node) && ts.isIdentifier(node.expression)) {
+      namespaces.get(node.expression.text)?.add(node.name.text);
+    }
+    ts.forEachChild(node, read);
+  };
+  read(file);
+  return { wants, written };
+}
 
 const made: string[] = [];
 after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
-async function loadProvider(h: Harness): Promise<Provider> {
+// Compiles provider.tsx (after `edit`, for the test of the stand-ins) and loads it. Each module it imports becomes a
+// stand-in that exports each name the provider takes: the hand-written one's, else a function that does nothing
+// (callable and constructible). An asset's require() answers its path.
+async function loadProvider(h: Harness, edit: (source: string) => string = (source) => source): Promise<Provider> {
   (globalThis as Record<string, unknown>).__provider = h;
   const dir = mkdtempSync(join(tmpdir(), 'voltrix-provider-'));
   made.push(dir);
-  for (const [name, text] of Object.entries(STUBS)) writeFileSync(join(dir, `${name}.mjs`), text);
-  const { outputText } = ts.transpileModule(readFileSync(join(I18N, 'provider.tsx'), 'utf8'), {
+  const { outputText } = ts.transpileModule(edit(readFileSync(join(I18N, 'provider.tsx'), 'utf8')), {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
   });
-  const code = outputText.replace(/from (['"])([^'"]+)\1/g, (_, quote: string, spec: string) => {
-    const to = SPECIFIERS[spec];
-    if (!to) throw new Error(`provider.tsx imports ${spec}: give it a stand-in`);
-    return `from ${quote}${to}${quote}`;
-  });
-  writeFileSync(join(dir, 'provider.mjs'), code);
+  const { wants, written } = importsOf(outputText);
+  const to = new Map<string, string>();
+  for (const [spec, names] of wants) {
+    if (REAL[spec]) {
+      to.set(spec, REAL[spec]);
+      continue;
+    }
+    const n = to.size;
+    const lines = ['function $noop() {}'];
+    if (spec in STUBS) {
+      writeFileSync(join(dir, `hand-${n}.mjs`), STUBS[spec]);
+      lines.push(`import * as $hand from './hand-${n}.mjs';`);
+    } else lines.push('const $hand = {};');
+    for (const name of names) {
+      const value = `(${JSON.stringify(name)} in $hand ? $hand[${JSON.stringify(name)}] : $noop)`;
+      if (name === 'default') lines.push(`export default ${value};`);
+      else if (/^[A-Za-z_$][\w$]*$/.test(name)) lines.push(`export const ${name} = ${value};`);
+      else throw new Error(`provider.tsx imports ${JSON.stringify(name)} from ${spec}: give it a stand-in`);
+    }
+    writeFileSync(join(dir, `stand-in-${n}.mjs`), `${lines.join('\n')}\n`);
+    to.set(spec, `./stand-in-${n}.mjs`);
+  }
+  let code = outputText;
+  for (const { start, end, spec } of written.sort((a, b) => b.start - a.start)) {
+    code = `${code.slice(0, start)}${JSON.stringify(to.get(spec))}${code.slice(end)}`;
+  }
+  writeFileSync(join(dir, 'provider.mjs'), `const require = (path) => path;\n${code}`);
   return (await import(pathToFileURL(join(dir, 'provider.mjs')).href)) as Provider;
 }
 
@@ -187,6 +256,7 @@ function harness(account: string): Harness {
     rpcs: [],
     hook: 0,
     deps: [],
+    slots: [],
   };
 }
 
@@ -238,4 +308,39 @@ test('signed out, Home offers nothing', async () => {
   const value = await settle(provider, h);
   assert.equal(value.locale, 'en');
   assert.equal(value.offer, null);
+});
+
+// The provider's other calls change without this file (wave 0.3's F7 adds applyScript and font loading): a module the
+// test has no stand-in for, a name a stand-in lacks, a namespace, a default import, an import() and an asset's
+// require() all load, and the offer is as before.
+test('imports with no stand-in here get one that does nothing', async () => {
+  const h = harness('zu');
+  const provider = (await loadProvider(
+    h,
+    (source) => `${source}
+import { applyScript, scriptInfo } from '@/constants/theme';
+import * as Font from 'expo-font';
+import FontSet, { SCRIPT_FONTS } from '@/constants/fonts';
+import { scriptOf } from './runtime';
+import { useState } from 'react';
+import './fonts-web';
+
+applyScript('en');
+void Font.loadAsync({ ...SCRIPT_FONTS, kufi: require('@/assets/fonts/NotoKufiArabic-Bold.ttf') });
+void new FontSet(scriptOf('en'), scriptInfo('en'));
+export async function loadFonts() {
+  const { unloadAllAsync } = await import('expo-font');
+  const theme = await import('@/constants/theme');
+  return [unloadAllAsync(), theme.applyScript('en')];
+}
+export function useFontsReady() {
+  return useState(() => 'ready')[0];
+}
+`,
+  )) as Provider & { loadFonts: () => Promise<unknown[]>; useFontsReady: () => string };
+  const value = await settle(provider, h);
+  assert.equal(value.locale, 'en');
+  assert.equal(value.offer, 'zu');
+  assert.deepEqual(await provider.loadFonts(), [undefined, undefined]);
+  assert.equal(provider.useFontsReady(), 'ready');
 });

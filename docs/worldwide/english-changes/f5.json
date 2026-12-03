@@ -1,0 +1,1028 @@
+[
+  {
+    "app": "coach",
+    "screen": "home",
+    "key": "format.app.money.spoken",
+    "before": "- button \"0 rand earned this week\": R0 Earned this week",
+    "after": "- button \"0 South African rand earned this week\": R0 Earned this week",
+    "why": "spokenMoney says the currency by its CLDR plural name (design-worldwide 4.5: CLDR currency plural names instead of SPOKEN), so a screen reader says \"0 South African rand\" where it said \"0 rand\". Only the accessibility label changes; the amount on screen is the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "client",
+    "key": "format.app.money.spoken",
+    "before": "- 'button \"Session price: 450 rand, usual price\"':  Session price R450 · your usual price ",
+    "after": "- 'button \"Session price: 450 South African rand, usual price\"':  Session price R450 · your usual price ",
+    "why": "spokenMoney says the currency by its CLDR plural name (design-worldwide 4.5: CLDR currency plural names instead of SPOKEN), so a screen reader says \"0 South African rand\" where it said \"0 rand\". Only the accessibility label changes; the amount on screen is the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-units",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n\nKept as before this update. Choose Automatic to follow your phone.\nREGION\nSouth Africa\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\nMonday\n\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-units",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩  Kept as before this update. Choose Automatic to follow your phone.\n- heading \"Region\" [level=1]\n- button \"South Africa \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\"\n- radio \"Monday\" [checked]: Monday \n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n\nKept as before this update. Choose Automatic to follow your phone.\nREGION\nSouth Africa\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\nMonday\n\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩  Kept as before this update. Choose Automatic to follow your phone.\n- heading \"Region\" [level=1]\n- button \"South Africa \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\"\n- radio \"Monday\" [checked]: Monday \n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept-changed",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨6:30 pm⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nSouth Africa\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\nMonday\n\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept-changed",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨6:30 pm⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"South Africa \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\"\n- radio \"Monday\" [checked]: Monday \n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\n\nAutomatic\n\nAfghanistan\nÅland Islands\nAlbania\nAlgeria\nAmerican Samoa\nAndorra\nAngola\nAnguilla\nAntarctica\nAntigua & Barbuda\nArgentina\nArmenia\nAruba\nAscension Island\nAustralia\nAustria\nAzerbaijan\nBahamas\nBahrain\nBangladesh\nBarbados\nBelarus\nBelgium\nBelize\nBenin\nBermuda\nBhutan\nBolivia\nBosnia & Herzegovina\nBotswana\nBouvet Island\nBrazil\nBritish Indian Ocean Territory\nBritish Virgin Islands\nBrunei\nBulgaria\nBurkina Faso\nBurundi\nCambodia\nCameroon\nCanada\nCanary Islands\nCape Verde\nCaribbean Netherlands\nCayman Islands\nCentral African Republic\nCeuta & Melilla\nChad\nChile\nChina\nChristmas Island\nClipperton Island\nCocos (Keeling) Islands\nColombia\nComoros\nCongo - Brazzaville\nCongo - Kinshasa\nCook Islands\nCosta Rica\nCôte d’Ivoire\nCroatia\nCuba\nCuraçao\nCyprus\nCzechia\nDenmark\nDiego Garcia\nDjibouti\nDominica\nDominican Republic\nEcuador\nEgypt\nEl Salvador\nEquatorial Guinea\nEritrea\nEstonia\nEswatini\nEthiopia\nFalkland Islands\nFaroe Islands\nFiji\nFinland\nFrance\nFrench Guiana\nFrench Polynesia\nFrench Southern Territories\nGabon\nGambia\nGeorgia\nGermany\nGhana\nGibraltar\nGreece\nGreenland\nGrenada\nGuadeloupe\nGuam\nGuatemala\nGuernsey\nGuinea\nGuinea-Bissau\nGuyana\nHaiti\nHeard & McDonald Islands\nHonduras\nHong Kong SAR China\nHungary\nIceland\nIndia\nIndonesia\nIran\nIraq\nIreland\nIsle of Man\nIsrael\nItaly\nJamaica\nJapan\nJersey\nJordan\nKazakhstan\nKenya\nKiribati\nKosovo\nKuwait\nKyrgyzstan\nLaos\nLatvia\nLebanon\nLesotho\nLiberia\nLibya\nLiechtenstein\nLithuania\nLuxembourg\nMacao SAR China\nMadagascar\nMalawi\nMalaysia\nMaldives\nMali\nMalta\nMarshall Islands\nMartinique\nMauritania\nMauritius\nMayotte\nMexico\nMicronesia\nMoldova\nMonaco\nMongolia\nMontenegro\nMontserrat\nMorocco\nMozambique\nMyanmar (Burma)\nNamibia\nNauru\nNepal\nNetherlands\nNew Caledonia\nNew Zealand\nNicaragua\nNiger\nNigeria\nNiue\nNorfolk Island\nNorth Korea\nNorth Macedonia\nNorthern Mariana Islands\nNorway\nOman\nPakistan\nPalau\nPalestinian Territories\nPanama\nPapua New Guinea\nParaguay\nPeru\nPhilippines\nPitcairn Islands\nPoland\nPortugal\nPuerto Rico\nQatar\nRéunion\nRomania\nRussia\nRwanda\nSamoa\nSan Marino\nSão Tomé & Príncipe\nSark\nSaudi Arabia\nSenegal\nSerbia\nSeychelles\nSierra Leone\nSingapore\nSint Maarten\nSlovakia\nSlovenia\nSolomon Islands\nSomalia\nSouth Africa\nSouth Georgia & South Sandwich Islands\nSouth Korea\nSouth Sudan\nSpain\nSri Lanka\nSt. Barthélemy\nSt. Helena\nSt. Kitts & Nevis\nSt. Lucia\nSt. Martin\nSt. Pierre & Miquelon\nSt. Vincent & Grenadines\nSudan\nSuriname\nSvalbard & Jan Mayen\nSweden\nSwitzerland\nSyria\nTaiwan\nTajikistan\nTanzania\nThailand\nTimor-Leste\nTogo\nTokelau\nTonga\nTrinidad & Tobago\nTristan da Cunha\nTunisia\nTürkiye\nTurkmenistan\nTurks & Caicos Islands\nTuvalu\nU.S. Outlying Islands\nU.S. Virgin Islands\nUganda\nUkraine\nUnited Arab Emirates\nUnited Kingdom\nUnited States\nUruguay\nUzbekistan\nVanuatu\nVatican City\nVenezuela\nVietnam\nWallis & Futuna\nWestern Sahara\nYemen\nZambia\nZimbabwe\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \" [expanded]\n- text: \n- textbox \"Search regions\"\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Afghanistan\"\n- radio \"Åland Islands\"\n- radio \"Albania\"\n- radio \"Algeria\"\n- radio \"American Samoa\"\n- radio \"Andorra\"\n- radio \"Angola\"\n- radio \"Anguilla\"\n- radio \"Antarctica\"\n- radio \"Antigua & Barbuda\"\n- radio \"Argentina\"\n- radio \"Armenia\"\n- radio \"Aruba\"\n- radio \"Ascension Island\"\n- radio \"Australia\"\n- radio \"Austria\"\n- radio \"Azerbaijan\"\n- radio \"Bahamas\"\n- radio \"Bahrain\"\n- radio \"Bangladesh\"\n- radio \"Barbados\"\n- radio \"Belarus\"\n- radio \"Belgium\"\n- radio \"Belize\"\n- radio \"Benin\"\n- radio \"Bermuda\"\n- radio \"Bhutan\"\n- radio \"Bolivia\"\n- radio \"Bosnia & Herzegovina\"\n- radio \"Botswana\"\n- radio \"Bouvet Island\"\n- radio \"Brazil\"\n- radio \"British Indian Ocean Territory\"\n- radio \"British Virgin Islands\"\n- radio \"Brunei\"\n- radio \"Bulgaria\"\n- radio \"Burkina Faso\"\n- radio \"Burundi\"\n- radio \"Cambodia\"\n- radio \"Cameroon\"\n- radio \"Canada\"\n- radio \"Canary Islands\"\n- radio \"Cape Verde\"\n- radio \"Caribbean Netherlands\"\n- radio \"Cayman Islands\"\n- radio \"Central African Republic\"\n- radio \"Ceuta & Melilla\"\n- radio \"Chad\"\n- radio \"Chile\"\n- radio \"China\"\n- radio \"Christmas Island\"\n- radio \"Clipperton Island\"\n- radio \"Cocos (Keeling) Islands\"\n- radio \"Colombia\"\n- radio \"Comoros\"\n- radio \"Congo - Brazzaville\"\n- radio \"Congo - Kinshasa\"\n- radio \"Cook Islands\"\n- radio \"Costa Rica\"\n- radio \"Côte d’Ivoire\"\n- radio \"Croatia\"\n- radio \"Cuba\"\n- radio \"Curaçao\"\n- radio \"Cyprus\"\n- radio \"Czechia\"\n- radio \"Denmark\"\n- radio \"Diego Garcia\"\n- radio \"Djibouti\"\n- radio \"Dominica\"\n- radio \"Dominican Republic\"\n- radio \"Ecuador\"\n- radio \"Egypt\"\n- radio \"El Salvador\"\n- radio \"Equatorial Guinea\"\n- radio \"Eritrea\"\n- radio \"Estonia\"\n- radio \"Eswatini\"\n- radio \"Ethiopia\"\n- radio \"Falkland Islands\"\n- radio \"Faroe Islands\"\n- radio \"Fiji\"\n- radio \"Finland\"\n- radio \"France\"\n- radio \"French Guiana\"\n- radio \"French Polynesia\"\n- radio \"French Southern Territories\"\n- radio \"Gabon\"\n- radio \"Gambia\"\n- radio \"Georgia\"\n- radio \"Germany\"\n- radio \"Ghana\"\n- radio \"Gibraltar\"\n- radio \"Greece\"\n- radio \"Greenland\"\n- radio \"Grenada\"\n- radio \"Guadeloupe\"\n- radio \"Guam\"\n- radio \"Guatemala\"\n- radio \"Guernsey\"\n- radio \"Guinea\"\n- radio \"Guinea-Bissau\"\n- radio \"Guyana\"\n- radio \"Haiti\"\n- radio \"Heard & McDonald Islands\"\n- radio \"Honduras\"\n- radio \"Hong Kong SAR China\"\n- radio \"Hungary\"\n- radio \"Iceland\"\n- radio \"India\"\n- radio \"Indonesia\"\n- radio \"Iran\"\n- radio \"Iraq\"\n- radio \"Ireland\"\n- radio \"Isle of Man\"\n- radio \"Israel\"\n- radio \"Italy\"\n- radio \"Jamaica\"\n- radio \"Japan\"\n- radio \"Jersey\"\n- radio \"Jordan\"\n- radio \"Kazakhstan\"\n- radio \"Kenya\"\n- radio \"Kiribati\"\n- radio \"Kosovo\"\n- radio \"Kuwait\"\n- radio \"Kyrgyzstan\"\n- radio \"Laos\"\n- radio \"Latvia\"\n- radio \"Lebanon\"\n- radio \"Lesotho\"\n- radio \"Liberia\"\n- radio \"Libya\"\n- radio \"Liechtenstein\"\n- radio \"Lithuania\"\n- radio \"Luxembourg\"\n- radio \"Macao SAR China\"\n- radio \"Madagascar\"\n- radio \"Malawi\"\n- radio \"Malaysia\"\n- radio \"Maldives\"\n- radio \"Mali\"\n- radio \"Malta\"\n- radio \"Marshall Islands\"\n- radio \"Martinique\"\n- radio \"Mauritania\"\n- radio \"Mauritius\"\n- radio \"Mayotte\"\n- radio \"Mexico\"\n- radio \"Micronesia\"\n- radio \"Moldova\"\n- radio \"Monaco\"\n- radio \"Mongolia\"\n- radio \"Montenegro\"\n- radio \"Montserrat\"\n- radio \"Morocco\"\n- radio \"Mozambique\"\n- radio \"Myanmar (Burma)\"\n- radio \"Namibia\"\n- radio \"Nauru\"\n- radio \"Nepal\"\n- radio \"Netherlands\"\n- radio \"New Caledonia\"\n- radio \"New Zealand\"\n- radio \"Nicaragua\"\n- radio \"Niger\"\n- radio \"Nigeria\"\n- radio \"Niue\"\n- radio \"Norfolk Island\"\n- radio \"North Korea\"\n- radio \"North Macedonia\"\n- radio \"Northern Mariana Islands\"\n- radio \"Norway\"\n- radio \"Oman\"\n- radio \"Pakistan\"\n- radio \"Palau\"\n- radio \"Palestinian Territories\"\n- radio \"Panama\"\n- radio \"Papua New Guinea\"\n- radio \"Paraguay\"\n- radio \"Peru\"\n- radio \"Philippines\"\n- radio \"Pitcairn Islands\"\n- radio \"Poland\"\n- radio \"Portugal\"\n- radio \"Puerto Rico\"\n- radio \"Qatar\"\n- radio \"Réunion\"\n- radio \"Romania\"\n- radio \"Russia\"\n- radio \"Rwanda\"\n- radio \"Samoa\"\n- radio \"San Marino\"\n- radio \"São Tomé & Príncipe\"\n- radio \"Sark\"\n- radio \"Saudi Arabia\"\n- radio \"Senegal\"\n- radio \"Serbia\"\n- radio \"Seychelles\"\n- radio \"Sierra Leone\"\n- radio \"Singapore\"\n- radio \"Sint Maarten\"\n- radio \"Slovakia\"\n- radio \"Slovenia\"\n- radio \"Solomon Islands\"\n- radio \"Somalia\"\n- radio \"South Africa\"\n- radio \"South Georgia & South Sandwich Islands\"\n- radio \"South Korea\"\n- radio \"South Sudan\"\n- radio \"Spain\"\n- radio \"Sri Lanka\"\n- radio \"St. Barthélemy\"\n- radio \"St. Helena\"\n- radio \"St. Kitts & Nevis\"\n- radio \"St. Lucia\"\n- radio \"St. Martin\"\n- radio \"St. Pierre & Miquelon\"\n- radio \"St. Vincent & Grenadines\"\n- radio \"Sudan\"\n- radio \"Suriname\"\n- radio \"Svalbard & Jan Mayen\"\n- radio \"Sweden\"\n- radio \"Switzerland\"\n- radio \"Syria\"\n- radio \"Taiwan\"\n- radio \"Tajikistan\"\n- radio \"Tanzania\"\n- radio \"Thailand\"\n- radio \"Timor-Leste\"\n- radio \"Togo\"\n- radio \"Tokelau\"\n- radio \"Tonga\"\n- radio \"Trinidad & Tobago\"\n- radio \"Tristan da Cunha\"\n- radio \"Tunisia\"\n- radio \"Türkiye\"\n- radio \"Turkmenistan\"\n- radio \"Turks & Caicos Islands\"\n- radio \"Tuvalu\"\n- radio \"U.S. Outlying Islands\"\n- radio \"U.S. Virgin Islands\"\n- radio \"Uganda\"\n- radio \"Ukraine\"\n- radio \"United Arab Emirates\"\n- radio \"United Kingdom\"\n- radio \"United States\"\n- radio \"Uruguay\"\n- radio \"Uzbekistan\"\n- radio \"Vanuatu\"\n- radio \"Vatican City\"\n- radio \"Venezuela\"\n- radio \"Vietnam\"\n- radio \"Wallis & Futuna\"\n- radio \"Western Sahara\"\n- radio \"Yemen\"\n- radio \"Zambia\"\n- radio \"Zimbabwe\"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-search",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\n\n\nAlgeria\nGermany\nNiger\nNigeria\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-search",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \" [expanded]\n- text: \n- textbox \"Search regions\": ger\n- button \"Clear search\": \n- radio \"Algeria\"\n- radio \"Germany\"\n- radio \"Niger\"\n- radio \"Nigeria\"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-none",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\n\n\nNo region matches “⁨zzz⁩”.\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-none",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \" [expanded]\n- text: \n- textbox \"Search regions\": zzz\n- button \"Clear search\": \n- text: No region matches “⁨zzz⁩”.\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-chosen",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon, 16 Nov⁩ · ⁨18:30⁩ · ⁨1.250,5⁩ · ⁨62,5 kg⁩\nREGION\nGermany\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-chosen",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon, 16 Nov⁩ · ⁨18:30⁩ · ⁨1.250,5⁩ · ⁨62,5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Germany \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-h12",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨6:30 pm⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-h12",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨6:30 pm⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-first-day",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\nMonday\n\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-first-day",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\"\n- radio \"Monday\" [checked]: Monday \n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-pounds",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS\nKilograms\nPounds\nWeights you already wrote keep their unit.\nBODY MEASUREMENTS\nCentimetres\nInches\nYour clients’ progress shows in these units.",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨137.79 lb⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS\nKilograms\nPounds\nWeights you already wrote keep their unit.\nBODY MEASUREMENTS\nCentimetres\nInches\nYour clients’ progress shows in these units.\nSaved",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-pounds",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]\n- heading \"Weights\" [level=1]\n- tablist:\n  - tab \"Kilograms\"\n  - tab \"Pounds\"\n- text: Weights you already wrote keep their unit.\n- heading \"Body measurements\" [level=1]\n- tablist:\n  - tab \"Centimetres\"\n  - tab \"Inches\"\n- text: Your clients’ progress shows in these units.",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨137.79 lb⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"\n- heading \"Weights\" [level=1]\n- tablist:\n  - tab \"Kilograms\"\n  - tab \"Pounds\"\n- text: Weights you already wrote keep their unit.\n- heading \"Body measurements\" [level=1]\n- tablist:\n  - tab \"Centimetres\"\n  - tab \"Inches\"\n- text: Your clients’ progress shows in these units. Saved",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-zone-search",
+    "key": "format.app.zone.search",
+    "before": "\nNo time zone matches “kolk”. Try the nearest big city.",
+    "after": "\nKolkata\nAsia/Calcutta",
+    "why": "The time zone search finds a zone by its CLDR city name in the language on screen as well as by its id (design-worldwide 4.7), over every zone in zones.json: \"kolk\" finds Kolkata (Asia/Calcutta), which the id alone did not match.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-zone-search",
+    "key": "format.app.zone.search",
+    "before": "  - text: No time zone matches “kolk”. Try the nearest big city. Your hours and repeat bookings follow this time zone. Your phone’s time zone doesn’t change it.",
+    "after": "  - button \"Kolkata Asia/Calcutta\"\n  - text: Your hours and repeat bookings follow this time zone. Your phone’s time zone doesn’t change it.",
+    "why": "The time zone search finds a zone by its CLDR city name in the language on screen as well as by its id (design-worldwide 4.7), over every zone in zones.json: \"kolk\" finds Kolkata (Asia/Calcutta), which the id alone did not match.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.title",
+    "before": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "after": "FORMAT CHECKS\nTIME ZONES\nTime zones\nPass\nAfrica/Johannesburg\n2026-01-15T12:00:00.000Z\nPass\nAfrica/Johannesburg\n2026-07-15T12:00:00.000Z\nPass\nAmerica/New_York\n2026-01-15T12:00:00.000Z\nPass\nAmerica/New_York\n2026-07-15T12:00:00.000Z\nPass\nDATES, TIMES AND NUMBERS\n457 of 457 passed\n346 checks need a language this build does not have\nZA\n423 of 423 passed\nZA-1\ntime\nPass\nZA-2\ndate\nPass\nZA-3\ndate\nPass\nZA-4\ndate\nPass\nZA-5\ndate\nPass\nZA-6\ndate\nPass\nZA-7\ndate\nPass\nZA-8\ndate\nPass\nZA-9\ndate\nPass\nZA-10\ndate\nPass\nZA-11\ntime\nPass\nZA-12\ndate\nPass\nZA-13\ndate\nPass\nZA-14\ndate\nPass\nZA-15\ndate\nPass\nZA-16\ndate\nPass\nZA-17\ndate\nPass\nZA-18\ndate\nPass\nZA-19\ndate\nPass\nZA-20\ndate\nPass\nZA-21\ntime\nPass\nZA-22\ndate\nPass\nZA-23\ndate\nPass\nZA-24\ndate\nPass\nZA-25\ndate\nPass\nZA-26\ndate\nPass\nZA-27\ndate\nPass\nZA-28\ndate\nPass\nZA-29\ndate\nPass\nZA-30\ndate\nPass\nZA-31\ntime\nPass\nZA-32\ndate\nPass\nZA-33\ndate\nPass\nZA-34\ndate\nPass\nZA-35\ndate\nPass\nZA-36\ndate\nPass\nZA-37\ndate\nPass\nZA-38\ndate\nPass\nZA-39\ndate\nPass\nZA-40\ndate\nPass\nZA-41\ntime\nPass\nZA-42\ndate\nPass\nZA-43\ndate\nPass\nZA-44\ndate\nPass\nZA-45\ndate\nPass\nZA-46\ndate\nPass\nZA-47\ndate\nPass\nZA-48\ndate\nPass\nZA-49\ndate\nPass\nZA-50\ndate\nPass\nZA-51\ntime\nPass\nZA-52\ndate\nPass\nZA-53\ndate\nPass\nZA-54\ndate\nPass\nZA-55\ndate\nPass\nZA-56\ndate\nPass\nZA-57\ndate\nPass\nZA-58\ndate\nPass\nZA-59\ndate\nPass\nZA-60\ndate\nPass\nZA-61\ntime\nPass\nZA-62\ndate\nPass\nZA-63\ndate\nPass\nZA-64\ndate\nPass\nZA-65\ndate\nPass\nZA-66\ndate\nPass\nZA-67\ndate\nPass\nZA-68\ndate\nPass\nZA-69\ndate\nPass\nZA-70\ndate\nPass\nZA-71\ntime\nPass\nZA-72\ndate\nPass\nZA-73\ndate\nPass\nZA-74\ndate\nPass\nZA-75\ndate\nPass\nZA-76\ndate\nPass\nZA-77\ndate\nPass\nZA-78\ndate\nPass\nZA-79\ndate\nPass\nZA-80\ndate\nPass\nZA-81\ntime\nPass\nZA-82\ndate\nPass\nZA-83\ndate\nPass\nZA-84\ndate\nPass\nZA-85\ndate\nPass\nZA-86\ndate\nPass\nZA-87\ndate\nPass\nZA-88\ndate\nPass\nZA-89\ndate\nPass\nZA-90\ndate\nPass\nZA-91\ntime\nPass\nZA-92\ndate\nPass\nZA-93\ndate\nPass\nZA-94\ndate\nPass\nZA-95\ndate\nPass\nZA-96\ndate\nPass\nZA-97\ndate\nPass\nZA-98\ndate\nPass\nZA-99\ndate\nPass\nZA-100\ndate\nPass\nZA-101\ntime\nPass\nZA-102\ndate\nPass\nZA-103\ndate\nPass\nZA-104\ndate\nPass\nZA-105\ndate\nPass\nZA-106\ndate\nPass\nZA-107\ndate\nPass\nZA-108\ndate\nPass\nZA-109\ndate\nPass\nZA-110\ndate\nPass\nZA-111\ntime\nPass\nZA-112\ndate\nPass\nZA-113\ndate\nPass\nZA-114\ndate\nPass\nZA-115\ndate\nPass\nZA-116\ndate\nPass\nZA-117\ndate\nPass\nZA-118\ndate\nPass\nZA-119\ndate\nPass\nZA-120\ndate\nPass\nZA-121\ntime\nPass\nZA-122\ndate\nPass\nZA-123\ndate\nPass\nZA-124\ndate\nPass\nZA-125\ndate\nPass\nZA-126\ndate\nPass\nZA-127\ndate\nPass\nZA-128\ndate\nPass\nZA-129\ndate\nPass\nZA-130\ndate\nPass\nZA-131\ntime\nPass\nZA-132\ndate\nPass\nZA-133\ndate\nPass\nZA-134\ndate\nPass\nZA-135\ndate\nPass\nZA-136\ndate\nPass\nZA-137\ndate\nPass\nZA-138\ndate\nPass\nZA-139\ndate\nPass\nZA-140\ndate\nPass\nZA-141\ndate\nPass\nZA-142\ndate\nPass\nZA-143\ndate\nPass\nZA-144\ndate\nPass\nZA-145\ndate\nPass\nZA-146\ndate\nPass\nZA-147\ndate\nPass\nZA-148\ndate\nPass\nZA-149\ndate\nPass\nZA-150\ndate\nPass\nZA-151\ntimeRange\nPass\nZA-152\ntimeRange\nPass\nZA-153\ntimeRange\nPass\nZA-154\ntimeRange\nPass\nZA-155\nrelative\nPass\nZA-156\nrelative\nPass\nZA-157\nrelative\nPass\nZA-158\nrelative\nPass\nZA-159\nrelative\nPass\nZA-160\nrelative\nPass\nZA-161\nrelative\nPass\nZA-162\nrelative\nPass\nZA-163\nrelative\nPass\nZA-164\nrelative\nPass\nZA-165\nrelative\nPass\nZA-166\nrelative\nPass\nZA-167\nrelative\nPass\nZA-168\nrelative\nPass\nZA-169\nrelative\nPass\nZA-170\nrelative\nPass\nZA-171\nrelative\nPass\nZA-172\nrelative\nPass\nZA-173\nrelative\nPass\nZA-174\nrelative\nPass\nZA-175\nrelative\nPass\nZA-176\nrelative\nPass\nZA-177\nrelative\nPass\nZA-178\nrelative\nPass\nZA-179\nrelative\nPass\nZA-180\nrelative\nPass\nZA-181\nrelative\nPass\nZA-182\nrelative\nPass\nZA-183\nrelative\nPass\nZA-184\nrelative\nPass\nZA-185\nrelative\nPass\nZA-186\nrelative\nPass\nZA-187\nrelative\nPass\nZA-188\nnumber\nPass\nZA-189\nnumber\nPass\nZA-190\nnumber\nPass\nZA-191\nnumber\nPass\nZA-192\nnumber\nPass\nZA-193\nnumber\nPass\nZA-194\nnumber\nPass\nZA-195\nnumber\nPass\nZA-196\nnumber\nPass\nZA-197\nnumber\nPass\nZA-198\nnumber\nPass\nZA-199\nnumber\nPass\nZA-200\nnumber\nPass\nZA-201\nnumber\nPass\nZA-202\nnumber\nPass\nZA-203\nnumber\nPass\nZA-204\nnumber\nPass\nZA-205\nnumber\nPass\nZA-206\nnumber\nPass\nZA-207\nnumber\nPass\nZA-208\nnumber\nPass\nZA-209\nnumber\nPass\nZA-210\nunit\nPass\nZA-211\nunit\nPass\nZA-212\nunit\nPass\nZA-213\nunit\nPass\nZA-214\nunit\nPass\nZA-215\nunit\nPass\nZA-216\nunit\nPass\nZA-217\nunit\nPass\nZA-218\nunit\nPass\nZA-219\nunit\nPass\nZA-220\nunit\nPass\nZA-221\nunit\nPass\nZA-222\nunit\nPass\nZA-223\nunit\nPass\nZA-224\nunit\nPass\nZA-225\nunit\nPass\nZA-226\nunit\nPass\nZA-227\nunit\nPass\nZA-228\nunit\nPass\nZA-229\nunit\nPass\nZA-230\nunit\nPass\nZA-231\nunit\nPass\nZA-232\nunit\nPass\nZA-233\nunit\nPass\nZA-234\nunit\nPass\nZA-235\nduration\nPass\nZA-236\nduration\nPass\nZA-237\nduration\nPass\nZA-238\nduration\nPass\nZA-239\nduration\nPass\nZA-240\nduration\nPass\nZA-241\nduration\nPass\nZA-242\nunit\nPass\nZA-243\nunit\nPass\nZA-244\nunit\nPass\nZA-245\nunit\nPass\nZA-246\nunit\nPass\nZA-247\nunit\nPass\nZA-248\nunit\nPass\nZA-249\nunit\nPass\nZA-250\nparseNumber\nPass\nZA-251\nparseNumber\nPass\nZA-252\nparseNumber\nPass\nZA-253\nparseNumber\nPass\nZA-254\nparseNumber\nPass\nZA-255\nparseNumber\nPass\nZA-256\nparseNumber\nPass\nZA-257\nparseNumber\nPass\nZA-258\nparseNumber\nPass\nZA-259\nparseNumber\nPass\nZA-260\nparseNumber\nPass\nZA-261\nparseNumber\nPass\nZA-262\nmoney\nPass\nZA-263\nmoney\nPass\nZA-264\nmoney\nPass\nZA-265\nmoney\nPass\nZA-266\nmoney\nPass\nZA-267\nmoney\nPass\nZA-268\nmoney\nPass\nZA-269\nmoney\nPass\nZA-270\nmoney\nPass\nZA-271\nmoney\nPass\nZA-272\nmoney\nPass\nZA-273\nmoney\nPass\nZA-274\nmoney\nPass\nZA-275\nmoney\nPass\nZA-276\nmoney\nPass\nZA-277\nmoney\nPass\nZA-278\nmoney\nPass\nZA-279\nmoney\nPass\nZA-280\nmoney\nPass\nZA-281\nmoney\nPass\nZA-282\nmoney\nPass\nZA-283\nmoney\nPass\nZA-284\nmoney\nPass\nZA-285\nmoney\nPass\nZA-286\nmoney\nPass\nZA-287\nmoney\nPass\nZA-288\nmoney\nPass\nZA-289\nmoney\nPass\nZA-290\nmoney\nPass\nZA-291\nmoney\nPass\nZA-292\nmoney\nPass\nZA-293\nmoney\nPass\nZA-294\nmoney\nPass\nZA-295\nmoney\nPass\nZA-296\nmoney\nPass\nZA-297\nmoney\nPass\nZA-298\nmoney\nPass\nZA-299\nmoney\nPass\nZA-300\nmoney\nPass\nZA-301\nmoney\nPass\nZA-302\nmoney\nPass\nZA-303\nmoney\nPass\nZA-304\nmoney\nPass\nZA-305\nmoney\nPass\nZA-306\nmoney\nPass\nZA-307\nmoney\nPass\nZA-308\nmoney\nPass\nZA-309\nmoney\nPass\nZA-310\nmoney\nPass\nZA-311\nmoney\nPass\nZA-312\nmoney\nPass\nZA-313\nmoney\nPass\nZA-314\nmoney\nPass\nZA-315\nmoney\nPass\nZA-316\nmoney\nPass\nZA-317\nmoney\nPass\nZA-318\nmoney\nPass\nZA-319\nmoney\nPass\nZA-320\nmoney\nPass\nZA-321\nmoney\nPass\nZA-322\nmoney\nPass\nZA-323\nmoney\nPass\nZA-324\nmoney\nPass\nZA-325\nmoney\nPass\nZA-326\nmoney\nPass\nZA-327\nmoney\nPass\nZA-328\nmoney\nPass\nZA-329\nmoney\nPass\nZA-330\nmoney\nPass\nZA-331\nmoney\nPass\nZA-332\nmoney\nPass\nZA-333\nmoney\nPass\nZA-334\nmoney\nPass\nZA-335\nmoney\nPass\nZA-336\nmoney\nPass\nZA-337\nmoney\nPass\nZA-338\nmoney\nPass\nZA-339\nmoney\nPass\nZA-340\nmoney\nPass\nZA-341\nmoney\nPass\nZA-342\nmoney\nPass\nZA-343\nmoney\nPass\nZA-344\nmoney\nPass\nZA-345\nmoney\nPass\nZA-346\nmoney\nPass\nZA-347\nmoney\nPass\nZA-348\nmoney\nPass\nZA-349\nmoney\nPass\nZA-350\nmoney\nPass\nZA-351\nmoney\nPass\nZA-352\nmoney\nPass\nZA-353\nmoney\nPass\nZA-354\nmoney\nPass\nZA-355\nmoney\nPass\nZA-356\nmoney\nPass\nZA-357\nmoney\nPass\nZA-358\nmoney\nPass\nZA-359\nnumber\nPass\nZA-360\nnumber\nPass\nZA-361\nnumber\nPass\nZA-362\nnumber\nPass\nZA-363\nnumber\nPass\nZA-364\nnumber\nPass\nZA-365\nnumber\nPass\nZA-366\nnumber\nPass\nZA-367\nnumber\nPass\nZA-368\nnumber\nPass\nZA-369\nnumber\nPass\nZA-370\nnumber\nPass\nZA-371\nnumber\nPass\nZA-372\nnumber\nPass\nZA-373\nnumber\nPass\nZA-374\nnumber\nPass\nZA-645\ntimer\nPass\nZA-646\ntimer\nPass\nZA-647\ntimer\nPass\nZA-648\ntimer\nPass\nZA-649\ntimer\nPass\nZA-650\ntimer\nPass\nZA-651\ntimer\nPass\nZA-652\ntimer\nPass\nZA-653\ntimer\nPass\nZA-654\ntimer\nPass\nZA-655\ntimer\nPass\nZA-656\ntimer\nPass\nZA-657\ntimer\nPass\nZA-658\ntimer\nPass\nZA-659\ntimer\nPass\nZA-660\ntimer\nPass\nZA-661\ntimer\nPass\nZA-662\ntimer\nPass\nZA-663\ntimer\nPass\nZA-664\nunit\nPass\nZA-665\nunit\nPass\nZA-666\nunit\nPass\nZA-667\nunit\nPass\nZA-668\nunit\nPass\nZA-669\nunit\nPass\nZA-670\nunit\nPass\nZA-671\nunit\nPass\nZA-672\nunit\nPass\nZA-673\nunit\nPass\nZA-674\nunit\nPass\nZA-675\nunit\nPass\nZA-676\nunit\nPass\nZA-677\nunit\nPass\nZA-678\ndate\nPass\nZA-679\ndate\nPass\nZA-680\ndate\nPass\nZA-681\ndate\nPass\nZA-682\ndate\nPass\nZA-683\ndate\nPass\nZA-684\ndate\nPass\nZA-685\ndate\nPass\nZA-686\ndate\nPass\nZA-687\ndate\nPass\nZA-688\ndate\nPass\nZA-689\ndate\nPass\nZA-690\ndate\nPass\nZA-691\ndate\nPass\nZA-692\ndate\nPass\nZA-693\ndate\nPass\nDE-DE\n34 checks need a language this build does not have\nde-DE-375\ndate\nNot run\nde-DE-376\ndate\nNot run\nde-DE-377\ndate\nNot run\nde-DE-378\ndate\nNot run\nde-DE-379\ndate\nNot run\nde-DE-380\ntime\nNot run\nde-DE-381\ntime\nNot run\nde-DE-382\ntimeRange\nNot run\nde-DE-383\nnumber\nNot run\nde-DE-384\nnumber\nNot run\nde-DE-385\nnumber\nNot run\nde-DE-386\nnumber\nNot run\nde-DE-387\nnumber\nNot run\nde-DE-388\nmoney\nNot run\nde-DE-389\nmoney\nNot run\nde-DE-390\nmoney\nNot run\nde-DE-391\nunit\nNot run\nde-DE-392\nunit\nNot run\nde-DE-393\nunit\nNot run\nde-DE-394\nunit\nNot run\nde-DE-395\nrelative\nNot run\nde-DE-396\nrelative\nNot run\nde-DE-397\nlist\nNot run\nde-DE-694\ntimer\nNot run\nde-DE-695\ntimer\nNot run\nde-DE-696\ntimer\nNot run\nde-DE-697\ntimer\nNot run\nde-DE-698\nunit\nNot run\nde-DE-699\nunit\nNot run\nde-DE-700\nunit\nNot run\nde-DE-701\nunit\nNot run\nde-DE-702\nunit\nNot run\nde-DE-703\ndate\nNot run\nde-DE-704\ndate\nNot run\nEN-US\n34 of 34 passed\nen-US-398\ndate\nPass\nen-US-399\ndate\nPass\nen-US-400\ndate\nPass\nen-US-401\ndate\nPass\nen-US-402\ndate\nPass\nen-US-403\ntime\nPass\nen-US-404\ntime\nPass\nen-US-405\ntimeRange\nPass\nen-US-406\nnumber\nPass\nen-US-407\nnumber\nPass\nen-US-408\nnumber\nPass\nen-US-409\nnumber\nPass\nen-US-410\nnumber\nPass\nen-US-411\nmoney\nPass\nen-US-412\nmoney\nPass\nen-US-413\nmoney\nPass\nen-US-414\nunit\nPass\nen-US-415\nunit\nPass\nen-US-416\nunit\nPass\nen-US-417\nunit\nPass\nen-US-418\nrelative\nPass\nen-US-419\nrelative\nPass\nen-US-420\nlist\nPass\nen-US-705\ntimer\nPass\nen-US-706\ntimer\nPass\nen-US-707\ntimer\nPass\nen-US-708\ntimer\nPass\nen-US-709\nunit\nPass\nen-US-710\nunit\nPass\nen-US-711\nunit\nPass\nen-US-712\nunit\nPass\nen-US-713\nunit\nPass\nen-US-714\ndate\nPass\nen-US-715\ndate\nPass\nFR-FR\n34 checks need a language this build does not have\nfr-FR-421\ndate\nNot run\nfr-FR-422\ndate\nNot run\nfr-FR-423\ndate\nNot run\nfr-FR-424\ndate\nNot run\nfr-FR-425\ndate\nNot run\nfr-FR-426\ntime\nNot run\nfr-FR-427\ntime\nNot run\nfr-FR-428\ntimeRange\nNot run\nfr-FR-429\nnumber\nNot run\nfr-FR-430\nnumber\nNot run\nfr-FR-431\nnumber\nNot run\nfr-FR-432\nnumber\nNot run\nfr-FR-433\nnumber\nNot run\nfr-FR-434\nmoney\nNot run\nfr-FR-435\nmoney\nNot run\nfr-FR-436\nmoney\nNot run\nfr-FR-437\nunit\nNot run\nfr-FR-438\nunit\nNot run\nfr-FR-439\nunit\nNot run\nfr-FR-440\nunit\nNot run\nfr-FR-441\nrelative\nNot run\nfr-FR-442\nrelative\nNot run\nfr-FR-443\nlist\nNot run\nfr-FR-716\ntimer\nNot run\nfr-FR-717\ntimer\nNot run\nfr-FR-718\ntimer\nNot run\nfr-FR-719\ntimer\nNot run\nfr-FR-720\nunit\nNot run\nfr-FR-721\nunit\nNot run\nfr-FR-722\nunit\nNot run\nfr-FR-723\nunit\nNot run\nfr-FR-724\nunit\nNot run\nfr-FR-725\ndate\nNot run\nfr-FR-726\ndate\nNot run\nAR-EG\n34 checks need a language this build does not have\nar-EG-444\ndate\nNot run\nar-EG-445\ndate\nNot run\nar-EG-446\ndate\nNot run\nar-EG-447\ndate\nNot run\nar-EG-448\ndate\nNot run\nar-EG-449\ntime\nNot run\nar-EG-450\ntime\nNot run\nar-EG-451\ntimeRange\nNot run\nar-EG-452\nnumber\nNot run\nar-EG-453\nnumber\nNot run\nar-EG-454\nnumber\nNot run\nar-EG-455\nnumber\nNot run\nar-EG-456\nnumber\nNot run\nar-EG-457\nmoney\nNot run\nar-EG-458\nmoney\nNot run\nar-EG-459\nmoney\nNot run\nar-EG-460\nunit\nNot run\nar-EG-461\nunit\nNot run\nar-EG-462\nunit\nNot run\nar-EG-463\nunit\nNot run\nar-EG-464\nrelative\nNot run\nar-EG-465\nrelative\nNot run\nar-EG-466\nlist\nNot run\nar-EG-727\ntimer\nNot run\nar-EG-728\ntimer\nNot run\nar-EG-729\ntimer\nNot run\nar-EG-730\ntimer\nNot run\nar-EG-731\nunit\nNot run\nar-EG-732\nunit\nNot run\nar-EG-733\nunit\nNot run\nar-EG-734\nunit\nNot run\nar-EG-735\nunit\nNot run\nar-EG-736\ndate\nNot run\nar-EG-737\ndate\nNot run\nFA-IR\n34 checks need a language this build does not have\nfa-IR-467\ndate\nNot run\nfa-IR-468\ndate\nNot run\nfa-IR-469\ndate\nNot run\nfa-IR-470\ndate\nNot run\nfa-IR-471\ndate\nNot run\nfa-IR-472\ntime\nNot run\nfa-IR-473\ntime\nNot run\nfa-IR-474\ntimeRange\nNot run\nfa-IR-475\nnumber\nNot run\nfa-IR-476\nnumber\nNot run\nfa-IR-477\nnumber\nNot run\nfa-IR-478\nnumber\nNot run\nfa-IR-479\nnumber\nNot run\nfa-IR-480\nmoney\nNot run\nfa-IR-481\nmoney\nNot run\nfa-IR-482\nmoney\nNot run\nfa-IR-483\nunit\nNot run\nfa-IR-484\nunit\nNot run\nfa-IR-485\nunit\nNot run\nfa-IR-486\nunit\nNot run\nfa-IR-487\nrelative\nNot run\nfa-IR-488\nrelative\nNot run\nfa-IR-489\nlist\nNot run\nfa-IR-738\ntimer\nNot run\nfa-IR-739\ntimer\nNot run\nfa-IR-740\ntimer\nNot run\nfa-IR-741\ntimer\nNot run\nfa-IR-742\nunit\nNot run\nfa-IR-743\nunit\nNot run\nfa-IR-744\nunit\nNot run\nfa-IR-745\nunit\nNot run\nfa-IR-746\nunit\nNot run\nfa-IR-747\ndate\nNot run\nfa-IR-748\ndate\nNot run\nHI-IN-DEVA\n34 checks need a language this build does not have\nhi-IN-deva-490\ndate\nNot run\nhi-IN-deva-491\ndate\nNot run\nhi-IN-deva-492\ndate\nNot run\nhi-IN-deva-493\ndate\nNot run\nhi-IN-deva-494\ndate\nNot run\nhi-IN-deva-495\ntime\nNot run\nhi-IN-deva-496\ntime\nNot run\nhi-IN-deva-497\ntimeRange\nNot run\nhi-IN-deva-498\nnumber\nNot run\nhi-IN-deva-499\nnumber\nNot run\nhi-IN-deva-500\nnumber\nNot run\nhi-IN-deva-501\nnumber\nNot run\nhi-IN-deva-502\nnumber\nNot run\nhi-IN-deva-503\nmoney\nNot run\nhi-IN-deva-504\nmoney\nNot run\nhi-IN-deva-505\nmoney\nNot run\nhi-IN-deva-506\nunit\nNot run\nhi-IN-deva-507\nunit\nNot run\nhi-IN-deva-508\nunit\nNot run\nhi-IN-deva-509\nunit\nNot run\nhi-IN-deva-510\nrelative\nNot run\nhi-IN-deva-511\nrelative\nNot run\nhi-IN-deva-512\nlist\nNot run\nhi-IN-deva-749\ntimer\nNot run\nhi-IN-deva-750\ntimer\nNot run\nhi-IN-deva-751\ntimer\nNot run\nhi-IN-deva-752\ntimer\nNot run\nhi-IN-deva-753\nunit\nNot run\nhi-IN-deva-754\nunit\nNot run\nhi-IN-deva-755\nunit\nNot run\nhi-IN-deva-756\nunit\nNot run\nhi-IN-deva-757\nunit\nNot run\nhi-IN-deva-758\ndate\nNot run\nhi-IN-deva-759\ndate\nNot run\nJA-JP\n34 checks need a language this build does not have\nja-JP-513\ndate\nNot run\nja-JP-514\ndate\nNot run\nja-JP-515\ndate\nNot run\nja-JP-516\ndate\nNot run\nja-JP-517\ndate\nNot run\nja-JP-518\ntime\nNot run\nja-JP-519\ntime\nNot run\nja-JP-520\ntimeRange\nNot run\nja-JP-521\nnumber\nNot run\nja-JP-522\nnumber\nNot run\nja-JP-523\nnumber\nNot run\nja-JP-524\nnumber\nNot run\nja-JP-525\nnumber\nNot run\nja-JP-526\nmoney\nNot run\nja-JP-527\nmoney\nNot run\nja-JP-528\nmoney\nNot run\nja-JP-529\nunit\nNot run\nja-JP-530\nunit\nNot run\nja-JP-531\nunit\nNot run\nja-JP-532\nunit\nNot run\nja-JP-533\nrelative\nNot run\nja-JP-534\nrelative\nNot run\nja-JP-535\nlist\nNot run\nja-JP-760\ntimer\nNot run\nja-JP-761\ntimer\nNot run\nja-JP-762\ntimer\nNot run\nja-JP-763\ntimer\nNot run\nja-JP-764\nunit\nNot run\nja-JP-765\nunit\nNot run\nja-JP-766\nunit\nNot run\nja-JP-767\nunit\nNot run\nja-JP-768\nunit\nNot run\nja-JP-769\ndate\nNot run\nja-JP-770\ndate\nNot run\nRU-RU\n34 checks need a language this build does not have\nru-RU-536\ndate\nNot run\nru-RU-537\ndate\nNot run\nru-RU-538\ndate\nNot run\nru-RU-539\ndate\nNot run\nru-RU-540\ndate\nNot run\nru-RU-541\ntime\nNot run\nru-RU-542\ntime\nNot run\nru-RU-543\ntimeRange\nNot run\nru-RU-544\nnumber\nNot run\nru-RU-545\nnumber\nNot run\nru-RU-546\nnumber\nNot run\nru-RU-547\nnumber\nNot run\nru-RU-548\nnumber\nNot run\nru-RU-549\nmoney\nNot run\nru-RU-550\nmoney\nNot run\nru-RU-551\nmoney\nNot run\nru-RU-552\nunit\nNot run\nru-RU-553\nunit\nNot run\nru-RU-554\nunit\nNot run\nru-RU-555\nunit\nNot run\nru-RU-556\nrelative\nNot run\nru-RU-557\nrelative\nNot run\nru-RU-558\nlist\nNot run\nru-RU-771\ntimer\nNot run\nru-RU-772\ntimer\nNot run\nru-RU-773\ntimer\nNot run\nru-RU-774\ntimer\nNot run\nru-RU-775\nunit\nNot run\nru-RU-776\nunit\nNot run\nru-RU-777\nunit\nNot run\nru-RU-778\nunit\nNot run\nru-RU-779\nunit\nNot run\nru-RU-780\ndate\nNot run\nru-RU-781\ndate\nNot run\nPT-BR\n34 checks need a language this build does not have\npt-BR-559\ndate\nNot run\npt-BR-560\ndate\nNot run\npt-BR-561\ndate\nNot run\npt-BR-562\ndate\nNot run\npt-BR-563\ndate\nNot run\npt-BR-564\ntime\nNot run\npt-BR-565\ntime\nNot run\npt-BR-566\ntimeRange\nNot run\npt-BR-567\nnumber\nNot run\npt-BR-568\nnumber\nNot run\npt-BR-569\nnumber\nNot run\npt-BR-570\nnumber\nNot run\npt-BR-571\nnumber\nNot run\npt-BR-572\nmoney\nNot run\npt-BR-573\nmoney\nNot run\npt-BR-574\nmoney\nNot run\npt-BR-575\nunit\nNot run\npt-BR-576\nunit\nNot run\npt-BR-577\nunit\nNot run\npt-BR-578\nunit\nNot run\npt-BR-579\nrelative\nNot run\npt-BR-580\nrelative\nNot run\npt-BR-581\nlist\nNot run\npt-BR-782\ntimer\nNot run\npt-BR-783\ntimer\nNot run\npt-BR-784\ntimer\nNot run\npt-BR-785\ntimer\nNot run\npt-BR-786\nunit\nNot run\npt-BR-787\nunit\nNot run\npt-BR-788\nunit\nNot run\npt-BR-789\nunit\nNot run\npt-BR-790\nunit\nNot run\npt-BR-791\ndate\nNot run\npt-BR-792\ndate\nNot run\nZU-ZA\n34 checks need a language this build does not have\nzu-ZA-582\ndate\nNot run\nzu-ZA-583\ndate\nNot run\nzu-ZA-584\ndate\nNot run\nzu-ZA-585\ndate\nNot run\nzu-ZA-586\ndate\nNot run\nzu-ZA-587\ntime\nNot run\nzu-ZA-588\ntime\nNot run\nzu-ZA-589\ntimeRange\nNot run\nzu-ZA-590\nnumber\nNot run\nzu-ZA-591\nnumber\nNot run\nzu-ZA-592\nnumber\nNot run\nzu-ZA-593\nnumber\nNot run\nzu-ZA-594\nnumber\nNot run\nzu-ZA-595\nmoney\nNot run\nzu-ZA-596\nmoney\nNot run\nzu-ZA-597\nmoney\nNot run\nzu-ZA-598\nunit\nNot run\nzu-ZA-599\nunit\nNot run\nzu-ZA-600\nunit\nNot run\nzu-ZA-601\nunit\nNot run\nzu-ZA-602\nrelative\nNot run\nzu-ZA-603\nrelative\nNot run\nzu-ZA-604\nlist\nNot run\nzu-ZA-793\ntimer\nNot run\nzu-ZA-794\ntimer\nNot run\nzu-ZA-795\ntimer\nNot run\nzu-ZA-796\ntimer\nNot run\nzu-ZA-797\nunit\nNot run\nzu-ZA-798\nunit\nNot run\nzu-ZA-799\nunit\nNot run\nzu-ZA-800\nunit\nNot run\nzu-ZA-801\nunit\nNot run\nzu-ZA-802\ndate\nNot run\nzu-ZA-803\ndate\nNot run\nDE-DE-NY\n10 checks need a language this build does not have\nde-DE-NY-605\ntime\nNot run\nde-DE-NY-606\ndate\nNot run\nde-DE-NY-607\ntime\nNot run\nde-DE-NY-608\ndate\nNot run\nde-DE-NY-609\ntime\nNot run\nde-DE-NY-610\ndate\nNot run\nde-DE-NY-611\ntime\nNot run\nde-DE-NY-612\ndate\nNot run\nde-DE-NY-613\ntime\nNot run\nde-DE-NY-614\ndate\nNot run\nDE-DE-KOLKATA\n10 checks need a language this build does not have\nde-DE-Kolkata-615\ntime\nNot run\nde-DE-Kolkata-616\ndate\nNot run\nde-DE-Kolkata-617\ntime\nNot run\nde-DE-Kolkata-618\ndate\nNot run\nde-DE-Kolkata-619\ntime\nNot run\nde-DE-Kolkata-620\ndate\nNot run\nde-DE-Kolkata-621\ntime\nNot run\nde-DE-Kolkata-622\ndate\nNot run\nde-DE-Kolkata-623\ntime\nNot run\nde-DE-Kolkata-624\ndate\nNot run\nDE-DE-LORDHOWE\n10 checks need a language this build does not have\nde-DE-LordHowe-625\ntime\nNot run\nde-DE-LordHowe-626\ndate\nNot run\nde-DE-LordHowe-627\ntime\nNot run\nde-DE-LordHowe-628\ndate\nNot run\nde-DE-LordHowe-629\ntime\nNot run\nde-DE-LordHowe-630\ndate\nNot run\nde-DE-LordHowe-631\ntime\nNot run\nde-DE-LordHowe-632\ndate\nNot run\nde-DE-LordHowe-633\ntime\nNot run\nde-DE-LordHowe-634\ndate\nNot run\nDE-DE-KIRITIMATI\n10 checks need a language this build does not have\nde-DE-Kiritimati-635\ntime\nNot run\nde-DE-Kiritimati-636\ndate\nNot run\nde-DE-Kiritimati-637\ntime\nNot run\nde-DE-Kiritimati-638\ndate\nNot run\nde-DE-Kiritimati-639\ntime\nNot run\nde-DE-Kiritimati-640\ndate\nNot run\nde-DE-Kiritimati-641\ntime\nNot run\nde-DE-Kiritimati-642\ndate\nNot run\nde-DE-Kiritimati-643\ntime\nNot run\nde-DE-Kiritimati-644\ndate\nNot run",
+    "why": "The on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5) is new and draws only in test builds (EXPO_PUBLIC_I18N_PSEUDO=1, as the harness builds them): every golden vector of a language the build has, and the zone checks behind zoneWorks(), each with Pass or Fail. The base build has no such route and shows its not-found page.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.title",
+    "before": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\"",
+    "after": "- heading \"Format checks\" [level=1]\n- heading \"Time zones\" [level=1]\n- text: Time zones Pass Africa/Johannesburg 2026-01-15T12:00:00.000Z Pass Africa/Johannesburg 2026-07-15T12:00:00.000Z Pass America/New_York 2026-01-15T12:00:00.000Z Pass America/New_York 2026-07-15T12:00:00.000Z Pass\n- heading \"Dates, times and numbers\" [level=1]\n- text: 457 of 457 passed 346 checks need a language this build does not have\n- heading \"ZA\" [level=1]\n- text: 423 of 423 passed ZA-1 time Pass ZA-2 date Pass ZA-3 date Pass ZA-4 date Pass ZA-5 date Pass ZA-6 date Pass ZA-7 date Pass ZA-8 date Pass ZA-9 date Pass ZA-10 date Pass ZA-11 time Pass ZA-12 date Pass ZA-13 date Pass ZA-14 date Pass ZA-15 date Pass ZA-16 date Pass ZA-17 date Pass ZA-18 date Pass ZA-19 date Pass ZA-20 date Pass ZA-21 time Pass ZA-22 date Pass ZA-23 date Pass ZA-24 date Pass ZA-25 date Pass ZA-26 date Pass ZA-27 date Pass ZA-28 date Pass ZA-29 date Pass ZA-30 date Pass ZA-31 time Pass ZA-32 date Pass ZA-33 date Pass ZA-34 date Pass ZA-35 date Pass ZA-36 date Pass ZA-37 date Pass ZA-38 date Pass ZA-39 date Pass ZA-40 date Pass ZA-41 time Pass ZA-42 date Pass ZA-43 date Pass ZA-44 date Pass ZA-45 date Pass ZA-46 date Pass ZA-47 date Pass ZA-48 date Pass ZA-49 date Pass ZA-50 date Pass ZA-51 time Pass ZA-52 date Pass ZA-53 date Pass ZA-54 date Pass ZA-55 date Pass ZA-56 date Pass ZA-57 date Pass ZA-58 date Pass ZA-59 date Pass ZA-60 date Pass ZA-61 time Pass ZA-62 date Pass ZA-63 date Pass ZA-64 date Pass ZA-65 date Pass ZA-66 date Pass ZA-67 date Pass ZA-68 date Pass ZA-69 date Pass ZA-70 date Pass ZA-71 time Pass ZA-72 date Pass ZA-73 date Pass ZA-74 date Pass ZA-75 date Pass ZA-76 date Pass ZA-77 date Pass ZA-78 date Pass ZA-79 date Pass ZA-80 date Pass ZA-81 time Pass ZA-82 date Pass ZA-83 date Pass ZA-84 date Pass ZA-85 date Pass ZA-86 date Pass ZA-87 date Pass ZA-88 date Pass ZA-89 date Pass ZA-90 date Pass ZA-91 time Pass ZA-92 date Pass ZA-93 date Pass ZA-94 date Pass ZA-95 date Pass ZA-96 date Pass ZA-97 date Pass ZA-98 date Pass ZA-99 date Pass ZA-100 date Pass ZA-101 time Pass ZA-102 date Pass ZA-103 date Pass ZA-104 date Pass ZA-105 date Pass ZA-106 date Pass ZA-107 date Pass ZA-108 date Pass ZA-109 date Pass ZA-110 date Pass ZA-111 time Pass ZA-112 date Pass ZA-113 date Pass ZA-114 date Pass ZA-115 date Pass ZA-116 date Pass ZA-117 date Pass ZA-118 date Pass ZA-119 date Pass ZA-120 date Pass ZA-121 time Pass ZA-122 date Pass ZA-123 date Pass ZA-124 date Pass ZA-125 date Pass ZA-126 date Pass ZA-127 date Pass ZA-128 date Pass ZA-129 date Pass ZA-130 date Pass ZA-131 time Pass ZA-132 date Pass ZA-133 date Pass ZA-134 date Pass ZA-135 date Pass ZA-136 date Pass ZA-137 date Pass ZA-138 date Pass ZA-139 date Pass ZA-140 date Pass ZA-141 date Pass ZA-142 date Pass ZA-143 date Pass ZA-144 date Pass ZA-145 date Pass ZA-146 date Pass ZA-147 date Pass ZA-148 date Pass ZA-149 date Pass ZA-150 date Pass ZA-151 timeRange Pass ZA-152 timeRange Pass ZA-153 timeRange Pass ZA-154 timeRange Pass ZA-155 relative Pass ZA-156 relative Pass ZA-157 relative Pass ZA-158 relative Pass ZA-159 relative Pass ZA-160 relative Pass ZA-161 relative Pass ZA-162 relative Pass ZA-163 relative Pass ZA-164 relative Pass ZA-165 relative Pass ZA-166 relative Pass ZA-167 relative Pass ZA-168 relative Pass ZA-169 relative Pass ZA-170 relative Pass ZA-171 relative Pass ZA-172 relative Pass ZA-173 relative Pass ZA-174 relative Pass ZA-175 relative Pass ZA-176 relative Pass ZA-177 relative Pass ZA-178 relative Pass ZA-179 relative Pass ZA-180 relative Pass ZA-181 relative Pass ZA-182 relative Pass ZA-183 relative Pass ZA-184 relative Pass ZA-185 relative Pass ZA-186 relative Pass ZA-187 relative Pass ZA-188 number Pass ZA-189 number Pass ZA-190 number Pass ZA-191 number Pass ZA-192 number Pass ZA-193 number Pass ZA-194 number Pass ZA-195 number Pass ZA-196 number Pass ZA-197 number Pass ZA-198 number Pass ZA-199 number Pass ZA-200 number Pass ZA-201 number Pass ZA-202 number Pass ZA-203 number Pass ZA-204 number Pass ZA-205 number Pass ZA-206 number Pass ZA-207 number Pass ZA-208 number Pass ZA-209 number Pass ZA-210 unit Pass ZA-211 unit Pass ZA-212 unit Pass ZA-213 unit Pass ZA-214 unit Pass ZA-215 unit Pass ZA-216 unit Pass ZA-217 unit Pass ZA-218 unit Pass ZA-219 unit Pass ZA-220 unit Pass ZA-221 unit Pass ZA-222 unit Pass ZA-223 unit Pass ZA-224 unit Pass ZA-225 unit Pass ZA-226 unit Pass ZA-227 unit Pass ZA-228 unit Pass ZA-229 unit Pass ZA-230 unit Pass ZA-231 unit Pass ZA-232 unit Pass ZA-233 unit Pass ZA-234 unit Pass ZA-235 duration Pass ZA-236 duration Pass ZA-237 duration Pass ZA-238 duration Pass ZA-239 duration Pass ZA-240 duration Pass ZA-241 duration Pass ZA-242 unit Pass ZA-243 unit Pass ZA-244 unit Pass ZA-245 unit Pass ZA-246 unit Pass ZA-247 unit Pass ZA-248 unit Pass ZA-249 unit Pass ZA-250 parseNumber Pass ZA-251 parseNumber Pass ZA-252 parseNumber Pass ZA-253 parseNumber Pass ZA-254 parseNumber Pass ZA-255 parseNumber Pass ZA-256 parseNumber Pass ZA-257 parseNumber Pass ZA-258 parseNumber Pass ZA-259 parseNumber Pass ZA-260 parseNumber Pass ZA-261 parseNumber Pass ZA-262 money Pass ZA-263 money Pass ZA-264 money Pass ZA-265 money Pass ZA-266 money Pass ZA-267 money Pass ZA-268 money Pass ZA-269 money Pass ZA-270 money Pass ZA-271 money Pass ZA-272 money Pass ZA-273 money Pass ZA-274 money Pass ZA-275 money Pass ZA-276 money Pass ZA-277 money Pass ZA-278 money Pass ZA-279 money Pass ZA-280 money Pass ZA-281 money Pass ZA-282 money Pass ZA-283 money Pass ZA-284 money Pass ZA-285 money Pass ZA-286 money Pass ZA-287 money Pass ZA-288 money Pass ZA-289 money Pass ZA-290 money Pass ZA-291 money Pass ZA-292 money Pass ZA-293 money Pass ZA-294 money Pass ZA-295 money Pass ZA-296 money Pass ZA-297 money Pass ZA-298 money Pass ZA-299 money Pass ZA-300 money Pass ZA-301 money Pass ZA-302 money Pass ZA-303 money Pass ZA-304 money Pass ZA-305 money Pass ZA-306 money Pass ZA-307 money Pass ZA-308 money Pass ZA-309 money Pass ZA-310 money Pass ZA-311 money Pass ZA-312 money Pass ZA-313 money Pass ZA-314 money Pass ZA-315 money Pass ZA-316 money Pass ZA-317 money Pass ZA-318 money Pass ZA-319 money Pass ZA-320 money Pass ZA-321 money Pass ZA-322 money Pass ZA-323 money Pass ZA-324 money Pass ZA-325 money Pass ZA-326 money Pass ZA-327 money Pass ZA-328 money Pass ZA-329 money Pass ZA-330 money Pass ZA-331 money Pass ZA-332 money Pass ZA-333 money Pass ZA-334 money Pass ZA-335 money Pass ZA-336 money Pass ZA-337 money Pass ZA-338 money Pass ZA-339 money Pass ZA-340 money Pass ZA-341 money Pass ZA-342 money Pass ZA-343 money Pass ZA-344 money Pass ZA-345 money Pass ZA-346 money Pass ZA-347 money Pass ZA-348 money Pass ZA-349 money Pass ZA-350 money Pass ZA-351 money Pass ZA-352 money Pass ZA-353 money Pass ZA-354 money Pass ZA-355 money Pass ZA-356 money Pass ZA-357 money Pass ZA-358 money Pass ZA-359 number Pass ZA-360 number Pass ZA-361 number Pass ZA-362 number Pass ZA-363 number Pass ZA-364 number Pass ZA-365 number Pass ZA-366 number Pass ZA-367 number Pass ZA-368 number Pass ZA-369 number Pass ZA-370 number Pass ZA-371 number Pass ZA-372 number Pass ZA-373 number Pass ZA-374 number Pass ZA-645 timer Pass ZA-646 timer Pass ZA-647 timer Pass ZA-648 timer Pass ZA-649 timer Pass ZA-650 timer Pass ZA-651 timer Pass ZA-652 timer Pass ZA-653 timer Pass ZA-654 timer Pass ZA-655 timer Pass ZA-656 timer Pass ZA-657 timer Pass ZA-658 timer Pass ZA-659 timer Pass ZA-660 timer Pass ZA-661 timer Pass ZA-662 timer Pass ZA-663 timer Pass ZA-664 unit Pass ZA-665 unit Pass ZA-666 unit Pass ZA-667 unit Pass ZA-668 unit Pass ZA-669 unit Pass ZA-670 unit Pass ZA-671 unit Pass ZA-672 unit Pass ZA-673 unit Pass ZA-674 unit Pass ZA-675 unit Pass ZA-676 unit Pass ZA-677 unit Pass ZA-678 date Pass ZA-679 date Pass ZA-680 date Pass ZA-681 date Pass ZA-682 date Pass ZA-683 date Pass ZA-684 date Pass ZA-685 date Pass ZA-686 date Pass ZA-687 date Pass ZA-688 date Pass ZA-689 date Pass ZA-690 date Pass ZA-691 date Pass ZA-692 date Pass ZA-693 date Pass\n- heading \"de-DE\" [level=1]\n- text: 34 checks need a language this build does not have de-DE-375 date Not run de-DE-376 date Not run de-DE-377 date Not run de-DE-378 date Not run de-DE-379 date Not run de-DE-380 time Not run de-DE-381 time Not run de-DE-382 timeRange Not run de-DE-383 number Not run de-DE-384 number Not run de-DE-385 number Not run de-DE-386 number Not run de-DE-387 number Not run de-DE-388 money Not run de-DE-389 money Not run de-DE-390 money Not run de-DE-391 unit Not run de-DE-392 unit Not run de-DE-393 unit Not run de-DE-394 unit Not run de-DE-395 relative Not run de-DE-396 relative Not run de-DE-397 list Not run de-DE-694 timer Not run de-DE-695 timer Not run de-DE-696 timer Not run de-DE-697 timer Not run de-DE-698 unit Not run de-DE-699 unit Not run de-DE-700 unit Not run de-DE-701 unit Not run de-DE-702 unit Not run de-DE-703 date Not run de-DE-704 date Not run\n- heading \"en-US\" [level=1]\n- text: 34 of 34 passed en-US-398 date Pass en-US-399 date Pass en-US-400 date Pass en-US-401 date Pass en-US-402 date Pass en-US-403 time Pass en-US-404 time Pass en-US-405 timeRange Pass en-US-406 number Pass en-US-407 number Pass en-US-408 number Pass en-US-409 number Pass en-US-410 number Pass en-US-411 money Pass en-US-412 money Pass en-US-413 money Pass en-US-414 unit Pass en-US-415 unit Pass en-US-416 unit Pass en-US-417 unit Pass en-US-418 relative Pass en-US-419 relative Pass en-US-420 list Pass en-US-705 timer Pass en-US-706 timer Pass en-US-707 timer Pass en-US-708 timer Pass en-US-709 unit Pass en-US-710 unit Pass en-US-711 unit Pass en-US-712 unit Pass en-US-713 unit Pass en-US-714 date Pass en-US-715 date Pass\n- heading \"fr-FR\" [level=1]\n- text: 34 checks need a language this build does not have fr-FR-421 date Not run fr-FR-422 date Not run fr-FR-423 date Not run fr-FR-424 date Not run fr-FR-425 date Not run fr-FR-426 time Not run fr-FR-427 time Not run fr-FR-428 timeRange Not run fr-FR-429 number Not run fr-FR-430 number Not run fr-FR-431 number Not run fr-FR-432 number Not run fr-FR-433 number Not run fr-FR-434 money Not run fr-FR-435 money Not run fr-FR-436 money Not run fr-FR-437 unit Not run fr-FR-438 unit Not run fr-FR-439 unit Not run fr-FR-440 unit Not run fr-FR-441 relative Not run fr-FR-442 relative Not run fr-FR-443 list Not run fr-FR-716 timer Not run fr-FR-717 timer Not run fr-FR-718 timer Not run fr-FR-719 timer Not run fr-FR-720 unit Not run fr-FR-721 unit Not run fr-FR-722 unit Not run fr-FR-723 unit Not run fr-FR-724 unit Not run fr-FR-725 date Not run fr-FR-726 date Not run\n- heading \"ar-EG\" [level=1]\n- text: 34 checks need a language this build does not have ar-EG-444 date Not run ar-EG-445 date Not run ar-EG-446 date Not run ar-EG-447 date Not run ar-EG-448 date Not run ar-EG-449 time Not run ar-EG-450 time Not run ar-EG-451 timeRange Not run ar-EG-452 number Not run ar-EG-453 number Not run ar-EG-454 number Not run ar-EG-455 number Not run ar-EG-456 number Not run ar-EG-457 money Not run ar-EG-458 money Not run ar-EG-459 money Not run ar-EG-460 unit Not run ar-EG-461 unit Not run ar-EG-462 unit Not run ar-EG-463 unit Not run ar-EG-464 relative Not run ar-EG-465 relative Not run ar-EG-466 list Not run ar-EG-727 timer Not run ar-EG-728 timer Not run ar-EG-729 timer Not run ar-EG-730 timer Not run ar-EG-731 unit Not run ar-EG-732 unit Not run ar-EG-733 unit Not run ar-EG-734 unit Not run ar-EG-735 unit Not run ar-EG-736 date Not run ar-EG-737 date Not run\n- heading \"fa-IR\" [level=1]\n- text: 34 checks need a language this build does not have fa-IR-467 date Not run fa-IR-468 date Not run fa-IR-469 date Not run fa-IR-470 date Not run fa-IR-471 date Not run fa-IR-472 time Not run fa-IR-473 time Not run fa-IR-474 timeRange Not run fa-IR-475 number Not run fa-IR-476 number Not run fa-IR-477 number Not run fa-IR-478 number Not run fa-IR-479 number Not run fa-IR-480 money Not run fa-IR-481 money Not run fa-IR-482 money Not run fa-IR-483 unit Not run fa-IR-484 unit Not run fa-IR-485 unit Not run fa-IR-486 unit Not run fa-IR-487 relative Not run fa-IR-488 relative Not run fa-IR-489 list Not run fa-IR-738 timer Not run fa-IR-739 timer Not run fa-IR-740 timer Not run fa-IR-741 timer Not run fa-IR-742 unit Not run fa-IR-743 unit Not run fa-IR-744 unit Not run fa-IR-745 unit Not run fa-IR-746 unit Not run fa-IR-747 date Not run fa-IR-748 date Not run\n- heading \"hi-IN-deva\" [level=1]\n- text: 34 checks need a language this build does not have hi-IN-deva-490 date Not run hi-IN-deva-491 date Not run hi-IN-deva-492 date Not run hi-IN-deva-493 date Not run hi-IN-deva-494 date Not run hi-IN-deva-495 time Not run hi-IN-deva-496 time Not run hi-IN-deva-497 timeRange Not run hi-IN-deva-498 number Not run hi-IN-deva-499 number Not run hi-IN-deva-500 number Not run hi-IN-deva-501 number Not run hi-IN-deva-502 number Not run hi-IN-deva-503 money Not run hi-IN-deva-504 money Not run hi-IN-deva-505 money Not run hi-IN-deva-506 unit Not run hi-IN-deva-507 unit Not run hi-IN-deva-508 unit Not run hi-IN-deva-509 unit Not run hi-IN-deva-510 relative Not run hi-IN-deva-511 relative Not run hi-IN-deva-512 list Not run hi-IN-deva-749 timer Not run hi-IN-deva-750 timer Not run hi-IN-deva-751 timer Not run hi-IN-deva-752 timer Not run hi-IN-deva-753 unit Not run hi-IN-deva-754 unit Not run hi-IN-deva-755 unit Not run hi-IN-deva-756 unit Not run hi-IN-deva-757 unit Not run hi-IN-deva-758 date Not run hi-IN-deva-759 date Not run\n- heading \"ja-JP\" [level=1]\n- text: 34 checks need a language this build does not have ja-JP-513 date Not run ja-JP-514 date Not run ja-JP-515 date Not run ja-JP-516 date Not run ja-JP-517 date Not run ja-JP-518 time Not run ja-JP-519 time Not run ja-JP-520 timeRange Not run ja-JP-521 number Not run ja-JP-522 number Not run ja-JP-523 number Not run ja-JP-524 number Not run ja-JP-525 number Not run ja-JP-526 money Not run ja-JP-527 money Not run ja-JP-528 money Not run ja-JP-529 unit Not run ja-JP-530 unit Not run ja-JP-531 unit Not run ja-JP-532 unit Not run ja-JP-533 relative Not run ja-JP-534 relative Not run ja-JP-535 list Not run ja-JP-760 timer Not run ja-JP-761 timer Not run ja-JP-762 timer Not run ja-JP-763 timer Not run ja-JP-764 unit Not run ja-JP-765 unit Not run ja-JP-766 unit Not run ja-JP-767 unit Not run ja-JP-768 unit Not run ja-JP-769 date Not run ja-JP-770 date Not run\n- heading \"ru-RU\" [level=1]\n- text: 34 checks need a language this build does not have ru-RU-536 date Not run ru-RU-537 date Not run ru-RU-538 date Not run ru-RU-539 date Not run ru-RU-540 date Not run ru-RU-541 time Not run ru-RU-542 time Not run ru-RU-543 timeRange Not run ru-RU-544 number Not run ru-RU-545 number Not run ru-RU-546 number Not run ru-RU-547 number Not run ru-RU-548 number Not run ru-RU-549 money Not run ru-RU-550 money Not run ru-RU-551 money Not run ru-RU-552 unit Not run ru-RU-553 unit Not run ru-RU-554 unit Not run ru-RU-555 unit Not run ru-RU-556 relative Not run ru-RU-557 relative Not run ru-RU-558 list Not run ru-RU-771 timer Not run ru-RU-772 timer Not run ru-RU-773 timer Not run ru-RU-774 timer Not run ru-RU-775 unit Not run ru-RU-776 unit Not run ru-RU-777 unit Not run ru-RU-778 unit Not run ru-RU-779 unit Not run ru-RU-780 date Not run ru-RU-781 date Not run\n- heading \"pt-BR\" [level=1]\n- text: 34 checks need a language this build does not have pt-BR-559 date Not run pt-BR-560 date Not run pt-BR-561 date Not run pt-BR-562 date Not run pt-BR-563 date Not run pt-BR-564 time Not run pt-BR-565 time Not run pt-BR-566 timeRange Not run pt-BR-567 number Not run pt-BR-568 number Not run pt-BR-569 number Not run pt-BR-570 number Not run pt-BR-571 number Not run pt-BR-572 money Not run pt-BR-573 money Not run pt-BR-574 money Not run pt-BR-575 unit Not run pt-BR-576 unit Not run pt-BR-577 unit Not run pt-BR-578 unit Not run pt-BR-579 relative Not run pt-BR-580 relative Not run pt-BR-581 list Not run pt-BR-782 timer Not run pt-BR-783 timer Not run pt-BR-784 timer Not run pt-BR-785 timer Not run pt-BR-786 unit Not run pt-BR-787 unit Not run pt-BR-788 unit Not run pt-BR-789 unit Not run pt-BR-790 unit Not run pt-BR-791 date Not run pt-BR-792 date Not run\n- heading \"zu-ZA\" [level=1]\n- text: 34 checks need a language this build does not have zu-ZA-582 date Not run zu-ZA-583 date Not run zu-ZA-584 date Not run zu-ZA-585 date Not run zu-ZA-586 date Not run zu-ZA-587 time Not run zu-ZA-588 time Not run zu-ZA-589 timeRange Not run zu-ZA-590 number Not run zu-ZA-591 number Not run zu-ZA-592 number Not run zu-ZA-593 number Not run zu-ZA-594 number Not run zu-ZA-595 money Not run zu-ZA-596 money Not run zu-ZA-597 money Not run zu-ZA-598 unit Not run zu-ZA-599 unit Not run zu-ZA-600 unit Not run zu-ZA-601 unit Not run zu-ZA-602 relative Not run zu-ZA-603 relative Not run zu-ZA-604 list Not run zu-ZA-793 timer Not run zu-ZA-794 timer Not run zu-ZA-795 timer Not run zu-ZA-796 timer Not run zu-ZA-797 unit Not run zu-ZA-798 unit Not run zu-ZA-799 unit Not run zu-ZA-800 unit Not run zu-ZA-801 unit Not run zu-ZA-802 date Not run zu-ZA-803 date Not run\n- heading \"de-DE-NY\" [level=1]\n- text: 10 checks need a language this build does not have de-DE-NY-605 time Not run de-DE-NY-606 date Not run de-DE-NY-607 time Not run de-DE-NY-608 date Not run de-DE-NY-609 time Not run de-DE-NY-610 date Not run de-DE-NY-611 time Not run de-DE-NY-612 date Not run de-DE-NY-613 time Not run de-DE-NY-614 date Not run\n- heading \"de-DE-Kolkata\" [level=1]\n- text: 10 checks need a language this build does not have de-DE-Kolkata-615 time Not run de-DE-Kolkata-616 date Not run de-DE-Kolkata-617 time Not run de-DE-Kolkata-618 date Not run de-DE-Kolkata-619 time Not run de-DE-Kolkata-620 date Not run de-DE-Kolkata-621 time Not run de-DE-Kolkata-622 date Not run de-DE-Kolkata-623 time Not run de-DE-Kolkata-624 date Not run\n- heading \"de-DE-LordHowe\" [level=1]\n- text: 10 checks need a language this build does not have de-DE-LordHowe-625 time Not run de-DE-LordHowe-626 date Not run de-DE-LordHowe-627 time Not run de-DE-LordHowe-628 date Not run de-DE-LordHowe-629 time Not run de-DE-LordHowe-630 date Not run de-DE-LordHowe-631 time Not run de-DE-LordHowe-632 date Not run de-DE-LordHowe-633 time Not run de-DE-LordHowe-634 date Not run\n- heading \"de-DE-Kiritimati\" [level=1]\n- text: 10 checks need a language this build does not have de-DE-Kiritimati-635 time Not run de-DE-Kiritimati-636 date Not run de-DE-Kiritimati-637 time Not run de-DE-Kiritimati-638 date Not run de-DE-Kiritimati-639 time Not run de-DE-Kiritimati-640 date Not run de-DE-Kiritimati-641 time Not run de-DE-Kiritimati-642 date Not run de-DE-Kiritimati-643 time Not run de-DE-Kiritimati-644 date Not run",
+    "why": "The on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5) is new and draws only in test builds (EXPO_PUBLIC_I18N_PSEUDO=1, as the harness builds them): every golden vector of a language the build has, and the zone checks behind zoneWorks(), each with Pass or Fail. The base build has no such route and shows its not-found page.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "home-no-language-columns",
+    "key": "format.app.money.spoken",
+    "before": "- button \"0 rand earned this week\": R0 Earned this week",
+    "after": "- button \"0 South African rand earned this week\": R0 Earned this week",
+    "why": "spokenMoney says the currency by its CLDR plural name (design-worldwide 4.5: CLDR currency plural names instead of SPOKEN), so a screen reader says \"0 South African rand\" where it said \"0 rand\". Only the accessibility label changes; the amount on screen is the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-units",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n\nKept as before this update. Choose Automatic to follow your phone.\nREGION\nSouth Africa\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\nMonday\n\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-units",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩  Kept as before this update. Choose Automatic to follow your phone.\n- heading \"Region\" [level=1]\n- button \"South Africa \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\"\n- radio \"Monday\" [checked]: Monday \n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n\nKept as before this update. Choose Automatic to follow your phone.\nREGION\nSouth Africa\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\nMonday\n\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩  Kept as before this update. Choose Automatic to follow your phone.\n- heading \"Region\" [level=1]\n- button \"South Africa \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\"\n- radio \"Monday\" [checked]: Monday \n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept-changed",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨6:30 pm⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nSouth Africa\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\nMonday\n\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept-changed",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨6:30 pm⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"South Africa \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\"\n- radio \"Monday\" [checked]: Monday \n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\n\nAutomatic\n\nAfghanistan\nÅland Islands\nAlbania\nAlgeria\nAmerican Samoa\nAndorra\nAngola\nAnguilla\nAntarctica\nAntigua & Barbuda\nArgentina\nArmenia\nAruba\nAscension Island\nAustralia\nAustria\nAzerbaijan\nBahamas\nBahrain\nBangladesh\nBarbados\nBelarus\nBelgium\nBelize\nBenin\nBermuda\nBhutan\nBolivia\nBosnia & Herzegovina\nBotswana\nBouvet Island\nBrazil\nBritish Indian Ocean Territory\nBritish Virgin Islands\nBrunei\nBulgaria\nBurkina Faso\nBurundi\nCambodia\nCameroon\nCanada\nCanary Islands\nCape Verde\nCaribbean Netherlands\nCayman Islands\nCentral African Republic\nCeuta & Melilla\nChad\nChile\nChina\nChristmas Island\nClipperton Island\nCocos (Keeling) Islands\nColombia\nComoros\nCongo - Brazzaville\nCongo - Kinshasa\nCook Islands\nCosta Rica\nCôte d’Ivoire\nCroatia\nCuba\nCuraçao\nCyprus\nCzechia\nDenmark\nDiego Garcia\nDjibouti\nDominica\nDominican Republic\nEcuador\nEgypt\nEl Salvador\nEquatorial Guinea\nEritrea\nEstonia\nEswatini\nEthiopia\nFalkland Islands\nFaroe Islands\nFiji\nFinland\nFrance\nFrench Guiana\nFrench Polynesia\nFrench Southern Territories\nGabon\nGambia\nGeorgia\nGermany\nGhana\nGibraltar\nGreece\nGreenland\nGrenada\nGuadeloupe\nGuam\nGuatemala\nGuernsey\nGuinea\nGuinea-Bissau\nGuyana\nHaiti\nHeard & McDonald Islands\nHonduras\nHong Kong SAR China\nHungary\nIceland\nIndia\nIndonesia\nIran\nIraq\nIreland\nIsle of Man\nIsrael\nItaly\nJamaica\nJapan\nJersey\nJordan\nKazakhstan\nKenya\nKiribati\nKosovo\nKuwait\nKyrgyzstan\nLaos\nLatvia\nLebanon\nLesotho\nLiberia\nLibya\nLiechtenstein\nLithuania\nLuxembourg\nMacao SAR China\nMadagascar\nMalawi\nMalaysia\nMaldives\nMali\nMalta\nMarshall Islands\nMartinique\nMauritania\nMauritius\nMayotte\nMexico\nMicronesia\nMoldova\nMonaco\nMongolia\nMontenegro\nMontserrat\nMorocco\nMozambique\nMyanmar (Burma)\nNamibia\nNauru\nNepal\nNetherlands\nNew Caledonia\nNew Zealand\nNicaragua\nNiger\nNigeria\nNiue\nNorfolk Island\nNorth Korea\nNorth Macedonia\nNorthern Mariana Islands\nNorway\nOman\nPakistan\nPalau\nPalestinian Territories\nPanama\nPapua New Guinea\nParaguay\nPeru\nPhilippines\nPitcairn Islands\nPoland\nPortugal\nPuerto Rico\nQatar\nRéunion\nRomania\nRussia\nRwanda\nSamoa\nSan Marino\nSão Tomé & Príncipe\nSark\nSaudi Arabia\nSenegal\nSerbia\nSeychelles\nSierra Leone\nSingapore\nSint Maarten\nSlovakia\nSlovenia\nSolomon Islands\nSomalia\nSouth Africa\nSouth Georgia & South Sandwich Islands\nSouth Korea\nSouth Sudan\nSpain\nSri Lanka\nSt. Barthélemy\nSt. Helena\nSt. Kitts & Nevis\nSt. Lucia\nSt. Martin\nSt. Pierre & Miquelon\nSt. Vincent & Grenadines\nSudan\nSuriname\nSvalbard & Jan Mayen\nSweden\nSwitzerland\nSyria\nTaiwan\nTajikistan\nTanzania\nThailand\nTimor-Leste\nTogo\nTokelau\nTonga\nTrinidad & Tobago\nTristan da Cunha\nTunisia\nTürkiye\nTurkmenistan\nTurks & Caicos Islands\nTuvalu\nU.S. Outlying Islands\nU.S. Virgin Islands\nUganda\nUkraine\nUnited Arab Emirates\nUnited Kingdom\nUnited States\nUruguay\nUzbekistan\nVanuatu\nVatican City\nVenezuela\nVietnam\nWallis & Futuna\nWestern Sahara\nYemen\nZambia\nZimbabwe\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \" [expanded]\n- text: \n- textbox \"Search regions\"\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Afghanistan\"\n- radio \"Åland Islands\"\n- radio \"Albania\"\n- radio \"Algeria\"\n- radio \"American Samoa\"\n- radio \"Andorra\"\n- radio \"Angola\"\n- radio \"Anguilla\"\n- radio \"Antarctica\"\n- radio \"Antigua & Barbuda\"\n- radio \"Argentina\"\n- radio \"Armenia\"\n- radio \"Aruba\"\n- radio \"Ascension Island\"\n- radio \"Australia\"\n- radio \"Austria\"\n- radio \"Azerbaijan\"\n- radio \"Bahamas\"\n- radio \"Bahrain\"\n- radio \"Bangladesh\"\n- radio \"Barbados\"\n- radio \"Belarus\"\n- radio \"Belgium\"\n- radio \"Belize\"\n- radio \"Benin\"\n- radio \"Bermuda\"\n- radio \"Bhutan\"\n- radio \"Bolivia\"\n- radio \"Bosnia & Herzegovina\"\n- radio \"Botswana\"\n- radio \"Bouvet Island\"\n- radio \"Brazil\"\n- radio \"British Indian Ocean Territory\"\n- radio \"British Virgin Islands\"\n- radio \"Brunei\"\n- radio \"Bulgaria\"\n- radio \"Burkina Faso\"\n- radio \"Burundi\"\n- radio \"Cambodia\"\n- radio \"Cameroon\"\n- radio \"Canada\"\n- radio \"Canary Islands\"\n- radio \"Cape Verde\"\n- radio \"Caribbean Netherlands\"\n- radio \"Cayman Islands\"\n- radio \"Central African Republic\"\n- radio \"Ceuta & Melilla\"\n- radio \"Chad\"\n- radio \"Chile\"\n- radio \"China\"\n- radio \"Christmas Island\"\n- radio \"Clipperton Island\"\n- radio \"Cocos (Keeling) Islands\"\n- radio \"Colombia\"\n- radio \"Comoros\"\n- radio \"Congo - Brazzaville\"\n- radio \"Congo - Kinshasa\"\n- radio \"Cook Islands\"\n- radio \"Costa Rica\"\n- radio \"Côte d’Ivoire\"\n- radio \"Croatia\"\n- radio \"Cuba\"\n- radio \"Curaçao\"\n- radio \"Cyprus\"\n- radio \"Czechia\"\n- radio \"Denmark\"\n- radio \"Diego Garcia\"\n- radio \"Djibouti\"\n- radio \"Dominica\"\n- radio \"Dominican Republic\"\n- radio \"Ecuador\"\n- radio \"Egypt\"\n- radio \"El Salvador\"\n- radio \"Equatorial Guinea\"\n- radio \"Eritrea\"\n- radio \"Estonia\"\n- radio \"Eswatini\"\n- radio \"Ethiopia\"\n- radio \"Falkland Islands\"\n- radio \"Faroe Islands\"\n- radio \"Fiji\"\n- radio \"Finland\"\n- radio \"France\"\n- radio \"French Guiana\"\n- radio \"French Polynesia\"\n- radio \"French Southern Territories\"\n- radio \"Gabon\"\n- radio \"Gambia\"\n- radio \"Georgia\"\n- radio \"Germany\"\n- radio \"Ghana\"\n- radio \"Gibraltar\"\n- radio \"Greece\"\n- radio \"Greenland\"\n- radio \"Grenada\"\n- radio \"Guadeloupe\"\n- radio \"Guam\"\n- radio \"Guatemala\"\n- radio \"Guernsey\"\n- radio \"Guinea\"\n- radio \"Guinea-Bissau\"\n- radio \"Guyana\"\n- radio \"Haiti\"\n- radio \"Heard & McDonald Islands\"\n- radio \"Honduras\"\n- radio \"Hong Kong SAR China\"\n- radio \"Hungary\"\n- radio \"Iceland\"\n- radio \"India\"\n- radio \"Indonesia\"\n- radio \"Iran\"\n- radio \"Iraq\"\n- radio \"Ireland\"\n- radio \"Isle of Man\"\n- radio \"Israel\"\n- radio \"Italy\"\n- radio \"Jamaica\"\n- radio \"Japan\"\n- radio \"Jersey\"\n- radio \"Jordan\"\n- radio \"Kazakhstan\"\n- radio \"Kenya\"\n- radio \"Kiribati\"\n- radio \"Kosovo\"\n- radio \"Kuwait\"\n- radio \"Kyrgyzstan\"\n- radio \"Laos\"\n- radio \"Latvia\"\n- radio \"Lebanon\"\n- radio \"Lesotho\"\n- radio \"Liberia\"\n- radio \"Libya\"\n- radio \"Liechtenstein\"\n- radio \"Lithuania\"\n- radio \"Luxembourg\"\n- radio \"Macao SAR China\"\n- radio \"Madagascar\"\n- radio \"Malawi\"\n- radio \"Malaysia\"\n- radio \"Maldives\"\n- radio \"Mali\"\n- radio \"Malta\"\n- radio \"Marshall Islands\"\n- radio \"Martinique\"\n- radio \"Mauritania\"\n- radio \"Mauritius\"\n- radio \"Mayotte\"\n- radio \"Mexico\"\n- radio \"Micronesia\"\n- radio \"Moldova\"\n- radio \"Monaco\"\n- radio \"Mongolia\"\n- radio \"Montenegro\"\n- radio \"Montserrat\"\n- radio \"Morocco\"\n- radio \"Mozambique\"\n- radio \"Myanmar (Burma)\"\n- radio \"Namibia\"\n- radio \"Nauru\"\n- radio \"Nepal\"\n- radio \"Netherlands\"\n- radio \"New Caledonia\"\n- radio \"New Zealand\"\n- radio \"Nicaragua\"\n- radio \"Niger\"\n- radio \"Nigeria\"\n- radio \"Niue\"\n- radio \"Norfolk Island\"\n- radio \"North Korea\"\n- radio \"North Macedonia\"\n- radio \"Northern Mariana Islands\"\n- radio \"Norway\"\n- radio \"Oman\"\n- radio \"Pakistan\"\n- radio \"Palau\"\n- radio \"Palestinian Territories\"\n- radio \"Panama\"\n- radio \"Papua New Guinea\"\n- radio \"Paraguay\"\n- radio \"Peru\"\n- radio \"Philippines\"\n- radio \"Pitcairn Islands\"\n- radio \"Poland\"\n- radio \"Portugal\"\n- radio \"Puerto Rico\"\n- radio \"Qatar\"\n- radio \"Réunion\"\n- radio \"Romania\"\n- radio \"Russia\"\n- radio \"Rwanda\"\n- radio \"Samoa\"\n- radio \"San Marino\"\n- radio \"São Tomé & Príncipe\"\n- radio \"Sark\"\n- radio \"Saudi Arabia\"\n- radio \"Senegal\"\n- radio \"Serbia\"\n- radio \"Seychelles\"\n- radio \"Sierra Leone\"\n- radio \"Singapore\"\n- radio \"Sint Maarten\"\n- radio \"Slovakia\"\n- radio \"Slovenia\"\n- radio \"Solomon Islands\"\n- radio \"Somalia\"\n- radio \"South Africa\"\n- radio \"South Georgia & South Sandwich Islands\"\n- radio \"South Korea\"\n- radio \"South Sudan\"\n- radio \"Spain\"\n- radio \"Sri Lanka\"\n- radio \"St. Barthélemy\"\n- radio \"St. Helena\"\n- radio \"St. Kitts & Nevis\"\n- radio \"St. Lucia\"\n- radio \"St. Martin\"\n- radio \"St. Pierre & Miquelon\"\n- radio \"St. Vincent & Grenadines\"\n- radio \"Sudan\"\n- radio \"Suriname\"\n- radio \"Svalbard & Jan Mayen\"\n- radio \"Sweden\"\n- radio \"Switzerland\"\n- radio \"Syria\"\n- radio \"Taiwan\"\n- radio \"Tajikistan\"\n- radio \"Tanzania\"\n- radio \"Thailand\"\n- radio \"Timor-Leste\"\n- radio \"Togo\"\n- radio \"Tokelau\"\n- radio \"Tonga\"\n- radio \"Trinidad & Tobago\"\n- radio \"Tristan da Cunha\"\n- radio \"Tunisia\"\n- radio \"Türkiye\"\n- radio \"Turkmenistan\"\n- radio \"Turks & Caicos Islands\"\n- radio \"Tuvalu\"\n- radio \"U.S. Outlying Islands\"\n- radio \"U.S. Virgin Islands\"\n- radio \"Uganda\"\n- radio \"Ukraine\"\n- radio \"United Arab Emirates\"\n- radio \"United Kingdom\"\n- radio \"United States\"\n- radio \"Uruguay\"\n- radio \"Uzbekistan\"\n- radio \"Vanuatu\"\n- radio \"Vatican City\"\n- radio \"Venezuela\"\n- radio \"Vietnam\"\n- radio \"Wallis & Futuna\"\n- radio \"Western Sahara\"\n- radio \"Yemen\"\n- radio \"Zambia\"\n- radio \"Zimbabwe\"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-search",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\n\n\nAlgeria\nGermany\nNiger\nNigeria\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-search",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \" [expanded]\n- text: \n- textbox \"Search regions\": ger\n- button \"Clear search\": \n- radio \"Algeria\"\n- radio \"Germany\"\n- radio \"Niger\"\n- radio \"Nigeria\"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-none",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\n\n\nNo region matches “⁨zzz⁩”.\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-none",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \" [expanded]\n- text: \n- textbox \"Search regions\": zzz\n- button \"Clear search\": \n- text: No region matches “⁨zzz⁩”.\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-chosen",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon, 16 Nov⁩ · ⁨18:30⁩ · ⁨1.250,5⁩ · ⁨62,5 kg⁩\nREGION\nGermany\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-chosen",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon, 16 Nov⁩ · ⁨18:30⁩ · ⁨1.250,5⁩ · ⁨62,5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Germany \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-h12",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨6:30 pm⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-h12",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨6:30 pm⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-first-day",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\nMonday\n\nSaturday\nSunday\nWEIGHTS",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-first-day",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨62.5 kg⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\"\n- radio \"Monday\" [checked]: Monday \n- radio \"Saturday\"\n- radio \"Sunday\"",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-pounds",
+    "key": "format.app.page.title",
+    "before": "Workouts and units\nWEIGHTS\nKilograms\nPounds\nBODY MEASUREMENTS\nCentimetres\nInches",
+    "after": "Units and formats\n⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨137.79 lb⁩\nREGION\nAutomatic (⁨South Africa⁩)\n\nTIME\nAutomatic\n24-hour\n12-hour\nFIRST DAY OF THE WEEK\nAutomatic\n\nMonday\nSaturday\nSunday\nWEIGHTS\nKilograms\nPounds\nBODY MEASUREMENTS\nCentimetres\nInches\nSaved",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-pounds",
+    "key": "format.app.page.title",
+    "before": "- heading \"Workouts and units\" [level=1]\n- heading \"Weights\" [level=1]\n- tablist:\n  - tab \"Kilograms\"\n  - tab \"Pounds\"\n- heading \"Body measurements\" [level=1]\n- tablist:\n  - tab \"Centimetres\"\n  - tab \"Inches\"",
+    "after": "- heading \"Units and formats\" [level=1]\n- text: ⁨Mon 16 Nov⁩ · ⁨18:30⁩ · ⁨1 250.5⁩ · ⁨137.79 lb⁩\n- heading \"Region\" [level=1]\n- button \"Automatic (⁨South Africa⁩) \"\n- heading \"Time\" [level=1]\n- tablist:\n  - tab \"Automatic\"\n  - tab \"24-hour\"\n  - tab \"12-hour\"\n- heading \"First day of the week\" [level=1]\n- radio \"Automatic\" [checked]: Automatic \n- radio \"Monday\"\n- radio \"Saturday\"\n- radio \"Sunday\"\n- heading \"Weights\" [level=1]\n- tablist:\n  - tab \"Kilograms\"\n  - tab \"Pounds\"\n- heading \"Body measurements\" [level=1]\n- tablist:\n  - tab \"Centimetres\"\n  - tab \"Inches\"\n- text: Saved",
+    "why": "Settings › Units and formats (design-worldwide 2.3, 2.8, 4.1; PLAN F5): the page is titled \"Units and formats\" in its header, as its row in Settings already is (F4), and above today's weight and length choices it gains a live example line (a date, a time, a number and a weight), Region (Automatic, or a searchable list of CLDR region names), Time (Automatic, 24-hour, 12-hour) and First day of the week (Automatic, Monday, Saturday, Sunday); Digits shows only for a language with its own digits. A person whose formats were kept from before the update sees \"Kept as before this update. Choose Automatic to follow your phone.\" until they change one. The base build has none of this, so the state's steps change nothing there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.title",
+    "before": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "after": "FORMAT CHECKS\nTIME ZONES\nTime zones\nPass\nAfrica/Johannesburg\n2026-01-15T12:00:00.000Z\nPass\nAfrica/Johannesburg\n2026-07-15T12:00:00.000Z\nPass\nAmerica/New_York\n2026-01-15T12:00:00.000Z\nPass\nAmerica/New_York\n2026-07-15T12:00:00.000Z\nPass\nDATES, TIMES AND NUMBERS\n457 of 457 passed\n346 checks need a language this build does not have\nZA\n423 of 423 passed\nZA-1\ntime\nPass\nZA-2\ndate\nPass\nZA-3\ndate\nPass\nZA-4\ndate\nPass\nZA-5\ndate\nPass\nZA-6\ndate\nPass\nZA-7\ndate\nPass\nZA-8\ndate\nPass\nZA-9\ndate\nPass\nZA-10\ndate\nPass\nZA-11\ntime\nPass\nZA-12\ndate\nPass\nZA-13\ndate\nPass\nZA-14\ndate\nPass\nZA-15\ndate\nPass\nZA-16\ndate\nPass\nZA-17\ndate\nPass\nZA-18\ndate\nPass\nZA-19\ndate\nPass\nZA-20\ndate\nPass\nZA-21\ntime\nPass\nZA-22\ndate\nPass\nZA-23\ndate\nPass\nZA-24\ndate\nPass\nZA-25\ndate\nPass\nZA-26\ndate\nPass\nZA-27\ndate\nPass\nZA-28\ndate\nPass\nZA-29\ndate\nPass\nZA-30\ndate\nPass\nZA-31\ntime\nPass\nZA-32\ndate\nPass\nZA-33\ndate\nPass\nZA-34\ndate\nPass\nZA-35\ndate\nPass\nZA-36\ndate\nPass\nZA-37\ndate\nPass\nZA-38\ndate\nPass\nZA-39\ndate\nPass\nZA-40\ndate\nPass\nZA-41\ntime\nPass\nZA-42\ndate\nPass\nZA-43\ndate\nPass\nZA-44\ndate\nPass\nZA-45\ndate\nPass\nZA-46\ndate\nPass\nZA-47\ndate\nPass\nZA-48\ndate\nPass\nZA-49\ndate\nPass\nZA-50\ndate\nPass\nZA-51\ntime\nPass\nZA-52\ndate\nPass\nZA-53\ndate\nPass\nZA-54\ndate\nPass\nZA-55\ndate\nPass\nZA-56\ndate\nPass\nZA-57\ndate\nPass\nZA-58\ndate\nPass\nZA-59\ndate\nPass\nZA-60\ndate\nPass\nZA-61\ntime\nPass\nZA-62\ndate\nPass\nZA-63\ndate\nPass\nZA-64\ndate\nPass\nZA-65\ndate\nPass\nZA-66\ndate\nPass\nZA-67\ndate\nPass\nZA-68\ndate\nPass\nZA-69\ndate\nPass\nZA-70\ndate\nPass\nZA-71\ntime\nPass\nZA-72\ndate\nPass\nZA-73\ndate\nPass\nZA-74\ndate\nPass\nZA-75\ndate\nPass\nZA-76\ndate\nPass\nZA-77\ndate\nPass\nZA-78\ndate\nPass\nZA-79\ndate\nPass\nZA-80\ndate\nPass\nZA-81\ntime\nPass\nZA-82\ndate\nPass\nZA-83\ndate\nPass\nZA-84\ndate\nPass\nZA-85\ndate\nPass\nZA-86\ndate\nPass\nZA-87\ndate\nPass\nZA-88\ndate\nPass\nZA-89\ndate\nPass\nZA-90\ndate\nPass\nZA-91\ntime\nPass\nZA-92\ndate\nPass\nZA-93\ndate\nPass\nZA-94\ndate\nPass\nZA-95\ndate\nPass\nZA-96\ndate\nPass\nZA-97\ndate\nPass\nZA-98\ndate\nPass\nZA-99\ndate\nPass\nZA-100\ndate\nPass\nZA-101\ntime\nPass\nZA-102\ndate\nPass\nZA-103\ndate\nPass\nZA-104\ndate\nPass\nZA-105\ndate\nPass\nZA-106\ndate\nPass\nZA-107\ndate\nPass\nZA-108\ndate\nPass\nZA-109\ndate\nPass\nZA-110\ndate\nPass\nZA-111\ntime\nPass\nZA-112\ndate\nPass\nZA-113\ndate\nPass\nZA-114\ndate\nPass\nZA-115\ndate\nPass\nZA-116\ndate\nPass\nZA-117\ndate\nPass\nZA-118\ndate\nPass\nZA-119\ndate\nPass\nZA-120\ndate\nPass\nZA-121\ntime\nPass\nZA-122\ndate\nPass\nZA-123\ndate\nPass\nZA-124\ndate\nPass\nZA-125\ndate\nPass\nZA-126\ndate\nPass\nZA-127\ndate\nPass\nZA-128\ndate\nPass\nZA-129\ndate\nPass\nZA-130\ndate\nPass\nZA-131\ntime\nPass\nZA-132\ndate\nPass\nZA-133\ndate\nPass\nZA-134\ndate\nPass\nZA-135\ndate\nPass\nZA-136\ndate\nPass\nZA-137\ndate\nPass\nZA-138\ndate\nPass\nZA-139\ndate\nPass\nZA-140\ndate\nPass\nZA-141\ndate\nPass\nZA-142\ndate\nPass\nZA-143\ndate\nPass\nZA-144\ndate\nPass\nZA-145\ndate\nPass\nZA-146\ndate\nPass\nZA-147\ndate\nPass\nZA-148\ndate\nPass\nZA-149\ndate\nPass\nZA-150\ndate\nPass\nZA-151\ntimeRange\nPass\nZA-152\ntimeRange\nPass\nZA-153\ntimeRange\nPass\nZA-154\ntimeRange\nPass\nZA-155\nrelative\nPass\nZA-156\nrelative\nPass\nZA-157\nrelative\nPass\nZA-158\nrelative\nPass\nZA-159\nrelative\nPass\nZA-160\nrelative\nPass\nZA-161\nrelative\nPass\nZA-162\nrelative\nPass\nZA-163\nrelative\nPass\nZA-164\nrelative\nPass\nZA-165\nrelative\nPass\nZA-166\nrelative\nPass\nZA-167\nrelative\nPass\nZA-168\nrelative\nPass\nZA-169\nrelative\nPass\nZA-170\nrelative\nPass\nZA-171\nrelative\nPass\nZA-172\nrelative\nPass\nZA-173\nrelative\nPass\nZA-174\nrelative\nPass\nZA-175\nrelative\nPass\nZA-176\nrelative\nPass\nZA-177\nrelative\nPass\nZA-178\nrelative\nPass\nZA-179\nrelative\nPass\nZA-180\nrelative\nPass\nZA-181\nrelative\nPass\nZA-182\nrelative\nPass\nZA-183\nrelative\nPass\nZA-184\nrelative\nPass\nZA-185\nrelative\nPass\nZA-186\nrelative\nPass\nZA-187\nrelative\nPass\nZA-188\nnumber\nPass\nZA-189\nnumber\nPass\nZA-190\nnumber\nPass\nZA-191\nnumber\nPass\nZA-192\nnumber\nPass\nZA-193\nnumber\nPass\nZA-194\nnumber\nPass\nZA-195\nnumber\nPass\nZA-196\nnumber\nPass\nZA-197\nnumber\nPass\nZA-198\nnumber\nPass\nZA-199\nnumber\nPass\nZA-200\nnumber\nPass\nZA-201\nnumber\nPass\nZA-202\nnumber\nPass\nZA-203\nnumber\nPass\nZA-204\nnumber\nPass\nZA-205\nnumber\nPass\nZA-206\nnumber\nPass\nZA-207\nnumber\nPass\nZA-208\nnumber\nPass\nZA-209\nnumber\nPass\nZA-210\nunit\nPass\nZA-211\nunit\nPass\nZA-212\nunit\nPass\nZA-213\nunit\nPass\nZA-214\nunit\nPass\nZA-215\nunit\nPass\nZA-216\nunit\nPass\nZA-217\nunit\nPass\nZA-218\nunit\nPass\nZA-219\nunit\nPass\nZA-220\nunit\nPass\nZA-221\nunit\nPass\nZA-222\nunit\nPass\nZA-223\nunit\nPass\nZA-224\nunit\nPass\nZA-225\nunit\nPass\nZA-226\nunit\nPass\nZA-227\nunit\nPass\nZA-228\nunit\nPass\nZA-229\nunit\nPass\nZA-230\nunit\nPass\nZA-231\nunit\nPass\nZA-232\nunit\nPass\nZA-233\nunit\nPass\nZA-234\nunit\nPass\nZA-235\nduration\nPass\nZA-236\nduration\nPass\nZA-237\nduration\nPass\nZA-238\nduration\nPass\nZA-239\nduration\nPass\nZA-240\nduration\nPass\nZA-241\nduration\nPass\nZA-242\nunit\nPass\nZA-243\nunit\nPass\nZA-244\nunit\nPass\nZA-245\nunit\nPass\nZA-246\nunit\nPass\nZA-247\nunit\nPass\nZA-248\nunit\nPass\nZA-249\nunit\nPass\nZA-250\nparseNumber\nPass\nZA-251\nparseNumber\nPass\nZA-252\nparseNumber\nPass\nZA-253\nparseNumber\nPass\nZA-254\nparseNumber\nPass\nZA-255\nparseNumber\nPass\nZA-256\nparseNumber\nPass\nZA-257\nparseNumber\nPass\nZA-258\nparseNumber\nPass\nZA-259\nparseNumber\nPass\nZA-260\nparseNumber\nPass\nZA-261\nparseNumber\nPass\nZA-262\nmoney\nPass\nZA-263\nmoney\nPass\nZA-264\nmoney\nPass\nZA-265\nmoney\nPass\nZA-266\nmoney\nPass\nZA-267\nmoney\nPass\nZA-268\nmoney\nPass\nZA-269\nmoney\nPass\nZA-270\nmoney\nPass\nZA-271\nmoney\nPass\nZA-272\nmoney\nPass\nZA-273\nmoney\nPass\nZA-274\nmoney\nPass\nZA-275\nmoney\nPass\nZA-276\nmoney\nPass\nZA-277\nmoney\nPass\nZA-278\nmoney\nPass\nZA-279\nmoney\nPass\nZA-280\nmoney\nPass\nZA-281\nmoney\nPass\nZA-282\nmoney\nPass\nZA-283\nmoney\nPass\nZA-284\nmoney\nPass\nZA-285\nmoney\nPass\nZA-286\nmoney\nPass\nZA-287\nmoney\nPass\nZA-288\nmoney\nPass\nZA-289\nmoney\nPass\nZA-290\nmoney\nPass\nZA-291\nmoney\nPass\nZA-292\nmoney\nPass\nZA-293\nmoney\nPass\nZA-294\nmoney\nPass\nZA-295\nmoney\nPass\nZA-296\nmoney\nPass\nZA-297\nmoney\nPass\nZA-298\nmoney\nPass\nZA-299\nmoney\nPass\nZA-300\nmoney\nPass\nZA-301\nmoney\nPass\nZA-302\nmoney\nPass\nZA-303\nmoney\nPass\nZA-304\nmoney\nPass\nZA-305\nmoney\nPass\nZA-306\nmoney\nPass\nZA-307\nmoney\nPass\nZA-308\nmoney\nPass\nZA-309\nmoney\nPass\nZA-310\nmoney\nPass\nZA-311\nmoney\nPass\nZA-312\nmoney\nPass\nZA-313\nmoney\nPass\nZA-314\nmoney\nPass\nZA-315\nmoney\nPass\nZA-316\nmoney\nPass\nZA-317\nmoney\nPass\nZA-318\nmoney\nPass\nZA-319\nmoney\nPass\nZA-320\nmoney\nPass\nZA-321\nmoney\nPass\nZA-322\nmoney\nPass\nZA-323\nmoney\nPass\nZA-324\nmoney\nPass\nZA-325\nmoney\nPass\nZA-326\nmoney\nPass\nZA-327\nmoney\nPass\nZA-328\nmoney\nPass\nZA-329\nmoney\nPass\nZA-330\nmoney\nPass\nZA-331\nmoney\nPass\nZA-332\nmoney\nPass\nZA-333\nmoney\nPass\nZA-334\nmoney\nPass\nZA-335\nmoney\nPass\nZA-336\nmoney\nPass\nZA-337\nmoney\nPass\nZA-338\nmoney\nPass\nZA-339\nmoney\nPass\nZA-340\nmoney\nPass\nZA-341\nmoney\nPass\nZA-342\nmoney\nPass\nZA-343\nmoney\nPass\nZA-344\nmoney\nPass\nZA-345\nmoney\nPass\nZA-346\nmoney\nPass\nZA-347\nmoney\nPass\nZA-348\nmoney\nPass\nZA-349\nmoney\nPass\nZA-350\nmoney\nPass\nZA-351\nmoney\nPass\nZA-352\nmoney\nPass\nZA-353\nmoney\nPass\nZA-354\nmoney\nPass\nZA-355\nmoney\nPass\nZA-356\nmoney\nPass\nZA-357\nmoney\nPass\nZA-358\nmoney\nPass\nZA-359\nnumber\nPass\nZA-360\nnumber\nPass\nZA-361\nnumber\nPass\nZA-362\nnumber\nPass\nZA-363\nnumber\nPass\nZA-364\nnumber\nPass\nZA-365\nnumber\nPass\nZA-366\nnumber\nPass\nZA-367\nnumber\nPass\nZA-368\nnumber\nPass\nZA-369\nnumber\nPass\nZA-370\nnumber\nPass\nZA-371\nnumber\nPass\nZA-372\nnumber\nPass\nZA-373\nnumber\nPass\nZA-374\nnumber\nPass\nZA-645\ntimer\nPass\nZA-646\ntimer\nPass\nZA-647\ntimer\nPass\nZA-648\ntimer\nPass\nZA-649\ntimer\nPass\nZA-650\ntimer\nPass\nZA-651\ntimer\nPass\nZA-652\ntimer\nPass\nZA-653\ntimer\nPass\nZA-654\ntimer\nPass\nZA-655\ntimer\nPass\nZA-656\ntimer\nPass\nZA-657\ntimer\nPass\nZA-658\ntimer\nPass\nZA-659\ntimer\nPass\nZA-660\ntimer\nPass\nZA-661\ntimer\nPass\nZA-662\ntimer\nPass\nZA-663\ntimer\nPass\nZA-664\nunit\nPass\nZA-665\nunit\nPass\nZA-666\nunit\nPass\nZA-667\nunit\nPass\nZA-668\nunit\nPass\nZA-669\nunit\nPass\nZA-670\nunit\nPass\nZA-671\nunit\nPass\nZA-672\nunit\nPass\nZA-673\nunit\nPass\nZA-674\nunit\nPass\nZA-675\nunit\nPass\nZA-676\nunit\nPass\nZA-677\nunit\nPass\nZA-678\ndate\nPass\nZA-679\ndate\nPass\nZA-680\ndate\nPass\nZA-681\ndate\nPass\nZA-682\ndate\nPass\nZA-683\ndate\nPass\nZA-684\ndate\nPass\nZA-685\ndate\nPass\nZA-686\ndate\nPass\nZA-687\ndate\nPass\nZA-688\ndate\nPass\nZA-689\ndate\nPass\nZA-690\ndate\nPass\nZA-691\ndate\nPass\nZA-692\ndate\nPass\nZA-693\ndate\nPass\nDE-DE\n34 checks need a language this build does not have\nde-DE-375\ndate\nNot run\nde-DE-376\ndate\nNot run\nde-DE-377\ndate\nNot run\nde-DE-378\ndate\nNot run\nde-DE-379\ndate\nNot run\nde-DE-380\ntime\nNot run\nde-DE-381\ntime\nNot run\nde-DE-382\ntimeRange\nNot run\nde-DE-383\nnumber\nNot run\nde-DE-384\nnumber\nNot run\nde-DE-385\nnumber\nNot run\nde-DE-386\nnumber\nNot run\nde-DE-387\nnumber\nNot run\nde-DE-388\nmoney\nNot run\nde-DE-389\nmoney\nNot run\nde-DE-390\nmoney\nNot run\nde-DE-391\nunit\nNot run\nde-DE-392\nunit\nNot run\nde-DE-393\nunit\nNot run\nde-DE-394\nunit\nNot run\nde-DE-395\nrelative\nNot run\nde-DE-396\nrelative\nNot run\nde-DE-397\nlist\nNot run\nde-DE-694\ntimer\nNot run\nde-DE-695\ntimer\nNot run\nde-DE-696\ntimer\nNot run\nde-DE-697\ntimer\nNot run\nde-DE-698\nunit\nNot run\nde-DE-699\nunit\nNot run\nde-DE-700\nunit\nNot run\nde-DE-701\nunit\nNot run\nde-DE-702\nunit\nNot run\nde-DE-703\ndate\nNot run\nde-DE-704\ndate\nNot run\nEN-US\n34 of 34 passed\nen-US-398\ndate\nPass\nen-US-399\ndate\nPass\nen-US-400\ndate\nPass\nen-US-401\ndate\nPass\nen-US-402\ndate\nPass\nen-US-403\ntime\nPass\nen-US-404\ntime\nPass\nen-US-405\ntimeRange\nPass\nen-US-406\nnumber\nPass\nen-US-407\nnumber\nPass\nen-US-408\nnumber\nPass\nen-US-409\nnumber\nPass\nen-US-410\nnumber\nPass\nen-US-411\nmoney\nPass\nen-US-412\nmoney\nPass\nen-US-413\nmoney\nPass\nen-US-414\nunit\nPass\nen-US-415\nunit\nPass\nen-US-416\nunit\nPass\nen-US-417\nunit\nPass\nen-US-418\nrelative\nPass\nen-US-419\nrelative\nPass\nen-US-420\nlist\nPass\nen-US-705\ntimer\nPass\nen-US-706\ntimer\nPass\nen-US-707\ntimer\nPass\nen-US-708\ntimer\nPass\nen-US-709\nunit\nPass\nen-US-710\nunit\nPass\nen-US-711\nunit\nPass\nen-US-712\nunit\nPass\nen-US-713\nunit\nPass\nen-US-714\ndate\nPass\nen-US-715\ndate\nPass\nFR-FR\n34 checks need a language this build does not have\nfr-FR-421\ndate\nNot run\nfr-FR-422\ndate\nNot run\nfr-FR-423\ndate\nNot run\nfr-FR-424\ndate\nNot run\nfr-FR-425\ndate\nNot run\nfr-FR-426\ntime\nNot run\nfr-FR-427\ntime\nNot run\nfr-FR-428\ntimeRange\nNot run\nfr-FR-429\nnumber\nNot run\nfr-FR-430\nnumber\nNot run\nfr-FR-431\nnumber\nNot run\nfr-FR-432\nnumber\nNot run\nfr-FR-433\nnumber\nNot run\nfr-FR-434\nmoney\nNot run\nfr-FR-435\nmoney\nNot run\nfr-FR-436\nmoney\nNot run\nfr-FR-437\nunit\nNot run\nfr-FR-438\nunit\nNot run\nfr-FR-439\nunit\nNot run\nfr-FR-440\nunit\nNot run\nfr-FR-441\nrelative\nNot run\nfr-FR-442\nrelative\nNot run\nfr-FR-443\nlist\nNot run\nfr-FR-716\ntimer\nNot run\nfr-FR-717\ntimer\nNot run\nfr-FR-718\ntimer\nNot run\nfr-FR-719\ntimer\nNot run\nfr-FR-720\nunit\nNot run\nfr-FR-721\nunit\nNot run\nfr-FR-722\nunit\nNot run\nfr-FR-723\nunit\nNot run\nfr-FR-724\nunit\nNot run\nfr-FR-725\ndate\nNot run\nfr-FR-726\ndate\nNot run\nAR-EG\n34 checks need a language this build does not have\nar-EG-444\ndate\nNot run\nar-EG-445\ndate\nNot run\nar-EG-446\ndate\nNot run\nar-EG-447\ndate\nNot run\nar-EG-448\ndate\nNot run\nar-EG-449\ntime\nNot run\nar-EG-450\ntime\nNot run\nar-EG-451\ntimeRange\nNot run\nar-EG-452\nnumber\nNot run\nar-EG-453\nnumber\nNot run\nar-EG-454\nnumber\nNot run\nar-EG-455\nnumber\nNot run\nar-EG-456\nnumber\nNot run\nar-EG-457\nmoney\nNot run\nar-EG-458\nmoney\nNot run\nar-EG-459\nmoney\nNot run\nar-EG-460\nunit\nNot run\nar-EG-461\nunit\nNot run\nar-EG-462\nunit\nNot run\nar-EG-463\nunit\nNot run\nar-EG-464\nrelative\nNot run\nar-EG-465\nrelative\nNot run\nar-EG-466\nlist\nNot run\nar-EG-727\ntimer\nNot run\nar-EG-728\ntimer\nNot run\nar-EG-729\ntimer\nNot run\nar-EG-730\ntimer\nNot run\nar-EG-731\nunit\nNot run\nar-EG-732\nunit\nNot run\nar-EG-733\nunit\nNot run\nar-EG-734\nunit\nNot run\nar-EG-735\nunit\nNot run\nar-EG-736\ndate\nNot run\nar-EG-737\ndate\nNot run\nFA-IR\n34 checks need a language this build does not have\nfa-IR-467\ndate\nNot run\nfa-IR-468\ndate\nNot run\nfa-IR-469\ndate\nNot run\nfa-IR-470\ndate\nNot run\nfa-IR-471\ndate\nNot run\nfa-IR-472\ntime\nNot run\nfa-IR-473\ntime\nNot run\nfa-IR-474\ntimeRange\nNot run\nfa-IR-475\nnumber\nNot run\nfa-IR-476\nnumber\nNot run\nfa-IR-477\nnumber\nNot run\nfa-IR-478\nnumber\nNot run\nfa-IR-479\nnumber\nNot run\nfa-IR-480\nmoney\nNot run\nfa-IR-481\nmoney\nNot run\nfa-IR-482\nmoney\nNot run\nfa-IR-483\nunit\nNot run\nfa-IR-484\nunit\nNot run\nfa-IR-485\nunit\nNot run\nfa-IR-486\nunit\nNot run\nfa-IR-487\nrelative\nNot run\nfa-IR-488\nrelative\nNot run\nfa-IR-489\nlist\nNot run\nfa-IR-738\ntimer\nNot run\nfa-IR-739\ntimer\nNot run\nfa-IR-740\ntimer\nNot run\nfa-IR-741\ntimer\nNot run\nfa-IR-742\nunit\nNot run\nfa-IR-743\nunit\nNot run\nfa-IR-744\nunit\nNot run\nfa-IR-745\nunit\nNot run\nfa-IR-746\nunit\nNot run\nfa-IR-747\ndate\nNot run\nfa-IR-748\ndate\nNot run\nHI-IN-DEVA\n34 checks need a language this build does not have\nhi-IN-deva-490\ndate\nNot run\nhi-IN-deva-491\ndate\nNot run\nhi-IN-deva-492\ndate\nNot run\nhi-IN-deva-493\ndate\nNot run\nhi-IN-deva-494\ndate\nNot run\nhi-IN-deva-495\ntime\nNot run\nhi-IN-deva-496\ntime\nNot run\nhi-IN-deva-497\ntimeRange\nNot run\nhi-IN-deva-498\nnumber\nNot run\nhi-IN-deva-499\nnumber\nNot run\nhi-IN-deva-500\nnumber\nNot run\nhi-IN-deva-501\nnumber\nNot run\nhi-IN-deva-502\nnumber\nNot run\nhi-IN-deva-503\nmoney\nNot run\nhi-IN-deva-504\nmoney\nNot run\nhi-IN-deva-505\nmoney\nNot run\nhi-IN-deva-506\nunit\nNot run\nhi-IN-deva-507\nunit\nNot run\nhi-IN-deva-508\nunit\nNot run\nhi-IN-deva-509\nunit\nNot run\nhi-IN-deva-510\nrelative\nNot run\nhi-IN-deva-511\nrelative\nNot run\nhi-IN-deva-512\nlist\nNot run\nhi-IN-deva-749\ntimer\nNot run\nhi-IN-deva-750\ntimer\nNot run\nhi-IN-deva-751\ntimer\nNot run\nhi-IN-deva-752\ntimer\nNot run\nhi-IN-deva-753\nunit\nNot run\nhi-IN-deva-754\nunit\nNot run\nhi-IN-deva-755\nunit\nNot run\nhi-IN-deva-756\nunit\nNot run\nhi-IN-deva-757\nunit\nNot run\nhi-IN-deva-758\ndate\nNot run\nhi-IN-deva-759\ndate\nNot run\nJA-JP\n34 checks need a language this build does not have\nja-JP-513\ndate\nNot run\nja-JP-514\ndate\nNot run\nja-JP-515\ndate\nNot run\nja-JP-516\ndate\nNot run\nja-JP-517\ndate\nNot run\nja-JP-518\ntime\nNot run\nja-JP-519\ntime\nNot run\nja-JP-520\ntimeRange\nNot run\nja-JP-521\nnumber\nNot run\nja-JP-522\nnumber\nNot run\nja-JP-523\nnumber\nNot run\nja-JP-524\nnumber\nNot run\nja-JP-525\nnumber\nNot run\nja-JP-526\nmoney\nNot run\nja-JP-527\nmoney\nNot run\nja-JP-528\nmoney\nNot run\nja-JP-529\nunit\nNot run\nja-JP-530\nunit\nNot run\nja-JP-531\nunit\nNot run\nja-JP-532\nunit\nNot run\nja-JP-533\nrelative\nNot run\nja-JP-534\nrelative\nNot run\nja-JP-535\nlist\nNot run\nja-JP-760\ntimer\nNot run\nja-JP-761\ntimer\nNot run\nja-JP-762\ntimer\nNot run\nja-JP-763\ntimer\nNot run\nja-JP-764\nunit\nNot run\nja-JP-765\nunit\nNot run\nja-JP-766\nunit\nNot run\nja-JP-767\nunit\nNot run\nja-JP-768\nunit\nNot run\nja-JP-769\ndate\nNot run\nja-JP-770\ndate\nNot run\nRU-RU\n34 checks need a language this build does not have\nru-RU-536\ndate\nNot run\nru-RU-537\ndate\nNot run\nru-RU-538\ndate\nNot run\nru-RU-539\ndate\nNot run\nru-RU-540\ndate\nNot run\nru-RU-541\ntime\nNot run\nru-RU-542\ntime\nNot run\nru-RU-543\ntimeRange\nNot run\nru-RU-544\nnumber\nNot run\nru-RU-545\nnumber\nNot run\nru-RU-546\nnumber\nNot run\nru-RU-547\nnumber\nNot run\nru-RU-548\nnumber\nNot run\nru-RU-549\nmoney\nNot run\nru-RU-550\nmoney\nNot run\nru-RU-551\nmoney\nNot run\nru-RU-552\nunit\nNot run\nru-RU-553\nunit\nNot run\nru-RU-554\nunit\nNot run\nru-RU-555\nunit\nNot run\nru-RU-556\nrelative\nNot run\nru-RU-557\nrelative\nNot run\nru-RU-558\nlist\nNot run\nru-RU-771\ntimer\nNot run\nru-RU-772\ntimer\nNot run\nru-RU-773\ntimer\nNot run\nru-RU-774\ntimer\nNot run\nru-RU-775\nunit\nNot run\nru-RU-776\nunit\nNot run\nru-RU-777\nunit\nNot run\nru-RU-778\nunit\nNot run\nru-RU-779\nunit\nNot run\nru-RU-780\ndate\nNot run\nru-RU-781\ndate\nNot run\nPT-BR\n34 checks need a language this build does not have\npt-BR-559\ndate\nNot run\npt-BR-560\ndate\nNot run\npt-BR-561\ndate\nNot run\npt-BR-562\ndate\nNot run\npt-BR-563\ndate\nNot run\npt-BR-564\ntime\nNot run\npt-BR-565\ntime\nNot run\npt-BR-566\ntimeRange\nNot run\npt-BR-567\nnumber\nNot run\npt-BR-568\nnumber\nNot run\npt-BR-569\nnumber\nNot run\npt-BR-570\nnumber\nNot run\npt-BR-571\nnumber\nNot run\npt-BR-572\nmoney\nNot run\npt-BR-573\nmoney\nNot run\npt-BR-574\nmoney\nNot run\npt-BR-575\nunit\nNot run\npt-BR-576\nunit\nNot run\npt-BR-577\nunit\nNot run\npt-BR-578\nunit\nNot run\npt-BR-579\nrelative\nNot run\npt-BR-580\nrelative\nNot run\npt-BR-581\nlist\nNot run\npt-BR-782\ntimer\nNot run\npt-BR-783\ntimer\nNot run\npt-BR-784\ntimer\nNot run\npt-BR-785\ntimer\nNot run\npt-BR-786\nunit\nNot run\npt-BR-787\nunit\nNot run\npt-BR-788\nunit\nNot run\npt-BR-789\nunit\nNot run\npt-BR-790\nunit\nNot run\npt-BR-791\ndate\nNot run\npt-BR-792\ndate\nNot run\nZU-ZA\n34 checks need a language this build does not have\nzu-ZA-582\ndate\nNot run\nzu-ZA-583\ndate\nNot run\nzu-ZA-584\ndate\nNot run\nzu-ZA-585\ndate\nNot run\nzu-ZA-586\ndate\nNot run\nzu-ZA-587\ntime\nNot run\nzu-ZA-588\ntime\nNot run\nzu-ZA-589\ntimeRange\nNot run\nzu-ZA-590\nnumber\nNot run\nzu-ZA-591\nnumber\nNot run\nzu-ZA-592\nnumber\nNot run\nzu-ZA-593\nnumber\nNot run\nzu-ZA-594\nnumber\nNot run\nzu-ZA-595\nmoney\nNot run\nzu-ZA-596\nmoney\nNot run\nzu-ZA-597\nmoney\nNot run\nzu-ZA-598\nunit\nNot run\nzu-ZA-599\nunit\nNot run\nzu-ZA-600\nunit\nNot run\nzu-ZA-601\nunit\nNot run\nzu-ZA-602\nrelative\nNot run\nzu-ZA-603\nrelative\nNot run\nzu-ZA-604\nlist\nNot run\nzu-ZA-793\ntimer\nNot run\nzu-ZA-794\ntimer\nNot run\nzu-ZA-795\ntimer\nNot run\nzu-ZA-796\ntimer\nNot run\nzu-ZA-797\nunit\nNot run\nzu-ZA-798\nunit\nNot run\nzu-ZA-799\nunit\nNot run\nzu-ZA-800\nunit\nNot run\nzu-ZA-801\nunit\nNot run\nzu-ZA-802\ndate\nNot run\nzu-ZA-803\ndate\nNot run\nDE-DE-NY\n10 checks need a language this build does not have\nde-DE-NY-605\ntime\nNot run\nde-DE-NY-606\ndate\nNot run\nde-DE-NY-607\ntime\nNot run\nde-DE-NY-608\ndate\nNot run\nde-DE-NY-609\ntime\nNot run\nde-DE-NY-610\ndate\nNot run\nde-DE-NY-611\ntime\nNot run\nde-DE-NY-612\ndate\nNot run\nde-DE-NY-613\ntime\nNot run\nde-DE-NY-614\ndate\nNot run\nDE-DE-KOLKATA\n10 checks need a language this build does not have\nde-DE-Kolkata-615\ntime\nNot run\nde-DE-Kolkata-616\ndate\nNot run\nde-DE-Kolkata-617\ntime\nNot run\nde-DE-Kolkata-618\ndate\nNot run\nde-DE-Kolkata-619\ntime\nNot run\nde-DE-Kolkata-620\ndate\nNot run\nde-DE-Kolkata-621\ntime\nNot run\nde-DE-Kolkata-622\ndate\nNot run\nde-DE-Kolkata-623\ntime\nNot run\nde-DE-Kolkata-624\ndate\nNot run\nDE-DE-LORDHOWE\n10 checks need a language this build does not have\nde-DE-LordHowe-625\ntime\nNot run\nde-DE-LordHowe-626\ndate\nNot run\nde-DE-LordHowe-627\ntime\nNot run\nde-DE-LordHowe-628\ndate\nNot run\nde-DE-LordHowe-629\ntime\nNot run\nde-DE-LordHowe-630\ndate\nNot run\nde-DE-LordHowe-631\ntime\nNot run\nde-DE-LordHowe-632\ndate\nNot run\nde-DE-LordHowe-633\ntime\nNot run\nde-DE-LordHowe-634\ndate\nNot run\nDE-DE-KIRITIMATI\n10 checks need a language this build does not have\nde-DE-Kiritimati-635\ntime\nNot run\nde-DE-Kiritimati-636\ndate\nNot run\nde-DE-Kiritimati-637\ntime\nNot run\nde-DE-Kiritimati-638\ndate\nNot run\nde-DE-Kiritimati-639\ntime\nNot run\nde-DE-Kiritimati-640\ndate\nNot run\nde-DE-Kiritimati-641\ntime\nNot run\nde-DE-Kiritimati-642\ndate\nNot run\nde-DE-Kiritimati-643\ntime\nNot run\nde-DE-Kiritimati-644\ndate\nNot run",
+    "why": "The on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5) is new and draws only in test builds (EXPO_PUBLIC_I18N_PSEUDO=1, as the harness builds them): every golden vector of a language the build has, and the zone checks behind zoneWorks(), each with Pass or Fail. The base build has no such route and shows its not-found page.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.title",
+    "before": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\"",
+    "after": "- heading \"Format checks\" [level=1]\n- heading \"Time zones\" [level=1]\n- text: Time zones Pass Africa/Johannesburg 2026-01-15T12:00:00.000Z Pass Africa/Johannesburg 2026-07-15T12:00:00.000Z Pass America/New_York 2026-01-15T12:00:00.000Z Pass America/New_York 2026-07-15T12:00:00.000Z Pass\n- heading \"Dates, times and numbers\" [level=1]\n- text: 457 of 457 passed 346 checks need a language this build does not have\n- heading \"ZA\" [level=1]\n- text: 423 of 423 passed ZA-1 time Pass ZA-2 date Pass ZA-3 date Pass ZA-4 date Pass ZA-5 date Pass ZA-6 date Pass ZA-7 date Pass ZA-8 date Pass ZA-9 date Pass ZA-10 date Pass ZA-11 time Pass ZA-12 date Pass ZA-13 date Pass ZA-14 date Pass ZA-15 date Pass ZA-16 date Pass ZA-17 date Pass ZA-18 date Pass ZA-19 date Pass ZA-20 date Pass ZA-21 time Pass ZA-22 date Pass ZA-23 date Pass ZA-24 date Pass ZA-25 date Pass ZA-26 date Pass ZA-27 date Pass ZA-28 date Pass ZA-29 date Pass ZA-30 date Pass ZA-31 time Pass ZA-32 date Pass ZA-33 date Pass ZA-34 date Pass ZA-35 date Pass ZA-36 date Pass ZA-37 date Pass ZA-38 date Pass ZA-39 date Pass ZA-40 date Pass ZA-41 time Pass ZA-42 date Pass ZA-43 date Pass ZA-44 date Pass ZA-45 date Pass ZA-46 date Pass ZA-47 date Pass ZA-48 date Pass ZA-49 date Pass ZA-50 date Pass ZA-51 time Pass ZA-52 date Pass ZA-53 date Pass ZA-54 date Pass ZA-55 date Pass ZA-56 date Pass ZA-57 date Pass ZA-58 date Pass ZA-59 date Pass ZA-60 date Pass ZA-61 time Pass ZA-62 date Pass ZA-63 date Pass ZA-64 date Pass ZA-65 date Pass ZA-66 date Pass ZA-67 date Pass ZA-68 date Pass ZA-69 date Pass ZA-70 date Pass ZA-71 time Pass ZA-72 date Pass ZA-73 date Pass ZA-74 date Pass ZA-75 date Pass ZA-76 date Pass ZA-77 date Pass ZA-78 date Pass ZA-79 date Pass ZA-80 date Pass ZA-81 time Pass ZA-82 date Pass ZA-83 date Pass ZA-84 date Pass ZA-85 date Pass ZA-86 date Pass ZA-87 date Pass ZA-88 date Pass ZA-89 date Pass ZA-90 date Pass ZA-91 time Pass ZA-92 date Pass ZA-93 date Pass ZA-94 date Pass ZA-95 date Pass ZA-96 date Pass ZA-97 date Pass ZA-98 date Pass ZA-99 date Pass ZA-100 date Pass ZA-101 time Pass ZA-102 date Pass ZA-103 date Pass ZA-104 date Pass ZA-105 date Pass ZA-106 date Pass ZA-107 date Pass ZA-108 date Pass ZA-109 date Pass ZA-110 date Pass ZA-111 time Pass ZA-112 date Pass ZA-113 date Pass ZA-114 date Pass ZA-115 date Pass ZA-116 date Pass ZA-117 date Pass ZA-118 date Pass ZA-119 date Pass ZA-120 date Pass ZA-121 time Pass ZA-122 date Pass ZA-123 date Pass ZA-124 date Pass ZA-125 date Pass ZA-126 date Pass ZA-127 date Pass ZA-128 date Pass ZA-129 date Pass ZA-130 date Pass ZA-131 time Pass ZA-132 date Pass ZA-133 date Pass ZA-134 date Pass ZA-135 date Pass ZA-136 date Pass ZA-137 date Pass ZA-138 date Pass ZA-139 date Pass ZA-140 date Pass ZA-141 date Pass ZA-142 date Pass ZA-143 date Pass ZA-144 date Pass ZA-145 date Pass ZA-146 date Pass ZA-147 date Pass ZA-148 date Pass ZA-149 date Pass ZA-150 date Pass ZA-151 timeRange Pass ZA-152 timeRange Pass ZA-153 timeRange Pass ZA-154 timeRange Pass ZA-155 relative Pass ZA-156 relative Pass ZA-157 relative Pass ZA-158 relative Pass ZA-159 relative Pass ZA-160 relative Pass ZA-161 relative Pass ZA-162 relative Pass ZA-163 relative Pass ZA-164 relative Pass ZA-165 relative Pass ZA-166 relative Pass ZA-167 relative Pass ZA-168 relative Pass ZA-169 relative Pass ZA-170 relative Pass ZA-171 relative Pass ZA-172 relative Pass ZA-173 relative Pass ZA-174 relative Pass ZA-175 relative Pass ZA-176 relative Pass ZA-177 relative Pass ZA-178 relative Pass ZA-179 relative Pass ZA-180 relative Pass ZA-181 relative Pass ZA-182 relative Pass ZA-183 relative Pass ZA-184 relative Pass ZA-185 relative Pass ZA-186 relative Pass ZA-187 relative Pass ZA-188 number Pass ZA-189 number Pass ZA-190 number Pass ZA-191 number Pass ZA-192 number Pass ZA-193 number Pass ZA-194 number Pass ZA-195 number Pass ZA-196 number Pass ZA-197 number Pass ZA-198 number Pass ZA-199 number Pass ZA-200 number Pass ZA-201 number Pass ZA-202 number Pass ZA-203 number Pass ZA-204 number Pass ZA-205 number Pass ZA-206 number Pass ZA-207 number Pass ZA-208 number Pass ZA-209 number Pass ZA-210 unit Pass ZA-211 unit Pass ZA-212 unit Pass ZA-213 unit Pass ZA-214 unit Pass ZA-215 unit Pass ZA-216 unit Pass ZA-217 unit Pass ZA-218 unit Pass ZA-219 unit Pass ZA-220 unit Pass ZA-221 unit Pass ZA-222 unit Pass ZA-223 unit Pass ZA-224 unit Pass ZA-225 unit Pass ZA-226 unit Pass ZA-227 unit Pass ZA-228 unit Pass ZA-229 unit Pass ZA-230 unit Pass ZA-231 unit Pass ZA-232 unit Pass ZA-233 unit Pass ZA-234 unit Pass ZA-235 duration Pass ZA-236 duration Pass ZA-237 duration Pass ZA-238 duration Pass ZA-239 duration Pass ZA-240 duration Pass ZA-241 duration Pass ZA-242 unit Pass ZA-243 unit Pass ZA-244 unit Pass ZA-245 unit Pass ZA-246 unit Pass ZA-247 unit Pass ZA-248 unit Pass ZA-249 unit Pass ZA-250 parseNumber Pass ZA-251 parseNumber Pass ZA-252 parseNumber Pass ZA-253 parseNumber Pass ZA-254 parseNumber Pass ZA-255 parseNumber Pass ZA-256 parseNumber Pass ZA-257 parseNumber Pass ZA-258 parseNumber Pass ZA-259 parseNumber Pass ZA-260 parseNumber Pass ZA-261 parseNumber Pass ZA-262 money Pass ZA-263 money Pass ZA-264 money Pass ZA-265 money Pass ZA-266 money Pass ZA-267 money Pass ZA-268 money Pass ZA-269 money Pass ZA-270 money Pass ZA-271 money Pass ZA-272 money Pass ZA-273 money Pass ZA-274 money Pass ZA-275 money Pass ZA-276 money Pass ZA-277 money Pass ZA-278 money Pass ZA-279 money Pass ZA-280 money Pass ZA-281 money Pass ZA-282 money Pass ZA-283 money Pass ZA-284 money Pass ZA-285 money Pass ZA-286 money Pass ZA-287 money Pass ZA-288 money Pass ZA-289 money Pass ZA-290 money Pass ZA-291 money Pass ZA-292 money Pass ZA-293 money Pass ZA-294 money Pass ZA-295 money Pass ZA-296 money Pass ZA-297 money Pass ZA-298 money Pass ZA-299 money Pass ZA-300 money Pass ZA-301 money Pass ZA-302 money Pass ZA-303 money Pass ZA-304 money Pass ZA-305 money Pass ZA-306 money Pass ZA-307 money Pass ZA-308 money Pass ZA-309 money Pass ZA-310 money Pass ZA-311 money Pass ZA-312 money Pass ZA-313 money Pass ZA-314 money Pass ZA-315 money Pass ZA-316 money Pass ZA-317 money Pass ZA-318 money Pass ZA-319 money Pass ZA-320 money Pass ZA-321 money Pass ZA-322 money Pass ZA-323 money Pass ZA-324 money Pass ZA-325 money Pass ZA-326 money Pass ZA-327 money Pass ZA-328 money Pass ZA-329 money Pass ZA-330 money Pass ZA-331 money Pass ZA-332 money Pass ZA-333 money Pass ZA-334 money Pass ZA-335 money Pass ZA-336 money Pass ZA-337 money Pass ZA-338 money Pass ZA-339 money Pass ZA-340 money Pass ZA-341 money Pass ZA-342 money Pass ZA-343 money Pass ZA-344 money Pass ZA-345 money Pass ZA-346 money Pass ZA-347 money Pass ZA-348 money Pass ZA-349 money Pass ZA-350 money Pass ZA-351 money Pass ZA-352 money Pass ZA-353 money Pass ZA-354 money Pass ZA-355 money Pass ZA-356 money Pass ZA-357 money Pass ZA-358 money Pass ZA-359 number Pass ZA-360 number Pass ZA-361 number Pass ZA-362 number Pass ZA-363 number Pass ZA-364 number Pass ZA-365 number Pass ZA-366 number Pass ZA-367 number Pass ZA-368 number Pass ZA-369 number Pass ZA-370 number Pass ZA-371 number Pass ZA-372 number Pass ZA-373 number Pass ZA-374 number Pass ZA-645 timer Pass ZA-646 timer Pass ZA-647 timer Pass ZA-648 timer Pass ZA-649 timer Pass ZA-650 timer Pass ZA-651 timer Pass ZA-652 timer Pass ZA-653 timer Pass ZA-654 timer Pass ZA-655 timer Pass ZA-656 timer Pass ZA-657 timer Pass ZA-658 timer Pass ZA-659 timer Pass ZA-660 timer Pass ZA-661 timer Pass ZA-662 timer Pass ZA-663 timer Pass ZA-664 unit Pass ZA-665 unit Pass ZA-666 unit Pass ZA-667 unit Pass ZA-668 unit Pass ZA-669 unit Pass ZA-670 unit Pass ZA-671 unit Pass ZA-672 unit Pass ZA-673 unit Pass ZA-674 unit Pass ZA-675 unit Pass ZA-676 unit Pass ZA-677 unit Pass ZA-678 date Pass ZA-679 date Pass ZA-680 date Pass ZA-681 date Pass ZA-682 date Pass ZA-683 date Pass ZA-684 date Pass ZA-685 date Pass ZA-686 date Pass ZA-687 date Pass ZA-688 date Pass ZA-689 date Pass ZA-690 date Pass ZA-691 date Pass ZA-692 date Pass ZA-693 date Pass\n- heading \"de-DE\" [level=1]\n- text: 34 checks need a language this build does not have de-DE-375 date Not run de-DE-376 date Not run de-DE-377 date Not run de-DE-378 date Not run de-DE-379 date Not run de-DE-380 time Not run de-DE-381 time Not run de-DE-382 timeRange Not run de-DE-383 number Not run de-DE-384 number Not run de-DE-385 number Not run de-DE-386 number Not run de-DE-387 number Not run de-DE-388 money Not run de-DE-389 money Not run de-DE-390 money Not run de-DE-391 unit Not run de-DE-392 unit Not run de-DE-393 unit Not run de-DE-394 unit Not run de-DE-395 relative Not run de-DE-396 relative Not run de-DE-397 list Not run de-DE-694 timer Not run de-DE-695 timer Not run de-DE-696 timer Not run de-DE-697 timer Not run de-DE-698 unit Not run de-DE-699 unit Not run de-DE-700 unit Not run de-DE-701 unit Not run de-DE-702 unit Not run de-DE-703 date Not run de-DE-704 date Not run\n- heading \"en-US\" [level=1]\n- text: 34 of 34 passed en-US-398 date Pass en-US-399 date Pass en-US-400 date Pass en-US-401 date Pass en-US-402 date Pass en-US-403 time Pass en-US-404 time Pass en-US-405 timeRange Pass en-US-406 number Pass en-US-407 number Pass en-US-408 number Pass en-US-409 number Pass en-US-410 number Pass en-US-411 money Pass en-US-412 money Pass en-US-413 money Pass en-US-414 unit Pass en-US-415 unit Pass en-US-416 unit Pass en-US-417 unit Pass en-US-418 relative Pass en-US-419 relative Pass en-US-420 list Pass en-US-705 timer Pass en-US-706 timer Pass en-US-707 timer Pass en-US-708 timer Pass en-US-709 unit Pass en-US-710 unit Pass en-US-711 unit Pass en-US-712 unit Pass en-US-713 unit Pass en-US-714 date Pass en-US-715 date Pass\n- heading \"fr-FR\" [level=1]\n- text: 34 checks need a language this build does not have fr-FR-421 date Not run fr-FR-422 date Not run fr-FR-423 date Not run fr-FR-424 date Not run fr-FR-425 date Not run fr-FR-426 time Not run fr-FR-427 time Not run fr-FR-428 timeRange Not run fr-FR-429 number Not run fr-FR-430 number Not run fr-FR-431 number Not run fr-FR-432 number Not run fr-FR-433 number Not run fr-FR-434 money Not run fr-FR-435 money Not run fr-FR-436 money Not run fr-FR-437 unit Not run fr-FR-438 unit Not run fr-FR-439 unit Not run fr-FR-440 unit Not run fr-FR-441 relative Not run fr-FR-442 relative Not run fr-FR-443 list Not run fr-FR-716 timer Not run fr-FR-717 timer Not run fr-FR-718 timer Not run fr-FR-719 timer Not run fr-FR-720 unit Not run fr-FR-721 unit Not run fr-FR-722 unit Not run fr-FR-723 unit Not run fr-FR-724 unit Not run fr-FR-725 date Not run fr-FR-726 date Not run\n- heading \"ar-EG\" [level=1]\n- text: 34 checks need a language this build does not have ar-EG-444 date Not run ar-EG-445 date Not run ar-EG-446 date Not run ar-EG-447 date Not run ar-EG-448 date Not run ar-EG-449 time Not run ar-EG-450 time Not run ar-EG-451 timeRange Not run ar-EG-452 number Not run ar-EG-453 number Not run ar-EG-454 number Not run ar-EG-455 number Not run ar-EG-456 number Not run ar-EG-457 money Not run ar-EG-458 money Not run ar-EG-459 money Not run ar-EG-460 unit Not run ar-EG-461 unit Not run ar-EG-462 unit Not run ar-EG-463 unit Not run ar-EG-464 relative Not run ar-EG-465 relative Not run ar-EG-466 list Not run ar-EG-727 timer Not run ar-EG-728 timer Not run ar-EG-729 timer Not run ar-EG-730 timer Not run ar-EG-731 unit Not run ar-EG-732 unit Not run ar-EG-733 unit Not run ar-EG-734 unit Not run ar-EG-735 unit Not run ar-EG-736 date Not run ar-EG-737 date Not run\n- heading \"fa-IR\" [level=1]\n- text: 34 checks need a language this build does not have fa-IR-467 date Not run fa-IR-468 date Not run fa-IR-469 date Not run fa-IR-470 date Not run fa-IR-471 date Not run fa-IR-472 time Not run fa-IR-473 time Not run fa-IR-474 timeRange Not run fa-IR-475 number Not run fa-IR-476 number Not run fa-IR-477 number Not run fa-IR-478 number Not run fa-IR-479 number Not run fa-IR-480 money Not run fa-IR-481 money Not run fa-IR-482 money Not run fa-IR-483 unit Not run fa-IR-484 unit Not run fa-IR-485 unit Not run fa-IR-486 unit Not run fa-IR-487 relative Not run fa-IR-488 relative Not run fa-IR-489 list Not run fa-IR-738 timer Not run fa-IR-739 timer Not run fa-IR-740 timer Not run fa-IR-741 timer Not run fa-IR-742 unit Not run fa-IR-743 unit Not run fa-IR-744 unit Not run fa-IR-745 unit Not run fa-IR-746 unit Not run fa-IR-747 date Not run fa-IR-748 date Not run\n- heading \"hi-IN-deva\" [level=1]\n- text: 34 checks need a language this build does not have hi-IN-deva-490 date Not run hi-IN-deva-491 date Not run hi-IN-deva-492 date Not run hi-IN-deva-493 date Not run hi-IN-deva-494 date Not run hi-IN-deva-495 time Not run hi-IN-deva-496 time Not run hi-IN-deva-497 timeRange Not run hi-IN-deva-498 number Not run hi-IN-deva-499 number Not run hi-IN-deva-500 number Not run hi-IN-deva-501 number Not run hi-IN-deva-502 number Not run hi-IN-deva-503 money Not run hi-IN-deva-504 money Not run hi-IN-deva-505 money Not run hi-IN-deva-506 unit Not run hi-IN-deva-507 unit Not run hi-IN-deva-508 unit Not run hi-IN-deva-509 unit Not run hi-IN-deva-510 relative Not run hi-IN-deva-511 relative Not run hi-IN-deva-512 list Not run hi-IN-deva-749 timer Not run hi-IN-deva-750 timer Not run hi-IN-deva-751 timer Not run hi-IN-deva-752 timer Not run hi-IN-deva-753 unit Not run hi-IN-deva-754 unit Not run hi-IN-deva-755 unit Not run hi-IN-deva-756 unit Not run hi-IN-deva-757 unit Not run hi-IN-deva-758 date Not run hi-IN-deva-759 date Not run\n- heading \"ja-JP\" [level=1]\n- text: 34 checks need a language this build does not have ja-JP-513 date Not run ja-JP-514 date Not run ja-JP-515 date Not run ja-JP-516 date Not run ja-JP-517 date Not run ja-JP-518 time Not run ja-JP-519 time Not run ja-JP-520 timeRange Not run ja-JP-521 number Not run ja-JP-522 number Not run ja-JP-523 number Not run ja-JP-524 number Not run ja-JP-525 number Not run ja-JP-526 money Not run ja-JP-527 money Not run ja-JP-528 money Not run ja-JP-529 unit Not run ja-JP-530 unit Not run ja-JP-531 unit Not run ja-JP-532 unit Not run ja-JP-533 relative Not run ja-JP-534 relative Not run ja-JP-535 list Not run ja-JP-760 timer Not run ja-JP-761 timer Not run ja-JP-762 timer Not run ja-JP-763 timer Not run ja-JP-764 unit Not run ja-JP-765 unit Not run ja-JP-766 unit Not run ja-JP-767 unit Not run ja-JP-768 unit Not run ja-JP-769 date Not run ja-JP-770 date Not run\n- heading \"ru-RU\" [level=1]\n- text: 34 checks need a language this build does not have ru-RU-536 date Not run ru-RU-537 date Not run ru-RU-538 date Not run ru-RU-539 date Not run ru-RU-540 date Not run ru-RU-541 time Not run ru-RU-542 time Not run ru-RU-543 timeRange Not run ru-RU-544 number Not run ru-RU-545 number Not run ru-RU-546 number Not run ru-RU-547 number Not run ru-RU-548 number Not run ru-RU-549 money Not run ru-RU-550 money Not run ru-RU-551 money Not run ru-RU-552 unit Not run ru-RU-553 unit Not run ru-RU-554 unit Not run ru-RU-555 unit Not run ru-RU-556 relative Not run ru-RU-557 relative Not run ru-RU-558 list Not run ru-RU-771 timer Not run ru-RU-772 timer Not run ru-RU-773 timer Not run ru-RU-774 timer Not run ru-RU-775 unit Not run ru-RU-776 unit Not run ru-RU-777 unit Not run ru-RU-778 unit Not run ru-RU-779 unit Not run ru-RU-780 date Not run ru-RU-781 date Not run\n- heading \"pt-BR\" [level=1]\n- text: 34 checks need a language this build does not have pt-BR-559 date Not run pt-BR-560 date Not run pt-BR-561 date Not run pt-BR-562 date Not run pt-BR-563 date Not run pt-BR-564 time Not run pt-BR-565 time Not run pt-BR-566 timeRange Not run pt-BR-567 number Not run pt-BR-568 number Not run pt-BR-569 number Not run pt-BR-570 number Not run pt-BR-571 number Not run pt-BR-572 money Not run pt-BR-573 money Not run pt-BR-574 money Not run pt-BR-575 unit Not run pt-BR-576 unit Not run pt-BR-577 unit Not run pt-BR-578 unit Not run pt-BR-579 relative Not run pt-BR-580 relative Not run pt-BR-581 list Not run pt-BR-782 timer Not run pt-BR-783 timer Not run pt-BR-784 timer Not run pt-BR-785 timer Not run pt-BR-786 unit Not run pt-BR-787 unit Not run pt-BR-788 unit Not run pt-BR-789 unit Not run pt-BR-790 unit Not run pt-BR-791 date Not run pt-BR-792 date Not run\n- heading \"zu-ZA\" [level=1]\n- text: 34 checks need a language this build does not have zu-ZA-582 date Not run zu-ZA-583 date Not run zu-ZA-584 date Not run zu-ZA-585 date Not run zu-ZA-586 date Not run zu-ZA-587 time Not run zu-ZA-588 time Not run zu-ZA-589 timeRange Not run zu-ZA-590 number Not run zu-ZA-591 number Not run zu-ZA-592 number Not run zu-ZA-593 number Not run zu-ZA-594 number Not run zu-ZA-595 money Not run zu-ZA-596 money Not run zu-ZA-597 money Not run zu-ZA-598 unit Not run zu-ZA-599 unit Not run zu-ZA-600 unit Not run zu-ZA-601 unit Not run zu-ZA-602 relative Not run zu-ZA-603 relative Not run zu-ZA-604 list Not run zu-ZA-793 timer Not run zu-ZA-794 timer Not run zu-ZA-795 timer Not run zu-ZA-796 timer Not run zu-ZA-797 unit Not run zu-ZA-798 unit Not run zu-ZA-799 unit Not run zu-ZA-800 unit Not run zu-ZA-801 unit Not run zu-ZA-802 date Not run zu-ZA-803 date Not run\n- heading \"de-DE-NY\" [level=1]\n- text: 10 checks need a language this build does not have de-DE-NY-605 time Not run de-DE-NY-606 date Not run de-DE-NY-607 time Not run de-DE-NY-608 date Not run de-DE-NY-609 time Not run de-DE-NY-610 date Not run de-DE-NY-611 time Not run de-DE-NY-612 date Not run de-DE-NY-613 time Not run de-DE-NY-614 date Not run\n- heading \"de-DE-Kolkata\" [level=1]\n- text: 10 checks need a language this build does not have de-DE-Kolkata-615 time Not run de-DE-Kolkata-616 date Not run de-DE-Kolkata-617 time Not run de-DE-Kolkata-618 date Not run de-DE-Kolkata-619 time Not run de-DE-Kolkata-620 date Not run de-DE-Kolkata-621 time Not run de-DE-Kolkata-622 date Not run de-DE-Kolkata-623 time Not run de-DE-Kolkata-624 date Not run\n- heading \"de-DE-LordHowe\" [level=1]\n- text: 10 checks need a language this build does not have de-DE-LordHowe-625 time Not run de-DE-LordHowe-626 date Not run de-DE-LordHowe-627 time Not run de-DE-LordHowe-628 date Not run de-DE-LordHowe-629 time Not run de-DE-LordHowe-630 date Not run de-DE-LordHowe-631 time Not run de-DE-LordHowe-632 date Not run de-DE-LordHowe-633 time Not run de-DE-LordHowe-634 date Not run\n- heading \"de-DE-Kiritimati\" [level=1]\n- text: 10 checks need a language this build does not have de-DE-Kiritimati-635 time Not run de-DE-Kiritimati-636 date Not run de-DE-Kiritimati-637 time Not run de-DE-Kiritimati-638 date Not run de-DE-Kiritimati-639 time Not run de-DE-Kiritimati-640 date Not run de-DE-Kiritimati-641 time Not run de-DE-Kiritimati-642 date Not run de-DE-Kiritimati-643 time Not run de-DE-Kiritimati-644 date Not run",
+    "why": "The on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5) is new and draws only in test builds (EXPO_PUBLIC_I18N_PSEUDO=1, as the harness builds them): every golden vector of a language the build has, and the zone checks behind zoneWorks(), each with Pass or Fail. The base build has no such route and shows its not-found page.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.title",
+    "before": "",
+    "after": "Units and formats",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.title",
+    "before": "",
+    "after": "Units and formats",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.region",
+    "before": "",
+    "after": "Region",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.region",
+    "before": "",
+    "after": "Region",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.regionSearch",
+    "before": "",
+    "after": "Search regions",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.regionSearch",
+    "before": "",
+    "after": "Search regions",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.regionNone",
+    "before": "",
+    "after": "No region matches “{query}”.",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.regionNone",
+    "before": "",
+    "after": "No region matches “{query}”.",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.automatic",
+    "before": "",
+    "after": "Automatic",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.automatic",
+    "before": "",
+    "after": "Automatic",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.automaticRegion",
+    "before": "",
+    "after": "Automatic ({region})",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.automaticRegion",
+    "before": "",
+    "after": "Automatic ({region})",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.time",
+    "before": "",
+    "after": "Time",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.time",
+    "before": "",
+    "after": "Time",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.h23",
+    "before": "",
+    "after": "24-hour",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.h23",
+    "before": "",
+    "after": "24-hour",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.h12",
+    "before": "",
+    "after": "12-hour",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.h12",
+    "before": "",
+    "after": "12-hour",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.firstDay",
+    "before": "",
+    "after": "First day of the week",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.firstDay",
+    "before": "",
+    "after": "First day of the week",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "format.app.page.digits",
+    "before": "",
+    "after": "Digits",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "format.app.page.digits",
+    "before": "",
+    "after": "Digits",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept",
+    "key": "format.app.page.kept",
+    "before": "",
+    "after": "Kept as before this update. Choose Automatic to follow your phone.",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept",
+    "key": "format.app.page.kept",
+    "before": "",
+    "after": "Kept as before this update. Choose Automatic to follow your phone.",
+    "why": "New text of Settings › Units and formats (design-worldwide 2.3; PLAN F5). The screen states formats* show it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.title",
+    "before": "",
+    "after": "Format checks",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.title",
+    "before": "",
+    "after": "Format checks",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.summary",
+    "before": "",
+    "after": "{passed, number} of {total, number} passed",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.summary",
+    "before": "",
+    "after": "{passed, number} of {total, number} passed",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.skipped",
+    "before": "",
+    "after": "{count, plural, one {# check needs a language this build does not have} other {# checks need a language this build does not have}}",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.skipped",
+    "before": "",
+    "after": "{count, plural, one {# check needs a language this build does not have} other {# checks need a language this build does not have}}",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.zones",
+    "before": "",
+    "after": "Time zones",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.zones",
+    "before": "",
+    "after": "Time zones",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.vectors",
+    "before": "",
+    "after": "Dates, times and numbers",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.vectors",
+    "before": "",
+    "after": "Dates, times and numbers",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.pass",
+    "before": "",
+    "after": "Pass",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.pass",
+    "before": "",
+    "after": "Pass",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.fail",
+    "before": "",
+    "after": "Fail",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.fail",
+    "before": "",
+    "after": "Fail",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.notRun",
+    "before": "",
+    "after": "Not run",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.notRun",
+    "before": "",
+    "after": "Not run",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.expected",
+    "before": "",
+    "after": "Expected {text}",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.expected",
+    "before": "",
+    "after": "Expected {text}",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.got",
+    "before": "",
+    "after": "Got {text}",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.got",
+    "before": "",
+    "after": "Got {text}",
+    "why": "New text of the on-device format checks page /i18n-check (design-worldwide 12.2; PLAN F5), drawn only in test builds. The screen state formats-i18n-check shows it; this entry lists the text by its key.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.zone.phoneClock",
+    "before": "",
+    "after": "Times on this phone’s clock",
+    "why": "New line of the time zone sheet (design-worldwide 4.7): shown only where zoneWorks() is false, that is where this phone cannot work out another zone's clock; never in the harness, whose browser can. C4 (coach Calendar) and K3 (client trainer week) show the same words.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.time.midnight",
+    "before": "",
+    "after": "midnight",
+    "why": "New: an English 12-hour clock writes 00:00 as \"midnight\" (DECISIONS.md:61, design-worldwide 4.3) in time24, timeRange and the booking hours. Only a person's choice of the 12-hour clock in Units and formats turns it on, so nobody sees it on the day of the update; no harness state chooses 12-hour and shows a time at midnight.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "format.app.time.midnight",
+    "before": "",
+    "after": "midnight",
+    "why": "New: an English 12-hour clock writes 00:00 as \"midnight\" (DECISIONS.md:61, design-worldwide 4.3) in time24, timeRange and the booking hours. Only a person's choice of the 12-hour clock in Units and formats turns it on, so nobody sees it on the day of the update; no harness state chooses 12-hour and shows a time at midnight.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.day.today",
+    "before": "",
+    "after": "Today",
+    "why": "New: the day titles relativeDay() gives (lib/format.ts, PLAN F5) for the helpers that show them today in their own files (lib/food.ts dayTitle, lib/chat.ts dayLabel, lib/sessions.ts formatDay, coach app/(app)/news.tsx, client lib/days.ts; formats.md A.1). The same words as today; no screen uses this key until the owners of those files move to it (Trains 1 to 3).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "format.app.day.today",
+    "before": "",
+    "after": "Today",
+    "why": "New: the day titles relativeDay() gives (lib/format.ts, PLAN F5) for the helpers that show them today in their own files (lib/food.ts dayTitle, lib/chat.ts dayLabel, lib/sessions.ts formatDay, coach app/(app)/news.tsx, client lib/days.ts; formats.md A.1). The same words as today; no screen uses this key until the owners of those files move to it (Trains 1 to 3).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.day.yesterday",
+    "before": "",
+    "after": "Yesterday",
+    "why": "New: the day titles relativeDay() gives (lib/format.ts, PLAN F5) for the helpers that show them today in their own files (lib/food.ts dayTitle, lib/chat.ts dayLabel, lib/sessions.ts formatDay, coach app/(app)/news.tsx, client lib/days.ts; formats.md A.1). The same words as today; no screen uses this key until the owners of those files move to it (Trains 1 to 3).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "format.app.day.yesterday",
+    "before": "",
+    "after": "Yesterday",
+    "why": "New: the day titles relativeDay() gives (lib/format.ts, PLAN F5) for the helpers that show them today in their own files (lib/food.ts dayTitle, lib/chat.ts dayLabel, lib/sessions.ts formatDay, coach app/(app)/news.tsx, client lib/days.ts; formats.md A.1). The same words as today; no screen uses this key until the owners of those files move to it (Trains 1 to 3).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.day.tomorrow",
+    "before": "",
+    "after": "Tomorrow",
+    "why": "New: the day titles relativeDay() gives (lib/format.ts, PLAN F5) for the helpers that show them today in their own files (lib/food.ts dayTitle, lib/chat.ts dayLabel, lib/sessions.ts formatDay, coach app/(app)/news.tsx, client lib/days.ts; formats.md A.1). The same words as today; no screen uses this key until the owners of those files move to it (Trains 1 to 3).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "format.app.day.tomorrow",
+    "before": "",
+    "after": "Tomorrow",
+    "why": "New: the day titles relativeDay() gives (lib/format.ts, PLAN F5) for the helpers that show them today in their own files (lib/food.ts dayTitle, lib/chat.ts dayLabel, lib/sessions.ts formatDay, coach app/(app)/news.tsx, client lib/days.ts; formats.md A.1). The same words as today; no screen uses this key until the owners of those files move to it (Trains 1 to 3).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.hours.badTime",
+    "before": "Pick times on the hour, or every 5 minutes.",
+    "after": "Pick times on the hour, or every 5 minutes.",
+    "why": "Booking hours (lib/hours.ts hoursProblem): the same English; the step of 5 minutes is now a number argument with a plural, so translations count it (design-worldwide 4.4). Shown only while the hours sheet holds a time off the 5-minute steps, which its pickers never offer.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.hours.tooMany",
+    "before": "Keep to 42 sets of hours.",
+    "after": "Keep to 42 sets of hours.",
+    "why": "Booking hours (lib/hours.ts hoursProblem): the same English; the limit is a number argument with a plural (\"Keep to # set of hours.\" for one, never shown, as the limit is 42). Shown only past 42 ranges of hours.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.hours.overlap",
+    "before": "06:00 to 12:00 overlaps 09:00 to 13:00.",
+    "after": "06:00 to 12:00 overlaps 09:00 to 13:00.",
+    "why": "Booking hours (lib/hours.ts hoursProblem): the same words, with each time a text argument isolated with FSI and PDI (design-worldwide 1.7) and shown in the person's hour cycle (4.8: \"6:00 AM to 12:00 PM ...\" on a 12-hour clock).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.money.unclear",
+    "before": "Enter a price like 400 or 450.50.",
+    "after": "Enter a price like 400 or 450.50.",
+    "why": "Price fields (lib/money.ts parseMoney): the same words; the two example prices are arguments written as the field writes prices (moneyInput), isolated with FSI and PDI (design-worldwide 1.7), so they follow the format locale.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.money.tooMuch",
+    "before": "Enter up to R100 000.",
+    "after": "Enter up to R100 000.",
+    "why": "Price fields (lib/money.ts parseMoney): the same words; the highest price is an argument isolated with FSI and PDI (design-worldwide 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.money.spoken",
+    "before": "1 250 rand",
+    "after": "1 250 South African rand",
+    "why": "What a screen reader says for an amount (lib/money.ts spokenMoney): CLDR's currency plural names in place of SPOKEN (design-worldwide 4.5): \"rand\" becomes \"South African rand\", \"dollars\" \"US dollars\", \"pula\" \"Botswanan pulas\", \"pounds\" \"British pounds\", \"shillings\" \"Kenyan shillings\", \"naira\" \"Nigerian nairas\", \"dirhams\" \"UAE dirhams\"; a negative amount has \"-\" in place of \"−\". The screens home, home-no-language-columns and client show it; earnings, owed, client-overview and the price sheets say it too where an amount shows.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:currencies.BWP.one",
+    "before": "Botswana pula",
+    "after": "Botswanan pula",
+    "why": "Currency names come from CLDR (design-worldwide 4.5; lib/money.ts currencyOf), its name for one of the currency: shown in the currency list of Settings › Sessions and prices, on a client's money page and in the paid sheet. Only BWP and EUR read differently in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:currencies.EUR.one",
+    "before": "Euro",
+    "after": "euro",
+    "why": "Currency names come from CLDR (design-worldwide 4.5; lib/money.ts currencyOf), its name for one of the currency: shown in the currency list of Settings › Sessions and prices, on a client's money page and in the paid sheet. Only BWP and EUR read differently in English.",
+    "kind": "change"
+  }
+]

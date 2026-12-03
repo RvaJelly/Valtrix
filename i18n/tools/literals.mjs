@@ -127,8 +127,14 @@ export function compare(baseline, current) {
     const now = current[file];
     const was = baseline[file];
     if (!was) {
-      const what = COUNTED.filter((k) => now[k]).map((k) => `${k} ${now[k]}`).join(', ');
-      problems.push({ file, kind: 'new', message: `${file}: a file the baseline does not list has counts (${what})` });
+      // DESIGN 10.3: a new file may have no count at all, i18n-ignore included. An i18n-ignore takes the place of a
+      // counted literal; a new file has none, so it would be the one place an ignore could come on top.
+      const counted = COUNTED.filter((k) => now[k]);
+      const what = counted.map((k) => `${k} ${now[k]}`).join(', ');
+      const hint = counted.every((k) => k === IGNORE)
+        ? '; a new file may not carry i18n-ignore lines (DESIGN 10.3): keep the line in the file it came from'
+        : '';
+      problems.push({ file, kind: 'new', message: `${file}: a file the baseline does not list has counts (${what})${hint}` });
       continue;
     }
     for (const k of COUNTED) {

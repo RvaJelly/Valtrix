@@ -1889,19 +1889,21 @@ function askFake(fake, fn, args, who) {
   return { ok: true, result: body };
 }
 
-export async function checkFunctions(schema, { log = () => {}, verbose = false, database } = {}) {
+// Part 2. options: log, verbose, and for the tests modules (fixture modules, base first, in place of e2e/fixtures) and
+// calls (in place of RPC_CALLS).
+export async function checkFunctions(schema, { log = () => {}, verbose = false, modules, calls = RPC_CALLS } = {}) {
   const t0 = Date.now();
-  const mods = await fixtureModules();
+  const mods = modules ?? (await fixtureModules());
   const byName = Object.fromEntries(mods.map((m) => [m.__name ?? m.name, m]));
   const base = byName.base;
   const baseFunctions = await import(pathToFileURL(join(FIXTURES_DIR, 'base', 'functions.mjs')).href);
-  const { problems, sets } = planFunctionCalls(mods, schema);
+  const { problems, sets } = planFunctionCalls(mods, schema, calls);
   const total = [...sets.values()].reduce((n, l) => n + l.length, 0);
   log(`fixtures: ${Object.keys(byName).join(', ')}; ${total} calls of ${new Set([...sets.values()].flat().map((x) => x.fn)).size} functions, in ${sets.size} set(s) of fixtures`);
-  const withDb = database ?? (await import('../../supabase/tests/run.mjs')).withDatabase;
+  const { withDatabase } = await import('../../supabase/tests/run.mjs');
   const counts = { same: 0, empty: 0, refused: 0, differ: 0 };
   const seen = new Set();
-  await withDb(
+  await withDatabase(
     async (db) => {
       for (const [key, list] of sets) {
         const names = key.split('+');

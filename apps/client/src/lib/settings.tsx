@@ -140,7 +140,7 @@ export function SettingsProvider({ children }: PropsWithChildren) {
         const nextScheme = schemeFor(next, Appearance.getColorScheme());
         applyTheme(nextScheme, next.accent);
         setSettings(next);
-        setApplied({ key: `${nextScheme}-${next.accent}`, navState: null });
+        setApplied({ key: `${nextScheme}-${next.accent}`, live: false, navState: null });
       })
       .catch(() => {})
       .finally(() => setReady(true));

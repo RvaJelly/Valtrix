@@ -18,38 +18,48 @@
 //      - a call the signed-in person (the authenticated role) may not make, or one in a form the fake does not
 //        support: every chain is replayed through the apps' own supabase-js against a fake held to the schema with
 //        every privilege enforced (fake/strict.mjs, privileges 'all'; a function signed out when only anon may
-//        execute it), with placeholder values of each column's type and every value a constant can take; each
-//        Storage call and each Auth method once. An answer other than the database's own (rows, no row, a
-//        row-security refusal, a duplicate key) fails, as does a method the fake does not model (csv, geojson,
-//        explain, rollback, setHeader, maxAffected);
+//        execute it), with placeholder values of each column's type and every value a constant can take (every
+//        combination of them, up to MAX_VARIANTS a chain: a chain with more is a problem, since the rest would go
+//        unchecked); each Storage call and each Auth method once. An answer other than the database's own (rows,
+//        no row, a row-security refusal, a duplicate key) fails, as does a method the fake does not model (csv,
+//        geojson, explain, rollback, setHeader, maxAffected);
 //      - a call whose table, columns or function it cannot work out, so that the code can be made checkable.
 //
 // 2. The fixtures' functions. Every RPC handler of every fixture in e2e/fixtures runs against the real function on
 //    the database harness (supabase/tests/run.mjs, without lib.sql), seeded from the same fixture rows, as the same
 //    person with the same arguments, and the two answers must have the same keys and types (`compareShapes`); an
-//    answer with rows or a value on one side and none on the other differs; when both refuse, the same error code.
+//    answer with rows or a value on one side and none on the other differs; when both refuse, the same error code,
+//    and for a Release C refusal (a `vt:` hint, DESIGN 7.9) the same sentence, hint and details.
 //    The calls are those of `RPC_CALLS` below and of a fixture's own `contract` export (an area fixture that adds an
 //    RPC handler adds its calls there, in the same form:
 //    `export const contract = { fn: [{ as: '<auth.users id>', args: {...} }] }`). A handler with no call, a handler
 //    for a function the database does not have, a call of a function no fixture answers, a fixture value its
-//    column cannot hold and a fixture row the database refuses (a check constraint) fail too. Postgres's now()
-//    cannot be set, so the fixture rows move in time by whole weeks (weekdays stay: a plan starts on a Monday)
-//    until the fixtures' clock is at or up to a week after the database's now, and the fake runs at that now.
-//    The differences found when this was written are in `KNOWN`, listed but not failing until they are fixed.
+//    column cannot hold and a fixture row the database refuses (a check constraint) fail too. Both sides run at
+//    the fixtures' clock (fake/server.mjs CLOCK): the fake is made at it, and inside the transaction that holds the
+//    calls (rolled back) the database's now(), transaction_timestamp(), statement_timestamp() and clock_timestamp()
+//    read it too (`plantClockSql`), so no answer depends on the day or hour the check runs. Only SQL's own words for
+//    the time (current_date, current_timestamp, localtimestamp) still read the machine's clock; a compared function
+//    that uses one is named in the output.
+//    The differences found when this was written are in `KNOWN`, one entry for each, listed but not failing until
+//    they are fixed.
 //
 //   node e2e/tools/contract.mjs [--app coach|client] [--only calls|functions] [--list] [--verbose]
+//                               [--machine-clock <time>]
 //
 //   --app       the calls of one app (both when left out; part 1)
 //   --only      only part 1 (calls) or only part 2 (functions)
 //   --list      print every chain found, with what it names (part 1)
 //   --verbose   print every function call compared, and why each known difference is known (part 2)
+//   --machine-clock  run as if the machine's clock read this time (an ISO time, or +3d, -12h, +3d7h): Date in this
+//               process is moved by the difference. Part 2 gives the same answers at any time.
 //
 // It needs e2e/fake/schema.json (written first when it is missing or older than the migrations), the apps'
 // node_modules (typescript and @supabase/supabase-js) and, for part 2, PostgreSQL 16. About 12 s for both parts.
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 
 import { CLOCK, createFake, FAKE_KEY, loadFixtures } from '../fake/server.mjs';
 import { parseSelect } from '../fake/postgrest.mjs';
@@ -730,15 +740,21 @@ export function placeholder(col) {
 
 const kindPlaceholder = (kind) => ({ array: ['x'], number: 1, boolean: true, null: null, object: {}, string: 'x' })[kind] ?? 'x';
 
-// Every combination of the possible values of a list of options (each a list), at most `max`.
-function combinations(lists, max = 32) {
+// The most combinations of values one chain is replayed with. A chain with more is a problem: the combinations
+// past the cap would go unchecked.
+export const MAX_VARIANTS = 32;
+
+// The combinations of the possible values of a list of options (each a list): the first `max` of them in order, and
+// how many there are in all.
+export function combinations(lists, max = MAX_VARIANTS) {
+  const total = lists.reduce((n, list) => n * list.length, 1);
   let acc = [[]];
   for (const list of lists) {
     const next = [];
     for (const a of acc) for (const v of list) if (next.length < max) next.push([...a, v]);
     acc = next;
   }
-  return acc;
+  return { variants: acc, total };
 }
 
 // The column a filter names: the embed path before the last dot (the fake's readParams rule), and the column
@@ -1163,7 +1179,12 @@ export async function replay(plans, auth, schema, { supabase, log = () => {} } =
       }
       continue;
     }
-    const variants = combinations(plan.steps.map((s) => s.variants));
+    const { variants, total } = combinations(plan.steps.map((s) => s.variants));
+    if (total > MAX_VARIANTS) {
+      const what = plan.table ? `.from('${plan.table}')` : `.rpc('${plan.fn}')`;
+      const counts = plan.steps.filter((s) => s.variants.length > 1).map((s) => `.${s.method}() ${s.variants.length}`);
+      fail(`${what}: ${total} combinations of the values its calls may take (${counts.join(' x ')}), more than the ${MAX_VARIANTS} the contract replays; the first ${MAX_VARIANTS} are replayed and the rest would go unchecked: split the chain or give it fewer values`);
+    }
     for (const variant of variants) {
       count += 1;
       let b;
@@ -1284,11 +1305,11 @@ const dayOf = (ms) => new Date(ms + SAST_MS).toISOString().slice(0, 10);
 const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
 const weekday = (day) => ((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7) + 1; // 1 Monday ... 7 Sunday
 
-// The frame a call's arguments are written in, at the fixtures' clock as the rows were moved (clockMs): now is that
-// time, day(n) the date in Johannesburg n days from its day, at(day, 'HH:MM') a time there on day(n) (or on a date),
-// next(weekday, n) the first date on or after day(n) that is that weekday (1 Monday ... 7 Sunday); today(n) is n
-// days from the database's own day (dbMs) and dbNow its time, for what the database wants in the past (a payment, a
-// habit, a workout done).
+// The frame a call's arguments are written in, at the fixtures' clock (clockMs): now is that time, day(n) the date
+// in Johannesburg n days from its day, at(day, 'HH:MM') a time there on day(n) (or on a date), next(weekday, n) the
+// first date on or after day(n) that is that weekday (1 Monday ... 7 Sunday); today(n) is n days from the
+// database's own day (dbMs) and dbNow its time, for what the database wants in the past (a payment, a habit, a
+// workout done). Part 2 plants the database's clock at the fixtures' (plantClockSql), so there the two are one.
 export function callFrame(clockMs, extra = {}, dbMs = clockMs) {
   const base = dayOf(clockMs);
   const day = (n = 0) => addDays(base, n);
@@ -1501,63 +1522,160 @@ export const RPC_CALLS = {
 // Differences between the fixtures and the database that this check found when it was written (F2c), each in a file
 // F2c does not own and reported to the conductor (docs/worldwide/reports/f2c.md, "For the conductor"). Part 2 lists
 // each as known instead of failing while it still happens, and fails once one no longer happens, so that its entry
-// comes out with the fix; any other difference fails. `match` is a piece of the problem's text.
+// comes out with the fix; any other difference fails.
+//
+// Each entry is one whole difference: a fixture value or row of e2e/fixtures/base.mjs the database refuses
+// { file, table, row (its primary key), difference }, or a difference in an answer { fn, as (the caller as the
+// output names them), with (the area fixtures of the set, none when left out), args (when given, the call's
+// arguments must hold these), difference }. `difference` is the whole text after the row or the call. An entry that
+// matches more than one difference, or a difference two entries match, fails too.
+const BASE_FILE = 'e2e/fixtures/base.mjs';
+const baseRow = (n) => `ba5e0000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const NOT_A_UUID = (column, value) => `has ${column} ${JSON.stringify(value)}, which is not a uuid (the column is uuid) (the database got null)`;
+const refusedBy = (table, constraint) => `the database refuses it: 23514 new row for relation "${table}" violates check constraint "${constraint}" (left out of the database)`;
+const seedValue = (table, n, difference, why) => ({ file: BASE_FILE, table, row: baseRow(n), difference, why });
+const answer = (fn, as, difference, why, more = {}) => ({ fn, as, ...more, difference, why });
+const NO_EXERCISES = 'the database refuses with 23503 (insert or update on table "workout_exercises" violates foreign key constraint "workout_exercises_exercise_id_fkey")';
+const CALL_ROW = '$: the fake leaves out id, video, chat_id, callee_id, caller_id, created_at, callee_name, callee_role, caller_name, callee_avatar, caller_avatar';
+
+const WHY = {
+  bookedBy: 'sessions.booked_by is the uuid of the person who booked in Voltrix (20261011120000_round3.sql:305); base.mjs and the booking handlers write "trainer" or "client"',
+  cancelledBy: 'sessions.cancelled_by is the uuid of the person who cancelled; base.mjs writes "client"',
+  exercises: "exercises.video_path is null or a path in the trainer's own folder (exercises_video_path_check); base.mjs writes '' for every exercise",
+  templates: "voltrix_templates.equipment is 'gym' or 'home'; base.mjs writes 'dumbbells' and 'none'",
+  meals: 'nutrition_plans.meals must pass valid_plan_meals(); base.mjs writes {}',
+  callRow: "the database answers the call's row with both people's names and avatars, the fake { call_id, status } (start_call) or { status, answered_at, ended_at } (update_call)",
+};
+
 export const KNOWN = [
-  {
-    match: 'has booked_by "',
-    why: 'sessions.booked_by is the uuid of the person who booked in Voltrix (20261011120000_round3.sql:305); base.mjs and the booking handlers write "trainer" or "client"',
-  },
-  { match: 'has cancelled_by "', why: 'sessions.cancelled_by is the uuid of the person who cancelled; base.mjs writes "client"' },
-  {
-    match: 'refuses the exercises row',
-    why: "exercises.video_path is null or a path in the trainer's own folder (exercises_video_path_check); base.mjs writes '' for every exercise",
-  },
-  { match: 'refuses the voltrix_templates row', why: "voltrix_templates.equipment is 'gym' or 'home'; base.mjs writes 'dumbbells' and 'none'" },
-  { match: 'refuses the nutrition_plans row', why: 'nutrition_plans.meals must pass valid_plan_meals(); base.mjs writes {}' },
-  { match: 'rpc assign_program as', why: 'follows from the exercises rows: the database cannot copy the workouts without them' },
-  { match: 'rpc assign_workout as', why: 'follows from the exercises rows' },
-  { match: 'rpc copy_program as', why: 'follows from the exercises rows' },
-  { match: 'rpc copy_workout as', why: 'follows from the exercises rows' },
-  { match: 'rpc use_voltrix_template as', why: 'follows from the voltrix_templates rows' },
-  { match: 'rpc my_plan_workout as', why: "follows from the exercises rows: the database's join on exercises finds none" },
-  { match: 'rpc my_plan_workout_v2 as', why: "follows from the exercises rows: the database's join on exercises finds none" },
-  { match: 'rpc my_nutrition_plans as', why: 'follows from the nutrition_plans row the database refuses' },
-  {
-    match: 'rpc paused_people as',
-    why: 'the fake answers every suspended person asked about; the database only those the caller coaches or is coached by (20261015090000_owner_centre.sql:1683-1685)',
-  },
-  { match: 'rpc my_account_status as', why: 'the fake adds an owner key that my_account_status does not answer' },
-  {
-    match: 'rpc accept_terms as',
-    why: "the fixtures' Terms version (base/functions.mjs TERMS, 2026-10-13) is not published in the database, whose only version is 2026-10-11 (20261011130000_terms.sql:131,146)",
-  },
-  { match: 'rpc report_content as', why: 'the database answers { reported }, the fake { status, id }' },
-  { match: 'rpc start_call as', why: "the database answers the call's row with both people's names and avatars, the fake { call_id, status }" },
-  { match: 'rpc update_call as', why: "the database answers the call's row with both people's names and avatars, the fake { status, answered_at, ended_at }" },
-  { match: 'rpc book_series as', why: 'the database answers { booked, first, last }, the fake { made, skipped }' },
-  { match: 'rpc book_slot as', why: 'the database answers { kind, starts_at, ... }, the fake { status, ... }' },
-  { match: 'rpc finish_workout as', why: 'the fake leaves out ticked' },
-  { match: 'rpc start_my_trial as nomsa', why: 'the fake starts a trial for a trainer with no business name; the database refuses (Name your business first)' },
-  { match: 'rpc change_series as', why: "the fake answers 0 for a session that doesn't repeat; the database refuses" },
-  { match: 'rpc set_series_end as', why: 'the fake answers [] for a repeat booking that does not exist; the database refuses' },
-  { match: 'rpc accept_trainer_invite as kagiso', why: "the fake accepts an invite made for someone else's email; the database refuses" },
-  { match: 'rpc cancel_my_session as sipho', why: 'the fake cancels a session with a trainer who has no booking rules; the database says to message the trainer' },
+  seedValue('sessions', 201, NOT_A_UUID('booked_by', 'trainer'), WHY.bookedBy),
+  seedValue('sessions', 202, NOT_A_UUID('booked_by', 'client'), WHY.bookedBy),
+  seedValue('sessions', 203, NOT_A_UUID('booked_by', 'trainer'), WHY.bookedBy),
+  seedValue('sessions', 204, NOT_A_UUID('booked_by', 'trainer'), WHY.bookedBy),
+  seedValue('sessions', 205, NOT_A_UUID('booked_by', 'client'), WHY.bookedBy),
+  seedValue('sessions', 205, NOT_A_UUID('cancelled_by', 'client'), WHY.cancelledBy),
+  seedValue('sessions', 206, NOT_A_UUID('booked_by', 'trainer'), WHY.bookedBy),
+  seedValue('sessions', 207, NOT_A_UUID('booked_by', 'trainer'), WHY.bookedBy),
+  seedValue('exercises', 401, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),
+  seedValue('exercises', 402, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),
+  seedValue('exercises', 403, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),
+  seedValue('exercises', 404, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),
+  seedValue('voltrix_templates', 501, refusedBy('voltrix_templates', 'voltrix_templates_equipment_check'), WHY.templates),
+  seedValue('voltrix_templates', 502, refusedBy('voltrix_templates', 'voltrix_templates_equipment_check'), WHY.templates),
+  seedValue('nutrition_plans', 901, refusedBy('nutrition_plans', 'nutrition_plans_meals_check'), WHY.meals),
+
+  answer('assign_program', 'thandi', `${NO_EXERCISES}, the fake answers a string ("fffffff0-0000-4000-8000-000000000001")`, 'follows from the exercises rows: the database cannot copy the workouts without them'),
+  answer('assign_workout', 'thandi', `${NO_EXERCISES}, the fake answers a string ("fffffff0-0000-4000-8000-000000000001")`, 'follows from the exercises rows'),
+  answer('copy_program', 'thandi', `${NO_EXERCISES}, the fake answers null`, 'follows from the exercises rows'),
+  answer('copy_workout', 'thandi', `${NO_EXERCISES}, the fake answers null`, 'follows from the exercises rows'),
+  answer('use_voltrix_template', 'thandi', 'the database refuses with 22023 (That template is no longer available.), the fake answers a string ("fffffff0-0000-4000-8000-000000000001")', 'follows from the voltrix_templates rows'),
+  answer('my_plan_workout', 'sipho', 'the database answers no rows, the fake 2 rows', "follows from the exercises rows: the database's join on exercises finds none"),
+  answer('my_plan_workout_v2', 'sipho', 'the database answers no rows, the fake 2 rows', "follows from the exercises rows: the database's join on exercises finds none"),
+  answer('my_nutrition_plans', 'sipho', 'the database answers no rows, the fake 1 row', 'follows from the nutrition_plans row the database refuses'),
+  answer(
+    'paused_people',
+    'thandi',
+    'the database answers no rows, the fake 1 row',
+    'the fake answers every suspended person asked about; the database only those the caller coaches or is coached by (20261015090000_owner_centre.sql:1683-1685)',
+  ),
+  answer('my_account_status', 'thandi', '$: the fake adds owner, which the database does not answer', 'the fake adds an owner key that my_account_status does not answer'),
+  answer('my_account_status', 'sipho', '$: the fake adds owner, which the database does not answer', 'the fake adds an owner key that my_account_status does not answer'),
+  answer(
+    'accept_terms',
+    'zanele',
+    "the database refuses with VT001 (That version of the Terms isn't published yet.), the fake answers an object (version, accepted_at)",
+    "the fixtures' Terms version (base/functions.mjs TERMS, 2026-10-13) is not published in the database, whose only version is 2026-10-11 (20261011130000_terms.sql:131,146)",
+  ),
+  answer('report_content', 'sipho', '$: the fake leaves out reported', 'the database answers { reported }, the fake { status, id }'),
+  answer('report_content', 'sipho', '$: the fake adds status, id, which the database does not answer', 'the database answers { reported }, the fake { status, id }'),
+  answer(
+    'start_call',
+    'thandi',
+    '$: the fake leaves out id, video, chat_id, ended_at, callee_id, caller_id, created_at, answered_at, callee_name, callee_role, caller_name, callee_avatar, caller_avatar',
+    WHY.callRow,
+  ),
+  answer('start_call', 'thandi', '$: the fake adds call_id, which the database does not answer', WHY.callRow),
+  answer('update_call', 'thandi', CALL_ROW, WHY.callRow, { args: { p_action: 'end' } }),
+  answer(
+    'update_call',
+    'thandi',
+    '$: the fake leaves out id, video, chat_id, callee_id, caller_id, created_at, callee_name, callee_role, caller_name, answered_here, callee_avatar, caller_avatar',
+    WHY.callRow,
+    { with: ['call-ringing'], args: { p_action: 'accept' } },
+  ),
+  answer('update_call', 'thandi', CALL_ROW, WHY.callRow, { with: ['call-ringing'], args: { p_action: 'decline' } }),
+  answer('update_call', 'sipho', CALL_ROW, WHY.callRow, { with: ['call-ringing'], args: { p_action: 'cancel' } }),
+  answer('book_series', 'thandi', '$: the fake leaves out last, first, booked', 'the database answers { booked, first, last }, the fake { made, skipped }'),
+  answer('book_series', 'thandi', '$: the fake adds made, skipped, which the database does not answer', 'the database answers { booked, first, last }, the fake { made, skipped }'),
+  answer('book_slot', 'sipho', '$: the fake leaves out kind, starts_at', 'the database answers { kind, starts_at, ... }, the fake { status, ... }'),
+  answer('book_slot', 'sipho', '$: the fake adds status, which the database does not answer', 'the database answers { kind, starts_at, ... }, the fake { status, ... }'),
+  answer('finish_workout', 'sipho', '$: the fake leaves out ticked', 'the fake leaves out ticked'),
+  answer(
+    'start_my_trial',
+    'nomsa',
+    'the database refuses with 22023 (Name your business first.), the fake answers a string ("2026-11-30T08:00:00.000Z")',
+    'the fake starts a trial for a trainer with no business name; the database refuses (Name your business first)',
+  ),
+  answer('change_series', 'thandi', "the database refuses with 22023 (This session doesn't repeat.), the fake answers a number (0)", "the fake answers 0 for a session that doesn't repeat; the database refuses"),
+  answer(
+    'set_series_end',
+    'thandi',
+    'the database refuses with 22023 (That repeat booking is no longer available.), the fake answers an array',
+    'the fake answers [] for a repeat booking that does not exist; the database refuses',
+  ),
+  answer(
+    'accept_trainer_invite',
+    'kagiso',
+    'the database refuses with 22023 (This invite is no longer available.), the fake answers a number (1)',
+    "the fake accepts an invite made for someone else's email; the database refuses",
+  ),
+  answer(
+    'cancel_my_session',
+    'sipho',
+    'the database refuses with 22023 (Message Johan to cancel.), the fake answers a boolean (true)',
+    'the fake cancels a session with a trainer who has no booking rules; the database says to message the trainer',
+  ),
 ];
 
-// Splits part 2's problems into those KNOWN lists and the rest, and adds a problem for every entry nothing matched.
+// Whether a KNOWN entry is this problem: the same file, row and difference, or the same function, caller, set of
+// fixtures and difference (and the arguments the entry gives).
+export function knownMatches(k, p) {
+  if (k.difference !== p.difference) return false;
+  if (k.table !== undefined) return p.file === k.file && p.table === k.table && p.row === k.row;
+  if (k.fn === undefined || p.fn !== k.fn || p.as !== k.as) return false;
+  if (k.file !== undefined && p.file !== k.file) return false;
+  const want = [...(k.with ?? [])].sort().join(',');
+  const got = [...(p.with ?? [])].sort().join(',');
+  if (want !== got) return false;
+  return Object.entries(k.args ?? {}).every(([name, v]) => isDeepStrictEqual(p.args?.[name], v));
+}
+
+// A KNOWN entry in the words of the output.
+export function knownLabel(k) {
+  if (k.table !== undefined) return `${k.file} a ${k.table} row (${k.row}): ${k.difference}`;
+  const args = k.args && Object.keys(k.args).length ? ` ${shortArgs(k.args)}` : '';
+  return `rpc ${k.fn} as ${k.as}${args}${k.with?.length ? ` with ${k.with.join(', ')}` : ''}: ${k.difference}`;
+}
+
+// Splits part 2's problems into those KNOWN lists and the rest. An entry that matches nothing (it no longer
+// happens), an entry that matches more than one problem, and a problem that more than one entry matches are
+// problems too; the problems such an entry matched stay failures.
 export function applyKnown(problems, known = KNOWN) {
-  const used = new Set();
+  const hits = known.map((k) => problems.filter((p) => knownMatches(k, p)));
   const rest = [];
   const matched = [];
+  const file = 'e2e/tools/contract.mjs';
+  known.forEach((k, i) => {
+    if (!hits[i].length) rest.push({ file, what: `KNOWN lists ${knownLabel(k)}, which no longer happens: take the entry out` });
+    else if (hits[i].length > 1) rest.push({ file, what: `KNOWN lists ${knownLabel(k)}, which matches ${hits[i].length} differences: an entry is one difference (name its args or with)` });
+  });
   for (const p of problems) {
-    const k = known.find((x) => p.what.includes(x.match));
-    if (k) {
-      used.add(k);
-      matched.push({ ...p, why: k.why });
-    } else rest.push(p);
-  }
-  for (const k of known) {
-    if (!used.has(k)) rest.push({ file: 'e2e/tools/contract.mjs', what: `KNOWN lists "${k.match}", which no longer happens: take the entry out` });
+    const by = known.filter((k, i) => hits[i].length === 1 && hits[i][0] === p);
+    if (by.length === 1) matched.push({ ...p, why: by[0].why });
+    else {
+      rest.push(p);
+      if (by.length > 1) rest.push({ file, what: `KNOWN lists ${p.what} ${by.length} times: keep one entry` });
+    }
   }
   return { rest, known: matched };
 }
@@ -1657,39 +1775,35 @@ export function compareShapes(real, fake, path = '$', out = []) {
   return out;
 }
 
-// ---- The fixtures, moved in time ----
+// ---- The database's clock ----
 
-function shiftValue(v, type, deltaMs, days) {
-  if (v === null || v === undefined || !type) return v;
-  if (type.endsWith('[]')) return Array.isArray(v) ? v.map((x) => shiftValue(x, type.slice(0, -2), deltaMs, days)) : v;
-  if (type.startsWith('timestamp') && typeof v === 'string') {
-    const ms = Date.parse(v);
-    return Number.isNaN(ms) ? v : new Date(ms + deltaMs).toISOString();
-  }
-  if (type === 'date' && typeof v === 'string' && DATE.test(v)) return addDays(v, days);
-  return v;
+// The SQL that makes the database read `at` as the time, until the transaction it runs in is rolled back: now() and
+// transaction_timestamp() answer `at`, statement_timestamp() and clock_timestamp() `at` plus the time since the
+// transaction began, so they still move forward. Column defaults and every function call them by these names (the
+// migrations' functions set search_path = '', which reads pg_catalog first). It needs a superuser, as the harness
+// is, and the contract schema of CALL_HELPER. SQL's own words for the time (current_date, current_timestamp,
+// localtimestamp, ...) are not functions and still read the machine's clock: CLOCK_WORDS finds them in a source.
+export function plantClockSql(at) {
+  const iso = new Date(at).toISOString();
+  return [
+    "create function contract.real_now() returns timestamptz language internal stable parallel safe as 'now';",
+    "create function contract.real_clock() returns timestamptz language internal volatile parallel safe as 'clock_timestamp';",
+    "create function contract.real_statement() returns timestamptz language internal stable parallel safe as 'statement_timestamp';",
+    `create function contract.planted() returns timestamptz language sql immutable parallel safe as $$ select '${iso}'::timestamptz $$;`,
+    'create or replace function pg_catalog.now() returns timestamptz language sql stable parallel safe as $$ select contract.planted() $$;',
+    'create or replace function pg_catalog.transaction_timestamp() returns timestamptz language sql stable parallel safe as $$ select contract.planted() $$;',
+    'create or replace function pg_catalog.statement_timestamp() returns timestamptz language sql stable parallel safe',
+    '  as $$ select contract.planted() + (contract.real_statement() - contract.real_now()) $$;',
+    'create or replace function pg_catalog.clock_timestamp() returns timestamptz language sql volatile parallel safe',
+    '  as $$ select contract.planted() + (contract.real_clock() - contract.real_now()) $$;',
+    // Read by the roles the calls run as (a row-security policy or a function that is not security definer).
+    'grant usage on schema contract to public;',
+  ].join('\n');
 }
 
-// The fixture modules with every timestamp in their rows moved by deltaMs and every date by `days` whole days (the
-// columns' types are the database's, schema.json; auth.users's are the fake's own, its *_at columns timestamps).
-export function shiftFixtures(mods, schema, deltaMs, days) {
-  return mods.map((m) => {
-    if (!m.tables) return m;
-    const tables = {};
-    for (const [table, rows] of Object.entries(m.tables)) {
-      const cols = schema.tables[table]?.columns ?? {};
-      tables[table] = rows.map((row) => {
-        const out = {};
-        for (const [k, v] of Object.entries(row)) {
-          const type = cols[k]?.type ?? (/_at$/.test(k) ? 'timestamp with time zone' : '');
-          out[k] = shiftValue(v, type, deltaMs, days);
-        }
-        return out;
-      });
-    }
-    return { ...m, tables, __name: m.__name ?? m.name };
-  });
-}
+// The SQL words for the time that plantClockSql cannot reach, as a Postgres regular expression: a function whose
+// source uses one reads the machine's clock.
+export const CLOCK_WORDS = '\\m(current_date|current_timestamp|current_time|localtimestamp|localtime)\\M';
 
 // ---- SQL ----
 
@@ -1757,7 +1871,11 @@ export function seedSql(fake, schema) {
       for (const c of cols) {
         if (r[c] === undefined) continue;
         const why = misfit(r[c], t.columns[c]);
-        if (why) problems.push(`a ${table} row (${pk.map((k) => r[k]).join(', ')}) has ${c} ${JSON.stringify(r[c])}, which ${why}`);
+        if (why) {
+          const id = pk.map((k) => r[k] ?? '').join(', ');
+          const difference = `has ${c} ${JSON.stringify(r[c])}, which ${why}`;
+          problems.push({ table, row: id, difference, what: `a ${table} row (${id}) ${difference}` });
+        }
         row[c] = why ? null : r[c];
       }
       return row;
@@ -1904,7 +2022,7 @@ function caller(as, ids, fake) {
   };
 }
 
-// The fake's answer to a call: { ok, result } or { ok: false, code, message }.
+// The fake's answer to a call: { ok, result } or { ok: false, code, message, details, hint }.
 function askFake(fake, fn, args, who) {
   const headers = new Headers({ apikey: FAKE_KEY, 'content-type': 'application/json', accept: 'application/json' });
   if (who.id) headers.set('authorization', `Bearer ${fake.auth.savedLogin(who.id).access_token}`);
@@ -1921,12 +2039,24 @@ function askFake(fake, fn, args, who) {
   } catch {
     body = text;
   }
-  if (res.status >= 400) return { ok: false, code: body?.code ?? String(res.status), message: body?.message ?? text };
+  if (res.status >= 400) {
+    return { ok: false, code: body?.code ?? String(res.status), message: body?.message ?? text, details: body?.details ?? null, hint: body?.hint ?? null };
+  }
   return { ok: true, result: body };
+}
+
+// Which fixture of a set holds the row of `table` whose primary key reads `key` (the set's order: base first).
+function rowOwner(names, byName, schema, table, key) {
+  const pk = schema.tables[table]?.primaryKey?.length ? schema.tables[table].primaryKey : ['id'];
+  return names.find((n) => (byName[n]?.tables?.[table] ?? []).some((r) => pk.map((k) => r[k] ?? '').join(', ') === key)) ?? names.at(-1);
 }
 
 // Part 2. options: log, verbose, and for the tests modules (fixture modules, base first, in place of e2e/fixtures) and
 // calls (in place of RPC_CALLS).
+//
+// Each problem names what it is about, so that a KNOWN entry can match it whole: a fixture value or row the database
+// refuses { file, table, row, difference }, a difference in an answer { file, fn, as, args, with, difference }; `what`
+// is the line printed.
 export async function checkFunctions(schema, { log = () => {}, verbose = false, modules, calls = RPC_CALLS } = {}) {
   const t0 = Date.now();
   const mods = modules ?? (await fixtureModules());
@@ -1936,32 +2066,39 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
   const { problems, sets, waiting } = planFunctionCalls(mods, schema, calls);
   for (const w of waiting) log(`waiting: the calls of ${w.fn} (no e2e/fixtures/${w.fixture}.mjs yet)`);
   const total = [...sets.values()].reduce((n, l) => n + l.length, 0);
-  log(`fixtures: ${Object.keys(byName).join(', ')}; ${total} calls of ${new Set([...sets.values()].flat().map((x) => x.fn)).size} functions, in ${sets.size} set(s) of fixtures`);
+  const compared = [...new Set([...sets.values()].flat().map((x) => x.fn))];
+  log(`fixtures: ${Object.keys(byName).join(', ')}; ${total} calls of ${compared.length} functions, in ${sets.size} set(s) of fixtures; both sides at the fixtures' clock, ${CLOCK}`);
   const { withDatabase } = await import('../../supabase/tests/run.mjs');
   const counts = { same: 0, empty: 0, refused: 0, differ: 0 };
   const seen = new Set();
+  const clock = Date.parse(CLOCK);
   await withDatabase(
     async (db) => {
+      // The functions compared here whose source reads the machine's clock through a word plantClockSql cannot reach.
+      const machine = await db.json(
+        `select p.proname as fn, array(select distinct lower(m[1]) from regexp_matches(p.prosrc, ${dollar(CLOCK_WORDS)}, 'gi') as m order by 1) as words
+           from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+          where n.nspname = 'public' and p.proname = any(${dollar(`{${compared.join(',')}}`)}::text[]) and p.prosrc ~* ${dollar(CLOCK_WORDS)}
+          order by 1`,
+      );
+      if (machine.length) {
+        log(`clock: read through SQL's own words for the time, which the planted clock cannot reach: ${machine.map((m) => `${m.fn} (${m.words.join(', ')})`).join('; ')}`);
+      }
       for (const [key, list] of sets) {
         const names = key.split('+');
-        const nowMs = Date.now();
-        const clock = Date.parse(CLOCK);
-        // Whole weeks (rows keep their weekdays: plan_assignments and check_ins start on a Monday), so that the
-        // fixtures' clock falls at or up to a week after the database's now.
-        const weeks = Math.ceil((nowMs - clock) / (7 * DAY_MS));
-        const deltaMs = weeks * 7 * DAY_MS;
-        const days = weeks * 7;
-        const shifted = shiftFixtures(names.map((n) => byName[n]), schema, deltaMs, days);
         const strict = holdToSchema(schema);
-        const fresh = () => createFake({ fixtures: shifted, now: new Date(nowMs).toISOString(), strict });
+        const fixtures = names.map((n) => byName[n]);
+        const fresh = () => createFake({ fixtures, now: CLOCK, strict });
         const seedFake = fresh();
         const seed = seedSql(seedFake, schema);
         for (const p of seed.problems) {
-          if (seen.has(p)) continue;
-          seen.add(p);
-          problems.push({ file: `e2e/fixtures/${names.at(-1)}.mjs`, what: `${p} (the database got null)` });
+          const what = `${p.what} (the database got null)`;
+          if (seen.has(what)) continue;
+          seen.add(what);
+          const owner = rowOwner(names, byName, schema, p.table, p.row);
+          problems.push({ file: `e2e/fixtures/${owner}.mjs`, table: p.table, row: p.row, difference: `${p.difference} (the database got null)`, what });
         }
-        const frame = callFrame(clock + deltaMs, { ids: base.ids, base: baseFunctions, fixtures: byName }, nowMs);
+        const frame = callFrame(clock, { ids: base.ids, base: baseFunctions, fixtures: byName }, clock);
         const runs = list.map(({ fn, fixture, call: c }) => {
           const args = typeof c.args === 'function' ? c.args(frame) : (c.args ?? {});
           const who = caller(c.as, base.ids, seedFake);
@@ -1973,6 +2110,7 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
           'begin;',
           "set local statement_timeout = '120s';",
           CALL_HELPER,
+          plantClockSql(clock),
           seed.sql,
           `select 'SEEDED ' || translate(coalesce(json_agg(s), '[]'::json)::text, E'\\n', ' ') from contract_seed s;`,
           `select 'CONTRACT ' || translate(coalesce(json_agg(contract.call(v.q, v.claims, v.role) order by v.n), '[]'::json)::text, E'\\n', ' ') from (values\n${values.join(',\n')}\n) as v(n, q, claims, role);`,
@@ -1986,10 +2124,11 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
         }
         const refused = JSON.parse(r.stdout.split('\n').find((l) => l.startsWith('SEEDED '))?.slice('SEEDED '.length) ?? '[]');
         for (const s of refused) {
-          const p = `the database refuses the ${s.tbl} row (${s.pk}): ${s.code} ${s.message}`;
-          if (seen.has(p)) continue;
-          seen.add(p);
-          problems.push({ file: `e2e/fixtures/${names.at(-1)}.mjs`, what: `${p} (left out of the database)` });
+          const what = `the database refuses the ${s.tbl} row (${s.pk}): ${s.code} ${s.message} (left out of the database)`;
+          if (seen.has(what)) continue;
+          seen.add(what);
+          const owner = rowOwner(names, byName, schema, s.tbl, s.pk);
+          problems.push({ file: `e2e/fixtures/${owner}.mjs`, table: s.tbl, row: s.pk, difference: `the database refuses it: ${s.code} ${s.message} (left out of the database)`, what });
         }
         const answers = JSON.parse(line.slice('CONTRACT '.length));
         runs.forEach((run, i) => {
@@ -2013,14 +2152,15 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
             }
           } else if (!real.ok && !fake.ok) {
             if (real.code !== fake.code) diffs = [`the database refuses with ${real.code} (${real.message}), the fake with ${fake.code} (${fake.message})`];
-            else counts.refused += 1;
+            else diffs = refusalDifferences(real, fake);
+            if (!diffs.length) counts.refused += 1;
           } else if (real.ok) diffs = [`the database answers ${describe(real.result)}, the fake refuses with ${fake.code} (${fake.message})`];
           else diffs = [`the database refuses with ${real.code} (${real.message}${real.hint ? `; ${real.hint}` : ''}), the fake answers ${describe(fake.result)}`];
           if (diffs.length) {
             counts.differ += 1;
-            for (const d of diffs) problems.push({ file, what: `${label}: ${d}` });
+            for (const d of diffs) problems.push({ file, fn: run.fn, as: run.who.label, args: run.args, with: names.slice(1), difference: d, what: `${label}: ${d}` });
           } else if (verbose) {
-            log(`  ok  ${label}${real.ok ? (nothing ? ` (nothing to compare: ${nothing})` : '') : `: both refuse with ${real.code}`}`);
+            log(`  ok  ${label}${real.ok ? (nothing ? ` (nothing to compare: ${nothing})` : '') : `: both refuse with ${real.code}${real.hint ? `, ${real.hint}` : ''}`}`);
           }
         });
       }
@@ -2033,12 +2173,56 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
   return problems;
 }
 
+// Two refusals with the same code: a Release C refusal (a vt: hint on either side, DESIGN 7.9) must also have the
+// same sentence, hint and details, since the apps read the key from the hint and its values from the details.
+export function refusalDifferences(real, fake) {
+  const vt = (h) => typeof h === 'string' && h.startsWith('vt:');
+  if (!vt(real.hint) && !vt(fake.hint)) return [];
+  const show = (v) => (v === null || v === undefined ? 'none' : JSON.stringify(v));
+  const out = [];
+  if (real.hint !== fake.hint) out.push(`the database refuses with the hint ${show(real.hint)}, the fake with ${show(fake.hint)}`);
+  if ((real.details ?? null) !== (fake.details ?? null)) out.push(`the database refuses with the details ${show(real.details)}, the fake with ${show(fake.details)}`);
+  if (real.message !== fake.message) out.push(`the database refuses with the sentence ${show(real.message)}, the fake with ${show(fake.message)}`);
+  return out;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // Command line
 // ---------------------------------------------------------------------------------------------------------------
 
+// --machine-clock: how far to move this process's clock, in ms, for a time (an ISO time) or a move (+3d, -12h,
+// +3d7h, +90m).
+export function machineOffset(text, now = Date.now()) {
+  const move = /^([+-])((?:\d+[dhm])+)$/.exec(String(text));
+  if (move) {
+    const unit = { d: 86_400_000, h: 3_600_000, m: 60_000 };
+    const ms = [...move[2].matchAll(/(\d+)([dhm])/g)].reduce((n, [, k, u]) => n + Number(k) * unit[u], 0);
+    return move[1] === '-' ? -ms : ms;
+  }
+  const at = /^\d{4}-\d{2}-\d{2}/.test(String(text)) ? Date.parse(text) : Number.NaN;
+  if (Number.isNaN(at)) throw new Error(`--machine-clock is a time (2026-12-25T09:00:00Z) or a move (+3d, -12h, +3d7h), not ${text}`);
+  return at - now;
+}
+
+// Moves Date in this process by `offset` ms, as faketime would: new Date(), Date() and Date.now() read the moved
+// clock; Date with a value, Date.parse and Date.UTC are as they were. Answers a function that puts Date back.
+export function moveMachineClock(offset) {
+  const Real = globalThis.Date;
+  function Moved(...args) {
+    if (!new.target) return new Real(Real.now() + offset).toString();
+    return args.length ? new Real(...args) : new Real(Real.now() + offset);
+  }
+  Object.setPrototypeOf(Moved, Real);
+  Moved.prototype = Real.prototype;
+  Moved.now = () => Real.now() + offset;
+  globalThis.Date = Moved;
+  return () => {
+    globalThis.Date = Real;
+  };
+}
+
 function parseArgs(argv) {
-  const opts = { apps: [], only: null, list: false, verbose: false };
+  const opts = { apps: [], only: null, list: false, verbose: false, machineClock: null };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     const value = () => (a.includes('=') ? a.slice(a.indexOf('=') + 1) : argv[++i]);
@@ -2046,11 +2230,20 @@ function parseArgs(argv) {
     else if (a.startsWith('--only')) opts.only = value();
     else if (a === '--list') opts.list = true;
     else if (a === '--verbose' || a === '-v') opts.verbose = true;
+    else if (a.startsWith('--machine-clock')) opts.machineClock = machineOffset(value());
     else throw new Error(`Unknown option ${a}`);
   }
   for (const app of opts.apps) if (!APPS.includes(app)) throw new Error(`--app is coach or client, not ${app}`);
   if (opts.only && !['calls', 'functions'].includes(opts.only)) throw new Error('--only is calls or functions');
   return opts;
+}
+
+// Writes the schema file as e2e/tools/schema.mjs does: a temporary file next to it, renamed over it, so that a
+// reader never sees half a file.
+export function writeSchemaFile(text, out = SCHEMA_FILE) {
+  const tmp = join(dirname(out), `.${process.pid}.schema.json.tmp`);
+  writeFileSync(tmp, text);
+  renameSync(tmp, out);
 }
 
 // schema.json, written first when it is missing or older than the migrations.
@@ -2063,13 +2256,11 @@ async function schemaNow(log) {
   }
   log(`${relative(REPO, SCHEMA_FILE)} is missing or older than the migrations: writing it (node e2e/tools/schema.mjs)`);
   const { makeSchema, serialise } = await import('./schema.mjs');
-  const { writeFileSync } = await import('node:fs');
-  writeFileSync(SCHEMA_FILE, serialise(await makeSchema()));
+  writeSchemaFile(serialise(await makeSchema()));
   return loadSchema();
 }
 
 async function main(argv) {
-  const started = Date.now();
   let opts;
   try {
     opts = parseArgs(argv);
@@ -2078,6 +2269,11 @@ async function main(argv) {
     return 2;
   }
   const log = (s) => console.log(s);
+  if (opts.machineClock !== null) {
+    moveMachineClock(opts.machineClock);
+    log(`machine clock: moved by ${(opts.machineClock / 3_600_000).toFixed(1)} h, to ${new Date().toISOString()}`);
+  }
+  const started = Date.now();
   const schema = await schemaNow(log);
   const problems = [];
   if (opts.only !== 'functions') {

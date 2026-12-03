@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 
-import { appRequire, checkCalls, createScanner, inventory, makeProgram, placeholder, REPO, replay } from '../tools/contract.mjs';
+import { appRequire, checkCalls, combinations, createScanner, inventory, makeProgram, MAX_VARIANTS, placeholder, REPO, replay } from '../tools/contract.mjs';
 
 let req = null;
 try {
@@ -235,6 +235,48 @@ test('replay: each chain through supabase-js against the fake with every privile
   // may execute is called signed out.
   for (const line of [9, 13, 22, 28, 36, 42, 47, 50]) assert.deepEqual(at(problems, line), [], `line ${line}`);
   assert.equal(problems.filter((p) => p.line === 45).length, 1, 'exercises at line 45 is fine; push_devices is not');
+});
+
+test('combinations: every combination of the values, up to the cap, and how many there are in all', () => {
+  assert.deepEqual(combinations([[1, 2], ['a'], [true, false]]), {
+    variants: [
+      [1, 'a', true],
+      [1, 'a', false],
+      [2, 'a', true],
+      [2, 'a', false],
+    ],
+    total: 4,
+  });
+  assert.deepEqual(combinations([]), { variants: [[]], total: 1 });
+  const six = Array.from({ length: 6 }, () => [0, 1]);
+  const { variants, total } = combinations(six);
+  assert.equal(total, 64);
+  assert.equal(variants.length, MAX_VARIANTS);
+  assert.equal(MAX_VARIANTS, 32);
+  assert.deepEqual(variants[0], [0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(variants[31], [0, 1, 1, 1, 1, 1]);
+  assert.deepEqual(combinations(six, 3).variants.length, 3);
+});
+
+test('replay: a chain with more combinations than the cap is a problem; one with as many is not', { skip }, async () => {
+  const chain = (line, n) => ({
+    at: { file: 'apps/coach/src/planted.ts', line },
+    table: 'exercises',
+    steps: [
+      { method: 'select', variants: [['id']] },
+      ...Array.from({ length: n }, () => ({ method: 'eq', variants: [['muscle_group', 'legs'], ['muscle_group', 'arms']] })),
+      { method: 'limit', variants: [[1], [5]] },
+    ],
+  });
+  const { problems, count } = await replay([chain(7, 5), chain(8, 4)], [], SCHEMA, { supabase: req('@supabase/supabase-js') });
+  assert.deepEqual(problems, [
+    {
+      file: 'apps/coach/src/planted.ts',
+      line: 7,
+      what: ".from('exercises'): 64 combinations of the values its calls may take (.eq() 2 x .eq() 2 x .eq() 2 x .eq() 2 x .eq() 2 x .limit() 2), more than the 32 the contract replays; the first 32 are replayed and the rest would go unchecked: split the chain or give it fewer values",
+    },
+  ]);
+  assert.equal(count, 32 + 32, 'each chain replays its first 32');
 });
 
 test('placeholder values follow the column type', () => {

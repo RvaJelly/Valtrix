@@ -1,7 +1,9 @@
 // Part 2 of e2e/tools/contract.mjs, the fixtures' functions against the real ones: the pieces on their own, and
 // one run on the database harness (supabase/tests/run.mjs) with planted handlers.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 
 import { SCHEMA_FILE, loadSchema } from '../fake/strict.mjs';
@@ -14,12 +16,18 @@ import {
   compareShapes,
   emptiness,
   KNOWN,
+  knownLabel,
+  knownMatches,
+  machineOffset,
   mergeItems,
   misfit,
+  moveMachineClock,
   planFunctionCalls,
+  plantClockSql,
+  refusalDifferences,
   RPC_CALLS,
-  shiftFixtures,
   stringKind,
+  writeSchemaFile,
 } from '../tools/contract.mjs';
 import { findPostgres } from '../../supabase/tests/run.mjs';
 
@@ -76,26 +84,51 @@ test('emptiness names an answer with nothing in it: no rows, or null', () => {
   assert.equal(emptiness(''), null);
 });
 
-// ---------- The fixtures, moved in time ----------
+// ---------- The machine's clock and the schema file ----------
 
-test('shiftFixtures moves timestamps by the time given and dates by whole days, by the columns’ types', () => {
-  const schema = {
-    tables: {
-      plans: { columns: { id: { type: 'uuid' }, starts_on: { type: 'date' }, at: { type: 'timestamp with time zone' }, days: { type: 'date[]' }, label: { type: 'text' } } },
-    },
-  };
-  const mods = [
-    { __name: 'base', tables: { plans: [{ id: U1, starts_on: '2026-11-16', at: '2026-11-16T07:00:00.000Z', days: ['2026-11-17'], label: '2026-11-16' }], 'auth.users': [{ id: U1, created_at: '2026-11-01T00:00:00Z' }] } },
-    { name: 'empty' },
-  ];
-  const week = 7 * 86_400_000;
-  const [base, empty] = shiftFixtures(mods, schema, 3 * week, 21);
-  assert.deepEqual(base.tables.plans[0], { id: U1, starts_on: '2026-12-07', at: '2026-12-07T07:00:00.000Z', days: ['2026-12-08'], label: '2026-11-16' });
-  assert.equal(base.tables['auth.users'][0].created_at, '2026-11-22T00:00:00.000Z');
-  assert.equal(new Date(`${base.tables.plans[0].starts_on}T00:00:00Z`).getUTCDay(), 1, 'a Monday stays a Monday');
-  assert.equal(base.__name, 'base');
-  assert.deepEqual(empty, { name: 'empty' });
-  assert.equal(mods[0].tables.plans[0].starts_on, '2026-11-16', 'the modules themselves are left as they were');
+test('machineOffset reads a move (+3d, -12h, +3d7h, +90m) or a time', () => {
+  const now = Date.parse('2026-12-03T10:00:00.000Z');
+  assert.equal(machineOffset('+3d', now), 3 * 86_400_000);
+  assert.equal(machineOffset('-12h', now), -12 * 3_600_000);
+  assert.equal(machineOffset('+3d7h', now), 3 * 86_400_000 + 7 * 3_600_000);
+  assert.equal(machineOffset('+90m', now), 90 * 60_000);
+  assert.equal(machineOffset('2026-12-25T09:00:00Z', now), Date.parse('2026-12-25T09:00:00Z') - now);
+  assert.throws(() => machineOffset('soon', now), /--machine-clock is a time .* not soon/);
+  assert.throws(() => machineOffset('3d', now), /not 3d/);
+});
+
+test('moveMachineClock moves new Date(), Date() and Date.now(), leaves a Date with a value as it is, and puts Date back', () => {
+  const Real = Date;
+  const before = Real.now();
+  const back = moveMachineClock(5 * 86_400_000);
+  try {
+    assert.ok(Date.now() - before >= 5 * 86_400_000 && Date.now() - before < 5 * 86_400_000 + 60_000);
+    assert.ok(new Date().getTime() - before >= 5 * 86_400_000);
+    assert.ok(Math.abs(Real.parse(Date()) - Date.now()) < 2000, 'Date() reads the moved clock too');
+    assert.equal(new Date('2026-11-16T07:00:00.000Z').toISOString(), '2026-11-16T07:00:00.000Z');
+    assert.equal(new Date(2026, 0, 1).getFullYear(), 2026);
+    assert.equal(Date.parse('2026-11-16T07:00:00.000Z'), 1_794_812_400_000);
+    assert.ok(new Date() instanceof Date && new Date() instanceof Real);
+  } finally {
+    back();
+  }
+  assert.equal(Date, Real);
+  assert.ok(Date.now() - before < 60_000);
+});
+
+test('writeSchemaFile puts the new file in place by renaming a file next to it, and leaves nothing else', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'contract-schema-'));
+  try {
+    const out = join(dir, 'schema.json');
+    writeFileSync(out, '{"old": true}\n');
+    const old = statSync(out).ino;
+    writeSchemaFile('{"format": 1}\n', out);
+    assert.equal(readFileSync(out, 'utf8'), '{"format": 1}\n');
+    assert.notEqual(statSync(out).ino, old, 'a new file renamed over the old one, not the old one written over');
+    assert.deepEqual(readdirSync(dir), ['schema.json']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('misfit says why a value cannot go in a column of its type', () => {
@@ -178,7 +211,7 @@ test('planFunctionCalls: calls answeredBy a fixture that is not there yet wait; 
   assert.deepEqual(r.problems, [{ file: 'e2e/tools/contract.mjs', what: 'RPC_CALLS has calls of later, which no fixture answers' }]);
 });
 
-test('RPC_CALLS and KNOWN are well formed: each call as a person of the base fixture (or signed out), each known difference with its reason', () => {
+test('RPC_CALLS and KNOWN are well formed: each call as a person of the base fixture (or signed out), each known difference one whole difference with its reason', () => {
   for (const [fn, list] of Object.entries(RPC_CALLS)) {
     assert.ok(Array.isArray(list) && list.length, fn);
     for (const c of list) {
@@ -187,20 +220,96 @@ test('RPC_CALLS and KNOWN are well formed: each call as a person of the base fix
     }
   }
   for (const k of KNOWN) {
-    assert.equal(typeof k.match, 'string');
-    assert.ok(k.why.length > 10, k.match);
+    const label = knownLabel(k);
+    assert.ok(typeof k.why === 'string' && k.why.length > 10, label);
+    assert.ok(typeof k.difference === 'string' && k.difference.length > 10, label);
+    if (k.table !== undefined) {
+      // A seed value or row: of the base fixture, by its row id.
+      assert.equal(k.file, 'e2e/fixtures/base.mjs', label);
+      assert.ok(baseModule.tables[k.table]?.some((r) => r.id === k.row), `${label}: no ${k.table} row ${k.row} in base.mjs`);
+      assert.equal(k.fn, undefined, label);
+    } else {
+      // An answer: a call RPC_CALLS makes, as the caller it names.
+      assert.ok(RPC_CALLS[k.fn], label);
+      assert.ok(RPC_CALLS[k.fn].some((c) => (c.as === null ? 'signed out' : c.as) === k.as), `${label}: RPC_CALLS has no call of ${k.fn} as ${k.as}`);
+    }
+  }
+  const labels = KNOWN.map(knownLabel);
+  assert.deepEqual(labels.filter((l, i) => labels.indexOf(l) !== i), [], 'each difference once');
+});
+
+test('applyKnown sets aside the difference each KNOWN entry is, and only that one', () => {
+  const base = 'e2e/fixtures/base.mjs';
+  const rpc = (fn, as, difference, more = {}) => ({ file: base, fn, as, args: {}, with: [], difference, what: `rpc ${fn} as ${as}: ${difference}`, ...more });
+  const row = (row, difference, file = base) => ({ file, table: 'sessions', row, difference, what: `a sessions row (${row}) ${difference}` });
+  const valueWhy = 'sessions.booked_by is a uuid';
+  const known = [
+    { fn: 'x', as: 'thandi', difference: '$: the fake leaves out y', why: 'the fake answers x as y' },
+    { file: base, table: 'sessions', row: U1, difference: 'has booked_by "trainer", which is not a uuid', why: valueWhy },
+    { fn: 'update_call', as: 'thandi', with: ['call-ringing'], args: { p_action: 'accept' }, difference: '$: the fake leaves out id', why: 'the call row' },
+  ];
+  const problems = [
+    rpc('x', 'thandi', '$: the fake leaves out y'),
+    rpc('x', 'sipho', '$: the fake leaves out y'), // another caller
+    rpc('x', 'thandi', '$: the fake leaves out z'), // another difference of the same call
+    row(U1, 'has booked_by "trainer", which is not a uuid'),
+    row(U2, 'has booked_by "trainer", which is not a uuid'), // another row
+    row(U1, 'has booked_by "trainer", which is not a uuid', 'e2e/fixtures/call-ringing.mjs'), // another fixture
+    rpc('update_call', 'thandi', '$: the fake leaves out id', { args: { p_call: U1, p_action: 'accept' }, with: ['call-ringing'] }),
+    rpc('update_call', 'thandi', '$: the fake leaves out id', { args: { p_call: U1, p_action: 'decline' }, with: ['call-ringing'] }), // other arguments
+    rpc('update_call', 'thandi', '$: the fake leaves out id', { args: { p_call: U1, p_action: 'accept' } }), // without the area fixture
+  ];
+  const { rest, known: matched } = applyKnown(problems, known);
+  assert.deepEqual(matched, [
+    { ...problems[0], why: 'the fake answers x as y' },
+    { ...problems[3], why: valueWhy },
+    { ...problems[6], why: 'the call row' },
+  ]);
+  assert.deepEqual(rest, [problems[1], problems[2], problems[4], problems[5], problems[7], problems[8]]);
+  assert.ok(knownMatches(known[0], problems[0]) && !knownMatches(known[0], problems[2]));
+});
+
+test('applyKnown fails an entry that no longer happens, one that matches two differences, and a difference listed twice', () => {
+  const p = (as, args) => ({ file: 'e2e/fixtures/base.mjs', fn: 'f', as, args, with: [], difference: 'd: the fake adds q', what: `rpc f as ${as}: d: the fake adds q` });
+  const problems = [p('thandi', { n: 1 }), p('thandi', { n: 2 }), p('sipho', {})];
+  const gone = { fn: 'gone', as: 'sipho', difference: 'the database answers no rows, the fake 1 row', why: 'fixed since' };
+  const loose = { fn: 'f', as: 'thandi', difference: 'd: the fake adds q', why: 'both calls of thandi' };
+  const once = { fn: 'f', as: 'sipho', difference: 'd: the fake adds q', why: 'listed once' };
+  const again = { fn: 'f', as: 'sipho', args: {}, difference: 'd: the fake adds q', why: 'listed again' };
+  const { rest, known } = applyKnown(problems, [gone, loose, once, again]);
+  assert.deepEqual(known, []);
+  assert.deepEqual(rest, [
+    { file: 'e2e/tools/contract.mjs', what: 'KNOWN lists rpc gone as sipho: the database answers no rows, the fake 1 row, which no longer happens: take the entry out' },
+    {
+      file: 'e2e/tools/contract.mjs',
+      what: 'KNOWN lists rpc f as thandi: d: the fake adds q, which matches 2 differences: an entry is one difference (name its args or with)',
+    },
+    problems[0],
+    problems[1],
+    problems[2],
+    { file: 'e2e/tools/contract.mjs', what: 'KNOWN lists rpc f as sipho: d: the fake adds q 2 times: keep one entry' },
+  ]);
+  assert.equal(applyKnown([row0()], [{ file: 'e2e/fixtures/base.mjs', table: 'sessions', row: U1, difference: 'x', why: 'a seed value' }]).known.length, 1);
+  function row0() {
+    return { file: 'e2e/fixtures/base.mjs', table: 'sessions', row: U1, difference: 'x', what: `a sessions row (${U1}) x` };
   }
 });
 
-test('applyKnown sets aside what KNOWN lists, and fails an entry that no longer happens', () => {
-  const known = [{ match: 'rpc x as thandi', why: 'the fake answers x as y' }, { match: 'rpc gone as', why: 'fixed since' }];
-  const problems = [
-    { file: 'e2e/fixtures/base.mjs', what: 'rpc x as thandi: $: the fake leaves out y' },
-    { file: 'e2e/fixtures/base.mjs', what: 'rpc z as signed out: $: the fake adds q' },
-  ];
-  const { rest, known: matched } = applyKnown(problems, known);
-  assert.deepEqual(matched, [{ ...problems[0], why: 'the fake answers x as y' }]);
-  assert.deepEqual(rest, [problems[1], { file: 'e2e/tools/contract.mjs', what: 'KNOWN lists "rpc gone as", which no longer happens: take the entry out' }]);
+test('refusalDifferences: a Release C refusal (a vt: hint) must have the same sentence, hint and details; any other only the code', () => {
+  const real = { code: '22023', message: "That language code isn't valid.", details: '{}', hint: 'vt:errors.server.language.invalid' };
+  assert.deepEqual(refusalDifferences(real, { ...real }), []);
+  assert.deepEqual(refusalDifferences(real, { ...real, details: null, hint: null }), [
+    'the database refuses with the hint "vt:errors.server.language.invalid", the fake with none',
+    'the database refuses with the details "{}", the fake with none',
+  ]);
+  assert.deepEqual(refusalDifferences(real, { ...real, message: "That language code isn\u2019t valid." }), [
+    'the database refuses with the sentence "That language code isn\'t valid.", the fake with "That language code isn\u2019t valid."',
+  ]);
+  assert.deepEqual(refusalDifferences({ ...real, details: '{"count":1}' }, { ...real, details: '{"count":2}' }), [
+    'the database refuses with the details "{\\"count\\":1}", the fake with "{\\"count\\":2}"',
+  ]);
+  // Not Release C on either side: the code is enough (the sentences of older raises are X1's).
+  assert.deepEqual(refusalDifferences({ code: '22023', message: 'No such request.' }, { code: '22023', message: 'Request not found.', hint: null }), []);
 });
 
 test("callFrame writes a call's dates at the fixtures' clock, and today() at the database's", () => {
@@ -240,6 +349,8 @@ test('checkFunctions runs each call on the real function and on the fake, and na
     // Thandi has blocked nobody in the base fixture: the database answers no rows.
     my_blocks: () => [{ blocked_id: baseModule.ids.sipho, name: 'Sipho', avatar_url: null, created_at: '2026-11-01T00:00:00.000Z' }],
     my_notices: () => [],
+    // The database refuses a malformed tag with the Release C hint and details; this refuses without them.
+    set_my_language: (args, ctx) => ctx.refuse('language.invalid'),
   };
   const modules = [{ ...baseModule, __name: 'base', contract: undefined, rpc }];
   const calls = {
@@ -247,15 +358,84 @@ test('checkFunctions runs each call on the real function and on the fake, and na
     has_coach_access: [{ as: 'thandi', args: {} }],
     my_blocks: [{ as: 'thandi', args: {} }],
     my_notices: [{ as: 'thandi', args: {} }],
+    set_my_language: [{ as: 'thandi', args: { p_locale: 'not a tag', p_formats: null, p_chosen_at: null } }],
   };
   const lines = [];
   const problems = await checkFunctions(schema, { modules, calls, log: (s) => lines.push(s), verbose: true });
-  const found = problems.filter((p) => p.what.startsWith('rpc '));
-  assert.equal(found.length, 2, JSON.stringify(found));
+  const found = problems.filter((p) => p.fn);
+  assert.equal(found.length, 4, JSON.stringify(found));
   assert.equal(found[0].file, 'e2e/fixtures/base.mjs');
   assert.match(found[0].what, /^rpc current_terms_version as signed out: \$: the database answers a string \("[^"]+"\), the fake a number \(42\)$/);
+  assert.deepEqual(
+    { ...found[1], what: undefined },
+    { file: 'e2e/fixtures/base.mjs', fn: 'my_blocks', as: 'thandi', args: {}, with: [], difference: 'the database answers no rows, the fake 1 row', what: undefined },
+  );
   assert.equal(found[1].what, 'rpc my_blocks as thandi: the database answers no rows, the fake 1 row');
+  assert.deepEqual(
+    found.slice(2).map((p) => p.difference),
+    ['the database refuses with the hint "vt:errors.server.language.invalid", the fake with none', 'the database refuses with the details "{}", the fake with none'],
+  );
   assert.ok(lines.some((l) => /^ {2}ok {2}rpc has_coach_access as thandi$/.test(l)), lines.join('\n'));
   assert.ok(lines.includes('  ok  rpc my_notices as thandi (nothing to compare: both answer no rows)'), lines.join('\n'));
-  assert.ok(lines.some((l) => /^functions: 2 answers alike \(1 of them with nothing to compare.*\), 0 refused alike, 2 differ/.test(l)), lines.join('\n'));
+  assert.ok(lines.some((l) => /^functions: 2 answers alike \(1 of them with nothing to compare.*\), 0 refused alike, 3 differ/.test(l)), lines.join('\n'));
+  assert.ok(lines.some((l) => l.includes("both sides at the fixtures' clock, 2026-11-16T07:00:00.000Z")), lines.join('\n'));
+
+  // With the fake's refusal as the database's, the two refuse alike.
+  rpc.set_my_language = (args, ctx) => ctx.refuse('language.invalid', { hint: true });
+  const again = [];
+  const second = await checkFunctions(schema, { modules, calls: { set_my_language: calls.set_my_language }, log: (s) => again.push(s), verbose: true });
+  assert.deepEqual(second.filter((p) => p.fn), []);
+  assert.ok(again.includes('  ok  rpc set_my_language as thandi {"p_locale":"not a tag","p_formats":null,"p_chosen_at":null}: both refuse with 22023, vt:errors.server.language.invalid'), again.join('\n'));
+});
+
+test('plantClockSql: inside the transaction now(), defaults and functions read the time planted; after it, the machine clock again', { skip: skipDatabase, timeout: 120_000 }, async () => {
+  const { withDatabase } = await import('../../supabase/tests/run.mjs');
+  const at = '2026-11-16T07:00:00.000Z';
+  const sql = `
+begin;
+create schema contract;
+${plantClockSql(Date.parse(at))}
+create function public.contract_now() returns timestamptz language plpgsql stable set search_path = '' as $f$ begin return now(); end $f$;
+create temp table contract_t (a timestamptz default now(), b date default (now() at time zone 'Africa/Johannesburg')::date);
+insert into contract_t default values;
+select 'PLANTED ' || json_build_object('now', now(), 'tx', transaction_timestamp(), 'stmt', statement_timestamp(), 'clock', clock_timestamp(), 'fn', public.contract_now(), 'a', (select a from contract_t), 'b', (select b from contract_t));
+set local role authenticated;
+select 'ROLE ' || json_build_object('now', now(), 'fn', public.contract_now());
+reset role;
+rollback;
+select 'AFTER ' || json_build_object('now', now(), 'fn', to_regprocedure('public.contract_now()') is not null, 'schema', to_regnamespace('contract') is not null);
+`;
+  const out = await withDatabase(async (db) => db.psql(sql, { args: ['-A', '-t', '-v', 'ON_ERROR_STOP=1', '-f', '-'] }), { lib: false });
+  assert.equal(out.code, 0, out.stderr);
+  const read = (tag) => JSON.parse(out.stdout.split('\n').find((l) => l.startsWith(`${tag} `)).slice(tag.length + 1));
+  const planted = read('PLANTED');
+  const ms = Date.parse(at);
+  for (const k of ['now', 'tx', 'fn', 'a']) assert.equal(Date.parse(planted[k]), ms, `${k}: ${planted[k]}`);
+  for (const k of ['stmt', 'clock']) assert.ok(Date.parse(planted[k]) >= ms && Date.parse(planted[k]) < ms + 60_000, `${k}: ${planted[k]}`);
+  assert.equal(planted.b, '2026-11-16');
+  const role = read('ROLE');
+  assert.equal(Date.parse(role.now), ms);
+  assert.equal(Date.parse(role.fn), ms);
+  const after = read('AFTER');
+  assert.ok(Math.abs(Date.parse(after.now) - Date.now()) < 3_600_000, `after: ${after.now}`);
+  assert.equal(after.fn, false);
+  assert.equal(after.schema, false);
+});
+
+test('part 2 answers the same whatever the machine clock reads', { skip: skipDatabase, timeout: 300_000 }, async () => {
+  const schema = loadSchema();
+  const run = async () => (await checkFunctions(schema)).map((p) => p.what);
+  const now = await run();
+  for (const move of ['+3d7h', '-40d']) {
+    const back = moveMachineClock(machineOffset(move));
+    let moved;
+    try {
+      moved = await run();
+    } finally {
+      back();
+    }
+    assert.deepEqual(moved, now, move);
+  }
+  const { rest } = applyKnown(await checkFunctions(schema));
+  assert.deepEqual(rest, [], 'every difference part 2 finds today is one KNOWN lists');
 });

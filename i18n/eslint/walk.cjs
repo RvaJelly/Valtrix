@@ -134,7 +134,7 @@ const TEXT_WORDS = new Set([
   'tooltip', 'alt', 'empty', 'question', 'answer', 'detail', 'line', 'sentence', 'help', 'tip', 'singular', 'plural',
   'suffix', 'prefix', 'name', 'who', 'first', 'noun', 'verb', 'greeting', 'subject', 'reason', 'phrase', 'copy',
 ]);
-const TEXT_FUNCTION_WORDS = new Set([...TEXT_WORDS, 'format', 'describe', 'say', 'words', 'display', 'pretty', 'human']);
+const TEXT_FUNCTION_WORDS = new Set([...TEXT_WORDS, 'format', 'describe', 'say', 'words', 'display', 'pretty', 'human', 'ago', 'relative', 'compact']);
 // Names that end in a text word but hold codes.
 const CODE_NAMES = new Set(['enterKeyHint', 'accessibilityValue', 'textContentType', 'textBreakStrategy',
   'textAlign', 'textAlignVertical', 'textTransform', 'textDecorationLine', 'nameKey', 'titleKey', 'labelKey']);
@@ -204,8 +204,8 @@ const DB_METHODS = new Set([
 // Database, realtime, storage and function names (DESIGN 10.2: .rpc(), .from(), .channel(), .storage.from(),
 // .functions.invoke()).
 const NAME_METHODS = new Set(['rpc', 'from', 'channel', 'invoke', 'removeChannel', 'schema']);
-// Storage keys (the inventories' "storage keys").
-const STORAGE_OBJECTS = new Set(['AsyncStorage', 'localStorage', 'sessionStorage', 'SecureStore']);
+// Storage keys (the inventories' "storage keys"): the methods of AsyncStorage, localStorage, sessionStorage and
+// SecureStore, whatever the object is called.
 const STORAGE_METHODS = new Set(['getItem', 'setItem', 'removeItem', 'mergeItem', 'multiGet', 'multiSet',
   'multiRemove', 'getItemAsync', 'setItemAsync', 'deleteItemAsync']);
 const ROUTE_METHODS = new Set(['push', 'replace', 'navigate', 'dismissTo', 'prefetch', 'setParams']);
@@ -444,8 +444,8 @@ function walk(ts, sf, { explain = false } = {}) {
     return null;
   }
 
-  // How a written type reads: 'code' (a literal union, a named type such as Tone or Key, `as const`), 'text'
-  // (string, ReactNode), or null (nothing written, or a shape that says nothing).
+  // How a written type reads: 'code' (a literal union, a named type such as Tone or Key), 'text' (string, ReactNode),
+  // or null (nothing written, or a shape that says nothing). `as const` is not read here: see slotOf().
   const typeKind = (t) => {
     if (!t) return null;
     switch (t.kind) {
@@ -473,7 +473,7 @@ function walk(ts, sf, { explain = false } = {}) {
       }
       case K.TypeReference: {
         const name = t.typeName.getText(sf).split('.').pop();
-        if (name === 'const') return 'code';
+        if (name === 'const') return null;
         if (name === 'Array' || name === 'ReadonlyArray' || name === 'Set' || name === 'ReadonlySet')
           return t.typeArguments ? typeKind(t.typeArguments[0]) : null;
         if (name === 'String' || name === 'ReactNode') return 'text';
@@ -494,9 +494,11 @@ function walk(ts, sf, { explain = false } = {}) {
   // Climbs from a literal through what passes its value on unchanged (parentheses, a conditional's branches, `||`,
   // `??`, the right of `&&`, arrays, spreads, and `+` and template spans, which make it a piece of a sentence) to the
   // place that uses it. `marks.pieces`: it is joined with other text; `marks.branches`: the conditionals it is a
-  // branch of.
+  // branch of; `marks.asConst`: it passed an `as const`, which keeps the value's type and says nothing about whether it
+  // is shown, so the place beyond decides (a code place where nothing else does, judge()).
+  const isConstType = (t) => !!t && t.kind === K.TypeReference && t.typeName.kind === K.Identifier && t.typeName.text === 'const';
   const slotOf = (node) => {
-    const marks = { pieces: false, branches: [] };
+    const marks = { pieces: false, branches: [], asConst: false };
     let child = node;
     let parent = node.parent;
     const at = (kind, extra) => ({ kind, node: parent, child, marks, ...extra });
@@ -512,6 +514,10 @@ function walk(ts, sf, { explain = false } = {}) {
         case K.AsExpression:
         case K.TypeAssertionExpression:
         case K.SatisfiesExpression:
+          if (isConstType(parent.type)) {
+            marks.asConst = true;
+            break;
+          }
           if (typeKind(parent.type) === 'code') return at('typed');
           break;
         case K.ConditionalExpression:
@@ -618,8 +624,32 @@ function walk(ts, sf, { explain = false } = {}) {
     return { kind: 'other', node: null, child, marks };
   };
 
-  // Inside a style: a `style` or `*Style` prop or key, StyleSheet.create, .compose or .flatten, or themed(); also
-  // request headers, which are never shown.
+  // The module a `require('...')` call loads, or null.
+  const requiredModule = (e) => {
+    e = unwrap(e);
+    if (!e || e.kind !== K.CallExpression || e.expression.kind !== K.Identifier || e.expression.text !== 'require') return null;
+    const a = e.arguments[0];
+    return a && (a.kind === K.StringLiteral || a.kind === K.NoSubstitutionTemplateLiteral) ? a.text : null;
+  };
+  // The local names StyleSheet goes by: `import { StyleSheet as SS }`, `const { StyleSheet: SS } = require(...)`.
+  const styleSheetNames = new Set(['StyleSheet']);
+  (function names(node) {
+    if (node.kind === K.ImportSpecifier && (node.propertyName || node.name).text === 'StyleSheet') styleSheetNames.add(node.name.text);
+    if (node.kind === K.BindingElement && node.name.kind === K.Identifier &&
+      nameText(node.propertyName || node.name) === 'StyleSheet' && node.parent.parent.kind === K.VariableDeclaration &&
+      requiredModule(node.parent.parent.initializer)) {
+      styleSheetNames.add(node.name.text);
+    }
+    ts.forEachChild(node, names);
+  })(sf);
+  // StyleSheet, under any of its local names, or as RN.StyleSheet.
+  const isStyleSheet = (e) => {
+    e = unwrap(e);
+    return !!e && ((e.kind === K.Identifier && styleSheetNames.has(e.text)) || (e.kind === K.PropertyAccessExpression && e.name.text === 'StyleSheet'));
+  };
+
+  // Inside a style: a `style` or `*Style` prop or key, StyleSheet.create, .compose or .flatten (under any of its local
+  // names), or themed(); also request headers, which are never shown.
   const inStyle = (node) => {
     for (let c = node, p = node.parent; p; c = p, p = p.parent) {
       if (p.kind === K.JsxAttribute) {
@@ -631,7 +661,7 @@ function walk(ts, sf, { explain = false } = {}) {
         if (n === 'style' || /Style$/.test(n) || n === 'headers') return true;
       } else if ((p.kind === K.CallExpression || p.kind === K.NewExpression) && c !== p.expression) {
         const info = calleeInfo(p);
-        if (info.object === 'StyleSheet' && /^(?:create|compose|flatten)$/.test(info.name || '')) return true;
+        if (styleSheetNames.has(info.object) && /^(?:create|compose|flatten)$/.test(info.name || '')) return true;
         if (info.name === 'themed' && !info.object) return true;
       } else if (p.kind === K.JsxElement || p.kind === K.JsxFragment || p.kind === K.JsxSelfClosingElement) {
         return false;
@@ -656,19 +686,30 @@ function walk(ts, sf, { explain = false } = {}) {
     if (e.kind === K.NumericLiteral) return true;
     return e.kind === K.PrefixUnaryExpression && e.operator === K.MinusToken && unwrap(e.operand).kind === K.NumericLiteral;
   };
+  // Constants that hold a number test (`const one = a + b === 1`), per function (or the file), by name: reading one is
+  // reading the number.
+  const countFlags = new Map();
+  const isCountFlag = (ident) => {
+    for (let s = enclosingFunction(ident) || sf; s; s = s === sf ? null : enclosingFunction(s) || sf) {
+      const m = countFlags.get(s);
+      if (m && m.has(ident.text)) return true;
+    }
+    return false;
+  };
   const isCountRead = (e) => {
     e = unwrap(e);
     if (!e) return false;
     if (e.kind === K.PropertyAccessExpression) return isCountName(e.name.text);
-    if (e.kind === K.Identifier) return isCountName(e.text);
+    if (e.kind === K.Identifier) return isCountName(e.text) || isCountFlag(e);
     if (e.kind === K.CallExpression) {
       const c = calleeInfo(e);
       return /^(?:abs|round|floor|ceil|trunc|Number|parseInt|parseFloat)$/.test(c.name || '') && e.arguments.some(isCountRead);
     }
     return false;
   };
-  // A test that reads a number: a comparison with a number, a .length or a count, or a bare .length or count.
-  const readsNumber = (test) => {
+  // A test that reads a number: a comparison with a number, a .length or a count, or (unless `compared`) a bare
+  // .length or count.
+  const readsNumber = (test, { compared = false } = {}) => {
     let found = false;
     (function look(e) {
       e = unwrap(e);
@@ -684,7 +725,7 @@ function walk(ts, sf, { explain = false } = {}) {
         return;
       }
       if (e.kind === K.PrefixUnaryExpression && e.operator === K.ExclamationToken) return look(e.operand);
-      if (isCountRead(e)) found = true;
+      if (!compared && isCountRead(e)) found = true;
     })(test);
     return found;
   };
@@ -700,6 +741,28 @@ function walk(ts, sf, { explain = false } = {}) {
   };
   const isPluralChoice = (n) =>
     n.kind === K.ConditionalExpression ? readsNumber(n.condition) : n.kind === K.BinaryExpression ? readsNumber(n.left) : false;
+  // A true-or-false value: a comparison, a `!`, Boolean(), or && and || of those.
+  const isBooleanShaped = (e) => {
+    e = unwrap(e);
+    if (!e) return false;
+    if (e.kind === K.PrefixUnaryExpression) return e.operator === K.ExclamationToken;
+    if (e.kind === K.CallExpression) return e.expression.kind === K.Identifier && e.expression.text === 'Boolean';
+    if (e.kind !== K.BinaryExpression) return false;
+    const op = e.operatorToken.kind;
+    if (COMPARISON.has(op)) return true;
+    return (op === K.AmpersandAmpersandToken || op === K.BarBarToken) && isBooleanShaped(e.left) && isBooleanShaped(e.right);
+  };
+  // Record the constants that hold a comparison with a number, in source order, so one built on another is seen too.
+  (function recordFlags(node) {
+    if (node.kind === K.VariableDeclaration && node.name.kind === K.Identifier && node.initializer &&
+      node.parent && node.parent.kind === K.VariableDeclarationList && node.parent.flags & ts.NodeFlags.Const &&
+      isBooleanShaped(node.initializer) && readsNumber(node.initializer, { compared: true })) {
+      const s = enclosingFunction(node) || sf;
+      if (!countFlags.has(s)) countFlags.set(s, new Set());
+      countFlags.get(s).add(node.name.text);
+    }
+    ts.forEachChild(node, recordFlags);
+  })(sf);
 
   // ----- translated texts (no-concat-text) ---------------------------------------------------------------------------
   // Variables holding a t() result ('text') or an array holding one ('array'), per function (or the file), by name.
@@ -798,7 +861,8 @@ function walk(ts, sf, { explain = false } = {}) {
     if (isTCall(call)) return index === 0;
     if (NAME_METHODS.has(c.name) && c.object && c.object !== 'Array' && index === 0) return true;
     if (DB_METHODS.has(c.name) && c.object && !/^(?:Platform|Promise|Object|Array|Math|JSON|Number|String)$/.test(c.object)) return true;
-    if (c.object && STORAGE_OBJECTS.has(c.object) && STORAGE_METHODS.has(c.name)) return true;
+    // Storage keys: the storage methods' names are distinctive, so the object they are called on may have any name.
+    if (c.object && STORAGE_METHODS.has(c.name)) return true;
     if (ROUTE_METHODS.has(c.name) && c.object && ROUTER_OBJECTS.test(c.object) && index === 0) return true;
     return false;
   };
@@ -812,12 +876,53 @@ function walk(ts, sf, { explain = false } = {}) {
   };
   const exemptName = (name, slot) =>
     isIdName(name) ||
+    /^keys?$/.test(nameWords(name).pop() || '') ||
     /(?:^|[a-z_])(?:columns|COLUMNS|Columns|select|SELECT|Select)$/.test(name) ||
     (slot.kind === 'jsx-attr' && /^(?:allow|sandbox|rel|referrerPolicy|crossOrigin|autoComplete|autoCapitalize|inputMode|keyboardType|returnKeyType)$/.test(name)) ||
     isStyleName(name) ||
     isIconName(name) ||
     (slot.kind === 'jsx-attr' && name === 'name' && (isIconTag(slot.tag) || /(?:^|\.)Screen$/.test(slot.tag))) ||
     (slot.kind === 'jsx-attr' && name === 'k' && slot.tag === 'T');
+
+  // A written type whose values are codes: a named type (`Message`, `Tone`), or a Record or Map of them
+  // (`Record<string, ReportReason>`).
+  const typeSaysCode = (t) => {
+    if (!t) return false;
+    if (t.kind === K.TypeReference && t.typeArguments && t.typeArguments.length &&
+      /^(?:Record|Map|ReadonlyMap|Partial|Readonly)$/.test(t.typeName.getText(sf).split('.').pop())) {
+      return typeSaysCode(t.typeArguments[t.typeArguments.length - 1]);
+    }
+    return typeKind(t) === 'code';
+  };
+  // Is the object this property belongs to held, through nested objects and arrays, by a variable or key named as text
+  // (`const SPOKEN = { ZAR: ['rand', 'rand'] }`)? Then its values are texts whatever their keys, unless a written type
+  // says they are codes (`const message: Message = { kind: 'text' }`).
+  const heldByTextName = (prop) => {
+    for (let c = prop.parent, p = c && c.parent; p; c = p, p = p.parent) {
+      switch (p.kind) {
+        case K.AsExpression:
+        case K.SatisfiesExpression:
+          if (!isConstType(p.type) && typeSaysCode(p.type)) return false;
+          continue;
+        case K.ParenthesizedExpression:
+        case K.ArrayLiteralExpression:
+        case K.ObjectLiteralExpression:
+          continue;
+        case K.PropertyAssignment: {
+          if (c !== p.initializer) return false;
+          const n = nameText(p.name);
+          if (!n || isIdName(n) || isStyleName(n)) return false;
+          if (isTextName(n)) return true;
+          continue;
+        }
+        case K.VariableDeclaration:
+          return c === p.initializer && isTextName(nameText(p.name)) && !typeSaysCode(p.type);
+        default:
+          return false;
+      }
+    }
+    return false;
+  };
 
   // Where the value is used, as 'text' (shown: everything with letters is text), 'code' (a value read by code: a
   // code-shaped value is a code), 'neutral' (a return value or a variable with nothing to go by: only a value with a
@@ -842,7 +947,9 @@ function walk(ts, sf, { explain = false } = {}) {
       case 'assign': {
         const name = slot.name || '';
         if (exemptName(name, slot)) return null;
-        return slot.kind === 'assign' ? named(name) : isTextName(name, { jsx: slot.kind === 'jsx-attr' }) ? 'text' : 'code';
+        if (slot.kind === 'assign') return named(name);
+        if (isTextName(name, { jsx: slot.kind === 'jsx-attr' })) return 'text';
+        return slot.kind === 'prop' && heldByTextName(slot.node) ? 'text' : 'code';
       }
       case 'receiver':
         if (/^(?:includes|indexOf|lastIndexOf|has|startsWith|endsWith|test|localeCompare)$/.test(slot.name || '')) return null;
@@ -874,7 +981,10 @@ function walk(ts, sf, { explain = false } = {}) {
   // The verdict for one literal: null (not text) or a short account of why it is text.
   const judge = (node, value, slot) => {
     if (!hasLetters(value)) return null;
+    // `shape` is trimmed, for the shapes below that may stand with spaces around them. `raw` keeps the spaces, for the
+    // code-shape tests: a value with spaces around its letters (' and ', ' at ') is a piece of a sentence, never a code.
     const shape = shapeOf(value);
+    const raw = value.split(HOLE).join('x');
     // Brand names, catalogue keys, colours, CSS values, paths and URLs are not text wherever they stand.
     if (BRANDS.has(shape)) return null;
     if (KEY_SHAPE.test(shape) || COLOR_SHAPE.test(shape) || (CSS_SHAPE.test(shape) && /\d(?:px|em|rem|%|deg|ms|s|vh|vw)(?![a-zA-Z])|#[0-9a-fA-F]{3}|\(/.test(shape)) || PATH_SHAPE.test(shape) || URL_SHAPE.test(shape) ||
@@ -882,20 +992,27 @@ function walk(ts, sf, { explain = false } = {}) {
     let place = placeOf(slot);
     if (place === null) return null;
     if (inStyle(node)) return null;
+    // A value under `as const` where nothing else says what it is: a code where code goes.
+    if (place === 'neutral' && slot.marks.asConst) place = 'code';
+    // A template with holes where code goes needs a code mark: `${n}m` and `${one}s` are hand-made formats and
+    // plurals, `row-${id}` is not marked either, and the place still exempts ids, keys and styles.
+    if (place === 'code' && node.kind === K.TemplateExpression) place = 'neutral';
     // A piece of a sentence (joined with +, or a template's part) is text unless it carries a code mark; a branch of a
     // plural chosen in code is text when nothing else says what it is.
-    if (slot.marks.pieces && !strongCode(shape)) place = 'text';
+    if (slot.marks.pieces && !strongCode(raw)) place = 'text';
     // Anywhere, a word and its plural as the two branches ('set' and 'sets') are text.
     if (place === 'neutral' && slot.marks.branches.some(isPluralChoice)) place = 'text';
     if (place !== 'text' && slot.marks.branches.some((b) => isPluralChoice(b) && wordAndPlural(b))) place = 'text';
+    // ... and so is a plural ending chosen by a number (`count > 1 && 's'`, `n === 1 ? '' : 's'`).
+    if (place !== 'text' && /^(?:s|es)$/.test(raw) && slot.marks.branches.some(isPluralChoice)) place = 'text';
     const why = `${slot.kind}${slot.name ? ' ' + slot.name : ''}${slot.tag ? ' on ' + slot.tag : ''}: ${place}`;
     if (place === 'text') return why;
     if (place === 'code') {
-      if (codeShaped(shape)) return null;
-      if (/^[A-Z]{2,3}$/.test(shape) && slot.name && ISO_NAMES.test(slot.name)) return null;
+      if (codeShaped(raw)) return null;
+      if (/^[A-Z]{2,3}$/.test(raw) && slot.name && ISO_NAMES.test(slot.name)) return null;
       return why;
     }
-    return strongCode(shape) ? null : why;
+    return strongCode(raw) ? null : why;
   };
 
   // ----- no-concat-text: children of one element ---------------------------------------------------------------------
@@ -915,8 +1032,22 @@ function walk(ts, sf, { explain = false } = {}) {
     }
     return false;
   };
+  // A JSX value that can give a Text element: `{x && <Text>...</Text>}`, `{x ? <Text>...</Text> : null}`.
+  const givesTextRun = (e) => {
+    e = unwrap(e);
+    if (!e) return false;
+    if (e.kind === K.JsxElement || e.kind === K.JsxSelfClosingElement) return TEXT_TAG.test(elementTag(e));
+    if (e.kind === K.ConditionalExpression) return givesTextRun(e.whenTrue) || givesTextRun(e.whenFalse);
+    if (e.kind === K.BinaryExpression) {
+      const op = e.operatorToken.kind;
+      if (op === K.AmpersandAmpersandToken) return givesTextRun(e.right);
+      if (op === K.BarBarToken || op === K.QuestionQuestionToken) return givesTextRun(e.left) || givesTextRun(e.right);
+    }
+    return false;
+  };
   // The children of one element by kind: letters (text with letters), punct (other visible text), tcall (a
-  // translation), expr (any other value), runs (Text elements), elements (other elements).
+  // translation), expr (any other value), runs (Text elements, also inside a conditional), elements (other
+  // elements).
   const childKinds = (el) => {
     const out = { letters: 0, punct: 0, tcall: 0, expr: 0, runs: 0, elements: 0 };
     for (const ch of el.children) {
@@ -934,8 +1065,10 @@ function walk(ts, sf, { explain = false } = {}) {
           if (!e.text.trim()) continue;
           if (hasLetters(e.text)) out.letters++;
           else out.punct++;
-        } else if (isJsxValue(e)) out.elements++;
-        else out.expr++;
+        } else if (isJsxValue(e)) {
+          if (givesTextRun(e)) out.runs++;
+          else out.elements++;
+        } else out.expr++;
       } else if (ch.kind === K.JsxElement || ch.kind === K.JsxSelfClosingElement) {
         if (TEXT_TAG.test(elementTag(ch))) out.runs++;
         else out.elements++;
@@ -1162,11 +1295,16 @@ function walk(ts, sf, { explain = false } = {}) {
     if (node.kind === K.PropertyAccessExpression && node.name.text === 'I18nManager') {
       report('no-physical-sides', node.name, MESSAGES.i18nManager);
     }
+    // ... and `const { I18nManager } = require('react-native')`.
+    if (node.kind === K.BindingElement && nameText(node.propertyName || node.name) === 'I18nManager' &&
+      node.parent.parent.kind === K.VariableDeclaration && requiredModule(node.parent.parent.initializer) === 'react-native') {
+      report('no-physical-sides', node, MESSAGES.i18nManager);
+    }
 
-    // no-static-fonts: Fonts.* (and Type.*, which applyScript rebuilds the same way) inside StyleSheet.create.
+    // no-static-fonts: Fonts.* (and Type.*, which applyScript rebuilds the same way) inside StyleSheet.create, under
+    // any local name of StyleSheet.
     if (node.kind === K.CallExpression && node.expression.kind === K.PropertyAccessExpression &&
-      node.expression.expression.kind === K.Identifier && node.expression.expression.text === 'StyleSheet' &&
-      node.expression.name.text === 'create') {
+      isStyleSheet(node.expression.expression) && node.expression.name.text === 'create') {
       for (const arg of node.arguments) {
         (function find(n) {
           if ((n.kind === K.PropertyAccessExpression || n.kind === K.ElementAccessExpression) &&

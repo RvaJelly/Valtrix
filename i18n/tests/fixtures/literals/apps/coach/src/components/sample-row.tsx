@@ -1,6 +1,6 @@
 // Sample 2 of the literal-guard tests: JSX texts and props, plural ternaries, mixed children, and places that are not
-// text. Hand count (i18n/tests/literals-scanner.test.mjs): no-literal-text 11 [1]-[11], no-plural-ternary 3 (P1-P3),
-// no-concat-text 1 (C1).
+// text. Hand count (i18n/tests/literals-scanner.test.mjs): no-literal-text 17 [1]-[17], no-plural-ternary 4 (P1-P4),
+// no-concat-text 2 (C1, C2).
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { Ionicons } from '@/lib/ionicons';
@@ -30,3 +30,17 @@ export function SampleNote() {
 }
 
 const styles = StyleSheet.create({ row: { flexDirection: 'row', paddingHorizontal: 16 } });
+
+// Review fixes: a code and two texts under `as const` ([12] [13]); words with spaces around them ([14]); a constant
+// holding a number test (P4, with [15] 'ends' and [16] 'end'); a Text run in a conditional (C2, with [17]).
+export const TABS = ['overview', 'Plan and money', 'Notes'] as const; // [12] [13]
+
+export function SampleMore({ names, optional, a, b }: { names: string[]; optional: boolean; a: number; b: number }) {
+  const one = a + b === 1;
+  return (
+    <Text>
+      {names.join(' and ')} {one ? 'ends' : 'end'}
+      {optional ? <Text> (optional)</Text> : null}
+    </Text>
+  );
+}

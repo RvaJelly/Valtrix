@@ -103,6 +103,14 @@ tester.run('no-literal-text', plugin.rules['no-literal-text'], {
     ok("const shadow = '0 2px 4px rgba(0, 0, 0, 0.2)';\nconst link = 'https://voltrix.app/help';\nconst k = 'coach.clients.rowTitle';"),
     // Types say nothing at run time.
     ok("type Mode = 'Not booked' | 'Booked';\nconst m = 'Booked' as Mode;"),
+    // Codes under `as const`, where code goes.
+    ok("const MODES = ['edit', 'view'] as const;\nconst m = 'primary' as const;\nconst k = (['protein', 'carbs'] as const).map((x) => x);"),
+    // Storage keys, on a storage object of any name and in a variable named for a key.
+    ok("const LOGIN_KEY = `sb-${ref}-auth-token`;\nstorage.multiRemove([LOGIN_KEY, `${LOGIN_KEY}-user`]);"),
+    // An object held by a text-named variable, when a written type says its values are codes.
+    ok("const message: Message = { kind: photo ? 'image' : 'text', pending: 'sending' };\nconst OLDER_REASON: Record<string, Reason> = { scam: 'spam' };"),
+    // StyleSheet under another name.
+    ok("import { StyleSheet as SS } from 'react-native';\nconst s = SS.create({ a: { color: 'Dark Red' } });"),
     // Out of scope: the owner centre, src/i18n and the generated legal text (scope.cjs).
     ok('const a = <Text>Owner only</Text>;', at('apps/coach/src/components/owner/reports.tsx')),
     ok('const a = <Text>Owner only</Text>;', at('apps/client/src/app/(app)/owner/index.tsx')),
@@ -135,6 +143,20 @@ tester.run('no-literal-text', plugin.rules['no-literal-text'], {
     bad("// i18n-ignore: too far away\n\nconst s = 'Hello there';", n(1)),
     // A piece joined with + is text, whatever its shape.
     bad("const s = name + ' booked';", n(1)),
+    // Words with spaces around them are pieces of a sentence, never codes (coach-texts.md pattern D).
+    bad("const s = names.join(' and ');", n(1)),
+    bad("const when = f(x, ' at ');", n(1)),
+    // `as const` keeps a value's type; it does not make a text a code.
+    bad("const T = ['Overview', 'Plan and money'] as const;", n(2)),
+    bad("export const PLANTED = ['Saved', 'Sent'] as const;", n(2)),
+    bad("const a = ([['protein', 'Protein (g)']] as const).map(([k, label]) => label);", n(1)),
+    // Hand-made formats: returns of functions named for a relative time or a compact number.
+    bad("export function timeAgo(m) {\n  if (m < 1) return 'now';\n  return `${m}m`;\n}", n(2)),
+    bad("function compactCount(n) {\n  return `${n}K`;\n}\nfunction relative() {\n  return 'tomorrow';\n}", n(2)),
+    // Values of an object held by a text-named variable, whatever their keys.
+    bad("const SPOKEN = { ZAR: ['rand', 'rand'], USD: ['dollar', 'dollars'] };", n(4)),
+    // A template with holes where code goes needs a code mark.
+    bad('function plural(n, one, many = `${one}s`) {\n  return many;\n}', n(1)),
   ],
 });
 
@@ -145,6 +167,8 @@ tester.run('no-plural-ternary', plugin.rules['no-plural-ternary'], {
     ok("const s = t('coach.clients.count', { count });"),
     ok('const width = items.length > 3 ? 120 : 80;'),
     ok('const a = <View>{items.length > 0 && <List items={items} />}</View>;'),
+    // A constant is followed only when it holds a comparison: `!clients` alone does not make one.
+    ok("const loading = !clients && !busy;\nconst s = loading ? 'Loading' : 'Ready';"),
   ],
   invalid: [
     // === 0
@@ -161,6 +185,10 @@ tester.run('no-plural-ternary', plugin.rules['no-plural-ternary'], {
     bad("const s = sets < 2 ? 'set' : 'sets';\nconst u = !count ? 'None yet' : 'Some';", n(2)),
     // Nested: one finding per conditional.
     bad("const s = d.count === 0 ? 'no times' : d.count === 1 ? '1 time' : `${d.count} times`;", n(2)),
+    // Through a constant that holds the number test (coach-texts.md pattern C, give-program-sheet.tsx).
+    bad("const one = a + b === 1;\nconst s = `${what} ${one ? 'ends' : 'end'}`;", n(1)),
+    // A plural ending chosen by a number, wherever it goes.
+    bad("const end = count > 1 && 's';\nconst e = n === 1 ? '' : 's';", n(2)),
   ],
 });
 
@@ -173,6 +201,7 @@ tester.run('no-concat-text', plugin.rules['no-concat-text'], {
     ok("const list = names.join(', ');"),
     ok('const s = `${first} ${last}`;'),
     ok('const a = <View><Text>One</Text><Text>Two</Text></View>;'),
+    ok('const a = <Text>{x ? <Text>One</Text> : null}</Text>;\nconst b = <View>{label}{x && <Text>Two</Text>}</View>;'),
   ],
   invalid: [
     bad("const s = t('coach.a.b') + ' ' + name;", n(1)),
@@ -185,6 +214,9 @@ tester.run('no-concat-text', plugin.rules['no-concat-text'], {
     bad("const a = <Text>{t('coach.a.b')}:</Text>;", n(1)),
     // Text runs side by side inside one Text.
     bad('const a = <Text><Text style={bold}>Bold</Text> and the rest</Text>;', n(1)),
+    // ... also when a run sits in a conditional (coach-texts.md:192, components/ui.tsx "(optional)").
+    bad('const a = <Text>{label}{optional ? <Text> (optional)</Text> : null}</Text>;', n(1)),
+    bad("const a = <Text>{t('coach.a.b')}{x && <Text>{t('coach.a.c')}</Text>}</Text>;", n(1)),
     // .join() on an array that holds a t() result.
     bad("const s = [t('coach.a.b'), t('coach.a.c')].join(' · ');", n(1)),
     bad("const parts = [];\nparts.push(t('coach.a.b'));\nconst s = parts.join(', ');", n(1)),
@@ -224,6 +256,7 @@ tester.run('no-physical-sides', plugin.rules['no-physical-sides'], {
     bad('const a = <View style={{ left: 0, right: 0, borderTopLeftRadius: 4 }} />;', n(3)),
     bad("const a = { textAlign: 'left' };\nconst b = { textAlign: rtl ? 'right' : 'left' };", n(3)),
     bad("import { I18nManager } from 'react-native';\nconst r = RN.I18nManager.isRTL;", n(2)),
+    bad("const { I18nManager } = require('react-native');\nconst { I18nManager: M, View } = require('react-native');", n(2)),
     bad('const s = { marginLeft };', n(1)),
     // The comment counts only as the first line, and only with a reason; it never lets I18nManager through.
     bad('const a = 1;\n// voltrix: ltr-only, a chart\nconst s = { marginLeft: 4 };', n(1)),
@@ -242,5 +275,8 @@ tester.run('no-static-fonts', plugin.rules['no-static-fonts'], {
     bad('const s = StyleSheet.create({ a: { fontFamily: Fonts.heading } });', n(1)),
     bad('const s = StyleSheet.create({ a: { ...Type.body } });', n(1)),
     bad("const s = StyleSheet.create({ a: { fontFamily: Fonts['heading'] }, b: { fontFamily: Fonts.body } });", n(2)),
+    // StyleSheet under another name, or reached through the module.
+    bad("import { StyleSheet as SS } from 'react-native';\nconst s = SS.create({ a: { fontFamily: Fonts.heading } });", n(1)),
+    bad("const { StyleSheet: Sheet } = require('react-native');\nconst s = Sheet.create({ a: { fontFamily: Fonts.heading } });\nconst u = RN.StyleSheet.create({ a: { fontFamily: Fonts.body } });", n(2)),
   ],
 });

@@ -22,7 +22,7 @@ const { RULES } = require('../eslint/walk.cjs');
 // Counted by hand from the samples (each sample's head comment marks its findings).
 const HAND = {
   'apps/coach/src/lib/sample-words.ts': { 'no-literal-text': 9, 'i18n-ignore': 1 },
-  'apps/coach/src/components/sample-row.tsx': { 'no-literal-text': 11, 'no-plural-ternary': 3, 'no-concat-text': 1 },
+  'apps/coach/src/components/sample-row.tsx': { 'no-literal-text': 17, 'no-plural-ternary': 4, 'no-concat-text': 2 },
   'apps/client/src/components/sample-sides.tsx': { 'no-literal-text': 1, 'no-physical-sides': 9, 'no-static-fonts': 2 },
   'apps/client/src/app/sample-ltr.tsx': { 'no-literal-text': 1, 'no-physical-sides': 1, 'eslint-disable': 1 },
   'apps/coach/src/lib/sample-t.ts': { 'no-plural-ternary': 1, 'no-concat-text': 4, 'no-top-level-t': 2 },
@@ -140,7 +140,7 @@ describe('--check, --write, --init, --file and --keys', () => {
     assert.equal(init.code, 0, init.err);
     const doc = baseline();
     assert.deepEqual(doc.files, HAND);
-    assert.equal(doc.totals['no-literal-text'], 22);
+    assert.equal(doc.totals['no-literal-text'], 28);
     assert.deepEqual(doc.ignores['apps/coach/src/lib/sample-words.ts'], [
       { line: 40, reason: 'a brand line that is not language (test value)' },
     ]);
@@ -175,6 +175,12 @@ describe('--check, --write, --init, --file and --keys', () => {
     const r = run('--check');
     assert.equal(r.code, 1);
     assert.match(r.err, /new-words\.ts: a file the baseline does not list has counts/);
+    assert.equal(run('--write').code, 1);
+    // An i18n-ignore line is a count too: a new file may not carry one (DESIGN 10.3).
+    write('apps/client/src/lib/new-words.ts', "// i18n-ignore: a test value\nexport const sample = 'Jane Doe';\n");
+    const ig = run('--check');
+    assert.equal(ig.code, 1);
+    assert.match(ig.err, /new-words\.ts: a file the baseline does not list has counts \(i18n-ignore 1\); a new file may not carry/);
     assert.equal(run('--write').code, 1);
     fs.rmSync(path.join(dir, 'apps/client/src/lib/new-words.ts'));
     write('apps/client/src/lib/clean.ts', "export const route = '/clients/new';\n");
@@ -212,7 +218,7 @@ describe('--check, --write, --init, --file and --keys', () => {
     const r = run('--write');
     assert.equal(r.code, 0, r.err);
     const doc = baseline();
-    assert.equal(doc.files[rel]['no-literal-text'], 10);
+    assert.equal(doc.files[rel]['no-literal-text'], 16);
     assert.equal(doc.files['apps/coach/src/lib/sample-t.ts'], undefined);
     assert.equal(doc.totals['no-top-level-t'], 0);
     assert.equal(run('--check').code, 0);

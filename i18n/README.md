@@ -268,4 +268,6 @@ becomes (DESIGN 11). The build makes both for every app bundle in pseudo builds.
 
 `node --test 'i18n/tests/**/*.test.*'`. The engine's tests use `tests/fixtures/engine/repo/` (a small repository
 with catalogues, translations, status files and app files) and `tests/fixtures/engine/helpers.mjs` (stub formatters
-and plural rules, temporary repositories).
+and plural rules, temporary repositories). `tests/fixtures/engine/twins-0.1.json` is the first `twins.json` (the 133
+files of `coach-texts.md`); `twins.test.mjs` checks that the repository's list, which grows at every train merge,
+still holds each of them that is identical in both apps.

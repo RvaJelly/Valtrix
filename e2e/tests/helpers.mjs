@@ -16,6 +16,7 @@ export async function pages(files, { fonts } = {}) {
   const browser = await launch(fonts === undefined ? {} : { fonts });
   return {
     origin: served.origin,
+    browser,
     async open(name, { width = 360 } = {}) {
       const s = await openScreen(browser, { origin: served.origin, fixtures: [], as: null, width });
       await s.page.goto(`${served.origin}/${name}`);

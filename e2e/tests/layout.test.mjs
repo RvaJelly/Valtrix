@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 
 import { layoutCheck } from '../checks/layout.mjs';
+import { checkScreen, openState, RECORD_AFTER_MS } from '../lib/harness.mjs';
 import { pages } from './helpers.mjs';
 
 let site;
@@ -79,4 +80,22 @@ test('a console line the state expects does not fail', async () => {
   } finally {
     await s.context.close();
   }
+});
+
+test('a screen still not recorded when the recording moment has passed fails the determinism check', async () => {
+  const states = [
+    { name: 'on-time', path: '/clean.html' },
+    // A long act: the page's clock runs past the moment every screen is recorded at.
+    { name: 'late', path: '/clean.html', act: (page) => page.clock.fastForward(RECORD_AFTER_MS + 5000) },
+  ];
+  const found = {};
+  for (const state of states) {
+    const s = await openState(site.browser, site.origin, state);
+    try {
+      found[state.name] = (await checkScreen(s, state)).map((f) => f.check);
+    } finally {
+      await s.context.close();
+    }
+  }
+  assert.deepEqual(found, { 'on-time': [], late: ['determinism'] });
 });

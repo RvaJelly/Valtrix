@@ -105,9 +105,11 @@ export async function openState(browser, origin, state, { locale = 'en', width =
   if (pause) {
     // Every screen is recorded at the same moment, 20 seconds after the fixtures' clock: the page's timers and
     // animation frames run up to it, then stop, so a story's progress bar or a workout's stopwatch shows the same
-    // on every run.
+    // on every run. A screen whose page time is already past that moment (slow to get ready, or a long act) would be
+    // recorded at a moment that changes from run to run: it is paused where it is and fails the determinism check.
     const at = new Date(state.clock ?? CLOCK).getTime() + RECORD_AFTER_MS;
     const now = await s.page.evaluate(() => Date.now());
+    if (now >= at) s.late = { ms: now - (at - RECORD_AFTER_MS) };
     await s.page.clock.pauseAt(new Date(Math.max(at, now + 1)));
     const settled = await waitReady(s.page, s.fake, { timeout: 5000, quiet: 200 });
     if (!settled.ready) s.ready = { ready: false, ms: s.ready.ms + settled.ms };
@@ -122,6 +124,13 @@ export const RECORD_AFTER_MS = 20000;
 export async function checkScreen(s, state, { locale = 'en' } = {}) {
   const failures = [];
   if (!s.ready.ready) failures.push({ check: 'ready', element: 'page', detail: `not ready after ${s.ready.ms} ms` });
+  if (s.late) {
+    failures.push({
+      check: 'determinism',
+      element: 'page',
+      detail: `ready at ${s.late.ms} ms of page time, past the recording moment (${RECORD_AFTER_MS} ms after the fixtures' clock); what it shows of the time can change from run to run`,
+    });
+  }
   const expectConsole = [...(state.hooks?.expectConsole ?? []), ...(state.expectConsole ?? [])];
   failures.push(...(await layoutCheck(s.page, s.seen, { expectConsole })));
   failures.push(...(await fontsCheck(s.page)));

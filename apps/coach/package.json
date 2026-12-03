@@ -26,6 +26,7 @@
     "expo-keep-awake": "~57.0.2",
     "expo-linking": "~57.0.12",
     "expo-local-authentication": "~57.0.3",
+    "expo-localization": "~57.0.2",
     "expo-location": "~57.0.20",
     "expo-media-library": "~57.0.5",
     "expo-notifications": "~57.0.22",
@@ -60,7 +61,10 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "i18n": "node ../../i18n/tools/build.mjs --app coach",
+    "postinstall": "npm run i18n",
+    "test": "node --import ./tests/loader.mjs --test 'tests/**/*.test.ts'"
   },
   "private": true
 }

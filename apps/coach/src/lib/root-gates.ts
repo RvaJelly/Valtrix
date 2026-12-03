@@ -27,6 +27,8 @@ export type GateInput = {
   session: boolean;
   // A reset-password link was opened.
   recovering: boolean;
+  // A language is saved on this phone (i18n/provider.tsx, useI18n().chosen).
+  languageChosen: boolean;
   profile: Pick<Profile, 'role' | 'business_name' | 'older_database'> | null;
   // Where that profile comes from (lib/auth.tsx): the server's, the phone's copy, or none yet.
   profileStatus: ProfileStatus;
@@ -35,6 +37,7 @@ export type GateInput = {
 };
 
 export type GateFacts = {
+  languageChosen: boolean;
   held: boolean;
   update: boolean;
   gated: boolean;
@@ -65,6 +68,7 @@ export function gateFacts(input: GateInput): GateFacts {
   // This version needs a newer database than the one it found: wait on the update screen.
   const waiting = signedIn && !!input.profile?.older_database;
   return {
+    languageChosen: input.languageChosen,
     held,
     update,
     gated,
@@ -92,7 +96,9 @@ type Planned = { id: string; planned: string };
 export type RootGate = Gate | Planned;
 
 export const ROOT_GATES: readonly RootGate[] = [
-  { id: 'language', planned: 'WP0b: the language picker, first, with closesLater (design-worldwide §2.1)' },
+  // Signed out with no language saved on this phone: the language gate first, and every screen after it waits
+  // (design-worldwide §2.1). A signed-in person with no saved choice never meets it (§2.8).
+  { id: 'language', screen: 'language', open: (f) => !f.languageChosen && !f.session, closesLater: true },
 
   { id: 'hold', screen: 'hold', open: (f) => f.held },
 

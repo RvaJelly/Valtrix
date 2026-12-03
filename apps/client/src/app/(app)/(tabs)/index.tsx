@@ -13,6 +13,7 @@ import { InviteCard } from '@/components/invite-card';
 import { InvitePaste } from '@/components/invite-paste';
 import { canJoin, JoinCall } from '@/components/join-call';
 import { BrokenInviteNotice, LinkInviteSheet } from '@/components/link-invite';
+import { LanguageOffer } from '@/components/language-offer';
 import { NoticeLine } from '@/components/notices-list';
 import { ReminderOffer } from '@/components/reminder-offer';
 import { SessionRow } from '@/components/session-row';
@@ -601,6 +602,7 @@ export default function Home() {
           />
           <AnnouncementBanner app="client" />
           <NoticeLine />
+          <LanguageOffer />
           {data ? (
             <StoriesRow
               groups={data.stories}

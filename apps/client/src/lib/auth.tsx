@@ -22,6 +22,12 @@ export type Profile = {
   // database without the Terms yet, so the acceptance kept on the phone counts until it can be sent).
   terms_version?: string | null;
   terms_accepted_at?: string | null;
+  // The account's language, when it was chosen and the formats chosen with it (design-worldwide §2.5). Undefined
+  // with a database that has no language columns yet, and in the phone's copy: the phone keeps its own in
+  // voltrix.language (i18n/provider.tsx adopts the account's newer choice and sends the phone's).
+  locale?: string | null;
+  locale_chosen_at?: string | null;
+  formats?: Record<string, unknown> | null;
 };
 
 // Where the profile on screen comes from: 'fresh' is the server's since the app started (or the server said
@@ -54,11 +60,18 @@ const AuthContext = createContext<AuthState | null>(null);
 const PROFILE_COLUMNS = 'id, role, full_name, avatar_url, preferences, is_admin';
 // The phone's copy of the profile is kept with these columns, and one kept with others isn't used.
 const COPY_COLUMNS = `${PROFILE_COLUMNS}, terms_version, terms_accepted_at`;
+// The language columns (design-worldwide §2.5), read first. The phone's copy stays keyed by COPY_COLUMNS, without them,
+// so every phone's copy keeps working after the update.
+const LANGUAGE_COLUMNS = `${COPY_COLUMNS}, locale, locale_chosen_at, formats`;
 // While the profile shown isn't the server's, it's asked for again this often (and each time the app comes back).
 const RETRY_MS = 20000;
 
 async function fetchProfile(userId: string): Promise<Profile | null> {
-  let { data, error } = await supabase.from('profiles').select(COPY_COLUMNS).eq('id', userId).maybeSingle();
+  let { data, error } = await supabase.from('profiles').select(LANGUAGE_COLUMNS).eq('id', userId).maybeSingle();
+  // A database without the language columns yet: today's columns, and today's chain below, exactly as before.
+  if (error?.code === '42703') {
+    ({ data, error } = await supabase.from('profiles').select(COPY_COLUMNS).eq('id', userId).maybeSingle());
+  }
   // A database without the Terms columns yet: the rest loads as before, and the Terms acceptance kept
   // on the phone is sent once the database has them (lib/terms.tsx).
   if (error?.code === '42703') {
@@ -66,6 +79,12 @@ async function fetchProfile(userId: string): Promise<Profile | null> {
   }
   if (error) throw error;
   return data as Profile | null;
+}
+
+// The profile as the phone's copy keeps it: without the language columns.
+function withoutLanguage(profile: Profile): Profile {
+  const { locale: _locale, locale_chosen_at: _chosenAt, formats: _formats, ...rest } = profile;
+  return rest;
 }
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -112,7 +131,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
           answered.current = nth;
           setProfile(loaded);
           setStatus('fresh');
-          if (loaded) keepCopy(loaded, COPY_COLUMNS);
+          if (loaded) keepCopy(withoutLanguage(loaded), COPY_COLUMNS);
           else forgetCopies();
           return loaded;
         },

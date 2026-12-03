@@ -28,9 +28,12 @@ export type GateInput = {
   session: boolean;
   // A reset-password link was opened.
   recovering: boolean;
+  // A language is saved on this phone (i18n/provider.tsx, useI18n().chosen).
+  languageChosen: boolean;
 };
 
 export type GateFacts = {
+  languageChosen: boolean;
   held: boolean;
   update: boolean;
   gated: boolean;
@@ -49,7 +52,15 @@ export function gateFacts(input: GateInput): GateFacts {
   const gated = update || (!held && input.terms === 'accept');
   // Clients and trainers can both use Voltrix; trainers use the same login as in Voltrix Coach.
   const signedIn = !held && input.session && !input.recovering;
-  return { held, update, gated, session: input.session, recovering: input.recovering, signedIn };
+  return {
+    languageChosen: input.languageChosen,
+    held,
+    update,
+    gated,
+    session: input.session,
+    recovering: input.recovering,
+    signedIn,
+  };
 }
 
 type Gate = {
@@ -65,7 +76,9 @@ type Planned = { id: string; planned: string };
 export type RootGate = Gate | Planned;
 
 export const ROOT_GATES: readonly RootGate[] = [
-  { id: 'language', planned: 'WP0b: the language picker, first, with closesLater (design-worldwide §2.1)' },
+  // Signed out with no language saved on this phone: the language gate first, and every screen after it waits
+  // (design-worldwide §2.1). A signed-in person with no saved choice never meets it (§2.8).
+  { id: 'language', screen: 'language', open: (f) => !f.languageChosen && !f.session, closesLater: true },
 
   { id: 'hold', screen: 'hold', open: (f) => f.held },
 

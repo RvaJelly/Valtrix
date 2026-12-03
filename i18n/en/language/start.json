@@ -1,0 +1,20 @@
+{
+  "failed": {
+    "text": "Couldn’t load {language}. Showing English.",
+    "args": { "language": "text" },
+    "translate": false,
+    "note": "A short message in English when a language's texts could not be read; {language} is that language's own name.",
+    "fit": "body"
+  },
+  "restart": {
+    "text": "Close {app, select, coach {Voltrix Coach} other {Voltrix}} and open it again to finish switching",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "A full screen after a change between a left-to-right and a right-to-left language, when the app could not restart by itself. The app's name stays as it is.",
+    "fit": "header"
+  },
+  "restartSaved": {
+    "text": "Your language is saved.",
+    "note": "Under the title of the same screen.",
+    "fit": "body"
+  }
+}

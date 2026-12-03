@@ -8,6 +8,7 @@ import { InviteSheet, type InviteClient } from '@/components/invite-sheet';
 import { canJoin, JoinCall } from '@/components/join-call';
 import { MarkPaidSheet } from '@/components/mark-paid-sheet';
 import { NeedsYouRow } from '@/components/needs-you-row';
+import { LanguageOffer } from '@/components/language-offer';
 import { NoticeLine } from '@/components/notices-list';
 import { OwnerCentreRow } from '@/components/owner-entry';
 import { PersonSheet } from '@/components/person-sheet';
@@ -606,6 +607,7 @@ export default function Home() {
           {/* Shown straight away so Home doesn't jump when the stories arrive. */}
           <AnnouncementBanner app="coach" />
           <NoticeLine />
+          <LanguageOffer />
           <StoriesRow
             groups={stories?.groups ?? []}
             seen={stories?.seen ?? NONE_SEEN}

@@ -6,6 +6,7 @@ import { TermsAcceptedLine } from '@/components/legal/terms-notes';
 import { AuthPage, CheckEmailActions } from '@/components/auth-page';
 import { EmailCodePage, RESEND_SECONDS, sentTo, waitSeconds } from '@/components/email-code';
 import { Button, ErrorText, Text, TextField, TextLink } from '@/components/ui';
+import { accountLocale } from '@/i18n';
 import { useAccountStatus, withContact } from '@/lib/account-status';
 import { deviceHashes } from '@/lib/device';
 import { currentEmailMode, emailModeOf, sendsLink, type EmailMode } from '@/lib/email-mode';
@@ -73,8 +74,9 @@ export default function SignUp() {
       password,
       options: {
         // The database reads `device` and takes it out before the account is saved; handle_new_user sees
-        // full_name, role and terms as before. With codes only, the email has no link to come back to.
-        data: { full_name: fullName.trim(), role: 'client', terms: accepted, device },
+        // full_name, role and terms as before. With codes only, the email has no link to come back to. `locale`,
+        // the app language, becomes the account's (design-worldwide §2.5).
+        data: { full_name: fullName.trim(), role: 'client', terms: accepted, device, locale: accountLocale() },
         ...(sendsLink(mode) ? { emailRedirectTo: emailRedirect() } : null),
       },
     });

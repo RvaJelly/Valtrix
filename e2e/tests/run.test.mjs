@@ -43,9 +43,10 @@ test('screens, shards and addresses', async () => {
   assert.equal(stateUrl('http://127.0.0.1:9', '/call?id=1', 'ar-XB'), 'http://127.0.0.1:9/call?id=1&locale=ar-XB');
 });
 
-test('coverage counts today’s routes: 62 coach and 50 client, with +not-found', () => {
-  assert.equal(routeFiles('coach').length, 62);
-  assert.equal(routeFiles('client').length, 50);
+test('coverage counts today’s routes: 64 coach and 52 client, with +not-found and F4’s language routes', () => {
+  assert.equal(routeFiles('coach').length, 64);
+  assert.equal(routeFiles('client').length, 52);
+  assert.ok(['language.tsx', '(app)/settings/language.tsx'].every((r) => routeFiles('coach').includes(r) && routeFiles('client').includes(r)));
   assert.ok(routeFiles('coach').includes('+not-found.tsx'));
   assert.ok(!routeFiles('client').some((r) => r.startsWith('(app)/owner/') || r.endsWith('_layout.tsx')));
   assert.equal(coverage(['coach', 'client']).ok, true);

@@ -1,0 +1,49 @@
+{
+  "title": {
+    "text": "Choose your language",
+    "note": "Title of the first screen of the app, before sign-in. The list of languages is under it.",
+    "fit": "header"
+  },
+  "suggested": {
+    "text": "Suggested",
+    "note": "Label above the languages matched from the phone's own languages (and, in Voltrix, the trainer's invite).",
+    "fit": "row"
+  },
+  "all": {
+    "text": "All languages",
+    "note": "Label above the list of every language, under the search field.",
+    "fit": "row"
+  },
+  "search": {
+    "text": "Search languages",
+    "note": "Placeholder of the search field above the list of languages; also what screen readers say for the field.",
+    "fit": "row"
+  },
+  "none": {
+    "text": "No language matches “{query}”.",
+    "args": { "query": "text" },
+    "note": "Shown when the search finds no language. {query} is what the person typed.",
+    "fit": "body"
+  },
+  "machine": {
+    "text": "Made by machine",
+    "note": "Small badge on a language whose translation was made by machine and not yet checked by a person.",
+    "fit": "chip"
+  },
+  "rowLabel": {
+    "text": "{own}, {name}",
+    "args": { "own": "text", "name": "text" },
+    "note": "What screen readers say for one language in the list: {own} is the language's name in itself (Français), {name} its name in your language (French). Keep {own} first.",
+    "fit": "row"
+  },
+  "continue": {
+    "text": "Continue",
+    "note": "Button under the list on the first screen: keeps the language chosen and goes on to sign-in.",
+    "fit": "button"
+  },
+  "later": {
+    "text": "You can change this later in Settings.",
+    "note": "Under the list on the first screen.",
+    "fit": "body"
+  }
+}

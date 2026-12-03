@@ -105,3 +105,13 @@ first run stopped on 2 December at a usage limit with four fix rounds unfinished
 - F2c: `import { withDatabase } from 'supabase/tests/run.mjs'` (pass `lib: false` to keep the tests schema out of
   `schema.json`). Today the fake accepts unknown columns (a select returns them as null); `strict.mjs` is what changes
   that. `e2e/lib/hooks.mjs` has `missingColumns` and `olderDatabase` for states that need a `42703`.
+
+## Wave 0.2 (started 3 December 2026)
+
+- Base: the commit that adds this entry (its parent is fc57031, wave 0.1 published).
+- Packages, in parallel: F2c, F3, F4, F1d. Owned files checked: no path is listed by two packages (F1d has
+  `i18n/data/**` without `error-map.json`, which is F3's; F2c has `e2e/fake/strict.mjs`, `e2e/tools/{schema,contract}.mjs`,
+  its tests and the loading lines of `e2e/fake/server.mjs`; F4 has the apps' runtime files, `i18n/en/language/`, the
+  smoke suite's language steps and its own suite, screens and fixtures; F3 has the new migration, its SQL test,
+  `raises.mjs`, `error-map.json` and `errors/server.json`). Only F4 changes the apps' `package.json`.
+- Notes for the packages: "Notes for wave 0.2" above.

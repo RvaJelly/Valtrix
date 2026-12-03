@@ -343,20 +343,21 @@ const styles = StyleSheet.create({
   },
   topScrim: {
     position: 'absolute',
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     top: 0,
   },
+  // The title at the start, the buttons at the end (they carry their own 44 wide targets, so less padding there).
   header: {
     position: 'absolute',
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     top: 0,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingLeft: Spacing.gutter,
-    paddingRight: Spacing.two,
+    paddingStart: Spacing.gutter,
+    paddingEnd: Spacing.two,
     paddingBottom: Spacing.two,
   },
   headerButtons: {

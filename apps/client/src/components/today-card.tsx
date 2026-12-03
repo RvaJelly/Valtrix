@@ -472,7 +472,7 @@ const styles = themed(() => ({
     marginTop: Spacing.two,
   },
   row: {
-    paddingLeft: Spacing.gutter,
+    paddingStart: Spacing.gutter,
   },
   rowBody: {
     flexDirection: 'row',
@@ -480,7 +480,7 @@ const styles = themed(() => ({
     gap: Spacing.tight,
     minHeight: 64,
     paddingVertical: 10,
-    paddingRight: Spacing.gutter,
+    paddingEnd: Spacing.gutter,
   },
   rowLine: {
     borderBottomWidth: StyleSheet.hairlineWidth,

@@ -17,6 +17,7 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { align } from '@/i18n/direction';
 import { confirm } from '@/lib/confirm';
 import { clockTime, weekdayDayMonth } from '@/lib/days';
 import { saveError } from '@/lib/errors';
@@ -233,10 +234,10 @@ const styles = themed(() => ({
   },
   note: {
     gap: Spacing.one,
-    paddingLeft: Spacing.tight,
+    paddingStart: Spacing.tight,
     paddingVertical: Spacing.one,
-    borderLeftWidth: 2,
-    borderLeftColor: Colors.borderStrong,
+    borderStartWidth: 2,
+    borderStartColor: Colors.borderStrong,
   },
   exerciseHeader: {
     flexDirection: 'row',
@@ -249,8 +250,9 @@ const styles = themed(() => ({
     gap: Spacing.tight,
     minHeight: 24,
   },
+  // The set's number against its numbers, at the end of its narrow column.
   setNumber: {
     width: 20,
-    textAlign: 'right',
+    textAlign: align('end'),
   },
 }));

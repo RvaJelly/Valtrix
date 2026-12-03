@@ -215,7 +215,7 @@ export default function Nutrition() {
                   icon="chevron-forward"
                   label="Day after"
                   onPress={() => go(shiftDay(day, 1))}
-                  style={{ marginRight: Spacing.two }} // filled circles sit on the edge, not past it
+                  style={{ marginEnd: Spacing.two }} // filled circles sit on the edge, not past it
                 />
               </>
             }
@@ -226,7 +226,7 @@ export default function Nutrition() {
               variant="ghost"
               size="small"
               onPress={() => setPicked(null)}
-              style={{ alignSelf: 'flex-start', marginLeft: -14 }}
+              style={{ alignSelf: 'flex-start', marginStart: -14 }}
             />
           ) : null}
         </View>
@@ -495,9 +495,9 @@ const styles = themed(() => ({
   },
   planPart: {
     gap: 2,
-    marginLeft: Spacing.three,
+    marginStart: Spacing.three,
     paddingVertical: Spacing.tight,
-    paddingRight: Spacing.three,
+    paddingEnd: Spacing.three,
   },
   planLine: {
     borderBottomWidth: StyleSheet.hairlineWidth,

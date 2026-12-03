@@ -2,12 +2,12 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, useWindowDimensions, View } from 'react-native';
 
+import { DirIcon } from '@/components/dir';
 import { Card, IconButton, IconTile, Notice, Section, segmentOn, Skeleton, Text, useDelayed } from '@/components/ui';
 import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { dayMonth, longDate, weekdayLong, weekdayShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { loadBookingInfo } from '@/lib/booking';
-import { Ionicons } from '@/lib/ionicons';
 import {
   addDays,
   blockLength,
@@ -401,7 +401,7 @@ function BlockRow({ block, now, onBook }: { block: Block; now: number; onBook?: 
           <Text variant="footnote" style={{ fontFamily: Fonts.textMedium }}>
             Book
           </Text>
-          <Ionicons name="chevron-forward" size={14} color={Colors.textTertiary} />
+          <DirIcon name="chevron-forward" size={14} color={Colors.textTertiary} />
         </View>
       ) : null}
     </View>

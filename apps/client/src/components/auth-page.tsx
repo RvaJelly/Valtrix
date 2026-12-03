@@ -2,6 +2,7 @@ import type { PropsWithChildren, ReactNode } from 'react';
 import { KeyboardAvoidingView, Linking, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LtrOnly } from '@/components/dir';
 import { Logo } from '@/components/logo';
 import { Button, ErrorText, Text, Title } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
@@ -30,7 +31,9 @@ export function AuthPage({
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Logo style={styles.logo} />
+          <LtrOnly>
+            <Logo style={styles.logo} />
+          </LtrOnly>
           <View style={{ gap: Spacing.tight }}>
             {icon ? (
               <View style={styles.tile}>
@@ -99,8 +102,9 @@ const styles = themed(() => ({
   logo: {
     width: 148,
     alignSelf: 'flex-start',
-    // The image carries the brand kit's clear space; this lines the V up with the text below.
-    marginLeft: -12,
+    // The image carries the brand kit's clear space; this lines the V up with the text below. The logo stays left
+    // to right, where it is in every language (in an LtrOnly, DESIGN 5.4).
+    marginStart: -12,
   },
   tile: {
     width: 56,

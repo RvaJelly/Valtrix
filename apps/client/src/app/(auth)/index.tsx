@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LtrOnly } from '@/components/dir';
 import { InvitePaste } from '@/components/invite-paste';
 import { Logo } from '@/components/logo';
 import { Button, Card, IconTile, Notice, Text, TextLink } from '@/components/ui';
@@ -62,14 +63,17 @@ export default function Welcome() {
   const footer = useRef<View>(null);
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
-      {/* A faint Rising V behind everything: atmosphere without photos. It runs off the right and
-          bottom edges, so no edge of it shows; its own frame clips it, so the page never moves sideways. */}
+      {/* A faint Rising V behind everything: atmosphere without photos. It runs off the end (the right in English)
+          and bottom edges, so no edge of it shows; its own frame clips it, so the page never moves sideways. The V
+          itself never flips. */}
       <View style={styles.watermarkFrame} pointerEvents="none">
         <VMark height={640} mono style={styles.watermark} />
       </View>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.content, wide && styles.contentWide]} {...area}>
         <View onLayout={measure('logo')} style={hidden('logo') && styles.unseen}>
-          <Logo style={styles.logo} />
+          <LtrOnly>
+            <Logo style={styles.logo} />
+          </LtrOnly>
         </View>
         <View style={styles.hero} onLayout={measure('heroTop')}>
           <Text
@@ -135,9 +139,12 @@ export default function Welcome() {
                 <Text variant="label" tone="secondary">
                   Invite code
                 </Text>
-                <Text style={styles.code} testID="welcome-invite-code" selectable>
-                  {formatCode(invite.code)}
-                </Text>
+                {/* An invite code reads left to right in every language (DESIGN 5.4). */}
+                <LtrOnly>
+                  <Text style={styles.code} testID="welcome-invite-code" selectable>
+                    {formatCode(invite.code)}
+                  </Text>
+                </LtrOnly>
               </View>
             </Card>
           ) : broken ? (
@@ -178,14 +185,14 @@ const styles = themed(() => ({
   watermarkFrame: {
     position: 'absolute',
     top: 0,
-    right: 0,
+    end: 0,
     bottom: 0,
-    left: 0,
+    start: 0,
     overflow: 'hidden',
   },
   watermark: {
     position: 'absolute',
-    right: -180,
+    end: -180,
     bottom: -200,
     opacity: Colors.scheme === 'light' ? 0.04 : 0.05,
   },
@@ -209,8 +216,9 @@ const styles = themed(() => ({
   logo: {
     width: 148,
     alignSelf: 'flex-start',
-    // The image carries the brand kit's clear space; this lines the V up with the text below.
-    marginLeft: -12,
+    // The image carries the brand kit's clear space; this lines the V up with the text below. The logo stays left
+    // to right, where it is in every language (in an LtrOnly, DESIGN 5.4).
+    marginStart: -12,
   },
   hero: {
     marginTop: 40,

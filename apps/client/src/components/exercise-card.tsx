@@ -129,7 +129,7 @@ function ExerciseCardView({ exercise, index, unit, locked, current, onChange, on
             icon="information-circle-outline"
             label={`How to do ${exercise.name}`}
             onPress={() => setInfo(true)}
-            style={{ marginRight: -Spacing.two }}
+            style={{ marginEnd: -Spacing.two }}
           />
         ) : null}
       </View>
@@ -555,7 +555,7 @@ const styles = themed(() => ({
   },
   best: {
     flexDirection: 'row',
-    paddingLeft: 28 + Spacing.two,
+    paddingStart: 28 + Spacing.two,
     paddingBottom: Spacing.one,
   },
   current: {
@@ -607,6 +607,6 @@ const styles = themed(() => ({
     flexWrap: 'wrap',
     gap: Spacing.two,
     // A small ghost button pads its label by 14: this lines the label up with the card's text.
-    marginLeft: -14,
+    marginStart: -14,
   },
 }));

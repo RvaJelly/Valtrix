@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, View } from 'react-native';
 
+import { LtrOnly } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { VideoViewer } from '@/components/video-viewer';
 import { Colors, Fonts, Radius, Spacing, themed } from '@/constants/theme';
@@ -51,9 +52,10 @@ export function PlanVideo({ path, label, title }: { path: string; label: string;
             setPlaying(true);
           }}
           style={({ pressed }) => [styles.play, pressed && { opacity: 0.7 }]}>
-          <View style={styles.playIcon}>
-            <Ionicons name="play" size={16} color={Colors.text} style={{ marginLeft: 2 }} />
-          </View>
+          {/* A play button never flips; the nudge centres the triangle by eye. */}
+          <LtrOnly style={styles.playIcon}>
+            <Ionicons name="play" size={16} color={Colors.text} style={{ marginStart: 2 }} />
+          </LtrOnly>
           <Text variant="callout" numberOfLines={2} style={{ flexShrink: 1, fontFamily: Fonts.textMedium }}>
             {label}
           </Text>

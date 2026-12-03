@@ -2175,15 +2175,32 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
 
 // Two refusals with the same code: a Release C refusal (a vt: hint on either side, DESIGN 7.9) must also have the
 // same sentence, hint and details, since the apps read the key from the hint and its values from the details.
+// - The details are compared as the JSON they hold: PostgreSQL writes jsonb_build_object(...)::text as
+//   {"count": 3} and json_build_object as {"count" : 3}, the fake {"count":3}. Details that are not JSON are
+//   compared as text.
+// - The sentences are compared with their apostrophes made straight: the fake writes the catalogue's sentence with
+//   straight ones, a migration may write curly ones, and the apps' lookup reads both alike (raises.mjs lookup).
 export function refusalDifferences(real, fake) {
   const vt = (h) => typeof h === 'string' && h.startsWith('vt:');
   if (!vt(real.hint) && !vt(fake.hint)) return [];
   const show = (v) => (v === null || v === undefined ? 'none' : JSON.stringify(v));
   const out = [];
   if (real.hint !== fake.hint) out.push(`the database refuses with the hint ${show(real.hint)}, the fake with ${show(fake.hint)}`);
-  if ((real.details ?? null) !== (fake.details ?? null)) out.push(`the database refuses with the details ${show(real.details)}, the fake with ${show(fake.details)}`);
-  if (real.message !== fake.message) out.push(`the database refuses with the sentence ${show(real.message)}, the fake with ${show(fake.message)}`);
+  if (!sameDetails(real.details, fake.details)) out.push(`the database refuses with the details ${show(real.details)}, the fake with ${show(fake.details)}`);
+  const straight = (s) => (typeof s === 'string' ? s.replace(/\u2019/g, "'") : s);
+  if (straight(real.message) !== straight(fake.message)) out.push(`the database refuses with the sentence ${show(real.message)}, the fake with ${show(fake.message)}`);
   return out;
+}
+
+function sameDetails(a, b) {
+  if (typeof a === 'string' && typeof b === 'string') {
+    try {
+      return isDeepStrictEqual(JSON.parse(a), JSON.parse(b));
+    } catch {
+      // not JSON on one side: as text
+    }
+  }
+  return (a ?? null) === (b ?? null);
 }
 
 // ---------------------------------------------------------------------------------------------------------------

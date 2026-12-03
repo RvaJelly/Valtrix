@@ -302,12 +302,27 @@ test('refusalDifferences: a Release C refusal (a vt: hint) must have the same se
     'the database refuses with the hint "vt:errors.server.language.invalid", the fake with none',
     'the database refuses with the details "{}", the fake with none',
   ]);
-  assert.deepEqual(refusalDifferences(real, { ...real, message: "That language code isn\u2019t valid." }), [
-    'the database refuses with the sentence "That language code isn\'t valid.", the fake with "That language code isn\u2019t valid."',
+  assert.deepEqual(refusalDifferences(real, { ...real, message: 'That code is not valid.' }), [
+    'the database refuses with the sentence "That language code isn\'t valid.", the fake with "That code is not valid."',
   ]);
+  // A curly apostrophe on one side and a straight one on the other: the apps' lookup reads both alike.
+  assert.deepEqual(refusalDifferences(real, { ...real, message: 'That language code isn\u2019t valid.' }), []);
+  assert.deepEqual(refusalDifferences({ ...real, message: 'That language code isn\u2019t valid.' }, real), []);
   assert.deepEqual(refusalDifferences({ ...real, details: '{"count":1}' }, { ...real, details: '{"count":2}' }), [
     'the database refuses with the details "{\\"count\\":1}", the fake with "{\\"count\\":2}"',
   ]);
+  // The details as the JSON they hold: jsonb's text, json's text and the fake's JSON.stringify carry the same values.
+  const fakeDetails = JSON.stringify({ count: 3, name: 'Thandi' });
+  for (const written of ['{"count": 3, "name": "Thandi"}', '{"count" : 3, "name" : "Thandi"}', '{"name":"Thandi","count":3.0}']) {
+    assert.deepEqual(refusalDifferences({ ...real, details: written }, { ...real, details: fakeDetails }), [], written);
+  }
+  assert.deepEqual(refusalDifferences({ ...real, details: '{"count": 3}' }, { ...real, details: '{"count":"3"}' }), [
+    'the database refuses with the details "{\\"count\\": 3}", the fake with "{\\"count\\":\\"3\\"}"',
+  ]);
+  // Details that are not JSON are compared as text, and none is not '{}'.
+  assert.deepEqual(refusalDifferences({ ...real, details: 'count 3' }, { ...real, details: 'count 3' }), []);
+  assert.equal(refusalDifferences({ ...real, details: 'count 3' }, { ...real, details: 'count  3' }).length, 1);
+  assert.equal(refusalDifferences({ ...real, details: '{}' }, { ...real, details: null }).length, 1);
   // Not Release C on either side: the code is enough (the sentences of older raises are X1's).
   assert.deepEqual(refusalDifferences({ code: '22023', message: 'No such request.' }, { code: '22023', message: 'Request not found.', hint: null }), []);
 });
@@ -386,6 +401,38 @@ test('checkFunctions runs each call on the real function and on the fake, and na
   const second = await checkFunctions(schema, { modules, calls: { set_my_language: calls.set_my_language }, log: (s) => again.push(s), verbose: true });
   assert.deepEqual(second.filter((p) => p.fn), []);
   assert.ok(again.includes('  ok  rpc set_my_language as thandi {"p_locale":"not a tag","p_formats":null,"p_chosen_at":null}: both refuse with 22023, vt:errors.server.language.invalid'), again.join('\n'));
+});
+
+test('refusalDifferences: the details a raise writes with jsonb_build_object or json_build_object are the fake ctx.refuse details', { skip: skipDatabase, timeout: 120_000 }, async () => {
+  const { withDatabase } = await import('../../supabase/tests/run.mjs');
+  // The details as the contract reads them from the database (pg_exception_detail).
+  const sql = `
+create function pg_temp.detail_of(how text) returns text language plpgsql as $f$
+declare v text;
+begin
+  begin
+    if how = 'jsonb' then
+      raise exception 'This pack has % sessions booked or done.', 3
+        using errcode = '22023', hint = 'vt:errors.server.packHasSessions', detail = jsonb_build_object('count', 3, 'name', 'Thandi');
+    end if;
+    raise exception 'This pack has % sessions booked or done.', 3
+      using errcode = '22023', hint = 'vt:errors.server.packHasSessions', detail = json_build_object('count', 3, 'name', 'Thandi');
+  exception when others then
+    get stacked diagnostics v = pg_exception_detail;
+  end;
+  return v;
+end $f$;
+select 'JSONB ' || pg_temp.detail_of('jsonb');
+select 'JSON ' || pg_temp.detail_of('json');
+`;
+  const out = await withDatabase(async (db) => db.psql(sql, { args: ['-A', '-t', '-v', 'ON_ERROR_STOP=1', '-f', '-'] }), { lib: false });
+  assert.equal(out.code, 0, out.stderr);
+  const written = (tag) => out.stdout.split('\n').find((l) => l.startsWith(`${tag} `)).slice(tag.length + 1);
+  assert.equal(written('JSONB'), '{"name": "Thandi", "count": 3}');
+  assert.equal(written('JSON'), '{"count" : 3, "name" : "Thandi"}');
+  const real = { code: '22023', message: 'This pack has 3 sessions booked or done.', hint: 'vt:errors.server.packHasSessions' };
+  const fake = { ...real, details: JSON.stringify({ count: 3, name: 'Thandi' }) };
+  for (const tag of ['JSONB', 'JSON']) assert.deepEqual(refusalDifferences({ ...real, details: written(tag) }, fake), [], tag);
 });
 
 test('plantClockSql: inside the transaction now(), defaults and functions read the time planted; after it, the machine clock again', { skip: skipDatabase, timeout: 120_000 }, async () => {

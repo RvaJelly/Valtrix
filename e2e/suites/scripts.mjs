@@ -465,6 +465,8 @@ async function urduCase(browser, app, origin, { failures, log, fixed }) {
       await page.evaluate(() => (window.__scriptsSuiteMark = true));
       await goInApp(page, `/reel/${ids.reel}`);
       await shows(UR_CAPTION);
+      // Playing, before leaving: a reel left while its play() is pending throws AbortError (media removed).
+      await page.waitForFunction(() => [...document.querySelectorAll('video')].some((v) => !v.paused), null, { timeout: 15000 });
       await goInApp(page, `/stories/${author}`);
       await shows(UR_NAME);
       await goInApp(page, '/settings/language');

@@ -20,8 +20,9 @@ export const rpc = {
         ctx.refuse('errors.server.language.invalid', { hint: true });
       } catch (e) {
         if (e instanceof Refusal) throw e;
-        // i18n/en/errors/server.json comes with F3; until then the refusal carries the key alone.
-        ctx.fail(400, { code: '22023', message: 'errors.server.language.invalid', hint: 'vt:language.invalid' });
+        // i18n/en/errors/server.json comes with F3; until then the refusal carries the key alone, with the hint and
+        // details the migration's raise sends (DESIGN 7.9, 15.4).
+        ctx.fail(400, { code: '22023', message: 'errors.server.language.invalid', details: '{}', hint: 'vt:errors.server.language.invalid' });
       }
     }
     if (p_formats !== null && (typeof p_formats !== 'object' || Array.isArray(p_formats))) {

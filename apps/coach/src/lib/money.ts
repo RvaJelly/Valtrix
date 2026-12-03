@@ -13,10 +13,6 @@ import { numberMarks } from '@/lib/format';
 
 export type Currency = { code: string; name: string; symbol: string };
 
-// South African rand first, then the currencies trainers near and far use most. All twelve have two minor digits in
-// CLDR, and NGN keeps two (decision 22).
-const CODES = 'ZAR NAD BWP USD GBP EUR AUD NZD CAD KES NGN AED'.split(' ');
-
 export const MAX_PRICE_CENTS = 10_000_000;
 
 const text = textOps(tables as unknown as TextTables);
@@ -29,7 +25,7 @@ function symbolIn(f: Formatters, code: string): string {
 }
 
 // A currency's name and symbol are read when shown, so they follow the language and region on screen.
-function currency(code: string): Currency {
+function currency({ code }: { code: string }): Currency {
   return {
     code,
     // The name for one of it, as a sentence names it ("Owed in South African rand"): CLDR's, else the code.
@@ -53,7 +49,7 @@ function knownSymbols(): string[] {
       { locale: 'en', region: 'ZA', hourCycle: 'h23', firstDay: 1, digits: 'latn' },
       text,
     );
-    usualSymbols = CODES.map((code) => symbolIn(za, code).trim());
+    usualSymbols = CURRENCIES.map(({ code }) => symbolIn(za, code).trim());
   }
   return usualSymbols;
 }
@@ -63,10 +59,25 @@ function groupsInTwos(): boolean {
   return /^\P{Nd}*\p{Nd}\P{Nd}+\p{Nd}{2}\P{Nd}+\p{Nd}{3}\P{Nd}*$/u.test(fmt().number(100000));
 }
 
-export const CURRENCIES: Currency[] = CODES.map(currency);
+// South African rand first, then the currencies trainers near and far use most. All twelve have two minor digits in
+// CLDR, and NGN keeps two (decision 22). One entry a line, as store/check.mjs counts them for the store text.
+export const CURRENCIES: Currency[] = [
+  currency({ code: 'ZAR' }),
+  currency({ code: 'NAD' }),
+  currency({ code: 'BWP' }),
+  currency({ code: 'USD' }),
+  currency({ code: 'GBP' }),
+  currency({ code: 'EUR' }),
+  currency({ code: 'AUD' }),
+  currency({ code: 'NZD' }),
+  currency({ code: 'CAD' }),
+  currency({ code: 'KES' }),
+  currency({ code: 'NGN' }),
+  currency({ code: 'AED' }),
+];
 
 export function currencyOf(code: string): Currency {
-  return CURRENCIES.find((c) => c.code === code) ?? currency(code);
+  return CURRENCIES.find((c) => c.code === code) ?? currency({ code });
 }
 
 export function currencySymbol(code: string): string {

@@ -13,7 +13,7 @@ import { fmt, formatPrefs, t } from '@/i18n/runtime';
 
 const DAY_MS = 86_400_000;
 // Marks a right-to-left locale may put around a sign or a number; they are not digits or marks of the number itself.
-const BIDI_MARKS = /[‎‏؜⁦-⁩]/g;
+const BIDI_MARKS = /[\u200e\u200f\u061c\u2066-\u2069]/g;
 
 // Rounds as the helpers always have (Math.round on the scaled value), so the digits shown are today's digits.
 function round(value: number, decimals: number): number {
@@ -45,10 +45,23 @@ export function time24(d: Date): string {
   return fmt().time(d);
 }
 
-// '18:00–19:00'. A range that starts and ends at the same minute shows both ends, as it always has.
+// '18:00–19:00'. A range that starts and ends at the same minute shows both ends, as it always has. On an English
+// 12-hour clock an end at midnight says so, with each end in full: 'midnight – 7:00 am'.
 export function timeRange(a: Date, b: Date): string {
   if (a.getHours() === b.getHours() && a.getMinutes() === b.getMinutes()) return `${time24(a)}–${time24(b)}`;
+  if (saysMidnight(a.getHours(), a.getMinutes()) || saysMidnight(b.getHours(), b.getMinutes())) {
+    return `${time24(a)}${rangeMark()}${time24(b)}`;
+  }
   return fmt().timeRange(a, b);
+}
+
+// What stands between two times that both show in full: the middle of the range from 1 am to 1 pm.
+function rangeMark(): string {
+  const f = fmt();
+  const am = new Date(2000, 0, 1, 1, 0);
+  const pm = new Date(2000, 0, 1, 13, 0);
+  const both = f.timeRange(am, pm);
+  return both.slice(f.time(am).length, both.length - f.time(pm).length);
 }
 
 // 'Friday 9 October', with the year when it isn't this year.

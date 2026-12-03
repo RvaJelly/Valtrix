@@ -21,7 +21,6 @@ mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-10-09T08:00:00.000Z')
 type Row = [name: string, args: unknown[] | null, expected: unknown, now?: string];
 type Change = { name: string; args: unknown[] | null; after: unknown; why: string };
 
-const D = (iso: string) => new Date(iso);
 const MODULES: Record<string, Record<string, unknown>> = { hours };
 
 // What a value is, for comparing: a Date by its instant, a number that is not finite by its name.

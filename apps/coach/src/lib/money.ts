@@ -3,7 +3,11 @@
 // space that never breaks between thousands, cents only when they aren't whole). Clients never see prices.
 
 import { textOps, type TextTables } from '@/i18n/generated/core/index';
+import { createFormatters } from '@/i18n/generated/core/format/index';
+import type { FormatPack, Formatters } from '@/i18n/generated/core/types';
+import regions from '@/i18n/generated/data/regions.json';
 import tables from '@/i18n/generated/data/text-tables.json';
+import { en } from '@/i18n/generated/en';
 import { fmt, t } from '@/i18n/runtime';
 import { numberMarks } from '@/lib/format';
 
@@ -11,12 +15,18 @@ export type Currency = { code: string; name: string; symbol: string };
 
 // South African rand first, then the currencies trainers near and far use most. All twelve have two minor digits in
 // CLDR, and NGN keeps two (decision 22).
-const CODES = ['ZAR', 'NAD', 'BWP', 'USD', 'GBP', 'EUR', 'AUD', 'NZD', 'CAD', 'KES', 'NGN', 'AED'];
+const CODES = 'ZAR NAD BWP USD GBP EUR AUD NZD CAD KES NGN AED'.split(' ');
 
 export const MAX_PRICE_CENTS = 10_000_000;
 
 const text = textOps(tables as unknown as TextTables);
-const BIDI_MARKS = /[‎‏؜⁦-⁩]/g;
+const BIDI_MARKS = /[\u200e\u200f\u061c\u2066-\u2069]/g;
+
+// A currency's symbol as the formatters show amounts, with the space that separates it from the number ("R",
+// "KSh ", " \u20ac").
+function symbolIn(f: Formatters, code: string): string {
+  return f.money(0, code).replace(BIDI_MARKS, '').replace(f.number(0), '').replace(/[\u00a0\u202f]/g, ' ');
+}
 
 // A currency's name and symbol are read when shown, so they follow the language and region on screen.
 function currency(code: string): Currency {
@@ -26,13 +36,31 @@ function currency(code: string): Currency {
     get name() {
       return fmt().currencyName(code, 1);
     },
-    // The symbol as amounts show it, with the space that separates it from the number ("R", "KSh ").
     get symbol() {
-      const f = fmt();
-      const zero = f.number(0);
-      return f.money(0, code).replace(BIDI_MARKS, '').replace(zero, '').replace(/[  ]/g, ' ');
+      return symbolIn(fmt(), code);
     },
   };
+}
+
+// The symbols price fields have always read ("R", "N$", "KSh"), English region ZA's: a price typed with one still
+// reads in any language (design-worldwide 4.5, parseMoney keeps its rules).
+let usualSymbols: string[] | null = null;
+function knownSymbols(): string[] {
+  if (!usualSymbols) {
+    const za = createFormatters(
+      en.format as FormatPack,
+      regions,
+      { locale: 'en', region: 'ZA', hourCycle: 'h23', firstDay: 1, digits: 'latn' },
+      text,
+    );
+    usualSymbols = CODES.map((code) => symbolIn(za, code).trim());
+  }
+  return usualSymbols;
+}
+
+// Whether the format locale groups digits in twos before the last three, as Indian numbers are written ("1,00,000").
+function groupsInTwos(): boolean {
+  return /^\P{Nd}*\p{Nd}\P{Nd}+\p{Nd}{2}\P{Nd}+\p{Nd}{3}\P{Nd}*$/u.test(fmt().number(100000));
 }
 
 export const CURRENCIES: Currency[] = CODES.map(currency);
@@ -72,7 +100,7 @@ export function parseMoney(typed: string, currency = 'ZAR'): { cents: number | n
   let s = text.plain(typed).replace(BIDI_MARKS, '').trim().replace(/\s/g, '');
   if (!s) return { cents: null, error: null };
   // A symbol or code before or after the amount ("R", "$", "ZAR", "KSh", "400 €").
-  const leads = [currency, currencySymbol(currency), ...CURRENCIES.map((c) => c.symbol.trim())]
+  const leads = [currency, currencySymbol(currency), ...CURRENCIES.map((c) => c.symbol.trim()), ...knownSymbols()]
     .map((x) => x.replace(/\s/g, ''))
     .filter((x) => x && !/\d/.test(x));
   for (const lead of leads) {
@@ -104,9 +132,11 @@ export function parseMoney(typed: string, currency = 'ZAR'): { cents: number | n
   } else if (marks.length) {
     const mark = marks[0];
     if (marks.length > 1) {
-      // "1,250,000": thousands only when every group after the first has three digits.
+      // "1,250,000": thousands only when every group after the first has three digits; "1,00,000" too where the
+      // format locale groups digits so (Indian English, Hindi).
       const parts = s.split(mark);
-      if (parts.slice(1).every((p) => p.length === 3)) normal = parts.join('');
+      const inTwos = parts.length > 2 && parts.slice(1, -1).every((p) => p.length === 2) && parts.at(-1)?.length === 3;
+      if (parts.slice(1).every((p) => p.length === 3) || (inTwos && groupsInTwos())) normal = parts.join('');
       else return unclear;
     } else {
       const [whole, part] = s.split(mark);
@@ -130,7 +160,7 @@ export function parseMoney(typed: string, currency = 'ZAR'): { cents: number | n
 // grouped as amounts read everywhere else ("2 000"), with a plain space in a field; parseMoney ignores it.
 export function moneyInput(cents: number | null): string {
   if (cents == null) return '';
-  return amount(cents).replace(/[  ]/g, ' ');
+  return amount(cents).replace(/[\u00a0\u202f]/g, ' ');
 }
 
 // The price a new booking gets: the client's own, else the usual one.
@@ -145,5 +175,6 @@ export function priceFor(
 // "R400", or "Free" for 0, in rows; totals show R0 through formatMoney.
 export function priceLabel(cents: number | null, currency: string): string | null {
   if (cents == null) return null;
-  return cents === 0 ? t('format.app.money.free') : formatMoney(cents, currency);
+  if (cents === 0) return t('format.app.money.free');
+  return formatMoney(cents, currency);
 }

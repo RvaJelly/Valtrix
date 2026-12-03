@@ -45,12 +45,23 @@ function cleaned(typed: string): string {
   return digits.startsWith('00') ? `+${digits.slice(2)}` : digits;
 }
 
+function valid(number: PhoneNumber | undefined): PhoneNumber | null {
+  if (!number || !number.isValid()) return null;
+  // A South African number has 9 digits after +27, as Voltrix has always required: libphonenumber also takes the
+  // short service numbers from 8 ("082 1234"), which nobody can be called or sent a WhatsApp on.
+  if (number.countryCallingCode === '27' && number.nationalNumber.length !== 9) return null;
+  return number;
+}
+
 function parsed(typed: string | null | undefined, country: string | null | undefined): PhoneNumber | null {
   if (!typed) return null;
   const clean = cleaned(typed);
   if (!clean.replace('+', '')) return null;
-  const number = parsePhoneNumberFromString(clean, countryCode(country));
-  return number && number.isPossible() ? number : null;
+  const number = valid(parsePhoneNumberFromString(clean, countryCode(country)));
+  if (number || clean.startsWith('+') || clean.startsWith('0') || clean.length < 11) return number;
+  // Eleven digits or more that are no number of the default country: an international number written without its
+  // "+" ("447700900123"), as Voltrix has always read one.
+  return valid(parsePhoneNumberFromString(`+${clean}`));
 }
 
 // The calling code of a region ('27' for ZA, '1' for US), or null for a region with none.
@@ -58,7 +69,7 @@ export function callingCode(country: string): string | null {
   return REGIONS[country.trim().toUpperCase()]?.calling ?? null;
 }
 
-// A typed number, or null when it cannot be a phone number: too short or too long for its country, or no country
+// A typed number, or null when it cannot be a phone number: not a number its country gives out, or no country
 // code where the default country cannot supply one.
 export function readPhone(typed: string | null | undefined, country: string | null | undefined): Phone | null {
   const number = parsed(typed, country);

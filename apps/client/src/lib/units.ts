@@ -144,7 +144,7 @@ export function rangeLabel(min: number, max: number, decimals: number, unit: str
   // The small nudge keeps floating point noise (78.69999…) from rounding the wrong way.
   const low = Math.ceil(min * factor - 1e-9) / factor;
   const high = Math.floor(max * factor + 1e-9) / factor;
-  return `${formatNumber(low, decimals)}–${formatNumber(high, decimals)}${unit ? ` ${unit}` : ''}`;
+  return `${formatNumber(low, decimals)}–${formatNumber(high, decimals)}${unit ? `\u00a0${unit}` : ''}`;
 }
 
 // "45 s", "90 s", "2 min", "2:30 min": short enough for a small box on any phone.

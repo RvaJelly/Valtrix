@@ -96,7 +96,8 @@ export function normaliseHours(ranges: HoursRange[]): HoursRange[] {
 // One day's hours: "06:00–12:00, 16:00–19:00", or "Closed".
 export function dayHours(ranges: HoursRange[], day: number): string {
   const mine = normaliseHours(ranges).filter((r) => r.day === day);
-  return mine.length ? fmt().list(mine.map((r) => rangeText(r.from, r.to)), 'unit') : t('format.app.hours.closed');
+  if (!mine.length) return t('format.app.hours.closed');
+  return fmt().list(mine.map((r) => rangeText(r.from, r.to)), 'unit');
 }
 
 // The week in one line: "Mon–Fri 06:00–10:00 · Sat 08:00–12:00", or "Closed every day". Days in a row
@@ -119,7 +120,8 @@ export function hoursSummary(ranges: HoursRange[]): string {
     parts.push(`${span} ${text[i]}`);
     i = j + 1;
   }
-  return parts.length ? parts.join(' · ') : t('format.app.hours.closedEveryDay');
+  if (!parts.length) return t('format.app.hours.closedEveryDay');
+  return parts.join(' · ');
 }
 
 // A length of time in words for the booking rules: '30 min', '1 hour', '12 hours', '1 day', '2 weeks'.

@@ -115,9 +115,11 @@ describe('the picker’s suggestions', () => {
     assert.deepEqual(suggestions(['en-ZA'], LISTED, 'af'), ['af', 'en']);
   });
 
-  test('hidden languages and pseudo-locales are not matched from a region tag', () => {
+  test('hidden languages are not matched; a pseudo-locale only by its exact tag, in its place', () => {
     assert.deepEqual(suggestions(['he-IL', 'en-ZA'], LISTED), ['en']);
-    assert.deepEqual(suggestions(['en-XA'], LISTED), ['en', 'en-XA']);
+    assert.deepEqual(suggestions(['en-XA'], LISTED), ['en-XA']);
+    assert.deepEqual(suggestions(['en-ZA', 'ar-XB'], LISTED), ['en', 'ar-XB']);
+    assert.deepEqual(suggestions(['ar-EG'], LISTED), ['ar']);
   });
 });
 

@@ -4,7 +4,7 @@
 //
 // Pure: no `@/`, React Native or Expo imports, so Node tests it (tests/language-storage.test.ts). The provider
 // (provider.tsx) reads and writes AsyncStorage and the account and calls these functions. The same file in both apps.
-import { matchLocale, matchLocales } from './generated/core/locale';
+import { matchLocale } from './generated/core/locale';
 import type { FormatPrefs, Weekday } from './generated/core/types';
 
 // AsyncStorage keys. `voltrix.language` is separate from `valtrix.settings`: old builds never read or write it, and an
@@ -128,16 +128,22 @@ function publicCodes(listed: readonly Listed[]): string[] {
 }
 
 // The picker's Suggested (§2.2): the invite's language first (client app), then up to three languages matched from
-// the device's languages, in order. Pseudo-locales come only from an exact tag (a test phone set to en-XA).
+// the device's languages, in order (exact tag first, then language plus script, then language alone). A pseudo-locale
+// is matched only by its exact tag (a test phone or browser set to en-XA), and never from another tag.
 export function suggestions(device: readonly string[], listed: readonly Listed[], invite?: string | null): string[] {
   const out: string[] = [];
-  const all = listed.map((l) => l.code);
+  const codes = publicCodes(listed);
   if (invite) {
-    const m = matchLocale(invite, publicCodes(listed));
+    const m = matchLocale(invite, codes);
     if (m) out.push(m);
   }
-  for (const code of matchLocales(device, publicCodes(listed), 3)) if (out.indexOf(code) < 0) out.push(code);
-  for (const tag of device) if (pseudoCode(tag, listed) && all.indexOf(tag) >= 0 && out.indexOf(tag) < 0) out.push(tag);
+  const fromDevice: string[] = [];
+  for (const tag of device) {
+    if (fromDevice.length >= 3) break;
+    const m = pseudoCode(tag, listed) ? tag : matchLocale(tag, codes);
+    if (m !== null && fromDevice.indexOf(m) < 0) fromDevice.push(m);
+  }
+  for (const code of fromDevice) if (out.indexOf(code) < 0) out.push(code);
   return out;
 }
 

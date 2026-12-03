@@ -2,7 +2,34 @@
 
 Package F1c of wave 0.1 (PLAN.md "#### F1c."), branch `worldwide-f1c`, base `e074a3f`.
 
-Handover commit (all checks passed on it): `d18e9c5c2296fb977292c1af9e1e6e78ad12234d`.
+Handover commit (all checks passed on it): `16887f0f7cba0d3a9626a3f0b99776b9313f71c2`. It replaces the first
+handover `d18e9c5`, after the review fixes below.
+
+## Review fixes
+
+Each finding was checked on today's code before it was fixed. All seven were right.
+
+| Finding | Fix | Effect on today's code |
+|---|---|---|
+| 1 (blocking). Words with spaces around them (`' and '`, `' at '`) passed as codes, because the code-shape test ran on the trimmed value. | `judge()` runs `codeShaped()` and `strongCode()` on the untrimmed value. The trimmed value is still used for brands, keys, colours, CSS, paths and URLs. | +5 no-literal-text: coach `lib/sessions.ts:88`, `clients/[id]/index.tsx:257`, `clients/[id]/money.tsx:59`, `give-program-sheet.tsx:439` and `(tabs)/index.tsx:401`. +1 more: `'KSh '` in coach `lib/money.ts:18`. |
+| 2 (blocking). Everything under `as const` was taken as a code, so no array under it was ever checked. | `as const` no longer ends the climb in `slotOf()`. The place beyond it decides. Where that place says nothing (a `.map()` receiver, an unnamed return), it counts as a code place: a code-shaped value (`'protein'`) is still exempt, and anything else is text. Other assertions (`as Mode`) work as before. | +20: coach `lib/specialties.ts` (17) and `client-nutrition.tsx:225-227` (3). |
+| 3 (blocking). no-concat-text did not see a `Text` run inside a conditional (`{optional ? <Text> (optional)</Text> : null}`). | In `childKinds()`, a JSX-valued expression whose branches (through `?:`, `&&`, `\|\|` and `??`) can give a `*Text` element counts as a run. | +3 no-concat-text: coach and client `components/ui.tsx:409`, and client `app/(app)/habits.tsx:390`. |
+| 4 (minor). Hand-made formats in code places were not flagged. | All three widenings the reviewer suggested, each checked against the whole tree:<br>- `ago`, `relative` and `compact` are text function words.<br>- An object held by a text-named variable makes its nested values text, unless a written type says they are codes (`const message: Message`, `Record<string, ReportReason>`).<br>- A template literal with holes in a code place needs a strong code mark.<br>For that last one, names whose last word is `key` and storage methods on any object are now exempt. Without that, it would flag four storage keys in `lib/supabase.ts`. | +18 for `timeAgo`, `compactCount`, `relative` and `ago` in both apps. +17 for `SPOKEN` in coach `lib/money.ts` and `'No-shows'` in coach `lib/needs-you.ts:40`. +1 for `` `${one}s` `` in coach `lib/needs-you.ts:84`. |
+| 5 (minor). no-plural-ternary did not follow a number test through a boolean constant (`const one = a + b === 1; ... one ? 'ends' : 'end'`). | Constants are recorded per scope when their value is true-or-false and holds a comparison that reads a number. Reading such a constant then counts as reading a number. A bare count under `!` (`!clients`) does not make one. A plural ending (`'s'`, `'es'`) chosen by a number is text in any place (`count > 1 && 's'`). | +12 no-plural-ternary. Each is a test the rule already flags when it is written inline: `give-program-sheet.tsx:441`, `lengths-sheet.tsx:52`, both `day-summary.tsx` (2 each), client `settings/privacy.tsx` (2), coach `clients/[id]/money.tsx:207`, coach `workouts/[id].tsx` (2), client `(tabs)/nutrition.tsx:446`. |
+| 6 (minor). Two forms were missed: `const { I18nManager } = require('react-native')`, and an aliased StyleSheet. | `I18nManager` is flagged in a destructured `require('react-native')`. StyleSheet is found under its local names (`import { StyleSheet as SS }`, `const { StyleSheet: S } = require(...)`) and as `RN.StyleSheet`, for no-static-fonts and for the style places of no-literal-text. | None. Today's code uses neither form. |
+| 7 (minor). The differences from DESIGN should be recorded. | They are listed under "For the conductor" below, each with its reason, because `TRAINS.md` and `DESIGN.md` belong to the conductor.<br>On new files the decision is to keep DESIGN 10.3 as written: a new file may have no count at all, `i18n-ignore` included. `--check` now says this in its message when a new file's only count is an `i18n-ignore`. | None. |
+
+- **New RuleTester cases** cover every fix:
+  - `names.join(' and ')`, `f(x, ' at ')`, `['Overview', 'Plan and money'] as const` and `['Saved', 'Sent'] as const`
+  - the nutrition labels, `timeAgo`, `compactCount`, `relative`, `SPOKEN` and `` `${one}s` ``
+  - the `as const` codes, storage keys, and typed holders that stay valid
+  - `one ? 'ends' : 'end'` through a constant, `count > 1 && 's'`, and `!clients` not followed
+  - the `?:` and `&&` runs inside a Text, and the forms that stay valid
+  - the destructured `require` of I18nManager
+  - the aliased, required and `RN.` StyleSheet
+- **Sample 2** (`sample-row.tsx`) gained one case for each blocking fix, with its hand count: no-literal-text 17, no-plural-ternary 4, no-concat-text 2. So the scanner-equals-ESLint test covers them too.
+- **Planted checks:** the planted `n.join(' and ')` and `['Saved', 'Sent'] as const` from the review now fail `literals.mjs --check` (exit 1, `no-literal-text 14 -> 17`).
+- **Today's tree:** across all of it, the fixes add 77 findings and remove none.
 
 ## What changed
 
@@ -29,7 +56,7 @@ Handover commit (all checks passed on it): `d18e9c5c2296fb977292c1af9e1e6e78ad12
   - the six rules
   - `i18n-ignore` comments
   - `eslint-disable` comments that name a `voltrix/` rule
-  
+
   Its modes:
 
   | Mode | What it does |
@@ -44,10 +71,10 @@ Handover commit (all checks passed on it): `d18e9c5c2296fb977292c1af9e1e6e78ad12
   | `--json` | The counts per file, as JSON. |
   | `--root` and `--baseline` | Point at another tree or baseline. The tests use them. |
 
-- **`i18n/literals-baseline.json`**: the first version, written with `--init`.
-  - 356 of the 480 files in scope have counts.
-  - Totals: no-literal-text 5805, no-plural-ternary 216, no-concat-text 147, no-top-level-t 0, no-physical-sides 313, no-static-fonts 8, i18n-ignore 0, eslint-disable 0.
-  - `expo lint` reports the same total: 3819 warnings in coach and 2670 in client, together 6489, the sum of the six rule counts.
+- **`i18n/literals-baseline.json`**: the first version, written with `--init` (deleted and rewritten after the review fixes).
+  - 357 of the 480 files in scope have counts.
+  - Totals: no-literal-text 5867, no-plural-ternary 228, no-concat-text 150, no-top-level-t 0, no-physical-sides 313, no-static-fonts 8, i18n-ignore 0, eslint-disable 0.
+  - `expo lint` reports the same total: 3880 warnings in coach and 2686 in client, together 6566, the sum of the six rule counts.
   - The file also lists each file's `i18n-ignore` lines with their reasons. There are none yet; these are the "listed i18n-ignore lines" of DESIGN 10.3.
 - **`i18n/tools/provenance.mjs`**: `--base <commit> --files <paths or globs>... [--changes <file>...] [--head <commit>] [--json]` (DESIGN 12.1).
   - **Texts it checks:** every `text` in `i18n/en/**/*.json` that is new or different from the base. These are read from the working tree, or from `--head`.
@@ -94,27 +121,28 @@ Handover commit (all checks passed on it): `d18e9c5c2296fb977292c1af9e1e6e78ad12
     - regular expressions
     - keys of `t()` and `<T k>`
     - `console.*` arguments
-    - types and `as const`-typed values
+    - types, and values asserted to a code type (`as Mode`). `as const` is not one of these: the place beyond it decides.
     - a line with `// i18n-ignore: <reason>`, on the same line or alone on the line before; JSX `{/* */}` counts
   - **Not text by value:** the brand names, wherever they stand.
   - The inventory patterns are all caught: `setError`, `return`, `throw new Error`, `plainError` fallbacks, `headerBackTitle`, `tabBarAccessibilityLabel`, and module constants such as `CHANNEL_NAMES`.
 - **no-plural-ternary**: a conditional or `&&` whose test reads a number, with a branch that is a text or a `t()` call. Reading a number means:
   - a comparison with a number, `.length`, `.size` or a count-named value, or
-  - a bare count, including under `!`.
+  - a bare count, including under `!`, or
+  - a constant whose true-or-false value holds such a comparison (`const one = a + b === 1`).
 - **no-concat-text**: each of these:
   - a `+` chain or a template literal holding a translated text; variables holding `t()` results are followed within a function
   - JSX children of one element that mix a `t()` result with letters, punctuation, another `t()`, an expression or a run
   - an expression next to letters
-  - `Text` runs side by side inside a `*Text` element
+  - `Text` runs side by side inside a `*Text` element, including a run inside a conditional (`{x && <Text>...</Text>}`)
   - `.join()` on an array holding a `t()` result, including one built with `.push`
   - a `t()` result passed in the arguments of `t()` or in `<T args>`
 - **no-top-level-t**: `t()`, `t.plain()`, `x.t()` or `x.t.plain()` outside any function. A static class property counts as top level.
 - **no-physical-sides**:
   - the 14 physical style keys, each with its logical replacement in the message; shorthand properties too
   - `textAlign` with `'left'` or `'right'`, through conditionals
-  - `I18nManager` imports, and `.I18nManager` reads
+  - `I18nManager` imports, destructured `require('react-native')`, and `.I18nManager` reads
   - A first line `// voltrix: ltr-only, <reason>` opts the file out of the side keys and `textAlign`, but not out of `I18nManager`.
-- **no-static-fonts**: `Fonts.*` and `Type.*` inside `StyleSheet.create(...)`.
+- **no-static-fonts**: `Fonts.*` and `Type.*` inside `StyleSheet.create(...)`, under any local name of StyleSheet (an import alias, a destructured `require`, `RN.StyleSheet`).
 
 ## Readings where the spec left a choice
 
@@ -127,10 +155,22 @@ Each was chosen to fit DESIGN, and each is tested.
    - DESIGN 10.2 counts "every literal with letters" outside the listed places. Read literally, that would flag `variant="primary"`, `setMode('edit')` and `tone = 'warning'`.
    - PLAN extraction step 5 allows `i18n-ignore` only for text that is not language, so those codes must not be findings.
    - The walker therefore reads each value's place:
-     - **Text places:** JSX text; props, keys and variables named as text (`title`, `label`, `accessibilityLabel`, `placeholder`, `*Hint`, `*Words` and the like); toasts, alerts, confirms, `set*Error` and similar setters; `Error` constructors; the second argument of `plainError`; `+` and template pieces; returns of functions named for text (`labelFor`, `formatX`, `describe*`). Here every literal with letters is a finding.
-     - **Code places:** other props, other arguments, other variables. Here a "code-shaped" value is not a finding: printable ASCII with no space that is not a single Capitalised or ALLCAPS word.
-   - `'Today'`, `'Calls'` and any sentence are still findings in code places. These are the module constants and returns of the inventories.
-   - A word and its plural as the two branches of a number test (`'set'` and `'sets'`) are text anywhere.
+     - **Text places:**
+       - JSX text
+       - props, keys and variables named as text (`title`, `label`, `accessibilityLabel`, `placeholder`, `*Hint`, `*Words` and the like)
+       - the values of an object held by a text-named variable or key (`SPOKEN`), unless a written type says they are codes
+       - toasts, alerts, confirms, `set*Error` and similar setters
+       - `Error` constructors, and the second argument of `plainError`
+       - `+` and template pieces
+       - returns of functions named for text: `labelFor`, `formatX`, `describe*`, and the relative-time and compact-number helpers (`timeAgo`, `relative`, `compactCount`)
+
+       Here every literal with letters is a finding.
+     - **Code places:** other props, other arguments, other variables, and values under `as const` where nothing else says what they are. Here a "code-shaped" value is not a finding: printable ASCII with no space, spaces around it included, that is not a single Capitalised or ALLCAPS word. A template literal with holes needs a code mark here (`_ . : / @ # =`, a digit, an inner capital and the like), so `` `${n}m` `` and `` `${one}s` `` are findings.
+   - `'Today'`, `'Calls'`, `' and '` and any sentence are still findings in code places. These are the module constants and returns of the inventories.
+   - Text anywhere:
+     - a word and its plural as the two branches of a number test (`'set'` and `'sets'`)
+     - a plural ending chosen by a number (`count > 1 && 's'`)
+   - **Hand-made formats the reading still misses:** a bare unit or word returned by a function with no text word in its name, and currency symbols with no space (`symbol: 'N$'`). They fit the code shape. F5 rebuilds `lib/format.ts`, `lib/money.ts` and `lib/units.ts` on `fmt()`, and the inventory lists them.
 3. **More values that are never text**, wherever they stand:
    - catalogue keys
    - colours
@@ -141,9 +181,11 @@ Each was chosen to fit DESIGN, and each is tested.
    - request `headers`
    - two- and three-letter ISO codes under `code`, `country` or `currency` names
    - HTML token attributes (`allow`, `rel`, `autoComplete` and the like)
+   - values of variables, props and keys whose last word is `key` (`LOGIN_KEY`, `sortKey`), and arguments of the storage methods (`getItem`, `multiRemove` and the like) on an object of any name
 4. **`i18n-ignore` in `--check` and `--write`.**
    - In one file, the `i18n-ignore` count may rise only when no-literal-text falls at least as much: their sum may not rise. Every other count may only fall.
    - Without this, no package could ever add the ignores PLAN extraction step 5 asks for, because `--write` refuses raises.
+   - A new file may have no count at all, an `i18n-ignore` included, as DESIGN 10.3 says. An ignore takes the place of a counted literal, and a new file has none, so a new file would be the one place an ignore could come on top. `--check` says so in its message.
 5. **A bare `eslint-disable`**, with no rule list, silences the voltrix rules too, so it is counted. `/* eslint voltrix/...: off */` configuration comments are counted as well.
 6. **The scanner ignores disable comments.**
    - It counts a finding even where an `eslint-disable` comment silences it in ESLint, and it counts the comment.
@@ -163,14 +205,14 @@ Each was chosen to fit DESIGN, and each is tested.
 
 ## Checks
 
-All of these ran on the handover commit `d18e9c5`.
+All of these ran on the handover commit `16887f0`.
 
 | Check | Command | Result | Time |
 |---|---|---|---|
-| Tests | `node --test --test-concurrency=2 'i18n/tests/**/*.test.*'` | pass: 133 tests, 25 suites, 0 failures | 2.9 s |
-| Lint, coach | `npx expo lint` in `apps/coach` | exit 0: 0 errors, 3819 warnings (all `voltrix/*`) | 29.0 s |
-| Lint, client | `npx expo lint` in `apps/client` | exit 0: 0 errors, 2670 warnings (all `voltrix/*`) | 26.4 s |
-| Literal counts | `node i18n/tools/literals.mjs --check` | pass: 480 files in scope, no count above the baseline | 1.6 s |
+| Tests | `node --test --test-concurrency=2 'i18n/tests/**/*.test.*'` | pass: 155 tests, 25 suites, 0 failures | 3.0 s |
+| Lint, coach | `npx expo lint` in `apps/coach` | exit 0: 0 errors, 3880 warnings (all `voltrix/*`) | 34.2 s |
+| Lint, client | `npx expo lint` in `apps/client` | exit 0: 0 errors, 2686 warnings (all `voltrix/*`) | 27.7 s |
+| Literal counts | `node i18n/tools/literals.mjs --check` | pass: 480 files in scope, no count above the baseline | 1.5 s |
 | Contract (extra) | `node apps/coach/node_modules/typescript/bin/tsc -p i18n/tsconfig.json` | pass (the P0 contract check still holds) | 0.3 s |
 
 About these runs:
@@ -187,13 +229,14 @@ About these runs:
   - **`i18n-ignore`:** on the line, on the line before, and in JSX. Without a reason, or too far away, it does not count.
   - **Scope exclusions:** the owner centre (three of its patterns), `src/i18n` and `legal-content.ts`.
   - **The ltr-only comment:** with a reason, without one, not on the first line, and with `I18nManager`.
+  - **The review's cases:** see "Review fixes" above.
 - **The apps' configs** are identical and load the plugin with the six rules at `warn` on the scope's files and ignores.
 - **Scanner counts on the five samples** equal the hand counts in the test, file by file and rule by rule. Sample 1 also has its finding lines and its ignore checked.
-- **Scanner and ESLint report the same places** (rule, start and end line and column) on all five samples. On the real tree both give 6489.
+- **Scanner and ESLint report the same places** (rule, start and end line and column) on all five samples. On the real tree both give 6566.
 - **Scanner behaviour:**
   - The byte order mark is handled like ESLint.
   - `--init` writes only the first baseline.
-  - `--check` passes on no change. It fails on a raised count, a new file with counts, a new `eslint-disable`, and an `i18n-ignore` on top of a literal; it passes an `i18n-ignore` in place of one.
+  - `--check` passes on no change. It fails on a raised count, a new file with counts (an `i18n-ignore` line alone included), a new `eslint-disable`, and an `i18n-ignore` on top of a literal; it passes an `i18n-ignore` in place of one.
   - `--write` lowers counts, drops gone files and refuses raises.
   - `--check --zero`, `--file` and `--keys` behave as described above.
 - **The committed baseline** is well formed.
@@ -201,7 +244,7 @@ About these runs:
   - a screen: an `Alert`, a plural ternary, a nested-`Text` sentence, a template, a quoted label and `&nbsp;`
   - a `.web` file
   - a migration
-  
+
   The change adds ten catalogue texts, all found. The tests then cover:
   - an invented text, a changed apostrophe and a changed old key, which fail
   - an english-changes file listing by key and by `after`, which then passes
@@ -220,9 +263,23 @@ None. No user-visible text changed, and there is no english-changes file.
 
 ## For the conductor
 
-- **Scope:** `scope.cjs` leaves out `apps/*/src/components/legal/legal-content.ts` (reading 1). DESIGN 10.1 could name it next to the owner centre.
-- **`i18n-ignore` in `--check` and `--write`:** reading 4 means `--write` records a raised `i18n-ignore` count when no-literal-text fell at least as much in the same file.
-- **New files:** a new file with any count, including only an `i18n-ignore` line, fails `--check` (DESIGN 10.3, "a new file has any"). A package that needs an `i18n-ignore` in a file it creates cannot pass. If that comes up, allowing `i18n-ignore`-only counts in new files is a one-line change in `compare()`.
+- **Differences from DESIGN to record in `TRAINS.md`** (PLAN conductor step 5), or to write into DESIGN 10.1 and 10.3. Each one has its reason:
+  1. **`scope.cjs` leaves out `apps/*/src/components/legal/legal-content.ts`**, which DESIGN 10.1 does not list.
+     - It is the generated binding English (DESIGN 8.1), and PLAN rule 5 forbids touching it.
+     - So its literals could never reach the zero FZ-lock asks for (reading 1).
+  2. **In `compare()`, `--check` and `--write` let a file's `i18n-ignore` count rise when its no-literal-text falls at least as much.** DESIGN 10.3 says `--write` refuses to raise any count.
+     - Without this, no package could add the ignores PLAN extraction step 5 asks for (reading 4).
+  3. **A new file whose only count is an `i18n-ignore` line fails `--check`, as DESIGN 10.3 says.** This was kept on purpose (reading 4).
+     - App tests live in `apps/*/tests/`, outside the scope, so a new file needing an ignore should be rare.
+     - A package that meets the case keeps the line in the file it came from.
+     - If the design should allow it, the change is one condition in `compare()`: let a new file through when every count it has is `i18n-ignore`.
+  4. **no-static-fonts also counts `Type.*`**, because DESIGN 6.2's `applyScript` rebuilds `Type` like `Fonts` (reading 7). Today all 8 findings are `Fonts.*`.
+  5. **A bare `eslint-disable`**, with no rule list, is counted, because it silences the voltrix rules too (reading 5).
+  6. **no-literal-text reads a value's place beyond the list in DESIGN 10.2.** A code-shaped value in a code place is not text, and more shapes and names are never text (readings 2 and 3). Otherwise every `variant="primary"` would need an `i18n-ignore`, which PLAN extraction step 5 forbids for codes.
+- **Baseline growth from the review:** the rewritten baseline has 77 more findings than the first: no-literal-text +62, no-plural-ternary +12, no-concat-text +3.
+  - Each one was read by hand. Each is English the person sees or hears, or a text chosen by a number.
+  - None of the first baseline's findings went away.
+  - The largest additions are coach `lib/specialties.ts` (17, a file the first baseline did not list) and coach `lib/money.ts` (`SPOKEN`, 16).
 - **For F1a's `check.mjs`:** `node i18n/tools/literals.mjs --keys` prints `{ "keys": [{ "key", "file", "line", "dynamic"? }] }`. Today it lists no keys, because the apps call no `t()` yet.
 - **For FZ-lock:** use `node i18n/tools/literals.mjs --check --zero`.
 - **For extraction packages:**

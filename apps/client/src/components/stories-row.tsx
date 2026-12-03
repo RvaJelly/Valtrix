@@ -136,7 +136,7 @@ const styles = themed(() => ({
   },
   plus: {
     position: 'absolute',
-    right: 0,
+    end: 0,
     top: OUTER - 22,
     width: 24,
     height: 24,

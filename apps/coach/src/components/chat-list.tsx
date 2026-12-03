@@ -198,7 +198,7 @@ const styles = themed(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.tight,
-    paddingLeft: Spacing.gutter,
+    paddingStart: Spacing.gutter,
   },
   // The hairline starts where the name starts.
   body: {
@@ -208,7 +208,7 @@ const styles = themed(() => ({
     justifyContent: 'center',
     gap: 2,
     paddingVertical: Spacing.tight,
-    paddingRight: Spacing.gutter,
+    paddingEnd: Spacing.gutter,
   },
   line: {
     borderBottomWidth: StyleSheet.hairlineWidth,
@@ -229,7 +229,7 @@ const styles = themed(() => ({
     height: 20,
     borderRadius: 10,
     paddingHorizontal: 6,
-    marginLeft: Spacing.one,
+    marginStart: Spacing.one,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.text,

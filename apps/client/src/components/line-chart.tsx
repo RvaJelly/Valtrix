@@ -1,13 +1,17 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { useDirSign } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
+import { align } from '@/i18n/direction';
 import { dayMonthShort } from '@/lib/format';
 
 // A small line chart drawn with plain Views (lines are thin rotated boxes), so it works the
 // same on Android, iPhone and the web without a drawing library. The line and its dots are in the
-// text colour: the accent belongs to the one main action on the screen.
+// text colour: the accent belongs to the one main action on the screen. Time runs from the start edge: right to
+// left in a right-to-left language, with the value labels on the start side (DESIGN 5.5). Every x below is a
+// distance from the start edge.
 
 export type LinePoint = { day: string; value: number }; // value already in the unit shown
 
@@ -93,6 +97,8 @@ export function niceTicks(min: number, max: number): [number, number, number] {
 
 export function LineChart({ points, height = 160, format, target, accessibilityLabel }: LineChartProps) {
   const [width, setWidth] = useState(0);
+  // A segment's angle is mirrored with the chart.
+  const sign = useDirSign();
   const shown = thinned(points.filter((p) => Number.isFinite(p.value)));
   const plotWidth = Math.max(0, width - INSET * 2);
   const plotHeight = Math.max(1, height - INSET * 2);
@@ -116,7 +122,12 @@ export function LineChart({ points, height = 160, format, target, accessibilityL
   const dashes = target != null && Number.isFinite(target) && width > 0 ? Math.floor(plotWidth / 10) : 0;
 
   return (
-    <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel} style={{ gap: Spacing.one }}>
+    <View
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={accessibilityLabel}
+      style={{ gap: Spacing.one }}
+      testID="line-chart">
       <View
         style={[styles.frame, { height }]}
         importantForAccessibility="no-hide-descendants"
@@ -142,7 +153,7 @@ export function LineChart({ points, height = 160, format, target, accessibilityL
                 <View key={`grid-${i}`} style={[styles.grid, { top: g.y }]} />
               ))}
               {Array.from({ length: dashes }, (_, i) => (
-                <View key={`dash-${i}`} style={[styles.dash, { left: INSET + i * 10, top: yOf(target ?? 0) - 1 }]} />
+                <View key={`dash-${i}`} style={[styles.dash, { start: INSET + i * 10, top: yOf(target ?? 0) - 1 }]} />
               ))}
               {xy.slice(1).map((b, i) => {
                 const a = xy[i];
@@ -156,9 +167,9 @@ export function LineChart({ points, height = 160, format, target, accessibilityL
                       styles.line,
                       {
                         width: length,
-                        left: (a.x + b.x) / 2 - length / 2,
+                        start: (a.x + b.x) / 2 - length / 2,
                         top: (a.y + b.y) / 2 - 1,
-                        transform: [{ rotate: `${Math.atan2(dy, dx)}rad` }],
+                        transform: [{ rotate: `${sign * Math.atan2(dy, dx)}rad` }],
                       },
                     ]}
                   />
@@ -166,7 +177,7 @@ export function LineChart({ points, height = 160, format, target, accessibilityL
               })}
               {xy.map((p, i) =>
                 xy.length <= 30 || i === xy.length - 1 ? (
-                  <View key={`dot-${i}`} style={[styles.dot, { left: p.x - 3, top: p.y - 3 }]} />
+                  <View key={`dot-${i}`} style={[styles.dot, { start: p.x - 3, top: p.y - 3 }]} />
                 ) : null,
               )}
             </>
@@ -204,11 +215,12 @@ const styles = themed(() => ({
   label: {
     ...Tabular,
     position: 'absolute',
-    left: 0,
-    right: Spacing.one,
+    start: 0,
+    end: Spacing.one,
     fontSize: 11,
     lineHeight: 16,
-    textAlign: 'right',
+    // Next to the plot.
+    textAlign: align('end'),
   },
   plot: {
     flex: 1,
@@ -216,8 +228,8 @@ const styles = themed(() => ({
   },
   grid: {
     position: 'absolute',
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     height: 1,
     backgroundColor: Colors.border,
   },
@@ -247,6 +259,6 @@ const styles = themed(() => ({
   dates: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingLeft: GUTTER,
+    paddingStart: GUTTER,
   },
 }));

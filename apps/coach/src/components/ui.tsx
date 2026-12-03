@@ -25,6 +25,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { DirIcon, useDirSign, useRTL } from '@/components/dir';
 import { VMark } from '@/components/v-mark';
 import { Duration, Ease, NATIVE_DRIVER, Spring, useReducedMotion } from '@/constants/motion';
 import {
@@ -111,7 +112,8 @@ function familyFor(weight: TextStyle['fontWeight']) {
 // Variants that use the display face or tiny sizes stop growing at 130 % text size.
 const CAPPED: TypeName[] = ['display', 'largeTitle', 'title', 'stat', 'label', 'tab'];
 
-const LOOSE_BODY: TextStyle = { fontFamily: Type.body.fontFamily, letterSpacing: Type.body.letterSpacing };
+// Read when drawn, not at start-up, so it follows the type of the language on screen (DESIGN 6.2).
+const looseBody = (): TextStyle => ({ fontFamily: Type.body.fontFamily, letterSpacing: Type.body.letterSpacing });
 
 // Text inside a Text inherits its parent's font and colour unless it asks for its own.
 const InsideText = createContext(false);
@@ -132,7 +134,7 @@ export function Text({
   }
   // An older style with its own size and no line height keeps the font's natural spacing rather
   // than body's 24, so small text doesn't spread out.
-  const type = variant ? Type[variant] : own?.fontSize != null && own.lineHeight == null ? LOOSE_BODY : Type.body;
+  const type = variant ? Type[variant] : own?.fontSize != null && own.lineHeight == null ? looseBody() : Type.body;
   const base = nested
     ? [variant ? Type[variant] : null, tone ? { color: toneColor(tone) } : null]
     : [type, { color: toneColor(tone ?? 'primary') }];
@@ -245,7 +247,7 @@ export function Button({
         ]}>
         {/* While loading, the label keeps the button's width and a spinner shows in its place. */}
         <View style={[styles.buttonInner, loading && { opacity: 0 }]}>
-          {icon ? <Ionicons name={icon} size={s.icon} color={color} /> : null}
+          {icon ? <DirIcon name={icon} size={s.icon} color={color} /> : null}
           <Text
             variant="button"
             style={[{ color, fontSize: s.font, textAlign: 'center' }, oneLine && { flexShrink: 1 }]}
@@ -348,7 +350,7 @@ export function IconButton({
         disabled && { opacity: 0.4 },
         style,
       ]}>
-      <Ionicons name={icon} size={tonal ? 20 : 24} color={tone === 'secondary' ? Colors.textSecondary : Colors.text} />
+      <DirIcon name={icon} size={tonal ? 20 : 24} color={tone === 'secondary' ? Colors.textSecondary : Colors.text} />
     </Pressable>
   );
 }
@@ -412,7 +414,7 @@ export function TextField({
       </Text>
       {boxed ? (
         <View style={[styles.inputBox, styles.inputRow, password && styles.inputBoxEnd, { borderColor: border }]}>
-          {icon ? <Ionicons name={icon} size={18} color={Colors.textSecondary} /> : null}
+          {icon ? <DirIcon name={icon} size={18} color={Colors.textSecondary} /> : null}
           {prefix ? (
             <Text variant="body" tone="secondary" style={Tabular}>
               {prefix}
@@ -532,6 +534,8 @@ export function Segmented<T extends string>({
   const index = Math.max(0, found);
   const [width, setWidth] = useState(0);
   const [position] = useState(() => new Animated.Value(index));
+  // The pill slides towards the end: to the left in a right-to-left language.
+  const sign = useDirSign();
   useEffect(() => {
     if (reduceMotion) position.setValue(index);
     else Animated.spring(position, { toValue: index, ...Spring.move, useNativeDriver: NATIVE_DRIVER }).start();
@@ -557,7 +561,9 @@ export function Segmented<T extends string>({
             {
               width: segment,
               transform: [
-                { translateX: position.interpolate({ inputRange: [0, last], outputRange: [0, last * segment] }) },
+                {
+                  translateX: position.interpolate({ inputRange: [0, last], outputRange: [0, sign * last * segment] }),
+                },
               ],
             },
           ]}
@@ -624,6 +630,8 @@ export function Toggle({
 }) {
   const reduceMotion = useReducedMotion();
   const [knob] = useState(() => new Animated.Value(value ? 1 : 0));
+  // On is towards the end: the knob slides left in a right-to-left language.
+  const sign = useDirSign();
   useEffect(() => {
     if (reduceMotion) knob.setValue(value ? 1 : 0);
     else
@@ -654,7 +662,7 @@ export function Toggle({
             styles.toggleKnob,
             {
               backgroundColor: knobColor,
-              transform: [{ translateX: knob.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }],
+              transform: [{ translateX: knob.interpolate({ inputRange: [0, 1], outputRange: [0, sign * 20] }) }],
             },
           ]}
         />
@@ -738,7 +746,7 @@ export function Notice({
           variant="secondary"
           size="small"
           testID={action.testID}
-          style={stacked ? { alignSelf: 'flex-start', marginLeft: 20 + Spacing.tight } : undefined}
+          style={stacked ? { alignSelf: 'flex-start', marginStart: 20 + Spacing.tight } : undefined}
         />
       ) : null}
     </View>
@@ -840,21 +848,21 @@ export function groupedItem(index: number, count: number): ViewStyle {
   return {
     backgroundColor: Colors.surface,
     overflow: 'hidden',
-    ...(index === 0 ? { borderTopLeftRadius: Radius.large, borderTopRightRadius: Radius.large } : null),
-    ...(index === count - 1 ? { borderBottomLeftRadius: Radius.large, borderBottomRightRadius: Radius.large } : null),
+    ...(index === 0 ? { borderTopStartRadius: Radius.large, borderTopEndRadius: Radius.large } : null),
+    ...(index === count - 1 ? { borderBottomStartRadius: Radius.large, borderBottomEndRadius: Radius.large } : null),
   };
 }
 
 // A hairline on its own, for custom rows.
 export function Divider({ inset = 0, style }: { inset?: number; style?: StyleProp<ViewStyle> }) {
-  return <View style={[styles.divider, { marginLeft: inset }, style]} />;
+  return <View style={[styles.divider, { marginStart: inset }, style]} />;
 }
 
 // A neutral square holding a row's icon.
 export function IconTile({ icon, color, style }: { icon: IconName; color?: string; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.iconTile, style]}>
-      <Ionicons name={icon} size={20} color={color ?? Colors.textSecondary} />
+      <DirIcon name={icon} size={20} color={color ?? Colors.textSecondary} />
     </View>
   );
 }
@@ -936,7 +944,7 @@ export function ListRow({
         </View>
         {status && !large ? <View style={styles.rowTrailing}>{status}</View> : null}
         {trailing ? <View style={styles.rowTrailing}>{trailing}</View> : null}
-        {showChevron ? <Ionicons name="chevron-forward" size={16} color={Colors.textTertiary} /> : null}
+        {showChevron ? <DirIcon name="chevron-forward" size={16} color={Colors.textTertiary} /> : null}
       </View>
     </>
   );
@@ -998,7 +1006,7 @@ export function Section({
                   {action.label}
                 </Text>
                 {action.chevron === false ? null : (
-                  <Ionicons
+                  <DirIcon
                     name="chevron-forward"
                     size={12}
                     color={pressed || hovered ? Colors.text : Colors.textTertiary}
@@ -1117,7 +1125,7 @@ function Shortcut({
       {({ pressed }) => (
         <>
           <View style={[styles.shortcutCircle, (pressed || hovered) && { backgroundColor: Colors.tintPressed }]}>
-            <Ionicons name={icon} size={22} color={Colors.text} />
+            <DirIcon name={icon} size={22} color={Colors.text} />
           </View>
           <Text
             variant="footnote"
@@ -1272,6 +1280,8 @@ export function ProgressBar({
 }) {
   const reduceMotion = useReducedMotion();
   const [share] = useState(() => new Animated.Value(0));
+  // The bar fills from the start edge; a transform's origin never flips by itself.
+  const rtl = useRTL();
   const p = Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
   useEffect(() => {
     if (reduceMotion) share.setValue(p);
@@ -1290,7 +1300,7 @@ export function ProgressBar({
           height,
           borderRadius: height / 2,
           backgroundColor: color ?? Colors.text,
-          transformOrigin: 'left',
+          transformOrigin: rtl ? 'right' : 'left',
           transform: [{ scaleX: share }],
         }}
       />
@@ -1489,7 +1499,7 @@ export function EmptyState({ icon, title, message, action, compact, testID }: Em
   return (
     <View style={styles.empty} testID={testID}>
       <View style={styles.emptyIcon}>
-        <Ionicons name={icon} size={28} color={Colors.textSecondary} />
+        <DirIcon name={icon} size={28} color={Colors.textSecondary} />
       </View>
       <Text variant="headline" style={{ textAlign: 'center', marginTop: Spacing.three }}>
         {title}
@@ -1520,10 +1530,10 @@ const styles = themed(() => ({
     alignSelf: 'center',
     paddingHorizontal: Spacing.two,
   },
-  // The words line up with the field's right edge; the tap area runs past it.
+  // The words line up with the field's end edge; the tap area runs past it.
   textLinkEnd: {
     alignSelf: 'flex-end',
-    marginRight: -Spacing.two,
+    marginEnd: -Spacing.two,
     marginTop: -Spacing.two,
   },
   iconPlain: {
@@ -1568,7 +1578,7 @@ const styles = themed(() => ({
   },
   // The password box ends in the eye button, which brings its own room.
   inputBoxEnd: {
-    paddingRight: 0,
+    paddingEnd: 0,
   },
   inputBare: {
     flex: 1,
@@ -1606,12 +1616,12 @@ const styles = themed(() => ({
     ...Type.body,
     ...(WEB ? { outlineWidth: 0 } : null),
   },
-  // A 44 square over the box's right end (its 2 px border included).
+  // A 44 square over the box's end (its 2 px border included).
   searchClear: {
     width: 44,
     height: 44,
     marginVertical: -2,
-    marginRight: -Spacing.tight,
+    marginEnd: -Spacing.tight,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1626,7 +1636,7 @@ const styles = themed(() => ({
     position: 'absolute',
     top: SEGMENT_INSET,
     bottom: SEGMENT_INSET,
-    left: SEGMENT_INSET,
+    start: SEGMENT_INSET,
     borderRadius: 10,
   },
   segment: {
@@ -1717,11 +1727,11 @@ const styles = themed(() => ({
   row: {
     flexDirection: 'row',
     alignItems: 'stretch',
-    paddingLeft: CARD_X,
+    paddingStart: CARD_X,
   },
   rowLeading: {
     justifyContent: 'center',
-    marginRight: Spacing.tight,
+    marginEnd: Spacing.tight,
   },
   rowBody: {
     flex: 1,
@@ -1729,7 +1739,7 @@ const styles = themed(() => ({
     alignItems: 'center',
     gap: Spacing.tight,
     paddingVertical: 10,
-    paddingRight: CARD_X,
+    paddingEnd: CARD_X,
   },
   rowText: {
     flex: 1,
@@ -1762,9 +1772,9 @@ const styles = themed(() => ({
     gap: 2,
     minHeight: 44,
     marginVertical: -11,
-    paddingLeft: Spacing.tight,
-    paddingRight: Spacing.two,
-    marginRight: -Spacing.two,
+    paddingStart: Spacing.tight,
+    paddingEnd: Spacing.two,
+    marginEnd: -Spacing.two,
   },
   pageHeaderRow: {
     flexDirection: 'row',
@@ -1783,7 +1793,7 @@ const styles = themed(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.one,
-    marginRight: -10,
+    marginEnd: -10,
     marginVertical: -6,
   },
   pageActionsBeside: {
@@ -1854,10 +1864,10 @@ const styles = themed(() => ({
     flexBasis: '50%',
   },
   statDivider: {
-    borderLeftWidth: StyleSheet.hairlineWidth,
-    borderLeftColor: Colors.border,
-    borderTopLeftRadius: 0,
-    borderBottomLeftRadius: 0,
+    borderStartWidth: StyleSheet.hairlineWidth,
+    borderStartColor: Colors.border,
+    borderTopStartRadius: 0,
+    borderBottomStartRadius: 0,
   },
   bar: {
     width: '100%',

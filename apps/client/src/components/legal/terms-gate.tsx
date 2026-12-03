@@ -3,6 +3,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DeleteAccountLink } from '@/components/delete-account';
+import { LtrOnly } from '@/components/dir';
 import { ACCEPT_SCREEN, LEGAL_DOCS, TERMS_VERSION, WHATS_CHANGED } from '@/components/legal/legal-content';
 import { ImportantBox, Points } from '@/components/legal/legal-document';
 import { LegalReader, readerTitle, type ReaderDoc } from '@/components/legal/legal-reader';
@@ -136,12 +137,14 @@ export function TermsGate({
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']} testID="terms-gate">
-      {/* The faint Rising V of the welcome screens, running off the right edge. */}
+      {/* The faint Rising V of the welcome screens, running off the end edge (the V itself never flips). */}
       <VMark height={640} mono style={styles.watermark} />
       <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={[styles.content, underHeader && { paddingTop: Spacing.six }]}>
-        <Logo style={styles.logo} />
+        <LtrOnly>
+          <Logo style={styles.logo} />
+        </LtrOnly>
 
         <View style={styles.head}>
           <Text variant="label" tone="secondary" testID="terms-version">
@@ -335,7 +338,7 @@ const styles = themed(() => ({
   },
   watermark: {
     position: 'absolute',
-    right: -180,
+    end: -180,
     top: 40,
     opacity: Colors.scheme === 'light' ? 0.04 : 0.05,
   },
@@ -351,8 +354,9 @@ const styles = themed(() => ({
   logo: {
     width: 148,
     alignSelf: 'flex-start',
-    // The image carries the brand kit's clear space; this lines the V up with the text below.
-    marginLeft: -12,
+    // The image carries the brand kit's clear space; this lines the V up with the text below. The logo stays left
+    // to right, where it is in every language (in an LtrOnly, DESIGN 5.4).
+    marginStart: -12,
   },
   head: {
     gap: Spacing.tight,
@@ -379,7 +383,7 @@ const styles = themed(() => ({
   check: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    paddingLeft: Spacing.gutter,
+    paddingStart: Spacing.gutter,
     gap: Spacing.tight,
   },
   box: {
@@ -403,7 +407,7 @@ const styles = themed(() => ({
     minHeight: 56,
     justifyContent: 'center',
     paddingVertical: Spacing.three,
-    paddingRight: Spacing.gutter,
+    paddingEnd: Spacing.gutter,
   },
   decline: {
     marginTop: Spacing.two,

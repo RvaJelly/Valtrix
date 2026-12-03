@@ -898,7 +898,7 @@ const styles = StyleSheet.create({
   },
   more: {
     position: 'absolute',
-    right: Spacing.three,
+    end: Spacing.three,
     width: 44,
     height: 44,
     borderRadius: 22,

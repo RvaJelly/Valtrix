@@ -950,9 +950,9 @@ function MoneyLoading() {
 
 // The sizes of a compact ListRow in ui.tsx: a title line of 22, a footnote line of 18, 10 above and below.
 const moneyLoading = themed(() => ({
-  row: { flexDirection: 'row', paddingLeft: Spacing.gutter },
-  leading: { justifyContent: 'center', marginRight: Spacing.tight },
-  body: { flex: 1, gap: 2, paddingVertical: 10, paddingRight: Spacing.gutter },
+  row: { flexDirection: 'row', paddingStart: Spacing.gutter },
+  leading: { justifyContent: 'center', marginEnd: Spacing.tight },
+  body: { flex: 1, gap: 2, paddingVertical: 10, paddingEnd: Spacing.gutter },
   line: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
   title: { height: 22, justifyContent: 'center' },
   footnote: { height: 18, justifyContent: 'center' },

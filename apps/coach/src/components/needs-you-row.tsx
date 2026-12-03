@@ -97,12 +97,12 @@ const styles = themed(() => ({
     width: 44,
     height: 44,
   },
-  // Over the row's last 44, lined up with its right edge.
+  // Over the row's last 44, lined up with its end edge.
   action: {
     position: 'absolute',
     top: 0,
     bottom: 0,
-    right: Spacing.gutter,
+    end: Spacing.gutter,
     justifyContent: 'center',
   },
 }));

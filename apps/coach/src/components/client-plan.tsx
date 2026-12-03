@@ -772,7 +772,7 @@ const styles = themed(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: Spacing.two,
-    marginRight: -Spacing.two,
+    marginEnd: -Spacing.two,
   },
   room: {
     width: 44,
@@ -782,7 +782,7 @@ const styles = themed(() => ({
     position: 'absolute',
     top: 0,
     bottom: 0,
-    right: Spacing.gutter,
+    end: Spacing.gutter,
     justifyContent: 'center',
   },
 }));

@@ -30,8 +30,8 @@ export function HeaderTextButton({
           alignItems: 'center',
           justifyContent: 'center',
           borderRadius: 22,
-          // The web header has no right inset of its own; the phones' headers do.
-          marginRight: Platform.OS === 'web' ? Spacing.tight : 0,
+          // The web header has no inset of its own at its end; the phones' headers do.
+          marginEnd: Platform.OS === 'web' ? Spacing.tight : 0,
         },
         pressed && { backgroundColor: Colors.tint },
         Platform.OS === 'web' ? { cursor: 'pointer' } : null,

@@ -85,7 +85,7 @@ const styles = themed(() => ({
   },
   // Hidden until placed, so it never shows in the wrong spot.
   unplaced: {
-    right: Spacing.gutter,
+    end: Spacing.gutter,
     top: 0,
     opacity: 0,
   },

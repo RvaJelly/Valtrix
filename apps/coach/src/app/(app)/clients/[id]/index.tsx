@@ -111,7 +111,7 @@ export default function ClientDetail() {
   const tabsY = useRef(0);
   const [nutritionUnsaved, setNutritionUnsaved] = useState(false);
   const [replyUnsaved, setReplyUnsaved] = useState(false);
-  // Two columns on a wide window: the person on the left, the chosen tab on the right.
+  // Two columns on a wide window: the person at the start, the chosen tab at the end (left and right in English).
   const { width: windowWidth, fontScale } = useWindowDimensions();
   const wide = windowWidth >= Layout.wide;
   // Large text: the shortcuts take the whole width, so "WhatsApp" never breaks inside the word.
@@ -740,9 +740,9 @@ const styles = themed(() => ({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  // The web header has no right inset of its own; the phones' headers do.
+  // The web header has no inset of its own at its end; the phones' headers do.
   headerMore: {
-    marginRight: Platform.OS === 'web' ? Spacing.tight : 0,
+    marginEnd: Platform.OS === 'web' ? Spacing.tight : 0,
   },
   profile: {
     alignItems: 'center',

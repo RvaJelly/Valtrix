@@ -99,7 +99,7 @@ export default function TabLayout() {
   });
   const insets = useSafeAreaInsets();
   const { width, fontScale } = useWindowDimensions();
-  // On a wide window (a PC browser) the tabs move to a sidebar on the left.
+  // On a wide window (a PC browser) the tabs move to a sidebar on the start side (the right in right to left).
   const sidebar = width >= Layout.wide;
   const icon = (name: IconName) => tabIcon(name, sidebar);
   // Labels grow up to 130 % with the phone's text size (not on iPhone), and the bar grows with them.
@@ -232,6 +232,6 @@ const styles = themed(() => ({
   },
   sidebarBrand: {
     paddingTop: 32,
-    paddingLeft: 20,
+    paddingStart: 20,
   },
 }));

@@ -413,8 +413,8 @@ const styles = themed(() => ({
   },
   // Lined up with the row's title: the row's inset, the 36 tile and its gap.
   exercises: {
-    marginLeft: Spacing.gutter + 36 + Spacing.tight,
-    paddingRight: Spacing.gutter,
+    marginStart: Spacing.gutter + 36 + Spacing.tight,
+    paddingEnd: Spacing.gutter,
     paddingBottom: Spacing.three,
     gap: Spacing.tight,
   },

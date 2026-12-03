@@ -27,8 +27,8 @@ export default function AppLayout() {
     const inset = Platform.OS === 'web' && width >= Layout.wide ? Math.max(0, Math.round((width - max) / 2)) : 0;
     return inset
       ? ({
-          headerLeftContainerStyle: { paddingLeft: inset },
-          headerRightContainerStyle: { paddingRight: inset },
+          headerLeftContainerStyle: { paddingStart: inset },
+          headerRightContainerStyle: { paddingEnd: inset },
         } as object)
       : {};
   };

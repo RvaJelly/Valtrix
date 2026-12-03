@@ -909,7 +909,8 @@ function TimeChips({
   const placed = useRef(false);
   const [edges, setEdges] = useState({ start: true, end: false });
 
-  function place(time: string | null) {
+  function place() {
+    const time = scrollTo;
     const spot = time ? spots.current.get(time) : undefined;
     const { content, visible } = sizes.current;
     if (wrap || placed.current || spot === undefined || (rtl && (!content || !visible))) return;
@@ -922,8 +923,12 @@ function TimeChips({
     scroll.current?.scrollTo({ x: to, animated: false });
   }
 
+  // react-native-web reads a view's onLayout when its size changes and calls it a moment later, so the layout
+  // callbacks below can be ones from an earlier render: they call the latest place() through this ref.
+  const placeLatest = useRef(place);
   useEffect(() => {
-    place(scrollTo);
+    placeLatest.current = place;
+    place();
   });
 
   const behind = background ?? Colors.background;
@@ -954,7 +959,7 @@ function TimeChips({
         onLayout={(e) => {
           const { x, width } = e.nativeEvent.layout;
           spots.current.set(t, { x, width });
-          if (t === scrollTo) place(t);
+          placeLatest.current();
         }}
         style={styles.timeTarget}>
         {({ pressed }) => (
@@ -984,11 +989,11 @@ function TimeChips({
         scrollEventThrottle={32}
         onLayout={(e) => {
           sizes.current.visible = e.nativeEvent.layout.width;
-          place(scrollTo);
+          placeLatest.current();
         }}
         onContentSizeChange={(w) => {
           sizes.current.content = w;
-          place(scrollTo);
+          placeLatest.current();
         }}
         onScroll={(e) => {
           const { contentSize, layoutMeasurement } = e.nativeEvent;

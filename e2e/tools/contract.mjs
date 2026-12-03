@@ -12,23 +12,24 @@
 //    object filled in with `row[key] = ...`. It fails on
 //      - a table, column, embed, function or bucket that is not in e2e/fake/schema.json, a function no version of
 //        which takes the call's argument names, an argument the call may leave out that the function needs, a
-//        function neither anon nor authenticated may execute, a column of a function's result that the function
-//        does not return, an Edge Function with no supabase/functions/<name>/index.ts, an Auth method the fake does
-//        not answer;
+//        function neither anon nor authenticated may execute, a trigger function, a column of a function's result
+//        that the function does not return, an Edge Function with no supabase/functions/<name>/index.ts, an Auth
+//        method the fake does not answer;
 //      - a call the signed-in person (the authenticated role) may not make, or one in a form the fake does not
 //        support: every chain is replayed through the apps' own supabase-js against a fake held to the schema with
-//        every privilege enforced (fake/strict.mjs, privileges 'all'; functions as the service role, since what a
-//        function reads is the function's business), with placeholder values of each column's type and every value
-//        a constant can take; each Storage call and each Auth method once. An answer other than the database's own
-//        (rows, no row, a row-security refusal, a duplicate key) fails, as does a method the fake does not model
-//        (csv, geojson, explain, rollback, setHeader, maxAffected);
+//        every privilege enforced (fake/strict.mjs, privileges 'all'; a function signed out when only anon may
+//        execute it), with placeholder values of each column's type and every value a constant can take; each
+//        Storage call and each Auth method once. An answer other than the database's own (rows, no row, a
+//        row-security refusal, a duplicate key) fails, as does a method the fake does not model (csv, geojson,
+//        explain, rollback, setHeader, maxAffected);
 //      - a call whose table, columns or function it cannot work out, so that the code can be made checkable.
 //
 // 2. The fixtures' functions. Every RPC handler of every fixture in e2e/fixtures runs against the real function on
 //    the database harness (supabase/tests/run.mjs, without lib.sql), seeded from the same fixture rows, as the same
-//    person with the same arguments, and the two answers must have the same keys and types (`compareShapes`); when
-//    both refuse, the same error code. The calls are those of `RPC_CALLS` below and of a fixture's own `contract`
-//    export (an area fixture that adds an RPC handler adds its calls there, in the same form:
+//    person with the same arguments, and the two answers must have the same keys and types (`compareShapes`); an
+//    answer with rows or a value on one side and none on the other differs; when both refuse, the same error code.
+//    The calls are those of `RPC_CALLS` below and of a fixture's own `contract` export (an area fixture that adds an
+//    RPC handler adds its calls there, in the same form:
 //    `export const contract = { fn: [{ as: '<auth.users id>', args: {...} }] }`). A handler with no call, a handler
 //    for a function the database does not have, a call of a function no fixture answers, a fixture value its
 //    column cannot hold and a fixture row the database refuses (a check constraint) fail too. Postgres's now()
@@ -1015,6 +1016,7 @@ export function checkCalls(sc, scanned, schema, { log = () => {} } = {}) {
         const missing = o.args.filter((a) => !a.default && !sure.includes(a.name)).map((a) => a.name);
         if (missing.length) say(at, `.rpc('${fn}'): ${missing.join(', ')} may be left out, and ${fn} has no default for ${missing.length > 1 ? 'them' : 'it'}`);
         if (!o.execute.authenticated && !o.execute.anon) say(at, `.rpc('${fn}'): neither anon nor authenticated may execute ${fn}`);
+        if (['trigger', 'event_trigger'].includes(o.returns.type)) say(at, `.rpc('${fn}'): ${fn} is a trigger function, which only a trigger can call`);
         // What the app reads of the result: the columns the function returns.
         const cols = o.returns.columns;
         const resultCol = (name) => (cols ? cols.find((c) => c.name === name) ?? null : null);
@@ -1041,7 +1043,9 @@ export function checkCalls(sc, scanned, schema, { log = () => {} } = {}) {
         const args = {};
         for (const n of all) args[n] = placeholder(o.args.find((x) => x.name === n));
         const steps = planCalls(sc, chain, (path, name) => resultCol(name), problems);
-        plans.push({ chain, at, fn, args, getOptions: chain.args[2] ? sc.literal(chain.args[2]) : undefined, steps });
+        // Replayed as the signed-in person, or signed out when only anon may execute it.
+        const as = o.execute.authenticated ? 'authenticated' : 'anon';
+        plans.push({ chain, at, fn, args, as, getOptions: chain.args[2] ? sc.literal(chain.args[2]) : undefined, steps });
       }
     } else if (chain.kind === 'storage') {
       const buckets = sc.strings(chain.args[0]);
@@ -1137,7 +1141,7 @@ export async function replay(plans, auth, schema, { supabase, log = () => {} } =
   const token = fake.auth.savedLogin(PERSON).access_token;
   const options = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch } };
   const signedIn = supabase.createClient(FAKE_URL, FAKE_KEY, { ...options, accessToken: async () => token });
-  const service = supabase.createClient(FAKE_URL, FAKE_KEY, { ...options, accessToken: async () => 'service-role' });
+  const signedOut = supabase.createClient(FAKE_URL, FAKE_KEY, { ...options });
   let count = 0;
   const show = (args) => args.map((v) => (Buffer.isBuffer(v) ? '<file>' : JSON.stringify(v))).join(', ');
   for (const plan of plans) {
@@ -1169,7 +1173,7 @@ export async function replay(plans, auth, schema, { supabase, log = () => {} } =
         else {
           const opts = plan.getOptions && plan.getOptions !== UNKNOWN ? { ...plan.getOptions } : undefined;
           for (const k of Object.keys(opts ?? {})) if (opts[k] === UNKNOWN) delete opts[k];
-          b = service.rpc(plan.fn, plan.args, opts);
+          b = (plan.as === 'anon' ? signedOut : signedIn).rpc(plan.fn, plan.args, opts);
         }
         plan.steps.forEach((step, i) => {
           b = b[step.method](...variant[i]);
@@ -1311,9 +1315,10 @@ const client = (key) => (f) => ({ p_client: f.ids[key] });
 
 // One or more calls of every function the fixtures answer: who calls (a person of the base fixture by name, an
 // auth.users id, or null for signed out), the arguments (an object, or a function of the frame above, whose `ids`
-// are the base fixture's and `base` its functions module), and `with` an area fixture whose rows the call needs.
-// A call the database refuses is compared by its error code: the arguments here aim at an answer where the
-// fixtures' rows allow one.
+// are the base fixture's and `base` its functions module), `with` an area fixture whose rows the call needs, and
+// `answeredBy` the fixture that will answer it when another package of the same wave adds that fixture (the calls
+// wait until it is there; planFunctionCalls). A call the database refuses is compared by its error code: the
+// arguments here aim at an answer where the fixtures' rows allow one.
 export const RPC_CALLS = {
   accept_invite_code: [call('kagiso', { p_code: 'K7QM2XJ9' })],
   accept_terms: [
@@ -1480,6 +1485,15 @@ export const RPC_CALLS = {
   verified_trainers: [call('kagiso')],
   withdraw_booking: [call('sipho', { p_request: NONE })],
   withdraw_request: [call('kagiso', { p_request: NONE })],
+  // F3's migration adds the function and F4's e2e/fixtures/shared-language.mjs answers it (wave 0.2): compared once
+  // both have merged.
+  set_my_language: [
+    call('thandi', (f) => ({ p_locale: 'zu', p_formats: { region: 'ZA', hourCycle: 'h23', firstDay: null, digits: null }, p_chosen_at: f.dbNow }), {
+      answeredBy: 'shared-language',
+    }),
+    call('thandi', { p_locale: 'not a tag', p_formats: null, p_chosen_at: null }, { answeredBy: 'shared-language' }),
+    call(null, { p_locale: 'zu', p_formats: null, p_chosen_at: null }, { answeredBy: 'shared-language' }),
+  ],
   workout_videos_in_use: [call('thandi', (f) => ({ p_paths: [`${f.ids.thandi}/squat.mp4`] }))],
 };
 
@@ -1505,6 +1519,13 @@ export const KNOWN = [
   { match: 'rpc copy_program as', why: 'follows from the exercises rows' },
   { match: 'rpc copy_workout as', why: 'follows from the exercises rows' },
   { match: 'rpc use_voltrix_template as', why: 'follows from the voltrix_templates rows' },
+  { match: 'rpc my_plan_workout as', why: "follows from the exercises rows: the database's join on exercises finds none" },
+  { match: 'rpc my_plan_workout_v2 as', why: "follows from the exercises rows: the database's join on exercises finds none" },
+  { match: 'rpc my_nutrition_plans as', why: 'follows from the nutrition_plans row the database refuses' },
+  {
+    match: 'rpc paused_people as',
+    why: 'the fake answers every suspended person asked about; the database only those the caller coaches or is coached by (20261015090000_owner_centre.sql:1683-1685)',
+  },
   { match: 'rpc my_account_status as', why: 'the fake adds an owner key that my_account_status does not answer' },
   {
     match: 'rpc accept_terms as',
@@ -1569,6 +1590,15 @@ const isMap = (o) => {
   const keys = Object.keys(o);
   return keys.length > 0 && keys.every((k) => UUID.test(k) || DATE.test(k) || /^\d+$/.test(k));
 };
+
+// 'no rows' for an empty list, 'nothing (null)' for null: an answer with nothing in it to compare. Null otherwise.
+export function emptiness(v) {
+  if (v === null || v === undefined) return 'nothing (null)';
+  if (Array.isArray(v) && !v.length) return 'no rows';
+  return null;
+}
+// How much an answer holds, for a message: rows for a list.
+const amount = (v) => (Array.isArray(v) ? `${v.length} row${v.length === 1 ? '' : 's'}` : describe(v));
 
 // One value that stands for every item of a list: objects merged key by key (the first value that is not null of
 // each), anything else the first item that is not null. EMPTY when the list has none.
@@ -1848,10 +1878,16 @@ export function planFunctionCalls(mods, schema, calls = RPC_CALLS) {
       (sets.get(key) ?? sets.set(key, []).get(key)).push({ fn, fixture, call: c });
     }
   }
+  // A call names the fixture that answers it with `answeredBy` when that fixture comes from a package of the same
+  // wave: until e2e/fixtures/<answeredBy>.mjs is there, its calls wait instead of failing.
+  const present = new Set(mods.map((m) => m.__name ?? m.name));
+  const waiting = [];
   for (const [fn, list] of listed) {
-    if (!owner.has(fn)) problems.push({ file: 'e2e/tools/contract.mjs', what: `${list[0].from} has calls of ${fn}, which no fixture answers` });
+    if (owner.has(fn)) continue;
+    if (list.every((c) => c.answeredBy && !present.has(c.answeredBy))) waiting.push({ fn, fixture: list[0].answeredBy });
+    else problems.push({ file: 'e2e/tools/contract.mjs', what: `${list[0].from} has calls of ${fn}, which no fixture answers` });
   }
-  return { problems, sets };
+  return { problems, sets, waiting };
 }
 
 // Who a call is made as: { id, email, claims, role } (id null for signed out).
@@ -1897,7 +1933,8 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
   const byName = Object.fromEntries(mods.map((m) => [m.__name ?? m.name, m]));
   const base = byName.base;
   const baseFunctions = await import(pathToFileURL(join(FIXTURES_DIR, 'base', 'functions.mjs')).href);
-  const { problems, sets } = planFunctionCalls(mods, schema, calls);
+  const { problems, sets, waiting } = planFunctionCalls(mods, schema, calls);
+  for (const w of waiting) log(`waiting: the calls of ${w.fn} (no e2e/fixtures/${w.fixture}.mjs yet)`);
   const total = [...sets.values()].reduce((n, l) => n + l.length, 0);
   log(`fixtures: ${Object.keys(byName).join(', ')}; ${total} calls of ${new Set([...sets.values()].flat().map((x) => x.fn)).size} functions, in ${sets.size} set(s) of fixtures`);
   const { withDatabase } = await import('../../supabase/tests/run.mjs');
@@ -1961,13 +1998,19 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
           const label = `rpc ${run.fn} as ${run.who.label}${Object.keys(run.args).length ? ` ${shortArgs(run.args)}` : ''}${key !== 'base' ? ` with ${names.slice(1).join(', ')}` : ''}`;
           const file = `e2e/fixtures/${run.fixture}.mjs`;
           let diffs = [];
+          let nothing = null; // why two answers alike had nothing to compare
           if (real.ok && fake.ok) {
-            if (run.o.returns.type !== 'void') diffs = compareShapes(real.result, fake.result);
-            if (!diffs.length) counts.same += 1;
-            // Alike, but with nothing to compare: null, or an empty list, on one side.
-            const empty = [real.result, fake.result].some((v) => v === null || v === undefined || (Array.isArray(v) && !v.length));
-            if (!diffs.length && empty) counts.empty += 1;
-            run.empty = empty && { real: jsonKind(real.result) + (Array.isArray(real.result) ? `[${real.result.length}]` : ""), fake: jsonKind(fake.result) + (Array.isArray(fake.result) ? `[${fake.result.length}]` : "") };
+            const r = emptiness(real.result);
+            const f = emptiness(fake.result);
+            if (run.o.returns.type === 'void') nothing = `${run.fn} answers nothing (void)`;
+            else if (r && f) nothing = r === f ? `both answer ${r}` : `the database answers ${r}, the fake ${f}`;
+            // An answer on one side only leaves nothing to compare, and is a difference itself.
+            else if (r || f) diffs = [`the database answers ${r ?? amount(real.result)}, the fake ${f ?? amount(fake.result)}`];
+            else diffs = compareShapes(real.result, fake.result);
+            if (!diffs.length) {
+              counts.same += 1;
+              if (nothing) counts.empty += 1;
+            }
           } else if (!real.ok && !fake.ok) {
             if (real.code !== fake.code) diffs = [`the database refuses with ${real.code} (${real.message}), the fake with ${fake.code} (${fake.message})`];
             else counts.refused += 1;
@@ -1977,7 +2020,7 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
             counts.differ += 1;
             for (const d of diffs) problems.push({ file, what: `${label}: ${d}` });
           } else if (verbose) {
-            log(`  ok  ${label}${real.ok ? (run.empty ? ` (nothing to compare: the database answers ${run.empty.real}, the fake ${run.empty.fake})` : "") : `: both refuse with ${real.code}`}`);
+            log(`  ok  ${label}${real.ok ? (nothing ? ` (nothing to compare: ${nothing})` : '') : `: both refuse with ${real.code}`}`);
           }
         });
       }
@@ -1985,7 +2028,7 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
     { lib: false },
   );
   log(
-    `functions: ${counts.same} answers alike (${counts.empty} of them null or empty on one side), ${counts.refused} refused alike, ${counts.differ} differ (${((Date.now() - t0) / 1000).toFixed(1)} s)`,
+    `functions: ${counts.same} answers alike (${counts.empty} of them with nothing to compare: no rows or null on both sides, or void), ${counts.refused} refused alike, ${counts.differ} differ (${((Date.now() - t0) / 1000).toFixed(1)} s)`,
   );
   return problems;
 }

@@ -68,6 +68,8 @@ export const forOf = async () => {
 export const write = () => supabase.from('exercises').insert({ name: 'x', muscle_group: 'legs' });
 export const writeGenerated = () => supabase.from('exercises').insert({ name: 'x', words: 3 });
 export const writeNotAllowed = () => supabase.from('exercises').update({ muscle_group: 'arms' }).eq('id', 'x');
+export const signedOut = () => supabase.rpc('anon_only', { p_code: 'x' });
+export const triggerFn = () => supabase.rpc('touch_row');
 `;
 
 // The schema: tables the fake's database also has (it is made from the migrations), with planted columns.
@@ -120,6 +122,9 @@ const SCHEMA = {
   functions: {
     count_exercises: fn([['p_trainer', 'uuid'], ['p_done', 'boolean', true]], 'integer'),
     secret: fn([], 'text', { anon: false, authenticated: false, service_role: true }),
+    // Only signed out (as signup_check): replayed signed out; the service role may not run it either.
+    anon_only: fn([['p_code', 'text']], 'boolean', { anon: true, authenticated: false, service_role: false }),
+    touch_row: fn([], 'trigger'),
   },
   types: {},
   buckets: { photos: { public: false, fileSizeLimit: null, mimeTypes: null } },
@@ -174,7 +179,7 @@ test('the scanner finds each call and follows constants, templates, join(), reas
   assert.deepEqual(scanned.unresolved, []);
   const inv = inventory(sc, scanned);
   assert.deepEqual(inv.tables, ['exercises', 'ghosts', 'push_devices']);
-  assert.deepEqual(inv.rpc, ['count_exercises', 'no_such_fn', 'secret']);
+  assert.deepEqual(inv.rpc, ['anon_only', 'count_exercises', 'no_such_fn', 'secret', 'touch_row']);
   assert.deepEqual(inv.functions, ['no-such-function', 'turn-credentials']);
 });
 
@@ -202,6 +207,10 @@ test('checkCalls: what the database does not have, and what the contract cannot 
   assert.deepEqual(at(problems, 40), ['.csv() is not something the fake models']);
   assert.deepEqual(at(problems, 41), ['cannot tell the table of .from()']);
   assert.deepEqual(at(problems, 43), ['auth.signInWithSSO() is not an Auth call the fake answers']);
+  assert.deepEqual(at(problems, 50), []);
+  assert.deepEqual(at(problems, 51), [".rpc('touch_row'): touch_row is a trigger function, which only a trigger can call"]);
+  assert.equal(plans.find((p) => p.at.line === 50).as, 'anon');
+  assert.equal(plans.find((p) => p.at.line === 22).as, 'authenticated');
   for (const line of [9, 13, 22, 28, 31, 32, 36, 42, 45, 47, 48]) assert.deepEqual(at(problems, line), [], `line ${line}`);
   // A plan for each chain it could check, with placeholder values of the columns' types.
   const reassigned = plans.find((p) => p.at.line === 13);
@@ -222,8 +231,9 @@ test('replay: each chain through supabase-js against the fake with every privile
   assert.match(at(problems, 45).join('\n'), /from\('push_devices'\)\.select\("id"\): 42501: permission denied for table push_devices/);
   assert.match(at(problems, 48).join('\n'), /428C9|generated/);
   assert.match(at(problems, 49).join('\n'), /permission denied for table exercises/);
-  // What the database would answer (rows, nothing, a row-security refusal) is not a problem.
-  for (const line of [9, 13, 22, 28, 36, 42, 47]) assert.deepEqual(at(problems, line), [], `line ${line}`);
+  // What the database would answer (rows, nothing, a row-security refusal) is not a problem; a function only anon
+  // may execute is called signed out.
+  for (const line of [9, 13, 22, 28, 36, 42, 47, 50]) assert.deepEqual(at(problems, line), [], `line ${line}`);
   assert.equal(problems.filter((p) => p.line === 45).length, 1, 'exercises at line 45 is fine; push_devices is not');
 });
 

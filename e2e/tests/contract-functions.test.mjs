@@ -12,6 +12,7 @@ import {
   callSql,
   checkFunctions,
   compareShapes,
+  emptiness,
   KNOWN,
   mergeItems,
   misfit,
@@ -63,6 +64,16 @@ test('compareShapes: the same keys, each of the same JSON type; null goes with a
   assert.deepEqual(compareShapes([{ a: 1 }, { b: 2 }], [{ a: 1, b: 2 }]), []);
   assert.deepEqual(compareShapes({ [U1]: { n: 1 } }, { [U2]: { n: 'x' } }), ['${}.n: the database answers a number (1), the fake a string ("x")']);
   assert.deepEqual(compareShapes({ a: 1 }, [1]), ['$: the database answers an object (a), the fake an array']);
+});
+
+test('emptiness names an answer with nothing in it: no rows, or null', () => {
+  assert.equal(emptiness([]), 'no rows');
+  assert.equal(emptiness(null), 'nothing (null)');
+  assert.equal(emptiness(undefined), 'nothing (null)');
+  assert.equal(emptiness([null]), null);
+  assert.equal(emptiness({}), null);
+  assert.equal(emptiness(0), null);
+  assert.equal(emptiness(''), null);
 });
 
 // ---------- The fixtures, moved in time ----------
@@ -149,6 +160,24 @@ test('planFunctionCalls: the calls by set of fixtures, and handlers or calls wit
   assert.deepEqual(sets.get('base+area+more').map((x) => x.fn), ['b']);
 });
 
+const fnsBySet = (r) => new Map([...r.sets].map(([k, list]) => [k, list.map((x) => x.fn)]));
+
+test('planFunctionCalls: calls answeredBy a fixture that is not there yet wait; once it is there they must be answered', () => {
+  const sig = [{ args: [], returns: { type: 'integer', set: false, columns: null } }];
+  const calls = { later: [{ as: 'thandi', args: {}, answeredBy: 'area' }], typo: [{ as: 'thandi', args: {}, answeredBy: 'base' }] };
+  let r = planFunctionCalls([{ __name: 'base', rpc: {} }], { functions: { later: sig } }, calls);
+  assert.deepEqual(r.waiting, [{ fn: 'later', fixture: 'area' }]);
+  assert.deepEqual(r.problems, [{ file: 'e2e/tools/contract.mjs', what: 'RPC_CALLS has calls of typo, which no fixture answers' }]);
+  // The fixture has come, and answers it: compared with it.
+  r = planFunctionCalls([{ __name: 'base', rpc: {} }, { __name: 'area', rpc: { later: () => 1 } }], { functions: { later: sig } }, { later: calls.later });
+  assert.deepEqual(r.waiting, []);
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(fnsBySet(r).get('base+area'), ['later']);
+  // The fixture has come but does not answer it.
+  r = planFunctionCalls([{ __name: 'base', rpc: {} }, { __name: 'area', rpc: {} }], { functions: { later: sig } }, { later: calls.later });
+  assert.deepEqual(r.problems, [{ file: 'e2e/tools/contract.mjs', what: 'RPC_CALLS has calls of later, which no fixture answers' }]);
+});
+
 test('RPC_CALLS and KNOWN are well formed: each call as a person of the base fixture (or signed out), each known difference with its reason', () => {
   for (const [fn, list] of Object.entries(RPC_CALLS)) {
     assert.ok(Array.isArray(list) && list.length, fn);
@@ -205,14 +234,28 @@ const skipDatabase = !existsSync(SCHEMA_FILE) ? 'no e2e/fake/schema.json: run no
 
 test('checkFunctions runs each call on the real function and on the fake, and names a difference in shape', { skip: skipDatabase, timeout: 300_000 }, async () => {
   const schema = loadSchema();
-  const modules = [{ ...baseModule, __name: 'base', contract: undefined, rpc: { current_terms_version: () => 42, has_coach_access: () => true } }];
-  const calls = { current_terms_version: [{ as: null, args: {} }], has_coach_access: [{ as: 'thandi', args: {} }] };
+  const rpc = {
+    current_terms_version: () => 42,
+    has_coach_access: () => true,
+    // Thandi has blocked nobody in the base fixture: the database answers no rows.
+    my_blocks: () => [{ blocked_id: baseModule.ids.sipho, name: 'Sipho', avatar_url: null, created_at: '2026-11-01T00:00:00.000Z' }],
+    my_notices: () => [],
+  };
+  const modules = [{ ...baseModule, __name: 'base', contract: undefined, rpc }];
+  const calls = {
+    current_terms_version: [{ as: null, args: {} }],
+    has_coach_access: [{ as: 'thandi', args: {} }],
+    my_blocks: [{ as: 'thandi', args: {} }],
+    my_notices: [{ as: 'thandi', args: {} }],
+  };
   const lines = [];
   const problems = await checkFunctions(schema, { modules, calls, log: (s) => lines.push(s), verbose: true });
-  const rpc = problems.filter((p) => p.what.startsWith('rpc '));
-  assert.equal(rpc.length, 1, JSON.stringify(rpc));
-  assert.equal(rpc[0].file, 'e2e/fixtures/base.mjs');
-  assert.match(rpc[0].what, /^rpc current_terms_version as signed out: \$: the database answers a string \("[^"]+"\), the fake a number \(42\)$/);
+  const found = problems.filter((p) => p.what.startsWith('rpc '));
+  assert.equal(found.length, 2, JSON.stringify(found));
+  assert.equal(found[0].file, 'e2e/fixtures/base.mjs');
+  assert.match(found[0].what, /^rpc current_terms_version as signed out: \$: the database answers a string \("[^"]+"\), the fake a number \(42\)$/);
+  assert.equal(found[1].what, 'rpc my_blocks as thandi: the database answers no rows, the fake 1 row');
   assert.ok(lines.some((l) => /^ {2}ok {2}rpc has_coach_access as thandi$/.test(l)), lines.join('\n'));
-  assert.ok(lines.some((l) => /^functions: 1 answers alike .*, 0 refused alike, 1 differ/.test(l)), lines.join('\n'));
+  assert.ok(lines.includes('  ok  rpc my_notices as thandi (nothing to compare: both answer no rows)'), lines.join('\n'));
+  assert.ok(lines.some((l) => /^functions: 2 answers alike \(1 of them with nothing to compare.*\), 0 refused alike, 2 differ/.test(l)), lines.join('\n'));
 });

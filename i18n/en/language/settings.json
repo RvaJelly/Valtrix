@@ -1,0 +1,17 @@
+{
+  "row": {
+    "text": "Language",
+    "note": "A row in Settings that opens the Language page; under it, the app's language in its own name.",
+    "fit": "row"
+  },
+  "title": {
+    "text": "Language",
+    "note": "Header of the Language page in Settings.",
+    "fit": "header"
+  },
+  "machine": {
+    "text": "Parts of this translation were made by machine. If something reads wrong, <link>tell us</link>.",
+    "note": "At the top of the Language page while the app's language was translated by machine. <link> opens the Help page. Do not name the language.",
+    "fit": "body"
+  }
+}

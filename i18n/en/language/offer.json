@@ -1,0 +1,27 @@
+{
+  "question": {
+    "text": "Use {app, select, coach {Voltrix Coach} other {Voltrix}} in English?",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "peek": true,
+    "note": "A card on Home asks this in your language, to someone whose phone is set to your language while the app is in another one. Name your own language in place of English, so the question names the language it is written in (isiZulu: “Sebenzisa i-Voltrix ngesiZulu?”). The app's name stays as it is.",
+    "fit": "body"
+  },
+  "english": {
+    "text": "Use {app, select, coach {Voltrix Coach} other {Voltrix}} in {language}?",
+    "args": { "app": { "code": ["coach", "client"] }, "language": "text" },
+    "translate": false,
+    "note": "The same question in English, under the one in the offered language. {language} is the offered language's English name.",
+    "fit": "body"
+  },
+  "switch": {
+    "text": "Switch",
+    "peek": true,
+    "note": "Button on the Home card that asks the question above: switches the app to your language. Shown in your language.",
+    "fit": "button"
+  },
+  "keep": {
+    "text": "Keep English",
+    "note": "Button on the same card that keeps the app in the language it is in now: name your own language in place of English.",
+    "fit": "button"
+  }
+}

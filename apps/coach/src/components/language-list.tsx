@@ -1,8 +1,9 @@
 // The picker's list (design-worldwide §2.2), on the gate (app/language.tsx) and the Language page
 // (app/(app)/settings/language.tsx): Suggested at the top, then a search field and every language this build lists,
-// sorted by its own name. Each row shows the language's own name, its name in the app language and "Made by
-// machine" while parts of it are; the row's label starts with the own name, and the row says which language it is
-// in, so a screen reader reads that name with the right voice (iOS and the web). The same file in both apps.
+// sorted by its own name. Each row shows the language's own name, its name in the app language (both wrap, never
+// cut: some names are long) and "Made by machine" while parts of it are; the row's label starts with the own name,
+// and the row says which language it is in, so a screen reader reads that name with the right voice (iOS and the
+// web). The same file in both apps.
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -101,11 +102,11 @@ function LanguageRow({
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.tint }]}>
       <View style={[styles.body, !last && styles.line]}>
         <View style={styles.text}>
-          <Text variant="rowTitle" numberOfLines={2} {...langProps(language.code)}>
+          <Text variant="rowTitle" {...langProps(language.code)}>
             {language.own}
           </Text>
           {both ? (
-            <Text variant="footnote" tone="secondary" numberOfLines={2}>
+            <Text variant="footnote" tone="secondary">
               {name}
             </Text>
           ) : null}

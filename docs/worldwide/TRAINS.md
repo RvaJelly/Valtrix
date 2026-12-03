@@ -133,6 +133,16 @@ because the plan adds `language.tsx` and `(app)/settings/language.tsx` to each a
 
 - `worldwide-merge-0.2` from 8935e1e: F1d, F2c, F3, F4 merged with `--no-ff` (d660c37). M02 (PLAN.md, wave 0.2)
   starts from the commit that adds this entry and is merged before the merge checks.
+- M02 (handover 6d6f177, report 7fad8d0; one blocking finding in its first review, fixed; second review: merge)
+  merged (ed7d648). Merge checks passed (`check.mjs --twins`, `literals.mjs --check`, `english --train` with f4's
+  changes). Regenerated (f21bf8e): `raises.mjs --write` (no change), twins 133 to 143 files (F4's identical new files),
+  literal counts lowered (no-literal-text 5855 to 5851), English snapshots (67 coach and 56 client screens).
+- Gate on f21bf8e failed at step 1: F1a's `twins.test.mjs` pinned the list at 133. Sent back to F1a, which made the
+  test hold as the list grows (handover 2479319, report 76a6e9b, review: merge); merged again (23f7dfe). Every other
+  check had passed on f21bf8e (`--only` the rest: 32 min 36 s).
+- Gate on 23f7dfe, `node scripts/worldwide-gate.mjs --train --workers 2` (3 December): passed in 32 min 14 s, nothing
+  skipped, W1's three targets not run.
+- Published: `worldwide` fast-forwarded to `worldwide-merge-0.2` (the commit that adds this line).
 
 ### Sent to M02
 
@@ -169,3 +179,23 @@ because the plan adds `language.tsx` and `(app)/settings/language.tsx` to each a
 - F2b's harness reads raises only in dollar-quoted bodies, and an argument named like a type keeps the word in its
   type (F3's review, minor).
 - PLAN rule 9 now says a fixture that adds an RPC handler also exports `contract` calls for it (F2c).
+
+### Notes for wave 0.3
+
+- Tests the plan asks for but does not list under Owns may be added at these paths only: F6a `apps/*/tests/dir-*.test.ts`
+  (identical in both apps); F6b and F6c none beyond their suites; F5 `apps/*/tests/{format,phone}-*.test.ts` as listed;
+  F7 `i18n/tests/fonts-*.test.*` as listed.
+- F7: `apps/*/tests/language-provider.test.ts` (M02) stands in for every import of `provider.tsx` it has no stand-in for
+  with a deep no-op, so F7's font calls in `start()` run in the test, but `start()` must not wait on a yes or no from
+  F7's own modules (`if (!(await loadScriptFonts(code))) return;` breaks the test, which F7 does not own). Load fonts
+  without making the language switch depend on the answer; a font that fails to load falls back as DESIGN 6.3 says.
+- F7 and F4's runtime: Voltrix lint rules skip `src/i18n/**`; `no-static-fonts` counts `Fonts.*` and `Type.*` inside
+  `StyleSheet.create` (8 places today), which F6a, F6b and F6c clear in their own files with `themed()`.
+- F5: `fmt()` and `useI18n().formats` come from F4's `src/i18n/runtime.ts` and `index.tsx`; F1d added `liter`,
+  `weekdayNarrow` and `timer(seconds)` to the formatters, and `createFormatters` takes the clock as a fifth argument
+  (`golden.json`'s this-year vectors depend on it). `minutesSeconds` maps to `timer`. Phone numbers: one dependency,
+  `libphonenumber-js`, through `npx expo install` (only F5 changes the apps' `package.json` in this wave).
+- Everyone: the signed-out screens seed English in the harness (`languageSaved('en')`, M02); a state that should show
+  the language gate seeds nothing. The fake's refusals carry `vt:errors.server.<key>` hints and render plurals through
+  `i18n/core`, as the database does. New SQL should read the clock with `now()`, not `current_date` or
+  `localtimestamp`, so the contract replay stays independent of the day it runs.

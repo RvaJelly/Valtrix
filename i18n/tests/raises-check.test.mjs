@@ -3,13 +3,15 @@
 // the committed files as the migrations make them.
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  DEVELOPER, GENERIC, OWNER_ONLY, SERVICE_ONLY, STAND_INS, TABLES, build, checkMap, checkReleaseC, exemption,
-  liveFunctions, lookup, readCommitted, readMigrations, renderEnglish, RELEASE_C, scan, sqlFormat,
+  CATALOG_FILE, DEVELOPER, GENERIC, MAP_FILE, OWNER_ONLY, SERVICE_ONLY, STAND_INS, TABLES, build, checkMap,
+  checkReleaseC, exemption, liveFunctions, lookup, readCommitted, readMigrations, renderEnglish, RELEASE_C, scan,
+  sqlFormat,
 } from '../tools/raises.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -26,6 +28,31 @@ test('--check: a Release C raise without a vt: hint fails, with its file, line, 
   ]);
   assert.equal(r.checked, 2);
   assert.match(check(fn('public.f', "  raise exception using message = 'In using.';")).problems[0], /"'In using\.'" reaches people without a vt: hint/);
+});
+
+test('--check: raise sqlstate and raise <condition> send their USING message, so they need a hint too', () => {
+  const r = check(fn('public.f', [
+    "  raise sqlstate '22023' using message = 'Pick a phone.';",
+    "  raise invalid_parameter_value using message = 'No such phone.';",
+    "  raise sqlstate '22023';",
+    '  raise unique_violation;',
+  ].join('\n')));
+  assert.deepEqual(r.problems.map((m) => m.replace(/; add hint = .*$/, '')), [
+    'supabase/migrations/20261203100000_c.sql:3 public.f: "\'Pick a phone.\'" reaches people without a vt: hint',
+    'supabase/migrations/20261203100000_c.sql:4 public.f: "\'No such phone.\'" reaches people without a vt: hint',
+    'supabase/migrations/20261203100000_c.sql:5 public.f: "sqlstate \'22023\'" reaches people without a vt: hint',
+    'supabase/migrations/20261203100000_c.sql:6 public.f: "unique_violation" reaches people without a vt: hint',
+  ]);
+  assert.equal(r.checked, 4);
+  const hinted = check(fn('public.f', [
+    "  raise sqlstate '22023' using message = 'Pick a phone.', hint = 'vt:errors.server.push.pickPhone', detail = '{}';",
+    "  raise invalid_parameter_value using message = 'No such phone.', hint = 'vt:errors.server.push.noPhone', detail = '{}';",
+  ].join('\n')));
+  assert.deepEqual([hinted.problems, hinted.checked, hinted.hinted], [[], 2, 2]);
+  // A hint on a raise with no sentence would name a key with no English.
+  assert.deepEqual(check(fn('public.f', "  raise unique_violation using hint = 'vt:errors.server.push.taken';")).problems, [
+    "supabase/migrations/20261203100000_c.sql:3 public.f: raise unique_violation has no sentence (people would read \"unique_violation\"); write raise exception '<sentence>' using errcode = ..., hint = 'vt:<key>'",
+  ]);
 });
 
 test('--check: hinted raises, legacy hints and codes, and what reaches no person pass', () => {
@@ -165,4 +192,47 @@ test('the repository: --check passes on the migrations from Release C on, and --
   assert.ok(r.checked >= 3);
   assert.ok(migrations.some((m) => m.name >= RELEASE_C));
   assert.deepEqual(checkMap(ROOT).problems, []);
+});
+
+// What a later package does (V1's set_push_device_formats "refuses a malformed object"): a Release C migration newer
+// than every other, with a refusal hinted with the generic key and one with a new key. The package cannot run
+// --write, so --check-map passes with both pending, and the conductor's --write at the merge adds them.
+test('the repository with a later Release C migration of hinted refusals: --check-map passes with them pending', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'raises-repo-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  cpSync(join(ROOT, 'supabase', 'migrations'), join(root, 'supabase', 'migrations'), { recursive: true });
+  for (const f of [MAP_FILE, CATALOG_FILE]) {
+    mkdirSync(dirname(join(root, f)), { recursive: true });
+    writeFileSync(join(root, f), readFileSync(join(ROOT, f)));
+  }
+  const name = '29991231000000_later_package.sql';
+  writeFileSync(join(root, 'supabase', 'migrations', name), [
+    'create or replace function public.set_push_device_formats(p_device uuid, p_formats jsonb) returns jsonb',
+    "language plpgsql security definer set search_path = '' as $$",
+    'begin',
+    "  if auth.uid() is null then raise exception 'Not signed in' using errcode = '42501', hint = 'vt:errors.server.generic', detail = '{}'; end if;",
+    "  if jsonb_typeof(p_formats) is distinct from 'object' then",
+    "    raise exception 'Those formats aren''t valid.' using errcode = '22023', hint = 'vt:errors.server.push.formatsInvalid', detail = '{}';",
+    '  end if;',
+    "  return '{}'::jsonb;",
+    'end $$;',
+    '',
+  ].join('\n'));
+  const later = readMigrations(root);
+  assert.deepEqual(checkReleaseC(later).problems, []);
+  const r = checkMap(root);
+  assert.deepEqual(r.problems, []);
+  assert.equal(r.newer.at(-1), name);
+  assert.ok(r.pending.includes('errors.server.generic: its note adds public.set_push_device_formats'), r.pending.join('\n'));
+  assert.ok(r.pending.includes(`errors.server.push.formatsInvalid: a new key, "Those formats aren’t valid." (supabase/migrations/${name}:6 public.set_push_device_formats)`), r.pending.join('\n'));
+
+  // The conductor's --write: both files as the migrations make them, nothing pending, the map unchanged.
+  const b = build(later, readCommitted(root));
+  assert.deepEqual(b.problems, []);
+  writeFileSync(join(root, MAP_FILE), b.mapText);
+  writeFileSync(join(root, CATALOG_FILE), b.catalogText);
+  assert.equal(b.mapText, readFileSync(join(ROOT, MAP_FILE), 'utf8'));
+  assert.equal(b.catalog['push.formatsInvalid'].text, 'Those formats aren’t valid.');
+  const after = checkMap(root);
+  assert.deepEqual([after.problems, after.pending, after.newer], [[], [], []]);
 });

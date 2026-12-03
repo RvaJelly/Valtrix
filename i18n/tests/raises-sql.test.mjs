@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  SqlError, argTypes, lex, liveFunctions, placeholders, raisesIn, scan, scanMigration, sqlFormat,
+  SqlError, argTypes, lex, liveFunctions, placeholders, raisesIn, scan, scanMigration, sendsSentence, sqlFormat,
 } from '../tools/raises.mjs';
 
 const values = (toks) => toks.map((t) => (t.type === 'dollar' ? `${t.tag}…` : t.value));
@@ -124,6 +124,11 @@ end`;
   assert.equal(rs[6].options.message.literal, 'In using.');
   assert.deepEqual(rs[7].hint, { expression: "'vt:' || k" }, 'a hint that is not a literal is kept as an expression');
   assert.equal(rs[8].args[0].tokens[0].value, 'case');
+  // What sends a sentence of its own: any exception with a format or a message, whatever names the error; not the
+  // request gate's raise sqlstate 'PGRST', not a warning or notice, not a re-raise.
+  assert.deepEqual(rs.map((r) => sendsSentence(r)), [true, true, false, false, false, true, true, true, true, false]);
+  const more = raisesIn("raise sqlstate '22023' using message = 'Pick a phone.'; raise invalid_parameter_value; raise notice sqlstate '01000';", 0, '');
+  assert.deepEqual(more.map((r) => [r.kind, sendsSentence(r)]), [['sqlstate', true], ['condition', true], ['sqlstate', false]]);
   assert.throws(() => raisesIn("raise exception 'x' using errcode", 0, ''), SqlError);
   assert.throws(() => raisesIn("raise exception 'x'", 0, ''), /ends with ;/);
 });

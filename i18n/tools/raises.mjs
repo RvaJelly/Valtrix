@@ -9,7 +9,10 @@
 //   node i18n/tools/raises.mjs --check-map  rebuilds both files in memory and fails when they differ from the committed
 //                                          ones; renders every key's English against the database's sentence, and
 //                                          tests both keys of every name-capturing pattern with a name, an empty
-//                                          capture, <NULL> and each stand-in of DESIGN 7.8
+//                                          capture, <NULL> and each stand-in of DESIGN 7.8. What hinted raises in
+//                                          migrations newer than the committed files add (a new key, a function in a
+//                                          key's note) is listed as pending, not a failure: --write adds it at the
+//                                          next train merge
 //   --root <dir> reads another repository tree (the tests use it).
 //
 // What it reads. Every file in supabase/migrations, in name order: each `create [or replace] function` (or
@@ -29,6 +32,10 @@
 // - From every migration: the English sentence of each raise that carries `hint = 'vt:<key>'`, under that key (a `%`
 //   becomes the argument whose value `detail = jsonb_build_object(...)` gives it). The English of
 //   errors.server.generic is fixed here, whatever the raises say.
+// - A raise sends a sentence when it has a format string (`raise exception '...'`) or a message in USING, whatever
+//   names its error: `raise exception using message = ...`, `raise sqlstate '22023' using message = ...`,
+//   `raise invalid_parameter_value using message = ...`. Only `raise sqlstate 'PGRST'`, the request gate's form, whose
+//   message is JSON for PostgREST, is not one.
 // - Keys already in the committed files are kept from run to run: a sentence keeps its key, and a key once used is
 //   never given to another sentence.
 //
@@ -642,11 +649,27 @@ export function sqlFormat(format, values = []) {
   return out;
 }
 
-// The sentences one raise can send: its format, or each literal branch of `raise exception '%', case ... end`.
+// Whether a raise reaches the caller with a message of its own: an exception with a format string or with a message
+// in USING, whatever names the error (raise exception using, raise sqlstate '...', raise <condition>). A condition or
+// SQLSTATE raised with no message sends its name as the message, so it counts too (and needs a sentence). Not
+// `raise sqlstate 'PGRST'`: the request gate's form (owner_centre.sql's private.refuse), whose message is JSON.
+export function sendsSentence(r) {
+  if (r.level !== 'exception') return false;
+  if (r.kind === 'format' || r.kind === 'using' || r.kind === 'condition') return true;
+  return r.kind === 'sqlstate' && r.code !== 'PGRST';
+}
+
+// The sentences one raise can send: its format, its USING message, or each literal branch of
+// `raise exception '%', case ... end`.
 function sentencesOf(r, problems, where) {
-  if (r.kind === 'using') {
+  if (r.kind === 'using' || r.kind === 'sqlstate' || r.kind === 'condition') {
     const m = r.options.message;
     if (m && m.literal !== null) return [{ format: m.literal, args: [] }];
+    if (!m && r.kind !== 'using') {
+      const what = r.kind === 'sqlstate' ? `sqlstate '${r.code}'` : r.condition;
+      problems.push(`${where}: raise ${what} has no sentence (people would read "${r.kind === 'sqlstate' ? r.code : r.condition}"); write raise exception '<sentence>' using errcode = ..., hint = 'vt:<key>'`);
+      return [];
+    }
     problems.push(`${where}: a raise whose message is not a literal string; write raise exception '<sentence>' using ...`);
     return [];
   }
@@ -745,7 +768,7 @@ export function inventory(items, problems = [], tables = TABLES) {
   for (const def of defs) {
     if (exemption(def, tables)) continue;
     for (const r of def.raises) {
-      if (r.level !== 'exception' || (r.kind !== 'format' && r.kind !== 'using')) continue;
+      if (!sendsSentence(r)) continue;
       const sentences = sentencesOf(r, problems, where(def, r));
       if (sentences.length) statements.push({ def, raise: r, sentences });
     }
@@ -791,7 +814,9 @@ function escapeRe(s) {
   return s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 }
 
-// The pattern for a format with values: each % a named group (or not captured), anchored.
+// The pattern for a format with values: each % a named group (or not captured), anchored. A text value is
+// `[\s\S]*`, not `.*`, so a name with a line break in it (a business name is any text) still matches; the pattern
+// needs no flags.
 export function patternFor(format, spec) {
   let re = '^';
   let k = 0;
@@ -811,7 +836,7 @@ export function patternFor(format, spec) {
     lit = '';
     const g = spec.groups ? spec.groups[k] : null;
     k++;
-    const body = spec.numbers && g && spec.numbers.includes(g) ? '-?[0-9]+' : spec.numbers && !g && spec.numbers.length ? '-?[0-9]+' : '.*';
+    const body = spec.numbers && g && spec.numbers.includes(g) ? '-?[0-9]+' : spec.numbers && !g && spec.numbers.length ? '-?[0-9]+' : '[\\s\\S]*';
     if (g && !seen.has(g)) {
       re += `(?<${g}>${body})`;
       seen.add(g);
@@ -904,11 +929,18 @@ export function readCommitted(root) {
   return { map: map.value, catalog: catalog.value, mapText: map.text, catalogText: catalog.text };
 }
 
-// Builds both files from the migrations: { map, catalog (relative key -> entry), mapText, catalogText, stats, problems }.
-// `existing` ({ map, catalog }, the committed files) keeps keys stable.
+// Builds both files from the migrations: { map, catalog (relative key -> entry), mapText, catalogText, stats, problems,
+// items, entries }. `existing` ({ map, catalog }, the committed files) keeps keys stable. `entries` is the catalogue
+// before it is written: relative key -> { text, args?, functions, from, vt? }.
 export function build(migrations, existing = {}, tables = TABLES) {
+  return buildFrom(scan(migrations), existing, tables);
+}
+
+// The same, from migrations already scanned ({ items, problems }, as scan() returns them).
+function buildFrom(scanned, existing, tables) {
   const { developer: DEV, valuePatterns: VALUES, numberTexts: NUMBERS } = tables;
-  const { items, problems } = scan(migrations);
+  const items = scanned.items;
+  const problems = [...scanned.problems];
   const statements = inventory(items, problems, tables);
   const oldMap = existing.map && typeof existing.map === 'object' ? existing.map : {};
   const oldExact = oldMap.exact && typeof oldMap.exact === 'object' ? oldMap.exact : {};
@@ -944,7 +976,7 @@ export function build(migrations, existing = {}, tables = TABLES) {
   for (const def of items) {
     if (def.kind !== 'function' || exemption(def, tables)) continue;
     for (const r of def.raises) {
-      if (r.level !== 'exception' || typeof r.hint !== 'string' || !r.hint.startsWith('vt:')) continue;
+      if (!sendsSentence(r) || typeof r.hint !== 'string' || !r.hint.startsWith('vt:')) continue;
       const key = r.hint.slice(3);
       if (!key.startsWith(PREFIX) || !KEY_RE.test(key)) {
         problems.push(`${where(def, r)}: the hint ${r.hint} must name a key under ${PREFIX} (segments of [a-z][a-zA-Z0-9]*)`);
@@ -1130,7 +1162,7 @@ export function build(migrations, existing = {}, tables = TABLES) {
     keys: out ? Object.keys(out).length : 0,
     vt: vt.size,
   };
-  return { map, catalog: out, mapText: prettyJson(map), catalogText: catalogText(out), stats, problems, items };
+  return { map, catalog: out, mapText: prettyJson(map), catalogText: catalogText(out), stats, problems, items, entries: catalog };
 }
 
 // ---------- The lookup (DESIGN 7.9's map step), the reference for the apps ----------
@@ -1175,7 +1207,7 @@ export function checkReleaseC(migrations, tables = TABLES) {
   for (const def of items) {
     if (def.file < RELEASE_C || def.kind !== 'function' || exemption(def, tables)) continue;
     for (const r of def.raises) {
-      if (r.level !== 'exception' || (r.kind !== 'format' && r.kind !== 'using')) continue;
+      if (!sendsSentence(r)) continue;
       checked++;
       const at = where(def, r);
       if (r.hint && typeof r.hint === 'object') {
@@ -1197,7 +1229,8 @@ export function checkReleaseC(migrations, tables = TABLES) {
         hinted++;
         continue;
       }
-      const text = r.kind === 'format' ? r.format : r.options.message?.canon ?? '';
+      const named = r.kind === 'sqlstate' ? `sqlstate '${r.code}'` : r.kind === 'condition' ? r.condition : '';
+      const text = r.kind === 'format' ? r.format : r.options.message?.canon ?? named;
       problems.push(`${at}: "${text}" reaches people without a vt: hint; add hint = 'vt:errors.server.<key>', detail = '<json arguments>' (DESIGN 7.9)`);
     }
   }
@@ -1234,6 +1267,10 @@ function ungroup(s) {
   return s.replace(/(\d) (?=\d{3}\b)/g, '$1');
 }
 
+// A value in a problem line: a text quoted with its line breaks escaped ("Message FitLife\nStudio to cancel."),
+// anything else in plain quotes.
+const quote = (v) => (typeof v === 'string' ? JSON.stringify(v) : `"${v}"`);
+
 function diffKeys(label, want, have) {
   const out = [];
   const a = want ?? {};
@@ -1244,31 +1281,98 @@ function diffKeys(label, want, have) {
   return out;
 }
 
-// --check-map: { problems, tested }.
+// The migrations the committed files were written from: the longest run of them, in name order, whose build is the
+// committed text exactly. The cut falls only before a Release C file (the older ones never change). Returns
+// { build, newer: [names after the cut] }, or null when no such run exists.
+function committedBase(scanned, migrations, committed, tables) {
+  if (scanned.problems.length) return null;
+  const first = migrations.findIndex((m) => m.name >= RELEASE_C);
+  if (first < 0) return null;
+  for (let k = migrations.length - 1; k >= first; k--) {
+    const cut = migrations[k].name;
+    const b = buildFrom({ items: scanned.items.filter((it) => it.file < cut), problems: [] }, committed, tables);
+    if (!b.problems.length && b.mapText === committed.mapText && b.catalogText === committed.catalogText) {
+      return { build: b, newer: migrations.slice(k).map((m) => m.name) };
+    }
+  }
+  return null;
+}
+
+const WRITE_HINT = 'run node i18n/tools/raises.mjs --write: the conductor, at a train merge';
+
+// --check-map: { problems, pending, newer, tested }.
+//
+// The committed files must be what the migrations make. A package that adds a Release C migration cannot run --write
+// (only the conductor does, at train merges), so what the hinted raises of migrations newer than the committed files
+// add is pending, not a problem: a key the catalogue does not have yet, and a function joining (or leaving) a key's
+// "Raised by" note. Everything else still fails: a map entry (exact sentence, pattern, args) changed or missing, a
+// committed key whose English or arguments a newer raise would change, hinted English that differs from a committed
+// key's, English the core cannot read, and any difference in the files from the migrations they were written from.
 export function checkMap(root, tables = TABLES) {
   const migrations = readMigrations(root);
   const committed = readCommitted(root);
   const problems = [];
+  const pending = [];
+  let newer = [];
   let tested = 0;
   if (committed.mapText === null) problems.push(`${MAP_FILE} is missing`);
   if (committed.catalogText === null) problems.push(`${CATALOG_FILE} is missing`);
-  if (problems.length) return { problems, tested };
+  if (problems.length) return { problems, pending, newer, tested };
   if (!committed.map) problems.push(`${MAP_FILE} is not JSON`);
   if (!committed.catalog) problems.push(`${CATALOG_FILE} is not JSON`);
-  if (problems.length) return { problems, tested };
-  const b = build(migrations, committed, tables);
+  if (problems.length) return { problems, pending, newer, tested };
+  const scanned = scan(migrations);
+  const b = buildFrom(scanned, committed, tables);
   problems.push(...b.problems);
+  // With problems in the migrations (a hint without a sentence, two English sentences for one key), the build is
+  // not what --write would make, so the catalogue is compared once they are fixed; the map does not depend on them.
+  const differs = b.mapText !== committed.mapText || b.catalogText !== committed.catalogText;
+  const base = differs && !b.problems.length ? committedBase(scanned, migrations, committed, tables) : null;
   if (b.mapText !== committed.mapText) {
     const d = [
       ...diffKeys(`${MAP_FILE} exact`, b.map.exact, committed.map.exact),
       ...diffKeys(`${MAP_FILE} args`, b.map.args, committed.map.args),
       ...diffKeys(`${MAP_FILE} patterns`, Object.fromEntries(b.map.patterns.map((p) => [p.format, p])), Object.fromEntries((committed.map.patterns ?? []).map((p) => [p.format, p]))),
     ];
-    problems.push(`${MAP_FILE} is not what the migrations make (run node i18n/tools/raises.mjs --write: the conductor, at a train merge)${d.length ? `: ${d.slice(0, 12).join('; ')}` : ''}`);
+    problems.push(`${MAP_FILE} is not what the migrations make (${WRITE_HINT})${d.length ? `: ${d.slice(0, 12).join('; ')}` : ''}`);
   }
-  if (b.catalogText !== committed.catalogText) {
+  if (b.problems.length) {
+    // Reported above.
+  } else if (b.catalogText !== committed.catalogText && base) {
+    // The committed files are those of the migrations before base.newer[0]; what the newer ones change, key by key.
+    newer = base.newer;
+    const before = base.build.entries;
+    for (const [r, e] of b.entries) {
+      const key = PREFIX + r;
+      const was = committed.catalog[r];
+      const now = b.catalog[r];
+      if (!was) {
+        if (e.vt) pending.push(`${key}: a new key, "${now.text}" (${e.from})`);
+        else problems.push(`${CATALOG_FILE}: ${r} is missing (${WRITE_HINT})`);
+        continue;
+      }
+      if (was.text !== now.text) {
+        problems.push(`${key}: ${e.from} gives it the English "${now.text}", but ${CATALOG_FILE} has "${was.text}"; a key keeps its English once written, so give the new sentence a new key`);
+        continue;
+      }
+      if (JSON.stringify({ ...was, note: null }) !== JSON.stringify({ ...now, note: null })) {
+        problems.push(`${key}: ${e.from} gives it ${JSON.stringify(now.args ?? {})} as arguments, but ${CATALOG_FILE} has ${JSON.stringify(was.args ?? {})}; give the new sentence a new key`);
+        continue;
+      }
+      if (was.note === now.note) continue;
+      const had = new Set(before.get(r)?.functions ?? []);
+      const has = new Set(e.functions);
+      const added = [...has].filter((f) => !had.has(f)).sort();
+      const dropped = [...had].filter((f) => !has.has(f)).sort();
+      const what = [added.length ? `adds ${added.join(', ')}` : '', dropped.length ? `drops ${dropped.join(', ')}` : ''].filter(Boolean).join(' and ');
+      pending.push(`${key}: its note ${what || 'changes'}`);
+    }
+    for (const r of Object.keys(committed.catalog)) {
+      if (!b.entries.has(r)) problems.push(`${CATALOG_FILE}: ${r} is there but the migrations do not give it (${WRITE_HINT})`);
+    }
+  } else if (b.catalogText !== committed.catalogText) {
     const d = diffKeys(CATALOG_FILE, b.catalog, committed.catalog);
-    problems.push(`${CATALOG_FILE} is not what the migrations make (run node i18n/tools/raises.mjs --write: the conductor, at a train merge)${d.length ? `: ${d.slice(0, 12).join('; ')}` : ''}`);
+    problems.push(`${CATALOG_FILE} is not what the migrations make (${WRITE_HINT})${d.length ? `: ${d.slice(0, 12).join('; ')}` : ''}`);
   }
 
   // From here on the committed files are tested as they are.
@@ -1277,7 +1381,7 @@ export function checkMap(root, tables = TABLES) {
   const entry = (key) => (typeof key === 'string' && key.startsWith(PREFIX) ? cat[key.slice(PREFIX.length)] : undefined);
   const same = (got, want, what) => {
     tested++;
-    if (got !== want) problems.push(`${what}: got "${got}", want "${want}"`);
+    if (got !== want) problems.push(`${what}: got ${quote(got)}, want ${quote(want)}`);
   };
   if (!entry(map.generic)) problems.push(`${map.generic} is not in ${CATALOG_FILE}`);
   else same(entry(map.generic).text, GENERIC_TEXT, map.generic);
@@ -1290,7 +1394,7 @@ export function checkMap(root, tables = TABLES) {
       continue;
     }
     const hit = lookup(map, sentence);
-    same(hit && hit.key, key, `lookup of "${sentence}"`);
+    same(hit && hit.key, key, `lookup of ${quote(sentence)}`);
     if (key === map.generic) continue;
     same(ungroup(renderEnglish(e, map.args?.[key] ?? {})), ungroup(curl(sentence)), `${key} rendered`);
   }
@@ -1299,10 +1403,10 @@ export function checkMap(root, tables = TABLES) {
   for (const p of map.patterns ?? []) {
     const n = placeholders(p.format);
     if (p.key === map.generic) {
-      for (const v of ['end', '', null]) {
+      for (const v of ['end', '', null, 'two\nlines']) {
         const msg = sqlFormat(p.format, Array(n).fill(v));
         const hit = lookup(map, msg);
-        same(hit && hit.key, map.generic, `lookup of "${msg}"`);
+        same(hit && hit.key, map.generic, `lookup of ${quote(msg)}`);
       }
       continue;
     }
@@ -1315,9 +1419,9 @@ export function checkMap(root, tables = TABLES) {
       for (const count of [0, 1, 2, 3, 5, 11, 21, 100, 1000]) {
         const msg = sqlFormat(p.format, Array(n).fill(count));
         const hit = lookup(map, msg);
-        same(hit && hit.key, p.key, `lookup of "${msg}"`);
+        same(hit && hit.key, p.key, `lookup of ${quote(msg)}`);
         if (!hit || hit.key !== p.key) continue;
-        for (const g of p.numbers) same(hit.args[g], count, `lookup of "${msg}": ${g}`);
+        for (const g of p.numbers) same(hit.args[g], count, `lookup of ${quote(msg)}: ${g}`);
         const want = count === 1 ? curl(msg).replace(/\b1 ([a-z]+)s\b/, '1 $1') : curl(msg);
         same(renderEnglish(e, hit.args), want, `${p.key} rendered for ${count}`);
       }
@@ -1328,21 +1432,22 @@ export function checkMap(root, tables = TABLES) {
         problems.push(`${MAP_FILE}: the pattern for "${p.format}" sends no-name captures to ${p.noName}, which ${CATALOG_FILE} lacks`);
         continue;
       }
-      for (const who of ['Thabo', 'FitLife Studio', 'Zoë', 'O\'Brien']) {
+      // A business name is any text the trainer typed, a line break included.
+      for (const who of ['Thabo', 'FitLife Studio', 'Zoë', 'O\'Brien', 'FitLife\nStudio', 'FitLife\r\nStudio']) {
         const msg = sqlFormat(p.format, Array(n).fill(who));
         const hit = lookup(map, msg);
-        same(hit && hit.key, p.key, `lookup of "${msg}"`);
+        same(hit && hit.key, p.key, `lookup of ${quote(msg)}`);
         if (!hit || hit.key !== p.key) continue;
-        same(hit.args[p.name], who, `lookup of "${msg}": ${p.name}`);
-        same(renderEnglish(e, hit.args), sqlFormat(curl(p.format), Array(n).fill(who)), `${p.key} rendered for ${who}`);
+        same(hit.args[p.name], who, `lookup of ${quote(msg)}: ${p.name}`);
+        same(renderEnglish(e, hit.args), sqlFormat(curl(p.format), Array(n).fill(who)), `${p.key} rendered for ${quote(who)}`);
       }
       const standIns = [...new Set([...STAND_INS, ...(Array.isArray(map.standIns) ? map.standIns : [])])];
-      const none = ['', ' ', null, '<NULL>', ...standIns, ...standIns.map((s) => s.toLowerCase()), ...standIns.map((s) => s.toUpperCase())];
+      const none = ['', ' ', '\n', null, '<NULL>', ...standIns, ...standIns.map((s) => s.toLowerCase()), ...standIns.map((s) => s.toUpperCase())];
       for (const who of none) {
         const msg = sqlFormat(p.format, Array(n).fill(who));
         const hit = lookup(map, msg);
-        same(hit && hit.key, p.noName, `lookup of "${msg}"`);
-        if (hit && p.name in hit.args) problems.push(`lookup of "${msg}" passes the stand-in "${hit.args[p.name]}" to ${p.noName}`);
+        same(hit && hit.key, p.noName, `lookup of ${quote(msg)}`);
+        if (hit && p.name in hit.args) problems.push(`lookup of ${quote(msg)} passes the stand-in ${quote(hit.args[p.name])} to ${p.noName}`);
       }
       const words = renderEnglish(noName, {});
       tested++;
@@ -1358,7 +1463,7 @@ export function checkMap(root, tables = TABLES) {
   const used = new Set([map.generic, ...Object.values(map.exact ?? {}), ...(map.patterns ?? []).flatMap((p) => [p.key, p.noName].filter(Boolean))]);
   for (const key of used) if (!entry(key)) problems.push(`${key} is in ${MAP_FILE} but not in ${CATALOG_FILE}`);
   for (const k of Object.keys(map.args ?? {})) if (!used.has(k)) problems.push(`${MAP_FILE} args: ${k} is no sentence's key`);
-  return { problems, tested };
+  return { problems, pending, newer, tested };
 }
 
 // ---------- Command line ----------
@@ -1367,7 +1472,8 @@ const USAGE = `usage: node i18n/tools/raises.mjs [--write | --check | --check-ma
   (no mode)    what the migrations hold
   --write      writes ${MAP_FILE} and ${CATALOG_FILE} (after F3, the conductor only, at a train merge)
   --check      fails when a migration dated ${RELEASE_C} or later has a people-facing raise without a vt: hint
-  --check-map  rebuilds both files in memory, compares them with the committed ones and tests every pattern`;
+  --check-map  rebuilds both files in memory, compares them with the committed ones and tests every pattern; what
+               hinted raises in newer migrations add is listed as pending (--write adds it at the next train merge)`;
 
 export async function main(argv, { log = console.log, error = console.error, tables = TABLES } = {}) {
   let args;
@@ -1412,7 +1518,13 @@ export async function main(argv, { log = console.log, error = console.error, tab
       error(`raises --check-map: ${r.problems.length} problem${r.problems.length === 1 ? '' : 's'}:`);
       return fail(r.problems);
     }
-    log(`raises --check-map: ok, both files are what the migrations make; ${r.tested} lookups and renderings agree with the database's sentences`);
+    if (!r.pending.length) {
+      log(`raises --check-map: ok, both files are what the migrations make; ${r.tested} lookups and renderings agree with the database's sentences`);
+      return 0;
+    }
+    log(`raises --check-map: ok, both files are what the migrations before ${r.newer[0]} make; ${r.tested} lookups and renderings agree with the database's sentences`);
+    log(`note: ${r.pending.length} pending from hinted raises in newer migrations (${r.newer.join(', ')}): --write adds ${r.pending.length === 1 ? 'it' : 'them'} at the next train merge (the conductor)`);
+    for (const p of r.pending) log(`  pending ${p}`);
     return 0;
   }
 

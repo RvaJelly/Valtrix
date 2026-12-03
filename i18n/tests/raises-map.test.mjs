@@ -155,7 +155,7 @@ test('the generic key: developer wording, with or without a value, maps to it; i
   assert.equal(b.catalog.generic.text, GENERIC_TEXT, 'the vt:errors.server.generic raise says "Not signed in", which does not change it');
   assert.match(b.catalog.generic.note, /Raised by public\.book, public\.save_thing, public\.set_thing\.$/);
   assert.deepEqual(lookup(b.map, 'Not signed in'), { key: GENERIC, args: {} });
-  for (const v of [42, 'x y', '', null]) {
+  for (const v of [42, 'x y', '', null, 'two\nlines']) {
     assert.deepEqual(lookup(b.map, sqlFormat('Unknown thing %', [v])), { key: GENERIC, args: {} }, String(v));
   }
 });
@@ -196,7 +196,7 @@ test('two-key patterns: a name goes to the key with it; an empty capture, <NULL>
   const p = b.map.patterns.find((x) => x.format === 'Message % first.');
   assert.deepEqual(p, {
     format: 'Message % first.',
-    re: '^Message (?<name>.*) first\\.$',
+    re: '^Message (?<name>[\\s\\S]*) first\\.$',
     key: 'errors.server.messageFirst',
     name: 'name',
     noName: 'errors.server.messageFirstNoName',
@@ -204,12 +204,13 @@ test('two-key patterns: a name goes to the key with it; an empty capture, <NULL>
   assert.deepEqual(b.catalog.messageFirst.args, { name: 'name' });
   assert.equal(b.catalog.messageFirstNoName.text, 'Message your trainer first.');
   assert.equal(b.catalog.messageFirstNoName.args, undefined);
-  for (const who of ['Thabo', 'FitLife Studio', 'Zoë', "O'Brien"]) {
+  // A business name is any text, so a line break in one is captured too.
+  for (const who of ['Thabo', 'FitLife Studio', 'Zoë', "O'Brien", 'FitLife\nStudio', 'FitLife\r\nStudio']) {
     const hit = lookup(b.map, sqlFormat(p.format, [who]));
     assert.deepEqual(hit, { key: p.key, args: { name: who } });
     assert.equal(renderEnglish(b.catalog.messageFirst, hit.args), `Message ${who} first.`);
   }
-  for (const who of ['', '  ', null, '<NULL>', ...STAND_INS, 'your trainer', 'YOUR TRAINER', 'someone', '🎬 reel']) {
+  for (const who of ['', '  ', '\n', null, '<NULL>', ...STAND_INS, 'your trainer', 'YOUR TRAINER', 'someone', '🎬 reel']) {
     assert.deepEqual(lookup(b.map, sqlFormat(p.format, [who])), { key: p.noName, args: {} }, JSON.stringify(who));
   }
   assert.deepEqual(b.map.standIns, STAND_INS);
@@ -233,6 +234,25 @@ test('vt: hints: the sentence under its key, a % as the detail argument; a name 
     args: { name: 'name' },
   });
   assert.ok(!Object.keys(b.map.exact).includes('Ask % first.'), 'a vt: raise needs no map entry: the hint names its key');
+  // raise sqlstate and raise <condition> with a message in USING send that message, so their hint gets its English.
+  const named = build([MIGRATIONS[0], {
+    name: '20261203100000_c.sql',
+    text: "create function public.v() returns void language plpgsql as $$ begin\n" +
+      "  raise sqlstate '22023' using message = 'Pick a phone.', hint = 'vt:errors.server.push.pickPhone', detail = '{}';\n" +
+      "  raise invalid_parameter_value using message = 'That isn''t a phone.', hint = 'vt:errors.server.push.notPhone';\n" +
+      "end $$;\n",
+  }], {}, TABLES);
+  assert.deepEqual(named.problems, []);
+  assert.equal(named.catalog['push.pickPhone'].text, 'Pick a phone.');
+  assert.equal(named.catalog['push.notPhone'].text, 'That isn’t a phone.');
+  const bare = build([MIGRATIONS[0], {
+    name: '20261203100000_c.sql',
+    text: "create function public.v() returns void language plpgsql as $$ begin raise sqlstate '22023' using hint = 'vt:errors.server.push.bare'; end $$;\n",
+  }], {}, TABLES);
+  assert.deepEqual(bare.problems, [
+    "supabase/migrations/20261203100000_c.sql:1 public.v: raise sqlstate '22023' has no sentence (people would read \"22023\"); write raise exception '<sentence>' using errcode = ..., hint = 'vt:<key>'",
+  ]);
+  assert.ok(!('push.bare' in bare.catalog), 'a key with no English is never written');
 });
 
 test('vt: problems: values not in the detail, a key outside errors.server, two English sentences for one key', () => {
@@ -369,6 +389,107 @@ test('checkMap renders every key against the database: a wrong plural or a wrong
   put(root, MAP_FILE, n.mapText);
   put(root, CATALOG_FILE, n.catalogText);
   assert.ok(checkMap(root, wrongNumber).problems.includes('errors.server.keepUnderWords rendered: got "Keep it under 50 words.", want "Keep it under 500 words."'));
+});
+
+// A migration after the committed files, as a later package adds one: it cannot run --write (the conductor does, at
+// the next train merge), so what its hinted raises add is pending, not a failure.
+const LATER = `create or replace function public.set_formats(p jsonb) returns void language plpgsql as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Not signed in' using errcode = '42501', hint = 'vt:errors.server.generic', detail = '{}';
+  end if;
+  raise exception 'Those formats aren''t valid.' using errcode = '22023', hint = 'vt:errors.server.push.formatsInvalid', detail = '{}';
+end $$;
+`;
+const LATER_FILE = 'supabase/migrations/20261204100000_later.sql';
+
+test('a later Release C migration: --check-map lists what its hinted raises add as pending; --write then adds it', async (t) => {
+  const root = tree(t);
+  let c = capture();
+  assert.equal(await main(['--write', '--root', root], c.io), 0);
+  const mapText = readFileSync(join(root, MAP_FILE), 'utf8');
+  put(root, LATER_FILE, LATER);
+
+  const r = checkMap(root, TABLES);
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(r.newer, ['20261204100000_later.sql']);
+  assert.deepEqual(r.pending, [
+    'errors.server.generic: its note adds public.set_formats',
+    'errors.server.push.formatsInvalid: a new key, "Those formats aren’t valid." (supabase/migrations/20261204100000_later.sql:6 public.set_formats)',
+  ]);
+  c = capture();
+  assert.equal(await main(['--check-map', '--root', root], c.io), 0, c.out.error.join('\n'));
+  assert.deepEqual(c.out.error, []);
+  assert.deepEqual(c.out.log, [
+    `raises --check-map: ok, both files are what the migrations before 20261204100000_later.sql make; ${r.tested} lookups and renderings agree with the database's sentences`,
+    'note: 2 pending from hinted raises in newer migrations (20261204100000_later.sql): --write adds them at the next train merge (the conductor)',
+    ...r.pending.map((p) => `  pending ${p}`),
+  ]);
+  c = capture();
+  assert.equal(await main(['--check', '--root', root], c.io), 0, c.out.error.join('\n'));
+
+  // A migration with no raise after it changes nothing.
+  put(root, 'supabase/migrations/20261205100000_quiet.sql', 'create table public.quiet (id int);\n');
+  assert.deepEqual(checkMap(root, TABLES).newer, ['20261204100000_later.sql', '20261205100000_quiet.sql']);
+  assert.equal(checkMap(root, TABLES).pending.length, 2);
+
+  // The conductor's --write at the merge adds both; then nothing is pending and the map is as it was.
+  c = capture();
+  assert.equal(await main(['--write', '--root', root], c.io), 0);
+  assert.deepEqual(c.out.log.slice(0, 2), [`${MAP_FILE}: unchanged`, `${CATALOG_FILE}: written`]);
+  const cat = JSON.parse(readFileSync(join(root, CATALOG_FILE), 'utf8'));
+  assert.equal(cat['push.formatsInvalid'].text, 'Those formats aren’t valid.');
+  assert.match(cat.generic.note, /Raised by public\.book, public\.save_thing, public\.set_formats, public\.set_thing\.$/);
+  const after = checkMap(root, TABLES);
+  assert.deepEqual([after.problems, after.pending, after.newer], [[], [], []]);
+  assert.equal(readFileSync(join(root, MAP_FILE), 'utf8'), mapText);
+
+  // A function leaving a key's note is pending too: the later function is re-created without its generic raise.
+  put(root, 'supabase/migrations/20261206100000_again.sql', LATER.replace(/  if auth\.uid\(\)[\s\S]*?end if;\n/, ''));
+  assert.deepEqual(checkMap(root, TABLES), {
+    problems: [], pending: ['errors.server.generic: its note drops public.set_formats'], newer: ['20261206100000_again.sql'], tested: after.tested,
+  });
+});
+
+test('a later Release C migration still fails --check-map for what is more than an addition', async (t) => {
+  const root = tree(t);
+  assert.equal(await main(['--write', '--root', root], capture().io), 0);
+  const catText = readFileSync(join(root, CATALOG_FILE), 'utf8');
+  const later = (body) => `create or replace function public.later(p text) returns void language plpgsql as $$ begin ${body} end $$;\n`;
+  const fails = (body) => {
+    put(root, LATER_FILE, later(body));
+    return checkMap(root, TABLES);
+  };
+
+  // Hinted English that differs from a committed key's.
+  let r = fails("raise exception 'Other words.' using hint = 'vt:errors.server.nameIsntValid', detail = '{}';");
+  assert.ok(r.problems.some((m) => m.startsWith('errors.server.nameIsntValid has two English sentences: "That name isn’t valid."')), r.problems.join('\n'));
+  assert.deepEqual(r.pending, []);
+  // The same English under a committed key only adds the function to its note.
+  r = fails("raise exception 'That name isn''t valid.' using hint = 'vt:errors.server.nameIsntValid', detail = '{}';");
+  assert.deepEqual([r.problems, r.pending], [[], ['errors.server.nameIsntValid: its note adds public.later']]);
+
+  // A committed hinted key whose English a re-created function changes: a key keeps its English once written.
+  put(root, LATER_FILE, `create or replace function public.set_thing(p_who text) returns void language plpgsql as $$ begin
+    raise exception 'Ask % first, please.', p_who using hint = 'vt:errors.server.thing.askFirst', detail = jsonb_build_object('name', p_who)::text;
+  end $$;\n`);
+  r = checkMap(root, TABLES);
+  assert.deepEqual(r.problems, [
+    'errors.server.thing.askFirst: supabase/migrations/20261204100000_later.sql:2 public.set_thing gives it the English "Ask {name} first, please.", but i18n/en/errors/server.json has "Ask {name} first."; a key keeps its English once written, so give the new sentence a new key',
+  ]);
+
+  // English the core cannot read.
+  r = fails("raise exception 'Use {braces.' using hint = 'vt:errors.server.push.braces', detail = '{}';");
+  assert.ok(r.problems.some((m) => m.startsWith('errors.server.push.braces: "Use {braces." is not a valid message')), r.problems.join('\n'));
+
+  // A hand edit to the committed files is no build of any run of the migrations, pending or not.
+  put(root, LATER_FILE, LATER);
+  put(root, CATALOG_FILE, catText.replace('Pick another time.', 'Pick some other time.'));
+  r = checkMap(root, TABLES);
+  assert.deepEqual(r.pending, []);
+  assert.ok(r.problems.some((m) => m.startsWith(`${CATALOG_FILE} is not what the migrations make`) && m.includes('pickAnotherTime differs')), r.problems.join('\n'));
+  put(root, CATALOG_FILE, catText);
+  assert.deepEqual(checkMap(root, TABLES).problems, []);
 });
 
 test('the command line: usage errors, help, and a tree without migrations', async (t) => {

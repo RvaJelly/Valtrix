@@ -204,21 +204,21 @@
   "patterns": [
     {
       "format": "Agree to what % will see first.",
-      "re": "^Agree to what (?<name>.*) will see first\\.$",
+      "re": "^Agree to what (?<name>[\\s\\S]*) will see first\\.$",
       "key": "errors.server.agreeSeeFirst",
       "name": "name",
       "noName": "errors.server.agreeSeeFirstNoName"
     },
     {
       "format": "It's too late to cancel in the app. Message % instead.",
-      "re": "^It's too late to cancel in the app\\. Message (?<name>.*) instead\\.$",
+      "re": "^It's too late to cancel in the app\\. Message (?<name>[\\s\\S]*) instead\\.$",
       "key": "errors.server.tooLateCancelIn",
       "name": "name",
       "noName": "errors.server.tooLateCancelInNoName"
     },
     {
       "format": "Message % to cancel.",
-      "re": "^Message (?<name>.*) to cancel\\.$",
+      "re": "^Message (?<name>[\\s\\S]*) to cancel\\.$",
       "key": "errors.server.messageCancel",
       "name": "name",
       "noName": "errors.server.messageCancelNoName"
@@ -233,7 +233,7 @@
     },
     {
       "format": "Unknown call action %",
-      "re": "^Unknown call action (?:.*)$",
+      "re": "^Unknown call action (?:[\\s\\S]*)$",
       "key": "errors.server.generic"
     },
     {

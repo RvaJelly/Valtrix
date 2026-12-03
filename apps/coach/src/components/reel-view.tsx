@@ -86,7 +86,7 @@ export function ReelView({
   }, [playing, player]);
 
   return (
-    <View style={{ height, backgroundColor: BRAND.iron }}>
+    <View style={{ height, backgroundColor: BRAND.iron }} testID="reel-view">
       <VideoView
         player={player}
         style={styles.video}

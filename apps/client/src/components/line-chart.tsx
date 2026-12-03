@@ -122,7 +122,12 @@ export function LineChart({ points, height = 160, format, target, accessibilityL
   const dashes = target != null && Number.isFinite(target) && width > 0 ? Math.floor(plotWidth / 10) : 0;
 
   return (
-    <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel} style={{ gap: Spacing.one }}>
+    <View
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={accessibilityLabel}
+      style={{ gap: Spacing.one }}
+      testID="line-chart">
       <View
         style={[styles.frame, { height }]}
         importantForAccessibility="no-hide-descendants"

@@ -34,7 +34,7 @@ export function DaySummary({ totals, targets, failed }: Props) {
   return (
     <EnterUp>
       <Card hero style={{ gap: Spacing.four }}>
-        <View style={styles.top} accessible accessibilityLabel={summary}>
+        <View style={styles.top} accessible accessibilityLabel={summary} testID="day-summary">
           <Ring
             size={136}
             thickness={10}

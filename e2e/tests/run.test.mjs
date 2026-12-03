@@ -1,10 +1,16 @@
 // run.mjs's options, state selection and shards, coverage, known.json matching and the English comparison.
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 
-import { compareEnglish, explained } from '../lib/english.mjs';
+import { compareEnglish, english, explained, packageId } from '../lib/english.mjs';
 import { coverage, routeFiles } from '../lib/coverage.mjs';
+import { inputFiles, inputHash } from '../lib/export.mjs';
 import { globMatcher, isKnown, loadStates, shard, stateUrl } from '../lib/harness.mjs';
+import { E2E } from '../lib/paths.mjs';
 import { parseArgs } from '../run.mjs';
 
 test('options', () => {
@@ -18,6 +24,7 @@ test('options', () => {
   assert.equal(o.workers, 1);
   assert.equal(o.twice, true);
   assert.deepEqual(parseArgs(['english', '--train', 'f1a', 'f2a', '--app', 'client']).train, ['f1a', 'f2a']);
+  assert.deepEqual(parseArgs(['english', '--train', '--app', 'client']).train, []);
   assert.throws(() => parseArgs(['sweep', '--app', 'site']), /coach or client/);
   assert.throws(() => parseArgs(['sweep', '--nope']), /Unknown option/);
 });
@@ -62,4 +69,59 @@ test('an English change passes only when listed', () => {
   assert.deepEqual(other.map((f) => f.check), ['english-text', 'english-accessibility']);
   const dialog = compareEnglish({ ...was, dialogs: [{ type: 'confirm', message: 'Delete?' }] }, { ...now, dialogs: [{ type: 'confirm', message: 'Remove?' }] }, changes, { pixels: false });
   assert.deepEqual(dialog.map((f) => f.check), ['english-dialogs']);
+});
+
+test('english: the package id from the branch, hyphenated ids too, and --id on a detached checkout', () => {
+  assert.equal(packageId(null, 'worldwide-f2a'), 'f2a');
+  assert.equal(packageId(null, 'worldwide-fz-lock'), 'fz-lock');
+  assert.equal(packageId(null, 'worldwide-rel-1'), 'rel-1');
+  assert.equal(packageId('f2a', 'HEAD'), 'f2a');
+  assert.throws(() => packageId(null, 'HEAD'), /detached; pass --id/);
+  assert.throws(() => packageId(null, 'main'), /pass --id <package>; the branch main/);
+});
+
+test('english --train with no snapshots for an app says so once and compares nothing', async (t) => {
+  if (existsSync(join(E2E, 'snapshots', 'en', 'coach'))) return t.skip('snapshots/en/coach exists');
+  const lines = [];
+  const r = await english({ apps: ['coach'], train: [], log: (s) => lines.push(s) });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.failures, []);
+  assert.ok(lines.some((l) => /no package ids given; the english-changes files changed since/.test(l)), lines.join('\n'));
+  assert.deepEqual(lines.filter((l) => l.startsWith('coach')), ['coach: no snapshots yet: run english --write (nothing to compare with)']);
+});
+
+test('a build is keyed by its real inputs: generated output, ignored and linked folders and .env leave the hash alone', () => {
+  const root = mkdtempSync(join(tmpdir(), 'e2e-hash-'));
+  const repo = join(root, 'repo');
+  const put = (file, text) => {
+    mkdirSync(dirname(join(repo, file)), { recursive: true });
+    writeFileSync(join(repo, file), text);
+  };
+  const git = (...args) => assert.equal(spawnSync('git', args, { cwd: repo }).status, 0, `git ${args.join(' ')}`);
+  try {
+    put('apps/coach/.gitignore', 'node_modules/\ndist/\n');
+    put('apps/coach/package.json', '{}\n');
+    put('apps/coach/src/app/index.tsx', 'export default 1;\n');
+    put('i18n/en/common.json', '{}\n');
+    put('site/index.html', 'not an input\n');
+    git('init', '-q');
+    git('add', '.');
+    git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-q', '-m', 'start');
+    const first = inputHash('coach', repo);
+    put('apps/coach/src/i18n/generated/en.ts', 'export default {};\n');
+    put('apps/coach/dist/index.html', 'built\n');
+    put('apps/coach/.env', 'EXPO_PUBLIC_SUPABASE_URL=https://example.invalid\n');
+    put('site/other.html', 'not an input\n');
+    mkdirSync(join(root, 'modules', 'x'), { recursive: true });
+    symlinkSync(join(root, 'modules'), join(repo, 'apps', 'coach', 'node_modules'));
+    assert.equal(inputHash('coach', repo), first);
+    assert.deepEqual(inputFiles('coach', repo), ['apps/coach/.gitignore', 'apps/coach/package.json', 'apps/coach/src/app/index.tsx', 'i18n/en/common.json']);
+    put('apps/coach/src/app/new.tsx', 'export default 2;\n');
+    const second = inputHash('coach', repo);
+    assert.notEqual(second, first, 'an untracked file that is not ignored is an input');
+    put('i18n/en/common.json', '{"a":"b"}\n');
+    assert.notEqual(inputHash('coach', repo), second, 'a catalogue is an input');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

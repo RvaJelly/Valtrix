@@ -5,7 +5,8 @@
 //   node e2e/run.mjs smoke                  start, sign in, every tab, languages; both apps
 //   node e2e/run.mjs sweep                  every screen x locales x widths, checked and recorded
 //   node e2e/run.mjs english --base <sha>   the English of every screen against the base commit's
-//   node e2e/run.mjs english --train <ids>  the English of every screen against snapshots/en, with those packages' changes
+//   node e2e/run.mjs english --train [ids]  the English of every screen against snapshots/en, with those packages' changes
+//                                           (no ids: those whose english-changes file changed since snapshots/en was committed)
 //   node e2e/run.mjs english --write        writes snapshots/en (the conductor)
 //   node e2e/run.mjs suite <name>           one suites/<name>.mjs
 //   node e2e/run.mjs coverage               every route file has a screen state
@@ -13,7 +14,7 @@
 // Options: --app coach|client (both when left out), --locale <l> (repeatable; en when left out), --width <px>
 // (repeatable; 360, 390 and 1280 when left out), --screens <glob>, --shard <i>/<n>, --workers <n> (2 when left
 // out), --twice (sweep: open every screen twice and compare), --id <package> (english: whose english-changes file;
-// from the branch name worldwide-<id> when left out), --verbose.
+// from the branch name worldwide-<id> when left out, and needed on a detached checkout), --verbose.
 //
 // Playwright's Chromium draws with fonts/fonts.conf only (FONTCONFIG_FILE). When e2e/tools/schema.mjs exists and a
 // migration is newer than fake/schema.json, it runs first.

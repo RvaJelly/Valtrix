@@ -6,9 +6,12 @@
 //                     checkout when the app's package-lock.json is the same, `npm ci` otherwise), sweeps the same
 //                     screens (this checkout's states and fixtures) in en on both builds, and compares the visible
 //                     text, dialogs, accessibility tree and screenshots. Reads the english-changes file of --id (from
-//                     the branch name worldwide-<id> when left out).
-//   --train <ids>     sweeps this checkout and compares text, dialogs and accessibility tree with snapshots/en, with
-//                     the english-changes files of those packages.
+//                     the branch name worldwide-<id> when left out; a detached checkout needs --id).
+//   --train [ids]     sweeps this checkout and compares text, dialogs and accessibility tree with snapshots/en, with
+//                     the english-changes files of those packages; with no ids, the packages whose english-changes
+//                     file changed since snapshots/en was last committed (the train's, on a merge branch). An app
+//                     with no snapshots yet is skipped with one line; a screen state with no snapshot yet (new in
+//                     this train) is reported as new, and `--write` adds it.
 //   --write           writes snapshots/en/<app>/<screen>.json from this checkout (the conductor only).
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -31,12 +34,29 @@ function git(args, opts = {}) {
   return r.stdout.trim();
 }
 
-export function packageId(id) {
+// The package of this checkout: --id, or the branch worldwide-<id> (ids such as f2a, fz-a or rel-1).
+export function packageId(id, branch = null) {
   if (id) return id;
-  const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
-  const m = /^worldwide-([a-z0-9]+)$/.exec(branch);
-  if (!m) throw new Error(`english: pass --id <package>; the branch ${branch} does not name one`);
-  return m[1];
+  const name = branch ?? git(['rev-parse', '--abbrev-ref', 'HEAD']);
+  const m = /^worldwide-([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(name);
+  if (m) return m[1];
+  if (name === 'HEAD') throw new Error('english: this checkout is detached; pass --id <package> (for example --id f2a)');
+  throw new Error(`english: pass --id <package>; the branch ${name} does not name one`);
+}
+
+// The packages of the train when --train names none: those whose english-changes file changed (committed or not)
+// since snapshots/en was last committed, which on a merge branch is the previous merge's regenerate commit.
+export function trainIds() {
+  const rel = 'docs/worldwide/english-changes';
+  const since = git(['log', '-1', '--format=%H', '--', 'e2e/snapshots/en']);
+  const listed = since ? git(['diff', '--name-only', since, '--', rel]) : git(['ls-files', '--', rel]);
+  const untracked = git(['ls-files', '--others', '--exclude-standard', '--', rel]);
+  const ids = new Set();
+  for (const f of `${listed}\n${untracked}`.split('\n')) {
+    const m = /^docs\/worldwide\/english-changes\/([^/]+)\.json$/.exec(f.trim());
+    if (m && existsSync(join(REPO, f.trim()))) ids.add(m[1]);
+  }
+  return { ids: [...ids].sort(), since };
 }
 
 export function readChanges(ids) {
@@ -138,10 +158,18 @@ function snapshotFile(app, screen) {
 export async function english(h) {
   const widths = h.widths ?? WIDTHS;
   const modes = [h.base ? 'base' : null, h.train ? 'train' : null, h.write ? 'write' : null].filter(Boolean);
-  if (modes.length !== 1) throw new Error('english takes one of --base <commit>, --train <ids> or --write');
+  if (modes.length !== 1) throw new Error('english takes one of --base <commit>, --train [ids] or --write');
   const mode = modes[0];
   const out = join(OUT, `english-${mode}`);
-  const changes = mode === 'base' ? readChanges([packageId(h.id)]) : mode === 'train' ? readChanges(h.train) : [];
+  let train = h.train ?? [];
+  if (mode === 'train' && !train.length) {
+    const found = trainIds();
+    train = found.ids;
+    h.log(
+      `english: no package ids given; the english-changes files changed since ${found.since ? `snapshots/en was last committed (${found.since.slice(0, 12)})` : 'the start (snapshots/en was never committed)'}: ${train.length ? train.join(', ') : 'none'}`,
+    );
+  }
+  const changes = mode === 'base' ? readChanges([packageId(h.id)]) : mode === 'train' ? readChanges(train) : [];
   let base = null;
   if (mode === 'base') {
     const sha = git(['rev-parse', '--verify', `${h.base}^{commit}`]);
@@ -150,9 +178,14 @@ export async function english(h) {
   }
   const failures = [];
   const results = [];
-  const browser = await launch();
+  const apps = h.apps.filter((app) => {
+    if (mode !== 'train' || existsSync(join(SNAPSHOTS, app))) return true;
+    h.log(`${app}: no snapshots yet: run english --write (nothing to compare with)`);
+    return false;
+  });
+  const browser = apps.length ? await launch() : null;
   try {
-    for (const app of h.apps) {
+    for (const app of apps) {
       const states = await loadStates(app, { screens: h.screens });
       const jobs = shard(states.flatMap((state) => widths.map((width) => ({ state, width }))), h.shard);
       if (!jobs.length) continue;
@@ -161,19 +194,21 @@ export async function english(h) {
       const was = base ? await serveApp(app, { repo: base.dir, log: h.verbose ? h.log : null }) : null;
       h.log(`${app}: ${jobs.length} screens; this checkout ${head.hash}${was ? `, base ${was.hash}${was.hash === head.hash ? ' (the same inputs)' : ''}` : ''}`);
       const written = new Map();
+      const fresh = [];
       try {
         await pool(jobs, h.workers ?? 2, async ({ state, width }) => {
           const now = await sweepOne(browser, head.origin, state, { locale: 'en', width });
           let bad = [];
+          let isNew = false;
           if (mode === 'base') {
             const before = await sweepOne(browser, was.origin, state, { locale: 'en', width });
             bad = compareEnglish(before, now, changes);
           } else if (mode === 'train') {
             const file = snapshotFile(app, state.name);
             const snap = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8'))[width] : null;
-            bad = snap
-              ? compareEnglish({ ...snap, app, name: state.name }, now, changes, { pixels: false })
-              : [{ check: 'english-snapshot', element: state.name, detail: `no snapshots/en/${app}/${state.name}.json at ${width}` }];
+            if (snap) bad = compareEnglish({ ...snap, app, name: state.name }, now, changes, { pixels: false });
+            else fresh.push(`${state.name} ${width}`);
+            isNew = !snap;
           } else {
             if (!written.has(state.name)) written.set(state.name, {});
             written.get(state.name)[width] = { text: now.text, dialogs: now.dialogs, aria: now.aria };
@@ -183,13 +218,14 @@ export async function english(h) {
           mkdirSync(dir, { recursive: true });
           writeFileSync(join(dir, `${state.name}.png`), now.png);
           for (const f of bad) failures.push({ ...f, app, screen: state.name, locale: 'en', width });
-          h.log(`  ${bad.length ? 'DIFF' : 'same'} ${app} ${state.name} ${width}${bad.length ? `: ${bad.map((f) => `${f.check} ${f.detail}`).join('; ')}` : ''}`);
+          h.log(`  ${bad.length ? 'DIFF' : isNew ? 'new' : 'same'} ${app} ${state.name} ${width}${bad.length ? `: ${bad.map((f) => `${f.check} ${f.detail}`).join('; ')}` : ''}`);
           results.push(now);
         });
       } finally {
         await head.close();
         if (was) await was.close();
       }
+      if (fresh.length) h.log(`  new (no snapshot yet; english --write adds it): ${app} ${fresh.sort().join(', ')}`);
       if (mode === 'write') {
         for (const [screen, data] of written) {
           mkdirSync(join(SNAPSHOTS, app), { recursive: true });
@@ -200,7 +236,7 @@ export async function english(h) {
       }
     }
   } finally {
-    await browser.close();
+    if (browser) await browser.close();
     if (base) base.remove();
   }
   writeReport(join(out, 'report.html'), results, { title: `English (${mode})` });

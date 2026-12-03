@@ -24,6 +24,8 @@ import { migrationSchema } from './migrations.mjs';
 import { createRest, RestError } from './postgrest.mjs';
 import { createRealtime } from './realtime.mjs';
 import { createStorage } from './storage.mjs';
+// F2c: every fake is held to e2e/fake/schema.json when it exists (strict.mjs); `strict: false` turns that off.
+import { holdToSchema } from './strict.mjs';
 
 export const FAKE_ORIGIN = 'http://127.0.0.1:54321';
 export const FAKE_KEY = 'e2e-publishable-key';
@@ -119,7 +121,7 @@ const CORS = {
   'access-control-expose-headers': 'content-range, content-length, x-supabase-api-version',
 };
 
-export function createFake({ fixtures = [], now = CLOCK, hooks = {}, strict = null } = {}) {
+export function createFake({ fixtures = [], now = CLOCK, hooks = {}, strict = holdToSchema() } = {}) {
   const fake = {
     now: new Date(now),
     notes: [],

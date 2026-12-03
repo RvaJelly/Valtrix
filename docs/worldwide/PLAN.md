@@ -430,7 +430,10 @@ key segment (DESIGN 1.4); `build.mjs` replaces the value at each path with that 
   passes, and a planted change to `legal-content.ts` fails it.
 - **Push.** `git push origin worldwide-f2d`.
 
-### Wave 0.2: F2c, F3, F4 (parallel)
+### Wave 0.2: F2c, F3, F4, F1d (parallel)
+
+F1d was added at the wave 0.1 merge (`TRAINS.md`, wave 0.1): F1b's report listed what F5 needs from the formatters and
+the contract that wave 0.1 left out.
 
 #### F2c. The fake held to the real schema
 
@@ -534,6 +537,27 @@ key segment (DESIGN 1.4); `build.mjs` replaces the value at each path with that 
   - `node e2e/run.mjs english --base <wave base>`: only what `english-changes/f4.json` lists.
   - `node scripts/worldwide-gate.mjs`.
 - **Push.** `git push origin worldwide-f4`.
+
+#### F1d. Contract additions for F5
+
+- **Goal.** What F5 needs from the formatters and the contract that wave 0.1 left out (`docs/worldwide/reports/f1b.md`,
+  "For the conductor"): litres, narrow weekday names, a timer format, and the formatters' clock in the contract.
+- **Read.** DESIGN 1.8, 4; `formats.md` rows `minutesSeconds` and `formatWater` and the day strips;
+  `docs/worldwide/reports/f1b.md`.
+- **Owns.** `i18n/core/types.ts` (these additions only: `'liter'` in `UnitId`; `'weekdayNarrow'` in `DateStyle`;
+  `timer(seconds: number): string` in `Formatters`; the optional fifth parameter `clock?: () => Date` in
+  `CreateFormatters`; nothing else in it changes), `i18n/tools/cldr.mjs`, `i18n/data/**` except `error-map.json`,
+  `i18n/core/plural.ts`, `i18n/core/format/**`, `i18n/en/format/cldr.json`, `i18n/tests/{plural,format,cldr}-*.test.*`,
+  `i18n/tests/fixtures/cldr/**`.
+- **What it builds.** `liter` from CLDR `volume-liter` in every pack (short, long and narrow, every plural form), with
+  `formatsFrom` languages taking theirs as the other units do; `weekdayNarrow` from the standalone narrow day names;
+  `timer(seconds)`: "m:ss" under an hour and "h:mm:ss" from an hour, in the locale's digits with the pack's time
+  separator, equal to today's `minutesSeconds` (`lib/format.ts:98-101`) for `en` with region `ZA` byte for byte
+  ("0:42", "10:00"); `golden.json` and the `Intl` comparison extended to all three.
+- **Not.** Anything else in `i18n/core/types.ts`; F1a's files.
+- **Checks.** F1b's checks; `node apps/coach/node_modules/typescript/bin/tsc -p i18n/tsconfig.json`; every
+  `i18n/data/cldr/*.json` under 40 KB; `node scripts/worldwide-gate.mjs`.
+- **Push.** `git push origin worldwide-f1d`.
 
 ### Wave 0.3: F5, F6a, F6b, F6c, F7 (parallel)
 
@@ -1365,13 +1389,13 @@ The same six items as DESIGN 17; nothing else in this plan waits on him.
 
 | Train | Packages | Count |
 |---|---|---|
-| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F5, F6a, F6b, F6c, F7 | 14 |
+| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, F5, F6a, F6b, F6c, F7 | 15 |
 | 1 | X1, X2, X3, X4, X5, V1, V2, W1 | 8 |
 | 2 | C1 to C7, O1 | 8 |
 | 3 | K1 to K5 | 5 |
 | 4 | FZ-g, FZ-a, FZ-b, FZ-c, FZ-s, FX-a, FX-b, FX-c, FZ-lock | 9 |
 | 5 to 8 | `cf-A` to `cf-D` (step 6 code fixers), KIT-A (engineering); about 3,040 translation packages and 21 glossary batches | 5 |
 | 9 | REL-1 to REL-4 | 4 |
-| Total engineering packages | | 53 |
+| Total engineering packages | | 54 |
 
 Plus P0 and the merges (conductor), NI packages as checkers answer, and Train 10's packages.

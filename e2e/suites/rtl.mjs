@@ -13,7 +13,8 @@
 //              chevron-back there;
 //   segmented  the pill sits under the chosen segment, and choosing another slides it the reading way (to the left
 //              for a later segment in ar-XB);
-//   toggle     a switch's knob sits at the end when on and at the start when off, and crosses when pressed;
+//   toggle     each switch's knob sits at the mirror of its place in en (at the end when on, at the start when off),
+//              and pressing one moves its knob the other way than in en (the web has no aria-checked to read);
 //   chart      the line chart's time runs from the start edge (oldest point on the right in ar-XB), with its value
 //              labels on the start side; the calorie ring and the macro bars are mirrored by the mirror check;
 //   chips      the chosen chip is scrolled into view, the fade sits at the end edge, and it goes once the row is

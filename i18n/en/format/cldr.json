@@ -1,0 +1,452 @@
+{
+  "days.format.abbr.fri": {
+    "text": "Fri",
+    "note": "Short name of a weekday (fri), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.abbr.mon": {
+    "text": "Mon",
+    "note": "Short name of a weekday (mon), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.abbr.sat": {
+    "text": "Sat",
+    "note": "Short name of a weekday (sat), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.abbr.sun": {
+    "text": "Sun",
+    "note": "Short name of a weekday (sun), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.abbr.thu": {
+    "text": "Thu",
+    "note": "Short name of a weekday (thu), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.abbr.tue": {
+    "text": "Tue",
+    "note": "Short name of a weekday (tue), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.abbr.wed": {
+    "text": "Wed",
+    "note": "Short name of a weekday (wed), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.wide.fri": {
+    "text": "Friday",
+    "note": "Name of a weekday (fri), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.wide.mon": {
+    "text": "Monday",
+    "note": "Name of a weekday (mon), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.wide.sat": {
+    "text": "Saturday",
+    "note": "Name of a weekday (sat), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.wide.sun": {
+    "text": "Sunday",
+    "note": "Name of a weekday (sun), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.wide.thu": {
+    "text": "Thursday",
+    "note": "Name of a weekday (thu), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.wide.tue": {
+    "text": "Tuesday",
+    "note": "Name of a weekday (tue), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.format.wide.wed": {
+    "text": "Wednesday",
+    "note": "Name of a weekday (wed), inside a date. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.abbr.fri": {
+    "text": "Fri",
+    "note": "Short name of a weekday (fri), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.abbr.mon": {
+    "text": "Mon",
+    "note": "Short name of a weekday (mon), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.abbr.sat": {
+    "text": "Sat",
+    "note": "Short name of a weekday (sat), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.abbr.sun": {
+    "text": "Sun",
+    "note": "Short name of a weekday (sun), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.abbr.thu": {
+    "text": "Thu",
+    "note": "Short name of a weekday (thu), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.abbr.tue": {
+    "text": "Tue",
+    "note": "Short name of a weekday (tue), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.abbr.wed": {
+    "text": "Wed",
+    "note": "Short name of a weekday (wed), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.narrow.fri": {
+    "text": "F",
+    "note": "One-letter name of a weekday (fri), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.narrow.mon": {
+    "text": "M",
+    "note": "One-letter name of a weekday (mon), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.narrow.sat": {
+    "text": "S",
+    "note": "One-letter name of a weekday (sat), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.narrow.sun": {
+    "text": "S",
+    "note": "One-letter name of a weekday (sun), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.narrow.thu": {
+    "text": "T",
+    "note": "One-letter name of a weekday (thu), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.narrow.tue": {
+    "text": "T",
+    "note": "One-letter name of a weekday (tue), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.narrow.wed": {
+    "text": "W",
+    "note": "One-letter name of a weekday (wed), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.wide.fri": {
+    "text": "Friday",
+    "note": "Name of a weekday (fri), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.wide.mon": {
+    "text": "Monday",
+    "note": "Name of a weekday (mon), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.wide.sat": {
+    "text": "Saturday",
+    "note": "Name of a weekday (sat), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.wide.sun": {
+    "text": "Sunday",
+    "note": "Name of a weekday (sun), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.wide.thu": {
+    "text": "Thursday",
+    "note": "Name of a weekday (thu), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.wide.tue": {
+    "text": "Tuesday",
+    "note": "Name of a weekday (tue), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "days.standalone.wide.wed": {
+    "text": "Wednesday",
+    "note": "Name of a weekday (wed), on its own, as in a week strip. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "lists.orWord": {
+    "text": "or",
+    "note": "The word between the last two choices of a list, as in “kg or lb”. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m1": {
+    "text": "Jan",
+    "note": "Short name of the month 1 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m10": {
+    "text": "Oct",
+    "note": "Short name of the month 10 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m11": {
+    "text": "Nov",
+    "note": "Short name of the month 11 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m12": {
+    "text": "Dec",
+    "note": "Short name of the month 12 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m2": {
+    "text": "Feb",
+    "note": "Short name of the month 2 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m3": {
+    "text": "Mar",
+    "note": "Short name of the month 3 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m4": {
+    "text": "Apr",
+    "note": "Short name of the month 4 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m5": {
+    "text": "May",
+    "note": "Short name of the month 5 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m6": {
+    "text": "Jun",
+    "note": "Short name of the month 6 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m7": {
+    "text": "Jul",
+    "note": "Short name of the month 7 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m8": {
+    "text": "Aug",
+    "note": "Short name of the month 8 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.abbr.m9": {
+    "text": "Sep",
+    "note": "Short name of the month 9 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m1": {
+    "text": "January",
+    "note": "Name of the month 1 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m10": {
+    "text": "October",
+    "note": "Name of the month 10 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m11": {
+    "text": "November",
+    "note": "Name of the month 11 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m12": {
+    "text": "December",
+    "note": "Name of the month 12 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m2": {
+    "text": "February",
+    "note": "Name of the month 2 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m3": {
+    "text": "March",
+    "note": "Name of the month 3 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m4": {
+    "text": "April",
+    "note": "Name of the month 4 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m5": {
+    "text": "May",
+    "note": "Name of the month 5 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m6": {
+    "text": "June",
+    "note": "Name of the month 6 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m7": {
+    "text": "July",
+    "note": "Name of the month 7 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m8": {
+    "text": "August",
+    "note": "Name of the month 8 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.format.wide.m9": {
+    "text": "September",
+    "note": "Name of the month 9 of 12 (inside a date, as in “9 October”). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m1": {
+    "text": "Jan",
+    "note": "Short name of the month 1 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m10": {
+    "text": "Oct",
+    "note": "Short name of the month 10 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m11": {
+    "text": "Nov",
+    "note": "Short name of the month 11 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m12": {
+    "text": "Dec",
+    "note": "Short name of the month 12 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m2": {
+    "text": "Feb",
+    "note": "Short name of the month 2 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m3": {
+    "text": "Mar",
+    "note": "Short name of the month 3 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m4": {
+    "text": "Apr",
+    "note": "Short name of the month 4 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m5": {
+    "text": "May",
+    "note": "Short name of the month 5 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m6": {
+    "text": "Jun",
+    "note": "Short name of the month 6 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m7": {
+    "text": "Jul",
+    "note": "Short name of the month 7 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m8": {
+    "text": "Aug",
+    "note": "Short name of the month 8 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.abbr.m9": {
+    "text": "Sep",
+    "note": "Short name of the month 9 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m1": {
+    "text": "January",
+    "note": "Name of the month 1 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m10": {
+    "text": "October",
+    "note": "Name of the month 10 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m11": {
+    "text": "November",
+    "note": "Name of the month 11 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m12": {
+    "text": "December",
+    "note": "Name of the month 12 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m2": {
+    "text": "February",
+    "note": "Name of the month 2 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m3": {
+    "text": "March",
+    "note": "Name of the month 3 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m4": {
+    "text": "April",
+    "note": "Name of the month 4 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m5": {
+    "text": "May",
+    "note": "Name of the month 5 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m6": {
+    "text": "June",
+    "note": "Name of the month 6 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m7": {
+    "text": "July",
+    "note": "Name of the month 7 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m8": {
+    "text": "August",
+    "note": "Name of the month 8 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "months.standalone.wide.m9": {
+    "text": "September",
+    "note": "Name of the month 9 of 12 (on its own, as in a calendar heading). CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "periods.am": {
+    "text": "AM",
+    "note": "Marks a time before noon on a 12-hour clock, as in “9:00 AM”. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "periods.pm": {
+    "text": "PM",
+    "note": "Marks a time after noon on a 12-hour clock, as in “9:00 AM”. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "relative.day.next": {
+    "text": "tomorrow",
+    "note": "A time relative to now, on its own: day next. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "relative.day.prev": {
+    "text": "yesterday",
+    "note": "A time relative to now, on its own: day prev. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "relative.day.this": {
+    "text": "today",
+    "note": "A time relative to now, on its own: day this. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  },
+  "relative.now": {
+    "text": "now",
+    "note": "A time relative to now, on its own: this moment. CLDR has no data for some languages; this is shown in their dates.",
+    "fit": "row"
+  }
+}

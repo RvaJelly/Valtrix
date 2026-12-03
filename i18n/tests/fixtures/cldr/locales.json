@@ -1,0 +1,28 @@
+{
+  "note": "The 99 languages and 2 pseudo-locales of DESIGN 3, as tools/cldr.mjs needs them (code, formatsFrom, pluralFrom, pseudo). tools/cldr.mjs reads i18n/locales.json (F1a) when it exists and this file only until then; tests/cldr-data.test.mjs checks that both agree.",
+  "languages": [
+    { "code": "en" }, { "code": "af" }, { "code": "zu" }, { "code": "xh" }, { "code": "nso" }, { "code": "tn" },
+    { "code": "st" }, { "code": "ts", "formatsFrom": "en-ZA" }, { "code": "ss", "formatsFrom": "zu" },
+    { "code": "ve", "formatsFrom": "en-ZA" }, { "code": "nr", "formatsFrom": "zu" },
+    { "code": "ha" }, { "code": "yo" }, { "code": "ig" }, { "code": "so" }, { "code": "om" }, { "code": "ti" },
+    { "code": "rw", "pluralFrom": "sw" }, { "code": "sn" }, { "code": "ps" }, { "code": "ckb" }, { "code": "ga" },
+    { "code": "mt" },
+    { "code": "sw" }, { "code": "am" }, { "code": "ny", "formatsFrom": "en-MW" }, { "code": "mg" }, { "code": "lg" },
+    { "code": "wo" }, { "code": "ln" }, { "code": "ak" },
+    { "code": "fr" }, { "code": "de" }, { "code": "it" }, { "code": "es" }, { "code": "es-419" }, { "code": "pt-BR" },
+    { "code": "pt-PT" }, { "code": "nl" }, { "code": "ca" }, { "code": "eu" }, { "code": "gl" }, { "code": "cy" },
+    { "code": "is" }, { "code": "da" }, { "code": "sv" }, { "code": "nb" }, { "code": "fi" }, { "code": "et" },
+    { "code": "lv" }, { "code": "lt" }, { "code": "pl" }, { "code": "cs" }, { "code": "sk" }, { "code": "sl" },
+    { "code": "hr" }, { "code": "sr" }, { "code": "mk" }, { "code": "bg" }, { "code": "ro" }, { "code": "hu" },
+    { "code": "el" }, { "code": "sq" }, { "code": "uk" }, { "code": "ru" }, { "code": "ka" }, { "code": "hy" },
+    { "code": "ar" }, { "code": "he" }, { "code": "fa" }, { "code": "tr" }, { "code": "az" }, { "code": "kk" },
+    { "code": "uz" }, { "code": "mn" },
+    { "code": "hi" }, { "code": "bn" }, { "code": "ur" }, { "code": "pa" }, { "code": "gu" }, { "code": "mr" },
+    { "code": "ta" }, { "code": "te" }, { "code": "kn" }, { "code": "ml" }, { "code": "or" }, { "code": "si" },
+    { "code": "ne" },
+    { "code": "zh-Hans" }, { "code": "zh-Hant" }, { "code": "ja" }, { "code": "ko" }, { "code": "th" }, { "code": "vi" },
+    { "code": "id" }, { "code": "ms" }, { "code": "fil" }, { "code": "km" }, { "code": "my" },
+    { "code": "en-XA", "pseudo": true, "formatsFrom": "en", "pluralFrom": "en" },
+    { "code": "ar-XB", "pseudo": true, "formatsFrom": "en", "pluralFrom": "ar" }
+  ]
+}

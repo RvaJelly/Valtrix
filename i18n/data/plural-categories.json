@@ -1,0 +1,437 @@
+{
+ "en": [
+  "one",
+  "other"
+ ],
+ "af": [
+  "one",
+  "other"
+ ],
+ "zu": [
+  "one",
+  "other"
+ ],
+ "xh": [
+  "one",
+  "other"
+ ],
+ "nso": [
+  "one",
+  "other"
+ ],
+ "tn": [
+  "one",
+  "other"
+ ],
+ "st": [
+  "one",
+  "other"
+ ],
+ "ts": [
+  "one",
+  "other"
+ ],
+ "ss": [
+  "one",
+  "other"
+ ],
+ "ve": [
+  "one",
+  "other"
+ ],
+ "nr": [
+  "one",
+  "other"
+ ],
+ "ha": [
+  "one",
+  "other"
+ ],
+ "yo": [
+  "other"
+ ],
+ "ig": [
+  "other"
+ ],
+ "so": [
+  "one",
+  "other"
+ ],
+ "om": [
+  "one",
+  "other"
+ ],
+ "ti": [
+  "one",
+  "other"
+ ],
+ "rw": [
+  "one",
+  "other"
+ ],
+ "sn": [
+  "one",
+  "other"
+ ],
+ "ps": [
+  "one",
+  "other"
+ ],
+ "ckb": [
+  "one",
+  "other"
+ ],
+ "ga": [
+  "one",
+  "two",
+  "few",
+  "many",
+  "other"
+ ],
+ "mt": [
+  "one",
+  "two",
+  "few",
+  "many",
+  "other"
+ ],
+ "sw": [
+  "one",
+  "other"
+ ],
+ "am": [
+  "one",
+  "other"
+ ],
+ "ny": [
+  "one",
+  "other"
+ ],
+ "mg": [
+  "one",
+  "other"
+ ],
+ "lg": [
+  "one",
+  "other"
+ ],
+ "wo": [
+  "other"
+ ],
+ "ln": [
+  "one",
+  "other"
+ ],
+ "ak": [
+  "one",
+  "other"
+ ],
+ "fr": [
+  "one",
+  "many",
+  "other"
+ ],
+ "de": [
+  "one",
+  "other"
+ ],
+ "it": [
+  "one",
+  "many",
+  "other"
+ ],
+ "es": [
+  "one",
+  "many",
+  "other"
+ ],
+ "es-419": [
+  "one",
+  "many",
+  "other"
+ ],
+ "pt-BR": [
+  "one",
+  "many",
+  "other"
+ ],
+ "pt-PT": [
+  "one",
+  "many",
+  "other"
+ ],
+ "nl": [
+  "one",
+  "other"
+ ],
+ "ca": [
+  "one",
+  "many",
+  "other"
+ ],
+ "eu": [
+  "one",
+  "other"
+ ],
+ "gl": [
+  "one",
+  "other"
+ ],
+ "cy": [
+  "zero",
+  "one",
+  "two",
+  "few",
+  "many",
+  "other"
+ ],
+ "is": [
+  "one",
+  "other"
+ ],
+ "da": [
+  "one",
+  "other"
+ ],
+ "sv": [
+  "one",
+  "other"
+ ],
+ "nb": [
+  "one",
+  "other"
+ ],
+ "fi": [
+  "one",
+  "other"
+ ],
+ "et": [
+  "one",
+  "other"
+ ],
+ "lv": [
+  "zero",
+  "one",
+  "other"
+ ],
+ "lt": [
+  "one",
+  "few",
+  "many",
+  "other"
+ ],
+ "pl": [
+  "one",
+  "few",
+  "many",
+  "other"
+ ],
+ "cs": [
+  "one",
+  "few",
+  "many",
+  "other"
+ ],
+ "sk": [
+  "one",
+  "few",
+  "many",
+  "other"
+ ],
+ "sl": [
+  "one",
+  "two",
+  "few",
+  "other"
+ ],
+ "hr": [
+  "one",
+  "few",
+  "other"
+ ],
+ "sr": [
+  "one",
+  "few",
+  "other"
+ ],
+ "mk": [
+  "one",
+  "other"
+ ],
+ "bg": [
+  "one",
+  "other"
+ ],
+ "ro": [
+  "one",
+  "few",
+  "other"
+ ],
+ "hu": [
+  "one",
+  "other"
+ ],
+ "el": [
+  "one",
+  "other"
+ ],
+ "sq": [
+  "one",
+  "other"
+ ],
+ "uk": [
+  "one",
+  "few",
+  "many",
+  "other"
+ ],
+ "ru": [
+  "one",
+  "few",
+  "many",
+  "other"
+ ],
+ "ka": [
+  "one",
+  "other"
+ ],
+ "hy": [
+  "one",
+  "other"
+ ],
+ "ar": [
+  "zero",
+  "one",
+  "two",
+  "few",
+  "many",
+  "other"
+ ],
+ "he": [
+  "one",
+  "two",
+  "other"
+ ],
+ "fa": [
+  "one",
+  "other"
+ ],
+ "tr": [
+  "one",
+  "other"
+ ],
+ "az": [
+  "one",
+  "other"
+ ],
+ "kk": [
+  "one",
+  "other"
+ ],
+ "uz": [
+  "one",
+  "other"
+ ],
+ "mn": [
+  "one",
+  "other"
+ ],
+ "hi": [
+  "one",
+  "other"
+ ],
+ "bn": [
+  "one",
+  "other"
+ ],
+ "ur": [
+  "one",
+  "other"
+ ],
+ "pa": [
+  "one",
+  "other"
+ ],
+ "gu": [
+  "one",
+  "other"
+ ],
+ "mr": [
+  "one",
+  "other"
+ ],
+ "ta": [
+  "one",
+  "other"
+ ],
+ "te": [
+  "one",
+  "other"
+ ],
+ "kn": [
+  "one",
+  "other"
+ ],
+ "ml": [
+  "one",
+  "other"
+ ],
+ "or": [
+  "one",
+  "other"
+ ],
+ "si": [
+  "one",
+  "other"
+ ],
+ "ne": [
+  "one",
+  "other"
+ ],
+ "zh-Hans": [
+  "other"
+ ],
+ "zh-Hant": [
+  "other"
+ ],
+ "ja": [
+  "other"
+ ],
+ "ko": [
+  "other"
+ ],
+ "th": [
+  "other"
+ ],
+ "vi": [
+  "other"
+ ],
+ "id": [
+  "other"
+ ],
+ "ms": [
+  "other"
+ ],
+ "fil": [
+  "one",
+  "other"
+ ],
+ "km": [
+  "other"
+ ],
+ "my": [
+  "other"
+ ],
+ "en-XA": [
+  "one",
+  "other"
+ ],
+ "ar-XB": [
+  "zero",
+  "one",
+  "two",
+  "few",
+  "many",
+  "other"
+ ]
+}

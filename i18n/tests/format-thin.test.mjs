@@ -11,9 +11,11 @@
 // - ny, from en-MW: "dd/MM/y", "EEE, d MMM", "EEEE, d MMMM", decimal ".", group ",", "ZAR" and "US$".
 // - rw, its own CLDR data (Ukwakira, "Kuwa gatanu", "y MMMM d, EEEE", decimal ",", group "."), with "ejo" for both
 //   tomorrow and yesterday.
-// - All six: units, unit lists and relative times from root ("2 kg", "7 h, 30 min", "+5 min", "-5 d"), as no source
-//   has them in words; "AM"/"PM", "or", "now", "tomorrow" and "yesterday" are gaps (English until translated) where
-//   the language has none; names CLDR lacks are English (DESIGN 2.2).
+// - All six: units, unit lists and relative times from root ("2 kg", "2 l", "7 h, 30 min", "+5 min", "-5 d"), as no
+//   source has them in words; "AM"/"PM", "or", "now", "tomorrow", "yesterday" and the one-letter weekday names are
+//   gaps (English until translated) where the language has none (rw's are root's "S M T W T F S", which English shares);
+//   names CLDR lacks are English (DESIGN 2.2).
+// - All six: timers with ":" (CLDR's time separator in en-ZA, zu, en-MW and rw), "0:42" and "1:02:03" (PLAN F1d).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gapEnglish, localeList, pack, regions, requireCldr48, textOps } from './fixtures/cldr/helpers.mjs';
@@ -61,6 +63,11 @@ const EXPECTED = {
     language: 'Tsonga',
     currency: 'South African Rand',
     currency2: 'South African rand',
+    liter: '2 l',
+    literLong: '1,5 l',
+    weekdayNarrow: 'F',
+    timer: '1:02:03',
+    timerShort: '0:42',
   },
   ss: {
     short: '2026-10-09',
@@ -94,6 +101,11 @@ const EXPECTED = {
     language: 'siSwati',
     currency: 'South African Rand',
     currency2: 'South African rand',
+    liter: '2 l',
+    literLong: '1,5 l',
+    weekdayNarrow: 'F',
+    timer: '1:02:03',
+    timerShort: '0:42',
   },
   ve: {
     short: '2026/10/09',
@@ -127,6 +139,11 @@ const EXPECTED = {
     language: 'Venda',
     currency: 'South African Rand',
     currency2: 'South African rand',
+    liter: '2 l',
+    literLong: '1,5 l',
+    weekdayNarrow: 'F',
+    timer: '1:02:03',
+    timerShort: '0:42',
   },
   ny: {
     short: '09/10/2026',
@@ -160,6 +177,11 @@ const EXPECTED = {
     language: 'Nyanja',
     currency: 'South African Rand',
     currency2: 'South African rand',
+    liter: '2 l',
+    literLong: '1.5 l',
+    weekdayNarrow: 'F',
+    timer: '1:02:03',
+    timerShort: '0:42',
   },
   rw: {
     short: '09-10-2026',
@@ -193,6 +215,11 @@ const EXPECTED = {
     language: 'Ikinyarwanda',
     currency: 'South African Rand',
     currency2: 'South African Rand',
+    liter: '2 l',
+    literLong: '1,5 l',
+    weekdayNarrow: 'F',
+    timer: '1:02:03',
+    timerShort: '0:42',
   },
 };
 // nr reads as ss: both take zu's patterns and have the same symbols of their own; only its own name differs.
@@ -236,6 +263,11 @@ function outputs(lang) {
     language: f.languageName(lang),
     currency: f.currencyName('ZAR'),
     currency2: f.currencyName('ZAR', 2),
+    liter: f.unit(2, 'liter'),
+    literLong: f.unit(1.5, 'liter', 'long'),
+    weekdayNarrow: f.date(AT, 'weekdayNarrow'),
+    timer: f.timer(3723),
+    timerShort: g.timer(42),
   };
 }
 
@@ -273,7 +305,7 @@ for (const [lang, expected] of Object.entries(EXPECTED)) {
 test('the words a thin language lacks are gaps holding the English of en/format/cldr.json', () => {
   for (const lang of ['ts', 'ss', 've', 'nr', 'ny']) {
     const p = pack(lang);
-    for (const gap of ['periods.am', 'periods.pm', 'relative.now', 'relative.day.next', 'relative.day.prev', 'lists.orWord']) {
+    for (const gap of ['periods.am', 'periods.pm', 'relative.now', 'relative.day.next', 'relative.day.prev', 'lists.orWord', 'days.standalone.narrow.fri']) {
       assert.ok(p.gaps.includes(gap), `${lang} ${gap}`);
       const value = gap.split('.').reduce((o, k) => o?.[k], p);
       assert.equal(value, gapEnglish[gap]?.text, `${lang} ${gap}`);

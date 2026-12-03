@@ -1,5 +1,6 @@
 // The formatters use no Intl but for time-zone offsets (PLAN F1b; DESIGN 4.2: nothing is displayed through Hermes'
-// Intl), relative times by context (DESIGN 4.3), chosen digit systems, and the date and time inputs they accept.
+// Intl), relative times by context (DESIGN 4.3), chosen digit systems, the date and time inputs they accept, and the
+// timer's separator and digits (PLAN F1d).
 // Intl is replaced before the core is loaded: every service throws, and DateTimeFormat answers only the zone lookup.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -63,10 +64,10 @@ const prefsOf = (locale, region, digits, timeZone = 'UTC', hourCycle = 'h23') =>
 function everything(f) {
   const d = new Date('2026-10-09T18:05:00Z');
   const out = [];
-  for (const style of ['short', 'medium', 'weekdayDayMonth', 'long', 'full', 'dayMonth', 'dayMonthShort', 'monthYear', 'monthYearGenitive', 'weekday', 'weekdayShort']) out.push(f.date(d, style), f.date('2026-10-09', style));
+  for (const style of ['short', 'medium', 'weekdayDayMonth', 'long', 'full', 'dayMonth', 'dayMonthShort', 'monthYear', 'monthYearGenitive', 'weekday', 'weekdayShort', 'weekdayNarrow']) out.push(f.date(d, style), f.date('2026-10-09', style));
   out.push(f.time(d), f.timeRange(d, new Date('2026-10-09T19:30:00Z')), f.relative(new Date(NOW.getTime() - 3 * 3600000), NOW, 'start'));
   out.push(f.number(1234.5), f.number(0.25, 'percent'), f.number(12345, 'compact'), f.number(-3, 'integer', { sign: 'always' }), f.operand(1234, 'compact'));
-  out.push(f.unit(2, 'kilocalorie'), f.duration(3725, 'long'), f.money(125050, 'ZAR'), f.list(['a', 'b', 'c'], 'or'));
+  out.push(f.unit(2, 'kilocalorie'), f.unit(2.1, 'liter', 'long'), f.duration(3725, 'long'), f.timer(3725), f.timer(42), f.money(125050, 'ZAR'), f.list(['a', 'b', 'c'], 'or'));
   out.push(f.regionName('ZA'), f.languageName('fr'), f.currencyName('EUR', 2), String(f.zoneCity('America/Argentina/Salta')), String(f.parseNumber('1 250,5')), f.digits('2026'));
   out.push(pluralCategory('ar', 3), pluralCategory('ru', '1.5'));
   return out;
@@ -140,7 +141,37 @@ test('a chosen digit system: the language\'s native digits or ASCII, in numbers,
     assert.equal(space(f.date(d, 'long')), space(intlDate), `${tag} ${digits} date`);
     const intlTime = new Intl.DateTimeFormat(`${tag}-u-nu-${digits}`, { hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZone: 'UTC' }).format(d);
     assert.equal(space(f.time(d)), space(intlTime), `${tag} ${digits} time`);
+    // A timer: the chosen digits, and here ":" between them, as in the time.
+    const n = (x, min = 1) => new Intl.NumberFormat(`${tag}-u-nu-${digits}`, { useGrouping: false, minimumIntegerDigits: min }).format(x);
+    assert.equal(f.timer(3723), `${n(1)}:${n(2, 2)}:${n(3, 2)}`, `${tag} ${digits} timer`);
+    assert.equal(f.timer(42), `${n(0)}:${n(42, 2)}`, `${tag} ${digits} timer`);
   }
+});
+
+// Each value is worked out from CLDR 48 (cldr-numbers-full timeSeparator and digits), not recorded from the output.
+test('the timer writes CLDR\'s time separator of the digit system in use, and its digits', () => {
+  const timer = (lang, region, digits, seconds) => createFormatters(pack(lang), regions, prefsOf(lang, region, digits), textOps, () => NOW).timer(seconds);
+  const cases = [
+    ['fi', 'FI', 'latn', 42, '0.42'], // fi, da, id and si separate with "."
+    ['fi', 'FI', 'latn', 3723, '1.02.03'],
+    ['da', 'DK', 'latn', 600, '10.00'],
+    ['id', 'ID', 'latn', 3723, '1.02.03'],
+    ['si', 'LK', 'latn', 42, '0.42'],
+    ['sr', 'RS', 'latn', 3723, '1:02:03'], // ":" as sr's time separator (its duration patterns write ".")
+    ['ar', 'EG', 'arab', 3723, '١:٠٢:٠٣'],
+    ['fa', 'IR', 'arabext', 42, '۰:۴۲'],
+    ['ur', 'PK', 'latn', 42, '0:42'],
+    ['ur', 'PK', 'arabext', 42, '۰\u066b۴۲'], // Urdu's arabext time separator is U+066B
+    ['ur', 'IN', 'arabext', 3723, '۱\u066b۰۲\u066b۰۳'],
+    ['hi', 'IN', 'deva', 90061, '२५:०१:०१'],
+    ['bn', 'BD', 'beng', 42, '০:৪২'],
+    ['zh-Hans', 'CN', 'hanidec', 3723, '一:〇二:〇三'],
+    ['en', 'US', 'latn', 0, '0:00'],
+    ['en', 'US', 'latn', 59.01, '1:00'],
+  ];
+  for (const [lang, region, digits, seconds, want] of cases) assert.equal(timer(lang, region, digits, seconds), want, `${lang}-${region} ${digits} ${seconds}`);
+  // A digit system the pack does not carry reads as ASCII, with the latn separator.
+  assert.equal(timer('fi', 'FI', 'thai', 42), '0.42');
 });
 
 test('a calendar day in relative() counts in days from the date on the wall clock of now, in any zone', () => {

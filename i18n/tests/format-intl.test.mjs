@@ -1,6 +1,7 @@
 // The formatters (core/format) against Node's Intl (ICU 78.3, CLDR 48.0) for every language Node supports, in its
 // own region and in each CLDR regional locale of the pack, on a fixed table of dates, times, ranges, numbers,
-// percentages, compact numbers, units, amounts, lists, relative times and names (PLAN F1b checks). U+00A0 and U+202F
+// percentages, compact numbers, units, amounts, lists, relative times and names (PLAN F1b checks), and narrow weekday
+// names, litres and timers (PLAN F1d). U+00A0 and U+202F
 // count as U+0020 on both sides (DESIGN 4.3). Not compared: English in region ZA (house rules, the golden test),
 // fields that are gaps (translated messages), the languages with formatsFrom or pluralFrom, whose expectations are
 // hand-written in format-thin.test.mjs because Node resolves them to en-US, plural-dependent text where ICU's plural
@@ -45,6 +46,7 @@ const DATE_OPTIONS = {
   monthYear: [{ month: 'long', year: 'numeric' }],
   weekday: [{ weekday: 'long' }],
   weekdayShort: [{ weekday: 'short' }],
+  weekdayNarrow: [{ weekday: 'narrow' }],
 };
 
 const NUMBERS = [0, 1, -1, 1.5, 12.345, 0.001, 0.0005, 1234, 12345.678, -98765.4321, 1234567.891, 1e9, 2.5, 1.005];
@@ -52,7 +54,7 @@ const PERCENTS = [0, 0.5, -0.256, 1, 12.345, 0.0049];
 const COMPACT = [0, 5, 12.7, 999, 1000, 1234, 9999, 12345, 99999, 123456, 999999, 1000000, 1234567, 12345678, 123456789, 1234567890, 1e12, 1.5e13, 2e15, -1234, -7654321];
 const UNIT_VALUES = [0, 1, 2, 1.5, 5, 21, 1234.5];
 // kilocalorie is not a unit ECMA-402 allows, so Node cannot format it; cldr-data.test.mjs checks its patterns.
-const UNITS = ['kilogram', 'pound', 'centimeter', 'inch', 'milliliter', 'fluid-ounce', 'gram', 'kilometer', 'mile', 'hour', 'minute', 'second'];
+const UNITS = ['kilogram', 'pound', 'centimeter', 'inch', 'milliliter', 'fluid-ounce', 'gram', 'kilometer', 'mile', 'hour', 'minute', 'second', 'liter'];
 const CURRENCIES = ['ZAR', 'NAD', 'BWP', 'USD', 'GBP', 'EUR', 'AUD', 'NZD', 'CAD', 'KES', 'NGN', 'AED'];
 const CENTS = [100, 125050, -125000, 99, 100000000, -5];
 const REGIONS_SHOWN = ['ZA', 'DE', 'US', 'JP', 'BR', 'EG', 'IN', 'GB', 'CN', 'NG', 'KE', 'FR', 'RU', 'MX', 'AE', 'IR', 'TR', 'HK', 'CI', '419', '001'];
@@ -313,6 +315,47 @@ compare('lists: and, or, unit', (c, eq) => {
     eq(`or ${items}`, f.list(items, 'or'), new Intl.ListFormat(intlTag, { type: 'disjunction' }).format(items));
   }
 }, Intl.ListFormat);
+
+// Timers (PLAN F1d): "m:ss" under an hour and "h:mm:ss" from an hour. Intl has no timer (DurationFormat is not in
+// Node 22), so the expectation is built from Intl: its digits, and between them the mark Intl puts between the minutes
+// and the seconds of a time (skeleton Hms). That mark is CLDR's time separator, which the timer writes, everywhere but
+// in TIME_SEPARATOR, where the locale's time patterns write another mark or words; there the separator is CLDR's,
+// written by hand (the test below checks that each entry is still needed).
+const TIMERS = [0, 5, 42, 59, 60, 61, 600, 3599, 3600, 3723, 36000, 90061];
+const TIME_SEPARATOR = {
+  'en-ID': ':', // time patterns "HH.mm.ss"; CLDR en-ID's time separator is ":", as its duration patterns ("h:mm:ss")
+  'fr-CA': ':', // time patterns in words, "HH 'h' mm 'min' ss 's'"; the time separator is ":"
+  'ur-IN': '\u066b', // default digits arabext, whose CLDR time separator is U+066B; ICU's time patterns write ":"
+};
+
+function intlTimeMark(intlTag) {
+  const parts = new Intl.DateTimeFormat(intlTag, { hour: 'numeric', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: 'UTC' }).formatToParts(new Date(Date.UTC(2026, 0, 1, 1, 2, 3)));
+  const next = parts[parts.findIndex((x) => x.type === 'minute') + 1];
+  return next?.type === 'literal' ? next.value : null;
+}
+
+compare('timers: minutes and seconds, and hours from an hour, in the locale\'s digits', (c, eq) => {
+  const { f, intlTag } = formattersFor(c);
+  const sep = TIME_SEPARATOR[c.tag] ?? intlTimeMark(intlTag);
+  const one = new Intl.NumberFormat(intlTag, { useGrouping: false });
+  const two = new Intl.NumberFormat(intlTag, { useGrouping: false, minimumIntegerDigits: 2 });
+  for (const seconds of TIMERS) {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    const theirs = h ? `${one.format(h)}${sep}${two.format(m)}${sep}${two.format(s)}` : `${one.format(m)}${sep}${two.format(s)}`;
+    eq(`${seconds}`, f.timer(seconds), theirs);
+  }
+}, Intl.NumberFormat);
+
+test('TIME_SEPARATOR lists only languages and regions compared whose time patterns do not write CLDR\'s time separator', () => {
+  for (const [tag, sep] of Object.entries(TIME_SEPARATOR)) {
+    const c = all.find((x) => x.tag === tag);
+    assert.ok(c, `${tag} is not compared`);
+    const { intlTag } = formattersFor(c);
+    assert.notEqual(intlTimeMark(intlTag), sep, `${tag}: Intl's time patterns now write ${JSON.stringify(sep)}; drop the entry`);
+  }
+});
 
 compare('relative times', (c, eq) => {
   if (!c.samePlural) return;

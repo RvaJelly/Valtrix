@@ -316,7 +316,8 @@ export function checkTableRequest(schema, req, nodes, { privileges = 'read' } = 
     for (const c of conflict) if (!t.columns[c]) throw new RestError(400, { code: '42703', message: `column "${c}" does not exist` });
     if (!conflict.length || !isUnique(t, conflict)) throw errors.onConflict();
   }
-  if (role === 'service_role' || privileges === 'none' || privileges === 'execute') return;
+  // Every role, service_role too, is held to its grants (today the migrations leave service_role all of them).
+  if (privileges === 'none' || privileges === 'execute') return;
   // Reading: a write's filters (its WHERE); the select, its embeds, filters and order when rows come back (GET and
   // HEAD, and a write with return=representation).
   const returns = method === 'GET' || method === 'HEAD' || pref.return === 'representation';

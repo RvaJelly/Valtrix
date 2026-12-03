@@ -304,6 +304,15 @@ test("privileges: 'execute' (the default) leaves tables to row security; 'read' 
   assert.equal(request(fake, 'PATCH', `/rest/v1/notes?id=eq.${N1}`, { token, body: { body: 'x' } }).body.message, 'permission denied for table notes');
   assert.equal(request(fake, 'DELETE', `/rest/v1/notes?id=eq.${N1}`, { token }).body.message, 'permission denied for table notes');
   assert.throws(() => holdToSchema(planted(), { privileges: 'some' }), /privileges is one of/);
+  // The service role is held to its grants as well.
+  const schema = planted();
+  schema.tables.notes.privileges.service_role = { select: ['id'], insert: false, update: false, delete: false };
+  fake = createFake({ fixtures: [fixture()], strict: holdToSchema(schema, { privileges: 'all' }) });
+  assert.equal(request(fake, 'GET', '/rest/v1/notes?select=id', { token: SERVICE }).status, 200);
+  res = request(fake, 'GET', '/rest/v1/notes?select=id,body', { token: SERVICE });
+  assert.equal(res.status, 403);
+  assert.equal(res.body.message, 'permission denied for table notes');
+  assert.equal(request(fake, 'DELETE', `/rest/v1/notes?id=eq.${N1}`, { token: SERVICE }).status, 403);
 });
 
 // ---------- Rows ----------

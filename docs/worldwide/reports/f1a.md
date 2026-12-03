@@ -3,7 +3,8 @@
 - Branch: `worldwide-f1a`, from wave 0.1 base `e074a3fa82795e7f04107b132de0d6ffd376c044`.
 - Handover commit (the checks below passed on it): `8bdbc30876ec38438934204cc87f77b72a009887`, after the review
   fixes below. The first handover was `4c1d392cd145fedd679d5a7fd62c9ae9e0cd38ff`.
-- Date: 2 December 2026. Node 22.23.4 (ICU 78.3, Unicode 17.0), TypeScript 6.0.3.
+- Date: 2 December 2026, with a re-check on 3 December (see "Re-check on 3 December"). Node 22.23.4 (ICU 78.3,
+  Unicode 17.0), TypeScript 6.0.3.
 - English changes: none. No catalogue under `i18n/en/` was added or changed, and no file outside `i18n/` was
   changed. Every changed path is one F1a owns, and each one is a new file.
 
@@ -208,6 +209,38 @@ Notes on the checks:
   planes.
 - **Other targets.** `node i18n/tools/build.mjs --functions --site --store --native` into a temporary `--out` passed.
   It wrote `en.json`, `packs.ts`, `core/` and `data/`, and printed `skipped:` for the three W1 targets.
+
+### Re-check on 3 December
+
+A second run of the review-fix step found the four fixes already committed and pushed (`623b869`, `b7ef98e`,
+`8bdbc30`, this report at `fc42beb`). It checked each fix again, ran every check of the spec again, and re-ran the
+F1b comparisons against F1b's second handover (`c2b6367`), which changed every pack after the runs above. No code
+changed: the handover stays `8bdbc30`. The spec's checks ran on `fc42beb`, whose tree differs from `8bdbc30` only in
+this report, between 00:33 and 00:37 UTC.
+
+| Command | Result | Time |
+|---|---|---|
+| `node --test --test-concurrency=2 'i18n/tests/**/*.test.*'` | pass: 106 tests, 105 passed, 0 failed, 1 skipped (the F1b pruning test, as above) | 24.8 s |
+| `node i18n/tools/build.mjs --app coach` | pass (0 keys yet; web and phones: `en`) | 2.7 s |
+| `node i18n/tools/build.mjs --app client` | pass (0 keys yet; web and phones: `en`) | 2.6 s |
+| `npx tsc --noEmit` in `apps/coach` | pass, no error | 10.5 s |
+| `npx tsc --noEmit` in `apps/client` | pass, no error | 20.1 s |
+| `node apps/coach/node_modules/typescript/bin/tsc -p i18n/tsconfig.json` | pass, no error | 0.7 s |
+| `node i18n/tools/check.mjs` | pass (0 messages, 0 errors, 0 warnings) | 0.2 s |
+| `node i18n/tools/check.mjs --twins` | pass (133 listed, 0 differ) | 0.2 s |
+| `npx eslint src/i18n/generated` in `apps/coach` and `apps/client` (extra) | pass, 0 problems | 1.9 s, 6.0 s |
+
+**With F1b's second handover.** A scratch tree held this branch (`fc42beb`) with every file F1b changed, taken from
+`c2b6367`. The two packages share no file.
+
+| Run | Result | Time |
+|---|---|---|
+| F1a's eleven test files | pass: 106 of 106, the F1b pruning test included (4.6 s) | 30.9 s |
+| `build.mjs --functions`, all 99 languages visible, six probe server messages (every date style, time, number styles, plural, compact plural, relative) | pass: all 99 packs pruned, none kept whole. Every pack dropped `v`, `cldr`, `region`, `native`, `currencies`, `languageNames`, `lists`, `ranges`, `regionNames` and `units`; 94 also `zoneCities`, 19 `transforms`, and `ja`, `zh-Hans` and `zh-Hant` `months` (their date styles use month numbers). Every pack kept `overlays`, `numbers`, `digitChars` and `digits` where it has them. Largest `en.json`, 11.3 KB | 54.1 s |
+| Each built pack against its whole pack: 99 languages, all 260 regions of `regions.json`, both hour cycles, the pack's own and four other numbering systems, three sets of values, every probe message, and `serverPrefs` per region | 0 differences in 4,799,340 comparisons | 303 s |
+| The finding's cases through the built (pruned) packs | `en`: US "11/3/2026", AU, KE and SG "03/11/2026", CA "2026-11-03", NZ and IE "3/11/2026". `gu` with `gujr`: "૩/૧૧/૨૦૨૬ at ૧૯:૦૦", "૧,૨૩૪.૫". `ta` with `tamldec`: "௩/௧௧/௨௦௨௬" | under 1 s |
+| `check.mjs --status` with F1b's packs and the probe messages | `fr` (no gaps): 6 missing, the probe messages only. `ts` (14 gaps): 20. `ss` (90 gaps): 96 | under 1 s each |
+| A probe in `apps/coach/src/i18n/` importing `bundles`, `peeks` and `locales` from `./generated/loaders` and `KEY_HASH`, `PEEK_HASH` and `PEEK_KEYS` from `./generated/keys` | `tsc --noEmit` and ESLint pass. With `loaders.ts` removed: TS2307 | 9.0 s |
 
 ## Readings of the spec
 

@@ -138,9 +138,10 @@ function save(record: LanguageRecord): Promise<void> {
   return AsyncStorage.setItem(LANGUAGE_KEY, writeRecord(record)).catch(() => {});
 }
 
-// What is on screen after a language or formats change.
+// What is on screen after a language or formats change. An offer of the language now on screen is answered (§2.8:
+// Home offers a language that is not the app language), as when the app adopts the account's newer choice.
 function shown(code: string, dir: Dir, record: LanguageRecord | null) {
-  update({ locale: code, dir, prefs: formatPrefs(), record });
+  update({ locale: code, dir, prefs: formatPrefs(), record, offer: snap.offer === code ? null : snap.offer });
   setDocumentLanguage(code, dir);
   offlinePage(code, dir);
 }
@@ -380,7 +381,8 @@ export function LanguageProvider({ app, children }: PropsWithChildren<{ app: App
     chosen: isChosen(state.record),
     suggested: suggestions(device.tags, listedCodes()),
     deviceLanguages: device.tags,
-    offer: signedIn ? state.offer : null,
+    // Never the language on screen.
+    offer: signedIn && state.offer !== state.locale ? state.offer : null,
     key: `${state.locale}-${prefs.region}-${prefs.hourCycle}-${prefs.firstDay}-${prefs.digits}`,
     setLanguage: (code, how = 'choose') => setLanguage(code, how, navigation),
     preselect,

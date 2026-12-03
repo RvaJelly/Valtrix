@@ -891,3 +891,26 @@ test('zonedParts says whether the zone’s clock was exact', () => {
   }
 });
 
+// longDate and shortDate with a `now` in another year than the phone's clock (2026 here), recorded from today's code.
+// Every caller passes today, so no screen shows these; the formatters decide "this year" by the clock they were made
+// with, and the runtime makes them with the phone's. Until fmt() can take a clock (src/i18n/runtime.ts, F4's), the
+// year follows `now` only when `now` is in the clock's year: a known gap, run as a todo so it shows in every test run.
+const OTHER_YEAR: Row[] = [
+  ['format.longDate', [D('2027-01-05T08:00:00.000Z'), D('2027-01-01T08:00:00.000Z')], 'Tuesday 5 January'],
+  ['format.shortDate', [D('2027-01-05T08:00:00.000Z'), D('2027-01-01T08:00:00.000Z')], 'Tue 5 Jan'],
+  ['format.longDate', [D('2026-03-03T08:00:00.000Z'), D('2025-12-31T08:00:00.000Z')], 'Tuesday 3 March 2026'],
+  ['format.shortDate', [D('2026-03-03T08:00:00.000Z'), D('2025-12-31T08:00:00.000Z')], 'Tue 3 Mar 2026'],
+  ['format.longDate', [D('2026-12-30T08:00:00.000Z'), D('2027-01-02T08:00:00.000Z')], 'Wednesday 30 December 2026'],
+  ['format.shortDate', [D('2026-12-30T08:00:00.000Z'), D('2027-01-02T08:00:00.000Z')], 'Wed 30 Dec 2026'],
+  ['format.longDate', [D('2025-06-10T08:00:00.000Z'), D('2025-03-01T08:00:00.000Z')], 'Tuesday 10 June'],
+  ['format.shortDate', [D('2025-06-10T08:00:00.000Z'), D('2025-03-01T08:00:00.000Z')], 'Tue 10 Jun'],
+];
+
+test('longDate and shortDate take the year from now, not the clock', { todo: 'needs fmt() with a clock from F4’s runtime' }, () => {
+  mock.timers.setTime(Date.parse('2026-10-09T08:00:00.000Z'));
+  const failures = OTHER_YEAR.filter((row) => !same(run(row), row[2])).map(
+    (row) => `${row[0]}(${JSON.stringify(plain(row[1]))}): ${JSON.stringify(run(row))}, expected ${JSON.stringify(row[2])}`,
+  );
+  assert.deepEqual(failures, []);
+});
+

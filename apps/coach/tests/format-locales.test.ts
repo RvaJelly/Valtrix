@@ -74,6 +74,14 @@ for (const l of LOCALES) {
   const tag = `${l.intl}-u-ca-gregory-nu-${l.digits}`;
   const date = (options: Intl.DateTimeFormatOptions, at: Date) => spaces(new Intl.DateTimeFormat(tag, options).format(at));
   const number = (value: number, options: Intl.NumberFormatOptions = {}) => spaces(new Intl.NumberFormat(tag, options).format(value));
+  // A rest in minutes and seconds, '2:30 min', and from an hour still '61:05 min': the minutes ungrouped, the time
+  // separator Intl writes between minutes and seconds, and the minute unit's pattern around them.
+  const minutesAndSeconds = (minutes: number, seconds: number) => {
+    const parts = new Intl.DateTimeFormat(tag, { minute: '2-digit', second: '2-digit' }).formatToParts(new Date(0));
+    const mark = parts.find((p) => p.type === 'literal')?.value ?? ':';
+    const text = `${number(minutes, { useGrouping: false })}${mark}${number(seconds, { minimumIntegerDigits: 2 })}`;
+    return number(7, { style: 'unit', unit: 'minute' }).replace(number(7), text);
+  };
 
   test(`${l.intl} (${l.digits}): dates against Intl`, () => {
     inLocale(l.lang, l.region, null, l.digits);
@@ -131,6 +139,8 @@ for (const l of LOCALES) {
       ['formatWater fl oz', units.formatWater(750, 'lb'), number(25, { style: 'unit', unit: 'fluid-ounce' })],
       ['restLabel seconds', units.restLabel(90), number(90, { style: 'unit', unit: 'second' })],
       ['restLabel minutes', units.restLabel(180), number(3, { style: 'unit', unit: 'minute' })],
+      ['restLabel minutes and seconds', units.restLabel(150), minutesAndSeconds(2, 30)],
+      ['restLabel from an hour', units.restLabel(3665), minutesAndSeconds(61, 5)],
       ['unitText', format.unitText(4.5, 'gram'), number(4.5, { style: 'unit', unit: 'gram' })],
       ['unitText long', format.unitText(2, 'kilometer', 'long'), number(2, { style: 'unit', unit: 'kilometer', unitDisplay: 'long' })],
       ['unitText narrow', format.unitText(1.26, 'mile', 'narrow', 1), number(1.3, { style: 'unit', unit: 'mile', unitDisplay: 'narrow' })],

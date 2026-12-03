@@ -147,10 +147,19 @@ export function rangeLabel(min: number, max: number, decimals: number, unit: str
   return `${formatNumber(low, decimals)}–${formatNumber(high, decimals)}${unit ? `\u00a0${unit}` : ''}`;
 }
 
-// "45 s", "90 s", "2 min", "2:30 min": short enough for a small box on any phone.
+// Minutes and seconds, '2:05' or '61:05', in the format locale's digits and its time separator (fmt().timer's, which
+// writes '0:00' for zero). Not fmt().timer itself: from an hour it writes '1:01:05', and a rest is counted in minutes.
+function minutesAndSeconds(minutes: number, seconds: number): string {
+  const f = fmt();
+  const zero = f.digits('0');
+  const mark = f.timer(0).slice(zero.length, -2 * zero.length);
+  return `${f.digits(String(minutes))}${mark}${f.digits(String(seconds).padStart(2, '0'))}`;
+}
+
+// "45 s", "90 s", "2 min", "2:30 min", "61:05 min": short enough for a small box on any phone.
 export function restLabel(seconds: number): string {
   if (seconds < 120) return unitOf(seconds, 'second');
   const minutes = Math.floor(seconds / 60);
   const rest = seconds % 60;
-  return rest ? aroundUnit(fmt().timer(seconds), 'minute') : unitOf(minutes, 'minute');
+  return rest ? aroundUnit(minutesAndSeconds(minutes, rest), 'minute') : unitOf(minutes, 'minute');
 }

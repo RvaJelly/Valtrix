@@ -1,8 +1,9 @@
 // Records golden.json (PLAN F1b; DESIGN 4.3, 12.2): what today's apps/coach/src/lib/format.ts, lib/units.ts and
 // lib/money.ts show (and lib/days.ts and lib/social.ts's compactCount, built from them), as English in region ZA,
 // each beside the formatter call that must give the same bytes; then a few other locales, time zones and digit
-// systems from Node's Intl (CLDR 48), for the on-device check page. Run it once, before Release C changes those
-// files (F5 rewrites them over the core):
+// systems from Node's Intl (CLDR 48), for the on-device check page. PLAN F1d appended the timer, litres and narrow
+// weekday names after the vectors F1b recorded, which keep their ids. Run it before Release C changes those files
+// (F5 rewrites them over the core); a run on unchanged files gives the same vectors:
 //
 //   node i18n/tests/fixtures/cldr/record-golden.mjs
 //
@@ -141,7 +142,7 @@ for (const [kg, unit] of [[80.3, 'kg'], [77.4, 'kg'], [100, 'lb'], [140, 'kg'], 
 for (const [cm, unit] of [[82.5, 'cm'], [82.5, 'in'], [180, 'cm'], [180, 'in'], [1500, 'cm']]) {
   za('lib/units.ts formatLength', 'unit', [units.fromCm(cm, unit), unit === 'cm' ? 'centimeter' : 'inch'], units.formatLength(cm, unit));
 }
-// Water below 1 000 ml, and in fl oz for lb; not "2.1 L" (litres are not a unit of the formatters, DESIGN 4.4).
+// Water below 1 000 ml, and in fl oz for lb; from 1 000 ml ("2.1 L") with the F1d vectors at the end.
 for (const [ml, unit] of [[750, 'kg'], [250, 'kg'], [0, 'kg'], [999, 'kg'], [250, 'lb'], [2000, 'lb'], [3785, 'lb']]) {
   const value = unit === 'lb' ? Math.round(ml / units.ML_PER_FL_OZ) : Math.round(ml);
   za('lib/units.ts formatWater', 'unit', [value, unit === 'lb' ? 'fluid-ounce' : 'milliliter'], units.formatWater(ml, unit));
@@ -218,6 +219,52 @@ for (const key of ['de-DE-NY', 'de-DE-Kolkata', 'de-DE-LordHowe', 'de-DE-Kiritim
     intl(key, 'time', [at(iso)], new Intl.DateTimeFormat(tag, { hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZone: p.timeZone }).format(new Date(iso)));
     intl(key, 'date', [at(iso), 'long'], new Intl.DateTimeFormat(tag, { ...DATE_OPTIONS.long, timeZone: p.timeZone }).format(new Date(iso)));
   }
+}
+
+// ---------- PLAN F1d: timers, litres and narrow weekday names ----------
+// English in ZA, from today's code: minutesSeconds under an hour (from an hour the timer writes "h:mm:ss" where
+// today's countdown, which never runs that long, would write "60:00"); formatWater from 1 000 ml, the value rounded
+// to one decimal as today shows it; the letters of client lib/days.ts weekdayLetter and of coach
+// components/day-pick-sheet.tsx, Monday first.
+for (const seconds of [0, 0.2, 1, 9, 41.2, 42, 59, 59.4, 60, 61, 119, 599, 600, 601, 899, 900, 3599, -1, -0.5]) {
+  za('lib/format.ts minutesSeconds', 'timer', [seconds], format.minutesSeconds(seconds));
+}
+for (const ml of [1000, 1049, 1050, 1150, 1250, 2125, 2150, 2500, 9999, 10000, 12345, 99999, 100000, 1234567]) {
+  za('lib/units.ts formatWater (1 000 ml and more)', 'unit', [Number(units.trim(ml / 1000, 1)), 'liter'], units.formatWater(ml, 'kg'));
+}
+const clientDays = fs.readFileSync(path.join(I18N, '..', 'apps', 'client', 'src', 'lib', 'days.ts'), 'utf8');
+if (!clientDays.includes('return weekdayShort(fromDayKey(day)).slice(0, 1);')) throw new Error('record-golden: client lib/days.ts weekdayLetter changed.');
+const weekdayLetter = (key) => format.weekdayShort(fromDayKey(key)).slice(0, 1);
+for (const key of ['2026-10-05', '2026-10-06', '2026-10-07', '2026-10-08', '2026-10-09', '2026-10-10', '2026-10-11', '2026-01-01', '2027-06-14']) {
+  za('lib/days.ts weekdayLetter (client)', 'date', [key, 'weekdayNarrow'], weekdayLetter(key));
+}
+const pickSheet = fs.readFileSync(path.join(LIB, '..', 'components', 'day-pick-sheet.tsx'), 'utf8');
+const letters = /const LETTERS = (\[[^\]]*\]);/.exec(pickSheet)?.[1];
+if (!letters) throw new Error('record-golden: LETTERS not found in coach components/day-pick-sheet.tsx.');
+JSON.parse(letters.replace(/'/g, '"')).forEach((letter, i) => {
+  za('components/day-pick-sheet.tsx LETTERS', 'date', [`2026-11-${String(16 + i).padStart(2, '0')}`, 'weekdayNarrow'], letter);
+});
+// The other locales, from Node's Intl: a timer is the digits Intl writes and the mark Intl puts between the minutes
+// and the seconds of a time (skeleton Hms); litres are Intl's unit "liter"; narrow weekday names are Intl's.
+function intlTimer(tag, seconds) {
+  const parts = new Intl.DateTimeFormat(tag, { hour: 'numeric', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: 'UTC' }).formatToParts(new Date(Date.UTC(2026, 0, 1, 1, 2, 3)));
+  const sep = parts[parts.findIndex((x) => x.type === 'minute') + 1].value;
+  const one = new Intl.NumberFormat(tag, { useGrouping: false });
+  const two = new Intl.NumberFormat(tag, { useGrouping: false, minimumIntegerDigits: 2 });
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  return h ? `${one.format(h)}${sep}${two.format(m)}${sep}${two.format(s)}` : `${one.format(m)}${sep}${two.format(s)}`;
+}
+for (const key of ['de-DE', 'en-US', 'fr-FR', 'ar-EG', 'fa-IR', 'hi-IN-deva', 'ja-JP', 'ru-RU', 'pt-BR', 'zu-ZA']) {
+  const p = PREFS[key];
+  const tag = intlTag(p);
+  for (const seconds of [42, 600, 3723, 90061]) intl(key, 'timer', [seconds], intlTimer(tag, seconds));
+  for (const [n, width] of [[2.1, 'short'], [1, 'long'], [5, 'long'], [1234.5, 'short'], [0.5, 'narrow']]) {
+    intl(key, 'unit', [n, 'liter', width], new Intl.NumberFormat(tag, { style: 'unit', unit: 'liter', unitDisplay: width }).format(n));
+  }
+  intl(key, 'date', [at(LATE), 'weekdayNarrow'], new Intl.DateTimeFormat(tag, { weekday: 'narrow', timeZone: p.timeZone }).format(new Date(LATE)));
+  intl(key, 'date', ['2026-10-05', 'weekdayNarrow'], new Intl.DateTimeFormat(tag, { weekday: 'narrow', timeZone: 'UTC' }).format(new Date('2026-10-05T12:00:00Z')));
 }
 
 const golden = {

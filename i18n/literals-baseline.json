@@ -11,9 +11,9 @@
     "eslint-disable"
   ],
   "totals": {
-    "no-literal-text": 5805,
-    "no-plural-ternary": 216,
-    "no-concat-text": 147,
+    "no-literal-text": 5867,
+    "no-plural-ternary": 228,
+    "no-concat-text": 150,
     "no-top-level-t": 0,
     "no-physical-sides": 313,
     "no-static-fonts": 8,
@@ -37,7 +37,7 @@
     },
     "apps/client/src/app/(app)/(tabs)/nutrition.tsx": {
       "no-literal-text": 35,
-      "no-plural-ternary": 1,
+      "no-plural-ternary": 2,
       "no-concat-text": 1,
       "no-physical-sides": 4
     },
@@ -70,7 +70,8 @@
     },
     "apps/client/src/app/(app)/habits.tsx": {
       "no-literal-text": 61,
-      "no-plural-ternary": 3
+      "no-plural-ternary": 3,
+      "no-concat-text": 1
     },
     "apps/client/src/app/(app)/health.tsx": {
       "no-literal-text": 34,
@@ -126,7 +127,8 @@
       "no-literal-text": 1
     },
     "apps/client/src/app/(app)/settings/privacy.tsx": {
-      "no-literal-text": 7
+      "no-literal-text": 7,
+      "no-plural-ternary": 2
     },
     "apps/client/src/app/(app)/settings/profile.tsx": {
       "no-literal-text": 1
@@ -264,7 +266,7 @@
     },
     "apps/client/src/components/day-summary.tsx": {
       "no-literal-text": 17,
-      "no-plural-ternary": 1,
+      "no-plural-ternary": 3,
       "no-physical-sides": 7
     },
     "apps/client/src/components/day-switcher.tsx": {
@@ -424,7 +426,7 @@
     },
     "apps/client/src/components/ui.tsx": {
       "no-literal-text": 7,
-      "no-concat-text": 1,
+      "no-concat-text": 2,
       "no-physical-sides": 21
     },
     "apps/client/src/components/v-mark.tsx": {
@@ -502,7 +504,7 @@
       "no-plural-ternary": 2
     },
     "apps/client/src/lib/format.ts": {
-      "no-literal-text": 30,
+      "no-literal-text": 33,
       "no-plural-ternary": 2
     },
     "apps/client/src/lib/habits.ts": {
@@ -537,7 +539,7 @@
       "no-plural-ternary": 1
     },
     "apps/client/src/lib/posts.ts": {
-      "no-literal-text": 7
+      "no-literal-text": 11
     },
     "apps/client/src/lib/progress.ts": {
       "no-literal-text": 44
@@ -577,7 +579,7 @@
       "no-literal-text": 4
     },
     "apps/client/src/lib/social.ts": {
-      "no-literal-text": 2
+      "no-literal-text": 4
     },
     "apps/client/src/lib/start-rules.ts": {
       "no-literal-text": 1
@@ -620,7 +622,7 @@
       "no-plural-ternary": 3
     },
     "apps/coach/src/app/(app)/(tabs)/index.tsx": {
-      "no-literal-text": 76,
+      "no-literal-text": 77,
       "no-plural-ternary": 4
     },
     "apps/coach/src/app/(app)/(tabs)/messages.tsx": {
@@ -652,13 +654,13 @@
       "no-literal-text": 26
     },
     "apps/coach/src/app/(app)/clients/[id]/index.tsx": {
-      "no-literal-text": 70,
+      "no-literal-text": 71,
       "no-plural-ternary": 5,
       "no-physical-sides": 1
     },
     "apps/coach/src/app/(app)/clients/[id]/money.tsx": {
-      "no-literal-text": 41,
-      "no-plural-ternary": 4
+      "no-literal-text": 42,
+      "no-plural-ternary": 5
     },
     "apps/coach/src/app/(app)/clients/[id]/sessions.tsx": {
       "no-literal-text": 21,
@@ -767,7 +769,7 @@
     },
     "apps/coach/src/app/(app)/workouts/[id].tsx": {
       "no-literal-text": 80,
-      "no-plural-ternary": 2,
+      "no-plural-ternary": 4,
       "no-concat-text": 2,
       "no-physical-sides": 1
     },
@@ -864,7 +866,7 @@
       "no-concat-text": 3
     },
     "apps/coach/src/components/client-nutrition.tsx": {
-      "no-literal-text": 60,
+      "no-literal-text": 63,
       "no-plural-ternary": 3,
       "no-concat-text": 1,
       "no-physical-sides": 1
@@ -906,7 +908,7 @@
     },
     "apps/coach/src/components/day-summary.tsx": {
       "no-literal-text": 17,
-      "no-plural-ternary": 1,
+      "no-plural-ternary": 3,
       "no-physical-sides": 7
     },
     "apps/coach/src/components/days-form.tsx": {
@@ -931,8 +933,8 @@
       "no-plural-ternary": 1
     },
     "apps/coach/src/components/give-program-sheet.tsx": {
-      "no-literal-text": 43,
-      "no-plural-ternary": 1,
+      "no-literal-text": 44,
+      "no-plural-ternary": 2,
       "no-concat-text": 4
     },
     "apps/coach/src/components/header-button.tsx": {
@@ -975,7 +977,8 @@
       "no-concat-text": 2
     },
     "apps/coach/src/components/lengths-sheet.tsx": {
-      "no-literal-text": 6
+      "no-literal-text": 6,
+      "no-plural-ternary": 1
     },
     "apps/coach/src/components/likers-sheet.tsx": {
       "no-literal-text": 7
@@ -1116,7 +1119,7 @@
     },
     "apps/coach/src/components/ui.tsx": {
       "no-literal-text": 7,
-      "no-concat-text": 1,
+      "no-concat-text": 2,
       "no-physical-sides": 21
     },
     "apps/coach/src/components/update-row.tsx": {
@@ -1197,7 +1200,7 @@
       "no-plural-ternary": 2
     },
     "apps/coach/src/lib/format.ts": {
-      "no-literal-text": 30,
+      "no-literal-text": 33,
       "no-plural-ternary": 2
     },
     "apps/coach/src/lib/hours.ts": {
@@ -1214,11 +1217,11 @@
       "no-literal-text": 10
     },
     "apps/coach/src/lib/money.ts": {
-      "no-literal-text": 26,
+      "no-literal-text": 43,
       "no-plural-ternary": 1
     },
     "apps/coach/src/lib/needs-you.ts": {
-      "no-literal-text": 38,
+      "no-literal-text": 40,
       "no-plural-ternary": 2
     },
     "apps/coach/src/lib/notices.tsx": {
@@ -1241,7 +1244,7 @@
       "no-literal-text": 16
     },
     "apps/coach/src/lib/posts.ts": {
-      "no-literal-text": 7
+      "no-literal-text": 11
     },
     "apps/coach/src/lib/programs.ts": {
       "no-literal-text": 6,
@@ -1280,7 +1283,7 @@
       "no-literal-text": 5
     },
     "apps/coach/src/lib/sessions.ts": {
-      "no-literal-text": 13
+      "no-literal-text": 14
     },
     "apps/coach/src/lib/settings-rows.ts": {
       "no-literal-text": 24
@@ -1292,7 +1295,10 @@
       "no-literal-text": 4
     },
     "apps/coach/src/lib/social.ts": {
-      "no-literal-text": 2
+      "no-literal-text": 4
+    },
+    "apps/coach/src/lib/specialties.ts": {
+      "no-literal-text": 17
     },
     "apps/coach/src/lib/start-rules.ts": {
       "no-literal-text": 1

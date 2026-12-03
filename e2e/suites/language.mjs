@@ -570,6 +570,29 @@ async function afCases(browser, origin, { failures, log }) {
       await s.close();
     }
   }
+  // The invite's language fails to load: the gate stays in English, says so, and asks for it once (no loop).
+  {
+    const s = await session(browser, origin, { ...ctx, label: 'invite, af fails', hooks: { expectConsole: [/status of 503/] } });
+    let loads = 0;
+    await s.page.route('**/bundles/af.*.i18n', (route) => {
+      loads += 1;
+      return route.fulfill({ status: 503, body: '' });
+    });
+    try {
+      await s.step(`/i/${INVITE}?l=af`, async () => {
+        await s.page.goto(new URL(`/i/${INVITE}?l=af`, origin).href);
+        await s.page.locator('[data-testid="language-continue"]').waitFor({ timeout: 10000 });
+        await s.page.getByText(/Couldn’t load .*Afrikaans.*Showing English\./).first().waitFor({ timeout: 10000 });
+        await stays(s.page, s.fake, 'en');
+        await s.page.waitForTimeout(1000);
+        expect(loads === 1, `the Afrikaans bundle was asked for ${loads} times`);
+        expect(await checked(s.page, 'language-en'), 'en is not selected');
+        return 'en, said once, one load';
+      });
+    } finally {
+      await s.close();
+    }
+  }
   // A browser set to Afrikaans.
   {
     const s = await session(browser, origin, { ...ctx, label: 'browser', languages: ['af-ZA', 'en-ZA'] });

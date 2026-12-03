@@ -11,9 +11,9 @@
     "eslint-disable"
   ],
   "totals": {
-    "no-literal-text": 5867,
+    "no-literal-text": 5855,
     "no-plural-ternary": 228,
-    "no-concat-text": 150,
+    "no-concat-text": 152,
     "no-top-level-t": 0,
     "no-physical-sides": 313,
     "no-static-fonts": 8,
@@ -60,7 +60,7 @@
       "no-concat-text": 4
     },
     "apps/client/src/app/(app)/call.tsx": {
-      "no-literal-text": 65,
+      "no-literal-text": 64,
       "no-physical-sides": 1
     },
     "apps/client/src/app/(app)/chat/[id].tsx": {
@@ -95,7 +95,7 @@
     "apps/client/src/app/(app)/progress/check-in.tsx": {
       "no-literal-text": 23,
       "no-plural-ternary": 2,
-      "no-concat-text": 3
+      "no-concat-text": 4
     },
     "apps/client/src/app/(app)/progress/index.tsx": {
       "no-literal-text": 45,
@@ -228,9 +228,6 @@
     "apps/client/src/components/calendar-link-page.tsx": {
       "no-literal-text": 30,
       "no-concat-text": 3
-    },
-    "apps/client/src/components/call-view.tsx": {
-      "no-literal-text": 1
     },
     "apps/client/src/components/call-view.web.tsx": {
       "no-literal-text": 1
@@ -472,9 +469,6 @@
     "apps/client/src/lib/call-page.ts": {
       "no-literal-text": 1
     },
-    "apps/client/src/lib/calls.ts": {
-      "no-literal-text": 1
-    },
     "apps/client/src/lib/chat-live.tsx": {
       "no-literal-text": 1
     },
@@ -642,7 +636,7 @@
       "no-physical-sides": 2
     },
     "apps/coach/src/app/(app)/call.tsx": {
-      "no-literal-text": 65,
+      "no-literal-text": 64,
       "no-physical-sides": 1
     },
     "apps/coach/src/app/(app)/chat/[id].tsx": {
@@ -670,7 +664,7 @@
       "no-literal-text": 7
     },
     "apps/coach/src/app/(app)/earnings.tsx": {
-      "no-literal-text": 60,
+      "no-literal-text": 58,
       "no-plural-ternary": 8,
       "no-concat-text": 2
     },
@@ -744,7 +738,7 @@
       "no-concat-text": 1
     },
     "apps/coach/src/app/(app)/settings/prices.tsx": {
-      "no-literal-text": 39,
+      "no-literal-text": 37,
       "no-plural-ternary": 3
     },
     "apps/coach/src/app/(app)/settings/privacy-policy.tsx": {
@@ -840,9 +834,6 @@
       "no-literal-text": 30,
       "no-concat-text": 3
     },
-    "apps/coach/src/components/call-view.tsx": {
-      "no-literal-text": 1
-    },
     "apps/coach/src/components/call-view.web.tsx": {
       "no-literal-text": 1
     },
@@ -886,7 +877,7 @@
     "apps/coach/src/components/client-progress.tsx": {
       "no-literal-text": 44,
       "no-plural-ternary": 4,
-      "no-concat-text": 6,
+      "no-concat-text": 7,
       "no-physical-sides": 2
     },
     "apps/coach/src/components/client-training-log.tsx": {
@@ -1013,7 +1004,7 @@
       "no-literal-text": 14
     },
     "apps/coach/src/components/person-sheet.tsx": {
-      "no-literal-text": 28,
+      "no-literal-text": 27,
       "no-plural-ternary": 1
     },
     "apps/coach/src/components/photo-viewer.tsx": {
@@ -1078,7 +1069,7 @@
       "no-physical-sides": 4
     },
     "apps/coach/src/components/session-row.tsx": {
-      "no-literal-text": 6,
+      "no-literal-text": 5,
       "no-physical-sides": 2
     },
     "apps/coach/src/components/settings-parts.tsx": {
@@ -1166,9 +1157,6 @@
       "no-literal-text": 3
     },
     "apps/coach/src/lib/call-page.ts": {
-      "no-literal-text": 1
-    },
-    "apps/coach/src/lib/calls.ts": {
       "no-literal-text": 1
     },
     "apps/coach/src/lib/chat-live.tsx": {

@@ -1,0 +1,15 @@
+{
+  "title": { "text": "Settings", "note": "Header of the Settings page.", "fit": "header" },
+  "units.title": { "text": "Units and formats", "note": "A row of the Settings page.", "fit": "row" },
+  "clients.count": { "text": "{count, plural, one {# client} other {# clients}}", "note": "Under a trainer's name on the Clients tab.", "fit": "row" },
+  "paid.line": { "text": "Paid {method, select, cash {in cash} card {by card} other {by bank transfer}} on {day, date, dayMonth}", "args": { "method": { "code": ["cash", "card", "eft"] } }, "note": "A payment in the client's money page.", "fit": "row" },
+  "greeting": { "text": "Hello {name}", "args": { "name": "name" }, "note": "Top of the home page.", "fit": "header" },
+  "phone": { "text": "Call {phone}", "args": { "phone": "ltr" }, "note": "A button that phones the client.", "fit": "button" },
+  "invite": { "text": "Tap “{@client.home.inviteCode}” to join.", "note": "Quotes the button on the client's home page.", "fit": "body" },
+  "likes": { "text": "{n, plural, one {# like} other {# likes}}", "args": { "n": "compact" }, "note": "Under a reel.", "fit": "chip" },
+  "terms": { "text": "Read the <link>terms</link> first.", "note": "Above the sign-up button; the link opens the terms.", "fit": "body" },
+  "seen": { "text": "Seen {when, relative}", "note": "Under a message.", "fit": "row" },
+  "at": { "text": "Starts at {start, time}", "note": "A session's start time.", "fit": "row" },
+  "offer": { "text": "Use Voltrix in this language?", "note": "The English half of the offer card.", "translate": false, "peek": true },
+  "save": { "text": "Save", "note": "Saves the page.", "fit": "button", "max": 10, "peek": true }
+}

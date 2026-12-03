@@ -1,0 +1,4 @@
+{
+  "title": { "t": "Настройки", "h": "74a883a0", "by": "mt" },
+  "clients.count": { "t": "{count, plural, one {# клиент} few {# клиента} many {# клиентов} other {# клиента}}", "h": "96873641", "by": "mt" }
+}

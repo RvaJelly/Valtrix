@@ -1,0 +1,14 @@
+[
+  { "code": "en", "english": "English", "own": "English", "script": "Latn", "dir": "ltr", "wave": null, "polite": false },
+  { "code": "af", "english": "Afrikaans", "own": "Afrikaans", "script": "Latn", "dir": "ltr", "wave": "A", "polite": false },
+  { "code": "zu", "english": "Zulu", "own": "isiZulu", "script": "Latn", "dir": "ltr", "wave": "A", "polite": false },
+  { "code": "xh", "english": "Xhosa", "own": "isiXhosa", "script": "Latn", "dir": "ltr", "wave": "A", "polite": false },
+  { "code": "fr", "english": "French", "own": "Français", "script": "Latn", "dir": "ltr", "wave": "C", "polite": false },
+  { "code": "ru", "english": "Russian", "own": "Русский", "script": "Cyrl", "dir": "ltr", "wave": "C", "polite": false },
+  { "code": "ar", "english": "Arabic", "own": "العربية", "script": "Arab", "dir": "rtl", "wave": "D", "polite": false },
+  { "code": "tr", "english": "Turkish", "own": "Türkçe", "script": "Latn", "dir": "ltr", "wave": "D", "polite": false },
+  { "code": "ur", "english": "Urdu", "own": "اردو", "script": "Arab", "dir": "rtl", "wave": "D", "polite": false },
+  { "code": "ja", "english": "Japanese", "own": "日本語", "script": "Jpan", "dir": "ltr", "wave": "D", "polite": true },
+  { "code": "en-XA", "english": "Pseudo-English (accented, longer)", "own": "Ƥšéûðö-Éñĝļîšħ", "script": "Latn", "dir": "ltr", "wave": null, "polite": false, "pseudo": true, "formatsFrom": "en", "pluralFrom": "en" },
+  { "code": "ar-XB", "english": "Pseudo-Arabic (right to left)", "own": "Pseudo-Bidi", "script": "Latn", "dir": "rtl", "wave": null, "polite": false, "pseudo": true, "formatsFrom": "en", "pluralFrom": "ar" }
+]

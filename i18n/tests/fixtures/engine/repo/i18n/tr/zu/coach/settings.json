@@ -1,0 +1,9 @@
+{
+  "title": { "t": "Izilungiselelo", "h": "74a883a0", "by": "mt" },
+  "units.title": { "t": "Amayunithi", "h": "9fb6669a", "by": "mt" },
+  "clients.count": { "t": "{count, plural, one {iklayenti elingu-#} other {amaklayenti angu-#}}", "h": "96873641", "by": "mt" },
+  "greeting": { "t": "Sawubona {name}", "h": "833583c5", "by": "review" },
+  "phone": { "t": "Shayela {phone}", "h": "31e40241", "by": "mt" },
+  "invite": { "t": "Thepha “{@client.home.inviteCode}” ukuze ujoyine.", "h": "433f4f8d", "by": "mt" },
+  "save": { "t": "Londoloza", "h": "1509f561", "by": "review" }
+}

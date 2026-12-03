@@ -1,0 +1,4 @@
+{
+  "booked": { "text": "New booking: {who}", "args": { "who": "name" }, "note": "A phone notification to the trainer." },
+  "count": { "text": "{n, plural, one {# new message} other {# new messages}}", "note": "A phone notification." }
+}

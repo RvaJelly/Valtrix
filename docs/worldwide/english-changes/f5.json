@@ -1024,5 +1024,1715 @@
     "after": "euro",
     "why": "Currency names come from CLDR (design-worldwide 4.5; lib/money.ts currencyOf), its name for one of the currency: shown in the currency list of Settings › Sessions and prices, on a client's money page and in the paid sheet. Only BWP and EUR read differently in English.",
     "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Africa/Asmera.exemplarCity",
+    "before": "Asmera",
+    "after": "Asmara",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Africa/Asmera.exemplarCity",
+    "before": "Asmera",
+    "after": "Asmara",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Africa/El_Aaiun.exemplarCity",
+    "before": "El Aaiun",
+    "after": "El Aaiún",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Africa/El_Aaiun.exemplarCity",
+    "before": "El Aaiun",
+    "after": "El Aaiún",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Africa/Lome.exemplarCity",
+    "before": "Lome",
+    "after": "Lomé",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Africa/Lome.exemplarCity",
+    "before": "Lome",
+    "after": "Lomé",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Africa/Ndjamena.exemplarCity",
+    "before": "Ndjamena",
+    "after": "N’Djamena",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Africa/Ndjamena.exemplarCity",
+    "before": "Ndjamena",
+    "after": "N’Djamena",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Africa/Sao_Tome.exemplarCity",
+    "before": "Sao Tome",
+    "after": "São Tomé",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Africa/Sao_Tome.exemplarCity",
+    "before": "Sao Tome",
+    "after": "São Tomé",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Araguaina.exemplarCity",
+    "before": "Araguaina",
+    "after": "Araguaína",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Araguaina.exemplarCity",
+    "before": "Araguaina",
+    "after": "Araguaína",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Argentina/Rio_Gallegos.exemplarCity",
+    "before": "Rio Gallegos",
+    "after": "Río Gallegos",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Argentina/Rio_Gallegos.exemplarCity",
+    "before": "Rio Gallegos",
+    "after": "Río Gallegos",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Argentina/Tucuman.exemplarCity",
+    "before": "Tucuman",
+    "after": "Tucumán",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Argentina/Tucuman.exemplarCity",
+    "before": "Tucuman",
+    "after": "Tucumán",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Asuncion.exemplarCity",
+    "before": "Asuncion",
+    "after": "Asunción",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Asuncion.exemplarCity",
+    "before": "Asuncion",
+    "after": "Asunción",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Bahia_Banderas.exemplarCity",
+    "before": "Bahia Banderas",
+    "after": "Bahía de Banderas",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Bahia_Banderas.exemplarCity",
+    "before": "Bahia Banderas",
+    "after": "Bahía de Banderas",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Belem.exemplarCity",
+    "before": "Belem",
+    "after": "Belém",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Belem.exemplarCity",
+    "before": "Belem",
+    "after": "Belém",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Bogota.exemplarCity",
+    "before": "Bogota",
+    "after": "Bogotá",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Bogota.exemplarCity",
+    "before": "Bogota",
+    "after": "Bogotá",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Cancun.exemplarCity",
+    "before": "Cancun",
+    "after": "Cancún",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Cancun.exemplarCity",
+    "before": "Cancun",
+    "after": "Cancún",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Ciudad_Juarez.exemplarCity",
+    "before": "Ciudad Juarez",
+    "after": "Ciudad Juárez",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Ciudad_Juarez.exemplarCity",
+    "before": "Ciudad Juarez",
+    "after": "Ciudad Juárez",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Coral_Harbour.exemplarCity",
+    "before": "Coral Harbour",
+    "after": "Atikokan",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Coral_Harbour.exemplarCity",
+    "before": "Coral Harbour",
+    "after": "Atikokan",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Cordoba.exemplarCity",
+    "before": "Cordoba",
+    "after": "Córdoba",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Cordoba.exemplarCity",
+    "before": "Cordoba",
+    "after": "Córdoba",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Cuiaba.exemplarCity",
+    "before": "Cuiaba",
+    "after": "Cuiabá",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Cuiaba.exemplarCity",
+    "before": "Cuiaba",
+    "after": "Cuiabá",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Curacao.exemplarCity",
+    "before": "Curacao",
+    "after": "Curaçao",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Curacao.exemplarCity",
+    "before": "Curacao",
+    "after": "Curaçao",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Eirunepe.exemplarCity",
+    "before": "Eirunepe",
+    "after": "Eirunepé",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Eirunepe.exemplarCity",
+    "before": "Eirunepe",
+    "after": "Eirunepé",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Godthab.exemplarCity",
+    "before": "Godthab",
+    "after": "Nuuk",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Godthab.exemplarCity",
+    "before": "Godthab",
+    "after": "Nuuk",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Knox.exemplarCity",
+    "before": "Knox",
+    "after": "Knox, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Knox.exemplarCity",
+    "before": "Knox",
+    "after": "Knox, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Marengo.exemplarCity",
+    "before": "Marengo",
+    "after": "Marengo, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Marengo.exemplarCity",
+    "before": "Marengo",
+    "after": "Marengo, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Petersburg.exemplarCity",
+    "before": "Petersburg",
+    "after": "Petersburg, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Petersburg.exemplarCity",
+    "before": "Petersburg",
+    "after": "Petersburg, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Tell_City.exemplarCity",
+    "before": "Tell City",
+    "after": "Tell City, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Tell_City.exemplarCity",
+    "before": "Tell City",
+    "after": "Tell City, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Vevay.exemplarCity",
+    "before": "Vevay",
+    "after": "Vevay, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Vevay.exemplarCity",
+    "before": "Vevay",
+    "after": "Vevay, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Vincennes.exemplarCity",
+    "before": "Vincennes",
+    "after": "Vincennes, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Vincennes.exemplarCity",
+    "before": "Vincennes",
+    "after": "Vincennes, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Winamac.exemplarCity",
+    "before": "Winamac",
+    "after": "Winamac, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Indiana/Winamac.exemplarCity",
+    "before": "Winamac",
+    "after": "Winamac, Indiana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Kentucky/Monticello.exemplarCity",
+    "before": "Monticello",
+    "after": "Monticello, Kentucky",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Kentucky/Monticello.exemplarCity",
+    "before": "Monticello",
+    "after": "Monticello, Kentucky",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Lower_Princes.exemplarCity",
+    "before": "Lower Princes",
+    "after": "Lower Prince’s Quarter",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Lower_Princes.exemplarCity",
+    "before": "Lower Princes",
+    "after": "Lower Prince’s Quarter",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Maceio.exemplarCity",
+    "before": "Maceio",
+    "after": "Maceió",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Maceio.exemplarCity",
+    "before": "Maceio",
+    "after": "Maceió",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Mazatlan.exemplarCity",
+    "before": "Mazatlan",
+    "after": "Mazatlán",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Mazatlan.exemplarCity",
+    "before": "Mazatlan",
+    "after": "Mazatlán",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Merida.exemplarCity",
+    "before": "Merida",
+    "after": "Mérida",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Merida.exemplarCity",
+    "before": "Merida",
+    "after": "Mérida",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Miquelon.exemplarCity",
+    "before": "Miquelon",
+    "after": "Saint-Pierre",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Miquelon.exemplarCity",
+    "before": "Miquelon",
+    "after": "Saint-Pierre",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Noronha.exemplarCity",
+    "before": "Noronha",
+    "after": "Fernando de Noronha",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Noronha.exemplarCity",
+    "before": "Noronha",
+    "after": "Fernando de Noronha",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/North_Dakota/Beulah.exemplarCity",
+    "before": "Beulah",
+    "after": "Beulah, North Dakota",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/North_Dakota/Beulah.exemplarCity",
+    "before": "Beulah",
+    "after": "Beulah, North Dakota",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/North_Dakota/Center.exemplarCity",
+    "before": "Center",
+    "after": "Center, North Dakota",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/North_Dakota/Center.exemplarCity",
+    "before": "Center",
+    "after": "Center, North Dakota",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/North_Dakota/New_Salem.exemplarCity",
+    "before": "New Salem",
+    "after": "New Salem, North Dakota",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/North_Dakota/New_Salem.exemplarCity",
+    "before": "New Salem",
+    "after": "New Salem, North Dakota",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Santarem.exemplarCity",
+    "before": "Santarem",
+    "after": "Santarém",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Santarem.exemplarCity",
+    "before": "Santarem",
+    "after": "Santarém",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Sao_Paulo.exemplarCity",
+    "before": "Sao Paulo",
+    "after": "São Paulo",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Sao_Paulo.exemplarCity",
+    "before": "Sao Paulo",
+    "after": "São Paulo",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Scoresbysund.exemplarCity",
+    "before": "Scoresbysund",
+    "after": "Ittoqqortoormiit",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/Scoresbysund.exemplarCity",
+    "before": "Scoresbysund",
+    "after": "Ittoqqortoormiit",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Barthelemy.exemplarCity",
+    "before": "St Barthelemy",
+    "after": "St. Barthélemy",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Barthelemy.exemplarCity",
+    "before": "St Barthelemy",
+    "after": "St. Barthélemy",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Johns.exemplarCity",
+    "before": "St Johns",
+    "after": "St. John’s",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Johns.exemplarCity",
+    "before": "St Johns",
+    "after": "St. John’s",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Kitts.exemplarCity",
+    "before": "St Kitts",
+    "after": "St. Kitts",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Kitts.exemplarCity",
+    "before": "St Kitts",
+    "after": "St. Kitts",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Lucia.exemplarCity",
+    "before": "St Lucia",
+    "after": "St. Lucia",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Lucia.exemplarCity",
+    "before": "St Lucia",
+    "after": "St. Lucia",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Thomas.exemplarCity",
+    "before": "St Thomas",
+    "after": "St. Thomas",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Thomas.exemplarCity",
+    "before": "St Thomas",
+    "after": "St. Thomas",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Vincent.exemplarCity",
+    "before": "St Vincent",
+    "after": "St. Vincent",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.America/St_Vincent.exemplarCity",
+    "before": "St Vincent",
+    "after": "St. Vincent",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Casey.exemplarCity",
+    "before": "Casey",
+    "after": "Casey Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Casey.exemplarCity",
+    "before": "Casey",
+    "after": "Casey Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/DumontDUrville.exemplarCity",
+    "before": "DumontDUrville",
+    "after": "Dumont d’Urville Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/DumontDUrville.exemplarCity",
+    "before": "DumontDUrville",
+    "after": "Dumont d’Urville Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Macquarie.exemplarCity",
+    "before": "Macquarie",
+    "after": "Macquarie Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Macquarie.exemplarCity",
+    "before": "Macquarie",
+    "after": "Macquarie Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Mawson.exemplarCity",
+    "before": "Mawson",
+    "after": "Mawson Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Mawson.exemplarCity",
+    "before": "Mawson",
+    "after": "Mawson Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/McMurdo.exemplarCity",
+    "before": "McMurdo",
+    "after": "McMurdo Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/McMurdo.exemplarCity",
+    "before": "McMurdo",
+    "after": "McMurdo Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Palmer.exemplarCity",
+    "before": "Palmer",
+    "after": "Palmer Land",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Palmer.exemplarCity",
+    "before": "Palmer",
+    "after": "Palmer Land",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Rothera.exemplarCity",
+    "before": "Rothera",
+    "after": "Rothera Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Rothera.exemplarCity",
+    "before": "Rothera",
+    "after": "Rothera Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Syowa.exemplarCity",
+    "before": "Syowa",
+    "after": "Showa Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Syowa.exemplarCity",
+    "before": "Syowa",
+    "after": "Showa Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Troll.exemplarCity",
+    "before": "Troll",
+    "after": "Troll Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Troll.exemplarCity",
+    "before": "Troll",
+    "after": "Troll Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Vostok.exemplarCity",
+    "before": "Vostok",
+    "after": "Vostok Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Antarctica/Vostok.exemplarCity",
+    "before": "Vostok",
+    "after": "Vostok Station",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Aqtau.exemplarCity",
+    "before": "Aqtau",
+    "after": "Aktau",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Aqtau.exemplarCity",
+    "before": "Aqtau",
+    "after": "Aktau",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Calcutta.exemplarCity",
+    "before": "Calcutta",
+    "after": "Kolkata",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Calcutta.exemplarCity",
+    "before": "Calcutta",
+    "after": "Kolkata",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Hovd.exemplarCity",
+    "before": "Hovd",
+    "after": "Khovd",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Hovd.exemplarCity",
+    "before": "Hovd",
+    "after": "Khovd",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Katmandu.exemplarCity",
+    "before": "Katmandu",
+    "after": "Kathmandu",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Katmandu.exemplarCity",
+    "before": "Katmandu",
+    "after": "Kathmandu",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Macau.exemplarCity",
+    "before": "Macau",
+    "after": "Macao",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Macau.exemplarCity",
+    "before": "Macau",
+    "after": "Macao",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Qostanay.exemplarCity",
+    "before": "Qostanay",
+    "after": "Kostanay",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Qostanay.exemplarCity",
+    "before": "Qostanay",
+    "after": "Kostanay",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Qyzylorda.exemplarCity",
+    "before": "Qyzylorda",
+    "after": "Kyzylorda",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Qyzylorda.exemplarCity",
+    "before": "Qyzylorda",
+    "after": "Kyzylorda",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Rangoon.exemplarCity",
+    "before": "Rangoon",
+    "after": "Yangon",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Rangoon.exemplarCity",
+    "before": "Rangoon",
+    "after": "Yangon",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Saigon.exemplarCity",
+    "before": "Saigon",
+    "after": "Ho Chi Minh City",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Saigon.exemplarCity",
+    "before": "Saigon",
+    "after": "Ho Chi Minh City",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Urumqi.exemplarCity",
+    "before": "Urumqi",
+    "after": "Ürümqi",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Asia/Urumqi.exemplarCity",
+    "before": "Urumqi",
+    "after": "Ürümqi",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Atlantic/Canary.exemplarCity",
+    "before": "Canary",
+    "after": "Canaries",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Atlantic/Canary.exemplarCity",
+    "before": "Canary",
+    "after": "Canaries",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Atlantic/Faeroe.exemplarCity",
+    "before": "Faeroe",
+    "after": "Faroes",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Atlantic/Faeroe.exemplarCity",
+    "before": "Faeroe",
+    "after": "Faroes",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Atlantic/St_Helena.exemplarCity",
+    "before": "St Helena",
+    "after": "St. Helena",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Atlantic/St_Helena.exemplarCity",
+    "before": "St Helena",
+    "after": "St. Helena",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Australia/Lord_Howe.exemplarCity",
+    "before": "Lord Howe",
+    "after": "Lord Howe Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Australia/Lord_Howe.exemplarCity",
+    "before": "Lord Howe",
+    "after": "Lord Howe Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Europe/Busingen.exemplarCity",
+    "before": "Busingen",
+    "after": "Büsingen",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Europe/Busingen.exemplarCity",
+    "before": "Busingen",
+    "after": "Büsingen",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Europe/Chisinau.exemplarCity",
+    "before": "Chisinau",
+    "after": "Chișinău",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Europe/Chisinau.exemplarCity",
+    "before": "Chisinau",
+    "after": "Chișinău",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Europe/Kiev.exemplarCity",
+    "before": "Kiev",
+    "after": "Kyiv",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Europe/Kiev.exemplarCity",
+    "before": "Kiev",
+    "after": "Kyiv",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Europe/Tirane.exemplarCity",
+    "before": "Tirane",
+    "after": "Tirana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Europe/Tirane.exemplarCity",
+    "before": "Tirane",
+    "after": "Tirana",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Chagos.exemplarCity",
+    "before": "Chagos",
+    "after": "Chagos Archipelago",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Chagos.exemplarCity",
+    "before": "Chagos",
+    "after": "Chagos Archipelago",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Christmas.exemplarCity",
+    "before": "Christmas",
+    "after": "Christmas Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Christmas.exemplarCity",
+    "before": "Christmas",
+    "after": "Christmas Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Cocos.exemplarCity",
+    "before": "Cocos",
+    "after": "Cocos Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Cocos.exemplarCity",
+    "before": "Cocos",
+    "after": "Cocos Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Comoro.exemplarCity",
+    "before": "Comoro",
+    "after": "Comoros",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Comoro.exemplarCity",
+    "before": "Comoro",
+    "after": "Comoros",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Kerguelen.exemplarCity",
+    "before": "Kerguelen",
+    "after": "Kerguelen Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Kerguelen.exemplarCity",
+    "before": "Kerguelen",
+    "after": "Kerguelen Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Mahe.exemplarCity",
+    "before": "Mahe",
+    "after": "Mahé",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Mahe.exemplarCity",
+    "before": "Mahe",
+    "after": "Mahé",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Reunion.exemplarCity",
+    "before": "Reunion",
+    "after": "Réunion",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Indian/Reunion.exemplarCity",
+    "before": "Reunion",
+    "after": "Réunion",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Chatham.exemplarCity",
+    "before": "Chatham",
+    "after": "Chatham Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Chatham.exemplarCity",
+    "before": "Chatham",
+    "after": "Chatham Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Easter.exemplarCity",
+    "before": "Easter",
+    "after": "Easter Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Easter.exemplarCity",
+    "before": "Easter",
+    "after": "Easter Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Enderbury.exemplarCity",
+    "before": "Enderbury",
+    "after": "Canton Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Enderbury.exemplarCity",
+    "before": "Enderbury",
+    "after": "Canton Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Galapagos.exemplarCity",
+    "before": "Galapagos",
+    "after": "Galápagos Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Galapagos.exemplarCity",
+    "before": "Galapagos",
+    "after": "Galápagos Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Kwajalein.exemplarCity",
+    "before": "Kwajalein",
+    "after": "Kwajalein Atoll",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Kwajalein.exemplarCity",
+    "before": "Kwajalein",
+    "after": "Kwajalein Atoll",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Marquesas.exemplarCity",
+    "before": "Marquesas",
+    "after": "Marquesas Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Marquesas.exemplarCity",
+    "before": "Marquesas",
+    "after": "Marquesas Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Midway.exemplarCity",
+    "before": "Midway",
+    "after": "Midway Atoll",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Midway.exemplarCity",
+    "before": "Midway",
+    "after": "Midway Atoll",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Norfolk.exemplarCity",
+    "before": "Norfolk",
+    "after": "Norfolk Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Norfolk.exemplarCity",
+    "before": "Norfolk",
+    "after": "Norfolk Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Noumea.exemplarCity",
+    "before": "Noumea",
+    "after": "Nouméa",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Noumea.exemplarCity",
+    "before": "Noumea",
+    "after": "Nouméa",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Pitcairn.exemplarCity",
+    "before": "Pitcairn",
+    "after": "Pitcairn Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Pitcairn.exemplarCity",
+    "before": "Pitcairn",
+    "after": "Pitcairn Islands",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Ponape.exemplarCity",
+    "before": "Ponape",
+    "after": "Pohnpei",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Ponape.exemplarCity",
+    "before": "Ponape",
+    "after": "Pohnpei",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Truk.exemplarCity",
+    "before": "Truk",
+    "after": "Chuuk",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Truk.exemplarCity",
+    "before": "Truk",
+    "after": "Chuuk",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Wake.exemplarCity",
+    "before": "Wake",
+    "after": "Wake Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Wake.exemplarCity",
+    "before": "Wake",
+    "after": "Wake Island",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Wallis.exemplarCity",
+    "before": "Wallis",
+    "after": "Wallis & Futuna",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "cldr:timeZoneNames.zone.Pacific/Wallis.exemplarCity",
+    "before": "Wallis",
+    "after": "Wallis & Futuna",
+    "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
   }
 ]

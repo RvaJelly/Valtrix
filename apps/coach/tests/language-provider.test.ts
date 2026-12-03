@@ -38,13 +38,12 @@ type Harness = {
 type Value = { locale: string; offer: string | null; ready: boolean; chosen: boolean };
 type Provider = { LanguageProvider: (props: { app: string; children: null }) => { props: { value: Value } } };
 
-// The stand-ins written by hand, by the name provider.tsx imports: only what the offer rules depend on (React's
-// hooks and elements, AsyncStorage, the device's languages, the platform, the account, set_my_language, the start's
-// direction check and the runtime's languages). useEffect runs an effect during the render when its dependencies
-// changed, as React would after it; the test renders again until nothing changes. Any other import, and any name a
-// stand-in here lacks, gets a function that does nothing (loadProvider), as tests/loader.mjs answers Expo: a change of
-// the provider's other calls (the toast, the offline page, assets, navigation, F7's applyScript and font loading)
-// needs nothing here.
+// The stand-ins written by hand, by the name provider.tsx imports: what the offer rules depend on (React's hooks and
+// elements, AsyncStorage, the device's languages, the platform, the account, set_my_language, the start's direction
+// check and the runtime's languages), and expo-font, whose fonts all load at once. useEffect runs an effect during
+// the render when its dependencies changed, as React would after it; the test renders again until nothing changes.
+// Any other import, and any name a stand-in here lacks, gets NOOP (loadProvider): a change of the provider's other
+// calls (the toast, the offline page, assets, navigation, F7's applyScript and font loading) needs nothing here.
 const STUBS: Record<string, string> = {
   react: `
 const h = globalThis.__provider;
@@ -106,7 +105,32 @@ export const languageOf = (code) => h.languages.find((l) => l.code === code);
 export const listed = () => h.languages;
 export const listedCodes = () => h.languages.map(({ code, dir, pseudo }) => ({ code, dir, pseudo }));
 export const loadLanguage = async (code) => (languageOf(code) ? { locale: code, dir: languageOf(code).dir } : null);`,
+  'expo-font': `
+export const loadAsync = async () => {};
+export const isLoaded = () => true;
+export const isLoading = () => false;
+export const useFonts = () => [true, null];`,
 };
+
+// What any other import answers: one value that does nothing and survives what the provider may do with what it
+// gives. It can be called and constructed (giving itself again), and every property read gives itself, so
+// scriptInfo(code).fonts.heading and new FontSet(...) work. Awaited, it gives undefined: await, .then, .catch and
+// .finally behave as on Promise.resolve(). It iterates as empty (so [a, b] = ... gives undefined), and as text it is
+// '' (0 as a number).
+const NOOP = `
+const target = function () {};
+const settled = Promise.resolve();
+export const $noop = new Proxy(target, {
+  get(_, key) {
+    if (key === 'then' || key === 'catch' || key === 'finally') return (...args) => settled[key](...args);
+    if (key === Symbol.toPrimitive) return (hint) => (hint === 'number' ? 0 : '');
+    if (key === Symbol.iterator) return function* () {};
+    if (key === Symbol.asyncIterator) return async function* () {};
+    return $noop;
+  },
+  apply: () => $noop,
+  construct: () => $noop,
+});`;
 
 // The real modules: the rules.
 const REAL: Record<string, string> = { './storage': pathToFileURL(join(I18N, 'storage.ts')).href };
@@ -173,8 +197,8 @@ const made: string[] = [];
 after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
 // Compiles provider.tsx (after `edit`, for the test of the stand-ins) and loads it. Each module it imports becomes a
-// stand-in that exports each name the provider takes: the hand-written one's, else a function that does nothing
-// (callable and constructible). An asset's require() answers its path.
+// stand-in that exports each name the provider takes: the hand-written one's, else NOOP. An asset's require()
+// answers its path.
 async function loadProvider(h: Harness, edit: (source: string) => string = (source) => source): Promise<Provider> {
   (globalThis as Record<string, unknown>).__provider = h;
   const dir = mkdtempSync(join(tmpdir(), 'voltrix-provider-'));
@@ -183,6 +207,7 @@ async function loadProvider(h: Harness, edit: (source: string) => string = (sour
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
   });
   const { wants, written } = importsOf(outputText);
+  writeFileSync(join(dir, 'noop.mjs'), `${NOOP}\n`);
   const to = new Map<string, string>();
   for (const [spec, names] of wants) {
     if (REAL[spec]) {
@@ -190,7 +215,7 @@ async function loadProvider(h: Harness, edit: (source: string) => string = (sour
       continue;
     }
     const n = to.size;
-    const lines = ['function $noop() {}'];
+    const lines = [`import { $noop } from './noop.mjs';`];
     if (spec in STUBS) {
       writeFileSync(join(dir, `hand-${n}.mjs`), STUBS[spec]);
       lines.push(`import * as $hand from './hand-${n}.mjs';`);
@@ -312,7 +337,8 @@ test('signed out, Home offers nothing', async () => {
 
 // The provider's other calls change without this file (wave 0.3's F7 adds applyScript and font loading): a module the
 // test has no stand-in for, a name a stand-in lacks, a namespace, a default import, an import() and an asset's
-// require() all load, and the offer is as before.
+// require() all load; what their calls give can be awaited, chained with .then, .catch and .finally, raced, read,
+// taken apart, iterated and written as text; and the offer is as before.
 test('imports with no stand-in here get one that does nothing', async () => {
   const h = harness('zu');
   const provider = (await loadProvider(
@@ -320,27 +346,54 @@ test('imports with no stand-in here get one that does nothing', async () => {
     (source) => `${source}
 import { applyScript, scriptInfo } from '@/constants/theme';
 import * as Font from 'expo-font';
+import * as Fonts from '@/constants/fonts';
 import FontSet, { SCRIPT_FONTS } from '@/constants/fonts';
 import { scriptOf } from './runtime';
 import { useState } from 'react';
 import './fonts-web';
 
 applyScript('en');
-void Font.loadAsync({ ...SCRIPT_FONTS, kufi: require('@/assets/fonts/NotoKufiArabic-Bold.ttf') });
+await Font.loadAsync({ ...SCRIPT_FONTS, kufi: require('@/assets/fonts/NotoKufiArabic-Bold.ttf') }).catch(() => {});
+await Fonts.loadScript(scriptOf('en')).catch(() => {});
 void new FontSet(scriptOf('en'), scriptInfo('en'));
-export async function loadFonts() {
+export async function loadFonts(code) {
   const { unloadAllAsync } = await import('expo-font');
   const theme = await import('@/constants/theme');
-  return [unloadAllAsync(), theme.applyScript('en')];
+  const info = theme.scriptInfo(code);
+  const { files, heading } = scriptInfo(code);
+  const [weight] = info.weights;
+  if (info.fonts) await Fonts.loadScript(info.fonts.heading).catch(() => {});
+  return {
+    applied: await theme.applyScript(code),
+    unloaded: await unloadAllAsync(),
+    then: await Fonts.loadScript(code).then(() => 'loaded'),
+    caught: await Fonts.loadScript(code).then(() => { throw new Error('no'); }).catch((e) => e.message),
+    finally: await Fonts.loadScript(code).finally(() => {}),
+    raced: await Promise.race([Fonts.loadScript(code), new Promise(() => {})]),
+    weight,
+    files: [...files, ...info.fonts.list].length,
+    text: \`\${heading.family}|\${String(info.fonts.heading.weight)}|\${Number(info.size)}\`,
+  };
 }
 export function useFontsReady() {
-  return useState(() => 'ready')[0];
+  const [loaded, error] = Font.useFonts(SCRIPT_FONTS);
+  return [loaded, error, useState(() => 'ready')[0]];
 }
 `,
-  )) as Provider & { loadFonts: () => Promise<unknown[]>; useFontsReady: () => string };
+  )) as Provider & { loadFonts: (code: string) => Promise<unknown>; useFontsReady: () => unknown[] };
   const value = await settle(provider, h);
   assert.equal(value.locale, 'en');
   assert.equal(value.offer, 'zu');
-  assert.deepEqual(await provider.loadFonts(), [undefined, undefined]);
-  assert.equal(provider.useFontsReady(), 'ready');
+  assert.deepEqual(await provider.loadFonts('en'), {
+    applied: undefined,
+    unloaded: undefined,
+    then: 'loaded',
+    caught: 'no',
+    finally: undefined,
+    raced: undefined,
+    weight: undefined,
+    files: 0,
+    text: '||0',
+  });
+  assert.deepEqual(provider.useFontsReady(), [true, null, 'ready']);
 });

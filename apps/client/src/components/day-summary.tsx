@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, View, type ColorValue } from 'react-native';
 
+import { useDirSign } from '@/components/dir';
 import { Card, EnterUp, ProgressBar, Skeleton, Text } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
 import { formatGrams, formatKcal, formatNumber, type Targets, type Totals } from '@/lib/food';
@@ -147,6 +148,9 @@ type RingProps = PropsWithChildren<{
 // Each half of the ring is a half-coloured circle turned into place inside a clip.
 function Ring({ size, thickness, progress, color, track, children }: RingProps) {
   const p = Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
+  // Clockwise from the top left to right; in a right-to-left language the ring is the mirror image: it fills
+  // anticlockwise, from the start edge.
+  const sign = useDirSign();
   const half = size / 2;
   const circle = {
     position: 'absolute' as const,
@@ -160,32 +164,32 @@ function Ring({ size, thickness, progress, color, track, children }: RingProps) 
   const clip = { position: 'absolute' as const, top: 0, width: half, height: size, overflow: 'hidden' as const };
   return (
     <View style={{ width: size, height: size }}>
-      <View style={[circle, { left: 0, borderColor: track }]} />
+      <View style={[circle, { start: 0, borderColor: track }]} />
       {p > 0 ? (
-        <View style={[clip, { left: half }]}>
+        <View style={[clip, { start: half }]}>
           <View
             style={[
               circle,
               {
-                left: -half,
-                borderLeftColor: color,
+                start: -half,
+                borderStartColor: color,
                 borderBottomColor: color,
-                transform: [{ rotate: `${45 + Math.min(p, 0.5) * 360}deg` }],
+                transform: [{ rotate: `${sign * (45 + Math.min(p, 0.5) * 360)}deg` }],
               },
             ]}
           />
         </View>
       ) : null}
       {p > 0.5 ? (
-        <View style={[clip, { left: 0 }]}>
+        <View style={[clip, { start: 0 }]}>
           <View
             style={[
               circle,
               {
-                left: 0,
+                start: 0,
                 borderTopColor: color,
-                borderRightColor: color,
-                transform: [{ rotate: `${45 + (p - 0.5) * 360}deg` }],
+                borderEndColor: color,
+                transform: [{ rotate: `${sign * (45 + (p - 0.5) * 360)}deg` }],
               },
             ]}
           />

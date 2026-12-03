@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Linking, Platform, TextInput, View } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
+import { LtrOnly } from '@/components/dir';
 import { Button, ErrorText, Text, TextLink } from '@/components/ui';
 import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import type { EmailMode } from '@/lib/email-mode';
@@ -245,7 +246,7 @@ export function EmailCodeField({
           8-digit code
         </Text>
         <View style={styles.field}>
-          <View
+          <LtrOnly
             style={styles.boxes}
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
@@ -264,7 +265,7 @@ export function EmailCodeField({
                 })}
               </View>
             ))}
-          </View>
+          </LtrOnly>
           <TextInput
             value={entry.code}
             onChangeText={entry.type}
@@ -374,10 +375,9 @@ const styles = themed(() => ({
   field: {
     position: 'relative',
   },
-  // Two groups of four, left to right in every language.
+  // Two groups of four, left to right in every language (in an LtrOnly).
   boxes: {
     flexDirection: 'row',
-    direction: 'ltr',
     justifyContent: 'space-between',
     gap: Spacing.tight,
   },
@@ -408,8 +408,8 @@ const styles = themed(() => ({
   input: {
     position: 'absolute',
     top: 0,
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     bottom: 0,
     color: 'transparent',
     backgroundColor: 'transparent',
@@ -430,10 +430,10 @@ const styles = themed(() => ({
   },
   // A link's words line up with the field's edge; its tap area runs past it.
   linkStart: {
-    marginLeft: -Spacing.two,
+    marginStart: -Spacing.two,
   },
   linkEnd: {
-    marginRight: -Spacing.two,
-    marginLeft: 'auto',
+    marginEnd: -Spacing.two,
+    marginStart: 'auto',
   },
 }));

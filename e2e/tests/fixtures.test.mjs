@@ -1,7 +1,10 @@
-// Fixtures: a primary key, RPC, Edge Function or stored file defined twice across fixture modules fails; the base
-// fixtures name only tables and functions the migrations have, with the ids of their own prefix.
+// Fixtures: a primary key, RPC, Edge Function or stored file defined twice across fixture modules fails, between
+// any two files of e2e/fixtures and not only between the base and one area's file; each file's row ids share one
+// prefix no other file uses; the base fixtures name only tables and functions the migrations have, with the ids of
+// their own prefix.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
@@ -10,6 +13,95 @@ import { createFake, loadFixtures, mergeFixtures } from '../fake/server.mjs';
 import { REPO } from '../lib/paths.mjs';
 
 const schema = migrationSchema();
+
+// Every fixture file of a folder (top level only: base/ holds the base's database functions, which base.mjs
+// spreads into its own rpc, and ids.mjs makes ids), loaded as a screen state loads them.
+async function fixtureFiles(dir) {
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.mjs') && f !== 'ids.mjs')
+    .sort();
+  return loadFixtures(files.map((f) => join(dir, f)));
+}
+
+// A screen state loads the base and its own area's file only, so two area files (from packages of one train) are
+// never merged at run time: the same RPC, row, Edge Function or stored file in both would pass every sweep while
+// their two handlers disagree. Merging every file at once catches it.
+test('no two fixture files define the same row, RPC, Edge Function or stored file', async () => {
+  const mods = await fixtureFiles(join(REPO, 'e2e', 'fixtures'));
+  assert.ok(mods.some((m) => m.name === 'base'), 'the base fixtures are among the files');
+  assert.doesNotThrow(() => mergeFixtures(mods, { schema }));
+});
+
+test('a duplicate between two area files fails, though no state loads both', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'e2e-fixtures-'));
+  // One folder per case: a module is imported once per path.
+  const plant = (files) => {
+    const dir = mkdtempSync(join(root, 'case-'));
+    writeFileSync(join(dir, 'ids.mjs'), 'export const fixtureId = () => null;\n');
+    for (const [file, text] of Object.entries(files)) writeFileSync(join(dir, file), `export const name = '${file.replace(/\.mjs$/, '')}';\n${text}`);
+    return dir;
+  };
+  const merged = async (dir) => mergeFixtures(await fixtureFiles(dir), { schema });
+  const row = "export const tables = { posts: [{ id: 'c0a10000-0000-4000-8000-000000000001' }] };\n";
+  try {
+    await assert.rejects(
+      merged(plant({ 'client-home.mjs': 'export const rpc = { my_chats: () => [{}] };\n', 'coach-clients.mjs': 'export const rpc = { my_chats: () => [] };\n' })),
+      /coach-clients: RPC my_chats is already defined by client-home/,
+    );
+    await assert.rejects(merged(plant({ 'client-home.mjs': row, 'coach-clients.mjs': row })), /coach-clients: posts row c0a10000-0000-4000-8000-000000000001 is already in client-home/);
+    await assert.rejects(
+      merged(plant({ 'client-home.mjs': "export const functions = { 'turn-credentials': () => ({}) };\n", 'coach-clients.mjs': "export const functions = { 'turn-credentials': () => ({}) };\n" })),
+      /coach-clients: function turn-credentials is already defined by client-home/,
+    );
+    await assert.rejects(
+      merged(plant({ 'client-home.mjs': "export const storage = { 'posts/x.png': { body: 'x' } };\n", 'coach-clients.mjs': "export const storage = { 'posts/x.png': { body: 'y' } };\n" })),
+      /coach-clients: stored file posts\/x.png is already in client-home/,
+    );
+    await assert.doesNotReject(merged(plant({ 'client-home.mjs': row, 'coach-clients.mjs': 'export const rpc = { my_chats: () => [] };\n' })));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// The prefixes of a fixture's row ids (the id column), so a reviewer can tell where a row came from (rule 9).
+function idPrefixes(mod) {
+  const out = new Set();
+  for (const rows of Object.values(mod.tables ?? {})) {
+    for (const row of rows) if (typeof row.id === 'string' && /^[0-9a-f]{8}-/.test(row.id)) out.add(row.id.slice(0, 4));
+  }
+  return out;
+}
+
+// Each file's prefix, and what breaks the rule: a file with two prefixes, or a prefix two files use.
+function prefixOwners(mods) {
+  const owner = new Map();
+  const problems = [];
+  for (const mod of mods) {
+    const prefixes = [...idPrefixes(mod)];
+    if (prefixes.length > 1) problems.push(`${mod.name}: row ids start with ${prefixes.join(', ')}; a fixture file uses one prefix`);
+    for (const p of prefixes) {
+      if (owner.has(p)) problems.push(`${mod.name}: the id prefix ${p} is already ${owner.get(p)}'s`);
+      else owner.set(p, mod.name);
+    }
+  }
+  return { owner, problems };
+}
+
+test('each fixture file makes its row ids with one prefix that no other file uses', async () => {
+  const { owner, problems } = prefixOwners(await fixtureFiles(join(REPO, 'e2e', 'fixtures')));
+  assert.deepEqual(problems, []);
+  assert.equal(owner.get('ba5e'), 'base');
+  assert.equal(owner.get('ca11'), 'call-ringing');
+  const id = (p, n) => `${p}0000-0000-4000-8000-00000000000${n}`;
+  const planted = [
+    { name: 'coach-clients', tables: { posts: [{ id: id('c0a1', 1) }], post_likes: [{ post_id: id('ba5e', 1), user_id: id('ba5e', 2) }] } },
+    { name: 'client-home', tables: { posts: [{ id: id('c0a1', 2) }, { id: id('c1a1', 1) }] } },
+  ];
+  assert.deepEqual(prefixOwners(planted).problems, [
+    'client-home: row ids start with c0a1, c1a1; a fixture file uses one prefix',
+    "client-home: the id prefix c0a1 is already coach-clients's",
+  ]);
+});
 
 test('a row id defined twice fails, naming both fixtures', async () => {
   const [base] = await loadFixtures(['base']);

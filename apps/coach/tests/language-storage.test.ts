@@ -10,12 +10,14 @@ import {
   chooseFormats,
   chooseLanguage,
   deviceFormatsOf,
+  inviteLanguage,
   isChosen,
   keepLanguage,
   offerFor,
   readRecord,
   reconcile,
   resolvePrefs,
+  shownLanguage,
   startRecord,
   suggestions,
   writeRecord,
@@ -40,28 +42,45 @@ function rec(over: Partial<LanguageRecord> = {}): LanguageRecord {
   return { v: 1, locale: 'en', chosenAt: T1, formats: null, systemLocale: 'en-ZA', offered: null, ...over };
 }
 
+// A store build: no pseudo-locales.
+const STORE: Listed[] = LISTED.filter((l) => !l.pseudo);
+
 describe('the record on the phone', () => {
   test('reads what it wrote', () => {
     const r = rec({ locale: 'zu', formats: { region: 'ZA', hourCycle: null, firstDay: 1, digits: null } });
-    assert.deepEqual(readRecord(writeRecord(r), LISTED), r);
+    assert.deepEqual(readRecord(writeRecord(r)), r);
   });
 
   test('nothing saved, or something unreadable, is no record', () => {
-    assert.equal(readRecord(null, LISTED), null);
-    assert.equal(readRecord('{', LISTED), null);
-    assert.equal(readRecord('{"v":2,"locale":"zu"}', LISTED), null);
+    assert.equal(readRecord(null), null);
+    assert.equal(readRecord('{'), null);
+    assert.equal(readRecord('{"v":2,"locale":"zu"}'), null);
   });
 
-  test('a language this build does not list reads as English, and the choice stays', () => {
-    const r = readRecord(writeRecord(rec({ locale: 'he', chosenAt: T2 })), LISTED)!;
-    assert.equal(r.locale, 'en');
+  test('a language this build does not list shows as English, and the record keeps it', () => {
+    const r = readRecord(writeRecord(rec({ locale: 'he', chosenAt: T2 })))!;
+    assert.equal(r.locale, 'he');
+    assert.equal(shownLanguage(r, LISTED), 'en');
     assert.equal(r.chosenAt, T2);
     assert.equal(isChosen(r), true);
+    // Listed again, it comes back.
+    assert.equal(shownLanguage(r, [...LISTED, { code: 'he', dir: 'rtl', pseudo: false }]), 'he');
+  });
+
+  test('a pseudo-locale saved by a test build is kept in a store build, which shows English', () => {
+    const r = readRecord(writeRecord(rec({ locale: 'ar-XB', chosenAt: T2 })))!;
+    assert.equal(r.locale, 'ar-XB');
+    assert.equal(shownLanguage(r, STORE), 'en');
+    assert.equal(shownLanguage(r, LISTED), 'ar-XB');
+  });
+
+  test('a saved language that is not a tag reads as English', () => {
+    assert.equal(readRecord(JSON.stringify({ ...rec(), locale: '<b>' }))!.locale, 'en');
   });
 
   test('bad formats fields read as automatic', () => {
     const raw = JSON.stringify({ ...rec(), formats: { region: 'south africa', hourCycle: 'h24', firstDay: 9, digits: 'x' } });
-    assert.deepEqual(readRecord(raw, LISTED)!.formats, { region: null, hourCycle: null, firstDay: null, digits: null });
+    assert.deepEqual(readRecord(raw)!.formats, { region: null, hourCycle: null, firstDay: null, digits: null });
   });
 });
 
@@ -96,6 +115,15 @@ describe('the start', () => {
     assert.equal(offerFor(record, ['zu-ZA'], LISTED, 'en', false), 'zu');
   });
 
+  test('a changed phone language never loses a hidden language’s choice', () => {
+    const saved = readRecord(writeRecord(rec({ locale: 'he', chosenAt: T2, systemLocale: 'he-IL' })))!;
+    const { record, save } = startRecord({ saved, signedIn: true, device: ['en-ZA'], listed: LISTED });
+    assert.equal(save, true);
+    assert.equal(record.locale, 'he');
+    assert.equal(record.chosenAt, T2);
+    assert.equal(readRecord(writeRecord(record))!.locale, 'he');
+  });
+
   test('a region-only change does nothing', () => {
     const saved = rec({ locale: 'en', systemLocale: 'en-ZA', formats: { ...KEPT } });
     const { record } = startRecord({ saved, signedIn: true, device: ['en-GB'], listed: LISTED });
@@ -113,6 +141,18 @@ describe('the picker’s suggestions', () => {
 
   test('the invite’s language comes first', () => {
     assert.deepEqual(suggestions(['en-ZA'], LISTED, 'af'), ['af', 'en']);
+  });
+
+  test('the invite’s language only when this build lists it, never the device’s in its place', () => {
+    assert.equal(inviteLanguage('af', LISTED), 'af');
+    assert.equal(inviteLanguage('af-ZA', LISTED), 'af');
+    for (const lang of ['he', 'xx', '', null, undefined]) {
+      assert.equal(inviteLanguage(lang, LISTED), null, String(lang));
+    }
+    // Never a pseudo-locale: its tag reads as its language.
+    assert.equal(inviteLanguage('en-XA', LISTED), 'en');
+    assert.equal(inviteLanguage('ar-XB', LISTED), 'ar');
+    assert.deepEqual(suggestions(['zu-ZA'], LISTED, 'he'), ['zu']);
   });
 
   test('hidden languages are not matched; a pseudo-locale only by its exact tag, in its place', () => {
@@ -208,7 +248,17 @@ describe('the account after sign-in', () => {
     for (const locale of ['en-XA', 'ar-XB']) {
       const out = reconcile(rec({ locale, chosenAt: T2 }), { locale: null, locale_chosen_at: null, formats: null }, LISTED);
       assert.equal(out.send, null, locale);
+      // Nor from a store build, which does not list them.
+      assert.equal(reconcile(rec({ locale, chosenAt: T2 }), { locale: null, locale_chosen_at: null, formats: null }, STORE).send, null, locale);
     }
+  });
+
+  test('a language this build does not list is kept on the phone, never sent', () => {
+    const r = rec({ locale: 'he', chosenAt: T2, formats: { ...KEPT } });
+    const out = reconcile(r, { locale: 'af', locale_chosen_at: T1, formats: null }, LISTED);
+    assert.equal(out.send, null);
+    assert.equal(out.adopted, false);
+    assert.equal(out.record.locale, 'he');
   });
 
   test('without the language columns (an older database, or the phone’s copy) nothing changes', () => {

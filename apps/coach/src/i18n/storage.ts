@@ -88,9 +88,13 @@ export function cleanFormats(x: unknown): Formats | null {
 
 const isTime = (x: unknown): x is string => typeof x === 'string' && Number.isFinite(Date.parse(x));
 
-// The record as saved, or null when there is none or it cannot be read. A saved language this build does not list
-// (a hidden or removed one) reads as English; the choice itself, and its time, stay.
-export function readRecord(raw: string | null | undefined, listed: readonly Listed[]): LanguageRecord | null {
+// A saved language code: a tag's shape, as the pre-paint script in public/index.html reads it.
+const SAVED = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
+
+// The record as saved, or null when there is none or it cannot be read. The saved language stays as it is, even when
+// this build does not list it (a hidden or removed language, or a pseudo-locale saved by a test build): the start
+// shows English for it (shownLanguage), and the choice comes back once the language is listed again.
+export function readRecord(raw: string | null | undefined): LanguageRecord | null {
   if (!raw) return null;
   let o: unknown;
   try {
@@ -103,7 +107,7 @@ export function readRecord(raw: string | null | undefined, listed: readonly List
   if (r.v !== 1 || typeof r.locale !== 'string') return null;
   return {
     v: 1,
-    locale: listed.some((l) => l.code === r.locale) ? r.locale : 'en',
+    locale: r.locale.length <= 35 && SAVED.test(r.locale) ? r.locale : 'en',
     chosenAt: isTime(r.chosenAt) ? new Date(r.chosenAt).toISOString() : null,
     formats: cleanFormats(r.formats),
     systemLocale: typeof r.systemLocale === 'string' ? r.systemLocale : null,
@@ -113,6 +117,12 @@ export function readRecord(raw: string | null | undefined, listed: readonly List
 
 export function writeRecord(r: LanguageRecord): string {
   return JSON.stringify(r);
+}
+
+// The language a record shows in this build: its own when this build lists it, else English (§1.11). The record
+// keeps its own, so nothing is lost while a language is hidden.
+export function shownLanguage(r: LanguageRecord, listed: readonly Listed[]): string {
+  return listed.some((l) => l.code === r.locale) ? r.locale : 'en';
 }
 
 // A choice is saved: the gate stays closed (§2.1).
@@ -133,10 +143,8 @@ function publicCodes(listed: readonly Listed[]): string[] {
 export function suggestions(device: readonly string[], listed: readonly Listed[], invite?: string | null): string[] {
   const out: string[] = [];
   const codes = publicCodes(listed);
-  if (invite) {
-    const m = matchLocale(invite, codes);
-    if (m) out.push(m);
-  }
+  const invited = inviteLanguage(invite, listed);
+  if (invited) out.push(invited);
   const fromDevice: string[] = [];
   for (const tag of device) {
     if (fromDevice.length >= 3) break;
@@ -145,6 +153,12 @@ export function suggestions(device: readonly string[], listed: readonly Listed[]
   }
   for (const code of fromDevice) if (out.indexOf(code) < 0) out.push(code);
   return out;
+}
+
+// The language of a trainer's invite (`PendingInvite.lang`, client app) matched to one this build lists, never a
+// pseudo-locale; null when the invite names none or this build does not list it (§2.2).
+export function inviteLanguage(invite: string | null | undefined, listed: readonly Listed[]): string | null {
+  return invite ? matchLocale(invite, publicCodes(listed)) : null;
 }
 
 export type StartInput = {
@@ -223,7 +237,8 @@ const timeOf = (iso: string | null | undefined): number | null => {
 //   today's look, and their first real choice carries it;
 // - a phone with no formats takes the account's when it has any; when the account never had a language choice
 //   either (it predates this update), both get today's look, kept;
-// - an unknown, hidden or pseudo language from the account is ignored, and pseudo-locales are never sent;
+// - an unknown, hidden or pseudo language from the account is ignored; pseudo-locales, and languages this build does
+//   not list, are never sent;
 // - with no language columns (an older database, or the phone's copy of the profile) nothing changes.
 export function reconcile(
   r: LanguageRecord,
@@ -254,11 +269,12 @@ export function reconcile(
   else if (record.formats === null && accountAt === null) record = { ...record, formats: { ...KEPT } };
 
   const epoch = timeOf(EPOCH) as number;
+  // Only a language this build lists, never a pseudo-locale: a hidden one stays on the phone until it is listed again.
   const sendable =
     phoneAt !== null &&
     phoneAt > epoch &&
     (accountAt === null || phoneAt > accountAt) &&
-    !pseudoCode(record.locale, listed) &&
+    publicCodes(listed).indexOf(record.locale) >= 0 &&
     TAG.test(record.locale) &&
     record.locale.length <= 16;
   const send: SendLanguage | null = sendable

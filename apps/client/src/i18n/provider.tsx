@@ -47,6 +47,7 @@ import {
   phoneLanguage,
   readRecord,
   reconcile,
+  shownLanguage,
   startRecord,
   suggestions,
   writeRecord,
@@ -149,12 +150,18 @@ function readSaved() {
   if (reading) return;
   reading = true;
   AsyncStorage.getItem(LANGUAGE_KEY)
-    .then((raw) => update({ saved: { record: readRecord(raw, listedCodes()) } }))
+    .then((raw) => update({ saved: { record: readRecord(raw) } }))
     .catch(() => update({ saved: { record: null } }));
 }
 
-// The start (§1.12, §2.6): a saved language, else English for a signed-in person (the account's comes later, with
-// reconcile), else the gate's first suggestion. The direction is checked before the splash hides.
+// The gate still shows the start's own pick, its first suggestion: nothing was saved before this start, no ?locale=
+// switch shows another language, and no row was picked since. Only then may the client app's gate select an
+// invite's language in its place (preselect).
+let untouched = false;
+
+// The start (§1.12, §2.6): a saved language (English while this build does not list it), else English for a
+// signed-in person (the account's comes later, with reconcile), else the gate's first suggestion. The direction is
+// checked before the splash hides.
 async function start(signedIn: boolean) {
   if (snap.phase !== 'reading' || snap.saved === undefined) return;
   update({ phase: 'starting' });
@@ -169,7 +176,8 @@ async function start(signedIn: boolean) {
   const override = switches.locale && codes.some((l) => l.code === switches.locale) ? switches.locale : null;
   // Test builds' ?locale= shows a language for this page load only; on the gate it is the one selected.
   const record = override && !isChosen(first) ? { ...first, locale: override } : first;
-  let code = override ?? record.locale;
+  untouched = snap.saved.record === null && !isChosen(record) && !override;
+  let code = override ?? shownLanguage(record, codes);
   let bundle = await loadLanguage(code);
   let failed: string | null = null;
   if (!bundle) {
@@ -202,7 +210,12 @@ async function apply(next: LanguageRecord, navigation: Navigation | null): Promi
       await AsyncStorage.setItem(NAV_KEY, JSON.stringify(navigation.getRootState())).catch(() => {});
     }
     update({ phase: 'reloading', record: next });
-    if (!(await switchDirection(bundle.dir))) update({ phase: 'restart' });
+    if (!(await switchDirection(bundle.dir))) {
+      // The restart screen, in the new language, which is already saved (§2.6).
+      activate(next.locale, bundle, { formats: next.formats, device: device.formats });
+      shown(next.locale, bundle.dir, next);
+      update({ phase: 'restart' });
+    }
     return true;
   }
   activate(next.locale, bundle, { formats: next.formats, device: device.formats });
@@ -213,10 +226,22 @@ async function apply(next: LanguageRecord, navigation: Navigation | null): Promi
 async function setLanguage(code: string, how: How, navigation: Navigation | null): Promise<boolean> {
   const base = snap.record;
   if (!base) return false;
+  untouched = false;
   const next = chooseLanguage(base, code, how, new Date(), phoneLanguage(device.tags, listedCodes()));
   const done = await apply(next, navigation);
   if (done && how === 'choose') update({ offer: null });
   return done;
+}
+
+// The client app's gate: a trainer's invite names a language (§2.2, inviteLanguage), selected in place of the
+// start's first suggestion. At most once a run, and only while the gate still shows the start's own pick, so a row the
+// person picked, a language saved on the gate before a reload and a ?locale= switch all stay. A language whose bundle
+// fails is not tried again (the toast says so once).
+function preselect(code: string) {
+  const base = snap.record;
+  if (!untouched || snap.phase !== 'ready' || !base || isChosen(base)) return;
+  untouched = false;
+  if (code !== snap.locale) apply(chooseLanguage(base, code, 'gate', new Date(), null), null);
 }
 
 function setFormats(formats: Partial<Formats> | null) {
@@ -309,6 +334,9 @@ export type I18nState = {
   // Makes a language the app language: at once, or through a reload when the direction changes on a phone.
   // false: its bundle could not be read, and the app stays as it was (a toast says so).
   setLanguage: (code: string, how?: How) => Promise<boolean>;
+  // The client app's gate: selects an invite's language in place of the first suggestion, once, while nothing else
+  // was picked or saved.
+  preselect: (code: string) => void;
   // Units and formats: each field null is automatic; null for all of them.
   setFormats: (formats: Partial<Formats> | null) => void;
   // "Keep" on the offer card: that language was offered.
@@ -355,6 +383,7 @@ export function LanguageProvider({ app, children }: PropsWithChildren<{ app: App
     offer: signedIn ? state.offer : null,
     key: `${state.locale}-${prefs.region}-${prefs.hourCycle}-${prefs.firstDay}-${prefs.digits}`,
     setLanguage: (code, how = 'choose') => setLanguage(code, how, navigation),
+    preselect,
     setFormats,
     keepLanguage: keep,
   };

@@ -10,11 +10,14 @@
 //              header's back chevron points the way the language reads (right in ar-XB) on its side, the sidebar
 //              sits on the language's starting side, and back;
 //   42703      a database without the language columns: signing in through the form still opens the app with
-//              today's profile and its Terms columns, and nothing is sent.
+//              today's profile and its Terms columns, and nothing is sent;
+//   invite     (Voltrix) a trainer's invite naming a language this build does not list (`/i/<code>?l=af`): the gate
+//              keeps the browser's language, and a row picked there switches at once and stays, after a reload too.
 // Then once, for Voltrix (the client app), a build in which Afrikaans is listed (a git worktree in e2e/.cache with
 // test-only Afrikaans translations of the language texts): a trainer's invite `/i/<code>?l=af` puts Afrikaans first in
-// Suggested and selects it; a browser set to Afrikaans gets it preselected; Home's offer card asks in Afrikaans and
-// Switch changes the app at once.
+// Suggested and selects it; another row picked with the invite pending switches at once and stays, after a reload
+// too; a test build's ?locale= switch wins over the invite (en-XA and ar-XB, in their direction); a browser set to
+// Afrikaans gets it preselected; Home's offer card asks in Afrikaans and Switch changes the app at once.
 //
 // Every step must be ready with a clean console and nothing loaded from anywhere else. The suite needs the apps'
 // languages (an `i18n` script in apps/<app>/package.json); without one it reports them as not there yet.
@@ -103,6 +106,13 @@ const waitLang = (page, code) =>
 const path = (page) => new URL(page.url()).pathname;
 function expect(ok, message) {
   if (!ok) throw new Error(message);
+}
+// The language stays: nothing switches it back once the screens are drawn again (the remount after a switch).
+async function stays(page, fake, code) {
+  await waitReady(page, fake);
+  await page.waitForTimeout(1000);
+  const h = await html(page);
+  expect(h.lang === code, `html lang went back to ${h.lang}, not ${code}`);
 }
 async function checked(page, testId) {
   const row = page.locator(`[data-testid="${testId}"]`);
@@ -356,6 +366,39 @@ async function appCases(browser, app, origin, { locale: L, failures, log }) {
       await s.close();
     }
   }
+
+  // Voltrix: a trainer's invite naming a language this build does not list. The gate keeps the browser's language
+  // (never another one in the invite's place), and a row picked with the invite pending stays.
+  if (app === 'client') {
+    const s = await session(browser, origin, { ...ctx, label: 'invite', languages: browserLanguages(L) });
+    try {
+      await s.step(`/i/${INVITE}?l=af`, async () => {
+        await s.page.goto(new URL(`/i/${INVITE}?l=af`, origin).href);
+        await s.page.locator('[data-testid="language-continue"]').waitFor({ timeout: 10000 });
+        await stays(s.page, s.fake, L);
+        expect((await html(s.page)).dir === dirOf(L), `the direction is not ${dirOf(L)}`);
+        expect(await checked(s.page, `language-${L}`), `${L} is not selected`);
+        expect(!(await s.page.locator('[data-testid="language-suggested-af"]').count()), 'Afrikaans is suggested in a build without it');
+        return `${L} selected`;
+      });
+      await s.step('pick another', async () => {
+        await s.page.locator(`[data-testid="language-${other}"]`).click();
+        await waitLang(s.page, other);
+        await stays(s.page, s.fake, other);
+        expect(await checked(s.page, `language-${other}`), `${other} is not selected after choosing it`);
+        return `${other} at once`;
+      });
+      await s.step('reload', async () => {
+        await s.page.reload();
+        await s.page.locator('[data-testid="language-continue"]').waitFor({ timeout: 10000 });
+        await stays(s.page, s.fake, other);
+        expect(await checked(s.page, `language-${other}`), `${other} is not selected after the reload`);
+        return `${other} kept`;
+      });
+    } finally {
+      await s.close();
+    }
+  }
 }
 
 // ---------- Afrikaans listed (Voltrix) ----------
@@ -468,6 +511,65 @@ async function afCases(browser, origin, { failures, log }) {
       await s.close();
     }
   }
+  // The same invite, and the person picks another row: it switches at once and stays, after a reload too, with the
+  // invite still pending (Afrikaans first in Suggested).
+  {
+    const s = await session(browser, origin, { ...ctx, label: 'invite, another row' });
+    try {
+      await s.step(`/i/${INVITE}?l=af`, async () => {
+        await s.page.goto(new URL(`/i/${INVITE}?l=af`, origin).href);
+        await s.page.locator('[data-testid="language-continue"]').waitFor({ timeout: 10000 });
+        await waitLang(s.page, 'af');
+        return 'af selected';
+      });
+      for (const code of ['en-XA', 'en']) {
+        await s.step(`pick ${code}`, async () => {
+          await s.page.locator(`[data-testid="language-${code}"]`).click();
+          await waitLang(s.page, code);
+          await stays(s.page, s.fake, code);
+          expect(await checked(s.page, `language-${code}`), `${code} is not selected after choosing it`);
+          return `${code} at once`;
+        });
+      }
+      await s.step('reload', async () => {
+        await s.page.reload();
+        await s.page.locator('[data-testid="language-continue"]').waitFor({ timeout: 10000 });
+        await stays(s.page, s.fake, 'en');
+        expect(await checked(s.page, 'language-en'), 'en is not selected after the reload');
+        const first = await firstSuggested(s.page);
+        expect(first === 'language-suggested-af', `Suggested starts with ${first}, not af`);
+        return 'en kept, af still first';
+      });
+      await s.step('continue', async () => {
+        await s.page.locator('[data-testid="language-continue"]').click();
+        await s.page.locator('[data-testid="language-continue"]').waitFor({ state: 'detached', timeout: 10000 });
+        await stays(s.page, s.fake, 'en');
+        const saved = await s.page.evaluate(() => JSON.parse(localStorage.getItem('voltrix.language') ?? 'null'));
+        expect(saved?.locale === 'en' && saved?.chosenAt, `voltrix.language is ${JSON.stringify(saved)}`);
+        return 'saved en';
+      });
+    } finally {
+      await s.close();
+    }
+  }
+  // A test build's ?locale= switch wins over the invite's language: the language-invite state of a sweep.
+  for (const code of PSEUDO) {
+    const s = await session(browser, origin, { ...ctx, label: `invite, ?locale=${code}` });
+    try {
+      await s.step(`/i/${INVITE}?l=af&locale=${code}`, async () => {
+        await s.page.goto(new URL(`/i/${INVITE}?l=af&locale=${code}`, origin).href);
+        await s.page.locator('[data-testid="language-continue"]').waitFor({ timeout: 10000 });
+        await stays(s.page, s.fake, code);
+        expect((await html(s.page)).dir === dirOf(code), `the direction is not ${dirOf(code)}`);
+        expect(await checked(s.page, `language-${code}`), `${code} is not selected`);
+        const first = await firstSuggested(s.page);
+        expect(first === 'language-suggested-af', `Suggested starts with ${first}, not af`);
+        return `${code} ${dirOf(code)}, af first`;
+      });
+    } finally {
+      await s.close();
+    }
+  }
   // A browser set to Afrikaans.
   {
     const s = await session(browser, origin, { ...ctx, label: 'browser', languages: ['af-ZA', 'en-ZA'] });
@@ -548,7 +650,13 @@ export async function run(h) {
         h.log('  client: a build with Afrikaans listed (e2e/.cache/language-af)');
         const co = afCheckout(app);
         try {
-          const built = await exportApp(app, { repo: co.dir, log: h.verbose ? (s) => process.stdout.write(s) : null });
+          // Built into the worktree's own cache, which goes with it: the shared e2e/.cache/export keeps only two
+          // builds of each app (this checkout's and english --base's), and a third would push one of them out.
+          const built = await exportApp(app, {
+            repo: co.dir,
+            cache: join(co.dir, 'e2e', '.cache'),
+            log: h.verbose ? (s) => process.stdout.write(s) : null,
+          });
           const af = await serveDir(built.dir);
           try {
             await afCases(browser, af.origin, { failures, log: h.log });

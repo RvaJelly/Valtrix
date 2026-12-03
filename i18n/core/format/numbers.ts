@@ -153,6 +153,7 @@ export type Symbols = {
   minus: string;
   plus: string;
   percent: string;
+  time: string; // CLDR's timeSeparator, between hours, minutes and seconds in a timer
   minGroup: number;
 };
 
@@ -171,6 +172,7 @@ export function symbolsOf(view: View, system: string): Symbols {
     minus: text('minus', '-'),
     plus: text('plus', '+'),
     percent: text('percent', '%'),
+    time: text('time', ':'),
     minGroup: typeof minGroup === 'number' ? minGroup : 1,
   };
 }

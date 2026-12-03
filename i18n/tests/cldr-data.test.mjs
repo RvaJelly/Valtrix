@@ -49,7 +49,7 @@ test('each pack: its language, CLDR locale, region, digits, gaps and overlays', 
     }
     // Every field the formatters read is there, through the overlays and the fallbacks.
     const view = viewOf(p, p.region);
-    for (const field of ['dates.long', 'dates.longYear', 'dates.monthYearGenitive', 'times.h23', 'times.h12', 'ranges.h12.a', 'ranges.fallback', 'numbers.latn.decimal', 'numbers.latn.money', 'lists.and.end', 'lists.or.end', 'lists.unit.end', 'units.kilogram.short.other', 'units.kilocalorie.long.other', 'relative.day.next', 'relative.now', 'months.format.wide.m1', 'days.standalone.abbr.sun', 'periods.am']) {
+    for (const field of ['dates.long', 'dates.longYear', 'dates.monthYearGenitive', 'times.h23', 'times.h12', 'ranges.h12.a', 'ranges.fallback', 'numbers.latn.decimal', 'numbers.latn.money', 'lists.and.end', 'lists.or.end', 'lists.unit.end', 'units.kilogram.short.other', 'units.kilocalorie.long.other', 'units.liter.short.other', 'units.liter.long.other', 'units.liter.narrow.other', 'relative.day.next', 'relative.now', 'months.format.wide.m1', 'days.standalone.abbr.sun', 'days.standalone.narrow.sun', 'days.standalone.narrow.sat', 'numbers.latn.time', 'periods.am']) {
       assert.equal(typeof view.read(field), 'string', `${l.code} ${field}`);
     }
     for (const code of CURRENCIES) assert.equal(typeof view.text(`currencies.${code}.symbol`), 'string', `${l.code} ${code}`);
@@ -204,6 +204,39 @@ test('kilocalories, which Intl cannot format, follow cldr-units-full where it is
     }
   }
   assert.equal(viewOf(pack('en'), 'ZA').read('units.kilocalorie.short.other'), '{0}\u00a0kcal');
+});
+
+test('litres follow CLDR volume-liter in every width and plural form, root\'s where a formatsFrom language has none (PLAN F1d)', async (t) => {
+  const units = path.join(I18N, 'node_modules', 'cldr-units-full', 'main');
+  if (!fs.existsSync(units)) {
+    t.skip('i18n/node_modules is not installed (npm ci in i18n/)');
+    return;
+  }
+  const { pluralCategories } = await import('../core/plural.ts');
+  const read = (id) => JSON.parse(fs.readFileSync(path.join(units, id, 'units.json'), 'utf8')).main[id].units;
+  let checked = 0;
+  for (const l of languages) {
+    const p = pack(l.code);
+    // A formatsFrom language takes unit patterns from its own CLDR data, else from root, never from its source (F1b).
+    const id = l.formatsFrom && p.cldr === l.formatsFrom ? 'und' : p.cldr;
+    const data = read(id);
+    const view = viewOf(p, p.region);
+    for (const width of ['long', 'short', 'narrow']) {
+      const u = data[width]['volume-liter'];
+      for (const cat of pluralCategories(l.code)) {
+        const theirs = u[`unitPattern-count-${cat}`] ?? u['unitPattern-count-other'];
+        assert.equal(view.read(`units.liter.${width}.${cat}`), theirs, `${l.code} ${width} ${cat}`);
+        checked++;
+      }
+    }
+  }
+  assert.ok(checked >= 99 * 3 * 2, `${checked} patterns`);
+  // English in ZA: today's "2.1 L" (house rules, DESIGN 4.1), and CLDR en-ZA's other widths.
+  const za = viewOf(pack('en'), 'ZA');
+  assert.equal(za.read('units.liter.short.one'), '{0}\u00a0L');
+  assert.equal(za.read('units.liter.short.other'), '{0}\u00a0L');
+  assert.equal(za.read('units.liter.long.other'), '{0} litres');
+  assert.equal(za.read('units.liter.narrow.other'), '{0}l');
 });
 
 test('pinned versions: CLDR 48.0.0 for every cldr package, make-plural exactly, node_modules ignored', () => {

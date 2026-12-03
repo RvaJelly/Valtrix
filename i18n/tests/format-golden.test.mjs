@@ -1,7 +1,7 @@
-// English in region ZA gives today's outputs byte for byte (PLAN F1b; DESIGN 4.1, 4.3): every vector of golden.json,
-// recorded from today's lib/format.ts, lib/units.ts and lib/money.ts by fixtures/cldr/record-golden.mjs, through the
-// formatters; and the other locales, zones and digit systems recorded there from Node's Intl, as the on-device check
-// page runs them (DESIGN 12.2).
+// English in region ZA gives today's outputs byte for byte (PLAN F1b, F1d; DESIGN 4.1, 4.3): every vector of
+// golden.json, recorded from today's lib/format.ts, lib/units.ts and lib/money.ts (and the weekday letters of lib/days.ts
+// and components/day-pick-sheet.tsx) by fixtures/cldr/record-golden.mjs, through the formatters; and the other
+// locales, zones and digit systems recorded there from Node's Intl, as the on-device check page runs them (DESIGN 12.2).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,7 +27,14 @@ test('golden.json: recorded on CLDR 48 in Africa/Johannesburg, with today\'s Eng
   assert.equal(golden.recorded.tz, 'Africa/Johannesburg');
   assert.deepEqual(golden.prefs.ZA, { locale: 'en', region: 'ZA', hourCycle: 'h23', firstDay: 1, digits: 'latn', timeZone: 'Africa/Johannesburg' });
   const sources = new Set(golden.vectors.filter((v) => v.match === 'exact').map((v) => v.from.split(' ')[0]));
-  assert.deepEqual([...sources].sort(), ['lib/days.ts', 'lib/format.ts', 'lib/money.ts', 'lib/social.ts', 'lib/units.ts']);
+  assert.deepEqual([...sources].sort(), ['components/day-pick-sheet.tsx', 'lib/days.ts', 'lib/format.ts', 'lib/money.ts', 'lib/social.ts', 'lib/units.ts']);
+  // PLAN F1d: the timer, litres and narrow weekday names have vectors of both kinds.
+  for (const [call, arg] of [['timer', null], ['unit', 'liter'], ['date', 'weekdayNarrow']]) {
+    for (const match of ['exact', 'spaces']) {
+      const some = golden.vectors.some((v) => v.match === match && v.call === call && (arg === null || v.args.includes(arg)));
+      assert.ok(some, `${call} ${arg ?? ''} ${match}`);
+    }
+  }
   assert.ok(golden.vectors.filter((v) => v.match === 'exact').every((v) => v.prefs === 'ZA'));
   assert.ok(golden.vectors.some((v) => v.match === 'spaces' && golden.prefs[v.prefs].digits !== 'latn'));
   assert.equal(new Set(golden.vectors.map((v) => v.id)).size, golden.vectors.length);
@@ -68,9 +75,36 @@ test('the named styles of DESIGN 4.3 for English in ZA', () => {
     monthYearGenitive: 'October 2026',
     weekday: 'Friday',
     weekdayShort: 'Fri',
+    weekdayNarrow: 'F',
   };
   for (const [style, value] of Object.entries(expected)) assert.equal(f.date(d, style), value, style);
   assert.equal(f.date('2026-10-08', 'weekdayDayMonth'), 'Thu 8\u00a0Oct');
   assert.equal(f.firstDay(), 1);
   assert.equal(f.hourCycle(), 'h23');
+});
+
+// PLAN F1d. Under an hour the timer is today's minutesSeconds (the vectors above); from an hour it writes "h:mm:ss",
+// where today's countdown would write "60:00". That countdown never runs so long: it waits 60 seconds, or what
+// Supabase names (components/email-code.tsx). Litres in the other widths are CLDR en-ZA's: today shows only "L".
+test('English in ZA: the timer from an hour, odd inputs, and litres in every width', () => {
+  const f = createFormatters(pack('en'), regions, golden.prefs.ZA, textOps, () => new Date('2026-10-09T10:00:00+02:00'));
+  const timers = [
+    [3599.5, '1:00:00'],
+    [3600, '1:00:00'],
+    [3723, '1:02:03'],
+    [36000, '10:00:00'],
+    [86399, '23:59:59'],
+    [90061, '25:01:01'],
+    [NaN, '0:00'],
+    [Infinity, '0:00'],
+    [-Infinity, '0:00'],
+    [-3600, '0:00'],
+  ];
+  for (const [seconds, want] of timers) assert.equal(f.timer(seconds), want, String(seconds));
+  assert.equal(f.unit(2.1, 'liter'), '2.1\u00a0L');
+  assert.equal(f.unit(1, 'liter'), '1\u00a0L');
+  assert.equal(f.unit(1, 'liter', 'long'), '1 litre');
+  assert.equal(f.unit(2.1, 'liter', 'long'), '2.1 litres');
+  assert.equal(f.unit(2.1, 'liter', 'narrow'), '2.1l');
+  assert.equal(f.unit(12345.6, 'liter'), '12\u00a0345.6\u00a0L');
 });

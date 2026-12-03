@@ -20,3 +20,80 @@ handover SHAs, merge commit, gate result with times, follow-ups. Times are UTC.
   `eslint.config.js`; F2a `e2e/**`; F2b `supabase/tests/**`; F2d `scripts/`, the two workflows, `.nvmrc`,
   `i18n/legal-pin.json`).
 - Each package is reviewed against DESIGN.md before it merges (conductor step 5).
+
+### Wave 0.1 packages and reviews
+
+| Package | Handover | Report | Review |
+|---|---|---|---|
+| F1a engine, build, checks | 8bdbc30 | d57281d | 1 blocking (functions packs lost region and digit data when pruned), fixed; second review: merge |
+| F1b CLDR data, plurals, formatters | c2b6367 | 41581bb | 3 blocking (pseudo-locale sources, Indian grouping in parseNumber, zone aliases), fixed; second review: merge |
+| F1c literal guards | 4cc3122 | 41ae22d | 3 blocking, fixed; 1 blocking (rule level hard-coded in a test, would break FZ-lock), fixed; third review: merge |
+| F2a web app harness | 7aabb75 | 1f7511a | 1 blocking (duplicate fixture definitions across area files not caught), fixed; second review: merge |
+| F2b database harness | 4d438cb | d9ac850 | merge on first review |
+| F2d gate, workflows, pins | 5af6c2e | 0936556 | merge on first review |
+
+Every package's changed files are inside its Owns list (checked with `git diff --name-only e074a3f <report>`). The
+first run stopped on 2 December at a usage limit with four fix rounds unfinished; they were resumed on 3 December.
+
+### Merge
+
+- `worldwide-merge-0.1` from e074a3f, packages merged with `--no-ff` (F1a, F1b, F2a, F2b, F2d, then F1c when its
+  last review passed); c43716e adds F1d to PLAN.md (below).
+- Gate before F1c, `node scripts/worldwide-gate.mjs --train --workers 2`: passed in 10 min 59 s, 30 checks run, 15
+  skipped for later packages, 3 not run (W1's targets).
+
+### Differences from DESIGN.md, kept (reasons in each report)
+
+- F1a: `i18n/locales.json` is an array of 101 language objects, the two pseudo-locales included (`pseudo: true`,
+  `formatsFrom`, `pluralFrom`). Group ids are written `g1`, `g2` (`--group` takes 3, g3 or G3). The file formats of
+  `status/`, `review/`, `glossary/` and `groups.json` are defined in `i18n/README.md`.
+- F1b: the plural rules are compiled from cldr-core 48.0.0 by `cldr.mjs`; make-plural 8.1.0 is a cross-check that
+  fails on any disagreement (DESIGN 1.8 says "compiled with make-plural"). No narrow month names (no skeleton uses
+  them). Thin languages take unit, relative-time and list patterns from root, which translators cannot change; only
+  `lists.orWord` is a gap. Rounding differs from today's `Math.round` for negative halves and binary halves (golden.json
+  leaves both out).
+- F1c: `scope.cjs` leaves out `legal-content.ts`; a file's `i18n-ignore` count may rise when its `no-literal-text`
+  falls by at least as much; a new file with only an `i18n-ignore` fails `--check`; `no-static-fonts` also counts
+  `Type.*`; a bare `eslint-disable` is counted; `no-literal-text` reads more code places and shapes than 10.2 lists.
+  Baseline: 6556 findings in 353 files.
+- F2a: the clock is `page.clock.install` paused at the fixtures' clock plus 20 s, not `setFixedTime` (which leaves
+  React Native's Animated fades at opacity 0); 29 per-script `@expo-google-fonts/noto-*` packages, not one per script
+  class; the fake is attached to each browser context through `context.route` and `routeWebSocket`, not served on a
+  port; `known.json` keys elements without a test id by their English text, so its entries hold only in `en` sweeps.
+- F2d: `worldwide-sr-*` branches run in translation mode (PLAN Trains 5 to 8); W1's three build targets are "not run"
+  and `--strict` accepts them, because W1 runs beside the Train 1 packages that use `--strict`.
+
+### Follow-ups
+
+- X1 (Train 1): switch the eight English `ctx.fail` refusals in `e2e/fixtures/base/functions.mjs` (lines 701, 758, 766,
+  1058, 1124, 1139, 1338, 1553) to `ctx.refuse('<key>')` once F3's `errors/server.json` exists; X1's Owns gains that
+  file for those lines only.
+- V1: a functions pack keeps only what server messages read through `render.ts` (number, operand, date, time,
+  relative). Server code that calls `formatters.list`, `money`, `unit`, `timeRange` or `zoneCity` directly on a
+  functions pack gets fallbacks; V1 extends the pruning battery if it needs them.
+- Minor, for a later owner of the file: F1c `--keys` misses template keys in `<T k={`...`}>` (walk.cjs:1270-1274);
+  F2a `english --base` lets every pixel difference on a screen through once its english-changes file lists anything for
+  that screen (english.mjs:110), and WebSockets to other hosts are not stopped (browser.mjs:73-84); F2b reads grant
+  signatures as written, so two spellings of one function become two rows (run.mjs:241-298); F2d's e2e checks do not
+  name e2e/node_modules as a requirement, the tester build takes Node 22 rather than `.nvmrc`, and a translation
+  branch naming an unknown language passes with a warning.
+- After Train 0: set the repository variable `WORLDWIDE_GATE_STRICT=1`, so CI runs the gate with `--strict`.
+- F1c's report line 260 says 6566 findings; the right number is 6556.
+
+### Notes for wave 0.2
+
+- F1d is new (PLAN.md, wave 0.2): F1b's report listed what F5 needs from the formatters and the contract (litres,
+  narrow weekday names, a timer format, the formatters' clock).
+- F4: `createI18n` needs `keys: en.keys` with every non-English `.i18n` bundle, which carries no key list; peek bundles
+  and `en.ts` carry their own (`createI18n({ locale, dir, bundle: readBundle(text, KEY_HASH), keys: en.keys, plural,
+  formatters })`). `peek()` passes `PEEK_HASH` from `./generated/keys`. `import { bundles, peeks, locales } from
+  './generated/loaders'` type-checks with the apps' tsconfig unchanged. Keep the `scripts.i18n` entry in each app's
+  `package.json`: the gate and F2a's smoke read it to decide whether the language build, hermesc and the pseudo-locale
+  runs happen. The smoke suite's language steps expect `data-testid="settings-language"` on the Settings row and
+  `data-testid="language-<code>"` in the picker, then `html` `lang` and `dir`. Voltrix lint rules skip `src/i18n/**`.
+- F3: write each function signature in grants one way, as Postgres prints it, without argument names (F2b's harness
+  keys grants by the text as written). `tests.throws(sql, sqlstate, message, hint)` checks `vt:` hints;
+  `node supabase/tests/run.mjs --until <migration>` applies the chain up to a file, for golden output.
+- F2c: `import { withDatabase } from 'supabase/tests/run.mjs'` (pass `lib: false` to keep the tests schema out of
+  `schema.json`). Today the fake accepts unknown columns (a select returns them as null); `strict.mjs` is what changes
+  that. `e2e/lib/hooks.mjs` has `missingColumns` and `olderDatabase` for states that need a `42703`.

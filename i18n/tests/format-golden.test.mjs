@@ -84,8 +84,8 @@ test('the named styles of DESIGN 4.3 for English in ZA', () => {
 });
 
 // PLAN F1d. Under an hour the timer is today's minutesSeconds (the vectors above); from an hour it writes "h:mm:ss",
-// where today's countdown, which never runs that long (15 minutes at most, components/email-code.tsx:308), would
-// write "60:00". Litres in the other widths are CLDR en-ZA's: today shows only "L".
+// where today's countdown would write "60:00". That countdown never runs so long: it waits 60 seconds, or what
+// Supabase names (components/email-code.tsx). Litres in the other widths are CLDR en-ZA's: today shows only "L".
 test('English in ZA: the timer from an hour, odd inputs, and litres in every width', () => {
   const f = createFormatters(pack('en'), regions, golden.prefs.ZA, textOps, () => new Date('2026-10-09T10:00:00+02:00'));
   const timers = [

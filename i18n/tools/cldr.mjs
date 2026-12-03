@@ -926,7 +926,7 @@ const ZA_HOUSE = {
   'units.hour.short.one': `{0}${NB}h`, 'units.hour.short.other': `{0}${NB}h`,
   'units.minute.short.one': `{0}${NB}min`, 'units.minute.short.other': `{0}${NB}min`,
   'units.second.short.one': `{0}${NB}s`, 'units.second.short.other': `{0}${NB}s`,
-  'units.liter.short.one': `{0}${NB}L`, 'units.liter.short.other': `{0}${NB}L`, // "2.1 L" (lib/units.ts:100-104)
+  'units.liter.short.one': `{0}${NB}L`, 'units.liter.short.other': `{0}${NB}L`, // "2.1 L" (lib/units.ts:100-103)
   'lists.unitShort.two': '{0} {1}',
   'lists.unitShort.start': '{0} {1}',
   'lists.unitShort.middle': '{0} {1}',

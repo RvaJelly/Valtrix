@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "generic": "errors.server.generic",
+  "standIns": [
+    "Client",
+    "Your trainer",
+    "Someone",
+    "Session",
+    "Busy",
+    "🎬 Reel"
+  ],
+  "exact": {
+    "A pack holds 1 to 200 sessions.": "errors.server.packHoldsSessions",
+    "A reel can only be sent as a text message": "errors.server.generic",
+    "A session can be marked done or as a no-show once it has started.": "errors.server.sessionMarkedDoneOr",
+    "Add a workout to the program's weeks first.": "errors.server.addWorkoutProgramsWeeks",
+    "Answer every question with yes or no.": "errors.server.answerEveryQuestionYes",
+    "Call not found": "errors.server.generic",
+    "Choose a reason.": "errors.server.chooseReason",
+    "Choose on or off.": "errors.server.chooseOnOrOff",
+    "Choose what to report.": "errors.server.chooseReport",
+    "Confirm your email first, then enter the code.": "errors.server.confirmEmailFirstEnter",
+    "Confirm your email first, then send your request.": "errors.server.confirmEmailFirstSend",
+    "Enter a pack price up to 100 000 a session.": "errors.server.enterPackPriceUp",
+    "Enter a price up to 100 000.": "errors.server.enterPriceUp",
+    "Enter the price of the whole pack, up to 1 000 000.": "errors.server.enterPriceWholePack",
+    "Give this time a name, like \"Group class\".": "errors.server.giveTimeNameLike",
+    "Habits can be logged for the last month only.": "errors.server.habitsLoggedLastMonth",
+    "Invalid location": "errors.server.generic",
+    "Mark up to 500 at a time.": "errors.server.markUpTime",
+    "Name your business first.": "errors.server.nameBusinessFirst",
+    "Not available": "errors.server.generic",
+    "Not signed in": "errors.server.generic",
+    "Nothing to save.": "errors.server.nothingSave",
+    "Only a Voltrix Coach account has a free trial.": "errors.server.onlyVoltrixCoachAccount",
+    "Only a trainer can change this.": "errors.server.onlyTrainerChange",
+    "Pick a Monday from this week to a year ahead.": "errors.server.pickMondayFromWeek",
+    "Pick a day in the same week to move every session to.": "errors.server.pickDayInSame",
+    "Pick a first day within the next year.": "errors.server.pickFirstDayWithin",
+    "Pick a last day after the first and within a year of it.": "errors.server.pickLastDayAfter",
+    "Pick a last day within a year of the first.": "errors.server.pickLastDayWithin",
+    "Pick a start time and a length from 5 minutes to 10 hours.": "errors.server.pickStartTimeLength",
+    "Pick a time on the quarter hour.": "errors.server.pickTimeOnQuarter",
+    "Pick a time still to come.": "errors.server.pickTimeStillCome",
+    "Pick a time.": "errors.server.pickTime",
+    "Pick an end date from today, within 3 years.": "errors.server.pickEndDateFrom",
+    "Pick days from Monday to Sunday.": "errors.server.pickDaysFromMonday",
+    "Pick how it was paid.": "errors.server.pickHowPaid",
+    "Pick one of the session lengths your trainer offers.": "errors.server.pickSessionLengthsTrainer",
+    "Pick the day it was paid.": "errors.server.pickDayPaid",
+    "Pick up to a year of sessions.": "errors.server.pickUpYearSessions",
+    "Quiet hours need to start and end at different times.": "errors.server.quietHoursNeedStart",
+    "Send the workout to save.": "errors.server.generic",
+    "Sessions on this pack run past that day. Pick a later day.": "errors.server.sessionsOnPackRun",
+    "Show 1 to 7 days at a time.": "errors.server.showDaysTime",
+    "Sign in first.": "errors.server.signInFirst",
+    "Skip up to 53 weeks.": "errors.server.skipUpWeeks",
+    "Start a program on a Monday.": "errors.server.startProgramOnMonday",
+    "Start a repeat booking at a time still to come.": "errors.server.startRepeatBookingTime",
+    "That day is too far ahead to book. Pick an earlier day.": "errors.server.dayTooFarAhead",
+    "That email address can't be used on Voltrix.": "errors.server.emailAddressCantUsed",
+    "That habit can't be saved.": "errors.server.habitCantSaved",
+    "That pack ends before this session.": "errors.server.packEndsBeforeSession",
+    "That pack has no sessions left.": "errors.server.packNoSessionsLeft",
+    "That pack is for another client.": "errors.server.packAnotherClient",
+    "That person isn't on Voltrix any more.": "errors.server.personIsntOnVoltrix",
+    "That phone number can't be used on Voltrix.": "errors.server.phoneNumberCantUsed",
+    "That phone number can't be used on Voltrix. Leave it out, or use another number.": "errors.server.phoneNumberCantUsedOn",
+    "That program is no longer available.": "errors.server.programNoLongerAvailable",
+    "That program is no longer on this client's plan.": "errors.server.programNoLongerOn",
+    "That program is too big to copy.": "errors.server.programTooBigCopy",
+    "That program is too big to give to a client. Split it into two programs.": "errors.server.programTooBigGive",
+    "That repeat booking is no longer available.": "errors.server.repeatBookingNoLonger",
+    "That template is no longer available.": "errors.server.templateNoLongerAvailable",
+    "That time is too soon to book. Pick a later time.": "errors.server.timeTooSoonBook",
+    "That time isn't open for booking. Pick another time.": "errors.server.timeIsntOpenBooking",
+    "That time was just taken. Pick another time.": "errors.server.timeTakenPickAnother",
+    "That time zone isn't known. Pick one from the list.": "errors.server.timeZoneIsntKnown",
+    "That version of the Terms isn't published yet.": "errors.server.versionTermsIsntPublished",
+    "That workout is no longer available.": "errors.server.workoutNoLongerAvailable",
+    "That workout is too long to copy.": "errors.server.workoutTooLongCopy",
+    "That's a lot of workouts for one day. Try again tomorrow.": "errors.server.thatsLotWorkoutsDay",
+    "That's more sets than one workout can save.": "errors.server.thatsMoreSetsWorkout",
+    "The client withdrew this request.": "errors.server.clientWithdrewRequest",
+    "The person who joined as this client deleted their Voltrix account. Add them again as a new client.": "errors.server.personJoinedClientDeleted",
+    "The workout needs a name.": "errors.server.workoutNeedsName",
+    "The workout needs an id.": "errors.server.generic",
+    "The workout's start time doesn't look right.": "errors.server.workoutsStartTimeDoesnt",
+    "This app sent something unexpected. Update the app and try again.": "errors.server.appSentSomethingUnexpected",
+    "This check-in is no longer available.": "errors.server.checkInNoLonger",
+    "This client can't be booked now.": "errors.server.clientCantBooked",
+    "This client can't be invited.": "errors.server.clientCantInvited",
+    "This client can't get a pack now.": "errors.server.clientCantGetPack",
+    "This client can't get a plan now.": "errors.server.clientCantGetPlan",
+    "This client is already connected to you.": "errors.server.clientAlreadyConnected",
+    "This client is archived. Restore them first.": "errors.server.clientArchivedRestoreFirst",
+    "This invite is no longer available.": "errors.server.inviteNoLongerAvailable",
+    "This is a Voltrix Coach account. Delete it in Voltrix Coach.": "errors.server.voltrixCoachAccountDelete",
+    "This is your own profile.": "errors.server.ownProfile",
+    "This person has joined another trainer.": "errors.server.personJoinedAnotherTrainer",
+    "This person's Voltrix account is no longer available.": "errors.server.personsVoltrixAccountNo",
+    "This phone’s notification address isn’t valid.": "errors.server.phonesNotificationAddressIsnt",
+    "This reel can't be shared": "errors.server.reelCantShared",
+    "This request has expired: its time has passed.": "errors.server.requestExpiredTimePassed",
+    "This request is no longer available.": "errors.server.requestNoLongerAvailable",
+    "This request was withdrawn.": "errors.server.requestWithdrawn",
+    "This session doesn't repeat.": "errors.server.sessionDoesntRepeat",
+    "This session has been marked already.": "errors.server.sessionMarkedAlready",
+    "This session is marked paid. Mark it unpaid before putting it on a pack.": "errors.server.sessionMarkedPaidMark",
+    "This session is no longer available.": "errors.server.sessionNoLongerAvailable",
+    "This session is paid for with its pack. Mark the pack as paid instead.": "errors.server.sessionPaidPackMark",
+    "This trainer isn't taking new clients right now.": "errors.server.trainerIsntTakingNew",
+    "This trainer isn't taking requests on Voltrix.": "errors.server.trainerIsntTakingRequests",
+    "This trainer said no to your last request. You can ask again 30 days after their answer.": "errors.server.trainerSaidNoLast",
+    "This workout can't be saved.": "errors.server.workoutCantSaved",
+    "This workout isn't on your plan that day.": "errors.server.workoutIsntOnPlan",
+    "Tick all three boxes to accept the Terms.": "errors.server.tickAllThreeBoxes",
+    "Tick off at least one set to save the workout.": "errors.server.tickOffLeastSet",
+    "Too many tries. Wait an hour, then try again.": "errors.server.tooManyTriesWait",
+    "Type your full name to sign.": "errors.server.typeFullNameSign",
+    "Unknown app.": "errors.server.generic",
+    "Unknown phone type.": "errors.server.generic",
+    "Unknown setting.": "errors.server.generic",
+    "Videos must be in the trainer's own folder": "errors.server.generic",
+    "Voltrix Coach notifications are for trainers.": "errors.server.voltrixCoachNotificationsTrainers",
+    "Voltrix can't make an account with these details.": "errors.server.voltrixCantMakeAccount",
+    "Workouts can be saved up to a week after they were done.": "errors.server.workoutsSavedUpWeek",
+    "Write a reply of up to 2000 characters.": "errors.server.writeReplyUpCharacters",
+    "You already have a trainer. To change, leave your trainer in Settings first.": "errors.server.alreadyTrainerChangeLeave",
+    "You are not in this chat": "errors.server.generic",
+    "You can book with your own trainer only.": "errors.server.bookOwnTrainerOnly",
+    "You can only call people you chat with": "errors.server.generic",
+    "You can see up to 4 weeks ahead.": "errors.server.seeUpWeeksAhead",
+    "You can't call yourself": "errors.server.cantCallYourself",
+    "You can't report that.": "errors.server.cantReport",
+    "You can't report yourself.": "errors.server.cantReportYourself",
+    "You have 100 repeat bookings. Stop some you no longer use first.": "errors.server.repeatBookingsStopNo",
+    "You have 200 programs. Remove some you no longer use first.": "errors.server.programsRemoveNoLonger",
+    "You have something else at that time now.": "errors.server.somethingElseTime",
+    "You've answered this request already.": "errors.server.answeredRequestAlready",
+    "You've asked a trainer already. Wait for an answer, or withdraw that request first.": "errors.server.askedTrainerAlreadyWait",
+    "You've booked a lot today. Try again tomorrow.": "errors.server.bookedLotTodayTry",
+    "You've sent 3 requests today. Try again tomorrow.": "errors.server.sentRequestsTodayTry",
+    "You've sent a lot of reports today. Try again tomorrow.": "errors.server.sentLotReportsToday",
+    "Your Voltrix Coach plan isn't active.": "errors.server.voltrixCoachPlanIsnt",
+    "Your account isn't ready yet. Try again in a moment.": "errors.server.accountIsntReadyYet",
+    "Your free trial has ended. Subscribe to carry on.": "errors.server.freeTrialEndedSubscribe",
+    "Your plan has ended. Subscribe again to carry on.": "errors.server.planEndedSubscribeAgain",
+    "Your trainer can't take bookings in the app right now. Message them to book.": "errors.server.trainerCantTakeBookings",
+    "Your trainer doesn't take bookings in the app. Message them to book.": "errors.server.trainerDoesntTakeBookings",
+    "Your trainer has paused your sessions. Message them to book.": "errors.server.trainerPausedSessionsMessage",
+    "p_seconds must be 0 or more.": "errors.server.generic"
+  },
+  "args": {
+    "errors.server.enterPackPriceUp": {
+      "max": 100000
+    },
+    "errors.server.enterPriceUp": {
+      "max": 100000
+    },
+    "errors.server.enterPriceWholePack": {
+      "max": 1000000
+    },
+    "errors.server.markUpTime": {
+      "max": 500
+    },
+    "errors.server.packHoldsSessions": {
+      "min": 1,
+      "max": 200
+    },
+    "errors.server.pickEndDateFrom": {
+      "max": 3
+    },
+    "errors.server.pickStartTimeLength": {
+      "min": 5,
+      "max": 10
+    },
+    "errors.server.programsRemoveNoLonger": {
+      "count": 200
+    },
+    "errors.server.repeatBookingsStopNo": {
+      "count": 100
+    },
+    "errors.server.seeUpWeeksAhead": {
+      "max": 4
+    },
+    "errors.server.sentRequestsTodayTry": {
+      "count": 3
+    },
+    "errors.server.showDaysTime": {
+      "min": 1,
+      "max": 7
+    },
+    "errors.server.skipUpWeeks": {
+      "max": 53
+    },
+    "errors.server.trainerSaidNoLast": {
+      "days": 30
+    },
+    "errors.server.writeReplyUpCharacters": {
+      "max": 2000
+    }
+  },
+  "patterns": [
+    {
+      "format": "Agree to what % will see first.",
+      "re": "^Agree to what (?<name>[\\s\\S]*) will see first\\.$",
+      "key": "errors.server.agreeSeeFirst",
+      "name": "name",
+      "noName": "errors.server.agreeSeeFirstNoName"
+    },
+    {
+      "format": "It's too late to cancel in the app. Message % instead.",
+      "re": "^It's too late to cancel in the app\\. Message (?<name>[\\s\\S]*) instead\\.$",
+      "key": "errors.server.tooLateCancelIn",
+      "name": "name",
+      "noName": "errors.server.tooLateCancelInNoName"
+    },
+    {
+      "format": "Message % to cancel.",
+      "re": "^Message (?<name>[\\s\\S]*) to cancel\\.$",
+      "key": "errors.server.messageCancel",
+      "name": "name",
+      "noName": "errors.server.messageCancelNoName"
+    },
+    {
+      "format": "This pack has % sessions booked or done. Pick % or more.",
+      "re": "^This pack has (?<count>-?[0-9]+) sessions booked or done\\. Pick (?:-?[0-9]+) or more\\.$",
+      "key": "errors.server.packSessionsBookedOr",
+      "numbers": [
+        "count"
+      ]
+    },
+    {
+      "format": "Unknown call action %",
+      "re": "^Unknown call action (?:[\\s\\S]*)$",
+      "key": "errors.server.generic"
+    },
+    {
+      "format": "You have % sessions booked already. Book more after the next one.",
+      "re": "^You have (?<count>-?[0-9]+) sessions booked already\\. Book more after the next one\\.$",
+      "key": "errors.server.sessionsBookedAlreadyBook",
+      "numbers": [
+        "count"
+      ]
+    }
+  ]
+}

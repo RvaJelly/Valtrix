@@ -185,11 +185,16 @@ const GOLDEN: Row[] = [
   ['hours.durationWords', [30240], '3 weeks'],
   ['hours.durationWords', [60480], '6 weeks'],
   ['hours.durationWords', [525600], '365 days'],
+  // Recorded from the code of the wave base (f2dc71d) after F5's third review: counts past 999.
+  ['hours.durationWords', [1005], '1005 min'],
+  ['hours.durationWords', [60000], '1000 hours'],
 ];
 
 // Deliberate changes, each with what the helper gives now and why.
 const CHANGED: Change[] = [
   { name: 'hours.hoursProblem', args: [[{ "day": 1, "from": '06:00', "to": '12:00' }, { "day": 1, "from": '09:00', "to": '13:00' }]], after: '\u206806:00\u2069 to \u206812:00\u2069 overlaps \u206809:00\u2069 to \u206813:00\u2069.', why: 'The times are text arguments of a message, isolated with FSI and PDI (design-worldwide 1.7).' },
+  { name: 'hours.durationWords', args: [1005], after: '1\u00a0005 min', why: 'A count from 1 000 groups its thousands, as every number does (design-worldwide 4.4: the format locale\'s grouping; in English region ZA a no-break space). Today\'s code wrote the digits alone. The booking rules offer nothing that long that is not whole hours or days.' },
+  { name: 'hours.durationWords', args: [60000], after: '1\u00a0000 hours', why: 'A count from 1 000 groups its thousands, as every number does (design-worldwide 4.4: the format locale\'s grouping; in English region ZA a no-break space). Today\'s code wrote the digits alone. The booking rules offer nothing that long that is not whole hours or days.' },
 ];
 
 const same = (a: unknown, b: unknown) => JSON.stringify(plain(a)) === JSON.stringify(plain(b));

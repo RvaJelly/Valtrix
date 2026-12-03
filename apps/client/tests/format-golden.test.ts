@@ -262,6 +262,10 @@ const GOLDEN: Row[] = [
   ['format.minutesSeconds', [119.5], '2:00'],
   ['format.minutesSeconds', [600], '10:00'],
   ['format.minutesSeconds', [3599], '59:59'],
+  // Recorded from the code of the wave base (f2dc71d) after F5's third review: from an hour, and past 999.
+  ['format.minutesSeconds', [3600], '60:00'],
+  ['format.minutesSeconds', [3723], '62:03'],
+  ['format.minutesSeconds', [86399], '1439:59'],
   ['units.parseNumber', ['62,5'], 62.5],
   ['units.parseNumber', [' 62.5 '], 62.5],
   ['units.parseNumber', ['62.50'], 62.5],
@@ -719,6 +723,11 @@ const GOLDEN: Row[] = [
   ['units.restLabel', [300], '5\u00a0min'],
   ['units.restLabel', [3600], '60\u00a0min'],
   ['units.restLabel', [3660], '61\u00a0min'],
+  // Recorded from the code of the wave base (f2dc71d) after F5's third review: from an hour, and past 999.
+  ['units.restLabel', [3605], '60:05\u00a0min'],
+  ['units.restLabel', [3665], '61:05\u00a0min'],
+  ['units.restLabel', [60000], '1000\u00a0min'],
+  ['units.restLabel', [60065], '1001:05\u00a0min'],
   ['zones.zoneCity', ['Africa/Johannesburg'], 'Johannesburg'],
   ['zones.zoneCity', ['America/New_York'], 'New York'],
   ['zones.zoneCity', ['America/Argentina/Buenos_Aires'], 'Buenos Aires'],
@@ -865,6 +874,10 @@ const CHANGED: Change[] = [
   { name: 'units.parseNumber', args: ['\uff11\uff12\uff0e\uff15'], after: 12.5, why: 'Typed numbers are read as design-worldwide 4.4 says: spaces between digit groups, both marks, every script\'s digits and full-width forms.' },
   { name: 'units.parseNumber', args: ['1\u00a0250'], after: 1250, why: 'Typed numbers are read as design-worldwide 4.4 says: spaces between digit groups, both marks, every script\'s digits and full-width forms.' },
   { name: 'zones.zoneCity', args: ['Asia/Calcutta'], after: 'Kolkata', why: 'Zone names are CLDR\'s city names (design-worldwide 4.7); CLDR names Asia/Calcutta after Kolkata.' },
+  { name: 'format.minutesSeconds', args: [3600], after: '1:00:00', why: 'From an hour a countdown reads hours, minutes and seconds, as the core\'s timer does (fmt().timer, \'1:02:03\', PLAN F1d; minutesSeconds maps to it, TRAINS.md notes for wave 0.3); today\'s code counted minutes past 59 (\'62:03\'). Its one caller, the email code\'s \'You can ask again in …\', counts down from 60 seconds or the wait the server gives.' },
+  { name: 'format.minutesSeconds', args: [3723], after: '1:02:03', why: 'From an hour a countdown reads hours, minutes and seconds, as the core\'s timer does (fmt().timer, \'1:02:03\', PLAN F1d; minutesSeconds maps to it, TRAINS.md notes for wave 0.3); today\'s code counted minutes past 59 (\'62:03\'). Its one caller, the email code\'s \'You can ask again in …\', counts down from 60 seconds or the wait the server gives.' },
+  { name: 'format.minutesSeconds', args: [86399], after: '23:59:59', why: 'From an hour a countdown reads hours, minutes and seconds, as the core\'s timer does (fmt().timer, \'1:02:03\', PLAN F1d; minutesSeconds maps to it, TRAINS.md notes for wave 0.3); today\'s code counted minutes past 59 (\'62:03\'). Its one caller, the email code\'s \'You can ask again in …\', counts down from 60 seconds or the wait the server gives.' },
+  { name: 'units.restLabel', args: [60000], after: '1\u00a0000\u00a0min', why: 'A count of minutes from 1 000 groups its thousands, as every number does (design-worldwide 4.4: the format locale\'s grouping; in English region ZA a no-break space). Today\'s code wrote the digits alone. A rest is never that long.' },
 ];
 
 const same = (a: unknown, b: unknown) => JSON.stringify(plain(a)) === JSON.stringify(plain(b));

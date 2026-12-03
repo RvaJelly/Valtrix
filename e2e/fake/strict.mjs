@@ -4,6 +4,8 @@
 //
 //   a table the database does not have (or one outside public, such as auth.users)   PGRST205, 404
 //   a column it does not have, in select, a filter, an order or an embedded resource  42703, 400
+//     (a computed field, a function of one argument of the table's row type, reads as a column there: the fake
+//     answers it with nothing, as it did before this file, since only the database can work it out)
 //   a filter or order on an embedded resource the select does not name                PGRST108, 400
 //   a column it does not have in an insert, update or upsert                          PGRST204, 400
 //   a value written to a generated column                                             428C9, 400
@@ -189,16 +191,24 @@ export function resolveEmbed(schema, table, node) {
   });
 }
 
-// Walks a parsed select (postgrest.mjs parseSelect) from `table`: every column must be one of the table's, every
-// embed a relationship. Returns the embed paths ('' for the top, then aliases or names joined with dots, as filters
-// name them) with each one's table, the columns its select reads and (filled by checkLevels) those its filters and
-// order read.
+// A computed field of a table: a function PostgREST serves as one of its columns (one argument of the table's row
+// type, one value back), or null.
+export function computedField(schema, table, name) {
+  const list = schema.functions?.[name] ?? [];
+  return list.find((o) => o.args.length === 1 && o.args[0].type === table && !o.returns.set && o.returns.type !== 'void') ?? null;
+}
+
+// Walks a parsed select (postgrest.mjs parseSelect) from `table`: every column must be one of the table's (or a
+// computed field), every embed a relationship. Returns the embed paths ('' for the top, then aliases or names joined
+// with dots, as filters name them) with each one's table, a `has(name)` for its columns, the columns its select reads
+// and (filled by checkLevels) those its filters and order read.
 export function walkSelect(schema, table, nodes) {
   const paths = new Map();
   const visit = (tbl, list, path) => {
     const t = publicTable(schema, tbl);
     const selected = new Set();
-    paths.set(path, { table: tbl, columns: t.columns, selected, filtered: new Set() });
+    const has = (name) => Boolean(t.columns[name] || computedField(schema, tbl, name));
+    paths.set(path, { table: tbl, columns: t.columns, has, selected, filtered: new Set() });
     // `embed(count)` counts the embedded rows.
     const countOnly =
       path !== '' && list.length === 1 && list[0].kind === 'col' && list[0].field.name === 'count' && !list[0].field.path.length;
@@ -207,7 +217,7 @@ export function walkSelect(schema, table, nodes) {
         for (const c of Object.keys(t.columns)) selected.add(c);
       } else if (node.kind === 'col') {
         if (countOnly) continue;
-        if (!t.columns[node.field.name]) throw errors.noColumn(tbl, node.field.name);
+        if (!has(node.field.name)) throw errors.noColumn(tbl, node.field.name);
         selected.add(node.field.name);
       } else if (node.kind === 'embed') {
         const rel = resolveEmbed(schema, tbl, node);
@@ -238,7 +248,7 @@ export function checkLevels(levels, paths) {
       throw errors.noEmbed(path);
     }
     for (const name of [...lv.filters.flatMap((f) => filterFields(f)), ...lv.order.map((o) => o.field.name)]) {
-      if (!at.columns[name]) throw errors.noColumn(at.table, name);
+      if (!at.has(name)) throw errors.noColumn(at.table, name);
       at.filtered.add(name);
     }
   }
@@ -311,7 +321,11 @@ export function checkTableRequest(schema, req, nodes, { privileges = 'read' } = 
   for (const [path, at] of paths) {
     const tt = publicTable(schema, at.table);
     const read = returns ? [...at.selected, ...at.filtered] : path === '' ? [...at.filtered] : [];
-    for (const c of read) if (!columnAllowed(tt, role, 'select', c)) throw errors.tableDenied(at.table, role);
+    for (const c of read) {
+      if (tt.columns[c]) {
+        if (!columnAllowed(tt, role, 'select', c)) throw errors.tableDenied(at.table, role);
+      } else if (!computedField(schema, at.table, c).execute?.[role]) throw errors.functionDenied(c, role);
+    }
   }
   if (privileges !== 'all') return;
   if (method === 'POST') {

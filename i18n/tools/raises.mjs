@@ -202,6 +202,15 @@ export const NUMBER_TEXTS = {
   },
 };
 
+// The tables above as one value; every function below takes it, so the tests can give their own.
+export const TABLES = {
+  developer: DEVELOPER,
+  valuePatterns: VALUE_PATTERNS,
+  numberTexts: NUMBER_TEXTS,
+  ownerOnly: OWNER_ONLY,
+  serviceOnly: SERVICE_ONLY,
+};
+
 const LEVELS = new Set(['debug', 'log', 'info', 'notice', 'warning', 'exception']);
 
 // ---------- Lexing ----------
@@ -531,12 +540,15 @@ function expression(toks, from, stopAtUsing) {
   }
   const tokens = toks.slice(from, k);
   if (!tokens.length) throw new SqlError('an empty expression in a raise', toks[from]?.start ?? -1);
-  return { tokens, next: k, canon: canon(tokens), literal: tokens.length === 1 && tokens[0].type === 'string' ? tokens[0].value : null };
+  return { tokens, next: k, canon: canon(tokens), literal: tokens.length === 1 && isText(tokens[0]) ? tokens[0].value : null };
 }
+
+// A string constant: 'quoted' or $tag$ quoted.
+const isText = (t) => !!t && (t.type === 'string' || t.type === 'dollar');
 
 // An expression as comparable text.
 function canon(tokens) {
-  return tokens.map((t) => (t.type === 'string' ? `'${t.value.replace(/'/g, "''")}'` : t.type === 'word' ? t.lower : t.value)).join(' ');
+  return tokens.map((t) => (isText(t) ? `'${t.value.replace(/'/g, "''")}'` : t.type === 'word' ? t.lower : t.value)).join(' ');
 }
 
 // Every `raise` in a PL/pgSQL body: { line, level, kind, format, args, options }. kind: 'format' (a format string),
@@ -556,7 +568,7 @@ export function raisesIn(body, bodyStart, fileText) {
     if (!t || isPunct(t, ';')) {
       r.kind = 'reraise';
     } else {
-      if (t.type === 'string') {
+      if (isText(t)) {
         r.kind = 'format';
         r.format = t.value;
         j++;
@@ -654,7 +666,7 @@ function sentencesOf(r, problems, where) {
       else if (depth === 1 && (isWord(t, 'then') || isWord(t, 'else'))) {
         const v = toks[k + 1];
         const after = toks[k + 2];
-        if (!v || v.type !== 'string' || !(isWord(after, 'when') || isWord(after, 'else') || isWord(after, 'end'))) {
+        if (!isText(v) || !(isWord(after, 'when') || isWord(after, 'else') || isWord(after, 'end'))) {
           problems.push(`${where}: a branch of raise '%', case ... that is not one literal sentence`);
           return [];
         }
@@ -709,14 +721,11 @@ export function liveFunctions(items, before = null) {
   return live;
 }
 
-const OWNER_SET = new Set(OWNER_ONLY);
-const SERVICE_SET = new Set(SERVICE_ONLY);
-
 // Why a function's raises reach no person: 'owner', 'service' or null.
-export function exemption(def) {
+export function exemption(def, tables = TABLES) {
   if (def.kind !== 'function') return 'do';
-  if (OWNER_SET.has(def.name)) return 'owner';
-  if (SERVICE_SET.has(def.name)) return 'service';
+  if (tables.ownerOnly.includes(def.name)) return 'owner';
+  if (tables.serviceOnly.includes(def.name)) return 'service';
   if (def.callsAssertOwner === undefined) def.callsAssertOwner = /\bprivate \. assert_owner \(/.test(stripCode(def.body));
   return def.callsAssertOwner ? 'owner' : null;
 }
@@ -729,12 +738,12 @@ function stripCode(body) {
 const where = (def, r) => `${MIGRATIONS_DIR}/${def.file}:${r.line} ${def.name}`;
 
 // The refusals people can meet before Release C: one row per statement, with its sentences.
-export function inventory(items, problems = []) {
+export function inventory(items, problems = [], tables = TABLES) {
   const live = liveFunctions(items, RELEASE_C);
   const statements = [];
   const defs = [...live.values()].sort((a, b) => (a.file === b.file ? a.start - b.start : a.file < b.file ? -1 : 1));
   for (const def of defs) {
-    if (exemption(def)) continue;
+    if (exemption(def, tables)) continue;
     for (const r of def.raises) {
       if (r.level !== 'exception' || (r.kind !== 'format' && r.kind !== 'using')) continue;
       const sentences = sentencesOf(r, problems, where(def, r));
@@ -872,7 +881,7 @@ function buildObjectPairs(tokens) {
   if (parts.length % 2) return null;
   const out = [];
   for (let i = 0; i < parts.length; i += 2) {
-    if (parts[i].length !== 1 || parts[i][0].type !== 'string') return null;
+    if (parts[i].length !== 1 || !isText(parts[i][0])) return null;
     out.push({ name: parts[i][0].value, value: canon(parts[i + 1]) });
   }
   return out;
@@ -897,9 +906,10 @@ export function readCommitted(root) {
 
 // Builds both files from the migrations: { map, catalog (relative key -> entry), mapText, catalogText, stats, problems }.
 // `existing` ({ map, catalog }, the committed files) keeps keys stable.
-export function build(migrations, existing = {}) {
+export function build(migrations, existing = {}, tables = TABLES) {
+  const { developer: DEV, valuePatterns: VALUES, numberTexts: NUMBERS } = tables;
   const { items, problems } = scan(migrations);
-  const statements = inventory(items, problems);
+  const statements = inventory(items, problems, tables);
   const oldMap = existing.map && typeof existing.map === 'object' ? existing.map : {};
   const oldExact = oldMap.exact && typeof oldMap.exact === 'object' ? oldMap.exact : {};
   const oldPatterns = new Map((Array.isArray(oldMap.patterns) ? oldMap.patterns : []).map((p) => [p.format, p]));
@@ -917,22 +927,22 @@ export function build(migrations, existing = {}) {
       if (!e) sentences.set(x.format, (e = { format: x.format, functions: [], statements: 0, first: where(s.def, s.raise) }));
       e.functions.push(s.def.name);
       e.statements++;
-      if (DEVELOPER.includes(x.format)) {
+      if (DEV.includes(x.format)) {
         developerSeen.add(x.format);
         dev = true;
       }
     }
     if (dev) developerStatements++;
   }
-  for (const d of DEVELOPER) if (!developerSeen.has(d)) problems.push(`"${d}" is listed in DEVELOPER but no live people-facing raise says it`);
-  for (const f of Object.keys(VALUE_PATTERNS)) if (!sentences.has(f)) problems.push(`"${f}" is listed in VALUE_PATTERNS but no live people-facing raise says it`);
-  for (const f of Object.keys(NUMBER_TEXTS)) if (!sentences.has(f)) problems.push(`"${f}" is listed in NUMBER_TEXTS but no live people-facing raise says it`);
+  for (const d of DEV) if (!developerSeen.has(d)) problems.push(`"${d}" is listed in DEVELOPER but no live people-facing raise says it`);
+  for (const f of Object.keys(VALUES)) if (!sentences.has(f)) problems.push(`"${f}" is listed in VALUE_PATTERNS but no live people-facing raise says it`);
+  for (const f of Object.keys(NUMBERS)) if (!sentences.has(f)) problems.push(`"${f}" is listed in NUMBER_TEXTS but no live people-facing raise says it`);
 
   // The vt: raises of every migration.
   const liveAll = liveFunctions(items);
   const vt = new Map(); // key -> [{ text, args, def, live }]
   for (const def of items) {
-    if (def.kind !== 'function' || exemption(def)) continue;
+    if (def.kind !== 'function' || exemption(def, tables)) continue;
     for (const r of def.raises) {
       if (r.level !== 'exception' || typeof r.hint !== 'string' || !r.hint.startsWith('vt:')) continue;
       const key = r.hint.slice(3);
@@ -984,7 +994,7 @@ export function build(migrations, existing = {}) {
     return typeof k === 'string' && k.startsWith(PREFIX) && k !== GENERIC && KEY_RE.test(k) ? k : null;
   };
   for (const s of order) {
-    if (DEVELOPER.includes(s.format)) continue;
+    if (DEV.includes(s.format)) continue;
     const k = keep(s.format);
     if (k) {
       keyOf.set(s.format, k);
@@ -992,7 +1002,7 @@ export function build(migrations, existing = {}) {
     }
   }
   for (const s of order) {
-    if (DEVELOPER.includes(s.format) || keyOf.has(s.format)) continue;
+    if (DEV.includes(s.format) || keyOf.has(s.format)) continue;
     const k = PREFIX + keyFor(s.format.replace(/%/g, ' '), taken);
     keyOf.set(s.format, k);
     taken.add(rel(k));
@@ -1001,7 +1011,7 @@ export function build(migrations, existing = {}) {
   for (const s of order) {
     const fns = s.functions;
     const n = placeholders(s.format);
-    if (DEVELOPER.includes(s.format)) {
+    if (DEV.includes(s.format)) {
       catalog.get('generic').functions.push(...fns);
       if (n === 0) exact[s.format] = GENERIC;
       else patterns.push({ format: s.format, re: patternFor(s.format, {}), key: GENERIC });
@@ -1009,7 +1019,7 @@ export function build(migrations, existing = {}) {
     }
     const key = keyOf.get(s.format);
     if (n > 0) {
-      const spec = VALUE_PATTERNS[s.format];
+      const spec = VALUES[s.format];
       if (!spec) {
         problems.push(`${s.first}: "${s.format}" has values inside; describe it in VALUE_PATTERNS in i18n/tools/raises.mjs`);
         continue;
@@ -1043,7 +1053,7 @@ export function build(migrations, existing = {}) {
       continue;
     }
     if (/[0-9]/.test(s.format)) {
-      const spec = NUMBER_TEXTS[s.format];
+      const spec = NUMBERS[s.format];
       if (!spec) {
         problems.push(`${s.first}: "${s.format}" has digits in it; give its numbers as arguments in NUMBER_TEXTS in i18n/tools/raises.mjs (DESIGN 4.4)`);
         continue;
@@ -1158,12 +1168,12 @@ export function lookup(map, message) {
 
 // Release C raises: each people-facing one carries a vt: hint (or a legacy hint or code), and its values reach the
 // apps. Returns { problems, raises } where raises counts what was checked.
-export function checkReleaseC(migrations) {
+export function checkReleaseC(migrations, tables = TABLES) {
   const { items, problems } = scan(migrations);
   let checked = 0;
   let hinted = 0;
   for (const def of items) {
-    if (def.file < RELEASE_C || def.kind !== 'function' || exemption(def)) continue;
+    if (def.file < RELEASE_C || def.kind !== 'function' || exemption(def, tables)) continue;
     for (const r of def.raises) {
       if (r.level !== 'exception' || (r.kind !== 'format' && r.kind !== 'using')) continue;
       checked++;
@@ -1235,7 +1245,7 @@ function diffKeys(label, want, have) {
 }
 
 // --check-map: { problems, tested }.
-export function checkMap(root) {
+export function checkMap(root, tables = TABLES) {
   const migrations = readMigrations(root);
   const committed = readCommitted(root);
   const problems = [];
@@ -1246,7 +1256,7 @@ export function checkMap(root) {
   if (!committed.map) problems.push(`${MAP_FILE} is not JSON`);
   if (!committed.catalog) problems.push(`${CATALOG_FILE} is not JSON`);
   if (problems.length) return { problems, tested };
-  const b = build(migrations, committed);
+  const b = build(migrations, committed, tables);
   problems.push(...b.problems);
   if (b.mapText !== committed.mapText) {
     const d = [
@@ -1326,7 +1336,8 @@ export function checkMap(root) {
         same(hit.args[p.name], who, `lookup of "${msg}": ${p.name}`);
         same(renderEnglish(e, hit.args), sqlFormat(curl(p.format), Array(n).fill(who)), `${p.key} rendered for ${who}`);
       }
-      const none = ['', ' ', null, '<NULL>', ...(map.standIns ?? STAND_INS), ...(map.standIns ?? STAND_INS).map((s) => s.toLowerCase()), ...(map.standIns ?? STAND_INS).map((s) => s.toUpperCase())];
+      const standIns = [...new Set([...STAND_INS, ...(Array.isArray(map.standIns) ? map.standIns : [])])];
+      const none = ['', ' ', null, '<NULL>', ...standIns, ...standIns.map((s) => s.toLowerCase()), ...standIns.map((s) => s.toUpperCase())];
       for (const who of none) {
         const msg = sqlFormat(p.format, Array(n).fill(who));
         const hit = lookup(map, msg);
@@ -1335,7 +1346,7 @@ export function checkMap(root) {
       }
       const words = renderEnglish(noName, {});
       tested++;
-      if (/\{|<NULL>/.test(words) || (map.standIns ?? STAND_INS).some((s) => words.includes(s))) {
+      if (/\{|<NULL>/.test(words) || standIns.some((s) => words.includes(s))) {
         problems.push(`${p.noName}: "${words}" holds a placeholder or a stand-in`);
       }
       tested++;
@@ -1358,7 +1369,7 @@ const USAGE = `usage: node i18n/tools/raises.mjs [--write | --check | --check-ma
   --check      fails when a migration dated ${RELEASE_C} or later has a people-facing raise without a vt: hint
   --check-map  rebuilds both files in memory, compares them with the committed ones and tests every pattern`;
 
-export async function main(argv, { log = console.log, error = console.error } = {}) {
+export async function main(argv, { log = console.log, error = console.error, tables = TABLES } = {}) {
   let args;
   try {
     args = parseArgs(argv, { flags: ['write', 'check', 'check-map', 'help'], options: ['root'] });
@@ -1385,7 +1396,7 @@ export async function main(argv, { log = console.log, error = console.error } = 
   };
 
   if (args.check) {
-    const r = checkReleaseC(migrations);
+    const r = checkReleaseC(migrations, tables);
     const files = migrations.filter((m) => m.name >= RELEASE_C).length;
     if (r.problems.length) {
       error(`raises --check: ${r.problems.length} problem${r.problems.length === 1 ? '' : 's'} in the migrations from Release C on (${files} file${files === 1 ? '' : 's'}):`);
@@ -1396,7 +1407,7 @@ export async function main(argv, { log = console.log, error = console.error } = 
   }
 
   if (args['check-map']) {
-    const r = checkMap(root);
+    const r = checkMap(root, tables);
     if (r.problems.length) {
       error(`raises --check-map: ${r.problems.length} problem${r.problems.length === 1 ? '' : 's'}:`);
       return fail(r.problems);
@@ -1406,7 +1417,7 @@ export async function main(argv, { log = console.log, error = console.error } = 
   }
 
   const committed = readCommitted(root);
-  const b = build(migrations, committed);
+  const b = build(migrations, committed, tables);
   const s = b.stats;
   const summary =
     `${s.statements} people-facing statements in ${s.functions} live functions before Release C, ${s.strings} distinct sentences ` +

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, View, type LayoutChangeEvent, type ViewStyle } from 'react-native';
 
+import { logicalScroll, logicalStart, scrollToStart, useRTL } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { Colors, Fonts, Radius, Spacing, themed, withAlpha } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
@@ -16,7 +17,7 @@ type Props<T extends string> = {
   all?: string;
   // When true, chips wrap onto more lines instead of scrolling sideways.
   wrap?: boolean;
-  // The colour behind a sideways row, for the fade at its right edge: the page by default, or
+  // The colour behind a sideways row, for the fade at its end edge: the page by default, or
   // Colors.surface for a row inside a card.
   background?: string;
   // Each chip's test id is this followed by its key ("all" for the All chip).
@@ -36,8 +37,14 @@ export function Chips<T extends string>({
   testIDPrefix,
 }: Props<T>) {
   const scroll = useRef<ScrollView>(null);
-  // Where the selected chip sits and how wide the row is, for the one scroll on mount.
-  const layout = useRef({ placed: false, visible: 0, selected: null as { x: number; width: number } | null });
+  const rtl = useRTL();
+  // Where the selected chip sits and how wide the row and its content are, for the one scroll on mount.
+  const layout = useRef({
+    placed: false,
+    visible: 0,
+    content: 0,
+    selected: null as { x: number; width: number } | null,
+  });
   const [rowWidth, setRowWidth] = useState(0);
   const [contentWidth, setContentWidth] = useState(0);
   const [atEnd, setAtEnd] = useState(false);
@@ -48,13 +55,18 @@ export function Chips<T extends string>({
   }
 
   // Once both the row and the selected chip are laid out, scroll the chip into view if it starts
-  // off screen, lined up with the page's text.
+  // off screen, lined up with the page's text. Distances count from the row's start edge: right to
+  // left they need the content's width too (dir.tsx).
   function placeSelected() {
     const l = layout.current;
-    if (l.placed || !l.visible || !l.selected) return;
+    if (l.placed || !l.visible || !l.selected || (rtl && !l.content)) return;
     l.placed = true;
     const { x, width } = l.selected;
-    if (x + width > l.visible - FADE) scroll.current?.scrollTo({ x: Math.max(0, x - Spacing.gutter), animated: false });
+    const start = logicalStart(x, width, l.content, { rtl });
+    if (start + width > l.visible - FADE) {
+      const to = scrollToStart(Math.max(0, start - Spacing.gutter), l.content, l.visible, { rtl });
+      scroll.current?.scrollTo({ x: to, animated: false });
+    }
   }
 
   function onSelectedLayout(e: LayoutChangeEvent) {
@@ -91,10 +103,11 @@ export function Chips<T extends string>({
   if (wrap) return <View style={[styles.row, styles.wrap]}>{chips}</View>;
 
   // A sideways row runs to the screen edges (pages and cards both pad 20), so a chip cut by the
-  // edge reads as "more this way"; a soft fade on the right says the same until the end is reached.
+  // edge reads as "more this way"; a soft fade at the end says the same until the end is reached.
   const overflows = contentWidth > rowWidth + 1;
   const behind = background ?? Colors.background;
-  const fade = `linear-gradient(to right, ${withAlpha(behind, 0)}, ${behind})`;
+  // Towards the end edge: 90deg is "to right", 270deg "to left".
+  const fade = `linear-gradient(${rtl ? 270 : 90}deg, ${withAlpha(behind, 0)}, ${behind})`;
   const fadeStyle = (
     Platform.OS === 'web' ? { backgroundImage: fade } : { experimental_backgroundImage: fade }
   ) as ViewStyle;
@@ -111,10 +124,14 @@ export function Chips<T extends string>({
         horizontal
         showsHorizontalScrollIndicator={false}
         scrollEventThrottle={32}
-        onContentSizeChange={(w) => setContentWidth(w)}
+        onContentSizeChange={(w) => {
+          layout.current.content = w;
+          setContentWidth(w);
+          placeSelected();
+        }}
         onScroll={(e) => {
-          const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
-          setAtEnd(contentOffset.x + layoutMeasurement.width >= contentSize.width - 2);
+          const { contentSize, layoutMeasurement } = e.nativeEvent;
+          setAtEnd(logicalScroll(e.nativeEvent, { rtl }) + layoutMeasurement.width >= contentSize.width - 2);
         }}
         contentContainerStyle={[styles.row, styles.bleedContent]}>
         {chips}
@@ -144,7 +161,7 @@ const styles = themed(() => ({
     position: 'absolute',
     top: 0,
     bottom: 0,
-    right: 0,
+    end: 0,
     width: FADE,
   },
   target: {

@@ -869,11 +869,11 @@ const styles = themed(() => ({
   },
   mine: {
     backgroundColor: Colors.bubble,
-    borderBottomRightRadius: 6,
+    borderBottomEndRadius: 6,
   },
   theirs: {
     backgroundColor: Colors.surface,
-    borderBottomLeftRadius: 6,
+    borderBottomStartRadius: 6,
   },
   photoBubble: {
     padding: 4,
@@ -1031,7 +1031,7 @@ const styles = themed(() => ({
   },
   viewerClose: {
     position: 'absolute',
-    right: Spacing.three,
+    end: Spacing.three,
     width: 44,
     height: 44,
     alignItems: 'center',

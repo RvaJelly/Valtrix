@@ -18,6 +18,7 @@ import {
 } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
+import { DirIcon } from '@/components/dir';
 import { RemoveSheet, type RemoveTarget } from '@/components/owner/remove-sheet';
 import { SuspendSheet, type SuspendStart } from '@/components/owner/suspend-sheet';
 import { ReportFlow } from '@/components/report-sheet';
@@ -33,6 +34,7 @@ import {
   type IconName,
 } from '@/components/ui';
 import { Colors, Fonts, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { align } from '@/i18n/direction';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { newId } from '@/lib/chat';
@@ -429,7 +431,7 @@ export function CommentsSheet({
               <Text
                 variant="footnote"
                 tone={remaining <= 0 ? 'danger' : 'secondary'}
-                style={[Tabular, { textAlign: 'right' }]}>
+                style={[Tabular, { textAlign: align('end') }]}>
                 {remaining} {remaining === 1 ? 'letter' : 'letters'} left
               </Text>
             ) : null}
@@ -639,7 +641,7 @@ function CommentRow({
             suppressHighlighting>
             {name}
           </Text>
-          {onAuthor ? <Ionicons name="chevron-forward" size={12} color={Colors.textTertiary} /> : null}
+          {onAuthor ? <DirIcon name="chevron-forward" size={12} color={Colors.textTertiary} /> : null}
           <Text variant="footnote" tone={comment.pending === 'failed' ? 'danger' : 'tertiary'}>
             {when}
           </Text>
@@ -698,8 +700,8 @@ function Option({
 const styles = themed(() => ({
   cover: {
     position: 'absolute',
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     top: 0,
     bottom: 0,
     zIndex: 10,
@@ -721,8 +723,8 @@ const styles = themed(() => ({
     // A strip of the reel stays above the sheet (and the keyboard) to tap and close it.
     marginTop: 40,
     overflow: 'hidden',
-    borderTopLeftRadius: Radius.xl,
-    borderTopRightRadius: Radius.xl,
+    borderTopStartRadius: Radius.xl,
+    borderTopEndRadius: Radius.xl,
     borderCurve: 'continuous',
     backgroundColor: Colors.surfaceHigh,
     boxShadow: Colors.shadowFloating,
@@ -759,7 +761,7 @@ const styles = themed(() => ({
   },
   close: {
     position: 'absolute',
-    right: Spacing.two,
+    end: Spacing.two,
     top: 0,
     width: 44,
     height: 44,
@@ -778,8 +780,8 @@ const styles = themed(() => ({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: Spacing.tight,
-    paddingLeft: Spacing.gutter,
-    paddingRight: Spacing.two,
+    paddingStart: Spacing.gutter,
+    paddingEnd: Spacing.two,
     paddingVertical: Spacing.tight,
   },
   line: {
@@ -835,7 +837,7 @@ const styles = themed(() => ({
   sendTarget: {
     width: 44,
     height: 44,
-    marginRight: -4,
+    marginEnd: -4,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -848,8 +850,8 @@ const styles = themed(() => ({
   },
   overlay: {
     position: 'absolute',
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     top: 0,
     bottom: 0,
     justifyContent: 'flex-end',
@@ -859,8 +861,8 @@ const styles = themed(() => ({
     gap: Spacing.three,
     paddingTop: Spacing.two,
     paddingHorizontal: Spacing.gutter,
-    borderTopLeftRadius: Radius.xl,
-    borderTopRightRadius: Radius.xl,
+    borderTopStartRadius: Radius.xl,
+    borderTopEndRadius: Radius.xl,
     borderCurve: 'continuous',
     backgroundColor: Colors.surfaceHigh,
     boxShadow: Colors.shadowFloating,

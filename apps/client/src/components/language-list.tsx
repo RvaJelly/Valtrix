@@ -92,6 +92,8 @@ function LanguageRow({
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ checked: selected }}
+      // The web reads the state from aria-checked.
+      aria-checked={selected}
       accessibilityLabel={both ? t('language.picker.rowLabel', { own: language.own, name }) : language.own}
       onPress={onPress}
       testID={testID}

@@ -109,9 +109,16 @@ export function SettingsProvider({ children }: PropsWithChildren) {
   // A change of language or formats redraws every screen too, the same way (design-worldwide §2.6).
   const themeKey = `${scheme}-${settings.accent}-${language.key}`;
   const navigation = useNavigationContainerRef();
-  // The theme the screens are drawn with, and the screens that were open when it changed.
-  const [applied, setApplied] = useState<{ key: string; navState: ReturnType<typeof navigation.getRootState> | null }>({
+  // The screens are drawn once the settings and the language are read (app/_layout.tsx waits for `ready`).
+  const live = ready && language.ready;
+  // The theme the screens are drawn with, whether they were drawn yet, and the screens that were open when it changed.
+  const [applied, setApplied] = useState<{
+    key: string;
+    live: boolean;
+    navState: ReturnType<typeof navigation.getRootState> | null;
+  }>({
     key: themeKey,
+    live: false,
     navState: null,
   });
   // The account whose saved settings have been brought onto this phone, and what it held then.
@@ -183,10 +190,14 @@ export function SettingsProvider({ children }: PropsWithChildren) {
       }, failed);
   }, [profileId, syncedFor, forAccount]);
 
-  // Swap the palette before the redraw, remembering which screens were open.
+  // Swap the palette before the redraw, remembering which screens were open. A change before the first screen is
+  // drawn (the language read at the start) has no screens to put back: the address opened stays (design-worldwide
+  // §2.6).
   if (themeKey !== applied.key) {
     applyTheme(scheme, settings.accent);
-    setApplied({ key: themeKey, navState: navigation.isReady() ? navigation.getRootState() : null });
+    setApplied({ key: themeKey, live, navState: applied.live && navigation.isReady() ? navigation.getRootState() : null });
+  } else if (live !== applied.live) {
+    setApplied({ ...applied, live });
   }
 
   useLayoutEffect(() => {

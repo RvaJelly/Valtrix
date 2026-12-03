@@ -1,9 +1,11 @@
-// The smoke run (DESIGN 12.1), for each app: start signed out, sign in through the form, reach Realtime (the inbox
-// channel joined and the app's catch-up call that only follows SUBSCRIBED), open every tab, switch language, switch
-// to ar-XB and back. Every step must be ready with a clean console and nothing loaded from anywhere else.
+// The smoke run (DESIGN 12.1), for each app: start signed out, pass the language gate, sign in through the form,
+// reach Realtime (the inbox channel joined and the app's catch-up call that only follows SUBSCRIBED), open every tab,
+// switch language, switch to ar-XB and back. Every step must be ready with a clean console and nothing loaded from
+// anywhere else.
 //
-// The language steps need the app's languages (an `i18n` script in apps/<app>/package.json, wave 1); before that
-// they are reported as not there yet, never as passed.
+// The language steps need the app's languages (an `i18n` script in apps/<app>/package.json); without one they are
+// reported as not there yet, never as passed. With languages, the start is the language gate (design-worldwide 2.1),
+// with the browser's language (en-ZA, so English) or the run's ?locale= preselected; Continue keeps it.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -26,7 +28,8 @@ const hasLanguages = (app) => Boolean(JSON.parse(readFileSync(join(appDir(app), 
 // One app's smoke run in one locale. Returns { steps, failures }.
 export async function smokeApp(browser, app, origin, { locale = 'en', width = 390, log = () => {}, known = [] } = {}) {
   const who = WHO[app];
-  const fixtures = await loadFixtures(['base']);
+  // shared-language: set_my_language, which the app calls once a language chosen on the gate meets the account.
+  const fixtures = await loadFixtures(hasLanguages(app) ? ['base', 'shared-language'] : ['base']);
   const s = await openScreen(browser, { origin, fixtures, as: null, width });
   const { page, fake, seen } = s;
   const steps = [];
@@ -55,6 +58,21 @@ export async function smokeApp(browser, app, origin, { locale = 'en', width = 39
     await step('start', async () => {
       await page.goto(url('/'));
     });
+
+    if (hasLanguages(app)) {
+      await step('language gate', async () => {
+        const go = page.locator('[data-testid="language-continue"]');
+        await go.waitFor({ timeout: 10000 });
+        // The browser's language (en-ZA: English) or the run's ?locale= is the one selected.
+        const want = locale;
+        const row = page.locator(`[data-testid="language-suggested-${want}"], [data-testid="language-${want}"]`).first();
+        await row.waitFor({ timeout: 10000 });
+        if ((await row.getAttribute('aria-checked')) !== 'true') throw new Error(`${want} is not the language selected on the gate`);
+        await go.click();
+        await go.waitFor({ state: 'detached', timeout: 10000 });
+        return `${want} kept`;
+      });
+    }
 
     await step('sign in', async () => {
       const have = page.getByRole('button', { name: 'I already have an account' });
@@ -106,11 +124,13 @@ export async function smokeApp(browser, app, origin, { locale = 'en', width = 39
         const row = page.locator('[data-testid="settings-language"]');
         await row.waitFor({ timeout: 10000 });
         await row.click();
-        const choice = page.locator('[data-testid="language-af"]');
-        await choice.waitFor({ timeout: 10000 });
-        await choice.click();
-        await page.waitForFunction(() => document.documentElement.lang.startsWith('af'), null, { timeout: 10000 });
-        return 'af';
+        await page.locator('[data-testid="language-all"]').waitFor({ timeout: 10000 });
+        // Afrikaans when this build lists it (a language with translations); otherwise another language it lists.
+        const af = page.locator('[data-testid="language-af"]');
+        const code = (await af.count()) ? 'af' : locale === 'en' ? 'en-XA' : 'en';
+        await page.locator(`[data-testid="language-${code}"]`).click();
+        await page.waitForFunction((c) => document.documentElement.lang === c, code, { timeout: 10000 });
+        return code;
       });
       await step('ar-XB and back', async () => {
         await page.goto(stateUrl(origin, '/', 'ar-XB'));

@@ -1,12 +1,52 @@
 # F1a. Engine, build and checks: report
 
 - Branch: `worldwide-f1a`, from wave 0.1 base `e074a3fa82795e7f04107b132de0d6ffd376c044`.
-- Handover commit (the checks below passed on it): `8bdbc30876ec38438934204cc87f77b72a009887`, after the review
-  fixes below. The first handover was `4c1d392cd145fedd679d5a7fd62c9ae9e0cd38ff`.
-- Date: 2 December 2026, with a re-check on 3 December (see "Re-check on 3 December"). Node 22.23.4 (ICU 78.3,
+- Handover commit (the checks below passed on it): `247931938d0de0b183584c3a8f8744dea8bf78d1`, after the second
+  review's fix (the twins test, below). The earlier handovers were `8bdbc30876ec38438934204cc87f77b72a009887` (first
+  review's fixes) and `4c1d392cd145fedd679d5a7fd62c9ae9e0cd38ff`.
+- Date: 2 December 2026, with a re-check and the second review's fix on 3 December. Node 22.23.4 (ICU 78.3,
   Unicode 17.0), TypeScript 6.0.3.
 - English changes: none. No catalogue under `i18n/en/` was added or changed, and no file outside `i18n/` was
   changed. Every changed path is one F1a owns, and each one is a new file.
+
+## Second review fix: the twins test (3 December)
+
+The review of the wave 0.2 merge had one blocking finding against F1a, and it held. Commit `2479319`, in
+`i18n/tests/twins.test.mjs`, the new fixture `i18n/tests/fixtures/engine/twins-0.1.json` and `i18n/README.md`
+(Tests). No code under `tools/` or `core/` changed, and no English changed.
+
+- **Reproduced.** On `worldwide-merge-0.2` (`f21bf8e`), whose regenerate step added F4's ten new identical files,
+  `i18n/twins.json` lists 143 files. The old test fails there with `143 !== 133`; the other four twins tests pass.
+  `check.mjs --twins` passes there (143 listed, 0 differ).
+- **The fix.** The repository test no longer pins the list as it was in wave 0.1. It checks that:
+  - the list is sorted and names no path twice;
+  - every listed file is identical in both apps (`checkTwins(...).differ` is empty);
+  - every file of the first list that is still identical in both apps is still listed. The first list is kept as
+    `tests/fixtures/engine/twins-0.1.json` (the 133 files of `coach-texts.md`), and a separate test checks it has
+    133 sorted entries, `legal-content.ts` and `format.ts` among them.
+- **Why this reading.** The list grows at every train merge (`--twins --write`). A file leaves it only through
+  `--allow`, which the tool accepts only for a listed file that differs or is missing. So a file of the first list
+  that is still identical and no longer listed can only be a mistake, and a removal the conductor makes with
+  `--allow` (and a reason in `TRAINS.md`) does not break the test. The `units.ts` exclusion is gone: a later package
+  may make the two copies identical, and the fixture tests already cover `--write`.
+- **Verified on both trees.** On this branch: 5 of 5 pass. On `f21bf8e` with the new test and fixture copied in:
+  5 of 5 pass. Planted on `f21bf8e`: `src/lib/format.ts` removed from `twins.json` while identical fails the test,
+  naming the file; `src/lib/zones.ts` changed in the client app and removed with `--twins --write --allow` passes.
+
+Checks on `2479319`, between 14:17 and 14:19 UTC on 3 December:
+
+| Command | Result | Time |
+|---|---|---|
+| `node --test --test-concurrency=2 'i18n/tests/**/*.test.*'` | pass: 107 tests, 106 passed, 0 failed, 1 skipped (the pruning test with F1b's own packs, which needs F1b's formatters; this branch does not have them) | 28.4 s |
+| `node i18n/tools/build.mjs --app coach` | pass (0 keys yet; web and phones: `en`) | 3.4 s |
+| `node i18n/tools/build.mjs --app client` | pass (0 keys yet; web and phones: `en`) | 3.3 s |
+| `npx tsc --noEmit` in `apps/coach` | pass, no error | 12.3 s |
+| `npx tsc --noEmit` in `apps/client` | pass, no error | 10.0 s |
+| `node apps/coach/node_modules/typescript/bin/tsc -p i18n/tsconfig.json` | pass, no error | 0.8 s |
+| `node i18n/tools/check.mjs` | pass (0 messages, 0 errors, 0 warnings) | 0.2 s |
+| `node i18n/tools/check.mjs --twins` | pass (133 listed, 0 differ) | 0.2 s |
+| `npx eslint src/i18n/generated` in `apps/coach` and `apps/client` (extra) | pass, 0 problems | 2.4 s, 2.4 s |
+| `node --test i18n/tests/twins.test.mjs` on `f21bf8e` with the new test and fixture (extra) | pass, 5 of 5 (the old test: 1 failure, `143 !== 133`) | under 1 s |
 
 ## Review fixes
 
@@ -161,6 +201,7 @@ DESIGN 3 except `fonts`.
 **Other files.**
 
 - `i18n/twins.json` holds the 133 files of `coach-texts.md` "Files shared byte-for-byte", checked against that list.
+  The same list is kept as `tests/fixtures/engine/twins-0.1.json` for the twins test.
 - `i18n/README.md` documents the layout, the build outputs, the W1 target context, the check codes, the file formats
   and the kits.
 - Tests: `i18n/tests/{message,render,bidi,locale,fold,text,build,check,pseudo,kit,twins}.test.mjs`.
@@ -310,6 +351,9 @@ These are the readings I took where DESIGN or the plan left a choice.
 - **App scripts.** The apps' `npm run i18n` and `postinstall` scripts (`node ../../i18n/tools/build.mjs --app <app>`)
   are for a package that owns `apps/*/package.json` to add.
 - **Contract.** No problem was found with `i18n/core/types.ts`.
+- **Twins test.** `twins.test.mjs` now holds as `i18n/twins.json` grows at train merges. It fails only when a listed
+  file differs, the list is unsorted or names a path twice, or a file of the first 133 is dropped while still
+  identical. Removals made with `--twins --write --allow` (for files that differ or are gone) keep it passing.
 - **After the wave 0.1 merge.**
   - `build.test.mjs` then runs the pruning test against F1b's own formatters and packs.
   - The functions build passes F1b's `serverPrefs` (from `core/format/server.ts`) to the pruning, along with

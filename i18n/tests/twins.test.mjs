@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { main } from '../tools/lib/check-main.mjs';
-import { checkTwins, identicalFiles, readTwins } from '../tools/lib/twins.mjs';
+import { checkTwins, identicalFiles, readTwins, same } from '../tools/lib/twins.mjs';
 import { I18N_DIR, ROOT } from '../tools/lib/util.mjs';
-import { REPO, output } from './fixtures/engine/helpers.mjs';
+import { ENGINE, REPO, output } from './fixtures/engine/helpers.mjs';
 
 function copy() {
   const root = mkdtempSync(join(tmpdir(), 'i18n-twins-'));
@@ -18,15 +18,25 @@ function copy() {
   return root;
 }
 
-test('the repository\'s list: the 133 files of coach-texts.md, identical in both apps today', () => {
+// The list's first version (wave 0.1): the 133 files of coach-texts.md "Files shared byte-for-byte". The list grows
+// at every train merge (--twins --write) and loses a file only through --allow, once that file differs or is gone.
+const FIRST = JSON.parse(readFileSync(join(ENGINE, 'twins-0.1.json'), 'utf8'));
+
+test('the first list: the 133 files of coach-texts.md, sorted', () => {
+  assert.equal(FIRST.length, 133);
+  assert.deepEqual(FIRST, [...new Set(FIRST)].sort());
+  assert.ok(FIRST.includes('src/components/legal/legal-content.ts'));
+  assert.ok(FIRST.includes('src/lib/format.ts'));
+});
+
+test('the repository\'s list: sorted, every listed file identical in both apps, and no file of the first list dropped while still identical', () => {
   const list = readTwins(I18N_DIR);
-  assert.equal(list.length, 133);
-  assert.deepEqual(list, [...list].sort());
-  assert.ok(list.includes('src/components/legal/legal-content.ts'));
-  assert.ok(list.includes('src/lib/format.ts'));
-  assert.ok(!list.includes('src/lib/units.ts'), 'units.ts differs between the apps');
+  assert.deepEqual(list, [...new Set(list)].sort(), 'sorted, no path twice');
   const r = checkTwins(ROOT, I18N_DIR);
   assert.deepEqual(r.differ, []);
+  const listed = new Set(list);
+  const dropped = FIRST.filter((p) => !listed.has(p) && same(ROOT, p));
+  assert.deepEqual(dropped, [], 'identical in both apps but no longer in i18n/twins.json');
 });
 
 test('--twins passes when every listed file is identical, and fails when one differs or is missing', async () => {

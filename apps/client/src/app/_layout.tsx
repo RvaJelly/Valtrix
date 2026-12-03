@@ -12,6 +12,8 @@ import { useDelayed } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
 import { FONT_FILES } from '@/constants/fonts';
 import { Colors } from '@/constants/theme';
+import { LanguageNotice, LanguageProvider, useI18n, useNavAfterReload } from '@/i18n';
+import { Restart } from '@/i18n/restart';
 import { AccountStatusProvider, useAccountStatus } from '@/lib/account-status';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { finishStoppingPush } from '@/lib/push';
@@ -25,6 +27,7 @@ SplashScreen.preventAutoHideAsync();
 function RootNavigator() {
   const { loading: authLoading, session, recovering } = useAuth();
   const { ready } = useSettings();
+  const language = useI18n();
   const terms = useTerms();
   const status = useAccountStatus();
   // A font that fails to load, or takes more than 3 seconds, falls back to the system font, so it
@@ -53,11 +56,23 @@ function RootNavigator() {
     hideWebSplash();
   }, [loading]);
 
+  // After a reload that changed the direction, the screens that were open come back (design-worldwide §2.6).
+  useNavAfterReload(!loading && !language.restart);
+
   // Under the splash while the app starts; after a sign-in, while the account loads.
   if (loading) return <Starting />;
 
+  // The language's direction needs a fresh start that did not happen by itself (design-worldwide §2.6).
+  if (language.restart) return <Restart />;
+
   // The screens at the root and the rule that opens each: lib/root-gates.ts, in order.
-  const facts = gateFacts({ held: status.held, terms: terms.status, session: !!session, recovering });
+  const facts = gateFacts({
+    languageChosen: language.chosen,
+    held: status.held,
+    terms: terms.status,
+    session: !!session,
+    recovering,
+  });
   return (
     <Stack
       screenOptions={{
@@ -76,18 +91,22 @@ function RootNavigator() {
 export default function RootLayout() {
   // The account's standing and the Terms sit above the settings: a theme change redraws everything under
   // the settings, and either loading again there would put the app back on its first screen. The
-  // standing wraps the Terms, so a held account never meets the Terms screen.
+  // standing wraps the Terms, so a held account never meets the Terms screen. The language sits between
+  // them: a change of language redraws everything under the settings too (design-worldwide §2.6).
   return (
     <AuthProvider>
       <AccountStatusProvider app="client">
         <TermsProvider app="client">
-          <SettingsProvider>
-            <ThemedStatusBar />
-            <ToastProvider>
-              <RootNavigator />
-            </ToastProvider>
-            <AppLock />
-          </SettingsProvider>
+          <LanguageProvider app="client">
+            <SettingsProvider>
+              <ThemedStatusBar />
+              <ToastProvider>
+                <RootNavigator />
+                <LanguageNotice />
+              </ToastProvider>
+              <AppLock />
+            </SettingsProvider>
+          </LanguageProvider>
         </TermsProvider>
       </AccountStatusProvider>
     </AuthProvider>

@@ -10,8 +10,10 @@
 // (lib/settings.tsx), so each draws again with the new language. Never call t at module top level: a module constant
 // made with t would keep English. Module constants hold keys (`const TITLE: Key = '...'`).
 import {
+  collator,
   createI18n,
   dirOf,
+  matches,
   readBundle,
   textOps,
   type BundleData,
@@ -45,7 +47,8 @@ export type AssetReader = (asset: number | string) => Promise<string>;
 
 type Assets = { bundles: Readonly<Record<string, number | string>>; peeks: Readonly<Record<string, number | string>> };
 
-const text = textOps(tables as unknown as TextTables);
+const textTables = tables as unknown as TextTables;
+const text = textOps(textTables);
 const NO_DEVICE: DeviceFormats = { region: null, hourCycle: null, firstDay: null };
 
 let reader: AssetReader | null = null;
@@ -203,6 +206,23 @@ export function listedCodes(): Listed[] {
 
 export function languageOf(code: string): Language | undefined {
   return LANGUAGES.find((l) => l.code === code);
+}
+
+// The app language as the account may hold it (sign-up metadata, set_my_language): never a pseudo-locale (§2.5).
+export function accountLocale(): string | undefined {
+  const code = locale();
+  return languageOf(code)?.pseudo ? undefined : code;
+}
+
+// Whether a search query matches a text: every word of the query, folded for case, accents, width and digits with
+// the app language's rules (§4.9).
+export function searchMatches(query: string, text: string): boolean {
+  return matches(query, text, locale(), textTables);
+}
+
+// The root collation: the order of the picker's languages by their own names (§2.2).
+export function compareRoot(a: string, b: string): number {
+  return collator('root', undefined, textTables).compare(a, b);
 }
 
 // A language's name in the active language (CLDR), or its English name when CLDR has none (§2.2).

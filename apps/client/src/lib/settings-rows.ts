@@ -9,10 +9,9 @@
 //   * a block (`block`): drawn by the Settings page itself, because it needs the page's own state.
 // `show` hides a line when it answers false. A row's subtitle is words, or worked out from the context.
 //
-// Lines that change later, each by its own package: WP0b adds Language (its placeholder; the language it shows comes
-// through useRowState) and renames Workouts and units to "Units and formats" (design-worldwide §2.3); R7 turns
-// Notifications into Reminders and may add WhatsApp (its placeholder). R4's email change lives on the Account and
-// password page, and D1's health data under Privacy, not here.
+// Lines that change later, each by its own package: R7 turns Notifications into Reminders and may add WhatsApp (its
+// placeholder). R4's email change lives on the Account and password page, and D1's health data under Privacy, not
+// here.
 import type { ComponentType } from 'react';
 import type { Href } from 'expo-router';
 
@@ -20,6 +19,7 @@ import { OwnerCentreRow } from '@/components/owner-entry';
 import { APPEARANCE, LENGTHS, UNITS } from '@/components/settings-parts';
 import type { IconName } from '@/components/ui';
 import { ACCENTS } from '@/constants/theme';
+import { t, useI18n } from '@/i18n';
 import { useAuth, type Profile } from '@/lib/auth';
 import { dayMonth } from '@/lib/format';
 import type { HealthForm } from '@/lib/health';
@@ -54,6 +54,8 @@ export function useRowState() {
   return {
     // Whether the account details are still on their first load (a slow start with no copy on the phone).
     profileStatus: useAuth().profileStatus,
+    // The app language's own name, for the Language row (design-worldwide §2.3).
+    language: useI18n().language.own,
   };
 }
 type RowState = ReturnType<typeof useRowState>;
@@ -134,12 +136,24 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'units',
     section: 'general',
     icon: 'barbell-outline',
-    title: 'Workouts and units',
+    title: 'Units and formats',
     subtitle: (c) => `${UNITS[c.settings.units]} · ${LENGTHS[c.settings.lengths]}`,
     href: '/settings/units',
   },
 
-  { id: 'language', planned: 'WP0b: Language, above Appearance (design-worldwide §2.3)' },
+  {
+    id: 'language',
+    section: 'general',
+    icon: 'language-outline',
+    // Read when the page draws, in the language on screen (design-worldwide §2.3).
+    get title() {
+      return t('language.settings.row');
+    },
+    // The language on screen, by its own name.
+    subtitle: (c) => c.language,
+    href: '/settings/language',
+    testID: 'settings-language',
+  },
 
   {
     id: 'appearance',

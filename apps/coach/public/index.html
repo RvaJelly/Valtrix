@@ -20,7 +20,8 @@
     <link rel="preload" href="/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ChakraPetch-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ChakraPetch-Bold.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- The page and splash follow the theme saved on this device, so a light theme never starts navy. -->
+    <!-- The page and splash follow the theme saved on this device, so a light theme never starts navy, and the
+         page takes the saved language's lang and dir. -->
     <script>
       (function () {
         try {
@@ -29,6 +30,23 @@
             s.appearance === 'light' ||
             (s.appearance === 'system' && window.matchMedia('(prefers-color-scheme: light)').matches);
           if (light) document.documentElement.setAttribute('data-scheme', 'light');
+        } catch (e) {}
+        // The language saved on this device sets lang and dir before the first paint (design-worldwide §9.1), with
+        // the right-to-left rule of i18n/core/bidi.ts dirOf.
+        try {
+          var l = JSON.parse(localStorage.getItem('voltrix.language') || 'null');
+          var code = l && typeof l.locale === 'string' && /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(l.locale) ? l.locale : null;
+          if (code) {
+            var parts = code.split('-');
+            var script = parts.length > 1 && parts[1].length === 4 ? parts[1] : null;
+            var rtl =
+              code === 'ar-XB' ||
+              (script
+                ? /^(Adlm|Arab|Aran|Hebr|Mand|Mend|Nkoo|Rohg|Samr|Syrc|Thaa|Yezi)$/.test(script)
+                : /^(ar|arc|ckb|dv|fa|he|iw|ks|lrc|mzn|nqo|ps|sd|syr|ug|ur|yi)$/.test(parts[0]));
+            document.documentElement.lang = code;
+            document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+          }
         } catch (e) {}
       })();
     </script>

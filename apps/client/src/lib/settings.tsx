@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { DarkTheme, DefaultTheme, ThemeProvider, useNavigationContainerRef } from 'expo-router';
+import { DarkTheme, DefaultTheme, LocaleProvider, ThemeProvider, useNavigationContainerRef } from 'expo-router';
 import {
   createContext,
   use,
@@ -13,6 +13,7 @@ import {
 import { Appearance, useColorScheme, type ColorSchemeName } from 'react-native';
 
 import { ACCENTS, applyTheme, Colors, type AccentName, type Scheme } from '@/constants/theme';
+import { useI18n } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { DEFAULT_REMINDER, REMINDER_OPTIONS } from '@/lib/reminders';
 import { supabase } from '@/lib/supabase';
@@ -100,11 +101,13 @@ function schemeFor(settings: Settings, phoneScheme: ColorSchemeName | null | und
 // back so the client stays where they were.
 export function SettingsProvider({ children }: PropsWithChildren) {
   const { profile, profileStatus } = useAuth();
+  const language = useI18n();
   const [settings, setSettings] = useState<Settings>(DEFAULTS);
   const [ready, setReady] = useState(false);
   const phoneScheme = useColorScheme();
   const scheme = schemeFor(settings, phoneScheme);
-  const themeKey = `${scheme}-${settings.accent}`;
+  // A change of language or formats redraws every screen too, the same way (design-worldwide §2.6).
+  const themeKey = `${scheme}-${settings.accent}-${language.key}`;
   const navigation = useNavigationContainerRef();
   // The theme the screens are drawn with, and the screens that were open when it changed.
   const [applied, setApplied] = useState<{ key: string; navState: ReturnType<typeof navigation.getRootState> | null }>({
@@ -208,10 +211,14 @@ export function SettingsProvider({ children }: PropsWithChildren) {
   };
 
   return (
-    <SettingsContext value={{ settings, ready, update }}>
+    // Ready once the language is read too, so the first screen is drawn in it (design-worldwide §1.12).
+    <SettingsContext value={{ settings, ready: ready && language.ready, update }}>
       <ThemeProvider value={navTheme}>
-        {/* The key redraws every screen with the new palette. */}
-        <ThemeKeyed key={applied.key}>{children}</ThemeKeyed>
+        {/* React Navigation's direction: the header's back arrow and the sidebar follow the language (§5.2). */}
+        <LocaleProvider direction={language.dir}>
+          {/* The key redraws every screen with the new palette, language or formats. */}
+          <ThemeKeyed key={applied.key}>{children}</ThemeKeyed>
+        </LocaleProvider>
       </ThemeProvider>
     </SettingsContext>
   );

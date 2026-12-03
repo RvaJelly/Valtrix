@@ -4,6 +4,7 @@ import { Platform, useWindowDimensions } from 'react-native';
 
 import { PushAskHost, PushNotes } from '@/components/push-ask';
 import { Colors, Fonts, Layout } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useFresh } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { ChatProvider } from '@/lib/chat-live';
@@ -66,6 +67,7 @@ export default function AppLayout() {
             <Stack.Screen name="settings/profile" options={{ title: 'Profile' }} />
             <Stack.Screen name="settings/notifications" options={{ title: 'Notifications' }} />
             <Stack.Screen name="settings/units" options={{ title: 'Workouts and units' }} />
+            <Stack.Screen name="settings/language" options={{ title: t('language.settings.title') }} />
             <Stack.Screen name="settings/appearance" options={{ title: 'Appearance' }} />
             <Stack.Screen name="settings/privacy" options={{ title: 'Privacy and blocked people' }} />
             <Stack.Screen name="settings/account" options={{ title: 'Account and password' }} />

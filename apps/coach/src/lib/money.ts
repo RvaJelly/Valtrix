@@ -1,102 +1,106 @@
-// Money in Voltrix Coach: whole cents everywhere, shown as "R400", "R1 250" or "R1 250.50" (a
-// space that never breaks between thousands, cents only when they aren't whole). Clients never
-// see prices. Pure: no runtime imports, so the unit checks can load it as it is.
+// Money in Voltrix Coach: whole cents everywhere, shown in the viewer's format locale with CLDR's currency patterns,
+// symbols and names (design-worldwide 4.5): in English with region ZA "R400", "R1 250" or "R1 250.50" as before (a
+// space that never breaks between thousands, cents only when they aren't whole). Clients never see prices.
+
+import { textOps, type TextTables } from '@/i18n/generated/core/index';
+import tables from '@/i18n/generated/data/text-tables.json';
+import { fmt, t } from '@/i18n/runtime';
+import { numberMarks } from '@/lib/format';
 
 export type Currency = { code: string; name: string; symbol: string };
 
-// South African rand first, then the currencies trainers near and far use most.
-export const CURRENCIES: Currency[] = [
-  { code: 'ZAR', name: 'South African rand', symbol: 'R' },
-  { code: 'NAD', name: 'Namibian dollar', symbol: 'N$' },
-  { code: 'BWP', name: 'Botswana pula', symbol: 'P' },
-  { code: 'USD', name: 'US dollar', symbol: '$' },
-  { code: 'GBP', name: 'British pound', symbol: '£' },
-  { code: 'EUR', name: 'Euro', symbol: '€' },
-  { code: 'AUD', name: 'Australian dollar', symbol: 'A$' },
-  { code: 'NZD', name: 'New Zealand dollar', symbol: 'NZ$' },
-  { code: 'CAD', name: 'Canadian dollar', symbol: 'C$' },
-  { code: 'KES', name: 'Kenyan shilling', symbol: 'KSh ' },
-  { code: 'NGN', name: 'Nigerian naira', symbol: '₦' },
-  { code: 'AED', name: 'UAE dirham', symbol: 'AED ' },
-];
+// South African rand first, then the currencies trainers near and far use most. All twelve have two minor digits in
+// CLDR, and NGN keeps two (decision 22).
+const CODES = ['ZAR', 'NAD', 'BWP', 'USD', 'GBP', 'EUR', 'AUD', 'NZD', 'CAD', 'KES', 'NGN', 'AED'];
 
-// The words for an amount read aloud: "1 250 rand", "80 dollars".
-const SPOKEN: Record<string, [string, string]> = {
-  ZAR: ['rand', 'rand'],
-  NAD: ['Namibian dollar', 'Namibian dollars'],
-  BWP: ['pula', 'pula'],
-  USD: ['dollar', 'dollars'],
-  GBP: ['pound', 'pounds'],
-  EUR: ['euro', 'euros'],
-  AUD: ['Australian dollar', 'Australian dollars'],
-  NZD: ['New Zealand dollar', 'New Zealand dollars'],
-  CAD: ['Canadian dollar', 'Canadian dollars'],
-  KES: ['shilling', 'shillings'],
-  NGN: ['naira', 'naira'],
-  AED: ['dirham', 'dirhams'],
-};
-
-const NBSP = ' ';
 export const MAX_PRICE_CENTS = 10_000_000;
 
+const text = textOps(tables as unknown as TextTables);
+const BIDI_MARKS = /[‎‏؜⁦-⁩]/g;
+
+// A currency's name and symbol are read when shown, so they follow the language and region on screen.
+function currency(code: string): Currency {
+  return {
+    code,
+    // The name for one of it, as a sentence names it ("Owed in South African rand"): CLDR's, else the code.
+    get name() {
+      return fmt().currencyName(code, 1);
+    },
+    // The symbol as amounts show it, with the space that separates it from the number ("R", "KSh ").
+    get symbol() {
+      const f = fmt();
+      const zero = f.number(0);
+      return f.money(0, code).replace(BIDI_MARKS, '').replace(zero, '').replace(/[  ]/g, ' ');
+    },
+  };
+}
+
+export const CURRENCIES: Currency[] = CODES.map(currency);
+
 export function currencyOf(code: string): Currency {
-  return CURRENCIES.find((c) => c.code === code) ?? { code, name: code, symbol: `${code} ` };
+  return CURRENCIES.find((c) => c.code === code) ?? currency(code);
 }
 
 export function currencySymbol(code: string): string {
   return currencyOf(code).symbol.trim();
 }
 
-function thousands(whole: number) {
-  return String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
-}
-
-// The amount without a symbol: "1 250", "1 250.50".
-function amount(cents: number) {
-  const value = Math.round(Math.abs(cents));
-  const whole = Math.floor(value / 100);
-  const rest = value % 100;
-  return `${cents < 0 ? '−' : ''}${thousands(whole)}${rest ? `.${String(rest).padStart(2, '0')}` : ''}`;
+// The amount without a symbol, as a field or a screen reader takes it: "1 250", "1 250.50".
+function amount(cents: number): string {
+  const whole = Math.round(cents);
+  const digits = whole % 100 === 0 ? 0 : 2;
+  return fmt().number(whole / 100, 'decimal', { min: digits, max: digits });
 }
 
 // "R400", "R1 250", "R1 250.50", "$80"; an unknown code goes first: "XYZ 5".
 export function formatMoney(cents: number, currency: string): string {
-  const symbol = currencyOf(currency).symbol.replace(/ $/, NBSP);
-  return `${symbol}${amount(cents)}`;
+  return fmt().money(cents, currency);
 }
 
-// What a screen reader says: "1 250 rand", "80 dollars", else "5 XYZ".
+// What a screen reader says: "1 250 South African rand", "80 US dollars", else "5 XYZ".
 export function spokenMoney(cents: number, currency: string): string {
-  const words = SPOKEN[currency];
-  const n = amount(cents).replace(new RegExp(NBSP, 'g'), ' ');
-  if (!words) return `${n} ${currency}`;
-  return `${n} ${Math.round(cents) === 100 ? words[0] : words[1]}`;
+  return t.plain('format.app.money.spoken', {
+    amount: amount(cents),
+    currency: fmt().currencyName(currency, Math.round(cents) / 100),
+  });
 }
 
 // A typed price: "400", "400.5", "400,50", "1 250", "R1 250", "1,250.00". Empty is no price (null).
-// `currency` names the symbol in the "too much" message.
-export function parseMoney(text: string, currency = 'ZAR'): { cents: number | null; error: string | null } {
-  let s = text.trim().replace(/[\s ]/g, '');
+// `currency` names the symbol in the "too much" message. Digits and marks of any script are read first (Arabic
+// "٤٠٠٫٥٠", full-width "４００"), as parseNumber reads them (design-worldwide 4.4, 4.5).
+export function parseMoney(typed: string, currency = 'ZAR'): { cents: number | null; error: string | null } {
+  let s = text.plain(typed).replace(BIDI_MARKS, '').trim().replace(/\s/g, '');
   if (!s) return { cents: null, error: null };
-  const symbol = currencySymbol(currency);
-  // A leading symbol or code ("R", "$", "ZAR", "KSh").
-  for (const lead of [currency, symbol, ...CURRENCIES.map((c) => c.symbol.trim())]) {
-    if (lead && s.toUpperCase().startsWith(lead.toUpperCase())) {
+  // A symbol or code before or after the amount ("R", "$", "ZAR", "KSh", "400 €").
+  const leads = [currency, currencySymbol(currency), ...CURRENCIES.map((c) => c.symbol.trim())]
+    .map((x) => x.replace(/\s/g, ''))
+    .filter((x) => x && !/\d/.test(x));
+  for (const lead of leads) {
+    if (s.toUpperCase().startsWith(lead.toUpperCase())) {
       s = s.slice(lead.length);
       break;
     }
+    if (s.toUpperCase().endsWith(lead.toUpperCase())) {
+      s = s.slice(0, -lead.length);
+      break;
+    }
   }
-  const tooMuch = { cents: null, error: `Enter up to ${formatMoney(MAX_PRICE_CENTS, currency)}.` };
-  const unclear = { cents: null, error: 'Enter a price like 400 or 450.50.' };
+  const tooMuch = { cents: null, error: t('format.app.money.tooMuch', { max: formatMoney(MAX_PRICE_CENTS, currency) }) };
+  const unclear = { cents: null, error: t('format.app.money.unclear', { whole: moneyInput(40000), cents: moneyInput(45050) }) };
+  // The locale's own marks: the Arabic decimal mark and any decimal or group mark that is not "." or ",".
+  const { decimal, group } = numberMarks();
+  s = s.replace(/٫/g, '.').replace(/٬/g, '');
+  if (decimal && decimal !== '.' && decimal !== ',') s = s.split(decimal).join('.');
+  if (group && group !== '.' && group !== ',') s = s.split(group).join('');
   if (!/^[0-9.,]+$/.test(s)) return unclear;
   const marks = s.replace(/[0-9]/g, '');
   let normal = s;
   if (marks.includes('.') && marks.includes(',')) {
     // Both: the last one is the decimal mark, the other separates thousands.
-    const decimal = s.lastIndexOf('.') > s.lastIndexOf(',') ? '.' : ',';
-    const other = decimal === '.' ? ',' : '.';
+    const last = s.lastIndexOf('.') > s.lastIndexOf(',') ? '.' : ',';
+    const other = last === '.' ? ',' : '.';
     normal = s.split(other).join('');
-    if (decimal === ',') normal = normal.replace(',', '.');
+    if (last === ',') normal = normal.replace(',', '.');
   } else if (marks.length) {
     const mark = marks[0];
     if (marks.length > 1) {
@@ -106,8 +110,9 @@ export function parseMoney(text: string, currency = 'ZAR'): { cents: number | nu
       else return unclear;
     } else {
       const [whole, part] = s.split(mark);
-      // "1,250" is a thousand and more; "400,50" and "400.5" are cents.
-      if (mark === ',' && part.length === 3 && whole.length > 0) normal = whole + part;
+      // "1,250" is a thousand and more, and so is "1.250" where "." groups thousands (German); "400,50" and "400.5"
+      // are cents.
+      if ((mark === ',' || mark === group) && part.length === 3 && whole.length > 0) normal = whole + part;
       else normal = `${whole}.${part}`;
     }
   }
@@ -121,13 +126,11 @@ export function parseMoney(text: string, currency = 'ZAR'): { cents: number | nu
   return { cents, error: null };
 }
 
-// What goes back into a price field: "400", "1250.50". Never with a space.
+// What goes back into a price field: "400", "1 250.50", in the format locale's marks and digits. Thousands are
+// grouped as amounts read everywhere else ("2 000"), with a plain space in a field; parseMoney ignores it.
 export function moneyInput(cents: number | null): string {
   if (cents == null) return '';
-  // Thousands grouped with a space, as amounts read everywhere else ("2 000"); parseMoney ignores it.
-  const whole = String(Math.floor(cents / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  const rest = cents % 100;
-  return rest ? `${whole}.${String(rest).padStart(2, '0')}` : whole;
+  return amount(cents).replace(/[  ]/g, ' ');
 }
 
 // The price a new booking gets: the client's own, else the usual one.
@@ -142,5 +145,5 @@ export function priceFor(
 // "R400", or "Free" for 0, in rows; totals show R0 through formatMoney.
 export function priceLabel(cents: number | null, currency: string): string | null {
   if (cents == null) return null;
-  return cents === 0 ? 'Free' : formatMoney(cents, currency);
+  return cents === 0 ? t('format.app.money.free') : formatMoney(cents, currency);
 }

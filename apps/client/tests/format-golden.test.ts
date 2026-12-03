@@ -3,8 +3,9 @@
 //
 // English in region ZA gives today's outputs byte for byte (PLAN F5, design-worldwide 4.1): each row is a helper, its
 // arguments and what the code before Release C returned, recorded in F5's first commit with the phone's clock in
-// Africa/Johannesburg (and the clock at the row's fourth field, when it has one). A deliberate change of English is
-// listed in CHANGED with its reason and its entry in docs/worldwide/english-changes/f5.json; nothing else may differ.
+// Africa/Johannesburg (and the clock at the row's fourth field, when it has one). A deliberate change, one the design
+// asks for, is listed in CHANGED with what the helper gives now and why; a change that shows on a screen of the
+// harness is in docs/worldwide/english-changes/f5.json too. Nothing else may differ.
 import assert from 'node:assert/strict';
 import { mock, test } from 'node:test';
 
@@ -34,11 +35,17 @@ function plain(x: unknown): unknown {
   return x;
 }
 
+// Fields a helper gained in Release C, compared on their own (design-worldwide 4.7: zonedParts says whether the
+// zone's clock was exact).
+const ADDED: Record<string, string[]> = { 'zones.zonedParts': ['exact'] };
+
 function run([name, args, , now]: Row): unknown {
   if (now) mock.timers.setTime(Date.parse(now));
   const [mod, fn] = name.split('.');
   const value = MODULES[mod][fn];
-  return args === null ? value : (value as (...a: unknown[]) => unknown)(...args);
+  const got = args === null ? value : (value as (...a: unknown[]) => unknown)(...args);
+  if (!ADDED[name] || !got || typeof got !== 'object') return got;
+  return Object.fromEntries(Object.entries(got).filter(([k]) => !ADDED[name].includes(k)));
 }
 
 const GOLDEN: Row[] = [
@@ -850,8 +857,15 @@ const GOLDEN: Row[] = [
   ['zones.deviceZone', [], 'Africa/Johannesburg'],
 ];
 
-// Deliberate changes of English, each with its reason (design-worldwide 4, english-changes/f5.json).
-const CHANGED: Change[] = [];
+// Deliberate changes, each with what the helper gives now and why.
+const CHANGED: Change[] = [
+  { name: 'units.parseNumber', args: ['1 250'], after: 1250, why: 'Typed numbers are read as design-worldwide 4.4 says: spaces between digit groups, both marks, every script\'s digits and full-width forms.' },
+  { name: 'units.parseNumber', args: ['1,250.5'], after: 1250.5, why: 'Typed numbers are read as design-worldwide 4.4 says: spaces between digit groups, both marks, every script\'s digits and full-width forms.' },
+  { name: 'units.parseNumber', args: ['\u0666\u0662'], after: 62, why: 'Typed numbers are read as design-worldwide 4.4 says: spaces between digit groups, both marks, every script\'s digits and full-width forms.' },
+  { name: 'units.parseNumber', args: ['\uff11\uff12\uff0e\uff15'], after: 12.5, why: 'Typed numbers are read as design-worldwide 4.4 says: spaces between digit groups, both marks, every script\'s digits and full-width forms.' },
+  { name: 'units.parseNumber', args: ['1\u00a0250'], after: 1250, why: 'Typed numbers are read as design-worldwide 4.4 says: spaces between digit groups, both marks, every script\'s digits and full-width forms.' },
+  { name: 'zones.zoneCity', args: ['Asia/Calcutta'], after: 'Kolkata', why: 'Zone names are CLDR\'s city names (design-worldwide 4.7); CLDR names Asia/Calcutta after Kolkata.' },
+];
 
 const same = (a: unknown, b: unknown) => JSON.stringify(plain(a)) === JSON.stringify(plain(b));
 
@@ -868,5 +882,12 @@ test('lib/format.ts, lib/units.ts and lib/zones.ts give today’s English in reg
 
 test('every deliberate change names a recorded row', () => {
   for (const c of CHANGED) assert.ok(GOLDEN.some((r) => r[0] === c.name && same(r[1], c.args)), `${c.name}: no such row`);
+});
+
+test('zonedParts says whether the zone’s clock was exact', () => {
+  for (const row of GOLDEN.filter((r) => r[0] === 'zones.zonedParts')) {
+    const [at, zone] = row[1] as [Date, string];
+    assert.equal(zones.zonedParts(at, zone).exact, zone !== 'Not/AZone', `${zone} at ${at.toISOString()}`);
+  }
 });
 

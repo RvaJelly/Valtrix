@@ -1,0 +1,322 @@
+{
+  "time.midnight": {
+    "text": "midnight",
+    "translate": false,
+    "note": "The time 00:00 on a 12-hour clock, which Voltrix writes as a word in English only (in a list of hours: “10:00 PM–midnight”). Other languages show the time.",
+    "fit": "chip"
+  },
+  "ago.justNow": {
+    "text": "just now",
+    "note": "When something happened less than a minute ago, under a notice or a message. Older times come from CLDR (“5 min ago”, “yesterday”). Lower case, as the other times.",
+    "fit": "chip"
+  },
+  "ago.onDay": {
+    "text": "on {date, date, dayMonthShort}",
+    "note": "When something happened more than a week ago, under a notice or a message: “on 2 Oct”. Lower case, as the other times (“5 min ago”, “yesterday”).",
+    "fit": "chip"
+  },
+  "day.today": {
+    "text": "Today",
+    "note": "A day's title, as a heading over a day's sessions, meals or messages, or a day in a list.",
+    "fit": "row"
+  },
+  "day.yesterday": {
+    "text": "Yesterday",
+    "note": "A day's title, as a heading over a day's sessions, meals or messages, or a day in a list.",
+    "fit": "row"
+  },
+  "day.tomorrow": {
+    "text": "Tomorrow",
+    "note": "A day's title, as a heading over a day's sessions, meals or messages, or a day in a list.",
+    "fit": "row"
+  },
+  "sleep.notLogged": {
+    "text": "Not logged",
+    "note": "In place of a night's sleep that was not written down, where hours of sleep show.",
+    "fit": "chip"
+  },
+  "weight.written": {
+    "text": "{weight} {unit, select, kg {kg} other {lb}}",
+    "args": { "weight": "text", "unit": { "code": ["kg", "lb"] } },
+    "note": "A weight the trainer wrote for an exercise, as they wrote it ({weight}: “40”, “20-25”), with its unit: kilograms (kg) or pounds (lb). Use your language's short unit words.",
+    "fit": "chip"
+  },
+  "weight.about": {
+    "text": "≈ {amount, number} {unit, select, kg {kg} other {lb}}",
+    "args": { "unit": { "code": ["kg", "lb"] } },
+    "note": "Under a weight the trainer wrote in other units: about how much it is in the client's units (“≈ 88 lb”). Use your language's short unit words.",
+    "fit": "chip"
+  },
+  "weight.aboutRange": {
+    "text": "≈ {low, number}–{high, number} {unit, select, kg {kg} other {lb}}",
+    "args": { "unit": { "code": ["kg", "lb"] } },
+    "note": "Under a range of weights the trainer wrote in other units: about how much it is in the client's units (“≈ 44–55 lb”). Use your language's short unit words.",
+    "fit": "chip"
+  },
+  "units.kg": {
+    "text": "Kilograms",
+    "note": "A choice in Settings, Units and formats: weights in kilograms. Whole words, so the choice fits at large text sizes.",
+    "fit": "button"
+  },
+  "units.lb": {
+    "text": "Pounds",
+    "note": "A choice in Settings, Units and formats: weights in pounds. Whole words, so the choice fits at large text sizes.",
+    "fit": "button"
+  },
+  "lengths.cm": {
+    "text": "Centimetres",
+    "note": "A choice in Settings, Units and formats: body measurements in centimetres.",
+    "fit": "button"
+  },
+  "lengths.in": {
+    "text": "Inches",
+    "note": "A choice in Settings, Units and formats: body measurements in inches.",
+    "fit": "button"
+  },
+  "money.spoken": {
+    "text": "{amount} {currency}",
+    "args": { "amount": "text", "currency": "name" },
+    "note": "What a screen reader says for an amount of money: {amount} is the number (“1 250”), {currency} the currency's name in the form for that number (“South African rand”, “US dollars”). Put them in your language's order.",
+    "fit": "body"
+  },
+  "money.tooMuch": {
+    "text": "Enter up to {max}.",
+    "args": { "max": "text" },
+    "note": "Under a price field when the price is too high. {max} is the highest price, with its currency (“R100 000”).",
+    "fit": "body"
+  },
+  "money.unclear": {
+    "text": "Enter a price like {whole} or {cents}.",
+    "args": { "whole": "text", "cents": "text" },
+    "note": "Under a price field when what was typed is not a price. {whole} and {cents} are two example prices as a field shows them (“400”, “450.50”).",
+    "fit": "body"
+  },
+  "money.free": {
+    "text": "Free",
+    "note": "In place of a session's price when it costs nothing.",
+    "fit": "chip"
+  },
+  "hours.tooMany": {
+    "text": "{max, plural, one {Keep to # set of hours.} other {Keep to # sets of hours.}}",
+    "note": "Under the booking hours when the trainer added more ranges of hours than Voltrix keeps ({max}).",
+    "fit": "body"
+  },
+  "hours.noDay": {
+    "text": "Pick a day for these hours.",
+    "note": "Under a range of booking hours that has no day of the week.",
+    "fit": "body"
+  },
+  "hours.badTime": {
+    "text": "Pick times on the hour, or every {step, plural, one {minute} other {# minutes}}.",
+    "note": "Under a range of booking hours whose start or end is not on a step of {step} minutes.",
+    "fit": "body"
+  },
+  "hours.endFirst": {
+    "text": "End after it starts.",
+    "note": "Under a range of booking hours whose end is before its start.",
+    "fit": "body"
+  },
+  "hours.overlap": {
+    "text": "{from} to {to} overlaps {otherFrom} to {otherTo}.",
+    "args": { "from": "text", "to": "text", "otherFrom": "text", "otherTo": "text" },
+    "note": "Under the booking hours when two ranges on one day overlap. Each argument is a time (“06:00”, “6:00 AM”).",
+    "fit": "body"
+  },
+  "hours.closed": {
+    "text": "Closed",
+    "note": "A day with no booking hours, in the list of the week's hours.",
+    "fit": "chip"
+  },
+  "hours.closedEveryDay": {
+    "text": "Closed every day",
+    "note": "The week's booking hours in one line, when no day has any.",
+    "fit": "row"
+  },
+  "duration.weeks": {
+    "text": "{count, plural, one {# week} other {# weeks}}",
+    "note": "A length of time in the booking rules, as how far ahead clients can book (“2 weeks”).",
+    "fit": "chip"
+  },
+  "duration.days": {
+    "text": "{count, plural, one {# day} other {# days}}",
+    "note": "A length of time in the booking rules, as how far ahead clients can book (“3 days”).",
+    "fit": "chip"
+  },
+  "duration.hours": {
+    "text": "{count, plural, one {# hour} other {# hours}}",
+    "note": "A length of time in the booking rules, as how long before a session clients can cancel (“12 hours”).",
+    "fit": "chip"
+  },
+  "duration.minutes": {
+    "text": "{count, plural, one {# min} other {# min}}",
+    "note": "A length of time in the booking rules, in minutes (“30 min”). The short word for minutes.",
+    "fit": "chip"
+  },
+  "page.example": {
+    "text": "{date} · {time} · {number} · {weight}",
+    "args": { "date": "text", "time": "text", "number": "text", "weight": "text" },
+    "note": "At the top of Units and formats: a date, a time, a number and a weight as the app will show them with the choices below. Keep the four in an order that reads well in your language.",
+    "fit": "body"
+  },
+  "page.kept": {
+    "text": "Kept as before this update. Choose Automatic to follow your phone.",
+    "note": "At the top of Units and formats, for someone who used Voltrix before this update: the formats below were kept as they were. Automatic is the choice of that name below.",
+    "fit": "body"
+  },
+  "page.region": {
+    "text": "Region",
+    "note": "Title of a part of Units and formats: the region whose formats dates, times and numbers follow.",
+    "fit": "header"
+  },
+  "page.regionSearch": {
+    "text": "Search regions",
+    "note": "Placeholder of the search field above the list of regions; also what screen readers say for the field.",
+    "fit": "row"
+  },
+  "page.regionNone": {
+    "text": "No region matches “{query}”.",
+    "args": { "query": "text" },
+    "note": "Shown when the search finds no region. {query} is what the person typed.",
+    "fit": "body"
+  },
+  "page.automatic": {
+    "text": "Automatic",
+    "note": "A choice in Units and formats: follow the phone (and the language) instead of a fixed choice.",
+    "fit": "button"
+  },
+  "page.automaticRegion": {
+    "text": "Automatic ({region})",
+    "args": { "region": "name" },
+    "note": "The region row in Units and formats while the region follows the phone: {region} is the region it gives now (“South Africa”).",
+    "fit": "row"
+  },
+  "page.time": {
+    "text": "Time",
+    "note": "Title of a part of Units and formats: the 24-hour or 12-hour clock.",
+    "fit": "header"
+  },
+  "page.h23": {
+    "text": "24-hour",
+    "note": "A choice in Units and formats: times on a 24-hour clock (18:00).",
+    "fit": "button"
+  },
+  "page.h12": {
+    "text": "12-hour",
+    "note": "A choice in Units and formats: times on a 12-hour clock (6:00 PM).",
+    "fit": "button"
+  },
+  "page.firstDay": {
+    "text": "First day of the week",
+    "note": "Title of a part of Units and formats: the day weeks start on in calendars and week strips.",
+    "fit": "header"
+  },
+  "page.digits": {
+    "text": "Digits",
+    "note": "Title of a part of Units and formats, shown only for languages with their own digits: your language's digits, or 0–9.",
+    "fit": "header"
+  },
+  "page.weights": {
+    "text": "Weights",
+    "note": "Title of a part of Units and formats: kilograms or pounds.",
+    "fit": "header"
+  },
+  "page.weightsNote": {
+    "text": "Weights you already wrote keep their unit.",
+    "note": "Under the choice of kilograms or pounds in Voltrix Coach: weights the trainer wrote in exercises stay in the unit they were written in.",
+    "fit": "body"
+  },
+  "page.lengths": {
+    "text": "Body measurements",
+    "note": "Title of a part of Units and formats: centimetres or inches.",
+    "fit": "header"
+  },
+  "page.lengthsNote": {
+    "text": "Your clients’ progress shows in these units.",
+    "note": "Under the choice of centimetres or inches in Voltrix Coach.",
+    "fit": "body"
+  },
+  "zone.title": {
+    "text": "Time zone",
+    "note": "Title of the sheet where the trainer chooses their time zone.",
+    "fit": "header"
+  },
+  "zone.usePhone": {
+    "text": "Use this phone’s time zone ({city})",
+    "args": { "city": "name" },
+    "note": "First row of the time zone sheet when the phone is in another time zone: chooses it. {city} names the zone (“Johannesburg”).",
+    "fit": "row"
+  },
+  "zone.search": {
+    "text": "Search for a city",
+    "note": "Placeholder of the search field in the time zone sheet; time zones are named after cities.",
+    "fit": "row"
+  },
+  "zone.none": {
+    "text": "No time zone matches “{query}”. Try the nearest big city.",
+    "args": { "query": "text" },
+    "note": "Shown when the search in the time zone sheet finds nothing. {query} is what the person typed.",
+    "fit": "body"
+  },
+  "zone.note": {
+    "text": "Your hours and repeat bookings follow this time zone. Your phone’s time zone doesn’t change it.",
+    "note": "Under the list of the time zone sheet.",
+    "fit": "body"
+  },
+  "zone.phoneClock": {
+    "text": "Times on this phone’s clock",
+    "note": "Shown where times should be on another time zone's clock but this phone cannot work that clock out, so they are on the phone's own clock.",
+    "fit": "row"
+  },
+  "check.title": {
+    "text": "Format checks",
+    "note": "Title of a page only test builds have: it checks dates, times and numbers on this phone against known answers.",
+    "fit": "header"
+  },
+  "check.summary": {
+    "text": "{passed, number} of {total, number} passed",
+    "note": "At the top of the format checks page in test builds: how many checks gave the known answer.",
+    "fit": "row"
+  },
+  "check.skipped": {
+    "text": "{count, plural, one {# check needs a language this build does not have} other {# checks need a language this build does not have}}",
+    "note": "On the format checks page in test builds: checks whose language is not in this build, so they did not run.",
+    "fit": "body"
+  },
+  "check.zones": {
+    "text": "Time zones",
+    "note": "Title of a part of the format checks page in test builds: the clock in other time zones.",
+    "fit": "header"
+  },
+  "check.vectors": {
+    "text": "Dates, times and numbers",
+    "note": "Title of a part of the format checks page in test builds.",
+    "fit": "header"
+  },
+  "check.pass": {
+    "text": "Pass",
+    "note": "A check on the format checks page (test builds) that gave the known answer.",
+    "fit": "chip"
+  },
+  "check.fail": {
+    "text": "Fail",
+    "note": "A check on the format checks page (test builds) that did not give the known answer.",
+    "fit": "chip"
+  },
+  "check.notRun": {
+    "text": "Not run",
+    "note": "A check on the format checks page (test builds) whose language is not in this build.",
+    "fit": "chip"
+  },
+  "check.expected": {
+    "text": "Expected {text}",
+    "args": { "text": "text" },
+    "note": "Under a check that failed on the format checks page (test builds): the known answer.",
+    "fit": "body"
+  },
+  "check.got": {
+    "text": "Got {text}",
+    "args": { "text": "text" },
+    "note": "Under a check that failed on the format checks page (test builds): what this phone gave.",
+    "fit": "body"
+  }
+}

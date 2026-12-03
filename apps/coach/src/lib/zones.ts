@@ -1,7 +1,14 @@
 // Time zones, the same file in Voltrix and Voltrix Coach. The database keeps the trainer's zone and
 // answers times on the trainer's clock itself; the apps only compare zones and name them, and work
-// out a day and time on a zone's clock for the booking form's words. Pure: no runtime imports, so the
-// unit checks can load it as it is.
+// out a day and time on a zone's clock for the booking form's words.
+//
+// A zone's name is CLDR's city in the person's language, else the city part of its id in English
+// (design-worldwide 4.7). The list of zones is zones.json (generated/data), which every phone has, whether or not its
+// Intl can list zones. A clock in another zone still needs Intl with timeZone; zoneWorks() says whether it gives the
+// right wall clock on this phone, and zonedParts() says when it fell back to the phone's own clock.
+
+import zoneData from '@/i18n/generated/data/zones.json';
+import { fmt } from '@/i18n/runtime';
 
 export const HOME_ZONE = 'Africa/Johannesburg';
 
@@ -24,6 +31,11 @@ export const COMMON_ZONES: string[] = [
 
 const DAY_MS = 86_400_000;
 const two = (n: number) => String(n).padStart(2, '0');
+
+type ZoneTable = { zones: Record<string, { offsets?: number[] }>; aliases?: Record<string, string> };
+const ZONES = zoneData as unknown as ZoneTable;
+// The two instants zones.json gives each zone's offset at (minutes east of UTC): mid-January and mid-July 2026.
+const KNOWN_INSTANTS = [Date.UTC(2026, 0, 15, 12), Date.UTC(2026, 6, 15, 12)];
 
 // The phone's own zone ('Africa/Johannesburg'), or null when the phone can't say.
 export function deviceZone(): string | null {
@@ -80,29 +92,26 @@ export function sameZone(a: string | null, b: string | null): boolean {
   return true;
 }
 
-// The place a zone is named after: 'Africa/Johannesburg' → 'Johannesburg',
-// 'America/New_York' → 'New York', 'America/Argentina/Buenos_Aires' → 'Buenos Aires'.
+// The place a zone is named after, in the person's language where CLDR names it: 'Africa/Johannesburg' →
+// 'Johannesburg', 'America/New_York' → 'New York', 'America/Argentina/Buenos_Aires' → 'Buenos Aires'.
 export function zoneCity(zone: string): string {
+  const named = fmt().zoneCity(zone);
+  if (named) return named;
   const last = zone.split('/').pop() ?? zone;
   return last.replace(/_/g, ' ');
 }
 
-// Every zone this phone knows, or the short list when it can't list them.
+// Every zone Voltrix knows (zones.json), whether or not this phone's Intl can list them.
 export function allZones(): string[] {
-  try {
-    const supported = (Intl as unknown as { supportedValuesOf?: (key: string) => string[] }).supportedValuesOf;
-    const list = typeof supported === 'function' ? supported('timeZone') : null;
-    if (list && list.length) return list;
-  } catch {
-    // Older engines: the short list below.
-  }
-  return [...COMMON_ZONES];
+  const listed = Object.keys(ZONES.zones ?? {});
+  return listed.length ? listed : [...COMMON_ZONES];
 }
 
 // The day ('2026-10-13'), time ('07:00') and weekday (Monday 1 … Sunday 7) of an instant on a zone's
-// clock; the phone's clock when this phone can't work out the zone's.
-export function zonedParts(at: Date, zone: string): { day: string; time: string; weekday: number } {
-  const c = wallClock(at, zone) ?? {
+// clock; the phone's clock when this phone can't work out the zone's, and then `exact` is false.
+export function zonedParts(at: Date, zone: string): { day: string; time: string; weekday: number; exact: boolean } {
+  const zoned = wallClock(at, zone);
+  const c = zoned ?? {
     y: at.getFullYear(),
     m: at.getMonth() + 1,
     d: at.getDate(),
@@ -110,7 +119,35 @@ export function zonedParts(at: Date, zone: string): { day: string; time: string;
     min: at.getMinutes(),
   };
   const weekday = ((new Date(Date.UTC(c.y, c.m - 1, c.d)).getUTCDay() + 6) % 7) + 1;
-  return { day: `${c.y}-${two(c.m)}-${two(c.d)}`, time: `${two(c.h)}:${two(c.min)}`, weekday };
+  return { day: `${c.y}-${two(c.m)}-${two(c.d)}`, time: `${two(c.h)}:${two(c.min)}`, weekday, exact: zoned !== null };
+}
+
+// Whether this phone gives the right wall clock in another zone (design-worldwide 4.7): Johannesburg and New York at
+// mid-January and mid-July 2026, against the offsets in zones.json. Worked out once per start. Where it is false,
+// screens that show times on another zone's clock say "Times on this phone's clock".
+let works: boolean | null = null;
+export function zoneWorks(): boolean {
+  if (works === null) works = zoneChecks().every((c) => c.pass);
+  return works;
+}
+
+// The checks behind zoneWorks(), one per zone and instant, for the on-device check page.
+export function zoneChecks(): { zone: string; at: string; expected: string; got: string | null; pass: boolean }[] {
+  const out: { zone: string; at: string; expected: string; got: string | null; pass: boolean }[] = [];
+  for (const zone of ['Africa/Johannesburg', 'America/New_York']) {
+    const offsets = ZONES.zones?.[zone]?.offsets ?? [];
+    KNOWN_INSTANTS.forEach((ms, i) => {
+      const at = new Date(ms);
+      const wall = new Date(ms + (offsets[i] ?? NaN) * 60_000);
+      const expected = Number.isNaN(wall.getTime())
+        ? '?'
+        : `${wall.getUTCFullYear()}-${two(wall.getUTCMonth() + 1)}-${two(wall.getUTCDate())} ${two(wall.getUTCHours())}:${two(wall.getUTCMinutes())}`;
+      const c = wallClock(at, zone);
+      const got = c ? `${c.y}-${two(c.m)}-${two(c.d)} ${two(c.h)}:${two(c.min)}` : null;
+      out.push({ zone, at: at.toISOString(), expected, got, pass: got !== null && got === expected });
+    });
+  }
+  return out;
 }
 
 // 'YYYY-MM-DD' → that day at 12:00 on the phone's clock, so it is the same day in any zone the

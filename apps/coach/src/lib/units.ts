@@ -1,6 +1,14 @@
 // Units and numbers on screen, the same as in Voltrix. Clients' weights are kept in kg and
 // lengths in cm, water in ml and sleep in minutes; Voltrix Coach shows them in the trainer's own
 // units (Settings).
+//
+// Numbers and unit words come from the format locale (design-worldwide 4.4): its digits, decimal mark and grouping,
+// and CLDR's short unit patterns. In English with region ZA they read as before, byte for byte: '62.5 kg', '8 250'
+// with a no-break space between thousands and before the unit (tests/format-golden.test.ts).
+
+import type { UnitId } from '@/i18n/generated/core/types';
+import { fmt, t } from '@/i18n/runtime';
+import { numberMarks } from '@/lib/format';
 
 export type WeightUnit = 'kg' | 'lb';
 export type LengthUnit = 'cm' | 'in';
@@ -9,36 +17,48 @@ export const LB_PER_KG = 2.20462;
 export const CM_PER_IN = 2.54;
 export const ML_PER_FL_OZ = 29.5735;
 
-// A space that never breaks a number in two, as lib/food.ts groups thousands.
-const GROUP = ' ';
-
 function round(value: number, decimals: number) {
   const factor = 10 ** decimals;
   return Math.round(value * factor) / factor;
 }
 
-// "62,5" or " 62.5 " → 62.5; '' or not a number or below 0 → null.
+// A number already rounded, as a unit pattern shows it.
+function unitOf(value: number, unit: UnitId): string {
+  return fmt().unit(Object.is(value, -0) ? 0 : value, unit);
+}
+
+// Text in place of the number of a unit pattern ('2:30' → '2:30 min'): the pattern as CLDR gives it for a count.
+function aroundUnit(text: string, unit: UnitId): string {
+  const f = fmt();
+  return f.unit(7, unit).replace(f.number(7), text);
+}
+
+// "62,5" or " 62.5 " → 62.5; '' or not a number or below 0 → null. Reads the format locale's marks and digits too
+// (design-worldwide 4.4): "1 250.5", German "1.250,5", Arabic "١٢٫٥", full-width "１２．５".
 export function parseNumber(text: string): number | null {
-  const clean = text.trim().replace(',', '.');
-  if (!/^(\d+\.?\d*|\.\d+)$/.test(clean)) return null;
-  const value = Number(clean);
-  return Number.isFinite(value) && value >= 0 ? value : null;
+  // A sign is not part of a typed amount: "-5" and "+5" are not numbers here, as before.
+  if (/^[\s\u200e\u200f\u061c]*[+\-−]/.test(text)) return null;
+  const value = fmt().parseNumber(text);
+  if (value === null || !Number.isFinite(value) || value < 0 || Object.is(value, -0)) return null;
+  return value;
 }
 
 // Rounds to at most `decimals` and drops trailing zeros, with no grouping (for text inputs):
-// trim(62.50) → '62.5'.
+// trim(62.50) → '62.5'. In the format locale's decimal mark and digits, so parseNumber reads it back.
 export function trim(value: number, decimals = 2): string {
   const rounded = round(value, decimals);
-  return String(Object.is(rounded, -0) ? 0 : rounded);
+  const ascii = String(Object.is(rounded, -0) ? 0 : rounded);
+  // Numbers too big or too small to write out, and NaN, stay as JavaScript writes them.
+  if (!/^-?\d+(\.\d+)?$/.test(ascii)) return ascii;
+  return fmt().digits(ascii.replace('.', numberMarks().decimal));
 }
 
 // Like trim, with thousands grouped by a non-breaking space: formatNumber(8250) → '8 250',
 // formatNumber(2.25, 1) → '2.3'.
 export function formatNumber(value: number, decimals = 0): string {
-  const [whole, fraction] = trim(value, decimals).split('.');
-  const sign = whole.startsWith('-') ? '-' : '';
-  const digits = (sign ? whole.slice(1) : whole).replace(/\B(?=(\d{3})+(?!\d))/g, GROUP);
-  return `${sign}${digits}${fraction ? `.${fraction}` : ''}`;
+  const rounded = round(value, decimals);
+  if (!Number.isFinite(rounded)) return String(rounded);
+  return fmt().number(Object.is(rounded, -0) ? 0 : rounded, 'decimal', { max: decimals });
 }
 
 export function toKg(value: number, unit: WeightUnit): number {
@@ -60,21 +80,21 @@ export function fromCm(cm: number, unit: LengthUnit): number {
 // '62.5 kg', '137.5 lb', '1 250 kg'; null → '–'. withUnit false → '62.5'.
 export function formatWeight(kg: number | null, unit: WeightUnit, withUnit = true): string {
   if (kg === null || !Number.isFinite(kg)) return '–';
-  const value = formatNumber(fromKg(kg, unit), 2);
-  return withUnit ? `${value}\u00a0${unit}` : value;
+  const value = fromKg(kg, unit);
+  return withUnit ? unitOf(value, unit === 'lb' ? 'pound' : 'kilogram') : formatNumber(value, 2);
 }
 
 // An estimated one-rep max, rounded to 0.5 kg or to 1 lb: '80 kg', '77.5 kg', '176 lb'.
 export function formatEstimate(kg: number, unit: WeightUnit): string {
-  if (unit === 'lb') return `${formatNumber(Math.round(kg * LB_PER_KG))}\u00a0lb`;
-  return `${formatNumber(Math.round(kg * 2) / 2, 1)}\u00a0kg`;
+  if (unit === 'lb') return unitOf(Math.round(kg * LB_PER_KG), 'pound');
+  return unitOf(Math.round(kg * 2) / 2, 'kilogram');
 }
 
 // '82.5 cm', '32.5 in'; null → '–'.
 export function formatLength(cm: number | null, unit: LengthUnit, withUnit = true): string {
   if (cm === null || !Number.isFinite(cm)) return '–';
-  const value = formatNumber(fromCm(cm, unit), 2);
-  return withUnit ? `${value}\u00a0${unit}` : value;
+  const value = fromCm(cm, unit);
+  return withUnit ? unitOf(value, unit === 'in' ? 'inch' : 'centimeter') : formatNumber(value, 2);
 }
 
 // For a TextInput: '' for null, else the weight in the person's unit.
@@ -98,8 +118,8 @@ export function waterToMl(value: number, unit: WeightUnit): number {
 
 // Short labels and averages: '750 ml' below 1 000 ml, else '2.1 L'; for lb, '25 oz'.
 export function formatWater(ml: number, unit: WeightUnit): string {
-  if (unit === 'lb') return `${formatNumber(ml / ML_PER_FL_OZ)}\u00a0oz`;
-  return ml < 1000 ? `${formatNumber(ml)}\u00a0ml` : `${formatNumber(ml / 1000, 1)}\u00a0L`;
+  if (unit === 'lb') return unitOf(round(ml / ML_PER_FL_OZ, 0), 'fluid-ounce');
+  return ml < 1000 ? unitOf(round(ml, 0), 'milliliter') : unitOf(round(ml / 1000, 1), 'liter');
 }
 
 // One quick add of water in ml: a glass of 250 ml, or 8 fl oz.
@@ -109,12 +129,8 @@ export function waterStep(unit: WeightUnit): number {
 
 // '7 h 30 min', '8 h', '45 min'; null → 'Not logged'.
 export function formatSleep(minutes: number | null): string {
-  if (minutes === null || !Number.isFinite(minutes)) return 'Not logged';
-  const total = Math.max(0, Math.round(minutes));
-  const hours = Math.floor(total / 60);
-  const rest = total % 60;
-  if (!hours) return `${rest}\u00a0min`;
-  return rest ? `${hours}\u00a0h ${rest}\u00a0min` : `${hours}\u00a0h`;
+  if (minutes === null || !Number.isFinite(minutes)) return t('format.app.sleep.notLogged');
+  return fmt().duration(Math.max(0, Math.round(minutes)) * 60);
 }
 
 export function formatSteps(steps: number): string {
@@ -128,13 +144,13 @@ export function rangeLabel(min: number, max: number, decimals: number, unit: str
   // The small nudge keeps floating point noise (78.69999…) from rounding the wrong way.
   const low = Math.ceil(min * factor - 1e-9) / factor;
   const high = Math.floor(max * factor + 1e-9) / factor;
-  return `${formatNumber(low, decimals)}–${formatNumber(high, decimals)}${unit ? `\u00a0${unit}` : ''}`;
+  return `${formatNumber(low, decimals)}–${formatNumber(high, decimals)}${unit ? ` ${unit}` : ''}`;
 }
 
 // "45 s", "90 s", "2 min", "2:30 min": short enough for a small box on any phone.
 export function restLabel(seconds: number): string {
-  if (seconds < 120) return `${seconds}\u00a0s`;
+  if (seconds < 120) return unitOf(seconds, 'second');
   const minutes = Math.floor(seconds / 60);
   const rest = seconds % 60;
-  return rest ? `${minutes}:${String(rest).padStart(2, '0')}\u00a0min` : `${minutes}\u00a0min`;
+  return rest ? aroundUnit(fmt().timer(seconds), 'minute') : unitOf(minutes, 'minute');
 }

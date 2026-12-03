@@ -3,8 +3,9 @@
 //
 // English in region ZA gives today's outputs byte for byte (PLAN F5, design-worldwide 4.1): each row is a helper, its
 // arguments and what the code before Release C returned, recorded in F5's first commit with the phone's clock in
-// Africa/Johannesburg (and the clock at the row's fourth field, when it has one). A deliberate change of English is
-// listed in CHANGED with its reason and its entry in docs/worldwide/english-changes/f5.json; nothing else may differ.
+// Africa/Johannesburg (and the clock at the row's fourth field, when it has one). A deliberate change, one the design
+// asks for, is listed in CHANGED with what the helper gives now and why; a change that shows on a screen of the
+// harness is in docs/worldwide/english-changes/f5.json too. Nothing else may differ.
 import assert from 'node:assert/strict';
 import { mock, test } from 'node:test';
 
@@ -32,11 +33,17 @@ function plain(x: unknown): unknown {
   return x;
 }
 
+// Fields a helper gained in Release C, compared on their own (design-worldwide 4.7: zonedParts says whether the
+// zone's clock was exact).
+const ADDED: Record<string, string[]> = {};
+
 function run([name, args, , now]: Row): unknown {
   if (now) mock.timers.setTime(Date.parse(now));
   const [mod, fn] = name.split('.');
   const value = MODULES[mod][fn];
-  return args === null ? value : (value as (...a: unknown[]) => unknown)(...args);
+  const got = args === null ? value : (value as (...a: unknown[]) => unknown)(...args);
+  if (!ADDED[name] || !got || typeof got !== 'object') return got;
+  return Object.fromEntries(Object.entries(got).filter(([k]) => !ADDED[name].includes(k)));
 }
 
 const GOLDEN: Row[] = [
@@ -51,8 +58,10 @@ const GOLDEN: Row[] = [
   ['units.weightLabel', ['100.5', 'lb', 'kg'], { "value": '100.5 lb', "also": '\u2248 45.5 kg' }],
 ];
 
-// Deliberate changes of English, each with its reason (design-worldwide 4, english-changes/f5.json).
-const CHANGED: Change[] = [];
+// Deliberate changes, each with what the helper gives now and why.
+const CHANGED: Change[] = [
+
+];
 
 const same = (a: unknown, b: unknown) => JSON.stringify(plain(a)) === JSON.stringify(plain(b));
 

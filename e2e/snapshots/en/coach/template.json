@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "VOLTRIX TEMPLATE · BEGINNER\nBEGINNER FULL BODY\nThree short full-body workouts a week for people starting out.\n4\nWeeks\n3\nDays a week\n5\nMinutes\nUsing a template makes your own copy. Change anything, and nothing changes for anyone else.\nUse this template\nGive to a client",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=beginner-full-body\n- heading [level=1]\n- text: Voltrix template · Beginner\n- heading \"Beginner full body\" [level=1]\n- text: Three short full-body workouts a week for people starting out. 4 Weeks 3 Days a week 5 Minutes Using a template makes your own copy. Change anything, and nothing changes for anyone else.\n- button \"Use this template\"\n- button \"Give to a client\""
+  },
+  "390": {
+    "text": "VOLTRIX TEMPLATE · BEGINNER\nBEGINNER FULL BODY\nThree short full-body workouts a week for people starting out.\n4\nWeeks\n3\nDays a week\n5\nMinutes\nUsing a template makes your own copy. Change anything, and nothing changes for anyone else.\nUse this template\nGive to a client",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=beginner-full-body\n- heading [level=1]\n- text: Voltrix template · Beginner\n- heading \"Beginner full body\" [level=1]\n- text: Three short full-body workouts a week for people starting out. 4 Weeks 3 Days a week 5 Minutes Using a template makes your own copy. Change anything, and nothing changes for anyone else.\n- button \"Use this template\"\n- button \"Give to a client\""
+  },
+  "1280": {
+    "text": "VOLTRIX TEMPLATE · BEGINNER\nBEGINNER FULL BODY\nThree short full-body workouts a week for people starting out.\n4\nWeeks\n3\nDays a week\n5\nMinutes\nUsing a template makes your own copy. Change anything, and nothing changes for anyone else.\nUse this template\nGive to a client",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=beginner-full-body\n- heading [level=1]\n- text: Voltrix template · Beginner\n- heading \"Beginner full body\" [level=1]\n- text: Three short full-body workouts a week for people starting out. 4 Weeks 3 Days a week 5 Minutes Using a template makes your own copy. Change anything, and nothing changes for anyone else.\n- button \"Use this template\"\n- button \"Give to a client\""
+  }
+}

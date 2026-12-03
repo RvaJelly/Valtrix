@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Money\nLERATO DLAMINI\nPAID UP\nNothing owed right now.\nPACKS\nSell a pack\n\n10 sessions · R3 200\n10 left · 0 booked · ends 31 January · paid by Card 1 November\n\nPAID IN THE LAST 90 DAYS\nPack of 10\nCard 1 November\nR3 200\n\nVoltrix doesn’t take payments. This is your own record of what Lerato has paid.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000102\n- heading \"Money\" [level=1]\n- text: Lerato Dlamini Paid up Nothing owed right now.\n- heading \"Packs\" [level=1]\n- button \"Sell a pack \"\n- button \"10 sessions · R3 200 10 left · 0 booked · ends 31 January · paid by Card 1 November \"\n- heading \"Paid in the last 90 days\" [level=1]\n- button \"Pack of 10 Card 1 November R3 200 \"\n- text: Voltrix doesn’t take payments. This is your own record of what Lerato has paid."
+  },
+  "390": {
+    "text": "Money\nLERATO DLAMINI\nPAID UP\nNothing owed right now.\nPACKS\nSell a pack\n\n10 sessions · R3 200\n10 left · 0 booked · ends 31 January · paid by Card 1 November\n\nPAID IN THE LAST 90 DAYS\nPack of 10\nCard 1 November\nR3 200\n\nVoltrix doesn’t take payments. This is your own record of what Lerato has paid.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000102\n- heading \"Money\" [level=1]\n- text: Lerato Dlamini Paid up Nothing owed right now.\n- heading \"Packs\" [level=1]\n- button \"Sell a pack \"\n- button \"10 sessions · R3 200 10 left · 0 booked · ends 31 January · paid by Card 1 November \"\n- heading \"Paid in the last 90 days\" [level=1]\n- button \"Pack of 10 Card 1 November R3 200 \"\n- text: Voltrix doesn’t take payments. This is your own record of what Lerato has paid."
+  },
+  "1280": {
+    "text": "Money\nLERATO DLAMINI\nPAID UP\nNothing owed right now.\nPACKS\nSell a pack\n\n10 sessions · R3 200\n10 left · 0 booked · ends 31 January · paid by Card 1 November\n\nPAID IN THE LAST 90 DAYS\nPack of 10\nCard 1 November\nR3 200\n\nVoltrix doesn’t take payments. This is your own record of what Lerato has paid.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000102\n- heading \"Money\" [level=1]\n- text: Lerato Dlamini Paid up Nothing owed right now.\n- heading \"Packs\" [level=1]\n- button \"Sell a pack \"\n- button \"10 sessions · R3 200 10 left · 0 booked · ends 31 January · paid by Card 1 November \"\n- heading \"Paid in the last 90 days\" [level=1]\n- button \"Pack of 10 Card 1 November R3 200 \"\n- text: Voltrix doesn’t take payments. This is your own record of what Lerato has paid."
+  }
+}

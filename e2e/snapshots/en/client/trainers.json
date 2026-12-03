@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Trainers\n\n\n\nAll\nstrength\nweight_loss\nJV\nJohan van Wyk\nCape Town · 12 years\nLZ\nLindiwe Zulu\nTM\nThandi Mokoena \nJohannesburg · 6 years\nZM\nZanele Mthembu\nTrainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n- 'button \"Sort: A to Z\"': \n- 'button \"Town: All towns\"': \n- button \"All\"\n- button \"strength\"\n- button \"weight_loss\"\n- button \"Johan van Wyk, Cape Town, 12 years\": JV Johan van Wyk Cape Town · 12 years\n- button \"Lindiwe Zulu\": LZ Lindiwe Zulu\n- button \"Thandi Mokoena, verified trainer, Johannesburg, 6 years\": TM Thandi Mokoena  Johannesburg · 6 years\n- button \"Zanele Mthembu\": ZM Zanele Mthembu\n- text: Trainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train."
+  },
+  "390": {
+    "text": "Trainers\n\n\n\nAll\nstrength\nweight_loss\nJV\nJohan van Wyk\nCape Town · 12 years\nLZ\nLindiwe Zulu\nTM\nThandi Mokoena \nJohannesburg · 6 years\nZM\nZanele Mthembu\nTrainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n- 'button \"Sort: A to Z\"': \n- 'button \"Town: All towns\"': \n- button \"All\"\n- button \"strength\"\n- button \"weight_loss\"\n- button \"Johan van Wyk, Cape Town, 12 years\": JV Johan van Wyk Cape Town · 12 years\n- button \"Lindiwe Zulu\": LZ Lindiwe Zulu\n- button \"Thandi Mokoena, verified trainer, Johannesburg, 6 years\": TM Thandi Mokoena  Johannesburg · 6 years\n- button \"Zanele Mthembu\": ZM Zanele Mthembu\n- text: Trainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train."
+  },
+  "1280": {
+    "text": "Trainers\n\n\n\nAll\nstrength\nweight_loss\nJV\nJohan van Wyk\nCape Town · 12 years\nLZ\nLindiwe Zulu\nTM\nThandi Mokoena \nJohannesburg · 6 years\nZM\nZanele Mthembu\nTrainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Trainers\" [level=1]\n- text: \n- textbox \"Search trainers\":\n  - /placeholder: Name, city or specialty\n- 'button \"Sort: A to Z\"': \n- 'button \"Town: All towns\"': \n- button \"All\"\n- button \"strength\"\n- button \"weight_loss\"\n- button \"Johan van Wyk, Cape Town, 12 years\": JV Johan van Wyk Cape Town · 12 years\n- button \"Lindiwe Zulu\": LZ Lindiwe Zulu\n- button \"Thandi Mokoena, verified trainer, Johannesburg, 6 years\": TM Thandi Mokoena  Johannesburg · 6 years\n- button \"Zanele Mthembu\": ZM Zanele Mthembu\n- text: Trainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train."
+  }
+}

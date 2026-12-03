@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "PROGRAMS\n\nPrograms\nWorkouts\nTemplates\nYOUR PROGRAMS\n\nStrong in 4 weeks\n4 weeks · 2 days a week\nOn 1 client\n\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\"\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- heading \"Your programs\" [level=1]\n- button \"Strong in 4 weeks, 4 weeks, 2 days a week, On 1 client\":  Strong in 4 weeks 4 weeks · 2 days a week On 1 client \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\""
+  },
+  "390": {
+    "text": "PROGRAMS\n\nPrograms\nWorkouts\nTemplates\nYOUR PROGRAMS\n\nStrong in 4 weeks\n4 weeks · 2 days a week\nOn 1 client\n\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\"\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- heading \"Your programs\" [level=1]\n- button \"Strong in 4 weeks, 4 weeks, 2 days a week, On 1 client\":  Strong in 4 weeks 4 weeks · 2 days a week On 1 client \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat\n\n\nReels\nPROGRAMS\n\nPrograms\nWorkouts\nTemplates\nYOUR PROGRAMS\n\nStrong in 4 weeks\n4 weeks · 2 days a week\nOn 1 client\n",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\" [selected]\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\"\n  - tab \"  Reels\"\n- heading \"Programs\" [level=1]\n- button \"Add a program or workout\": \n- tablist:\n  - tab \"Programs\"\n  - tab \"Workouts\"\n  - tab \"Templates\"\n- heading \"Your programs\" [level=1]\n- button \"Strong in 4 weeks, 4 weeks, 2 days a week, On 1 client\":  Strong in 4 weeks 4 weeks · 2 days a week On 1 client "
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "New workout\nName it, then add exercises from the library.\nWorkout name\nCreate workout",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New workout\" [level=1]\n- text: Name it, then add exercises from the library. Workout name\n- textbox \"Workout name\":\n  - /placeholder: \"For example: Upper Body A\"\n- button \"Create workout\""
+  },
+  "390": {
+    "text": "New workout\nName it, then add exercises from the library.\nWorkout name\nCreate workout",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New workout\" [level=1]\n- text: Name it, then add exercises from the library. Workout name\n- textbox \"Workout name\":\n  - /placeholder: \"For example: Upper Body A\"\n- button \"Create workout\""
+  },
+  "1280": {
+    "text": "New workout\nName it, then add exercises from the library.\nWorkout name\nCreate workout",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New workout\" [level=1]\n- text: Name it, then add exercises from the library. Workout name\n- textbox \"Workout name\":\n  - /placeholder: \"For example: Upper Body A\"\n- button \"Create workout\""
+  }
+}

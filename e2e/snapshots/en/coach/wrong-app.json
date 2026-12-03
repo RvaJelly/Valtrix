@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "THIS IS A CLIENT ACCOUNT\nsipho@example.com is set up as a client. Clients use the Voltrix app to see their sessions. To coach clients, sign up here with a different email.\nSign out",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"This is a client account\" [level=1]\n- text: sipho@example.com is set up as a client. Clients use the Voltrix app to see their sessions. To coach clients, sign up here with a different email.\n- button \"Sign out\""
+  },
+  "390": {
+    "text": "THIS IS A CLIENT ACCOUNT\nsipho@example.com is set up as a client. Clients use the Voltrix app to see their sessions. To coach clients, sign up here with a different email.\nSign out",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"This is a client account\" [level=1]\n- text: sipho@example.com is set up as a client. Clients use the Voltrix app to see their sessions. To coach clients, sign up here with a different email.\n- button \"Sign out\""
+  },
+  "1280": {
+    "text": "THIS IS A CLIENT ACCOUNT\nsipho@example.com is set up as a client. Clients use the Voltrix app to see their sessions. To coach clients, sign up here with a different email.\nSign out",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"This is a client account\" [level=1]\n- text: sipho@example.com is set up as a client. Clients use the Voltrix app to see their sessions. To coach clients, sign up here with a different email.\n- button \"Sign out\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CLIENTS\n\n\nLD\nLerato Dlamini\nGet stronger after my knee healed\n\nPB\nPieter Botha\nLose 5 kg\nNot on Voltrix\n\nSN\nSipho Ndlovu\nRun a 10 km race in March\n\nلح\nليلى حسن\nFeel fitter\n\nARCHIVED (1)\nShow\n\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Clients\" [level=1]\n- button \"Add client\": \n- text: \n- textbox \"Search 4 clients\"\n- button \"Lerato Dlamini, Get stronger after my knee healed\": LD Lerato Dlamini Get stronger after my knee healed \n- button \"Pieter Botha, Lose 5 kg, Not on Voltrix yet\": PB Pieter Botha Lose 5 kg Not on Voltrix \n- button \"Sipho Ndlovu, Run a 10 km race in March\": SN Sipho Ndlovu Run a 10 km race in March \n- button \"ليلى حسن, Feel fitter\": لح ليلى حسن Feel fitter \n- heading \"Archived (1)\" [level=1]\n- button \"Show 1 archived client\": Show \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\""
+  },
+  "390": {
+    "text": "CLIENTS\n\n\nLD\nLerato Dlamini\nGet stronger after my knee healed\n\nPB\nPieter Botha\nLose 5 kg\nNot on Voltrix\n\nSN\nSipho Ndlovu\nRun a 10 km race in March\n\nلح\nليلى حسن\nFeel fitter\n\nARCHIVED (1)\nShow\n\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Clients\" [level=1]\n- button \"Add client\": \n- text: \n- textbox \"Search 4 clients\"\n- button \"Lerato Dlamini, Get stronger after my knee healed\": LD Lerato Dlamini Get stronger after my knee healed \n- button \"Pieter Botha, Lose 5 kg, Not on Voltrix yet\": PB Pieter Botha Lose 5 kg Not on Voltrix \n- button \"Sipho Ndlovu, Run a 10 km race in March\": SN Sipho Ndlovu Run a 10 km race in March \n- button \"ليلى حسن, Feel fitter\": لح ليلى حسن Feel fitter \n- heading \"Archived (1)\" [level=1]\n- button \"Show 1 archived client\": Show \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat\n\n\nReels\nCLIENTS\n\n\nLD\nLerato Dlamini\nGet stronger after my knee healed\n\nPB\nPieter Botha\nLose 5 kg\nNot on Voltrix\n\nSN\nSipho Ndlovu\nRun a 10 km race in March\n\nلح\nليلى حسن\nFeel fitter\n\nARCHIVED (1)\nShow\n",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\" [selected]\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\"\n  - tab \"  Reels\"\n- heading \"Clients\" [level=1]\n- button \"Add client\": \n- text: \n- textbox \"Search 4 clients\"\n- button \"Lerato Dlamini, Get stronger after my knee healed\": LD Lerato Dlamini Get stronger after my knee healed \n- button \"Pieter Botha, Lose 5 kg, Not on Voltrix yet\": PB Pieter Botha Lose 5 kg Not on Voltrix \n- button \"Sipho Ndlovu, Run a 10 km race in March\": SN Sipho Ndlovu Run a 10 km race in March \n- button \"ليلى حسن, Feel fitter\": لح ليلى حسن Feel fitter \n- heading \"Archived (1)\" [level=1]\n- button \"Show 1 archived client\": Show "
+  }
+}

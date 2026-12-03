@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Edit\n\nPART OF STRONG IN 4 WEEKS\nFULL BODY A\n2 exercises · 10 min\nEXERCISES\n01\nGoblet squat\n3 × 10 · 12 kg · 90 s rest\n\n02\nPush-up\n3 × 12 · 1 min rest\n\nVIDEOS\n\nAdd videos\nFollow-along and demos\n\n\nAdd exercise\nDelete workout",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000311\n- heading [level=1]\n- button \"Edit workout\": Edit\n- button \"More for Full body A\": \n- text: Part of Strong in 4 weeks\n- heading \"Full body A\" [level=1]\n- text: 2 exercises · 10 min\n- heading \"Exercises\" [level=1]\n- button \"1. Goblet squat, 3 × 10 · 12 kg · 90 s rest. Change sets and reps\": 01 Goblet squat 3 × 10 · 12 kg · 90 s rest \n- button \"2. Push-up, 3 × 12 · 1 min rest. Change sets and reps\": 02 Push-up 3 × 12 · 1 min rest \n- heading \"Videos\" [level=1]\n- button \" Add videos Follow-along and demos \"\n- button \" Add exercise\"\n- button \"Delete workout\""
+  },
+  "390": {
+    "text": "Edit\n\nPART OF STRONG IN 4 WEEKS\nFULL BODY A\n2 exercises · 10 min\nEXERCISES\n01\nGoblet squat\n3 × 10 · 12 kg · 90 s rest\n\n02\nPush-up\n3 × 12 · 1 min rest\n\nVIDEOS\n\nAdd videos\nFollow-along and demos\n\n\nAdd exercise\nDelete workout",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000311\n- heading [level=1]\n- button \"Edit workout\": Edit\n- button \"More for Full body A\": \n- text: Part of Strong in 4 weeks\n- heading \"Full body A\" [level=1]\n- text: 2 exercises · 10 min\n- heading \"Exercises\" [level=1]\n- button \"1. Goblet squat, 3 × 10 · 12 kg · 90 s rest. Change sets and reps\": 01 Goblet squat 3 × 10 · 12 kg · 90 s rest \n- button \"2. Push-up, 3 × 12 · 1 min rest. Change sets and reps\": 02 Push-up 3 × 12 · 1 min rest \n- heading \"Videos\" [level=1]\n- button \" Add videos Follow-along and demos \"\n- button \" Add exercise\"\n- button \"Delete workout\""
+  },
+  "1280": {
+    "text": "Edit\n\nPART OF STRONG IN 4 WEEKS\nFULL BODY A\n2 exercises · 10 min\nEXERCISES\n01\nGoblet squat\n3 × 10 · 12 kg · 90 s rest\n\n02\nPush-up\n3 × 12 · 1 min rest\n\nVIDEOS\n\nAdd videos\nFollow-along and demos\n\n\nAdd exercise\nDelete workout",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000311\n- heading [level=1]\n- button \"Edit workout\": Edit\n- button \"More for Full body A\": \n- text: Part of Strong in 4 weeks\n- heading \"Full body A\" [level=1]\n- text: 2 exercises · 10 min\n- heading \"Exercises\" [level=1]\n- button \"1. Goblet squat, 3 × 10 · 12 kg · 90 s rest. Change sets and reps\": 01 Goblet squat 3 × 10 · 12 kg · 90 s rest \n- button \"2. Push-up, 3 × 12 · 1 min rest. Change sets and reps\": 02 Push-up 3 × 12 · 1 min rest \n- heading \"Videos\" [level=1]\n- button \" Add videos Follow-along and demos \"\n- button \" Add exercise\"\n- button \"Delete workout\""
+  }
+}

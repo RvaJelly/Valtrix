@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Privacy and blocked people\nCLIENTS SEE\nYour profile, how far away you are, and when you’re free or booked (never who you’re with).\nBLOCKED PEOPLE\n\nNo one blocked\nThey can’t see your stories or reels.\n\nPrivacy Policy\nHow Voltrix uses your information\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Privacy and blocked people\" [level=1]\n- heading \"Clients see\" [level=1]\n- text: Your profile, how far away you are, and when you’re free or booked (never who you’re with).\n- heading \"Blocked people\" [level=1]\n- text:  No one blocked They can’t see your stories or reels.\n- button \" Privacy Policy How Voltrix uses your information \""
+  },
+  "390": {
+    "text": "Privacy and blocked people\nCLIENTS SEE\nYour profile, how far away you are, and when you’re free or booked (never who you’re with).\nBLOCKED PEOPLE\n\nNo one blocked\nThey can’t see your stories or reels.\n\nPrivacy Policy\nHow Voltrix uses your information\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Privacy and blocked people\" [level=1]\n- heading \"Clients see\" [level=1]\n- text: Your profile, how far away you are, and when you’re free or booked (never who you’re with).\n- heading \"Blocked people\" [level=1]\n- text:  No one blocked They can’t see your stories or reels.\n- button \" Privacy Policy How Voltrix uses your information \""
+  },
+  "1280": {
+    "text": "Privacy and blocked people\nCLIENTS SEE\nYour profile, how far away you are, and when you’re free or booked (never who you’re with).\nBLOCKED PEOPLE\n\nNo one blocked\nThey can’t see your stories or reels.\n\nPrivacy Policy\nHow Voltrix uses your information\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Privacy and blocked people\" [level=1]\n- heading \"Clients see\" [level=1]\n- text: Your profile, how far away you are, and when you’re free or booked (never who you’re with).\n- heading \"Blocked people\" [level=1]\n- text:  No one blocked They can’t see your stories or reels.\n- button \" Privacy Policy How Voltrix uses your information \""
+  }
+}

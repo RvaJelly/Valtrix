@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "TM\nYour story\n2h\n\n\n\nNo likes yet",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 0 likes\":  No likes yet"
+  },
+  "390": {
+    "text": "TM\nYour story\n2h\n\n\n\nNo likes yet",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 0 likes\":  No likes yet"
+  },
+  "1280": {
+    "text": "TM\nYour story\n2h\n\n\n\nNo likes yet",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 0 likes\":  No likes yet"
+  }
+}

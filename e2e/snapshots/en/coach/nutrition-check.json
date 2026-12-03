@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Check a food\n\nScan a barcode\nPoint the camera at the pack\n\nOR SEARCH BY NAME\n\nSearch",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Check a food\" [level=1]\n- button \" Scan a barcode Point the camera at the pack \"\n- text: or search by name \n- textbox \"Search foods\":\n  - /placeholder: For example Weet-Bix\n- button \"Search\" [disabled]"
+  },
+  "390": {
+    "text": "Check a food\n\nScan a barcode\nPoint the camera at the pack\n\nOR SEARCH BY NAME\n\nSearch",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Check a food\" [level=1]\n- button \" Scan a barcode Point the camera at the pack \"\n- text: or search by name \n- textbox \"Search foods\":\n  - /placeholder: For example Weet-Bix\n- button \"Search\" [disabled]"
+  },
+  "1280": {
+    "text": "Check a food\n\nScan a barcode\nPoint the camera at the pack\n\nOR SEARCH BY NAME\n\nSearch",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Check a food\" [level=1]\n- button \" Scan a barcode Point the camera at the pack \"\n- text: or search by name \n- textbox \"Search foods\":\n  - /placeholder: For example Weet-Bix\n- button \"Search\" [disabled]"
+  }
+}

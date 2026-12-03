@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHAT\nSN\nSipho Ndlovu\n07:45\n\nYes, by the boathouse. Bring water.\n1\nLD\nLerato Dlamini\nYesterday\nCan we move Thursday to 6?\n1\nلح\nليلى حسن\nSay hi\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Chat\" [level=1]\n- button \"Sipho Ndlovu. Yes, by the boathouse. Bring water.. 1 unread\": SN Sipho Ndlovu 07:45  Yes, by the boathouse. Bring water. 1\n- button \"Lerato Dlamini. Can we move Thursday to 6?. 1 unread\": LD Lerato Dlamini Yesterday Can we move Thursday to 6? 1\n- button \"ليلى حسن. Say hi\": لح ليلى حسن Say hi\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\" [selected]"
+  },
+  "390": {
+    "text": "CHAT\nSN\nSipho Ndlovu\n07:45\n\nYes, by the boathouse. Bring water.\n1\nLD\nLerato Dlamini\nYesterday\nCan we move Thursday to 6?\n1\nلح\nليلى حسن\nSay hi\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Chat\" [level=1]\n- button \"Sipho Ndlovu. Yes, by the boathouse. Bring water.. 1 unread\": SN Sipho Ndlovu 07:45  Yes, by the boathouse. Bring water. 1\n- button \"Lerato Dlamini. Can we move Thursday to 6?. 1 unread\": LD Lerato Dlamini Yesterday Can we move Thursday to 6? 1\n- button \"ليلى حسن. Say hi\": لح ليلى حسن Say hi\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\" [selected]"
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat\n\n\nReels\nCHAT\nSN\nSipho Ndlovu\n07:45\n\nYes, by the boathouse. Bring water.\n1\nLD\nLerato Dlamini\nYesterday\nCan we move Thursday to 6?\n1\nلح\nليلى حسن\nSay hi",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  2 Chat\" [selected]\n  - tab \"  Reels\"\n- heading \"Chat\" [level=1]\n- button \"Sipho Ndlovu. Yes, by the boathouse. Bring water.. 1 unread\": SN Sipho Ndlovu 07:45  Yes, by the boathouse. Bring water. 1\n- button \"Lerato Dlamini. Can we move Thursday to 6?. 1 unread\": LD Lerato Dlamini Yesterday Can we move Thursday to 6? 1\n- button \"ليلى حسن. Say hi\": لح ليلى حسن Say hi"
+  }
+}

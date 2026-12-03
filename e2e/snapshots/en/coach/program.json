@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Edit\n\nPROGRAM · 4 WEEKS\nSTRONG IN 4 WEEKS\n2 days a week · on 1 client\nTwo full-body workouts a week.\nWEEKS 1–4\n\nFull body A\nMon · 2 exercises · 10 min\n\n\nFull body B\nThu · 2 exercises · 20 min\n\nGive to a client",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000301\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for Strong in 4 weeks\": \n- text: Program · 4 weeks\n- heading \"Strong in 4 weeks\" [level=1]\n- text: 2 days a week · on 1 client Two full-body workouts a week.\n- heading \"Weeks 1–4\" [level=1]\n- button \"Full body A, Mon · 2 exercises · 10 min. Open workout\":  Full body A Mon · 2 exercises · 10 min \n- button \"Full body B, Thu · 2 exercises · 20 min. Open workout\":  Full body B Thu · 2 exercises · 20 min \n- button \"Give to a client\""
+  },
+  "390": {
+    "text": "Edit\n\nPROGRAM · 4 WEEKS\nSTRONG IN 4 WEEKS\n2 days a week · on 1 client\nTwo full-body workouts a week.\nWEEKS 1–4\n\nFull body A\nMon · 2 exercises · 10 min\n\n\nFull body B\nThu · 2 exercises · 20 min\n\nGive to a client",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000301\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for Strong in 4 weeks\": \n- text: Program · 4 weeks\n- heading \"Strong in 4 weeks\" [level=1]\n- text: 2 days a week · on 1 client Two full-body workouts a week.\n- heading \"Weeks 1–4\" [level=1]\n- button \"Full body A, Mon · 2 exercises · 10 min. Open workout\":  Full body A Mon · 2 exercises · 10 min \n- button \"Full body B, Thu · 2 exercises · 20 min. Open workout\":  Full body B Thu · 2 exercises · 20 min \n- button \"Give to a client\""
+  },
+  "1280": {
+    "text": "Edit\n\nPROGRAM · 4 WEEKS\nSTRONG IN 4 WEEKS\n2 days a week · on 1 client\nTwo full-body workouts a week.\nWEEKS 1–4\n\nFull body A\nMon · 2 exercises · 10 min\n\n\nFull body B\nThu · 2 exercises · 20 min\n\nGive to a client",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000301\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for Strong in 4 weeks\": \n- text: Program · 4 weeks\n- heading \"Strong in 4 weeks\" [level=1]\n- text: 2 days a week · on 1 client Two full-body workouts a week.\n- heading \"Weeks 1–4\" [level=1]\n- button \"Full body A, Mon · 2 exercises · 10 min. Open workout\":  Full body A Mon · 2 exercises · 10 min \n- button \"Full body B, Thu · 2 exercises · 20 min. Open workout\":  Full body B Thu · 2 exercises · 20 min \n- button \"Give to a client\""
+  }
+}

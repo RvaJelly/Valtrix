@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Workouts and units\nWEIGHTS\nKilograms\nPounds\nWeights you already wrote keep their unit.\nBODY MEASUREMENTS\nCentimetres\nInches\nYour clients’ progress shows in these units.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workouts and units\" [level=1]\n- heading \"Weights\" [level=1]\n- tablist:\n  - tab \"Kilograms\"\n  - tab \"Pounds\"\n- text: Weights you already wrote keep their unit.\n- heading \"Body measurements\" [level=1]\n- tablist:\n  - tab \"Centimetres\"\n  - tab \"Inches\"\n- text: Your clients’ progress shows in these units."
+  },
+  "390": {
+    "text": "Workouts and units\nWEIGHTS\nKilograms\nPounds\nWeights you already wrote keep their unit.\nBODY MEASUREMENTS\nCentimetres\nInches\nYour clients’ progress shows in these units.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workouts and units\" [level=1]\n- heading \"Weights\" [level=1]\n- tablist:\n  - tab \"Kilograms\"\n  - tab \"Pounds\"\n- text: Weights you already wrote keep their unit.\n- heading \"Body measurements\" [level=1]\n- tablist:\n  - tab \"Centimetres\"\n  - tab \"Inches\"\n- text: Your clients’ progress shows in these units."
+  },
+  "1280": {
+    "text": "Workouts and units\nWEIGHTS\nKilograms\nPounds\nWeights you already wrote keep their unit.\nBODY MEASUREMENTS\nCentimetres\nInches\nYour clients’ progress shows in these units.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Workouts and units\" [level=1]\n- heading \"Weights\" [level=1]\n- tablist:\n  - tab \"Kilograms\"\n  - tab \"Pounds\"\n- text: Weights you already wrote keep their unit.\n- heading \"Body measurements\" [level=1]\n- tablist:\n  - tab \"Centimetres\"\n  - tab \"Inches\"\n- text: Your clients’ progress shows in these units."
+  }
+}

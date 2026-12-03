@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "WELCOME, NOMSA\nWhat is your training business called? Clients will see this name.\nBusiness name\nSign out\nDelete account\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"Welcome, Nomsa\" [level=1]\n- text: What is your training business called? Clients will see this name. Business name\n- textbox \"Business name\":\n  - /placeholder: \"For example: Strong Start Training\"\n- button \"Sign out\"\n- button \"Delete account\"\n- button \"Continue\""
+  },
+  "390": {
+    "text": "WELCOME, NOMSA\nWhat is your training business called? Clients will see this name.\nBusiness name\nSign out\nDelete account\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"Welcome, Nomsa\" [level=1]\n- text: What is your training business called? Clients will see this name. Business name\n- textbox \"Business name\":\n  - /placeholder: \"For example: Strong Start Training\"\n- button \"Sign out\"\n- button \"Delete account\"\n- button \"Continue\""
+  },
+  "1280": {
+    "text": "WELCOME, NOMSA\nWhat is your training business called? Clients will see this name.\nBusiness name\nSign out\nDelete account\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"Welcome, Nomsa\" [level=1]\n- text: What is your training business called? Clients will see this name. Business name\n- textbox \"Business name\":\n  - /placeholder: \"For example: Strong Start Training\"\n- button \"Sign out\"\n- button \"Delete account\"\n- button \"Continue\""
+  }
+}

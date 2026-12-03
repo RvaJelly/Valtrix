@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\n\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\nREELS\n\n\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Turn sound on\"\n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- heading \"Reels\" [level=1]\n- button \"Refresh reels\": \n- button \"Turn sound on\": \n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]"
+  },
+  "390": {
+    "text": "\n\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\nREELS\n\n\n\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Turn sound on\"\n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- heading \"Reels\" [level=1]\n- button \"Refresh reels\": \n- button \"Turn sound on\": \n- button \"Post a reel\": \n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]"
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\n\n\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\nREELS\n\n\n",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\"\n  - tab \"  Reels\" [selected]\n- button \"Turn sound on\"\n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Turn sound on\"\n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- heading \"Reels\" [level=1]\n- button \"Refresh reels\": \n- button \"Turn sound on\": \n- button \"Post a reel\": "
+  }
+}

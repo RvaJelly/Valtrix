@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Sessions\nSIPHO NDLOVU\n1 done\nAll\nUpcoming\nDone\nNo-shows\nCancelled\nUpcoming\nNOVEMBER 2026\n10:00\n11:00\nToday\nZoo Lake park\nR450\n\nPast\nNOVEMBER 2026\n10:00\n11:00\nMon 9 Nov\nZoo Lake park · R450\nDone\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000101\n- heading \"Sessions\" [level=1]\n- text: Sipho Ndlovu 1 done\n- button \"All\"\n- button \"Upcoming\"\n- button \"Done\"\n- button \"No-shows\"\n- button \"Cancelled\"\n- heading \"Upcoming\" [level=1]\n- heading \"November 2026\" [level=1]\n- button \"Today, 10:00 to 11:00, Sipho Ndlovu, Zoo Lake park, R450\": 10:00 11:00 Today Zoo Lake park R450 \n- heading \"Past\" [level=1]\n- heading \"November 2026\" [level=1]\n- button \"Monday 9 November, 10:00 to 11:00, Sipho Ndlovu, Zoo Lake park, Done, R450\": 10:00 11:00 Mon 9 Nov Zoo Lake park · R450 Done "
+  },
+  "390": {
+    "text": "Sessions\nSIPHO NDLOVU\n1 done\nAll\nUpcoming\nDone\nNo-shows\nCancelled\nUpcoming\nNOVEMBER 2026\n10:00\n11:00\nToday\nZoo Lake park\nR450\n\nPast\nNOVEMBER 2026\n10:00\n11:00\nMon 9 Nov\nZoo Lake park · R450\nDone\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000101\n- heading \"Sessions\" [level=1]\n- text: Sipho Ndlovu 1 done\n- button \"All\"\n- button \"Upcoming\"\n- button \"Done\"\n- button \"No-shows\"\n- button \"Cancelled\"\n- heading \"Upcoming\" [level=1]\n- heading \"November 2026\" [level=1]\n- button \"Today, 10:00 to 11:00, Sipho Ndlovu, Zoo Lake park, R450\": 10:00 11:00 Today Zoo Lake park R450 \n- heading \"Past\" [level=1]\n- heading \"November 2026\" [level=1]\n- button \"Monday 9 November, 10:00 to 11:00, Sipho Ndlovu, Zoo Lake park, Done, R450\": 10:00 11:00 Mon 9 Nov Zoo Lake park · R450 Done "
+  },
+  "1280": {
+    "text": "Sessions\nSIPHO NDLOVU\n1 done\nAll\nUpcoming\nDone\nNo-shows\nCancelled\nUpcoming\nNOVEMBER 2026\n10:00\n11:00\nToday\nZoo Lake park\nR450\n\nPast\nNOVEMBER 2026\n10:00\n11:00\nMon 9 Nov\nZoo Lake park · R450\nDone\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000101\n- heading \"Sessions\" [level=1]\n- text: Sipho Ndlovu 1 done\n- button \"All\"\n- button \"Upcoming\"\n- button \"Done\"\n- button \"No-shows\"\n- button \"Cancelled\"\n- heading \"Upcoming\" [level=1]\n- heading \"November 2026\" [level=1]\n- button \"Today, 10:00 to 11:00, Sipho Ndlovu, Zoo Lake park, R450\": 10:00 11:00 Today Zoo Lake park R450 \n- heading \"Past\" [level=1]\n- heading \"November 2026\" [level=1]\n- button \"Monday 9 November, 10:00 to 11:00, Sipho Ndlovu, Zoo Lake park, Done, R450\": 10:00 11:00 Mon 9 Nov Zoo Lake park · R450 Done "
+  }
+}

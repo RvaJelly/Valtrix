@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHATS\nTM\nThandi Mokoena\n07:45\nYes, by the boathouse. Bring water.\nJV\nJohan van Wyk\nSaturday\nWednesday at 18:00 works.\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Chats\" [level=1]\n- button \"Thandi Mokoena. Yes, by the boathouse. Bring water.\": TM Thandi Mokoena 07:45 Yes, by the boathouse. Bring water.\n- button \"Johan van Wyk. Wednesday at 18:00 works.\": JV Johan van Wyk Saturday Wednesday at 18:00 works.\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "CHATS\nTM\nThandi Mokoena\n07:45\nYes, by the boathouse. Bring water.\nJV\nJohan van Wyk\nSaturday\nWednesday at 18:00 works.\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Chats\" [level=1]\n- button \"Thandi Mokoena. Yes, by the boathouse. Bring water.\": TM Thandi Mokoena 07:45 Yes, by the boathouse. Bring water.\n- button \"Johan van Wyk. Wednesday at 18:00 works.\": JV Johan van Wyk Saturday Wednesday at 18:00 works.\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\nChats\n\n\nReels\nCHATS\nTM\nThandi Mokoena\n07:45\nYes, by the boathouse. Bring water.\nJV\nJohan van Wyk\nSaturday\nWednesday at 18:00 works.",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  Chats\" [selected]\n  - tab \"  Reels\"\n- heading \"Chats\" [level=1]\n- button \"Thandi Mokoena. Yes, by the boathouse. Bring water.\": TM Thandi Mokoena 07:45 Yes, by the boathouse. Bring water.\n- button \"Johan van Wyk. Wednesday at 18:00 works.\": JV Johan van Wyk Saturday Wednesday at 18:00 works."
+  }
+}

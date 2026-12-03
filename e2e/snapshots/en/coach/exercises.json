@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Exercise library\n\n\nAll\nChest\nBack\nShoulders\nArms\nLegs\nGlutes\nCore\nFull body\nCardio\n\nDumbbell row\nBack · Dumbbell\n\nGoblet squat\nLegs · Dumbbell\n\nHill sprints\nFull body · Bodyweight\nYours\n\n\nPush-up\nChest · Bodyweight",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Exercise library\" [level=1]\n- button \"New exercise\": \n- text: \n- textbox \"Search exercises\"\n- button \"All\"\n- button \"Chest\"\n- button \"Back\"\n- button \"Shoulders\"\n- button \"Arms\"\n- button \"Legs\"\n- button \"Glutes\"\n- button \"Core\"\n- button \"Full body\"\n- button \"Cardio\"\n- text:  Dumbbell row Back · Dumbbell  Goblet squat Legs · Dumbbell\n- button \" Hill sprints Full body · Bodyweight Yours \"\n- text:  Push-up Chest · Bodyweight"
+  },
+  "390": {
+    "text": "Exercise library\n\n\nAll\nChest\nBack\nShoulders\nArms\nLegs\nGlutes\nCore\nFull body\nCardio\n\nDumbbell row\nBack · Dumbbell\n\nGoblet squat\nLegs · Dumbbell\n\nHill sprints\nFull body · Bodyweight\nYours\n\n\nPush-up\nChest · Bodyweight",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Exercise library\" [level=1]\n- button \"New exercise\": \n- text: \n- textbox \"Search exercises\"\n- button \"All\"\n- button \"Chest\"\n- button \"Back\"\n- button \"Shoulders\"\n- button \"Arms\"\n- button \"Legs\"\n- button \"Glutes\"\n- button \"Core\"\n- button \"Full body\"\n- button \"Cardio\"\n- text:  Dumbbell row Back · Dumbbell  Goblet squat Legs · Dumbbell\n- button \" Hill sprints Full body · Bodyweight Yours \"\n- text:  Push-up Chest · Bodyweight"
+  },
+  "1280": {
+    "text": "Exercise library\n\n\nAll\nChest\nBack\nShoulders\nArms\nLegs\nGlutes\nCore\nFull body\nCardio\n\nDumbbell row\nBack · Dumbbell\n\nGoblet squat\nLegs · Dumbbell\n\nHill sprints\nFull body · Bodyweight\nYours\n\n\nPush-up\nChest · Bodyweight",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Exercise library\" [level=1]\n- button \"New exercise\": \n- text: \n- textbox \"Search exercises\"\n- button \"All\"\n- button \"Chest\"\n- button \"Back\"\n- button \"Shoulders\"\n- button \"Arms\"\n- button \"Legs\"\n- button \"Glutes\"\n- button \"Core\"\n- button \"Full body\"\n- button \"Cardio\"\n- text:  Dumbbell row Back · Dumbbell  Goblet squat Legs · Dumbbell\n- button \" Hill sprints Full body · Bodyweight Yours \"\n- text:  Push-up Chest · Bodyweight"
+  }
+}

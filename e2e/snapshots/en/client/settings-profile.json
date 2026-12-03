@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Profile\nSN\nAdd a photo\nYour photo shows on your stories and reels.\nYour name\nSave name",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Profile\" [level=1]\n- text: SN\n- button \"Add a photo\"\n- text: Your photo shows on your stories and reels. Your name\n- textbox \"Your name\": Sipho Ndlovu\n- button \"Save name\" [disabled]"
+  },
+  "390": {
+    "text": "Profile\nSN\nAdd a photo\nYour photo shows on your stories and reels.\nYour name\nSave name",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Profile\" [level=1]\n- text: SN\n- button \"Add a photo\"\n- text: Your photo shows on your stories and reels. Your name\n- textbox \"Your name\": Sipho Ndlovu\n- button \"Save name\" [disabled]"
+  },
+  "1280": {
+    "text": "Profile\nSN\nAdd a photo\nYour photo shows on your stories and reels.\nYour name\nSave name",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Profile\" [level=1]\n- text: SN\n- button \"Add a photo\"\n- text: Your photo shows on your stories and reels. Your name\n- textbox \"Your name\": Sipho Ndlovu\n- button \"Save name\" [disabled]"
+  }
+}

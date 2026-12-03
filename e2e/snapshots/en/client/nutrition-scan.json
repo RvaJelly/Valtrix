@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nType a barcode\nNo camera here. Type the number under the barcode instead.\nBarcode number\nLook it up",
+    "dialogs": [],
+    "aria": "- button \"Close\": \n- text: Type a barcode No camera here. Type the number under the barcode instead. Barcode number\n- textbox \"Barcode number\":\n  - /placeholder: For example 6001234567890\n- button \"Look it up\""
+  },
+  "390": {
+    "text": "\nType a barcode\nNo camera here. Type the number under the barcode instead.\nBarcode number\nLook it up",
+    "dialogs": [],
+    "aria": "- button \"Close\": \n- text: Type a barcode No camera here. Type the number under the barcode instead. Barcode number\n- textbox \"Barcode number\":\n  - /placeholder: For example 6001234567890\n- button \"Look it up\""
+  },
+  "1280": {
+    "text": "\nType a barcode\nNo camera here. Type the number under the barcode instead.\nBarcode number\nLook it up",
+    "dialogs": [],
+    "aria": "- button \"Close\": \n- text: Type a barcode No camera here. Type the number under the barcode instead. Barcode number\n- textbox \"Barcode number\":\n  - /placeholder: For example 6001234567890\n- button \"Look it up\""
+  }
+}

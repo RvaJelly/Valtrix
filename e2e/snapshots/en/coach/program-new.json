@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "New program\nName it and set its length. Then add workouts and pick their days and weeks.\nProgram name\nWeeks\n\n4\n\nCreate",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New program\" [level=1]\n- text: Name it and set its length. Then add workouts and pick their days and weeks. Program name\n- textbox \"Program name\":\n  - /placeholder: \"For example: Strength Base\"\n- text: Weeks\n- button \"Less, Weeks\": \n- text: \"4\"\n- button \"More, Weeks\": \n- button \"Create\""
+  },
+  "390": {
+    "text": "New program\nName it and set its length. Then add workouts and pick their days and weeks.\nProgram name\nWeeks\n\n4\n\nCreate",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New program\" [level=1]\n- text: Name it and set its length. Then add workouts and pick their days and weeks. Program name\n- textbox \"Program name\":\n  - /placeholder: \"For example: Strength Base\"\n- text: Weeks\n- button \"Less, Weeks\": \n- text: \"4\"\n- button \"More, Weeks\": \n- button \"Create\""
+  },
+  "1280": {
+    "text": "New program\nName it and set its length. Then add workouts and pick their days and weeks.\nProgram name\nWeeks\n\n4\n\nCreate",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New program\" [level=1]\n- text: Name it and set its length. Then add workouts and pick their days and weeks. Program name\n- textbox \"Program name\":\n  - /placeholder: \"For example: Strength Base\"\n- text: Weeks\n- button \"Less, Weeks\": \n- text: \"4\"\n- button \"More, Weeks\": \n- button \"Create\""
+  }
+}

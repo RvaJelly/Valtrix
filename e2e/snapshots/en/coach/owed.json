@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Who owes you\nOWED TO YOU\nR450\n1 client\nلح\nليلى حسن\n1 item · since 12 Nov\nR450\nMark paid",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Who owes you\" [level=1]\n- text: Owed to you R450 1 client\n- button \"ليلى حسن owes R450. Open their money page\": لح ليلى حسن 1 item · since 12 Nov R450\n- button \"Mark ليلى حسن paid\": Mark paid"
+  },
+  "390": {
+    "text": "Who owes you\nOWED TO YOU\nR450\n1 client\nلح\nليلى حسن\n1 item · since 12 Nov\nR450\nMark paid",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Who owes you\" [level=1]\n- text: Owed to you R450 1 client\n- button \"ليلى حسن owes R450. Open their money page\": لح ليلى حسن 1 item · since 12 Nov R450\n- button \"Mark ليلى حسن paid\": Mark paid"
+  },
+  "1280": {
+    "text": "Who owes you\nOWED TO YOU\nR450\n1 client\nلح\nليلى حسن\n1 item · since 12 Nov\nR450\nMark paid",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Who owes you\" [level=1]\n- text: Owed to you R450 1 client\n- button \"ليلى حسن owes R450. Open their money page\": لح ليلى حسن 1 item · since 12 Nov R450\n- button \"Mark ليلى حسن paid\": Mark paid"
+  }
+}

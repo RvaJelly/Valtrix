@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Messages from Voltrix\n\nNo messages from Voltrix\nWhen Voltrix writes to you about your account, like a warning or an answer to a report, it shows here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Messages from Voltrix\" [level=1]\n- text:  No messages from Voltrix When Voltrix writes to you about your account, like a warning or an answer to a report, it shows here."
+  },
+  "390": {
+    "text": "Messages from Voltrix\n\nNo messages from Voltrix\nWhen Voltrix writes to you about your account, like a warning or an answer to a report, it shows here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Messages from Voltrix\" [level=1]\n- text:  No messages from Voltrix When Voltrix writes to you about your account, like a warning or an answer to a report, it shows here."
+  },
+  "1280": {
+    "text": "Messages from Voltrix\n\nNo messages from Voltrix\nWhen Voltrix writes to you about your account, like a warning or an answer to a report, it shows here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Messages from Voltrix\" [level=1]\n- text:  No messages from Voltrix When Voltrix writes to you about your account, like a warning or an answer to a report, it shows here."
+  }
+}

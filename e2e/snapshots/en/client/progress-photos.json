@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Progress photos\nTODAY\n\nFront\n\nSide\n\nBack\nCOMPARE\nFront\nSide\nBack\nNo front photos yet.\nOnly you and your trainers can see these.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Progress photos\" [level=1]\n- heading \"Today\" [level=1]\n- button \"Add front photo\":  Front\n- button \"Add side photo\":  Side\n- button \"Add back photo\":  Back\n- heading \"Compare\" [level=1]\n- tablist:\n  - tab \"Front\"\n  - tab \"Side\"\n  - tab \"Back\"\n- text: No front photos yet. Only you and your trainers can see these."
+  },
+  "390": {
+    "text": "Progress photos\nTODAY\n\nFront\n\nSide\n\nBack\nCOMPARE\nFront\nSide\nBack\nNo front photos yet.\nOnly you and your trainers can see these.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Progress photos\" [level=1]\n- heading \"Today\" [level=1]\n- button \"Add front photo\":  Front\n- button \"Add side photo\":  Side\n- button \"Add back photo\":  Back\n- heading \"Compare\" [level=1]\n- tablist:\n  - tab \"Front\"\n  - tab \"Side\"\n  - tab \"Back\"\n- text: No front photos yet. Only you and your trainers can see these."
+  },
+  "1280": {
+    "text": "Progress photos\nTODAY\n\nFront\n\nSide\n\nBack\nCOMPARE\nFront\nSide\nBack\nNo front photos yet.\nOnly you and your trainers can see these.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Progress photos\" [level=1]\n- heading \"Today\" [level=1]\n- button \"Add front photo\":  Front\n- button \"Add side photo\":  Side\n- button \"Add back photo\":  Back\n- heading \"Compare\" [level=1]\n- tablist:\n  - tab \"Front\"\n  - tab \"Side\"\n  - tab \"Back\"\n- text: No front photos yet. Only you and your trainers can see these."
+  }
+}

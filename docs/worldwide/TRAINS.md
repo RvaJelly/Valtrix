@@ -115,3 +115,57 @@ first run stopped on 2 December at a usage limit with four fix rounds unfinished
   smoke suite's language steps and its own suite, screens and fixtures; F3 has the new migration, its SQL test,
   `raises.mjs`, `error-map.json` and `errors/server.json`). Only F4 changes the apps' `package.json`.
 - Notes for the packages: "Notes for wave 0.2" above.
+
+### Wave 0.2 packages and reviews
+
+| Package | Handover | Report | Review |
+|---|---|---|---|
+| F4 app runtime and language picker | add38db | f04e348 | 5 blocking, fixed; 3 more in F2a's files (below), sent to M02; F4's own code passes |
+| F3 server language and error map | 8d611d9 | 0dd033e | 1 blocking (`--check-map` failed every later migration with a hinted refusal), fixed; second review: merge |
+| F2c fake held to the schema | e941001 | e078881 | merge on first review (an earlier attempt stopped at a usage limit; resumed from its pushed branch) |
+| F1d litres, narrow weekdays, timer | 2c4ef6e | be93ad7 | merge on first review |
+
+Changed files are inside each Owns list, with one decision: F4 also changes the route counts F2a pinned in
+`e2e/tests/run.test.mjs` (62 to 64 coach, 50 to 52 client, and an assertion that the two language routes exist),
+because the plan adds `language.tsx` and `(app)/settings/language.tsx` to each app. Accepted as part of F4.
+
+### Merge
+
+- `worldwide-merge-0.2` from 8935e1e: F1d, F2c, F3, F4 merged with `--no-ff` (d660c37). M02 (PLAN.md, wave 0.2)
+  starts from the commit that adds this entry and is merged before the merge checks.
+
+### Sent to M02
+
+- The ten signed-out states (coach welcome, sign-in, sign-up, forgot-password; client the same plus invite-link and
+  invite-link-cut) now show the language gate, so their snapshots would stop drawing those screens. M02 seeds
+  `voltrix.language` for them and drops the 20 `language.picker.title` entries from `english-changes/f4.json`.
+- `e2e/checks/fonts.mjs` rejects "Noto Sans Medium" (the Language page's header title at weight 500 in `en-XA`), which
+  would fail the `--train` sweep six times.
+- `e2e/fake/server.mjs` sends `vt:<key>` without `errors.server.` and fills plural sentences with a regular expression.
+- F2c's minors: `KNOWN` matches by broad substrings, the 32-variant cap drops variants silently, part 2 depends on the
+  wall clock, `schemaNow` writes `schema.json` non-atomically.
+- F4's minor: Home can keep offering the language the app just adopted from the account.
+
+### Differences from DESIGN.md, kept
+
+- F4: an account that never chose a language is not sent a choice dated at the epoch (DESIGN 2.5 and 2.8 say both get
+  today's look, kept). The server gives a null locale today's look already (DESIGN 4.1), so the result is the same.
+- F3: `--check-map` finds the committed state as the longest run of migrations whose build matches the committed files,
+  and prints hinted refusals of newer migrations as pending (`--write` adds them at the next train merge). In Release C
+  functions, `raise sqlstate` and `raise <condition>` with a message need a `vt:` hint too; only `sqlstate 'PGRST'` is
+  exempt. Text groups in the map's patterns are `[\s\S]*`, so a name with a line break matches.
+- F2c: fakes enforce function EXECUTE grants by default and table and column grants only in the contract replay,
+  because F2a's `fake.test.mjs` reads and writes past table grants on purpose. `KNOWN` lists 45 differences between
+  F2a's base fixtures and the real functions (27 entries); a fixture package that fixes one also updates `KNOWN`.
+- F1d: seven languages (ur, ps, sw, st, tn, rw, ig) have no narrow day names in CLDR 48 and take root's Latin letters.
+
+### Follow-ups
+
+- X1: `lookup()` in `i18n/tools/raises.mjs` is the model for `lib/error-lookup.ts`; port the patterns as written.
+  Once X1 wires `plainError`, count 1 of two count sentences becomes singular and fixed numbers follow the format
+  locale; X1's english-changes file lists them where a screen state shows them.
+- V1 and later migration packages: hinted refusals of a new migration show as pending in `--check-map` until the
+  conductor's `raises.mjs --write` at the merge.
+- F2b's harness reads raises only in dollar-quoted bodies, and an argument named like a type keeps the word in its
+  type (F3's review, minor).
+- PLAN rule 9 now says a fixture that adds an RPC handler also exports `contract` calls for it (F2c).

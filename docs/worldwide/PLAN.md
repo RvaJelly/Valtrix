@@ -53,7 +53,7 @@ A package is sized for one agent session: 300 to 800 strings, or about 3,000 to 
    `e2e/screens/<app>/<area>.mjs` and their data to `e2e/fixtures/<app>-<area>.mjs` (both owned by that package), in a
    first commit that changes no app code, so the English diff compares the same states before and after. A screen
    state loads `e2e/fixtures/base.mjs` and its own area's fixture only. Ids are UUIDs that start with the area's
-   prefix. An RPC handler is defined once across all fixtures. An error answer names a key, and its sentence comes
+   prefix. An RPC handler is defined once across all fixtures, and a fixture that adds one also exports calls for it (`export const contract = { <fn>: [{ as: <auth.users id> | null, args }] }`), which `e2e/tools/contract.mjs` replays against the real function. An error answer names a key, and its sentence comes
    from `i18n/en/errors/server.json`, never retyped (DESIGN 12.1).
 10. **Checks.** Before the handover (rule 12), run the package's own checks and `node scripts/worldwide-gate.mjs`
     (from wave 0.2 on; from Train 1 on with `--strict`). Packages that change screens also run `node e2e/run.mjs
@@ -558,6 +558,43 @@ the contract that wave 0.1 left out.
 - **Checks.** F1b's checks; `node apps/coach/node_modules/typescript/bin/tsc -p i18n/tsconfig.json`; every
   `i18n/data/cldr/*.json` under 40 KB; `node scripts/worldwide-gate.mjs`.
 - **Push.** `git push origin worldwide-f1d`.
+
+#### M02. Wave 0.2 merge follow-ups
+
+Added at the wave 0.2 merge (`TRAINS.md`, wave 0.2). It starts from `worldwide-merge-0.2` with F1d, F2c, F3 and F4
+merged, because it needs F4's `e2e/fixtures/shared-language.mjs` and F3's `i18n/en/errors/server.json`; the conductor
+merges it into `worldwide-merge-0.2` before the merge checks.
+
+- **Goal.** The review findings of wave 0.2 that sit in files no wave 0.2 package owned, and two of F4's and F2c's
+  own minor findings: the signed-out screens draw themselves again in the harness; the font check knows weight faces;
+  the fake's refusals use the database's hint spelling and render plurals; the contract check is exact and steady;
+  Home never offers the language already on screen.
+- **Read.** `docs/worldwide/TRAINS.md` ("Wave 0.2"); `docs/worldwide/reports/{f2c,f3,f4}.md`; DESIGN 2.8, 7.9, 11,
+  12.1, 15.4.
+- **Owns.**
+  - `e2e/screens/coach/routes.mjs` and `e2e/screens/client/routes.mjs`: the `storage` of the signed-out states only
+    (coach welcome, sign-in, sign-up, forgot-password; client the same plus invite-link and invite-link-cut get
+    `storage: languageSaved('en')` from `e2e/fixtures/shared-language.mjs`), and `docs/worldwide/english-changes/f4.json`
+    (removing the 20 `language.picker.title` entries those states no longer need; nothing else in it changes).
+  - `e2e/checks/fonts.mjs` and `e2e/tests/fonts.test.mjs`: a face reported with a weight name ("Noto Sans Medium")
+    counts as its family; every font file of a package is read.
+  - `e2e/fake/server.mjs`: `refuse(key, { hint: true })` sends `vt:errors.server.<key>` as the database does (DESIGN
+    7.9, 15.1), and `serverSentence` renders the sentence through `i18n/core` in plain mode, so plurals and the
+    database's apostrophes come out as the database writes them.
+  - `e2e/tools/contract.mjs` and `e2e/tests/contract-*.test.mjs`: each `KNOWN` entry matches one whole difference
+    (function, caller, the difference; seed-value entries scoped to `e2e/fixtures/base.mjs` and their row ids), going
+    over the variant cap is reported as a problem, part 2 does not depend on the day and hour it runs, and the
+    schema file is written atomically as `schema.mjs` does.
+  - `apps/*/src/i18n/provider.tsx` and `apps/*/tests/language-*.test.ts`: an offer equal to the language on screen is
+    never shown (F4's review: after the app adopts the account's newer language).
+  - `docs/worldwide/reports/m02.md`.
+- **Not.** Anything else.
+- **Checks.** `node --test 'e2e/tests/**/*.test.mjs'`; `node e2e/tools/contract.mjs` (twice, and once with the
+  machine clock moved by a few days, for example with `faketime` if installed or by running part 2 at a planted `now`);
+  `node e2e/run.mjs sweep --screens 'language*' --locale en-XA` in both apps at three widths; `node e2e/run.mjs english
+  --base <the merge commit M02 starts from> --id f4` and `--id m02` (the signed-out screens compare equal to the base);
+  `npm test`, `npx tsc --noEmit` and `npx expo lint` in both apps; `node scripts/worldwide-gate.mjs --workers 2`.
+- **Push.** `git push origin worldwide-m02`.
 
 ### Wave 0.3: F5, F6a, F6b, F6c, F7 (parallel)
 
@@ -1389,13 +1426,13 @@ The same six items as DESIGN 17; nothing else in this plan waits on him.
 
 | Train | Packages | Count |
 |---|---|---|
-| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, F5, F6a, F6b, F6c, F7 | 15 |
+| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7 | 16 |
 | 1 | X1, X2, X3, X4, X5, V1, V2, W1 | 8 |
 | 2 | C1 to C7, O1 | 8 |
 | 3 | K1 to K5 | 5 |
 | 4 | FZ-g, FZ-a, FZ-b, FZ-c, FZ-s, FX-a, FX-b, FX-c, FZ-lock | 9 |
 | 5 to 8 | `cf-A` to `cf-D` (step 6 code fixers), KIT-A (engineering); about 3,040 translation packages and 21 glossary batches | 5 |
 | 9 | REL-1 to REL-4 | 4 |
-| Total engineering packages | | 54 |
+| Total engineering packages | | 55 |
 
 Plus P0 and the merges (conductor), NI packages as checkers answer, and Train 10's packages.

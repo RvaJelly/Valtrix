@@ -1,8 +1,9 @@
 // Settings › Units and formats (design-worldwide 2.3, 4.1): the region whose formats dates, times and numbers follow
 // (Automatic, or any region by its CLDR name), the clock, the first day of the week, the digits for a language with
 // its own, and the weight and length units. A line at the top shows a date, a time, a number and a weight as they will
-// look; for someone whose formats were kept from before this update (2.8), a line says so until they change one. Each
-// choice saves by itself. The same file in both apps.
+// look (its date the first day of this week, so it follows that choice too); for someone whose formats were kept from
+// before this update (2.8), a line says so until they change one. Each choice saves by itself. The same file in both
+// apps.
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -67,11 +68,14 @@ export default function UnitSettings() {
   const { formats, prefs, setFormats, locale } = useI18n();
   const { settings } = useSettings();
   const own = useOwnDigits(locale);
-  // An evening time, so the clock shows which it is.
+  // The first day of this week, so the date follows the first day chosen below, and an evening time, so the clock
+  // shows which it is.
   const now = new Date();
+  const back = (((now.getDay() + 6) % 7) + 1 - fmt().firstDay() + 7) % 7;
+  const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back, 12);
   const evening = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 18, 30);
   const example = t('format.app.page.example', {
-    date: shortDate(now),
+    date: shortDate(weekStart),
     time: time24(evening),
     number: formatNumber(1250.5, 1),
     weight: formatWeight(62.5, settings.units),

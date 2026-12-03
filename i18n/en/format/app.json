@@ -155,7 +155,7 @@
   "page.example": {
     "text": "{date} · {time} · {number} · {weight}",
     "args": { "date": "text", "time": "text", "number": "text", "weight": "text" },
-    "note": "At the top of Units and formats: a date, a time, a number and a weight as the app will show them with the choices below. Keep the four in an order that reads well in your language.",
+    "note": "At the top of Units and formats: a date, a time, a number and a weight as the app will show them with the choices below. The date is the first day of this week, so it follows the first day of the week chosen below. Keep the four in an order that reads well in your language.",
     "fit": "body"
   },
   "page.kept": {

@@ -199,3 +199,13 @@ because the plan adds `language.tsx` and `(app)/settings/language.tsx` to each a
   the language gate seeds nothing. The fake's refusals carry `vt:errors.server.<key>` hints and render plurals through
   `i18n/core`, as the database does. New SQL should read the clock with `now()`, not `current_date` or
   `localtimestamp`, so the contract replay stays independent of the day it runs.
+
+## Wave 0.3 (started 3 December 2026)
+
+- Base: the commit that adds this entry (its parent is 24cd7fa, wave 0.2 published).
+- Packages, in parallel: F5, F6a, F6b, F6c, F7. Owned files checked: no path is listed by two packages. F7 changes
+  only the `applyScript` and font-loading calls in `src/i18n/provider.tsx` and only the font declarations in
+  `public/index.html`; F5 owns only `UNITS`, `LENGTHS` and `UnitPickers` in `settings-parts.tsx`; F6b and F6c own the
+  coach and client copies of files that differ between the apps (none of theirs is in `i18n/twins.json`). Only F5
+  changes the apps' `package.json`.
+- Notes for the packages: "Notes for wave 0.3" above.

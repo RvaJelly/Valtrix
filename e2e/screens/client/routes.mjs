@@ -7,6 +7,7 @@
 // selectors whose pixels are not compared) }.
 import { ids, people } from '../../fixtures/base.mjs';
 import { call } from '../../fixtures/call-ringing.mjs';
+import { languageSaved } from '../../fixtures/shared-language.mjs';
 import { STORY_BARS } from '../../lib/record.mjs';
 
 const sipho = people.sipho;
@@ -14,17 +15,19 @@ const kagiso = people.kagiso;
 
 export default [
   // Start-up gates (lib/root-gates.ts), each with the person whose account opens it.
-  { name: 'welcome', route: '(auth)/index.tsx', path: '/', as: null },
-  { name: 'sign-in', route: '(auth)/sign-in.tsx', path: '/sign-in', as: null },
-  { name: 'sign-up', route: '(auth)/sign-up.tsx', path: '/sign-up', as: null },
-  { name: 'forgot-password', route: '(auth)/forgot-password.tsx', path: '/forgot-password', as: null },
+  // Signed out, a phone with no language saved meets the language gate first (DESIGN 2.1; the state `language` of
+  // e2e/screens/client/language.mjs), so the signed-out screens start with English chosen on this phone.
+  { name: 'welcome', route: '(auth)/index.tsx', path: '/', as: null, storage: languageSaved('en') },
+  { name: 'sign-in', route: '(auth)/sign-in.tsx', path: '/sign-in', as: null, storage: languageSaved('en') },
+  { name: 'sign-up', route: '(auth)/sign-up.tsx', path: '/sign-up', as: null, storage: languageSaved('en') },
+  { name: 'forgot-password', route: '(auth)/forgot-password.tsx', path: '/forgot-password', as: null, storage: languageSaved('en') },
   { name: 'hold', route: 'hold.tsx', path: '/', as: people.ayesha },
   { name: 'terms', route: 'terms.tsx', path: '/', as: people.thabo },
   // A password email's link (lib/links.ts): the fake takes `e2e:<person>` as the token.
   { name: 'new-password', route: 'new-password.tsx', path: `/?token_hash=e2e:${ids.sipho}&type=recovery`, as: null },
   // A trainer's invite link (getvoltrix.app sends people to /i/<code>): Pieter's code, kept for the Welcome screen.
-  { name: 'invite-link', route: 'i/[...code].tsx', path: '/i/K7QM2XJ9', as: null },
-  { name: 'invite-link-cut', route: 'i/index.tsx', path: '/i', as: null },
+  { name: 'invite-link', route: 'i/[...code].tsx', path: '/i/K7QM2XJ9', as: null, storage: languageSaved('en') },
+  { name: 'invite-link-cut', route: 'i/index.tsx', path: '/i', as: null, storage: languageSaved('en') },
   { name: 'not-found', route: '+not-found.tsx', path: '/no-such-page', as: sipho },
 
   // The tabs.

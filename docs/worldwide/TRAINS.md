@@ -41,6 +41,14 @@ first run stopped on 2 December at a usage limit with four fix rounds unfinished
   last review passed); c43716e adds F1d to PLAN.md (below).
 - Gate before F1c, `node scripts/worldwide-gate.mjs --train --workers 2`: passed in 10 min 59 s, 30 checks run, 15
   skipped for later packages, 3 not run (W1's targets).
+- Merge checks with all six: `check.mjs --twins`, `literals.mjs --check`, `e2e/run.mjs english --train` passed. Then
+  regenerated: `check.mjs --twins --write` (133 files, no change), `literals.mjs --write` (no change),
+  `build.mjs --site --store --native` (all three skipped until W1), `e2e/run.mjs english --write` (112 snapshots, 62
+  coach and 50 client screens): a2befa2.
+- Gate on a2befa2, `node scripts/worldwide-gate.mjs --train --workers 2` (3 December): passed in 14 min 11 s, 13
+  checks skipped for later packages (F3, F4, F2c), W1's three targets not run.
+- Published: `worldwide` fast-forwarded to `worldwide-merge-0.1` (the commit that adds this line). Wave 0.2 starts
+  from it.
 
 ### Differences from DESIGN.md, kept (reasons in each report)
 

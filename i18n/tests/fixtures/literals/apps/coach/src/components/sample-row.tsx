@@ -1,6 +1,6 @@
 // Sample 2 of the literal-guard tests: JSX texts and props, plural ternaries, mixed children, and places that are not
-// text. Hand count (i18n/tests/literals-scanner.test.mjs): no-literal-text 17 [1]-[17], no-plural-ternary 4 (P1-P4),
-// no-concat-text 2 (C1, C2).
+// text. Hand count (i18n/tests/literals-scanner.test.mjs): no-literal-text 20 [1]-[20], no-plural-ternary 5 (P1-P5),
+// no-concat-text 4 (C1-C4).
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { Ionicons } from '@/lib/ionicons';
@@ -42,5 +42,26 @@ export function SampleMore({ names, optional, a, b }: { names: string[]; optiona
       {names.join(' and ')} {one ? 'ends' : 'end'}
       {optional ? <Text> (optional)</Text> : null}
     </Text>
+  );
+}
+
+// Second review: a constant holding a negated .length (P5, with [18] 'No items' and [19] 'Items'); Text runs built with
+// .map() (C3); a run in a conditional whose other branch is a text (C4, with [20] 'none'). Not findings: an ISO code
+// standing in for a currency, an HTTP method, the type of a dispatched action.
+export function SampleList({ parts, x, s, go }: { parts: string[]; x: boolean; s: { currency?: string }; go: (a: object) => void }) {
+  const empty = !parts.length;
+  const currency = s.currency ?? 'ZAR';
+  const init = { method: 'POST' };
+  go({ init });
+  navigation.dispatch({ type: 'POP' });
+  return (
+    <View>
+      <Text>{empty ? 'No items' : 'Items'}</Text>
+      <Text>{parts.map((p) => <Text key={p}>{p}</Text>)}</Text>
+      <Text>
+        {currency}
+        {x ? <Text>{init.method}</Text> : 'none'}
+      </Text>
+    </View>
   );
 }

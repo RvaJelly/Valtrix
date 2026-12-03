@@ -192,8 +192,17 @@ function isIdName(name) {
   return ID_NAMES.has(name) || /^testID|TestID$|TestId$/.test(name);
 }
 
-// Two- and three-letter capitals under these names are ISO codes (ZA, ZAR), not words.
-const ISO_NAMES = /^(?:code|country|countryCode|currency|currencyCode|region|regionCode|locale|lang|language|iso|iso2|iso3)$/;
+// Two- and three-letter capitals under a name whose last word is one of these are ISO codes (ZA, ZAR), not words:
+// `currency`, `savedCountry`, `regionCode`.
+const ISO_WORDS = /^(?:code|country|currency|region|locale|lang|language|iso|iso2|iso3)$/;
+// HTTP methods under a name whose last word is `method`.
+const HTTP_METHODS = /^(?:GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS)$/;
+// Codes by their name: an ISO code or an HTTP method under a name that says so.
+function codeByName(raw, name) {
+  if (!name) return false;
+  const last = nameWords(name).pop() || '';
+  return (/^[A-Z]{2,3}$/.test(raw) && ISO_WORDS.test(last)) || (last === 'method' && HTTP_METHODS.test(raw));
+}
 
 // PostgREST builder methods whose arguments are column names, filters and codes (the inventories' "column lists").
 const DB_METHODS = new Set([
@@ -495,10 +504,17 @@ function walk(ts, sf, { explain = false } = {}) {
   // `??`, the right of `&&`, arrays, spreads, and `+` and template spans, which make it a piece of a sentence) to the
   // place that uses it. `marks.pieces`: it is joined with other text; `marks.branches`: the conditionals it is a
   // branch of; `marks.asConst`: it passed an `as const`, which keeps the value's type and says nothing about whether it
-  // is shown, so the place beyond decides (a code place where nothing else does, judge()).
+  // is shown, so the place beyond decides (a code place where nothing else does, judge()); `marks.fallbackFor`: the
+  // name of the value it stands in for, the first time it is the right of `??` or `||` (`s.currency ?? 'ZAR'`).
   const isConstType = (t) => !!t && t.kind === K.TypeReference && t.typeName.kind === K.Identifier && t.typeName.text === 'const';
+  const fallbackName = (left) => {
+    left = unwrap(left);
+    while (left && left.kind === K.BinaryExpression &&
+      (left.operatorToken.kind === K.QuestionQuestionToken || left.operatorToken.kind === K.BarBarToken)) left = unwrap(left.right);
+    return targetName(left);
+  };
   const slotOf = (node) => {
-    const marks = { pieces: false, branches: [], asConst: false };
+    const marks = { pieces: false, branches: [], asConst: false, fallbackFor: null };
     let child = node;
     let parent = node.parent;
     const at = (kind, extra) => ({ kind, node: parent, child, marks, ...extra });
@@ -531,7 +547,10 @@ function walk(ts, sf, { explain = false } = {}) {
             marks.branches.push(parent);
             break;
           }
-          if (op === K.BarBarToken || op === K.QuestionQuestionToken) break;
+          if (op === K.BarBarToken || op === K.QuestionQuestionToken) {
+            if (child === parent.right && marks.fallbackFor === null) marks.fallbackFor = fallbackName(parent.left);
+            break;
+          }
           if (op === K.CommaToken) {
             if (child === parent.left) return at('statement');
             break;
@@ -707,11 +726,18 @@ function walk(ts, sf, { explain = false } = {}) {
     }
     return false;
   };
+  // A .length or .size read (`items.length`, `seen?.size`): always a number, unlike a count-named value, which may be
+  // an array (`!clients`).
+  const isSizeRead = (e) => {
+    e = unwrap(e);
+    return !!e && e.kind === K.PropertyAccessExpression && (e.name.text === 'length' || e.name.text === 'size');
+  };
   // A test that reads a number: a comparison with a number, a .length or a count, or (unless `compared`) a bare
-  // .length or count.
+  // .length or count. With `compared`, a .length or .size under `!` still counts (`!items.length` asks whether the
+  // number is zero), and so does a constant recorded below (`!empty`).
   const readsNumber = (test, { compared = false } = {}) => {
     let found = false;
-    (function look(e) {
+    (function look(e, negated) {
       e = unwrap(e);
       if (found || !e) return;
       if (e.kind === K.BinaryExpression) {
@@ -719,14 +745,14 @@ function walk(ts, sf, { explain = false } = {}) {
         if (COMPARISON.has(op)) {
           if (isNumberLiteral(e.left) || isNumberLiteral(e.right) || isCountRead(e.left) || isCountRead(e.right)) found = true;
         } else if (op === K.AmpersandAmpersandToken || op === K.BarBarToken || op === K.QuestionQuestionToken) {
-          look(e.left);
-          look(e.right);
+          look(e.left, negated);
+          look(e.right, negated);
         }
         return;
       }
-      if (e.kind === K.PrefixUnaryExpression && e.operator === K.ExclamationToken) return look(e.operand);
-      if (!compared && isCountRead(e)) found = true;
-    })(test);
+      if (e.kind === K.PrefixUnaryExpression && e.operator === K.ExclamationToken) return look(e.operand, true);
+      if (compared ? negated && (isSizeRead(e) || (e.kind === K.Identifier && isCountFlag(e))) : isCountRead(e)) found = true;
+    })(test, false);
     return found;
   };
   // A conditional whose two branches are a word and its plural: 'set' and 'sets', 'match' and 'matches'.
@@ -752,7 +778,8 @@ function walk(ts, sf, { explain = false } = {}) {
     if (COMPARISON.has(op)) return true;
     return (op === K.AmpersandAmpersandToken || op === K.BarBarToken) && isBooleanShaped(e.left) && isBooleanShaped(e.right);
   };
-  // Record the constants that hold a comparison with a number, in source order, so one built on another is seen too.
+  // Record the constants that hold a comparison with a number or a negated .length or .size (`const empty =
+  // !items.length`), in source order, so one built on another is seen too.
   (function recordFlags(node) {
     if (node.kind === K.VariableDeclaration && node.name.kind === K.Identifier && node.initializer &&
       node.parent && node.parent.kind === K.VariableDeclarationList && node.parent.flags & ts.NodeFlags.Const &&
@@ -864,6 +891,8 @@ function walk(ts, sf, { explain = false } = {}) {
     // Storage keys: the storage methods' names are distinctive, so the object they are called on may have any name.
     if (c.object && STORAGE_METHODS.has(c.name)) return true;
     if (ROUTE_METHODS.has(c.name) && c.object && ROUTER_OBJECTS.test(c.object) && index === 0) return true;
+    // Script run inside a WebView.
+    if (c.object && c.name === 'injectJavaScript') return true;
     return false;
   };
   const textSink = (call, index) => {
@@ -874,8 +903,20 @@ function walk(ts, sf, { explain = false } = {}) {
     if (/Error$/.test(c.name) && /^[A-Z]/.test(c.name)) return index === 0;
     return false;
   };
+  // The `type` of an action passed to dispatch() (`navigation.dispatch({ type: 'POP' })`): a code.
+  const isActionType = (slot) => {
+    if (slot.kind !== 'prop' || slot.name !== 'type' || !slot.node) return false;
+    let c = slot.node.parent;
+    let p = c && c.parent;
+    while (p && (p.kind === K.ParenthesizedExpression || p.kind === K.AsExpression || p.kind === K.SatisfiesExpression)) {
+      c = p;
+      p = p.parent;
+    }
+    return !!p && p.kind === K.CallExpression && p.arguments.includes(c) && calleeInfo(p).name === 'dispatch';
+  };
   const exemptName = (name, slot) =>
     isIdName(name) ||
+    isActionType(slot) ||
     /^keys?$/.test(nameWords(name).pop() || '') ||
     /(?:^|[a-z_])(?:columns|COLUMNS|Columns|select|SELECT|Select)$/.test(name) ||
     (slot.kind === 'jsx-attr' && /^(?:allow|sandbox|rel|referrerPolicy|crossOrigin|autoComplete|autoCapitalize|inputMode|keyboardType|returnKeyType)$/.test(name)) ||
@@ -1007,11 +1048,10 @@ function walk(ts, sf, { explain = false } = {}) {
     if (place !== 'text' && /^(?:s|es)$/.test(raw) && slot.marks.branches.some(isPluralChoice)) place = 'text';
     const why = `${slot.kind}${slot.name ? ' ' + slot.name : ''}${slot.tag ? ' on ' + slot.tag : ''}: ${place}`;
     if (place === 'text') return why;
-    if (place === 'code') {
-      if (codeShaped(raw)) return null;
-      if (/^[A-Z]{2,3}$/.test(raw) && slot.name && ISO_NAMES.test(slot.name)) return null;
-      return why;
-    }
+    // An ISO code or an HTTP method under a name that says so, or standing in for a value so named
+    // (`s.currency ?? 'ZAR'`).
+    if (codeByName(raw, slot.name) || codeByName(raw, slot.marks.fallbackFor)) return null;
+    if (place === 'code') return codeShaped(raw) ? null : why;
     return strongCode(raw) ? null : why;
   };
 
@@ -1045,9 +1085,29 @@ function walk(ts, sf, { explain = false } = {}) {
     }
     return false;
   };
+  // Text runs built with .map() or .flatMap(): `{parts.map((p) => <Text>{p}</Text>)}`. One such child is already runs
+  // side by side.
+  const mapsTextRuns = (e) => {
+    e = unwrap(e);
+    if (!e || e.kind !== K.CallExpression || e.expression.kind !== K.PropertyAccessExpression) return false;
+    if (!/^(?:map|flatMap)$/.test(e.expression.name.text)) return false;
+    const fn = unwrap(e.arguments[0]);
+    if (!fn || (fn.kind !== K.ArrowFunction && fn.kind !== K.FunctionExpression)) return false;
+    if (fn.body.kind !== K.Block) return givesTextRun(fn.body);
+    let found = false;
+    (function look(n) {
+      if (found || isFunctionLike(n)) return;
+      if (n.kind === K.ReturnStatement) {
+        if (n.expression && givesTextRun(n.expression)) found = true;
+        return;
+      }
+      ts.forEachChild(n, look);
+    })(fn.body);
+    return found;
+  };
   // The children of one element by kind: letters (text with letters), punct (other visible text), tcall (a
-  // translation), expr (any other value), runs (Text elements, also inside a conditional), elements (other
-  // elements).
+  // translation), expr (any other value), runs (Text elements, also inside a conditional whatever its other branch,
+  // and two for a .map() of them), elements (other elements).
   const childKinds = (el) => {
     const out = { letters: 0, punct: 0, tcall: 0, expr: 0, runs: 0, elements: 0 };
     for (const ch of el.children) {
@@ -1065,10 +1125,10 @@ function walk(ts, sf, { explain = false } = {}) {
           if (!e.text.trim()) continue;
           if (hasLetters(e.text)) out.letters++;
           else out.punct++;
-        } else if (isJsxValue(e)) {
-          if (givesTextRun(e)) out.runs++;
-          else out.elements++;
-        } else out.expr++;
+        } else if (givesTextRun(e)) out.runs++;
+        else if (mapsTextRuns(e)) out.runs += 2;
+        else if (isJsxValue(e)) out.elements++;
+        else out.expr++;
       } else if (ch.kind === K.JsxElement || ch.kind === K.JsxSelfClosingElement) {
         if (TEXT_TAG.test(elementTag(ch))) out.runs++;
         else out.elements++;

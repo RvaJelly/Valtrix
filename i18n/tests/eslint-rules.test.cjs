@@ -117,6 +117,10 @@ tester.run('no-literal-text', plugin.rules['no-literal-text'], {
     // Codes where code goes: a code-shaped value in a prop, variable or argument that is not a text.
     ok("const a = <Button variant=\"primary\" accessibilityRole=\"button\" keyboardType=\"email-address\" />;\nconst tone = 'warning';\nsetMode('edit');"),
     ok("const currency = 'ZAR';\nconst country = 'ZA';"),
+    // ... by the last word of the name, or standing in for a value so named (coach settings/prices.tsx, earnings.tsx).
+    ok("const savedCurrency = profile?.currency ?? 'ZAR';\nconst savedCountry = 'ZA';\nconst p = priceLabel(cents, s.currency ?? 'ZAR');\nconst w = waNumber(phone, profile?.country || 'ZA');"),
+    // HTTP methods under a `method` name, the type of a dispatched action, and script run inside a WebView.
+    ok("fetch(url, { method: 'POST' });\nconst method = 'GET';\nnavigation.dispatch({ type: 'POP', payload: { count: 1 } });\nview.current?.injectJavaScript(`window.go && window.go(${arg}); true;`);"),
     // Colours, CSS values, URLs and paths, keys.
     ok("const shadow = '0 2px 4px rgba(0, 0, 0, 0.2)';\nconst link = 'https://voltrix.app/help';\nconst k = 'coach.clients.rowTitle';"),
     // Types say nothing at run time.
@@ -175,6 +179,8 @@ tester.run('no-literal-text', plugin.rules['no-literal-text'], {
     bad("const SPOKEN = { ZAR: ['rand', 'rand'], USD: ['dollar', 'dollars'] };", n(4)),
     // A template with holes where code goes needs a code mark.
     bad('function plural(n, one, many = `${one}s`) {\n  return many;\n}', n(1)),
+    // Capitals under other names stay words; a `type` outside dispatch(), and a word under `method`, too.
+    bad("const badge = 'NEW';\nconst label = s.currency ?? 'Rand';\nconst a = { type: 'POP' };\nconst b = { method: 'Card' };", n(4)),
   ],
 });
 
@@ -187,6 +193,8 @@ tester.run('no-plural-ternary', plugin.rules['no-plural-ternary'], {
     ok('const a = <View>{items.length > 0 && <List items={items} />}</View>;'),
     // A constant is followed only when it holds a comparison: `!clients` alone does not make one.
     ok("const loading = !clients && !busy;\nconst s = loading ? 'Loading' : 'Ready';"),
+    // ... and under `!` only a .length or .size makes one, not a count-named value.
+    ok("const none = !data.items;\nconst s = none ? 'Nothing' : 'Something';"),
   ],
   invalid: [
     // === 0
@@ -205,6 +213,9 @@ tester.run('no-plural-ternary', plugin.rules['no-plural-ternary'], {
     bad("const s = d.count === 0 ? 'no times' : d.count === 1 ? '1 time' : `${d.count} times`;", n(2)),
     // Through a constant that holds the number test (coach-texts.md pattern C, give-program-sheet.tsx).
     bad("const one = a + b === 1;\nconst s = `${what} ${one ? 'ends' : 'end'}`;", n(1)),
+    // ... or a negated .length or .size, alone or with && and || (client trainer-week.tsx, coach clients/[id]/money.tsx).
+    bad("const empty = !items.length;\nconst s = empty ? 'No items' : 'Items';", n(1)),
+    bad("const empty = !owed.length && !packs.length && !paid?.size;\nconst full = !empty;\nconst s = empty ? 'Nothing owed' : 'Owed';\nconst u = full ? 'Owed' : 'Nothing owed';", n(2)),
     // A plural ending chosen by a number, wherever it goes.
     bad("const end = count > 1 && 's';\nconst e = n === 1 ? '' : 's';", n(2)),
   ],
@@ -220,6 +231,8 @@ tester.run('no-concat-text', plugin.rules['no-concat-text'], {
     ok('const s = `${first} ${last}`;'),
     ok('const a = <View><Text>One</Text><Text>Two</Text></View>;'),
     ok('const a = <Text>{x ? <Text>One</Text> : null}</Text>;\nconst b = <View>{label}{x && <Text>Two</Text>}</View>;'),
+    // A .map() of other elements, or of Text runs outside a Text.
+    ok('const a = <Text>{rows.map((r) => <Icon key={r} name="star" />)}</Text>;\nconst b = <View>{parts.map((p) => <Text key={p}>{p}</Text>)}</View>;'),
   ],
   invalid: [
     bad("const s = t('coach.a.b') + ' ' + name;", n(1)),
@@ -235,6 +248,11 @@ tester.run('no-concat-text', plugin.rules['no-concat-text'], {
     // ... also when a run sits in a conditional (coach-texts.md:192, components/ui.tsx "(optional)").
     bad('const a = <Text>{label}{optional ? <Text> (optional)</Text> : null}</Text>;', n(1)),
     bad("const a = <Text>{t('coach.a.b')}{x && <Text>{t('coach.a.c')}</Text>}</Text>;", n(1)),
+    // ... whatever the conditional's other branch is (client progress/check-in.tsx).
+    bad("const a = <Text>{label}{x ? <Text>a</Text> : 'b'}</Text>;", n(1)),
+    // Text runs built with .map() (coach client-progress.tsx), with an expression or a block body.
+    bad('const a = <Text>{parts.map((p) => <Text key={p}>{p}</Text>)}</Text>;', n(1)),
+    bad('const a = <Text>{parts.map((p, i) => {\n  const b = p.bold;\n  return <Text key={i} style={b ? bold : null}>{p.text}</Text>;\n})}</Text>;', n(1)),
     // .join() on an array that holds a t() result.
     bad("const s = [t('coach.a.b'), t('coach.a.c')].join(' · ');", n(1)),
     bad("const parts = [];\nparts.push(t('coach.a.b'));\nconst s = parts.join(', ');", n(1)),

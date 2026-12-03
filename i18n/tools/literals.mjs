@@ -11,7 +11,8 @@
 //   node i18n/tools/literals.mjs --check --zero  also fails on any count other than i18n-ignore (the freeze, DESIGN 14)
 //   node i18n/tools/literals.mjs --write         the conductor, at a train merge, after --check: lowers counts only
 //   node i18n/tools/literals.mjs --init          writes the first baseline; refuses when one exists
-//   node i18n/tools/literals.mjs --file <path>   every finding in that file (repeatable); exits 1 when there is one
+//   node i18n/tools/literals.mjs --file <path>   every finding in that file (repeatable); exits 1 when there is one;
+//                                               with --json, one JSON document for all the files
 //   node i18n/tools/literals.mjs --keys          the catalogue keys the code names, as JSON (for i18n/tools/check.mjs)
 //   node i18n/tools/literals.mjs --json          the counts per file, as JSON
 //   --root <dir> and --baseline <path> point at another tree or baseline (the tests use them).
@@ -254,7 +255,9 @@ export function main(argv = process.argv.slice(2), out = console.log, err = cons
   }
 
   if (opts.mode === 'file') {
+    // With --json, one document for all the files: { found, files: [{ file, inScope, found, counts, findings, ... }] }.
     let found = 0;
+    const docs = [];
     for (const arg of opts.files) {
       const rel = repoPathOf(opts.root, arg);
       if (!rel) {
@@ -262,24 +265,26 @@ export function main(argv = process.argv.slice(2), out = console.log, err = cons
         return 2;
       }
       if (!scope.inScope(rel)) {
-        out(`${rel}: not in scope (i18n/eslint/scope.cjs), 0`);
+        if (opts.json) docs.push({ file: rel, inScope: false, found: 0 });
+        else out(`${rel}: not in scope (i18n/eslint/scope.cjs), 0`);
         continue;
       }
       const r = scanFile(opts.root, rel);
-      if (opts.json) {
-        out(JSON.stringify({ file: rel, ...r }, null, 2));
-      } else {
-        for (const f of r.findings) {
-          const excerpt = f.excerpt.replace(/\s+/g, ' ').slice(0, 80);
-          out(`${rel}:${f.line}:${f.column}  ${f.rule}  ${excerpt}${f.why ? `  (${f.why})` : ''}`);
-        }
-        for (const i of r.ignores) out(`${rel}:${i.line}  i18n-ignore: ${i.reason}`);
-        for (const d of r.disables) out(`${rel}:${d.line}:${d.column}  eslint-disable ${d.rules.join(', ') || '(every rule)'}`);
-      }
       const n = r.findings.length + r.disables.length;
       found += n;
+      if (opts.json) {
+        docs.push({ file: rel, inScope: true, found: n, ...r });
+        continue;
+      }
+      for (const f of r.findings) {
+        const excerpt = f.excerpt.replace(/\s+/g, ' ').slice(0, 80);
+        out(`${rel}:${f.line}:${f.column}  ${f.rule}  ${excerpt}${f.why ? `  (${f.why})` : ''}`);
+      }
+      for (const i of r.ignores) out(`${rel}:${i.line}  i18n-ignore: ${i.reason}`);
+      for (const d of r.disables) out(`${rel}:${d.line}:${d.column}  eslint-disable ${d.rules.join(', ') || '(every rule)'}`);
       out(`${rel}: ${n} (${fmtCounts(r.counts)})`);
     }
+    if (opts.json) out(JSON.stringify({ found, files: docs }, null, 2));
     return found ? 1 : 0;
   }
 

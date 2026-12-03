@@ -240,6 +240,25 @@ describe('--check, --write, --init, --file and --keys', () => {
     assert.match(clean.out, /clean\.ts: 0/);
   });
 
+  it('--file with --json prints one JSON document for all the files, and keeps the exit code', () => {
+    const files = ['apps/client/src/components/sample-sides.tsx', 'apps/client/src/lib/clean.ts', 'apps/coach/src/i18n/sample-runtime.ts'];
+    write(files[2], fs.readFileSync(path.join(FIXTURES, files[2]), 'utf8'));
+    const r = run(...files.flatMap((f) => ['--file', f]), '--json');
+    assert.equal(r.code, 1);
+    const doc = JSON.parse(r.out);
+    assert.equal(doc.found, 12);
+    assert.deepEqual(doc.files.map((f) => [f.file, f.inScope, f.found]), [
+      [files[0], true, 12],
+      [files[1], true, 0],
+      [files[2], false, 0],
+    ]);
+    assert.equal(doc.files[0].counts['no-physical-sides'], 9);
+    assert.equal(doc.files[0].findings.length, 12);
+    const clean = run('--file', files[1], '--json');
+    assert.equal(clean.code, 0);
+    assert.equal(JSON.parse(clean.out).found, 0);
+  });
+
   it('--keys lists the catalogue keys the code names', () => {
     const r = run('--keys');
     assert.equal(r.code, 0);

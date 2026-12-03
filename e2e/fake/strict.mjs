@@ -12,11 +12,12 @@
 //   an on_conflict that is not a primary key or unique constraint                     42P10, 400
 //   an embed: only through the foreign keys, one-to-one where the key is unique        PGRST200 (none), PGRST201 (two)
 //   a function it does not have, or no version whose arguments match the call         PGRST202, 404 (PGRST203, 300)
-//   a function the caller's role may not execute                                      42501, 401 or 403
+//   a column a function's result does not have, in the select, a filter or the order  42703, 400
+//   a function the caller's role (service_role too) may not execute                    42501, 401 or 403
 //   a column the caller's role may not read (select, filters, order, returned rows)   42501, 401 or 403
 //   a storage bucket it does not have                                                 "Bucket not found"
 //
-// Of the API roles' privileges, a fake enforces by default only which functions anon and authenticated may execute.
+// Of the API roles' privileges, a fake enforces by default only which functions each role may execute.
 // Table privileges (the columns each role may read, insert and update, and delete) are enforced with `privileges:
 // 'read'` or `'all'`: e2e/tools/contract.mjs replays every call in the apps with 'all', while the harness's own tests
 // read and write past them (fake.test.mjs reads clients signed out to see row security answer nothing, and inserts
@@ -24,7 +25,8 @@
 //
 // The fake's rows follow the schema too: fixture rows naming a table or column the database lacks stop the fake
 // with an error naming them; every row gets the database's columns in the database's order, with the column defaults
-// Postgres would fill in (fake/db.mjs reads the migrations' text for those until this file plugs in).
+// Postgres would fill in (fake/db.mjs reads the migrations' text for those until this file plugs in), identity
+// columns counting up; every public table is served, whether a fixture gives it rows or not.
 //
 // e2e/fake/server.mjs loads this file: createFake() holds every fake to schema.json when the file exists (pass
 // `strict: false` for a fake that is not). A schema.json made from other migrations than supabase/migrations holds
@@ -375,18 +377,39 @@ export function matchFunction(schema, fn, names) {
   });
 }
 
+// The version of `fn` a call reaches, when `role` (anon, authenticated or service_role, which the migrations revoke
+// from some functions too) may execute it; a null role skips that check.
 export function checkRpc(schema, fn, args, role) {
   const o = matchFunction(schema, fn, Object.keys(args ?? {}));
-  if (role !== 'service_role' && !o.execute?.[role]) throw errors.functionDenied(fn, role);
+  if (role && !o.execute?.[role]) throw errors.functionDenied(fn, role);
   return o;
+}
+
+// What a call reads of a function's result (`/rpc/fn?select=...`, its filters and order) must be columns the
+// function returns (a table, out arguments or a table's row type); PostgREST answers 42703 otherwise. A function
+// that returns a single value or json has no columns to check.
+export function checkRpcResult(fn, o, params) {
+  const cols = o.returns.columns;
+  if (!cols) return;
+  const has = (name) => cols.some((c) => c.name === name);
+  const unknown = (name) => new RestError(400, { code: '42703', message: `column ${fn}.${name} does not exist` });
+  for (const node of parseSelect(params.get('select') ?? '*')) {
+    if (node.kind === 'col' && !has(node.field.name)) throw unknown(node.field.name);
+  }
+  const top = readParams(params, { rpc: true }).levels.get('');
+  for (const name of [...top.filters.flatMap((f) => filterFields(f)), ...top.order.map((x) => x.field.name)]) {
+    if (!has(name)) throw unknown(name);
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
 // Rows and defaults
 // ---------------------------------------------------------------------------------------------------------------
 
-// The value Postgres fills in for a column the insert leaves out.
-function defaultValue(col, db, ctx) {
+// The value Postgres fills in for a column the insert leaves out. `next()` gives an identity or serial column its
+// next number. A default the fake cannot work out by itself (kind 'sql': a function of other values) is null.
+function defaultValue(col, db, ctx, next) {
+  if (col.identity || col.default?.kind === 'serial') return next ? next() : null;
   const d = col.default;
   if (!d) return null;
   if (d.kind === 'now') return new Date(db.now.getTime() + (d.offsetMs ?? 0)).toISOString();
@@ -398,9 +421,11 @@ function defaultValue(col, db, ctx) {
 }
 
 // A row with the table's columns in the table's order: what it has, and the defaults of what it lacks.
-function fullRow(t, values, db, ctx) {
+function fullRow(t, values, db, ctx, next) {
   const row = {};
-  for (const [name, col] of Object.entries(t.columns)) row[name] = name in values ? values[name] : defaultValue(col, db, ctx);
+  for (const [name, col] of Object.entries(t.columns)) {
+    row[name] = name in values ? values[name] : defaultValue(col, db, ctx, () => next(name));
+  }
   return row;
 }
 
@@ -464,13 +489,25 @@ export function holdToSchema(schema = loadSchema(), options = {}) {
       throw new Error(`The fixtures (${fake.fixtures.names.join(', ')}) do not fit the database (e2e/fake/schema.json):\n  ${problems.join('\n  ')}`);
     }
 
-    // Rows: the schema's columns, order and defaults (auth.* stays the fake's own model of Supabase Auth).
+    // Rows: the schema's columns, order and defaults (auth.* stays the fake's own model of Supabase Auth). Every
+    // table PostgREST serves is there, with rows from the fixtures or none.
     const db = fake.db;
+    for (const [key, t] of Object.entries(schema.tables)) if (t.schema === 'public') db.rows(key);
     const tableOf = (table) => (table.startsWith('auth.') ? null : schema.tables[table]);
+    // Identity and serial columns count up from the largest number the rows already have.
+    const sequences = new Map();
+    const counter = (table) => (column) => {
+      const key = `${table}\0${column}`;
+      if (!sequences.has(key)) {
+        sequences.set(key, Math.max(0, ...db.rows(table).map((r) => Number(r[column])).filter(Number.isInteger)));
+      }
+      sequences.set(key, sequences.get(key) + 1);
+      return sequences.get(key);
+    };
     const before = { withDefaults: db.withDefaults, primaryKey: db.primaryKey };
     db.withDefaults = (table, values, ctx) => {
       const t = tableOf(table);
-      return t ? fullRow(t, values, db, ctx) : before.withDefaults(table, values, ctx);
+      return t ? fullRow(t, values, db, ctx, counter(table)) : before.withDefaults(table, values, ctx);
     };
     db.primaryKey = (table) => {
       const t = tableOf(table);
@@ -483,13 +520,14 @@ export function holdToSchema(schema = loadSchema(), options = {}) {
       if (!t) continue;
       const rows = db.rows(table);
       const given = fake.fixtures.tables[table] ?? [];
+      const next = counter(table);
       rows.forEach((row, i) => {
         const own = given[i] ?? {};
         const out = {};
         for (const [name, col] of Object.entries(t.columns)) {
           if (name in own) out[name] = row[name];
           else if (col.default?.kind === 'uuid' && typeof row[name] === 'string') out[name] = row[name];
-          else out[name] = defaultValue(col, db, { uid: null });
+          else out[name] = defaultValue(col, db, { uid: null }, () => next(name));
         }
         rows[i] = out;
       });
@@ -516,7 +554,8 @@ export function holdToSchema(schema = loadSchema(), options = {}) {
       },
       rpc(fn, args, req) {
         user.rpc?.(fn, args, req);
-        checkRpc(schema, fn, args, privileges === 'none' ? 'service_role' : (req.ctx?.role ?? 'anon'));
+        const o = checkRpc(schema, fn, args, privileges === 'none' ? null : (req.ctx?.role ?? 'anon'));
+        checkRpcResult(fn, o, req.params);
       },
     };
 

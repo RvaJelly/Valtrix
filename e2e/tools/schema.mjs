@@ -290,9 +290,11 @@ export async function readSchema(db) {
     (functions[f.name] ??= []).push({
       identity: f.identity,
       args,
+      // PostgREST answers a function with out or table arguments as rows, even with one column (its schema cache
+      // takes any of them as a composite result), and a set as a list of those.
       returns: {
         type: typeName(f.rettype),
-        json: outputs.length > 1 || (outputs.length === 1 && f.retset) ? 'object' : outputs.length === 1 ? columns[0].json : jsonKind(types, f.rettype),
+        json: outputs.length ? 'object' : jsonKind(types, f.rettype),
         set: f.retset,
         columns,
       },
@@ -303,11 +305,6 @@ export async function readSchema(db) {
       execute: { anon: f.anon, authenticated: f.authenticated, service_role: f.service_role },
     });
   }
-  // A function with one OUT column and no set returns that column's value (PostgREST writes the scalar).
-  for (const list of Object.values(functions)) {
-    for (const f of list) if (f.returns.columns?.length === 1 && !f.returns.set) f.returns.scalar = true;
-  }
-
   for (const c of colRows) usedTypes.add(c.type_oid);
   const enumRows = await db.json(`
     select e.enumtypid::int as oid, array_agg(e.enumlabel order by e.enumsortorder) as labels

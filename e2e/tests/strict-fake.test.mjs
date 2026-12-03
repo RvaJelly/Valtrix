@@ -24,7 +24,7 @@ import { missingColumns } from '../lib/hooks.mjs';
 
 // ---------- A planted schema ----------
 
-const JSON_OF = { uuid: 'string', text: 'string', boolean: 'boolean', integer: 'number', 'timestamp with time zone': 'string' };
+const JSON_OF = { uuid: 'string', text: 'string', boolean: 'boolean', integer: 'number', bigint: 'number', 'timestamp with time zone': 'string' };
 const col = (type, extra = {}) => ({ type, json: JSON_OF[type] ?? 'string', nullable: true, default: null, generated: null, identity: null, ...extra });
 const ALL = { select: true, insert: true, update: true, delete: true };
 const NONE = { select: false, insert: false, update: false, delete: false };
@@ -85,11 +85,21 @@ function planted() {
         },
       ),
       tags: table('tags', { id: col('uuid'), note_id: col('uuid'), label: col('text') }, { unique: [['note_id']], fks: [fk('tags_note_id_fkey', ['note_id'], 'notes')] }),
+      // No fixture gives it rows; its id is an identity column.
+      logs: table('logs', { id: col('bigint', { nullable: false, identity: 'always' }), line: col('text') }),
     },
     functions: {
       count_notes: fn([['p_owner', 'uuid'], ['p_done', 'boolean', true]], 'integer'),
       secret: fn([], 'text', { anon: false, authenticated: false, service_role: true }),
+      // Revoked from service_role, as the migrations do for my_notices and others.
+      mine_only: fn([], 'text', { anon: false, authenticated: true, service_role: false }),
       note_label: fn([['n', 'notes']], 'text'),
+      note_rows: [
+        {
+          ...fn([], 'record')[0],
+          returns: { type: 'record', json: 'object', set: true, columns: [{ name: 'id', type: 'uuid', json: 'string' }, { name: 'body', type: 'text', json: 'string' }] },
+        },
+      ],
     },
     types: {},
     buckets: { photos: { public: false, fileSizeLimit: null, mimeTypes: null } },
@@ -105,7 +115,13 @@ const fixture = (more = {}) => ({
     tags: [{ id: 'a1a10000-0000-4000-8000-000000000201', note_id: N1, label: 'first' }],
     ...more,
   },
-  rpc: { count_notes: () => 1, secret: () => 'shh', note_label: () => 'label' },
+  rpc: {
+    count_notes: () => 1,
+    secret: () => 'shh',
+    mine_only: () => 'mine',
+    note_label: () => 'label',
+    note_rows: () => [{ id: N1, body: 'hello' }],
+  },
   storage: { 'photos/a.png': { type: 'image/png', body: 'x' } },
 });
 
@@ -155,11 +171,22 @@ test('an unknown column is 42703 in a select, a filter, an order and an embedded
 
 test('a table the database does not have is PGRST205, and auth.users is not served', () => {
   const fake = fakeOf();
-  for (const t of ['ghosts', 'clients']) {
+  for (const t of ['ghosts', 'clients', 'auth.users']) {
     const res = request(fake, 'GET', `/rest/v1/${t}?select=*`, { token: SERVICE });
-    assert.equal(res.status, 404);
-    assert.equal(res.body.code, 'PGRST205');
+    assert.equal(res.status, 404, t);
+    assert.equal(res.body.code, 'PGRST205', t);
   }
+});
+
+test('every table of the database is served, rows or none; an identity column counts up', () => {
+  const fake = fakeOf();
+  let res = request(fake, 'GET', '/rest/v1/logs?select=id,line', { token: SERVICE });
+  assert.equal(res.status, 200);
+  assert.deepEqual(res.body, []);
+  res = request(fake, 'POST', '/rest/v1/logs', { token: SERVICE, body: [{ line: 'a' }, { line: 'b' }], prefer: 'return=representation' });
+  assert.equal(res.status, 201);
+  assert.deepEqual(res.body, [{ id: 1, line: 'a' }, { id: 2, line: 'b' }]);
+  assert.equal(request(fake, 'POST', '/rest/v1/logs', { token: SERVICE, body: { id: 9, line: 'c' } }).body.code, '428C9');
 });
 
 test('writes: an unknown column is PGRST204, a generated one 428C9, an on_conflict that is not unique 42P10', () => {
@@ -228,6 +255,29 @@ test('an unknown function is PGRST202, as are argument names no version takes; t
   assert.equal(res.status, 401);
   assert.equal(request(fake, 'POST', '/rest/v1/rpc/secret', { token: SERVICE, body: {} }).status, 200);
   assert.throws(() => matchFunction(planted(), 'count_notes', ['p_owner', 'p_x']), (e) => e.body.code === 'PGRST202');
+  // The service role is held to its grants too: the migrations revoke some functions from it.
+  res = request(fake, 'POST', '/rest/v1/rpc/mine_only', { token: SERVICE, body: {} });
+  assert.equal(res.status, 403);
+  assert.equal(res.body.message, 'permission denied for function mine_only');
+  assert.equal(request(fake, 'POST', '/rest/v1/rpc/mine_only', { token, body: {} }).status, 200);
+  // privileges: 'none' holds no role to its grants.
+  assert.equal(request(fakeOf({ privileges: 'none' }), 'POST', '/rest/v1/rpc/mine_only', { token: SERVICE, body: {} }).status, 200);
+});
+
+test("what a call reads of a function's rows must be columns the function returns", () => {
+  const fake = fakeOf();
+  const token = signedIn(fake);
+  for (const query of ['select=id,nope', 'select=id&nope=eq.1', 'select=id&order=nope.desc', 'or=(body.eq.x,nope.eq.y)']) {
+    const res = request(fake, 'POST', `/rest/v1/rpc/note_rows?${query}`, { token, body: {} });
+    assert.equal(res.status, 400, query);
+    assert.equal(res.body.code, '42703', query);
+    assert.equal(res.body.message, 'column note_rows.nope does not exist', query);
+  }
+  const res = request(fake, 'POST', '/rest/v1/rpc/note_rows?select=id,body&body=eq.hello&order=id', { token, body: {} });
+  assert.equal(res.status, 200);
+  assert.deepEqual(res.body, [{ id: N1, body: 'hello' }]);
+  // A function that answers one value has no columns to hold a select to.
+  assert.equal(request(fake, 'POST', '/rest/v1/rpc/count_notes?select=whatever', { token, body: { p_owner: P1 } }).status, 200);
 });
 
 // ---------- Privileges ----------
@@ -319,7 +369,7 @@ test('schema.json made from other migrations is refused until node e2e/tools/sch
   assert.equal(loadSchema({ file, migrations }), null, 'no schema.json: the fake is not held to one');
   const schema = { ...planted(), migrations: migrationsDigest(migrations) };
   writeFileSync(file, JSON.stringify(schema));
-  assert.deepEqual(Object.keys(loadSchema({ file, migrations }).tables), ['profiles', 'notes', 'tags']);
+  assert.deepEqual(Object.keys(loadSchema({ file, migrations }).tables), ['profiles', 'notes', 'tags', 'logs']);
   writeFileSync(join(migrations, '20260102000000_second.sql'), 'alter table a add column b text;\n');
   assert.throws(() => loadSchema({ file, migrations }), (e) => e instanceof StaleSchema && /run node e2e\/tools\/schema\.mjs/.test(e.message));
   assert.ok(loadSchema({ file, migrations, check: false }), 'check: false reads it all the same');

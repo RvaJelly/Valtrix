@@ -27,7 +27,7 @@ export { cldrZone, ZONE_ALIASES } from './zone-ids.ts';
 
 export type Clock = () => Date;
 
-const DATE_KEYS: Record<DateStyle, [string, string]> = {
+const DATE_KEYS: Record<Exclude<DateStyle, 'weekdayNarrow'>, [string, string]> = {
   // style: [pattern this year, pattern another year]
   short: ['short', 'short'],
   medium: ['medium', 'mediumYear'],
@@ -56,6 +56,11 @@ const DATE_FALLBACK: Record<string, string> = {
   weekday: 'cccc',
   weekdayShort: 'ccc',
 };
+
+// weekdayNarrow: the stand-alone narrow name of the day on its own ("M", "T"), for day strips and weekday pickers
+// (PLAN F1d). No pack holds a pattern for it: CLDR's skeleton EEEEE gives "ccccc" in 97 of the 99 languages and
+// "EEEEE" in fr and sr, and the packs carry only the stand-alone narrow names, which dates.ts reads for both.
+const NARROW_WEEKDAY = 'ccccc';
 
 const UNIT_LISTS = { long: 'unit', short: 'unitShort', narrow: 'unitNarrow' } as const;
 
@@ -172,6 +177,7 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
     date(d, style) {
       const w = toWall(d);
       if (!w) return '';
+      if (style === 'weekdayNarrow') return formatPattern(ctx, NARROW_WEEKDAY, w);
       const [thisYear, otherYear] = DATE_KEYS[style] ?? DATE_KEYS.medium;
       const now = wallOf(clock().getTime(), prefs.timeZone);
       return formatPattern(ctx, datePattern(w.year === now.year ? thisYear : otherYear), w);
@@ -250,6 +256,18 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
       if (s) parts.push(unitText(s, 'second', width));
       if (!parts.length) parts.push(unitText(0, 'minute', width));
       return joinList(parts, UNIT_LISTS[width] ?? 'unitShort');
+    },
+    timer(seconds) {
+      // A countdown or a stopwatch: "0:42", "10:00", "1:02:03" (PLAN F1d), in whole seconds rounded up and never
+      // below zero, as today's minutesSeconds (apps/*/src/lib/format.ts:98-101); the hours count on past 24. The
+      // digits of the format locale and its CLDR time separator (DESIGN 4.3).
+      const total = Number.isFinite(seconds) ? Math.max(0, Math.ceil(seconds)) : 0;
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      const two = (n: number) => localDigits(String(n).padStart(2, '0'), symbols.digits);
+      const lead = localDigits(String(h || m), symbols.digits);
+      return h ? `${lead}${symbols.time}${two(m)}${symbols.time}${two(s)}` : `${lead}${symbols.time}${two(s)}`;
     },
     money(cents, currency, opts) {
       const code = currency.toUpperCase();
@@ -380,5 +398,5 @@ export function parseLocalNumber(
   return negative ? -value : value;
 }
 
-export const createFormatters: CreateFormatters &
-  ((pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: TextOps, clock?: Clock) => Formatters) = create;
+// clock: now, for what "this year" is in date() (longDate leaves out the current year); the device's clock when absent.
+export const createFormatters: CreateFormatters = create;

@@ -583,7 +583,7 @@ const UNITS = {
   kilogram: 'mass-kilogram', pound: 'mass-pound', centimeter: 'length-centimeter', inch: 'length-inch',
   milliliter: 'volume-milliliter', 'fluid-ounce': 'volume-fluid-ounce', gram: 'mass-gram',
   kilocalorie: 'energy-kilocalorie', kilometer: 'length-kilometer', mile: 'length-mile', hour: 'duration-hour',
-  minute: 'duration-minute', second: 'duration-second',
+  minute: 'duration-minute', second: 'duration-second', liter: 'volume-liter',
 };
 const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const LISTS = { and: 'standard', or: 'or', unit: 'unit', unitShort: 'unit-short', unitNarrow: 'unit-narrow' };
@@ -926,6 +926,7 @@ const ZA_HOUSE = {
   'units.hour.short.one': `{0}${NB}h`, 'units.hour.short.other': `{0}${NB}h`,
   'units.minute.short.one': `{0}${NB}min`, 'units.minute.short.other': `{0}${NB}min`,
   'units.second.short.one': `{0}${NB}s`, 'units.second.short.other': `{0}${NB}s`,
+  'units.liter.short.one': `{0}${NB}L`, 'units.liter.short.other': `{0}${NB}L`, // "2.1 L" (lib/units.ts:100-104)
   'lists.unitShort.two': '{0} {1}',
   'lists.unitShort.start': '{0} {1}',
   'lists.unitShort.middle': '{0} {1}',

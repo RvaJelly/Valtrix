@@ -6,11 +6,11 @@ export type PluralFn = (locale: string, n: number | string) => Category;
 export type NumberStyle = 'decimal' | 'integer' | 'percent' | 'compact';
 export type DateStyle =
   | 'short' | 'medium' | 'long' | 'full' | 'dayMonth' | 'dayMonthShort'
-  | 'weekdayDayMonth' | 'monthYear' | 'monthYearGenitive' | 'weekday' | 'weekdayShort';
+  | 'weekdayDayMonth' | 'monthYear' | 'monthYearGenitive' | 'weekday' | 'weekdayShort' | 'weekdayNarrow';
 export type TextContext = 'start' | 'middle' | 'standalone'; // where a relative time sits (DESIGN 4.3)
 export type UnitId =
   | 'kilogram' | 'pound' | 'centimeter' | 'inch' | 'milliliter' | 'fluid-ounce' | 'gram'
-  | 'kilocalorie' | 'kilometer' | 'mile' | 'hour' | 'minute' | 'second';
+  | 'kilocalorie' | 'kilometer' | 'mile' | 'hour' | 'minute' | 'second' | 'liter';
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7; // ISO: 1 is Monday, 7 is Sunday
 export type FormatPrefs = {
   locale: string; // the app language, a code from i18n/locales.json
@@ -47,6 +47,7 @@ export interface Formatters {
   relative(d: Date | string, now: Date, context?: TextContext): string;
   unit(n: number, unit: UnitId, width?: 'short' | 'long' | 'narrow'): string;
   duration(seconds: number, width?: 'short' | 'long' | 'narrow'): string;
+  timer(seconds: number): string; // "m:ss" under an hour, "h:mm:ss" from an hour (PLAN F1d)
   money(cents: number, currency: string, opts?: { sign?: Sign }): string;
   list(items: string[], type?: 'and' | 'or' | 'unit'): string;
   regionName(region: string): string;
@@ -58,6 +59,7 @@ export interface Formatters {
   firstDay(): Weekday;
   hourCycle(): 'h12' | 'h23';
 }
+// clock: now, for what "this year" is in date() (PLAN F1d); the device's clock when absent.
 export type CreateFormatters = (
-  pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: TextOps,
+  pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: TextOps, clock?: () => Date,
 ) => Formatters;

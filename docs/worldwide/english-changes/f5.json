@@ -969,7 +969,7 @@
     "before": "Keep to 42 sets of hours.",
     "after": "Keep to 42 sets of hours.",
     "why": "Booking hours (lib/hours.ts hoursProblem): the same English; the limit is a number argument with a plural (\"Keep to # set of hours.\" for one, never shown, as the limit is 42). Shown only past 42 ranges of hours.",
-    "kind": "change"
+    "kind": "assembled"
   },
   {
     "app": "coach",
@@ -978,7 +978,7 @@
     "before": "06:00 to 12:00 overlaps 09:00 to 13:00.",
     "after": "06:00 to 12:00 overlaps 09:00 to 13:00.",
     "why": "Booking hours (lib/hours.ts hoursProblem): the same words, with each time a text argument isolated with FSI and PDI (design-worldwide 1.7) and shown in the person's hour cycle (4.8: \"6:00 AM to 12:00 PM ...\" on a 12-hour clock).",
-    "kind": "change"
+    "kind": "assembled"
   },
   {
     "app": "coach",
@@ -996,7 +996,7 @@
     "before": "Enter up to R100 000.",
     "after": "Enter up to R100 000.",
     "why": "Price fields (lib/money.ts parseMoney): the same words; the highest price is an argument isolated with FSI and PDI (design-worldwide 1.7).",
-    "kind": "change"
+    "kind": "assembled"
   },
   {
     "app": "coach",
@@ -2733,6 +2733,60 @@
     "before": "Wallis",
     "after": "Wallis & Futuna",
     "why": "Zone names are CLDR's city names in the language on screen (design-worldwide 4.7; lib/zones.ts zoneCity), where today's code wrote the last part of the zone id with spaces. Shown where a zone is named: coach the time zone sheet (its rows, its search and \"Use this phone's time zone (...)\"), Settings › Booking (\"On your clock: ...\") and the session form (\"Repeats stay at ... time.\"); client Book (\"Times are in ... time, where ... trains.\"). No harness state names one of these zones; formats-zone-search shows Kolkata.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "core:timer",
+    "before": "62:03",
+    "after": "1:02:03",
+    "why": "lib/format.ts minutesSeconds is the core's timer (fmt().timer, PLAN F1d; TRAINS.md notes for wave 0.3): from an hour a countdown reads hours, minutes and seconds, \"1:02:03\" where today's code counted minutes past 59, \"62:03\". Its one caller is the email code's \"You can ask again in ...\", which counts down from 60 seconds or the wait the server gives, so no harness state shows an hour. Rows in tests/format-golden.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "core:unit.minute",
+    "before": "1000 min",
+    "after": "1 000 min",
+    "why": "lib/units.ts restLabel: a rest of 1 000 whole minutes or more groups its thousands, as every number does (design-worldwide 4.4; in English region ZA a no-break space). Minutes and seconds stay as before, \"61:05 min\" and \"1001:05 min\". No exercise rests that long. Rows in tests/format-golden.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "core:timer",
+    "before": "62:03",
+    "after": "1:02:03",
+    "why": "lib/format.ts minutesSeconds is the core's timer (fmt().timer, PLAN F1d; TRAINS.md notes for wave 0.3): from an hour a countdown reads hours, minutes and seconds, \"1:02:03\" where today's code counted minutes past 59, \"62:03\". Its one caller is the email code's \"You can ask again in ...\", which counts down from 60 seconds or the wait the server gives, so no harness state shows an hour. Rows in tests/format-golden.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "core:unit.minute",
+    "before": "1000 min",
+    "after": "1 000 min",
+    "why": "lib/units.ts restLabel: a rest of 1 000 whole minutes or more groups its thousands, as every number does (design-worldwide 4.4; in English region ZA a no-break space). Minutes and seconds stay as before, \"61:05 min\" and \"1001:05 min\". No exercise rests that long. Rows in tests/format-golden.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.duration.minutes",
+    "before": "1005 min",
+    "after": "1 005 min",
+    "why": "lib/hours.ts durationWords: a count from 1 000 groups its thousands (design-worldwide 4.4: numbers in sentences are arguments with the format locale's grouping; in English region ZA a no-break space). The booking rules offer nothing that long that is not whole hours or days. Rows in tests/format-hours.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "format.app.duration.hours",
+    "before": "1000 hours",
+    "after": "1 000 hours",
+    "why": "lib/hours.ts durationWords: a count from 1 000 groups its thousands (design-worldwide 4.4: numbers in sentences are arguments with the format locale's grouping; in English region ZA a no-break space). The booking rules offer nothing that long that is not whole hours or days. Rows in tests/format-hours.test.ts (CHANGED).",
     "kind": "change"
   }
 ]

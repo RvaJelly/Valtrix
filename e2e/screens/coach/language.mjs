@@ -20,8 +20,8 @@ export default [
     path: '/',
     as: null,
     act: async (page) => {
-      // The gate's only field.
-      await page.locator('input').first().fill('zzz');
+      // The gate's only field (a build without the gate, as english --base opens, has nothing to search).
+      if (await page.locator('[data-testid="language-continue"]').count()) await page.locator('input').first().fill('zzz');
     },
   },
   // Welcome once a language is saved on this phone: the gate stays closed.

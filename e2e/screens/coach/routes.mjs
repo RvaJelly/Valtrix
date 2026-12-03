@@ -7,6 +7,7 @@
 // selectors whose pixels are not compared) }.
 import { ids, people } from '../../fixtures/base.mjs';
 import { call } from '../../fixtures/call-ringing.mjs';
+import { languageSaved } from '../../fixtures/shared-language.mjs';
 import { olderDatabase, profileUnreachable } from '../../lib/hooks.mjs';
 import { termsKnown, termsPending } from '../../lib/phone.mjs';
 import { STORY_BARS } from '../../lib/record.mjs';
@@ -15,10 +16,12 @@ const thandi = people.thandi;
 
 export default [
   // Start-up gates (lib/root-gates.ts), each with the person whose account opens it.
-  { name: 'welcome', route: '(auth)/index.tsx', path: '/', as: null },
-  { name: 'sign-in', route: '(auth)/sign-in.tsx', path: '/sign-in', as: null },
-  { name: 'sign-up', route: '(auth)/sign-up.tsx', path: '/sign-up', as: null },
-  { name: 'forgot-password', route: '(auth)/forgot-password.tsx', path: '/forgot-password', as: null },
+  // Signed out, a phone with no language saved meets the language gate first (DESIGN 2.1; the state `language` of
+  // e2e/screens/coach/language.mjs), so the signed-out screens start with English chosen on this phone.
+  { name: 'welcome', route: '(auth)/index.tsx', path: '/', as: null, storage: languageSaved('en') },
+  { name: 'sign-in', route: '(auth)/sign-in.tsx', path: '/sign-in', as: null, storage: languageSaved('en') },
+  { name: 'sign-up', route: '(auth)/sign-up.tsx', path: '/sign-up', as: null, storage: languageSaved('en') },
+  { name: 'forgot-password', route: '(auth)/forgot-password.tsx', path: '/forgot-password', as: null, storage: languageSaved('en') },
   { name: 'setup', route: '(setup)/index.tsx', path: '/', as: people.nomsa },
   { name: 'paywall', route: '(paywall)/index.tsx', path: '/', as: people.david },
   { name: 'hold', route: 'hold.tsx', path: '/', as: people.ruan },

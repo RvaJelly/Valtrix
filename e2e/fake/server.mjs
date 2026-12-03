@@ -87,22 +87,142 @@ export async function loadFixtures(list) {
   return mods;
 }
 
-// The English sentence of a server error key (i18n/en/errors/server.json, DESIGN 7.9), so a fixture names the key
-// and never retypes the words.
-let serverErrors = null;
-export function serverSentence(key, args = {}) {
-  if (!serverErrors) {
-    try {
-      serverErrors = JSON.parse(readFileSync(join(REPO, 'i18n', 'en', 'errors', 'server.json'), 'utf8'));
-    } catch {
-      throw new Error(`A fixture refused with ${key}, but i18n/en/errors/server.json is not there yet (F3 writes it)`);
-    }
+// Server error keys live under `errors.server.` (i18n/en/errors/server.json); a fixture may name one with or without
+// the prefix.
+export const SERVER_PREFIX = 'errors.server.';
+export const serverKey = (key) => (String(key).startsWith(SERVER_PREFIX) ? String(key) : SERVER_PREFIX + key);
+
+// The English sentence of a server error key as the database writes it (DESIGN 7.9), so a fixture names the key and
+// never retypes the words. The sentence comes from i18n/en/errors/server.json and is rendered by i18n/core in plain
+// mode (no isolation marks), with the arguments the fixture gives and the numbers the database fixes
+// (i18n/data/error-map.json `args`). Then it is put back into the database's own spelling:
+// - apostrophes straight, as the migrations write them (the catalogue curls them; an argument keeps its own, and a
+//   sentence the migrations write out keeps the apostrophes it has there: round 4 writes two curly ones);
+// - a plural always takes its `other` branch, because the database fills `%` with the number in front of a fixed
+//   word ("This pack has 1 sessions booked or done.");
+// - numbers as Postgres prints them, and where the migrations wrote the sentence out (the map's `exact`), that
+//   sentence itself ("Enter a price up to 100 000.");
+// - a no-name key (DESIGN 7.9: "Message your trainer to cancel.") as the database writes it when it has no name: its
+//   stand-in when the catalogue's no-name sentence is one, otherwise the PL/pgSQL `<NULL>`.
+// So the apps' lookup (raises.mjs `lookup`, X1's lib/error-lookup.ts) finds the same key in the fake's answer as in
+// the database's.
+const { compileText } = await import(pathToFileURL(join(REPO, 'i18n', 'core', 'message.ts')).href);
+const { renderText } = await import(pathToFileURL(join(REPO, 'i18n', 'core', 'render.ts')).href);
+const raises = await import(pathToFileURL(join(REPO, 'i18n', 'tools', 'raises.mjs')).href);
+
+const PLAIN_SQL = {
+  locale: 'en',
+  rtl: false,
+  plural: () => 'other',
+  formatters: {
+    number: (n) => String(n),
+    operand: (n) => String(n),
+    date() {
+      throw new Error('the database writes no dates in its refusals');
+    },
+    time() {
+      throw new Error('the database writes no times in its refusals');
+    },
+    relative() {
+      throw new Error('the database writes no relative times in its refusals');
+    },
+  },
+  now: () => new Date(0),
+};
+
+const straight = (s) => s.replace(/’/g, "'");
+// A compiled message with the curly apostrophes of its literal text straightened (arguments are filled in later).
+function straighten(part) {
+  if (typeof part === 'string') return straight(part);
+  if (Array.isArray(part)) return part.map(straighten);
+  if (part && typeof part === 'object') return Object.fromEntries(Object.entries(part).map(([k, v]) => [k, straighten(v)]));
+  return part;
+}
+// A sentence with the grouping spaces of its numbers taken out ("100 000" is "100000") and its apostrophes straight,
+// to compare spellings.
+const spelling = (s) => straight(s).replace(/(\d) (?=\d{3}\b)/g, '$1');
+
+let serverTexts = null;
+function readServerTexts() {
+  if (serverTexts) return serverTexts;
+  let catalog;
+  try {
+    catalog = JSON.parse(readFileSync(join(REPO, 'i18n', 'en', 'errors', 'server.json'), 'utf8'));
+  } catch {
+    throw new Error('A fixture refused with a server error key, but i18n/en/errors/server.json is not there');
   }
-  const short = key.replace(/^errors\.server\./, '');
-  const entry = serverErrors[key] ?? serverErrors[short] ?? serverErrors.messages?.[short];
-  const text = typeof entry === 'string' ? entry : entry?.text ?? entry?.message;
-  if (typeof text !== 'string') throw new Error(`No sentence for ${key} in i18n/en/errors/server.json`);
-  return text.replace(/\{(\w+)[^}]*\}/g, (m, name) => (name in args ? String(args[name]) : m));
+  let map = null;
+  try {
+    map = JSON.parse(readFileSync(join(REPO, 'i18n', 'data', 'error-map.json'), 'utf8'));
+  } catch {
+    map = null;
+  }
+  const written = new Map();
+  for (const [sentence, key] of Object.entries(map?.exact ?? {})) {
+    if (!written.has(key)) written.set(key, []);
+    written.get(key).push(sentence);
+  }
+  const noName = new Map();
+  for (const p of map?.patterns ?? []) if (p.noName) noName.set(p.noName, p);
+  const standIns = new Set((map?.standIns ?? []).map((s) => s.trim().toLowerCase()));
+  serverTexts = { catalog, map, fixed: map?.args ?? {}, written, noName, standIns, compiled: new Map() };
+  return serverTexts;
+}
+
+export function serverSentence(key, args = {}) {
+  const s = readServerTexts();
+  const full = serverKey(key);
+  const short = full.slice(SERVER_PREFIX.length);
+  const entry = s.catalog[short];
+  if (!entry || typeof entry.text !== 'string') throw new Error(`No sentence for ${full} in i18n/en/errors/server.json`);
+  let compiled = s.compiled.get(short);
+  if (!compiled) {
+    const lookup = (ref) => {
+      const target = ref.startsWith(SERVER_PREFIX) ? s.catalog[ref.slice(SERVER_PREFIX.length)] : null;
+      if (!target) throw new Error(`${full} refers to {@${ref}}, which i18n/en/errors/server.json does not have`);
+      return target.text;
+    };
+    compiled = straighten(compileText(entry.text, entry.args, lookup));
+    s.compiled.set(short, compiled);
+  }
+  const text = renderText(compiled, { ...(s.fixed[full] ?? {}), ...args }, PLAIN_SQL, 'plain');
+  const written = s.written.get(full)?.find((w) => spelling(w) === spelling(text));
+  if (written) return written;
+  const pattern = s.noName.get(full);
+  if (pattern) {
+    const name = new RegExp(pattern.re).exec(text)?.groups?.[pattern.name];
+    const nameless = name !== undefined && (name.trim() === '' || name.trim() === '<NULL>' || s.standIns.has(name.trim().toLowerCase()));
+    if (!nameless) return pattern.format.replace(/%%|%/g, (m) => (m === '%%' ? '%' : '<NULL>'));
+  }
+  return text;
+}
+
+// The generic key (DESIGN 7.9) stands for a refusal in developer wording: its catalogue sentence ("Something went
+// wrong. Try again.") is what the apps show, and the database never writes it. A fixture that refuses as such a raise
+// does gives the database's own sentence (`ctx.refuse('generic', { sentence: 'Not signed in' })`), which must be one
+// the database writes under the key: a sentence or pattern of i18n/data/error-map.json for errors.server.generic, or
+// the sentence of a raise hinted vt:errors.server.generic in the migrations (raises.mjs reads them; the map does not
+// list those).
+const GENERIC = `${SERVER_PREFIX}generic`;
+let genericWritten = null;
+function genericSentence(sentence) {
+  if (!genericWritten) {
+    const s = readServerTexts();
+    const patterns = (s.map?.patterns ?? []).filter((p) => p.key === GENERIC).map((p) => new RegExp(p.re));
+    const { items } = raises.scan(raises.readMigrations(REPO));
+    for (const def of items) {
+      for (const r of def.kind === 'function' ? def.raises : []) {
+        if (r.hint !== `vt:${GENERIC}` || !raises.sendsSentence(r)) continue;
+        const format = r.kind === 'format' ? r.format : r.options.message?.literal;
+        // Not `raise exception '%', ...`, whose sentence is not in its format.
+        if (typeof format === 'string' && /[A-Za-z]/.test(format)) patterns.push(new RegExp(raises.patternFor(format, {})));
+      }
+    }
+    genericWritten = { exact: new Set(s.written.get(GENERIC) ?? []), patterns };
+  }
+  const written = typeof sentence === 'string' && (genericWritten.exact.has(sentence) || genericWritten.patterns.some((re) => re.test(sentence)));
+  if (!written) throw new Error(`ctx.refuse('generic', { sentence: ${JSON.stringify(sentence)} }): the database writes no such sentence under ${GENERIC}`);
+  return sentence;
 }
 
 export class Refusal extends Error {
@@ -162,14 +282,21 @@ export function createFake({ fixtures = [], now = CLOCK, hooks = {}, strict = ho
       now: fake.now,
       db: fake.db,
       fake,
-      // A refusal with the English sentence of a server error key; `hint: true` adds `vt:<key>` and the arguments
-      // as JSON in `details`, as Release C's raises do (DESIGN 7.9).
-      refuse(key, { args = {}, code = '22023', status = 400, hint = false } = {}) {
+      // A refusal with the English sentence of a server error key, as the database writes it; `hint: true` adds
+      // `vt:errors.server.<key>` and the arguments as JSON in `details`, as Release C's raises do (DESIGN 7.9,
+      // 15.1: `hint = 'vt:errors.server.language.invalid', detail = '{}'`). The key may be given with or without
+      // `errors.server.`; the hint always carries the whole key. `sentence`, for the generic key only, is the
+      // database's own words for a refusal in developer wording (genericSentence): `ctx.refuse('generic', { hint:
+      // true, code: '42501', sentence: 'Not signed in' })` is set_my_language's.
+      refuse(key, { args = {}, code = '22023', status = 400, hint = false, sentence } = {}) {
+        if (sentence !== undefined && serverKey(key) !== GENERIC) {
+          throw new Error(`ctx.refuse(${JSON.stringify(key)}, { sentence }): only ${GENERIC} takes a sentence; the database writes the others' from the catalogue`);
+        }
         throw new Refusal(status, {
           code,
-          message: serverSentence(key, args),
+          message: sentence !== undefined ? genericSentence(sentence) : serverSentence(key, args),
           details: hint ? JSON.stringify(args) : null,
-          hint: hint ? `vt:${key.replace(/^errors\.server\./, '')}` : null,
+          hint: hint ? `vt:${serverKey(key)}` : null,
         });
       },
       // Any other database error, for states that need one (42703 for a column an older database lacks).

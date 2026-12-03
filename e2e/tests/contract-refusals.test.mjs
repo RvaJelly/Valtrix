@@ -100,7 +100,10 @@ test('every key of the catalogue renders: no ICU syntax left, no curly apostroph
 function refusing() {
   const fixture = {
     name: 'planted-refusals',
-    rpc: { refuse_me: ({ key, hint, args }, ctx) => ctx.refuse(key, { hint, args: args ?? {} }) },
+    rpc: {
+      refuse_me: ({ key, hint, args, code, sentence }, ctx) =>
+        ctx.refuse(key, { hint, args: args ?? {}, ...(code && { code }), ...(sentence !== undefined && { sentence }) }),
+    },
   };
   return createFake({ fixtures: [fixture], strict: false });
 }
@@ -130,6 +133,28 @@ test('ctx.refuse with hint: true sends vt:errors.server.<key> and the arguments 
       hint: 'vt:errors.server.packSessionsBookedOr',
     },
   });
+});
+
+test("ctx.refuse('generic', { sentence }) sends the database's own words, only words it writes under errors.server.generic", () => {
+  const fake = refusing();
+  // set_my_language's hinted raise (20261203100000_release_c_language.sql), also a sentence of the map.
+  assert.deepEqual(call(fake, 'refuse_me', { key: 'generic', hint: true, code: '42501', sentence: 'Not signed in' }), {
+    status: 400,
+    body: { code: '42501', message: 'Not signed in', details: '{}', hint: 'vt:errors.server.generic' },
+  });
+  // An older raise in developer wording (base/functions.mjs answers it with ctx.fail today), and one of the map's
+  // generic patterns ("Unknown call action %").
+  assert.equal(call(fake, 'refuse_me', { key: 'errors.server.generic', sentence: 'Unknown app.' }).body.message, 'Unknown app.');
+  assert.equal(call(fake, 'refuse_me', { key: 'generic', sentence: 'Unknown call action wave' }).body.message, 'Unknown call action wave');
+  // Without a sentence, the catalogue's (what the apps show).
+  assert.equal(call(fake, 'refuse_me', { key: 'generic' }).body.message, catalog.generic.text);
+  // Words the database does not write, and a sentence for another key, are the fixture's mistake.
+  const wrong = call(fake, 'refuse_me', { key: 'generic', hint: true, sentence: 'Not signed in.' });
+  assert.equal(wrong.status, 500);
+  assert.match(wrong.body.message, /the database writes no such sentence under errors\.server\.generic/);
+  const other = call(fake, 'refuse_me', { key: 'language.invalid', hint: true, sentence: "That language code isn't valid." });
+  assert.equal(other.status, 500);
+  assert.match(other.body.message, /only errors\.server\.generic takes a sentence/);
 });
 
 let postgres = null;
@@ -172,4 +197,35 @@ rollback;
   assert.equal(answer.status, 400);
   assert.deepEqual(answer.body, real);
   assert.deepEqual(real, { code: '22023', message: "That language code isn't valid.", details: '{}', hint: 'vt:errors.server.language.invalid' });
+});
+
+test("a refusal hinted vt:errors.server.generic: the fake's ctx.refuse with the database's sentence is the database's", { skip: !postgres && 'needs PostgreSQL 16 (supabase/tests/run.mjs)', timeout: 120_000 }, async () => {
+  const { withDatabase } = await import('../../supabase/tests/run.mjs');
+  // Signed in as a person with no profile (an account deleted while its sign-in is still valid).
+  const sql = `
+begin;
+select tests.act_as('c11e0000-0000-4000-8000-00000000dead');
+do $$
+declare
+  v_code text;
+  v_message text;
+  v_details text;
+  v_hint text;
+begin
+  perform public.set_my_language('zu', null, null);
+  raise notice 'ANSWERED';
+exception when others then
+  get stacked diagnostics v_code = returned_sqlstate, v_message = message_text, v_details = pg_exception_detail, v_hint = pg_exception_hint;
+  raise notice 'REFUSAL %', json_build_object('code', v_code, 'message', v_message, 'details', nullif(v_details, ''), 'hint', nullif(v_hint, ''));
+end
+$$;
+rollback;
+`;
+  const out = await withDatabase(async (db) => db.psql(sql, { args: ['-A', '-t', '-f', '-'] }));
+  const line = out.stderr.split('\n').find((l) => l.includes('REFUSAL '));
+  assert.ok(line, `${out.stdout}\n${out.stderr}`);
+  const real = JSON.parse(line.slice(line.indexOf('REFUSAL ') + 'REFUSAL '.length));
+  assert.deepEqual(real, { code: '42501', message: 'Not signed in', details: '{}', hint: 'vt:errors.server.generic' });
+  const answer = call(refusing(), 'refuse_me', { key: 'generic', hint: true, code: '42501', sentence: 'Not signed in' });
+  assert.deepEqual(answer.body, real);
 });

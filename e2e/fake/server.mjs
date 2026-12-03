@@ -108,6 +108,7 @@ export const serverKey = (key) => (String(key).startsWith(SERVER_PREFIX) ? Strin
 // the database's.
 const { compileText } = await import(pathToFileURL(join(REPO, 'i18n', 'core', 'message.ts')).href);
 const { renderText } = await import(pathToFileURL(join(REPO, 'i18n', 'core', 'render.ts')).href);
+const raises = await import(pathToFileURL(join(REPO, 'i18n', 'tools', 'raises.mjs')).href);
 
 const PLAIN_SQL = {
   locale: 'en',
@@ -164,7 +165,7 @@ function readServerTexts() {
   const noName = new Map();
   for (const p of map?.patterns ?? []) if (p.noName) noName.set(p.noName, p);
   const standIns = new Set((map?.standIns ?? []).map((s) => s.trim().toLowerCase()));
-  serverTexts = { catalog, fixed: map?.args ?? {}, written, noName, standIns, compiled: new Map() };
+  serverTexts = { catalog, map, fixed: map?.args ?? {}, written, noName, standIns, compiled: new Map() };
   return serverTexts;
 }
 
@@ -194,6 +195,34 @@ export function serverSentence(key, args = {}) {
     if (!nameless) return pattern.format.replace(/%%|%/g, (m) => (m === '%%' ? '%' : '<NULL>'));
   }
   return text;
+}
+
+// The generic key (DESIGN 7.9) stands for a refusal in developer wording: its catalogue sentence ("Something went
+// wrong. Try again.") is what the apps show, and the database never writes it. A fixture that refuses as such a raise
+// does gives the database's own sentence (`ctx.refuse('generic', { sentence: 'Not signed in' })`), which must be one
+// the database writes under the key: a sentence or pattern of i18n/data/error-map.json for errors.server.generic, or
+// the sentence of a raise hinted vt:errors.server.generic in the migrations (raises.mjs reads them; the map does not
+// list those).
+const GENERIC = `${SERVER_PREFIX}generic`;
+let genericWritten = null;
+function genericSentence(sentence) {
+  if (!genericWritten) {
+    const s = readServerTexts();
+    const patterns = (s.map?.patterns ?? []).filter((p) => p.key === GENERIC).map((p) => new RegExp(p.re));
+    const { items } = raises.scan(raises.readMigrations(REPO));
+    for (const def of items) {
+      for (const r of def.kind === 'function' ? def.raises : []) {
+        if (r.hint !== `vt:${GENERIC}` || !raises.sendsSentence(r)) continue;
+        const format = r.kind === 'format' ? r.format : r.options.message?.literal;
+        // Not `raise exception '%', ...`, whose sentence is not in its format.
+        if (typeof format === 'string' && /[A-Za-z]/.test(format)) patterns.push(new RegExp(raises.patternFor(format, {})));
+      }
+    }
+    genericWritten = { exact: new Set(s.written.get(GENERIC) ?? []), patterns };
+  }
+  const written = typeof sentence === 'string' && (genericWritten.exact.has(sentence) || genericWritten.patterns.some((re) => re.test(sentence)));
+  if (!written) throw new Error(`ctx.refuse('generic', { sentence: ${JSON.stringify(sentence)} }): the database writes no such sentence under ${GENERIC}`);
+  return sentence;
 }
 
 export class Refusal extends Error {
@@ -256,11 +285,16 @@ export function createFake({ fixtures = [], now = CLOCK, hooks = {}, strict = ho
       // A refusal with the English sentence of a server error key, as the database writes it; `hint: true` adds
       // `vt:errors.server.<key>` and the arguments as JSON in `details`, as Release C's raises do (DESIGN 7.9,
       // 15.1: `hint = 'vt:errors.server.language.invalid', detail = '{}'`). The key may be given with or without
-      // `errors.server.`; the hint always carries the whole key.
-      refuse(key, { args = {}, code = '22023', status = 400, hint = false } = {}) {
+      // `errors.server.`; the hint always carries the whole key. `sentence`, for the generic key only, is the
+      // database's own words for a refusal in developer wording (genericSentence): `ctx.refuse('generic', { hint:
+      // true, code: '42501', sentence: 'Not signed in' })` is set_my_language's.
+      refuse(key, { args = {}, code = '22023', status = 400, hint = false, sentence } = {}) {
+        if (sentence !== undefined && serverKey(key) !== GENERIC) {
+          throw new Error(`ctx.refuse(${JSON.stringify(key)}, { sentence }): only ${GENERIC} takes a sentence; the database writes the others' from the catalogue`);
+        }
         throw new Refusal(status, {
           code,
-          message: serverSentence(key, args),
+          message: sentence !== undefined ? genericSentence(sentence) : serverSentence(key, args),
           details: hint ? JSON.stringify(args) : null,
           hint: hint ? `vt:${serverKey(key)}` : null,
         });

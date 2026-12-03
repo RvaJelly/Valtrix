@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHOOSE YOUR LANGUAGE\nSUGGESTED\nEnglish\n\nALL LANGUAGES\n\nEnglish\n\nPseudo-Bidi\nPseudo-Arabic (right to left)\nMade by machine\nƤšéûðö-Éñĝļîšħ\nPseudo-English (accented, longer)\nMade by machine\nYou can change this later in Settings.\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"Choose your language\" [level=1]\n- heading \"Suggested\" [level=1]\n- radio \"English\" [checked]: English \n- heading \"All languages\" [level=1]\n- text: \n- textbox \"Search languages\"\n- radio \"English\" [checked]: English \n- radio \"⁨Pseudo-Bidi⁩, ⁨Pseudo-Arabic (right to left)⁩\": Pseudo-Bidi Pseudo-Arabic (right to left) Made by machine\n- radio \"⁨Ƥšéûðö-Éñĝļîšħ⁩, ⁨Pseudo-English (accented, longer)⁩\": Ƥšéûðö-Éñĝļîšħ Pseudo-English (accented, longer) Made by machine\n- text: You can change this later in Settings.\n- button \"Continue\""
+  },
+  "390": {
+    "text": "CHOOSE YOUR LANGUAGE\nSUGGESTED\nEnglish\n\nALL LANGUAGES\n\nEnglish\n\nPseudo-Bidi\nPseudo-Arabic (right to left)\nMade by machine\nƤšéûðö-Éñĝļîšħ\nPseudo-English (accented, longer)\nMade by machine\nYou can change this later in Settings.\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"Choose your language\" [level=1]\n- heading \"Suggested\" [level=1]\n- radio \"English\" [checked]: English \n- heading \"All languages\" [level=1]\n- text: \n- textbox \"Search languages\"\n- radio \"English\" [checked]: English \n- radio \"⁨Pseudo-Bidi⁩, ⁨Pseudo-Arabic (right to left)⁩\": Pseudo-Bidi Pseudo-Arabic (right to left) Made by machine\n- radio \"⁨Ƥšéûðö-Éñĝļîšħ⁩, ⁨Pseudo-English (accented, longer)⁩\": Ƥšéûðö-Éñĝļîšħ Pseudo-English (accented, longer) Made by machine\n- text: You can change this later in Settings.\n- button \"Continue\""
+  },
+  "1280": {
+    "text": "CHOOSE YOUR LANGUAGE\nSUGGESTED\nEnglish\n\nALL LANGUAGES\n\nEnglish\n\nPseudo-Bidi\nPseudo-Arabic (right to left)\nMade by machine\nƤšéûðö-Éñĝļîšħ\nPseudo-English (accented, longer)\nMade by machine\nYou can change this later in Settings.\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"Choose your language\" [level=1]\n- heading \"Suggested\" [level=1]\n- radio \"English\" [checked]: English \n- heading \"All languages\" [level=1]\n- text: \n- textbox \"Search languages\"\n- radio \"English\" [checked]: English \n- radio \"⁨Pseudo-Bidi⁩, ⁨Pseudo-Arabic (right to left)⁩\": Pseudo-Bidi Pseudo-Arabic (right to left) Made by machine\n- radio \"⁨Ƥšéûðö-Éñĝļîšħ⁩, ⁨Pseudo-English (accented, longer)⁩\": Ƥšéûðö-Éñĝļîšħ Pseudo-English (accented, longer) Made by machine\n- text: You can change this later in Settings.\n- button \"Continue\""
+  }
+}

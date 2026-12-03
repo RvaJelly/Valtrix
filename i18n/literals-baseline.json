@@ -11,7 +11,7 @@
     "eslint-disable"
   ],
   "totals": {
-    "no-literal-text": 5855,
+    "no-literal-text": 5851,
     "no-plural-ternary": 228,
     "no-concat-text": 152,
     "no-top-level-t": 0,
@@ -551,9 +551,6 @@
       "no-literal-text": 15,
       "no-plural-ternary": 2
     },
-    "apps/client/src/lib/root-gates.ts": {
-      "no-literal-text": 1
-    },
     "apps/client/src/lib/save-video.web.ts": {
       "no-literal-text": 1
     },
@@ -564,7 +561,7 @@
       "no-literal-text": 8
     },
     "apps/client/src/lib/settings-rows.ts": {
-      "no-literal-text": 22
+      "no-literal-text": 21
     },
     "apps/client/src/lib/settings.tsx": {
       "no-literal-text": 1
@@ -1261,9 +1258,6 @@
       "no-literal-text": 3,
       "no-plural-ternary": 1
     },
-    "apps/coach/src/lib/root-gates.ts": {
-      "no-literal-text": 1
-    },
     "apps/coach/src/lib/rpc.ts": {
       "no-literal-text": 1
     },
@@ -1274,7 +1268,7 @@
       "no-literal-text": 14
     },
     "apps/coach/src/lib/settings-rows.ts": {
-      "no-literal-text": 24
+      "no-literal-text": 23
     },
     "apps/coach/src/lib/settings.tsx": {
       "no-literal-text": 1

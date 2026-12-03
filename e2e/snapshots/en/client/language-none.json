@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHOOSE YOUR LANGUAGE\nSUGGESTED\nEnglish\n\nALL LANGUAGES\n\n\nNo language matches “⁨zzz⁩”.\nYou can change this later in Settings.\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- heading \"Choose your language\" [level=1]\n- heading \"Suggested\" [level=1]\n- radio \"English\" [checked]: English \n- heading \"All languages\" [level=1]\n- text: \n- textbox \"Search languages\": zzz\n- button \"Clear search\": \n- text: No language matches “⁨zzz⁩”. You can change this later in Settings.\n- button \"Continue\""
+  },
+  "390": {
+    "text": "CHOOSE YOUR LANGUAGE\nSUGGESTED\nEnglish\n\nALL LANGUAGES\n\n\nNo language matches “⁨zzz⁩”.\nYou can change this later in Settings.\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- heading \"Choose your language\" [level=1]\n- heading \"Suggested\" [level=1]\n- radio \"English\" [checked]: English \n- heading \"All languages\" [level=1]\n- text: \n- textbox \"Search languages\": zzz\n- button \"Clear search\": \n- text: No language matches “⁨zzz⁩”. You can change this later in Settings.\n- button \"Continue\""
+  },
+  "1280": {
+    "text": "CHOOSE YOUR LANGUAGE\nSUGGESTED\nEnglish\n\nALL LANGUAGES\n\n\nNo language matches “⁨zzz⁩”.\nYou can change this later in Settings.\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- heading \"Choose your language\" [level=1]\n- heading \"Suggested\" [level=1]\n- radio \"English\" [checked]: English \n- heading \"All languages\" [level=1]\n- text: \n- textbox \"Search languages\": zzz\n- button \"Clear search\": \n- text: No language matches “⁨zzz⁩”. You can change this later in Settings.\n- button \"Continue\""
+  }
+}

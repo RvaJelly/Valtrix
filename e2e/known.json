@@ -1,0 +1,126 @@
+{
+  "about": "Layout failures today's screens already have (PLAN F2a), by app, check and element: a sweep reports them and does not fail. Only the conductor edits this file, and only to remove entries (PLAN rule 5).",
+  "failures": [
+    {
+      "app": "client",
+      "check": "clipped",
+      "element": "div \"Thandi Mokoena\"",
+      "screens": [
+        "chat@360",
+        "chat@390"
+      ],
+      "detail": "134 px of text in 100 px"
+    },
+    {
+      "app": "client",
+      "check": "clipped",
+      "element": "div \"Three moves for stronger knees\"",
+      "screens": [
+        "trainer@360",
+        "trainer@390"
+      ],
+      "detail": "54 px of lines in 36 px"
+    },
+    {
+      "app": "client",
+      "check": "clipped",
+      "element": "div \"Yes, by the boathouse. Bring water.\"",
+      "screens": [
+        "chats@360"
+      ],
+      "detail": "247 px of text in 216 px"
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "[data-testid=\"booking-cancel\"] div \"Cancel in the app\"",
+      "screens": [
+        "settings-booking@360"
+      ],
+      "detail": "131 px of text in 116 px"
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "[data-testid=\"booking-hold\"] div \"Sessions a client can hold\"",
+      "screens": [
+        "settings-booking@360"
+      ],
+      "detail": "66 px of lines in 44 px"
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "div \"Can we move Thursday to 6?\"",
+      "screens": [
+        "messages@360"
+      ],
+      "detail": "204 px of text in 188 px"
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "div \"Get stronger after my knee healed\"",
+      "screens": [
+        "clients@360"
+      ],
+      "detail": "210 px of text in 196 px"
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "div \"Photo and specialties for your clients\"",
+      "screens": [
+        "home@360"
+      ],
+      "detail": "227 px of text in 204 px"
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "div \"Pieter Botha\"",
+      "screens": [
+        "clients@360"
+      ],
+      "detail": "92 px of text in 85 px"
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "div \"Sipho Ndlovu\"",
+      "screens": [
+        "chat@360"
+      ],
+      "detail": "107 px of text in 100 px"
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "div \"Strong in 4 weeks · Week 2 of 4\"",
+      "screens": [
+        "client@360",
+        "client@390"
+      ],
+      "detail": "239 px of text in 204 px"
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "div \"Yes, by the boathouse. Bring water.\"",
+      "screens": [
+        "messages@360",
+        "messages@390"
+      ],
+      "detail": "247 px of text in 168 px"
+    },
+    {
+      "app": "coach",
+      "check": "console",
+      "element": "warning: expo-audio: Programmatic volume control is not supported in browsers on iOS. Apple requires volume to be controlled exclusively by the device physical ",
+      "screens": [
+        "call@390"
+      ],
+      "detail": "warning: expo-audio: Programmatic volume control is not supported in browsers on iOS. Apple requires volume to be controlled exclusively by the device physical buttons."
+    }
+  ]
+}

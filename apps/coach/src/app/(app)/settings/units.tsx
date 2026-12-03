@@ -109,16 +109,27 @@ export default function UnitSettings() {
           onChange={(value) => choose({ hourCycle: value === 'h12' || value === 'h23' ? value : null })}
         />
       </Section>
+      {/* Four choices with whole day names: rows, which fit in any language where four segments would not. */}
       <Section title={t('format.app.page.firstDay')}>
-        <Segmented
-          testID="formats-firstDay"
-          options={[
-            { value: AUTO, label: t('format.app.page.automatic') },
-            ...DAYS.map(({ day, date }) => ({ value: String(day), label: dateText(date, 'weekday') })),
-          ]}
-          value={formats?.firstDay ? String(formats.firstDay) : AUTO}
-          onChange={(value) => choose({ firstDay: DAYS.find((d) => String(d.day) === value)?.day ?? null })}
-        />
+        <Group testID="formats-firstDay">
+          <ChoiceRow
+            name={t('format.app.page.automatic')}
+            selected={!formats?.firstDay}
+            last={false}
+            onPress={() => choose({ firstDay: null })}
+            testID="formats-firstDay-auto"
+          />
+          {DAYS.map(({ day, date }, i) => (
+            <ChoiceRow
+              key={day}
+              name={dateText(date, 'weekday')}
+              selected={formats?.firstDay === day}
+              last={i === DAYS.length - 1}
+              onPress={() => choose({ firstDay: day })}
+              testID={`formats-firstDay-${day}`}
+            />
+          ))}
+        </Group>
       </Section>
       {own ? (
         <Section title={t('format.app.page.digits')}>
@@ -198,7 +209,7 @@ function RegionPicker({
           {rows.length ? (
             <Group testID="formats-regions">
               {query.trim() ? null : (
-                <RegionRow
+                <ChoiceRow
                   name={t('format.app.page.automatic')}
                   selected={!chosen}
                   last={false}
@@ -207,7 +218,7 @@ function RegionPicker({
                 />
               )}
               {rows.map((r, i) => (
-                <RegionRow
+                <ChoiceRow
                   key={r.code}
                   name={r.name}
                   selected={r.code === chosen}
@@ -228,7 +239,8 @@ function RegionPicker({
   );
 }
 
-function RegionRow({
+// One choice of a list: its name, and a check when it is the one chosen.
+function ChoiceRow({
   name,
   selected,
   last,

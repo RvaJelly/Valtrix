@@ -335,6 +335,22 @@ Changed files are inside each Owns list, with these decisions:
   C4 extracts in Train 2. Sent to M03d (PLAN.md, wave 0.3), from the commit that adds this entry: the name isolated as
   a message argument is, nothing else changed; `known.json` gains nothing.
 
+### Fourth merge step: M03d
+
+- M03d (handover 21a2c6c, report 2865375; review: merge on first review, its code unchanged) merged (c16939c).
+  `twins`, `literals --check` and `english --train` passed; the writes are 2f70e91 ("Merge step: regenerate (wave
+  0.3, after M03d)": the coach session's English snapshot). The train gate (`--train --strict --workers 2`) then ran
+  on 2f70e91; its result is in the entry that publishes wave 0.3.
+- M03d's review found two more places of the shape its report lists, for K2: client `workouts/[id].tsx:293-300`
+  (`prescription()`) and `components/exercise-card.tsx:48-57` (`targetLine()`) join `weightLabel()`'s message to
+  `reps`, which a trainer types (`reps text`). With the report's list (client `(tabs)/index.tsx:815` for K1,
+  `(tabs)/plan.tsx:827` for K2, coach `components/request-rows.tsx:116` for C2, and the rest it names), each owner makes
+  the sentence one message (rule 8, `assembled`); until then a fixture that reaches one fails the bidi check there.
+- Sent to M03e (PLAN.md, wave 0.3), from the commit that adds this entry: the English diff skips the pixels of any
+  screen with a listed change (`compareEnglish`), so a change that keeps the words could hide a pixel change; the
+  owner centre's dates and "just now" follow the person's language and formats since F5, where decision 19 keeps it
+  English and unchanged.
+
 ### Notes for Train 1
 
 - X1 also owns `src/lib/owner-alerts.tsx`'s urgent-report toast call (both apps, line 122 at the wave 0.3 merge):

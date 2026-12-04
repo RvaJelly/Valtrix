@@ -874,6 +874,46 @@ that adds this section and is merged before the gate runs again.
   `node scripts/worldwide-gate.mjs --workers 2`.
 - **Push.** `git push origin worldwide-m03d`.
 
+#### M03e. Wave 0.3 follow-ups: what M03d found
+
+Added after M03d merged (`TRAINS.md`, wave 0.3, "Fourth merge step"). It starts from `worldwide-merge-0.3` at the
+commit that adds this section, with every wave 0.3 package merged, and is merged before Train 1 starts.
+
+- **Goal.** The English diff compares a screen's pixels unless its visible English changed or a `pixels` entry names
+  it, so a listed change that keeps the words (an `assembled` sentence, marks only) can no longer hide a pixel change.
+  The owner centre's dates, times and "just now" are English and as today, whatever the person's language and Units
+  and formats (decision 19, DESIGN 5.4: the owner centre stays English and unchanged).
+- **Read.** `TRAINS.md` ("Train gate", "Fourth merge step"); `docs/worldwide/reports/m03d.md` ("For the conductor");
+  DESIGN 1.7, 4.1, 5.4, 12.1 (`english`), decision 19; rule 8; `apps/*/src/lib/format.ts`, `src/i18n/runtime.ts`;
+  `apps/*/tests/format-golden.test.ts`.
+- **Owns.** Only the lines each item needs:
+  - `e2e/lib/english.mjs`, `compareEnglish` only, and its cases in `e2e/tests/run.test.mjs`. A screen's pixels are
+    compared, and a difference fails as `english-pixels`, unless the screen's text, dialogs or accessibility tree
+    differ from before once bidi marks (U+200E, U+200F, U+061C, U+202A to U+202E, U+2066 to U+2069) are left out, or an
+    entry of kind `pixels` names the screen. Cases: a listed `assembled` or marks-only change with a pixel difference
+    fails; with a `pixels` entry it passes; a listed change of visible words skips pixels as today. The comment above
+    it and `run.mjs`'s usage line say the same. `docs/worldwide/english-changes/m03d.json` keeps working (its pixels
+    are the same).
+  - Both apps' `src/i18n/runtime.ts` and `src/lib/format.ts` (identical in both apps, twins): a way to run the
+    existing helpers in English with region ZA's formats and the default choices, for example `inEnglish(() =>
+    when(d))`, so each helper keeps its name and signature (rule 6) and every other caller is unchanged; and the
+    owner centre's calls of those helpers (both apps' `components/owner/` files `activity`, `announcements`,
+    `blocked`, `content-list`, `controls`, `numbers`, `parts`, `people-list`, `person-sheets`, `person-view`,
+    `remove-sheet`, `reports`, and any other owner-centre file of rule 5 with a call of a `lib/format.ts`,
+    `lib/units.ts` or `lib/money.ts` helper or of `fmt()`, each listed in the report). Only those call lines and
+    imports change in the owner centre.
+  - A unit test in both apps (`tests/format-owner.test.ts`): with the active language Arabic (`ar`) and with Afrikaans
+    (`af`), and with a 12-hour clock chosen, the English way gives the golden table's English rows (`ago` "just now"
+    and a week before, `time24`, `shortDate`, `longDate`, `dayMonthShort`, `monthYear`), and with English active the
+    output is identical to the helpers called directly.
+  - `docs/worldwide/reports/m03e.md`; `docs/worldwide/english-changes/m03e.json` only if an English screen changes
+    (none is expected: in English with region ZA the owner centre's output is today's).
+- **Not.** Anything else: no other helper caller, no owner-centre text or layout, no catalogue.
+- **Checks.** In both apps `npx expo lint` (0 errors), `npx tsc --noEmit`, `npm test`; `node --test
+  'e2e/tests/**/*.test.mjs'`; `node i18n/tools/check.mjs --twins`; `node e2e/run.mjs english --base <the commit M03e
+  starts from> --id m03e` (no difference); `node scripts/worldwide-gate.mjs --workers 2`.
+- **Push.** `git push origin worldwide-m03e`.
+
 ## How an extraction package works (Trains 1 to 3)
 
 Every X, C and K package does the same steps in its own files, in this order.
@@ -1587,13 +1627,13 @@ The same six items as DESIGN 17; nothing else in this plan waits on him.
 
 | Train | Packages | Count |
 |---|---|---|
-| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7, M03a, M03b, M03c, M03d | 20 |
+| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7, M03a, M03b, M03c, M03d, M03e | 21 |
 | 1 | X1, X2, X3, X4, X5, V1, V2, W1 | 8 |
 | 2 | C1 to C7, O1 | 8 |
 | 3 | K1 to K5 | 5 |
 | 4 | FZ-g, FZ-a, FZ-b, FZ-c, FZ-s, FX-a, FX-b, FX-c, FZ-lock | 9 |
 | 5 to 8 | `cf-A` to `cf-D` (step 6 code fixers), KIT-A (engineering); about 3,040 translation packages and 21 glossary batches | 5 |
 | 9 | REL-1 to REL-4 | 4 |
-| Total engineering packages | | 59 |
+| Total engineering packages | | 60 |
 
 Plus P0 and the merges (conductor), NI packages as checkers answer, and Train 10's packages.

@@ -2,7 +2,8 @@
 // The six voltrix rules through ESLint's own RuleTester (apps/coach/node_modules/eslint), with valid and invalid cases
 // from the inventories' patterns (docs/worldwide/inventory/coach-texts.md, client-texts.md), the places that are not
 // text, i18n-ignore, the scope's exemptions (owner centre, src/i18n, the generated legal text) and the ltr-only comment.
-// Also: both apps load the plugin the same way.
+// The owner centre is left out of the rules about words only: the rules about drawing check it (PLAN M03c). Also: both
+// apps load the plugin the same way.
 
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
@@ -75,6 +76,15 @@ describe('the plugin', () => {
     assert.deepEqual(entry.files, scope.files);
     for (const ex of scope.EXCLUDED) assert.ok(entry.ignores.includes(ex), `${ex} not ignored`);
     assert.deepEqual(Object.keys(entry.rules).sort(), [...RULES, ...FONT_RULES].map((r) => `voltrix/${r}`).sort());
+    // The owner centre's block: the rules about drawing, at the levels the rest of the app has.
+    const owner = config.filter((c) => c.plugins && c.plugins.voltrix)[1];
+    assert.ok(owner, 'no config entry checks the owner centre');
+    assert.equal(owner.plugins.voltrix, plugin);
+    assert.deepEqual(owner.files, scope.ownerCentreFiles);
+    assert.deepEqual(scope.OWNER_CENTRE_RULES, ['no-physical-sides', 'font-with-weight']);
+    assert.deepEqual(Object.keys(owner.rules).sort(), scope.OWNER_CENTRE_RULES.map((r) => `voltrix/${r}`).sort());
+    for (const [rule, setting] of Object.entries(owner.rules)) assert.deepEqual(setting, entry.rules[rule], `${rule} differs in the owner centre`);
+    for (const place of scope.OWNER_CENTRE) assert.ok(scope.EXCLUDED.includes(place), `${place} is not out of the rules about words`);
     const frozen = fs.existsSync(path.join(ROOT, 'i18n', 'en.lock.json'));
     for (const [rule, setting] of Object.entries(entry.rules)) {
       const name = rule.replace(/^voltrix\//, '');
@@ -302,6 +312,10 @@ tester.run('no-physical-sides', plugin.rules['no-physical-sides'], {
   ],
   invalid: [
     bad('const s = StyleSheet.create({ a: { marginLeft: 4, paddingRight: 2 } });', n(2)),
+    // The owner centre too: it is left to right through LtrOnly, not through physical sides (PLAN M03c).
+    bad('const a = <View style={{ left: 0, right: 0 }} />;', n(2), at('apps/coach/src/components/owner/parts.tsx')),
+    bad("const a = { textAlign: 'right' };", n(1), at('apps/client/src/app/(app)/owner/_layout.tsx')),
+    bad('const a = { marginLeft: 4 };', n(1), at('apps/coach/src/lib/owner-alerts.tsx')),
     bad('const a = <View style={{ left: 0, right: 0, borderTopLeftRadius: 4 }} />;', n(3)),
     bad("const a = { textAlign: 'left' };\nconst b = { textAlign: rtl ? 'right' : 'left' };", n(3)),
     bad("import { I18nManager } from 'react-native';\nconst r = RN.I18nManager.isRTL;", n(2)),
@@ -359,9 +373,7 @@ tester.run('font-with-weight', plugin.rules['font-with-weight'], {
     // The file that defines Fonts and fontOf, in either app.
     ok('const g = { fontFamily: Fonts.text };', at('apps/coach/src/constants/theme.ts')),
     ok('const g = { fontFamily: Fonts.text };', at('apps/client/src/constants/theme.ts')),
-    // Out of scope.cjs: the owner centre, src/i18n.
-    ok('const h = { fontFamily: Fonts.textSemi };', at('apps/coach/src/components/owner/parts.tsx')),
-    ok('const h = { fontFamily: Fonts.textSemi };', at('apps/client/src/app/(app)/owner/_layout.tsx')),
+    // Out of scope.cjs: src/i18n.
     ok('const h = { fontFamily: Fonts.textSemi };', at('apps/coach/src/i18n/provider.tsx')),
   ],
   invalid: [
@@ -389,5 +401,9 @@ tester.run('font-with-weight', plugin.rules['font-with-weight'], {
     // Anywhere else in an app, theme.ts's neighbours included.
     bad('const g = { fontFamily: Fonts.text };', n(1), at('apps/client/src/constants/fonts.ts')),
     bad('const g = { fontFamily: Fonts.text };', n(1), at('apps/coach/src/app/(app)/_layout.tsx')),
+    // The owner centre too: English, but drawn in the language's fonts like any screen (PLAN M03c).
+    bad('const h = { fontFamily: Fonts.textSemi };', n(1), at('apps/coach/src/components/owner/parts.tsx')),
+    bad('const h = { headerTitleStyle: { fontFamily: Fonts.textSemi, fontSize: 17 } };', n(1), at('apps/client/src/app/(app)/owner/_layout.tsx')),
+    bad('const h = { fontFamily: Fonts.text };', n(1), at('apps/coach/src/components/owner-entry.tsx')),
   ],
 });

@@ -7,6 +7,7 @@ import {
   Pressable,
   RefreshControl,
   ScrollView,
+  StyleSheet,
   View,
   type StyleProp,
   type TextStyle,
@@ -27,7 +28,7 @@ import {
   useDelayed,
   type IconName,
 } from '@/components/ui';
-import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import { dayMonthShort, longDate, monthYear, shortDate, time24 } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
@@ -210,7 +211,7 @@ export function Slow({ children }: PropsWithChildren) {
 // A label over a block in a sheet ("Why", "How long").
 export function FieldLabel({ children }: PropsWithChildren) {
   return (
-    <Text variant="footnote" tone="secondary" style={{ fontFamily: Fonts.textMedium }}>
+    <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
       {children}
     </Text>
   );
@@ -307,7 +308,7 @@ export function OwnerMedia({
       ) : (
         <Image
           source={{ uri: mediaUrl(path) }}
-          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
+          style={StyleSheet.absoluteFill}
           contentFit="cover"
           blurRadius={shown ? 0 : 40}
           accessibilityLabel="The reported photo"
@@ -357,7 +358,7 @@ function MutedVideo({ path }: { path: string }) {
   return (
     <VideoView
       player={player}
-      style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
+      style={StyleSheet.absoluteFill}
       contentFit="cover"
       nativeControls={Platform.OS !== 'web'}
     />
@@ -477,7 +478,7 @@ export function DaySheet({
                         tone={allowed ? 'primary' : 'tertiary'}
                         style={[
                           Tabular,
-                          chosen && { color: Colors.background, fontFamily: Fonts.textSemi },
+                          chosen && { color: Colors.background, ...fontOf('textSemi') },
                           !allowed && { opacity: 0.5 },
                         ]}>
                         {Number(key.slice(8))}
@@ -519,7 +520,7 @@ export function DayRow({
       <Text variant="callout" style={{ flex: 1 }}>
         {label}
       </Text>
-      <Text variant="callout" style={{ fontFamily: Fonts.textSemi }}>
+      <Text variant="callout" style={{ ...fontOf('textSemi') }}>
         {value ?? (day ? dayWords(day) : 'Choose')}
       </Text>
       <Ionicons name="chevron-forward" size={16} color={Colors.textTertiary} />
@@ -673,11 +674,7 @@ const styles = themed(() => ({
     backgroundColor: Colors.tint,
   },
   cover: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     gap: Spacing.two,

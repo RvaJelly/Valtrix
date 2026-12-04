@@ -4,7 +4,7 @@ import { Platform, View } from 'react-native';
 
 import { LtrOnly } from '@/components/dir';
 import { Button, EmptyState, IconButton } from '@/components/ui';
-import { Colors, Fonts, Layout, Spacing } from '@/constants/theme';
+import { Colors, fontOf, Layout, Spacing } from '@/constants/theme';
 import { useAccountStatus } from '@/lib/account-status';
 import { ownerConfirm } from '@/lib/owner-confirm';
 
@@ -62,7 +62,7 @@ export default function OwnerLayout() {
         screenOptions={{
           headerStyle: { backgroundColor: Colors.background },
           headerTintColor: Colors.text,
-          headerTitleStyle: { fontFamily: Fonts.textSemi, fontSize: 17 },
+          headerTitleStyle: { ...fontOf('textSemi'), fontSize: 17 },
           headerShadowVisible: false,
           headerBackButtonDisplayMode: 'minimal',
           headerBackTitle: 'Back',

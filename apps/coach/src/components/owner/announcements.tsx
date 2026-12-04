@@ -34,6 +34,7 @@ import {
   TextField,
 } from '@/components/ui';
 import { Colors, Spacing, Tabular } from '@/constants/theme';
+import { align } from '@/i18n/direction';
 import { confirm } from '@/lib/confirm';
 import { shortDate } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
@@ -282,7 +283,7 @@ function EditorBody({
   }
 
   const counter = (n: number, max: number) => (
-    <Text variant="footnote" tone={n >= max ? 'warning' : 'tertiary'} style={[Tabular, { textAlign: 'right' }]}>
+    <Text variant="footnote" tone={n >= max ? 'warning' : 'tertiary'} style={[Tabular, { textAlign: align('end') }]}>
       {`${n}/${max}`}
     </Text>
   );

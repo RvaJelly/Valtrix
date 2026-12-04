@@ -9,7 +9,7 @@
 // inside StyleSheet.create for `no-static-fonts`. Both are errors from the start, so the scanner does not count them.
 //
 // A file that scope.cjs leaves out (the owner centre, src/i18n/**, the generated legal text) gets no report, also when
-// a config or an editor lints it anyway.
+// a config or an editor lints it anyway; the owner centre gets the reports of scope.OWNER_CENTRE_RULES.
 
 const path = require('node:path');
 const { createRequire } = require('node:module');
@@ -187,11 +187,11 @@ function findingsFor(context) {
   return result;
 }
 
-// Left out by scope.cjs: a path under apps/<app>/ that the scope excludes. Other paths (a RuleTester case, a file
-// outside the apps) are linted.
-function excluded(filename) {
+// Left out by scope.cjs for a rule: a path under apps/<app>/ that the scope excludes from it. Other paths (a RuleTester
+// case, a file outside the apps) are linted.
+function excluded(filename, rule) {
   const where = filename ? scope.locate(path.resolve(filename)) : null;
-  return !!where && scope.isExcludedAppPath(where.appPath);
+  return !!where && scope.isExcludedAppPath(where.appPath, rule);
 }
 
 // The rule this file adds to walk.cjs's six, with its description.
@@ -215,7 +215,7 @@ function makeRule(name) {
     },
     create(context) {
       const filename = context.physicalFilename || context.filename || '';
-      if (excluded(filename)) return {};
+      if (excluded(filename, name)) return {};
       if (NOT_IN[name] && filename && scope.locate(path.resolve(filename))?.appPath === NOT_IN[name]) return {};
       return {
         Program() {

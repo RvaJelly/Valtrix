@@ -114,11 +114,23 @@ export function buildApp(ctx) {
   }
   files.set('data/text-tables.json', JSON.stringify(ctx.tables));
 
-  // Test builds: the on-device golden vectors (DESIGN 12.2), from F1b's golden.json.
+  // Test builds: the on-device golden vectors (DESIGN 12.2), from F1b's golden.json, with the format pack of every
+  // locale their prefs name (not its messages), so /i18n-check runs every vector whatever languages the build lists.
+  // A store build has no checks.json, and only its own languages' packs, in their bundles.
   if (pseudo) {
     const golden = join(i18nDir, 'tests', 'fixtures', 'cldr', 'golden.json');
-    if (existsSync(golden)) files.set('checks.json', readFileSync(golden));
-    else log(`  ${app}: no i18n/tests/fixtures/cldr/golden.json yet, so no checks.json`);
+    if (existsSync(golden)) {
+      const checks = JSON.parse(readFileSync(golden, 'utf8'));
+      const packs = {};
+      for (const prefs of Object.values(checks.prefs ?? {})) {
+        const code = prefs.locale;
+        if (code in packs) continue;
+        const pack = packFor(code);
+        if (pack) packs[code] = pack;
+        else problems.push(`checks.json: no format pack for ${code} (i18n/data/cldr/${code}.json), which golden.json's prefs name`);
+      }
+      files.set('checks.json', JSON.stringify({ ...checks, packs }));
+    } else log(`  ${app}: no i18n/tests/fixtures/cldr/golden.json yet, so no checks.json`);
   }
 
   if (problems.length) throw new BuildError(problems.join('\n'));

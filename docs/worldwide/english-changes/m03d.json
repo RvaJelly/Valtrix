@@ -4,8 +4,8 @@
     "screen": "session",
     "key": "booked-by",
     "before": "Booked by\nSipho, in Voltrix · just now",
-    "after": "Booked by\n⁨Sipho⁩, in Voltrix · just now",
-    "why": "The session's \"Booked by\" row (sessions/[id].tsx, the subtitle of the row keyed booked-by; no catalogue key until C4 makes the row one message in Train 2) isolates the client's first name in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M03d): ago() returns a catalogue message for \"just now\", so in ar-XB the row holds U+202E and the bare name was reversed (checks/bidi.mjs). Only the two invisible marks around the name are added: the same letters, and the same pixels (each screenshot of the state at 360, 390 and 1280 identical byte for byte with the base's).",
+    "after": "Booked by\n\u2068Sipho\u2069, in Voltrix · just now",
+    "why": "The session's \"Booked by\" row (sessions/[id].tsx, the subtitle of the row keyed booked-by; no catalogue key until C4 makes the row one message in Train 2) isolates the client's first name in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M03d): ago() returns a catalogue message for \"just now\", so in ar-XB the row is a text that holds U+202E with the name outside any isolate, which checks/bidi.mjs fails (in a real right-to-left language the name and the message beside it could reorder). Only the two invisible marks around the name are added: the same letters, and the same pixels (each screenshot of the state at 360, 390 and 1280 identical byte for byte with the base's).",
     "kind": "change"
   },
   {
@@ -13,8 +13,8 @@
     "screen": "session",
     "key": "booked-by",
     "before": "Booked by Sipho, in Voltrix · just now",
-    "after": "Booked by ⁨Sipho⁩, in Voltrix · just now",
-    "why": "The session's \"Booked by\" row (sessions/[id].tsx, the subtitle of the row keyed booked-by; no catalogue key until C4 makes the row one message in Train 2) isolates the client's first name in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M03d): ago() returns a catalogue message for \"just now\", so in ar-XB the row holds U+202E and the bare name was reversed (checks/bidi.mjs). Only the two invisible marks around the name are added: the same letters, and the same pixels. The same line in the accessibility tree.",
+    "after": "Booked by \u2068Sipho\u2069, in Voltrix · just now",
+    "why": "The session's \"Booked by\" row (sessions/[id].tsx, the subtitle of the row keyed booked-by; no catalogue key until C4 makes the row one message in Train 2) isolates the client's first name in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M03d): ago() returns a catalogue message for \"just now\", so in ar-XB the row is a text that holds U+202E with the name outside any isolate, which checks/bidi.mjs fails (in a real right-to-left language the name and the message beside it could reorder). Only the two invisible marks around the name are added: the same letters, and the same pixels. The same line in the accessibility tree.",
     "kind": "change"
   }
 ]

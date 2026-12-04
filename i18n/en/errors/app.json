@@ -1,0 +1,157 @@
+{
+  "tryAgain": {
+    "text": "Something went wrong. Check your connection and try again.",
+    "note": "Shown when something didn't work and nothing more exact is known: most often the phone lost its connection.",
+    "fit": "body"
+  },
+  "offline": {
+    "text": "Couldn’t reach Voltrix. Check your connection and try again.",
+    "note": "Shown when the phone couldn't reach Voltrix's servers.",
+    "fit": "body"
+  },
+  "timeout": {
+    "text": "That took too long. Try again.",
+    "note": "Shown when something the app waits for (finding where the phone is, for example) took too long.",
+    "fit": "body"
+  },
+  "signedOut": {
+    "text": "You were signed out. Sign in again.",
+    "note": "Shown when the login on this phone has ended and the person must sign in again.",
+    "fit": "body"
+  },
+  "suspended": {
+    "text": "This account is suspended.",
+    "note": "Shown at sign-in, or when something is refused, while the people who run Voltrix have suspended the account.",
+    "fit": "body"
+  },
+  "cantMakeAccount": {
+    "text": "Voltrix can’t make an account with these details.",
+    "note": "Shown at sign-up when Voltrix refuses the new account (a blocked email address or phone; it never says which).",
+    "fit": "body"
+  },
+  "gate.maintenance": {
+    "text": "Voltrix is being updated. Try again soon.",
+    "note": "Shown when something is refused because Voltrix is closed for maintenance.",
+    "fit": "body"
+  },
+  "gate.update": {
+    "text": "Update Voltrix to carry on.",
+    "note": "Shown when something is refused because this version of the app is too old.",
+    "fit": "body"
+  },
+  "auth.wrongPassword": {
+    "text": "That email and password don’t match.",
+    "note": "At sign-in, when the email address or the password is wrong (Voltrix doesn't say which).",
+    "fit": "body"
+  },
+  "auth.notConfirmed": {
+    "text": "Confirm your email first: open the link we sent you.",
+    "note": "At sign-in, before the new account's email address has been confirmed.",
+    "fit": "body"
+  },
+  "auth.exists": {
+    "text": "There’s already an account with that email. Sign in instead.",
+    "note": "At sign-up, when that email address already has an account.",
+    "fit": "body"
+  },
+  "auth.passwordShort": {
+    "text": "Use a password of at least {min, plural, one {# character} other {# characters}}.",
+    "note": "At sign-up or a new password, when the password is too short. {min} is the fewest characters allowed.",
+    "fit": "body"
+  },
+  "auth.samePassword": {
+    "text": "Choose a new password, not the one you have now.",
+    "note": "When a new password is the same as the old one.",
+    "fit": "body"
+  },
+  "auth.weakPassword": {
+    "text": "Choose a stronger password, one that isn’t easy to guess.",
+    "note": "When a new password is too easy to guess.",
+    "fit": "body"
+  },
+  "auth.emailInvalid": {
+    "text": "Check the email address and try again.",
+    "note": "When what was typed as an email address isn't one.",
+    "fit": "body"
+  },
+  "auth.signupsOff": {
+    "text": "New accounts can’t be made right now. Try again later.",
+    "note": "At sign-up, while the people who run Voltrix have stopped new accounts.",
+    "fit": "body"
+  },
+  "auth.tooMany": {
+    "text": "Too many tries. Wait a minute and try again.",
+    "note": "After too many sign-in tries or emails in a short time.",
+    "fit": "body"
+  },
+  "auth.linkExpired": {
+    "text": "That link has expired. Ask for a new one.",
+    "note": "When a link or code from one of Voltrix's emails is too old.",
+    "fit": "body"
+  },
+  "code.duplicate": {
+    "text": "That’s already saved.",
+    "note": "When something is saved that already exists.",
+    "fit": "body"
+  },
+  "code.inUse": {
+    "text": "That’s still in use elsewhere, so it can’t be changed yet.",
+    "note": "When something can't be changed or deleted because other things still point to it.",
+    "fit": "body"
+  },
+  "code.notAllowed": {
+    "text": "Some of that is too long or not allowed. Check it and try again.",
+    "note": "When something typed breaks one of Voltrix's limits.",
+    "fit": "body"
+  },
+  "code.tooLong": {
+    "text": "Some of that is too long. Shorten it and try again.",
+    "note": "When something typed is too long to save.",
+    "fit": "body"
+  },
+  "code.badInput": {
+    "text": "Check what you typed and try again.",
+    "note": "When something typed isn't in a form Voltrix can read.",
+    "fit": "body"
+  },
+  "code.forbidden": {
+    "text": "Your account can’t do that.",
+    "note": "When the account isn't allowed to do what was asked.",
+    "fit": "body"
+  },
+  "code.slow": {
+    "text": "That took too long. Try again.",
+    "note": "When Voltrix's servers took too long to answer.",
+    "fit": "body"
+  },
+  "code.notFound": {
+    "text": "That couldn’t be found. It may have been removed.",
+    "note": "When something asked for doesn't exist any more.",
+    "fit": "body"
+  },
+  "store.noMoreFreeDays": {
+    "text": "Voltrix can’t start more free days for this account.",
+    "note": "Voltrix Coach from an app store, which never mentions plans or payment: shown when Voltrix won't start more free days for the trainer.",
+    "fit": "body"
+  },
+  "store.coachNotActive": {
+    "text": "Voltrix Coach isn’t active on your account right now.",
+    "note": "Voltrix Coach from an app store, which never mentions plans or payment: shown when the trainer can't add something because their free days have ended.",
+    "fit": "body"
+  },
+  "store.onlyCoach": {
+    "text": "Only a Voltrix Coach account can start free days.",
+    "note": "Voltrix Coach from an app store, which never mentions plans or payment: shown when an account that isn't a trainer's tries to start free days.",
+    "fit": "body"
+  },
+  "saveFailed": {
+    "text": "That didn’t save. Check your connection and try again.",
+    "note": "In Voltrix (the clients' app), when a workout, habit or other entry couldn't be saved.",
+    "fit": "body"
+  },
+  "checkNumbers": {
+    "text": "Check the numbers and try again.",
+    "note": "In Voltrix (the clients' app), when a number typed into a workout or habit is out of range.",
+    "fit": "body"
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "signIn": {
+    "text": "Sign in",
+    "note": "The name of the Sign in button and page on the app's first screen, quoted in sentences that send people there.",
+    "fit": "button"
+  },
+  "withContact": {
+    "text": "{sentence} If you think this is a mistake, email {contact}.",
+    "args": { "sentence": "text", "contact": "ltr" },
+    "note": "Under a sign-in or sign-up that Voltrix refused. {sentence} is the refusal, a whole sentence translated elsewhere (“This account is suspended.”); {contact} is the email address of the people who run Voltrix.",
+    "fit": "body"
+  },
+  "code.wrong": {
+    "text": "That code doesn’t match. Check the {digits, plural, one {# digit} other {# digits}}, or ask for a new one.",
+    "note": "Under the code field when the code from the email is wrong. {digits} is how many digits the code has (8).",
+    "fit": "body"
+  },
+  "code.wrongAfterNew": {
+    "text": "That code doesn’t match. Use the code in the newest email.",
+    "note": "Under the code field when the code is wrong and a new email has replaced the first one.",
+    "fit": "body"
+  },
+  "code.expired": {
+    "text": "This code has expired. Ask for a new one.",
+    "note": "Under the code field when the code is too old.",
+    "fit": "body"
+  },
+  "code.tooMany": {
+    "text": "Too many tries. Wait a few minutes, then try again.",
+    "note": "Under the code field after too many wrong codes or new codes.",
+    "fit": "body"
+  },
+  "code.wait": {
+    "text": "Wait a minute, then ask for another code.",
+    "note": "Under the code field, or the new email address, when a new code was asked for too soon.",
+    "fit": "body"
+  },
+  "code.short": {
+    "text": "Enter all {digits, plural, one {# digit} other {# digits}} from the email.",
+    "note": "Under the code field when Confirm is tapped before the whole code is typed. {digits} is how many digits the code has (8).",
+    "fit": "body"
+  },
+  "code.emptyClipboard": {
+    "text": "There’s no code on your clipboard. Copy it from the email first.",
+    "note": "Under the code field when Paste finds no code to paste.",
+    "fit": "body"
+  },
+  "code.newCode": {
+    "text": "We sent a new code. The one before it no longer works.",
+    "note": "Under the code field, in green, once a new code has been sent.",
+    "fit": "body"
+  },
+  "code.label": {
+    "text": "{digits, plural, one {#-digit code} other {#-digit code}}",
+    "note": "The label above the boxes for the code from the email. {digits} is how many digits the code has (8).",
+    "fit": "row"
+  },
+  "code.spoken": {
+    "text": "{digits, plural, one {#-digit code from the email} other {#-digit code from the email}}",
+    "note": "What screen readers say for the field where the code from the email is typed. {digits} is how many digits the code has (8).",
+    "fit": "row"
+  },
+  "code.sending": {
+    "text": "Sending a new code…",
+    "note": "Under the code field while a new code is being sent.",
+    "fit": "row"
+  },
+  "code.askAgainIn": {
+    "text": "You can ask again in {time}",
+    "args": { "time": "text" },
+    "note": "Under the code field: how long until a new code can be asked for. {time} counts down in minutes and seconds (“0:52”).",
+    "fit": "row"
+  },
+  "code.resend": {
+    "text": "Send a new code",
+    "note": "A link under the code field that emails a new code.",
+    "fit": "button"
+  },
+  "code.paste": {
+    "text": "Paste",
+    "note": "A link under the code field that pastes the code copied from the email.",
+    "fit": "button"
+  },
+  "code.openMail": {
+    "text": "Open mail app",
+    "note": "A link under the code field, on an iPhone: opens the Mail app to find the email.",
+    "fit": "button"
+  },
+  "code.linkNote": {
+    "text": "Got a link instead? Open it on this phone.",
+    "note": "Under the code field while Voltrix sends some people a link in the email instead of a code.",
+    "fit": "body"
+  },
+  "code.title": {
+    "text": "Check your email",
+    "note": "Title of the page where the code from an email is typed (sign-up, a new password).",
+    "fit": "header"
+  },
+  "code.confirm": {
+    "text": "Confirm",
+    "note": "The button that checks the code typed from the email.",
+    "fit": "button"
+  },
+  "code.sentTo": {
+    "text": "We sent an {digits, plural, one {#-digit} other {#-digit}} code to {email}. It works for {minutes, plural, one {# minute} other {# minutes}}.",
+    "args": { "email": "ltr" },
+    "note": "At the top of the page for the code from an email. {digits} is how many digits the code has (8), {email} the address it went to, {minutes} how long the code works (10).",
+    "fit": "body"
+  },
+  "email.row": {
+    "text": "Email",
+    "note": "A row in Settings, Account and password; under it, the email address this account signs in with.",
+    "fit": "row"
+  },
+  "email.hint": {
+    "text": "Change the email you sign in with",
+    "note": "What screen readers add for the Email row: what tapping it does.",
+    "fit": "body"
+  },
+  "email.title": {
+    "text": "Change email",
+    "note": "Title of the sheet for a new sign-in email address, at its first step.",
+    "fit": "header"
+  },
+  "email.intro": {
+    "text": "We’ll send a code to your new email, and one to {current} to make sure it’s you.",
+    "args": { "current": "ltr" },
+    "note": "At the top of the Change email sheet. {current} is the email address this account signs in with now.",
+    "fit": "body"
+  },
+  "email.label": {
+    "text": "New email",
+    "note": "The label above the field for the new email address.",
+    "fit": "row"
+  },
+  "email.placeholder": {
+    "text": "you@example.com",
+    "note": "A grey example in the empty field for the new email address. Use the example address usual in your language, if there is one.",
+    "fit": "row"
+  },
+  "email.send": {
+    "text": "Send code",
+    "note": "The button that emails a code to the new address.",
+    "fit": "button"
+  },
+  "email.enter": {
+    "text": "Enter your new email.",
+    "note": "Under the field when Send code is tapped with no address typed.",
+    "fit": "body"
+  },
+  "email.same": {
+    "text": "That’s already your email.",
+    "note": "Under the field when the new address is the one this account already signs in with.",
+    "fit": "body"
+  },
+  "email.taken": {
+    "text": "That email already has a Voltrix account. Use another one.",
+    "note": "Under the field when another account signs in with that address.",
+    "fit": "body"
+  },
+  "email.titleNew": {
+    "text": "Confirm your new email",
+    "note": "Title of the sheet at the step for the code sent to the new address.",
+    "fit": "header"
+  },
+  "email.titleCurrent": {
+    "text": "Confirm it’s you",
+    "note": "Title of the sheet at the step for the code sent to the address the account signs in with now.",
+    "fit": "header"
+  },
+  "email.renewed": {
+    "text": "We sent new codes to both addresses. Start with the one sent to {to}. It works for {minutes, plural, one {# minute} other {# minutes}}.",
+    "args": { "to": "ltr" },
+    "note": "At the top of the code step once new codes went to both addresses. {to} is the new address, {minutes} how long a code works (10).",
+    "fit": "body"
+  },
+  "email.current": {
+    "text": "Now enter the code we sent to {current}. It shows the change is really yours.",
+    "args": { "current": "ltr" },
+    "note": "At the top of the second code step. {current} is the address the account signs in with now.",
+    "fit": "body"
+  },
+  "email.other": {
+    "text": "Use a different email",
+    "note": "A link under the code step that goes back to typing the new address.",
+    "fit": "button"
+  },
+  "email.changed": {
+    "text": "Email changed",
+    "note": "A short message at the bottom of the screen once the new email address is confirmed.",
+    "fit": "row"
+  },
+  "signOutOthers.row": {
+    "text": "Sign out on other phones and computers",
+    "note": "A row in Settings, Account and password.",
+    "fit": "row"
+  },
+  "signOutOthers.busy": {
+    "text": "Signing out…",
+    "note": "The same row while the other phones and computers are being signed out.",
+    "fit": "row"
+  },
+  "signOutOthers.title": {
+    "text": "Sign out everywhere else?",
+    "note": "A question after tapping “Sign out on other phones and computers”; its buttons are Cancel and Sign out.",
+    "fit": "row"
+  },
+  "signOutOthers.message": {
+    "text": "This phone stays signed in.",
+    "note": "Under “Sign out everywhere else?”.",
+    "fit": "body"
+  },
+  "signOutOthers.confirm": {
+    "text": "Sign out",
+    "note": "The button under “Sign out everywhere else?” that signs out the other phones and computers.",
+    "fit": "button"
+  },
+  "signOutOthers.done": {
+    "text": "Signed out on your other phones and computers",
+    "note": "A short message at the bottom of the screen once that is done.",
+    "fit": "body"
+  },
+  "links.expired.title": {
+    "text": "This link has expired",
+    "note": "Title of a message when a link from one of Voltrix's emails (sign-up, a new password) is too old.",
+    "fit": "row"
+  },
+  "links.expired.message": {
+    "text": "Links in our emails work once, for a short time. Go to {@shared.account.signIn} to get a new one.",
+    "note": "Under “This link has expired”. It quotes the Sign in button.",
+    "fit": "body"
+  },
+  "links.failed.title": {
+    "text": "This link didn’t work",
+    "note": "Title of a message when a link from one of Voltrix's emails could not sign the person in.",
+    "fit": "row"
+  },
+  "links.failed.message": {
+    "text": "It may have expired or been used already. Go to {@shared.account.signIn} to get a new one.",
+    "note": "Under “This link didn’t work”. It quotes the Sign in button.",
+    "fit": "body"
+  },
+  "links.switch.title": {
+    "text": "Sign in as the account in this link?",
+    "note": "A question when someone opens a link from one of Voltrix's emails that is for another account than the one signed in on this phone.",
+    "fit": "row"
+  },
+  "links.switch.message": {
+    "text": "{known, select, both {You’re signed in as {current}. This link is for {other}.} current {You’re signed in as {current}. This link is for another account.} link {You’re signed in as someone else. This link is for {other}.} other {You’re signed in as someone else. This link is for another account.}} Switch only if you asked for this email yourself.",
+    "args": { "known": { "code": ["both", "current", "link"] }, "current": "ltr", "other": "ltr" },
+    "note": "Under “Sign in as the account in this link?”. {current} is the email address of the account signed in now and {other} the address of the account in the link. {known} says which of the two addresses Voltrix knows: both, only the current one, only the link's, or neither (other).",
+    "fit": "body"
+  },
+  "links.switch.confirm": {
+    "text": "Switch account",
+    "note": "The button under “Sign in as the account in this link?” that signs in as the account in the link.",
+    "fit": "button"
+  },
+  "biometrics.faceUnlock": {
+    "text": "face unlock",
+    "note": "An Android phone's unlocking by face, inside sentences such as “Turn on face unlock for Voltrix Coach”. Lower case, as it sits inside a sentence. Use your language's name for it on Android phones.",
+    "fit": "chip"
+  },
+  "biometrics.fingerprint": {
+    "text": "fingerprint",
+    "note": "An Android phone's unlocking by fingerprint, inside sentences such as “Turn on fingerprint for Voltrix Coach”. Lower case, as it sits inside a sentence.",
+    "fit": "chip"
+  },
+  "biometrics.other": {
+    "text": "biometrics",
+    "note": "A phone's unlocking by face or fingerprint when the phone doesn't say which, inside sentences such as “Turn on biometrics for Voltrix Coach”. Lower case, as it sits inside a sentence.",
+    "fit": "chip"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "cancel": {
+    "text": "Cancel",
+    "note": "The button that closes a question without doing anything (“Leave without saving?”, “Sign out everywhere else?”), and the button that closes the phone's own Face ID or fingerprint prompt.",
+    "fit": "button"
+  },
+  "done": {
+    "text": "Done",
+    "note": "The button that closes a sheet once it has been read (the sheet that says what Verified means).",
+    "fit": "button"
+  },
+  "close": {
+    "text": "Close",
+    "note": "What screen readers say for the X button at the top of a sheet that slides up from the bottom of the screen.",
+    "fit": "button"
+  },
+  "loading": {
+    "text": "Loading",
+    "note": "What screen readers say for the grey placeholder rows shown while a list is loading.",
+    "fit": "chip"
+  },
+  "textLink.lead": {
+    "text": "{lead} <link>{label}</link>",
+    "args": { "lead": "text", "label": "text" },
+    "note": "A quiet link under a form: a lead-in in grey, then the link in the text colour, as in “New here? Create an account”. {lead} is a whole question or sentence and {label} the link's words; both are translated elsewhere. <link> marks the part that can be tapped. Change only the space between them, or their order if your language needs it.",
+    "fit": "body"
+  },
+  "textLink.spoken": {
+    "text": "{lead} {label}",
+    "args": { "lead": "text", "label": "text" },
+    "note": "What screen readers say for the same link (shared.blocks.textLink.lead): the lead-in, then the link's words, both translated elsewhere.",
+    "fit": "body"
+  },
+  "field.optional": {
+    "text": "{label} <optional>(optional)</optional>",
+    "args": { "label": "text" },
+    "note": "The label above a text field that may be left empty, as in “Phone (optional)”. {label} is the field's name, translated elsewhere. <optional> is drawn in a lighter weight than the name.",
+    "fit": "row"
+  },
+  "password.show": {
+    "text": "Show password",
+    "note": "What screen readers say for the eye button in a password field while the password is hidden.",
+    "fit": "button"
+  },
+  "password.hide": {
+    "text": "Hide password",
+    "note": "What screen readers say for the eye button in a password field while the password shows.",
+    "fit": "button"
+  },
+  "search.clear": {
+    "text": "Clear search",
+    "note": "What screen readers say for the small x button that empties a search field.",
+    "fit": "button"
+  },
+  "stat.spoken": {
+    "text": "{value} {label}",
+    "args": { "value": "text", "label": "text" },
+    "note": "What screen readers say for one number in a row of numbers at the top of a page, as in “12 Sessions this week”. {value} is the number as it shows (“12”, “R1 200”, “35–55”) and {label} the words under it, translated elsewhere.",
+    "fit": "row"
+  },
+  "stat.none": {
+    "text": "No {label}",
+    "args": { "label": "text" },
+    "note": "What screen readers say for a number in a row of numbers that has no value yet and shows a dash, as in “No Sessions this week”. {label} is the words under the number, translated elsewhere.",
+    "fit": "row"
+  },
+  "badge.over": {
+    "text": "{max, number}+",
+    "note": "A small round count (unread Messages from Voltrix, the owner's open reports) when there are more than {max}: “99+”. Very little room.",
+    "fit": "chip",
+    "max": 4
+  },
+  "photo.of": {
+    "text": "Photo of {name}",
+    "args": { "name": "name" },
+    "note": "What screen readers say for a person's round profile photo.",
+    "fit": "row"
+  },
+  "photo.none": {
+    "text": "Profile photo",
+    "note": "What screen readers say for a round profile photo when the person's name isn't known.",
+    "fit": "row"
+  },
+  "leave.title": {
+    "text": "Leave without saving?",
+    "note": "A question when someone goes back from a form with changes they haven't saved. Under it, what isn't saved; its buttons are Cancel and Leave.",
+    "fit": "row"
+  },
+  "leave.unsaved": {
+    "text": "Your changes aren’t saved.",
+    "note": "Under “Leave without saving?”, unless the page says something more exact.",
+    "fit": "body"
+  },
+  "leave.leave": {
+    "text": "Leave",
+    "note": "The button under “Leave without saving?” that leaves the page and drops the changes.",
+    "fit": "button"
+  },
+  "notFound.title": {
+    "text": "This page doesn’t exist",
+    "note": "Title of the page a link leads to when it points at nothing in the app.",
+    "fit": "header"
+  },
+  "notFound.message": {
+    "text": "The link may be old or mistyped.",
+    "note": "Under “This page doesn’t exist”.",
+    "fit": "body"
+  },
+  "notFound.start": {
+    "text": "Go to the start",
+    "note": "The button under “This page doesn’t exist”: opens the app's first page.",
+    "fit": "button"
+  },
+  "notAvailable.title": {
+    "text": "This page isn’t available",
+    "note": "Title shown to someone who opens the Owner centre (the pages for the people who run Voltrix) without being one of them, for example from an old link.",
+    "fit": "header"
+  },
+  "notAvailable.message": {
+    "text": "It’s only for the people who run Voltrix.",
+    "note": "Under “This page isn’t available”.",
+    "fit": "body"
+  },
+  "notAvailable.back": {
+    "text": "Go back",
+    "note": "The button under “This page isn’t available”: returns to the page before.",
+    "fit": "button"
+  },
+  "verified.badge": {
+    "text": "Verified",
+    "note": "A small badge with a shield next to a trainer's name, when Voltrix has seen their ID and a fitness qualification. Tapping it opens a sheet that says what was checked. Quoted in the note under trainers' profiles.",
+    "fit": "chip"
+  },
+  "verified.label": {
+    "text": "Verified trainer",
+    "note": "What screen readers say for the Verified badge next to a trainer's name.",
+    "fit": "chip"
+  },
+  "verified.hint": {
+    "text": "Says what Voltrix checked",
+    "note": "What screen readers add after “Verified trainer”: what tapping the badge does.",
+    "fit": "body"
+  },
+  "verified.title": {
+    "text": "Verified by Voltrix",
+    "note": "Title of the sheet the Verified badge opens.",
+    "fit": "header"
+  },
+  "verified.body": {
+    "text": "Voltrix saw this trainer’s ID and a current fitness qualification or registration. It doesn’t mean Voltrix checked anything else or recommends them.",
+    "note": "In the sheet the Verified badge opens.",
+    "fit": "long"
+  },
+  "verified.footnote": {
+    "text": "Trainers write their own profiles. Unless you see {@shared.blocks.verified.badge}, Voltrix hasn’t checked their qualifications or insurance. Ask to see them before you train.",
+    "note": "A small note under the list of trainers and on every trainer's profile, for someone looking for a trainer. It quotes the badge's word.",
+    "fit": "long"
+  }
+}

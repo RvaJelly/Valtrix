@@ -1,4 +1,4 @@
-// The owner centre stays English (decision 19): out of scope, so neither ESLint nor the scanner reports this file.
+// The owner centre stays English (decision 19): the scanner and the rules about words leave it, sides do not.
 import { Text } from 'react-native';
 
 export function OwnerSample({ n }: { n: number }) {

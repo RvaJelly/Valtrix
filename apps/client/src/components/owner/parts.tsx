@@ -30,7 +30,7 @@ import {
 } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
-import { dayMonthShort, longDate, monthYear, shortDate, time24 } from '@/lib/format';
+import { dayMonthShort, inEnglish, longDate, monthYear, shortDate, time24 } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { OWNER_ONLY, OwnerError, type Plan } from '@/lib/owner';
@@ -50,11 +50,11 @@ export const todaySA = () => zonedParts(new Date(), HOME_ZONE).day;
 export function when(iso: string | null | undefined): string {
   if (!iso) return '';
   const d = new Date(iso);
-  return `${shortDate(d)}, ${time24(d)}`;
+  return `${inEnglish(() => shortDate(d))}, ${inEnglish(() => time24(d))}`;
 }
 
 // A 'YYYY-MM-DD' day as "Tue 27 Oct".
-export const dayWords = (day: string) => shortDate(dayFromKey(day));
+export const dayWords = (day: string) => inEnglish(() => shortDate(dayFromKey(day)));
 
 // A refusal as the owner reads it. "Only the Voltrix owner can do that." goes back to Home.
 export function ownerProblem(e: unknown): string {
@@ -76,9 +76,9 @@ export function planWords(plan: Plan | null | undefined, trialEndsAt?: string | 
     case 'paying':
       return 'Paying';
     case 'trial':
-      return trialEndsAt ? `Trial until ${dayMonthShort(new Date(trialEndsAt))}` : 'Trial';
+      return trialEndsAt ? `Trial until ${inEnglish(() => dayMonthShort(new Date(trialEndsAt)))}` : 'Trial';
     case 'free':
-      return freeEndsOn ? `Free access ends ${dayMonthShort(dayFromKey(freeEndsOn))}` : 'Free access';
+      return freeEndsOn ? `Free access ends ${inEnglish(() => dayMonthShort(dayFromKey(freeEndsOn)))}` : 'Free access';
     case 'lapsed':
       return 'Plan ended';
     default:
@@ -226,7 +226,7 @@ export function activeWords(at: string): string {
   if (hours < 24) return `Active ${hours}h ago`;
   const days = Math.floor(hours / 24);
   if (days < 7) return `Active ${days}d ago`;
-  return `Active ${dayMonthShort(new Date(at))}`;
+  return `Active ${inEnglish(() => dayMonthShort(new Date(at)))}`;
 }
 
 // A box for a sentence or more: tall enough to read what's written (a browser's textarea is two rows
@@ -428,7 +428,7 @@ export function DaySheet({
           disabled={!canBack}
         />
         <Text variant="headline" style={{ flex: 1, textAlign: 'center' }} accessibilityLiveRegion="polite">
-          {monthYear(month)}
+          {inEnglish(() => monthYear(month))}
         </Text>
         <IconButton
           icon="chevron-forward"
@@ -456,7 +456,7 @@ export function DaySheet({
                 <Pressable
                   key={key}
                   accessibilityRole="button"
-                  accessibilityLabel={longDate(dayFromKey(key))}
+                  accessibilityLabel={inEnglish(() => longDate(dayFromKey(key)))}
                   accessibilityState={{ selected: chosen, disabled: !allowed }}
                   disabled={!allowed}
                   onPress={() => {
@@ -513,7 +513,7 @@ export function DayRow({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${label}: ${value ?? (day ? longDate(dayFromKey(day)) : 'choose a day')}`}
+      accessibilityLabel={`${label}: ${value ?? (day ? inEnglish(() => longDate(dayFromKey(day))) : 'choose a day')}`}
       onPress={onPress}
       testID={testID}
       style={({ pressed }) => [styles.dayRow, pressed && { backgroundColor: Colors.tintPressed }]}>

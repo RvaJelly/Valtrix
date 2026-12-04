@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { Footnote, LoadProblem, OwnerPage, Slow, useOwnerData } from '@/components/owner/parts';
 import { Group, ListRow, Section, SkeletonRows, Text } from '@/components/ui';
 import { Spacing, Tabular } from '@/constants/theme';
-import { time24 } from '@/lib/format';
+import { inEnglish, time24 } from '@/lib/format';
 import { ownerNumbers, type OwnerNumbers } from '@/lib/owner';
 
 // Numbers (design 8.3): plain rows in three groups, with the time they were counted. Identical in both apps.
@@ -77,7 +77,7 @@ export function OwnerNumbersView() {
               </Group>
             </Section>
           ))}
-          <Footnote>{`As of ${time24(new Date(n.as_of))}`}</Footnote>
+          <Footnote>{`As of ${inEnglish(() => time24(new Date(n.as_of)))}`}</Footnote>
         </>
       ) : !error ? (
         <Slow>

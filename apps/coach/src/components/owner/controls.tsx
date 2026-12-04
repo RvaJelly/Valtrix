@@ -18,7 +18,7 @@ import { Card, ErrorText, IconButton, Section, SkeletonRows, Text, TextField } f
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
 import { confirm } from '@/lib/confirm';
 import { buildNumber, platformName } from '@/lib/device';
-import { time24 } from '@/lib/format';
+import { inEnglish, time24 } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import {
   curly,
@@ -233,7 +233,7 @@ export function ControlsView({ app }: { app: 'coach' | 'client' }) {
           />
           <View style={{ gap: Spacing.two }}>
             <Text variant="footnote" tone="secondary">
-              {back ? `Back by ${time24(back)}` : 'Back by'}
+              {back ? `Back by ${inEnglish(() => time24(back))}` : 'Back by'}
             </Text>
             <Chips
               options={BACK_BY}

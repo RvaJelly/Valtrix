@@ -19,7 +19,7 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
-import { dayMonthShort } from '@/lib/format';
+import { dayMonthShort, inEnglish } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { ownerPeople, type PeopleFilter, type PersonRow } from '@/lib/owner';
 
@@ -256,7 +256,7 @@ function PersonRowView({ row, last }: { row: PersonRow; last: boolean }) {
   const detail =
     row.role === 'trainer'
       ? `Trainer · ${planWords(row.plan, row.trial_ends_at)}`
-      : `Client · Joined ${dayMonthShort(new Date(row.joined_at))}`;
+      : `Client · Joined ${inEnglish(() => dayMonthShort(new Date(row.joined_at)))}`;
   const pill =
     row.status === 'suspended' ? (
       <StatusPill tone="danger" label="Suspended" />

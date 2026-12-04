@@ -36,7 +36,7 @@ import {
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
 import { confirm } from '@/lib/confirm';
-import { dayMonthShort } from '@/lib/format';
+import { dayMonthShort, inEnglish } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { curly, ownerBlock, ownerBlocklist, ownerUnblock, type BlockRow } from '@/lib/owner';
 import { ownerConfirm } from '@/lib/owner-confirm';
@@ -53,7 +53,7 @@ const ICONS: Record<Kind, IconName> = {
   device: 'phone-portrait-outline',
 };
 
-const untilWords = (until: string | null) => (until ? `Until ${dayMonthShort(new Date(until))}` : 'Until you lift it');
+const untilWords = (until: string | null) => (until ? `Until ${inEnglish(() => dayMonthShort(new Date(until)))}` : 'Until you lift it');
 
 export function BlockedList() {
   const params = useLocalSearchParams<{ kind?: string }>();

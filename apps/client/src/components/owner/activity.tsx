@@ -17,7 +17,7 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, EmptyState, Group, ListRow, Notice, Section, SkeletonRows, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
-import { dayMonthShort, longDate, time24 } from '@/lib/format';
+import { dayMonthShort, inEnglish, longDate, time24 } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { curly, ownerAuditList, ownerAuditVerify, type AuditRow } from '@/lib/owner';
 import { reason } from '@/lib/owner-rules';
@@ -93,7 +93,7 @@ function detailLine(r: AuditRow): string | null {
   const label = code ? reason(code)?.label : null;
   if (r.action === 'ban' || r.action === 'ban_changed') {
     const until = typeof d.until === 'string' ? d.until : null;
-    return [label, until ? `Until ${dayMonthShort(new Date(until))}` : 'Until you lift it'].filter(Boolean).join(' · ');
+    return [label, until ? `Until ${inEnglish(() => dayMonthShort(new Date(until)))}` : 'Until you lift it'].filter(Boolean).join(' · ');
   }
   if (label) return label;
   return r.reason ? curly(r.reason) : null;
@@ -225,12 +225,12 @@ export function ActivityList() {
         rows.length ? (
           <>
             {days.map(({ day, items }) => (
-              <Section key={day} title={longDate(new Date(items[0].at))}>
+              <Section key={day} title={inEnglish(() => longDate(new Date(items[0].at)))}>
                 <Group>
                   {items.map((r, i) => (
                     <ListRow
                       key={r.id}
-                      title={`${time24(new Date(r.at))} · ${sentence(r)}`}
+                      title={`${inEnglish(() => time24(new Date(r.at)))} · ${sentence(r)}`}
                       titleLines={3}
                       subtitle={detailLine(r) ?? undefined}
                       onPress={() => setOpen(r)}

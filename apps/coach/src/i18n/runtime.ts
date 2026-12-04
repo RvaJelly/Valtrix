@@ -1,5 +1,6 @@
 // The i18n runtime (design-worldwide §1.6, §1.11, §1.12, §4.1, §5.1): the active language's messages and
-// formatters, and the functions every screen calls: t, fmt(), peek(), onLanguageChange(), isRTL() and dirSign().
+// formatters, and the functions every screen calls: t, fmt(), peek(), onLanguageChange(), isRTL() and dirSign(); and
+// inEnglish(), which runs the format helpers in English for the owner centre (decision 19, §5.4).
 //
 // It imports nothing from React, React Native or Expo, so Node tests load it (tests/language-runtime.test.ts). The
 // provider (provider.tsx) gives it the platform's way to read an asset (configure) and activates each language once
@@ -87,6 +88,43 @@ function make(locale: string, bundle: BundleData, formats: Formats | null, devic
 let active: Active = make('en', en, null, NO_DEVICE, false);
 let activeBundle: BundleData = en;
 
+// English, region ZA, with nothing chosen: 24-hour, weeks from Monday, Latin digits, the phone's clock (§4.1), as every
+// date and time was before Release C. Made at the first inEnglish() and kept: nothing it is made from changes.
+const ENGLISH_ZA: Readonly<Formats> = Object.freeze({ region: 'ZA', hourCycle: null, firstDay: null, digits: null });
+let english: Active | null = null;
+// English while inEnglish() runs, else null.
+let scope: Active | null = null;
+
+// The language the reads below answer for: English inside inEnglish(), else the active language.
+function current(): Active {
+  return scope ?? active;
+}
+
+// Runs `run` with the reads of the language below (t, t.plain, parts, fmt(), formatPrefs(), locale(), dir(), isRTL(),
+// dirSign(), languageName(), searchMatches()) answering English, region ZA, with nothing chosen, and returns what `run`
+// returns: the lib/format.ts helpers, which keep their names and signatures, give English and today's look whatever
+// the person's language and Units and formats (`inEnglish(() => shortDate(d))`). The owner centre stays English and
+// as before Release C (decision 19, §5.4).
+//
+// Nothing else changes: the active language stays active, no listener is told, and what keeps state (activate(),
+// applyFormats(), chosenFormats(), accountLocale(), peek()) reads the active language. The scope ends when `run`
+// returns or throws, and a scope inside a scope ends in the outer one; only what `run` does before it returns is in
+// English (an async function's steps after its first await are not). A language change in progress (the provider
+// reading a bundle and fonts) has not touched the active language yet, and inEnglish() never reads it: inside the scope
+// the helpers give English before, during and after the change, and outside it the language that is active at that
+// moment. A change made inside `run` (activate(), applyFormats()) makes its language active for the app, tells the
+// listeners outside the scope, and shows once the scope ends.
+export function inEnglish<T>(run: () => T): T {
+  english ??= make('en', en, ENGLISH_ZA, NO_DEVICE, false);
+  const outer = scope;
+  scope = english;
+  try {
+    return run();
+  } finally {
+    scope = outer;
+  }
+}
+
 export type LanguageChange = { locale: string; dir: Dir; prefs: FormatPrefs };
 const listeners = new Set<(change: LanguageChange) => void>();
 
@@ -98,45 +136,50 @@ export function configure(options: { read?: AssetReader; assets?: Partial<Assets
 
 // The message for a key in the active language. Arguments are isolated (§1.7).
 function t<K extends Key>(key: K, ...args: ArgList<K>): string {
-  return active.i18n.t(key, args[0] as Values | undefined);
+  return current().i18n.t(key, args[0] as Values | undefined);
 }
 // No isolation marks: for text that leaves the app (share text, the clipboard, links, text input values).
 t.plain = function plain<K extends Key>(key: K, ...args: ArgList<K>): string {
-  return active.i18n.plain(key, args[0] as Values | undefined);
+  return current().i18n.plain(key, args[0] as Values | undefined);
 };
 export { t };
 
 // Strings and tag nodes, for <T>.
 export function parts(key: Key, args?: Values): RichPart[] {
-  return active.i18n.parts(key, args);
+  return current().i18n.parts(key, args);
 }
 
-// Formatters at a clock of their own (fmt(now)), made from the active language's pack and prefs: per active language,
-// one for each year a `now` was in.
-let clocked: { of: Active; byYear: Map<string, Formatters> } | null = null;
+// Formatters at a clock of their own (fmt(now)), made from a language's pack and prefs: per active language (and the
+// English of inEnglish()), one for each year a `now` was in.
+const clocked = new WeakMap<Active, Map<string, Formatters>>();
 
 // The active formatters: dates, times, numbers, units, money and names in the format locale (§4.1). With `now`, the
 // same formatters at that clock: date() leaves out `now`'s year instead of the phone clock's (lib/format.ts longDate
 // and shortDate, which take a now).
 export function fmt(now?: Date): Formatters {
-  if (!now || Number.isNaN(now.getTime())) return active.formatters;
-  if (clocked?.of !== active) clocked = { of: active, byYear: new Map() };
+  const of = current();
+  if (!now || Number.isNaN(now.getTime())) return of.formatters;
+  let byYear = clocked.get(of);
+  if (!byYear) {
+    byYear = new Map();
+    clocked.set(of, byYear);
+  }
   // The clock says only which year is this year (createFormatters): the year of `now` on the phone's clock, or in the
   // prefs' zone when they name one, where `now` itself is the key.
-  const key = active.prefs.timeZone ? String(now.getTime()) : String(now.getFullYear());
-  let at = clocked.byYear.get(key);
+  const key = of.prefs.timeZone ? String(now.getTime()) : String(now.getFullYear());
+  let at = byYear.get(key);
   if (!at) {
     const clock = new Date(now.getTime());
-    at = createFormatters(active.pack, regions, active.prefs, text, () => clock);
-    if (clocked.byYear.size >= 8) clocked.byYear.clear();
-    clocked.byYear.set(key, at);
+    at = createFormatters(of.pack, regions, of.prefs, text, () => clock);
+    if (byYear.size >= 8) byYear.clear();
+    byYear.set(key, at);
   }
   return at;
 }
 
 // The format locale as resolved on this device (§4.1); the phone sends it with its push device (§7.2).
 export function formatPrefs(): FormatPrefs {
-  return active.prefs;
+  return current().prefs;
 }
 
 // The formats chosen on this device (null: all automatic).
@@ -145,16 +188,16 @@ export function chosenFormats(): Formats | null {
 }
 
 export function locale(): string {
-  return active.i18n.locale;
+  return current().i18n.locale;
 }
 
 export function dir(): Dir {
-  return active.i18n.dir;
+  return current().i18n.dir;
 }
 
 // The app's direction, from its language (never I18nManager: react-native-web's is always false, §5.2).
 export function isRTL(): boolean {
-  return active.i18n.dir === 'rtl';
+  return current().i18n.dir === 'rtl';
 }
 
 // 1 left to right, -1 right to left: multiplies a translateX that must follow the reading direction (§5.5).
@@ -189,12 +232,19 @@ function swap(next: Active, bundle: BundleData) {
   activeBundle = bundle;
   if (!changed(before, next)) return;
   const change: LanguageChange = { locale: next.i18n.locale, dir: next.i18n.dir, prefs: next.prefs };
-  for (const listener of [...listeners]) {
-    try {
-      listener(change);
-    } catch (error) {
-      console.warn('A language listener failed', error);
+  // The listeners read the new language, even when the change was made inside inEnglish().
+  const outer = scope;
+  scope = null;
+  try {
+    for (const listener of [...listeners]) {
+      try {
+        listener(change);
+      } catch (error) {
+        console.warn('A language listener failed', error);
+      }
     }
+  } finally {
+    scope = outer;
   }
 }
 
@@ -228,7 +278,7 @@ export function languageOf(code: string): Language | undefined {
 
 // The app language as the account may hold it (sign-up metadata, set_my_language): never a pseudo-locale (§2.5).
 export function accountLocale(): string | undefined {
-  const code = locale();
+  const code = active.i18n.locale;
   return languageOf(code)?.pseudo ? undefined : code;
 }
 
@@ -245,7 +295,7 @@ export function compareRoot(a: string, b: string): number {
 
 // A language's name in the active language (CLDR), or its English name when CLDR has none (§2.2).
 export function languageName(code: string): string {
-  const name = active.formatters.languageName(code);
+  const name = current().formatters.languageName(code);
   if (name && name !== code) return name;
   return languageOf(code)?.english ?? code;
 }

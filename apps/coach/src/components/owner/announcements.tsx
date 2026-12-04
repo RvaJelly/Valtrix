@@ -36,7 +36,7 @@ import {
 import { Colors, Spacing, Tabular } from '@/constants/theme';
 import { align } from '@/i18n/direction';
 import { confirm } from '@/lib/confirm';
-import { shortDate } from '@/lib/format';
+import { inEnglish, shortDate } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import {
   curly,
@@ -116,10 +116,10 @@ export function AnnouncementsView() {
                         title={curly(a.title)}
                         subtitle={`${AUDIENCE[a.audience]} · ${
                           state === 'live'
-                            ? `Until ${shortDate(new Date(a.ends_at))}`
+                            ? `Until ${inEnglish(() => shortDate(new Date(a.ends_at)))}`
                             : state === 'scheduled'
                               ? `From ${when(a.starts_at)}`
-                              : `Ended ${shortDate(new Date(a.stopped_at ?? a.ends_at))}`
+                              : `Ended ${inEnglish(() => shortDate(new Date(a.stopped_at ?? a.ends_at)))}`
                         }`}
                         titleLines={2}
                         subtitleLines={2}
@@ -239,11 +239,11 @@ function EditorBody({
   const [error, setError] = useState<string | null>(null);
 
   const endOptions: Partial<Record<Ends, string>> = {
-    ...(item ? { keep: `Until ${shortDate(new Date(item.ends_at))}` } : {}),
+    ...(item ? { keep: `Until ${inEnglish(() => shortDate(new Date(item.ends_at)))}` } : {}),
     '1d': '1 day',
     '7d': '7 days',
     '30d': '30 days',
-    date: endDay && ends === 'date' ? shortDate(new Date(`${endDay}T12:00:00+02:00`)) : 'Pick a day',
+    date: endDay && ends === 'date' ? inEnglish(() => shortDate(new Date(`${endDay}T12:00:00+02:00`))) : 'Pick a day',
   };
 
   async function save() {

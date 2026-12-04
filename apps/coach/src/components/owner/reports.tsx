@@ -39,7 +39,7 @@ import {
 } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { confirm } from '@/lib/confirm';
-import { ago } from '@/lib/format';
+import { ago, inEnglish } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import {
   curly,
@@ -211,10 +211,10 @@ function ReportRowView({ row, last }: { row: ReportRow; last: boolean }) {
       ? [
           row.report_count > 0 ? `${row.report_count} ${row.report_count === 1 ? 'report' : 'reports'}` : null,
           reasonWords(row.reasons),
-          ago(new Date(row.last_at)),
+          inEnglish(() => ago(new Date(row.last_at))),
         ]
       : [
-          row.decided_at ? `Decided ${ago(new Date(row.decided_at))}` : null,
+          row.decided_at ? `Decided ${inEnglish(() => ago(new Date(row.decided_at!)))}` : null,
           row.decision_note ? curly(row.decision_note) : reasonWords(row.reasons),
         ];
   return (
@@ -438,7 +438,7 @@ export function ReportView() {
           </View>
         ) : (
           <Notice tone="neutral">
-            {`${DECISION[r.status]?.label ?? 'Decided'}${r.decided_at ? ` ${ago(new Date(r.decided_at))}` : ''}${r.decision_note ? `. ${curly(r.decision_note)}` : ''}`}
+            {`${DECISION[r.status]?.label ?? 'Decided'}${r.decided_at ? ` ${inEnglish(() => ago(new Date(r.decided_at!)))}` : ''}${r.decision_note ? `. ${curly(r.decision_note)}` : ''}`}
           </Notice>
         )}
       </View>
@@ -484,7 +484,7 @@ export function ReportView() {
                 title={item.reporter}
                 subtitle={[
                   reportLabel(item.reason),
-                  ago(new Date(item.created_at)),
+                  inEnglish(() => ago(new Date(item.created_at))),
                   item.note ? `“${curly(item.note)}”` : null,
                 ]
                   .filter(Boolean)

@@ -351,6 +351,15 @@ Changed files are inside each Owns list, with these decisions:
   owner centre's dates and "just now" follow the person's language and formats since F5, where decision 19 keeps it
   English and unchanged.
 
+### Wave 0.3 published
+
+- The train gate (`node scripts/worldwide-gate.mjs --train --strict --workers 2`) passed on 2f70e91 in 46 min 58 s:
+  every check ok, the four sweep shards included; `build.mjs --site`, `--store` and `--native --check` not run until
+  W1 writes their targets, as in wave 0.2 (the combined `build.mjs` check ran ok).
+- `worldwide` fast-forwarded from 9d59e92 to the commit that adds this entry (2f70e91, then M03e's plan and this log,
+  docs only). M03e merges into `worldwide-merge-0.3` and is published the same way before Train 1 starts; then the
+  repository variable `WORLDWIDE_GATE_STRICT=1`.
+
 ### Notes for Train 1
 
 - X1 also owns `src/lib/owner-alerts.tsx`'s urgent-report toast call (both apps, line 122 at the wave 0.3 merge):

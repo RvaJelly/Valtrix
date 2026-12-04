@@ -309,3 +309,31 @@ Changed files are inside each Owns list, with these decisions:
   suite's `fixedFonts()` would miss one; the lint rule refuses it as an error, which covers it.
 - `expo lint` keeps a cache in `.expo/cache`; a run made before `npm run i18n` caches unresolved-import errors for
   `src/i18n/generated` until the cache is deleted (the gate installs first, so it is not affected).
+
+### Third merge step: M03c
+
+- M03c (handover 27388fb, report f59d38e) merged (f00d471). Its code passed every review; each of its three reviews
+  had one blocking finding, the same one, which only the conductor could settle: files and lines outside its Owns
+  list that item (f) needs once `no-physical-sides` and `font-with-weight` check the owner centre. Accepted as part of
+  M03c: `i18n/eslint/index.cjs` (`excluded()` knows which rule asks, so the owner centre is checked by the drawing
+  rules and still skipped by the word rules), `i18n/tests/eslint-rules.test.cjs`, `i18n/tests/literals-scanner.test.mjs`
+  and its owner-centre sample (the expectations the scope change turns over), and both apps'
+  `components/owner/announcements.tsx` and the sides in `components/owner/parts.tsx` (7 physical sides per app the
+  rule then found; each draws as before inside `LtrOnly`). Burmese's timer factor sits in `LANGUAGE_RULES.my`
+  rather than in the class's factors (the narrower place, kept).
+- DESIGN 6.2 (Burmese timer x1.7, the timer samples) and 4.4 (English keeps U+2212 and `±0` on request) now say what
+  M03c built.
+
+### Notes for Train 1
+
+- X1 also owns `src/lib/owner-alerts.tsx`'s urgent-report toast call (both apps, line 122 at the wave 0.3 merge):
+  `toast(words, { ltr: true, action: ... })`, so it draws left to right like the owner centre whose English it carries
+  (`toast.tsx` takes `ltr` since M03c), with a case in `e2e/suites/rtl.mjs` raised through `fake.realtime.broadcast()`
+  if a fixture can answer `ownerReport`.
+- Coach `lib/money.ts:59` (DESIGN 4.4's fourth hand-made sign) belongs to its Train 2 owner; adopting `signedNumber`
+  there changes no English if it asks for today's sign.
+- `voltrix/no-physical-sides`, `no-static-fonts` and `font-with-weight` are errors in both apps, the owner centre
+  included: a style names a font through `...fontOf('<role>')`, never `fontFamily: Fonts.<role>`.
+- REL-1: the scripts check does not yet draw the native digits a person can choose on the Units and formats page
+  (Devanagari in Hindi, Gurmukhi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, Thai, Khmer, Chinese `hanidec`)
+  in the `timer` style; the full sweep adds a sample for each before release.

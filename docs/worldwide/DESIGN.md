@@ -887,7 +887,9 @@ Named date styles inside messages (1.3) use the same skeletons:
   Japanese). It rounds toward zero, as today, so a count never shows more than it is and English stays byte for byte.
   A `compact` argument's plural takes CLDR's compact exponent as an operand (1.8).
 - Signs: `fmt().number(n, style, { sign: 'auto' | 'always' | 'exceptZero' })` writes the locale's plus and minus
-  signs (with the marks CLDR gives right-to-left locales). The hand-made signs use it: client
+  signs (with the marks CLDR gives right-to-left locales). English keeps today's minus, U+2212, and on request `±0`
+  (`signedNumber(n, decimals, 'plusMinusZero')`, `lib/format.ts`), which rounds the size half away from zero as
+  today's `units.ts` does; other languages take CLDR's signs. The hand-made signs use it: client
   `app/(app)/progress/index.tsx:85`, coach `components/client-progress.tsx:76`, client `app/(app)/habits.tsx:239`,
   coach `lib/money.ts:59`.
 - Units keep today's settings (`apps/coach/src/lib/settings.tsx:24-26`): weight kg or lb, length cm or in; water
@@ -1105,11 +1107,13 @@ before the remount of 2.6.
 | Hebrew | `he` | system | system | no | 0 | x1.1 |
 | Ethiopic | `am`, `ti` | system | system | no | 0 | x1.2 |
 | Indic | `hi`, `bn`, `pa`, `gu`, `mr`, `ta`, `te`, `kn`, `ml`, `or`, `si`, `ne` | system | system | no | 0 | x1.35 |
-| Thai, Khmer, Myanmar | `th`, `km`, `my` | system | system | no | 0 | x1.35 (`my` x1.6) |
+| Thai, Khmer, Myanmar | `th`, `km`, `my` | system | system | no | 0 | x1.35 (`my` x1.6, its `timer` x1.7) |
 | CJK | `zh-Hans`, `zh-Hant`, `ja`, `ko` | system | system | no | 0 | x1.2 |
 
 - Line heights are measured: no style's ink leaves its line box in any class (`e2e/suites/scripts.mjs` fails if
-  it does; M03b set the heading and Nastaliq factors above, wave 0.3).
+  it does; M03b and M03c set the heading, Nastaliq and Burmese timer factors above, wave 0.3). `/scripts-check` draws
+  every style, and the `timer` style in each set of digits a language shows by default (Arabic-Indic, Extended
+  Arabic-Indic, Bengali, Devanagari and Myanmar besides Latin).
 - Letter spacing is 0 for every joined or complex script: spacing breaks Arabic joining (a phone check confirms the
   rest, Appendix B).
 - `textTransform: 'uppercase'` is off for Turkish and Azerbaijani (the platform cannot uppercase `i` to `İ` by

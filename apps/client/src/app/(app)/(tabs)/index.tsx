@@ -9,6 +9,7 @@ import { AnnouncementBanner } from '@/components/announcement-banner';
 import { AnswerNotice } from '@/components/answer-notice';
 import { Avatar } from '@/components/avatar';
 import { CancelledNotice } from '@/components/cancelled-notice';
+import { DirIcon, LtrOnly, useRTL } from '@/components/dir';
 import { InviteCard } from '@/components/invite-card';
 import { InvitePaste } from '@/components/invite-paste';
 import { canJoin, JoinCall } from '@/components/join-call';
@@ -791,7 +792,7 @@ export default function Home() {
                           .join(' · ')}
                       </Text>
                     </View>
-                    <Ionicons name="chevron-forward" size={16} color={Colors.textTertiary} />
+                    <DirIcon name="chevron-forward" size={16} color={Colors.textTertiary} />
                   </View>
                 </Card>
               </EnterUp>
@@ -962,7 +963,7 @@ function NextSession({ session, now }: { session: Session; now: Date }) {
         <Text variant="label" style={{ flex: 1, color: quiet }}>
           Next session
         </Text>
-        <Ionicons name="chevron-forward" size={16} color={quiet} />
+        <DirIcon name="chevron-forward" size={16} color={quiet} />
       </View>
       <Text variant="headline" style={{ color: ink, marginTop: Spacing.tight }}>
         {when}
@@ -1002,7 +1003,10 @@ function NextSession({ session, now }: { session: Session; now: Date }) {
 // The client's email with a Copy button, so they can send it to their trainer. The email stays whole on one line,
 // beside Copy when it fits there (a little smaller if need be); when it doesn't, Copy goes under it, and an email
 // too long for a line of its own breaks only before the @. On a small phone with large text neither is cut short.
+// An email reads left to right in every language, so its two parts sit in an LtrOnly (in a right-to-left language
+// the row would otherwise put the part from the @ first), kept against the icon on the start side when they wrap.
 function EmailRow({ email }: { email: string }) {
+  const rtl = useRTL();
   const [copied, setCopied] = useState(false);
   const { fontScale } = useWindowDimensions();
   // The width the email has on a line of its own (the box less its padding, the icon and the gap after it), and the
@@ -1024,13 +1028,17 @@ function EmailRow({ email }: { email: string }) {
       onLayout={(e) => setRoom(e.nativeEvent.layout.width - Spacing.three - Spacing.one - 18 - Spacing.tight)}>
       <View style={styles.emailText}>
         <Ionicons name="mail-outline" size={18} color={Colors.textSecondary} />
-        <View style={styles.emailWords} accessible accessibilityLabel={email} testID="home-email">
+        <LtrOnly
+          style={[styles.emailWords, rtl && styles.emailWordsEnd]}
+          accessible
+          accessibilityLabel={email}
+          testID="home-email">
           {parts.map((part) => (
             <Text key={part} variant="rowTitle" style={[{ flexShrink: 1 }, font]} selectable>
               {part}
             </Text>
           ))}
-        </View>
+        </LtrOnly>
       </View>
       <View
         style={[styles.emailCopy, { minWidth: copyWidth }]}
@@ -1092,8 +1100,8 @@ const styles = themed(() => ({
     columnGap: Spacing.tight,
     rowGap: Spacing.one,
     minHeight: 52,
-    paddingLeft: Spacing.three,
-    paddingRight: Spacing.one,
+    paddingStart: Spacing.three,
+    paddingEnd: Spacing.one,
     paddingVertical: Spacing.one,
     borderRadius: Radius.medium,
     backgroundColor: Colors.tint,
@@ -1114,9 +1122,13 @@ const styles = themed(() => ({
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
-  // At the right end of its line, the email's or its own.
+  // Right to left the icon is on the right, so the email's lines line up there.
+  emailWordsEnd: {
+    justifyContent: 'flex-end',
+  },
+  // At the end of its line (the right in English), the email's or its own.
   emailCopy: {
-    marginLeft: 'auto',
+    marginStart: 'auto',
   },
   bookRow: {
     flexDirection: 'row',

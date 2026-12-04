@@ -14,7 +14,8 @@ function elapsed(ms: number) {
 }
 
 // How long the workout has been going, in the header: 'mm:ss', or 'h:mm:ss' from an hour.
-// It ticks on its own, so the workout screen itself doesn't redraw every second.
+// It ticks on its own, so the workout screen itself doesn't redraw every second. It sits at the header's end, kept
+// off the screen's edge.
 export function ElapsedClock({ startedAt }: { startedAt: number }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -25,7 +26,7 @@ export function ElapsedClock({ startedAt }: { startedAt: number }) {
     <Text
       variant="callout"
       tone="secondary"
-      style={[Tabular, { fontFamily: Fonts.textMedium, marginRight: Spacing.two }]}
+      style={[Tabular, { fontFamily: Fonts.textMedium, marginEnd: Spacing.two }]}
       accessibilityLabel="Time so far">
       {elapsed(now - startedAt)}
     </Text>

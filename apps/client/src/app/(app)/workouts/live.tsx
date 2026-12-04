@@ -855,10 +855,10 @@ const styles = themed(() => ({
   },
   note: {
     gap: Spacing.one,
-    paddingLeft: Spacing.tight,
+    paddingStart: Spacing.tight,
     paddingVertical: Spacing.one,
-    borderLeftWidth: 2,
-    borderLeftColor: Colors.borderStrong,
+    borderStartWidth: 2,
+    borderStartColor: Colors.borderStrong,
   },
   skeletonCard: {
     gap: Spacing.tight,

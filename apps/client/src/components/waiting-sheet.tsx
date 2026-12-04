@@ -130,8 +130,8 @@ export function WaitingSheet({
 
 const styles = themed(() => ({
   quote: {
-    paddingLeft: Spacing.tight,
-    borderLeftWidth: 2,
-    borderLeftColor: Colors.borderStrong,
+    paddingStart: Spacing.tight,
+    borderStartWidth: 2,
+    borderStartColor: Colors.borderStrong,
   },
 }));

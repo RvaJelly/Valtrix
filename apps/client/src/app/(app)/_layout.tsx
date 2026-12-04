@@ -22,13 +22,14 @@ export const unstable_settings = { anchor: '(tabs)' };
 export default function AppLayout() {
   // On a wide window the header's back button and actions line up with the centred column below
   // them, instead of sitting at the window's far edges. (The web header takes these container
-  // styles; the phones' own headers are as wide as the screen anyway.)
+  // styles; the phones' own headers are as wide as the screen anyway.) The back button's container is
+  // the header's start, so each pads its outer edge in either direction.
   const { width } = useWindowDimensions();
   const inset = Platform.OS === 'web' && width >= Layout.wide ? Math.round((width - Layout.maxClient) / 2) : 0;
   const columnHeader = inset
     ? ({
-        headerLeftContainerStyle: { paddingLeft: inset },
-        headerRightContainerStyle: { paddingRight: inset },
+        headerLeftContainerStyle: { paddingStart: inset },
+        headerRightContainerStyle: { paddingEnd: inset },
       } as object)
     : {};
   return (

@@ -1,22 +1,23 @@
 import { Pressable, View } from 'react-native';
 
+import { DirIcon } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { Colors, Spacing, themed } from '@/constants/theme';
 import { relativeDay } from '@/lib/days';
 import { shiftDay } from '@/lib/food';
-import { Ionicons } from '@/lib/ionicons';
 import { dayKey } from '@/lib/sessions';
 
 type DaySwitcherProps = {
   // YYYY-MM-DD
   day: string;
   onChange: (day: string) => void;
-  // The left arrow stops this many days before today.
+  // The back arrow stops this many days before today.
   daysBack: number;
   testIDPrefix?: string;
 };
 
-// ‹ Today › — the day being logged. It can't go past today.
+// ‹ Today › — the day being logged. It can't go past today. The arrows point the way the language reads: back is
+// at the start, on the right in a right-to-left language.
 export function DaySwitcher({ day, onChange, daysBack, testIDPrefix }: DaySwitcherProps) {
   const today = dayKey(new Date());
   const earliest = shiftDay(today, -daysBack);
@@ -71,7 +72,7 @@ function Arrow({
         pressed && { backgroundColor: Colors.tintPressed },
         disabled && { opacity: 0.4 },
       ]}>
-      <Ionicons name={icon} size={20} color={Colors.text} />
+      <DirIcon name={icon} size={20} color={Colors.text} />
     </Pressable>
   );
 }

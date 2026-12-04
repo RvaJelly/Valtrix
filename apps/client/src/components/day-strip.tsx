@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, useWindowDimensions, View, type ViewStyle } from 'react-native';
 
+import { logicalScroll, logicalStart, scrollToStart, useRTL } from '@/components/dir';
 import { segmentOn, Text } from '@/components/ui';
 import { Colors, Fonts, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
 import { dayMonth, weekdayLong, weekdayShort } from '@/lib/format';
@@ -17,6 +18,10 @@ const PILL_WIDTH = 52;
 // segmented control's choice (never orange). A day with no open time is muted and can't be picked. On a
 // wide window every day shows without scrolling, in even rows of at most two weeks, so no day is left on a
 // row of its own. `onNearEnd` asks for more days' times when the strip is scrolled close to its end.
+//
+// Sideways offsets count from the strip's start edge (components/dir.tsx), so in a right-to-left language the strip
+// starts on the right, opens on the chosen day there too, and asks for more days only near its logical end: the
+// largest offset Android reports at the start, and the 0 Chrome reports there, are both the start.
 export function DayStrip({
   days,
   value,
@@ -31,8 +36,30 @@ export function DayStrip({
   const wide = useWindowDimensions().width >= 768;
   const perRow = Math.ceil(days.length / Math.max(1, Math.ceil(days.length / 14)));
   const scroll = useRef<ScrollView>(null);
-  const placed = useRef(false);
+  const rtl = useRTL();
+  // The one scroll to the chosen day: where its pill was laid out in the track (from the left, as onLayout gives
+  // it), and the widths it is measured against. Right to left it waits for the strip's and the content's widths.
+  const place = useRef({
+    placed: false,
+    view: 0,
+    content: 0,
+    track: 0,
+    pill: null as { x: number; width: number } | null,
+  });
   const [atEnd, setAtEnd] = useState(false);
+
+  // Opens scrolled to the chosen day, with the day before it in view.
+  function placeChosen() {
+    const p = place.current;
+    if (p.placed || !p.pill || (rtl && (!p.view || !p.content || !p.track))) return;
+    p.placed = true;
+    // The pill's start in the track, from the track's start edge: its x itself left to right.
+    const start = logicalStart(p.pill.x, p.pill.width, p.track, { rtl });
+    if (start > PILL_WIDTH * 3) {
+      const to = scrollToStart(Math.max(0, start - PILL_WIDTH - Spacing.gutter), p.content, p.view, { rtl });
+      scroll.current?.scrollTo({ x: to, animated: false });
+    }
+  }
 
   const pills = days.map((d) => {
     const date = dayFromKey(d.key);
@@ -54,12 +81,9 @@ export function DayStrip({
           onChange(d.key);
         }}
         onLayout={(e) => {
-          // Opens scrolled to the chosen day, with the day before it in view.
-          if (!selected || placed.current || wide) return;
-          placed.current = true;
-          const x = e.nativeEvent.layout.x;
-          if (x > PILL_WIDTH * 3)
-            scroll.current?.scrollTo({ x: Math.max(0, x - PILL_WIDTH - Spacing.gutter), animated: false });
+          if (!selected || place.current.placed || wide) return;
+          place.current.pill = { x: e.nativeEvent.layout.x, width: e.nativeEvent.layout.width };
+          placeChosen();
         }}
         style={[
           styles.pill,
@@ -97,7 +121,8 @@ export function DayStrip({
   }
 
   const behind = Colors.background;
-  const fade = `linear-gradient(to right, ${withAlpha(behind, 0)}, ${behind})`;
+  // Towards the end edge: 90deg is "to right", 270deg "to left".
+  const fade = `linear-gradient(${rtl ? 270 : 90}deg, ${withAlpha(behind, 0)}, ${behind})`;
   const fadeStyle = (
     Platform.OS === 'web' ? { backgroundImage: fade } : { experimental_backgroundImage: fade }
   ) as ViewStyle;
@@ -108,14 +133,30 @@ export function DayStrip({
         horizontal
         showsHorizontalScrollIndicator={false}
         scrollEventThrottle={64}
+        onLayout={(e) => {
+          place.current.view = e.nativeEvent.layout.width;
+          placeChosen();
+        }}
+        onContentSizeChange={(width) => {
+          place.current.content = width;
+          placeChosen();
+        }}
         onScroll={(e) => {
-          const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
-          const right = contentOffset.x + layoutMeasurement.width;
-          setAtEnd(right >= contentSize.width - 2);
-          if (right >= contentSize.width - PILL_WIDTH * 4) onNearEnd?.();
+          const { contentSize, layoutMeasurement } = e.nativeEvent;
+          // How far the strip's end edge is from the content's start, in either direction.
+          const end = logicalScroll(e.nativeEvent, { rtl }) + layoutMeasurement.width;
+          setAtEnd(end >= contentSize.width - 2);
+          if (end >= contentSize.width - PILL_WIDTH * 4) onNearEnd?.();
         }}
         contentContainerStyle={styles.bleedContent}>
-        <View style={styles.track}>{pills}</View>
+        <View
+          style={styles.track}
+          onLayout={(e) => {
+            place.current.track = e.nativeEvent.layout.width;
+            placeChosen();
+          }}>
+          {pills}
+        </View>
       </ScrollView>
       {atEnd ? null : <View pointerEvents="none" style={[styles.fade, fadeStyle]} />}
     </View>
@@ -153,7 +194,7 @@ const styles = themed(() => ({
     position: 'absolute',
     top: 0,
     bottom: 0,
-    right: 0,
+    end: 0,
     width: Spacing.four,
   },
 }));

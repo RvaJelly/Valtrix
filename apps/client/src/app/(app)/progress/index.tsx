@@ -292,7 +292,7 @@ function WeightSection({
                   tone="secondary"
                   label={`Remove the weight from ${dayMonth(w.day)}`}
                   onPress={() => remove(w)}
-                  style={{ marginRight: -Spacing.tight }}
+                  style={{ marginEnd: -Spacing.tight }}
                 />
               </View>
             ))}
@@ -686,7 +686,7 @@ function CheckInSection({ checkIns }: { checkIns: CheckIn[] }) {
           variant="ghost"
           size="small"
           onPress={() => router.push('/progress/check-in')}
-          style={{ alignSelf: 'flex-start', marginLeft: -14 }}
+          style={{ alignSelf: 'flex-start', marginStart: -14 }}
         />
       ) : null}
     </Card>

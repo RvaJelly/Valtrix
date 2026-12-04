@@ -927,9 +927,9 @@ const styles = themed(() => ({
   },
   quote: {
     marginTop: Spacing.three,
-    paddingLeft: Spacing.tight,
-    borderLeftWidth: 2,
-    borderLeftColor: Colors.borderStrong,
+    paddingStart: Spacing.tight,
+    borderStartWidth: 2,
+    borderStartColor: Colors.borderStrong,
   },
   weekHeader: {
     flexDirection: 'row',

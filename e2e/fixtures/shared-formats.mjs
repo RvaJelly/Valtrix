@@ -61,19 +61,22 @@ export async function keptLine(page, shown) {
   if (!(await shows(page.locator(KEPT), shown ? 'visible' : 'detached'))) await complain(page, `formats: the kept line is ${shown ? 'missing' : 'still shown'}`);
 }
 
-// The on-device checks (src/app/i18n-check.tsx): every vector in English (the only language with a format pack in a
-// test export besides the pseudo-locales, which use English's) passes, the zone checks pass, and nothing fails. A
-// vector of a language this build does not have shows "Not run".
+// The on-device checks (src/app/i18n-check.tsx): a test export's checks.json carries every vector of golden.json with
+// the format pack of every locale their prefs name, whatever languages the build lists (i18n/tools/lib/app.mjs), so
+// every vector runs and passes: none fails and none shows "Not run". The zone checks pass too.
 const golden = JSON.parse(readFileSync(join(REPO, 'i18n', 'tests', 'fixtures', 'cldr', 'golden.json'), 'utf8'));
-const english = golden.vectors.filter((v) => golden.prefs[v.prefs]?.locale === 'en').map((v) => v.id);
+const vectors = golden.vectors.map((v) => v.id);
 
 export async function checksPass(page) {
   // The page shows Loading until every vector has run, and the screen is ready only after that.
   if (!(await shows(page.locator('[data-testid="check-summary"]')))) return complain(page, 'i18n-check: no summary (no checks.json in this build?)');
-  const failed = await page.locator('[data-testid$="-fail"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+  const ids = (suffix) => page.locator(`[data-testid$="-${suffix}"]`).evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+  const failed = await ids('fail');
   if (failed.length) await complain(page, `i18n-check: ${failed.length} failed: ${failed.slice(0, 20).join(', ')}`);
-  const passed = new Set(await page.locator('[data-testid$="-pass"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid'))));
-  const missing = english.filter((id) => !passed.has(`check-${id}-pass`));
-  if (missing.length) await complain(page, `i18n-check: ${missing.length} English vectors did not pass: ${missing.slice(0, 20).join(', ')}`);
+  const notRun = await ids('notRun');
+  if (notRun.length) await complain(page, `i18n-check: ${notRun.length} not run: ${notRun.slice(0, 20).join(', ')}`);
+  const passed = new Set(await ids('pass'));
+  const missing = vectors.filter((id) => !passed.has(`check-${id}-pass`));
+  if (missing.length) await complain(page, `i18n-check: ${missing.length} of ${vectors.length} vectors did not pass: ${missing.slice(0, 20).join(', ')}`);
   if (!passed.has('check-zone-works-pass')) await complain(page, 'i18n-check: zoneWorks() is false');
 }

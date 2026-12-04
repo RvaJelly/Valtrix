@@ -2,6 +2,7 @@ import { router, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 
+import { LtrOnly } from '@/components/dir';
 import { Button, EmptyState, IconButton } from '@/components/ui';
 import { Colors, Fonts, Layout, Spacing } from '@/constants/theme';
 import { useAccountStatus } from '@/lib/account-status';
@@ -53,47 +54,51 @@ export default function OwnerLayout() {
   }
   if (!confirmed) return <View style={{ flex: 1, backgroundColor: Colors.background }} />;
 
+  // The Owner centre is English only (decision 19), so it stays left to right in every language, its headers and
+  // back arrows too (DESIGN 5.4).
   return (
-    <Stack
-      screenOptions={{
-        headerStyle: { backgroundColor: Colors.background },
-        headerTintColor: Colors.text,
-        headerTitleStyle: { fontFamily: Fonts.textSemi, fontSize: 17 },
-        headerShadowVisible: false,
-        headerBackButtonDisplayMode: 'minimal',
-        headerBackTitle: 'Back',
-        contentStyle: {
-          backgroundColor: Colors.background,
-          width: '100%',
-          maxWidth: Layout.maxCoach,
-          alignSelf: 'center',
-        },
-      }}>
-      <Stack.Screen
-        name="index"
-        options={{
-          title: '',
-          // The first page of this stack has nothing under it in the stack, so it brings its own way back.
-          headerLeft: () => (
-            <IconButton
-              icon={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'}
-              label="Back"
-              onPress={leave}
-              testID="owner-back"
-            />
-          ),
-        }}
-      />
-      <Stack.Screen name="numbers" options={{ title: 'Numbers' }} />
-      <Stack.Screen name="people" options={{ title: 'People' }} />
-      <Stack.Screen name="person/[id]" options={{ title: '' }} />
-      <Stack.Screen name="content/[id]" options={{ title: 'Content' }} />
-      <Stack.Screen name="reports" options={{ title: 'Reports' }} />
-      <Stack.Screen name="report/[id]" options={{ title: 'Report' }} />
-      <Stack.Screen name="blocked" options={{ title: 'Blocked' }} />
-      <Stack.Screen name="announcements" options={{ title: 'Announcements' }} />
-      <Stack.Screen name="controls" options={{ title: 'Controls' }} />
-      <Stack.Screen name="activity" options={{ title: 'Activity log' }} />
-    </Stack>
+    <LtrOnly style={{ flex: 1 }}>
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: Colors.background },
+          headerTintColor: Colors.text,
+          headerTitleStyle: { fontFamily: Fonts.textSemi, fontSize: 17 },
+          headerShadowVisible: false,
+          headerBackButtonDisplayMode: 'minimal',
+          headerBackTitle: 'Back',
+          contentStyle: {
+            backgroundColor: Colors.background,
+            width: '100%',
+            maxWidth: Layout.maxCoach,
+            alignSelf: 'center',
+          },
+        }}>
+        <Stack.Screen
+          name="index"
+          options={{
+            title: '',
+            // The first page of this stack has nothing under it in the stack, so it brings its own way back.
+            headerLeft: () => (
+              <IconButton
+                icon={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'}
+                label="Back"
+                onPress={leave}
+                testID="owner-back"
+              />
+            ),
+          }}
+        />
+        <Stack.Screen name="numbers" options={{ title: 'Numbers' }} />
+        <Stack.Screen name="people" options={{ title: 'People' }} />
+        <Stack.Screen name="person/[id]" options={{ title: '' }} />
+        <Stack.Screen name="content/[id]" options={{ title: 'Content' }} />
+        <Stack.Screen name="reports" options={{ title: 'Reports' }} />
+        <Stack.Screen name="report/[id]" options={{ title: 'Report' }} />
+        <Stack.Screen name="blocked" options={{ title: 'Blocked' }} />
+        <Stack.Screen name="announcements" options={{ title: 'Announcements' }} />
+        <Stack.Screen name="controls" options={{ title: 'Controls' }} />
+        <Stack.Screen name="activity" options={{ title: 'Activity log' }} />
+      </Stack>
+    </LtrOnly>
   );
 }

@@ -1,6 +1,7 @@
 import { ActivityIndicator, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
+import { LtrOnly } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
 import { Colors, Spacing, themed } from '@/constants/theme';
@@ -24,9 +25,10 @@ export function ReelCard({ reel, mine }: { reel: Reel | null | undefined; mine: 
       <View style={styles.tile}>
         {reel ? (
           <>
-            <View style={styles.play}>
-              <Ionicons name="play" size={30} color="#FFFFFF" style={{ marginLeft: 3 }} />
-            </View>
+            {/* A play button never flips; the nudge centres the triangle by eye. */}
+            <LtrOnly style={styles.play}>
+              <Ionicons name="play" size={30} color="#FFFFFF" style={{ marginStart: 3 }} />
+            </LtrOnly>
             <View style={styles.badge}>
               <Ionicons name="film" size={14} color="#FFFFFF" />
               <Text style={styles.badgeText}>Reel</Text>
@@ -75,7 +77,7 @@ const styles = themed(() => ({
   badge: {
     position: 'absolute',
     top: Spacing.two,
-    left: Spacing.two,
+    start: Spacing.two,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
@@ -91,8 +93,8 @@ const styles = themed(() => ({
   },
   author: {
     position: 'absolute',
-    left: Spacing.two,
-    right: Spacing.two,
+    start: Spacing.two,
+    end: Spacing.two,
     bottom: Spacing.two,
     flexDirection: 'row',
     alignItems: 'center',

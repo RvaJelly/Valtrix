@@ -14,7 +14,7 @@ import {
 import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
-import { BRAND, Fonts, Spacing, Tabular, withAlpha } from '@/constants/theme';
+import { BRAND, Fonts, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { authorName, mediaUrl, timeAgo, type Reel } from '@/lib/posts';
@@ -37,7 +37,7 @@ type Props = {
   onMenu: () => void;
   // Set when the author is a trainer: their name opens their profile.
   onAuthor?: () => void;
-  // The small muted sign at the top right. Off where the screen's own bar has a sound button.
+  // The small muted sign at the top end corner. Off where the screen's own bar has a sound button.
   showMute?: boolean;
 };
 
@@ -45,8 +45,8 @@ function setPlayerMuted(player: VideoPlayer, muted: boolean) {
   player.muted = muted;
 }
 
-// One reel filling the screen, with Like, Comment, Share and "..." down the right
-// side like Instagram and TikTok. Tap the video to turn the sound on or off.
+// One reel filling the screen, with Like, Comment, Share and "..." down the end side (the right, or the left in a
+// right-to-left language) like Instagram and TikTok. Tap the video to turn the sound on or off.
 export function ReelView({
   reel,
   height,
@@ -86,7 +86,7 @@ export function ReelView({
   }, [playing, player]);
 
   return (
-    <View style={{ height, backgroundColor: BRAND.iron }}>
+    <View style={{ height, backgroundColor: BRAND.iron }} testID="reel-view">
       <VideoView
         player={player}
         style={styles.video}
@@ -199,33 +199,34 @@ function Action({
 const FADE = `linear-gradient(to bottom, ${withAlpha(BRAND.iron, 0)}, ${withAlpha(BRAND.iron, 0.65)})`;
 const SCRIM = (Platform.OS === 'web' ? { backgroundImage: FADE } : { experimental_backgroundImage: FADE }) as ViewStyle;
 
-const styles = StyleSheet.create({
+// themed(), not a fixed sheet: the fonts follow the language on screen (DESIGN 6.2).
+const styles = themed(() => ({
   // A width and height, not just the four edges: on the web the video is a <video> tag,
   // which otherwise keeps its own size and shows only its top-left corner.
   video: {
     position: 'absolute',
     top: 0,
-    left: 0,
+    start: 0,
     width: '100%',
     height: '100%',
   },
   scrim: {
     position: 'absolute',
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     bottom: 0,
     height: '45%',
   },
   mute: {
     position: 'absolute',
-    right: Spacing.three,
+    end: Spacing.three,
     padding: 6,
     borderRadius: 14,
     backgroundColor: 'rgba(0,0,0,0.35)',
   },
   side: {
     position: 'absolute',
-    right: Spacing.tight,
+    end: Spacing.tight,
     alignItems: 'center',
     gap: Spacing.three,
   },
@@ -249,8 +250,8 @@ const styles = StyleSheet.create({
   },
   info: {
     position: 'absolute',
-    left: Spacing.gutter,
-    right: 76,
+    start: Spacing.gutter,
+    end: 76,
     gap: Spacing.two,
   },
   author: {
@@ -271,4 +272,4 @@ const styles = StyleSheet.create({
   caption: {
     color: BRAND.white,
   },
-});
+}));

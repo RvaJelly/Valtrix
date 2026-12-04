@@ -360,6 +360,19 @@ Changed files are inside each Owns list, with these decisions:
   docs only). M03e merges into `worldwide-merge-0.3` and is published the same way before Train 1 starts; then the
   repository variable `WORLDWIDE_GATE_STRICT=1`.
 
+### Fifth merge step: M03e
+
+- M03e (handover 77b1794, report d576cb7; review: merge on first review, no finding) merged (a80da1a). `twins`,
+  `literals --check` and `english --train` passed; the writes changed nothing. The train gate (`--train --strict --workers 2`) passed on a80da1a in 44 min 03 s (every check ok, the four sweep shards included; the three W1 targets not run).
+- Since M03e the English diff compares a screen's pixels unless its words (bidi marks left out) changed or a `pixels`
+  entry names it: an `assembled` or marks-only entry no longer covers a pixel difference (DESIGN 12.1 now says so).
+  The owner centre's dates, times and "just now" go through `inEnglish()` (`lib/format.ts`, `src/i18n/runtime.ts`):
+  English with region ZA's formats, whatever the person's language.
+- Kept: the shared blocks' own words on owner-centre pages (a sheet's close label, a toast's action) follow the app
+  language once X1 translates them; decision 19 covers the owner centre's own texts. The owner centre's refusals stay
+  English through X1's extra lines, its `plainError` calls (Train 1 decisions).
+- `worldwide` fast-forwarded to the commit that adds this entry. Train 0 is complete.
+
 ### Notes for Train 1
 
 - X1 also owns `src/lib/owner-alerts.tsx`'s urgent-report toast call (both apps, line 122 at the wave 0.3 merge):

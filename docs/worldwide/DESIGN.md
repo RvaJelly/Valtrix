@@ -1654,7 +1654,9 @@ e2e/
 - The English diff. `run.mjs english --base <commit>` exports the base in a `git worktree` and sweeps the same screens.
   A text or pixel difference fails unless the package's own `docs/worldwide/english-changes/<id>.json` lists it:
   `[{ "app", "screen", "key", "before", "after", "why", "kind": "change" | "pixels" | "assembled" }]` (`assembled`: a
-  sentence built from pieces that is now one message, same words). A package run reads only its own file; a train
+  sentence built from pieces that is now one message, same words). A screen's pixels are compared unless its words
+  changed (bidi marks left out) or a `pixels` entry names it, so an `assembled` or marks-only entry does not cover a
+  pixel difference (M03e). A package run reads only its own file; a train
   merge (`english --train`) reads the files of that train's packages and compares with `snapshots/en`, which the
   conductor rewrites only after that comparison passes.
 - What the web never shows: files with a `.web` twin (in coach `call-view`, `biometrics`, `device`, `haptics`,

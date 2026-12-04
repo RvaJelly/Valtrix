@@ -123,6 +123,8 @@ for (const l of LOCALES) {
 
   test(`${l.intl} (${l.digits}): numbers and units against Intl`, () => {
     inLocale(l.lang, l.region, null, l.digits);
+    // signedNumber writes U+2212 for minus in English, as today's code does (PLAN M03c), and the locale's sign elsewhere.
+    const minus = (text: string) => (l.lang === 'en' ? text.replace('-', '\u2212') : text);
     const cases: [string, string, string][] = [
       ['formatNumber', units.formatNumber(1234567.891, 2), number(1234567.891, { maximumFractionDigits: 2 })],
       ['formatNumber four digits', units.formatNumber(1234), number(1234)],
@@ -145,9 +147,14 @@ for (const l of LOCALES) {
       ['unitText long', format.unitText(2, 'kilometer', 'long'), number(2, { style: 'unit', unit: 'kilometer', unitDisplay: 'long' })],
       ['unitText narrow', format.unitText(1.26, 'mile', 'narrow', 1), number(1.3, { style: 'unit', unit: 'mile', unitDisplay: 'narrow' })],
       ['signedNumber', format.signedNumber(1.25, 1), number(1.3, { signDisplay: 'exceptZero', maximumFractionDigits: 1 })],
-      ['signedNumber minus', format.signedNumber(-2), number(-2, { signDisplay: 'exceptZero' })],
+      ['signedNumber minus', format.signedNumber(-2), minus(number(-2, { signDisplay: 'exceptZero' }))],
       ['signedNumber zero', format.signedNumber(0), number(0, { signDisplay: 'exceptZero' })],
       ['signedNumber always', format.signedNumber(0, 0, 'always'), number(0, { signDisplay: 'always' })],
+      ['signedNumber half away from zero', format.signedNumber(-0.25, 1), minus(number(-0.25, { signDisplay: 'exceptZero', maximumFractionDigits: 1 }))],
+      ['signedNumber thousands', format.signedNumber(-1250.5, 1), minus(number(-1250.5, { signDisplay: 'exceptZero', maximumFractionDigits: 1 }))],
+      ['signedNumber plusMinusZero', format.signedNumber(-2.6, 1, 'plusMinusZero'), minus(number(-2.6, { signDisplay: 'always', maximumFractionDigits: 1 }))],
+      ['signedNumber plusMinusZero plus', format.signedNumber(1.25, 1, 'plusMinusZero'), number(1.3, { signDisplay: 'always', maximumFractionDigits: 1 })],
+      ['signedNumber plusMinusZero zero', format.signedNumber(0, 1, 'plusMinusZero'), l.lang === 'en' ? '\u00b10' : number(0, { signDisplay: 'always' })],
     ];
     for (const [what, got, want] of cases) assert.equal(spaces(got), want, `${tag} ${what}`);
   });
@@ -282,11 +289,17 @@ test('the helpers Release C adds, in English region ZA', () => {
   assert.equal(format.listText(['Anna', 'Ben'], 'or'), 'Anna or Ben');
   assert.equal(format.listText(['1\u00a0h', '30\u00a0min'], 'unit'), '1\u00a0h, 30\u00a0min');
   assert.equal(format.signedNumber(1.25, 1), '+1.3');
-  assert.equal(format.signedNumber(-2), '-2');
+  assert.equal(format.signedNumber(-2), '\u22122');
   assert.equal(format.signedNumber(0), '0');
   assert.equal(format.signedNumber(-0.04, 1), '0');
   assert.equal(format.signedNumber(0, 0, 'always'), '+0');
+  assert.equal(format.signedNumber(-0.04, 1, 'always'), '+0');
   assert.equal(format.signedNumber(1250.5, 1), '+1\u00a0250.5');
+  // The client's progress: the sign before rounding, ± for no change at all.
+  assert.equal(format.signedNumber(0, 1, 'plusMinusZero'), '\u00b10');
+  assert.equal(format.signedNumber(0.04, 1, 'plusMinusZero'), '+0');
+  assert.equal(format.signedNumber(-0.04, 1, 'plusMinusZero'), '\u22120');
+  assert.equal(format.signedNumber(-2.6, 1, 'plusMinusZero'), '\u22122.6');
   assert.deepEqual(format.numberMarks(), { decimal: '.', group: '\u00a0' });
 });
 

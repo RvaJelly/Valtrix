@@ -14,6 +14,7 @@ import { router } from 'expo-router';
 import { Avatar } from '@/components/avatar';
 import { Chips } from '@/components/chips';
 import { DayPickSheet } from '@/components/day-pick-sheet';
+import { logicalScroll, logicalStart, scrollToStart, useRTL } from '@/components/dir';
 import { PriceField } from '@/components/price-field';
 import { Sheet } from '@/components/sheet';
 import { StickyFooter } from '@/components/sticky-footer';
@@ -34,6 +35,7 @@ import {
   Toggle,
 } from '@/components/ui';
 import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
+import { align } from '@/i18n/direction';
 import { useAuth } from '@/lib/auth';
 import { fullName, type Client } from '@/lib/clients';
 import { dayMonth, dayMonthShort, shortDate, time24 } from '@/lib/format';
@@ -454,7 +456,7 @@ export function SessionForm({
                   variant="callout"
                   tone={checking && counted ? 'tertiary' : 'secondary'}
                   numberOfLines={2}
-                  style={[Tabular, { textAlign: 'right' }]}>
+                  style={[Tabular, { textAlign: align('end') }]}>
                   {untilValue}
                 </Text>
               }
@@ -873,7 +875,8 @@ function dayKeyOf(day: Date) {
 // The start times. On a phone they are one sideways row, opened at the chosen time or the next sensible
 // one with the time before it showing too, and soft fades at the edges that still have more. On a wider
 // window (a mouse has no sideways scroll) they wrap onto lines. A time that clashes with another
-// booking shows a small dot.
+// booking shows a small dot. The row runs from the start edge: right to left in a right-to-left language,
+// where scroll offsets and chip places are turned into distances from the start edge (dir.tsx).
 function TimeChips({
   times,
   value,
@@ -895,29 +898,43 @@ function TimeChips({
   onChange: (time: string) => void;
 }) {
   const wrap = useWindowDimensions().width >= 768;
+  const rtl = useRTL();
   const scroll = useRef<ScrollView>(null);
-  // Where each chip sits, and whether the row has been opened at the right time yet. The time to
-  // open at can arrive after the chips are laid out (once the day's bookings load).
-  const spots = useRef(new Map<string, number>());
+  // Where each chip sits (from the row's left edge, as onLayout gives it), and whether the row has been opened
+  // at the right time yet. The time to open at can arrive after the chips are laid out (once the day's bookings
+  // load). Right to left, a chip's distance from the start edge also needs the widths of the row's content and of
+  // the row itself.
+  const spots = useRef(new Map<string, { x: number; width: number }>());
+  const sizes = useRef({ content: 0, visible: 0 });
   const placed = useRef(false);
   const [edges, setEdges] = useState({ start: true, end: false });
 
-  function place(time: string | null) {
-    const x = time ? spots.current.get(time) : undefined;
-    if (wrap || placed.current || x === undefined) return;
+  function place() {
+    const time = scrollTo;
+    const spot = time ? spots.current.get(time) : undefined;
+    const { content, visible } = sizes.current;
+    if (wrap || placed.current || spot === undefined || (rtl && (!content || !visible))) return;
     placed.current = true;
     // The time before it stays in view, so the row opens mid-day without hiding that it goes earlier.
     const before = times[times.indexOf(time!) - 1];
-    const from = (before ? spots.current.get(before) : undefined) ?? x;
-    scroll.current?.scrollTo({ x: Math.max(0, from - Spacing.gutter), animated: false });
+    const { x, width } = (before ? spots.current.get(before) : undefined) ?? spot;
+    const from = logicalStart(x, width, content, { rtl });
+    const to = scrollToStart(Math.max(0, from - Spacing.gutter), content, visible, { rtl });
+    scroll.current?.scrollTo({ x: to, animated: false });
   }
 
+  // react-native-web reads a view's onLayout when its size changes and calls it a moment later, so the layout
+  // callbacks below can be ones from an earlier render: they call the latest place() through this ref.
+  const placeLatest = useRef(place);
   useEffect(() => {
-    place(scrollTo);
+    placeLatest.current = place;
+    place();
   });
 
   const behind = background ?? Colors.background;
-  const fade = (to: 'left' | 'right') => {
+  // A fade at the start or the end edge, darkening towards that edge.
+  const fade = (side: 'start' | 'end') => {
+    const to = (side === 'end') !== rtl ? 'right' : 'left';
     const gradient = `linear-gradient(to ${to}, ${withAlpha(behind, 0)}, ${behind})`;
     return (
       Platform.OS === 'web' ? { backgroundImage: gradient } : { experimental_backgroundImage: gradient }
@@ -940,8 +957,9 @@ function TimeChips({
           onChange(t);
         }}
         onLayout={(e) => {
-          spots.current.set(t, e.nativeEvent.layout.x);
-          if (t === scrollTo) place(t);
+          const { x, width } = e.nativeEvent.layout;
+          spots.current.set(t, { x, width });
+          placeLatest.current();
         }}
         style={styles.timeTarget}>
         {({ pressed }) => (
@@ -969,17 +987,26 @@ function TimeChips({
         horizontal
         showsHorizontalScrollIndicator={false}
         scrollEventThrottle={32}
+        onLayout={(e) => {
+          sizes.current.visible = e.nativeEvent.layout.width;
+          placeLatest.current();
+        }}
+        onContentSizeChange={(w) => {
+          sizes.current.content = w;
+          placeLatest.current();
+        }}
         onScroll={(e) => {
-          const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
-          const start = contentOffset.x <= 2;
-          const end = contentOffset.x + layoutMeasurement.width >= contentSize.width - 2;
+          const { contentSize, layoutMeasurement } = e.nativeEvent;
+          const offset = logicalScroll(e.nativeEvent, { rtl });
+          const start = offset <= 2;
+          const end = offset + layoutMeasurement.width >= contentSize.width - 2;
           if (start !== edges.start || end !== edges.end) setEdges({ start, end });
         }}
         contentContainerStyle={styles.timeRow}>
         {chips}
       </ScrollView>
-      {edges.start ? null : <View pointerEvents="none" style={[styles.fadeLeft, fade('left')]} />}
-      {edges.end ? null : <View pointerEvents="none" style={[styles.fadeRight, fade('right')]} />}
+      {edges.start ? null : <View pointerEvents="none" style={[styles.fadeStart, fade('start')]} />}
+      {edges.end ? null : <View pointerEvents="none" style={[styles.fadeEnd, fade('end')]} />}
     </View>
   );
 }
@@ -1111,18 +1138,18 @@ const styles = themed(() => ({
     flexWrap: 'wrap',
     columnGap: Spacing.two,
   },
-  fadeLeft: {
+  fadeStart: {
     position: 'absolute',
     top: 0,
     bottom: 0,
-    left: 0,
+    start: 0,
     width: Spacing.four,
   },
-  fadeRight: {
+  fadeEnd: {
     position: 'absolute',
     top: 0,
     bottom: 0,
-    right: 0,
+    end: 0,
     width: Spacing.four,
   },
   timeTarget: {
@@ -1147,7 +1174,7 @@ const styles = themed(() => ({
   takenDot: {
     position: 'absolute',
     top: 5,
-    right: 9,
+    end: 9,
     width: 5,
     height: 5,
     borderRadius: 2.5,

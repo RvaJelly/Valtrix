@@ -652,9 +652,9 @@ const styles = themed(() => ({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  // The web header has no right inset of its own; the phones' headers do.
+  // The web header has no inset of its own at its end; the phones' headers do.
   headerMore: {
-    marginRight: Platform.OS === 'web' ? Spacing.tight : 0,
+    marginEnd: Platform.OS === 'web' ? Spacing.tight : 0,
   },
   content: {
     paddingHorizontal: Spacing.gutter,

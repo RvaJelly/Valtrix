@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { DirIcon } from '@/components/dir';
 import { canJoin, JoinCall } from '@/components/join-call';
 import { openOutside } from '@/components/invite-sheet';
 import { MarkPaidSheet } from '@/components/mark-paid-sheet';
@@ -824,7 +825,7 @@ function NextSession({ session, name, onApp, now }: { session: Session; name: st
         <Text variant="headline" style={{ flex: 1 }}>
           {longDate(start)}
         </Text>
-        <Ionicons name="chevron-forward" size={16} color={Colors.textTertiary} />
+        <DirIcon name="chevron-forward" size={16} color={Colors.textTertiary} />
       </View>
       <Text variant="callout" style={[Tabular, { marginTop: Spacing.one }]}>
         {timeRange(start, end)}
@@ -950,9 +951,9 @@ function MoneyLoading() {
 
 // The sizes of a compact ListRow in ui.tsx: a title line of 22, a footnote line of 18, 10 above and below.
 const moneyLoading = themed(() => ({
-  row: { flexDirection: 'row', paddingLeft: Spacing.gutter },
-  leading: { justifyContent: 'center', marginRight: Spacing.tight },
-  body: { flex: 1, gap: 2, paddingVertical: 10, paddingRight: Spacing.gutter },
+  row: { flexDirection: 'row', paddingStart: Spacing.gutter },
+  leading: { justifyContent: 'center', marginEnd: Spacing.tight },
+  body: { flex: 1, gap: 2, paddingVertical: 10, paddingEnd: Spacing.gutter },
   line: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
   title: { height: 22, justifyContent: 'center' },
   footnote: { height: 18, justifyContent: 'center' },

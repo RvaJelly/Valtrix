@@ -123,8 +123,8 @@ const styles = themed(() => ({
   },
   // Lines up with the row's title.
   join: {
-    paddingLeft: Spacing.gutter + 54 + Spacing.tight,
-    paddingRight: Spacing.gutter,
+    paddingStart: Spacing.gutter + 54 + Spacing.tight,
+    paddingEnd: Spacing.gutter,
     paddingBottom: Spacing.tight,
   },
   joinLine: {

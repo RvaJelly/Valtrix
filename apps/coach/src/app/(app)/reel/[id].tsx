@@ -5,6 +5,7 @@ import { ActivityIndicator, Platform, Pressable, StyleSheet, View } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CommentsSheet } from '@/components/comments-sheet';
+import { DirIcon } from '@/components/dir';
 import { OnVideoButton } from '@/components/on-video-button';
 import { PostMenu } from '@/components/post-menu';
 import { ReelView } from '@/components/reel-view';
@@ -120,7 +121,7 @@ export default function ReelScreen() {
           hitSlop={10}
           onPress={close}
           style={({ pressed }) => [styles.back, pressed && { opacity: 0.7 }]}>
-          <Ionicons name="chevron-back" size={24} color={BRAND.white} />
+          <DirIcon name="chevron-back" size={24} color={BRAND.white} />
         </Pressable>
         <Text variant="title" style={styles.title}>
           Reel
@@ -162,8 +163,8 @@ const styles = StyleSheet.create({
   },
   header: {
     position: 'absolute',
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     top: 0,
     flexDirection: 'row',
     alignItems: 'center',

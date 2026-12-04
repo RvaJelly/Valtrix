@@ -705,9 +705,9 @@ const styles = themed(() => ({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  // The web header has no right inset of its own; the phones' headers do.
+  // The web header has no inset of its own at its end; the phones' headers do.
   headerMore: {
-    marginRight: Platform.OS === 'web' ? Spacing.tight : 0,
+    marginEnd: Platform.OS === 'web' ? Spacing.tight : 0,
   },
   multiline: {
     minHeight: 112,
@@ -722,7 +722,7 @@ const styles = themed(() => ({
     position: 'absolute',
     top: 0,
     bottom: 0,
-    right: Spacing.gutter,
+    end: Spacing.gutter,
     justifyContent: 'center',
   },
 }));

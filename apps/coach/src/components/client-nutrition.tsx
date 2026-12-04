@@ -293,7 +293,7 @@ export function ClientNutrition({
               variant="ghost"
               size="medium"
               onPress={() => edit({ meals: [...draft.meals, { name: '', food: '' }] })}
-              style={{ alignSelf: 'flex-start', marginLeft: -Spacing.three }}
+              style={{ alignSelf: 'flex-start', marginStart: -Spacing.three }}
             />
           ) : null}
 

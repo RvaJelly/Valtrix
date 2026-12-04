@@ -16,11 +16,12 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/avatar';
+import { useRTL } from '@/components/dir';
 import { LikersSheet } from '@/components/likers-sheet';
 import { PostMenu } from '@/components/post-menu';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
-import { BRAND, Fonts, Spacing, withAlpha } from '@/constants/theme';
+import { BRAND, Fonts, Spacing, themed, withAlpha } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
 import {
@@ -55,12 +56,14 @@ function close() {
   else router.replace('/');
 }
 
-// Full-screen stories, like Instagram: tap the right side for the next one, the
-// left side to go back, and hold to pause. Plays on through the next people's stories.
+// Full-screen stories, like Instagram: tap the end side for the next one, the start
+// third to go back (the left in English, the right in a right-to-left language), and
+// hold to pause. Plays on through the next people's stories.
 export default function StoryViewer() {
   const { author } = useLocalSearchParams<{ author: string }>();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  const rtl = useRTL();
   const [groups, setGroups] = useState<StoryGroup[] | null>(null);
   const [seen, setSeen] = useState<Set<string>>(new Set());
   const [position, setPosition] = useState<Position>({ group: 0, story: 0 });
@@ -255,7 +258,12 @@ export default function StoryViewer() {
       <Pressable
         style={StyleSheet.absoluteFill}
         accessibilityLabel="Next story"
-        onPress={(e) => (e.nativeEvent.pageX < width / 3 ? goBack() : goNext())}
+        // pageX counts from the left edge on every platform; the start third goes back.
+        onPress={(e) => {
+          const fromStart = rtl ? width - e.nativeEvent.pageX : e.nativeEvent.pageX;
+          if (fromStart < width / 3) goBack();
+          else goNext();
+        }}
         onLongPress={() => setHeld(true)}
         delayLongPress={250}
         onPressOut={() => setHeld(false)}
@@ -387,7 +395,7 @@ function CloseButton({ top }: { top: number }) {
       accessibilityLabel="Close"
       hitSlop={10}
       onPress={close}
-      style={{ position: 'absolute', top: top + Spacing.three, right: Spacing.three }}>
+      style={{ position: 'absolute', top: top + Spacing.three, end: Spacing.three }}>
       <Ionicons name="close" size={28} color={BRAND.white} />
     </Pressable>
   );
@@ -399,7 +407,8 @@ const TOP_FADE = (
   Platform.OS === 'web' ? { backgroundImage: FADE } : { experimental_backgroundImage: FADE }
 ) as ViewStyle;
 
-const styles = StyleSheet.create({
+// Built by themed(), not StyleSheet.create, so a language in another script reaches the fonts too (DESIGN 6.2).
+const styles = themed(() => ({
   screen: {
     flex: 1,
     backgroundColor: BRAND.iron,
@@ -409,7 +418,7 @@ const styles = StyleSheet.create({
   video: {
     position: 'absolute',
     top: 0,
-    left: 0,
+    start: 0,
     width: '100%',
     height: '100%',
   },
@@ -424,8 +433,8 @@ const styles = StyleSheet.create({
   },
   top: {
     position: 'absolute',
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     top: 0,
     gap: Spacing.two,
     paddingHorizontal: Spacing.two,
@@ -450,7 +459,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
-    paddingLeft: Spacing.two,
+    paddingStart: Spacing.two,
   },
   author: {
     flexShrink: 1,
@@ -475,8 +484,8 @@ const styles = StyleSheet.create({
   },
   bottom: {
     position: 'absolute',
-    left: Spacing.gutter,
-    right: Spacing.gutter,
+    start: Spacing.gutter,
+    end: Spacing.gutter,
     flexDirection: 'row',
     justifyContent: 'flex-end',
   },
@@ -489,7 +498,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.35)',
   },
   likesPill: {
-    marginRight: 'auto',
+    marginEnd: 'auto',
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
@@ -502,4 +511,4 @@ const styles = StyleSheet.create({
     color: BRAND.white,
     fontFamily: Fonts.textMedium,
   },
-});
+}));

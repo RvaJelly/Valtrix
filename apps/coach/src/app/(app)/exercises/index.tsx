@@ -99,14 +99,14 @@ export default function ExerciseLibrary() {
         options={{
           title: picking ? 'Add exercise' : 'Exercise library',
           headerRight: () => (
-            // The web header has no right inset of its own; the phones' headers do.
+            // The web header has no inset of its own at its end; the phones' headers do.
             // The circle's edge lines up with the page's 20 gutter (the 44 target is 2 wider each side).
             <IconButton
               variant="tonal"
               icon="add"
               label="New exercise"
               onPress={() => router.push('/exercises/new')}
-              style={Platform.OS === 'web' ? { marginRight: Spacing.gutter - 2 } : undefined}
+              style={Platform.OS === 'web' ? { marginEnd: Spacing.gutter - 2 } : undefined}
             />
           ),
         }}

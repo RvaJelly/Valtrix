@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LtrOnly } from '@/components/dir';
 import { Logo } from '@/components/logo';
 import { Button, Text } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
@@ -18,11 +19,13 @@ export default function Welcome() {
   const wide = useWindowDimensions().width >= Layout.wide;
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
-      {/* A faint Rising V behind everything: atmosphere without photos. It runs off the right and
-          bottom edges, so no edge of it shows. */}
+      {/* A faint Rising V behind everything: atmosphere without photos. It runs off the end (right in English)
+          and bottom edges, so no edge of it shows; the V itself never flips. */}
       <VMark height={640} mono style={styles.watermark} />
       <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.content, wide && styles.contentWide]}>
-        <Logo style={styles.logo} />
+        <LtrOnly>
+          <Logo style={styles.logo} />
+        </LtrOnly>
         <View style={styles.hero}>
           <Text variant="label" tone="secondary">
             For personal trainers
@@ -71,7 +74,7 @@ const styles = themed(() => ({
   },
   watermark: {
     position: 'absolute',
-    right: -180,
+    end: -180,
     bottom: -200,
     opacity: Colors.scheme === 'light' ? 0.04 : 0.05,
   },
@@ -91,8 +94,9 @@ const styles = themed(() => ({
   logo: {
     width: 148,
     alignSelf: 'flex-start',
-    // The image carries the brand kit's clear space; this lines the V up with the text below.
-    marginLeft: -12,
+    // The image carries the brand kit's clear space; this lines the V up with the text below. The logo stays left
+    // to right, where it is in every language (in an LtrOnly, DESIGN 5.4).
+    marginStart: -12,
   },
   hero: {
     marginTop: 40,

@@ -1,0 +1,110 @@
+[
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.summary",
+    "before": "457 of 457 passed\n346 checks need a language this build does not have",
+    "after": "803 of 803 passed",
+    "why": "The page runs every vector now (PLAN M03b): a test build's checks.json carries the format packs of all ten locales golden.json names, so the 346 vectors of de, fr, ar, fa, hi, ja, ru, pt-BR and zu run and pass instead of showing \"Not run\". Only in test builds; no store build has this page.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.summary",
+    "before": "457 of 457 passed 346 checks need a language this build does not have",
+    "after": "803 of 803 passed",
+    "why": "The page runs every vector now (PLAN M03b): a test build's checks.json carries the format packs of all ten locales golden.json names, so the 346 vectors of de, fr, ar, fa, hi, ja, ru, pt-BR and zu run and pass instead of showing \"Not run\". Only in test builds; no store build has this page. The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.skipped",
+    "before": "34 checks need a language this build does not have",
+    "after": "34 of 34 passed",
+    "why": "The page runs every vector now (PLAN M03b): a test build's checks.json carries the format packs of all ten locales golden.json names, so the 346 vectors of de, fr, ar, fa, hi, ja, ru, pt-BR and zu run and pass instead of showing \"Not run\". Only in test builds; no store build has this page. The line under each of the nine groups of 34 (de-DE, fr-FR, ar-EG, fa-IR, hi-IN-deva, ja-JP, ru-RU, pt-BR, zu-ZA), in the text and the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.skipped",
+    "before": "10 checks need a language this build does not have",
+    "after": "10 of 10 passed",
+    "why": "The page runs every vector now (PLAN M03b): a test build's checks.json carries the format packs of all ten locales golden.json names, so the 346 vectors of de, fr, ar, fa, hi, ja, ru, pt-BR and zu run and pass instead of showing \"Not run\". Only in test builds; no store build has this page. The line under each of the four groups of 10 (de-DE-NY, de-DE-Kolkata, de-DE-LordHowe, de-DE-Kiritimati), in the text and the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.pass",
+    "before": "Not run",
+    "after": "Pass",
+    "why": "The page runs every vector now (PLAN M03b): a test build's checks.json carries the format packs of all ten locales golden.json names, so the 346 vectors of de, fr, ar, fa, hi, ja, ru, pt-BR and zu run and pass instead of showing \"Not run\". Only in test builds; no store build has this page. Each of those 346 rows' pill (format.app.check.notRun before), in the text and the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "scripts-check",
+    "key": "scripts samples",
+    "before": "hy and ka headings, Arabic-script headings, Urdu headline and button at their old line heights",
+    "after": "the same samples at the new line heights",
+    "why": "Pixels only (PLAN M03b, DESIGN 6.2): the samples of other scripts on /scripts-check draw at the raised line heights (Armenian and Georgian display, largeTitle, title and stat x1.25; Arabic, Persian, Pashto and Sorani in Noto Kufi Arabic x1.45; Urdu headline x2.15 and button x2.25), so the page grows and every sample below them moves down. No text changed, and English's own samples keep their line heights.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.summary",
+    "before": "457 of 457 passed\n346 checks need a language this build does not have",
+    "after": "803 of 803 passed",
+    "why": "The page runs every vector now (PLAN M03b): a test build's checks.json carries the format packs of all ten locales golden.json names, so the 346 vectors of de, fr, ar, fa, hi, ja, ru, pt-BR and zu run and pass instead of showing \"Not run\". Only in test builds; no store build has this page.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.summary",
+    "before": "457 of 457 passed 346 checks need a language this build does not have",
+    "after": "803 of 803 passed",
+    "why": "The page runs every vector now (PLAN M03b): a test build's checks.json carries the format packs of all ten locales golden.json names, so the 346 vectors of de, fr, ar, fa, hi, ja, ru, pt-BR and zu run and pass instead of showing \"Not run\". Only in test builds; no store build has this page. The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.skipped",
+    "before": "34 checks need a language this build does not have",
+    "after": "34 of 34 passed",
+    "why": "The page runs every vector now (PLAN M03b): a test build's checks.json carries the format packs of all ten locales golden.json names, so the 346 vectors of de, fr, ar, fa, hi, ja, ru, pt-BR and zu run and pass instead of showing \"Not run\". Only in test builds; no store build has this page. The line under each of the nine groups of 34 (de-DE, fr-FR, ar-EG, fa-IR, hi-IN-deva, ja-JP, ru-RU, pt-BR, zu-ZA), in the text and the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.skipped",
+    "before": "10 checks need a language this build does not have",
+    "after": "10 of 10 passed",
+    "why": "The page runs every vector now (PLAN M03b): a test build's checks.json carries the format packs of all ten locales golden.json names, so the 346 vectors of de, fr, ar, fa, hi, ja, ru, pt-BR and zu run and pass instead of showing \"Not run\". Only in test builds; no store build has this page. The line under each of the four groups of 10 (de-DE-NY, de-DE-Kolkata, de-DE-LordHowe, de-DE-Kiritimati), in the text and the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-i18n-check",
+    "key": "format.app.check.pass",
+    "before": "Not run",
+    "after": "Pass",
+    "why": "The page runs every vector now (PLAN M03b): a test build's checks.json carries the format packs of all ten locales golden.json names, so the 346 vectors of de, fr, ar, fa, hi, ja, ru, pt-BR and zu run and pass instead of showing \"Not run\". Only in test builds; no store build has this page. Each of those 346 rows' pill (format.app.check.notRun before), in the text and the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "scripts-check",
+    "key": "scripts samples",
+    "before": "hy and ka headings, Arabic-script headings, Urdu headline and button at their old line heights",
+    "after": "the same samples at the new line heights",
+    "why": "Pixels only (PLAN M03b, DESIGN 6.2): the samples of other scripts on /scripts-check draw at the raised line heights (Armenian and Georgian display, largeTitle, title and stat x1.25; Arabic, Persian, Pashto and Sorani in Noto Kufi Arabic x1.45; Urdu headline x2.15 and button x2.25), so the page grows and every sample below them moves down. No text changed, and English's own samples keep their line heights.",
+    "kind": "pixels"
+  }
+]

@@ -239,7 +239,7 @@ async function sampleFonts(page) {
 }
 
 // One app's page in one locale. Returns the number of samples checked.
-async function pageCase(browser, app, origin, { locale, failures, notes, log }) {
+async function pageCase(browser, app, origin, { locale, failures, log }) {
   const fixtures = await loadFixtures(['base', 'shared-language']);
   const s = await openScreen(browser, { origin, fixtures, as: null, storage: languageSaved('en'), width: WIDTH });
   const fail = (element, check, detail) => failures.push({ app, locale, check, element, detail });
@@ -559,9 +559,7 @@ export async function run(h) {
       const served = await serveApp(app, { log: h.verbose ? h.log : null });
       try {
         for (const locale of h.locales) {
-          const before = notes.length;
-          await pageCase(browser, app, served.origin, { locale, failures, notes, log: h.log });
-          for (const note of notes.slice(before)) h.log(`  ${note}`);
+          await pageCase(browser, app, served.origin, { locale, failures, log: h.log });
         }
       } finally {
         await served.close();

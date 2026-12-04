@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { Chips } from '@/components/chips';
 import { Sheet } from '@/components/sheet';
 import { Notice, Skeleton, Text } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { previewTimes } from '@/lib/booking-rules';
 import { longDate } from '@/lib/format';
 import { durationWords } from '@/lib/hours';
@@ -103,7 +103,7 @@ export function BookingPreviewSheet({
               <View style={styles.pills}>
                 {d.times.map((t) => (
                   <View key={t} style={styles.pill} accessibilityRole="text">
-                    <Text variant="callout" style={[Tabular, { fontFamily: Fonts.textMedium }]}>
+                    <Text variant="callout" style={[Tabular, { ...fontOf('textMedium') }]}>
                       {t}
                     </Text>
                   </View>

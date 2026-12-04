@@ -18,7 +18,7 @@ import {
   Text,
   useDelayed,
 } from '@/components/ui';
-import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import {
   isUnderway,
   readActiveWorkout,
@@ -327,7 +327,7 @@ function ExerciseRow({
             {kind}
           </Text>
         ) : null}
-        <Text variant="callout" style={[Tabular, { fontFamily: Fonts.textMedium, marginTop: Spacing.one }]}>
+        <Text variant="callout" style={[Tabular, { ...fontOf('textMedium'), marginTop: Spacing.one }]}>
           {prescription(ex, trainerUnits, myUnits)}
         </Text>
         {ex.notes ? (

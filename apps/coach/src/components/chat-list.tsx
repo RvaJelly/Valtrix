@@ -14,7 +14,7 @@ import {
   Text,
   useDelayed,
 } from '@/components/ui';
-import { Colors, Fonts, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Spacing, Tabular, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { previewOf, shortWhen, type ChatSummary } from '@/lib/chat';
 import { useChat } from '@/lib/chat-live';
@@ -127,14 +127,14 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
       <Avatar url={chat.other_avatar} name={chat.other_name} size={52} />
       <View style={[styles.body, !last && styles.line]}>
         <View style={styles.top}>
-          <Text variant="rowTitle" numberOfLines={1} style={[{ flex: 1 }, unread && { fontFamily: Fonts.textSemi }]}>
+          <Text variant="rowTitle" numberOfLines={1} style={[{ flex: 1 }, unread && { ...fontOf('textSemi') }]}>
             {chat.other_name}
           </Text>
           {chat.last_at ? (
             <Text
               variant="footnote"
               tone={unread ? 'primary' : 'secondary'}
-              style={[Tabular, unread && { fontFamily: Fonts.textSemi }]}>
+              style={[Tabular, unread && { ...fontOf('textSemi') }]}>
               {shortWhen(chat.last_at)}
             </Text>
           ) : null}
@@ -236,7 +236,7 @@ const styles = themed(() => ({
   },
   badgeText: {
     color: Colors.background,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
     fontSize: 12,
     lineHeight: 16,
   },

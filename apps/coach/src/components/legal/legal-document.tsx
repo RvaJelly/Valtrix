@@ -3,7 +3,7 @@ import { Linking, ScrollView, StyleSheet, useWindowDimensions, View, type Layout
 
 import { BUSINESS, LEGAL_DOCS, TERMS_VERSION, type LegalBlock, type LegalDoc } from '@/components/legal/legal-content';
 import { Card, Group, ListRow, Text } from '@/components/ui';
-import { BRAND, Colors, Fonts, Layout, mix, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
+import { BRAND, Colors, fontOf, Layout, mix, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
 import { Ionicons } from '@/lib/ionicons';
 import { fillApp, useTerms, versionDate } from '@/lib/terms';
 
@@ -165,7 +165,7 @@ export function ContactLine() {
             accessibilityRole="link"
             onPress={() => Linking.openURL(w.url).catch(() => {})}
             selectable
-            style={{ flex: 1, fontFamily: Fonts.textMedium, textDecorationLine: 'underline' }}>
+            style={{ flex: 1, ...fontOf('textMedium'), textDecorationLine: 'underline' }}>
             {w.label}
           </Text>
         </View>

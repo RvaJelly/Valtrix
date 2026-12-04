@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LtrOnly } from '@/components/dir';
 import { Logo } from '@/components/logo';
 import { fitFont, Text } from '@/components/ui';
-import { Colors, Fonts, Layout, themed, Type } from '@/constants/theme';
+import { Colors, fontOf, Layout, themed, Type } from '@/constants/theme';
 import { useFresh } from '@/lib/app-active';
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { steadyNow } from '@/lib/fresh-rule';
@@ -157,7 +157,7 @@ export default function TabLayout() {
         tabBarBadgeStyle: {
           backgroundColor: Colors.text,
           color: Colors.background,
-          fontFamily: Fonts.textSemi,
+          ...fontOf('textSemi'),
           fontSize: 11,
           ...(sidebar ? { top: -4, end: -12 } : null),
         },
@@ -236,7 +236,7 @@ const styles = themed(() => ({
     marginStart: 8,
   },
   labelSidebar: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     fontSize: 15,
     lineHeight: 20,
     marginStart: 12,

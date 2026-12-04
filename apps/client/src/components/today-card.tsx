@@ -17,7 +17,7 @@ import {
   StatusPill,
   Text,
 } from '@/components/ui';
-import { Colors, Fonts, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Spacing, Tabular, themed } from '@/constants/theme';
 import {
   canStillSave,
   clearActiveWorkout,
@@ -442,7 +442,7 @@ function HabitTile({
         style={({ pressed }) => [styles.tileButton, pressed && { opacity: 0.6 }]}>
         <View style={styles.tileTop}>
           <Ionicons name={icon} size={14} color={Colors.textSecondary} />
-          <Text variant="footnote" tone="secondary" style={{ fontFamily: Fonts.textMedium }} numberOfLines={1}>
+          <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }} numberOfLines={1}>
             {title}
           </Text>
         </View>

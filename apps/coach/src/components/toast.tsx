@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui';
 import { Duration, Ease, NATIVE_DRIVER, useReducedMotion } from '@/constants/motion';
-import { Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
 
 type ToastAction = { label: string; onPress: () => void };
 // A band of the screen (its top and bottom, as measureInWindow gives them) the toast must not cover.
@@ -213,7 +213,7 @@ const styles = themed(() => ({
     ...(Platform.OS === 'web' ? { cursor: 'pointer' as const } : null),
   },
   actionText: {
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
     color: Colors.onToast,
   },
 }));

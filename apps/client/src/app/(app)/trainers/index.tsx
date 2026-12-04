@@ -7,7 +7,7 @@ import { Chips } from '@/components/chips';
 import { PickerSheet, type PickerOption } from '@/components/picker-sheet';
 import { Button, Card, EmptyState, Notice, SearchField, Skeleton, StatusPill, Text } from '@/components/ui';
 import { TrainerFootnote, useIsVerified, VerifiedMark } from '@/components/verified-badge';
-import { Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
 import { findMe } from '@/lib/location';
@@ -449,7 +449,7 @@ const styles = themed(() => ({
   },
   cardName: {
     textAlign: 'center',
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
     marginTop: Spacing.two,
   },
 }));

@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Body, Button, ErrorText, Notice, SkeletonRows, StatusPill, Text, useDelayed } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { useClientData } from '@/lib/client-data';
 import type { Client } from '@/lib/clients';
 import { dayMonth, weekdayDayMonth } from '@/lib/days';
@@ -356,7 +356,7 @@ const styles = themed(() => ({
   },
   exercise: {
     ...Type.callout,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
     color: Colors.text,
   },
   setLine: {

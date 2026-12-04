@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
 import { IconButton, Text } from '@/components/ui';
-import { Fonts, Spacing, Tabular } from '@/constants/theme';
+import { fontOf, Spacing, Tabular } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 
 // A label, then − value + on one line: a program's weeks, or the weeks a workout runs in.
@@ -45,7 +45,7 @@ export function Stepper({
         variant="body"
         accessibilityLabel={`${label}: ${spoken ?? value}`}
         accessibilityLiveRegion="polite"
-        style={[Tabular, { minWidth: 92, textAlign: 'center', fontFamily: Fonts.textSemi }]}>
+        style={[Tabular, { minWidth: 92, textAlign: 'center', ...fontOf('textSemi') }]}>
         {value}
       </Text>
       <IconButton

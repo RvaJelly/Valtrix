@@ -274,8 +274,10 @@ export type ScriptInfo = {
   uppercase: boolean;
   // English's letter spacing; false: none, which joined and complex scripts need.
   letterSpacing: boolean;
-  // Line heights are English's times this.
+  // Line heights are English's times this,
   lineHeight: number;
+  // except in the styles whose ink needs more (taller glyphs than English's tight lines leave room for): their factor.
+  lines?: Partial<Record<TypeName, number>>;
   // Marks reach above and below the line: on Android the font keeps its padding, so `tight` does not clip them.
   tall: boolean;
   // An average character's width as a share of the font size, for fitting words in a fixed width (§6.4).
@@ -365,14 +367,23 @@ const CLASS_OF_LANGUAGE: Record<string, ScriptClass> = {
 };
 
 type ClassRules = Omit<ScriptInfo, 'locale' | 'scriptClass' | 'faces'>;
+// The line heights keep every sample's ink inside its line box with a pixel to spare (e2e/suites/scripts.mjs). The
+// headings' lines are tight in English, so taller glyphs need more there first: Armenian and Georgian in the system
+// font, and Noto Kufi Arabic; Noto Nastaliq Urdu's bold reaches higher than its regular at the small sizes.
+const HEADINGS = (factor: number): Partial<Record<TypeName, number>> => ({
+  display: factor,
+  largeTitle: factor,
+  title: factor,
+  stat: factor,
+});
 const CLASSES: Record<ScriptClass, ClassRules> = {
   latin: { headingFont: 'chakra-petch', bodyFont: 'inter', uppercase: true, letterSpacing: true, lineHeight: 1, tall: false, width: 0.62 },
   'cyrillic-greek': { headingFont: 'inter', bodyFont: 'inter', uppercase: true, letterSpacing: true, lineHeight: 1, tall: false, width: 0.64 },
   // Georgian's letters are about a tenth wider than Armenian's, which are as wide as Cyrillic (the harness's Noto
   // fonts); `hy` takes 0.64 below.
-  'armenian-georgian': { headingFont: 'system', bodyFont: 'system', uppercase: true, letterSpacing: false, lineHeight: 1.1, tall: false, width: 0.7 },
-  arabic: { headingFont: 'noto-kufi-arabic', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.25, tall: false, width: 0.55 },
-  nastaliq: { headingFont: 'noto-nastaliq-urdu', bodyFont: 'noto-nastaliq-urdu', uppercase: false, letterSpacing: false, lineHeight: 1.8, tall: true, width: 0.6 },
+  'armenian-georgian': { headingFont: 'system', bodyFont: 'system', uppercase: true, letterSpacing: false, lineHeight: 1.1, lines: HEADINGS(1.25), tall: false, width: 0.7 },
+  arabic: { headingFont: 'noto-kufi-arabic', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.25, lines: HEADINGS(1.45), tall: false, width: 0.55 },
+  nastaliq: { headingFont: 'noto-nastaliq-urdu', bodyFont: 'noto-nastaliq-urdu', uppercase: false, letterSpacing: false, lineHeight: 1.8, lines: { headline: 2.15, button: 2.25 }, tall: true, width: 0.6 },
   hebrew: { headingFont: 'system', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.1, tall: false, width: 0.58 },
   ethiopic: { headingFont: 'system', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.2, tall: false, width: 0.75 },
   indic: { headingFont: 'system', bodyFont: 'system', uppercase: false, letterSpacing: false, lineHeight: 1.35, tall: true, width: 0.7 },
@@ -535,7 +546,7 @@ export function typeFor(locale?: string): Record<TypeName, TextStyle> {
     out[name] = {
       ...fontIn(info, s.heading, s.weight),
       fontSize: s.size,
-      lineHeight: Math.round(s.line * info.lineHeight),
+      lineHeight: Math.round(s.line * (info.lines?.[name] ?? info.lineHeight)),
       letterSpacing: info.letterSpacing ? s.spacing : 0,
       ...(s.caps && info.uppercase ? UPPERCASE : null),
       ...(s.tabular ? TABULAR : null),

@@ -3,7 +3,7 @@ import { Platform, Pressable, View } from 'react-native';
 
 import { Sheet } from '@/components/sheet';
 import { IconButton, Text } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { longDate, monthYear } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { dayKey } from '@/lib/sessions';
@@ -128,7 +128,7 @@ export function DayPickSheet({
                         tone={allowed ? 'primary' : 'tertiary'}
                         style={[
                           Tabular,
-                          { fontFamily: chosen ? Fonts.textSemi : Fonts.text },
+                          { ...fontOf(chosen ? 'textSemi' : 'text') },
                           chosen && { color: Colors.background },
                           !allowed && { opacity: 0.5 },
                         ]}>

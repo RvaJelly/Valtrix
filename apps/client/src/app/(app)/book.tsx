@@ -8,7 +8,7 @@ import { DayStrip, type StripDay } from '@/components/day-strip';
 import { StickyFooter } from '@/components/sticky-footer';
 import { useToast } from '@/components/toast';
 import { Button, EmptyState, ErrorText, Notice, Section, Skeleton, Text, TextField, useDelayed } from '@/components/ui';
-import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { bookLabel, cancelLabel, dayParts, firstOf, packForDay } from '@/lib/book-times';
 import {
   bookingRefusal,
@@ -608,7 +608,7 @@ const styles = themed(() => ({
   },
   timeText: {
     ...Tabular,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.text,
   },
   note: {

@@ -111,9 +111,27 @@ export function parts(key: Key, args?: Values): RichPart[] {
   return active.i18n.parts(key, args);
 }
 
-// The active formatters: dates, times, numbers, units, money and names in the format locale (§4.1).
-export function fmt(): Formatters {
-  return active.formatters;
+// Formatters at a clock of their own (fmt(now)), made from the active language's pack and prefs: per active language,
+// one for each year a `now` was in.
+let clocked: { of: Active; byYear: Map<string, Formatters> } | null = null;
+
+// The active formatters: dates, times, numbers, units, money and names in the format locale (§4.1). With `now`, the
+// same formatters at that clock: date() leaves out `now`'s year instead of the phone clock's (lib/format.ts longDate
+// and shortDate, which take a now).
+export function fmt(now?: Date): Formatters {
+  if (!now || Number.isNaN(now.getTime())) return active.formatters;
+  if (clocked?.of !== active) clocked = { of: active, byYear: new Map() };
+  // The clock says only which year is this year (createFormatters): the year of `now` on the phone's clock, or in the
+  // prefs' zone when they name one, where `now` itself is the key.
+  const key = active.prefs.timeZone ? String(now.getTime()) : String(now.getFullYear());
+  let at = clocked.byYear.get(key);
+  if (!at) {
+    const clock = new Date(now.getTime());
+    at = createFormatters(active.pack, regions, active.prefs, text, () => clock);
+    if (clocked.byYear.size >= 8) clocked.byYear.clear();
+    clocked.byYear.set(key, at);
+  }
+  return at;
 }
 
 // The format locale as resolved on this device (§4.1); the phone sends it with its push device (§7.2).

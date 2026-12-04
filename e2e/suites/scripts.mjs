@@ -3,8 +3,8 @@
 //          the font i18n/locales.json `fonts` names for its language and style (a bundled family as the app's own web
 //          font; "system" as the harness's Noto family of that script, never a bundled one), and in no other; it is
 //          in capitals only where DESIGN 6.2 keeps them, with its class's letter spacing and line height; no box
-//          cuts its ink (measured on a canvas in the same font); and the page passes the layout and font checks.
-//          Ink past a sample's own line box, which a one-line Text would cut, is reported as a note.
+//          cuts its ink (measured on a canvas in the same font), nor does its ink pass its own line box (which a
+//          one-line Text would cut); and the page passes the layout and font checks.
 // Then once for each app, a build in which Urdu is listed (a git worktree in e2e/.cache with test-only Urdu language
 // texts, as the language suite does for Afrikaans), with an Urdu author name and caption in the fake's data:
 //   urdu   the reel and the author's stories are shown in English first (their sheets made), then Settings ›
@@ -70,6 +70,14 @@ const LINE = {
   cjk: 1.2,
 };
 const LINE_OF = { vi: 1.1, my: 1.6 };
+// The styles of a class whose ink needs a taller line than the class's (PLAN M03b): English's lines are tight in the
+// headings, which taller glyphs reach past first, and Noto Nastaliq Urdu's bold reaches past headline's and button's.
+const HEADINGS = (factor) => ({ display: factor, largeTitle: factor, title: factor, stat: factor });
+const LINE_OF_STYLE = {
+  'armenian-georgian': HEADINGS(1.25),
+  arabic: HEADINGS(1.45),
+  nastaliq: { headline: 2.15, button: 2.25 },
+};
 // Capitals: Latin but Turkish, Azerbaijani and Irish; Cyrillic and Greek but Greek; Armenian; nothing else.
 const CAPITALS = (code, cls) => {
   const lang = code.split('-')[0];
@@ -127,7 +135,7 @@ export function expected(code, style) {
   const f = fontsOf(code);
   if (!f) return null;
   const s = SCALE[style];
-  const factor = LINE_OF[code] ?? LINE[f.class];
+  const factor = LINE_OF_STYLE[f.class]?.[style] ?? LINE_OF[code] ?? LINE[f.class];
   return {
     family: s.heading ? f.heading : f.body,
     transform: s.caps && CAPITALS(code, f.class) ? 'uppercase' : 'none',
@@ -137,6 +145,8 @@ export function expected(code, style) {
 }
 
 const px = (v) => (v === 'normal' ? 0 : parseFloat(v) || 0);
+// How far ink may pass its line box and still be inside it: rounding.
+const INK_SLACK = 0.5;
 function expect(ok, message) {
   if (!ok) throw new Error(message);
 }
@@ -229,7 +239,7 @@ async function sampleFonts(page) {
 }
 
 // One app's page in one locale. Returns the number of samples checked.
-async function pageCase(browser, app, origin, { locale, failures, notes, log }) {
+async function pageCase(browser, app, origin, { locale, failures, log }) {
   const fixtures = await loadFixtures(['base', 'shared-language']);
   const s = await openScreen(browser, { origin, fixtures, as: null, storage: languageSaved('en'), width: WIDTH });
   const fail = (element, check, detail) => failures.push({ app, locale, check, element, detail });
@@ -263,9 +273,10 @@ async function pageCase(browser, app, origin, { locale, failures, notes, log }) 
         fail(id, 'scripts-clipped', `"${x.text}" is cut ${Math.round(Math.max(0, x.cutAbove))} px above and ${Math.round(Math.max(0, x.cutBelow))} px below`);
       }
       // Ink past its own line box is not cut here, but would be in a one-line Text (numberOfLines, which hides
-      // overflow): reported, with DESIGN 6.2's line heights as they are.
-      if (x.above > 1 || x.below > 1) {
-        notes.push(`${app} ${locale}: ${id} "${x.text}" reaches ${Math.round(x.above)} px above and ${Math.round(x.below)} px below its ${x.line} line box (not cut)`);
+      // overflow), in a row of fixed height or under the line above: a failure in every locale the page draws in.
+      // Less than half a pixel is rounding (the box's edges and the baseline are drawn on whole pixels).
+      if (x.above > INK_SLACK || x.below > INK_SLACK) {
+        fail(id, 'scripts-ink', `"${x.text}" reaches ${x.above.toFixed(1)} px above and ${x.below.toFixed(1)} px below its ${x.line} line box`);
       }
     }
     const classes = new Set(samples.map((x) => fontsOf(x.code)?.class).filter(Boolean));
@@ -548,9 +559,7 @@ export async function run(h) {
       const served = await serveApp(app, { log: h.verbose ? h.log : null });
       try {
         for (const locale of h.locales) {
-          const before = notes.length;
-          await pageCase(browser, app, served.origin, { locale, failures, notes, log: h.log });
-          for (const note of notes.slice(before)) h.log(`  ${note}`);
+          await pageCase(browser, app, served.origin, { locale, failures, log: h.log });
         }
       } finally {
         await served.close();

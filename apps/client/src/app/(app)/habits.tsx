@@ -19,7 +19,7 @@ import {
   TextField,
   useDelayed,
 } from '@/components/ui';
-import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { useChatEvents } from '@/lib/chat-live';
 import { weekdayLetter } from '@/lib/days';
 import { saveError } from '@/lib/errors';
@@ -390,7 +390,7 @@ function HabitCard({
         <Text variant="stat" style={Tabular} maxFontSizeMultiplier={1.3}>
           {amount}
           {goal.length ? (
-            <Text variant="callout" tone="secondary" style={[Tabular, { fontFamily: Fonts.textMedium }]}>
+            <Text variant="callout" tone="secondary" style={[Tabular, { ...fontOf('textMedium') }]}>
               {' / '}
               {goal.join(' / ')}
             </Text>
@@ -490,7 +490,7 @@ function WeekBars({
               <Text
                 variant="footnote"
                 tone={d.day === chosen ? 'primary' : 'tertiary'}
-                style={d.day === chosen && { fontFamily: Fonts.textSemi }}>
+                style={d.day === chosen && { ...fontOf('textSemi') }}>
                 {weekdayLetter(d.day)}
               </Text>
             </View>

@@ -26,7 +26,7 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { WaitingSheet } from '@/components/waiting-sheet';
-import { Colors, Fonts, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Spacing, Tabular, themed } from '@/constants/theme';
 import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { firstOf } from '@/lib/book-times';
@@ -944,6 +944,6 @@ const styles = themed(() => ({
     alignItems: 'flex-start',
   },
   today: {
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
   },
 }));

@@ -5,7 +5,7 @@ import { Linking, Platform, TextInput, View } from 'react-native';
 import { AuthPage } from '@/components/auth-page';
 import { LtrOnly } from '@/components/dir';
 import { Button, ErrorText, Text, TextLink } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import type { EmailMode } from '@/lib/email-mode';
 import { plainError } from '@/lib/errors';
 import { minutesSeconds } from '@/lib/format';
@@ -242,7 +242,7 @@ export function EmailCodeField({
   return (
     <View style={{ gap: Spacing.tight }}>
       <View style={{ gap: Spacing.two }}>
-        <Text variant="footnote" tone="secondary" style={{ fontFamily: Fonts.textMedium }}>
+        <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
           8-digit code
         </Text>
         <View style={styles.field}>
@@ -398,7 +398,7 @@ const styles = themed(() => ({
     backgroundColor: Colors.tint,
   },
   digit: {
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
     fontSize: 22,
     lineHeight: 28,
     color: Colors.text,

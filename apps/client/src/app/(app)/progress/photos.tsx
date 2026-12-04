@@ -7,7 +7,7 @@ import { PhotoViewer } from '@/components/photo-viewer';
 import { SeenBy, useHasTrainer } from '@/components/seen-by';
 import { Sheet } from '@/components/sheet';
 import { Button, Card, ErrorText, Notice, Section, Segmented, Skeleton, Text, useDelayed } from '@/components/ui';
-import { Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
@@ -345,7 +345,7 @@ export default function ProgressPhotos() {
             <Section title="Earlier">
               {days.map(({ day, photos: dayPhotos }) => (
                 <View key={day} style={{ gap: Spacing.two, marginBottom: Spacing.two }}>
-                  <Text variant="footnote" style={{ fontFamily: Fonts.textSemi }}>
+                  <Text variant="footnote" style={{ ...fontOf('textSemi') }}>
                     {weekdayDayMonth(day)}
                   </Text>
                   <View style={styles.row}>
@@ -470,6 +470,6 @@ const styles = themed(() => ({
   },
   slotLabel: {
     textAlign: 'center',
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
   },
 }));

@@ -6,7 +6,7 @@ import { ActivityIndicator, AppState, Linking, Platform, Pressable, ScrollView, 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Body, Button, EmptyState, ErrorText, IconButton, Text, TextField } from '@/components/ui';
-import { BRAND, Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { BRAND, Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { isBarcode } from '@/lib/food';
 import { Ionicons } from '@/lib/ionicons';
 
@@ -323,7 +323,7 @@ const styles = themed(() => ({
   },
   hint: {
     color: BRAND.white,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
     textAlign: 'center',
   },
   onCamera: {

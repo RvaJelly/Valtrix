@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
-import { Colors, Fonts, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Spacing, themed } from '@/constants/theme';
 import { Ionicons } from '@/lib/ionicons';
 import { displayName, distanceLabel, yearsLabel, type PublicTrainer } from '@/lib/trainers';
 
@@ -67,7 +67,7 @@ const styles = themed(() => ({
   },
   // Full names on up to two lines, never cut to "Ryan van A…".
   name: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     textAlign: 'center',
     marginTop: Spacing.two,
   },
@@ -80,6 +80,6 @@ const styles = themed(() => ({
     gap: 2,
   },
   extraText: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
   },
 }));

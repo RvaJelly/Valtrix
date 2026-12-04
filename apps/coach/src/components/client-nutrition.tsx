@@ -17,7 +17,7 @@ import {
   Text,
   TextField,
 } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import type { Client } from '@/lib/clients';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
@@ -616,7 +616,7 @@ const styles = themed(() => ({
   },
   weekKcal: {
     ...Tabular,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
   },
   mealHeader: {
     flexDirection: 'row',

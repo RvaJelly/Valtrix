@@ -6,7 +6,7 @@ import { SettingsPage } from '@/components/settings-parts';
 import { StickyFooter } from '@/components/sticky-footer';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Group, IconTile, ListRow, Section, Text, TextField, Toggle } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, themed } from '@/constants/theme';
 import type { Profile } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
@@ -392,7 +392,7 @@ const styles = themed(() => ({
     backgroundColor: Colors.text,
   },
   chipText: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.text,
   },
   locationButtons: {

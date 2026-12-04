@@ -23,7 +23,7 @@ import { Avatar } from '@/components/avatar';
 import { ReelCard } from '@/components/reel-card';
 import { PersonMenu } from '@/components/report-sheet';
 import { IconButton, Notice, Skeleton, Text } from '@/components/ui';
-import { BRAND, Colors, Fonts, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { BRAND, Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import {
   callLabel,
@@ -839,7 +839,7 @@ const styles = themed(() => ({
   },
   day: {
     ...Type.footnote,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.textSecondary,
     backgroundColor: Colors.surface,
     paddingHorizontal: Spacing.three,
@@ -906,7 +906,7 @@ const styles = themed(() => ({
   },
   time: {
     ...Tabular,
-    fontFamily: Fonts.text,
+    ...fontOf('text'),
     color: Colors.textSecondary,
     fontSize: 11,
     lineHeight: 14,
@@ -935,7 +935,7 @@ const styles = themed(() => ({
   },
   callText: {
     ...Type.footnote,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.text,
   },
   callTime: {

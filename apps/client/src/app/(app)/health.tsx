@@ -17,7 +17,7 @@ import {
   TextField,
   useDelayed,
 } from '@/components/ui';
-import { Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
@@ -309,7 +309,7 @@ export default function Health() {
               Platform.OS === 'web' && { cursor: 'pointer' },
               pressed && { opacity: 0.6 },
             ]}>
-            <Text variant="callout" tone="danger" style={{ fontFamily: Fonts.textMedium }}>
+            <Text variant="callout" tone="danger" style={{ ...fontOf('textMedium') }}>
               {removing ? 'Removing…' : 'Remove my answers'}
             </Text>
           </Pressable>
@@ -363,7 +363,7 @@ function YesNo({
                 <Text
                   variant="callout"
                   tone={selected ? 'primary' : 'secondary'}
-                  style={{ fontFamily: selected ? Fonts.textSemi : Fonts.textMedium }}>
+                  style={{ ...fontOf(selected ? 'textSemi' : 'textMedium') }}>
                   {word}
                 </Text>
               </View>

@@ -6,7 +6,7 @@ import { Chips } from '@/components/chips';
 import { LineChart } from '@/components/line-chart';
 import { PhotoViewer } from '@/components/photo-viewer';
 import { Body, Button, ErrorText, Notice, Skeleton, Text, TextField, useDelayed } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { useClientData } from '@/lib/client-data';
 import type { Client } from '@/lib/clients';
 import { dayMonth } from '@/lib/days';
@@ -579,7 +579,7 @@ const styles = themed(() => ({
   change: {
     ...Type.callout,
     ...Tabular,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.text,
   },
   table: {
@@ -602,7 +602,7 @@ const styles = themed(() => ({
   },
   tableName: {
     ...Type.callout,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.text,
   },
   tableDay: {
@@ -612,7 +612,7 @@ const styles = themed(() => ({
   tableValue: {
     ...Type.callout,
     ...Tabular,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
     color: Colors.text,
     minWidth: 76,
     textAlign: align('end'),
@@ -665,7 +665,7 @@ const styles = themed(() => ({
   },
   worry: {
     color: Colors.danger,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
   },
   answerText: {
     ...Type.callout,
@@ -680,7 +680,7 @@ const styles = themed(() => ({
   },
   replyLabel: {
     ...Type.footnote,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.textSecondary,
   },
   replyInput: {

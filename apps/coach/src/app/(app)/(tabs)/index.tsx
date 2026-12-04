@@ -43,7 +43,7 @@ import {
   type IconName,
 } from '@/components/ui';
 import { GhostNote } from '@/components/visibility';
-import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { coachAccess, freeDaysLeft, STORE_BUILD, trialLeft } from '@/lib/access';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
@@ -1094,7 +1094,7 @@ const styles = themed(() => ({
     backgroundColor: Colors.tint,
   },
   shortcutLabel: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     textAlign: 'center',
   },
 }));

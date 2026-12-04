@@ -1,7 +1,7 @@
 import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 import type { CHECK_IN_QUESTIONS } from '@/lib/progress';
 
@@ -82,7 +82,7 @@ const styles = themed(() => ({
   word: {
     fontSize: 11,
     lineHeight: 14,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     textAlign: 'center',
   },
 }));

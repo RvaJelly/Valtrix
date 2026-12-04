@@ -28,7 +28,8 @@ module.exports = defineConfig([
     },
   },
   {
-    // Warnings until the freeze, errors after it (DESIGN 10.2, 14).
+    // Warnings until the freeze, errors after it (DESIGN 10.2, 14). The fonts' rules are errors already: neither app
+    // has a place left that they report (PLAN M03b).
     files: scope.files,
     ignores: scope.ignores(module.path),
     plugins: { voltrix },
@@ -38,7 +39,8 @@ module.exports = defineConfig([
       'voltrix/no-concat-text': 'warn',
       'voltrix/no-top-level-t': 'warn',
       'voltrix/no-physical-sides': 'warn',
-      'voltrix/no-static-fonts': 'warn',
+      'voltrix/no-static-fonts': 'error',
+      'voltrix/font-with-weight': 'error',
     },
   },
 ]);

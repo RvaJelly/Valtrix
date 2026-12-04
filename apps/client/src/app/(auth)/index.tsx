@@ -8,7 +8,7 @@ import { InvitePaste } from '@/components/invite-paste';
 import { Logo } from '@/components/logo';
 import { Button, Card, IconTile, Notice, Text, TextLink } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
-import { Colors, Fonts, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Spacing, Tabular, themed } from '@/constants/theme';
 import { formatCode } from '@/lib/invite-code';
 import { BROKEN_INVITE } from '@/lib/invite-link';
 import { dismissBrokenInvite, savePendingInvite, usePendingInvite } from '@/lib/pending-invite';
@@ -253,7 +253,7 @@ const styles = themed(() => ({
   },
   code: {
     ...Tabular,
-    fontFamily: Fonts.displaySemi,
+    ...fontOf('displaySemi'),
     fontSize: 22,
     lineHeight: 28,
     letterSpacing: 1.5,
@@ -276,7 +276,7 @@ const styles = themed(() => ({
   },
   number: {
     width: 32,
-    fontFamily: Fonts.displaySemi,
+    ...fontOf('displaySemi'),
     fontSize: 15,
     lineHeight: 22,
     color: Colors.textTertiary,

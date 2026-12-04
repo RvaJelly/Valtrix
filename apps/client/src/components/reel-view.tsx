@@ -14,7 +14,7 @@ import {
 import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
-import { BRAND, Fonts, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
+import { BRAND, fontOf, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { authorName, mediaUrl, timeAgo, type Reel } from '@/lib/posts';
@@ -245,7 +245,7 @@ const styles = themed(() => ({
   },
   count: {
     color: BRAND.white,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     ...Tabular,
   },
   info: {
@@ -264,7 +264,7 @@ const styles = themed(() => ({
   name: {
     flexShrink: 1,
     color: BRAND.white,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
   },
   time: {
     color: withAlpha(BRAND.white, 0.7),

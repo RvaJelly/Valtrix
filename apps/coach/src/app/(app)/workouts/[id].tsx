@@ -23,7 +23,7 @@ import {
   TextField,
 } from '@/components/ui';
 import { WorkoutVideo } from '@/components/workout-video';
-import { Colors, Fonts, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Spacing, Tabular, themed } from '@/constants/theme';
 import { confirm, notice } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
@@ -665,7 +665,7 @@ const styles = themed(() => ({
   number: {
     ...Tabular,
     width: 28,
-    fontFamily: Fonts.displaySemi,
+    ...fontOf('displaySemi'),
   },
   // Two fields side by side; their boxes line up even when one label takes two lines.
   pair: {

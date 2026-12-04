@@ -6,7 +6,7 @@ import { LtrOnly } from '@/components/dir';
 import { Logo } from '@/components/logo';
 import { Button, Text } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
-import { Colors, Fonts, Layout, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Spacing, themed } from '@/constants/theme';
 import { STORE_BUILD, TRIAL_DAYS } from '@/lib/access';
 
 const HIGHLIGHTS = [
@@ -123,7 +123,7 @@ const styles = themed(() => ({
   },
   number: {
     width: 32,
-    fontFamily: Fonts.displaySemi,
+    ...fontOf('displaySemi'),
     fontSize: 15,
     lineHeight: 22,
     color: Colors.textTertiary,

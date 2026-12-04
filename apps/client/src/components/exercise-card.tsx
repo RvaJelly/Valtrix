@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'rea
 import { PlanVideo } from '@/components/plan-video';
 import { Sheet } from '@/components/sheet';
 import { Body, Button, IconButton, StatusPill, Text } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, Type, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { newId } from '@/lib/chat';
 import { haptic } from '@/lib/haptics';
 import { dayMonth } from '@/lib/days';
@@ -134,7 +134,7 @@ function ExerciseCardView({ exercise, index, unit, locked, current, onChange, on
         ) : null}
       </View>
       <View style={{ gap: 2 }}>
-        <Text variant="callout" style={{ fontFamily: Fonts.textMedium }}>
+        <Text variant="callout" style={{ ...fontOf('textMedium') }}>
           {targetLine(exercise, unit)}
         </Text>
         <Text variant="footnote" tone="secondary">
@@ -289,7 +289,7 @@ function CurrentSet({
   const fields = inputProps(props);
   return (
     <View style={styles.current}>
-      <Text variant="footnote" tone="secondary" style={{ fontFamily: Fonts.textMedium }}>
+      <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
         Set {number} of {of}
       </Text>
       <Stepper
@@ -407,7 +407,7 @@ function SetRow({ locked, newBest, ...props }: SetProps & { locked: boolean; new
         <Text
           variant="callout"
           tone={set.done ? 'secondary' : 'primary'}
-          style={[styles.setColumn, Tabular, { textAlign: 'center', fontFamily: Fonts.textMedium }]}>
+          style={[styles.setColumn, Tabular, { textAlign: 'center', ...fontOf('textMedium') }]}>
           {number}
         </Text>
         <TextInput
@@ -484,7 +484,7 @@ const styles = themed(() => ({
   },
   numberText: {
     ...Tabular,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
   },
   sets: {
     gap: Spacing.one,
@@ -596,7 +596,7 @@ const styles = themed(() => ({
     flex: 1,
     minWidth: 0,
     height: 56,
-    fontFamily: Fonts.displaySemi,
+    ...fontOf('displaySemi'),
     fontSize: 30,
     color: Colors.text,
     textAlign: 'center',

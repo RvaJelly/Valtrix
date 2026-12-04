@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { View } from 'react-native';
 
 import { Text } from '@/components/ui';
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors, fontOf } from '@/constants/theme';
 
 export function initialsOf(name: string | null | undefined) {
   const parts = (name ?? '').trim().split(/\s+/).filter(Boolean);
@@ -36,7 +36,7 @@ export function Avatar({ url, name, size = 56 }: { url?: string | null; name?: s
         maxFontSizeMultiplier={1}
         style={{
           color: Colors.text,
-          fontFamily: Fonts.textSemi,
+          ...fontOf('textSemi'),
           fontSize: Math.round(size * 0.38),
           letterSpacing: 0.5,
         }}>

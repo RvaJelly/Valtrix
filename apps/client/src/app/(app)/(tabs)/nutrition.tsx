@@ -21,7 +21,7 @@ import {
   useDelayed,
   type IconName,
 } from '@/components/ui';
-import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import {
   dayKey,
   dayTitle,
@@ -365,7 +365,7 @@ function MealCard({
           {label}
         </Text>
         {entries.length ? (
-          <Text variant="footnote" style={[Tabular, { fontFamily: Fonts.textSemi }]}>
+          <Text variant="footnote" style={[Tabular, { ...fontOf('textSemi') }]}>
             {formatKcal(kcal)}
           </Text>
         ) : null}
@@ -398,7 +398,7 @@ function MealCard({
             pressed && { backgroundColor: Colors.tint },
           ]}>
           <Ionicons name="add" size={20} color={Colors.text} />
-          <Text variant="callout" style={{ fontFamily: Fonts.textSemi }}>
+          <Text variant="callout" style={{ ...fontOf('textSemi') }}>
             Add food
           </Text>
         </Pressable>
@@ -449,7 +449,7 @@ function PlanCard({ plan, open, onToggle }: { plan: NutritionPlan; open: boolean
       {open && hasMore
         ? parts.map((part, i) => (
             <View key={i} style={[styles.planPart, i < parts.length - 1 && styles.planLine]}>
-              <Text variant="footnote" tone="secondary" style={{ fontFamily: Fonts.textMedium }}>
+              <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
                 {part.name}
               </Text>
               {part.text ? <Text variant="callout">{part.text}</Text> : null}

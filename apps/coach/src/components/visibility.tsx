@@ -4,7 +4,7 @@ import { Platform, Pressable, View } from 'react-native';
 
 import { useToast } from '@/components/toast';
 import { ErrorText, Group, IconTile, ListRow, Text, Toggle } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
@@ -108,7 +108,7 @@ export function GhostNote() {
       ]}>
       <Ionicons name="eye-off-outline" size={16} color={Colors.textSecondary} />
       <Text variant="footnote" tone="secondary" style={styles.words}>
-        <Text variant="footnote" style={{ fontFamily: Fonts.textMedium }}>
+        <Text variant="footnote" style={{ ...fontOf('textMedium') }}>
           Ghost mode on.
         </Text>{' '}
         You’re out of the Trainers list.

@@ -24,7 +24,7 @@ import {
   TextLink,
 } from '@/components/ui';
 import { TrainerFootnote, VerifiedBadge } from '@/components/verified-badge';
-import { BRAND, Colors, Fonts, Layout, Radius, Spacing, themed, withAlpha } from '@/constants/theme';
+import { BRAND, Colors, fontOf, Layout, Radius, Spacing, themed, withAlpha } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
@@ -381,7 +381,7 @@ export default function TrainerProfile() {
             <View style={styles.wrap}>
               {trainer.specialties.map((sp) => (
                 <View key={sp} style={styles.chip}>
-                  <Text variant="footnote" style={{ fontFamily: Fonts.textMedium }}>
+                  <Text variant="footnote" style={{ ...fontOf('textMedium') }}>
                     {sp}
                   </Text>
                 </View>

@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { LanguageList } from '@/components/language-list';
 import { SettingsPage } from '@/components/settings-parts';
 import { Notice, Text } from '@/components/ui';
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors, fontOf } from '@/constants/theme';
 import { T, useI18n } from '@/i18n';
 
 // Settings › Language (design-worldwide §2.3): the picker's list. A row switches at once and is saved; the open
@@ -23,7 +23,7 @@ export default function LanguageSettings() {
                 <Text
                   accessibilityRole="link"
                   onPress={() => router.push('/settings/help')}
-                  style={{ color: Colors.accentText, fontFamily: Fonts.textMedium }}>
+                  style={{ color: Colors.accentText, ...fontOf('textMedium') }}>
                   {chunk}
                 </Text>
               ),

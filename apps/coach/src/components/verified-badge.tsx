@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { Sheet } from '@/components/sheet';
 import { Button, Text } from '@/components/ui';
-import { Colors, Fonts, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Spacing, themed } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { supabase } from '@/lib/supabase';
@@ -115,7 +115,7 @@ export function VerifiedBadge({ id }: { id: string | null | undefined }) {
         style={({ pressed }) => [styles.badge, pressed && { opacity: 0.6 }]}
         testID="verified-badge">
         <Ionicons name="shield-checkmark" size={16} color={Colors.textSecondary} />
-        <Text variant="footnote" tone="secondary" style={{ fontFamily: Fonts.textMedium }}>
+        <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
           Verified
         </Text>
       </Pressable>

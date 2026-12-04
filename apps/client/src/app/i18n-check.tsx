@@ -1,7 +1,8 @@
 // The on-device format checks (design-worldwide 12.2, PLAN F5), in test builds only: every golden vector of
 // generated/checks.json (F1b's golden.json: English in ZA as today's code wrote it, and other locales, zones and digit
 // systems as Node's Intl wrote them) through this app's own formatters on this phone's engine, with pass or fail for
-// each, and the zone checks behind zoneWorks() (4.7). A vector whose language this build does not have is not run.
+// each, and the zone checks behind zoneWorks() (4.7). A vector's format pack is its language's in this build, else the
+// one checks.json carries for it (a test build carries every one its prefs name); a vector with neither is not run.
 // It renders nothing unless EXPO_PUBLIC_I18N_PSEUDO is 1, the builds that have checks.json. The same file in both apps.
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -26,7 +27,7 @@ type Vector = {
   expected: unknown;
   match: 'exact' | 'spaces';
 };
-type Checks = { prefs: Record<string, FormatPrefs>; vectors: Vector[] };
+type Checks = { prefs: Record<string, FormatPrefs>; vectors: Vector[]; packs?: Record<string, FormatPack> };
 type State = 'pass' | 'fail' | 'notRun';
 type Result = { id: string; prefs: string; call: string; state: State; expected: string; got: string };
 
@@ -72,7 +73,7 @@ async function runChecks(checks: Checks): Promise<Result[]> {
   for (const prefs of Object.values(checks.prefs)) {
     if (packs.has(prefs.locale)) continue;
     const bundle = await loadLanguage(prefs.locale);
-    packs.set(prefs.locale, (bundle?.format as FormatPack | undefined) ?? null);
+    packs.set(prefs.locale, (bundle?.format as FormatPack | undefined) ?? checks.packs?.[prefs.locale] ?? null);
   }
   const made = new Map<string, Formatters>();
   return checks.vectors.map((v) => {

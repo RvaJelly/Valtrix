@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 
 import { PushAskHost, PushNotes } from '@/components/push-ask';
-import { Colors, Fonts, Layout } from '@/constants/theme';
+import { Colors, fontOf, Layout } from '@/constants/theme';
 import { t } from '@/i18n';
 import { useFresh } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
@@ -42,7 +42,7 @@ export default function AppLayout() {
             screenOptions={{
               headerStyle: { backgroundColor: Colors.background },
               headerTintColor: Colors.text,
-              headerTitleStyle: { fontFamily: Fonts.textSemi, fontSize: 17 },
+              headerTitleStyle: { ...fontOf('textSemi'), fontSize: 17 },
               headerShadowVisible: false,
               headerBackButtonDisplayMode: 'minimal',
               // Screen readers say "Back", not "(tabs), back" (the tabs group's name). The (tabs)

@@ -22,7 +22,7 @@ import {
   TextField,
   useDelayed,
 } from '@/components/ui';
-import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
 import { dayMonth } from '@/lib/days';
@@ -429,7 +429,7 @@ function MeasurementsSection({
                   <Text variant="footnote" tone="secondary" numberOfLines={1}>
                     {label}
                   </Text>
-                  <Text variant="rowTitle" style={[Tabular, { fontFamily: Fonts.textSemi }]} numberOfLines={1}>
+                  <Text variant="rowTitle" style={[Tabular, { ...fontOf('textSemi') }]} numberOfLines={1}>
                     {formatLength(latest, lengths).replace(/ (?=\S+$)/, '\u00a0')}
                   </Text>
                   {change !== null ? (
@@ -677,7 +677,7 @@ function CheckInSection({ checkIns }: { checkIns: CheckIn[] }) {
       )}
       {replies.map((r) => (
         <Text key={`${r.trainer_id}-${r.updated_at}`} variant="callout" numberOfLines={3}>
-          <Text style={{ fontFamily: Fonts.textSemi }}>{r.trainer_name}:</Text> {r.body}
+          <Text style={{ ...fontOf('textSemi') }}>{r.trainer_name}:</Text> {r.body}
         </Text>
       ))}
       {checkIns.length ? (

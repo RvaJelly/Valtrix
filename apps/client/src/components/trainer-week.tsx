@@ -4,7 +4,7 @@ import { Platform, Pressable, useWindowDimensions, View } from 'react-native';
 
 import { DirIcon } from '@/components/dir';
 import { Card, IconButton, IconTile, Notice, Section, segmentOn, Skeleton, Text, useDelayed } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { dayMonth, longDate, weekdayLong, weekdayShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { loadBookingInfo } from '@/lib/booking';
@@ -275,14 +275,14 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
                     <Text
                       variant="footnote"
                       tone={selected ? 'primary' : quiet ? 'tertiary' : 'secondary'}
-                      style={{ fontFamily: Fonts.textMedium }}
+                      style={{ ...fontOf('textMedium') }}
                       maxFontSizeMultiplier={1.3}>
                       {weekdayShort(date)}
                     </Text>
                     <Text
                       variant="callout"
                       tone={quiet && !selected ? 'tertiary' : 'primary'}
-                      style={[Tabular, { fontFamily: selected ? Fonts.textSemi : Fonts.textMedium }]}
+                      style={[Tabular, { ...fontOf(selected ? 'textSemi' : 'textMedium') }]}
                       maxFontSizeMultiplier={1.3}>
                       {date.getDate()}
                     </Text>
@@ -398,7 +398,7 @@ function BlockRow({ block, now, onBook }: { block: Block; now: number; onBook?: 
       </View>
       {onBook ? (
         <View style={styles.bookLink}>
-          <Text variant="footnote" style={{ fontFamily: Fonts.textMedium }}>
+          <Text variant="footnote" style={{ ...fontOf('textMedium') }}>
             Book
           </Text>
           <DirIcon name="chevron-forward" size={14} color={Colors.textTertiary} />

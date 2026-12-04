@@ -21,7 +21,7 @@ import { LikersSheet } from '@/components/likers-sheet';
 import { PostMenu } from '@/components/post-menu';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
-import { BRAND, Fonts, Spacing, themed, withAlpha } from '@/constants/theme';
+import { BRAND, fontOf, Spacing, themed, withAlpha } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
 import {
@@ -483,7 +483,7 @@ const styles = themed(() => ({
   name: {
     flexShrink: 1,
     color: BRAND.white,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
   },
   time: {
     color: withAlpha(BRAND.white, 0.7),
@@ -522,6 +522,6 @@ const styles = themed(() => ({
   },
   likesText: {
     color: BRAND.white,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
   },
 }));

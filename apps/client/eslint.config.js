@@ -38,7 +38,7 @@ module.exports = defineConfig([
       'voltrix/no-plural-ternary': 'warn',
       'voltrix/no-concat-text': 'warn',
       'voltrix/no-top-level-t': 'warn',
-      'voltrix/no-physical-sides': 'warn',
+      'voltrix/no-physical-sides': 'error',
       'voltrix/no-static-fonts': 'error',
       'voltrix/font-with-weight': 'error',
     },

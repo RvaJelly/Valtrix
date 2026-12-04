@@ -392,7 +392,10 @@ Changed files are inside each Owns list, with these decisions:
 Started 2026-12-04. The train base is the `worldwide` commit that adds this section, right after 3e64a94 (Train 0
 complete: waves 0.1 to 0.3 and their follow-ups M02, M03a to M03e). Packages, two at a time: X1, X2, X3, X4, X5, V1,
 V2, W1, each on `worldwide-<id>` from the train base, each reading this section, "Notes for Train 1" and every bullet
-above that names it. CI runs the gate with `--strict` from here on (`WORLDWIDE_GATE_STRICT=1`).
+above that names it. CI runs the gate with `--strict` from here on: the repository variable cannot be set from the
+conductor's session (GitHub's Actions settings are out of its reach), so `worldwide-checks.yml` now runs `--strict`
+unless `WORLDWIDE_GATE_STRICT` is `0`. That change is the commit after this section's, and the train base is that
+commit.
 
 ### Ownership check
 

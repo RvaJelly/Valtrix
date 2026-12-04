@@ -45,7 +45,7 @@ export const contract = {
           platform: 'ios',
           accepted_at: f.dbNow,
           checks: { age: true, terms: true, health: true },
-          locale: 'ar-XB',
+          locale: 'zu',
           shown: 'english',
         },
       }),

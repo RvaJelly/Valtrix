@@ -3,8 +3,9 @@ import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, 
 import { AppState, Platform } from 'react-native';
 
 import { TERMS_VERSION } from '@/components/legal/legal-content';
-import { languageOf, locale } from '@/i18n';
+import { accountLocale, languageOf, locale, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
+import { dateText } from '@/lib/format';
 import { supabase } from '@/lib/supabase';
 
 // The Terms everyone accepts before they use the app (the same file in Voltrix and Voltrix Coach).
@@ -31,13 +32,21 @@ export type CheckId = 'age' | 'terms' | 'health';
 export type TermsChecks = Record<CheckId, boolean>;
 type DevicePlatform = 'ios' | 'android' | 'web' | 'other';
 
-// What the database is sent: the same object at sign-up and in accept_terms(p_terms).
+// How the short legal texts showed on the acceptance screen (design-worldwide 8.2): 'english' (in English, the app's
+// language or under a translated note) or 'summary' (a checked translation, marked as a summary).
+export type ShownAs = 'english' | 'summary';
+
+// What the database is sent: the same object at sign-up and in accept_terms(p_terms). locale: the app language the
+// person accepted in (never a pseudo-locale); shown: how the short texts showed. The record of the acceptance keeps
+// both (terms_acceptances.locale and shown); a record an older build saved on the phone has neither.
 export type TermsPayload = {
   version: string;
   app: AppId;
   checks: TermsChecks;
   platform: DevicePlatform;
   accepted_at: string;
+  locale?: string;
+  shown?: ShownAs;
 };
 
 // A record waiting to be sent for one account. since: when the first unsent acceptance of this version
@@ -51,6 +60,8 @@ type Pending = {
   app: AppId;
   platform: DevicePlatform;
   checks: TermsChecks;
+  locale?: string;
+  shown?: ShownAs;
   olderDb?: boolean;
   early?: boolean;
 };
@@ -69,6 +80,24 @@ export function shortDisplay(): ShortDisplay {
   const code = locale();
   if (code === 'en') return 'app';
   return languageOf(code)?.legalShort === 'summary' ? 'summary' : 'english';
+}
+
+// How the short texts showed when the person last ticked the boxes: the acceptance screen notes it as it accepts
+// (it knows whether the person chose the English over the summary), else what the app language shows.
+let shownLast: ShownAs | null = null;
+
+export function noteShown(shown: ShownAs) {
+  shownLast = shown;
+}
+
+function shownNow(): ShownAs {
+  return shownLast ?? (shortDisplay() === 'summary' ? 'summary' : 'english');
+}
+
+// The app language and how the short texts showed, for an acceptance made now.
+function madeIn(): { locale?: string; shown: ShownAs } {
+  const code = accountLocale();
+  return code ? { locale: code, shown: shownNow() } : { shown: shownNow() };
 }
 
 // 'update': this build is older than the current version. 'accept': show the acceptance screen.
@@ -91,30 +120,17 @@ export const SIGN_UP_TICKS_MS = 15 * 60_000;
 const VERSION = /^[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z]?$/;
 // accept_terms()'s answer for a version the server hasn't published yet.
 const NOT_PUBLISHED = 'VT001';
-const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
 
 const platformName = (): DevicePlatform =>
   Platform.OS === 'ios' || Platform.OS === 'android' || Platform.OS === 'web' ? Platform.OS : 'other';
 
-// '2026-10-11' as '11 October 2026' (a second version on the same day: '11 October 2026 (b)').
+// A version, '2026-10-13', as the day it takes effect in the app language ('Tuesday 13 October 2026'); a second
+// version on the same day with its letter ('Tuesday 13 October 2026 (b)').
 export function versionDate(version: string) {
-  const m = /^([0-9]{4})-([0-9]{2})-([0-9]{2})([a-z]?)$/.exec(version);
-  const month = m ? MONTHS[Number(m[2]) - 1] : undefined;
-  if (!m || !month) return version;
-  return `${Number(m[3])} ${month} ${m[1]}${m[4] ? ` (${m[4]})` : ''}`;
+  const m = /^([0-9]{4}-[0-9]{2}-[0-9]{2})([a-z]?)$/.exec(version);
+  if (!m) return version;
+  const day = dateText(m[1], 'full');
+  return m[2] ? t('legal.chrome.versionLetter', { date: day, letter: m[2] }) : day;
 }
 
 // A sign-up's acceptance, made when its boxes are ticked.
@@ -125,6 +141,7 @@ export function termsPayload(app: AppId, at: Date): TermsPayload {
     checks: { ...ALL_TICKED },
     platform: platformName(),
     accepted_at: at.toISOString(),
+    ...madeIn(),
   };
 }
 
@@ -143,7 +160,9 @@ function isPending(x: unknown): x is Pending {
     !Number.isNaN(Date.parse(a.acceptedAt)) &&
     (a.app === 'coach' || a.app === 'client') &&
     (a.platform === 'ios' || a.platform === 'android' || a.platform === 'web' || a.platform === 'other') &&
-    allTicked(a.checks)
+    allTicked(a.checks) &&
+    (a.locale === undefined || typeof a.locale === 'string') &&
+    (a.shown === undefined || a.shown === 'english' || a.shown === 'summary')
   );
 }
 
@@ -161,7 +180,16 @@ function writeJson(key: string, value: unknown) {
 }
 
 function payloadOf(p: Pending): TermsPayload {
-  return { version: p.version, app: p.app, checks: p.checks, platform: p.platform, accepted_at: p.acceptedAt };
+  const payload: TermsPayload = {
+    version: p.version,
+    app: p.app,
+    checks: p.checks,
+    platform: p.platform,
+    accepted_at: p.acceptedAt,
+  };
+  if (p.locale) payload.locale = p.locale;
+  if (p.shown) payload.shown = p.shown;
+  return payload;
 }
 
 // Sends one waiting record. 'done': recorded (with the account's newest version); 'missing': the
@@ -452,6 +480,7 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
         app,
         platform: platformName(),
         checks: { ...ALL_TICKED },
+        ...madeIn(),
         olderDb: earlier?.olderDb,
         early: earlier?.early,
       };
@@ -479,6 +508,8 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
           app: payload.app,
           platform: payload.platform,
           checks: { ...ALL_TICKED },
+          ...(payload.locale ? { locale: payload.locale } : {}),
+          ...(payload.shown ? { shown: payload.shown } : {}),
         },
       ]);
       // Signed in straight away (no email to confirm): send it now.

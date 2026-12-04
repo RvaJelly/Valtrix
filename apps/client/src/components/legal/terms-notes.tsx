@@ -5,13 +5,13 @@ import { LegalReader } from '@/components/legal/legal-reader';
 import { Text } from '@/components/ui';
 import { Colors, fontOf, Spacing } from '@/constants/theme';
 import { T, t } from '@/i18n';
-import { dayMonth } from '@/lib/format';
+import { dateText } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import { useTerms, versionDate } from '@/lib/terms';
 
-// '11 October 2026'.
+// A day with its weekday and year in the app language, as the version is shown: 'Sunday 11 October 2026'.
 export function fullDate(d: Date) {
-  return `${dayMonth(d)} ${d.getFullYear()}`;
+  return dateText(d, 'full');
 }
 
 // A date that never breaks across two lines.

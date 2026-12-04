@@ -28,7 +28,7 @@ import { t, type Key } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
-import { fillApp, useTerms, versionDate, type CheckId, type TermsChecks } from '@/lib/terms';
+import { fillApp, noteShown, useTerms, versionDate, type CheckId, type TermsChecks } from '@/lib/terms';
 
 const DOC_ICONS: Record<ReaderDoc, IconName> = {
   terms: 'document-text-outline',
@@ -157,6 +157,8 @@ export function TermsGate({
     terms.accepted.version < TERMS_VERSION;
   async function accept() {
     if (!all || busy) return;
+    // The record of the acceptance keeps how the short texts showed (design-worldwide 8.2).
+    noteShown(short.shown);
     if (onAccept) {
       haptic.success();
       onAccept(checks);

@@ -93,7 +93,19 @@ export function firstDifference(a, b) {
 
 const dialogsText = (d) => d.map((x) => `${x.type}: ${x.message}`).join('\n');
 
-// Compares one screen's English with what it was; returns failures.
+// Bidi marks, which change no word: LRM, RLM, ALM (U+200E, U+200F, U+061C), the embeddings and overrides (U+202A to
+// U+202E) and the isolates (U+2066 to U+2069).
+const BIDI_MARKS = /[‎‏؜‪-‮⁦-⁩]/g;
+const withoutMarks = (s) => (s ?? '').replace(BIDI_MARKS, '');
+
+// Compares one screen's English with what it was; returns failures. The text, the dialogs and the accessibility tree
+// each fail on a difference the package's listed changes do not explain (english-text, english-dialogs,
+// english-accessibility). The pixels are compared, and a difference fails as english-pixels, unless the screen's
+// words changed (its text, dialogs or accessibility tree differ from before once bidi marks are left out: a listed
+// change of visible words, or an unlisted one that fails above) or an entry of kind `pixels` names the screen. So a
+// listed change that keeps the words, an `assembled` sentence or marks only, cannot hide a pixel change: a change that
+// moves pixels lists a `pixels` entry for the screen too. `pixels: false` (--train, whose snapshots hold no
+// screenshots) compares no pixels.
 export function compareEnglish(was, now, changes, { pixels = true } = {}) {
   const mine = changes.filter((c) => c.app === now.app && c.screen === now.name);
   const out = [];
@@ -105,9 +117,11 @@ export function compareEnglish(was, now, changes, { pixels = true } = {}) {
   for (const [what, a, b] of parts) {
     if (!explained(a ?? '', b ?? '', mine)) out.push({ check: `english-${what}`, element: now.name, detail: firstDifference(a ?? '', b ?? '') });
   }
-  if (pixels && was.png && now.png) {
+  const words = parts.some(([, a, b]) => withoutMarks(a) !== withoutMarks(b));
+  const listed = mine.some((c) => c.kind === 'pixels');
+  if (pixels && was.png && now.png && !words && !listed) {
     const cmp = comparePng(was.png, now.png);
-    if (!cmp.same && !mine.length) out.push({ check: 'english-pixels', element: now.name, detail: cmp.detail });
+    if (!cmp.same) out.push({ check: 'english-pixels', element: now.name, detail: cmp.detail });
   }
   return out;
 }

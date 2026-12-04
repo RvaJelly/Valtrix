@@ -4,7 +4,9 @@
 //   node e2e/run.mjs export                 build the apps for the harness (cached by the hash of their inputs)
 //   node e2e/run.mjs smoke                  start, sign in, every tab, languages; both apps
 //   node e2e/run.mjs sweep                  every screen x locales x widths, checked and recorded
-//   node e2e/run.mjs english --base <sha>   the English of every screen against the base commit's
+//   node e2e/run.mjs english --base <sha>   the English of every screen against the base commit's: text, dialogs and
+//                                           accessibility tree, and pixels unless the screen's words changed (bidi
+//                                           marks left out) or a `pixels` entry names the screen
 //   node e2e/run.mjs english --train [ids]  the English of every screen against snapshots/en, with those packages' changes
 //                                           (no ids: those whose english-changes file changed since snapshots/en was committed)
 //   node e2e/run.mjs english --write        writes snapshots/en (the conductor)

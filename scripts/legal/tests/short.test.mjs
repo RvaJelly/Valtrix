@@ -96,3 +96,22 @@ test('a change to the content shows in short.json, and a subscription line witho
   json.SUBSCRIPTION_LINES.push({ text: 'One more line.', when: 'always' });
   assert.throws(() => buildShort(json), /give each line its id in SUBSCRIPTION_IDS/);
 });
+
+// The screens that show the short texts by key, the same file in both apps (the Voltrix Coach subscription lines are
+// on its Subscribe screen, components/subscribe-view.tsx, which the extraction of that screen moves to keys).
+const SHOWN_IN = {
+  accept: 'components/legal/terms-gate.tsx',
+  whatsChanged: 'components/legal/terms-gate.tsx',
+  community: 'components/community-rules.tsx',
+};
+
+test('the acceptance screen and the short Community Rules show every one of their texts by its key', () => {
+  for (const appName of ['coach', 'client']) {
+    for (const id of Object.keys(short)) {
+      const file = SHOWN_IN[id.split('.')[0]];
+      if (!file) continue;
+      const source = readFileSync(join(REPO_ROOT, 'apps', appName, 'src', file), 'utf8');
+      assert.ok(source.includes(`'legal.short.${id}'`), `${appName} ${file} shows legal.short.${id}`);
+    }
+  }
+});

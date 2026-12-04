@@ -3,6 +3,7 @@ import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, 
 import { AppState, Platform } from 'react-native';
 
 import { TERMS_VERSION } from '@/components/legal/legal-content';
+import { languageOf, locale } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 
@@ -57,6 +58,18 @@ type Pending = {
 // The acceptance the person can see in Settings. recorded: the database has it. early: it waits for the
 // server to publish its version (not for a connection).
 export type AcceptedInfo = { version: string; at: Date; recorded: boolean; early: boolean };
+
+// How the short legal texts (the acceptance screen, What's changed, the Community Rules' short version) show in the
+// app language (design-worldwide 8.2): 'app' in English, the app language; 'english' in another language until a
+// native speaker has checked its translation (the English under a translated note); 'summary' once one has (the
+// translation, marked as a summary, with the English a tap away).
+export type ShortDisplay = 'app' | 'english' | 'summary';
+
+export function shortDisplay(): ShortDisplay {
+  const code = locale();
+  if (code === 'en') return 'app';
+  return languageOf(code)?.legalShort === 'summary' ? 'summary' : 'english';
+}
 
 // 'update': this build is older than the current version. 'accept': show the acceptance screen.
 // 'in': carry on (signed in and accepted). 'out': signed out (Welcome, sign-in and sign-up).
@@ -511,7 +524,7 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
 
 export function useTerms() {
   const value = use(TermsContext);
-  if (!value) throw new Error('useTerms must be used inside TermsProvider');
+  if (!value) throw new Error('useTerms must be used inside TermsProvider'); // i18n-ignore: a mistake in the code, for developers
   return value;
 }
 

@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { LegalReader } from '@/components/legal/legal-reader';
 import { Text } from '@/components/ui';
 import { Colors, fontOf, Spacing } from '@/constants/theme';
+import { T, t } from '@/i18n';
 import { dayMonth } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import { useTerms, versionDate } from '@/lib/terms';
@@ -24,15 +25,22 @@ export function TermsAcceptedLine({ version }: { version: string }) {
     <View style={{ flexDirection: 'row', gap: Spacing.two, alignItems: 'flex-start' }} testID="terms-accepted-line">
       <Ionicons name="checkmark-circle-outline" size={16} color={Colors.textSecondary} style={{ marginTop: 1 }} />
       <Text variant="footnote" tone="secondary" style={{ flex: 1 }}>
-        You accepted the Terms, the version of {keep(versionDate(version))}.{' '}
-        <Text
-          tone="primary"
-          accessibilityRole="link"
-          onPress={() => setOpen(true)}
-          testID="terms-read-again"
-          style={{ ...fontOf('textMedium'), textDecorationLine: 'underline' }}>
-          Read them again
-        </Text>
+        <T
+          k="legal.chrome.notes.acceptedAtSignUp"
+          args={{ version: keep(versionDate(version)) }}
+          tags={{
+            link: (words) => (
+              <Text
+                tone="primary"
+                accessibilityRole="link"
+                onPress={() => setOpen(true)}
+                testID="terms-read-again"
+                style={{ ...fontOf('textMedium'), textDecorationLine: 'underline' }}>
+                {words}
+              </Text>
+            ),
+          }}
+        />
       </Text>
       <LegalReader doc={open ? 'terms' : null} onClose={() => setOpen(false)} />
     </View>
@@ -43,14 +51,14 @@ export function TermsAcceptedLine({ version }: { version: string }) {
 export function TermsAcceptedNote() {
   const { accepted } = useTerms();
   if (!accepted) return null;
+  const args = { version: keep(versionDate(accepted.version)), date: keep(fullDate(accepted.at)) };
   return (
     <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} testID="terms-accepted-note">
-      You accepted the version of {keep(versionDate(accepted.version))} on {keep(fullDate(accepted.at))}.
       {accepted.recorded
-        ? ''
+        ? t('legal.chrome.notes.accepted', args)
         : accepted.early
-          ? ' It’s saved on this phone and added to your account once that version takes effect.'
-          : ' It’s saved on this phone and added to your account the next time you’re online.'}
+          ? t('legal.chrome.notes.acceptedEarly', args)
+          : t('legal.chrome.notes.acceptedWaiting', args)}
     </Text>
   );
 }

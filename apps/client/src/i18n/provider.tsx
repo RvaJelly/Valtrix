@@ -16,6 +16,8 @@ import { createContext, use, useEffect, useSyncExternalStore, type PropsWithChil
 import { Platform } from 'react-native';
 
 import { useToast } from '@/components/toast';
+import { loadScriptFonts } from '@/constants/fonts';
+import { applyScript } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 
@@ -187,12 +189,20 @@ async function start(signedIn: boolean) {
     code = 'en';
     bundle = (await loadLanguage('en'))!;
   }
+  await showScript(code);
   activate(code, bundle, { formats: record.formats, device: device.formats, keyMap: switches.keys });
   if (mustSave) await save(record);
   update({ failed, offer: offerFor(record, device.tags, codes, code, web) });
   shown(code, bundle.dir, record);
   const check = await startCheck(bundle.dir);
   update({ phase: check === 'ok' ? 'ready' : check });
+}
+
+// The language's type (design-worldwide §6.2, §6.3): its fonts load first (a font that fails or takes more than 3
+// seconds draws in the system font), then Type and Fonts are rebuilt for its script, before it shows.
+async function showScript(code: string) {
+  await loadScriptFonts(code);
+  applyScript(code);
 }
 
 type Navigation = ReturnType<typeof useNavigationContainerRef>;
@@ -213,12 +223,14 @@ async function apply(next: LanguageRecord, navigation: Navigation | null): Promi
     update({ phase: 'reloading', record: next });
     if (!(await switchDirection(bundle.dir))) {
       // The restart screen, in the new language, which is already saved (§2.6).
+      await showScript(next.locale);
       activate(next.locale, bundle, { formats: next.formats, device: device.formats });
       shown(next.locale, bundle.dir, next);
       update({ phase: 'restart' });
     }
     return true;
   }
+  await showScript(next.locale);
   activate(next.locale, bundle, { formats: next.formats, device: device.formats });
   shown(next.locale, bundle.dir, next);
   return true;

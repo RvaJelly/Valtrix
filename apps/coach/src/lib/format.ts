@@ -9,7 +9,7 @@
 // "Today", "midnight") are in i18n/en/format/app.json.
 
 import type { DateStyle, Sign, UnitId } from '@/i18n/generated/core/types';
-import { fmt, formatPrefs, t } from '@/i18n/runtime';
+import { fmt, formatPrefs, languageOf, t } from '@/i18n/runtime';
 
 const DAY_MS = 86_400_000;
 // Marks a right-to-left locale may put around a sign or a number; they are not digits or marks of the number itself.
@@ -168,10 +168,33 @@ export function listText(items: string[], type: 'and' | 'or' | 'unit' = 'and'): 
   return fmt().list(items, type);
 }
 
-// A change with its sign, in the locale's plus and minus signs (design-worldwide 4.4): signedNumber(1.25, 1) → '+1.3',
-// signedNumber(-2, 0) → '-2'; with 'exceptZero' (the default) 0 has no sign, with 'always' it is '+0'.
-export function signedNumber(value: number, decimals = 0, sign: Exclude<Sign, 'auto'> = 'exceptZero'): string {
-  return fmt().number(round(value, decimals), 'decimal', { max: decimals, sign });
+// How a change shows its sign: 'exceptZero' and 'always' as CLDR decides them for the number as shown, and
+// 'plusMinusZero' as the client's progress shows a change (signedNumber).
+export type ChangeSign = Exclude<Sign, 'auto'> | 'plusMinusZero';
+
+// The format locale's numbers are English's: English in any region, and the pseudo-locales, whose formats are English's
+// (i18n/locales.json `formatsFrom`).
+function englishNumbers(): boolean {
+  const code = formatPrefs().locale;
+  return code.split('-')[0] === 'en' || languageOf(code)?.pseudo === true;
+}
+
+// A change with its sign (design-worldwide 4.4), its size rounded to `decimals` as today's code rounds it (half away
+// from zero): signedNumber(1.25, 1) → '+1.3'. With 'exceptZero' (the default) a number shown as 0 has no sign, with
+// 'always' it is '+0'. Other languages take the locale's plus and minus signs (CLDR's, with the marks of right-to-left
+// locales), and there 'plusMinusZero' is 'always'. English keeps the signs today's code writes by hand: U+2212 for
+// minus (signedNumber(-2) → '−2'), and with 'plusMinusZero' the client's progress rule, the sign of the value before
+// rounding ('+0' for 0.04 at one decimal, '−0' for -0.04) and '±0' for no change at all.
+export function signedNumber(value: number, decimals = 0, sign: ChangeSign = 'exceptZero'): string {
+  const f = fmt();
+  const size = round(Math.abs(value), decimals);
+  if (!englishNumbers()) {
+    return f.number(value < 0 ? -size : size, 'decimal', { max: decimals, sign: sign === 'plusMinusZero' ? 'always' : sign });
+  }
+  if (sign === 'plusMinusZero') {
+    return `${Math.abs(value) < 1e-9 ? '\u00b1' : value < 0 ? '\u2212' : '+'}${f.number(size, 'decimal', { max: decimals })}`;
+  }
+  return f.number(value < 0 ? -size : size, 'decimal', { max: decimals, sign }).replace('-', '\u2212');
 }
 
 // The format locale's decimal mark and digit-group mark, as numbers show them: '.' and a no-break space in English,

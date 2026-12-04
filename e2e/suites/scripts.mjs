@@ -1,10 +1,12 @@
 // The scripts suite (PLAN F7, design-worldwide 6.2 to 6.4), for each app and each --locale L:
 //   page   /scripts-check (src/app/scripts-check.tsx) with the app in L: every sample of every script class draws in
 //          the font i18n/locales.json `fonts` names for its language and style (a bundled family as the app's own web
-//          font; "system" as the harness's Noto family of that script, never a bundled one), and in no other; it is
-//          in capitals only where DESIGN 6.2 keeps them, with its class's letter spacing and line height; no box
-//          cuts its ink (measured on a canvas in the same font), nor does its ink pass its own line box (which a
-//          one-line Text would cut); and the page passes the layout and font checks.
+//          font; "system" as the harness's Noto family of that script, never a bundled one), and in no other (the
+//          timer's samples, the ten digits in each set of digits the language shows by default, its test id ending in
+//          the numbering system: Latin digits may draw in the harness's Latin face where the family has none); it is
+//          in capitals only where DESIGN 6.2 keeps them, with its class's letter spacing and line height; no box cuts
+//          its ink (measured on a canvas in the same font), nor does its ink pass its own line box (which a one-line
+//          Text would cut); and the page passes the layout and font checks.
 // Then once for each app, a build in which Urdu is listed (a git worktree in e2e/.cache with test-only Urdu language
 // texts, as the language suite does for Afrikaans), with an Urdu author name and caption in the fake's data:
 //   urdu   the reel and the author's stories are shown in English first (their sheets made), then Settings ›
@@ -55,6 +57,7 @@ const SCALE = {
   footnote: { line: 18, spacing: 0, caps: false, heading: false },
   button: { line: 20, spacing: -0.1, caps: false, heading: false },
   tab: { line: 15, spacing: 0.1, caps: false, heading: false },
+  timer: { line: 60, spacing: -1, caps: false, heading: false },
 };
 // Line heights per class, and the languages that differ from their class.
 const LINE = {
@@ -78,6 +81,8 @@ const LINE_OF_STYLE = {
   arabic: HEADINGS(1.45),
   nastaliq: { headline: 2.15, button: 2.25 },
 };
+// The same for a language that differs from its class: Burmese digits reach past the timer's line (PLAN M03c).
+const LINE_OF_LANGUAGE_STYLE = { my: { timer: 1.7 } };
 // Capitals: Latin but Turkish, Azerbaijani and Irish; Cyrillic and Greek but Greek; Armenian; nothing else.
 const CAPITALS = (code, cls) => {
   const lang = code.split('-')[0];
@@ -102,6 +107,9 @@ const SYSTEM_FAMILY = {
   am: ['Noto Sans Ethiopic'],
   ti: ['Noto Sans Ethiopic'],
   hi: ['Noto Sans Devanagari', 'Noto Sans'],
+  bn: ['Noto Sans Bengali'],
+  mr: ['Noto Sans Devanagari', 'Noto Sans'],
+  ne: ['Noto Sans Devanagari', 'Noto Sans'],
   ta: ['Noto Sans Tamil'],
   th: ['Noto Sans Thai'],
   km: ['Noto Sans Khmer'],
@@ -113,20 +121,28 @@ const SYSTEM_FAMILY = {
 };
 // The bundled families, as their web fonts' faces report themselves.
 const BUNDLED = ['Chakra Petch', 'Inter', 'Noto Kufi Arabic', 'Noto Nastaliq Urdu'];
+// The bundled families that draw Latin digits themselves.
+const LATIN_DIGITS = ['Chakra Petch', 'Inter'];
+// The harness's own Latin face (e2e/fonts/fonts.conf), which draws Latin digits where a family has none.
+const LATIN_SYSTEM = 'Noto Sans';
 
-// Whether the fonts Chromium used for an element are the intended ones: { ok, detail }.
-export function intendedFonts(code, family, fonts) {
+// Whether the fonts Chromium used for an element are the intended ones: { ok, detail }. Latin digits (`digits`: a
+// timer sample in Latin digits) may also be drawn in the harness's Latin face where the intended family has no such
+// digits (in Armenian, Hindi, Japanese or Urdu), as a phone draws them in its own font; never where the family is
+// Latin. Other digits draw in the language's own family.
+export function intendedFonts(code, family, fonts, { digits = false } = {}) {
   const drew = fonts.filter((f) => f.glyphCount > 0);
   const name = (f) => `${f.familyName}${f.isCustomFont ? ' (web font)' : ''} ${f.glyphCount}`;
   const detail = drew.map(name).join(', ') || 'nothing drawn';
   if (!drew.length) return { ok: false, detail };
+  const latin = (f) => digits && !LATIN_DIGITS.includes(family) && !f.isCustomFont && familyOf(f.familyName) === LATIN_SYSTEM;
   if (BUNDLED.includes(family)) {
-    const ok = drew.every((f) => f.isCustomFont && familyOf(f.familyName) === family);
+    const ok = drew.every((f) => (f.isCustomFont && familyOf(f.familyName) === family) || latin(f));
     return { ok, detail: ok ? detail : `${detail}; meant: ${family} (web font)` };
   }
   const want = SYSTEM_FAMILY[code];
   if (!want) return { ok: false, detail: `${detail}; no system family is known for ${code}` };
-  const ok = drew.every((f) => !f.isCustomFont && want.includes(familyOf(f.familyName)));
+  const ok = drew.every((f) => (!f.isCustomFont && want.includes(familyOf(f.familyName))) || latin(f));
   return { ok, detail: ok ? detail : `${detail}; meant: ${want.join(' or ')}` };
 }
 
@@ -135,7 +151,7 @@ export function expected(code, style) {
   const f = fontsOf(code);
   if (!f) return null;
   const s = SCALE[style];
-  const factor = LINE_OF_STYLE[f.class]?.[style] ?? LINE_OF[code] ?? LINE[f.class];
+  const factor = LINE_OF_LANGUAGE_STYLE[code]?.[style] ?? LINE_OF_STYLE[f.class]?.[style] ?? LINE_OF[code] ?? LINE[f.class];
   return {
     family: s.heading ? f.heading : f.body,
     transform: s.caps && CAPITALS(code, f.class) ? 'uppercase' : 'none',
@@ -161,8 +177,10 @@ function measureSamples() {
   const ctx = canvas.getContext('2d');
   const out = [];
   for (const el of document.querySelectorAll('[data-testid^="scripts-"]')) {
-    const m = /^scripts-(.+)-(display|largeTitle|title|stat|label|headline|rowTitle|body|callout|footnote|button|tab)$/.exec(
-      el.getAttribute('data-testid'),
+    const id = el.getAttribute('data-testid');
+    // A timer's test id ends in its numbering system (scripts-ar-timer-arab).
+    const m = /^scripts-(.+)-(?:(display|largeTitle|title|stat|label|headline|rowTitle|body|callout|footnote|button|tab)|timer-([a-z]+))$/.exec(
+      id,
     );
     if (!m || !el.checkVisibility()) continue;
     const cs = getComputedStyle(el);
@@ -201,8 +219,10 @@ function measureSamples() {
     const inkTop = top - ink.actualBoundingBoxAscent;
     const inkBottom = bottom + ink.actualBoundingBoxDescent;
     out.push({
+      id,
       code: m[1],
-      style: m[2],
+      style: m[2] ?? 'timer',
+      digits: m[3] ?? null,
       text,
       family: cs.fontFamily,
       transform: cs.textTransform,
@@ -257,13 +277,13 @@ async function pageCase(browser, app, origin, { locale, failures, log }) {
     let n = 0;
     for (const x of samples) {
       const want = expected(x.code, x.style);
-      const id = `scripts-${x.code}-${x.style}`;
+      const { id } = x;
       if (!want) {
         fail(id, 'scripts', `${x.code} is not in i18n/locales.json with its fonts`);
         continue;
       }
       n += 1;
-      const drew = intendedFonts(x.code, want.family, fonts[id] ?? []);
+      const drew = intendedFonts(x.code, want.family, fonts[id] ?? [], { digits: x.digits === 'latn' });
       if (!drew.ok) fail(id, 'scripts-font', drew.detail);
       if (x.transform !== want.transform) fail(id, 'scripts-case', `text-transform ${x.transform}, meant ${want.transform}`);
       if (Math.abs(px(x.spacing) - want.spacing) > 0.01) fail(id, 'scripts-spacing', `letter-spacing ${x.spacing}, meant ${want.spacing}px`);

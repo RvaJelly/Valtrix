@@ -107,9 +107,16 @@ describe('the scanner and ESLint', () => {
     assert.equal(literals.scanFile(FIXTURES, file).counts['eslint-disable'], 1);
   });
 
-  it('both leave the owner centre and src/i18n alone', () => {
-    for (const file of ['apps/coach/src/components/owner/sample-owner.tsx', 'apps/coach/src/i18n/sample-runtime.ts']) {
-      assert.deepEqual(eslintPlaces(file), []);
+  it('both leave src/i18n alone, and the owner centre but for ESLint\'s rules about drawing', () => {
+    // The owner centre stays English (decision 19), so no rule about words reports it and the scanner does not count
+    // it. It is drawn like any screen, so ESLint's no-physical-sides reports its marginLeft (PLAN M03c); lint holds
+    // that rule at error, so no baseline needs it.
+    const places = {
+      'apps/coach/src/components/owner/sample-owner.tsx': ['no-physical-sides 5:25-5:35'],
+      'apps/coach/src/i18n/sample-runtime.ts': [],
+    };
+    for (const file of Object.keys(places)) {
+      assert.deepEqual(eslintPlaces(file), places[file]);
       const r = capture(['--root', FIXTURES, '--file', file]);
       assert.equal(r.code, 0);
       assert.match(r.out, /not in scope/);

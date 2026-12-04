@@ -406,7 +406,8 @@ const LANGUAGE_RULES: Record<string, Partial<ClassRules>> = {
   ka: { uppercase: false },
   hy: { width: 0.64 },
   vi: { lineHeight: 1.1 },
-  my: { lineHeight: 1.6 },
+  // Burmese digits reach below x1.6 of the timer's tight English line (PLAN M03c).
+  my: { lineHeight: 1.6, lines: { timer: 1.7 } },
 };
 
 // A BCP 47 tag's class: its script subtag's, else its language's, else Latin. The pseudo-locales (en-XA, ar-XB,
@@ -452,11 +453,15 @@ const ANDROID_SANS: TextStyle['fontFamily'] = 'sans-serif';
 const ANDROID_MEDIUM: TextStyle['fontFamily'] = 'sans-serif-medium';
 const IOS_SYSTEM: TextStyle['fontFamily'] = 'System';
 
-// The phone's or the browser's own font at a weight.
+// The phone's or the browser's own font at a weight. The weight goes with every family, 400 too, so a regular span
+// inside heavier text (" (optional)" in a label) does not take its parent's weight. On Android a family that is not an
+// app font is drawn at its nearest style, bold from 700 (ReactFontManager.getTypeface, TypefaceStyle.nearestStyle), so
+// sans-serif-medium with 500 or 600 stays medium and sans-serif with 400 stays regular.
 function systemFont(weight: Weight): TextStyle {
-  if (Platform.OS === 'android' && weight <= 500) return { fontFamily: weight === 500 ? ANDROID_MEDIUM : ANDROID_SANS };
+  const fontWeight = `${weight}` as TextStyle['fontWeight'];
+  if (Platform.OS === 'android' && weight <= 500) return { fontFamily: weight === 500 ? ANDROID_MEDIUM : ANDROID_SANS, fontWeight };
   const name = Platform.OS === 'android' ? ANDROID_MEDIUM : Platform.OS === 'ios' ? IOS_SYSTEM : SANS;
-  return weight === 400 ? { fontFamily: name } : { fontFamily: name, fontWeight: `${weight}` as TextStyle['fontWeight'] };
+  return { fontFamily: name, fontWeight };
 }
 
 // A font in a language: a heading's or the body's family at a weight, as the face's name (its weight is in the name),

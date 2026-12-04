@@ -1,7 +1,8 @@
-import { createContext, useContext, useEffect, useEffectEvent, useRef, useState, type PropsWithChildren } from 'react';
+import { createContext, useCallback, useContext, useEffect, useEffectEvent, useRef, useState, type PropsWithChildren } from 'react';
 import { AccessibilityInfo, Animated, Platform, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { LtrOnly, useInsideLtr } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { Duration, Ease, NATIVE_DRIVER, useReducedMotion } from '@/constants/motion';
 import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
@@ -9,12 +10,17 @@ import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/the
 type ToastAction = { label: string; onPress: () => void };
 // A band of the screen (its top and bottom, as measureInWindow gives them) the toast must not cover.
 export type ToastBand = { top: number; bottom: number };
-type ToastOptions = { action?: ToastAction; duration?: number; avoid?: ToastBand };
-type ShownToast = ToastOptions & { id: number; message: string };
+// ltr: draws left to right in every language, for words of the owner centre raised outside its <LtrOnly> (the
+// provider at the (app) layout); a toast raised inside one is left to right without it.
+type ToastOptions = { action?: ToastAction; duration?: number; avoid?: ToastBand; ltr?: boolean };
+// ltr: raised inside <LtrOnly> (the owner centre) or asked for, so it draws left to right in every language.
+type ShownToast = ToastOptions & { id: number; message: string; ltr: boolean };
 // Shows a toast, and returns a function that takes that toast away at once (if it is still showing).
 type ShowToast = (message: string, options?: ToastOptions) => () => void;
+// The provider's: shows a toast, saying whether the place that raised it is left to right only.
+type RaiseToast = (message: string, options: ToastOptions | undefined, ltr: boolean) => () => void;
 
-const ToastContext = createContext<ShowToast>(() => () => {});
+const ToastContext = createContext<RaiseToast>(() => () => {});
 
 // Shows a short confirmation at the bottom of the screen: "Saved", "Copied", or an undo.
 //   const toast = useToast();
@@ -22,8 +28,13 @@ const ToastContext = createContext<ShowToast>(() => () => {});
 //   toast('Removed', { action: { label: 'Undo', onPress: undo } });
 //   toast('Suspended', { action: { label: 'Undo', onPress: undo }, duration: UNDO_MS });
 //   const hide = toast('No code', { avoid: { top, bottom } });  // never over that band; hide() takes it away
-export function useToast() {
-  return useContext(ToastContext);
+//   toast('Urgent report', { ltr: true });  // the owner centre's English, raised outside it
+// The toast draws at the provider, outside the screen that raised it; one raised inside <LtrOnly> (the owner centre,
+// design-worldwide 5.4) draws left to right like the place it was raised (useInsideLtr, components/dir.tsx).
+export function useToast(): ShowToast {
+  const raise = useContext(ToastContext);
+  const ltr = useInsideLtr();
+  return useCallback<ShowToast>((message, options) => raise(message, options, ltr), [raise, ltr]);
 }
 
 let nextId = 1;
@@ -31,9 +42,16 @@ let nextId = 1;
 // One toast at a time: a new one replaces the one showing.
 export function ToastProvider({ children }: PropsWithChildren) {
   const [toast, setToast] = useState<ShownToast | null>(null);
-  const show: ShowToast = (message, options) => {
+  const show: RaiseToast = (message, options, ltr) => {
     const id = nextId++;
-    setToast({ id, message, action: options?.action, duration: options?.duration, avoid: options?.avoid });
+    setToast({
+      id,
+      message,
+      action: options?.action,
+      duration: options?.duration,
+      avoid: options?.avoid,
+      ltr: ltr || !!options?.ltr,
+    });
     return () => setToast((t) => (t?.id === id ? null : t));
   };
   return (
@@ -98,13 +116,14 @@ function ToastView({ toast, onDone }: { toast: ShownToast; onDone: () => void })
   }, [ready, shown, toast.message, toast.duration]);
 
   const rise = shown.interpolate({ inputRange: [0, 1], outputRange: [reduceMotion ? 0 : 8, 0] });
+  const Layer = toast.ltr ? LtrOnly : View;
   return (
     <View
       ref={frame}
       pointerEvents="box-none"
       style={styles.frame}
       onLayout={() => frame.current?.measureInWindow((x, y, w, h) => setScreen({ top: y, bottom: y + h }))}>
-      <View pointerEvents="box-none" style={[styles.layer, { bottom: bottom ?? usual }]}>
+      <Layer pointerEvents="box-none" style={[styles.layer, { bottom: bottom ?? usual }]} testID="toast">
         {/* A note kept clear of a band has nothing to tap, so taps go through it to whatever is under it. */}
         <Animated.View
           accessibilityLiveRegion="polite"
@@ -129,7 +148,7 @@ function ToastView({ toast, onDone }: { toast: ShownToast; onDone: () => void })
             </Pressable>
           ) : null}
         </Animated.View>
-      </View>
+      </Layer>
     </View>
   );
 }

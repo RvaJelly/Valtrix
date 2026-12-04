@@ -140,12 +140,12 @@ for (const app of APPS) {
       km: 1.35, my: 1.6, 'zh-Hans': 1.2, 'zh-Hant': 1.2, ja: 1.2, ko: 1.2, 'en-XA': 1, 'ar-XB': 1,
     });
     // The styles whose ink needs a taller line than their class's (PLAN M03b): the headings of Armenian, Georgian
-    // and Arabic, Nastaliq's headline and button; no other.
+    // and Arabic, Nastaliq's headline and button, and Burmese's timer (PLAN M03c); no other.
     const headings = (f) => ({ display: f, largeTitle: f, title: f, stat: f });
     const lines = Object.fromEntries(CODES.filter((c) => i[c].lines).map((c) => [c, i[c].lines]));
     assert.deepEqual(lines, {
       hy: headings(1.25), ka: headings(1.25), ar: headings(1.45), fa: headings(1.45), ps: headings(1.45), ckb: headings(1.45),
-      ur: { headline: 2.15, button: 2.25 }, 'ur-Arab': { headline: 2.15, button: 2.25 },
+      ur: { headline: 2.15, button: 2.25 }, 'ur-Arab': { headline: 2.15, button: 2.25 }, my: { timer: 1.7 },
     });
     assert.deepEqual(CODES.filter((c) => i[c].tall).sort(), ['hi', 'km', 'my', 'ta', 'th', 'ur', 'ur-Arab']);
     // DESIGN 6.4's widths; Armenian and Georgian, which it does not name, measured (theme.ts).
@@ -163,7 +163,7 @@ for (const app of APPS) {
     const hi = r.typeFor.hi;
     // The system font at the style's weight; line heights x1.35; no capitals or letter spacing.
     assert.deepEqual(hi.display, { fontFamily: SANS, fontWeight: '700', fontSize: 40, lineHeight: 62, letterSpacing: 0 });
-    assert.deepEqual(hi.body, { fontFamily: SANS, fontSize: 16, lineHeight: 32, letterSpacing: 0 });
+    assert.deepEqual(hi.body, { fontFamily: SANS, fontWeight: '400', fontSize: 16, lineHeight: 32, letterSpacing: 0 });
     assert.deepEqual(hi.tab, { fontFamily: SANS, fontWeight: '500', fontSize: 11, lineHeight: 20, letterSpacing: 0 });
     const ar = r.typeFor.ar;
     assert.deepEqual(ar.title, { fontFamily: web('NotoKufiArabic-SemiBold'), fontSize: 22, lineHeight: 38, letterSpacing: 0 });
@@ -176,6 +176,8 @@ for (const app of APPS) {
     assert.deepEqual(r.typeFor.tr.display, { fontFamily: web('ChakraPetch-Bold'), fontSize: 40, lineHeight: 46, letterSpacing: 0.4 });
     assert.equal(r.typeFor.tr.label.textTransform, undefined);
     assert.equal(r.typeFor.my.body.lineHeight, 38);
+    // Burmese digits need x1.7 at the timer's size (PLAN M03c).
+    assert.equal(r.typeFor.my.timer.lineHeight, 102);
   });
 
   test(`${app}: line heights where a style needs more than its class (PLAN M03b)`, () => {
@@ -207,12 +209,12 @@ for (const app of APPS) {
     assert.deepEqual(r.fontOf, {
       enDisplay: { fontFamily: web('ChakraPetch-Bold') },
       enTextSemi: { fontFamily: web('Inter-SemiBold') },
-      hiText: { fontFamily: SANS },
+      hiText: { fontFamily: SANS, fontWeight: '400' },
       hiTextSemi: { fontFamily: SANS, fontWeight: '600' },
       hiDisplay: { fontFamily: SANS, fontWeight: '700' },
       urTextSemi: { fontFamily: web('NotoNastaliqUrdu-Bold') },
       arDisplaySemi: { fontFamily: web('NotoKufiArabic-SemiBold') },
-      arText: { fontFamily: SANS },
+      arText: { fontFamily: SANS, fontWeight: '400' },
     });
   });
 

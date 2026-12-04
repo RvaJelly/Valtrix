@@ -891,6 +891,55 @@ const GOLDEN: Row[] = [
   ['format.longDate', [D('2027-01-05T08:00:00.000Z')], 'Tuesday 5\u00a0January', '2027-02-01T08:00:00.000Z'],
   ['format.longDate', [D('2026-10-09T08:00:00.000Z')], 'Friday 9\u00a0October\u00a02026', '2027-02-01T08:00:00.000Z'],
   ['format.shortDate', [D('2026-10-09T08:00:00.000Z')], 'Fri 9\u00a0Oct\u00a02026', '2027-02-01T08:00:00.000Z'],
+  // signedNumber against the signs today's code writes by hand at the three places design-worldwide 4.4 names, computed
+  // with that code (git 43990c8: lib/units.ts formatNumber, and each place's own sign) for the values each place
+  // passes; the later owners of those places change no English when they adopt signedNumber (PLAN M03c).
+  // Client progress/index.tsx signed(): the sign of the change before rounding, U+2212 for minus, ± when it is 0.
+  ['format.signedNumber', [0, 1, 'plusMinusZero'], '\u00b10'],
+  ['format.signedNumber', [1e-12, 1, 'plusMinusZero'], '\u00b10'],
+  ['format.signedNumber', [-1e-12, 1, 'plusMinusZero'], '\u00b10'],
+  ['format.signedNumber', [0.04, 1, 'plusMinusZero'], '+0'],
+  ['format.signedNumber', [-0.04, 1, 'plusMinusZero'], '\u22120'],
+  ['format.signedNumber', [70.05 - 70, 1, 'plusMinusZero'], '+0'],
+  ['format.signedNumber', [70 - 70.05, 1, 'plusMinusZero'], '\u22120'],
+  ['format.signedNumber', [0.25, 1, 'plusMinusZero'], '+0.3'],
+  ['format.signedNumber', [-0.25, 1, 'plusMinusZero'], '\u22120.3'],
+  ['format.signedNumber', [0.1, 1, 'plusMinusZero'], '+0.1'],
+  ['format.signedNumber', [-0.1, 1, 'plusMinusZero'], '\u22120.1'],
+  ['format.signedNumber', [0.1 + 0.2, 1, 'plusMinusZero'], '+0.3'],
+  ['format.signedNumber', [70.3 - 70.2, 1, 'plusMinusZero'], '+0.1'],
+  ['format.signedNumber', [64.75 - 62.5, 1, 'plusMinusZero'], '+2.3'],
+  ['format.signedNumber', [1.5, 1, 'plusMinusZero'], '+1.5'],
+  ['format.signedNumber', [-2.6, 1, 'plusMinusZero'], '\u22122.6'],
+  ['format.signedNumber', [12.34, 1, 'plusMinusZero'], '+12.3'],
+  ['format.signedNumber', [99.95, 1, 'plusMinusZero'], '+100'],
+  ['format.signedNumber', [-99.95, 1, 'plusMinusZero'], '\u2212100'],
+  ['format.signedNumber', [1250.5, 1, 'plusMinusZero'], '+1\u00a0250.5'],
+  ['format.signedNumber', [-1250.5, 1, 'plusMinusZero'], '\u22121\u00a0250.5'],
+  // Coach components/client-progress.tsx signed(): no sign for 0, which its callers show as "No change"; a weight
+  // change the caller has rounded to one decimal, a measurement's difference of two values in two decimals.
+  ['format.signedNumber', [0.1, 1], '+0.1'],
+  ['format.signedNumber', [-0.1, 1], '\u22120.1'],
+  ['format.signedNumber', [0.5, 1], '+0.5'],
+  ['format.signedNumber', [-0.2, 1], '\u22120.2'],
+  ['format.signedNumber', [-2.4, 1], '\u22122.4'],
+  ['format.signedNumber', [-2.6, 1], '\u22122.6'],
+  ['format.signedNumber', [12.3, 1], '+12.3'],
+  ['format.signedNumber', [-1250.5, 1], '\u22121\u00a0250.5'],
+  ['format.signedNumber', [80.01 - 80, 2], '+0.01'],
+  ['format.signedNumber', [80 - 80.01, 2], '\u22120.01'],
+  ['format.signedNumber', [32.48 - 31.23, 2], '+1.25'],
+  ['format.signedNumber', [33.07 - 36.82, 2], '\u22123.75'],
+  ['format.signedNumber', [-12.5, 2], '\u221212.5'],
+  ['format.signedNumber', [1234.56, 2], '+1\u00a0234.56'],
+  // Client habits.tsx quick adds: '+' and U+2212 before a whole number of ml or fl oz, '+1 000' steps.
+  ['format.signedNumber', [250, 0, 'always'], '+250'],
+  ['format.signedNumber', [500, 0, 'always'], '+500'],
+  ['format.signedNumber', [-250], '\u2212250'],
+  ['format.signedNumber', [8, 0, 'always'], '+8'],
+  ['format.signedNumber', [16, 0, 'always'], '+16'],
+  ['format.signedNumber', [-8], '\u22128'],
+  ['format.signedNumber', [1000, 0, 'always'], '+1\u00a0000'],
 ];
 
 // Deliberate changes, each with what the helper gives now and why.

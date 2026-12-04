@@ -28,6 +28,7 @@ import {
   type StatusTone,
 } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
+import { isolate } from '@/i18n/generated/core/index';
 import { useAuth } from '@/lib/auth';
 import { useChat } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
@@ -749,7 +750,7 @@ export default function SessionDetail() {
               <ListRow
                 key="booked-by"
                 title="Booked by"
-                subtitle={`${first}, in Voltrix${session.created_at ? ` · ${ago(new Date(session.created_at))}` : ''}`}
+                subtitle={`${isolate(first)}, in Voltrix${session.created_at ? ` · ${ago(new Date(session.created_at))}` : ''}`}
                 leading={<IconTile icon="phone-portrait-outline" />}
                 compact
               />

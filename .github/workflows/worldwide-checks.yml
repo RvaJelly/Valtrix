@@ -4,7 +4,9 @@
 #   worldwide              the gate with --train, and both Android apps built as the Android build check
 #                          (android-check.yml) builds them; the sweep report is kept on the run
 #   worldwide-<id>         a package's branch (and the conductor's worldwide-merge-<wave>): the gate. It reports and
-#                          blocks nothing; the conductor's own run of the handover commit decides (PLAN rules 10 to 12)
+#                          blocks nothing; the conductor's own run of the handover commit decides (PLAN rules 10 to 12).
+#                          A failing gate there leaves a warning on the run and the run itself passes, so work in
+#                          progress sends no failure emails (conductor, wave 0.3)
 #   worldwide-gl-*, -tr-*, -rv-*, -tf-*, -sr-*, -sf-*, -gt-*, -ni-*
 #                          a translation package: only node i18n/tools/check.mjs --locale <l>, for each language the
 #                          branch names or changes
@@ -118,6 +120,9 @@ jobs:
         if: hashFiles('e2e/package-lock.json') != ''
         run: e2e/node_modules/.bin/playwright install --with-deps chromium
       - name: Gate
+        id: gate
+        # On a package's branch the gate reports and blocks nothing (DESIGN 12.4).
+        continue-on-error: ${{ needs.route.outputs.mode == 'package' }}
         env:
           MODE: ${{ needs.route.outputs.mode }}
           STRICT: ${{ needs.route.outputs.strict }}
@@ -126,6 +131,11 @@ jobs:
           if [ "$MODE" = train ]; then args+=(--train); fi
           if [ "$STRICT" = true ]; then args+=(--strict); fi
           node scripts/worldwide-gate.mjs "${args[@]}"
+      - name: Gate result (reported only)
+        if: steps.gate.outcome == 'failure'
+        run: |
+          echo "::warning title=Gate failed (reported only)::The gate failed on this package branch. It blocks nothing here; the conductor's own run of the handover commit decides."
+          echo "Gate failed on this package branch (reported only; see the Gate step)." >> "$GITHUB_STEP_SUMMARY"
       # The sweep's screenshots, text and report.html (e2e/out), and whatever the other harness runs wrote there.
       - name: Keep the sweep report
         if: always()

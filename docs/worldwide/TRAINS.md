@@ -229,3 +229,54 @@ Changed files are inside each Owns list, with these decisions:
   `language.tsx`, `(app)/settings/language.tsx`, `i18n-check.tsx` and `scripts-check.tsx` in both apps.
 - F6b and F6c each merge F6a's handover 27bdd6a unchanged (they import `dir.tsx` and `e2e/suites/rtl.mjs`). F6a merges
   first; each one's own diff from 27bdd6a is inside its Owns list.
+
+### Merge
+
+- `worldwide-merge-0.3` from 9d59e92: F6a, F6b, F6c, F7 and F5 (d125891, its code; the report follows) merged with
+  `--no-ff` in that order (5dac903). `e2e/tests/run.test.mjs` resolved to 66 coach and 54 client routes with both
+  check pages required. M03a and M03b (PLAN.md, wave 0.3) start from the commit that adds this entry and are merged
+  before the merge checks.
+- `.github/workflows/worldwide-checks.yml`: on a package's branch (and a merge branch) a failing gate now leaves a
+  warning and the run passes, as DESIGN 12.4 says ("reports and blocks nothing"); work in progress was sending the
+  owner failure emails. Pushes to `worldwide` still fail on a failing `--train` gate.
+
+### Sent to M03a and M03b
+
+- M03a: the 33 `no-physical-sides` warnings in files no F6 package owned; sheets opened from the owner centre stay left
+  to right (a Modal is a portal on the web and its own root on a phone); undo and redo mirror; suite cases for the
+  owner centre, a sheet in it, the legal reader and the visibility pill; `english --base` losing its build to a newer
+  one (`e2e/lib/export.mjs`); page errors without a stack recorded as empty (`e2e/lib/browser.mjs`); `node_modules/`
+  in `.gitignore` missing a symlinked `node_modules` (F6b's history has one, removed in the next commit).
+- M03b: ink outside the line box (Urdu Bold `headline` and `button`, Pashto's Kufi headings); `fontFamily:
+  Fonts.<role>` losing its weight in the system-font languages on iOS and the web (about 140 lines and `familyFor`),
+  with a lint rule so it cannot come back; `longDate` and `shortDate` not following a `now` in another year;
+  `/i18n-check` running 457 of 803 vectors in a test export.
+- Decision on Urdu's line height (F7's reviews left it to the conductor): raise it, measured by the suite, rather than
+  wait for the Urdu screenshot review; DESIGN 6.2's numbers follow M03b's report.
+
+### Differences from DESIGN.md, kept
+
+- F6b, F6c: the wide-window sidebar's line sits on its end side, against the screens, in both directions (DESIGN 5.5
+  says "start side", which for a sidebar on the right in right to left would be the window's edge). React
+  Navigation's own web hairline is drawn transparent.
+- F6c: Home's email address is in `LtrOnly` (DESIGN 5.4 names phone numbers and invite codes): an address's two parts
+  would swap places in a right-to-left row. X1, K1 and the translators treat email addresses as left to right.
+- F5: `/i18n-check` shows the vectors of languages a build lacks as "Not run", never as passing (until M03b).
+
+### Follow-ups
+
+- X1 (`ui.tsx`, `chips.tsx`): react-native-web 0.21 drops `accessibilityState`, so on the web `Toggle`, the segmented
+  tabs and the chips carry no `aria-checked`, `aria-selected` or `aria-disabled`; pass the `aria-*` props beside it
+  (an English accessibility-tree change, listed in X1's english-changes file). Also DESIGN 6.4's `fitFont` and
+  `StatStrip` on `charWidth()`, and upper-casing in JavaScript on Android in `tr` and `az` (F7's report).
+- The owner of `src/app/(app)/_layout.tsx` (both apps): the `settings/units` title literal "Workouts and units" can go
+  (the page sets its own, `format.app.page.title`).
+- The places of `formats.md` 3.7 and the helpers outside the format core (`waNumber`, `isPhoneNumber`,
+  `lib/days.ts`, `lib/sessions.ts`, `lib/chat.ts`, `lib/food.ts` and the rest) move onto `lib/format.ts` and
+  `lib/phone.ts` in their owners' packages (F5's report).
+- `store/check.mjs` counts currencies by reading `{ code: '` inside coach `lib/money.ts`'s `CURRENCIES`; a package that
+  changes that list keeps the shape or changes the check.
+- react-native-web calls `onLayout` handlers from an earlier render; a handler that reads props or state can act on
+  stale values (F6b's `session-form.tsx` calls through a ref). Packages that add `onLayout` logic do the same.
+- `"screen": ""` entries in english-changes files (wording no harness state shows): the freeze's generated list
+  (section 16) gets a heading for them.

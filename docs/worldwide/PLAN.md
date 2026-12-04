@@ -713,6 +713,95 @@ merges it into `worldwide-merge-0.2` before the merge checks.
     `node scripts/worldwide-gate.mjs`.
 - **Push.** `git push origin worldwide-f7`.
 
+#### M03a. Wave 0.3 merge follow-ups: direction
+
+Added at the wave 0.3 merge (`TRAINS.md`, wave 0.3). It starts from `worldwide-merge-0.3` with F5, F6a, F6b, F6c and
+F7 merged and runs beside M03b; the conductor merges both into `worldwide-merge-0.3` before the merge checks.
+
+- **Goal.** No physical side is left in either app, so the rule can become an error; the owner centre's sheets stay
+  left to right like the owner centre; undo and redo mirror with the reading direction; the right-to-left suites cover
+  the owner centre, a sheet opened in it, the legal reader and the visibility pill; two harness defects the wave hit
+  are fixed; a symlinked `node_modules` is ignored by git.
+- **Read.** `docs/worldwide/TRAINS.md` ("Wave 0.3"); `docs/worldwide/reports/{f6a,f6b,f6c}.md` ("For the conductor");
+  DESIGN 5, 12.1.
+- **Owns.** Only the lines each item needs, in the files it names (M03b owns other lines in some of the same files:
+  its fonts, never a side):
+  - Every `voltrix/no-physical-sides` warning `npx expo lint` reports in either app (17 coach, 16 client at the merge:
+    `app-lock.tsx`, `barcode-scanner.tsx`, `hold-screen.tsx`, `sheet.tsx` and `toast.tsx` in both apps, coach
+    `src/app/(app)/settings/booking.tsx` and `src/components/client-progress.tsx`, client
+    `src/app/(app)/trainers/[id].tsx`, and any other the lint names). A one-sided key becomes its logical key
+    (DESIGN 5.3); a symmetric pair (`left: 0, right: 0`, matching corners) becomes its logical pair; a
+    `textAlign: 'right'` becomes `align('end')`. Afterwards both apps report 0 such warnings.
+  - `src/components/dir.tsx` (identical): `useInsideLtr()` exported, and `mirrorIcon` swaps `arrow-undo` and
+    `arrow-redo` (each with its `-outline`, `-sharp` and `-circle` forms, where Ionicons has them) in right to left,
+    as it swaps forward and back. Its tests in `apps/*/tests/dir-*.test.ts`.
+  - `src/components/sheet.tsx` (identical), and any other component the owner centre opens in a React Native `Modal`:
+    the content wraps in `LtrOnly` when `useInsideLtr()` is true, so a sheet opened from the owner centre is left to
+    right on the web (where the Modal is a portal outside the page's `LtrOnly`) and on phones (where it is its own
+    native root), and `useRTL()` says false inside it (DESIGN 5.4).
+  - The coach's Restore client button and tile (the files that draw `arrow-undo`): the icon through `DirIcon`.
+  - `e2e/suites/rtl.mjs`: a coach case on the owner centre's index (scopes `['[data-ltr-only]']`, chevrons `page`)
+    holding every element at its `en` position in `ar-XB`, a case for a sheet opened from it, and a legal reader case
+    reached through a document link. `e2e/suites/rtl-coach.mjs`: a case on the Settings state that shows the
+    visibility pill (`components/visibility.tsx`), and on Home's ghost note if a state shows it. Screen states these
+    cases need may be added to `e2e/screens/coach/*.mjs` (new states only; no existing state changes).
+  - `e2e/lib/export.mjs`: a cached build that is used counts as the newest (touch its `.done` when `exportApp` returns
+    it), so a later build of other inputs never evicts the build `english --base` is about to serve; a test in
+    `e2e/tests/` (a new file).
+  - `e2e/lib/browser.mjs`: a page error records ``e.stack || `${e.name}: ${e.message}` ``, so an error without a
+    JavaScript stack is named.
+  - Every `.gitignore` that lists `node_modules/`: `node_modules` (no slash), so a symlink is ignored too.
+  - `docs/worldwide/reports/m03a.md`; `docs/worldwide/english-changes/m03a.json` only if an English screen changes.
+- **Not.** Anything else; fonts and type (M03b); `eslint.config.js` (the conductor turns `no-physical-sides` into an
+  error at the merge, once it reports 0).
+- **Checks.** In both apps `npx expo lint` (0 `voltrix/no-physical-sides`), `npx tsc --noEmit`, `npm test`;
+  `node --test 'e2e/tests/**/*.test.mjs'`; `node e2e/run.mjs suite rtl`, `suite rtl-coach` and `suite rtl-client`;
+  `node e2e/run.mjs english --base <the merge commit M03a starts from> --id m03a` (no difference in `en`, or each
+  listed); `node scripts/worldwide-gate.mjs --workers 2`.
+- **Push.** `git push origin worldwide-m03a`.
+
+#### M03b. Wave 0.3 merge follow-ups: fonts and formats
+
+Added at the wave 0.3 merge, beside M03a, from the same commit.
+
+- **Goal.** No script's ink leaves its line box; a style that names a font keeps its weight in every language;
+  `longDate` and `shortDate` follow the `now` they are given; `/i18n-check` runs every vector in a test export.
+- **Read.** `docs/worldwide/TRAINS.md` ("Wave 0.3"); `docs/worldwide/reports/{f5,f7}.md` ("For the conductor");
+  DESIGN 4.1 to 4.7, 6, 12.1, 12.2.
+- **Owns.** Only the lines each item needs (M03a owns other lines in some of the same files: its sides, never a font):
+  - **Line heights.** Both apps' `src/constants/theme.ts` (the line-height factors of the script classes and
+    languages, and per style where one factor cannot serve every style), `e2e/suites/scripts.mjs` (its written-out
+    line heights; ink outside a line box becomes a failure, not a note, in every locale it draws), and
+    `i18n/tests/fonts-app.test.mjs`. Today, at DESIGN 6.2's x1.8, Noto Nastaliq Urdu Bold reaches 2 px above its box in
+    `headline` and 3 px in `button`, and Pashto's Kufi headings 1 px below theirs in `display`, `largeTitle` and
+    `stat`. The decision (conductor, wave 0.3): raise the factors until no ink leaves its box in any style of any
+    class, measured by the suite, rather than leave it to the Urdu screenshot review; English stays byte for byte.
+    The report gives the new numbers for DESIGN 6.2.
+  - **Weights with a font.** `i18n/eslint/index.cjs` (a new rule, `voltrix/font-with-weight`: `fontFamily` set from
+    `Fonts.<role>`, directly or through a conditional, anywhere outside `src/constants/theme.ts`; `no-static-fonts`
+    also counts `fontOf()` inside `StyleSheet.create`) with its tests in `i18n/tests/eslint-rules.test.cjs`; both
+    apps' `eslint.config.js` (the new rule and `no-static-fonts` as errors); every line the new rule reports in both
+    apps (about 65 coach and 76 client), each `fontFamily: Fonts.<role>` becoming `...fontOf('<role>')` (a
+    conditional choosing the role inside `fontOf`), with any explicit `fontWeight` the style keeps after it; and
+    `familyFor()` in `src/components/ui.tsx` (identical) returning `fontOf()`'s style. Afterwards the rule reports 0.
+  - **Dates in another year.** Both apps' `src/i18n/runtime.ts` (a way to get the formatters at a given clock, for
+    example `fmt(now)`, using the active pack and prefs and `createFormatters`' clock argument; nothing else in the
+    file), `src/lib/format.ts` (`longDate` and `shortDate` decide the year from `now`), and
+    `tests/format-golden.test.ts` (the `todo` rows become rows, including ones where `now` and the mocked clock fall
+    in different years).
+  - **Every vector in a test export.** `i18n/tools/lib/app.mjs` (F1a's) and both apps' `src/app/i18n-check.tsx`
+    (F5's): a test export carries the format packs (not the catalogues) of every locale `checks.json` names, so
+    `/i18n-check` runs all 803 vectors and shows them all passing; a store build carries only its languages, as
+    before.
+  - `docs/worldwide/reports/m03b.md`; `docs/worldwide/english-changes/m03b.json` only if an English screen changes.
+- **Not.** Anything else; sides and direction (M03a).
+- **Checks.** In both apps `npx expo lint` (0 `voltrix/font-with-weight`, rules at error), `npx tsc --noEmit`,
+  `npm test`; `node --test 'i18n/tests/**/*.test.*'`; `node e2e/run.mjs suite scripts` in `ar-XB` and `en-XA` and
+  `/scripts-check` in a test export with no note or failure; `/i18n-check` in a test export: every vector passing;
+  `node e2e/run.mjs english --base <the merge commit M03b starts from> --id m03b` (no difference in `en`, or each
+  listed); `node scripts/worldwide-gate.mjs --workers 2`.
+- **Push.** `git push origin worldwide-m03b`.
+
 ## How an extraction package works (Trains 1 to 3)
 
 Every X, C and K package does the same steps in its own files, in this order.
@@ -1426,13 +1515,13 @@ The same six items as DESIGN 17; nothing else in this plan waits on him.
 
 | Train | Packages | Count |
 |---|---|---|
-| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7 | 16 |
+| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7, M03a, M03b | 18 |
 | 1 | X1, X2, X3, X4, X5, V1, V2, W1 | 8 |
 | 2 | C1 to C7, O1 | 8 |
 | 3 | K1 to K5 | 5 |
 | 4 | FZ-g, FZ-a, FZ-b, FZ-c, FZ-s, FX-a, FX-b, FX-c, FZ-lock | 9 |
 | 5 to 8 | `cf-A` to `cf-D` (step 6 code fixers), KIT-A (engineering); about 3,040 translation packages and 21 glossary batches | 5 |
 | 9 | REL-1 to REL-4 | 4 |
-| Total engineering packages | | 55 |
+| Total engineering packages | | 57 |
 
 Plus P0 and the merges (conductor), NI packages as checkers answer, and Train 10's packages.

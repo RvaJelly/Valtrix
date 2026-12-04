@@ -406,7 +406,8 @@ const LANGUAGE_RULES: Record<string, Partial<ClassRules>> = {
   ka: { uppercase: false },
   hy: { width: 0.64 },
   vi: { lineHeight: 1.1 },
-  my: { lineHeight: 1.6 },
+  // Burmese digits reach below x1.6 of the timer's tight English line (PLAN M03c).
+  my: { lineHeight: 1.6, lines: { timer: 1.7 } },
 };
 
 // A BCP 47 tag's class: its script subtag's, else its language's, else Latin. The pseudo-locales (en-XA, ar-XB,

@@ -11,9 +11,11 @@ import { langProps } from '@/i18n';
 // without being cut off; the phone check (Appendix B) looks at it on real phones. Elsewhere it renders nothing.
 //
 // Each language's sample is a word in its own script, written as code points so the page carries no text of its own:
-// the heading sample in display, largeTitle, title, stat and label; the body sample in the other styles.
+// the heading sample in display, largeTitle, title, stat and label; the body sample in the other styles but timer,
+// which draws only a time: there the ten digits, "0123456789" on one line, in the digits the language shows unless the
+// person chooses others (CLDR's default numbering system; `zero` is its digit zero, Latin's when left out).
 
-type Sample = { code: string; heading: readonly number[]; body: readonly number[] };
+type Sample = { code: string; heading: readonly number[]; body: readonly number[]; zero?: number };
 
 const SAMPLES: readonly Sample[] = [
   // Voltrix · Hamburgefonstiv
@@ -35,7 +37,7 @@ const SAMPLES: readonly Sample[] = [
   // العربية · تمرين
   { code: 'ar', heading: [0x627, 0x644, 0x639, 0x631, 0x628, 0x64a, 0x629], body: [0x62a, 0x645, 0x631, 0x64a, 0x646] },
   // پښتو · ځواک
-  { code: 'ps', heading: [0x67e, 0x69a, 0x62a, 0x648], body: [0x681, 0x648, 0x627, 0x6a9] },
+  { code: 'ps', heading: [0x67e, 0x69a, 0x62a, 0x648], body: [0x681, 0x648, 0x627, 0x6a9], zero: 0x6f0 },
   // اردو · نستعلیق
   { code: 'ur', heading: [0x627, 0x631, 0x62f, 0x648], body: [0x646, 0x633, 0x62a, 0x639, 0x644, 0x6cc, 0x642] },
   // עברית · אימון
@@ -51,7 +53,7 @@ const SAMPLES: readonly Sample[] = [
   // ខ្មែរ · ហាត់ប្រាណ
   { code: 'km', heading: [0x1781, 0x17d2, 0x1798, 0x17c2, 0x179a], body: [0x17a0, 0x17b6, 0x178f, 0x17cb, 0x1794, 0x17d2, 0x179a, 0x17b6, 0x178e] },
   // မြန်မာ · လေ့ကျင့်ခန်း
-  { code: 'my', heading: [0x1019, 0x103c, 0x1014, 0x103a, 0x1019, 0x102c], body: [0x101c, 0x1031, 0x1037, 0x1000, 0x103b, 0x1004, 0x1037, 0x103a, 0x1001, 0x1014, 0x103a, 0x1038] },
+  { code: 'my', heading: [0x1019, 0x103c, 0x1014, 0x103a, 0x1019, 0x102c], body: [0x101c, 0x1031, 0x1037, 0x1000, 0x103b, 0x1004, 0x1037, 0x103a, 0x1001, 0x1014, 0x103a, 0x1038], zero: 0x1040 },
   // 训练 · 简体中文
   { code: 'zh-Hans', heading: [0x8bad, 0x7ec3], body: [0x7b80, 0x4f53, 0x4e2d, 0x6587] },
   // 訓練 · 繁體中文
@@ -67,6 +69,8 @@ const HEADING_STYLES: readonly TypeName[] = ['display', 'largeTitle', 'title', '
 const BODY_STYLES: readonly TypeName[] = ['headline', 'rowTitle', 'body', 'callout', 'footnote', 'button', 'tab'];
 
 const text = (points: readonly number[]) => String.fromCodePoint(...points);
+// The timer's sample from a digit zero: its ten digits.
+const digitsFrom = (zero = 0x30) => Array.from({ length: 10 }, (_, d) => zero + d);
 
 // The languages whose faces load only when needed (constants/fonts.ts), loaded before the page draws.
 const ON_DEMAND = SAMPLES.map((s) => s.code).filter((code) => scriptInfo(code).faces.length > 0);
@@ -108,6 +112,7 @@ export default function ScriptsCheck() {
             <Text style={[Type.footnote, { color: Colors.textSecondary }]}>{sample.code}</Text>
             {row(HEADING_STYLES, sample.heading)}
             {row(BODY_STYLES, sample.body)}
+            {row(['timer'], digitsFrom(sample.zero))}
           </View>
         );
       })}

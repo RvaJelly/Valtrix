@@ -22,7 +22,8 @@
 // The screen files around these components are F6b's and F6c's (rtl-coach, rtl-client), so the checks stay inside
 // the scopes, except the chevrons of screens whose every chevron is drawn here (`chevrons: 'page'`). The owner centre
 // (decision 19: English, so left to right in every language, DESIGN 5.4) is checked whole by the ltr-only check: its
-// first page, and a sheet opened in it, which wraps itself in LtrOnly again because a Modal is drawn outside the page.
+// first page, a sheet opened in it, which wraps itself in LtrOnly again because a Modal is drawn outside the page, and
+// a toast raised in it, which the provider draws outside the page too.
 //
 // The helpers (snapshotPage, compareSnapshots, toggleCheck, segmentedCheck, chartCheck, chipsCheck) are exported for
 // those suites. A check is { name, collect(page, { rtl }) → { failures, data }, judge(enData, rtlData) → failures }.
@@ -539,6 +540,18 @@ async function openAddBlock(page) {
   await page.locator(DIALOG).waitFor({ state: 'visible', timeout: 10000 });
 }
 
+// A toast raised in the owner centre: the Activity page's "Check the log", whose owner_audit_verify has no fixture, so
+// the page says why in a toast. The toast is drawn by the provider at the app's root, outside the owner centre's
+// LtrOnly; it is left to right because it was raised inside one (components/toast.tsx). It shows for 2.5 s: measured
+// once it has come in.
+const TOAST = '[data-testid="toast"]';
+async function raiseToast(page) {
+  await page.locator('[data-testid="activity-check"]').click();
+  const toast = page.locator(TOAST);
+  await toast.waitFor({ state: 'visible', timeout: 10000 });
+  await page.waitForFunction((sel) => getComputedStyle(document.querySelector(sel).firstElementChild).opacity === '1', TOAST, { timeout: 5000 });
+}
+
 const SHARED = [
   { name: 'settings', state: 'settings', scopes: [SETTINGS_ROWS], chevrons: 'page' },
   { name: 'appearance', state: 'settings-appearance', scopes: ['@segmented'], chevrons: 'page', checks: [segmentedCheck()] },
@@ -586,6 +599,9 @@ export const CASES = {
       scopes: [`${DIALOG} [data-ltr-only]`],
       chevrons: [DIALOG],
     },
+    // A toast raised in it: drawn outside the page's LtrOnly, in an LtrOnly of its own; every element of the toast
+    // where it is in en.
+    { name: 'owner-toast', state: 'home', path: '/owner/activity', before: asOwner, act: raiseToast, scopes: [`${TOAST}[data-ltr-only]`] },
   ],
   client: [
     ...SHARED,

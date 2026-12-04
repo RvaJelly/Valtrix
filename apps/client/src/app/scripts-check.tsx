@@ -15,10 +15,10 @@ import { langProps } from '@/i18n';
 // which draws only a time: there the ten digits, "0123456789" on one line, once in each set of digits the language
 // shows unless the person chooses others (`digits`, Latin when left out: CLDR's default numbering system at the
 // language's likely region and at each other region, as the format packs give it, DESIGN 4.1). Arabic shows
-// Arabic-Indic digits at EG and most regions, Latin at DZ, LY, MA and TN; Urdu Latin at PK, Extended Arabic-Indic at
-// IN. A language that only adds digits no other sample shows has a timer row alone: Bengali (bn), and Devanagari in
-// Marathi (mr, as Nepali). The others draw theirs in a sample of the same class and fonts: Sorani (ckb) as Arabic,
-// Persian (fa) as Pashto.
+// Arabic-Indic digits at its likely region EG and in most Arab countries, Latin elsewhere (AE, DZ, LY, MA, TN, and a
+// region with no Arabic locale of its own); Urdu Latin at PK, Extended Arabic-Indic at IN. A language that only adds
+// digits no other sample shows has a timer row alone: Bengali (bn), and Devanagari in Marathi (mr, as Nepali). The
+// others draw theirs in a sample of the same class and fonts: Sorani (ckb) as Arabic, Persian (fa) as Pashto.
 
 // Each numbering system's digit zero (CLDR numberingSystems): the timer's sample is its ten digits.
 const ZERO = { latn: 0x30, arab: 0x660, arabext: 0x6f0, beng: 0x9e6, deva: 0x966, mymr: 0x1040 } as const;

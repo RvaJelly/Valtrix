@@ -9,7 +9,7 @@
 // project's address is never used for the fake's, and the machine's other builds never share it.
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { FAKE_KEY, FAKE_ORIGIN } from '../fake/server.mjs';
@@ -37,7 +37,8 @@ const GENERATED = /^apps\/[^/]+\/src\/i18n\/generated\//;
 
 // The files a build reads, relative to the checkout: what git tracks under apps/<app> and i18n/ plus the untracked
 // files it does not ignore (a new file not yet committed counts), without generated output, folders such as
-// node_modules (a symlinked node_modules is not matched by `node_modules/` in .gitignore) and .env files
+// node_modules (a symlinked node_modules is not matched by `node_modules/`, which a base commit's .gitignore may still
+// list) and .env files
 // (EXPO_NO_DOTENV keeps them out of a harness build). Tracked files deleted from the checkout are left out.
 export function inputFiles(app, repo = REPO) {
   const r = spawnSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--deduplicate', '--', `apps/${app}`, 'i18n'], {
@@ -84,12 +85,30 @@ function run(cmd, args, { cwd, env, log }) {
   });
 }
 
-// Builds the app (or finds the build for these inputs) and returns { dir, hash, cached }.
+// The builds of one app kept in the cache (`root` is e2e/.cache/export/<app>): the two used last, by the time of their
+// `.done`, which is written when a build is made and touched each time exportApp hands the build out again. So the
+// build english --base has just taken for this checkout is never the one its base build removes, whatever other
+// inputs were built in between (english --base serves a base build beside this checkout's). `keep` is the build just
+// made, never removed.
+export function pruneBuilds(root, keep) {
+  const builds = readdirSync(root)
+    .map((name) => ({ name, at: existsSync(join(root, name, '.done')) ? statSync(join(root, name, '.done')).mtimeMs : 0 }))
+    .sort((a, b) => b.at - a.at);
+  for (const old of builds.slice(2)) if (old.name !== keep) rmSync(join(root, old.name), { recursive: true, force: true });
+}
+
+// Builds the app (or finds the build for these inputs) and returns { dir, hash, cached }. A build found in the cache
+// counts as used now (pruneBuilds).
 export async function exportApp(app, { repo = REPO, cache = CACHE, force = false, log = null } = {}) {
   const hash = inputHash(app, repo);
   const root = join(cache, 'export', app);
   const dir = join(root, hash);
-  if (!force && existsSync(join(dir, '.done'))) return { dir, hash, cached: true };
+  const done = join(dir, '.done');
+  if (!force && existsSync(done)) {
+    const now = new Date();
+    utimesSync(done, now, now);
+    return { dir, hash, cached: true };
+  }
   const cwd = appDir(app, repo);
   if (!existsSync(join(cwd, 'node_modules'))) {
     throw new Error(`apps/${app}/node_modules is missing: run npm ci in apps/${app} first`);
@@ -101,11 +120,7 @@ export async function exportApp(app, { repo = REPO, cache = CACHE, force = false
   if (pkg.scripts?.i18n) await run('npm', ['run', 'i18n'], { cwd, env, log });
   rmSync(dir, { recursive: true, force: true });
   await run('npx', ['expo', 'export', '--platform', 'web', '--output-dir', dir, '--clear'], { cwd, env, log });
-  writeFileSync(join(dir, '.done'), `${new Date().toISOString()}\n`);
-  // The two newest builds of each app are kept (english --base serves a base build beside this checkout's).
-  const builds = readdirSync(root)
-    .map((name) => ({ name, at: existsSync(join(root, name, '.done')) ? statSync(join(root, name, '.done')).mtimeMs : 0 }))
-    .sort((a, b) => b.at - a.at);
-  for (const old of builds.slice(2)) if (old.name !== hash) rmSync(join(root, old.name), { recursive: true, force: true });
+  writeFileSync(done, `${new Date().toISOString()}\n`);
+  pruneBuilds(root, hash);
   return { dir, hash, cached: false };
 }

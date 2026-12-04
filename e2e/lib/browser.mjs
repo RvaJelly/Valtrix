@@ -107,7 +107,9 @@ export async function openScreen(browser, state) {
     const type = msg.type();
     if (type === 'error' || type === 'warning') seen.console.push(`${type}: ${msg.text()}`);
   });
-  page.on('pageerror', (e) => seen.errors.push(e.stack ?? e.message));
+  // An error without a JavaScript stack (a thrown string or object, an error whose stack was cleared) comes with an
+  // empty stack, so it is named by its name and message instead of being recorded empty; a thrown string has no name.
+  page.on('pageerror', (e) => seen.errors.push(e.stack || (e.name ? `${e.name}: ${e.message}` : e.message)));
   page.on('dialog', async (dialog) => {
     seen.dialogs.push({ type: dialog.type(), message: dialog.message() });
     await dialog.dismiss().catch(() => {});

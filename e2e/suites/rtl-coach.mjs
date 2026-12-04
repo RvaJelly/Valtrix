@@ -19,7 +19,10 @@
 //   align end  the repeat's Until value is aligned to the end side (right in en, left in ar-XB);
 //   day sheet  the month of the day sheet runs from the start edge, its chevrons point the reading way;
 //   back arrow the stack header's back arrow (React Navigation's picture, not a glyph) is drawn mirrored in ar-XB,
-//              pointing the reading way back, and not in en.
+//              pointing the reading way back, and not in en;
+//   toggle     Settings' visibility switches (components/visibility.tsx): each knob on the mirrored side, and a press
+//              moving it the other way than in en (rtl.mjs, toggleCheck); Home's ghost note, once Ghost mode is on,
+//              at the start edge.
 // Two things are left out of the mirror check, as they are not laid out by the screen's direction: the runs of a text
 // (a nested Text, drawn inline: their order is the text's own, by its first strong letter, so English words keep
 // English order until the text is translated), and the back arrow's transform, checked as above.
@@ -28,7 +31,7 @@
 import { ids } from '../fixtures/base.mjs';
 import { launch, waitReady } from '../lib/browser.mjs';
 import { isKnown, loadStates, openState, pool, serveApp } from '../lib/harness.mjs';
-import { compareSnapshots, directionalGlyphs, isRightToLeft, snapshotPage, TOLERANCE, WIDTHS } from './rtl.mjs';
+import { compareSnapshots, directionalGlyphs, isRightToLeft, snapshotPage, toggleCheck, TOLERANCE, WIDTHS } from './rtl.mjs';
 
 export const name = 'rtl-coach';
 
@@ -286,6 +289,18 @@ async function openUntil(page) {
   await page.locator(DIALOG).last().waitFor({ state: 'visible', timeout: 10000 });
 }
 
+// ---------- Visibility ----------
+
+// Ghost mode turned on in Settings and saved, then Home opened again (the same language): its ghost note shows.
+async function ghostOnThenHome(page, s) {
+  await page.locator('[data-testid="visibility-ghost"]').click();
+  await waitReady(page, s.fake, { timeout: 10000, quiet: 300 });
+  const home = new URL(page.url());
+  home.pathname = '/';
+  await page.goto(home.href);
+  await page.locator('[data-testid="home-ghost-note"]').waitFor({ state: 'visible', timeout: 15000 });
+}
+
 // ---------- Cases ----------
 
 // A case: { name, state (a state of screens/coach/*.mjs), path (optional override), widths (optional: only these),
@@ -342,6 +357,10 @@ export const CASES = [
   { name: 'time-chips', state: 'session-new', widths: PHONES, scopes: ['@hscroll'], checks: [timeChipsCheck()] },
   { name: 'until', state: 'session-new', ...PAGE, act: repeatOn, checks: [single('align', untilAlignCheck)] },
   { name: 'day-sheet', state: 'session-new', act: openUntil, scopes: [DIALOG], chevrons: [DIALOG] },
+  // Settings' visibility rows (components/visibility.tsx), Ghost mode's switch pressed; and Home's ghost note, a
+  // small box that starts at the start edge, its icon first.
+  { name: 'visibility', state: 'settings', scopes: ['[data-testid="visibility-settings"]'], checks: [toggleCheck('visibility-ghost')] },
+  { name: 'ghost-note', state: 'settings', act: ghostOnThenHome, scopes: ['div:has(> [data-testid="home-ghost-note"])'] },
 ];
 
 // ---------- What the mirror check leaves out ----------

@@ -20,16 +20,19 @@
 //   chips      the chosen chip is scrolled into view, the fade sits at the end edge, and it goes once the row is
 //              scrolled to its end.
 // The screen files around these components are F6b's and F6c's (rtl-coach, rtl-client), so the checks stay inside
-// the scopes, except the chevrons of screens whose every chevron is drawn here (`chevrons: 'page'`).
+// the scopes, except the chevrons of screens whose every chevron is drawn here (`chevrons: 'page'`). The owner centre
+// (decision 19: English, so left to right in every language, DESIGN 5.4) is checked whole by the ltr-only check: its
+// first page, and a sheet opened in it, which wraps itself in LtrOnly again because a Modal is drawn outside the page.
 //
 // The helpers (snapshotPage, compareSnapshots, toggleCheck, segmentedCheck, chartCheck, chipsCheck) are exported for
 // those suites. A check is { name, collect(page, { rtl }) → { failures, data }, judge(enData, rtlData) → failures }.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { loadFixtures } from '../fake/server.mjs';
 import { ids } from '../fixtures/base.mjs';
-import { launch, waitReady } from '../lib/browser.mjs';
-import { isKnown, loadStates, openState, pool, serveApp } from '../lib/harness.mjs';
+import { launch, openScreen, waitReady } from '../lib/browser.mjs';
+import { isKnown, loadStates, openState, pool, serveApp, stateUrl } from '../lib/harness.mjs';
 import { appDir } from '../lib/paths.mjs';
 
 export const name = 'rtl';
@@ -482,9 +485,11 @@ export async function chipsCheck(page, { rtl }) {
 
 // ---------- Cases ----------
 
-// A case: { name, state (a state of screens/<app>/*.mjs) or path override, scopes, chevrons ('page' or scope
-// selectors), act (steps after the screen is ready), checks (interactions) }.
+// A case: { name, state (a state of screens/<app>/*.mjs) or path override, before (steps on the fake and the page
+// before the app loads), scopes, chevrons ('page' or scope selectors), act (steps after the screen is ready), checks
+// (interactions) }.
 const SETTINGS_ROWS = '[data-testid^="settings-"][role="button"]';
+const DIALOG = '[role="dialog"][aria-modal="true"]';
 
 async function sendResetCode(page) {
   const field = page.locator('input[type="email"]');
@@ -506,6 +511,34 @@ async function openComments(page) {
   await page.locator('[role="dialog"][aria-modal="true"]').waitFor({ state: 'visible', timeout: 10000 });
 }
 
+// The legal reader (components/legal/legal-reader.tsx) reached through document links: the terms screen's Privacy
+// Policy, then its link to the Community Rules, so the reader shows its back chevron (to the Privacy Policy).
+async function openReader(page) {
+  await page.locator('[data-testid="terms-doc-privacy"]').click();
+  await page.locator('[data-testid="privacy-doc-community"]').click();
+  await page.locator('[data-testid="legal-reader-back"]').waitFor({ state: 'visible', timeout: 10000 });
+}
+const READER_BAR = '[data-testid="legal-reader"] > :first-child';
+
+// Thandi made the owner, before the app loads: her profile's is_admin, which only the database sets
+// (my_account_status answers owner from it). On the web the owner centre asks with the browser's confirm before it
+// opens (lib/owner-confirm.web.ts), and the harness dismisses every dialog, so here confirm answers yes. The owner_*
+// functions have no fixture, so each owner page shows its "Couldn’t load" note with its own parts around it: what is
+// checked is that the page stays left to right, whatever it holds.
+async function asOwner(s) {
+  const me = s.fake.db.rows('profiles').find((p) => p.id === ids.thandi);
+  me.is_admin = true;
+  await s.page.addInitScript(() => {
+    window.confirm = () => true;
+  });
+}
+
+// A sheet opened in the owner centre: the Blocked page's "Add a block".
+async function openAddBlock(page) {
+  await page.locator('[data-testid="blocked-add"]').click();
+  await page.locator(DIALOG).waitFor({ state: 'visible', timeout: 10000 });
+}
+
 const SHARED = [
   { name: 'settings', state: 'settings', scopes: [SETTINGS_ROWS], chevrons: 'page' },
   { name: 'appearance', state: 'settings-appearance', scopes: ['@segmented'], chevrons: 'page', checks: [segmentedCheck()] },
@@ -516,6 +549,8 @@ const SHARED = [
   { name: 'call', state: 'call', scopes: ['body'], chevrons: 'page' },
   { name: 'reel', state: 'reel', scopes: ['[data-testid="reel-view"]'] },
   { name: 'comments', state: 'reel', act: openComments, scopes: ['[role="dialog"][aria-modal="true"]'], chevrons: ['[role="dialog"][aria-modal="true"]'] },
+  // The reader's bar mirrored (its back chevron at the start, pointing the reading way back; Close at the end).
+  { name: 'legal-reader', state: 'terms', act: openReader, scopes: [READER_BAR], chevrons: ['[data-testid="legal-reader"]'] },
 ];
 
 export const CASES = {
@@ -537,6 +572,20 @@ export const CASES = {
       scopes: ['@hscroll'],
       checks: [single('chips', chipsCheck)],
     },
+    // The owner centre's first page ((app)/owner/_layout.tsx wraps its stack in LtrOnly): every element where it is
+    // in en, and no chevron outside the LtrOnly.
+    { name: 'owner', state: 'home', path: '/owner', before: asOwner, scopes: ['[data-ltr-only]'], chevrons: 'page' },
+    // A sheet opened in it (components/sheet.tsx): a Modal, drawn outside the page's LtrOnly, so it wraps its content
+    // in an LtrOnly of its own; every element of the sheet where it is in en.
+    {
+      name: 'owner-sheet',
+      state: 'home',
+      path: '/owner/blocked',
+      before: asOwner,
+      act: openAddBlock,
+      scopes: [`${DIALOG} [data-ltr-only]`],
+      chevrons: [DIALOG],
+    },
   ],
   client: [
     ...SHARED,
@@ -548,8 +597,39 @@ export const CASES = {
 
 // ---------- Running ----------
 
+// Opens a case's state as openState does (lib/harness.mjs), with the case's `before` steps between making the page
+// and loading the app.
+async function openCase(browser, origin, st, c, { locale, width }) {
+  if (!c.before) return openState(browser, origin, st, { locale, width, pause: false });
+  const fixtures = [...(await loadFixtures(['base'])), ...(await loadFixtures(st.fixtures ?? []))];
+  const s = await openScreen(browser, {
+    origin,
+    fixtures,
+    as: st.as ?? null,
+    hooks: st.hooks ?? {},
+    storage: st.storage,
+    clock: st.clock,
+    colorScheme: st.colorScheme,
+    width,
+  });
+  s.fixtures = fixtures;
+  try {
+    await c.before(s);
+    await s.page.goto(stateUrl(origin, st.path, locale));
+    s.ready = await waitReady(s.page, s.fake);
+    if (st.act) {
+      await st.act(s.page, s);
+      s.ready = await waitReady(s.page, s.fake);
+    }
+  } catch (e) {
+    await s.context.close();
+    throw e;
+  }
+  return s;
+}
+
 async function measure(browser, origin, st, c, { locale, width, codes }) {
-  const s = await openState(browser, origin, st, { locale, width, pause: false });
+  const s = await openCase(browser, origin, st, c, { locale, width });
   try {
     const failures = [];
     if (!s.ready.ready) failures.push({ check: 'ready', element: 'page', detail: `not ready after ${s.ready.ms} ms` });

@@ -386,3 +386,49 @@ Changed files are inside each Owns list, with these decisions:
 - REL-1: the scripts check does not yet draw the native digits a person can choose on the Units and formats page
   (Devanagari in Hindi, Gurmukhi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, Thai, Khmer, Chinese `hanidec`)
   in the `timer` style; the full sweep adds a sample for each before release.
+
+## Train 1. Shared screens, server texts, web
+
+Started 2026-12-04. The train base is the `worldwide` commit that adds this section, right after 3e64a94 (Train 0
+complete: waves 0.1 to 0.3 and their follow-ups M02, M03a to M03e). Packages, two at a time: X1, X2, X3, X4, X5, V1,
+V2, W1, each on `worldwide-<id>` from the train base, each reading this section, "Notes for Train 1" and every bullet
+above that names it. CI runs the gate with `--strict` from here on (`WORLDWIDE_GATE_STRICT=1`).
+
+### Ownership check
+
+- Two readers expanded every Owns list of PLAN.md's Train 1 (with the extra lines this file gives X1) to repository
+  paths: no file is owned by two Train 1 packages. The decisions below settle what the lists leave open.
+
+### Decisions for Train 1
+
+- Harness: an area whose screens are the same in both apps may keep its data in one `e2e/fixtures/shared-<area>.mjs`,
+  imported by both apps' `e2e/screens/<app>/<area>.mjs`, as Train 0's `shared-formats.mjs` and `shared-language.mjs`
+  do (an RPC handler is defined once across all fixtures, rule 9). That file is the package's in place of
+  `e2e/fixtures/<app>-<area>.mjs`.
+- `e2e/tools/contract.mjs`: a package whose fixture makes one of `KNOWN`'s differences go away removes that entry,
+  and only that (removals only; X1 `my_account_status`, X2 `accept_terms`, X3 `start_call` and `update_call`, X4
+  `report_content`, V2 `use_voltrix_template`, or any other entry its own fixture fixes, named in its report).
+  At the merge, two removals that meet in one hunk are resolved by keeping both, the only hand edit the conductor
+  makes, logged here.
+- `i18n/twins.json` stays the conductor's (rule 5): a package that adds a file identical in both apps leaves it out;
+  the merge step's `check.mjs --twins --write` adds it.
+- X5 and V1: X5's `lib/push.ts` calls `set_push_device_formats`, which V1's migration creates. X5 adds no fixture
+  handler for it (on X5's branch the contract replay has no function to run; the app's PGRST202 path is what the
+  sweep sees); after the merge it is listed under follow-ups.
+- V1 may extend the pruning tests in `i18n/tests/build.test.mjs` and, if its pack needs it, `i18n/tools/lib/prune.mjs`
+  (TRAINS wave 0.1: "V1 extends the pruning battery if it needs them"); no other Train 1 package touches them.
+- V1's golden `push_render` rows (recorded before the change) and V2's test that each catalogue text equals the
+  server's English go in new files of the package's choosing, named in its report.
+- W1: the invite messages' quotes of the client app's button and tab have no keys to point to until K1 (Train 3). W1
+  gives each quote its own key with today's English (rule 4) and lists them in its report; K1 also owns those keys in
+  W1's catalogue and turns each into a `{@key}` reference to its own label.
+- X1 also owns the owner centre's five `plainError` calls in both apps (at the train base
+  `components/owner/parts.tsx:69` and `:200`, `lib/owner.ts:30`, `:494` and `:498`): each becomes `inEnglish(() =>
+  plainError(...))`, so the owner centre's refusals stay English once `plainError` is translated, and `:200`'s
+  comparison compares English with English (decision 19; M03e's `inEnglish`). Only those call lines and the import
+  change.
+- An extraction package whose `assembled` sentence moves pixels on a screen whose words stay the same lists a `pixels`
+  entry for that screen too (DESIGN 12.1 since M03e).
+- W1's first outputs of `build.mjs --site --store --native` are `site/src/i/l/en.json`, `site/src/i/l/index.json` and
+  both apps' `config/locales/en.json`; `store/listings/en.json` and `store/whats-new/en.txt` stay as they are (W1's
+  Not), and `--check` reproduces them.

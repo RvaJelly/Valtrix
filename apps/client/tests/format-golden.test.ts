@@ -864,6 +864,26 @@ const GOLDEN: Row[] = [
   ['zones.dayFromKey', ['2024-02-29'], D('2024-02-29T10:00:00.000Z')],
   ['zones.dayFromKey', ['2026-12-31'], D('2026-12-31T10:00:00.000Z')],
   ['zones.deviceZone', [], 'Africa/Johannesburg'],
+  // longDate and shortDate with a `now` in another year than the phone's clock (the row's fourth field): the year
+  // shows when the day is not in `now`'s year, whatever year the clock is in, as today's code did (computed with it:
+  // git 43990c8, lib/format.ts). Every caller passes today, so no screen shows these.
+  ['format.longDate', [D('2027-01-05T08:00:00.000Z'), D('2027-01-01T08:00:00.000Z')], 'Tuesday 5\u00a0January', '2026-10-09T08:00:00.000Z'],
+  ['format.shortDate', [D('2027-01-05T08:00:00.000Z'), D('2027-01-01T08:00:00.000Z')], 'Tue 5\u00a0Jan', '2026-10-09T08:00:00.000Z'],
+  ['format.longDate', [D('2026-03-03T08:00:00.000Z'), D('2025-12-31T08:00:00.000Z')], 'Tuesday 3\u00a0March\u00a02026', '2026-10-09T08:00:00.000Z'],
+  ['format.shortDate', [D('2026-03-03T08:00:00.000Z'), D('2025-12-31T08:00:00.000Z')], 'Tue 3\u00a0Mar\u00a02026', '2026-10-09T08:00:00.000Z'],
+  ['format.longDate', [D('2026-12-30T08:00:00.000Z'), D('2027-01-02T08:00:00.000Z')], 'Wednesday 30\u00a0December\u00a02026', '2026-10-09T08:00:00.000Z'],
+  ['format.shortDate', [D('2026-12-30T08:00:00.000Z'), D('2027-01-02T08:00:00.000Z')], 'Wed 30\u00a0Dec\u00a02026', '2026-10-09T08:00:00.000Z'],
+  ['format.longDate', [D('2025-06-10T08:00:00.000Z'), D('2025-03-01T08:00:00.000Z')], 'Tuesday 10\u00a0June', '2026-10-09T08:00:00.000Z'],
+  ['format.shortDate', [D('2025-06-10T08:00:00.000Z'), D('2025-03-01T08:00:00.000Z')], 'Tue 10\u00a0Jun', '2026-10-09T08:00:00.000Z'],
+  // The clock in 2027: a day in `now`'s 2026 without its year, a day in the clock's 2027 with it.
+  ['format.longDate', [D('2026-10-09T08:00:00.000Z'), D('2026-11-20T08:00:00.000Z')], 'Friday 9\u00a0October', '2027-02-01T08:00:00.000Z'],
+  ['format.shortDate', [D('2026-10-09T08:00:00.000Z'), D('2026-11-20T08:00:00.000Z')], 'Fri 9\u00a0Oct', '2027-02-01T08:00:00.000Z'],
+  ['format.longDate', [D('2027-01-05T08:00:00.000Z'), D('2026-12-31T08:00:00.000Z')], 'Tuesday 5\u00a0January\u00a02027', '2027-02-01T08:00:00.000Z'],
+  ['format.shortDate', [D('2027-01-05T08:00:00.000Z'), D('2026-12-31T08:00:00.000Z')], 'Tue 5\u00a0Jan\u00a02027', '2027-02-01T08:00:00.000Z'],
+  // `now` left out: the phone's clock is now, in 2027.
+  ['format.longDate', [D('2027-01-05T08:00:00.000Z')], 'Tuesday 5\u00a0January', '2027-02-01T08:00:00.000Z'],
+  ['format.longDate', [D('2026-10-09T08:00:00.000Z')], 'Friday 9\u00a0October\u00a02026', '2027-02-01T08:00:00.000Z'],
+  ['format.shortDate', [D('2026-10-09T08:00:00.000Z')], 'Fri 9\u00a0Oct\u00a02026', '2027-02-01T08:00:00.000Z'],
 ];
 
 // Deliberate changes, each with what the helper gives now and why.
@@ -903,27 +923,3 @@ test('zonedParts says whether the zone’s clock was exact', () => {
     assert.equal(zones.zonedParts(at, zone).exact, zone !== 'Not/AZone', `${zone} at ${at.toISOString()}`);
   }
 });
-
-// longDate and shortDate with a `now` in another year than the phone's clock (2026 here), recorded from today's code.
-// Every caller passes today, so no screen shows these; the formatters decide "this year" by the clock they were made
-// with, and the runtime makes them with the phone's. Until fmt() can take a clock (src/i18n/runtime.ts, F4's), the
-// year follows `now` only when `now` is in the clock's year: a known gap, run as a todo so it shows in every test run.
-const OTHER_YEAR: Row[] = [
-  ['format.longDate', [D('2027-01-05T08:00:00.000Z'), D('2027-01-01T08:00:00.000Z')], 'Tuesday 5 January'],
-  ['format.shortDate', [D('2027-01-05T08:00:00.000Z'), D('2027-01-01T08:00:00.000Z')], 'Tue 5 Jan'],
-  ['format.longDate', [D('2026-03-03T08:00:00.000Z'), D('2025-12-31T08:00:00.000Z')], 'Tuesday 3 March 2026'],
-  ['format.shortDate', [D('2026-03-03T08:00:00.000Z'), D('2025-12-31T08:00:00.000Z')], 'Tue 3 Mar 2026'],
-  ['format.longDate', [D('2026-12-30T08:00:00.000Z'), D('2027-01-02T08:00:00.000Z')], 'Wednesday 30 December 2026'],
-  ['format.shortDate', [D('2026-12-30T08:00:00.000Z'), D('2027-01-02T08:00:00.000Z')], 'Wed 30 Dec 2026'],
-  ['format.longDate', [D('2025-06-10T08:00:00.000Z'), D('2025-03-01T08:00:00.000Z')], 'Tuesday 10 June'],
-  ['format.shortDate', [D('2025-06-10T08:00:00.000Z'), D('2025-03-01T08:00:00.000Z')], 'Tue 10 Jun'],
-];
-
-test('longDate and shortDate take the year from now, not the clock', { todo: 'needs fmt() with a clock from F4’s runtime' }, () => {
-  mock.timers.setTime(Date.parse('2026-10-09T08:00:00.000Z'));
-  const failures = OTHER_YEAR.filter((row) => !same(run(row), row[2])).map(
-    (row) => `${row[0]}(${JSON.stringify(plain(row[1]))}): ${JSON.stringify(run(row))}, expected ${JSON.stringify(row[2])}`,
-  );
-  assert.deepEqual(failures, []);
-});
-

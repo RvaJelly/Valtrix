@@ -66,14 +66,15 @@ function rangeMark(): string {
 
 // 'Friday 9 October', with the year when it isn't this year.
 export function longDate(d: Date, now = new Date()): string {
-  // The year shows when the day is not in `now`'s year; within it, the formatters leave the year out by the phone's
-  // clock, which is `now` for every caller.
-  return fmt().date(d, d.getFullYear() === now.getFullYear() ? 'long' : 'full');
+  // The year shows when the day is not in `now`'s year, whatever year the phone's clock is in: the formatters at
+  // `now`'s clock decide.
+  return fmt(now).date(d, 'long');
 }
 
 // 'Fri 9 Oct', with the year when it isn't this year.
 export function shortDate(d: Date, now = new Date()): string {
-  return fmt().date(d, d.getFullYear() === now.getFullYear() ? 'weekdayDayMonth' : 'medium');
+  // Another year than `now`'s: 'medium', which the formatters at `now`'s clock give with the year.
+  return fmt(now).date(d, d.getFullYear() === now.getFullYear() ? 'weekdayDayMonth' : 'medium');
 }
 
 // '18 October'

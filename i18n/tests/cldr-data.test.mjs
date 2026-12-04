@@ -248,7 +248,7 @@ test('pinned versions: CLDR 48.0.0 for every cldr package, make-plural exactly, 
   const lock = JSON.parse(fs.readFileSync(path.join(I18N, 'package-lock.json'), 'utf8'));
   assert.equal(lock.packages['node_modules/cldr-core'].version, '48.0.0');
   assert.equal(lock.packages['node_modules/make-plural'].version, pkg.devDependencies['make-plural']);
-  assert.match(fs.readFileSync(path.join(I18N, '.gitignore'), 'utf8'), /^node_modules$/m);
+  assert.match(fs.readFileSync(path.join(I18N, '.gitignore'), 'utf8'), /^node_modules\/$/m);
 });
 
 test('cldr.mjs refuses a language with neither CLDR data nor formatsFrom, or neither plural rules nor pluralFrom', (t) => {

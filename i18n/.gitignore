@@ -1,1 +1,3 @@
 node_modules
+# The folder form too: i18n/tests/cldr-data.test.mjs pins this line.
+node_modules/

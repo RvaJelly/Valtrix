@@ -607,8 +607,8 @@ const styles = themed(() => ({
   },
   reelCaption: {
     position: 'absolute',
-    left: Spacing.two,
-    right: Spacing.two,
+    start: Spacing.two,
+    end: Spacing.two,
     bottom: Spacing.two,
     color: withAlpha(BRAND.white, 0.85),
   },

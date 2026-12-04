@@ -332,8 +332,8 @@ const styles = themed(() => ({
   cameraBar: {
     position: 'absolute',
     top: 0,
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -349,8 +349,8 @@ const styles = themed(() => ({
   },
   cameraBottom: {
     position: 'absolute',
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
     bottom: 0,
     alignItems: 'center',
     gap: Spacing.three,

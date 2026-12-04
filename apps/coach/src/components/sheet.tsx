@@ -115,8 +115,8 @@ const styles = themed(() => ({
   sheet: {
     width: '100%',
     paddingTop: Spacing.two,
-    borderTopLeftRadius: Radius.xl,
-    borderTopRightRadius: Radius.xl,
+    borderTopStartRadius: Radius.xl,
+    borderTopEndRadius: Radius.xl,
     borderCurve: 'continuous',
     backgroundColor: Colors.surfaceHigh,
     boxShadow: Colors.shadowFloating,

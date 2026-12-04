@@ -20,7 +20,7 @@ import { useToast } from '@/components/toast';
 import { Button, ErrorText, Group, Notice, TextField, TextLink } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
 import { confirm } from '@/lib/confirm';
-import { dayMonthShort } from '@/lib/format';
+import { dayMonthShort, inEnglish } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import {
   firstName,
@@ -250,7 +250,7 @@ function lastUsed(iso: string) {
   if (days <= 0) return 'today';
   if (days === 1) return 'yesterday';
   if (days < 7) return `${days} days ago`;
-  return `on ${dayMonthShort(d)}`;
+  return `on ${inEnglish(() => dayMonthShort(d))}`;
 }
 
 // "Voltrix Coach build 24 · Last used today · Also used by 1 other account"
@@ -344,7 +344,7 @@ function PhoneBody({
           <Line icon="phone-portrait-outline">{`${PLATFORM[device.platform]} ${device.os_version}`}</Line>
         ) : null}
         <Line icon="time-outline">
-          {`First used ${dayMonthShort(new Date(device.first_seen_at))}, last used ${lastUsed(device.last_seen_at)}`}
+          {`First used ${inEnglish(() => dayMonthShort(new Date(device.first_seen_at)))}, last used ${lastUsed(device.last_seen_at)}`}
         </Line>
         {device.shared_with > 0 ? (
           <Line icon="people-outline">
@@ -680,7 +680,7 @@ function FreeAccessBody({
       haptic.success();
       onClose();
       onDone?.();
-      toast(`Free access ends ${dayMonthShort(dayFromKey(day))}`);
+      toast(`Free access ends ${inEnglish(() => dayMonthShort(dayFromKey(day)))}`);
     } catch (e) {
       haptic.error();
       setError(ownerProblem(e));

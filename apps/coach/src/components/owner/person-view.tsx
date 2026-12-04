@@ -54,7 +54,7 @@ import {
 } from '@/components/ui';
 import { Spacing, themed } from '@/constants/theme';
 import { confirm } from '@/lib/confirm';
-import { dayMonthShort } from '@/lib/format';
+import { dayMonthShort, inEnglish } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import {
   curly,
@@ -315,7 +315,7 @@ export function PersonView() {
             </Pressable>
           ) : null}
           <Line icon="calendar-outline">
-            {`Joined ${dayMonthShort(joined)} ${joined.getFullYear()}${p.last_active_at ? ` · ${activeWords(p.last_active_at)}` : ''}`}
+            {`Joined ${inEnglish(() => dayMonthShort(joined))} ${joined.getFullYear()}${p.last_active_at ? ` · ${activeWords(p.last_active_at)}` : ''}`}
           </Line>
           <Line icon="phone-portrait-outline">
             {p.signed_in_sessions > 0
@@ -349,7 +349,7 @@ export function PersonView() {
             <Footnote>
               {[
                 reason(ban.reason_code)?.label,
-                `Since ${dayMonthShort(new Date(ban.since))}`,
+                `Since ${inEnglish(() => dayMonthShort(new Date(ban.since)))}`,
                 ban.serious ? 'Serious or repeated breach' : null,
               ]
                 .filter(Boolean)
@@ -389,8 +389,8 @@ export function PersonView() {
       {warningRunning?.notice_until ? (
         <Notice tone={warningRunning.notice_until <= today ? 'warning' : 'neutral'}>
           {warningRunning.notice_until <= today
-            ? `Warned ${dayMonthShort(new Date(warningRunning.sent_at))} · The warning’s date has passed`
-            : `Warned ${dayMonthShort(new Date(warningRunning.sent_at))} · Has until ${dayWords(warningRunning.notice_until)}`}
+            ? `Warned ${inEnglish(() => dayMonthShort(new Date(warningRunning.sent_at)))} · The warning’s date has passed`
+            : `Warned ${inEnglish(() => dayMonthShort(new Date(warningRunning.sent_at)))} · Has until ${dayWords(warningRunning.notice_until)}`}
         </Notice>
       ) : null}
 
@@ -601,7 +601,7 @@ export function PersonView() {
             return (
               <ListRow
                 key={b.id}
-                title={`Suspended ${dayMonthShort(new Date(b.since))}${end ? ` to ${dayMonthShort(new Date(end))}` : ''}`}
+                title={`Suspended ${inEnglish(() => dayMonthShort(new Date(b.since)))}${end ? ` to ${inEnglish(() => dayMonthShort(new Date(end)))}` : ''}`}
                 subtitle={[reason(b.reason_code)?.label, b.lifted_at ? 'Lifted' : 'Ran out']
                   .filter(Boolean)
                   .join(' · ')}
@@ -616,7 +616,7 @@ export function PersonView() {
               title={curly(n.title)}
               subtitle={[
                 NOTICE_KIND[n.kind] ?? 'Message',
-                dayMonthShort(new Date(n.created_at)),
+                inEnglish(() => dayMonthShort(new Date(n.created_at))),
                 n.seen_at ? 'Seen' : 'Not seen yet',
               ].join(' · ')}
               leading={<IconTile icon={n.kind === 'warning' ? 'warning-outline' : 'mail-outline'} />}

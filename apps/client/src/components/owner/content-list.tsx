@@ -7,7 +7,7 @@ import { RemoveSheet, type RemoveTarget } from '@/components/owner/remove-sheet'
 import { SuspendSheet, type SuspendStart } from '@/components/owner/suspend-sheet';
 import { Button, EmptyState, groupedItem, ListRow, SkeletonRows, useDelayed } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
-import { dayMonthShort, time24 } from '@/lib/format';
+import { dayMonthShort, inEnglish, time24 } from '@/lib/format';
 import { firstName, ownerPersonContent, type ContentItem, type ContentKind } from '@/lib/owner';
 
 // A person's reels, live stories or comments (design 8.5, group Content), 30 at a time, each with
@@ -101,7 +101,7 @@ export function ContentList() {
                       : 'Reel'
               }
               titleLines={kind === 'comments' ? 3 : 2}
-              subtitle={`${dayMonthShort(new Date(item.created_at))}, ${time24(new Date(item.created_at))}${item.hidden ? ' · Hidden' : ''}`}
+              subtitle={`${inEnglish(() => dayMonthShort(new Date(item.created_at)))}, ${inEnglish(() => time24(new Date(item.created_at)))}${item.hidden ? ' · Hidden' : ''}`}
               leading={
                 kind === 'comments' ? undefined : (
                   <OwnerMedia path={item.media_path} type={item.media_type} height={72} style={styles.thumb} />

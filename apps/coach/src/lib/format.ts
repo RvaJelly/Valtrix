@@ -11,6 +11,12 @@
 import type { DateStyle, Sign, UnitId } from '@/i18n/generated/core/types';
 import { fmt, formatPrefs, languageOf, t } from '@/i18n/runtime';
 
+// Runs helpers of this file in English, region ZA, with nothing chosen (24-hour, weeks from Monday), whatever the
+// person's language and Units and formats: `inEnglish(() => shortDate(d))` gives 'Tue 18 Oct' in every language. For
+// the owner centre, which stays English and as before Release C (decision 19, design-worldwide 5.4); every other
+// caller calls the helpers as they are. How the scope works: src/i18n/runtime.ts.
+export { inEnglish } from '@/i18n/runtime';
+
 const DAY_MS = 86_400_000;
 // Marks a right-to-left locale may put around a sign or a number; they are not digits or marks of the number itself.
 const BIDI_MARKS = /[\u200e\u200f\u061c\u2066-\u2069]/g;

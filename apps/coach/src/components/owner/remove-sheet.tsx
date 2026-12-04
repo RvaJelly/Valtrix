@@ -19,7 +19,7 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Group, Notice, Text, TextField } from '@/components/ui';
 import { Colors, Radius, Spacing, themed } from '@/constants/theme';
-import { dayMonthShort } from '@/lib/format';
+import { dayMonthShort, inEnglish } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { curly, firstName, ownerAction, ownerClearProfileText, type ProfileField } from '@/lib/owner';
 import { ownerConfirm } from '@/lib/owner-confirm';
@@ -230,7 +230,7 @@ function RemoveBody({
             </Text>
           ) : null}
           <Text variant="footnote" tone="secondary">
-            {[target.name, target.createdAt ? dayMonthShort(new Date(target.createdAt)) : null]
+            {[target.name, target.createdAt ? inEnglish(() => dayMonthShort(new Date(target.createdAt!))) : null]
               .filter(Boolean)
               .join(' · ')}
           </Text>

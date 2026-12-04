@@ -6,7 +6,9 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 
-import { compareEnglish, english, explained, packageId } from '../lib/english.mjs';
+import { PNG } from 'pngjs';
+
+import { compareEnglish, english, explained, packageId, readChanges } from '../lib/english.mjs';
 import { coverage, routeFiles } from '../lib/coverage.mjs';
 import { inputFiles, inputHash } from '../lib/export.mjs';
 import { globMatcher, isKnown, loadStates, shard, stateUrl } from '../lib/harness.mjs';
@@ -70,6 +72,92 @@ test('an English change passes only when listed', () => {
   assert.deepEqual(other.map((f) => f.check), ['english-text', 'english-accessibility']);
   const dialog = compareEnglish({ ...was, dialogs: [{ type: 'confirm', message: 'Delete?' }] }, { ...now, dialogs: [{ type: 'confirm', message: 'Remove?' }] }, changes, { pixels: false });
   assert.deepEqual(dialog.map((f) => f.check), ['english-dialogs']);
+});
+
+// A 4 x 4 screenshot, white, with the pixels listed black.
+function png(...black) {
+  const p = new PNG({ width: 4, height: 4 });
+  p.data.fill(255);
+  for (const i of black) p.data.fill(0, i * 4, i * 4 + 3);
+  return PNG.sync.write(p);
+}
+
+test('pixels are compared unless the words changed or a pixels entry names the screen', () => {
+  const FSI = '⁨';
+  const PDI = '⁩';
+  const checks = (r) => r.map((f) => f.check);
+  const screen = (text, shot, extra = {}) => ({ app: 'coach', name: 'session', text, dialogs: [], aria: `- text: ${text}`, png: shot, ...extra });
+  const was = screen('Booked by Sipho, in Voltrix', png());
+  const moved = png(5);
+
+  // No change listed: a pixel difference fails, the same pixels pass.
+  assert.deepEqual(checks(compareEnglish(was, screen('Booked by Sipho, in Voltrix', moved), [])), ['english-pixels']);
+  assert.deepEqual(compareEnglish(was, screen('Booked by Sipho, in Voltrix', png()), []), []);
+
+  // A listed `assembled` change (the same words, now one message) no longer hides a pixel difference.
+  const assembled = [{ app: 'coach', screen: 'session', key: 'session.bookedBy', before: 'Booked by Sipho, in Voltrix', after: 'Booked by Sipho, in Voltrix', kind: 'assembled' }];
+  const r1 = compareEnglish(was, screen('Booked by Sipho, in Voltrix', moved), assembled);
+  assert.deepEqual(checks(r1), ['english-pixels']);
+  assert.equal(r1[0].detail, '1 pixels differ');
+  assert.deepEqual(compareEnglish(was, screen('Booked by Sipho, in Voltrix', png()), assembled), []);
+
+  // A listed change of marks only (bidi marks are no words): the text is explained, the pixels are still compared.
+  const marks = [
+    { app: 'coach', screen: 'session', key: 'booked-by', before: 'Booked by Sipho', after: `Booked by ${FSI}Sipho${PDI}`, kind: 'change' },
+  ];
+  const marked = `Booked by ${FSI}Sipho${PDI}, in Voltrix`;
+  assert.deepEqual(checks(compareEnglish(was, screen(marked, moved), marks)), ['english-pixels']);
+  assert.deepEqual(compareEnglish(was, screen(marked, png()), marks), []);
+  // Every mark the rule names counts as no word: LRM, RLM, ALM, U+202A to U+202E and U+2066 to U+2069.
+  const all = '‎‏؜‪‫‬‭‮⁦⁧⁨⁩';
+  const everyMark = [{ app: 'coach', screen: 'session', key: 'k', before: 'Sipho', after: `${all}Sipho`, kind: 'change' }];
+  assert.deepEqual(checks(compareEnglish(was, screen(`Booked by ${all}Sipho, in Voltrix`, moved), everyMark)), ['english-pixels']);
+  // An unlisted mark fails as text and, with the words the same, as pixels too.
+  assert.deepEqual(checks(compareEnglish(was, screen(marked, moved), [])), ['english-text', 'english-accessibility', 'english-pixels']);
+
+  // A `pixels` entry for the screen lets its pixel difference through, beside a words-keeping change or alone.
+  const pixelsEntry = { app: 'coach', screen: 'session', key: '', before: '', after: '', why: 'The row is 2 px taller.', kind: 'pixels' };
+  assert.deepEqual(compareEnglish(was, screen('Booked by Sipho, in Voltrix', moved), [...assembled, pixelsEntry]), []);
+  assert.deepEqual(compareEnglish(was, screen(marked, moved), [...marks, pixelsEntry]), []);
+  assert.deepEqual(compareEnglish(was, screen('Booked by Sipho, in Voltrix', moved), [pixelsEntry]), []);
+  // A `pixels` entry names one screen of one app: another screen, or the same screen of the other app, still fails.
+  assert.deepEqual(checks(compareEnglish(was, screen('Booked by Sipho, in Voltrix', moved), [{ ...pixelsEntry, screen: 'calendar' }])), ['english-pixels']);
+  assert.deepEqual(checks(compareEnglish(was, screen('Booked by Sipho, in Voltrix', moved), [{ ...pixelsEntry, app: 'client' }])), ['english-pixels']);
+  // A size change is a pixel difference too.
+  const tall = new PNG({ width: 4, height: 5 });
+  tall.data.fill(255);
+  assert.deepEqual(checks(compareEnglish(was, screen('Booked by Sipho, in Voltrix', PNG.sync.write(tall)), assembled)), ['english-pixels']);
+
+  // A listed change of visible words skips the pixels, as before: new words move pixels.
+  const words = [{ app: 'coach', screen: 'session', key: 'session.bookedBy', before: 'Booked by Sipho', after: 'Booked by Sipho Dlamini', kind: 'change' }];
+  assert.deepEqual(compareEnglish(was, screen('Booked by Sipho Dlamini, in Voltrix', moved), words), []);
+  // Words changed in a dialog only, or in the accessibility tree only, skip them too.
+  const dialogWords = [{ app: 'coach', screen: 'session', key: 'k', before: 'Delete?', after: 'Delete it?', kind: 'change' }];
+  assert.deepEqual(
+    compareEnglish({ ...was, dialogs: [{ type: 'confirm', message: 'Delete?' }] }, screen('Booked by Sipho, in Voltrix', moved, { dialogs: [{ type: 'confirm', message: 'Delete it?' }] }), dialogWords),
+    [],
+  );
+  const labelWords = [{ app: 'coach', screen: 'session', key: 'k', before: 'button "Done"', after: 'button "Mark as done"', kind: 'change' }];
+  assert.deepEqual(
+    compareEnglish({ ...was, aria: 'button "Done"' }, screen('Booked by Sipho, in Voltrix', moved, { aria: 'button "Mark as done"' }), labelWords),
+    [],
+  );
+  // An unlisted change of words fails as words; its pixels are not compared on top.
+  assert.deepEqual(checks(compareEnglish(was, screen('Booked by Thandi, in Voltrix', moved), [])), ['english-text', 'english-accessibility']);
+
+  // --train compares no pixels.
+  assert.deepEqual(compareEnglish(was, screen('Booked by Sipho, in Voltrix', moved), assembled, { pixels: false }), []);
+});
+
+test('m03d.json still passes on its screen, whose pixels are the same, and no longer hides a pixel difference', () => {
+  const changes = readChanges(['m03d']);
+  assert.equal(changes.length, 2);
+  assert.ok(changes.every((c) => c.app === 'coach' && c.screen === 'session' && c.kind === 'change'));
+  const [text, aria] = changes;
+  const was = { text: `Session\n${text.before}\nPrice`, dialogs: [], aria: `- heading "Session"\n- text: ${aria.before}`, png: png() };
+  const now = { app: 'coach', name: 'session', text: `Session\n${text.after}\nPrice`, dialogs: [], aria: `- heading "Session"\n- text: ${aria.after}`, png: png() };
+  assert.deepEqual(compareEnglish(was, now, changes), []);
+  assert.deepEqual(compareEnglish(was, { ...now, png: png(0) }, changes).map((f) => f.check), ['english-pixels']);
 });
 
 test('english: the package id from the branch, hyphenated ids too, and --id on a detached checkout', () => {

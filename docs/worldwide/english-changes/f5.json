@@ -2788,5 +2788,68 @@
     "after": "1 000 hours",
     "why": "lib/hours.ts durationWords: a count from 1 000 groups its thousands (design-worldwide 4.4: numbers in sentences are arguments with the format locale's grouping; in English region ZA a no-break space). The booking rules offer nothing that long that is not whole hours or days. Rows in tests/format-hours.test.ts (CHANGED).",
     "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "core:duration",
+    "before": "1000 h",
+    "after": "1 000 h",
+    "why": "lib/units.ts formatSleep: from 1 000 hours the count groups its thousands, as every number does (design-worldwide 4.4; in English region ZA a no-break space), \"1 000 h\" where today's code wrote \"1000 h\"; minutes after it are as before. No coach screen calls it. Rows in tests/format-golden.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "core:relative",
+    "before": "in 1000 days",
+    "after": "in 1 000 days",
+    "why": "lib/format.ts relative is the core's relative time (fmt().relative): from 1 000 days the count groups its thousands, as every number does (design-worldwide 4.4; in English region ZA a no-break space), \"in 1 000 days\" where today's code wrote \"in 1000 days\". Its one caller, Home's next session, shows it only within two hours of the start. Rows in tests/format-golden.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "core:duration",
+    "before": "1000 h",
+    "after": "1 000 h",
+    "why": "lib/units.ts formatSleep: from 1 000 hours the count groups its thousands, as every number does (design-worldwide 4.4; in English region ZA a no-break space), \"1 000 h\" where today's code wrote \"1000 h\"; minutes after it are as before. Shown for a night's sleep (Today card, Habits), which is never that long. Rows in tests/format-golden.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "core:relative",
+    "before": "in 1000 days",
+    "after": "in 1 000 days",
+    "why": "lib/format.ts relative is the core's relative time (fmt().relative): from 1 000 days the count groups its thousands, as every number does (design-worldwide 4.4; in English region ZA a no-break space), \"in 1 000 days\" where today's code wrote \"in 1000 days\". Its one caller, Home's next session, shows it only within two hours of the start. Rows in tests/format-golden.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "format.app.weight.about",
+    "before": "≈ 1001 lb",
+    "after": "≈ 1 001 lb",
+    "why": "lib/units.ts weightLabel: the amount a trainer's weight converts to groups its thousands from 1 000, as every number does (design-worldwide 4.4: numbers in messages are arguments with the format locale's grouping; in English region ZA a no-break space). The trainer's own text is kept as written. Shown beside a workout's weights when the trainer's unit is not the client's; no harness weight converts to 1 000 or more. Rows in tests/format-weight.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "format.app.weight.aboutRange",
+    "before": "≈ 500–1001 lb",
+    "after": "≈ 500–1 001 lb",
+    "why": "lib/units.ts weightLabel: the amount a trainer's weight converts to groups its thousands from 1 000, as every number does (design-worldwide 4.4: numbers in messages are arguments with the format locale's grouping; in English region ZA a no-break space). The trainer's own text is kept as written. Shown beside a workout's weights when the trainer's unit is not the client's; no harness weight converts to 1 000 or more. Rows in tests/format-weight.test.ts (CHANGED).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "core:number",
+    "before": "-1.-5",
+    "after": "-0.05",
+    "why": "lib/money.ts moneyInput writes a price as the field takes it with the core's number (fmt().number): below zero it gives the amount, \"-0.05\", where today's code took the cents apart wrongly, \"-1.-5\". No price is below zero (the database holds prices from 0 to the limit, and the price fields refuse a minus), so no screen shows it. Rows in tests/format-money.test.ts (CHANGED).",
+    "kind": "change"
   }
 ]

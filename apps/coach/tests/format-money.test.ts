@@ -682,6 +682,10 @@ const GOLDEN: Row[] = [
   ['money.moneyInput', [125000], '1 250'],
   ['money.moneyInput', [125050], '1 250.50'],
   ['money.moneyInput', [10000000], '100 000'],
+  // Recorded from the code of the wave base (f2dc71d) after F5's third review: amounts below zero.
+  ['money.moneyInput', [-100], '-1'],
+  ['money.moneyInput', [-5], '-1.-5'],
+  ['money.moneyInput', [-125050], '-1 251.-50'],
   ['money.priceFor', [null, null], { "cents": null, "own": false }],
   ['money.priceFor', [null, 400], { "cents": 400, "own": false }],
   ['money.priceFor', [300, 400], { "cents": 300, "own": true }],
@@ -856,6 +860,8 @@ const CHANGED: Change[] = [
   { name: 'money.parseMoney', args: ['\uff11\uff12\uff0e\uff15', 'USD'], after: { "cents": 1250, "error": null }, why: 'Every script\'s digits and full-width forms are read before the price rules (design-worldwide 4.4, 4.5).' },
   { name: 'money.parseMoney', args: ['\uff11\uff12\uff0e\uff15', 'KES'], after: { "cents": 1250, "error": null }, why: 'Every script\'s digits and full-width forms are read before the price rules (design-worldwide 4.4, 4.5).' },
   { name: 'money.CURRENCIES', args: null, after: [{ "code": 'ZAR', "name": 'South African rand', "symbol": 'R' }, { "code": 'NAD', "name": 'Namibian dollar', "symbol": 'N$' }, { "code": 'BWP', "name": 'Botswanan pula', "symbol": 'P' }, { "code": 'USD', "name": 'US dollar', "symbol": '$' }, { "code": 'GBP', "name": 'British pound', "symbol": '\u00a3' }, { "code": 'EUR', "name": 'euro', "symbol": '\u20ac' }, { "code": 'AUD', "name": 'Australian dollar', "symbol": 'A$' }, { "code": 'NZD', "name": 'New Zealand dollar', "symbol": 'NZ$' }, { "code": 'CAD', "name": 'Canadian dollar', "symbol": 'C$' }, { "code": 'KES', "name": 'Kenyan shilling', "symbol": 'KSh ' }, { "code": 'NGN', "name": 'Nigerian naira', "symbol": '\u20a6' }, { "code": 'AED', "name": 'UAE dirham', "symbol": 'AED ' }], why: 'Currency names come from CLDR (design-worldwide 4.5): its name for one EUR is euro, for one BWP Botswanan pula.' },
+  { name: 'money.moneyInput', args: [-5], after: '-0.05', why: 'A price below zero is written as the amount it is, \'-0.05\' (today\'s code took the cents apart wrongly below zero: \'-1.-5\'). No price can be below zero: the database holds prices between 0 and the limit, and the fields refuse a minus.' },
+  { name: 'money.moneyInput', args: [-125050], after: '-1 250.50', why: 'A price below zero is written as the amount it is, \'-0.05\' (today\'s code took the cents apart wrongly below zero: \'-1.-5\'). No price can be below zero: the database holds prices between 0 and the limit, and the fields refuse a minus.' },
 ];
 
 const same = (a: unknown, b: unknown) => JSON.stringify(plain(a)) === JSON.stringify(plain(b));

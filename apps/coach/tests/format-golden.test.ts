@@ -217,6 +217,9 @@ const GOLDEN: Row[] = [
   ['format.relative', [D('2026-10-16T08:00:00.000Z'), D('2026-10-09T08:00:00.000Z')], 'in 7 days', '2026-10-09T08:00:00.000Z'],
   ['format.relative', [D('2026-10-23T05:20:00.000Z'), D('2026-10-09T08:00:00.000Z')], 'in 14 days', '2026-10-09T08:00:00.000Z'],
   ['format.relative', [D('2026-11-08T08:00:00.000Z'), D('2026-10-09T08:00:00.000Z')], 'in 30 days', '2026-10-09T08:00:00.000Z'],
+  // Recorded from the code of the wave base (f2dc71d) after F5's third review: counts past 999.
+  ['format.relative', [D('2029-07-04T08:00:00.000Z'), D('2026-10-09T08:00:00.000Z')], 'in 999 days', '2026-10-09T08:00:00.000Z'],
+  ['format.relative', [D('2029-07-05T08:00:00.000Z'), D('2026-10-09T08:00:00.000Z')], 'in 1000 days', '2026-10-09T08:00:00.000Z'],
   ['format.ago', [D('2026-10-09T08:05:00.000Z'), D('2026-10-09T08:00:00.000Z')], 'just now', '2026-10-09T08:00:00.000Z'],
   ['format.ago', [D('2026-10-09T08:00:00.000Z'), D('2026-10-09T08:00:00.000Z')], 'just now', '2026-10-09T08:00:00.000Z'],
   ['format.ago', [D('2026-10-09T07:59:30.000Z'), D('2026-10-09T08:00:00.000Z')], 'just now', '2026-10-09T08:00:00.000Z'],
@@ -694,6 +697,10 @@ const GOLDEN: Row[] = [
   ['units.formatSleep', [480], '8\u00a0h'],
   ['units.formatSleep', [1439], '23\u00a0h 59\u00a0min'],
   ['units.formatSleep', [1500], '25\u00a0h'],
+  // Recorded from the code of the wave base (f2dc71d) after F5's third review: counts past 999.
+  ['units.formatSleep', [59999], '999\u00a0h 59\u00a0min'],
+  ['units.formatSleep', [60000], '1000\u00a0h'],
+  ['units.formatSleep', [60001], '1000\u00a0h 1\u00a0min'],
   ['units.formatSteps', [0], '0'],
   ['units.formatSteps', [12], '12'],
   ['units.formatSteps', [8250], '8\u00a0250'],
@@ -878,6 +885,9 @@ const CHANGED: Change[] = [
   { name: 'format.minutesSeconds', args: [3723], after: '1:02:03', why: 'From an hour a countdown reads hours, minutes and seconds, as the core\'s timer does (fmt().timer, \'1:02:03\', PLAN F1d; minutesSeconds maps to it, TRAINS.md notes for wave 0.3); today\'s code counted minutes past 59 (\'62:03\'). Its one caller, the email code\'s \'You can ask again in …\', counts down from 60 seconds or the wait the server gives.' },
   { name: 'format.minutesSeconds', args: [86399], after: '23:59:59', why: 'From an hour a countdown reads hours, minutes and seconds, as the core\'s timer does (fmt().timer, \'1:02:03\', PLAN F1d; minutesSeconds maps to it, TRAINS.md notes for wave 0.3); today\'s code counted minutes past 59 (\'62:03\'). Its one caller, the email code\'s \'You can ask again in …\', counts down from 60 seconds or the wait the server gives.' },
   { name: 'units.restLabel', args: [60000], after: '1\u00a0000\u00a0min', why: 'A count of minutes from 1 000 groups its thousands, as every number does (design-worldwide 4.4: the format locale\'s grouping; in English region ZA a no-break space). Today\'s code wrote the digits alone. A rest is never that long.' },
+  { name: 'format.relative', args: [D('2029-07-05T08:00:00.000Z'), D('2026-10-09T08:00:00.000Z')], after: 'in 1\u00a0000 days', why: 'A count of days from 1 000 groups its thousands, as every number does (design-worldwide 4.4: the format locale\'s grouping; in English region ZA a no-break space). Today\'s code wrote the digits alone. Its one caller in each app, Home\'s next session, shows it only within two hours of the start.' },
+  { name: 'units.formatSleep', args: [60000], after: '1\u00a0000\u00a0h', why: 'A count of hours from 1 000 groups its thousands, as every number does (design-worldwide 4.4: the format locale\'s grouping; in English region ZA a no-break space). Today\'s code wrote the digits alone. A night\'s sleep is never that long.' },
+  { name: 'units.formatSleep', args: [60001], after: '1\u00a0000\u00a0h 1\u00a0min', why: 'A count of hours from 1 000 groups its thousands, as every number does (design-worldwide 4.4: the format locale\'s grouping; in English region ZA a no-break space). Today\'s code wrote the digits alone. A night\'s sleep is never that long.' },
 ];
 
 const same = (a: unknown, b: unknown) => JSON.stringify(plain(a)) === JSON.stringify(plain(b));

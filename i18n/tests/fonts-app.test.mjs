@@ -163,7 +163,7 @@ for (const app of APPS) {
     const hi = r.typeFor.hi;
     // The system font at the style's weight; line heights x1.35; no capitals or letter spacing.
     assert.deepEqual(hi.display, { fontFamily: SANS, fontWeight: '700', fontSize: 40, lineHeight: 62, letterSpacing: 0 });
-    assert.deepEqual(hi.body, { fontFamily: SANS, fontSize: 16, lineHeight: 32, letterSpacing: 0 });
+    assert.deepEqual(hi.body, { fontFamily: SANS, fontWeight: '400', fontSize: 16, lineHeight: 32, letterSpacing: 0 });
     assert.deepEqual(hi.tab, { fontFamily: SANS, fontWeight: '500', fontSize: 11, lineHeight: 20, letterSpacing: 0 });
     const ar = r.typeFor.ar;
     assert.deepEqual(ar.title, { fontFamily: web('NotoKufiArabic-SemiBold'), fontSize: 22, lineHeight: 38, letterSpacing: 0 });
@@ -207,12 +207,12 @@ for (const app of APPS) {
     assert.deepEqual(r.fontOf, {
       enDisplay: { fontFamily: web('ChakraPetch-Bold') },
       enTextSemi: { fontFamily: web('Inter-SemiBold') },
-      hiText: { fontFamily: SANS },
+      hiText: { fontFamily: SANS, fontWeight: '400' },
       hiTextSemi: { fontFamily: SANS, fontWeight: '600' },
       hiDisplay: { fontFamily: SANS, fontWeight: '700' },
       urTextSemi: { fontFamily: web('NotoNastaliqUrdu-Bold') },
       arDisplaySemi: { fontFamily: web('NotoKufiArabic-SemiBold') },
-      arText: { fontFamily: SANS },
+      arText: { fontFamily: SANS, fontWeight: '400' },
     });
   });
 

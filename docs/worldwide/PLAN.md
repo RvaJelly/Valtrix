@@ -845,6 +845,35 @@ merged before the merge checks.
   from> --id m03c` (no difference in `en`, or each listed); `node scripts/worldwide-gate.mjs --workers 2`.
 - **Push.** `git push origin worldwide-m03c`.
 
+#### M03d. Wave 0.3 train gate: a name beside "just now"
+
+Added after the wave 0.3 train gate (`TRAINS.md`, "Train gate"). It starts from `worldwide-merge-0.3` at the commit
+that adds this section and is merged before the gate runs again.
+
+- **Goal.** In `ar-XB` the coach session's "Booked by" row (`sessions/[id].tsx:752`, "Sipho, in Voltrix · just now")
+  keeps the client's name out of the override. Since F5, `ago()` returns a catalogue message for "just now" (and for
+  a day a week or more before), so the row's text holds U+202E and `e2e/checks/bidi.mjs` fails on the bare name: the
+  gate on 465eb1f fails `coach session ar-XB` at 360, 390 and 1280, and nothing else in the sweep. The name is
+  isolated the way a message argument is (DESIGN 1.7: FSI ... PDI, `isolate()`), until C4 makes the row one message
+  (Train 2). English does not change on screen.
+- **Read.** DESIGN 1.7 and 11; `e2e/checks/bidi.mjs`; `apps/coach/src/lib/format.ts` (`ago`, `relativeDay`,
+  `time24`, `timeRange`: the helpers that can return a message); `TRAINS.md` ("Wave 0.3", "Train gate").
+- **Owns.**
+  - `apps/coach/src/app/(app)/sessions/[id].tsx`: the "Booked by" row's `subtitle` (line 752) and one import of
+    `isolate` from `@/i18n/generated/core/index` (as `settings/units.tsx:15` imports `collator`).
+  - `docs/worldwide/english-changes/m03d.json`: the row's English text gains FSI and PDI around the name (kind
+    `change`; the same letters and pixels).
+  - `docs/worldwide/reports/m03d.md`. Besides the usual, it lists without changing them the other places in both apps
+    where a typed value (a name, a title, a place, a note) shares one string with the output of a helper that can
+    return a message, each with its file and line and the package of PLAN.md that owns that file, so the owner
+    extracts it as one message (rule 8, `assembled`).
+- **Not.** Anything else: no other call site, no change to `lib/format.ts`, the checks or `e2e/known.json`.
+- **Checks.** In the coach app `npx expo lint` (0 errors), `npx tsc --noEmit`, `npm test`; `node e2e/run.mjs sweep
+  --app coach --screens 'session*' --locale en --locale en-XA --locale ar-XB` (no failure, `checks/bidi.mjs`
+  included); `node e2e/run.mjs english --base <the commit M03d starts from> --id m03d` (only the listed change);
+  `node scripts/worldwide-gate.mjs --workers 2`.
+- **Push.** `git push origin worldwide-m03d`.
+
 ## How an extraction package works (Trains 1 to 3)
 
 Every X, C and K package does the same steps in its own files, in this order.
@@ -1558,13 +1587,13 @@ The same six items as DESIGN 17; nothing else in this plan waits on him.
 
 | Train | Packages | Count |
 |---|---|---|
-| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7, M03a, M03b, M03c | 19 |
+| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7, M03a, M03b, M03c, M03d | 20 |
 | 1 | X1, X2, X3, X4, X5, V1, V2, W1 | 8 |
 | 2 | C1 to C7, O1 | 8 |
 | 3 | K1 to K5 | 5 |
 | 4 | FZ-g, FZ-a, FZ-b, FZ-c, FZ-s, FX-a, FX-b, FX-c, FZ-lock | 9 |
 | 5 to 8 | `cf-A` to `cf-D` (step 6 code fixers), KIT-A (engineering); about 3,040 translation packages and 21 glossary batches | 5 |
 | 9 | REL-1 to REL-4 | 4 |
-| Total engineering packages | | 58 |
+| Total engineering packages | | 59 |
 
 Plus P0 and the merges (conductor), NI packages as checkers answer, and Train 10's packages.

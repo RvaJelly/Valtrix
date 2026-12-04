@@ -324,6 +324,17 @@ Changed files are inside each Owns list, with these decisions:
 - DESIGN 6.2 (Burmese timer x1.7, the timer samples) and 4.4 (English keeps U+2212 and `±0` on request) now say what
   M03c built.
 
+### Train gate
+
+- Step 3 on f00d471 and 71f7b01: `twins`, `literals --check` and `english --train` (F5, F6a, F6b, F6c, F7, M03a, M03b,
+  M03c) passed; the writes are 465eb1f ("Merge step: regenerate (wave 0.3)").
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on 465eb1f failed one check, the sweep's `ar-XB`
+  bidi check on the coach session's "Booked by" row: `FAIL coach session ar-XB 360/390/1280: bidi Sipho (Sipho, in
+  Voltrix · <U+200F><U+202E>just now<U+202C>)`. The other three sweep shards, run on their own, failed nothing else.
+  Cause: F5's `ago()` returns a catalogue message for "just now", and the row still joins it to the bare name in code
+  C4 extracts in Train 2. Sent to M03d (PLAN.md, wave 0.3), from the commit that adds this entry: the name isolated as
+  a message argument is, nothing else changed; `known.json` gains nothing.
+
 ### Notes for Train 1
 
 - X1 also owns `src/lib/owner-alerts.tsx`'s urgent-report toast call (both apps, line 122 at the wave 0.3 merge):

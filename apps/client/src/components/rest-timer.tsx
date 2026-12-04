@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, ProgressBar, Text } from '@/components/ui';
-import { Colors, Fonts, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Spacing, Tabular, themed } from '@/constants/theme';
 import { Ionicons } from '@/lib/ionicons';
 import { LATE_MS, useCountdown } from '@/lib/rest-timer';
 
@@ -135,7 +135,7 @@ const styles = themed(() => ({
   },
   clock: {
     ...Tabular,
-    fontFamily: Fonts.displaySemi,
+    ...fontOf('displaySemi'),
     fontSize: 28,
     lineHeight: 32,
     color: Colors.text,

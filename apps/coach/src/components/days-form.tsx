@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 
 import { Button, ErrorText, Text, TextField } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, themed } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 import { WEEKDAYS } from '@/lib/plans';
 
@@ -24,7 +24,7 @@ export function DaysPicker({
   }
   return (
     <View style={{ gap: Spacing.two }}>
-      <Text variant="footnote" tone="secondary" style={{ fontFamily: Fonts.textMedium }}>
+      <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
         Which days?
       </Text>
       <View style={styles.days}>
@@ -180,7 +180,7 @@ const styles = themed(() => ({
     backgroundColor: Colors.text,
   },
   dayText: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.text,
   },
 }));

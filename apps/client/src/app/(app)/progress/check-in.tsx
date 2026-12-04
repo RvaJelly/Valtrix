@@ -5,7 +5,7 @@ import { RefreshControl, ScrollView, View } from 'react-native';
 import { Avatar } from '@/components/avatar';
 import { ScaleChoice } from '@/components/scale-choice';
 import { Button, Card, ErrorText, Notice, Section, Skeleton, Text, TextField, useDelayed } from '@/components/ui';
-import { Colors, Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
 import { dayMonth } from '@/lib/days';
@@ -291,12 +291,12 @@ function PastCheckIn({ checkIn, unit }: { checkIn: CheckIn; unit: WeightUnit }) 
         <View key={`${r.trainer_id}-${r.updated_at}`} style={styles.reply}>
           <Avatar url={r.trainer_avatar} name={r.trainer_name} size={32} />
           <View style={{ flex: 1, gap: 2 }}>
-            <Text variant="footnote" style={{ fontFamily: Fonts.textSemi }}>
+            <Text variant="footnote" style={{ ...fontOf('textSemi') }}>
               {r.trainer_name}
               {Number.isNaN(Date.parse(r.updated_at)) ? (
                 ''
               ) : (
-                <Text tone="secondary" style={{ fontFamily: Fonts.text }}>
+                <Text tone="secondary" style={{ ...fontOf('text') }}>
                   {' '}
                   · {dayMonth(dayKey(new Date(r.updated_at)))}
                 </Text>

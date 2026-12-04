@@ -33,7 +33,7 @@ import {
   Text,
   type IconName,
 } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { align } from '@/i18n/direction';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
@@ -635,7 +635,7 @@ function CommentRow({
         <View style={styles.line}>
           <Text
             variant="footnote"
-            style={{ flexShrink: 1, fontFamily: Fonts.textSemi, color: Colors.text }}
+            style={{ flexShrink: 1, ...fontOf('textSemi'), color: Colors.text }}
             numberOfLines={1}
             onPress={onAuthor}
             suppressHighlighting>

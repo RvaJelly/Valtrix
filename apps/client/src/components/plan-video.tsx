@@ -4,7 +4,7 @@ import { ActivityIndicator, Platform, Pressable, View } from 'react-native';
 import { LtrOnly } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { VideoViewer } from '@/components/video-viewer';
-import { Colors, Fonts, Radius, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, themed } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { saveVideo } from '@/lib/save-video';
@@ -56,7 +56,7 @@ export function PlanVideo({ path, label, title }: { path: string; label: string;
           <LtrOnly style={styles.playIcon}>
             <Ionicons name="play" size={16} color={Colors.text} style={{ marginStart: 2 }} />
           </LtrOnly>
-          <Text variant="callout" numberOfLines={2} style={{ flexShrink: 1, fontFamily: Fonts.textMedium }}>
+          <Text variant="callout" numberOfLines={2} style={{ flexShrink: 1, ...fontOf('textMedium') }}>
             {label}
           </Text>
         </Pressable>

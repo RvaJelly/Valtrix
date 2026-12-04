@@ -6,7 +6,7 @@ import { Chips } from '@/components/chips';
 import { ExerciseUsageSheet } from '@/components/exercise-usage-sheet';
 import { Button, Card, EmptyState, ErrorText, Skeleton, Text, TextField } from '@/components/ui';
 import { WorkoutVideo } from '@/components/workout-video';
-import { Fonts, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { useGoBack } from '@/lib/nav';
@@ -196,7 +196,7 @@ const styles = themed(() => ({
     gap: Spacing.two,
   },
   label: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
   },
   multiline: {
     minHeight: 100,

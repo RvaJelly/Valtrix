@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { Notice, Skeleton, Text, useDelayed } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { useClientData } from '@/lib/client-data';
 import type { Client } from '@/lib/clients';
 import { weekdayOf } from '@/lib/days';
@@ -253,7 +253,7 @@ const styles = themed(() => ({
   },
   weekday: {
     ...Type.footnote,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.textTertiary,
   },
   meta: {

@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { LegalReader } from '@/components/legal/legal-reader';
 import { Text } from '@/components/ui';
-import { Colors, Fonts, Spacing } from '@/constants/theme';
+import { Colors, fontOf, Spacing } from '@/constants/theme';
 import { dayMonth } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import { useTerms, versionDate } from '@/lib/terms';
@@ -30,7 +30,7 @@ export function TermsAcceptedLine({ version }: { version: string }) {
           accessibilityRole="link"
           onPress={() => setOpen(true)}
           testID="terms-read-again"
-          style={{ fontFamily: Fonts.textMedium, textDecorationLine: 'underline' }}>
+          style={{ ...fontOf('textMedium'), textDecorationLine: 'underline' }}>
           Read them again
         </Text>
       </Text>

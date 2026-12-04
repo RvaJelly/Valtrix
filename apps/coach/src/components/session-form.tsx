@@ -34,7 +34,7 @@ import {
   TextLink,
   Toggle,
 } from '@/components/ui';
-import { Colors, Fonts, Layout, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
+import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
 import { align } from '@/i18n/direction';
 import { useAuth } from '@/lib/auth';
 import { fullName, type Client } from '@/lib/clients';
@@ -585,7 +585,7 @@ export function SessionForm({
               variant="body"
               tone={who ? 'primary' : 'secondary'}
               numberOfLines={1}
-              style={{ flex: 1, fontFamily: who ? Fonts.textMedium : Fonts.text }}>
+              style={{ flex: 1, ...fontOf(who ? 'textMedium' : 'text') }}>
               {who === NO_CLIENT ? 'No client (block time)' : (clientName ?? 'Choose a client')}
             </Text>
           )}
@@ -1104,7 +1104,7 @@ const styles = themed(() => ({
     gap: Spacing.two,
   },
   label: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
   },
   picker: {
     flexDirection: 'row',
@@ -1168,7 +1168,7 @@ const styles = themed(() => ({
   },
   timeText: {
     ...Tabular,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.text,
   },
   takenDot: {

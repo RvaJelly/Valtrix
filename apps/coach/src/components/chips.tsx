@@ -3,7 +3,7 @@ import { Platform, Pressable, ScrollView, View, type LayoutChangeEvent, type Vie
 
 import { logicalScroll, logicalStart, scrollToStart, useRTL } from '@/components/dir';
 import { Text } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, themed, withAlpha } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, themed, withAlpha } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 
 type Props<T extends string> = {
@@ -180,7 +180,7 @@ const styles = themed(() => ({
     backgroundColor: Colors.text,
   },
   text: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     color: Colors.text,
   },
 }));

@@ -6,7 +6,7 @@ import { Linking, Platform, Pressable, Share, View } from 'react-native';
 import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, Card, Notice, Skeleton, Text, TextField, TextLink } from '@/components/ui';
-import { Colors, Fonts, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Spacing, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { inviteAgain, type AppStatus } from '@/lib/clients';
 import { plainError } from '@/lib/errors';
@@ -247,7 +247,7 @@ function InviteBody({
                 accessibilityLabel="Show the whole message"
                 onPress={() => setAll(true)}
                 style={styles.more}>
-                <Text variant="footnote" style={{ fontFamily: Fonts.textSemi }}>
+                <Text variant="footnote" style={{ ...fontOf('textSemi') }}>
                   Show all
                 </Text>
               </Pressable>

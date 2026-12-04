@@ -3,7 +3,7 @@ import { Platform, Pressable, ScrollView, useWindowDimensions, View, type ViewSt
 
 import { logicalScroll, logicalStart, scrollToStart, useRTL } from '@/components/dir';
 import { segmentOn, Text } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
 import { dayMonth, weekdayLong, weekdayShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { dayFromKey } from '@/lib/zones';
@@ -99,14 +99,14 @@ export function DayStrip({
             <Text
               variant="footnote"
               tone={empty ? 'tertiary' : selected ? 'primary' : 'secondary'}
-              style={{ fontFamily: Fonts.textMedium }}
+              style={{ ...fontOf('textMedium') }}
               maxFontSizeMultiplier={1.3}>
               {weekdayShort(date)}
             </Text>
             <Text
               variant="callout"
               tone={empty ? 'tertiary' : 'primary'}
-              style={[Tabular, { fontFamily: selected ? Fonts.textSemi : Fonts.textMedium }]}
+              style={[Tabular, { ...fontOf(selected ? 'textSemi' : 'textMedium') }]}
               maxFontSizeMultiplier={1.3}>
               {date.getDate()}
             </Text>

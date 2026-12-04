@@ -35,24 +35,34 @@ const bad = (code, errors, filename = FILE) => ({ code, filename, errors });
 // n findings of the rule under test.
 const n = (count) => Array.from({ length: count }, () => ({ messageId: 'found' }));
 const where = (line, column, extra = {}) => ({ messageId: 'found', line, column, ...extra });
+// A finding with its whole message, for the rules whose message names what they found.
+const says = (line, column, message, extra = {}) => ({ message, line, column, ...extra });
 // A rule's level as ESLint reads it: 'warn', 1, ['warn', options] and the like.
 const severity = (setting) => {
   const level = Array.isArray(setting) ? setting[0] : setting;
   return { 0: 'off', 1: 'warn', 2: 'error' }[level] || level;
 };
 
+// The rule the plugin adds to the walk's six (i18n/eslint/index.cjs, PLAN M03b).
+const FONT_RULES = ['font-with-weight'];
+// Errors from the start: the fonts' rules, which report nothing in either app since M03b.
+const ERRORS_NOW = ['no-static-fonts', 'font-with-weight'];
+// An error once it reports nothing in either app: the conductor turns it on at the wave 0.3 merge (PLAN M03a).
+const ERROR_WHEN_CLEAR = ['no-physical-sides'];
+
 describe('the plugin', () => {
-  it('has the six rules of DESIGN 10.2', () => {
-    assert.deepEqual(Object.keys(plugin.rules).sort(), [...RULES].sort());
+  it('has the six rules of DESIGN 10.2 and font-with-weight', () => {
+    assert.deepEqual(Object.keys(plugin.rules).sort(), [...RULES, ...FONT_RULES].sort());
     assert.equal(RULES.length, 6);
-    for (const name of RULES) {
+    for (const name of [...RULES, ...FONT_RULES]) {
       assert.equal(typeof plugin.rules[name].create, 'function');
       assert.ok(plugin.rules[name].meta.docs.description);
     }
   });
 
-  // The six rules warn until the freeze and are errors after it (DESIGN 10.2, 14). FZ-lock writes i18n/en.lock.json
-  // and sets the rules to `error` in the same package, so the lock file says which level the configs must have.
+  // The rules of DESIGN 10.2 warn until the freeze and are errors after it (DESIGN 10.2, 14). FZ-lock writes
+  // i18n/en.lock.json and sets the rules to `error` in the same package, so the lock file says which level the configs
+  // must have. The fonts' rules are errors already; no-physical-sides may be one before the freeze.
   it('is loaded the same way by both apps, on the files of scope.cjs, as warnings before the freeze and errors after', () => {
     const fs = require('node:fs');
     const coach = fs.readFileSync(path.join(ROOT, 'apps', 'coach', 'eslint.config.js'), 'utf8');
@@ -64,11 +74,14 @@ describe('the plugin', () => {
     assert.equal(entry.plugins.voltrix, plugin);
     assert.deepEqual(entry.files, scope.files);
     for (const ex of scope.EXCLUDED) assert.ok(entry.ignores.includes(ex), `${ex} not ignored`);
-    assert.deepEqual(Object.keys(entry.rules).sort(), RULES.map((r) => `voltrix/${r}`).sort());
+    assert.deepEqual(Object.keys(entry.rules).sort(), [...RULES, ...FONT_RULES].map((r) => `voltrix/${r}`).sort());
     const frozen = fs.existsSync(path.join(ROOT, 'i18n', 'en.lock.json'));
-    const want = frozen ? 'error' : 'warn';
     for (const [rule, setting] of Object.entries(entry.rules)) {
-      assert.equal(severity(setting), want, `${rule} is not at ${want} (${frozen ? 'after' : 'before'} the freeze)`);
+      const name = rule.replace(/^voltrix\//, '');
+      const level = severity(setting);
+      if (ERRORS_NOW.includes(name) || frozen) assert.equal(level, 'error', `${rule} is not at error`);
+      else if (ERROR_WHEN_CLEAR.includes(name)) assert.ok(['warn', 'error'].includes(level), `${rule} is ${level}`);
+      else assert.equal(level, 'warn', `${rule} is not at warn (before the freeze)`);
     }
   });
 
@@ -314,5 +327,67 @@ tester.run('no-static-fonts', plugin.rules['no-static-fonts'], {
     // StyleSheet under another name, or reached through the module.
     bad("import { StyleSheet as SS } from 'react-native';\nconst s = SS.create({ a: { fontFamily: Fonts.heading } });", n(1)),
     bad("const { StyleSheet: Sheet } = require('react-native');\nconst s = Sheet.create({ a: { fontFamily: Fonts.heading } });\nconst u = RN.StyleSheet.create({ a: { fontFamily: Fonts.body } });", n(2)),
+    // fontOf() too: it gives the font of the moment the sheet is made (PLAN M03b).
+    bad("const s = StyleSheet.create({ a: { ...fontOf('textSemi') }, b: { ...fontOf(on ? 'text' : 'textMedium'), color } });", [
+      where(1, 39, { endColumn: 57 }),
+      where(1, 69),
+    ]),
+    bad("import { StyleSheet as SS } from 'react-native';\nconst s = SS.create({ a: { ...theme.fontOf('text') } });", n(1)),
+  ],
+});
+
+// Valid in no-static-fonts: fontOf() where the sheet is made again for each script.
+tester.run('no-static-fonts (fontOf)', plugin.rules['no-static-fonts'], {
+  valid: [
+    ok("const s = themed(() => ({ a: { ...fontOf('textSemi') } }));"),
+    ok("const a = <Text style={{ ...fontOf('textMedium') }} />;"),
+    ok("const s = StyleSheet.create({ a: { fontSize: 12 } });\nconst f = fontOf('text');"),
+  ],
+  invalid: [],
+});
+
+tester.run('font-with-weight', plugin.rules['font-with-weight'], {
+  valid: [
+    // The family with its weight, spread.
+    ok("const s = themed(() => ({ a: { ...fontOf('textSemi'), fontSize: 17 } }));"),
+    ok("const a = <Text style={{ ...fontOf(lead ? 'textSemi' : 'textMedium') }} />;"),
+    // A family that is not one of Fonts: a Type style's own, a face named in full, a variable.
+    ok('const b = { fontFamily: Type.body.fontFamily, letterSpacing: Type.body.letterSpacing };'),
+    ok("const c = { fontFamily: 'Inter-Regular' };\nconst d = { fontFamily: family };"),
+    // Fonts read for something else than fontFamily.
+    ok("const e = Fonts.textSemi;\nconst f = { title: Fonts.display };\nif (style.fontFamily === Fonts.text) go();"),
+    // The file that defines Fonts and fontOf, in either app.
+    ok('const g = { fontFamily: Fonts.text };', at('apps/coach/src/constants/theme.ts')),
+    ok('const g = { fontFamily: Fonts.text };', at('apps/client/src/constants/theme.ts')),
+    // Out of scope.cjs: the owner centre, src/i18n.
+    ok('const h = { fontFamily: Fonts.textSemi };', at('apps/coach/src/components/owner/parts.tsx')),
+    ok('const h = { fontFamily: Fonts.textSemi };', at('apps/client/src/app/(app)/owner/_layout.tsx')),
+    ok('const h = { fontFamily: Fonts.textSemi };', at('apps/coach/src/i18n/provider.tsx')),
+  ],
+  invalid: [
+    // Directly: an object key (also quoted), in a themed() sheet, a style prop and a header style.
+    bad("const s = themed(() => ({ a: { color, fontFamily: Fonts.textSemi, fontSize: 12 } }));", [
+      says(1, 39, "Fonts.textSemi is a family name without its weight where the language draws in the system font: spread fontOf('textSemi') instead (DESIGN 6.2).", { endColumn: 65 }),
+    ]),
+    bad("const a = <Text style={{ 'fontFamily': Fonts.textMedium }} />;", n(1)),
+    bad("const o = { headerTitleStyle: { fontFamily: Fonts['textSemi'], fontSize: 17 } };", [
+      says(1, 33, "Fonts.textSemi is a family name without its weight where the language draws in the system font: spread fontOf('textSemi') instead (DESIGN 6.2)."),
+    ]),
+    bad('const a = <Text style={[Tabular, unread && { fontFamily: Fonts.textSemi }]} />;', n(1)),
+    // Through a conditional, && , || or ??, in parentheses or a type assertion: one finding for the key.
+    bad('const a = { fontFamily: chosen ? Fonts.textSemi : Fonts.text };', [
+      says(1, 13, 'Fonts.textSemi or Fonts.text is a family name without its weight where the language draws in the system font: spread fontOf() with the role chosen inside it instead (DESIGN 6.2).'),
+    ]),
+    bad("const a = { fontFamily: (on && Fonts.textMedium) as string };\nconst b = { fontFamily: custom ?? Fonts.text };\nconst c = { fontFamily: custom || (x ? 'Inter' : Fonts.display) };", n(3)),
+    // A role that is not written out.
+    bad('const a = { fontFamily: Fonts[role] };', [
+      says(1, 13, "Fonts.<role> is a family name without its weight where the language draws in the system font: spread fontOf('<role>') instead (DESIGN 6.2)."),
+    ]),
+    // A JSX attribute (react-native-svg's Text) and an assignment.
+    bad('const a = <SvgText fontFamily={Fonts.textSemi} />;', n(1)),
+    bad("style.fontFamily = Fonts.textSemi;\nstyle['fontFamily'] = big ? Fonts.display : Fonts.text;", n(2)),
+    // Anywhere else in an app, theme.ts's neighbours included.
+    bad('const g = { fontFamily: Fonts.text };', n(1), at('apps/client/src/constants/fonts.ts')),
+    bad('const g = { fontFamily: Fonts.text };', n(1), at('apps/coach/src/app/(app)/_layout.tsx')),
   ],
 });

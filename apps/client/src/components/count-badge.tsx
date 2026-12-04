@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
 import { Text } from '@/components/ui';
-import { Colors, Fonts, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Tabular, themed } from '@/constants/theme';
 
 // A small count in the text colour (never orange): unread Messages from Voltrix, the owner's open
 // reports. Screen readers hear the row's own words, so the badge itself is hidden from them.
@@ -32,7 +32,7 @@ const styles = themed(() => ({
   },
   text: {
     color: Colors.background,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
     fontSize: 12,
     lineHeight: 16,
   },

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { Text } from '@/components/ui';
-import { Fonts, Spacing, Tabular } from '@/constants/theme';
+import { fontOf, Spacing, Tabular } from '@/constants/theme';
 
 function elapsed(ms: number) {
   const total = Math.max(0, Math.floor(ms / 1000));
@@ -26,7 +26,7 @@ export function ElapsedClock({ startedAt }: { startedAt: number }) {
     <Text
       variant="callout"
       tone="secondary"
-      style={[Tabular, { fontFamily: Fonts.textMedium, marginEnd: Spacing.two }]}
+      style={[Tabular, { ...fontOf('textMedium'), marginEnd: Spacing.two }]}
       accessibilityLabel="Time so far">
       {elapsed(now - startedAt)}
     </Text>

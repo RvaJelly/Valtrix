@@ -23,7 +23,7 @@ import {
   type IconName,
 } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
-import { Colors, Fonts, Layout, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Spacing, themed } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
@@ -312,7 +312,7 @@ function CheckRow({
         {checked ? <Ionicons name="checkmark" size={16} color={Colors.background} /> : null}
       </View>
       <View style={[styles.checkText, !last && styles.checkLine]}>
-        <Text variant="callout" style={{ fontFamily: Fonts.textMedium }}>
+        <Text variant="callout" style={{ ...fontOf('textMedium') }}>
           {label}
         </Text>
         {hint ? (
@@ -375,7 +375,7 @@ const styles = themed(() => ({
   },
   number: {
     width: 28,
-    fontFamily: Fonts.displaySemi,
+    ...fontOf('displaySemi'),
     fontSize: 15,
     lineHeight: 22,
     color: Colors.textTertiary,

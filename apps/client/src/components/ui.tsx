@@ -31,7 +31,7 @@ import { Duration, Ease, NATIVE_DRIVER, Spring, useReducedMotion } from '@/const
 import {
   BRAND,
   Colors,
-  Fonts,
+  fontOf,
   mix,
   Radius,
   Spacing,
@@ -101,12 +101,13 @@ function toneColor(tone: Tone) {
   }
 }
 
-// Older styles pick a weight; the bundled fonts carry the weight in their name instead.
-function familyFor(weight: TextStyle['fontWeight']) {
+// Older styles pick a weight; the bundled fonts carry the weight in their name instead, and where the language draws
+// in the system font the style keeps its weight (fontOf).
+function familyFor(weight: TextStyle['fontWeight']): TextStyle {
   const w = String(weight);
-  if (w === '500') return Fonts.textMedium;
-  if (w === 'bold' || Number(w) >= 600) return Fonts.textSemi;
-  return Fonts.text;
+  if (w === '500') return fontOf('textMedium');
+  if (w === 'bold' || Number(w) >= 600) return fontOf('textSemi');
+  return fontOf('text');
 }
 
 // Variants that use the display face or tiny sizes stop growing at 130 % text size.
@@ -130,7 +131,7 @@ export function Text({
   let own = StyleSheet.flatten(style) as TextStyle | undefined;
   if (own && own.fontWeight != null && !own.fontFamily) {
     const { fontWeight, ...others } = own;
-    own = { ...others, fontFamily: familyFor(fontWeight) };
+    own = { ...others, ...familyFor(fontWeight) };
   }
   // An older style with its own size and no line height keeps the font's natural spacing rather
   // than body's 24, so small text doesn't spread out.
@@ -297,7 +298,7 @@ export function TextLink({
           <Text
             tone={tone}
             style={{
-              fontFamily: lead ? Fonts.textSemi : Fonts.textMedium,
+              ...fontOf(lead ? 'textSemi' : 'textMedium'),
               textDecorationLine: pressed || hovered ? 'underline' : 'none',
             }}>
             {label}
@@ -408,9 +409,9 @@ export function TextField({
   );
   return (
     <View style={{ gap: Spacing.two }}>
-      <Text variant="footnote" tone="secondary" style={{ fontFamily: Fonts.textMedium }}>
+      <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
         {label}
-        {optional ? <Text style={{ fontFamily: Fonts.text }}> (optional)</Text> : null}
+        {optional ? <Text style={{ ...fontOf('text') }}> (optional)</Text> : null}
       </Text>
       {boxed ? (
         <View style={[styles.inputBox, styles.inputRow, password && styles.inputBoxEnd, { borderColor: border }]}>
@@ -594,7 +595,7 @@ export function Segmented<T extends string>({
               variant="callout"
               tone={selected ? 'primary' : o.disabled ? 'tertiary' : 'secondary'}
               style={{
-                fontFamily: Fonts.textSemi,
+                ...fontOf('textSemi'),
                 textAlign: 'center',
                 fontSize: size,
                 lineHeight: Math.round(size * 1.4),
@@ -1002,7 +1003,7 @@ export function Section({
                 <Text
                   variant="footnote"
                   tone={pressed || hovered ? 'primary' : 'secondary'}
-                  style={{ fontFamily: Fonts.textMedium }}>
+                  style={{ ...fontOf('textMedium') }}>
                   {action.label}
                 </Text>
                 {action.chevron === false ? null : (
@@ -1160,7 +1161,7 @@ export function StatusDot({ tone, label }: { tone: StatusTone; label: string }) 
       <Text
         variant="footnote"
         tone="secondary"
-        style={{ fontFamily: Fonts.textMedium, flexShrink: 1 }}
+        style={{ ...fontOf('textMedium'), flexShrink: 1 }}
         numberOfLines={1}>
         {label}
       </Text>
@@ -1230,12 +1231,12 @@ export function StatStrip({
                 style={[
                   Tabular,
                   size ? { fontSize: size, lineHeight: size + 4 } : null,
-                  item.plain && { fontFamily: Fonts.textSemi },
+                  item.plain && { ...fontOf('textSemi') },
                 ]}>
                 {item.value ?? '–'}
               </Text>
             </View>
-            <Text variant="footnote" tone="secondary" numberOfLines={2} style={{ fontFamily: Fonts.textMedium }}>
+            <Text variant="footnote" tone="secondary" numberOfLines={2} style={{ ...fontOf('textMedium') }}>
               {item.label}
             </Text>
           </>
@@ -1820,7 +1821,7 @@ const styles = themed(() => ({
     backgroundColor: Colors.tint,
   },
   shortcutLabel: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     textAlign: 'center',
   },
   statusDotRow: {
@@ -1841,7 +1842,7 @@ const styles = themed(() => ({
     justifyContent: 'center',
   },
   pillText: {
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
     fontSize: 12,
     lineHeight: 16,
   },

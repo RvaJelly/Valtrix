@@ -1,7 +1,7 @@
 import { Platform, Pressable } from 'react-native';
 
 import { Text } from '@/components/ui';
-import { Colors, Fonts, Spacing } from '@/constants/theme';
+import { Colors, fontOf, Spacing } from '@/constants/theme';
 
 // A word in the stack header's right corner ("Edit"), in the text colour like the header's icons.
 export function HeaderTextButton({
@@ -36,7 +36,7 @@ export function HeaderTextButton({
         pressed && { backgroundColor: Colors.tint },
         Platform.OS === 'web' ? { cursor: 'pointer' } : null,
       ]}>
-      <Text variant="body" style={{ fontFamily: Fonts.textSemi }}>
+      <Text variant="body" style={{ ...fontOf('textSemi') }}>
         {title}
       </Text>
     </Pressable>

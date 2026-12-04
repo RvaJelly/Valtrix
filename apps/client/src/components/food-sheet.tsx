@@ -4,7 +4,7 @@ import { ActivityIndicator, TextInput, View } from 'react-native';
 
 import { Sheet } from '@/components/sheet';
 import { Button, ErrorText, Group, IconButton, IconTile, ListRow, Segmented, StatStrip, Text } from '@/components/ui';
-import { Colors, Fonts, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import {
   baseUnit,
@@ -392,7 +392,7 @@ const styles = themed(() => ({
     minWidth: 0,
     outlineWidth: 0,
     color: Colors.text,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
     fontSize: 22,
     fontVariant: ['tabular-nums'],
     paddingVertical: Spacing.two,

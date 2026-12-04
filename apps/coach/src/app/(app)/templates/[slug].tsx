@@ -21,7 +21,7 @@ import {
   Text,
   useDelayed,
 } from '@/components/ui';
-import { Colors, Fonts, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Spacing, Tabular, themed } from '@/constants/theme';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { useGoBack } from '@/lib/nav';
@@ -429,6 +429,6 @@ const styles = themed(() => ({
   number: {
     width: 20,
     paddingTop: 2,
-    fontFamily: Fonts.textMedium,
+    ...fontOf('textMedium'),
   },
 }));

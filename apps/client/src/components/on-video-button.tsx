@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui';
-import { BRAND, Fonts, Radius, Spacing, themed } from '@/constants/theme';
+import { BRAND, fontOf, Radius, Spacing, themed } from '@/constants/theme';
 
 // A quiet button over video, white on a see-through fill, the same in both themes (the theme's
 // secondary button would be dark on dark in light mode).
@@ -37,6 +37,6 @@ const styles = themed(() => ({
   },
   text: {
     color: BRAND.white,
-    fontFamily: Fonts.textSemi,
+    ...fontOf('textSemi'),
   },
 }));

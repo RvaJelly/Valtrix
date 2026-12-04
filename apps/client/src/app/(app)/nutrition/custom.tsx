@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FoodSheet } from '@/components/food-sheet';
 import { Button, ErrorText, Notice, Section, Segmented, Text, TextField } from '@/components/ui';
-import { Colors, Fonts, Layout, Spacing, themed } from '@/constants/theme';
+import { Colors, fontOf, Layout, Spacing, themed } from '@/constants/theme';
 import { plainError } from '@/lib/errors';
 import { dayKey, isBarcode, isDayKey, isMeal, mealForNow, mealLabel } from '@/lib/food';
 import { addToDiary, saveMyFood, type SavedFood } from '@/lib/nutrition';
@@ -163,7 +163,7 @@ export default function CustomFood() {
       <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {scanned ? (
           <Notice>
-            <Text variant="callout" style={{ fontFamily: Fonts.textMedium }}>
+            <Text variant="callout" style={{ ...fontOf('textMedium') }}>
               {params.name ? 'No calories listed for this one yet. ' : 'We don’t know this barcode yet. '}
             </Text>
             Add it from the label once. Next time you scan {scanned}, Voltrix finds it.
@@ -217,7 +217,7 @@ export default function CustomFood() {
           <Section title="From the label">
             <View style={styles.fields}>
               <View style={{ gap: Spacing.two }}>
-                <Text variant="footnote" tone="secondary" style={{ fontFamily: Fonts.textMedium }}>
+                <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
                   The numbers are for
                 </Text>
                 <Segmented options={BASIS} value={basis} onChange={setBasis} />

@@ -209,3 +209,23 @@ because the plan adds `language.tsx` and `(app)/settings/language.tsx` to each a
   coach and client copies of files that differ between the apps (none of theirs is in `i18n/twins.json`). Only F5
   changes the apps' `package.json`.
 - Notes for the packages: "Notes for wave 0.3" above.
+
+### Wave 0.3 packages and reviews
+
+| Package | Handover | Report | Review |
+|---|---|---|---|
+| F6a right to left, identical files | 27bdd6a | 22d03f4 | merge on first review |
+| F6b right to left, coach files | 2827851 | 6bd34ca | merge on first review |
+| F6c right to left, client files | b4f7fca | 0891b97 | merge on first review |
+| F7 scripts and fonts | 6ae5585 (code), 3a75865, faa3a8b | c8f1520 | ownership only (accepted below); no code change asked in three reviews |
+| F5 region formats | d125891 | pending | ownership (accepted below) and minors, fixed in two rounds; the second fix run's checks were cut off by a machine restart and run again |
+
+Changed files are inside each Owns list, with these decisions:
+
+- F5 and F7 each add a route (`i18n-check.tsx`, `scripts-check.tsx`) to both apps, so each changes the route counts
+  F2a pinned in `e2e/tests/run.test.mjs`, and F7 adds `e2e/screens/{coach,client}/scripts.mjs` (one signed-out state
+  for `/scripts-check` in each app, which F2a's coverage check needs for a new route). Accepted as part of F5 and F7,
+  as F4's change was in wave 0.2. With both merged the test pins 66 coach and 54 client routes and requires
+  `language.tsx`, `(app)/settings/language.tsx`, `i18n-check.tsx` and `scripts-check.tsx` in both apps.
+- F6b and F6c each merge F6a's handover 27bdd6a unchanged (they import `dir.tsx` and `e2e/suites/rtl.mjs`). F6a merges
+  first; each one's own diff from 27bdd6a is inside its Owns list.

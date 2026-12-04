@@ -1,8 +1,8 @@
 /// <reference types="node" />
 // src/components/dir.tsx (design-worldwide §5.5): logicalScroll(), scrollToStart() and logicalStart() on Android,
-// on the web and left to right, and mirrorIcon() for DirIcon. Node cannot load a .tsx file, so this test first
-// registers one more load hook that compiles .tsx with the app's TypeScript (tests/loader.mjs still resolves `@/`
-// and stands in for React Native and Expo). The same file in both apps.
+// on the web and left to right, and mirrorIcon() for DirIcon (forward and back, undo and redo). Node cannot load a
+// .tsx file, so this test first registers one more load hook that compiles .tsx with the app's TypeScript
+// (tests/loader.mjs still resolves `@/` and stands in for React Native and Expo). The same file in both apps.
 import assert from 'node:assert/strict';
 import { createRequire, register } from 'node:module';
 import { test } from 'node:test';
@@ -122,7 +122,19 @@ test('DirIcon: forward and back change places in right to left, other icons stay
   assert.equal(mirrorIcon('caret-back-sharp', true), 'caret-forward-sharp');
   assert.equal(mirrorIcon('chevron-forward', false), 'chevron-forward');
   assert.equal(mirrorIcon('arrow-back', false), 'arrow-back');
-  for (const name of ['play', 'play-forward', 'arrow-up', 'chevron-down', 'close', 'arrow-undo-outline'] as const) {
+  for (const name of ['play', 'play-forward', 'arrow-up', 'chevron-down', 'close', 'refresh'] as const) {
     assert.equal(mirrorIcon(name, true), name);
   }
+});
+
+test('DirIcon: undo and redo change places in right to left, in every form', () => {
+  assert.equal(mirrorIcon('arrow-undo', true), 'arrow-redo');
+  assert.equal(mirrorIcon('arrow-redo', true), 'arrow-undo');
+  assert.equal(mirrorIcon('arrow-undo-outline', true), 'arrow-redo-outline');
+  assert.equal(mirrorIcon('arrow-redo-sharp', true), 'arrow-undo-sharp');
+  assert.equal(mirrorIcon('arrow-undo-circle', true), 'arrow-redo-circle');
+  assert.equal(mirrorIcon('arrow-redo-circle-outline', true), 'arrow-undo-circle-outline');
+  assert.equal(mirrorIcon('arrow-undo-circle-sharp', true), 'arrow-redo-circle-sharp');
+  assert.equal(mirrorIcon('arrow-undo', false), 'arrow-undo');
+  assert.equal(mirrorIcon('arrow-redo-outline', false), 'arrow-redo-outline');
 });

@@ -4,11 +4,16 @@
 //                          boxes, phone numbers, invite codes and the owner centre (§5.4). direction 'ltr' on a
 //                          phone, dir="ltr" on the web (with data-ltr-only, which the right-to-left suites skip).
 //   <DirIcon name=...>     an icon that points the way the language reads: chevron-forward draws chevron-back in a
-//                          right-to-left language and the reverse; the same for arrows and carets (§5.5). Any
-//                          other icon draws as it is (play, pause and the like never flip).
+//                          right-to-left language and the reverse; the same for arrows and carets (§5.5), and undo
+//                          and redo, which mirror with the reading direction. Any other icon draws as it is (play,
+//                          pause and the like never flip).
 //   useRTL(), useDirSign() the direction where a component is drawn: right to left in a right-to-left language,
 //                          except inside <LtrOnly>. A translateX that moves something towards the end (a sliding
 //                          pill, a switch's knob) is multiplied by useDirSign().
+//   useInsideLtr()         true inside <LtrOnly>. A component that draws in a React Native Modal (a sheet) wraps its
+//                          content in <LtrOnly> again when it is true: on the web the Modal is a portal outside the
+//                          page's <LtrOnly>, and on a phone it is a root of its own, so the sheet would otherwise lay
+//                          out right to left inside the owner centre (§5.4).
 //   logicalScroll()        a horizontal ScrollView's offset as a distance from its start edge (§5.5);
 //   scrollToStart(n)       the reverse: the offset to pass to scrollTo so the start edge is n from the view's;
 //   logicalStart()         where a child of a horizontal ScrollView starts, measured from the content's start edge.
@@ -52,9 +57,15 @@ export function LtrOnly({ style, children, ...rest }: ViewProps) {
   );
 }
 
+// True where this component is drawn inside <LtrOnly>, also across a Modal (React context reaches a Modal's content;
+// the direction of the page around it does not).
+export function useInsideLtr(): boolean {
+  return useContext(InsideLtr);
+}
+
 // Right to left where this component is drawn: the app language's direction, but never inside <LtrOnly>.
 export function useRTL(): boolean {
-  const ltr = useContext(InsideLtr);
+  const ltr = useInsideLtr();
   return !ltr && isRTL();
 }
 
@@ -66,13 +77,19 @@ export function useDirSign(): 1 | -1 {
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
 const DIRECTIONAL = /^(chevron|arrow|caret)-(forward|back)((?:-[a-z]+)*)$/;
+// Undo and redo point back and forward in time, so they mirror too: each is the other's mirror image, in every form
+// Ionicons has (plain, -outline, -sharp and the -circle ones).
+const UNDO_REDO = /^arrow-(undo|redo)((?:-[a-z]+)*)$/;
 
-// The icon drawn for `name`: in right to left, forward and back change places; anything else is kept.
+// The icon drawn for `name`: in right to left, forward and back change places, and so do undo and redo; anything
+// else is kept.
 export function mirrorIcon(name: IconName, rtl: boolean): IconName {
   if (!rtl) return name;
   const m = DIRECTIONAL.exec(name);
-  if (!m) return name;
-  return `${m[1]}-${m[2] === 'forward' ? 'back' : 'forward'}${m[3]}` as IconName;
+  if (m) return `${m[1]}-${m[2] === 'forward' ? 'back' : 'forward'}${m[3]}` as IconName;
+  const u = UNDO_REDO.exec(name);
+  if (u) return `arrow-${u[1] === 'undo' ? 'redo' : 'undo'}${u[2]}` as IconName;
+  return name;
 }
 
 // An Ionicons icon that points the way the language reads (§5.5).

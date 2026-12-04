@@ -66,7 +66,7 @@ export function ownerProblem(e: unknown): string {
     }
     return e.message;
   }
-  return plainError(e);
+  return inEnglish(() => plainError(e));
 }
 
 export function planWords(plan: Plan | null | undefined, trialEndsAt?: string | null, freeEndsOn?: string | null) {
@@ -197,7 +197,7 @@ export function LoadProblem({ words, error, onRetry }: { words: string; error: s
         },
         testID: 'owner-retry',
       }}>
-      {error === plainError(null) || /connection/i.test(error) ? words : error}
+      {error === inEnglish(() => plainError(null)) || /connection/i.test(error) ? words : error}
     </Notice>
   );
 }

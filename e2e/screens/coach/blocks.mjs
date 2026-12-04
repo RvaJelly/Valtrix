@@ -36,7 +36,7 @@ export default [
   { name: 'blocks-hold-suspended', ...hold, as: people.ruan },
   // Suspended for good, a reason code and no words of the owner's, on a phone whose login Voltrix ended.
   { name: 'blocks-hold-permanent', ...hold, as: null, storage: heldOnPhone('suspended', ban({ code: 'spam' })) },
-  // The owner's words and no reason code (an older ban), until a date, and no appeal address in Controls.
+  // The owner's words and no reason code this version knows (none here), until a date, and no appeal address.
   {
     name: 'blocks-hold-note',
     ...hold,

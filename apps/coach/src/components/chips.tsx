@@ -86,6 +86,7 @@ export function Chips<T extends string>({
       key={item.key}
       accessibilityRole="button"
       accessibilityState={{ selected: item.selected }}
+      aria-selected={item.selected}
       onPress={() => choose(item.next)}
       onLayout={item.selected && !wrap ? onSelectedLayout : undefined}
       testID={testIDPrefix ? `${testIDPrefix}${item.key || 'all'}` : undefined}

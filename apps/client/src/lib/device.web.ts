@@ -3,7 +3,7 @@ import { sha256Hex } from '@/lib/sha256';
 // The browser's side of lib/device.ts: an install id kept in this browser's storage, no hardware id, and
 // no build number (the web is always the newest version).
 const KEY = 'voltrix.install-id';
-const PREFIX = 'voltrix-device|';
+const PREFIX = 'voltrix-device|'; // i18n-ignore: part of the hashed id, never shown
 
 function randomId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();
@@ -45,27 +45,25 @@ export function clientInfo(app: 'coach' | 'client'): string {
   return `voltrix-${app}/web/0`;
 }
 
+// The browser and system, as account-status sends them with this device's ids: kept as sent and read only in the
+// Owner centre, which is English (decision 19). Product names, and "Browser" for one it doesn't know.
+const BROWSERS: readonly [RegExp, string][] = [
+  [/Edg\//, 'Edge'], // i18n-ignore: a product name, stored for the Owner centre
+  [/Chrome\//, 'Chrome'], // i18n-ignore: a product name, stored for the Owner centre
+  [/Firefox\//, 'Firefox'], // i18n-ignore: a product name, stored for the Owner centre
+  [/Safari\//, 'Safari'], // i18n-ignore: a product name, stored for the Owner centre
+];
+const SYSTEMS: readonly [RegExp, string][] = [
+  [/Android/, 'Android'], // i18n-ignore: a product name, stored for the Owner centre
+  [/iPhone|iPad/, 'iOS'],
+  [/Mac OS X/, 'macOS'],
+  [/Windows/, 'Windows'], // i18n-ignore: a product name, stored for the Owner centre
+  [/Linux/, 'Linux'], // i18n-ignore: a product name, stored for the Owner centre
+];
+
 export const deviceLabel = () => {
   const agent = typeof navigator === 'undefined' ? '' : navigator.userAgent;
-  const browser = /Edg\//.test(agent)
-    ? 'Edge'
-    : /Chrome\//.test(agent)
-      ? 'Chrome'
-      : /Firefox\//.test(agent)
-        ? 'Firefox'
-        : /Safari\//.test(agent)
-          ? 'Safari'
-          : 'Browser';
-  const system = /Android/.test(agent)
-    ? 'Android'
-    : /iPhone|iPad/.test(agent)
-      ? 'iOS'
-      : /Mac OS X/.test(agent)
-        ? 'macOS'
-        : /Windows/.test(agent)
-          ? 'Windows'
-          : /Linux/.test(agent)
-            ? 'Linux'
-            : null;
+  const browser = BROWSERS.find(([re]) => re.test(agent))?.[1] ?? 'Browser'; // i18n-ignore: stored for the Owner centre, English
+  const system = SYSTEMS.find(([re]) => re.test(agent))?.[1] ?? null;
   return { model: browser, os: system };
 };

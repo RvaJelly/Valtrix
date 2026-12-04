@@ -1,12 +1,22 @@
 import { Image } from 'expo-image';
 import { View } from 'react-native';
 
-import { Text } from '@/components/ui';
+import { Text, textTools } from '@/components/ui';
 import { Colors, fontOf } from '@/constants/theme';
+import { t } from '@/i18n';
 
+// The first letter of the first two parts of a name (design-worldwide 4.11): whole graphemes, so an emoji or a letter
+// with its marks stays whole, in capitals only where the capital is still one grapheme ("ß" stays "ß").
 export function initialsOf(name: string | null | undefined) {
   const parts = (name ?? '').trim().split(/\s+/).filter(Boolean);
-  return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')).toUpperCase() || 'V';
+  const text = textTools();
+  const initial = (part: string | undefined) => {
+    if (!part) return '';
+    const first = text.first(part);
+    const upper = first.toUpperCase();
+    return text.count(upper) === 1 ? upper : first;
+  };
+  return initial(parts[0]) + initial(parts[1]) || 'V'; // i18n-ignore: Voltrix's V, for someone with no name
 }
 
 // The same person always gets the same calm fill: slate, stone, sage, clay or plum.
@@ -26,7 +36,7 @@ export function Avatar({ url, name, size = 56 }: { url?: string | null; name?: s
         style={[round, { backgroundColor: Colors.surfaceRaised }]}
         contentFit="cover"
         transition={150}
-        accessibilityLabel={name ? `Photo of ${name}` : 'Profile photo'}
+        accessibilityLabel={name ? t('shared.blocks.photo.of', { name }) : t('shared.blocks.photo.none')}
       />
     );
   }

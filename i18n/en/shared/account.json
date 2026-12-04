@@ -247,7 +247,7 @@
   },
   "links.switch.message": {
     "text": "{known, select, both {You’re signed in as {current}. This link is for {other}.} current {You’re signed in as {current}. This link is for another account.} link {You’re signed in as someone else. This link is for {other}.} other {You’re signed in as someone else. This link is for another account.}} Switch only if you asked for this email yourself.",
-    "args": { "known": { "code": ["both", "current", "link"] }, "current": "ltr", "other": "ltr" },
+    "args": { "known": { "code": ["both", "current", "link", "neither"] }, "current": "ltr", "other": "ltr" },
     "note": "Under “Sign in as the account in this link?”. {current} is the email address of the account signed in now and {other} the address of the account in the link. {known} says which of the two addresses Voltrix knows: both, only the current one, only the link's, or neither (other).",
     "fit": "body"
   },

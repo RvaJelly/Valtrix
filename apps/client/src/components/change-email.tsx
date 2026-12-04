@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import {
+  CODE_MINUTES,
   EmailCodeField,
   RESEND_SECONDS,
   sentTo,
@@ -13,6 +14,7 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, Group, IconTile, ListRow, Text, TextField, TextLink } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { emailModeOf, sendsLink, type EmailMode } from '@/lib/email-mode';
@@ -42,7 +44,7 @@ export function EmailRow() {
     <>
       <Group>
         <ListRow
-          title="Email"
+          title={t('shared.account.email.row')}
           subtitle={current || '–'}
           leading={<IconTile icon="mail-outline" />}
           onPress={
@@ -53,7 +55,7 @@ export function EmailRow() {
                   setOpen(true);
                 }
           }
-          accessibilityHint={mode === 'link' || !current ? undefined : 'Change the email you sign in with'}
+          accessibilityHint={mode === 'link' || !current ? undefined : t('shared.account.email.hint')}
           testID="account-email"
           last
         />
@@ -94,9 +96,9 @@ function ChangeEmailSheet({
   async function send() {
     const to = next.trim();
     setError(null);
-    if (!to) return setError('Enter your new email.');
-    if (!LOOKS_LIKE_EMAIL.test(to)) return setError('Check the email address and try again.');
-    if (to.toLowerCase() === current.toLowerCase()) return setError('That’s already your email.');
+    if (!to) return setError(t('shared.account.email.enter'));
+    if (!LOOKS_LIKE_EMAIL.test(to)) return setError(t('errors.app.auth.emailInvalid'));
+    if (to.toLowerCase() === current.toLowerCase()) return setError(t('shared.account.email.same'));
     setBusy(true);
     const { error } = await request(to);
     setBusy(false);
@@ -129,7 +131,7 @@ function ChangeEmailSheet({
     if (error) return error;
     if (data.session) {
       haptic.success();
-      toast('Email changed');
+      toast(t('shared.account.email.changed'));
       onClose();
     } else {
       setStep('current');
@@ -142,14 +144,20 @@ function ChangeEmailSheet({
     <Sheet
       visible={visible}
       onClose={onClose}
-      title={step === 'email' ? 'Change email' : step === 'new' ? 'Confirm your new email' : 'Confirm it’s you'}>
+      title={
+        step === 'email'
+          ? t('shared.account.email.title')
+          : step === 'new'
+            ? t('shared.account.email.titleNew')
+            : t('shared.account.email.titleCurrent')
+      }>
       {step === 'email' ? (
         <View style={{ gap: Spacing.three }}>
           <Text variant="callout" tone="secondary">
-            {`We’ll send a code to your new email, and one to ${current} to make sure it’s you.`}
+            {t('shared.account.email.intro', { current })}
           </Text>
           <TextField
-            label="New email"
+            label={t('shared.account.email.label')}
             value={next}
             onChangeText={(text) => {
               setNext(text);
@@ -159,13 +167,13 @@ function ChangeEmailSheet({
             autoComplete="email"
             keyboardType="email-address"
             textContentType="emailAddress"
-            placeholder="you@example.com"
+            placeholder={t('shared.account.email.placeholder')}
             enterKeyHint="send"
             onSubmitEditing={send}
             error={error ?? undefined}
             testID="change-email-field"
           />
-          <Button title="Send code" onPress={send} loading={busy} testID="change-email-send" />
+          <Button title={t('shared.account.email.send')} onPress={send} loading={busy} testID="change-email-send" />
         </View>
       ) : (
         <CodeStep
@@ -173,9 +181,9 @@ function ChangeEmailSheet({
           intro={
             step === 'new'
               ? sent.renewed
-                ? `We sent new codes to both addresses. Start with the one sent to ${to}. It works for 10 minutes.`
+                ? t('shared.account.email.renewed', { to, minutes: CODE_MINUTES })
                 : sentTo(to)
-              : `Now enter the code we sent to ${current}. It shows the change is really yours.`
+              : t('shared.account.email.current', { current })
           }
           mode={mode}
           sentAt={sent.at}
@@ -216,8 +224,13 @@ function CodeStep({
         {intro}
       </Text>
       <EmailCodeField entry={entry} mode={mode} testID="change-email-code" />
-      <Button title="Confirm" onPress={entry.submit} loading={entry.busy} testID="change-email-confirm" />
-      <TextLink label="Use a different email" onPress={onBack} testID="change-email-back" />
+      <Button
+        title={t('shared.account.code.confirm')}
+        onPress={entry.submit}
+        loading={entry.busy}
+        testID="change-email-confirm"
+      />
+      <TextLink label={t('shared.account.email.other')} onPress={onBack} testID="change-email-back" />
     </View>
   );
 }
@@ -227,8 +240,8 @@ function changeProblem(error: AuthProblem): string {
   const code = error && typeof error.code === 'string' ? error.code : '';
   const message = error && typeof error.message === 'string' ? error.message : '';
   if (code === 'email_exists' || /already been registered|already registered/i.test(message))
-    return 'That email already has a Voltrix account. Use another one.';
+    return t('shared.account.email.taken');
   if (code === 'over_email_send_rate_limit' || /for security purposes|email rate limit/i.test(message))
-    return 'Wait a minute, then ask for another code.';
+    return t('shared.account.code.wait');
   return plainError(error);
 }

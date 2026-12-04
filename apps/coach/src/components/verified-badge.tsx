@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 import { Sheet } from '@/components/sheet';
 import { Button, Text } from '@/components/ui';
 import { Colors, fontOf, Spacing, themed } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { supabase } from '@/lib/supabase';
@@ -14,7 +15,7 @@ import { supabase } from '@/lib/supabase';
 // the Trainers list and on every profile, a footnote says what Voltrix has and hasn't checked. Identical
 // in both apps.
 
-const LABEL = 'Verified trainer';
+const LABEL: Key = 'shared.blocks.verified.label';
 const FRESH_MS = 5 * 60 * 1000;
 
 let known: { ids: ReadonlySet<string>; at: number } | null = null;
@@ -83,12 +84,12 @@ export function VerifiedMark({
   const icon = <Ionicons name="shield-checkmark" size={size} color={color ?? Colors.textSecondary} />;
   if (standalone)
     return (
-      <View accessible accessibilityLabel={LABEL} testID="verified-mark">
+      <View accessible accessibilityLabel={t(LABEL)} testID="verified-mark">
         {icon}
       </View>
     );
   return (
-    <Text accessibilityLabel={LABEL} testID="verified-mark">
+    <Text accessibilityLabel={t(LABEL)} testID="verified-mark">
       {' '}
       {icon}
     </Text>
@@ -105,8 +106,8 @@ export function VerifiedBadge({ id }: { id: string | null | undefined }) {
     <>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={LABEL}
-        accessibilityHint="Says what Voltrix checked"
+        accessibilityLabel={t(LABEL)}
+        accessibilityHint={t('shared.blocks.verified.hint')}
         hitSlop={8}
         onPress={() => {
           haptic.select();
@@ -116,15 +117,12 @@ export function VerifiedBadge({ id }: { id: string | null | undefined }) {
         testID="verified-badge">
         <Ionicons name="shield-checkmark" size={16} color={Colors.textSecondary} />
         <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
-          Verified
+          {t('shared.blocks.verified.badge')}
         </Text>
       </Pressable>
-      <Sheet visible={open} onClose={() => setOpen(false)} title="Verified by Voltrix">
-        <Text variant="body">
-          Voltrix saw this trainer’s ID and a current fitness qualification or registration. It doesn’t mean Voltrix
-          checked anything else or recommends them.
-        </Text>
-        <Button title="Done" variant="secondary" onPress={() => setOpen(false)} />
+      <Sheet visible={open} onClose={() => setOpen(false)} title={t('shared.blocks.verified.title')}>
+        <Text variant="body">{t('shared.blocks.verified.body')}</Text>
+        <Button title={t('shared.blocks.done')} variant="secondary" onPress={() => setOpen(false)} />
       </Sheet>
     </>
   );
@@ -134,8 +132,7 @@ export function VerifiedBadge({ id }: { id: string | null | undefined }) {
 export function TrainerFootnote() {
   return (
     <Text variant="footnote" tone="secondary" style={{ marginTop: Spacing.two }} testID="trainer-footnote">
-      Trainers write their own profiles. Unless you see Verified, Voltrix hasn’t checked their qualifications or
-      insurance. Ask to see them before you train.
+      {t('shared.blocks.verified.footnote')}
     </Text>
   );
 }

@@ -83,16 +83,10 @@
     "note": "Under “Voltrix is being updated”, unless the people who run Voltrix wrote their own message (which shows in English).",
     "fit": "body"
   },
-  "maintenance.backToday": {
-    "text": "Back by {time}.",
-    "args": { "time": "text" },
-    "note": "Under “Voltrix is being updated”: the time today Voltrix should be open again (“14:00”).",
-    "fit": "body"
-  },
-  "maintenance.backLater": {
-    "text": "Back by {day}, {time}.",
-    "args": { "day": "text", "time": "text" },
-    "note": "Under “Voltrix is being updated”: the day and time Voltrix should be open again, when that isn't today. {day} is the day (“Tue 17 Nov”) and {time} the time (“08:00”).",
+  "maintenance.back": {
+    "text": "{when, select, today {Back by {time}.} other {Back by {day}, {time}.}}",
+    "args": { "when": { "code": ["today", "later"] }, "day": "text", "time": "text" },
+    "note": "Under “Voltrix is being updated”: when Voltrix should be open again. {when} is today when that is today (only the time shows), else later. {day} is the day (“Tue 17 Nov”) and {time} the time (“08:00”).",
     "fit": "body"
   },
   "update.body": {

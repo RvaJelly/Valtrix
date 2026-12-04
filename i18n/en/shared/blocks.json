@@ -32,9 +32,9 @@
     "fit": "body"
   },
   "field.optional": {
-    "text": "{label} <optional>(optional)</optional>",
+    "text": "{label}<optional> (optional)</optional>",
     "args": { "label": "text" },
-    "note": "The label above a text field that may be left empty, as in “Phone (optional)”. {label} is the field's name, translated elsewhere. <optional> is drawn in a lighter weight than the name.",
+    "note": "The label above a text field that may be left empty, as in “Phone (optional)”. {label} is the field's name, translated elsewhere. <optional> is drawn in a lighter weight than the name, the space before it too; leave out the space if your language writes none there.",
     "fit": "row"
   },
   "password.show": {
@@ -64,9 +64,10 @@
     "note": "What screen readers say for a number in a row of numbers that has no value yet and shows a dash, as in “No Sessions this week”. {label} is the words under the number, translated elsewhere.",
     "fit": "row"
   },
-  "badge.over": {
-    "text": "{max, number}+",
-    "note": "A small round count (unread Messages from Voltrix, the owner's open reports) when there are more than {max}: “99+”. Very little room.",
+  "badge.count": {
+    "text": "{shown, select, more {{count, number}+} other {{count, number}}}",
+    "args": { "shown": { "code": ["more", "all"] } },
+    "note": "A small round count: unread Messages from Voltrix, the owner's open reports. {shown} is more when there are more than {count} (99), as in “99+”, else all, as in “5”. Very little room.",
     "fit": "chip",
     "max": 4
   },

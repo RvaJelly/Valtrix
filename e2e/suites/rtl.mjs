@@ -22,8 +22,9 @@
 // The screen files around these components are F6b's and F6c's (rtl-coach, rtl-client), so the checks stay inside
 // the scopes, except the chevrons of screens whose every chevron is drawn here (`chevrons: 'page'`). The owner centre
 // (decision 19: English, so left to right in every language, DESIGN 5.4) is checked whole by the ltr-only check: its
-// first page, a sheet opened in it, which wraps itself in LtrOnly again because a Modal is drawn outside the page, and
-// a toast raised in it, which the provider draws outside the page too.
+// first page, a sheet opened in it, which wraps itself in LtrOnly again because a Modal is drawn outside the page, a
+// toast raised in it, which the provider draws outside the page too, and an urgent report's alert, a toast in its
+// English raised outside it.
 //
 // The helpers (snapshotPage, compareSnapshots, toggleCheck, segmentedCheck, chartCheck, chipsCheck) are exported for
 // those suites. A check is { name, collect(page, { rtl }) → { failures, data }, judge(enData, rtlData) → failures }.
@@ -32,6 +33,7 @@ import { join } from 'node:path';
 
 import { loadFixtures } from '../fake/server.mjs';
 import { ids } from '../fixtures/base.mjs';
+import { raiseUrgentReport } from '../fixtures/shared-blocks.mjs';
 import { launch, openScreen, waitReady } from '../lib/browser.mjs';
 import { isKnown, loadStates, openState, pool, serveApp, stateUrl } from '../lib/harness.mjs';
 import { appDir } from '../lib/paths.mjs';
@@ -545,11 +547,22 @@ async function openAddBlock(page) {
 // LtrOnly; it is left to right because it was raised inside one (components/toast.tsx). It shows for 2.5 s: measured
 // once it has come in.
 const TOAST = '[data-testid="toast"]';
-async function raiseToast(page) {
-  await page.locator('[data-testid="activity-check"]').click();
+async function toastIn(page) {
   const toast = page.locator(TOAST);
   await toast.waitFor({ state: 'visible', timeout: 10000 });
   await page.waitForFunction((sel) => getComputedStyle(document.querySelector(sel).firstElementChild).opacity === '1', TOAST, { timeout: 5000 });
+}
+async function raiseToast(page) {
+  await page.locator('[data-testid="activity-check"]').click();
+  await toastIn(page);
+}
+
+// An urgent report's alert, raised outside the owner centre (lib/owner-alerts.tsx, on any page while the owner is
+// signed in): the database's inbox broadcast to the owner (PLAN X1). owner_report has no fixture, so the toast says
+// "Urgent report", the owner centre's English, so it is left to right in every language (the toast's `ltr`).
+async function raiseAlert(page, s) {
+  await raiseUrgentReport(s, ids.thandi);
+  await toastIn(page);
 }
 
 const SHARED = [
@@ -602,6 +615,8 @@ export const CASES = {
     // A toast raised in it: drawn outside the page's LtrOnly, in an LtrOnly of its own; every element of the toast
     // where it is in en.
     { name: 'owner-toast', state: 'home', path: '/owner/activity', before: asOwner, act: raiseToast, scopes: [`${TOAST}[data-ltr-only]`] },
+    // An urgent report's alert raised on the home page, outside the owner centre: left to right all the same.
+    { name: 'owner-alert', state: 'home', before: asOwner, act: raiseAlert, scopes: [`${TOAST}[data-ltr-only]`] },
   ],
   client: [
     ...SHARED,

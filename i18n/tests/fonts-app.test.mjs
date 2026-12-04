@@ -30,7 +30,7 @@ function run(app) {
     const copy = (x) => JSON.parse(JSON.stringify(x));
     const out = { start: { type: copy(t.Type), fonts: copy(t.Fonts), active: t.scriptInfo().locale } };
     out.info = Object.fromEntries(${JSON.stringify(CODES)}.map((c) => [c, t.scriptInfo(c)]));
-    out.typeFor = { en: t.typeFor('en'), hi: t.typeFor('hi'), ur: t.typeFor('ur'), ar: t.typeFor('ar'), tr: t.typeFor('tr'), my: t.typeFor('my') };
+    out.typeFor = { en: t.typeFor('en'), hi: t.typeFor('hi'), ur: t.typeFor('ur'), ar: t.typeFor('ar'), tr: t.typeFor('tr'), my: t.typeFor('my'), hy: t.typeFor('hy'), ka: t.typeFor('ka') };
     out.width = {
       enDisplay: t.charWidth('display', 'en'), enBody: t.charWidth('body', 'en'), en: t.charWidth(undefined, 'en'),
       trDisplay: t.charWidth('display', 'tr'), ruLabel: t.charWidth('label', 'ru'), elTitle: t.charWidth('title', 'el'),
@@ -139,6 +139,14 @@ for (const app of APPS) {
       ar: 1.25, fa: 1.25, ps: 1.25, ckb: 1.25, ur: 1.8, 'ur-Arab': 1.8, he: 1.1, am: 1.2, hi: 1.35, ta: 1.35, th: 1.35,
       km: 1.35, my: 1.6, 'zh-Hans': 1.2, 'zh-Hant': 1.2, ja: 1.2, ko: 1.2, 'en-XA': 1, 'ar-XB': 1,
     });
+    // The styles whose ink needs a taller line than their class's (PLAN M03b): the headings of Armenian, Georgian
+    // and Arabic, Nastaliq's headline and button; no other.
+    const headings = (f) => ({ display: f, largeTitle: f, title: f, stat: f });
+    const lines = Object.fromEntries(CODES.filter((c) => i[c].lines).map((c) => [c, i[c].lines]));
+    assert.deepEqual(lines, {
+      hy: headings(1.25), ka: headings(1.25), ar: headings(1.45), fa: headings(1.45), ps: headings(1.45), ckb: headings(1.45),
+      ur: { headline: 2.15, button: 2.25 }, 'ur-Arab': { headline: 2.15, button: 2.25 },
+    });
     assert.deepEqual(CODES.filter((c) => i[c].tall).sort(), ['hi', 'km', 'my', 'ta', 'th', 'ur', 'ur-Arab']);
     // DESIGN 6.4's widths; Armenian and Georgian, which it does not name, measured (theme.ts).
     const width = Object.fromEntries(['en', 'ru', 'el', 'hy', 'ka', 'ar', 'ur', 'he', 'am', 'hi', 'th', 'my', 'ja', 'ko'].map((c) => [c, i[c].width]));
@@ -158,7 +166,7 @@ for (const app of APPS) {
     assert.deepEqual(hi.body, { fontFamily: SANS, fontSize: 16, lineHeight: 32, letterSpacing: 0 });
     assert.deepEqual(hi.tab, { fontFamily: SANS, fontWeight: '500', fontSize: 11, lineHeight: 20, letterSpacing: 0 });
     const ar = r.typeFor.ar;
-    assert.deepEqual(ar.title, { fontFamily: web('NotoKufiArabic-SemiBold'), fontSize: 22, lineHeight: 33, letterSpacing: 0 });
+    assert.deepEqual(ar.title, { fontFamily: web('NotoKufiArabic-SemiBold'), fontSize: 22, lineHeight: 38, letterSpacing: 0 });
     assert.deepEqual(ar.label, { fontFamily: SANS, fontWeight: '600', fontSize: 12, lineHeight: 20, letterSpacing: 0 });
     const ur = r.typeFor.ur;
     assert.deepEqual(ur.display, { fontFamily: web('NotoNastaliqUrdu-Bold'), fontSize: 40, lineHeight: 83, letterSpacing: 0 });
@@ -168,6 +176,27 @@ for (const app of APPS) {
     assert.deepEqual(r.typeFor.tr.display, { fontFamily: web('ChakraPetch-Bold'), fontSize: 40, lineHeight: 46, letterSpacing: 0.4 });
     assert.equal(r.typeFor.tr.label.textTransform, undefined);
     assert.equal(r.typeFor.my.body.lineHeight, 38);
+  });
+
+  test(`${app}: line heights where a style needs more than its class (PLAN M03b)`, () => {
+    const lines = (type) => Object.fromEntries(Object.entries(type).map(([k, s]) => [k, s.lineHeight]));
+    // The headings x1.45 in Noto Kufi Arabic, the rest x1.25.
+    assert.deepEqual(lines(r.typeFor.ar), {
+      display: 67, largeTitle: 46, title: 38, stat: 46, headline: 28, rowTitle: 28, body: 30, callout: 26, footnote: 23,
+      label: 20, button: 25, tab: 19, timer: 75,
+    });
+    // Headline x2.15 and button x2.25, the rest x1.8.
+    assert.deepEqual(lines(r.typeFor.ur), {
+      display: 83, largeTitle: 58, title: 47, stat: 58, headline: 47, rowTitle: 40, body: 43, callout: 38, footnote: 32,
+      label: 29, button: 45, tab: 27, timer: 108,
+    });
+    // The headings x1.25, the rest x1.1, in Armenian and Georgian alike.
+    const hy = {
+      display: 58, largeTitle: 40, title: 33, stat: 40, headline: 24, rowTitle: 24, body: 26, callout: 23, footnote: 20,
+      label: 18, button: 22, tab: 17, timer: 66,
+    };
+    assert.deepEqual(lines(r.typeFor.hy), hy);
+    assert.deepEqual(lines(r.typeFor.ka), hy);
   });
 
   test(`${app}: charWidth and fontOf`, () => {
@@ -188,7 +217,7 @@ for (const app of APPS) {
   });
 
   test(`${app}: a face that did not load gives way to the system font at its weight`, () => {
-    assert.deepEqual(r.missing.headline, { fontFamily: SANS, fontWeight: '600', fontSize: 17, lineHeight: 40, letterSpacing: 0 });
+    assert.deepEqual(r.missing.headline, { fontFamily: SANS, fontWeight: '600', fontSize: 17, lineHeight: 47, letterSpacing: 0 });
     assert.equal(r.missing.body.fontFamily, web('NotoNastaliqUrdu-Regular'));
     assert.equal(r.found.fontFamily, web('NotoNastaliqUrdu-Bold'));
   });

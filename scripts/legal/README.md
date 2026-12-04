@@ -137,6 +137,32 @@ version to accept. So:
   true either way, and a line about our website, which people visit apart from the apps. Log it in `history/`
   all the same, and ask the attorney when in doubt.
 
+## The short texts in other languages
+
+The documents stay in English (they are the agreement). The short texts are translated: the acceptance screen,
+What's changed, the Voltrix Coach subscription lines and the Community Rules' short version with the line under
+it. So the build also writes `i18n/en/legal/short.json`, the English catalogue translators work from (keys
+`legal.short.<id>`, such as `accept.point1.title`, `whatsChanged.point2`, `subscription.cancel`,
+`community.rule3`), from the same model as `legal-content.ts` (`lib/short.mjs`). `--check` checks it too and
+reports it on its own line. Never edit it by hand. `tests/short.test.mjs` requires every text in it to be the
+string the apps show from `legal-content.ts` (the Community line is the Rules' last introduction paragraph
+without its "(see ...)" pointer).
+
+- An id stays with its place in a list. A translation remembers the English it was made from, so changing,
+  adding or moving a text makes the translations of the texts it touches stale until a translator looks again.
+- A Subscribe line added or taken out needs its id in `SUBSCRIPTION_IDS` (`lib/short.mjs`); the build stops and
+  says so.
+- Each language shows these texts in English, with a translated note, until a native speaker has checked its
+  translation (`legalShort` in its status, `english`), then as a translated summary marked as one, with the
+  English a tap away (`summary`). The record of each acceptance keeps the app language and which of the two was
+  shown (`terms_acceptances.locale` and `shown`).
+- Translating them changes no English, so it needs no new `TERMS_VERSION`, unless the attorney decides that a
+  translated summary needs fresh consent (design-worldwide 8.2): then the first language shown as a summary
+  ships with a new version, with the English unchanged.
+
+The words around the documents in the apps (their names, headings, notes and buttons) are ordinary app texts in
+`i18n/en/legal/chrome.json`.
+
 ## For the attorney
 
 - **The documents:** `out/terms-of-service.md`, `out/health-and-safety.md`, `out/community-rules.md`,
@@ -164,6 +190,7 @@ version to accept. So:
 - `lib/typescript.mjs`: `legal-content.ts`, formatted with prettier 3.8.1 (pinned: another version could lay
   the file out differently), then imported back to prove it holds exactly the model.
 - `lib/generate.mjs`: every file the build writes; `build.mjs` writes or checks them.
+- `lib/short.mjs`: `i18n/en/legal/short.json`, which `build.mjs` writes or checks beside them.
 
 The text came from the Release A and Release B drafting scripts, which edited the source sentence by sentence.
 Their final text, with Release B's later fix to section 27, is now the source here, and the build lays out

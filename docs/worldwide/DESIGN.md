@@ -1099,15 +1099,17 @@ before the remount of 2.6.
 |---|---|---|---|---|---|---|
 | Latin | every Latin-script language | Chakra Petch when its glyphs cover the language's CLDR exemplar characters, else Inter SemiBold | Inter | yes, except `tr`, `az`, `ga` | as today | as today; `vi` x1.1 |
 | Cyrillic and Greek | `sr`, `mk`, `bg`, `uk`, `ru`, `kk`, `mn`, `el` | Inter SemiBold | Inter | yes, except `el` | as today | as today |
-| Armenian, Georgian | `hy`, `ka` | system | system | `hy` yes, `ka` no | 0 | x1.1 |
-| Arabic | `ar`, `fa`, `ps`, `ckb` | Noto Kufi Arabic | system | no | 0 | x1.25 |
-| Nastaliq | `ur` | Noto Nastaliq Urdu | Noto Nastaliq Urdu | no | 0 | x1.8 |
+| Armenian, Georgian | `hy`, `ka` | system | system | `hy` yes, `ka` no | 0 | x1.1; headings (`display`, `largeTitle`, `title`, `stat`) x1.25 |
+| Arabic | `ar`, `fa`, `ps`, `ckb` | Noto Kufi Arabic | system | no | 0 | x1.25; headings (Noto Kufi Arabic) x1.45 |
+| Nastaliq | `ur` | Noto Nastaliq Urdu | Noto Nastaliq Urdu | no | 0 | x1.8; `headline` x2.15, `button` x2.25 |
 | Hebrew | `he` | system | system | no | 0 | x1.1 |
 | Ethiopic | `am`, `ti` | system | system | no | 0 | x1.2 |
 | Indic | `hi`, `bn`, `pa`, `gu`, `mr`, `ta`, `te`, `kn`, `ml`, `or`, `si`, `ne` | system | system | no | 0 | x1.35 |
 | Thai, Khmer, Myanmar | `th`, `km`, `my` | system | system | no | 0 | x1.35 (`my` x1.6) |
 | CJK | `zh-Hans`, `zh-Hant`, `ja`, `ko` | system | system | no | 0 | x1.2 |
 
+- Line heights are measured: no style's ink leaves its line box in any class (`e2e/suites/scripts.mjs` fails if
+  it does; M03b set the heading and Nastaliq factors above, wave 0.3).
 - Letter spacing is 0 for every joined or complex script: spacing breaks Arabic joining (a phone check confirms the
   rest, Appendix B).
 - `textTransform: 'uppercase'` is off for Turkish and Azerbaijani (the platform cannot uppercase `i` to `İ` by

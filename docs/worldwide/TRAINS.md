@@ -280,3 +280,32 @@ Changed files are inside each Owns list, with these decisions:
   stale values (F6b's `session-form.tsx` calls through a ref). Packages that add `onLayout` logic do the same.
 - `"screen": ""` entries in english-changes files (wording no harness state shows): the freeze's generated list
   (section 16) gets a heading for them.
+
+### Second merge step: F5's last run, M03a, M03b
+
+- F5's last fix run (handover 801c3b4, report 7e6d2cb; review: merge; only tests and docs changed after d125891),
+  M03a (handover 87a2aff, report 43301ce; one blocking finding in each of its first two reviews, both its own, fixed;
+  third review: merge) and M03b (handover 4c9b54a, report f14bbea; merge on first review) merged (9181c95, 577956c,
+  fbeb053) with no conflict. Both apps then reported no physical side, so `voltrix/no-physical-sides` became an error
+  in both `eslint.config.js` (conductor). `no-static-fonts` and M03b's `font-with-weight` are errors too.
+- DESIGN 6.2's line heights now carry M03b's measured numbers (headings of Armenian, Georgian and Arabic, Nastaliq's
+  `headline` and `button`).
+- Sent to M03c (PLAN.md, wave 0.3), from the commit that adds this entry: `systemFont()` giving no weight for 400 (and
+  Android's 500), so a regular span inside heavier text inherits the heavier weight in system-font languages (M03b's
+  review); `signedNumber` writing `-` and no `±` in English where today's code writes U+2212 and `±` (F5's review);
+  no `timer` sample on `/scripts-check` (M03b's review); `checksPass` still accepting "Not run" (M03b); a toast raised
+  from the owner centre drawing right to left (M03a); the owner centre's 8 font lines outside the lint's scope (M03b);
+  `i18n/.gitignore`'s extra line kept for `cldr-data.test.mjs` (M03a).
+
+### More follow-ups
+
+- X2: in `ar-XB` the legal reader's bullet rows mirror while the English sentences stay left-aligned; DESIGN 8 puts the
+  documents inside `LtrOnly` with `langProps('en')`, which settles it.
+- The owner centre has no fixtures in the fake (`owner_*` calls answer PGRST202), so the right-to-left cases of the
+  owner centre and a sheet opened from it measure its load-problem notes, not its lists. Its pages are outside the
+  sweep (decision 19, English only); `LtrOnly` wraps its whole stack. A package that gives the owner centre fixtures
+  adds the list, person-sheet and hold-preview cases.
+- The literal scanner (`walk.cjs`, `literals.mjs`) does not count `fontOf()` inside `StyleSheet.create`, so the scripts
+  suite's `fixedFonts()` would miss one; the lint rule refuses it as an error, which covers it.
+- `expo lint` keeps a cache in `.expo/cache`; a run made before `npm run i18n` caches unresolved-import errors for
+  `src/i18n/generated` until the cache is deleted (the gate installs first, so it is not affected).

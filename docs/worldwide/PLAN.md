@@ -802,6 +802,49 @@ Added at the wave 0.3 merge, beside M03a, from the same commit.
   listed); `node scripts/worldwide-gate.mjs --workers 2`.
 - **Push.** `git push origin worldwide-m03b`.
 
+#### M03c. Wave 0.3 merge follow-ups: what M03a and M03b found
+
+Added after M03a and M03b merged (`TRAINS.md`, wave 0.3). It starts from `worldwide-merge-0.3` with both merged and is
+merged before the merge checks.
+
+- **Goal.** A regular word inside heavier text stays regular in every language; the signs of a change look as they do
+  today in English; the line-height check covers `timer`; the formats check page fails on a vector that does not run;
+  a toast raised from the owner centre is left to right like the owner centre; the owner centre's own font lines keep
+  their weight; `i18n/.gitignore` loses the line it kept only for a test.
+- **Read.** `docs/worldwide/TRAINS.md` ("Wave 0.3"); `docs/worldwide/reports/{m03a,m03b,f5}.md`; DESIGN 4.4, 5.4, 6.2.
+- **Owns.** Only the lines each item needs:
+  - Both apps' `src/constants/theme.ts`, `systemFont()` only: it gives the weight with every family, 400 and Android's
+    500 included (checked against React Native's Android typeface code in `node_modules/react-native`, so a medium
+    family with weight 500 is not made bolder), so a nested regular span (`ui.tsx:414`'s " (optional)", client
+    `progress/check-in.tsx:299`, client `(tabs)/habits.tsx:393`) does not inherit its parent's weight where the
+    language draws in the system font; `i18n/tests/fonts-app.test.mjs` (the expectations that change). English does
+    not change.
+  - Both apps' `src/lib/format.ts`, `signedNumber` only, and `tests/format-*.test.ts`: in English it gives what
+    today's hand-made signs give at the three places DESIGN 4.4 names (client `progress/index.tsx:83-86`, coach
+    `components/client-progress.tsx:75-77`, client `habits.tsx:239`: U+2212 for minus, and `±` for zero where today's
+    code writes it, as an option the caller asks for), recorded as golden rows from today's code; other languages keep
+    CLDR's signs. The later owners of those three places then change no English when they adopt it.
+  - Both apps' `src/app/scripts-check.tsx` (a `timer` sample), `e2e/suites/scripts.mjs` (`timer` in its scale), and
+    `theme.ts`'s class line factors for `timer` only if the suite finds ink outside its box.
+  - `e2e/fixtures/shared-formats.mjs`: `checksPass` requires every vector of `checks.json` to pass and none to show
+    "Not run", with its comment.
+  - Both apps' `src/components/toast.tsx` and the toast call path it needs: a toast raised from inside `LtrOnly` draws
+    left to right (`useInsideLtr()` from `dir.tsx` at the place it is raised); a case in `e2e/suites/rtl.mjs` if a
+    screen state can raise one from the owner centre.
+  - The owner centre's `fontFamily: Fonts.<role>` lines (both apps' `components/owner/parts.tsx` and
+    `app/(app)/owner/_layout.tsx`, 8 places): `...fontOf('<role>')`, and `i18n/eslint/scope.cjs` or the lint config so
+    `voltrix/font-with-weight` and `voltrix/no-physical-sides` also check the owner centre (the literal rules still
+    skip it, decision 19).
+  - `i18n/tests/cldr-data.test.mjs` (the `.gitignore` assertion becomes `/^node_modules$/m`) and `i18n/.gitignore`
+    (the extra `node_modules/` line and its comment go).
+  - `docs/worldwide/reports/m03c.md`; `docs/worldwide/english-changes/m03c.json` only if an English screen changes.
+- **Not.** Anything else.
+- **Checks.** In both apps `npx expo lint` (0 errors), `npx tsc --noEmit`, `npm test`; `node --test
+  'i18n/tests/**/*.test.*'`; `node e2e/run.mjs suite scripts` and `suite rtl`; the formats states in a test export
+  (`node e2e/run.mjs sweep --screens 'formats*' --locale en`); `node e2e/run.mjs english --base <the commit M03c starts
+  from> --id m03c` (no difference in `en`, or each listed); `node scripts/worldwide-gate.mjs --workers 2`.
+- **Push.** `git push origin worldwide-m03c`.
+
 ## How an extraction package works (Trains 1 to 3)
 
 Every X, C and K package does the same steps in its own files, in this order.
@@ -1515,13 +1558,13 @@ The same six items as DESIGN 17; nothing else in this plan waits on him.
 
 | Train | Packages | Count |
 |---|---|---|
-| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7, M03a, M03b | 18 |
+| 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7, M03a, M03b, M03c | 19 |
 | 1 | X1, X2, X3, X4, X5, V1, V2, W1 | 8 |
 | 2 | C1 to C7, O1 | 8 |
 | 3 | K1 to K5 | 5 |
 | 4 | FZ-g, FZ-a, FZ-b, FZ-c, FZ-s, FX-a, FX-b, FX-c, FZ-lock | 9 |
 | 5 to 8 | `cf-A` to `cf-D` (step 6 code fixers), KIT-A (engineering); about 3,040 translation packages and 21 glossary batches | 5 |
 | 9 | REL-1 to REL-4 | 4 |
-| Total engineering packages | | 57 |
+| Total engineering packages | | 58 |
 
 Plus P0 and the merges (conductor), NI packages as checkers answer, and Train 10's packages.

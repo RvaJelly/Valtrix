@@ -42,6 +42,7 @@ import {
   type LengthUnit,
   type WeightUnit,
 } from '@/lib/units';
+import { align } from '@/i18n/direction';
 
 type Data = {
   weights: BodyWeight[];
@@ -614,14 +615,14 @@ const styles = themed(() => ({
     fontFamily: Fonts.textSemi,
     color: Colors.text,
     minWidth: 76,
-    textAlign: 'right',
+    textAlign: align('end'),
   },
   tableChange: {
     ...Type.footnote,
     ...Tabular,
     color: Colors.text,
     minWidth: 84,
-    textAlign: 'right',
+    textAlign: align('end'),
   },
   // Phone-sized thumbnails, also in a wide browser window.
   photoRow: {

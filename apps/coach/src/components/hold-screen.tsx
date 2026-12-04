@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Linking, Modal, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LtrOnly, useInsideLtr } from '@/components/dir';
 import { androidUpdate } from '@/components/legal/update-app';
 import { Button, Card, Text, TextLink, type IconName } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
@@ -234,9 +235,12 @@ export function HoldPreview({
   ban: BanInfo;
   contact: string | null;
 }) {
+  // The owner centre opens it (inside <LtrOnly>), so it stays left to right like the owner centre. The Modal is a
+  // portal outside the page on the web and a root of its own on a phone, so it wraps itself again (DESIGN 5.4).
+  const Screen = useInsideLtr() ? LtrOnly : View;
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <View style={styles.screen}>
+      <Screen style={styles.screen}>
         <HoldScreen preview={{ ban, contact }} />
         <SafeAreaView edges={['top']} style={styles.previewBar} pointerEvents="box-none">
           <View style={styles.previewBarInner}>
@@ -246,7 +250,7 @@ export function HoldPreview({
             <Button title="Done" variant="secondary" size="small" onPress={onClose} testID="hold-preview-done" />
           </View>
         </SafeAreaView>
-      </View>
+      </Screen>
     </Modal>
   );
 }
@@ -255,8 +259,8 @@ const styles = themed(() => ({
   previewBar: {
     position: 'absolute',
     top: 0,
-    left: 0,
-    right: 0,
+    start: 0,
+    end: 0,
   },
   previewBarInner: {
     flexDirection: 'row',

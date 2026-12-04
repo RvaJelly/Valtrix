@@ -26,6 +26,7 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Spacing, Tabular } from '@/constants/theme';
+import { align } from '@/i18n/direction';
 import { useAuth } from '@/lib/auth';
 import { DEFAULT_RULES, loadRules, saveRules, type BookingRules, type HoursRange } from '@/lib/booking-rules';
 import { confirm } from '@/lib/confirm';
@@ -251,7 +252,7 @@ function BookingForm() {
   const dim = draft.enabled ? null : { opacity: 0.55 };
   const cancelKey = draft.cancel_minutes == null ? 'none' : String(draft.cancel_minutes);
   const trailing = (text: string, lines = 2) => (
-    <Text variant="callout" tone="secondary" numberOfLines={lines} style={[Tabular, { textAlign: 'right' }]}>
+    <Text variant="callout" tone="secondary" numberOfLines={lines} style={[Tabular, { textAlign: align('end') }]}>
       {text}
     </Text>
   );

@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { LtrOnly, useInsideLtr } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { Duration, Ease, NATIVE_DRIVER, Spring, useReducedMotion } from '@/constants/motion';
 import { Colors, Radius, Spacing, themed } from '@/constants/theme';
@@ -32,6 +33,10 @@ export function Sheet({ visible, onClose, onClosed, title, footer, children }: P
   const { height, width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
+  // Opened from inside <LtrOnly> (the owner centre), the sheet stays left to right like the page that opened it. The
+  // Modal is a portal outside that page on the web and a root of its own on a phone, so the page's direction does
+  // not reach it, and the sheet wraps itself in <LtrOnly> again (DESIGN 5.4).
+  const ltr = useInsideLtr();
   const wide = width > 600;
   // The modal stays up while the sheet slides away, then goes.
   const [open, setOpen] = useState(visible);
@@ -59,48 +64,54 @@ export function Sheet({ visible, onClose, onClosed, title, footer, children }: P
   // Slides up by its own height (a short rise on a wide window); only fades with reduced motion.
   const travel = reduceMotion ? 0 : wide ? 24 : sheetHeight || height;
   const translateY = shown.interpolate({ inputRange: [0, 1], outputRange: [travel, 0] });
+  // 'padding' on Android too: the app draws edge to edge, so Android doesn't make the window smaller for the
+  // keyboard and the sheet would sit behind it.
+  const sheet = (
+    <KeyboardAvoidingView
+      style={[styles.wrap, wide && styles.wrapWide]}
+      behavior={Platform.OS === 'web' ? undefined : 'padding'}>
+      <Animated.View style={[StyleSheet.absoluteFill, styles.scrim, { opacity: shown }]}>
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel="Close"
+        />
+      </Animated.View>
+      <Animated.View
+        onLayout={(e) => setSheetHeight(e.nativeEvent.layout.height)}
+        style={[
+          styles.sheet,
+          wide
+            ? [styles.sheetWide, { maxHeight: height * 0.86 }]
+            : { paddingBottom: insets.bottom + Spacing.three, maxHeight: height * 0.92 },
+          { transform: [{ translateY }] },
+          reduceMotion || wide ? { opacity: shown } : null,
+        ]}>
+        {wide ? null : <View style={styles.grabber} />}
+        {title ? (
+          <Text variant="title" accessibilityRole="header" numberOfLines={2} style={styles.title}>
+            {title}
+          </Text>
+        ) : null}
+        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
+          {children}
+        </ScrollView>
+        {footer ? <View style={styles.footer}>{footer}</View> : null}
+      </Animated.View>
+    </KeyboardAvoidingView>
+  );
   return (
     <Modal visible={open} transparent animationType="none" onRequestClose={onClose} onDismiss={onClosed}>
-      {/* 'padding' on Android too: the app draws edge to edge, so Android doesn't make the window
-          smaller for the keyboard and the sheet would sit behind it. */}
-      <KeyboardAvoidingView
-        style={[styles.wrap, wide && styles.wrapWide]}
-        behavior={Platform.OS === 'web' ? undefined : 'padding'}>
-        <Animated.View style={[StyleSheet.absoluteFill, styles.scrim, { opacity: shown }]}>
-          <Pressable
-            style={StyleSheet.absoluteFill}
-            onPress={onClose}
-            accessibilityRole="button"
-            accessibilityLabel="Close"
-          />
-        </Animated.View>
-        <Animated.View
-          onLayout={(e) => setSheetHeight(e.nativeEvent.layout.height)}
-          style={[
-            styles.sheet,
-            wide
-              ? [styles.sheetWide, { maxHeight: height * 0.86 }]
-              : { paddingBottom: insets.bottom + Spacing.three, maxHeight: height * 0.92 },
-            { transform: [{ translateY }] },
-            reduceMotion || wide ? { opacity: shown } : null,
-          ]}>
-          {wide ? null : <View style={styles.grabber} />}
-          {title ? (
-            <Text variant="title" accessibilityRole="header" numberOfLines={2} style={styles.title}>
-              {title}
-            </Text>
-          ) : null}
-          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-            {children}
-          </ScrollView>
-          {footer ? <View style={styles.footer}>{footer}</View> : null}
-        </Animated.View>
-      </KeyboardAvoidingView>
+      {ltr ? <LtrOnly style={styles.fill}>{sheet}</LtrOnly> : sheet}
     </Modal>
   );
 }
 
 const styles = themed(() => ({
+  fill: {
+    flex: 1,
+  },
   wrap: {
     flex: 1,
     justifyContent: 'flex-end',
@@ -115,8 +126,8 @@ const styles = themed(() => ({
   sheet: {
     width: '100%',
     paddingTop: Spacing.two,
-    borderTopLeftRadius: Radius.xl,
-    borderTopRightRadius: Radius.xl,
+    borderTopStartRadius: Radius.xl,
+    borderTopEndRadius: Radius.xl,
     borderCurve: 'continuous',
     backgroundColor: Colors.surfaceHigh,
     boxShadow: Colors.shadowFloating,

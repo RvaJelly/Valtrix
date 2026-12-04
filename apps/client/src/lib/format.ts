@@ -1,101 +1,182 @@
-// Dates and times the South African way, built by hand so every phone and browser agrees:
-// 24-hour times ('18:00'), day before month ('Friday 9 October'), weeks from Monday. The day and its
-// month (and year) are joined by a no-break space, so '9 October' never breaks across two lines.
+// Dates, times, durations and numbers in the format locale (design-worldwide 4.1, 4.3, 4.4). Every helper keeps the
+// name and signature it had before Release C and asks the active formatters (fmt(), src/i18n/runtime.ts), which
+// follow the app language and the region, hour cycle, first day of the week and digits chosen in Units and formats.
+// In English with region ZA each one gives what it gave before, byte for byte (tests/format-golden.test.ts): 24-hour
+// times ('18:00'), the day before the month ('Friday 9 October'), a no-break space between a day and its month and
+// before the year, so '9 October' never breaks across two lines. The same file in both apps.
+//
+// Times and days are on the phone's clock, as before. Words CLDR does not give the way the apps use them ("just now",
+// "Today", "midnight") are in i18n/en/format/app.json.
 
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
+import type { DateStyle, Sign, UnitId } from '@/i18n/generated/core/types';
+import { fmt, formatPrefs, t } from '@/i18n/runtime';
 
-const two = (n: number) => String(n).padStart(2, '0');
-const NB = '\u00a0';
+const DAY_MS = 86_400_000;
+// Marks a right-to-left locale may put around a sign or a number; they are not digits or marks of the number itself.
+const BIDI_MARKS = /[\u200e\u200f\u061c\u2066-\u2069]/g;
 
-// '07:05', '18:00'
-export function time24(d: Date): string {
-  return `${two(d.getHours())}:${two(d.getMinutes())}`;
+// Rounds as the helpers always have (Math.round on the scaled value), so the digits shown are today's digits.
+function round(value: number, decimals: number): number {
+  const factor = 10 ** decimals;
+  const rounded = Math.round(value * factor) / factor;
+  return Object.is(rounded, -0) ? 0 : rounded;
 }
 
-// '18:00–19:00'
+// "midnight" in place of 00:00 on a 12-hour clock, which only a person's choice turns on: English only
+// (DECISIONS.md:61).
+function saysMidnight(hours: number, minutes: number): boolean {
+  return fmt().hourCycle() === 'h12' && hours % 24 === 0 && minutes === 0 && formatPrefs().locale.split('-')[0] === 'en';
+}
+
+// The start of a day on the phone's clock: a Date, or a day 'YYYY-MM-DD'.
+function startOfDay(day: Date | string): number {
+  if (typeof day === 'string') {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day.trim());
+    if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+    const at = new Date(day);
+    return new Date(at.getFullYear(), at.getMonth(), at.getDate()).getTime();
+  }
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
+}
+
+// '07:05', '18:00' (24-hour); '7:05 AM', 'midnight' (12-hour).
+export function time24(d: Date): string {
+  if (saysMidnight(d.getHours(), d.getMinutes())) return t('format.app.time.midnight');
+  return fmt().time(d);
+}
+
+// '18:00–19:00'. A range that starts and ends at the same minute shows both ends, as it always has. On an English
+// 12-hour clock an end at midnight says so, with each end in full: 'midnight – 7:00 am'.
 export function timeRange(a: Date, b: Date): string {
-  return `${time24(a)}–${time24(b)}`;
+  if (a.getHours() === b.getHours() && a.getMinutes() === b.getMinutes()) return `${time24(a)}–${time24(b)}`;
+  if (saysMidnight(a.getHours(), a.getMinutes()) || saysMidnight(b.getHours(), b.getMinutes())) {
+    return `${time24(a)}${rangeMark()}${time24(b)}`;
+  }
+  return fmt().timeRange(a, b);
+}
+
+// What stands between two times that both show in full: the middle of the range from 1 am to 1 pm.
+function rangeMark(): string {
+  const f = fmt();
+  const am = new Date(2000, 0, 1, 1, 0);
+  const pm = new Date(2000, 0, 1, 13, 0);
+  const both = f.timeRange(am, pm);
+  return both.slice(f.time(am).length, both.length - f.time(pm).length);
 }
 
 // 'Friday 9 October', with the year when it isn't this year.
 export function longDate(d: Date, now = new Date()): string {
-  const year = d.getFullYear() === now.getFullYear() ? '' : `${NB}${d.getFullYear()}`;
-  return `${WEEKDAYS[d.getDay()]} ${d.getDate()}${NB}${MONTHS[d.getMonth()]}${year}`;
+  // The year shows when the day is not in `now`'s year; within it, the formatters leave the year out by the phone's
+  // clock, which is `now` for every caller.
+  return fmt().date(d, d.getFullYear() === now.getFullYear() ? 'long' : 'full');
 }
 
 // 'Fri 9 Oct', with the year when it isn't this year.
 export function shortDate(d: Date, now = new Date()): string {
-  const year = d.getFullYear() === now.getFullYear() ? '' : `${NB}${d.getFullYear()}`;
-  return `${weekdayShort(d)} ${d.getDate()}${NB}${MONTHS[d.getMonth()].slice(0, 3)}${year}`;
+  return fmt().date(d, d.getFullYear() === now.getFullYear() ? 'weekdayDayMonth' : 'medium');
 }
 
 // '18 October'
 export function dayMonth(d: Date): string {
-  return `${d.getDate()}${NB}${MONTHS[d.getMonth()]}`;
+  return fmt().date(d, 'dayMonth');
 }
 
 // 'October 2026'
 export function monthYear(d: Date): string {
-  return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  return fmt().date(d, 'monthYear');
 }
 
 // '18 Oct'
 export function dayMonthShort(d: Date): string {
-  return `${d.getDate()}${NB}${MONTHS[d.getMonth()].slice(0, 3)}`;
+  return fmt().date(d, 'dayMonthShort');
 }
 
 // 'Mon'
 export function weekdayShort(d: Date): string {
-  return WEEKDAYS[d.getDay()].slice(0, 3);
+  return fmt().date(d, 'weekdayShort');
 }
 
 // 'Monday'
 export function weekdayLong(d: Date): string {
-  return WEEKDAYS[d.getDay()];
+  return fmt().date(d, 'weekday');
 }
 
-// 'now', 'in 25 min', 'in 3 h', 'tomorrow', 'in 4 days'
+// 'now', 'in 25 min', 'in 3 h', 'tomorrow', 'in 4 days'. A time already past is 'now'.
 export function relative(d: Date, now = new Date()): string {
-  const minutes = Math.round((d.getTime() - now.getTime()) / 60_000);
-  if (minutes <= 0) return 'now';
-  if (minutes < 60) return `in ${minutes} min`;
-  const startOf = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-  const days = Math.round((startOf(d) - startOf(now)) / 86_400_000);
-  if (days === 0) return `in ${Math.round(minutes / 60)} h`;
-  if (days === 1) return minutes < 12 * 60 ? `in ${Math.round(minutes / 60)} h` : 'tomorrow';
-  return `in ${days} days`;
+  return fmt().relative(d.getTime() < now.getTime() ? now : d, now);
 }
 
 // 'just now', '5 min ago', '3 hours ago', 'yesterday', '4 days ago', else 'on 12 Oct'.
 export function ago(d: Date, now = new Date()): string {
   const minutes = Math.floor((now.getTime() - d.getTime()) / 60_000);
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes} min ago`;
-  const startOf = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-  const days = Math.round((startOf(now) - startOf(d)) / 86_400_000);
-  const hours = Math.floor(minutes / 60);
-  if (days === 0 || hours < 12) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
-  if (days === 1) return 'yesterday';
-  if (days < 7) return `${days} days ago`;
-  return `on ${dayMonthShort(d)}`;
+  if (!(minutes >= 1)) return t('format.app.ago.justNow');
+  if (dayOffset(d, now) <= -7) return t('format.app.ago.onDay', { date: d });
+  return fmt().relative(d, now);
 }
 
-// A countdown in minutes and seconds: '0:42', '1:00', '10:00'. Never below '0:00'.
+// A countdown in minutes and seconds: '0:42', '1:00', '10:00'; from an hour '1:02:03'. Never below '0:00'.
 export function minutesSeconds(totalSeconds: number): string {
-  const s = Math.max(0, Math.ceil(totalSeconds));
-  return `${Math.floor(s / 60)}:${two(s % 60)}`;
+  return fmt().timer(totalSeconds);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// For the helpers in other files (formats.md A.1 and A.2): days next to today, durations, units, lists and signs.
+
+// Whole days from now's day to the day of `day` on the phone's clock: 0 today, 1 tomorrow, -1 yesterday. `day` is a
+// Date or a day 'YYYY-MM-DD'.
+export function dayOffset(day: Date | string, now = new Date()): number {
+  return Math.round((startOfDay(day) - startOfDay(now)) / DAY_MS);
+}
+
+// 'Today', 'Yesterday' or 'Tomorrow' as a day's own title, or null for any other day: the caller shows that day its
+// own way ('Mon 6 Oct', longDate). `day` is a Date or a day 'YYYY-MM-DD'.
+export function relativeDay(day: Date | string, now = new Date()): string | null {
+  const offset = dayOffset(day, now);
+  if (offset === 0) return t('format.app.day.today');
+  if (offset === -1) return t('format.app.day.yesterday');
+  if (offset === 1) return t('format.app.day.tomorrow');
+  return null;
+}
+
+// A date in one of the named styles of messages (design-worldwide 4.3): 'Thu 9 Oct' for 'weekdayDayMonth', 'M' for
+// 'weekdayNarrow'. `day` is a Date or a day 'YYYY-MM-DD', which is that day wherever the phone is.
+export function dateText(day: Date | string, style: DateStyle): string {
+  return fmt().date(day, style);
+}
+
+// A length of time from its seconds, with CLDR's unit words joined as the language joins units: '1 h 30 min',
+// '45 s'; width 'long' gives '1 hour, 30 minutes', 'narrow' '1h 30m'.
+export function duration(seconds: number, width: 'short' | 'long' | 'narrow' = 'short'): string {
+  return fmt().duration(seconds, width);
+}
+
+// A number with its unit: unitText(4.5, 'gram') → '4.5 g', unitText(2, 'kilometer', 'long') → '2 kilometres'.
+// With `decimals`, rounded to at most that many decimals first, as formatNumber rounds.
+export function unitText(
+  value: number,
+  unit: UnitId,
+  width: 'short' | 'long' | 'narrow' = 'short',
+  decimals?: number,
+): string {
+  return fmt().unit(decimals === undefined ? value : round(value, decimals), unit, width);
+}
+
+// Items joined as the language joins them: 'Anna and Ben', 'Anna, Ben and Cara'; 'or' gives 'Anna or Ben'; 'unit'
+// joins amounts ('1 h, 30 min').
+export function listText(items: string[], type: 'and' | 'or' | 'unit' = 'and'): string {
+  return fmt().list(items, type);
+}
+
+// A change with its sign, in the locale's plus and minus signs (design-worldwide 4.4): signedNumber(1.25, 1) → '+1.3',
+// signedNumber(-2, 0) → '-2'; with 'exceptZero' (the default) 0 has no sign, with 'always' it is '+0'.
+export function signedNumber(value: number, decimals = 0, sign: Exclude<Sign, 'auto'> = 'exceptZero'): string {
+  return fmt().number(round(value, decimals), 'decimal', { max: decimals, sign });
+}
+
+// The format locale's decimal mark and digit-group mark, as numbers show them: '.' and a no-break space in English,
+// region ZA; ',' and '.' in German. For text inputs and for reading typed amounts.
+export function numberMarks(): { decimal: string; group: string } {
+  const f = fmt();
+  const marks = (s: string) => s.replace(BIDI_MARKS, '').replace(/\p{Nd}/gu, '');
+  return { decimal: marks(f.number(1.5, 'decimal', { min: 1, max: 1 })), group: marks(f.number(1234567)).charAt(0) };
 }

@@ -20,6 +20,7 @@ import {
   Toggle,
 } from '@/components/ui';
 import { ACCENTS, Colors, Layout, Spacing, themed, type AccentName } from '@/constants/theme';
+import { t } from '@/i18n';
 import { coachAccess, PRICE_LABEL, STORE_BUILD, trialLeft } from '@/lib/access';
 import { useAuth, type Profile } from '@/lib/auth';
 import { biometricName, confirmIdentity } from '@/lib/biometrics';
@@ -38,15 +39,24 @@ export const APPEARANCE: Record<SettingsValues['appearance'], string> = {
   system: 'Auto',
 };
 
-// Whole words, so the choice fits at large text sizes; the numbers themselves show the short units.
+// Whole words, so the choice fits at large text sizes; the numbers themselves show the short units. Each is read when
+// shown, so it is in the language on screen.
 export const UNITS: Record<SettingsValues['units'], string> = {
-  kg: 'Kilograms',
-  lb: 'Pounds',
+  get kg() {
+    return t('format.app.units.kg');
+  },
+  get lb() {
+    return t('format.app.units.lb');
+  },
 };
 
 export const LENGTHS: Record<SettingsValues['lengths'], string> = {
-  cm: 'Centimetres',
-  in: 'Inches',
+  get cm() {
+    return t('format.app.lengths.cm');
+  },
+  get in() {
+    return t('format.app.lengths.in');
+  },
 };
 
 function options<T extends string>(record: Record<T, string>) {
@@ -179,16 +189,26 @@ export function UnitPickers() {
   const save = useSaved();
   return (
     <>
-      <Section title="Weights">
-        <Segmented options={options(UNITS)} value={settings.units} onChange={(units) => save({ units })} />
+      <Section title={t('format.app.page.weights')}>
+        <Segmented
+          testID="units-weights"
+          options={options(UNITS)}
+          value={settings.units}
+          onChange={(units) => save({ units })}
+        />
         <Text variant="footnote" tone="secondary">
-          Weights you already wrote keep their unit.
+          {t('format.app.page.weightsNote')}
         </Text>
       </Section>
-      <Section title="Body measurements">
-        <Segmented options={options(LENGTHS)} value={settings.lengths} onChange={(lengths) => save({ lengths })} />
+      <Section title={t('format.app.page.lengths')}>
+        <Segmented
+          testID="units-lengths"
+          options={options(LENGTHS)}
+          value={settings.lengths}
+          onChange={(lengths) => save({ lengths })}
+        />
         <Text variant="footnote" tone="secondary">
-          Your clients’ progress shows in these units.
+          {t('format.app.page.lengthsNote')}
         </Text>
       </Section>
     </>

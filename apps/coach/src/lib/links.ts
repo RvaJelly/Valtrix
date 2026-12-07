@@ -64,12 +64,32 @@ export function authLink(url: string): AuthLink | null {
 // On the web, a link from a sign-up or password email comes back to the app with what it carries in the
 // address. It is taken out of the address as the app starts, before Expo Router or Supabase read it (entry.ts
 // loads this file first), and held for useAuthLinks, which then handles it as on a phone. So the tokens it
-// carries don't stay in the address or the browser's history, and a reload doesn't open the link again.
+// carries don't stay in the address or the browser's history, and a reload doesn't open the link again. Only what the
+// link carries goes (the hash, where Supabase puts a session or an error, and the link's own query parameters): the
+// rest of the query stays, such as a test build's ?locale=, which the language reads after this (design-worldwide 11).
 let heldLink: string | null = null;
+
+const LINK_PARAMS = new Set([
+  'access_token',
+  'refresh_token',
+  'expires_in',
+  'expires_at',
+  'token_type',
+  'provider_token',
+  'provider_refresh_token',
+  'token_hash',
+  'type',
+  'error',
+  'error_code',
+  'error_description',
+]);
 
 if (Platform.OS === 'web' && typeof window !== 'undefined' && authLink(window.location.href)) {
   heldLink = window.location.href;
-  window.history.replaceState(window.history.state, '', window.location.pathname);
+  const query = new URLSearchParams(window.location.search);
+  for (const name of [...query.keys()]) if (LINK_PARAMS.has(name)) query.delete(name);
+  const rest = query.toString();
+  window.history.replaceState(window.history.state, '', `${window.location.pathname}${rest ? `?${rest}` : ''}`);
 }
 
 export function takeHeldLink(): string | null {

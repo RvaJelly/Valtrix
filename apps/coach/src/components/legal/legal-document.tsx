@@ -7,7 +7,7 @@ import { Card, Group, ListRow, Notice, Text } from '@/components/ui';
 import { BRAND, Colors, fontOf, Layout, mix, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
 import { langProps, locale, t } from '@/i18n';
 import { Ionicons } from '@/lib/ionicons';
-import { fillApp, shortDisplay, useTerms, versionDate, type ShortDisplay } from '@/lib/terms';
+import { fillApp, shortDisplay, useTerms, versionArgs, type ShortDisplay } from '@/lib/terms';
 
 // One legal document (Terms of Service, Health and Safety Notice, Community Rules) as a calm, readable
 // page: the same component in Voltrix and Voltrix Coach, in Settings and in the reader the acceptance
@@ -325,7 +325,7 @@ export function BusinessDetails() {
 export function VersionLine() {
   return (
     <Text variant="footnote" tone="secondary" testID="legal-version" {...appLang()}>
-      {t('legal.chrome.version', { version: versionDate(TERMS_VERSION) })}
+      {t('legal.chrome.version', versionArgs(TERMS_VERSION))}
     </Text>
   );
 }

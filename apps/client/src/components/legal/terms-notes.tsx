@@ -7,18 +7,16 @@ import { Colors, fontOf, Spacing } from '@/constants/theme';
 import { T, t } from '@/i18n';
 import { dateText } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
-import { useTerms, versionDate } from '@/lib/terms';
+import { useTerms, versionArgs } from '@/lib/terms';
 
 // A day with its weekday and year in the app language, as the version is shown: 'Sunday 11 October 2026'.
 export function fullDate(d: Date) {
   return dateText(d, 'full');
 }
 
-// A date that never breaks across two lines.
-const keep = (date: string) => date.replace(/ /g, '\u00A0');
-
 // On the sign-up form, after its Terms screen: the ticks go with this sign-up, so one quiet line and a
-// way to read them again. The same file in both apps.
+// way to read them again. The same file in both apps. The messages format the version's day and the day accepted
+// themselves (fmt(), the format locale's full date).
 export function TermsAcceptedLine({ version }: { version: string }) {
   const [open, setOpen] = useState(false);
   return (
@@ -27,7 +25,7 @@ export function TermsAcceptedLine({ version }: { version: string }) {
       <Text variant="footnote" tone="secondary" style={{ flex: 1 }}>
         <T
           k="legal.chrome.notes.acceptedAtSignUp"
-          args={{ version: keep(versionDate(version)) }}
+          args={versionArgs(version)}
           tags={{
             link: (words) => (
               <Text
@@ -51,7 +49,7 @@ export function TermsAcceptedLine({ version }: { version: string }) {
 export function TermsAcceptedNote() {
   const { accepted } = useTerms();
   if (!accepted) return null;
-  const args = { version: keep(versionDate(accepted.version)), date: keep(fullDate(accepted.at)) };
+  const args = { ...versionArgs(accepted.version), day: accepted.at };
   return (
     <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} testID="terms-accepted-note">
       {accepted.recorded

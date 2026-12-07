@@ -3,9 +3,8 @@ import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, 
 import { AppState, Platform } from 'react-native';
 
 import { TERMS_VERSION } from '@/components/legal/legal-content';
-import { accountLocale, languageOf, locale, t } from '@/i18n';
+import { accountLocale, languageOf, locale } from '@/i18n';
 import { useAuth } from '@/lib/auth';
-import { dateText } from '@/lib/format';
 import { supabase } from '@/lib/supabase';
 
 // The Terms everyone accepts before they use the app (the same file in Voltrix and Voltrix Coach).
@@ -118,19 +117,21 @@ const DAY_MS = 86_400_000;
 // How long a sign-up's ticks count for.
 export const SIGN_UP_TICKS_MS = 15 * 60_000;
 const VERSION = /^[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z]?$/;
+// A version's day and its letter.
+const VERSION_PARTS = /^([0-9]{4}-[0-9]{2}-[0-9]{2})([a-z]?)$/;
 // accept_terms()'s answer for a version the server hasn't published yet.
 const NOT_PUBLISHED = 'VT001';
 
 const platformName = (): DevicePlatform =>
   Platform.OS === 'ios' || Platform.OS === 'android' || Platform.OS === 'web' ? Platform.OS : 'other';
 
-// A version, '2026-10-13', as the day it takes effect in the app language ('Tuesday 13 October 2026'); a second
-// version on the same day with its letter ('Tuesday 13 October 2026 (b)').
-export function versionDate(version: string) {
-  const m = /^([0-9]{4}-[0-9]{2}-[0-9]{2})([a-z]?)$/.exec(version);
-  if (!m) return version;
-  const day = dateText(m[1], 'full');
-  return m[2] ? t('legal.chrome.versionLetter', { date: day, letter: m[2] }) : day;
+// A version, '2026-10-13', as the arguments of the messages that name it (i18n/en/legal/chrome.json): the day it
+// takes effect, which the message formats with fmt() in the app language ('Tuesday 13 October 2026', design-worldwide
+// 1.9, 4.3), and, for a second version on the same day ('2026-10-13b'), its letter ('Tuesday 13 October 2026 (b)').
+export function versionArgs(version: string): { version: string; letter: string; lettered: 'yes' | 'no' } {
+  const m = VERSION_PARTS.exec(version);
+  if (!m) return { version, letter: '', lettered: 'no' };
+  return { version: m[1], letter: m[2], lettered: m[2] ? 'yes' : 'no' };
 }
 
 // A sign-up's acceptance, made when its boxes are ticked.

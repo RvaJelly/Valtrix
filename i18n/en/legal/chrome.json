@@ -72,7 +72,7 @@
   "important": {
     "text": "Important",
     "note": "The label of a highlighted box in a legal document or on the acceptance screen: terms the law requires to stand out (limits on what Voltrix is responsible for, risks a person accepts).",
-    "fit": "tab"
+    "fit": "row"
   },
   "contactSoon": {
     "text": "Voltrix is in private testing. Contact details will be shown here before public launch.",
@@ -82,7 +82,7 @@
   "business.title": {
     "text": "Business details",
     "note": "Heading of the card with the company’s details (name, registration number, address, contacts) at the top of the Terms of Service and the Privacy Policy.",
-    "fit": "tab"
+    "fit": "row"
   },
   "business.name": {
     "text": "Name",
@@ -130,26 +130,23 @@
     "fit": "body"
   },
   "version": {
-    "text": "Version {version}",
-    "note": "Under a legal document’s introduction and at the top of the acceptance screen: which version of the documents this is. {version} is the day it took effect (“Tuesday 13 October 2026”), sometimes with a letter.",
+    "text": "Version {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}",
+    "note": "Under a legal document’s introduction and at the top of the acceptance screen: which version of the documents this is. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
     "fit": "body",
     "args": {
-      "version": "text"
-    }
-  },
-  "versionLetter": {
-    "text": "{date} ({letter})",
-    "note": "The name of a second version of the documents on the same day: its date, then its letter (“Tuesday 13 October 2026 (b)”).",
-    "fit": "body",
-    "args": {
-      "date": "text",
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
       "letter": "ltr"
     }
   },
   "part.label": {
     "text": "Part {letter}",
     "note": "Above the name of a part of the Terms of Service (“Part A”), and under it in the list of parts. {letter} is the part’s letter in the English document.",
-    "fit": "tab",
+    "fit": "row",
     "args": {
       "letter": "ltr"
     }
@@ -187,11 +184,17 @@
     }
   },
   "gate.changedFrom": {
-    "text": "In effect from {version}.",
-    "note": "At the end of the card that says what changed in the Terms: the day this version takes effect (“Tuesday 13 October 2026”).",
+    "text": "In effect from {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}.",
+    "note": "At the end of the card that says what changed in the Terms: when this version takes effect. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
     "fit": "body",
     "args": {
-      "version": "text"
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
     }
   },
   "gate.importantTitle": {
@@ -202,12 +205,12 @@
   "gate.readInFull": {
     "text": "Read in full",
     "note": "Heading of the list of documents on the acceptance screen: each row opens one of them.",
-    "fit": "tab"
+    "fit": "row"
   },
   "gate.toContinue": {
     "text": "To continue",
     "note": "Heading of the tick boxes on the acceptance screen.",
-    "fit": "tab"
+    "fit": "row"
   },
   "gate.healthHint": {
     "text": "Tap to read the Notice. Closing it ticks this box.",
@@ -217,7 +220,7 @@
   "gate.yourAccount": {
     "text": "Your account",
     "note": "Heading of the links to sign out and to delete the account, at the end of the acceptance screen.",
-    "fit": "tab"
+    "fit": "row"
   },
   "gate.deleteInCoach": {
     "text": "To delete your account, use Voltrix Coach.",
@@ -288,38 +291,59 @@
     "fit": "button"
   },
   "notes.acceptedAtSignUp": {
-    "text": "You accepted the Terms, the version of {version}. <link>Read them again</link>",
-    "note": "On the sign-up form, after the acceptance screen. {version} is a day (“Tuesday 13 October 2026”). <link> opens the Terms of Service.",
+    "text": "You accepted the Terms, the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}. <link>Read them again</link>",
+    "note": "On the sign-up form, after the acceptance screen. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”. <link> opens the Terms of Service.",
     "fit": "body",
     "args": {
-      "version": "text"
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
     }
   },
   "notes.accepted": {
-    "text": "You accepted the version of {version} on {date}.",
-    "note": "In Settings › Help: which version of the documents the person accepted ({version}, a day) and the day they accepted it ({date}).",
+    "text": "You accepted the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}} on {day, date, full}.",
+    "note": "In Settings › Help: which version of the documents the person accepted, and the day they accepted it ({day}). {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
     "fit": "body",
     "args": {
-      "version": "text",
-      "date": "text"
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
     }
   },
   "notes.acceptedEarly": {
-    "text": "You accepted the version of {version} on {date}. It’s saved on this phone and added to your account once that version takes effect.",
-    "note": "In Settings › Help when the version the person accepted takes effect later: it waits on the phone until then.",
+    "text": "You accepted the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}} on {day, date, full}. It’s saved on this phone and added to your account once that version takes effect.",
+    "note": "In Settings › Help when the version the person accepted takes effect later: it waits on the phone until then. {day} is the day they accepted it. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
     "fit": "body",
     "args": {
-      "version": "text",
-      "date": "text"
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
     }
   },
   "notes.acceptedWaiting": {
-    "text": "You accepted the version of {version} on {date}. It’s saved on this phone and added to your account the next time you’re online.",
-    "note": "In Settings › Help when what the person accepted has not reached the server yet: it waits on the phone for a connection.",
+    "text": "You accepted the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}} on {day, date, full}. It’s saved on this phone and added to your account the next time you’re online.",
+    "note": "In Settings › Help when what the person accepted has not reached the server yet: it waits on the phone for a connection. {day} is the day they accepted it. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
     "fit": "body",
     "args": {
-      "version": "text",
-      "date": "text"
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
     }
   },
   "update.title": {
@@ -331,11 +355,17 @@
     }
   },
   "update.intro": {
-    "text": "Our Terms were updated on {date}. This version of {app} can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.",
-    "note": "Under the heading of the update screen. {date} is the day the new Terms took effect; {app} is the app’s name.",
+    "text": "Our Terms were updated on {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}. This version of {app} can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.",
+    "note": "Under the heading of the update screen. {app} is the app’s name, Voltrix or Voltrix Coach. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
     "fit": "body",
     "args": {
-      "date": "text",
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr",
       "app": "ltr"
     }
   },

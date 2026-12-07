@@ -7,7 +7,7 @@ import { Button, Notice, Text, TextLink } from '@/components/ui';
 import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
-import { useTerms, versionDate } from '@/lib/terms';
+import { useTerms, versionArgs } from '@/lib/terms';
 
 // The latest Android builds (the release workflows name them by app). The hold screen's Update uses them too.
 export const DOWNLOADS = {
@@ -56,10 +56,7 @@ export function UpdateApp() {
   return (
     <AuthPage
       title={t('legal.chrome.update.title', { app: name })}
-      intro={t('legal.chrome.update.intro', {
-        date: versionDate(terms.current).replace(/ /g, '\u00A0'),
-        app: name,
-      })}
+      intro={t('legal.chrome.update.intro', { ...versionArgs(terms.current), app: name })}
       footer={
         <>
           <Button

@@ -24,11 +24,11 @@ import {
 } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
 import { Colors, fontOf, Layout, Spacing, themed } from '@/constants/theme';
-import { t, type Key } from '@/i18n';
+import { fmt, t, type Key } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
-import { fillApp, noteShown, useTerms, versionDate, type CheckId, type TermsChecks } from '@/lib/terms';
+import { fillApp, noteShown, useTerms, versionArgs, type CheckId, type TermsChecks } from '@/lib/terms';
 
 const DOC_ICONS: Record<ReaderDoc, IconName> = {
   terms: 'document-text-outline',
@@ -208,7 +208,7 @@ export function TermsGate({
         <View style={styles.head}>
           {short.head}
           <Text variant="label" tone="secondary" testID="terms-version">
-            {t('legal.chrome.version', { version: versionDate(TERMS_VERSION) })}
+            {t('legal.chrome.version', versionArgs(TERMS_VERSION))}
           </Text>
           <Text variant="largeTitle" accessibilityRole="header" {...short.lang}>
             {say('legal.short.accept.title', ACCEPT_SCREEN.title)}
@@ -231,7 +231,7 @@ export function TermsGate({
             </Text>
             <Points items={WHATS_CHANGED.points.map((p, i) => say(CHANGED[i], p))} lang={short.lang} />
             <Text variant="footnote" tone="secondary">
-              {t('legal.chrome.gate.changedFrom', { version: versionDate(TERMS_VERSION) })}
+              {t('legal.chrome.gate.changedFrom', versionArgs(TERMS_VERSION))}
             </Text>
           </Card>
         ) : null}
@@ -239,7 +239,7 @@ export function TermsGate({
         <View style={styles.list}>
           {ACCEPT_SCREEN.keyPoints.map((point, i) => (
             <View key={`${i}-${point.title}`} style={styles.item}>
-              <Text style={styles.number}>{String(i + 1).padStart(2, '0')}</Text>
+              <Text style={styles.number}>{fmt().digits(String(i + 1).padStart(2, '0'))}</Text>
               <View style={{ flex: 1, gap: 2 }}>
                 <Text variant="rowTitle" {...short.lang}>
                   {say(KEY_POINTS[i]?.title, point.title)}

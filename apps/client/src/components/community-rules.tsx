@@ -5,7 +5,7 @@ import { legalDoc, useShortTexts } from '@/components/legal/legal-document';
 import { LegalReader } from '@/components/legal/legal-reader';
 import { Text, TextLink } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
-import { t, type Key } from '@/i18n';
+import { fmt, t, type Key } from '@/i18n';
 
 // The short version of the Community Rules, word for word (legal-content.ts).
 const RULES = legalDoc('community').blocks.find((b) => b.title === 'The short version')?.points ?? [];
@@ -38,7 +38,7 @@ export function CommunityRules() {
         {RULES.map((rule, i) => (
           <View key={rule} style={[styles.rule, i < RULES.length - 1 && styles.line]}>
             <Text variant="label" tone="tertiary" style={[styles.number, Tabular]}>
-              {String(i + 1).padStart(2, '0')}
+              {fmt().digits(String(i + 1).padStart(2, '0'))}
             </Text>
             <Text variant="callout" style={{ flex: 1 }} {...short.lang}>
               {i < RULE_KEYS.length ? short.pick(t(RULE_KEYS[i]), rule) : rule}

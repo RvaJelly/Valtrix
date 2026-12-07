@@ -186,6 +186,8 @@ export function ReportFlow({
         {reason === 'self_harm' ? (
           <Notice
             onCard
+            // The button goes under the words when its label doesn't fit beside them.
+            style={{ flexWrap: 'wrap' }}
             action={{
               label: t('shared.social.report.findHelpline'),
               onPress: () => Linking.openURL(HELPLINE_URL).catch(() => {}),
@@ -221,7 +223,8 @@ export function ReportFlow({
       <ListRow
         key={r.code}
         title={label}
-        titleLines={2}
+        // A reason is never cut, in any language.
+        titleLines={0}
         trailing={chosen ? <Ionicons name="checkmark" size={20} color={Colors.text} /> : null}
         chevron={false}
         compact
@@ -375,6 +378,7 @@ export function PersonMenu({
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
               title={t('shared.social.person.report', named)}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="flag-outline" color={Colors.danger} />}
               chevron={false}
@@ -389,6 +393,7 @@ export function PersonMenu({
             {owner ? (
               <ListRow
                 title={t('shared.social.owner.open')}
+                titleLines={0}
                 leading={<IconTile icon="shield-outline" />}
                 compact
                 onPress={() => {

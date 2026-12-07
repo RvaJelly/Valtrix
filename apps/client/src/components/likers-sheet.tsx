@@ -72,6 +72,7 @@ export function LikersSheet({
             <ListRow
               key={item.user_id}
               title={item.name || t('shared.social.member')}
+              titleLines={0}
               leading={<Avatar url={item.avatar_url} name={item.name} size={40} />}
               trailing={
                 <Text variant="footnote" tone="tertiary">

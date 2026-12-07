@@ -251,6 +251,8 @@ function Option({
   return (
     <ListRow
       title={label}
+      // A name, or a translation, may take more than one line; none is cut.
+      titleLines={0}
       titleTone={danger ? 'danger' : undefined}
       leading={icon ? <IconTile icon={icon} color={danger ? Colors.danger : undefined} /> : undefined}
       chevron={false}

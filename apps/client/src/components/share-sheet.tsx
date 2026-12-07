@@ -218,6 +218,7 @@ function ChatRow({
   return (
     <ListRow
       title={title}
+      titleLines={0}
       leading={<Avatar url={chat.other_avatar} name={title} size={40} />}
       trailing={
         <Button

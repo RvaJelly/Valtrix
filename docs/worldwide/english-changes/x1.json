@@ -700,5 +700,2138 @@
     "after": "My information [my-information]",
     "why": "The subject of the email \"Ask for a copy of your information\" opens gains a fixed code in brackets; it stays English (translate: false; design-worldwide 7.5). Only in the email app.",
     "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email",
+    "key": "shared.account.email.intro",
+    "before": "- text: We’ll send a code to your new email, and one to thandi@example.com to make sure it’s you. New email",
+    "after": "- text: We’ll send a code to your new email, and one to ⁦thandi@example.com⁩ to make sure it’s you. New email",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email",
+    "key": "shared.account.email.intro",
+    "before": "We’ll send a code to your new email, and one to thandi@example.com to make sure it’s you.",
+    "after": "We’ll send a code to your new email, and one to ⁦thandi@example.com⁩ to make sure it’s you.",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-code",
+    "key": "shared.account.code.sentTo",
+    "before": "- text: We sent an 8-digit code to thandi.new@example.com. It works for 10 minutes. 8-digit code",
+    "after": "- text: We sent an 8-digit code to ⁦thandi.new@example.com⁩. It works for 10 minutes. 8-digit code",
+    "why": "Where the code went (components/change-email.tsx), one message with the address as an ltr argument and the code's length and minutes as numbers. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-code",
+    "key": "shared.account.code.sentTo",
+    "before": "We sent an 8-digit code to thandi.new@example.com. It works for 10 minutes.",
+    "after": "We sent an 8-digit code to ⁦thandi.new@example.com⁩. It works for 10 minutes.",
+    "why": "Where the code went (components/change-email.tsx), one message with the address as an ltr argument and the code's length and minutes as numbers. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-code",
+    "key": "shared.account.code.askAgainIn",
+    "before": "- text: You can ask again in 0:52",
+    "after": "- text: You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-code",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-empty",
+    "key": "shared.account.email.intro",
+    "before": "- text: We’ll send a code to your new email, and one to thandi@example.com to make sure it’s you. New email",
+    "after": "- text: We’ll send a code to your new email, and one to ⁦thandi@example.com⁩ to make sure it’s you. New email",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-empty",
+    "key": "shared.account.email.intro",
+    "before": "We’ll send a code to your new email, and one to thandi@example.com to make sure it’s you.",
+    "after": "We’ll send a code to your new email, and one to ⁦thandi@example.com⁩ to make sure it’s you.",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-invalid",
+    "key": "shared.account.email.intro",
+    "before": "- text: We’ll send a code to your new email, and one to thandi@example.com to make sure it’s you. New email",
+    "after": "- text: We’ll send a code to your new email, and one to ⁦thandi@example.com⁩ to make sure it’s you. New email",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-invalid",
+    "key": "shared.account.email.intro",
+    "before": "We’ll send a code to your new email, and one to thandi@example.com to make sure it’s you.",
+    "after": "We’ll send a code to your new email, and one to ⁦thandi@example.com⁩ to make sure it’s you.",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-same",
+    "key": "shared.account.email.intro",
+    "before": "- text: We’ll send a code to your new email, and one to thandi@example.com to make sure it’s you. New email",
+    "after": "- text: We’ll send a code to your new email, and one to ⁦thandi@example.com⁩ to make sure it’s you. New email",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-same",
+    "key": "shared.account.email.intro",
+    "before": "We’ll send a code to your new email, and one to thandi@example.com to make sure it’s you.",
+    "after": "We’ll send a code to your new email, and one to ⁦thandi@example.com⁩ to make sure it’s you.",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-email-code",
+    "key": "shared.account.code.askAgainIn",
+    "before": "- text: You can ask again in 0:52",
+    "after": "- text: You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-email-code",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-email-code-short",
+    "key": "shared.account.code.askAgainIn",
+    "before": "- text: You can ask again in 0:52",
+    "after": "- text: You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-email-code-short",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-email-code-wrong",
+    "key": "shared.account.code.askAgainIn",
+    "before": "- text: You can ask again in 0:52",
+    "after": "- text: You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-email-code-wrong",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-device",
+    "key": "shared.hold.deviceBlocked.bodyContact",
+    "before": "- text: Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email support@getvoltrix.app.",
+    "after": "- text: Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email ⁦support@getvoltrix.app⁩.",
+    "why": "The blocked phone's sentence with the appeal address, one message (the address an ltr argument). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-device",
+    "key": "shared.hold.deviceBlocked.bodyContact",
+    "before": "Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email support@getvoltrix.app.",
+    "after": "Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email ⁦support@getvoltrix.app⁩.",
+    "why": "The blocked phone's sentence with the appeal address, one message (the address an ltr argument). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-maintenance",
+    "key": "shared.hold.maintenance.back",
+    "before": "- text: We’re making Voltrix better. Everything you saved is safe. Back by 14:00.",
+    "after": "- text: We’re making Voltrix better. Everything you saved is safe. Back by ⁨14:00⁩.",
+    "why": "\"Back by\" with the time, or the day and the time, is one message (a select on whether it is today, the day formatted inside the message); the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-maintenance",
+    "key": "shared.hold.maintenance.back",
+    "before": "Back by 14:00.",
+    "after": "Back by ⁨14:00⁩.",
+    "why": "\"Back by\" with the time, or the day and the time, is one message (a select on whether it is today, the day formatted inside the message); the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-maintenance-message",
+    "key": "shared.hold.maintenance.back",
+    "before": "- text: We’re moving Voltrix to faster servers. Back by Tue 17 Nov, 08:00.",
+    "after": "- text: We’re moving Voltrix to faster servers. Back by Tue 17 Nov, ⁨08:00⁩.",
+    "why": "\"Back by\" with the time, or the day and the time, is one message (a select on whether it is today, the day formatted inside the message); the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-maintenance-message",
+    "key": "shared.hold.maintenance.back",
+    "before": "Back by Tue 17 Nov, 08:00.",
+    "after": "Back by Tue 17 Nov, ⁨08:00⁩.",
+    "why": "\"Back by\" with the time, or the day and the time, is one message (a select on whether it is today, the day formatted inside the message); the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-note",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "- text: You can’t use Voltrix until Mon 30 Nov, 12:00. Why Posts that copy another trainer’s photos. Tap Check again to see if this has changed.",
+    "after": "- text: You can’t use Voltrix until Mon 30 Nov, ⁨12:00⁩. Note from Voltrix Posts that copy another trainer’s photos. Tap Check again to see if this has changed.",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-note",
+    "key": "shared.hold.suspended.until",
+    "before": "You can’t use Voltrix until Mon 30 Nov, 12:00.",
+    "after": "You can’t use Voltrix until Mon 30 Nov, ⁨12:00⁩.",
+    "why": "The end of a suspension: the day is formatted inside the message ({until, date, medium}) and the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-note",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "WHY",
+    "after": "NOTE FROM VOLTRIX",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-permanent",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "- text: You can’t use Voltrix for now. If you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "- text: You can’t use Voltrix for now. Why Your account was used to send spam. If you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-permanent",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "You can’t use Voltrix for now.\nIf you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "You can’t use Voltrix for now.\nWHY\nYour account was used to send spam.\nIf you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-suspended",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "- text: You can’t use Voltrix until Sat 21 Nov, 12:00. Why Repeated rude messages to other people. If you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "- text: You can’t use Voltrix until Sat 21 Nov, ⁨12:00⁩. Why Your account was used to harass someone. Note from Voltrix Repeated rude messages to other people. If you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-suspended",
+    "key": "shared.hold.appeal",
+    "before": "If you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "If you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "How to ask Voltrix to look again at a suspension, one message with the address as an ltr argument and the 30 days as a number. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-suspended",
+    "key": "shared.hold.suspended.until",
+    "before": "You can’t use Voltrix until Sat 21 Nov, 12:00.",
+    "after": "You can’t use Voltrix until Sat 21 Nov, ⁨12:00⁩.",
+    "why": "The end of a suspension: the day is formatted inside the message ({until, date, medium}) and the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-hold-suspended",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "WHY",
+    "after": "WHY\nYour account was used to harass someone.\nNOTE FROM VOLTRIX",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-leave-guard",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Charge for no-shows\"",
+    "after": "- switch \"Charge for no-shows\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-link-switch",
+    "key": "shared.account.links.switch.message",
+    "before": "You’re signed in as thandi@example.com. This link is for lindiwe@example.com. Switch only if you asked for this email yourself.",
+    "after": "You’re signed in as ⁦thandi@example.com⁩. This link is for ⁦lindiwe@example.com⁩. Switch only if you asked for this email yourself.",
+    "why": "The question before a link signs in as another account (lib/auth-links.ts), one message with a select over which addresses are known, each address an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-link-switch",
+    "key": "shared.blocks.stat.spoken",
+    "before": "- button \"4 Active clients\"",
+    "after": "- button \"⁨4⁩ ⁨Active clients⁩\": 4 Active clients",
+    "why": "What a screen reader says for a stat (components/ui.tsx StatStrip, \"4 Active clients\") is one message, {value} {label}, with both as text arguments: the same words with isolating marks (FSI U+2068 and PDI U+2069, DESIGN 1.7). Because the accessible name now differs from the visible text by those marks, the accessibility tree prints the visible text after it too. Screen readers only; the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "client",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Books in Voltrix\"",
+    "after": "- switch \"Books in Voltrix\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "client",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Overview\"",
+    "after": "- tab \"Overview\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "client-new",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: Last name (optional)",
+    "after": "- text: ⁨Last name⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "client-new",
+    "key": "shared.blocks.field.optional",
+    "before": "Last name (optional)",
+    "after": "⁨Last name⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "earnings",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Week\"",
+    "after": "- tab \"Week\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "exercise-new",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: How to do it (optional)",
+    "after": "- text: ⁨How to do it⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "exercise-new",
+    "key": "shared.blocks.field.optional",
+    "before": "How to do it (optional)",
+    "after": "⁨How to do it⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-first-day",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-first-day",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-first-day",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-h12",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-h12",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-h12",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"12-hour\"",
+    "after": "- tab \"12-hour\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"24-hour\"",
+    "after": "- tab \"24-hour\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept-changed",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept-changed",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-kept-changed",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"12-hour\"",
+    "after": "- tab \"12-hour\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-pounds",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-pounds",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-pounds",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Pounds\"",
+    "after": "- tab \"Pounds\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-chosen",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-chosen",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-chosen",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-none",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-none",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-none",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-search",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-search",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-region-search",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-zone-search",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Ask me first\"",
+    "after": "- tab \"Ask me first\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-zone-search",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"30 min\"",
+    "after": "- tab \"30 min\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-zone-sheet",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Ask me first\"",
+    "after": "- tab \"Ask me first\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "formats-zone-sheet",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"30 min\"",
+    "after": "- tab \"30 min\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "hold",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "- text: You can’t use Voltrix until Sat 21 Nov, 12:00. Why Repeated rude messages to other people. If you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "- text: You can’t use Voltrix until Sat 21 Nov, ⁨12:00⁩. Why Your account was used to harass someone. Note from Voltrix Repeated rude messages to other people. If you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "hold",
+    "key": "shared.hold.appeal",
+    "before": "If you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "If you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "How to ask Voltrix to look again at a suspension, one message with the address as an ltr argument and the 30 days as a number. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "hold",
+    "key": "shared.hold.suspended.until",
+    "before": "You can’t use Voltrix until Sat 21 Nov, 12:00.",
+    "after": "You can’t use Voltrix until Sat 21 Nov, ⁨12:00⁩.",
+    "why": "The end of a suspension: the day is formatted inside the message ({until, date, medium}) and the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "hold",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "WHY",
+    "after": "WHY\nYour account was used to harass someone.\nNOTE FROM VOLTRIX",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "home",
+    "key": "shared.blocks.stat.spoken",
+    "before": "- button \"4 Active clients\"",
+    "after": "- button \"⁨4⁩ ⁨Active clients⁩\": 4 Active clients",
+    "why": "What a screen reader says for a stat (components/ui.tsx StatStrip, \"4 Active clients\") is one message, {value} {label}, with both as text arguments: the same words with isolating marks (FSI U+2068 and PDI U+2069, DESIGN 1.7). Because the accessible name now differs from the visible text by those marks, the accessibility tree prints the visible text after it too. Screen readers only; the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "home-no-language-columns",
+    "key": "shared.blocks.stat.spoken",
+    "before": "- button \"4 Active clients\"",
+    "after": "- button \"⁨4⁩ ⁨Active clients⁩\": 4 Active clients",
+    "why": "What a screen reader says for a stat (components/ui.tsx StatStrip, \"4 Active clients\") is one message, {value} {label}, with both as text arguments: the same words with isolating marks (FSI U+2068 and PDI U+2069, DESIGN 1.7). Because the accessible name now differs from the visible text by those marks, the accessibility tree prints the visible text after it too. Screen readers only; the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "programs",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Programs\"",
+    "after": "- tab \"Programs\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "session",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Booked\"",
+    "after": "- tab \"Booked\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "session-new",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: Where (optional)",
+    "after": "- text: ⁨Where⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "session-new",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: Notes (optional)",
+    "after": "- text: ⁨Notes⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "session-new",
+    "key": "shared.blocks.field.optional",
+    "before": "Where (optional)",
+    "after": "⁨Where⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "session-new",
+    "key": "shared.blocks.field.optional",
+    "before": "Notes (optional)",
+    "after": "⁨Notes⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "settings",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Show my free and booked times\"",
+    "after": "- switch \"Show my free and booked times\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-appearance",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Navy\"",
+    "after": "- tab \"Navy\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-booking",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Ask me first\"",
+    "after": "- tab \"Ask me first\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-booking",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"30 min\"",
+    "after": "- tab \"30 min\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-notifications",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Show message text\"",
+    "after": "- switch \"Show message text\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-notifications",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Messages\"",
+    "after": "- switch \"Messages\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-notifications",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Bookings\"",
+    "after": "- switch \"Bookings\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-notifications",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Updates\"",
+    "after": "- switch \"Updates\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-notifications",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Calls\"",
+    "after": "- switch \"Calls\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-prices",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Charge for no-shows\"",
+    "after": "- switch \"Charge for no-shows\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-profile",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: Years of experience (optional)",
+    "after": "- text: ⁨Years of experience⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-profile",
+    "key": "shared.blocks.field.optional",
+    "before": "Years of experience (optional)",
+    "after": "⁨Years of experience⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-profile",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Taking new clients\"",
+    "after": "- switch \"Taking new clients\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-profile",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: About you (optional)",
+    "after": "- text: ⁨About you⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-profile",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: City (optional)",
+    "after": "- text: ⁨City⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-profile",
+    "key": "shared.blocks.field.optional",
+    "before": "About you (optional)",
+    "after": "⁨About you⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-profile",
+    "key": "shared.blocks.field.optional",
+    "before": "City (optional)",
+    "after": "⁨City⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-units",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-units",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-units",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"24-hour\"",
+    "after": "- tab \"24-hour\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "sign-in",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"New here? Create an account\"",
+    "after": "- button \"⁨New here?⁩ ⁨Create an account⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "sign-in",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "New here? Create an account",
+    "after": "⁨New here?⁩ ⁨Create an account⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "terms",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Not your account? Sign out\"",
+    "after": "- button \"⁨Not your account?⁩ ⁨Sign out⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "terms",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Not your account? Sign out",
+    "after": "⁨Not your account?⁩ ⁨Sign out⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email",
+    "key": "shared.account.email.intro",
+    "before": "- text: We’ll send a code to your new email, and one to sipho@example.com to make sure it’s you. New email",
+    "after": "- text: We’ll send a code to your new email, and one to ⁦sipho@example.com⁩ to make sure it’s you. New email",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email",
+    "key": "shared.account.email.intro",
+    "before": "We’ll send a code to your new email, and one to sipho@example.com to make sure it’s you.",
+    "after": "We’ll send a code to your new email, and one to ⁦sipho@example.com⁩ to make sure it’s you.",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-code",
+    "key": "shared.account.code.sentTo",
+    "before": "- text: We sent an 8-digit code to sipho.new@example.com. It works for 10 minutes. 8-digit code",
+    "after": "- text: We sent an 8-digit code to ⁦sipho.new@example.com⁩. It works for 10 minutes. 8-digit code",
+    "why": "Where the code went (components/change-email.tsx), one message with the address as an ltr argument and the code's length and minutes as numbers. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-code",
+    "key": "shared.account.code.sentTo",
+    "before": "We sent an 8-digit code to sipho.new@example.com. It works for 10 minutes.",
+    "after": "We sent an 8-digit code to ⁦sipho.new@example.com⁩. It works for 10 minutes.",
+    "why": "Where the code went (components/change-email.tsx), one message with the address as an ltr argument and the code's length and minutes as numbers. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-code",
+    "key": "shared.account.code.askAgainIn",
+    "before": "- text: You can ask again in 0:52",
+    "after": "- text: You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-code",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-empty",
+    "key": "shared.account.email.intro",
+    "before": "- text: We’ll send a code to your new email, and one to sipho@example.com to make sure it’s you. New email",
+    "after": "- text: We’ll send a code to your new email, and one to ⁦sipho@example.com⁩ to make sure it’s you. New email",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-empty",
+    "key": "shared.account.email.intro",
+    "before": "We’ll send a code to your new email, and one to sipho@example.com to make sure it’s you.",
+    "after": "We’ll send a code to your new email, and one to ⁦sipho@example.com⁩ to make sure it’s you.",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-invalid",
+    "key": "shared.account.email.intro",
+    "before": "- text: We’ll send a code to your new email, and one to sipho@example.com to make sure it’s you. New email",
+    "after": "- text: We’ll send a code to your new email, and one to ⁦sipho@example.com⁩ to make sure it’s you. New email",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-invalid",
+    "key": "shared.account.email.intro",
+    "before": "We’ll send a code to your new email, and one to sipho@example.com to make sure it’s you.",
+    "after": "We’ll send a code to your new email, and one to ⁦sipho@example.com⁩ to make sure it’s you.",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-same",
+    "key": "shared.account.email.intro",
+    "before": "- text: We’ll send a code to your new email, and one to sipho@example.com to make sure it’s you. New email",
+    "after": "- text: We’ll send a code to your new email, and one to ⁦sipho@example.com⁩ to make sure it’s you. New email",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-same",
+    "key": "shared.account.email.intro",
+    "before": "We’ll send a code to your new email, and one to sipho@example.com to make sure it’s you.",
+    "after": "We’ll send a code to your new email, and one to ⁦sipho@example.com⁩ to make sure it’s you.",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-email-code",
+    "key": "shared.account.code.askAgainIn",
+    "before": "- text: You can ask again in 0:52",
+    "after": "- text: You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-email-code",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-email-code-short",
+    "key": "shared.account.code.askAgainIn",
+    "before": "- text: You can ask again in 0:52",
+    "after": "- text: You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-email-code-short",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-email-code-wrong",
+    "key": "shared.account.code.askAgainIn",
+    "before": "- text: You can ask again in 0:52",
+    "after": "- text: You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-email-code-wrong",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-device",
+    "key": "shared.hold.deviceBlocked.bodyContact",
+    "before": "- text: Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email support@getvoltrix.app.",
+    "after": "- text: Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email ⁦support@getvoltrix.app⁩.",
+    "why": "The blocked phone's sentence with the appeal address, one message (the address an ltr argument). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-device",
+    "key": "shared.hold.deviceBlocked.bodyContact",
+    "before": "Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email support@getvoltrix.app.",
+    "after": "Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email ⁦support@getvoltrix.app⁩.",
+    "why": "The blocked phone's sentence with the appeal address, one message (the address an ltr argument). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-maintenance",
+    "key": "shared.hold.maintenance.back",
+    "before": "- text: We’re making Voltrix better. Everything you saved is safe. Back by 14:00.",
+    "after": "- text: We’re making Voltrix better. Everything you saved is safe. Back by ⁨14:00⁩.",
+    "why": "\"Back by\" with the time, or the day and the time, is one message (a select on whether it is today, the day formatted inside the message); the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-maintenance",
+    "key": "shared.hold.maintenance.back",
+    "before": "Back by 14:00.",
+    "after": "Back by ⁨14:00⁩.",
+    "why": "\"Back by\" with the time, or the day and the time, is one message (a select on whether it is today, the day formatted inside the message); the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-maintenance-message",
+    "key": "shared.hold.maintenance.back",
+    "before": "- text: We’re moving Voltrix to faster servers. Back by Tue 17 Nov, 08:00.",
+    "after": "- text: We’re moving Voltrix to faster servers. Back by Tue 17 Nov, ⁨08:00⁩.",
+    "why": "\"Back by\" with the time, or the day and the time, is one message (a select on whether it is today, the day formatted inside the message); the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-maintenance-message",
+    "key": "shared.hold.maintenance.back",
+    "before": "Back by Tue 17 Nov, 08:00.",
+    "after": "Back by Tue 17 Nov, ⁨08:00⁩.",
+    "why": "\"Back by\" with the time, or the day and the time, is one message (a select on whether it is today, the day formatted inside the message); the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-note",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "- text: You can’t use Voltrix until Mon 30 Nov, 12:00. Why Messages asking trainers for money outside Voltrix. Tap Check again to see if this has changed.",
+    "after": "- text: You can’t use Voltrix until Mon 30 Nov, ⁨12:00⁩. Note from Voltrix Messages asking trainers for money outside Voltrix. Tap Check again to see if this has changed.",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-note",
+    "key": "shared.hold.suspended.until",
+    "before": "You can’t use Voltrix until Mon 30 Nov, 12:00.",
+    "after": "You can’t use Voltrix until Mon 30 Nov, ⁨12:00⁩.",
+    "why": "The end of a suspension: the day is formatted inside the message ({until, date, medium}) and the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-note",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "WHY",
+    "after": "NOTE FROM VOLTRIX",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-permanent",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "- text: You can’t use Voltrix for now. If you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "- text: You can’t use Voltrix for now. Why Your account was used to try to take money or details from people. If you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-permanent",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "You can’t use Voltrix for now.\nIf you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "You can’t use Voltrix for now.\nWHY\nYour account was used to try to take money or details from people.\nIf you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-suspended",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "- text: You can’t use Voltrix until Sat 21 Nov, 12:00. Why Repeated rude messages to other people. If you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "- text: You can’t use Voltrix until Sat 21 Nov, ⁨12:00⁩. Why Your account was used to harass someone. Note from Voltrix Repeated rude messages to other people. If you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-suspended",
+    "key": "shared.hold.appeal",
+    "before": "If you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "If you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "How to ask Voltrix to look again at a suspension, one message with the address as an ltr argument and the 30 days as a number. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-suspended",
+    "key": "shared.hold.suspended.until",
+    "before": "You can’t use Voltrix until Sat 21 Nov, 12:00.",
+    "after": "You can’t use Voltrix until Sat 21 Nov, ⁨12:00⁩.",
+    "why": "The end of a suspension: the day is formatted inside the message ({until, date, medium}) and the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-hold-suspended",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "WHY",
+    "after": "WHY\nYour account was used to harass someone.\nNOTE FROM VOLTRIX",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-leave-guard",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: Anything else your trainer should know (optional)",
+    "after": "- text: ⁨Anything else your trainer should know⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-leave-guard",
+    "key": "shared.blocks.field.optional",
+    "before": "Anything else your trainer should know (optional)",
+    "after": "⁨Anything else your trainer should know⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-expired",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Personal trainer? Sign in with your Coach login\"",
+    "after": "- button \"⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-expired",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Personal trainer? Sign in with your Coach login",
+    "after": "⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-expired",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Have an invite? Paste\"",
+    "after": "- button \"⁨Have an invite?⁩ ⁨Paste⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-expired",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Have an invite? Paste",
+    "after": "⁨Have an invite?⁩ ⁨Paste⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-failed",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Personal trainer? Sign in with your Coach login\"",
+    "after": "- button \"⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-failed",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Personal trainer? Sign in with your Coach login",
+    "after": "⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-failed",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Have an invite? Paste\"",
+    "after": "- button \"⁨Have an invite?⁩ ⁨Paste⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-failed",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Have an invite? Paste",
+    "after": "⁨Have an invite?⁩ ⁨Paste⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-switch",
+    "key": "shared.account.links.switch.message",
+    "before": "You’re signed in as sipho@example.com. This link is for kagiso@example.com. Switch only if you asked for this email yourself.",
+    "after": "You’re signed in as ⁦sipho@example.com⁩. This link is for ⁦kagiso@example.com⁩. Switch only if you asked for this email yourself.",
+    "why": "The question before a link signs in as another account (lib/auth-links.ts), one message with a select over which addresses are known, each address an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "book",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: Note for Thandi (optional)",
+    "after": "- text: ⁨Note for Thandi⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "book",
+    "key": "shared.blocks.field.optional",
+    "before": "Note for Thandi (optional)",
+    "after": "⁨Note for Thandi⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-first-day",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-first-day",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-first-day",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-h12",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-h12",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-h12",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"12-hour\"",
+    "after": "- tab \"12-hour\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"24-hour\"",
+    "after": "- tab \"24-hour\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept-changed",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept-changed",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-kept-changed",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"12-hour\"",
+    "after": "- tab \"12-hour\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-pounds",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-pounds",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-pounds",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Pounds\"",
+    "after": "- tab \"Pounds\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-chosen",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-chosen",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-chosen",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-none",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-none",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-none",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-search",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-search",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Automatic\"",
+    "after": "- tab \"Automatic\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "formats-region-search",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: Anything else your trainer should know (optional)",
+    "after": "- text: ⁨Anything else your trainer should know⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "health",
+    "key": "shared.blocks.field.optional",
+    "before": "Anything else your trainer should know (optional)",
+    "after": "⁨Anything else your trainer should know⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "hold",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "- text: You can’t use Voltrix until Sat 21 Nov, 12:00. Why Repeated rude messages to other people. If you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "- text: You can’t use Voltrix until Sat 21 Nov, ⁨12:00⁩. Why Your account was used to harass someone. Note from Voltrix Repeated rude messages to other people. If you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "hold",
+    "key": "shared.hold.appeal",
+    "before": "If you think this is a mistake, email support@getvoltrix.app within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "If you think this is a mistake, email ⁦support@getvoltrix.app⁩ within 30 days, from the email address you sign in with. A person reads every request.",
+    "why": "How to ask Voltrix to look again at a suspension, one message with the address as an ltr argument and the 30 days as a number. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "hold",
+    "key": "shared.hold.suspended.until",
+    "before": "You can’t use Voltrix until Sat 21 Nov, 12:00.",
+    "after": "You can’t use Voltrix until Sat 21 Nov, ⁨12:00⁩.",
+    "why": "The end of a suspension: the day is formatted inside the message ({until, date, medium}) and the time of day, as the app shows times, is a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "hold",
+    "key": "shared.hold.reason.*, shared.hold.noteFromVoltrix, shared.hold.why",
+    "before": "WHY",
+    "after": "WHY\nYour account was used to harass someone.\nNOTE FROM VOLTRIX",
+    "why": "New on the suspended screen (components/hold-screen.tsx, design-worldwide 7.5): the standard sentence of the ban's reason code shows first, under \"Why\" (shared.hold.reason.*, the sentence the Owner centre's Suspend sheet suggests for the code), and the owner's own words below it, in English, under \"Note from Voltrix\" (shared.hold.noteFromVoltrix); a ban with no code that this version knows shows only the owner's words, under \"Note from Voltrix\". Before, only the owner's words showed, under \"Why\". The address in the appeal sentence is an ltr argument and the time of day a text argument (isolating marks only). The card grows by the new lines.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "invite-link",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Personal trainer? Sign in with your Coach login\"",
+    "after": "- button \"⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "invite-link",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Personal trainer? Sign in with your Coach login",
+    "after": "⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "invite-link-cut",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Personal trainer? Sign in with your Coach login\"",
+    "after": "- button \"⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "invite-link-cut",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Personal trainer? Sign in with your Coach login",
+    "after": "⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "invite-link-cut",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Have an invite? Paste\"",
+    "after": "- button \"⁨Have an invite?⁩ ⁨Paste⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "invite-link-cut",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Have an invite? Paste",
+    "after": "⁨Have an invite?⁩ ⁨Paste⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-custom",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: One serving in g (optional)",
+    "after": "- text: ⁨One serving in g⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-custom",
+    "key": "shared.blocks.field.optional",
+    "before": "One serving in g (optional)",
+    "after": "⁨One serving in g⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-custom",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: Barcode (optional)",
+    "after": "- text: ⁨Barcode⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-custom",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: Brand (optional)",
+    "after": "- text: ⁨Brand⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-custom",
+    "key": "shared.blocks.field.optional",
+    "before": "Barcode (optional)",
+    "after": "⁨Barcode⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-custom",
+    "key": "shared.blocks.field.optional",
+    "before": "Brand (optional)",
+    "after": "⁨Brand⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-custom",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"100 g\"",
+    "after": "- tab \"100 g\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-custom",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"kcal\"",
+    "after": "- tab \"kcal\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "plan",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Workouts\"",
+    "after": "- tab \"Workouts\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "progress",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Month\"",
+    "after": "- tab \"Month\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "progress-check-in",
+    "key": "shared.blocks.field.optional",
+    "before": "- text: Weight in kg (optional)",
+    "after": "- text: ⁨Weight in kg⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "progress-check-in",
+    "key": "shared.blocks.field.optional",
+    "before": "Weight in kg (optional)",
+    "after": "⁨Weight in kg⁩ (optional)",
+    "why": "A field's label with \" (optional)\" (components/ui.tsx TextField) is one message, {label}<optional> (optional)</optional>, its label a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "progress-photos",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Front\"",
+    "after": "- tab \"Front\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "sessions",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Sessions\"",
+    "after": "- tab \"Sessions\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-appearance",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Light\"",
+    "after": "- tab \"Light\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-notifications",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Show message text\"",
+    "after": "- switch \"Show message text\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-notifications",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Messages\"",
+    "after": "- switch \"Messages\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-notifications",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Sessions\"",
+    "after": "- switch \"Sessions\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-notifications",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Updates\"",
+    "after": "- switch \"Updates\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-notifications",
+    "key": "components/ui.tsx Toggle",
+    "before": "- switch \"Calls\"",
+    "after": "- switch \"Calls\" [checked]",
+    "why": "The switch (components/ui.tsx Toggle) passes aria-checked beside accessibilityState, which react-native-web 0.21 drops, so a switch that is on is now announced as on on the web (TRAINS.md \"Follow-ups\" of Train 0). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-units",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Centimetres\"",
+    "after": "- tab \"Centimetres\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-units",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Kilograms\"",
+    "after": "- tab \"Kilograms\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-units",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"24-hour\"",
+    "after": "- tab \"24-hour\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "sign-in",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"New here? Create an account\"",
+    "after": "- button \"⁨New here?⁩ ⁨Create an account⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "sign-in",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "New here? Create an account",
+    "after": "⁨New here?⁩ ⁨Create an account⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "terms",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Not your account? Sign out\"",
+    "after": "- button \"⁨Not your account?⁩ ⁨Sign out⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "terms",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Not your account? Sign out",
+    "after": "⁨Not your account?⁩ ⁨Sign out⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "welcome",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Personal trainer? Sign in with your Coach login\"",
+    "after": "- button \"⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "welcome",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Personal trainer? Sign in with your Coach login",
+    "after": "⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "welcome",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Have an invite? Paste\"",
+    "after": "- button \"⁨Have an invite?⁩ ⁨Paste⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "welcome",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Have an invite? Paste",
+    "after": "⁨Have an invite?⁩ ⁨Paste⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "welcome-language-saved",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Personal trainer? Sign in with your Coach login\"",
+    "after": "- button \"⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "welcome-language-saved",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Personal trainer? Sign in with your Coach login",
+    "after": "⁨Personal trainer?⁩ ⁨Sign in with your Coach login⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "welcome-language-saved",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Have an invite? Paste\"",
+    "after": "- button \"⁨Have an invite?⁩ ⁨Paste⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "welcome-language-saved",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Have an invite? Paste",
+    "after": "⁨Have an invite?⁩ ⁨Paste⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "workout-history",
+    "key": "components/ui.tsx Segmented, components/chips.tsx",
+    "before": "- tab \"Workouts\"",
+    "after": "- tab \"Workouts\" [selected]",
+    "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
+    "kind": "change"
   }
 ]

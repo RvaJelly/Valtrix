@@ -1,0 +1,98 @@
+{
+  "childSafety": {
+    "text": "A child at risk",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Someone may be in danger”. Reports for this reason are looked at first.",
+    "fit": "row",
+    "stored": "child_safety"
+  },
+  "intimateImage": {
+    "text": "An intimate image shared without consent",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Someone may be in danger”: a nude or sexual photo or video of someone, shared without their agreement.",
+    "fit": "row",
+    "stored": "intimate_image"
+  },
+  "threat": {
+    "text": "A threat of violence",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Someone may be in danger”.",
+    "fit": "row",
+    "stored": "threat"
+  },
+  "selfHarm": {
+    "text": "Self-harm or suicide",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Someone may be in danger”. Choosing it shows where to find a helpline.",
+    "fit": "row",
+    "stored": "self_harm"
+  },
+  "nudity": {
+    "text": "Nudity or sexual content",
+    "note": "A reason in the report form for a reel, story or comment, under “Something else wrong”.",
+    "fit": "row",
+    "stored": "nudity"
+  },
+  "hate": {
+    "text": "Hate",
+    "note": "A reason in the report form for a reel, story or comment, under “Something else wrong”: hate speech or hateful symbols against a group of people.",
+    "fit": "row",
+    "stored": "hate"
+  },
+  "harassment": {
+    "text": "Harassment or stalking",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Something else wrong”.",
+    "fit": "row",
+    "stored": "harassment"
+  },
+  "falseClaims": {
+    "text": "False and damaging claims",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Something else wrong”: untrue things said about someone that harm them.",
+    "fit": "row",
+    "stored": "false_claims"
+  },
+  "copyright": {
+    "text": "Copyright or music",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Something else wrong”: someone else's video, photo or music used without permission.",
+    "fit": "row",
+    "stored": "copyright"
+  },
+  "dangerous": {
+    "text": "A dangerous challenge or substance",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Something else wrong”: a risky stunt or challenge, or a drug or supplement that could hurt someone.",
+    "fit": "row",
+    "stored": "dangerous"
+  },
+  "impersonation": {
+    "text": "Pretending to be someone",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Something else wrong”: an account or post that claims to be another person.",
+    "fit": "row",
+    "stored": "impersonation"
+  },
+  "scam": {
+    "text": "A scam",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Something else wrong”: a trick to get someone's money or details.",
+    "fit": "row",
+    "stored": "scam"
+  },
+  "underage": {
+    "text": "Under {age, number}",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Something else wrong”: the person seems younger than Voltrix allows. {age} is that age, 18.",
+    "fit": "row",
+    "stored": "underage"
+  },
+  "spam": {
+    "text": "Spam",
+    "note": "A reason in the report form for a reel, story, comment or person, under “Something else wrong”: unwanted advertising or the same thing posted over and over.",
+    "fit": "row",
+    "stored": "spam"
+  },
+  "inappropriate": {
+    "text": "Inappropriate behaviour",
+    "note": "A reason in the report form for a person (from the … of a chat, a call or a trainer's profile), under “Something else wrong”.",
+    "fit": "row",
+    "stored": "inappropriate"
+  },
+  "other": {
+    "text": "Something else",
+    "note": "The last reason in the report form for a reel, story, comment or person, under “Something else wrong”, for anything the other reasons don't cover.",
+    "fit": "row",
+    "stored": "other"
+  }
+}

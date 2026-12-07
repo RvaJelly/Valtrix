@@ -122,7 +122,7 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
     ['missed', 'cancelled', 'busy'].includes(chat.last_call_status ?? '');
   const preview = previewOf(chat, me);
   // A person's own words stay on one line, cut short as in every chat list; the app's words (a call, a photo, "Say
-  // hi") may take a second line, so no language's words are cut.
+  // hi") take the lines they need, so no language's words are cut.
   const typed = previewIsTyped(chat);
   const unread = chat.unread > 0;
   const shown = chat.unread > MOST ? 'more' : 'all';
@@ -180,7 +180,7 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
             variant="callout"
             tone={missed ? 'danger' : unread ? 'primary' : 'secondary'}
             style={{ flex: 1 }}
-            numberOfLines={typed ? 1 : 2}>
+            numberOfLines={typed ? 1 : undefined}>
             {preview}
           </Text>
           {unread ? (

@@ -59,8 +59,8 @@
     "key": "shared.chat.line.spokenCallBack",
     "before": "`${label}, ${timeOf(message.created_at)}${onCall ? '. Tap to call back.' : ''}`",
     "after": "{line}, {at, time, short}. Tap to call back.",
-    "why": "The same English as before. What screen readers say for a call line in a chat: the line, its time and \"Tap to call back.\" were joined; it is one message with the line and the time as arguments. Screen readers only.",
-    "kind": "assembled"
+    "why": "The same English as before. What screen readers say for a call line in a chat: the line, its time and \"Tap to call back.\" were joined; it is one message with the line and the time as arguments. Screen readers only. One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
   },
   {
     "app": "coach",
@@ -194,7 +194,7 @@
     "key": "shared.chat.bubble.mine.text",
     "before": "`You ${said}, ${timeOf(message.created_at)}, ${status}` with said = `said ${''} ${message.body}`",
     "after": "You said {body}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "What screen readers say for one of your messages: one message with its words, time and how it stands (Sending, Not sent, Read, Sent). The old label had two spaces after \"said\" (\"You said  See you at 10., 09:00, Read\"); it now has one. Screen readers only (not in the web accessibility tree).",
+    "why": "What screen readers say for one of your messages: one message with its words, time and how it stands (Sending, Not sent, Read, Sent). The old label had two spaces after \"said\" (\"You said  See you at 10., 09:00, Read\"); it now has one. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -203,7 +203,7 @@
     "key": "shared.chat.bubble.theirs.text",
     "before": "`They ${said}, ${timeOf(message.created_at)}` with said = `said ${''} ${message.body}`",
     "after": "They said {body}, {at, time, short}",
-    "why": "What screen readers say for their message: one message with its words and time. The old label had two spaces after \"said\"; it now has one. Screen readers only (not in the web accessibility tree).",
+    "why": "What screen readers say for their message: one message with its words and time. The old label had two spaces after \"said\"; it now has one. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -212,7 +212,7 @@
     "key": "shared.chat.bubble.mine.photo",
     "before": "`You said a photo , ${time}, ${status}`",
     "after": "You sent a photo, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "A photo with no caption was read \"You said a photo , 18:00, Read\"; it now reads \"You sent a photo, 18:00, Read\". Screen readers only (not in the web accessibility tree).",
+    "why": "A photo with no caption was read \"You said a photo , 18:00, Read\"; it now reads \"You sent a photo, 18:00, Read\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -221,7 +221,7 @@
     "key": "shared.chat.bubble.theirs.photo",
     "before": "`They said a photo , ${time}`",
     "after": "They sent a photo, {at, time, short}",
-    "why": "A photo with no caption was read \"They said a photo , 18:00\"; it now reads \"They sent a photo, 18:00\". Screen readers only (not in the web accessibility tree).",
+    "why": "A photo with no caption was read \"They said a photo , 18:00\"; it now reads \"They sent a photo, 18:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -230,7 +230,7 @@
     "key": "shared.chat.bubble.mine.photoCaption",
     "before": "`You said a photo ${caption}, ${time}, ${status}`",
     "after": "You sent a photo: {caption}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "A photo with a caption was read \"You said a photo My new running shoes, 18:00, Read\"; it now reads \"You sent a photo: My new running shoes, 18:00, Read\". Screen readers only (not in the web accessibility tree).",
+    "why": "A photo with a caption was read \"You said a photo My new running shoes, 18:00, Read\"; it now reads \"You sent a photo: My new running shoes, 18:00, Read\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -239,7 +239,7 @@
     "key": "shared.chat.bubble.theirs.photoCaption",
     "before": "`They said a photo ${caption}, ${time}`",
     "after": "They sent a photo: {caption}, {at, time, short}",
-    "why": "A photo with a caption was read \"They said a photo My new running shoes, 18:00\"; it now reads \"They sent a photo: My new running shoes, 18:00\". Screen readers only (not in the web accessibility tree).",
+    "why": "A photo with a caption was read \"They said a photo My new running shoes, 18:00\"; it now reads \"They sent a photo: My new running shoes, 18:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -248,8 +248,8 @@
     "key": "shared.chat.bubble.mine.reel",
     "before": "`You shared a reel by ${authorName(reel)}, ${time}, ${status}`",
     "after": "You shared a reel by {author}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "The same English as before. One message with the reel's author, time and how it stands. Screen readers only (not in the web accessibility tree).",
-    "kind": "assembled"
+    "why": "The same English as before. One message with the reel's author, time and how it stands. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
   },
   {
     "app": "coach",
@@ -257,8 +257,8 @@
     "key": "shared.chat.bubble.theirs.reel",
     "before": "`They shared a reel by ${authorName(reel)}, ${time}`",
     "after": "They shared a reel by {author}, {at, time, short}",
-    "why": "The same English as before. One message with the reel's author and time. Screen readers only (not in the web accessibility tree).",
-    "kind": "assembled"
+    "why": "The same English as before. One message with the reel's author and time. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
   },
   {
     "app": "coach",
@@ -266,8 +266,8 @@
     "key": "shared.chat.bubble.mine.reelGone",
     "before": "`You shared a reel that is no longer available, ${time}, ${status}`",
     "after": "You shared a reel that is no longer available, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree).",
-    "kind": "assembled"
+    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
   },
   {
     "app": "coach",
@@ -275,8 +275,8 @@
     "key": "shared.chat.bubble.theirs.reelGone",
     "before": "`They shared a reel that is no longer available, ${time}`",
     "after": "They shared a reel that is no longer available, {at, time, short}",
-    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree).",
-    "kind": "assembled"
+    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
   },
   {
     "app": "coach",
@@ -284,7 +284,7 @@
     "key": "shared.chat.bubble.mine.reelPlain",
     "before": "`You shared a reel, ${time}, ${status}` (while the reel loads) and `You shared a reel by Voltrix member, ${time}, ${status}` (an author with no name)",
     "after": "You shared a reel, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\" (lib/posts.ts authorName, a stand-in inside the sentence); it now leaves the author out: \"You shared a reel, 11:00, Sent\". Screen readers only (not in the web accessibility tree).",
+    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\" (lib/posts.ts authorName, a stand-in inside the sentence); it now leaves the author out: \"You shared a reel, 11:00, Sent\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -293,7 +293,16 @@
     "key": "shared.chat.bubble.theirs.reelPlain",
     "before": "`They shared a reel, ${time}` (while the reel loads) and `They shared a reel by Voltrix member, ${time}` (an author with no name)",
     "after": "They shared a reel, {at, time, short}",
-    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\"; it now leaves the author out: \"They shared a reel, 11:00\". Screen readers only (not in the web accessibility tree).",
+    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\"; it now leaves the author out: \"They shared a reel, 11:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.line.spoken",
+    "before": "`${label}, ${timeOf(message.created_at)}` (the same template as line.spokenCallBack, when the call line cannot call back)",
+    "after": "{line}, {at, time, short}",
+    "why": "The same English as before. What screen readers say for a call line in a chat when no call can be made from it: one message with the line and its time as arguments. Screen readers only. One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -356,8 +365,8 @@
     "key": "shared.chat.line.spokenCallBack",
     "before": "`${label}, ${timeOf(message.created_at)}${onCall ? '. Tap to call back.' : ''}`",
     "after": "{line}, {at, time, short}. Tap to call back.",
-    "why": "The same English as before. What screen readers say for a call line in a chat: the line, its time and \"Tap to call back.\" were joined; it is one message with the line and the time as arguments. Screen readers only.",
-    "kind": "assembled"
+    "why": "The same English as before. What screen readers say for a call line in a chat: the line, its time and \"Tap to call back.\" were joined; it is one message with the line and the time as arguments. Screen readers only. One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
   },
   {
     "app": "client",
@@ -491,7 +500,7 @@
     "key": "shared.chat.bubble.mine.text",
     "before": "`You ${said}, ${timeOf(message.created_at)}, ${status}` with said = `said ${''} ${message.body}`",
     "after": "You said {body}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "What screen readers say for one of your messages: one message with its words, time and how it stands (Sending, Not sent, Read, Sent). The old label had two spaces after \"said\" (\"You said  See you at 10., 09:00, Read\"); it now has one. Screen readers only (not in the web accessibility tree).",
+    "why": "What screen readers say for one of your messages: one message with its words, time and how it stands (Sending, Not sent, Read, Sent). The old label had two spaces after \"said\" (\"You said  See you at 10., 09:00, Read\"); it now has one. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -500,7 +509,7 @@
     "key": "shared.chat.bubble.theirs.text",
     "before": "`They ${said}, ${timeOf(message.created_at)}` with said = `said ${''} ${message.body}`",
     "after": "They said {body}, {at, time, short}",
-    "why": "What screen readers say for their message: one message with its words and time. The old label had two spaces after \"said\"; it now has one. Screen readers only (not in the web accessibility tree).",
+    "why": "What screen readers say for their message: one message with its words and time. The old label had two spaces after \"said\"; it now has one. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -509,7 +518,7 @@
     "key": "shared.chat.bubble.mine.photo",
     "before": "`You said a photo , ${time}, ${status}`",
     "after": "You sent a photo, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "A photo with no caption was read \"You said a photo , 18:00, Read\"; it now reads \"You sent a photo, 18:00, Read\". Screen readers only (not in the web accessibility tree).",
+    "why": "A photo with no caption was read \"You said a photo , 18:00, Read\"; it now reads \"You sent a photo, 18:00, Read\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -518,7 +527,7 @@
     "key": "shared.chat.bubble.theirs.photo",
     "before": "`They said a photo , ${time}`",
     "after": "They sent a photo, {at, time, short}",
-    "why": "A photo with no caption was read \"They said a photo , 18:00\"; it now reads \"They sent a photo, 18:00\". Screen readers only (not in the web accessibility tree).",
+    "why": "A photo with no caption was read \"They said a photo , 18:00\"; it now reads \"They sent a photo, 18:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -527,7 +536,7 @@
     "key": "shared.chat.bubble.mine.photoCaption",
     "before": "`You said a photo ${caption}, ${time}, ${status}`",
     "after": "You sent a photo: {caption}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "A photo with a caption was read \"You said a photo My new running shoes, 18:00, Read\"; it now reads \"You sent a photo: My new running shoes, 18:00, Read\". Screen readers only (not in the web accessibility tree).",
+    "why": "A photo with a caption was read \"You said a photo My new running shoes, 18:00, Read\"; it now reads \"You sent a photo: My new running shoes, 18:00, Read\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -536,7 +545,7 @@
     "key": "shared.chat.bubble.theirs.photoCaption",
     "before": "`They said a photo ${caption}, ${time}`",
     "after": "They sent a photo: {caption}, {at, time, short}",
-    "why": "A photo with a caption was read \"They said a photo My new running shoes, 18:00\"; it now reads \"They sent a photo: My new running shoes, 18:00\". Screen readers only (not in the web accessibility tree).",
+    "why": "A photo with a caption was read \"They said a photo My new running shoes, 18:00\"; it now reads \"They sent a photo: My new running shoes, 18:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -545,8 +554,8 @@
     "key": "shared.chat.bubble.mine.reel",
     "before": "`You shared a reel by ${authorName(reel)}, ${time}, ${status}`",
     "after": "You shared a reel by {author}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "The same English as before. One message with the reel's author, time and how it stands. Screen readers only (not in the web accessibility tree).",
-    "kind": "assembled"
+    "why": "The same English as before. One message with the reel's author, time and how it stands. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
   },
   {
     "app": "client",
@@ -554,8 +563,8 @@
     "key": "shared.chat.bubble.theirs.reel",
     "before": "`They shared a reel by ${authorName(reel)}, ${time}`",
     "after": "They shared a reel by {author}, {at, time, short}",
-    "why": "The same English as before. One message with the reel's author and time. Screen readers only (not in the web accessibility tree).",
-    "kind": "assembled"
+    "why": "The same English as before. One message with the reel's author and time. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
   },
   {
     "app": "client",
@@ -563,8 +572,8 @@
     "key": "shared.chat.bubble.mine.reelGone",
     "before": "`You shared a reel that is no longer available, ${time}, ${status}`",
     "after": "You shared a reel that is no longer available, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree).",
-    "kind": "assembled"
+    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
   },
   {
     "app": "client",
@@ -572,8 +581,8 @@
     "key": "shared.chat.bubble.theirs.reelGone",
     "before": "`They shared a reel that is no longer available, ${time}`",
     "after": "They shared a reel that is no longer available, {at, time, short}",
-    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree).",
-    "kind": "assembled"
+    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
   },
   {
     "app": "client",
@@ -581,7 +590,7 @@
     "key": "shared.chat.bubble.mine.reelPlain",
     "before": "`You shared a reel, ${time}, ${status}` (while the reel loads) and `You shared a reel by Voltrix member, ${time}, ${status}` (an author with no name)",
     "after": "You shared a reel, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
-    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\" (lib/posts.ts authorName, a stand-in inside the sentence); it now leaves the author out: \"You shared a reel, 11:00, Sent\". Screen readers only (not in the web accessibility tree).",
+    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\" (lib/posts.ts authorName, a stand-in inside the sentence); it now leaves the author out: \"You shared a reel, 11:00, Sent\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {
@@ -590,7 +599,16 @@
     "key": "shared.chat.bubble.theirs.reelPlain",
     "before": "`They shared a reel, ${time}` (while the reel loads) and `They shared a reel by Voltrix member, ${time}` (an author with no name)",
     "after": "They shared a reel, {at, time, short}",
-    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\"; it now leaves the author out: \"They shared a reel, 11:00\". Screen readers only (not in the web accessibility tree).",
+    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\"; it now leaves the author out: \"They shared a reel, 11:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.line.spoken",
+    "before": "`${label}, ${timeOf(message.created_at)}` (the same template as line.spokenCallBack, when the call line cannot call back)",
+    "after": "{line}, {at, time, short}",
+    "why": "The same English as before. What screen readers say for a call line in a chat when no call can be made from it: one message with the line and its time as arguments. Screen readers only. One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
     "kind": "change"
   },
   {

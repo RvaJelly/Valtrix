@@ -131,6 +131,7 @@ export function PrivacyPolicy({
               <ListRow
                 key={d.id}
                 title={words.docs[d.id].title}
+                titleLines={2}
                 leading={<IconTile icon={d.icon} />}
                 onPress={() => onOpenDoc(d.id)}
                 accessibilityLabel={words.docs[d.id].read}

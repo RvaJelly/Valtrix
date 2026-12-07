@@ -262,6 +262,7 @@ export function TermsGate({
               <ListRow
                 key={d}
                 title={readerTitle(d)}
+                titleLines={2}
                 leading={<IconTile icon={DOC_ICONS[d]} />}
                 onPress={() => read(d)}
                 accessibilityLabel={t(READ[d])}

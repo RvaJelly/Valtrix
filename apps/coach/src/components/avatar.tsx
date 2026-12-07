@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { View } from 'react-native';
 
-import { Text, textTools } from '@/components/ui';
+import { Text, textTools, useBlockLanguage } from '@/components/ui';
 import { Colors, fontOf } from '@/constants/theme';
 import { t } from '@/i18n';
 
@@ -29,6 +29,7 @@ function monogramFill(name: string | null | undefined) {
 // A round profile photo, or the person's initials on a neutral fill when there is no photo.
 export function Avatar({ url, name, size = 56 }: { url?: string | null; name?: string | null; size?: number }) {
   const round = { width: size, height: size, borderRadius: size / 2 };
+  const read = useBlockLanguage();
   if (url) {
     return (
       <Image
@@ -36,7 +37,7 @@ export function Avatar({ url, name, size = 56 }: { url?: string | null; name?: s
         style={[round, { backgroundColor: Colors.surfaceRaised }]}
         contentFit="cover"
         transition={150}
-        accessibilityLabel={name ? t('shared.blocks.photo.of', { name }) : t('shared.blocks.photo.none')}
+        accessibilityLabel={read(() => (name ? t('shared.blocks.photo.of', { name }) : t('shared.blocks.photo.none')))}
       />
     );
   }

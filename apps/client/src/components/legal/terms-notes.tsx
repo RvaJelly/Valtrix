@@ -5,14 +5,8 @@ import { LegalReader } from '@/components/legal/legal-reader';
 import { Text } from '@/components/ui';
 import { Colors, fontOf, Spacing } from '@/constants/theme';
 import { T, t } from '@/i18n';
-import { dateText } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import { useTerms, versionArgs } from '@/lib/terms';
-
-// A day with its weekday and year in the app language, as the version is shown: 'Sunday 11 October 2026'.
-export function fullDate(d: Date) {
-  return dateText(d, 'full');
-}
 
 // On the sign-up form, after its Terms screen: the ticks go with this sign-up, so one quiet line and a
 // way to read them again. The same file in both apps. The messages format the version's day and the day accepted

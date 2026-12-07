@@ -1,0 +1,704 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "errors.app.auth.passwordShort",
+    "before": "Use a password of at least $1 characters.",
+    "after": "Use a password of at least {min, plural, one {# character} other {# characters}}.",
+    "why": "The same English as before. The sign-in service's minimum (`password should be at least N`) was put into the sentence with replace('$1'); it is now a number argument with a plural, so a minimum of 1 would read \"1 character\" (Supabase's minimum is 6 or more, so English does not change).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "errors.app.auth.passwordShort",
+    "before": "Use a password of at least $1 characters.",
+    "after": "Use a password of at least {min, plural, one {# character} other {# characters}}.",
+    "why": "The same English as before. The sign-in service's minimum (`password should be at least N`) was put into the sentence with replace('$1'); it is now a number argument with a plural, so a minimum of 1 would read \"1 character\" (Supabase's minimum is 6 or more, so English does not change).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.account.code.label",
+    "before": "8-digit code",
+    "after": "{digits, plural, one {#-digit code} other {#-digit code}}",
+    "why": "The same English as before. The code's length (CODE_DIGITS, 8) is a number argument (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.account.code.label",
+    "before": "8-digit code",
+    "after": "{digits, plural, one {#-digit code} other {#-digit code}}",
+    "why": "The same English as before. The code's length (CODE_DIGITS, 8) is a number argument (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.account.code.spoken",
+    "before": "8-digit code from the email",
+    "after": "{digits, plural, one {#-digit code from the email} other {#-digit code from the email}}",
+    "why": "The same English as before. The code's length (CODE_DIGITS, 8) is a number argument (design-worldwide 4.4). Screen readers only.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.account.code.spoken",
+    "before": "8-digit code from the email",
+    "after": "{digits, plural, one {#-digit code from the email} other {#-digit code from the email}}",
+    "why": "The same English as before. The code's length (CODE_DIGITS, 8) is a number argument (design-worldwide 4.4). Screen readers only.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.account.code.short",
+    "before": "Enter all 8 digits from the email.",
+    "after": "Enter all {digits, plural, one {# digit} other {# digits}} from the email.",
+    "why": "The same English as before. The code's length (CODE_DIGITS, 8) is a number argument with a plural (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.account.code.short",
+    "before": "Enter all 8 digits from the email.",
+    "after": "Enter all {digits, plural, one {# digit} other {# digits}} from the email.",
+    "why": "The same English as before. The code's length (CODE_DIGITS, 8) is a number argument with a plural (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.account.code.wrong",
+    "before": "That code doesn’t match. Check the 8 digits, or ask for a new one.",
+    "after": "That code doesn’t match. Check the {digits, plural, one {# digit} other {# digits}}, or ask for a new one.",
+    "why": "The same English as before. The code's length (CODE_DIGITS, 8) is a number argument with a plural (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.account.code.wrong",
+    "before": "That code doesn’t match. Check the 8 digits, or ask for a new one.",
+    "after": "That code doesn’t match. Check the {digits, plural, one {# digit} other {# digits}}, or ask for a new one.",
+    "why": "The same English as before. The code's length (CODE_DIGITS, 8) is a number argument with a plural (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.account.code.sentTo",
+    "before": "We sent an 8-digit code to {email}. It works for 10 minutes.",
+    "after": "We sent an {digits, plural, one {#-digit} other {#-digit}} code to {email}. It works for {minutes, plural, one {# minute} other {# minutes}}.",
+    "why": "The same English as before. The code's length (8) and how long it works (CODE_MINUTES, 10) are number arguments with plurals (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.account.code.sentTo",
+    "before": "We sent an 8-digit code to {email}. It works for 10 minutes.",
+    "after": "We sent an {digits, plural, one {#-digit} other {#-digit}} code to {email}. It works for {minutes, plural, one {# minute} other {# minutes}}.",
+    "why": "The same English as before. The code's length (8) and how long it works (CODE_MINUTES, 10) are number arguments with plurals (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.account.email.renewed",
+    "before": "We sent new codes to both addresses. Start with the one sent to {to}. It works for 10 minutes.",
+    "after": "We sent new codes to both addresses. Start with the one sent to {to}. It works for {minutes, plural, one {# minute} other {# minutes}}.",
+    "why": "The same English as before. How long a code works (CODE_MINUTES, 10) is a number argument with a plural (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.account.email.renewed",
+    "before": "We sent new codes to both addresses. Start with the one sent to {to}. It works for 10 minutes.",
+    "after": "We sent new codes to both addresses. Start with the one sent to {to}. It works for {minutes, plural, one {# minute} other {# minutes}}.",
+    "why": "The same English as before. How long a code works (CODE_MINUTES, 10) is a number argument with a plural (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.appeal",
+    "before": "If you think this is a mistake, email {contact} within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "If you think this is a mistake, email {contact} within {days, plural, one {# day} other {# days}}, from the email address you sign in with. A person reads every request.",
+    "why": "The same English as before. The 30 days are a number argument with a plural (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.appeal",
+    "before": "If you think this is a mistake, email {contact} within 30 days, from the email address you sign in with. A person reads every request.",
+    "after": "If you think this is a mistake, email {contact} within {days, plural, one {# day} other {# days}}, from the email address you sign in with. A person reads every request.",
+    "why": "The same English as before. The 30 days are a number argument with a plural (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.account.links.switch.message",
+    "before": "You’re signed in as ${current.user.email ?? 'someone else'}. This link is for ${checked.user.email ?? 'another account'}. Switch only if you asked for this email yourself.",
+    "after": "{known, select, both {You’re signed in as {current}. This link is for {other}.} current {You’re signed in as {current}. This link is for another account.} link {You’re signed in as someone else. This link is for {other}.} other {You’re signed in as someone else. This link is for another account.}} Switch only if you asked for this email yourself.",
+    "why": "The same English as before. The two addresses fell back to the words \"someone else\" and \"another account\" inside one template; now a select over which addresses are known (both, the current one, the link's, neither) gives four whole sentences, each address an ltr argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.account.links.switch.message",
+    "before": "You’re signed in as ${current.user.email ?? 'someone else'}. This link is for ${checked.user.email ?? 'another account'}. Switch only if you asked for this email yourself.",
+    "after": "{known, select, both {You’re signed in as {current}. This link is for {other}.} current {You’re signed in as {current}. This link is for another account.} link {You’re signed in as someone else. This link is for {other}.} other {You’re signed in as someone else. This link is for another account.}} Switch only if you asked for this email yourself.",
+    "why": "The same English as before. The two addresses fell back to the words \"someone else\" and \"another account\" inside one template; now a select over which addresses are known (both, the current one, the link's, neither) gives four whole sentences, each address an ltr argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.blocks.field.optional",
+    "before": "{label}<Text> (optional)</Text>",
+    "after": "{label}<optional> (optional)</optional>",
+    "why": "The same English as before. A field's label with \" (optional)\" in a lighter Text inside it is one message with a rich-text tag for the lighter part (DESIGN 1.10), drawn with the same style.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.blocks.field.optional",
+    "before": "{label}<Text> (optional)</Text>",
+    "after": "{label}<optional> (optional)</optional>",
+    "why": "The same English as before. A field's label with \" (optional)\" in a lighter Text inside it is one message with a rich-text tag for the lighter part (DESIGN 1.10), drawn with the same style.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.blocks.stat.none",
+    "before": "${item.value ?? 'No'} ${item.label}",
+    "after": "No {label}",
+    "why": "The same English as before. What screen readers say for a stat with no value (\"No Sessions this week\") was the word \"No\" joined to the label; now its own message (the value's form, shared.blocks.stat.spoken, is another). Screen readers only.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.blocks.stat.none",
+    "before": "${item.value ?? 'No'} ${item.label}",
+    "after": "No {label}",
+    "why": "The same English as before. What screen readers say for a stat with no value (\"No Sessions this week\") was the word \"No\" joined to the label; now its own message (the value's form, shared.blocks.stat.spoken, is another). Screen readers only.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.deviceBlocked.body",
+    "before": "Voltrix has stopped new accounts and sign-ins on this phone.${blockedAppeal}",
+    "after": "Voltrix has stopped new accounts and sign-ins on this phone.",
+    "why": "The same English as before. The blocked phone's sentence had \" If you think this is a mistake, email {contact}.\" joined to it when an address is set; now two whole messages, one without the address (this one) and one with it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.deviceBlocked.body",
+    "before": "Voltrix has stopped new accounts and sign-ins on this phone.${blockedAppeal}",
+    "after": "Voltrix has stopped new accounts and sign-ins on this phone.",
+    "why": "The same English as before. The blocked phone's sentence had \" If you think this is a mistake, email {contact}.\" joined to it when an address is set; now two whole messages, one without the address (this one) and one with it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.deviceBlocked.bodyContact",
+    "before": "Voltrix has stopped new accounts and sign-ins on this phone.${blockedAppeal}",
+    "after": "Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email {contact}.",
+    "why": "The same English as before. The blocked phone's sentence with the appeal address, one message (the address an ltr argument).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.deviceBlocked.bodyContact",
+    "before": "Voltrix has stopped new accounts and sign-ins on this phone.${blockedAppeal}",
+    "after": "Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email {contact}.",
+    "why": "The same English as before. The blocked phone's sentence with the appeal address, one message (the address an ltr argument).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.emailBlocked.body",
+    "before": "Voltrix has stopped sign-ins with this email address.${blockedAppeal}",
+    "after": "Voltrix has stopped sign-ins with this email address.",
+    "why": "The same English as before. The blocked address's sentence had \" If you think this is a mistake, email {contact}.\" joined to it when an address is set; now two whole messages, one without the address (this one) and one with it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.emailBlocked.body",
+    "before": "Voltrix has stopped sign-ins with this email address.${blockedAppeal}",
+    "after": "Voltrix has stopped sign-ins with this email address.",
+    "why": "The same English as before. The blocked address's sentence had \" If you think this is a mistake, email {contact}.\" joined to it when an address is set; now two whole messages, one without the address (this one) and one with it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.emailBlocked.bodyContact",
+    "before": "Voltrix has stopped sign-ins with this email address.${blockedAppeal}",
+    "after": "Voltrix has stopped sign-ins with this email address. If you think this is a mistake, email {contact}.",
+    "why": "The same English as before. The blocked address's sentence with the appeal address, one message (the address an ltr argument).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.emailBlocked.bodyContact",
+    "before": "Voltrix has stopped sign-ins with this email address.${blockedAppeal}",
+    "after": "Voltrix has stopped sign-ins with this email address. If you think this is a mistake, email {contact}.",
+    "why": "The same English as before. The blocked address's sentence with the appeal address, one message (the address an ltr argument).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.maintenance.back",
+    "before": "Back by ${today ? time24(back) : `${shortDate(back)}, ${time24(back)}`}.",
+    "after": "{when, select, today {Back by {time}.} other {Back by {back, date, medium}, {time}.}}",
+    "why": "The same English as before. \"Back by\" with the time, or the day and the time, built in code; now one message with a select on whether it is today, the day formatted inside the message ({back, date, medium}, as shortDate) and the time as time24 writes it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.maintenance.back",
+    "before": "Back by ${today ? time24(back) : `${shortDate(back)}, ${time24(back)}`}.",
+    "after": "{when, select, today {Back by {time}.} other {Back by {back, date, medium}, {time}.}}",
+    "why": "The same English as before. \"Back by\" with the time, or the day and the time, built in code; now one message with a select on whether it is today, the day formatted inside the message ({back, date, medium}, as shortDate) and the time as time24 writes it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "errors.app.gate.maintenance",
+    "before": "Voltrix is being updated. Try again soon.",
+    "after": "Voltrix is being updated. Try again soon.",
+    "why": "The same English as before. The request gate's refusal during maintenance (private.refuse, supabase/migrations/20261015090000_owner_centre.sql:773-776) came through plainError as the database wrote it; plainError now finds it by the gate's marker (voltrix_maintenance) and shows this key, in the person's language (design-worldwide 7.9).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "errors.app.gate.maintenance",
+    "before": "Voltrix is being updated. Try again soon.",
+    "after": "Voltrix is being updated. Try again soon.",
+    "why": "The same English as before. The request gate's refusal during maintenance (private.refuse, supabase/migrations/20261015090000_owner_centre.sql:773-776) came through plainError as the database wrote it; plainError now finds it by the gate's marker (voltrix_maintenance) and shows this key, in the person's language (design-worldwide 7.9).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "errors.app.gate.update",
+    "before": "Update Voltrix to carry on.",
+    "after": "Update Voltrix to carry on.",
+    "why": "The same English as before. The request gate's refusal for a build that is too old (owner_centre.sql:773-776) came through plainError as the database wrote it; plainError now finds it by the gate's marker (voltrix_update) and shows this key (design-worldwide 7.9).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "errors.app.gate.update",
+    "before": "Update Voltrix to carry on.",
+    "after": "Update Voltrix to carry on.",
+    "why": "The same English as before. The request gate's refusal for a build that is too old (owner_centre.sql:773-776) came through plainError as the database wrote it; plainError now finds it by the gate's marker (voltrix_update) and shows this key (design-worldwide 7.9).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.spam",
+    "before": "",
+    "after": "Your account was used to send spam.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code spam.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.spam",
+    "before": "",
+    "after": "Your account was used to send spam.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code spam.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.nudity",
+    "before": "",
+    "after": "Your posts broke the Community Rules on nudity and sexual content.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code nudity.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.nudity",
+    "before": "",
+    "after": "Your posts broke the Community Rules on nudity and sexual content.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code nudity.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.bullying",
+    "before": "",
+    "after": "Your account was used to bully people.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code bullying.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.bullying",
+    "before": "",
+    "after": "Your account was used to bully people.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code bullying.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.copyright",
+    "before": "",
+    "after": "Your account posted work that belongs to someone else.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code copyright.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.copyright",
+    "before": "",
+    "after": "Your account posted work that belongs to someone else.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code copyright.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.terms",
+    "before": "",
+    "after": "Your account broke the Voltrix Terms.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code terms.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.terms",
+    "before": "",
+    "after": "Your account broke the Voltrix Terms.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code terms.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.childSafety",
+    "before": "",
+    "after": "Your account was used for content that puts children at risk.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code child_safety.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.childSafety",
+    "before": "",
+    "after": "Your account was used for content that puts children at risk.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code child_safety.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.violence",
+    "before": "",
+    "after": "Your account was used to threaten or encourage violence.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code violence.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.violence",
+    "before": "",
+    "after": "Your account was used to threaten or encourage violence.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code violence.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.hate",
+    "before": "",
+    "after": "Your account was used to attack people for who they are.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code hate.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.hate",
+    "before": "",
+    "after": "Your account was used to attack people for who they are.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code hate.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.harassment",
+    "before": "",
+    "after": "Your account was used to harass someone.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code harassment.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.harassment",
+    "before": "",
+    "after": "Your account was used to harass someone.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code harassment.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.scam",
+    "before": "",
+    "after": "Your account was used to try to take money or details from people.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code scam.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.scam",
+    "before": "",
+    "after": "Your account was used to try to take money or details from people.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code scam.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.impersonation",
+    "before": "",
+    "after": "Your account pretended to be someone else.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code impersonation.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.impersonation",
+    "before": "",
+    "after": "Your account pretended to be someone else.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code impersonation.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.safety",
+    "before": "",
+    "after": "We paused your account to keep people safe while we look into a report.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code safety.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.safety",
+    "before": "",
+    "after": "We paused your account to keep people safe while we look into a report.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code safety.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.legal",
+    "before": "",
+    "after": "We suspended your account because the law requires it.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code legal.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.legal",
+    "before": "",
+    "after": "We suspended your account because the law requires it.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), word for word. Reason code legal.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.sexual",
+    "before": "",
+    "after": "Your account shared intimate images without the person’s consent.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), with a curly apostrophe (\"person’s\") as the apps write. Reason code sexual.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.sexual",
+    "before": "",
+    "after": "Your account shared intimate images without the person’s consent.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), with a curly apostrophe (\"person’s\") as the apps write. Reason code sexual.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.privacy",
+    "before": "",
+    "after": "Your account misused someone’s personal or health information.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), with a curly apostrophe (\"someone’s\") as the apps write. Reason code privacy.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.privacy",
+    "before": "",
+    "after": "Your account misused someone’s personal or health information.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), with a curly apostrophe (\"someone’s\") as the apps write. Reason code privacy.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.underage",
+    "before": "",
+    "after": "Voltrix accounts are for people {age, number} and older.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), with the age (18) as a number argument (design-worldwide 4.4). Reason code underage.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.underage",
+    "before": "",
+    "after": "Voltrix accounts are for people {age, number} and older.",
+    "why": "New: the hold screen shows the standard sentence of the ban's reason code first, under \"Why\", and the owner's own words below it under \"Note from Voltrix\" (design-worldwide 7.5; before, only the owner's words showed, under \"Why\"). The sentence is the one the Owner centre's Suspend sheet suggests for the code (lib/owner-rules.ts REASONS, `suspended`), with the age (18) as a number argument (design-worldwide 4.4). Reason code underage.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.reason.other",
+    "before": "",
+    "after": "Voltrix suspended your account for the reason in the note below.",
+    "why": "New: the sentence for the reason code other, whose suggestion in the Owner centre is empty because the owner writes the reason. It points to the owner's words, which show below it under \"Note from Voltrix\"; it shows only when there are such words (design-worldwide 7.5).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.reason.other",
+    "before": "",
+    "after": "Voltrix suspended your account for the reason in the note below.",
+    "why": "New: the sentence for the reason code other, whose suggestion in the Owner centre is empty because the owner writes the reason. It points to the owner's words, which show below it under \"Note from Voltrix\"; it shows only when there are such words (design-worldwide 7.5).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.noteFromVoltrix",
+    "before": "",
+    "after": "Note from Voltrix",
+    "why": "New label over the owner's own words about a suspension, which show in English (langProps('en')) below the reason code's sentence (design-worldwide 7.5: \"then the owner's own words under “Note from Voltrix”\").",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.noteFromVoltrix",
+    "before": "",
+    "after": "Note from Voltrix",
+    "why": "New label over the owner's own words about a suspension, which show in English (langProps('en')) below the reason code's sentence (design-worldwide 7.5: \"then the owner's own words under “Note from Voltrix”\").",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.subject.suspended",
+    "before": "Please look again: suspended account",
+    "after": "Please look again: suspended account [hold-suspended]",
+    "why": "The subject of the email \"Email Voltrix\" opens on the suspended screen gains a fixed code in brackets, so support can sort the emails whatever the sender's language; it stays English (translate: false; design-worldwide 7.5). Only in the email app, never on a Voltrix screen.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.subject.suspended",
+    "before": "Please look again: suspended account",
+    "after": "Please look again: suspended account [hold-suspended]",
+    "why": "The subject of the email \"Email Voltrix\" opens on the suspended screen gains a fixed code in brackets, so support can sort the emails whatever the sender's language; it stays English (translate: false; design-worldwide 7.5). Only in the email app, never on a Voltrix screen.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.subject.blocked",
+    "before": "Please look again: blocked",
+    "after": "Please look again: blocked [hold-blocked]",
+    "why": "The subject of the email \"Email Voltrix\" opens on the blocked screens gains a fixed code in brackets; it stays English (translate: false; design-worldwide 7.5). Only in the email app.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.subject.blocked",
+    "before": "Please look again: blocked",
+    "after": "Please look again: blocked [hold-blocked]",
+    "why": "The subject of the email \"Email Voltrix\" opens on the blocked screens gains a fixed code in brackets; it stays English (translate: false; design-worldwide 7.5). Only in the email app.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.hold.subject.information",
+    "before": "My information",
+    "after": "My information [my-information]",
+    "why": "The subject of the email \"Ask for a copy of your information\" opens gains a fixed code in brackets; it stays English (translate: false; design-worldwide 7.5). Only in the email app.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.hold.subject.information",
+    "before": "My information",
+    "after": "My information [my-information]",
+    "why": "The subject of the email \"Ask for a copy of your information\" opens gains a fixed code in brackets; it stays English (translate: false; design-worldwide 7.5). Only in the email app.",
+    "kind": "change"
+  }
+]

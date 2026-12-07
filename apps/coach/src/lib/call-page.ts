@@ -42,6 +42,7 @@ export type CallPageEvent =
   | { type: 'remote'; video: boolean }
   | { type: 'flip'; ok: boolean };
 
+// i18n-ignore: the call page's markup, styles and script, which show no words (the call screen draws them, call.tsx)
 export const CALL_PAGE_HTML = `<!doctype html>
 <html>
 <head>

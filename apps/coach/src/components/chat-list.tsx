@@ -15,8 +15,9 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, fontOf, Spacing, Tabular, themed } from '@/constants/theme';
+import { searchMatches, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
-import { previewOf, shortWhen, type ChatSummary } from '@/lib/chat';
+import { previewOf, shortWhen, shownName, type ChatSummary } from '@/lib/chat';
 import { useChat } from '@/lib/chat-live';
 import { Ionicons } from '@/lib/ionicons';
 
@@ -56,10 +57,11 @@ export function ChatList({
     setRefreshing(false);
   }
 
-  // A search box once the list is long enough to need one.
+  // A search box once the list is long enough to need one. Names match as they show, with case, accents, width and
+  // digits folded the language's way (searchMatches).
   const searchable = ready && chats.length >= SEARCH_FROM;
-  const needle = searchable ? query.trim().toLowerCase() : '';
-  const rows = ready ? (needle ? chats.filter((c) => c.other_name.toLowerCase().includes(needle)) : chats) : [];
+  const needle = searchable ? query.trim() : '';
+  const rows = ready ? (needle ? chats.filter((c) => searchMatches(needle, shownName(c.other_name))) : chats) : [];
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
       <FlatList
@@ -74,7 +76,9 @@ export function ChatList({
         ListHeaderComponent={
           <View style={styles.header}>
             <PageHeader title={title} />
-            {searchable ? <SearchField value={query} onChangeText={setQuery} placeholder="Search chats" /> : null}
+            {searchable ? (
+              <SearchField value={query} onChangeText={setQuery} placeholder={t('shared.chat.list.search')} />
+            ) : null}
             {!ready && !failed && showSkeleton ? <SkeletonRows count={4} avatar /> : null}
           </View>
         }
@@ -82,12 +86,19 @@ export function ChatList({
           !ready && failed ? (
             <EmptyState
               icon="cloud-offline-outline"
-              title="Chats could not be loaded"
-              message="Check your internet connection and try again."
-              action={<Button title="Try again" variant="secondary" onPress={pull} loading={refreshing} />}
+              title={t('shared.chat.list.failed.title')}
+              message={t('shared.chat.list.failed.message')}
+              action={
+                <Button title={t('shared.chat.tryAgain')} variant="secondary" onPress={pull} loading={refreshing} />
+              }
             />
           ) : ready && needle ? (
-            <EmptyState compact icon="search-outline" title="No chats match" message="Try another name." />
+            <EmptyState
+              compact
+              icon="search-outline"
+              title={t('shared.chat.list.noMatch.title')}
+              message={t('shared.chat.list.noMatch.message')}
+            />
           ) : ready ? (
             <EmptyState icon="chatbubbles-outline" title={empty.title} message={empty.message} action={empty.action} />
           ) : null
@@ -110,6 +121,9 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
     ['missed', 'cancelled', 'busy'].includes(chat.last_call_status ?? '');
   const preview = previewOf(chat, me);
   const unread = chat.unread > 0;
+  const shown = chat.unread > MOST ? 'more' : 'all';
+  // The server's stand-in for a missing name ("Your trainer") shows in the person's language (lib/stand-ins.ts).
+  const name = shownName(chat.other_name);
   return (
     <Pressable
       onPress={() =>
@@ -123,12 +137,12 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
         (pressed || hovered) && { backgroundColor: Colors.tint },
       ]}
       accessibilityRole="button"
-      accessibilityLabel={`${chat.other_name}. ${preview}${unread ? `. ${chat.unread} unread` : ''}`}>
-      <Avatar url={chat.other_avatar} name={chat.other_name} size={52} />
+      accessibilityLabel={t('shared.chat.list.row', { name, preview, unread: chat.unread })}>
+      <Avatar url={chat.other_avatar} name={name} size={52} />
       <View style={[styles.body, !last && styles.line]}>
         <View style={styles.top}>
           <Text variant="rowTitle" numberOfLines={1} style={[{ flex: 1 }, unread && { ...fontOf('textSemi') }]}>
-            {chat.other_name}
+            {name}
           </Text>
           {chat.last_at ? (
             <Text
@@ -145,7 +159,7 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
               name={chat.last_read_at ? 'checkmark-done' : 'checkmark'}
               size={16}
               color={chat.last_read_at ? Colors.text : Colors.textTertiary}
-              accessibilityLabel={chat.last_read_at ? 'Read' : 'Sent'}
+              accessibilityLabel={chat.last_read_at ? t('shared.chat.list.read') : t('shared.chat.list.sent')}
             />
           ) : null}
           {chat.last_kind === 'call' ? (
@@ -165,7 +179,7 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
           {unread ? (
             <View style={styles.badge}>
               <Text variant="footnote" style={[styles.badgeText, Tabular]}>
-                {chat.unread > 99 ? '99+' : chat.unread}
+                {t('shared.chat.list.unread', { shown, count: Math.min(chat.unread, MOST) })}
               </Text>
             </View>
           ) : null}
@@ -176,6 +190,8 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
 }
 
 const SEARCH_FROM = 5;
+// The most the unread count shows; above it, "99+".
+const MOST = 99;
 
 const styles = themed(() => ({
   screen: {

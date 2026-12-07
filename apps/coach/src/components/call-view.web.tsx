@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useImperativeHandle, useRef, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { t } from '@/i18n';
 import { CALL_PAGE_HTML, type CallCommand, type CallPageEvent } from '@/lib/call-page';
 
 export type CallViewHandle = { send: (command: CallCommand) => void };
@@ -35,7 +36,7 @@ export function CallView({ onEvent, ref }: { onEvent: (event: CallPageEvent) => 
     <View style={StyleSheet.absoluteFill}>
       <iframe
         ref={frame}
-        title="Call"
+        title={t('shared.chat.call.frame')}
         srcDoc={CALL_PAGE_HTML}
         allow="camera; microphone; autoplay"
         style={{ border: 0, width: '100%', height: '100%', background: '#000000' }}

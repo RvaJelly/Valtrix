@@ -24,8 +24,10 @@ import { ReelCard } from '@/components/reel-card';
 import { PersonMenu } from '@/components/report-sheet';
 import { IconButton, Notice, Skeleton, Text } from '@/components/ui';
 import { BRAND, Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import {
+  aboutThem,
   callLabel,
   dayLabel,
   deleteMessage,
@@ -35,8 +37,10 @@ import {
   MESSAGES_PER_PAGE,
   newId,
   photoUrls,
+  sameDay,
   sendPhoto,
   sendText,
+  shownName,
   timeOf,
   type Message,
 } from '@/lib/chat';
@@ -45,7 +49,7 @@ import { ChatPhotoError, pickChatPhoto, type ChatPhoto } from '@/lib/chat-photo'
 import { confirm } from '@/lib/confirm';
 import { Ionicons } from '@/lib/ionicons';
 import { chatPhotoKey } from '@/lib/media-cache';
-import { authorName, type Reel } from '@/lib/posts';
+import type { Reel } from '@/lib/posts';
 import { askForPush, dismissPush, setOpenChat } from '@/lib/push';
 import { isReelMessage, loadReelsByIds } from '@/lib/social';
 import { supabase } from '@/lib/supabase';
@@ -79,7 +83,12 @@ export default function ChatScreen() {
   const me = session?.user.id ?? '';
   const { chats, live } = useChat();
   const summary = chats.find((c) => c.chat_id === chatId);
-  const otherName = summary?.other_name ?? params.name ?? 'Chat';
+  // The name as the server gives it (it may be a stand-in such as "Your trainer", lib/stand-ins.ts); otherName is how
+  // it shows on its own, and sentences about the other person take aboutThem().
+  const otherRaw = summary?.other_name ?? params.name ?? null;
+  const otherName = shownName(otherRaw);
+  const them = aboutThem(otherRaw);
+  const themFirst = aboutThem(otherRaw, true);
   const otherAvatar = summary?.other_avatar ?? (params.avatar || null);
   const canCall = !!summary && summary.other_id !== me;
   const insets = useSafeAreaInsets();
@@ -124,7 +133,7 @@ export default function ChatScreen() {
           setLoading(false);
         },
         () => {
-          setError('Could not load your messages. Check your internet and try again.');
+          setError(t('shared.chat.chat.error.load'));
           setLoading(false);
         },
       ),
@@ -394,12 +403,17 @@ export default function ChatScreen() {
       return;
     }
     if (message.pending || message.sender_id !== me || message.kind === 'call') return;
-    if (!(await confirm('Delete message?', `This deletes it for you and ${otherName}.`, 'Delete'))) return;
+    const sure = await confirm(
+      t('shared.chat.chat.delete.title'),
+      t('shared.chat.chat.delete.message', them),
+      t('shared.chat.chat.delete.action'),
+    );
+    if (!sure) return;
     try {
       await deleteMessage(message);
       setMessages((current) => current.filter((m) => m.id !== message.id));
     } catch {
-      setError('Could not delete that message. Try again.');
+      setError(t('shared.chat.chat.error.delete'));
     }
   }
 
@@ -408,23 +422,24 @@ export default function ChatScreen() {
       const picked = await pickChatPhoto(from);
       if (picked) setPhoto(picked);
     } catch (e) {
-      setError(e instanceof ChatPhotoError ? e.message : 'Could not open that photo. Try another one.');
+      setError(e instanceof ChatPhotoError ? e.message : t('shared.chat.chat.error.photo'));
     }
   }
 
   function askPhoto() {
     if (Platform.OS === 'web') return choosePhoto('library');
-    Alert.alert('Send a photo', undefined, [
-      { text: 'Take a photo', onPress: () => choosePhoto('camera') },
-      { text: 'Choose from your phone', onPress: () => choosePhoto('library') },
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert(t('shared.chat.chat.sendPhoto'), undefined, [
+      { text: t('shared.chat.chat.takePhoto'), onPress: () => choosePhoto('camera') },
+      { text: t('shared.chat.chat.choosePhoto'), onPress: () => choosePhoto('library') },
+      { text: t('shared.chat.chat.cancel'), style: 'cancel' },
     ]);
   }
 
+  // The call screen gets the name as the server gave it, and recognises a stand-in itself.
   function call(video: boolean) {
     router.push({
       pathname: '/call',
-      params: { chat: chatId, video: video ? '1' : '0', name: otherName, avatar: otherAvatar ?? '' },
+      params: { chat: chatId, video: video ? '1' : '0', name: otherRaw ?? '', avatar: otherAvatar ?? '' },
     });
   }
 
@@ -433,15 +448,16 @@ export default function ChatScreen() {
     else router.replace('/');
   }
 
-  // Messages with a date above each day, for a list that starts at the bottom.
+  // Messages with a date above each day, for a list that starts at the bottom. Days are compared as days, not by
+  // their words.
   const rows = useMemo(() => {
     const list: Row[] = [];
+    const now = new Date();
     messages.forEach((message, i) => {
       list.push({ type: 'message', message });
       const older = messages[i + 1];
-      const day = dayLabel(message.created_at);
-      if (!older || dayLabel(older.created_at) !== day)
-        list.push({ type: 'day', key: `day-${message.id}`, label: day });
+      if (!older || !sameDay(older.created_at, message.created_at))
+        list.push({ type: 'day', key: `day-${message.id}`, label: dayLabel(message.created_at, now) });
     });
     return list;
   }, [messages]);
@@ -453,24 +469,32 @@ export default function ChatScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <View style={[styles.header, { paddingTop: insets.top + Spacing.two }]}>
         {/* The same back icon as the native header on every other screen: an arrow, a chevron on iPhone. */}
-        <IconButton icon={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} label="Back" onPress={back} />
+        <IconButton
+          icon={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'}
+          label={t('shared.chat.chat.back')}
+          onPress={back}
+        />
         <Avatar url={otherAvatar} name={otherName} size={36} />
         <View style={{ flex: 1 }}>
           <Text style={styles.headerName} numberOfLines={1}>
             {otherName}
           </Text>
-          {typing ? <Text style={styles.typing}>typing…</Text> : null}
+          {typing ? <Text style={styles.typing}>{t('shared.chat.chat.typing')}</Text> : null}
         </View>
         {canCall ? (
           <>
-            <IconButton icon="videocam-outline" label={`Video call ${otherName}`} onPress={() => call(true)} />
-            <IconButton icon="call-outline" label={`Voice call ${otherName}`} onPress={() => call(false)} />
+            <IconButton
+              icon="videocam-outline"
+              label={t('shared.chat.chat.videoCall', them)}
+              onPress={() => call(true)}
+            />
+            <IconButton icon="call-outline" label={t('shared.chat.chat.voiceCall', them)} onPress={() => call(false)} />
           </>
         ) : null}
         {otherId ? (
           <IconButton
             icon="ellipsis-horizontal"
-            label={`More for ${otherName}`}
+            label={t('shared.chat.person.more', them)}
             onPress={() => setMenu(true)}
             testID="chat-more"
           />
@@ -503,17 +527,21 @@ export default function ChatScreen() {
                 <View style={styles.loadFailed} testID="chat-load-failed">
                   <Notice
                     tone="danger"
-                    action={{ label: 'Try again', onPress: retryLoad, loading: retrying, testID: 'chat-load-retry' }}>
-                    Your messages couldn’t be loaded.
+                    action={{
+                      label: t('shared.chat.tryAgain'),
+                      onPress: retryLoad,
+                      loading: retrying,
+                      testID: 'chat-load-retry',
+                    }}>
+                    {t('shared.chat.chat.loadFailed')}
                   </Notice>
                 </View>
               ) : (
                 <View style={styles.empty}>
                   <Avatar url={otherAvatar} name={otherName} size={72} />
-                  <Text style={styles.emptyTitle}>Say hi to {otherName.split(' ')[0] || otherName}</Text>
+                  <Text style={styles.emptyTitle}>{t('shared.chat.chat.empty.title', themFirst)}</Text>
                   <Text style={styles.emptyText}>
-                    Messages and calls here are just between the two of you.
-                    {canCall ? ' Tap the phone or camera at the top to call.' : ''}
+                    {canCall ? t('shared.chat.chat.empty.privateCall') : t('shared.chat.chat.empty.private')}
                   </Text>
                 </View>
               )
@@ -561,18 +589,18 @@ export default function ChatScreen() {
           style={[styles.composer, { paddingBottom: keyboardUp ? Spacing.two : Math.max(insets.bottom, Spacing.two) }]}>
           {isPaused ? (
             <Text variant="footnote" tone="secondary" style={styles.paused} testID="chat-paused">
-              {`${otherName.split(' ')[0] || otherName} won’t see your messages for now.`}
+              {t('shared.chat.chat.paused', themFirst)}
             </Text>
           ) : null}
           {photo ? (
             <View style={styles.photoReady}>
               <Image source={{ uri: photo.uri }} style={styles.photoThumb} contentFit="cover" />
-              <Text style={styles.photoReadyText}>Photo ready. Add a caption or tap send.</Text>
+              <Text style={styles.photoReadyText}>{t('shared.chat.chat.photoReady')}</Text>
               <Pressable
                 onPress={() => setPhoto(null)}
                 style={styles.removePhoto}
                 accessibilityRole="button"
-                accessibilityLabel="Remove photo">
+                accessibilityLabel={t('shared.chat.chat.removePhoto')}>
                 <Ionicons name="close-circle" size={24} color={Colors.textSecondary} />
               </Pressable>
             </View>
@@ -582,13 +610,13 @@ export default function ChatScreen() {
               onPress={askPhoto}
               style={styles.attach}
               accessibilityRole="button"
-              accessibilityLabel="Send a photo">
+              accessibilityLabel={t('shared.chat.chat.sendPhoto')}>
               <Ionicons name="image-outline" size={26} color={Colors.textSecondary} />
             </Pressable>
             <TextInput
               value={text}
               onChangeText={onType}
-              placeholder={photo ? 'Add a caption' : 'Message'}
+              placeholder={photo ? t('shared.chat.chat.caption') : t('shared.chat.chat.message')}
               placeholderTextColor={Colors.textSecondary}
               selectionColor={Colors.accent}
               multiline
@@ -600,7 +628,7 @@ export default function ChatScreen() {
               }
               maxLength={4000}
               style={[styles.input, Platform.OS === 'web' && { height: text ? webHeight : INPUT_MIN }]}
-              accessibilityLabel="Message"
+              accessibilityLabel={t('shared.chat.chat.message')}
               onKeyPress={Platform.OS === 'web' ? onKey : undefined}
             />
             {/* Orange only once there is something to send. The circle is 36; the button around it 44. */}
@@ -609,7 +637,7 @@ export default function ChatScreen() {
               disabled={!canSend}
               style={styles.sendTarget}
               accessibilityRole="button"
-              accessibilityLabel="Send"
+              accessibilityLabel={t('shared.chat.chat.send')}
               accessibilityState={{ disabled: !canSend }}>
               <View style={[styles.send, { backgroundColor: canSend ? Colors.accent : Colors.tint }]}>
                 <Ionicons name="arrow-up" size={20} color={canSend ? Colors.onAccent : Colors.textTertiary} />
@@ -624,13 +652,18 @@ export default function ChatScreen() {
       <Modal visible={!!viewing} transparent animationType="fade" onRequestClose={() => setViewing(null)}>
         <View style={styles.viewer}>
           {viewing ? (
-            <Image source={viewing} style={{ flex: 1 }} contentFit="contain" accessibilityLabel="Photo" />
+            <Image
+              source={viewing}
+              style={{ flex: 1 }}
+              contentFit="contain"
+              accessibilityLabel={t('shared.chat.chat.photo')}
+            />
           ) : null}
           <Pressable
             onPress={() => setViewing(null)}
             style={[styles.viewerClose, { top: insets.top + Spacing.three }]}
             accessibilityRole="button"
-            accessibilityLabel="Close photo">
+            accessibilityLabel={t('shared.chat.chat.closePhoto')}>
             <Ionicons name="close" size={30} color={BRAND.white} />
           </Pressable>
         </View>
@@ -642,7 +675,7 @@ export default function ChatScreen() {
 // While the first messages load: a few quiet bubble shapes on both sides, no spinner.
 function LoadingBubbles() {
   return (
-    <View style={styles.loading} accessible accessibilityLabel="Loading messages">
+    <View style={styles.loading} accessible accessibilityLabel={t('shared.chat.chat.loading')}>
       <Skeleton width="55%" height={40} radius={18} style={{ alignSelf: 'flex-start' }} />
       <Skeleton width="40%" height={40} radius={18} style={{ alignSelf: 'flex-end' }} />
       <Skeleton width="62%" height={60} radius={18} style={{ alignSelf: 'flex-start' }} />
@@ -676,17 +709,6 @@ function Bubble({
       }
     : undefined;
   const sharedReel = isReelMessage(message);
-  const said = sharedReel
-    ? `shared a reel${reel ? ` by ${authorName(reel)}` : reel === null ? ' that is no longer available' : ''}`
-    : `said ${message.kind === 'image' ? 'a photo' : ''} ${message.body ?? ''}`;
-  const status =
-    message.pending === 'sending'
-      ? 'Sending'
-      : message.pending === 'failed'
-        ? 'Not sent'
-        : message.read_at
-          ? 'Read'
-          : 'Sent';
   return (
     <View style={[styles.bubbleRow, mine ? styles.rowMine : styles.rowTheirs]}>
       <Pressable
@@ -698,7 +720,7 @@ function Bubble({
           mine ? styles.mine : styles.theirs,
           photo || (sharedReel && reel !== null) ? styles.photoBubble : null,
         ]}
-        accessibilityLabel={`${mine ? 'You' : 'They'} ${said}, ${timeOf(message.created_at)}${mine ? `, ${status}` : ''}`}>
+        accessibilityLabel={spokenMessage(message, mine, reel)}>
         {message.kind === 'image' ? (
           photo ? (
             <Image source={photo} style={styles.photo} contentFit="cover" transition={150} />
@@ -734,22 +756,63 @@ function Bubble({
           ) : null}
         </View>
       </Pressable>
-      {message.pending === 'failed' ? <Text style={styles.failed}>Not sent. Tap to try again.</Text> : null}
+      {message.pending === 'failed' ? <Text style={styles.failed}>{t('shared.chat.bubble.notSent')}</Text> : null}
     </View>
   );
+}
+
+// What screen readers say for a message: who sent it, what it is (its words, a photo, a shared reel and who posted it),
+// when, and for one's own message how it stands. `reel`: undefined while a shared reel loads, null once it is gone.
+function spokenMessage(message: Message, mine: boolean, reel: Reel | null | undefined) {
+  const at = message.created_at;
+  const words = message.body ?? '';
+  const status = message.pending ?? (message.read_at ? 'read' : 'sent');
+  if (isReelMessage(message)) {
+    // A reel's author with no name shows no stand-in inside the sentence.
+    const author = reel?.author_name;
+    if (author) {
+      return mine
+        ? t('shared.chat.bubble.mine.reel', { author, at, status })
+        : t('shared.chat.bubble.theirs.reel', { author, at });
+    }
+    if (reel === null) {
+      return mine
+        ? t('shared.chat.bubble.mine.reelGone', { at, status })
+        : t('shared.chat.bubble.theirs.reelGone', { at });
+    }
+    return mine
+      ? t('shared.chat.bubble.mine.reelPlain', { at, status })
+      : t('shared.chat.bubble.theirs.reelPlain', { at });
+  }
+  if (message.kind === 'image') {
+    if (words) {
+      return mine
+        ? t('shared.chat.bubble.mine.photoCaption', { caption: words, at, status })
+        : t('shared.chat.bubble.theirs.photoCaption', { caption: words, at });
+    }
+    return mine ? t('shared.chat.bubble.mine.photo', { at, status }) : t('shared.chat.bubble.theirs.photo', { at });
+  }
+  return mine
+    ? t('shared.chat.bubble.mine.text', { body: words, at, status })
+    : t('shared.chat.bubble.theirs.text', { body: words, at });
 }
 
 function CallRow({ message, me, onCall }: { message: Message; me: string; onCall?: (video: boolean) => void }) {
   const call = message.call!;
   const missed = isMissedCall(call, me);
   const label = callLabel(call, me);
+  const at = message.created_at;
   return (
     <View style={styles.callRow}>
       <Pressable
         onPress={onCall ? () => onCall(call.video) : undefined}
         style={styles.callPill}
         accessibilityRole={onCall ? 'button' : undefined}
-        accessibilityLabel={`${label}, ${timeOf(message.created_at)}${onCall ? '. Tap to call back.' : ''}`}>
+        accessibilityLabel={
+          onCall
+            ? t('shared.chat.line.spokenCallBack', { line: label, at })
+            : t('shared.chat.line.spoken', { line: label, at })
+        }>
         <Ionicons
           name={call.video ? 'videocam-outline' : 'call-outline'}
           size={16}

@@ -73,15 +73,9 @@
     "max": 4
   },
   "list.row": {
-    "text": "{name}. {preview}",
+    "text": "{unread, plural, =0 {{name}. {preview}} one {{name}. {preview}. # unread} other {{name}. {preview}. # unread}}",
     "args": { "name": "name", "preview": "text" },
-    "note": "What screen readers say for one row of the Chats list: {name} is the other person's name (or “Your trainer” or “Client”, translated elsewhere, when there is none) and {preview} the last message as the row shows it (a message as it was typed, “📷 Photo”, “Missed voice call”).",
-    "fit": "row"
-  },
-  "list.rowUnread": {
-    "text": "{name}. {preview}. {count, plural, one {# unread} other {# unread}}",
-    "args": { "name": "name", "preview": "text" },
-    "note": "What screen readers say for one row of the Chats list with unread messages: {name} is the other person's name (or “Your trainer” or “Client”, translated elsewhere, when there is none), {preview} the last message as the row shows it, and {count} how many of their messages this person hasn't read.",
+    "note": "What screen readers say for one row of the Chats list: {name} is the other person's name (or “Your trainer” or “Client”, translated elsewhere, when there is none), {preview} the last message as the row shows it (a message as it was typed, “📷 Photo”, “Missed voice call”), and {unread} how many of the other person's messages this person hasn't read; with none unread, nothing is said about them.",
     "fit": "row"
   },
   "preview.sayHi": {
@@ -343,10 +337,10 @@
     "note": "What screen readers say for a reel (a short video someone posted in Voltrix) this person shared in the chat: {author} is who posted it, {at} when it was shared, then whether it is still being sent, could not be sent, has been read by the other person, or is sent and not yet read.",
     "fit": "body"
   },
-  "bubble.mine.reelLoading": {
+  "bubble.mine.reelPlain": {
     "text": "You shared a reel, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
     "args": { "status": { "code": ["sending", "failed", "read", "sent"] } },
-    "note": "What screen readers say for a reel (a short video someone posted in Voltrix) this person shared in the chat, while who posted it is still loading: {at} is when it was shared, then whether it is still being sent, could not be sent, has been read by the other person, or is sent and not yet read.",
+    "note": "What screen readers say for a reel (a short video someone posted in Voltrix) this person shared in the chat, while who posted it is still loading or when they have no name: {at} is when it was shared, then whether it is still being sent, could not be sent, has been read by the other person, or is sent and not yet read.",
     "fit": "body"
   },
   "bubble.mine.reelGone": {
@@ -378,9 +372,9 @@
     "note": "What screen readers say for a reel (a short video someone posted in Voltrix) the other person shared in the chat: {author} is who posted it and {at} when it was shared.",
     "fit": "body"
   },
-  "bubble.theirs.reelLoading": {
+  "bubble.theirs.reelPlain": {
     "text": "They shared a reel, {at, time, short}",
-    "note": "What screen readers say for a reel (a short video someone posted in Voltrix) the other person shared in the chat, while who posted it is still loading: {at} is when it was shared.",
+    "note": "What screen readers say for a reel (a short video someone posted in Voltrix) the other person shared in the chat, while who posted it is still loading or when they have no name: {at} is when it was shared.",
     "fit": "body"
   },
   "bubble.theirs.reelGone": {

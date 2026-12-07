@@ -756,8 +756,11 @@ export default function CallScreen() {
       {pageOn ? <CallView ref={page} onEvent={onPageEvent} /> : null}
 
       <View style={[styles.top, { paddingTop: insets.top + Spacing.five }, !showFace && styles.topOverVideo]}>
-        {/* Clear of the "..." button in the corner. */}
-        <Text style={[styles.name, otherId ? { marginHorizontal: Spacing.five } : null]} numberOfLines={1}>
+        {/* Clear of the "..." button in the corner. A name is cut short as before; the app's own words for someone
+            with none may take a second line. */}
+        <Text
+          style={[styles.name, otherId ? { marginHorizontal: Spacing.five } : null]}
+          numberOfLines={them.who === 'named' ? 1 : 2}>
           {otherName}
         </Text>
         <Text style={styles.status} accessibilityLiveRegion="polite">

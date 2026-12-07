@@ -179,6 +179,10 @@ const nandi = Array.from({ length: 100 }, (_, i) => ({
 const ayesha = [
   { id: rowId(), chat_id: ids.linkAyesha, sender_id: base.ayesha, kind: 'text', body: 'Thanks for today!', created_at: at(13, '10:00:00'), read_at: at(13, '10:30:00') },
   { id: rowId(), chat_id: ids.linkAyesha, sender_id: base.thandi, kind: 'text', body: '🎬 Reel', post_id: base.reel, shared_reel: true, created_at: at(13, '11:00:00') },
+  // Not the shared reel last: in ar-XB the bidi check (e2e/checks/bidi.mjs) would read the list's own words for it,
+  // shared.chat.preview.reel ("🎬 Reel"), as this row's body, a typed value outside an isolate. The words are
+  // checked against the database's in tests/stand-ins.test.ts.
+  { id: rowId(), chat_id: ids.linkAyesha, sender_id: base.ayesha, kind: 'text', body: 'Love this one!', created_at: at(13, '11:20:00'), read_at: at(13, '11:30:00') },
 ];
 
 const mphoPhoto = rowId();

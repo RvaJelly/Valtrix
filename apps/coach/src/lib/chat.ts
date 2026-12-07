@@ -274,6 +274,14 @@ export function previewOf(chat: ChatSummary, myId: string) {
   return chat.last_body ?? '';
 }
 
+// Whether previewOf() shows the person's own words (a message, a photo's caption) rather than the app's.
+export function previewIsTyped(chat: ChatSummary) {
+  if (chat.last_kind === 'call' && chat.last_call_status) return false;
+  if (chat.last_kind === 'image') return !!chat.last_body;
+  if (!chat.last_kind || isReelPreview(chat.last_kind, chat.last_body)) return false;
+  return true;
+}
+
 export function timeOf(iso: string) {
   return time24(new Date(iso));
 }

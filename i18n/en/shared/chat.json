@@ -2,12 +2,12 @@
   "person.yourTrainer": {
     "text": "Your trainer",
     "note": "In place of a trainer's name when they haven't given one: the title of a chat with them, their row in the Chats list and the name on a call with them.",
-    "fit": "row"
+    "fit": "header"
   },
   "person.client": {
     "text": "Client",
     "note": "In place of a client's name when Voltrix doesn't know it: the title of a chat with them, their row in the Chats list and the name on a call with them.",
-    "fit": "row"
+    "fit": "header"
   },
   "person.chat": {
     "text": "Chat",

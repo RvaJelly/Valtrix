@@ -476,7 +476,8 @@ export default function ChatScreen() {
         />
         <Avatar url={otherAvatar} name={otherName} size={36} />
         <View style={{ flex: 1 }}>
-          <Text style={styles.headerName} numberOfLines={1}>
+          {/* A name is cut short as before; the app's own words for someone with none may take a second line. */}
+          <Text style={styles.headerName} numberOfLines={them.who === 'named' ? 1 : 2}>
             {otherName}
           </Text>
           {typing ? <Text style={styles.typing}>{t('shared.chat.chat.typing')}</Text> : null}

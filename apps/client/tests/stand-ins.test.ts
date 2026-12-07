@@ -101,7 +101,8 @@ test('isReelPreview: the text the database writes for a shared reel', () => {
   assert.equal(isReelPreview('image', body), false);
   assert.equal(isReelPreview('call', body), false);
   for (const other of ['Reel', '🎬 Reel!', '', null, undefined]) assert.equal(isReelPreview('text', other), false);
-  assert.ok(KEYS.has('shared.chat.preview.reel'));
+  // The Chats list words it itself, in English as the database wrote it.
+  assert.equal(say('shared.chat.preview.reel'), body);
 });
 
 // Every message of shared/chat.json that selects on who the other person is.

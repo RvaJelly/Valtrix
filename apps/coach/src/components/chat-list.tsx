@@ -17,9 +17,10 @@ import {
 import { Colors, fontOf, Spacing, Tabular, themed } from '@/constants/theme';
 import { searchMatches, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
-import { previewOf, shortWhen, shownName, type ChatSummary } from '@/lib/chat';
+import { previewIsTyped, previewOf, shortWhen, shownName, type ChatSummary } from '@/lib/chat';
 import { useChat } from '@/lib/chat-live';
 import { Ionicons } from '@/lib/ionicons';
+import { whoIs } from '@/lib/stand-ins';
 
 // Everyone this person can chat with, newest conversation first, like WhatsApp's Chats tab.
 // Unread chats are marked in the text colour (bold time, filled count), never in orange.
@@ -120,6 +121,9 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
     chat.last_sender_id !== me &&
     ['missed', 'cancelled', 'busy'].includes(chat.last_call_status ?? '');
   const preview = previewOf(chat, me);
+  // A person's own words stay on one line, cut short as in every chat list; the app's words (a call, a photo, "Say
+  // hi") may take a second line, so no language's words are cut.
+  const typed = previewIsTyped(chat);
   const unread = chat.unread > 0;
   const shown = chat.unread > MOST ? 'more' : 'all';
   // The server's stand-in for a missing name ("Your trainer") shows in the person's language (lib/stand-ins.ts).
@@ -141,14 +145,17 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
       <Avatar url={chat.other_avatar} name={name} size={52} />
       <View style={[styles.body, !last && styles.line]}>
         <View style={styles.top}>
-          <Text variant="rowTitle" numberOfLines={1} style={[{ flex: 1 }, unread && { ...fontOf('textSemi') }]}>
+          <Text
+            variant="rowTitle"
+            numberOfLines={whoIs(chat.other_name) === 'named' ? 1 : 2}
+            style={[{ flex: 1 }, unread && { ...fontOf('textSemi') }]}>
             {name}
           </Text>
           {chat.last_at ? (
             <Text
               variant="footnote"
               tone={unread ? 'primary' : 'secondary'}
-              style={[Tabular, unread && { ...fontOf('textSemi') }]}>
+              style={[Tabular, styles.when, unread && { ...fontOf('textSemi') }]}>
               {shortWhen(chat.last_at)}
             </Text>
           ) : null}
@@ -173,7 +180,7 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
             variant="callout"
             tone={missed ? 'danger' : unread ? 'primary' : 'secondary'}
             style={{ flex: 1 }}
-            numberOfLines={1}>
+            numberOfLines={typed ? 1 : 2}>
             {preview}
           </Text>
           {unread ? (
@@ -234,6 +241,11 @@ const styles = themed(() => ({
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: Spacing.two,
+  },
+  // When the last message was ("Yesterday", a weekday): a long one in another language wraps instead of squeezing
+  // the name.
+  when: {
+    maxWidth: '40%',
   },
   bottom: {
     flexDirection: 'row',

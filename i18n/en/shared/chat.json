@@ -1,0 +1,630 @@
+{
+  "person.yourTrainer": {
+    "text": "Your trainer",
+    "note": "In place of a trainer's name when they haven't given one: the title of a chat with them, their row in the Chats list and the name on a call with them.",
+    "fit": "row"
+  },
+  "person.client": {
+    "text": "Client",
+    "note": "In place of a client's name when Voltrix doesn't know it: the title of a chat with them, their row in the Chats list and the name on a call with them.",
+    "fit": "row"
+  },
+  "person.chat": {
+    "text": "Chat",
+    "note": "The title at the top of a chat for the moment before the other person's name has loaded.",
+    "fit": "header"
+  },
+  "person.call": {
+    "text": "Call",
+    "note": "The name at the top of the call screen for the moment before the other person's name has loaded.",
+    "fit": "header"
+  },
+  "person.more": {
+    "text": "{who, select, named {More for {name}} trainer {More for your trainer} client {More for your client} other {More}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unknown"] }, "name": "name" },
+    "note": "What screen readers say for the … button at the top of a chat or a call, which opens Report and Block for the other person. {who} is named when their name is known ({name}), trainer or client when they haven't given one, else unknown.",
+    "fit": "button"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "The button that loads the chats again when the Chats list could not load, and the messages of a chat when they could not load.",
+    "fit": "button"
+  },
+  "list.search": {
+    "text": "Search chats",
+    "note": "Placeholder of the search field above the Chats list (shown once there are five chats or more); also what screen readers say for the field. It searches the names.",
+    "fit": "row"
+  },
+  "list.failed.title": {
+    "text": "Chats could not be loaded",
+    "note": "Title shown in place of the Chats list when it could not load. Under it, the next message and a Try again button.",
+    "fit": "row"
+  },
+  "list.failed.message": {
+    "text": "Check your internet connection and try again.",
+    "note": "Under “Chats could not be loaded”.",
+    "fit": "body"
+  },
+  "list.noMatch.title": {
+    "text": "No chats match",
+    "note": "Title shown when a search of the Chats list finds no one.",
+    "fit": "row"
+  },
+  "list.noMatch.message": {
+    "text": "Try another name.",
+    "note": "Under “No chats match”: the search looks for people's names.",
+    "fit": "body"
+  },
+  "list.read": {
+    "text": "Read",
+    "note": "What screen readers say for the double tick before the last message in a row of the Chats list: the other person has read the message this person sent.",
+    "fit": "chip"
+  },
+  "list.sent": {
+    "text": "Sent",
+    "note": "What screen readers say for the single tick before the last message in a row of the Chats list: the message this person sent hasn't been read yet.",
+    "fit": "chip"
+  },
+  "list.unread": {
+    "text": "{shown, select, more {{count, number}+} other {{count, number}}}",
+    "args": { "shown": { "code": ["more", "all"] } },
+    "note": "The small round count of unread messages at the end of a row of the Chats list. {shown} is more when there are more than {count} (99), as in “99+”, else all, as in “5”. Very little room.",
+    "fit": "chip",
+    "max": 4
+  },
+  "list.row": {
+    "text": "{name}. {preview}",
+    "args": { "name": "name", "preview": "text" },
+    "note": "What screen readers say for one row of the Chats list: {name} is the other person's name (or “Your trainer” or “Client”, translated elsewhere, when there is none) and {preview} the last message as the row shows it (a message as it was typed, “📷 Photo”, “Missed voice call”).",
+    "fit": "row"
+  },
+  "list.rowUnread": {
+    "text": "{name}. {preview}. {count, plural, one {# unread} other {# unread}}",
+    "args": { "name": "name", "preview": "text" },
+    "note": "What screen readers say for one row of the Chats list with unread messages: {name} is the other person's name (or “Your trainer” or “Client”, translated elsewhere, when there is none), {preview} the last message as the row shows it, and {count} how many of their messages this person hasn't read.",
+    "fit": "row"
+  },
+  "preview.sayHi": {
+    "text": "Say hi",
+    "note": "In a row of the Chats list, in place of the last message, when no one has written in that chat yet.",
+    "fit": "row"
+  },
+  "preview.photo": {
+    "text": "📷 Photo",
+    "note": "In a row of the Chats list, in place of the last message, when it is a photo sent without words. Keep the camera first.",
+    "fit": "row"
+  },
+  "preview.reel": {
+    "text": "🎬 Reel",
+    "note": "In a row of the Chats list, in place of the last message, when it shares a reel (a short video someone posted in Voltrix). Keep the clapperboard first.",
+    "fit": "row"
+  },
+  "line.talked": {
+    "text": "{kind, select, video {Video call · {length}} other {Voice call · {length}}}",
+    "args": { "kind": { "code": ["video", "voice"] }, "length": "text" },
+    "note": "A line in a chat (and in the Chats list) for a call that was answered: {kind} is video or voice, {length} how long it lasted, as minutes and seconds (“4:05”) or hours, minutes and seconds (“1:02:03”).",
+    "fit": "row"
+  },
+  "line.call": {
+    "text": "{kind, select, video {Video call} other {Voice call}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "A line in a chat (and in the Chats list) for a call that was answered, while its length isn't known: {kind} is video or voice.",
+    "fit": "row"
+  },
+  "line.calling": {
+    "text": "Calling…",
+    "note": "A line in a chat (and in the Chats list) for a call this person is making that is still ringing.",
+    "fit": "row"
+  },
+  "line.incoming": {
+    "text": "{kind, select, video {Incoming video call} other {Incoming voice call}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "A line in a chat (and in the Chats list) for a call to this person that is ringing now: {kind} is video or voice.",
+    "fit": "row"
+  },
+  "line.declined": {
+    "text": "{kind, select, video {Video call declined} other {Voice call declined}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "A line in a chat (and in the Chats list) for a call this person made that the other person declined: {kind} is video or voice.",
+    "fit": "row"
+  },
+  "line.busy": {
+    "text": "{kind, select, video {Video call · on another call} other {Voice call · on another call}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "A line in a chat (and in the Chats list) for a call this person made while the other person was on another call: {kind} is video or voice.",
+    "fit": "row"
+  },
+  "line.cancelled": {
+    "text": "{kind, select, video {Cancelled video call} other {Cancelled voice call}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "A line in a chat (and in the Chats list) for a call this person made and hung up before it was answered: {kind} is video or voice.",
+    "fit": "row"
+  },
+  "line.noAnswer": {
+    "text": "{kind, select, video {Video call · no answer} other {Voice call · no answer}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "A line in a chat (and in the Chats list) for a call this person made that rang out without an answer: {kind} is video or voice.",
+    "fit": "row"
+  },
+  "line.missed": {
+    "text": "{kind, select, video {Missed video call} other {Missed voice call}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "A line in a chat (and in the Chats list), in red, for a call to this person that they didn't answer: {kind} is video or voice.",
+    "fit": "row"
+  },
+  "line.spoken": {
+    "text": "{line}, {at, time, short}",
+    "args": { "line": "text" },
+    "note": "What screen readers say for a call line in a chat: {line} is the line as it shows (“Missed voice call”, “Video call · 4:05”), translated elsewhere, and {at} when the call was made.",
+    "fit": "row"
+  },
+  "line.spokenCallBack": {
+    "text": "{line}, {at, time, short}. Tap to call back.",
+    "args": { "line": "text" },
+    "note": "What screen readers say for a call line in a chat when tapping it calls the other person: {line} is the line as it shows (“Missed voice call”, “Video call · 4:05”), translated elsewhere, and {at} when the call was made.",
+    "fit": "body"
+  },
+  "chat.back": {
+    "text": "Back",
+    "note": "What screen readers say for the back arrow at the top of a chat.",
+    "fit": "button"
+  },
+  "chat.typing": {
+    "text": "typing…",
+    "note": "Small, under the other person's name at the top of a chat while they are typing. Lower case in English, as a state rather than a sentence.",
+    "fit": "chip"
+  },
+  "chat.videoCall": {
+    "text": "{who, select, named {Video call {name}} trainer {Video call your trainer} client {Video call your client} other {Video call}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unknown"] }, "name": "name" },
+    "note": "What screen readers say for the camera button at the top of a chat, which starts a video call. {who} is named when the other person's name is known ({name}), trainer or client when they haven't given one, else unknown.",
+    "fit": "button"
+  },
+  "chat.voiceCall": {
+    "text": "{who, select, named {Voice call {name}} trainer {Voice call your trainer} client {Voice call your client} other {Voice call}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unknown"] }, "name": "name" },
+    "note": "What screen readers say for the phone button at the top of a chat, which starts a voice call. {who} is named when the other person's name is known ({name}), trainer or client when they haven't given one, else unknown.",
+    "fit": "button"
+  },
+  "chat.loadFailed": {
+    "text": "Your messages couldn’t be loaded.",
+    "note": "In a red box in place of the messages when a chat could not load them. A Try again button is next to it.",
+    "fit": "body"
+  },
+  "chat.empty.title": {
+    "text": "{who, select, named {Say hi to {name}} trainer {Say hi to your trainer} client {Say hi to your client} other {Say hi}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unknown"] }, "name": "name" },
+    "note": "Title in the middle of a chat with no messages yet, under the other person's photo. {who} is named when their name is known ({name}: their first name), trainer or client when they haven't given one, else unknown.",
+    "fit": "row"
+  },
+  "chat.empty.private": {
+    "text": "Messages and calls here are just between the two of you.",
+    "note": "Under the title of a chat with no messages yet.",
+    "fit": "body"
+  },
+  "chat.empty.privateCall": {
+    "text": "Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "note": "Under the title of a chat with no messages yet, when this person can call the other: the phone and camera buttons at the top start a voice and a video call.",
+    "fit": "body"
+  },
+  "chat.paused": {
+    "text": "{who, select, named {{name} won’t see your messages for now.} trainer {Your trainer won’t see your messages for now.} client {Your client won’t see your messages for now.} other {They won’t see your messages for now.}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unknown"] }, "name": "name" },
+    "note": "A quiet line above the message box when Voltrix has paused the other person's account. It doesn't say why. {who} is named when their name is known ({name}: their first name), trainer or client when they haven't given one, else unknown.",
+    "fit": "body"
+  },
+  "chat.photoReady": {
+    "text": "Photo ready. Add a caption or tap send.",
+    "note": "Next to the small photo above the message box once a photo is chosen and before it is sent.",
+    "fit": "body"
+  },
+  "chat.removePhoto": {
+    "text": "Remove photo",
+    "note": "What screen readers say for the x next to a photo chosen to send: takes it away without sending it.",
+    "fit": "button"
+  },
+  "chat.sendPhoto": {
+    "text": "Send a photo",
+    "note": "What screen readers say for the photo button next to the message box; on phones also the title of the choice it opens (Take a photo, Choose from your phone, Cancel).",
+    "fit": "row"
+  },
+  "chat.takePhoto": {
+    "text": "Take a photo",
+    "note": "A choice under “Send a photo”: opens the camera.",
+    "fit": "button"
+  },
+  "chat.choosePhoto": {
+    "text": "Choose from your phone",
+    "note": "A choice under “Send a photo”: opens the phone's photos.",
+    "fit": "button"
+  },
+  "chat.cancel": {
+    "text": "Cancel",
+    "note": "A choice under “Send a photo”: closes it without choosing a photo.",
+    "fit": "button"
+  },
+  "chat.caption": {
+    "text": "Add a caption",
+    "note": "Placeholder of the message box once a photo is chosen: words typed there are sent under the photo.",
+    "fit": "row"
+  },
+  "chat.message": {
+    "text": "Message",
+    "note": "Placeholder of the message box at the bottom of a chat, and what screen readers say for it.",
+    "fit": "row"
+  },
+  "chat.send": {
+    "text": "Send",
+    "note": "What screen readers say for the round arrow button that sends the message.",
+    "fit": "button"
+  },
+  "chat.photo": {
+    "text": "Photo",
+    "note": "What screen readers say for a photo from a chat opened full screen.",
+    "fit": "chip"
+  },
+  "chat.closePhoto": {
+    "text": "Close photo",
+    "note": "What screen readers say for the x that closes a photo opened full screen.",
+    "fit": "button"
+  },
+  "chat.loading": {
+    "text": "Loading messages",
+    "note": "What screen readers say for the grey bubble shapes shown while a chat's messages load.",
+    "fit": "row"
+  },
+  "chat.delete.title": {
+    "text": "Delete message?",
+    "note": "A question after a long press on a message this person sent. Its buttons are Cancel and Delete.",
+    "fit": "row"
+  },
+  "chat.delete.message": {
+    "text": "{who, select, named {This deletes it for you and {name}.} trainer {This deletes it for you and your trainer.} client {This deletes it for you and your client.} other {This deletes it for both of you.}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unknown"] }, "name": "name" },
+    "note": "Under “Delete message?”. {who} is named when the other person's name is known ({name}: their full name), trainer or client when they haven't given one, else unknown.",
+    "fit": "body"
+  },
+  "chat.delete.action": {
+    "text": "Delete",
+    "note": "The red button under “Delete message?” that deletes the message for both people.",
+    "fit": "button"
+  },
+  "chat.error.load": {
+    "text": "Could not load your messages. Check your internet and try again.",
+    "note": "In a red bar above the message box when new messages could not load. Tapping the bar tries again.",
+    "fit": "body"
+  },
+  "chat.error.delete": {
+    "text": "Could not delete that message. Try again.",
+    "note": "In a red bar above the message box when a message could not be deleted.",
+    "fit": "body"
+  },
+  "chat.error.photo": {
+    "text": "Could not open that photo. Try another one.",
+    "note": "In a red bar above the message box when a photo chosen to send could not be opened.",
+    "fit": "body"
+  },
+  "photo.allowCamera": {
+    "text": "Allow the camera in your phone settings, then try again.",
+    "note": "In a red bar above the message box when Take a photo was chosen and the camera isn't allowed for Voltrix.",
+    "fit": "body"
+  },
+  "photo.unreadable": {
+    "text": "Could not read that photo. Try another one.",
+    "note": "In a red bar above the message box when a photo taken or chosen could not be read.",
+    "fit": "body"
+  },
+  "bubble.notSent": {
+    "text": "Not sent. Tap to try again.",
+    "note": "Small, in red, under a message that could not be sent. Tapping the message sends it again.",
+    "fit": "body"
+  },
+  "bubble.mine.text": {
+    "text": "You said {body}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "args": { "body": "text", "status": { "code": ["sending", "failed", "read", "sent"] } },
+    "note": "What screen readers say for a message this person sent: {body} is the message as typed, {at} when it was sent, then whether it is still being sent, could not be sent, has been read by the other person, or is sent and not yet read.",
+    "fit": "body"
+  },
+  "bubble.mine.photo": {
+    "text": "You sent a photo, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "args": { "status": { "code": ["sending", "failed", "read", "sent"] } },
+    "note": "What screen readers say for a photo this person sent without words: {at} is when it was sent, then whether it is still being sent, could not be sent, has been read by the other person, or is sent and not yet read.",
+    "fit": "body"
+  },
+  "bubble.mine.photoCaption": {
+    "text": "You sent a photo: {caption}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "args": { "caption": "text", "status": { "code": ["sending", "failed", "read", "sent"] } },
+    "note": "What screen readers say for a photo this person sent with words under it: {caption} is the words as typed, {at} when it was sent, then whether it is still being sent, could not be sent, has been read by the other person, or is sent and not yet read.",
+    "fit": "body"
+  },
+  "bubble.mine.reel": {
+    "text": "You shared a reel by {author}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "args": { "author": "name", "status": { "code": ["sending", "failed", "read", "sent"] } },
+    "note": "What screen readers say for a reel (a short video someone posted in Voltrix) this person shared in the chat: {author} is who posted it, {at} when it was shared, then whether it is still being sent, could not be sent, has been read by the other person, or is sent and not yet read.",
+    "fit": "body"
+  },
+  "bubble.mine.reelLoading": {
+    "text": "You shared a reel, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "args": { "status": { "code": ["sending", "failed", "read", "sent"] } },
+    "note": "What screen readers say for a reel (a short video someone posted in Voltrix) this person shared in the chat, while who posted it is still loading: {at} is when it was shared, then whether it is still being sent, could not be sent, has been read by the other person, or is sent and not yet read.",
+    "fit": "body"
+  },
+  "bubble.mine.reelGone": {
+    "text": "You shared a reel that is no longer available, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "args": { "status": { "code": ["sending", "failed", "read", "sent"] } },
+    "note": "What screen readers say for a reel this person shared in the chat that has since been deleted: {at} is when it was shared, then whether it is still being sent, could not be sent, has been read by the other person, or is sent and not yet read.",
+    "fit": "body"
+  },
+  "bubble.theirs.text": {
+    "text": "They said {body}, {at, time, short}",
+    "args": { "body": "text" },
+    "note": "What screen readers say for a message from the other person: {body} is the message as typed and {at} when it was sent.",
+    "fit": "body"
+  },
+  "bubble.theirs.photo": {
+    "text": "They sent a photo, {at, time, short}",
+    "note": "What screen readers say for a photo from the other person without words: {at} is when it was sent.",
+    "fit": "body"
+  },
+  "bubble.theirs.photoCaption": {
+    "text": "They sent a photo: {caption}, {at, time, short}",
+    "args": { "caption": "text" },
+    "note": "What screen readers say for a photo from the other person with words under it: {caption} is the words as typed and {at} when it was sent.",
+    "fit": "body"
+  },
+  "bubble.theirs.reel": {
+    "text": "They shared a reel by {author}, {at, time, short}",
+    "args": { "author": "name" },
+    "note": "What screen readers say for a reel (a short video someone posted in Voltrix) the other person shared in the chat: {author} is who posted it and {at} when it was shared.",
+    "fit": "body"
+  },
+  "bubble.theirs.reelLoading": {
+    "text": "They shared a reel, {at, time, short}",
+    "note": "What screen readers say for a reel (a short video someone posted in Voltrix) the other person shared in the chat, while who posted it is still loading: {at} is when it was shared.",
+    "fit": "body"
+  },
+  "bubble.theirs.reelGone": {
+    "text": "They shared a reel that is no longer available, {at, time, short}",
+    "note": "What screen readers say for a reel the other person shared in the chat that has since been deleted: {at} is when it was shared.",
+    "fit": "body"
+  },
+  "call.frame": {
+    "text": "Call",
+    "note": "What screen readers say for the part of the call screen that shows the video of a call (a web page inside the app).",
+    "fit": "chip"
+  },
+  "call.allow.microphone": {
+    "text": "Allow the microphone in your phone settings to make calls.",
+    "note": "On the call screen when the call ended because the microphone isn't allowed for Voltrix. An Open settings button is under it.",
+    "fit": "body"
+  },
+  "call.allow.camera": {
+    "text": "Allow the camera in your phone settings to make video calls.",
+    "note": "On the call screen when a video call ended because the camera isn't allowed for Voltrix. An Open settings button is under it.",
+    "fit": "body"
+  },
+  "call.media.blockedPhone": {
+    "text": "{kind, select, video {Allow the camera and microphone in your phone settings to make video calls.} other {Allow the microphone in your phone settings to make calls.}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "On the call screen when the call ended because the phone refused the microphone (and, for a video call, the camera). {kind} is video or voice. An Open settings button is under it.",
+    "fit": "body"
+  },
+  "call.media.blockedWeb": {
+    "text": "{kind, select, video {Allow the camera and microphone for this site in your browser to make video calls.} other {Allow the microphone for this site in your browser to make calls.}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "On the call screen in a web browser when the call ended because the browser refused the microphone (and, for a video call, the camera) for the Voltrix website. {kind} is video or voice.",
+    "fit": "body"
+  },
+  "call.media.inUse": {
+    "text": "{kind, select, video {Your camera or microphone is in use by another app. Close it and try again.} other {Your microphone is in use by another app. Close it and try again.}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "On the call screen when the call ended because another app was using the microphone (or, for a video call, the camera). {kind} is video or voice.",
+    "fit": "body"
+  },
+  "call.media.notFound": {
+    "text": "{kind, select, video {No camera or microphone was found. Check they are connected and try again.} other {No microphone was found. Check it is connected and try again.}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "On the call screen when the call ended because the device has no microphone (or, for a video call, no camera). {kind} is video or voice.",
+    "fit": "body"
+  },
+  "call.media.other": {
+    "text": "{kind, select, video {Could not use your camera or microphone. Allow them in your settings and try again.} other {Could not use your microphone. Allow it in your settings and try again.}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "On the call screen when the call ended because the microphone (or, for a video call, the camera) could not be used for another reason. {kind} is video or voice.",
+    "fit": "body"
+  },
+  "call.end.couldNotConnect": {
+    "text": "The call could not connect. Check your internet and try again.",
+    "note": "On the call screen when a call that was answered never connected.",
+    "fit": "body"
+  },
+  "call.end.dropped": {
+    "text": "The call dropped. Check your internet and try again.",
+    "note": "On the call screen when a call lost its connection and could not get it back.",
+    "fit": "body"
+  },
+  "call.end.elsewhere": {
+    "text": "Answered on another device.",
+    "note": "On the call screen of a call that rang on two of this person's devices (a phone and a computer) and was answered on the other one.",
+    "fit": "body"
+  },
+  "call.end.ended": {
+    "text": "Call ended.",
+    "note": "On the call screen when a call has ended, just before the screen closes.",
+    "fit": "body"
+  },
+  "call.end.cancelled": {
+    "text": "Call cancelled.",
+    "note": "On the call screen when this person hung up before the other person answered.",
+    "fit": "body"
+  },
+  "call.end.declinedHere": {
+    "text": "Call declined.",
+    "note": "On the call screen when this person declined a call to them.",
+    "fit": "body"
+  },
+  "call.end.missed": {
+    "text": "Missed call.",
+    "note": "On the call screen of a call to this person that stopped ringing before they answered.",
+    "fit": "body"
+  },
+  "call.end.noAnswer": {
+    "text": "No answer.",
+    "note": "On the call screen when a call this person made rang out without an answer.",
+    "fit": "body"
+  },
+  "call.end.over": {
+    "text": "This call has ended.",
+    "note": "On the call screen opened from a call notification when that call is no longer there.",
+    "fit": "body"
+  },
+  "call.end.declined": {
+    "text": "{who, select, named {{name} declined the call.} trainer {Your trainer declined the call.} client {Your client declined the call.} other {The call was declined.}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unknown"] }, "name": "name" },
+    "note": "On the call screen when the person called declined the call. {who} is named when their name is known ({name}), trainer or client when they haven't given one, else unknown.",
+    "fit": "body"
+  },
+  "call.end.busy": {
+    "text": "{who, select, named {{name} is on another call.} trainer {Your trainer is on another call.} client {Your client is on another call.} other {They’re on another call.}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unknown"] }, "name": "name" },
+    "note": "On the call screen when the person called is on another call. {who} is named when their name is known ({name}), trainer or client when they haven't given one, else unknown.",
+    "fit": "body"
+  },
+  "call.end.callingYou": {
+    "text": "{who, select, named {{name} is calling you.} trainer {Your trainer is calling you.} client {Your client is calling you.} other {They’re calling you.}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unknown"] }, "name": "name" },
+    "note": "On the call screen when both people called each other at the same moment: this call stops and theirs rings instead. {who} is named when their name is known ({name}), trainer or client when they haven't given one, else unknown.",
+    "fit": "body"
+  },
+  "call.end.yourself": {
+    "text": "You can’t call yourself.",
+    "note": "On the call screen when the call was to this person's own account.",
+    "fit": "body"
+  },
+  "call.end.startFailed": {
+    "text": "Could not start the call. Check your internet and try again.",
+    "note": "On the call screen when the call could not be started.",
+    "fit": "body"
+  },
+  "call.end.answerFailed": {
+    "text": "Could not answer. Check your internet and try again.",
+    "note": "On the call screen when Answer was tapped and the call could not be answered.",
+    "fit": "body"
+  },
+  "call.flipFailed": {
+    "text": "Couldn’t switch camera.",
+    "note": "For a few seconds in place of the call's time on a video call, when Flip camera could not switch to the other camera.",
+    "fit": "body"
+  },
+  "call.leave.declineTitle": {
+    "text": "Decline the call?",
+    "note": "A question when the phone's back button is pressed while a call to this person is ringing. Its buttons are Stay and Decline.",
+    "fit": "row"
+  },
+  "call.leave.endTitle": {
+    "text": "End the call?",
+    "note": "A question when the phone's back button is pressed during a call. Its buttons are Stay and End call.",
+    "fit": "row"
+  },
+  "call.leave.stay": {
+    "text": "Stay",
+    "note": "The button under “Decline the call?” or “End the call?” that keeps the call going.",
+    "fit": "button"
+  },
+  "call.leave.decline": {
+    "text": "Decline",
+    "note": "The red button under “Decline the call?”: declines the call to this person.",
+    "fit": "button"
+  },
+  "call.leave.end": {
+    "text": "End call",
+    "note": "The red button under “End the call?”: hangs up for both people.",
+    "fit": "button"
+  },
+  "call.status.calling": {
+    "text": "Calling…",
+    "note": "Under the other person's name on the call screen while a call this person makes is starting.",
+    "fit": "row"
+  },
+  "call.status.ringing": {
+    "text": "Ringing…",
+    "note": "Under the other person's name on the call screen while a call this person made rings on the other person's phone.",
+    "fit": "row"
+  },
+  "call.status.incoming": {
+    "text": "{kind, select, video {Incoming video call} other {Incoming voice call}}",
+    "args": { "kind": { "code": ["video", "voice"] } },
+    "note": "Under the other person's name on the call screen while their call to this person rings: {kind} is video or voice.",
+    "fit": "row"
+  },
+  "call.status.connecting": {
+    "text": "Connecting…",
+    "note": "Under the other person's name on the call screen once the call is answered and before the two people hear each other.",
+    "fit": "row"
+  },
+  "call.status.reconnecting": {
+    "text": "Reconnecting…",
+    "note": "Under the other person's name on the call screen, in place of the call's time, while a call that lost its connection tries to get it back.",
+    "fit": "row"
+  },
+  "call.control.decline": {
+    "text": "Decline",
+    "note": "Under the red round button on the call screen while a call to this person rings: declines it. The label is under a button 80 points wide and may take two lines.",
+    "fit": "button",
+    "max": 20
+  },
+  "call.control.answer": {
+    "text": "Answer",
+    "note": "Under the green round button on the call screen while a call to this person rings: answers it. The label is under a button 80 points wide and may take two lines.",
+    "fit": "button",
+    "max": 20
+  },
+  "call.control.openSettings": {
+    "text": "Open settings",
+    "note": "Under a round button on the call screen after a call ended because the microphone or camera isn't allowed: opens the phone's settings for Voltrix. The label is under a button 80 points wide and may take two lines.",
+    "fit": "button",
+    "max": 20
+  },
+  "call.control.close": {
+    "text": "Close",
+    "note": "Under a round button on the call screen once the call has ended: closes the screen. The label is under a button 80 points wide and may take two lines.",
+    "fit": "button",
+    "max": 20
+  },
+  "call.control.mute": {
+    "text": "Mute",
+    "note": "Under the microphone button during a call: turns this person's microphone off. The label is under a button 80 points wide and may take two lines.",
+    "fit": "button",
+    "max": 20
+  },
+  "call.control.unmute": {
+    "text": "Unmute",
+    "note": "Under the microphone button during a call while this person's microphone is off: turns it back on. The label is under a button 80 points wide and may take two lines.",
+    "fit": "button",
+    "max": 20
+  },
+  "call.control.cameraOff": {
+    "text": "Camera off",
+    "note": "Under the camera button during a video call: turns this person's camera off. The label is under a button 80 points wide and may take two lines.",
+    "fit": "button",
+    "max": 20
+  },
+  "call.control.cameraOn": {
+    "text": "Camera on",
+    "note": "Under the camera button during a video call while this person's camera is off: turns it back on. The label is under a button 80 points wide and may take two lines.",
+    "fit": "button",
+    "max": 20
+  },
+  "call.control.flip": {
+    "text": "Flip camera",
+    "note": "Under a round button during a video call on a phone: switches between the front and back cameras. The label is under a button 80 points wide and may take two lines.",
+    "fit": "button",
+    "max": 20
+  },
+  "call.control.end": {
+    "text": "End call",
+    "note": "Under the red round button during a call: hangs up for both people. The label is under a button 80 points wide and may take two lines.",
+    "fit": "button",
+    "max": 20
+  }
+}

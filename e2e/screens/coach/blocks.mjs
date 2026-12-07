@@ -59,8 +59,10 @@ export default [
   { name: 'blocks-hold-update', ...hold, as: thandi, hooks: update() },
   { name: 'blocks-hold-update-link', ...hold, as: thandi, hooks: update({ url: 'https://getvoltrix.app/coach' }) },
 
-  // The Owner centre for someone who is not the owner (app/(app)/owner/_layout.tsx).
-  { name: 'blocks-not-available', route: '(app)/owner/_layout.tsx', path: '/owner', as: thandi, fixtures },
+  // The Owner centre for someone who is not the owner (app/(app)/owner/_layout.tsx, which draws not-available.tsx). No
+  // `route`: run.mjs coverage leaves the owner centre's folder out (lib/coverage.mjs), so a state naming a file in it
+  // would count as a state for a route that is not there.
+  { name: 'blocks-not-available', path: '/owner', as: thandi, fixtures },
   { name: 'blocks-not-found', route: '+not-found.tsx', path: '/no-such-page', as: thandi, fixtures },
 
   // The email code (components/email-code.tsx): Forgot password with codes on, the code page with its countdown, a

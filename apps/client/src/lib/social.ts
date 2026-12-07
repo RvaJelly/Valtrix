@@ -1,4 +1,4 @@
-import { t, type Key } from '@/i18n/runtime';
+import { fmt, t, type Key } from '@/i18n/runtime';
 import { newId } from '@/lib/chat';
 import type { Reel, ReportReason } from '@/lib/posts';
 import { supabase } from '@/lib/supabase';
@@ -41,11 +41,11 @@ export function isReelMessage(message: { kind: string; post_id?: string | null; 
   return message.kind === 'text' && (!!message.post_id || !!message.shared_reel);
 }
 
-// 999, 1.2K, 12K, 1.2M
+// A count in compact form: 999, 1.2K, 12K, 1.2M in English, CLDR's short compact patterns in other languages, rounded
+// toward zero so a count never shows more than it is (design-worldwide 4.4). Inside a sentence a count is an argument
+// instead: `{count, number, compact}`, with `"count": "compact"` in the message's args for its plural.
 export function compactCount(n: number) {
-  if (n < 1000) return String(n);
-  if (n < 1_000_000) return `${n < 10_000 ? (Math.floor(n / 100) / 10).toString() : Math.floor(n / 1000)}K`;
-  return `${n < 10_000_000 ? (Math.floor(n / 100_000) / 10).toString() : Math.floor(n / 1_000_000)}M`;
+  return fmt().number(n, 'compact');
 }
 
 // Who a name stands for, so a sentence about a person selects its whole no-name sentence (design-worldwide 7.8): a
@@ -95,6 +95,34 @@ export function reasonLabel(reason: { code: string; label: string }): string {
   const key = Object.hasOwn(REPORT_REASON_KEYS, reason.code) ? REPORT_REASON_KEYS[reason.code] : undefined;
   if (!key) return reason.label;
   return key === 'content.reportReasons.underage' ? t(key, { age: MIN_AGE }) : t(key);
+}
+
+// What the error map gives (i18n/data/error-map.json, written by i18n/tools/raises.mjs): the database's sentences to
+// their keys.
+export type RefusalMap = { exact: Readonly<Record<string, string>> };
+
+// The key of a refusal from the database: its `vt:` hint (functions made from Release C on), else the error map's key
+// for its sentence, with straight or curly apostrophes; null for anything else. PostgREST's errors are plain objects,
+// not Errors, so this reads their fields.
+function refusalKey(error: unknown, map: RefusalMap): string | null {
+  if (!error || typeof error !== 'object') return null;
+  const { hint, message } = error as { hint?: unknown; message?: unknown };
+  if (typeof hint === 'string' && hint.startsWith('vt:')) return hint.slice(3);
+  if (typeof message !== 'string') return null;
+  const sentence = message.trim();
+  return map.exact[sentence] ?? map.exact[sentence.replace(/’/g, "'")] ?? null;
+}
+
+// What the share sheet says when sending a reel in a chat failed: its own sentence when the database refused the reel
+// (send_reel_check's `This reel can't be shared`, errors.server.reelCantShared), found by the refusal's key and never
+// by its English; the general one for anything else (no connection, another refusal).
+export function sendFailedKey(
+  error: unknown,
+  map: RefusalMap,
+): 'shared.social.share.refused' | 'shared.social.share.sendFailed' {
+  return refusalKey(error, map) === 'errors.server.reelCantShared'
+    ? 'shared.social.share.refused'
+    : 'shared.social.share.sendFailed';
 }
 
 // A failure the report form words itself, by its key.

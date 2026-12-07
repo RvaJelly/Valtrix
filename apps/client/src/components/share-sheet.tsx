@@ -6,12 +6,13 @@ import { Sheet } from '@/components/sheet';
 import { Button, EmptyState, Group, IconTile, ListRow, Notice, Section, SkeletonRows, Text } from '@/components/ui';
 import { Colors, Radius, Spacing, themed } from '@/constants/theme';
 import { t, type Key } from '@/i18n';
+import errorMap from '@/i18n/generated/data/error-map.json';
 import type { ChatSummary } from '@/lib/chat';
 import { useChat } from '@/lib/chat-live';
 import { Ionicons } from '@/lib/ionicons';
 import { mediaUrl, type Reel } from '@/lib/posts';
 import { canShareLink, CopyFailedError, shareReelToApps } from '@/lib/share-reel';
-import { sendReelInChat, whoOf } from '@/lib/social';
+import { sendFailedKey, sendReelInChat, whoOf } from '@/lib/social';
 
 type SendState = 'sending' | 'sent' | 'failed';
 // What the sheet says under its rows, by key. link: shown so it can be copied by hand. Browsers don't always say when
@@ -82,8 +83,8 @@ export function ShareSheet({ reel, onClose }: { reel: Reel | null; onClose: () =
       setSent((s) => ({ ...s, [chat.chat_id]: 'sent' }));
     } catch (e) {
       setSent((s) => ({ ...s, [chat.chat_id]: 'failed' }));
-      const blocked = e instanceof Error && /can.t be shared/i.test(e.message);
-      setStatus({ kind: 'error', key: blocked ? 'shared.social.share.refused' : 'shared.social.share.sendFailed' });
+      // The database's refusal by its key; any other failure, the general sentence.
+      setStatus({ kind: 'error', key: sendFailedKey(e, errorMap) });
     }
   }
 

@@ -2,22 +2,22 @@
   "doc.terms": {
     "text": "Terms of Service",
     "note": "The name of the Terms of Service, in lists of documents and over the document. The document itself stays in English: this is its name in the app’s language.",
-    "fit": "row"
+    "fit": "header"
   },
   "doc.health": {
     "text": "Health and Safety Notice",
     "note": "The name of the Health and Safety Notice, in lists of documents and over the document. The document itself stays in English.",
-    "fit": "row"
+    "fit": "header"
   },
   "doc.community": {
     "text": "Community Rules",
     "note": "The name of the Community Rules, in lists of documents and over the document. The document itself stays in English.",
-    "fit": "row"
+    "fit": "header"
   },
   "doc.privacy": {
     "text": "Privacy Policy",
     "note": "The name of the Privacy Policy, in lists of documents and over the document. The document itself stays in English.",
-    "fit": "row"
+    "fit": "header"
   },
   "doc.read.terms": {
     "text": "Read the Terms of Service",

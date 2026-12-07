@@ -462,6 +462,7 @@ export function LegalDocument({ doc, section: startAt }: { doc: LegalDoc['id']; 
                         <ListRow
                           key={p.letter}
                           title={p.name}
+                          subtitleLines={2}
                           subtitle={
                             p.first != null
                               ? t('legal.chrome.part.sections', {

@@ -30,9 +30,9 @@
     "fit": "header"
   },
   "suspended.until": {
-    "text": "You can’t use Voltrix until {day}, {time}.",
-    "args": { "day": "text", "time": "text" },
-    "note": "Under “Your account is suspended”, for a suspension that ends. {day} is the day it ends (“Sat 21 Nov”, with the year when it isn't this year) and {time} the time (“12:00”).",
+    "text": "You can’t use Voltrix until {until, date, medium}, {time}.",
+    "args": { "time": "text" },
+    "note": "Under “Your account is suspended”, for a suspension that ends. {until} is the day it ends (“Sat 21 Nov”, with the year when it isn't this year) and {time} the time of day it ends, as the app shows times (“12:00”, or “midnight” on an English 12-hour clock).",
     "fit": "body"
   },
   "suspended.forNow": {
@@ -84,9 +84,9 @@
     "fit": "body"
   },
   "maintenance.back": {
-    "text": "{when, select, today {Back by {time}.} other {Back by {day}, {time}.}}",
-    "args": { "when": { "code": ["today", "later"] }, "day": "text", "time": "text" },
-    "note": "Under “Voltrix is being updated”: when Voltrix should be open again. {when} is today when that is today (only the time shows), else later. {day} is the day (“Tue 17 Nov”) and {time} the time (“08:00”).",
+    "text": "{when, select, today {Back by {time}.} other {Back by {back, date, medium}, {time}.}}",
+    "args": { "when": { "code": ["today", "later"] }, "time": "text" },
+    "note": "Under “Voltrix is being updated”: when Voltrix should be open again. {when} is today when that is today (only the time shows), else later. {back} is the day (“Tue 17 Nov”) and {time} the time of day, as the app shows times (“08:00”).",
     "fit": "body"
   },
   "update.body": {

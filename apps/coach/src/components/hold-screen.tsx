@@ -10,7 +10,7 @@ import { inEnglish, langProps, t, type Key } from '@/i18n';
 import { useAccountStatus, type BanInfo, type HoldKind } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { curly } from '@/lib/error-lookup';
-import { dayOffset, shortDate, time24 } from '@/lib/format';
+import { dayOffset, time24 } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import type { ReasonCode } from '@/lib/owner-rules';
 import { useTerms } from '@/lib/terms';
@@ -125,7 +125,7 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
   switch (kind) {
     case 'suspended':
       body = until
-        ? t('shared.hold.suspended.until', { day: shortDate(until, new Date(now)), time: time24(until) })
+        ? t('shared.hold.suspended.until', { until, time: time24(until) })
         : t('shared.hold.suspended.forNow');
       extra = appeal;
       break;
@@ -148,7 +148,7 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
         const today = new Date(now);
         extra = t('shared.hold.maintenance.back', {
           when: dayOffset(back, today) === 0 ? 'today' : 'later',
-          day: shortDate(back, today),
+          back,
           time: time24(back),
         });
       }

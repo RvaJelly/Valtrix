@@ -6,8 +6,10 @@ import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
 import { Colors, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { Ionicons } from '@/lib/ionicons';
-import { authorName, type StoryGroup } from '@/lib/posts';
+import type { StoryGroup } from '@/lib/posts';
+import { whoOf } from '@/lib/social';
 
 const SIZE = 56;
 // Ring and gap around the photo, so every circle takes the same room.
@@ -41,7 +43,7 @@ export function StoriesRow({
         <View style={styles.circle}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={mine ? 'Your story' : 'Add to your story'}
+            accessibilityLabel={mine ? t('shared.social.stories.yours') : t('shared.social.stories.add')}
             onPress={mine ? () => open(mine.author_id) : addStory}>
             <Ring state={mine ? 'unseen' : 'none'}>
               <Avatar url={me.avatar} name={me.name} size={SIZE} />
@@ -49,7 +51,7 @@ export function StoriesRow({
           </Pressable>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Add to your story"
+            accessibilityLabel={t('shared.social.stories.add')}
             onPress={addStory}
             hitSlop={10}
             style={styles.plus}>
@@ -62,24 +64,25 @@ export function StoriesRow({
           numberOfLines={1}
           adjustsFontSizeToFit
           minimumFontScale={0.8}>
-          Your story
+          {t('shared.social.stories.yours')}
         </Text>
       </View>
       {others.map((g) => {
         const unseen = g.stories.some((s) => !seen.has(s.id));
-        const name = authorName(g);
+        // Someone without a name: a word of its own under the circle, not the first word of “Voltrix member”.
+        const named = { who: whoOf(g.author_name), name: g.author_name ?? '' };
         return (
           <Pressable
             key={g.author_id}
             accessibilityRole="button"
-            accessibilityLabel={`${name}'s story${unseen ? ', new' : ''}`}
+            accessibilityLabel={t(unseen ? 'shared.social.stories.storyNew' : 'shared.social.stories.story', named)}
             onPress={() => open(g.author_id)}
             style={styles.item}>
             <Ring state={unseen ? 'unseen' : 'seen'}>
-              <Avatar url={g.author_avatar} name={name} size={SIZE} />
+              <Avatar url={g.author_avatar} name={g.author_name || t('shared.social.member')} size={SIZE} />
             </Ring>
             <Text variant="footnote" tone={unseen ? 'primary' : 'secondary'} style={styles.name} numberOfLines={1}>
-              {name.split(' ')[0]}
+              {named.who === 'named' ? named.name.split(' ')[0] : t('shared.social.stories.noName')}
               <VerifiedMark id={g.author_id} size={11} />
             </Text>
           </Pressable>

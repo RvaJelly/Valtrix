@@ -6,15 +6,16 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Group, IconTile, ListRow, Notice, Section, Text, TextField } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAccountStatus } from '@/lib/account-status';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
-import { firstName, NOT_READY } from '@/lib/owner';
+import { firstName } from '@/lib/owner';
 import { REPORT_REASONS } from '@/lib/owner-rules';
 import { blockPerson, reportPost, type ReportReason } from '@/lib/posts';
-import { reportComment } from '@/lib/social';
+import { reasonLabel, reportComment, SocialError, whoOf } from '@/lib/social';
 import { supabase } from '@/lib/supabase';
 import { deviceZone } from '@/lib/zones';
 
@@ -25,12 +26,24 @@ import { deviceZone } from '@/lib/zones';
 // One component for both: `ReportFlow` sits inside a sheet that is already open (the reel menu, the
 // comment panel, a request), `ReportSheet` is its own sheet, and `PersonMenu` is the "..." of a chat, a
 // call or a trainer's profile. Identical in both apps.
+//
+// A sentence about the person selects on who they are (lib/social.ts whoOf): their first name, the server's stand-in
+// for a trainer or client without a name (a chat's or a call's name field), or no name, so each case is a whole
+// sentence. Posts and comments pass their author's name as it is, empty when there is none.
 
 export type ReportTarget =
   | { kind: 'reel' | 'story' | 'comment'; id: string; personId: string; name: string }
   | { kind: 'person'; id: string; name: string };
 
 const NOTE_MAX = 500;
+
+// Where to get help now (design 8.15): South Africa's numbers on a phone set to South African time.
+const SA_POLICE = '10111';
+const SA_EMERGENCY = '112';
+const SA_SUICIDE_LINE = '0800 567 567';
+// i18n-ignore: a web address, shown as it is
+const HELPLINE_SITE = 'findahelpline.com';
+const HELPLINE_URL = 'https://findahelpline.com';
 
 // An older database without report_content takes the report as before, under the nearest of its six
 // reasons (as report_content itself files it); the note can't go with it.
@@ -49,7 +62,7 @@ async function sendReport(target: ReportTarget, reason: string, note: string) {
   if (target.kind === 'person') {
     const { error } = await supabase.rpc('report_person', { p_person: target.id, p_reason: reason, p_note });
     if (!error) return;
-    throw error.code === 'PGRST202' ? new Error(NOT_READY) : error;
+    throw error.code === 'PGRST202' ? new SocialError('shared.social.report.notReady') : error;
   }
   const kind = target.kind === 'comment' ? 'comment' : 'post';
   const { error } = await supabase.rpc('report_content', {
@@ -91,7 +104,8 @@ export function ReportFlow({
   const [error, setError] = useState<string | null>(null);
 
   const person = target.kind === 'person';
-  const first = firstName(target.name);
+  const who = whoOf(target.name, person);
+  const named = { who, name: who === 'named' ? firstName(target.name) : '' };
   const reasons = REPORT_REASONS.filter((r) => (person ? r.person : r.content));
   const urgent = reasons.filter((r) => r.urgent);
   const others = reasons.filter((r) => !r.urgent);
@@ -99,7 +113,10 @@ export function ReportFlow({
   // Voltrix is used worldwide: the local emergency number first, and South Africa's numbers only on a phone
   // set to South African time.
   const inSouthAfrica = deviceZone() === 'Africa/Johannesburg';
-  const title = person ? `Report ${first}` : `Report this ${target.kind}`;
+  const title =
+    target.kind === 'person'
+      ? t('shared.social.report.titlePerson', named)
+      : t('shared.social.report.titleContent', { kind: target.kind });
 
   async function send() {
     if (!reason || busy) return;
@@ -109,7 +126,7 @@ export function ReportFlow({
       await sendReport(target, reason, note);
     } catch (e) {
       haptic.error();
-      setError(plainError(e, 'Your report didn’t send. Check your connection and try again.'));
+      setError(e instanceof SocialError ? t(e.key) : plainError(e, t('shared.social.report.sendFailed')));
       setBusy(null);
       return;
     }
@@ -123,9 +140,9 @@ export function ReportFlow({
     if (busy) return;
     haptic.warning();
     const sure = await confirm(
-      `Block ${first}?`,
-      `You won’t see each other’s stories, reels or comments. ${first} won’t be told. You can unblock them in Settings.`,
-      'Block',
+      t('shared.social.block.title', named),
+      t('shared.social.block.message', named),
+      t('shared.social.block.confirm'),
     );
     if (!sure) return;
     setBusy('block');
@@ -140,7 +157,7 @@ export function ReportFlow({
     }
     haptic.success();
     setBusy(null);
-    toast(`${first} is blocked`);
+    toast(t('shared.social.block.done', named));
     if (onBlocked) onBlocked(personOf(target));
     else onDone();
   }
@@ -151,40 +168,41 @@ export function ReportFlow({
         <View style={{ gap: Spacing.tight, alignItems: 'center', paddingTop: Spacing.two }}>
           <Ionicons name="checkmark-circle" size={44} color={Colors.success} />
           <Text variant="headline" accessibilityRole="header" style={{ textAlign: 'center' }}>
-            Thanks for telling us
+            {t('shared.social.report.thanks.title')}
           </Text>
           <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-            We look first at reports about children, self-harm, intimate images and threats.
-            {person ? '' : ` You won’t see this ${target.kind} again.`}
+            {t('shared.social.report.thanks.message', { kind: target.kind })}
           </Text>
         </View>
         {chosenUrgent ? (
           <Notice onCard>
-            {`If someone is in danger right now, call your local emergency number.${
-              inSouthAfrica ? ' In South Africa, call 10111 or 112.' : ''
-            }`}
+            {t('shared.social.report.emergency', {
+              place: inSouthAfrica ? 'southAfrica' : 'elsewhere',
+              police: SA_POLICE,
+              emergency: SA_EMERGENCY,
+            })}
           </Notice>
         ) : null}
         {reason === 'self_harm' ? (
           <Notice
             onCard
             action={{
-              label: 'Find a helpline',
-              onPress: () => Linking.openURL('https://findahelpline.com').catch(() => {}),
+              label: t('shared.social.report.findHelpline'),
+              onPress: () => Linking.openURL(HELPLINE_URL).catch(() => {}),
               testID: 'report-helpline',
             }}>
-            {`If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at findahelpline.com.${
-              inSouthAfrica
-                ? ' In South Africa, SADAG’s Suicide Crisis Helpline is free on 0800 567 567, any time.'
-                : ''
-            }`}
+            {t('shared.social.report.helpline', {
+              place: inSouthAfrica ? 'southAfrica' : 'elsewhere',
+              site: HELPLINE_SITE,
+              phone: SA_SUICIDE_LINE,
+            })}
           </Notice>
         ) : null}
         <ErrorText>{error}</ErrorText>
         <View style={{ gap: Spacing.tight }}>
-          <Button title="Done" onPress={onDone} disabled={!!busy} testID="report-done" />
+          <Button title={t('shared.social.done')} onPress={onDone} disabled={!!busy} testID="report-done" />
           <Button
-            title={`Block ${first}`}
+            title={t('shared.social.block.row', named)}
             variant="secondary"
             onPress={block}
             loading={busy === 'block'}
@@ -198,15 +216,16 @@ export function ReportFlow({
 
   const row = (r: (typeof reasons)[number], i: number, count: number) => {
     const chosen = r.code === reason;
+    const label = reasonLabel(r);
     return (
       <ListRow
         key={r.code}
-        title={r.label}
+        title={label}
         titleLines={2}
         trailing={chosen ? <Ionicons name="checkmark" size={20} color={Colors.text} /> : null}
         chevron={false}
         compact
-        accessibilityLabel={r.label}
+        accessibilityLabel={label}
         accessibilityState={{ selected: chosen }}
         onPress={() => {
           haptic.select();
@@ -224,36 +243,38 @@ export function ReportFlow({
       <Text variant="title" accessibilityRole="header">
         {title}
       </Text>
-      <Section title="Someone may be in danger">
+      <Section title={t('shared.social.report.urgent')}>
         <Group style={{ backgroundColor: Colors.tint }}>{urgent.map((r, i) => row(r, i, urgent.length))}</Group>
       </Section>
-      <Section title="Something else wrong">
+      <Section title={t('shared.social.report.others')}>
         <Group style={{ backgroundColor: Colors.tint }}>{others.map((r, i) => row(r, i, others.length))}</Group>
       </Section>
       <TextField
-        label="What happened?"
+        label={t('shared.social.report.note.label')}
         optional
         value={note}
         onChangeText={setNote}
         maxLength={NOTE_MAX}
         multiline
-        placeholder="Tell us what happened, in your own words."
+        placeholder={t('shared.social.report.note.placeholder')}
         style={{ minHeight: 96, textAlignVertical: 'top', paddingTop: Spacing.tight }}
         testID="report-note"
       />
       <Text variant="footnote" tone="secondary">
-        {person ? `${first} won’t know who reported them.` : `${first} won’t know who reported it.`}
+        {person
+          ? t('shared.social.report.anonymousPerson', named)
+          : t('shared.social.report.anonymousContent', { who: whoOf(target.name), name: named.name })}
       </Text>
       <ErrorText testID="report-error">{error}</ErrorText>
       <View style={{ gap: Spacing.tight }}>
         <Button
-          title="Send report"
+          title={t('shared.social.report.send')}
           onPress={send}
           loading={busy === 'send'}
           disabled={!reason || !!busy}
           testID="report-send"
         />
-        <Button title="Cancel" variant="ghost" onPress={onCancel} disabled={!!busy} />
+        <Button title={t('shared.social.cancel')} variant="ghost" onPress={onCancel} disabled={!!busy} />
       </View>
     </View>
   );
@@ -323,10 +344,17 @@ export function PersonMenu({
   const opened = useOpenCount(!!person);
   const [step, setStep] = useState<{ opened: number; report: boolean }>({ opened, report: false });
   const reporting = step.opened === opened && step.report;
-  const first = firstName(shown?.name);
+  const who = whoOf(shown?.name, true);
+  const named = { who, name: who === 'named' ? firstName(shown?.name) : '' };
+  const title =
+    who === 'trainer'
+      ? t('shared.social.person.yourTrainer')
+      : who === 'client'
+        ? t('shared.social.person.client')
+        : shown?.name;
 
   return (
-    <Sheet visible={!!person} onClose={onClose} title={reporting || !shown ? undefined : shown.name}>
+    <Sheet visible={!!person} onClose={onClose} title={reporting || !shown ? undefined : title}>
       {shown && reporting ? (
         <ReportFlow
           key={`${opened}-${shown.id}`}
@@ -346,7 +374,7 @@ export function PersonMenu({
         <>
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
-              title={`Report ${first}`}
+              title={t('shared.social.person.report', named)}
               titleTone="danger"
               leading={<IconTile icon="flag-outline" color={Colors.danger} />}
               chevron={false}
@@ -360,7 +388,7 @@ export function PersonMenu({
             />
             {owner ? (
               <ListRow
-                title="Open in Owner centre"
+                title={t('shared.social.owner.open')}
                 leading={<IconTile icon="shield-outline" />}
                 compact
                 onPress={() => {
@@ -372,7 +400,7 @@ export function PersonMenu({
               />
             ) : null}
           </Group>
-          <Button title="Cancel" variant="ghost" onPress={onClose} />
+          <Button title={t('shared.social.cancel')} variant="ghost" onPress={onClose} />
         </>
       ) : null}
     </Sheet>

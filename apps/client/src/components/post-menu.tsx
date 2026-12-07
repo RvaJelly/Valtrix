@@ -7,10 +7,12 @@ import { ReportFlow } from '@/components/report-sheet';
 import { Sheet } from '@/components/sheet';
 import { Button, ErrorText, Group, IconTile, ListRow, type IconName } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAccountStatus } from '@/lib/account-status';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { authorName, blockPerson, deletePost } from '@/lib/posts';
+import { whoOf } from '@/lib/social';
 
 type Post = {
   id: string;
@@ -58,7 +60,10 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
   const [lastPost, setLastPost] = useState(post);
   if (post && post !== lastPost) setLastPost(post);
   const current = post ?? lastPost;
-  const name = current ? authorName(current) : '';
+  // Sentences about the author have a whole sentence for one without a name. The Owner centre's sheets are English
+  // (decision 19) and take the name as before.
+  const named = { who: whoOf(current?.author_name), name: current?.author_name ?? '' };
+  const ownerName = current ? authorName(current) : '';
 
   // Start at the top of the menu each time it opens for a post.
   if (post && post.id !== shownFor) {
@@ -76,7 +81,7 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
     try {
       await action();
     } catch (e) {
-      setError(plainError(e, 'Something went wrong. Try again.'));
+      setError(plainError(e, t('shared.social.actionFailed')));
     }
     setBusy(false);
   }
@@ -84,9 +89,9 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
   async function remove() {
     if (!post || busy) return;
     const sure = await confirm(
-      kind === 'story' ? 'Delete this story?' : 'Delete this reel?',
-      'It will be removed for everyone.',
-      'Delete',
+      t('shared.social.deleteAsk.title', { kind }),
+      t('shared.social.deleteAsk.message', { kind }),
+      t('shared.social.deleteAsk.confirm'),
     );
     if (!sure) return;
     await run(async () => {
@@ -98,9 +103,9 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
   async function block() {
     if (!post || busy) return;
     const sure = await confirm(
-      `Block ${name}?`,
-      `You won’t see each other’s stories or reels. ${name} won’t be told. You can unblock them in Settings.`,
-      'Block',
+      t('shared.social.block.title', named),
+      t('shared.social.block.messagePosts', named),
+      t('shared.social.block.confirm'),
     );
     if (!sure) return;
     await run(async () => {
@@ -120,7 +125,7 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
       kind,
       id: post.id,
       personId: post.author_id,
-      name,
+      name: ownerName,
       mediaPath: post.media_path,
       mediaType: post.media_type ?? null,
       text: post.caption ?? null,
@@ -144,11 +149,28 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
         {step === 'menu' && current ? (
           <Group>
             {current.is_mine ? (
-              <Option icon="trash-outline" label={busy ? 'Deleting…' : 'Delete'} danger onPress={remove} last />
+              <Option
+                icon="trash-outline"
+                label={busy ? t('shared.social.menu.deleting') : t('shared.social.menu.delete')}
+                danger
+                onPress={remove}
+                last
+              />
             ) : (
               <>
-                <Option icon="flag-outline" label="Report" danger onPress={() => setStep('report')} />
-                <Option icon="hand-left-outline" label={`Block ${name}`} danger onPress={block} last />
+                <Option
+                  icon="flag-outline"
+                  label={t('shared.social.menu.report')}
+                  danger
+                  onPress={() => setStep('report')}
+                />
+                <Option
+                  icon="hand-left-outline"
+                  label={t('shared.social.block.row', named)}
+                  danger
+                  onPress={block}
+                  last
+                />
               </>
             )}
           </Group>
@@ -157,14 +179,14 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
           <Group style={{ marginTop: Spacing.two }} testID="post-menu-owner">
             <Option
               icon="trash-outline"
-              label={kind === 'story' ? 'Remove story…' : 'Remove reel…'}
+              label={t('shared.social.owner.removePost', { kind })}
               danger
               onPress={ownerRemove}
               testID="post-menu-owner-remove"
             />
             <Option
               icon="pause-circle-outline"
-              label={`Suspend ${name}…`}
+              label={t('shared.social.owner.suspend', named)}
               danger
               onPress={ownerSuspend}
               last
@@ -174,7 +196,7 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
         ) : null}
         {step === 'report' && current ? (
           <ReportFlow
-            target={{ kind, id: current.id, personId: current.author_id, name }}
+            target={{ kind, id: current.id, personId: current.author_id, name: named.name }}
             onCancel={onClose}
             onSent={() => setReported(true)}
             onDone={finishReport}
@@ -185,7 +207,7 @@ export function PostMenu({ post, kind, onClose, onRemoved }: Props) {
         ) : (
           <>
             <ErrorText>{error}</ErrorText>
-            <Button title="Cancel" variant="ghost" onPress={onClose} disabled={busy} />
+            <Button title={t('shared.social.cancel')} variant="ghost" onPress={onClose} disabled={busy} />
           </>
         )}
       </Sheet>

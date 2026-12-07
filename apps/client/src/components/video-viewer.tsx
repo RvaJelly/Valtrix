@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
 import { videoLink } from '@/lib/workout-videos';
@@ -57,11 +58,15 @@ function ViewerBody({ path, title, onClose, children }: Props & { path: string }
   return (
     <View style={{ flex: 1, paddingTop: insets.top, paddingBottom: insets.bottom + Spacing.three }}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close video" hitSlop={12} onPress={onClose}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('shared.social.video.close')}
+          hitSlop={12}
+          onPress={onClose}>
           <Ionicons name="close" size={30} color="#FFFFFF" />
         </Pressable>
         <Text style={styles.title} numberOfLines={1}>
-          {title ?? 'Video'}
+          {title ?? t('shared.social.video.title')}
         </Text>
       </View>
       <View style={styles.video}>
@@ -85,7 +90,7 @@ function Player({ url }: { url: string }) {
       style={styles.player}
       contentFit="contain"
       nativeControls
-      accessibilityLabel="Workout video"
+      accessibilityLabel={t('shared.social.video.player')}
     />
   );
 }

@@ -403,14 +403,14 @@
     "note": "Under “No chats yet” in the share sheet of a reel.",
     "fit": "body"
   },
-  "share.yourTrainer": {
+  "person.yourTrainer": {
     "text": "Your trainer",
-    "note": "In the share sheet's list of chats, in place of the name of your trainer when they haven't given one.",
+    "note": "In place of the name of your trainer when they haven't given one: in the share sheet's list of chats, and at the top of the … menu of a chat or a call.",
     "fit": "row"
   },
-  "share.client": {
+  "person.client": {
     "text": "Client",
-    "note": "In the share sheet's list of chats, in place of the name of a client who hasn't given one.",
+    "note": "In place of the name of a client who hasn't given one: in the share sheet's list of chats, and at the top of the … menu of a chat or a call.",
     "fit": "row"
   },
   "share.send": {
@@ -424,15 +424,15 @@
     "fit": "button"
   },
   "share.sendTo": {
-    "text": "{who, select, named {Send to {name}} trainer {Send to your trainer} other {Send to your client}}",
-    "args": { "who": { "code": ["named", "trainer", "client"] }, "name": "name" },
-    "note": "What screen readers say for the Send button beside a chat in the share sheet of a reel. {who} is named when the other person has a name ({name}: their name), trainer or client for a trainer or client who hasn't given one.",
+    "text": "{who, select, named {Send to {name}} trainer {Send to your trainer} client {Send to your client} other {Send to Voltrix member}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "What screen readers say for the Send button beside a chat in the share sheet of a reel. {who} is named when the other person's name is known ({name}: their name), trainer or client for a trainer or client who hasn't given one, else unnamed.",
     "fit": "button"
   },
   "share.sentTo": {
-    "text": "{who, select, named {Sent to {name}} trainer {Sent to your trainer} other {Sent to your client}}",
-    "args": { "who": { "code": ["named", "trainer", "client"] }, "name": "name" },
-    "note": "What screen readers say for the button beside a chat in the share sheet once the reel was sent there. {who} is named when the other person has a name ({name}: their name), trainer or client for a trainer or client who hasn't given one.",
+    "text": "{who, select, named {Sent to {name}} trainer {Sent to your trainer} client {Sent to your client} other {Sent to Voltrix member}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "What screen readers say for the button beside a chat in the share sheet once the reel was sent there. {who} is named when the other person's name is known ({name}: their name), trainer or client for a trainer or client who hasn't given one, else unnamed.",
     "fit": "button"
   },
   "share.copyLink": {

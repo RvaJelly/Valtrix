@@ -3,6 +3,7 @@ import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { Platform, Share } from 'react-native';
 
+import { t } from '@/i18n/runtime';
 import { mediaUrl, type Reel } from '@/lib/posts';
 
 export type ShareResult = 'shared' | 'copied' | 'cancelled';
@@ -11,7 +12,7 @@ export type ShareResult = 'shared' | 'copied' | 'cancelled';
 export class CopyFailedError extends Error {
   url: string;
   constructor(url: string) {
-    super('Couldn’t copy the link');
+    super(t.plain('shared.social.share.copyFailed'));
     this.url = url;
   }
 }
@@ -56,14 +57,23 @@ export async function shareReelToApps(
     }
   }
   if (!stillWanted()) return 'cancelled';
-  await Sharing.shareAsync(file.uri, { mimeType: type.mime, UTI: type.uti, dialogTitle: 'Share reel' });
+  await Sharing.shareAsync(file.uri, {
+    mimeType: type.mime,
+    UTI: type.uti,
+    dialogTitle: t.plain('shared.social.share.title'),
+  });
   return 'shared';
 }
 
 async function shareLinkOnWeb(url: string, caption: string | null): Promise<ShareResult> {
   if (canShareLink()) {
     try {
-      await navigator.share({ title: 'Voltrix reel', text: caption ?? 'Watch this reel on Voltrix', url });
+      // The words go to another app, so they carry no isolation marks.
+      await navigator.share({
+        title: t.plain('shared.social.share.outTitle'),
+        text: caption ?? t.plain('shared.social.share.outText'),
+        url,
+      });
       return 'shared';
     } catch (e) {
       if (e instanceof Error && e.name === 'AbortError') return 'cancelled';

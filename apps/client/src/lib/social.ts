@@ -1,3 +1,4 @@
+import { t, type Key } from '@/i18n/runtime';
 import { newId } from '@/lib/chat';
 import type { Reel, ReportReason } from '@/lib/posts';
 import { supabase } from '@/lib/supabase';
@@ -27,8 +28,10 @@ export type Liker = { user_id: string; name: string | null; avatar_url: string |
 export const COMMENT_MAX = 500;
 export const COMMENTS_PER_PAGE = 50;
 
-// The text of a chat message that shares a reel. The database sets it, and the chat
-// list shows it as the preview.
+// The text of a chat message that shares a reel, as the database writes it (and checks it,
+// 20261008190000_comments_shares_story_likes.sql). Older builds show it as it is; these builds recognise a shared reel
+// by shared_reel (isReelMessage below), never by this text (design-worldwide 7.8).
+// i18n-ignore: the database's stored stand-in for a shared reel, sent as the message's body, never shown as written
 export const REEL_MESSAGE = '🎬 Reel';
 
 // A message that shares a reel. The database sets shared_reel, and it stays true when the
@@ -43,6 +46,64 @@ export function compactCount(n: number) {
   if (n < 1000) return String(n);
   if (n < 1_000_000) return `${n < 10_000 ? (Math.floor(n / 100) / 10).toString() : Math.floor(n / 1000)}K`;
   return `${n < 10_000_000 ? (Math.floor(n / 100_000) / 10).toString() : Math.floor(n / 1_000_000)}M`;
+}
+
+// Who a name stands for, so a sentence about a person selects its whole no-name sentence (design-worldwide 7.8): a
+// real name; in the name field of a chat or a call (my_chats.other_name, call_payload's names), the server's stand-in
+// for a trainer (`Your trainer`) or a client (`Client`) who hasn't given one, which the server keeps writing for older
+// builds; or no name at all. A post's or comment's author has a name or none (standIns false).
+export type Who = 'named' | 'trainer' | 'client' | 'unnamed';
+
+export function whoOf(name: string | null | undefined): 'named' | 'unnamed';
+export function whoOf(name: string | null | undefined, standIns: boolean): Who;
+export function whoOf(name: string | null | undefined, standIns = false): Who {
+  const value = typeof name === 'string' ? name.trim() : '';
+  if (!value) return 'unnamed';
+  if (standIns && value === 'Your trainer') return 'trainer';
+  if (standIns && value === 'Client') return 'client';
+  return 'named';
+}
+
+// The report reasons' words by their code (REPORT_REASONS, lib/owner-rules.ts; design-worldwide 7.7): each entry of
+// i18n/en/content/reportReasons.json stores its code in `stored`. A code this build doesn't know shows its English
+// label.
+type ReasonKey = Extract<Key, `content.reportReasons.${string}`>;
+
+export const REPORT_REASON_KEYS: Readonly<Record<string, ReasonKey>> = {
+  child_safety: 'content.reportReasons.childSafety',
+  intimate_image: 'content.reportReasons.intimateImage',
+  threat: 'content.reportReasons.threat',
+  self_harm: 'content.reportReasons.selfHarm',
+  nudity: 'content.reportReasons.nudity',
+  hate: 'content.reportReasons.hate',
+  harassment: 'content.reportReasons.harassment',
+  false_claims: 'content.reportReasons.falseClaims',
+  copyright: 'content.reportReasons.copyright',
+  dangerous: 'content.reportReasons.dangerous',
+  impersonation: 'content.reportReasons.impersonation',
+  scam: 'content.reportReasons.scam',
+  underage: 'content.reportReasons.underage',
+  spam: 'content.reportReasons.spam',
+  inappropriate: 'content.reportReasons.inappropriate',
+  other: 'content.reportReasons.other',
+};
+
+// The youngest anyone may be on Voltrix (the Terms), in the reason "Under 18".
+const MIN_AGE = 18;
+
+export function reasonLabel(reason: { code: string; label: string }): string {
+  const key = Object.hasOwn(REPORT_REASON_KEYS, reason.code) ? REPORT_REASON_KEYS[reason.code] : undefined;
+  if (!key) return reason.label;
+  return key === 'content.reportReasons.underage' ? t(key, { age: MIN_AGE }) : t(key);
+}
+
+// A failure the report form words itself, by its key.
+export class SocialError extends Error {
+  readonly key: 'shared.social.report.commentGone' | 'shared.social.report.notReady';
+  constructor(key: SocialError['key']) {
+    super(key);
+    this.key = key;
+  }
 }
 
 // post_counts takes up to 100 posts at a time.
@@ -108,7 +169,7 @@ export async function reportComment(id: string, reason: ReportReason) {
   // Reported twice (a retry after a slow network): the first one arrived.
   if (!error || error.code === '23505') return;
   // Deleted meanwhile, or no longer something this person can see (for example after a block).
-  if (error.code === '42501' || error.code === '23503') throw new Error('This comment can’t be reported any more.');
+  if (error.code === '42501' || error.code === '23503') throw new SocialError('shared.social.report.commentGone');
   throw error;
 }
 

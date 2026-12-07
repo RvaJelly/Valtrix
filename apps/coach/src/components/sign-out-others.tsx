@@ -41,7 +41,7 @@ export function SignOutOthersRow() {
       <Group>
         <ListRow
           title={busy ? t('shared.account.signOutOthers.busy') : t('shared.account.signOutOthers.row')}
-          titleLines={2}
+          titleLines={0}
           leading={<IconTile icon="phone-portrait-outline" />}
           chevron={false}
           onPress={run}

@@ -134,12 +134,11 @@ export function quietLine(c: Pick<Choices, 'quiet' | 'quiet_from' | 'quiet_to' |
 }
 
 // A saved quiet hours time ("22:30", or "22:30:00" as the database writes it) as the person reads times of day on
-// this phone's clock: "22:30", "10:30 pm", "midnight" (lib/format.ts time24, in their hour cycle).
+// this phone's clock: "22:30", "10:30 pm", "midnight" (lib/format.ts time24, in their hour cycle). The time is put on
+// a fixed day with no clock change, so "02:30" stays 02:30 on the day the clocks go forward.
 export function quietTime(hhmm: string): string {
   const [hours, minutes] = hhmm.split(':').map(Number);
-  const at = new Date();
-  at.setHours(hours || 0, minutes || 0, 0, 0);
-  return time24(at);
+  return time24(new Date(2000, 0, 15, hours || 0, minutes || 0));
 }
 
 // Every half hour of the day, for the time picker ("00:00" ... "23:30").

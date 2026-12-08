@@ -1,11 +1,27 @@
-// Tests for handler.ts with a fake database (service_status) and a fake Resend, injected as fetch. Nothing
-// leaves the machine. Written with node:test and node:assert, which Deno also has, so either runs it:
+// Tests for handler.ts with a fake database (service_status and the person's profile) and a fake Resend,
+// injected as fetch. Nothing leaves the machine. Needs the functions' language packs first; written with
+// node:test and node:assert, which Deno also has, so either runs it:
+//   node i18n/tools/build.mjs --functions
 //   node --test --experimental-strip-types --no-warnings supabase/functions/send-email/handler.test.ts
 //   deno test supabase/functions/send-email/handler.test.ts
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test as nodeTest } from 'node:test';
 
-import { emailsFor, handle, publicKey, RESEND, TOLERANCE_SECONDS, type EmailMode, type Env } from './handler.ts';
+import { goldenCases, GOLDEN_URL, kept } from './golden-english.mjs';
+import {
+  emailsFor,
+  handle,
+  PROFILE_WAIT_MS,
+  publicKey,
+  RESEND,
+  TOLERANCE_SECONDS,
+  type EmailMode,
+  type Env,
+  type Loaders,
+} from './handler.ts';
+import { compileText } from '../_shared/i18n/core/message.ts';
+import { packs, type Pack } from '../_shared/i18n/packs.ts';
 
 // Made-up values only.
 const SECRET_BYTES = 'made-up-hook-secret-0123456789ab';
@@ -27,18 +43,30 @@ const env: Env = { url: URL_, anonKey: 'anon-key', hookSecret: SECRET, resendKey
 type Call = { url: string; init: RequestInit };
 type Sent = { from: string; to: string[]; subject: string; html: string; text: string; key: string; idem: string };
 
-// A fake world: service_status answers `status` (an object, a status code, or 'down'), Resend answers `resend`.
-function world(status: unknown = { email_mode: 'both' }, resend: number | 'down' = 200) {
+// A fake world: service_status answers `status` (an object, a status code, 'down', or 'hang': never, until the
+// caller gives up), Resend answers `resend`, the profiles table answers `profile` (rows, a status code, 'down',
+// 'hang', or 'deaf': never, whatever the caller does).
+function world(status: unknown = { email_mode: 'both' }, resend: number | 'down' = 200, profile: unknown = 404) {
   const calls: Call[] = [];
   const sent: Sent[] = [];
   const logs: string[] = [];
+  const hang = (init: RequestInit) =>
+    new Promise<Response>((_, reject) => init.signal?.addEventListener('abort', () => reject(new Error('aborted'))));
   const fetchFn = (async (input: RequestInfo | URL, init: RequestInit = {}) => {
     const url = String(input);
     calls.push({ url, init });
     if (url === `${URL_}/rest/v1/rpc/service_status`) {
       if (status === 'down') throw new TypeError('network down');
+      if (status === 'hang') return hang(init);
       if (typeof status === 'number') return new Response('{}', { status });
       return new Response(JSON.stringify(status), { status: 200 });
+    }
+    if (url.startsWith(`${URL_}/rest/v1/profiles?`)) {
+      if (profile === 'down') throw new TypeError('network down');
+      if (profile === 'hang') return hang(init);
+      if (profile === 'deaf') return new Promise<Response>(() => {});
+      if (typeof profile === 'number') return new Response('{}', { status: profile });
+      return new Response(JSON.stringify(profile), { status: 200 });
     }
     if (url === RESEND) {
       if (resend === 'down') throw new TypeError('network down');
@@ -488,4 +516,244 @@ test('publicKey: the publishable key first, else the anon key', () => {
   assert.equal(publicKey('{"web":"sb_publishable_web"}', 'anon'), 'sb_publishable_web');
   assert.equal(publicKey('not json', ' anon '), 'anon');
   assert.equal(publicKey(undefined, undefined), '');
+});
+
+// ---------------------------------------------------------------------------------------------------------
+// The person's language (docs/worldwide/DESIGN.md 7.3)
+
+test('English: every kind, mode and shape of call writes exactly what the hook wrote before it knew languages', async () => {
+  const golden = JSON.parse(readFileSync(new URL('./golden-english.json', import.meta.url), 'utf8')) as {
+    case: string;
+    mode: EmailMode;
+    result: unknown;
+  }[];
+  const cases = new Map(goldenCases() as [string, unknown][]);
+  assert.equal(golden.length, cases.size * 3);
+  for (const g of golden) {
+    const built = emailsFor(cases.get(g.case) as Parameters<typeof emailsFor>[0], g.mode, GOLDEN_URL);
+    assert.deepEqual(kept(built), g.result, `${g.case}, ${g.mode}`);
+    if ('emails' in built) for (const mail of built.emails) assert.ok(mail.html.includes('<html lang="en" dir="ltr">'));
+  }
+  // And through the hook itself, with no language anywhere.
+  const w = world({ email_mode: 'both' });
+  await handle(await hook(signup()), env, w.deps);
+  const want = (golden.find((g) => g.case === 'signup' && g.mode === 'both')!.result as { emails: unknown[] }).emails[0];
+  assert.deepEqual(kept({ emails: [{ ...w.sent[0], to: w.sent[0].to[0] }] }).emails[0], want);
+});
+
+// Arabic, made here from the English pack and Arabic CLDR (no translation is visible yet, so the build makes only
+// English): the words of a sign-up and a change of address in made-up Arabic, every other key English, as the build
+// fills a language's gaps. Right to left, with six plural forms.
+const en = (await packs.en()).default;
+const ar: Pack = structuredClone(en);
+(ar as { locale: string }).locale = 'ar';
+(ar as { dir: string }).dir = 'rtl';
+(ar as { format: unknown }).format = JSON.parse(readFileSync(new URL('../../../i18n/data/cldr/ar.json', import.meta.url), 'utf8'));
+const ARABIC: Record<string, string> = {
+  'server.email.code.subject': 'رمز Voltrix الخاص بك: {code}',
+  'server.email.code.heading': 'رمز Voltrix الخاص بك',
+  'server.email.code.worksFor':
+    '{minutes, plural, zero {يعمل # دقيقة} one {يعمل دقيقة واحدة} two {يعمل دقيقتين} few {يعمل # دقائق} many {يعمل # دقيقة} other {يعمل # دقيقة}}.',
+  'server.email.link.worksOnce': 'يعمل الرابط مرة واحدة، لوقت قصير.',
+  'server.email.link.line': '{label}: {url}',
+  'server.email.signUp.codeIntro': 'أدخل هذا الرمز في تطبيق Voltrix لإكمال التسجيل:',
+  'server.email.signUp.older': 'هل تستخدم إصدارًا أقدم من التطبيق؟ <link>أكّد بريدك الإلكتروني هنا</link> بدلًا من ذلك.',
+  'server.email.signUp.olderText': 'هل تستخدم إصدارًا أقدم من التطبيق؟ أكّد بريدك الإلكتروني هنا بدلًا من ذلك: {url}',
+  'server.email.signUp.subject': 'أكّد بريدك الإلكتروني لـ Voltrix',
+  'server.email.signUp.heading': 'أكّد بريدك الإلكتروني',
+  'server.email.signUp.linkIntro': 'افتح هذا الرابط لإكمال التسجيل في Voltrix.',
+  'server.email.signUp.button': 'أكّد بريدك الإلكتروني',
+  'server.email.signUp.ignore': 'إذا لم تسجّل في Voltrix، يمكنك تجاهل هذه الرسالة.',
+  'server.email.newAddress.codeIntro': 'أدخل هذا الرمز في تطبيق Voltrix لتأكيد {email} عنوانًا جديدًا لبريدك:',
+  'server.email.currentAddress.codeIntro': 'أدخل هذا الرمز في تطبيق Voltrix لتأكيد أنك تغيّر بريدك إلى {email}:',
+};
+const KINDS = { code: 'ltr', url: 'ltr', email: 'ltr', label: 'text' } as const;
+const arMessages = [...ar.messages];
+for (const [key, text] of Object.entries(ARABIC)) {
+  const at = ar.keys!.indexOf(key);
+  assert.ok(at >= 0, key);
+  arMessages[at] = compileText(text, KINDS);
+}
+(ar as { messages: unknown }).messages = arMessages;
+const withArabic: Loaders = { ...packs, ar: async () => ({ default: ar }) };
+
+const LRM = '‎';
+const ID = '0b5d6a3e-7c1f-4e2a-9d8b-3f4a5b6c7d8e';
+const SERVICE = 'sb_secret_made_up_never_show';
+const envLang: Env = { ...env, serviceKey: SERVICE };
+const person = (payload: { user?: Record<string, unknown> }, meta: Record<string, unknown> = {}) => ({
+  ...payload,
+  user: { ...payload.user, id: ID, user_metadata: { full_name: 'Tess Trainer', ...meta } },
+});
+const inArabic = { locale: 'ar', formats: null, country: 'EG' };
+const languageOf = (mail: Sent) => /<html lang="([^"]*)" dir="([^"]*)">/.exec(mail.html)?.slice(1).join(' ');
+
+test('a right-to-left language: lang and dir, the code left to right, the address and the links marked', async () => {
+  const w = world({ email_mode: 'both' }, 200, [inArabic]);
+  assert.equal((await handle(await hook(person(signup())), envLang, { ...w.deps, packs: withArabic })).status, 200);
+  const [mail] = w.sent;
+  assert.equal(languageOf(mail), 'ar rtl');
+  assert.equal(mail.subject, `رمز Voltrix الخاص بك: ${LRM}${CODE}${LRM}`);
+  assert.ok(mail.html.includes(`<p dir="ltr" style="margin:0 0 16px;font-size:32px`), 'the code stays left to right');
+  assert.ok(mail.html.includes(`>${CODE}</p>`));
+  assert.ok(mail.text.startsWith('رمز Voltrix الخاص بك\n\nأدخل هذا الرمز في تطبيق Voltrix لإكمال التسجيل:\n\n12345678\n\n'));
+  assert.ok(mail.text.includes(`أكّد بريدك الإلكتروني هنا بدلًا من ذلك: ${LRM}${linkFor(HASH, 'signup')}${LRM}`));
+  assert.ok(
+    mail.html.includes(
+      `هل تستخدم إصدارًا أقدم من التطبيق؟ <a href="${linkFor(HASH, 'signup').replace(/&/g, '&amp;')}" style="color:#2563eb">أكّد بريدك الإلكتروني هنا</a> بدلًا من ذلك.`,
+    ),
+  );
+  assert.ok(mail.text.endsWith('إذا لم تسجّل في Voltrix، يمكنك تجاهل هذه الرسالة.\n'));
+  assert.ok(mail.html.includes('>VOLTRIX</p>'), 'the brand line stays');
+
+  // The new address, a left-to-right argument inside a right-to-left sentence.
+  const change = {
+    user: { email: ME, new_email: NEW },
+    email_data: { email_action_type: 'email_change', token: CODE, token_hash: HASH, token_new: CODE_NEW, token_hash_new: HASH_NEW },
+  };
+  const w2 = world({ email_mode: 'code' }, 200, [inArabic]);
+  await handle(await hook(person(change)), envLang, { ...w2.deps, packs: withArabic });
+  const toNew = w2.sent.find((m) => m.to[0] === NEW)!;
+  const toMe = w2.sent.find((m) => m.to[0] === ME)!;
+  assert.ok(toNew.text.includes(`لتأكيد ${LRM}${NEW}${LRM} عنوانًا جديدًا لبريدك:`));
+  assert.ok(toMe.text.includes(`أنك تغيّر بريدك إلى ${LRM}${NEW}${LRM}:`));
+  assert.ok(toMe.html.includes(`إلى ${LRM}${NEW}${LRM}:</p>`));
+  // A key the language has no words for yet shows in English, in the same email.
+  assert.ok(toMe.text.endsWith('If you didn’t ask for this, sign in to Voltrix and change your password.\n'));
+
+  // The link only: the button and its plain-text line.
+  const w3 = world({ email_mode: 'link' }, 200, [inArabic]);
+  await handle(await hook(person(signup())), envLang, { ...w3.deps, packs: withArabic });
+  assert.equal(w3.sent[0].subject, 'أكّد بريدك الإلكتروني لـ Voltrix');
+  assert.ok(w3.sent[0].text.includes(`أكّد بريدك الإلكتروني: ${LRM}${linkFor(HASH, 'signup')}${LRM}`));
+  assert.ok(w3.sent[0].text.includes('يعمل الرابط مرة واحدة، لوقت قصير.'));
+});
+
+test('a plural: the language’s own form for the minutes, in the digits of the person’s formats', async () => {
+  const cases: [Record<string, unknown>, string][] = [
+    // 10 is "few" in Arabic. Egypt writes Arabic-Indic digits; South Africa, the account's own region when it
+    // has none (DESIGN 4.1), the digits 0 to 9.
+    [inArabic, 'يعمل ١٠ دقائق.'],
+    [{ ...inArabic, country: 'ZA' }, 'يعمل 10 دقائق.'],
+    [{ ...inArabic, formats: { digits: 'latn' } }, 'يعمل 10 دقائق.'],
+    [{ ...inArabic, formats: { digits: 'arab' }, country: 'ZA' }, 'يعمل ١٠ دقائق.'],
+  ];
+  for (const [row, words] of cases) {
+    const w = world({ email_mode: 'code' }, 200, [row]);
+    await handle(await hook(person(signup())), envLang, { ...w.deps, packs: withArabic });
+    assert.ok(w.sent[0].text.includes(words), JSON.stringify(row));
+  }
+  // English keeps "minutes" for ten, in today's digits.
+  const w = world({ email_mode: 'code' }, 200, [{ locale: 'en', formats: { region: 'US', hourCycle: 'h12' }, country: 'US' }]);
+  await handle(await hook(person(signup())), envLang, w.deps);
+  assert.ok(w.sent[0].text.includes('It works for 10 minutes.'));
+  assert.equal(languageOf(w.sent[0]), 'en ltr');
+});
+
+test('the profile: read with the service role key for the user’s id, the new-style key in apikey only', async () => {
+  const w = world({ email_mode: 'both' }, 200, [inArabic]);
+  await handle(await hook(person(signup())), envLang, { ...w.deps, packs: withArabic });
+  const call = w.calls.find((c) => c.url.includes('/rest/v1/profiles?'))!;
+  assert.equal(call.url, `${URL_}/rest/v1/profiles?select=locale,formats,country&id=eq.${ID}`);
+  const headers = new Headers(call.init.headers);
+  assert.equal(headers.get('apikey'), SERVICE);
+  assert.equal(headers.get('authorization'), null);
+  assert.ok(call.init.signal instanceof AbortSignal);
+  // The older service role key (a JWT) goes in both, as PostgREST needs.
+  const w2 = world({ email_mode: 'both' }, 200, [inArabic]);
+  await handle(await hook(person(signup())), { ...envLang, serviceKey: 'eyJ.made.up' }, { ...w2.deps, packs: withArabic });
+  const h2 = new Headers(w2.calls.find((c) => c.url.includes('/rest/v1/profiles?'))!.init.headers);
+  assert.equal(h2.get('apikey'), 'eyJ.made.up');
+  assert.equal(h2.get('authorization'), 'Bearer eyJ.made.up');
+  // The profile's language wins over the metadata's.
+  const w3 = world({ email_mode: 'both' }, 200, [{ locale: 'en', formats: null, country: 'ZA' }]);
+  await handle(await hook(person(signup(), { locale: 'ar' })), envLang, { ...w3.deps, packs: withArabic });
+  assert.equal(languageOf(w3.sent[0]), 'en ltr');
+  // No key, or an id that is not a user's: no read.
+  const noRead: [Env, unknown][] = [
+    [env, person(signup())],
+    [envLang, { ...person(signup()), user: { email: ME, id: 'made-up-user' } }],
+    [envLang, signup()],
+  ];
+  for (const [e, p] of noRead) {
+    const w4 = world({ email_mode: 'both' }, 200, [inArabic]);
+    await handle(await hook(p), e, { ...w4.deps, packs: withArabic });
+    assert.equal(w4.calls.filter((c) => c.url.includes('/rest/v1/profiles')).length, 0);
+    assert.equal(languageOf(w4.sent[0]), 'en ltr');
+  }
+});
+
+test('the profile read timing out: after 1.5 seconds the metadata answers, and the mode is read meanwhile', async () => {
+  assert.equal(PROFILE_WAIT_MS, 1500);
+  for (const profile of ['hang', 'deaf'] as const) {
+    const w = world('hang', 200, profile);
+    const started = Date.now();
+    const res = await handle(await hook(person(signup(), { locale: 'ar' })), envLang, { ...w.deps, packs: withArabic });
+    const took = Date.now() - started;
+    assert.equal(res.status, 200, profile);
+    assert.ok(took >= 1400 && took < 2900, `${profile}: ${took} ms, both reads waited on together`);
+    assert.equal(languageOf(w.sent[0]), 'ar rtl', profile);
+    // service_status hung too: mode both, as when the database can't be reached.
+    assert.ok(w.sent[0].text.includes('/auth/v1/verify'), profile);
+    assert.ok(w.sent[0].subject.includes(CODE), profile);
+  }
+  // Timed out with no language in the metadata: English.
+  const w = world({ email_mode: 'code' }, 200, 'hang');
+  await handle(await hook(person(signup())), envLang, { ...w.deps, packs: withArabic });
+  assert.equal(languageOf(w.sent[0]), 'en ltr');
+});
+
+test('the metadata fallback: when the profile has no language, cannot be read, or is not there', async () => {
+  const profiles: unknown[] = [[{ locale: null, formats: null, country: 'EG' }], 500, 'down', [], [inArabic, inArabic], ['x'], { locale: 'en' }];
+  for (const profile of profiles) {
+    const w = world({ email_mode: 'code' }, 200, profile);
+    await handle(await hook(person(signup(), { locale: 'ar' })), envLang, { ...w.deps, packs: withArabic });
+    assert.equal(languageOf(w.sent[0]), 'ar rtl', JSON.stringify(profile));
+    assert.ok(w.sent[0].text.includes('أدخل هذا الرمز'), JSON.stringify(profile));
+  }
+  // Without a service role key the metadata is all there is.
+  const w = world({ email_mode: 'code' }, 200, [{ locale: 'en' }]);
+  await handle(await hook(person(signup(), { locale: 'ar' })), env, { ...w.deps, packs: withArabic });
+  assert.equal(languageOf(w.sent[0]), 'ar rtl');
+});
+
+test('English otherwise: no language, one not shown here, a malformed one, or a pack that fails', async () => {
+  for (const locale of [null, 'en', 'xx', 'de', 'ar-XB', 'en-XA', 'AR', 'ar_EG', '', 7, 'zh-Hant-TW-x-long']) {
+    const w = world({ email_mode: 'both' }, 200, [{ locale, formats: null, country: 'ZA' }]);
+    await handle(await hook(person(signup(), { locale })), envLang, { ...w.deps, packs: withArabic });
+    assert.equal(languageOf(w.sent[0]), 'en ltr', String(locale));
+    assert.equal(w.sent[0].subject, `Your Voltrix code: ${CODE}`, String(locale));
+    assert.ok(w.sent[0].text.includes('It works for 10 minutes.'), String(locale));
+  }
+  // A pack that fails to load, or lacks a key the emails use: English, and the log names neither the person nor
+  // the language.
+  const missing: Pack = structuredClone(ar);
+  (missing as { keys: unknown }).keys = ar.keys!.filter((k) => k !== 'server.email.signUp.ignore');
+  (missing as { messages: unknown }).messages = ar.messages.filter((_, i) => ar.keys![i] !== 'server.email.signUp.ignore');
+  const broken: Loaders[] = [
+    { ...packs, ar: async () => Promise.reject(new Error('no file')) },
+    { ...packs, ar: async () => ({ default: missing }) },
+  ];
+  for (const loaders of broken) {
+    const w = world({ email_mode: 'both' }, 200, [inArabic]);
+    const res = await handle(await hook(person(signup())), envLang, { ...w.deps, packs: loaders });
+    assert.equal(res.status, 200);
+    assert.equal(languageOf(w.sent[0]), 'en ltr');
+    const logs = w.logs.join('\n');
+    assert.ok(!/\bar\b|Arabic|EG|tess|Tess/.test(logs), logs);
+  }
+});
+
+test('nothing about the person or their language in the logs, in any language', async () => {
+  const lines: string[] = [];
+  for (const profile of [[inArabic], 'hang', 500]) {
+    const w = world({ email_mode: 'both' }, 200, profile);
+    await handle(await hook(person(signup(), { locale: 'ar' })), envLang, { ...w.deps, packs: withArabic });
+    lines.push(...w.logs);
+  }
+  const all = lines.join('\n');
+  assert.ok(lines.length >= 3);
+  for (const secret of [ME, CODE, HASH, ID, SERVICE, 'Tess', 'tess', REDIRECT, ' ar', 'EG', 'locale', 'رمز']) {
+    assert.ok(!all.includes(secret), `the logs show ${secret}`);
+  }
 });

@@ -2998,6 +2998,42 @@
   },
   {
     "app": "coach",
+    "screen": "blocks-sign-up-refused",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Already have an account? Sign in\"",
+    "after": "- button \"⁨Already have an account?⁩ ⁨Sign in⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-sign-up-refused",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Already have an account? Sign in",
+    "after": "⁨Already have an account?⁩ ⁨Sign in⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-sign-up-refused",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "- button \"Already have an account? Sign in\"",
+    "after": "- button \"⁨Already have an account?⁩ ⁨Sign in⁩\"",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-sign-up-refused",
+    "key": "shared.blocks.textLink.lead, shared.blocks.textLink.spoken",
+    "before": "Already have an account? Sign in",
+    "after": "⁨Already have an account?⁩ ⁨Sign in⁩",
+    "why": "A text link with a lead (\"New here? Create an account\", components/ui.tsx TextLink) is one message for what it shows, {lead} <link>{label}</link>, and one for what it says, {lead} {label}, both parts text arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
     "screen": "",
     "key": "shared.blocks.stat.spoken",
     "before": "1234",

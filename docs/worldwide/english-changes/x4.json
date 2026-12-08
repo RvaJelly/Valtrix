@@ -1,0 +1,2810 @@
+[
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.block.row",
+    "before": "Block ليلى حسن",
+    "after": "Block ⁨ليلى حسن⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.block.row",
+    "before": "Block Lerato Dlamini",
+    "after": "Block ⁨Lerato Dlamini⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.report.anonymousContent",
+    "before": "Lerato won’t know who reported it.",
+    "after": "⁨Lerato⁩ won’t know who reported it.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "shared.social.block.row",
+    "before": "Block Lerato",
+    "after": "Block ⁨Lerato⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.block.row",
+    "before": "Block Lerato Dlamini",
+    "after": "Block ⁨Lerato Dlamini⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.owner.suspend",
+    "before": "Suspend Lerato Dlamini…",
+    "after": "Suspend ⁨Lerato Dlamini⁩…",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-menu-block",
+    "key": "shared.social.block.row",
+    "before": "Block Johan van Wyk",
+    "after": "Block ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-menu-block",
+    "key": "shared.social.block.title",
+    "before": "Block Johan van Wyk?",
+    "after": "Block ⁨Johan van Wyk⁩?",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-menu-block",
+    "key": "shared.social.block.messagePosts",
+    "before": "Johan van Wyk won’t be told.",
+    "after": "⁨Johan van Wyk⁩ won’t be told.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-menu-owner",
+    "key": "shared.social.block.row",
+    "before": "Block Johan van Wyk",
+    "after": "Block ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-menu-owner",
+    "key": "shared.social.owner.suspend",
+    "before": "Suspend Johan van Wyk…",
+    "after": "Suspend ⁨Johan van Wyk⁩…",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-story-block",
+    "key": "shared.social.block.row",
+    "before": "Block Johan van Wyk",
+    "after": "Block ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-story-block",
+    "key": "shared.social.block.title",
+    "before": "Block Johan van Wyk?",
+    "after": "Block ⁨Johan van Wyk⁩?",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-story-block",
+    "key": "shared.social.block.messagePosts",
+    "before": "Johan van Wyk won’t be told.",
+    "after": "⁨Johan van Wyk⁩ won’t be told.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "shared.social.report.anonymousContent",
+    "before": "Johan won’t know who reported it.",
+    "after": "⁨Johan⁩ won’t know who reported it.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-thanks",
+    "key": "shared.social.block.row",
+    "before": "Block Johan",
+    "after": "Block ⁨Johan⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-urgent",
+    "key": "shared.social.report.emergency",
+    "before": "In South Africa, call 10111 or 112.",
+    "after": "In South Africa, call ⁦10111⁩ or ⁦112⁩.",
+    "why": "The same words. The phone numbers and the web address are now ltr arguments of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so they read left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-urgent",
+    "key": "shared.social.block.row",
+    "before": "Block Johan",
+    "after": "Block ⁨Johan⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.report.emergency",
+    "before": "In South Africa, call 10111 or 112.",
+    "after": "In South Africa, call ⁦10111⁩ or ⁦112⁩.",
+    "why": "The same words. The phone numbers and the web address are now ltr arguments of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so they read left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.report.helpline",
+    "before": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at findahelpline.com.",
+    "after": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at ⁦findahelpline.com⁩.",
+    "why": "The same words. The phone numbers and the web address are now ltr arguments of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so they read left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.report.helpline",
+    "before": "In South Africa, SADAG’s Suicide Crisis Helpline is free on 0800 567 567, any time.",
+    "after": "In South Africa, SADAG’s Suicide Crisis Helpline is free on ⁦0800 567 567⁩, any time.",
+    "why": "The same words. The phone numbers and the web address are now ltr arguments of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so they read left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.block.row",
+    "before": "Block Johan",
+    "after": "Block ⁨Johan⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-elsewhere",
+    "key": "shared.social.report.helpline",
+    "before": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at findahelpline.com.",
+    "after": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at ⁦findahelpline.com⁩.",
+    "why": "The same words. The phone numbers and the web address are now ltr arguments of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so they read left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-elsewhere",
+    "key": "shared.social.block.row",
+    "before": "Block Johan",
+    "after": "Block ⁨Johan⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-failed",
+    "key": "shared.social.report.anonymousContent",
+    "before": "Johan won’t know who reported it.",
+    "after": "⁨Johan⁩ won’t know who reported it.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-refused",
+    "key": "shared.social.report.anonymousContent",
+    "before": "Johan won’t know who reported it.",
+    "after": "⁨Johan⁩ won’t know who reported it.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-block",
+    "key": "shared.social.block.row",
+    "before": "Block Johan",
+    "after": "Block ⁨Johan⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-block",
+    "key": "shared.social.block.title",
+    "before": "Block Johan?",
+    "after": "Block ⁨Johan⁩?",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-block",
+    "key": "shared.social.block.message",
+    "before": "Johan won’t be told.",
+    "after": "⁨Johan⁩ won’t be told.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-story",
+    "key": "shared.social.block.row",
+    "before": "Block Johan",
+    "after": "Block ⁨Johan⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-menu",
+    "key": "shared.social.person.report",
+    "before": "Report Sipho",
+    "after": "Report ⁨Sipho⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-report",
+    "key": "shared.social.report.titlePerson",
+    "before": "REPORT SIPHO",
+    "after": "REPORT ⁨SIPHO⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-report",
+    "key": "shared.social.report.anonymousPerson",
+    "before": "Sipho won’t know who reported them.",
+    "after": "⁨Sipho⁩ won’t know who reported them.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-report",
+    "key": "shared.social.report.titlePerson",
+    "before": "Report Sipho",
+    "after": "Report ⁨Sipho⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-thanks",
+    "key": "shared.social.block.row",
+    "before": "Block Sipho",
+    "after": "Block ⁨Sipho⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-owner",
+    "key": "shared.social.report.titlePerson",
+    "before": "Report Sipho",
+    "after": "Report ⁨Sipho⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-not-ready",
+    "key": "shared.social.report.titlePerson",
+    "before": "REPORT SIPHO",
+    "after": "REPORT ⁨SIPHO⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-not-ready",
+    "key": "shared.social.report.anonymousPerson",
+    "before": "Sipho won’t know who reported them.",
+    "after": "⁨Sipho⁩ won’t know who reported them.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-not-ready",
+    "key": "shared.social.report.titlePerson",
+    "before": "Report Sipho",
+    "after": "Report ⁨Sipho⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.noName",
+    "before": "VM Voltrix",
+    "after": "VM Member",
+    "why": "Under the circle of someone with no name in the row of stories, the label was the first word of “Voltrix member” (“Voltrix”); it is now a word of its own, “Member” (shared.social.stories.noName, at most 10 letters in a translation), and the circle’s spoken label still says “Voltrix member’s story” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.storyNew",
+    "before": "Johan van Wyk's story, new",
+    "after": "⁨Johan van Wyk⁩'s story, new",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.storyNew",
+    "before": "Sipho Ndlovu's story, new",
+    "after": "⁨Sipho Ndlovu⁩'s story, new",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.story",
+    "before": "ليلى حسن's story",
+    "after": "⁨ليلى حسن⁩'s story",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.noName",
+    "before": "VM\nVoltrix\nJV",
+    "after": "VM\nMember\nJV",
+    "why": "Under the circle of someone with no name in the row of stories, the label was the first word of “Voltrix member” (“Voltrix”); it is now a word of its own, “Member” (shared.social.stories.noName, at most 10 letters in a translation), and the circle’s spoken label still says “Voltrix member’s story” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Sipho Ndlovu",
+    "after": "Send to ⁨Sipho Ndlovu⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Lerato Dlamini",
+    "after": "Send to ⁨Lerato Dlamini⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to ليلى حسن",
+    "after": "Send to ⁨ليلى حسن⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-sent",
+    "key": "shared.social.share.sentTo",
+    "before": "Sent to Sipho Ndlovu",
+    "after": "Sent to ⁨Sipho Ndlovu⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-sent",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Lerato Dlamini",
+    "after": "Send to ⁨Lerato Dlamini⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-sent",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to ليلى حسن",
+    "after": "Send to ⁨ليلى حسن⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-refused",
+    "key": "shared.social.share.refused",
+    "before": "Couldn’t send it. Check your internet and try again.",
+    "after": "This reel can’t be shared.",
+    "why": "A bug fix. When the database refuses to share a reel (send_reel_check raises “This reel can’t be shared”), the share sheet now says so. Before, it tested `e instanceof Error && /can.t be shared/.test(e.message)`, but supabase-js hands over PostgREST’s errors as plain objects, not Errors, so the test never matched and the general sentence showed. It now finds the refusal by its key through the error map (errors.server.reelCantShared), never by its English (design-worldwide 7.9).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-refused",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Sipho Ndlovu",
+    "after": "Send to ⁨Sipho Ndlovu⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-refused",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Lerato Dlamini",
+    "after": "Send to ⁨Lerato Dlamini⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-refused",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to ليلى حسن",
+    "after": "Send to ⁨ليلى حسن⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Sipho Ndlovu",
+    "after": "Send to ⁨Sipho Ndlovu⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Lerato Dlamini",
+    "after": "Send to ⁨Lerato Dlamini⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to ليلى حسن",
+    "after": "Send to ⁨ليلى حسن⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-copied",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Sipho Ndlovu",
+    "after": "Send to ⁨Sipho Ndlovu⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-copied",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Lerato Dlamini",
+    "after": "Send to ⁨Lerato Dlamini⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-copied",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to ليلى حسن",
+    "after": "Send to ⁨ليلى حسن⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-copy-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Sipho Ndlovu",
+    "after": "Send to ⁨Sipho Ndlovu⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-copy-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Lerato Dlamini",
+    "after": "Send to ⁨Lerato Dlamini⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-copy-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to ليلى حسن",
+    "after": "Send to ⁨ليلى حسن⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home",
+    "key": "shared.social.stories.storyNew",
+    "before": "Thandi Mokoena's story, new",
+    "after": "⁨Thandi Mokoena⁩'s story, new",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "call",
+    "key": "shared.social.stories.storyNew",
+    "before": "Thandi Mokoena's story, new",
+    "after": "⁨Thandi Mokoena⁩'s story, new",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home-no-language-columns",
+    "key": "shared.social.stories.storyNew",
+    "before": "Thandi Mokoena's story, new",
+    "after": "⁨Thandi Mokoena⁩'s story, new",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter-one",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-unsent",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.block.row",
+    "before": "Block ليلى حسن",
+    "after": "Block ⁨ليلى حسن⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-options",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-delete",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-block",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.report.anonymousContent",
+    "before": "Lerato won’t know who reported it.",
+    "after": "⁨Lerato⁩ won’t know who reported it.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-report",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "shared.social.block.row",
+    "before": "Block Lerato",
+    "after": "Block ⁨Lerato⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-reported",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-menu-block",
+    "key": "shared.social.block.row",
+    "before": "Block Thandi Mokoena",
+    "after": "Block ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-menu-block",
+    "key": "shared.social.block.title",
+    "before": "Block Thandi Mokoena?",
+    "after": "Block ⁨Thandi Mokoena⁩?",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-menu-block",
+    "key": "shared.social.block.messagePosts",
+    "before": "Thandi Mokoena won’t be told.",
+    "after": "⁨Thandi Mokoena⁩ won’t be told.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.block.row",
+    "before": "Block Lerato Dlamini",
+    "after": "Block ⁨Lerato Dlamini⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.owner.suspend",
+    "before": "Suspend Lerato Dlamini…",
+    "after": "Suspend ⁨Lerato Dlamini⁩…",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for Thandi Mokoena's comment",
+    "after": "Options for ⁨Thandi Mokoena⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for Sipho Ndlovu's comment",
+    "after": "Options for ⁨Sipho Ndlovu⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for ليلى حسن's comment",
+    "after": "Options for ⁨ليلى حسن⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for Lerato Dlamini's comment",
+    "after": "Options for ⁨Lerato Dlamini⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-owner",
+    "key": "shared.social.comments.options",
+    "before": "Options for Johan van Wyk's comment",
+    "after": "Options for ⁨Johan van Wyk⁩'s comment",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-menu-owner",
+    "key": "shared.social.block.row",
+    "before": "Block Thandi Mokoena",
+    "after": "Block ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-menu-owner",
+    "key": "shared.social.owner.suspend",
+    "before": "Suspend Thandi Mokoena…",
+    "after": "Suspend ⁨Thandi Mokoena⁩…",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-story-block",
+    "key": "shared.social.block.row",
+    "before": "Block Thandi Mokoena",
+    "after": "Block ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-story-block",
+    "key": "shared.social.block.title",
+    "before": "Block Thandi Mokoena?",
+    "after": "Block ⁨Thandi Mokoena⁩?",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-story-block",
+    "key": "shared.social.block.messagePosts",
+    "before": "Thandi Mokoena won’t be told.",
+    "after": "⁨Thandi Mokoena⁩ won’t be told.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-thanks",
+    "key": "shared.social.block.row",
+    "before": "Block Thandi",
+    "after": "Block ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "shared.social.report.anonymousContent",
+    "before": "Thandi won’t know who reported it.",
+    "after": "⁨Thandi⁩ won’t know who reported it.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-urgent",
+    "key": "shared.social.report.emergency",
+    "before": "In South Africa, call 10111 or 112.",
+    "after": "In South Africa, call ⁦10111⁩ or ⁦112⁩.",
+    "why": "The same words. The phone numbers and the web address are now ltr arguments of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so they read left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-urgent",
+    "key": "shared.social.block.row",
+    "before": "Block Thandi",
+    "after": "Block ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.report.emergency",
+    "before": "In South Africa, call 10111 or 112.",
+    "after": "In South Africa, call ⁦10111⁩ or ⁦112⁩.",
+    "why": "The same words. The phone numbers and the web address are now ltr arguments of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so they read left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.report.helpline",
+    "before": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at findahelpline.com.",
+    "after": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at ⁦findahelpline.com⁩.",
+    "why": "The same words. The phone numbers and the web address are now ltr arguments of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so they read left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.report.helpline",
+    "before": "In South Africa, SADAG’s Suicide Crisis Helpline is free on 0800 567 567, any time.",
+    "after": "In South Africa, SADAG’s Suicide Crisis Helpline is free on ⁦0800 567 567⁩, any time.",
+    "why": "The same words. The phone numbers and the web address are now ltr arguments of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so they read left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.block.row",
+    "before": "Block Thandi",
+    "after": "Block ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-elsewhere",
+    "key": "shared.social.report.helpline",
+    "before": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at findahelpline.com.",
+    "after": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at ⁦findahelpline.com⁩.",
+    "why": "The same words. The phone numbers and the web address are now ltr arguments of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so they read left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-elsewhere",
+    "key": "shared.social.block.row",
+    "before": "Block Thandi",
+    "after": "Block ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-failed",
+    "key": "shared.social.report.anonymousContent",
+    "before": "Thandi won’t know who reported it.",
+    "after": "⁨Thandi⁩ won’t know who reported it.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-refused",
+    "key": "shared.social.report.anonymousContent",
+    "before": "Thandi won’t know who reported it.",
+    "after": "⁨Thandi⁩ won’t know who reported it.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-block",
+    "key": "shared.social.block.row",
+    "before": "Block Thandi",
+    "after": "Block ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-block",
+    "key": "shared.social.block.title",
+    "before": "Block Thandi?",
+    "after": "Block ⁨Thandi⁩?",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-block",
+    "key": "shared.social.block.message",
+    "before": "Thandi won’t be told.",
+    "after": "⁨Thandi⁩ won’t be told.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-story",
+    "key": "shared.social.block.row",
+    "before": "Block Thandi",
+    "after": "Block ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-menu",
+    "key": "shared.social.person.report",
+    "before": "Report Thandi",
+    "after": "Report ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-report",
+    "key": "shared.social.report.titlePerson",
+    "before": "REPORT THANDI",
+    "after": "REPORT ⁨THANDI⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-report",
+    "key": "shared.social.report.anonymousPerson",
+    "before": "Thandi won’t know who reported them.",
+    "after": "⁨Thandi⁩ won’t know who reported them.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-report",
+    "key": "shared.social.report.titlePerson",
+    "before": "Report Thandi",
+    "after": "Report ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-thanks",
+    "key": "shared.social.block.row",
+    "before": "Block Thandi",
+    "after": "Block ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-owner",
+    "key": "shared.social.report.titlePerson",
+    "before": "Report Thandi",
+    "after": "Report ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-not-ready",
+    "key": "shared.social.report.titlePerson",
+    "before": "REPORT THANDI",
+    "after": "REPORT ⁨THANDI⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-not-ready",
+    "key": "shared.social.report.anonymousPerson",
+    "before": "Thandi won’t know who reported them.",
+    "after": "⁨Thandi⁩ won’t know who reported them.",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-not-ready",
+    "key": "shared.social.report.titlePerson",
+    "before": "Report Thandi",
+    "after": "Report ⁨Thandi⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.noName",
+    "before": "VM Voltrix",
+    "after": "VM Member",
+    "why": "Under the circle of someone with no name in the row of stories, the label was the first word of “Voltrix member” (“Voltrix”); it is now a word of its own, “Member” (shared.social.stories.noName, at most 10 letters in a translation), and the circle’s spoken label still says “Voltrix member’s story” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.storyNew",
+    "before": "Thandi Mokoena's story, new",
+    "after": "⁨Thandi Mokoena⁩'s story, new",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.storyNew",
+    "before": "Johan van Wyk's story, new",
+    "after": "⁨Johan van Wyk⁩'s story, new",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.story",
+    "before": "ليلى حسن's story",
+    "after": "⁨ليلى حسن⁩'s story",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.noName",
+    "before": "VM\nVoltrix\nTM",
+    "after": "VM\nMember\nTM",
+    "why": "Under the circle of someone with no name in the row of stories, the label was the first word of “Voltrix member” (“Voltrix”); it is now a word of its own, “Member” (shared.social.stories.noName, at most 10 letters in a translation), and the circle’s spoken label still says “Voltrix member’s story” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Thandi Mokoena",
+    "after": "Send to ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Johan van Wyk",
+    "after": "Send to ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Your trainer",
+    "after": "Send to your trainer",
+    "why": "The spoken label of the Send button beside a chat with a trainer who has no name read the server’s stand-in as if it were a name (“Send to Your trainer”); it is now a sentence of its own, “Send to your trainer” (and “Send to your client” for a client with no name), design-worldwide 7.8.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-sent",
+    "key": "shared.social.share.sentTo",
+    "before": "Sent to Thandi Mokoena",
+    "after": "Sent to ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-sent",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Johan van Wyk",
+    "after": "Send to ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-sent",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Your trainer",
+    "after": "Send to your trainer",
+    "why": "The spoken label of the Send button beside a chat with a trainer who has no name read the server’s stand-in as if it were a name (“Send to Your trainer”); it is now a sentence of its own, “Send to your trainer” (and “Send to your client” for a client with no name), design-worldwide 7.8.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-refused",
+    "key": "shared.social.share.refused",
+    "before": "Couldn’t send it. Check your internet and try again.",
+    "after": "This reel can’t be shared.",
+    "why": "A bug fix. When the database refuses to share a reel (send_reel_check raises “This reel can’t be shared”), the share sheet now says so. Before, it tested `e instanceof Error && /can.t be shared/.test(e.message)`, but supabase-js hands over PostgREST’s errors as plain objects, not Errors, so the test never matched and the general sentence showed. It now finds the refusal by its key through the error map (errors.server.reelCantShared), never by its English (design-worldwide 7.9).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-refused",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Thandi Mokoena",
+    "after": "Send to ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-refused",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Johan van Wyk",
+    "after": "Send to ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-refused",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Your trainer",
+    "after": "Send to your trainer",
+    "why": "The spoken label of the Send button beside a chat with a trainer who has no name read the server’s stand-in as if it were a name (“Send to Your trainer”); it is now a sentence of its own, “Send to your trainer” (and “Send to your client” for a client with no name), design-worldwide 7.8.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Thandi Mokoena",
+    "after": "Send to ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Johan van Wyk",
+    "after": "Send to ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Your trainer",
+    "after": "Send to your trainer",
+    "why": "The spoken label of the Send button beside a chat with a trainer who has no name read the server’s stand-in as if it were a name (“Send to Your trainer”); it is now a sentence of its own, “Send to your trainer” (and “Send to your client” for a client with no name), design-worldwide 7.8.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-copied",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Thandi Mokoena",
+    "after": "Send to ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-copied",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Johan van Wyk",
+    "after": "Send to ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-copied",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Your trainer",
+    "after": "Send to your trainer",
+    "why": "The spoken label of the Send button beside a chat with a trainer who has no name read the server’s stand-in as if it were a name (“Send to Your trainer”); it is now a sentence of its own, “Send to your trainer” (and “Send to your client” for a client with no name), design-worldwide 7.8.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-copy-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Thandi Mokoena",
+    "after": "Send to ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-copy-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Johan van Wyk",
+    "after": "Send to ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) as it does every name (design-worldwide 1.7), so a name in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-copy-failed",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Your trainer",
+    "after": "Send to your trainer",
+    "why": "The spoken label of the Send button beside a chat with a trainer who has no name read the server’s stand-in as if it were a name (“Send to Your trainer”); it is now a sentence of its own, “Send to your trainer” (and “Send to your client” for a client with no name), design-worldwide 7.8.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "“N characters left” drawn from three pieces",
+    "after": "the same words drawn as one message",
+    "why": "The counter under the comment box is now one plural message (it was the number, the word and “left” as separate pieces of one Text): the same words, and a few pixels of the counter move (4 at 360 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-story",
+    "key": "shared.social.report.thanks.message",
+    "before": "the thanks drawn from two pieces",
+    "after": "the same words drawn as one message",
+    "why": "The thanks after reporting a story is now one message (it was the first sentence and “ You won’t see this story again.” as two pieces of one Text): the same words, and a few pixels of that line move (5 or 6).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.report.helpline",
+    "before": "“Find a helpline” beside the words, which wrap in a narrow column (360 px)",
+    "after": "“Find a helpline” under the words (360 px)",
+    "why": "The helpline notice lets its “Find a helpline” button go under the words when the two do not fit side by side (its style is now flexWrap: wrap; the Notice in ui.tsx, not this package’s, cannot shrink the button). At 360 px that happens in English too, beside the long “findahelpline.com”: the button sits under the words instead of squeezing them into a narrow column, and the page is 53 px shorter (833 to 780). The same words; at 390 and 1280 px nothing moves.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "“N characters left” drawn from three pieces",
+    "after": "the same words drawn as one message",
+    "why": "The counter under the comment box is now one plural message (it was the number, the word and “left” as separate pieces of one Text): the same words, and a few pixels of the counter move (4 at 360 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-story",
+    "key": "shared.social.report.thanks.message",
+    "before": "the thanks drawn from two pieces",
+    "after": "the same words drawn as one message",
+    "why": "The thanks after reporting a story is now one message (it was the first sentence and “ You won’t see this story again.” as two pieces of one Text): the same words, and a few pixels of that line move (5 or 6).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.report.helpline",
+    "before": "“Find a helpline” beside the words, which wrap in a narrow column (360 px)",
+    "after": "“Find a helpline” under the words (360 px)",
+    "why": "The helpline notice lets its “Find a helpline” button go under the words when the two do not fit side by side (its style is now flexWrap: wrap; the Notice in ui.tsx, not this package’s, cannot shrink the button). At 360 px that happens in English too, beside the long “findahelpline.com”: the button sits under the words instead of squeezing them into a narrow column, and the page is 53 px shorter (833 to 780). The same words; at 390 and 1280 px nothing moves.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.childSafety",
+    "before": "A child at risk",
+    "after": "A child at risk",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.intimateImage",
+    "before": "An intimate image shared without consent",
+    "after": "An intimate image shared without consent",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.threat",
+    "before": "A threat of violence",
+    "after": "A threat of violence",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.selfHarm",
+    "before": "Self-harm or suicide",
+    "after": "Self-harm or suicide",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.nudity",
+    "before": "Nudity or sexual content",
+    "after": "Nudity or sexual content",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.hate",
+    "before": "Hate",
+    "after": "Hate",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.harassment",
+    "before": "Harassment or stalking",
+    "after": "Harassment or stalking",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.falseClaims",
+    "before": "False and damaging claims",
+    "after": "False and damaging claims",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.copyright",
+    "before": "Copyright or music",
+    "after": "Copyright or music",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.dangerous",
+    "before": "A dangerous challenge or substance",
+    "after": "A dangerous challenge or substance",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.impersonation",
+    "before": "Pretending to be someone",
+    "after": "Pretending to be someone",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.scam",
+    "before": "A scam",
+    "after": "A scam",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.underage",
+    "before": "Under 18",
+    "after": "Under 18",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.spam",
+    "before": "Spam",
+    "after": "Spam",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-report",
+    "key": "content.reportReasons.inappropriate",
+    "before": "Inappropriate behaviour",
+    "after": "Inappropriate behaviour",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "content.reportReasons.other",
+    "before": "Something else",
+    "after": "Something else",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-not-ready",
+    "key": "shared.social.report.notReady",
+    "before": "That isn’t ready yet. Try again later.",
+    "after": "That isn’t ready yet. Try again later.",
+    "why": "The same English as before: NOT_READY in lib/owner.ts (not this package’s, left unchanged), which the report form showed when a database has no report_person; now its own key, shown through SocialError.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share",
+    "key": "shared.social.person.yourTrainer",
+    "before": "Your trainer",
+    "after": "Your trainer",
+    "why": "The same English as before: the server’s stand-in for a trainer with no name (my_chats.other_name, call_payload), which the share sheet and the … menu of a chat or a call showed as the name; now its own key, so it is translated (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share",
+    "key": "shared.social.person.client",
+    "before": "Client",
+    "after": "Client",
+    "why": "The same English as before: the server’s stand-in for a client with no name (my_chats.other_name, call_payload), which the share sheet and the … menu of a chat or a call showed as the name; now its own key, so it is translated (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.story",
+    "before": "Voltrix member's story",
+    "after": "Voltrix member's story",
+    "why": "The same words as before, `${name}'s story` with lib/posts.ts authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-stories",
+    "key": "shared.social.stories.storyNew",
+    "before": "Voltrix member's story, new",
+    "after": "Voltrix member's story, new",
+    "why": "The same words as before, `${name}'s story${unseen ? ', new' : ''}` with lib/posts.ts authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member's comment",
+    "why": "The same words as before, `Options for ${name}'s comment` with authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments",
+    "key": "shared.social.seeProfile",
+    "before": "See Voltrix member's profile",
+    "after": "See Voltrix member's profile",
+    "why": "The same words as before, `See ${name}'s profile` with authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "12 letters left",
+    "after": "12 letters left",
+    "why": "The same words as before, `{remaining} {remaining === 1 ? 'letter' : 'letters'} left`; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-menu-owner",
+    "key": "shared.social.owner.suspend",
+    "before": "Suspend Voltrix member…",
+    "after": "Suspend Voltrix member…",
+    "why": "The same words as before, `Suspend ${name}…` with authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-menu-block",
+    "key": "shared.social.block.messagePosts",
+    "before": "You won’t see each other’s stories or reels. Voltrix member won’t be told. You can unblock them in Settings.",
+    "after": "You won’t see each other’s stories or reels. Voltrix member won’t be told. You can unblock them in Settings.",
+    "why": "The same words as before, with authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "shared.social.report.titleContent",
+    "before": "Report this reel",
+    "after": "Report this reel",
+    "why": "The same words as before, `Report this ${target.kind}` for a reel, a story or a comment; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-thanks",
+    "key": "shared.social.report.thanks.message",
+    "before": "We look first at reports about children, self-harm, intimate images and threats. You won’t see this reel again.",
+    "after": "We look first at reports about children, self-harm, intimate images and threats. You won’t see this reel again.",
+    "why": "The same words as before, the first sentence and, except after reporting a person, ` You won’t see this ${target.kind} again.`; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-urgent",
+    "key": "shared.social.report.emergency",
+    "before": "If someone is in danger right now, call your local emergency number. In South Africa, call 10111 or 112.",
+    "after": "If someone is in danger right now, call your local emergency number. In South Africa, call 10111 or 112.",
+    "why": "The same words as before, the first sentence and, on a phone set to South African time, “ In South Africa, call 10111 or 112.”; the two numbers are now ltr arguments; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.report.helpline",
+    "before": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at findahelpline.com. In South Africa, SADAG’s Suicide Crisis Helpline is free on 0800 567 567, any time.",
+    "after": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at findahelpline.com. In South Africa, SADAG’s Suicide Crisis Helpline is free on 0800 567 567, any time.",
+    "why": "The same words as before, the first sentence and, on a phone set to South African time, the SADAG sentence; the web address and the phone number are now ltr arguments; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-block",
+    "key": "shared.social.block.done",
+    "before": "Voltrix is blocked",
+    "after": "Voltrix member is blocked",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-block",
+    "key": "shared.social.block.message",
+    "before": "You won’t see each other’s stories, reels or comments. Voltrix won’t be told. You can unblock them in Settings.",
+    "after": "You won’t see each other’s stories, reels or comments. Voltrix member won’t be told. You can unblock them in Settings.",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-block",
+    "key": "shared.social.block.title",
+    "before": "Block Voltrix?",
+    "after": "Block Voltrix member?",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-block",
+    "key": "shared.social.block.row",
+    "before": "Block Voltrix",
+    "after": "Block Voltrix member",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-menu",
+    "key": "shared.social.person.report",
+    "before": "Report Your",
+    "after": "Report your trainer",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-report",
+    "key": "shared.social.report.titlePerson",
+    "before": "Report They",
+    "after": "Report Voltrix member",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-person-report",
+    "key": "shared.social.report.anonymousPerson",
+    "before": "They won’t know who reported them.",
+    "after": "Voltrix member won’t know who reported them.",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report",
+    "key": "shared.social.report.anonymousContent",
+    "before": "Voltrix won’t know who reported it.",
+    "after": "Voltrix member won’t know who reported it.",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Your trainer",
+    "after": "Send to your trainer",
+    "why": "The spoken label of the Send button beside a chat with a trainer who has no name read the server’s stand-in as if it were a name (“Send to Your trainer”); it is now a sentence of its own, “Send to your trainer” (and “Send to your client” for a client with no name), design-worldwide 7.8.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-share-sent",
+    "key": "shared.social.share.sentTo",
+    "before": "Sent to Your trainer",
+    "after": "Sent to your trainer",
+    "why": "The spoken label of the Send button beside a chat with a trainer who has no name read the server’s stand-in as if it were a name (“Send to Your trainer”); it is now a sentence of its own, “Send to your trainer” (and “Send to your client” for a client with no name), design-worldwide 7.8.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.childSafety",
+    "before": "A child at risk",
+    "after": "A child at risk",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.intimateImage",
+    "before": "An intimate image shared without consent",
+    "after": "An intimate image shared without consent",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.threat",
+    "before": "A threat of violence",
+    "after": "A threat of violence",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.selfHarm",
+    "before": "Self-harm or suicide",
+    "after": "Self-harm or suicide",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.nudity",
+    "before": "Nudity or sexual content",
+    "after": "Nudity or sexual content",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.hate",
+    "before": "Hate",
+    "after": "Hate",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.harassment",
+    "before": "Harassment or stalking",
+    "after": "Harassment or stalking",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.falseClaims",
+    "before": "False and damaging claims",
+    "after": "False and damaging claims",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.copyright",
+    "before": "Copyright or music",
+    "after": "Copyright or music",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.dangerous",
+    "before": "A dangerous challenge or substance",
+    "after": "A dangerous challenge or substance",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.impersonation",
+    "before": "Pretending to be someone",
+    "after": "Pretending to be someone",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.scam",
+    "before": "A scam",
+    "after": "A scam",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.underage",
+    "before": "Under 18",
+    "after": "Under 18",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.spam",
+    "before": "Spam",
+    "after": "Spam",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-report",
+    "key": "content.reportReasons.inappropriate",
+    "before": "Inappropriate behaviour",
+    "after": "Inappropriate behaviour",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "content.reportReasons.other",
+    "before": "Something else",
+    "after": "Something else",
+    "why": "The same English as before: the reason’s label in REPORT_REASONS (lib/owner-rules.ts, not this package’s and left unchanged), now shown from its own key by the reason’s code (design-worldwide 7.7).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-not-ready",
+    "key": "shared.social.report.notReady",
+    "before": "That isn’t ready yet. Try again later.",
+    "after": "That isn’t ready yet. Try again later.",
+    "why": "The same English as before: NOT_READY in lib/owner.ts (not this package’s, left unchanged), which the report form showed when a database has no report_person; now its own key, shown through SocialError.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share",
+    "key": "shared.social.person.yourTrainer",
+    "before": "Your trainer",
+    "after": "Your trainer",
+    "why": "The same English as before: the server’s stand-in for a trainer with no name (my_chats.other_name, call_payload), which the share sheet and the … menu of a chat or a call showed as the name; now its own key, so it is translated (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share",
+    "key": "shared.social.person.client",
+    "before": "Client",
+    "after": "Client",
+    "why": "The same English as before: the server’s stand-in for a client with no name (my_chats.other_name, call_payload), which the share sheet and the … menu of a chat or a call showed as the name; now its own key, so it is translated (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.story",
+    "before": "Voltrix member's story",
+    "after": "Voltrix member's story",
+    "why": "The same words as before, `${name}'s story` with lib/posts.ts authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "shared.social.stories.storyNew",
+    "before": "Voltrix member's story, new",
+    "after": "Voltrix member's story, new",
+    "why": "The same words as before, `${name}'s story${unseen ? ', new' : ''}` with lib/posts.ts authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.comments.options",
+    "before": "Options for Voltrix member's comment",
+    "after": "Options for Voltrix member's comment",
+    "why": "The same words as before, `Options for ${name}'s comment` with authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments",
+    "key": "shared.social.seeProfile",
+    "before": "See Voltrix member's profile",
+    "after": "See Voltrix member's profile",
+    "why": "The same words as before, `See ${name}'s profile` with authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-comments-counter",
+    "key": "shared.social.comments.lettersLeft",
+    "before": "12 letters left",
+    "after": "12 letters left",
+    "why": "The same words as before, `{remaining} {remaining === 1 ? 'letter' : 'letters'} left`; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-menu-owner",
+    "key": "shared.social.owner.suspend",
+    "before": "Suspend Voltrix member…",
+    "after": "Suspend Voltrix member…",
+    "why": "The same words as before, `Suspend ${name}…` with authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-menu-block",
+    "key": "shared.social.block.messagePosts",
+    "before": "You won’t see each other’s stories or reels. Voltrix member won’t be told. You can unblock them in Settings.",
+    "after": "You won’t see each other’s stories or reels. Voltrix member won’t be told. You can unblock them in Settings.",
+    "why": "The same words as before, with authorName giving “Voltrix member” for no name; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "shared.social.report.titleContent",
+    "before": "Report this reel",
+    "after": "Report this reel",
+    "why": "The same words as before, `Report this ${target.kind}` for a reel, a story or a comment; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-thanks",
+    "key": "shared.social.report.thanks.message",
+    "before": "We look first at reports about children, self-harm, intimate images and threats. You won’t see this reel again.",
+    "after": "We look first at reports about children, self-harm, intimate images and threats. You won’t see this reel again.",
+    "why": "The same words as before, the first sentence and, except after reporting a person, ` You won’t see this ${target.kind} again.`; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-urgent",
+    "key": "shared.social.report.emergency",
+    "before": "If someone is in danger right now, call your local emergency number. In South Africa, call 10111 or 112.",
+    "after": "If someone is in danger right now, call your local emergency number. In South Africa, call 10111 or 112.",
+    "why": "The same words as before, the first sentence and, on a phone set to South African time, “ In South Africa, call 10111 or 112.”; the two numbers are now ltr arguments; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-self-harm",
+    "key": "shared.social.report.helpline",
+    "before": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at findahelpline.com. In South Africa, SADAG’s Suicide Crisis Helpline is free on 0800 567 567, any time.",
+    "after": "If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at findahelpline.com. In South Africa, SADAG’s Suicide Crisis Helpline is free on 0800 567 567, any time.",
+    "why": "The same words as before, the first sentence and, on a phone set to South African time, the SADAG sentence; the web address and the phone number are now ltr arguments; now one message (design-worldwide 1.3).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-block",
+    "key": "shared.social.block.done",
+    "before": "Voltrix is blocked",
+    "after": "Voltrix member is blocked",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-block",
+    "key": "shared.social.block.message",
+    "before": "You won’t see each other’s stories, reels or comments. Voltrix won’t be told. You can unblock them in Settings.",
+    "after": "You won’t see each other’s stories, reels or comments. Voltrix member won’t be told. You can unblock them in Settings.",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-block",
+    "key": "shared.social.block.title",
+    "before": "Block Voltrix?",
+    "after": "Block Voltrix member?",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-block",
+    "key": "shared.social.block.row",
+    "before": "Block Voltrix",
+    "after": "Block Voltrix member",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-menu",
+    "key": "shared.social.person.report",
+    "before": "Report Your",
+    "after": "Report your trainer",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-report",
+    "key": "shared.social.report.titlePerson",
+    "before": "Report They",
+    "after": "Report Voltrix member",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-person-report",
+    "key": "shared.social.report.anonymousPerson",
+    "before": "They won’t know who reported them.",
+    "after": "Voltrix member won’t know who reported them.",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-report",
+    "key": "shared.social.report.anonymousContent",
+    "before": "Voltrix won’t know who reported it.",
+    "after": "Voltrix member won’t know who reported it.",
+    "why": "Someone with no name, or with the server’s stand-in for a name, was called by the first word of the name: “Voltrix” (of “Voltrix member”), “They” (lib/owner.ts firstName of no name) or “Your” (of the server’s “Your trainer”). Each case is now a whole sentence of its own: “Voltrix member”, “your trainer”, “your client” (design-worldwide 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share",
+    "key": "shared.social.share.sendTo",
+    "before": "Send to Your trainer",
+    "after": "Send to your trainer",
+    "why": "The spoken label of the Send button beside a chat with a trainer who has no name read the server’s stand-in as if it were a name (“Send to Your trainer”); it is now a sentence of its own, “Send to your trainer” (and “Send to your client” for a client with no name), design-worldwide 7.8.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-share-sent",
+    "key": "shared.social.share.sentTo",
+    "before": "Sent to Your trainer",
+    "after": "Sent to your trainer",
+    "why": "The spoken label of the Send button beside a chat with a trainer who has no name read the server’s stand-in as if it were a name (“Send to Your trainer”); it is now a sentence of its own, “Send to your trainer” (and “Send to your client” for a client with no name), design-worldwide 7.8.",
+    "kind": "change"
+  }
+]

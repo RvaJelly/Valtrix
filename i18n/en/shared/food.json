@@ -1,0 +1,427 @@
+{
+  "meal.breakfast": {
+    "text": "Breakfast",
+    "note": "A meal of the food diary, and the name of a meal in a trainer's nutrition plan for a client.",
+    "fit": "row"
+  },
+  "meal.lunch": {
+    "text": "Lunch",
+    "note": "A meal of the food diary, and the name of a meal in a trainer's nutrition plan for a client.",
+    "fit": "row"
+  },
+  "meal.dinner": {
+    "text": "Dinner",
+    "note": "A meal of the food diary, and the name of a meal in a trainer's nutrition plan for a client.",
+    "fit": "row"
+  },
+  "meal.snacks": {
+    "text": "Snacks",
+    "note": "A meal of the food diary (food eaten between meals), and the name of a meal in a trainer's nutrition plan for a client.",
+    "fit": "row"
+  },
+  "mealDefault": {
+    "text": "Meal {n, number}",
+    "note": "The name of a meal in a trainer's nutrition plan that the trainer left unnamed: {n} is its place in the plan (Meal 1, Meal 2).",
+    "fit": "row"
+  },
+  "credit": {
+    "text": "Food facts from Open Food Facts",
+    "note": "Under a food found in Open Food Facts, a free food database that asks apps to say where its data came from. Open Food Facts is its name.",
+    "fit": "body"
+  },
+  "unnamed": {
+    "text": "Unnamed product",
+    "note": "The name of a food from Open Food Facts that has a barcode but no name.",
+    "fit": "row"
+  },
+  "error.offline": {
+    "text": "You’re offline. Check your internet connection and try again.",
+    "note": "When food search or a barcode look-up can't reach Open Food Facts because the phone is offline.",
+    "fit": "body"
+  },
+  "error.slow": {
+    "text": "Food search is slow right now. Try again in a moment.",
+    "note": "When food search or a barcode look-up took too long.",
+    "fit": "body"
+  },
+  "error.busy": {
+    "text": "Food search is busy. Try again in a minute.",
+    "note": "When Open Food Facts asked the app to wait.",
+    "fit": "body"
+  },
+  "error.trouble": {
+    "text": "Couldn’t look that up right now. Try again.",
+    "note": "When Open Food Facts answered with an error.",
+    "fit": "body"
+  },
+  "error.barcode": {
+    "text": "Barcodes have {min, number} to {max, number} numbers. Check the number and try again.",
+    "note": "When the typed barcode is too short or too long. {min} and {max} are 6 and 14: how many digits a food barcode has.",
+    "fit": "body"
+  },
+  "amount": {
+    "text": "{unit, select, serving {{amount, plural, one {# serving} other {# servings}}} ml {{amount, number} ml} other {{amount, number} g}}",
+    "args": { "unit": { "code": ["g", "ml", "serving"] } },
+    "note": "How much of a food was logged, under its name in the food diary. {unit} is g (grams), ml (millilitres, for drinks) or serving; {amount} can have decimals (“1.5 servings”, “150 g”).",
+    "fit": "row"
+  },
+  "serving.size": {
+    "text": "{count, plural, one {# serving} other {# servings}} ({size, number} {unit, select, ml {ml} other {g}})",
+    "args": { "unit": { "code": ["g", "ml"] } },
+    "note": "Before a food's calories for one serving, in the food sheet: {count} is 1, {size} the serving's size in grams or, for a drink ({unit} ml), millilitres (“1 serving (45 g)”).",
+    "fit": "row"
+  },
+  "serving.label": {
+    "text": "{count, plural, one {# serving} other {# servings}} ({label})",
+    "args": { "label": "text" },
+    "note": "Before a food's calories for one serving, in the food sheet: {count} is 1, {label} the serving as the pack gives it, in the pack's own words (“2 slices”, “30 g”).",
+    "fit": "row"
+  },
+  "serving.one": {
+    "text": "{count, plural, one {# serving} other {# servings}}",
+    "note": "Before a food's calories for one serving, in the food sheet, when the serving's size isn't known: {count} is 1.",
+    "fit": "row"
+  },
+  "sheet.per100": {
+    "text": "Per {n, number} {unit, select, ml {ml} other {g}}",
+    "args": { "unit": { "code": ["g", "ml"] } },
+    "note": "Before a food's calories for 100 grams or, for a drink ({unit} ml), 100 millilitres, in the food sheet. {n} is 100.",
+    "fit": "row"
+  },
+  "sheet.facts": {
+    "text": "{label}: {kcal} · Protein\u00a0{protein} · Carbs\u00a0{carbs} · Fat\u00a0{fat}",
+    "args": { "label": "text", "kcal": "text", "protein": "text", "carbs": "text", "fat": "text" },
+    "note": "A food's figures in the food sheet, under its name. {label} is “Per 100 g” or one serving (“1 serving (45 g)”), {kcal} its calories (“210 kcal”), {protein}, {carbs} and {fat} its grams (“4.5 g”, or – when not known). Keep each name with its figure: no-break spaces join them, so a narrow screen breaks the line only at the dots.",
+    "fit": "body"
+  },
+  "sheet.workOut": {
+    "text": "Work out an amount",
+    "note": "Heading of the amount picker in the food sheet when the food is only being looked at (a trainer checking a food).",
+    "fit": "row"
+  },
+  "sheet.howMuch": {
+    "text": "How much?",
+    "note": "Heading of the amount picker in the food sheet, before adding a food to the diary or changing it.",
+    "fit": "row"
+  },
+  "sheet.unitName": {
+    "text": "{unit, select, serving {Servings} ml {ml} other {Grams}}",
+    "args": { "unit": { "code": ["g", "ml", "serving"] } },
+    "note": "A choice of the amount picker in the food sheet: the unit the amount is in. {unit} is g (grams), ml (millilitres, for drinks) or serving. Little room: two or three choices share a row.",
+    "fit": "chip"
+  },
+  "sheet.less": {
+    "text": "Less",
+    "note": "What screen readers say for the − button beside the amount in the food sheet.",
+    "fit": "button"
+  },
+  "sheet.more": {
+    "text": "More",
+    "note": "What screen readers say for the + button beside the amount in the food sheet.",
+    "fit": "button"
+  },
+  "sheet.amount": {
+    "text": "Amount",
+    "note": "What screen readers say for the field where the amount of a food is typed, in the food sheet.",
+    "fit": "row"
+  },
+  "sheet.unitWord": {
+    "text": "{unit, select, serving {{amount, plural, one {serving} other {servings}}} ml {ml} other {g}}",
+    "args": { "unit": { "code": ["g", "ml", "serving"] } },
+    "note": "After the typed amount in the food sheet, inside the field: the unit. {unit} is g (grams), ml (millilitres) or serving; {amount} is the typed amount, which shows just before.",
+    "fit": "chip"
+  },
+  "sheet.addsUp": {
+    "text": "Adds up to {kcal}",
+    "args": { "kcal": "text" },
+    "note": "What screen readers say for the large number of calories in the food sheet: what the chosen amount adds up to. {kcal} is calories (“210 kcal”).",
+    "fit": "row"
+  },
+  "sheet.enterAmount": {
+    "text": "Enter an amount",
+    "note": "In place of the calories in the food sheet while no amount is typed.",
+    "fit": "row"
+  },
+  "sheet.amountTooSmall": {
+    "text": "Enter an amount above {min, number}.",
+    "note": "Under the food sheet's buttons when the typed amount is not above {min}, which is 0.",
+    "fit": "body"
+  },
+  "sheet.saveFailed": {
+    "text": "Could not save that. Try again.",
+    "note": "Under the food sheet's buttons when the food could not be added to the diary or changed.",
+    "fit": "body"
+  },
+  "sheet.removeFailed": {
+    "text": "Could not remove that. Try again.",
+    "note": "Under the food sheet's buttons when the food could not be removed from the diary.",
+    "fit": "body"
+  },
+  "sheet.noCalories": {
+    "text": "No calories are listed for this one yet.",
+    "note": "In the food sheet for a food whose calories nobody has entered in Open Food Facts.",
+    "fit": "body"
+  },
+  "sheet.save": {
+    "text": "Save",
+    "note": "The main button of the food sheet when changing the amount of a food already in the diary.",
+    "fit": "button"
+  },
+  "sheet.add": {
+    "text": "Add",
+    "note": "The main button of the food sheet when adding a food, if the screen gives no button of its own (like “Add to Breakfast”).",
+    "fit": "button"
+  },
+  "sheet.remove": {
+    "text": "Remove from diary",
+    "note": "A button of the food sheet for a food already in the diary.",
+    "fit": "button"
+  },
+  "sheet.done": {
+    "text": "Done",
+    "note": "The button that closes the food sheet when the food is only being looked at.",
+    "fit": "button"
+  },
+  "sheet.cancel": {
+    "text": "Cancel",
+    "note": "The button that closes the food sheet without adding or changing anything.",
+    "fit": "button"
+  },
+  "sheet.mine": {
+    "text": "One of your own foods",
+    "note": "At the bottom of the food sheet for a food the person made themselves.",
+    "fit": "body"
+  },
+  "row.per100": {
+    "text": "{kcal, number}\u00a0kcal per {n, number} {unit, select, ml {ml} other {g}}",
+    "args": { "unit": { "code": ["g", "ml"] } },
+    "note": "Under a food's name in a list of foods: its calories ({kcal}) in 100 grams or, for a drink ({unit} ml), 100 millilitres. {n} is 100. A no-break space joins the number and kcal.",
+    "fit": "row"
+  },
+  "row.perServing": {
+    "text": "{kcal, number}\u00a0kcal per serving",
+    "note": "Under a food's name in a list of foods: its calories ({kcal}) in one serving. A no-break space joins the number and kcal.",
+    "fit": "row"
+  },
+  "row.none": {
+    "text": "No calories listed",
+    "note": "Under a food's name in a list of foods when Open Food Facts has no calories for it.",
+    "fit": "row"
+  },
+  "row.spoken": {
+    "text": "{name}, {brand}. {detail}",
+    "args": { "name": "text", "brand": "text" , "detail": "text" },
+    "note": "What screen readers say for a food in a list of foods: {name} and {brand} as the pack gives them, {detail} its calories (“210 kcal per serving”).",
+    "fit": "row"
+  },
+  "row.spokenNoBrand": {
+    "text": "{name}. {detail}",
+    "args": { "name": "text", "detail": "text" },
+    "note": "What screen readers say for a food with no brand in a list of foods: {name} as typed or as the pack gives it, {detail} its calories (“210 kcal per serving”).",
+    "fit": "row"
+  },
+  "macro.protein": {
+    "text": "Protein",
+    "note": "A label over the grams of protein eaten in a day, or in an amount of a food.",
+    "fit": "chip"
+  },
+  "macro.carbs": {
+    "text": "Carbs",
+    "note": "A label over the grams of carbohydrates eaten in a day, or in an amount of a food. Use the everyday short word.",
+    "fit": "chip"
+  },
+  "macro.fat": {
+    "text": "Fat",
+    "note": "A label over the grams of fat eaten in a day, or in an amount of a food.",
+    "fit": "chip"
+  },
+  "macro.spoken": {
+    "text": "{macro, select, protein {Protein: {grams, number}\u00a0g} carbs {Carbs: {grams, number}\u00a0g} other {Fat: {grams, number}\u00a0g}}",
+    "args": { "macro": { "code": ["protein", "carbs", "fat"] } },
+    "note": "What screen readers say for one of the three bars under a day's calories when there is no target: {macro} is protein, carbs or fat, {grams} the grams eaten that day.",
+    "fit": "row"
+  },
+  "macro.spokenTarget": {
+    "text": "{macro, select, protein {Protein: {grams, number}\u00a0g of {target, number} g} carbs {Carbs: {grams, number}\u00a0g of {target, number} g} other {Fat: {grams, number}\u00a0g of {target, number} g}}",
+    "args": { "macro": { "code": ["protein", "carbs", "fat"] } },
+    "note": "What screen readers say for one of the three bars under a day's calories: {macro} is protein, carbs or fat, {grams} the grams eaten that day and {target} the trainer's daily target in grams.",
+    "fit": "row"
+  },
+  "macro.ofTarget": {
+    "text": "/ {target, number} g",
+    "note": "After the grams eaten in a day, small: the trainer's daily target ({target} grams), as in “77 / 150 g”. Very little room.",
+    "fit": "chip"
+  },
+  "macro.unit": {
+    "text": "g",
+    "note": "After the grams eaten in a day when there is no target: the symbol for grams, as in “77 g”. Very little room.",
+    "fit": "chip"
+  },
+  "day.eaten": {
+    "text": "{eaten, number}\u00a0kcal eaten.",
+    "note": "What screen readers say for a day's calories while the target isn't known yet: {eaten} is the calories eaten. A no-break space joins the number and kcal.",
+    "fit": "body"
+  },
+  "day.noTarget": {
+    "text": "{eaten, number}\u00a0kcal eaten. No daily target set.",
+    "note": "What screen readers say for a day's calories when the trainer set no daily target: {eaten} is the calories eaten. A no-break space joins the number and kcal.",
+    "fit": "body"
+  },
+  "day.ofTarget": {
+    "text": "{eaten, number}\u00a0kcal eaten of {target, number}\u00a0kcal. {state, select, over {{rest, number}\u00a0kcal over.} other {{rest, number}\u00a0kcal left.}}",
+    "args": { "state": { "code": ["over", "left"] } },
+    "note": "What screen readers say for a day's calories against the trainer's daily target: {eaten} is the calories eaten, {target} the target, and {rest} how many calories are over the target ({state} over) or still left ({state} left). No-break spaces join each number and kcal.",
+    "fit": "body"
+  },
+  "day.ring": {
+    "text": "{state, select, eaten {kcal eaten} over {kcal over} other {kcal left}}",
+    "args": { "state": { "code": ["eaten", "over", "left"] } },
+    "note": "Under the large number in the ring of a day's calories: {state} is eaten when there is no target (the number is what was eaten), over when the day went over the target, else left. Very little room inside the ring.",
+    "fit": "chip",
+    "max": 12
+  },
+  "day.eatenLabel": {
+    "text": "Eaten",
+    "note": "A label over a day's calories eaten, beside the ring.",
+    "fit": "chip"
+  },
+  "day.target": {
+    "text": "Target",
+    "note": "A label over the trainer's daily target of calories, beside the ring.",
+    "fit": "chip"
+  },
+  "day.notSet": {
+    "text": "Not set yet",
+    "note": "Under “Target” beside the ring of a day's calories when the trainer set no daily target.",
+    "fit": "row"
+  },
+  "chart.empty": {
+    "text": "Nothing logged yet.",
+    "note": "Inside an empty chart of a client's progress (body weight or a measurement) when nothing was written down yet.",
+    "fit": "body"
+  },
+  "scan.lineUp": {
+    "text": "Line up the barcode inside the box",
+    "note": "Over the camera picture while scanning a food's barcode.",
+    "fit": "body"
+  },
+  "scan.close": {
+    "text": "Close",
+    "note": "What screen readers say for the × that closes the barcode scanner.",
+    "fit": "button"
+  },
+  "scan.title": {
+    "text": "Scan a barcode",
+    "note": "Title of the barcode scanner, which looks a food up by the barcode on its pack.",
+    "fit": "header"
+  },
+  "scan.typeTitle": {
+    "text": "Type a barcode",
+    "note": "Title of the barcode scanner while the barcode's number is typed instead.",
+    "fit": "header"
+  },
+  "scan.lightOff": {
+    "text": "Turn the light off",
+    "note": "What screen readers say for the torch button while scanning a barcode, when the phone's light is on.",
+    "fit": "button"
+  },
+  "scan.lightOn": {
+    "text": "Turn the light on",
+    "note": "What screen readers say for the torch button while scanning a barcode, when the phone's light is off.",
+    "fit": "button"
+  },
+  "scan.lookingUp": {
+    "text": "Looking it up…",
+    "note": "Over the camera picture while a scanned barcode is looked up.",
+    "fit": "row"
+  },
+  "scan.type": {
+    "text": "Type the barcode number",
+    "note": "A button of the barcode scanner that switches to typing the number printed under the barcode.",
+    "fit": "button"
+  },
+  "scan.noCamera": {
+    "text": "No camera here. Type the number under the barcode instead.",
+    "note": "Above the barcode field when the phone or computer has no camera to scan with.",
+    "fit": "body"
+  },
+  "scan.failed.title": {
+    "text": "The camera didn’t start",
+    "note": "Title shown in the barcode scanner when the camera could not start.",
+    "fit": "header"
+  },
+  "scan.failed.body": {
+    "text": "Close any other app using the camera and try again, or type the number under the barcode.",
+    "note": "Under “The camera didn’t start”.",
+    "fit": "body"
+  },
+  "scan.tryAgain": {
+    "text": "Try again",
+    "note": "The button under “The camera didn’t start” that starts the camera again.",
+    "fit": "button"
+  },
+  "scan.blocked.title": {
+    "text": "Your camera is off",
+    "note": "Title shown in the barcode scanner when the app isn't allowed to use the camera.",
+    "fit": "header"
+  },
+  "scan.blocked.web": {
+    "text": "This browser is not letting {app, select, coach {Voltrix Coach} other {Voltrix}} use the camera. Allow the camera for this site in your browser settings, or type the number under the barcode.",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "Under “Your camera is off” in a web browser. {app} is coach in Voltrix Coach (the trainers' app) and client in Voltrix (the clients' app); the names stay as they are.",
+    "fit": "body"
+  },
+  "scan.blocked.phone": {
+    "text": "{app, select, coach {Voltrix Coach} other {Voltrix}} is not allowed to use your camera. Turn it on in your phone’s Settings, or type the number under the barcode.",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "Under “Your camera is off” on a phone. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are. Settings is the phone's own settings app.",
+    "fit": "body"
+  },
+  "scan.openSettings": {
+    "text": "Open Settings",
+    "note": "The button under “Your camera is off” that opens the phone's own settings for the app.",
+    "fit": "button"
+  },
+  "scan.intro.title": {
+    "text": "Scan food barcodes",
+    "note": "Title of the barcode scanner before the camera was ever turned on.",
+    "fit": "header"
+  },
+  "scan.intro.body": {
+    "text": "Point your camera at the barcode on the pack to see its calories. {app, select, coach {Voltrix Coach} other {Voltrix}} only uses the camera while this screen is open.",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "Under “Scan food barcodes”. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are.",
+    "fit": "body"
+  },
+  "scan.turnOn": {
+    "text": "Turn on camera",
+    "note": "The button under “Scan food barcodes” that asks the phone to allow the camera.",
+    "fit": "button"
+  },
+  "scan.hint": {
+    "text": "Type the row of numbers printed under the bars.",
+    "note": "Above the barcode field: where to find a barcode's number on the pack.",
+    "fit": "body"
+  },
+  "scan.field": {
+    "text": "Barcode number",
+    "note": "Label of the field where a food's barcode number is typed.",
+    "fit": "row"
+  },
+  "scan.example": {
+    "text": "For example {code}",
+    "args": { "code": "ltr" },
+    "note": "Inside the empty barcode field: an example of a barcode number ({code}, 13 digits).",
+    "fit": "row"
+  },
+  "scan.lookUp": {
+    "text": "Look it up",
+    "note": "The button under the barcode field that looks the typed number up.",
+    "fit": "button"
+  },
+  "scan.useCamera": {
+    "text": "Use the camera",
+    "note": "A button under the barcode field that goes back to scanning with the camera.",
+    "fit": "button"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "failed": {
+    "text": "Couldn’t load your messages. Check your connection.",
+    "note": "On the Messages from Voltrix page (Settings) when the messages could not be read. A Try again button is beside it.",
+    "fit": "body"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "The button beside “Couldn’t load your messages.” that reads them again.",
+    "fit": "button"
+  },
+  "empty.title": {
+    "text": "No messages from Voltrix",
+    "note": "Title of the Messages from Voltrix page when Voltrix never wrote to the person. Voltrix is the company's name.",
+    "fit": "header"
+  },
+  "empty.message": {
+    "text": "When Voltrix writes to you about your account, like a warning or an answer to a report, it shows here.",
+    "note": "Under “No messages from Voltrix”.",
+    "fit": "body"
+  },
+  "new": {
+    "text": "New",
+    "note": "A small label beside the title of a message from Voltrix the person hasn't seen before. Very little room.",
+    "fit": "chip",
+    "max": 10
+  },
+  "sent": {
+    "text": "{age, select, now {just now} recent {{when, relative}} other {on {when, date, dayMonthShort}}}",
+    "args": { "age": { "code": ["now", "recent", "older"] } },
+    "note": "Under a message from Voltrix: when it came. {age} is now within the last minute, recent within the last week ({when} as “25 min ago”, “Yesterday”, “3 days ago”), else older, with {when} as a day and month (“on 2 Nov”).",
+    "fit": "row"
+  },
+  "home.line": {
+    "text": "You have a message from Voltrix",
+    "note": "A line on Home when Voltrix sent a warning, removed something or wrote about the trainer's plan, and the person hasn't read it. A Read button is beside it.",
+    "fit": "body"
+  },
+  "home.read": {
+    "text": "Read",
+    "note": "The button beside “You have a message from Voltrix” on Home: it opens the Messages from Voltrix page.",
+    "fit": "button"
+  },
+  "banLifted.title": {
+    "text": "Your account is active again",
+    "note": "Title of a message from Voltrix once a suspension was lifted.",
+    "fit": "header"
+  },
+  "banLifted.body": {
+    "text": "You can use Voltrix Coach and Voltrix again. Thank you for your patience.",
+    "note": "Under “Your account is active again”. Voltrix Coach (the trainers' app) and Voltrix (the clients' app) are the apps' names.",
+    "fit": "body"
+  },
+  "report.title": {
+    "text": "About your report",
+    "note": "Title of a message from Voltrix answering something the person reported.",
+    "fit": "header"
+  },
+  "report.removed": {
+    "text": "{what, select, account {We removed the account you reported.} comment {We removed the comment you reported.} reel {We removed the reel you reported.} story {We removed the story you reported.} profile {We removed the profile you reported.} other {We removed the post you reported.}} Thanks for helping keep Voltrix safe.",
+    "args": { "what": { "code": ["account", "comment", "reel", "story", "post", "profile"] } },
+    "note": "Under “About your report” when Voltrix removed what was reported. {what} is what the person reported: an account, a comment, a reel (a short video post), a story (a post that disappears after a day), another post, or a profile.",
+    "fit": "body"
+  },
+  "report.banned": {
+    "text": "{what, select, account {We took action on the account you reported.} comment {We took action on the comment you reported.} reel {We took action on the reel you reported.} story {We took action on the story you reported.} profile {We took action on the profile you reported.} other {We took action on the post you reported.}} Thanks for helping keep Voltrix safe.",
+    "args": { "what": { "code": ["account", "comment", "reel", "story", "post", "profile"] } },
+    "note": "Under “About your report” when Voltrix acted on the person who posted it. It says nothing more about that person. {what} is what the person reported: an account, a comment, a reel (a short video post), a story (a post that disappears after a day), another post, or a profile.",
+    "fit": "body"
+  },
+  "report.kept": {
+    "text": "{what, select, account {We looked at the account you reported.} comment {We looked at the comment you reported.} reel {We looked at the reel you reported.} story {We looked at the story you reported.} profile {We looked at the profile you reported.} other {We looked at the post you reported.}} It doesn’t break the Community rules, so it stays up. You can block the person if you’d rather not see them.",
+    "args": { "what": { "code": ["account", "comment", "reel", "story", "post", "profile"] } },
+    "note": "Under “About your report” when Voltrix found nothing wrong. {what} is what the person reported: an account, a comment, a reel (a short video post), a story (a post that disappears after a day), another post, or a profile. Community rules is the name of Voltrix's rules for posts.",
+    "fit": "body"
+  },
+  "removed.title": {
+    "text": "{kind, select, reel {We removed your reel} story {We removed your story} comment {We removed your comment} other {We removed your profile photo}}",
+    "args": { "kind": { "code": ["reel", "story", "comment", "photo"] } },
+    "note": "Title of a message from Voltrix when it removed something the person posted. {kind} is a reel (a short video post), a story (a post that disappears after a day), a comment, or their profile photo. Voltrix's reason follows below, in English as the owner wrote it.",
+    "fit": "header"
+  },
+  "profileChanged.title": {
+    "text": "We changed your profile",
+    "note": "Title of a message from Voltrix when it cleared part of the person's profile (the bio, specialties, business name or name). Voltrix's reason follows below, in English as the owner wrote it.",
+    "fit": "header"
+  },
+  "warning.title": {
+    "text": "A warning from Voltrix",
+    "note": "Title of a warning Voltrix sent the person. Voltrix's own words follow, in English as the owner wrote them.",
+    "fit": "header"
+  },
+  "warning.until": {
+    "text": "If this continues, your account will be suspended from {until, date, full}.",
+    "note": "In a warning from Voltrix, above the owner's own words: the day from which Voltrix may suspend the account. {until} is that day.",
+    "fit": "body"
+  },
+  "listingHidden.title": {
+    "text": "You’re not in the Trainers list for now",
+    "note": "Title of a message from Voltrix to a trainer whom it hid from the Trainers list, where clients find trainers. Trainers list is the name of that page.",
+    "fit": "header"
+  },
+  "listingHidden.body": {
+    "text": "Clients can’t find you in the Voltrix Trainers list for now. Your clients, sessions and chats carry on as normal.",
+    "note": "Under “You’re not in the Trainers list for now” when Voltrix gave no reason of its own.",
+    "fit": "body"
+  },
+  "listingRestored.title": {
+    "text": "You’re back in the Trainers list",
+    "note": "Title of a message from Voltrix to a trainer shown in the Trainers list again, where clients find trainers.",
+    "fit": "header"
+  },
+  "listingRestored.body": {
+    "text": "Clients can find you in the Voltrix Trainers list again.",
+    "note": "Under “You’re back in the Trainers list”.",
+    "fit": "body"
+  },
+  "verified.title": {
+    "text": "Your profile is verified",
+    "note": "Title of a message from Voltrix to a trainer whose ID and qualification it checked.",
+    "fit": "header"
+  },
+  "verified.body": {
+    "text": "Voltrix checked your ID and qualification. Clients now see a Verified badge on your profile.",
+    "note": "Under “Your profile is verified”. Verified is the badge's own word on the profile.",
+    "fit": "body"
+  },
+  "unverified.title": {
+    "text": "Your Verified badge was removed",
+    "note": "Title of a message from Voltrix to a trainer whose Verified badge it took away. Verified is the badge's own word on the profile.",
+    "fit": "header"
+  },
+  "unverified.body": {
+    "text": "Your profile no longer shows the Verified badge. Reply to Voltrix if you’d like it checked again.",
+    "note": "Under “Your Verified badge was removed”.",
+    "fit": "body"
+  },
+  "trialEnded.title": {
+    "text": "Your free trial has ended",
+    "note": "Title of a message from Voltrix to a trainer whose free trial of Voltrix Coach it ended early. Voltrix's reason follows below, in English as the owner wrote it.",
+    "fit": "header"
+  },
+  "trialEnded.body": {
+    "text": "Subscribe to keep adding clients, workouts and sessions.",
+    "note": "Under “Your free trial has ended”.",
+    "fit": "body"
+  },
+  "trialEnded.titleStore": {
+    "text": "Your free days have ended",
+    "note": "The same title as “Your free trial has ended” in the app store version of Voltrix Coach, which names no trial, plan or subscription.",
+    "fit": "header"
+  },
+  "recordsStay": {
+    "text": "Your clients, sessions and records stay.",
+    "note": "Under the title of a message from Voltrix about the end of a trainer's free days or free access, in the app store version of Voltrix Coach, which names no plan or subscription.",
+    "fit": "body"
+  },
+  "freeAccess.carriesOn.title": {
+    "text": "Your free access carries on",
+    "note": "Title of a message from Voltrix to a trainer whose planned end of free access it cancelled.",
+    "fit": "header"
+  },
+  "freeAccess.carriesOn.body": {
+    "text": "Voltrix Coach stays free for you, with everything in it, until Voltrix tells you otherwise.",
+    "note": "Under “Your free access carries on”. Voltrix Coach is the trainers' app.",
+    "fit": "body"
+  },
+  "freeAccess.ends.title": {
+    "text": "Your free access ends on {ends, date, full}",
+    "note": "Title of a message from Voltrix to a trainer whose free use of Voltrix Coach ends on a day it chose, at least 30 days ahead. {ends} is that day. Voltrix's reason may follow below, in English as the owner wrote it.",
+    "fit": "header"
+  },
+  "freeAccess.ends.body": {
+    "text": "After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "note": "Under “Your free access ends on …”.",
+    "fit": "body"
+  },
+  "freeAccess.ended.title": {
+    "text": "Your free access has ended",
+    "note": "Title of a message from Voltrix to a trainer on the day their free use of Voltrix Coach ended.",
+    "fit": "header"
+  },
+  "freeAccess.ended.body": {
+    "text": "Subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "note": "Under “Your free access has ended”.",
+    "fit": "body"
+  }
+}

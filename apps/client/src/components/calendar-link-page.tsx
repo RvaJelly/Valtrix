@@ -172,19 +172,21 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
           <Group testID="calendar-on">
             <ListRow
               title={t('shared.calendarLink.google')}
+              titleLines={0}
               leading={<IconTile icon="logo-google" />}
               onPress={() => openNow(googleAddUrl(token))}
               testID="calendar-google"
             />
             <ListRow
               title={t('shared.calendarLink.elsewhere')}
-              titleLines={2}
+              titleLines={0}
               leading={<IconTile icon="calendar-outline" />}
               onPress={() => addElsewhere(token)}
               testID="calendar-webcal"
             />
             <ListRow
               title={t('shared.calendarLink.copy')}
+              titleLines={0}
               leading={<IconTile icon="copy-outline" />}
               onPress={() => copy(token)}
               testID="calendar-copy"
@@ -202,7 +204,9 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
           <Group>
             <ListRow
               title={t(busy === 'new' ? 'shared.calendarLink.newBusy' : 'shared.calendarLink.new')}
+              titleLines={0}
               subtitle={t('shared.calendarLink.newNote')}
+              subtitleLines={3}
               leading={<IconTile icon="refresh-outline" />}
               onPress={makeNew}
               accessibilityState={{ disabled: !!busy }}
@@ -210,6 +214,7 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
             />
             <ListRow
               title={t(busy === 'off' ? 'shared.calendarLink.offBusy' : 'shared.calendarLink.off')}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="close-circle-outline" color={Colors.danger} />}
               chevron={false}

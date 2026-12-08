@@ -228,8 +228,9 @@ function ChoiceList({
             <ListRow
               key={s.key}
               title={t(s.title)}
+              titleLines={0}
               subtitle={t(s.subtitle)}
-              subtitleLines={3}
+              subtitleLines={6}
               trailing={
                 <Toggle
                   value={choices[s.key]}
@@ -248,7 +249,9 @@ function ChoiceList({
         <Group>
           <ListRow
             title={t('shared.notify.messageText.title')}
+            titleLines={0}
             subtitle={t(choices.message_text ? 'shared.notify.messageText.on' : 'shared.notify.messageText.off')}
+            subtitleLines={3}
             trailing={
               <Toggle
                 value={choices.message_text}
@@ -269,7 +272,9 @@ function ChoiceList({
         <Group testID="push-quiet">
           <ListRow
             title={t('shared.notify.quiet.title')}
+            titleLines={0}
             subtitle={quietLine(choices)}
+            subtitleLines={3}
             trailing={
               <Toggle
                 value={choices.quiet}
@@ -284,6 +289,7 @@ function ChoiceList({
             <>
               <ListRow
                 title={t('shared.notify.quiet.from')}
+                titleLines={0}
                 trailing={<Text tone="secondary">{quietTime(choices.quiet_from)}</Text>}
                 onPress={() => pickTime('quiet_from')}
                 accessibilityLabel={t('shared.notify.quiet.fromSpoken', { time: quietTime(choices.quiet_from) })}
@@ -291,6 +297,7 @@ function ChoiceList({
               />
               <ListRow
                 title={t('shared.notify.quiet.until')}
+                titleLines={0}
                 trailing={<Text tone="secondary">{quietTime(choices.quiet_to)}</Text>}
                 onPress={() => pickTime('quiet_to')}
                 accessibilityLabel={t('shared.notify.quiet.untilSpoken', { time: quietTime(choices.quiet_to) })}
@@ -298,6 +305,7 @@ function ChoiceList({
               />
               <ListRow
                 title={t('shared.notify.quiet.ring')}
+                titleLines={0}
                 trailing={
                   <Toggle
                     value={choices.ring_in_quiet}

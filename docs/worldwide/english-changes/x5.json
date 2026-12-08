@@ -1,0 +1,884 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.calendarLink.footnote",
+    "before": "It shows as “{appName}” in your calendar app. … Google Calendar can take up to a day to show a change; {appName} always has the latest.{Platform.OS === 'android' ? ' Google opens in your browser. Use the same Google account as your phone’s calendar.' : ''}",
+    "after": "It shows as “{app, select, coach {Voltrix Coach} other {Voltrix}}” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; {app, select, coach {Voltrix Coach} other {Voltrix}} always has the latest.{platform, select, android { Google opens in your browser. Use the same Google account as your phone’s calendar.} other {}}",
+    "why": "The same English as before. The footnote under the calendar link (components/calendar-link-page.tsx) put the app’s name and, on Android, a sentence about Google into the JSX text; it is one message with {app} and {platform} as selects.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.calendarLink.footnote",
+    "before": "It shows as “{appName}” in your calendar app. … Google Calendar can take up to a day to show a change; {appName} always has the latest.{Platform.OS === 'android' ? ' Google opens in your browser. Use the same Google account as your phone’s calendar.' : ''}",
+    "after": "It shows as “{app, select, coach {Voltrix Coach} other {Voltrix}}” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; {app, select, coach {Voltrix Coach} other {Voltrix}} always has the latest.{platform, select, android { Google opens in your browser. Use the same Google account as your phone’s calendar.} other {}}",
+    "why": "The same English as before. The footnote under the calendar link (components/calendar-link-page.tsx) put the app’s name and, on Android, a sentence about Google into the JSX text; it is one message with {app} and {platform} as selects.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.calendarLink.lastUsed",
+    "before": "Last used by a calendar app {ago(new Date(used))}.",
+    "after": "{age, select, now {Last used by a calendar app just now.} recent {Last used by a calendar app {when, relative}.} other {Last used by a calendar app on {when, date, dayMonthShort}.}}",
+    "why": "The same English as before. lib/format.ts ago() gave “just now”, a relative time or “on 3 Oct” inside the sentence; the sentence is one message with each of those as a branch of {age}, so a language words each whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.calendarLink.lastUsed",
+    "before": "Last used by a calendar app {ago(new Date(used))}.",
+    "after": "{age, select, now {Last used by a calendar app just now.} recent {Last used by a calendar app {when, relative}.} other {Last used by a calendar app on {when, date, dayMonthShort}.}}",
+    "why": "The same English as before. lib/format.ts ago() gave “just now”, a relative time or “on 3 Oct” inside the sentence; the sentence is one message with each of those as a branch of {age}, so a language words each whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.amount",
+    "before": "`${tidy(amount)} ${amount === 1 ? 'serving' : 'servings'}` and `${tidy(amount)} ${unit}`",
+    "after": "{unit, select, serving {{amount, plural, one {# serving} other {# servings}}} ml {{amount, number} ml} other {{amount, number} g}}",
+    "why": "An amount in a diary entry (lib/food.ts formatAmount). The same words, with the number in the format locale: below 1 000 the English is the same, byte for byte (tests/food-words.test.ts); from 1 000 on the number is grouped the region’s way, as every other number in the app (“1 500 ml” where it said “1500 ml”). The plural follows the language’s rules.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.amount",
+    "before": "`${tidy(amount)} ${amount === 1 ? 'serving' : 'servings'}` and `${tidy(amount)} ${unit}`",
+    "after": "{unit, select, serving {{amount, plural, one {# serving} other {# servings}}} ml {{amount, number} ml} other {{amount, number} g}}",
+    "why": "An amount in a diary entry (lib/food.ts formatAmount). The same words, with the number in the format locale: below 1 000 the English is the same, byte for byte (tests/food-words.test.ts); from 1 000 on the number is grouped the region’s way, as every other number in the app (“1 500 ml” where it said “1500 ml”). The plural follows the language’s rules.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.day.eaten",
+    "before": "`${formatKcal(totals.kcal)} eaten.`",
+    "after": "{eaten, number} kcal eaten.",
+    "why": "The same English as before. What screen readers say for the day’s calories (components/day-summary.tsx): formatKcal and “eaten.” were joined; it is one message with the number as an argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.day.eaten",
+    "before": "`${formatKcal(totals.kcal)} eaten.`",
+    "after": "{eaten, number} kcal eaten.",
+    "why": "The same English as before. What screen readers say for the day’s calories (components/day-summary.tsx): formatKcal and “eaten.” were joined; it is one message with the number as an argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.day.noTarget",
+    "before": "`${formatKcal(totals.kcal)} eaten. No daily target set.`",
+    "after": "{eaten, number} kcal eaten. No daily target set.",
+    "why": "The same English as before. As shared.food.day.eaten, with no target set.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.day.noTarget",
+    "before": "`${formatKcal(totals.kcal)} eaten. No daily target set.`",
+    "after": "{eaten, number} kcal eaten. No daily target set.",
+    "why": "The same English as before. As shared.food.day.eaten, with no target set.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.day.ofTarget",
+    "before": "`${formatKcal(totals.kcal)} eaten of ${formatKcal(target)}. ${formatKcal(Math.abs(left!))} ${over ? 'over' : 'left'}.`",
+    "after": "{eaten, number} kcal eaten of {target, number} kcal. {state, select, over {{rest, number} kcal over.} other {{rest, number} kcal left.}}",
+    "why": "The same English as before. As shared.food.day.eaten, with the target and what is left or over; “over” and “left” are a select on {state}.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.day.ofTarget",
+    "before": "`${formatKcal(totals.kcal)} eaten of ${formatKcal(target)}. ${formatKcal(Math.abs(left!))} ${over ? 'over' : 'left'}.`",
+    "after": "{eaten, number} kcal eaten of {target, number} kcal. {state, select, over {{rest, number} kcal over.} other {{rest, number} kcal left.}}",
+    "why": "The same English as before. As shared.food.day.eaten, with the target and what is left or over; “over” and “left” are a select on {state}.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.error.barcode",
+    "before": "Barcodes have 6 to 14 numbers. Check the number and try again.",
+    "after": "Barcodes have {min, number} to {max, number} numbers. Check the number and try again.",
+    "why": "The same English as before. The numbers 6 and 14 are arguments (lib/food.ts and components/barcode-scanner.tsx), so they show in the format locale’s digits.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.error.barcode",
+    "before": "Barcodes have 6 to 14 numbers. Check the number and try again.",
+    "after": "Barcodes have {min, number} to {max, number} numbers. Check the number and try again.",
+    "why": "The same English as before. The numbers 6 and 14 are arguments (lib/food.ts and components/barcode-scanner.tsx), so they show in the format locale’s digits.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.macro.spoken",
+    "before": "`${label}: ${formatGrams(grams)}`",
+    "after": "{macro, select, protein {Protein: {grams, number} g} carbs {Carbs: {grams, number} g} other {Fat: {grams, number} g}}",
+    "why": "The same English as before. What screen readers say for protein, carbs or fat (components/day-summary.tsx MacroBar): the label and the grams were joined; it is one message with the macro as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.macro.spoken",
+    "before": "`${label}: ${formatGrams(grams)}`",
+    "after": "{macro, select, protein {Protein: {grams, number} g} carbs {Carbs: {grams, number} g} other {Fat: {grams, number} g}}",
+    "why": "The same English as before. What screen readers say for protein, carbs or fat (components/day-summary.tsx MacroBar): the label and the grams were joined; it is one message with the macro as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.macro.spokenTarget",
+    "before": "`${label}: ${formatGrams(grams)} of ${target} g`",
+    "after": "{macro, select, protein {Protein: {grams, number} g of {target, number} g} carbs {Carbs: {grams, number} g of {target, number} g} other {Fat: {grams, number} g of {target, number} g}}",
+    "why": "The same English as before. As shared.food.macro.spoken, with the target.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.macro.spokenTarget",
+    "before": "`${label}: ${formatGrams(grams)} of ${target} g`",
+    "after": "{macro, select, protein {Protein: {grams, number} g of {target, number} g} carbs {Carbs: {grams, number} g of {target, number} g} other {Fat: {grams, number} g of {target, number} g}}",
+    "why": "The same English as before. As shared.food.macro.spoken, with the target.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.mealDefault",
+    "before": "“Meal 1”, “Meal 2” as a trainer’s plan stores a meal left unnamed",
+    "after": "Meal {n, number}",
+    "why": "The same English as before. A plan’s meal left unnamed is stored in English as “Meal <n>” and showed as stored; lib/food.ts mealName() now shows this key for exactly that name (design-worldwide 7.7), and any other name as typed.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.mealDefault",
+    "before": "“Meal 1”, “Meal 2” as a trainer’s plan stores a meal left unnamed",
+    "after": "Meal {n, number}",
+    "why": "The same English as before. A plan’s meal left unnamed is stored in English as “Meal <n>” and showed as stored; lib/food.ts mealName() now shows this key for exactly that name (design-worldwide 7.7), and any other name as typed.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.row.detail",
+    "before": "`${formatKcal(food.per100.kcal)} per 100 ${baseUnit(food)}` / `${formatKcal(serving.kcal)} per serving` / 'No calories listed'",
+    "after": "{per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. Under a food’s name in a list (components/food-sheet.tsx FoodRow): the calories and “per 100 g”, “per 100 ml” or “per serving” were joined; it is one message with {per} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.row.detail",
+    "before": "`${formatKcal(food.per100.kcal)} per 100 ${baseUnit(food)}` / `${formatKcal(serving.kcal)} per serving` / 'No calories listed'",
+    "after": "{per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. Under a food’s name in a list (components/food-sheet.tsx FoodRow): the calories and “per 100 g”, “per 100 ml” or “per serving” were joined; it is one message with {per} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.row.subtitle",
+    "before": "`[food.brand, detail].filter(Boolean).join(' · ')`",
+    "after": "{brand} · {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. The brand and shared.food.row.detail were joined with “ · ”; it is one message, the brand isolated as text.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.row.subtitle",
+    "before": "`[food.brand, detail].filter(Boolean).join(' · ')`",
+    "after": "{brand} · {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. The brand and shared.food.row.detail were joined with “ · ”; it is one message, the brand isolated as text.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.row.spoken",
+    "before": "`${food.name}, ${food.brand}. ${detail}`",
+    "after": "{name}, {brand}. {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. What screen readers say for a food in a list: the name, brand and detail were joined; it is one message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.row.spoken",
+    "before": "`${food.name}, ${food.brand}. ${detail}`",
+    "after": "{name}, {brand}. {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. What screen readers say for a food in a list: the name, brand and detail were joined; it is one message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "`${food.name}. ${detail}`",
+    "after": "{name}. {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. As shared.food.row.spoken, for a food with no brand.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "`${food.name}. ${detail}`",
+    "after": "{name}. {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. As shared.food.row.spoken, for a food with no brand.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.scan.example",
+    "before": "For example 6001234567890",
+    "after": "For example {code}",
+    "why": "The same English as before. The barcode is an argument (components/barcode-scanner.tsx EXAMPLE_BARCODE), so the words can move around it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.scan.example",
+    "before": "For example 6001234567890",
+    "after": "For example {code}",
+    "why": "The same English as before. The barcode is an argument (components/barcode-scanner.tsx EXAMPLE_BARCODE), so the words can move around it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.serving.label",
+    "before": "`1 serving (${food.serving.label})`",
+    "after": "{count, plural, one {# serving} other {# servings}} ({label})",
+    "why": "The same English as before. One serving and the pack’s own words for it (lib/food.ts servingLabel); the pack’s words are an argument, isolated as text.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.serving.label",
+    "before": "`1 serving (${food.serving.label})`",
+    "after": "{count, plural, one {# serving} other {# servings}} ({label})",
+    "why": "The same English as before. One serving and the pack’s own words for it (lib/food.ts servingLabel); the pack’s words are an argument, isolated as text.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.serving.one",
+    "before": "'1 serving'",
+    "after": "{count, plural, one {# serving} other {# servings}}",
+    "why": "The same English as before. One serving (lib/food.ts servingLabel), with the count as a plural.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.serving.one",
+    "before": "'1 serving'",
+    "after": "{count, plural, one {# serving} other {# servings}}",
+    "why": "The same English as before. One serving (lib/food.ts servingLabel), with the count as a plural.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.serving.size",
+    "before": "`1 serving (${tidy(size)} ${baseUnit(food)})`",
+    "after": "{count, plural, one {# serving} other {# servings}} ({size, number} {unit, select, ml {ml} other {g}})",
+    "why": "One serving and its size (lib/food.ts servingLabel). The same words; the size is a number in the format locale, so from 1 000 on it is grouped the region’s way (“1 000 ml” where it said “1000 ml”); below that the English is the same (tests/food-words.test.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.serving.size",
+    "before": "`1 serving (${tidy(size)} ${baseUnit(food)})`",
+    "after": "{count, plural, one {# serving} other {# servings}} ({size, number} {unit, select, ml {ml} other {g}})",
+    "why": "One serving and its size (lib/food.ts servingLabel). The same words; the size is a number in the format locale, so from 1 000 on it is grouped the region’s way (“1 000 ml” where it said “1000 ml”); below that the English is the same (tests/food-words.test.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.sheet.amountTooSmall",
+    "before": "'Enter an amount above 0.'",
+    "after": "Enter an amount above {min, number}.",
+    "why": "The same English as before. The 0 is an argument (components/food-sheet.tsx), so it shows in the format locale’s digits.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.amountTooSmall",
+    "before": "'Enter an amount above 0.'",
+    "after": "Enter an amount above {min, number}.",
+    "why": "The same English as before. The 0 is an argument (components/food-sheet.tsx), so it shows in the format locale’s digits.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.sheet.facts",
+    "before": "[`${label}: ${keep(formatKcal(n.kcal))}`, keep(`Protein ${formatGrams(n.protein)}`), keep(`Carbs …`), keep(`Fat …`)].join(' · ')",
+    "after": "{label}: {kcal} · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "why": "The same English as before. A line of a food’s facts (components/food-sheet.tsx) was four pieces joined with “ · ”, each kept on one line with no-break spaces; it is one message, with no-break spaces between each name and its figure.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.facts",
+    "before": "[`${label}: ${keep(formatKcal(n.kcal))}`, keep(`Protein ${formatGrams(n.protein)}`), keep(`Carbs …`), keep(`Fat …`)].join(' · ')",
+    "after": "{label}: {kcal} · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "why": "The same English as before. A line of a food’s facts (components/food-sheet.tsx) was four pieces joined with “ · ”, each kept on one line with no-break spaces; it is one message, with no-break spaces between each name and its figure.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.sheet.per100",
+    "before": "`Per 100 ${baseUnit(food)}`",
+    "after": "Per {n, number} {unit, select, ml {ml} other {g}}",
+    "why": "The same English as before. The 100 and the unit are arguments, the unit a select (g or ml).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.per100",
+    "before": "`Per 100 ${baseUnit(food)}`",
+    "after": "Per {n, number} {unit, select, ml {ml} other {g}}",
+    "why": "The same English as before. The 100 and the unit are arguments, the unit a select (g or ml).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.banLifted.title",
+    "before": "Your account is active again",
+    "after": "Your account is active again",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:1461) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.banLifted.title",
+    "before": "Your account is active again",
+    "after": "Your account is active again",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:1461) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.banLifted.body",
+    "before": "You can use Voltrix Coach and Voltrix again. Thank you for your patience.",
+    "after": "You can use Voltrix Coach and Voltrix again. Thank you for your patience.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2312) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.banLifted.body",
+    "before": "You can use Voltrix Coach and Voltrix again. Thank you for your patience.",
+    "after": "You can use Voltrix Coach and Voltrix again. Thank you for your patience.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2312) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.listingHidden.title",
+    "before": "You're not in the Trainers list for now",
+    "after": "You’re not in the Trainers list for now",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3018) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.listingHidden.title",
+    "before": "You're not in the Trainers list for now",
+    "after": "You’re not in the Trainers list for now",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3018) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.listingHidden.body",
+    "before": "Clients can't find you in the Voltrix Trainers list for now. Your clients, sessions and chats carry on as normal.",
+    "after": "Clients can’t find you in the Voltrix Trainers list for now. Your clients, sessions and chats carry on as normal.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3019) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.listingHidden.body",
+    "before": "Clients can't find you in the Voltrix Trainers list for now. Your clients, sessions and chats carry on as normal.",
+    "after": "Clients can’t find you in the Voltrix Trainers list for now. Your clients, sessions and chats carry on as normal.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3019) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.listingRestored.title",
+    "before": "You're back in the Trainers list",
+    "after": "You’re back in the Trainers list",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3022) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.listingRestored.title",
+    "before": "You're back in the Trainers list",
+    "after": "You’re back in the Trainers list",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3022) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.listingRestored.body",
+    "before": "Clients can find you in the Voltrix Trainers list again.",
+    "after": "Clients can find you in the Voltrix Trainers list again.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3023) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.listingRestored.body",
+    "before": "Clients can find you in the Voltrix Trainers list again.",
+    "after": "Clients can find you in the Voltrix Trainers list again.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3023) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.verified.title",
+    "before": "Your profile is verified",
+    "after": "Your profile is verified",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3066) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.verified.title",
+    "before": "Your profile is verified",
+    "after": "Your profile is verified",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3066) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.verified.body",
+    "before": "Voltrix checked your ID and qualification. Clients now see a Verified badge on your profile.",
+    "after": "Voltrix checked your ID and qualification. Clients now see a Verified badge on your profile.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3067) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.verified.body",
+    "before": "Voltrix checked your ID and qualification. Clients now see a Verified badge on your profile.",
+    "after": "Voltrix checked your ID and qualification. Clients now see a Verified badge on your profile.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3067) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.unverified.title",
+    "before": "Your Verified badge was removed",
+    "after": "Your Verified badge was removed",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3069) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.unverified.title",
+    "before": "Your Verified badge was removed",
+    "after": "Your Verified badge was removed",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3069) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.unverified.body",
+    "before": "Your profile no longer shows the Verified badge. Reply to Voltrix if you'd like it checked again.",
+    "after": "Your profile no longer shows the Verified badge. Reply to Voltrix if you’d like it checked again.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3070) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.unverified.body",
+    "before": "Your profile no longer shows the Verified badge. Reply to Voltrix if you'd like it checked again.",
+    "after": "Your profile no longer shows the Verified badge. Reply to Voltrix if you’d like it checked again.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3070) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.carriesOn.title",
+    "before": "Your free access carries on",
+    "after": "Your free access carries on",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3173) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.carriesOn.title",
+    "before": "Your free access carries on",
+    "after": "Your free access carries on",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3173) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.carriesOn.body",
+    "before": "Voltrix Coach stays free for you, with everything in it, until Voltrix tells you otherwise.",
+    "after": "Voltrix Coach stays free for you, with everything in it, until Voltrix tells you otherwise.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3174) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.carriesOn.body",
+    "before": "Voltrix Coach stays free for you, with everything in it, until Voltrix tells you otherwise.",
+    "after": "Voltrix Coach stays free for you, with everything in it, until Voltrix tells you otherwise.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3174) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ended.title",
+    "before": "Your free access has ended",
+    "after": "Your free access has ended",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3225) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ended.title",
+    "before": "Your free access has ended",
+    "after": "Your free access has ended",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3225) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ended.body",
+    "before": "Subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "after": "Subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3226) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ended.body",
+    "before": "Subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "after": "Subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3226) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.profileChanged.title",
+    "before": "We changed your profile",
+    "after": "We changed your profile",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2901) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.profileChanged.title",
+    "before": "We changed your profile",
+    "after": "We changed your profile",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2901) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.report.title",
+    "before": "About your report",
+    "after": "About your report",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2684) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.report.title",
+    "before": "About your report",
+    "after": "About your report",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2684) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.warning.title",
+    "before": "A warning from Voltrix",
+    "after": "A warning from Voltrix",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2970) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.warning.title",
+    "before": "A warning from Voltrix",
+    "after": "A warning from Voltrix",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2970) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.removed.title",
+    "before": "'We removed your ' || p.kind, 'We removed your comment', 'We removed your profile photo'",
+    "after": "{kind, select, reel {We removed your reel} story {We removed your story} comment {We removed your comment} other {We removed your profile photo}}",
+    "why": "The same English as before. The title of a removal notice (owner_centre.sql:2779,2819,2857); one message with what was removed (ref.kind) as a select (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.removed.title",
+    "before": "'We removed your ' || p.kind, 'We removed your comment', 'We removed your profile photo'",
+    "after": "{kind, select, reel {We removed your reel} story {We removed your story} comment {We removed your comment} other {We removed your profile photo}}",
+    "why": "The same English as before. The title of a removal notice (owner_centre.sql:2779,2819,2857); one message with what was removed (ref.kind) as a select (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.report.removed",
+    "before": "'We removed the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We removed the account you reported.} comment {We removed the comment you reported.} reel {We removed the reel you reported.} story {We removed the story you reported.} profile {We removed the profile you reported.} other {We removed the post you reported.}} Thanks for helping keep Voltrix safe.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2677) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.report.removed",
+    "before": "'We removed the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We removed the account you reported.} comment {We removed the comment you reported.} reel {We removed the reel you reported.} story {We removed the story you reported.} profile {We removed the profile you reported.} other {We removed the post you reported.}} Thanks for helping keep Voltrix safe.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2677) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.report.banned",
+    "before": "'We took action on the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We took action on the account you reported.} comment {We took action on the comment you reported.} reel {We took action on the reel you reported.} story {We took action on the story you reported.} profile {We took action on the profile you reported.} other {We took action on the post you reported.}} Thanks for helping keep Voltrix safe.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2678) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.report.banned",
+    "before": "'We took action on the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We took action on the account you reported.} comment {We took action on the comment you reported.} reel {We took action on the reel you reported.} story {We took action on the story you reported.} profile {We took action on the profile you reported.} other {We took action on the post you reported.}} Thanks for helping keep Voltrix safe.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2678) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.report.kept",
+    "before": "'We looked at the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We looked at the account you reported.} comment {We looked at the comment you reported.} reel {We looked at the reel you reported.} story {We looked at the story you reported.} profile {We looked at the profile you reported.} other {We looked at the post you reported.}} It doesn’t break the Community rules, so it stays up. You can block the person if you’d rather not see them.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2679) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.report.kept",
+    "before": "'We looked at the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We looked at the account you reported.} comment {We looked at the comment you reported.} reel {We looked at the reel you reported.} story {We looked at the story you reported.} profile {We looked at the profile you reported.} other {We looked at the post you reported.}} It doesn’t break the Community rules, so it stays up. You can block the person if you’d rather not see them.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2679) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.warning.until",
+    "before": "' If this continues, your account will be suspended from ' || to_char(p_notice_until, 'FMDD FMMonth YYYY') || '.' after the owner’s words",
+    "after": "If this continues, your account will be suspended from {until, date, full}.",
+    "why": "A warning with a day (owner_centre.sql:2972) ended with this sentence after the owner’s words, the day as “25 October 2026”. The sentence now shows first, from ref.notice_until with the day in full (“Sunday 25 October 2026”), and the owner’s words below it, in English (design-worldwide 7.5: the standard sentence, then the owner’s own words below).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.warning.until",
+    "before": "' If this continues, your account will be suspended from ' || to_char(p_notice_until, 'FMDD FMMonth YYYY') || '.' after the owner’s words",
+    "after": "If this continues, your account will be suspended from {until, date, full}.",
+    "why": "A warning with a day (owner_centre.sql:2972) ended with this sentence after the owner’s words, the day as “25 October 2026”. The sentence now shows first, from ref.notice_until with the day in full (“Sunday 25 October 2026”), and the owner’s words below it, in English (design-worldwide 7.5: the standard sentence, then the owner’s own words below).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ends.title",
+    "before": "'Your free access ends on ' || to_char(p_on, 'FMDD FMMonth YYYY')",
+    "after": "Your free access ends on {ends, date, full}",
+    "why": "The title of a planned end of free access (owner_centre.sql:3195): the day comes from ref.ends_on and shows in full (“Your free access ends on Friday 15 January 2027” where it said “… on 15 January 2027”).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ends.title",
+    "before": "'Your free access ends on ' || to_char(p_on, 'FMDD FMMonth YYYY')",
+    "after": "Your free access ends on {ends, date, full}",
+    "why": "The title of a planned end of free access (owner_centre.sql:3195): the day comes from ref.ends_on and shows in full (“Your free access ends on Friday 15 January 2027” where it said “… on 15 January 2027”).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ends.body",
+    "before": "coalesce(v_reason || ' ', '') || 'After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.'",
+    "after": "After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "why": "The planned end of free access (owner_centre.sql:3196) put the owner’s reason before this sentence. The sentence now shows first, the reason below it, in English (design-worldwide 7.5).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ends.body",
+    "before": "coalesce(v_reason || ' ', '') || 'After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.'",
+    "after": "After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "why": "The planned end of free access (owner_centre.sql:3196) put the owner’s reason before this sentence. The sentence now shows first, the reason below it, in English (design-worldwide 7.5).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.sent",
+    "before": "{ago(new Date(n.created_at))}",
+    "after": "{age, select, now {just now} recent {{when, relative}} other {on {when, date, dayMonthShort}}}",
+    "why": "The same English as before. When a message came: lib/format.ts ago() gave “just now”, a relative time or “on 3 Oct”; one message with each as a branch of {age} (components/notices-list.tsx).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.sent",
+    "before": "{ago(new Date(n.created_at))}",
+    "after": "{age, select, now {just now} recent {{when, relative}} other {on {when, date, dayMonthShort}}}",
+    "why": "The same English as before. When a message came: lib/format.ts ago() gave “just now”, a relative time or “on 3 Oct”; one message with each as a branch of {age} (components/notices-list.tsx).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notify.label.settings",
+    "before": "Settings, in “Choose which ones in Settings, Notifications.” and “Reminders stay off. Turn them on any time in Settings › Notifications.”",
+    "after": "Settings",
+    "why": "The same English as before. The Settings tab’s name as two sentences quote it; the sentences take it by reference ({@shared.notify.label.settings}), so they use the tab’s own word.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notify.label.settings",
+    "before": "Settings, in “Choose which ones in Settings, Notifications.” and “Reminders stay off. Turn them on any time in Settings › Notifications.”",
+    "after": "Settings",
+    "why": "The same English as before. The Settings tab’s name as two sentences quote it; the sentences take it by reference ({@shared.notify.label.settings}), so they use the tab’s own word.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notify.label.notifications",
+    "before": "Notifications, in the same two sentences",
+    "after": "Notifications",
+    "why": "The same English as before. The Notifications page’s name as the same sentences quote it, by reference.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notify.label.notifications",
+    "before": "Notifications, in the same two sentences",
+    "after": "Notifications",
+    "why": "The same English as before. The Notifications page’s name as the same sentences quote it, by reference.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notify.messageText.placeholder",
+    "before": "New message, in ‘Shows “New message” instead’",
+    "after": "New message",
+    "why": "The same English as before. The words a hidden message’s notification shows, as the row under Show message text quotes them, by reference ({@shared.notify.messageText.placeholder}).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notify.messageText.placeholder",
+    "before": "New message, in ‘Shows “New message” instead’",
+    "after": "New message",
+    "why": "The same English as before. The words a hidden message’s notification shows, as the row under Show message text quotes them, by reference ({@shared.notify.messageText.placeholder}).",
+    "kind": "assembled"
+  }
+]

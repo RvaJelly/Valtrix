@@ -73,8 +73,9 @@ export function PushAskHost() {
               key={r.title}
               leading={<IconTile icon={r.icon} />}
               title={t(r.title)}
+              titleLines={0}
               subtitle={t(r.subtitle)}
-              subtitleLines={2}
+              subtitleLines={4}
               last={i === ASK_SHEET.rows.length - 1}
             />
           ))}

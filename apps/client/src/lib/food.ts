@@ -232,15 +232,42 @@ function tidy(n: number) {
   return Math.round(n * 100) / 100;
 }
 
-export function formatAmount(amount: number, unit: Unit) {
-  return t('shared.food.amount', { unit, amount: tidy(amount) });
+// Grams and millilitres with the format locale's unit patterns ("150 g", "250 ml"); servings are a plural.
+function measure(amount: number, unit: Exclude<Unit, 'serving'>) {
+  return unitText(tidy(amount), unit === 'ml' ? 'milliliter' : 'gram');
 }
 
-export function servingLabel(food: Food) {
-  const size = food.serving?.size;
-  if (size) return t('shared.food.serving.size', { count: 1, size: tidy(size), unit: baseUnit(food) === 'ml' ? 'ml' : 'g' });
-  const label = food.serving?.label;
-  return label ? t('shared.food.serving.label', { count: 1, label }) : t('shared.food.serving.one', { count: 1 });
+export function formatAmount(amount: number, unit: Unit) {
+  return unit === 'serving' ? t('shared.food.servings', { amount: tidy(amount) }) : measure(amount, unit);
+}
+
+// The food sheet's lines of figures under a food's name: per 100 g (100 ml for a drink) and per serving, each one
+// whole message. Each figure keeps its name and unit on one line ("Fat 7.6 g"), so a narrow sheet wraps at the dots,
+// never inside a figure.
+export function factsLines(food: Food): string[] {
+  const keep = (figure: string) => figure.replace(/ /g, '\u00A0');
+  const figures = (n: Macros) => ({
+    kcal: Math.round(n.kcal),
+    protein: keep(formatGrams(n.protein)),
+    carbs: keep(formatGrams(n.carbs)),
+    fat: keep(formatGrams(n.fat)),
+  });
+  const unit = baseUnit(food) === 'ml' ? 'ml' : 'g';
+  const lines: string[] = [];
+  if (food.per100) {
+    lines.push(t('shared.food.sheet.factsPer100', { amount: keep(measure(100, unit)), ...figures(food.per100) }));
+  }
+  const serving = perServing(food);
+  if (serving) {
+    // The serving's size as the app writes grams or millilitres, or as the pack gives it, in its own words.
+    const portion = food.serving?.size ? keep(measure(food.serving.size, unit)) : food.serving?.label;
+    lines.push(
+      portion
+        ? t('shared.food.sheet.factsServingOf', { count: 1, size: portion, ...figures(serving) })
+        : t('shared.food.sheet.factsServing', { count: 1, ...figures(serving) }),
+    );
+  }
+  return lines;
 }
 
 // An amount as a text field holds it: at most two decimals, no grouping, in the format locale's digits and decimal
@@ -297,11 +324,18 @@ function foodLanguage(): string {
   return /^[a-z]{2,3}$/.test(lang) ? lang : 'en';
 }
 
-// "Food facts from Open Food Facts" in the language on screen, kept up to date for the screens that show it as a
-// value.
+// "Food facts from Open Food Facts" in the language on screen, read when it is drawn.
+export function foodCredit() {
+  return t('shared.food.credit');
+}
+
+// The same words as a value, for the screens that show it so today (coach nutrition/check.tsx, client
+// nutrition/search.tsx) until they call foodCredit(). It is read when this module loads and again at every change of
+// language, so it is always the active language's: a language made active before the import is read here, one made
+// active after it tells the listener. It stays filled at load because a start in English tells no listener.
 export let FOOD_CREDIT = '';
 function readCredit() {
-  FOOD_CREDIT = t('shared.food.credit');
+  FOOD_CREDIT = foodCredit();
 }
 readCredit();
 onLanguageChange(readCredit);
@@ -467,15 +501,47 @@ function searchTerms(query: string) {
     .slice(0, 100);
 }
 
+// Lower-case letters with accents, by code point, and the plain letters Open Food Facts writes for them: a fixed table
+// rather than String.prototype.normalize, which some Hermes builds lack. The English region names use å, ç, é, í, ô, ã
+// and ü ("Åland Islands", "Curaçao", "Réunion", "São Tomé & Príncipe", "Côte d’Ivoire", "Türkiye"); the rest of
+// Latin-1 and Latin Extended-A is here so that a newer CLDR needs no change.
+const PLAIN_LETTERS: readonly (readonly [string, ...number[]])[] = [
+  ['a', 0xe0, 0xe1, 0xe2, 0xe3, 0xe4, 0xe5, 0x101, 0x103, 0x105],
+  ['ae', 0xe6],
+  ['c', 0xe7, 0x107, 0x109, 0x10b, 0x10d],
+  ['d', 0xf0, 0x10f, 0x111],
+  ['e', 0xe8, 0xe9, 0xea, 0xeb, 0x113, 0x115, 0x117, 0x119, 0x11b],
+  ['g', 0x11d, 0x11f, 0x121, 0x123],
+  ['h', 0x125, 0x127],
+  ['i', 0xec, 0xed, 0xee, 0xef, 0x129, 0x12b, 0x12d, 0x12f, 0x131],
+  ['j', 0x135],
+  ['k', 0x137],
+  ['l', 0x13a, 0x13c, 0x13e, 0x140, 0x142],
+  ['n', 0xf1, 0x144, 0x146, 0x148],
+  ['o', 0xf2, 0xf3, 0xf4, 0xf5, 0xf6, 0xf8, 0x14d, 0x14f, 0x151],
+  ['oe', 0x153],
+  ['r', 0x155, 0x157, 0x159],
+  ['s', 0x15b, 0x15d, 0x15f, 0x161, 0x219],
+  ['ss', 0xdf],
+  ['t', 0x163, 0x165, 0x167, 0x21b],
+  ['th', 0xfe],
+  ['u', 0xf9, 0xfa, 0xfb, 0xfc, 0x169, 0x16b, 0x16d, 0x16f, 0x171, 0x173],
+  ['w', 0x175],
+  ['y', 0xfd, 0xff, 0x177],
+  ['z', 0x17a, 0x17c, 0x17e],
+];
+const PLAIN = new Map(
+  PLAIN_LETTERS.flatMap(([plain, ...points]) => points.map((point) => [String.fromCharCode(point), plain] as const)),
+);
+
 // The format region as Open Food Facts tags countries (design-worldwide 4.10): its English name in lower case, accents
-// removed and every other character a hyphen ("ZA" gives "south-africa", "GB" "united-kingdom").
-const DECOMPOSED = 'NFD' as 'NFD'; // a Unicode normalization form, not words
+// removed and every other character a hyphen ("ZA" gives "south-africa", "GB" "united-kingdom", "CI"
+// "cote-d-ivoire").
 export function countrySlug(region: string): string {
-  const name = inEnglish(() => fmt().regionName(region));
-  return name
-    .normalize(DECOMPOSED)
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
+  const name = inEnglish(() => fmt().regionName(region)).toLowerCase();
+  return [...name.replace(/[\u0300-\u036f]/g, '')]
+    .map((letter) => PLAIN.get(letter) ?? letter)
+    .join('')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }

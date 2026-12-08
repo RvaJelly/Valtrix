@@ -10,15 +10,14 @@ import { plainError } from '@/lib/errors';
 import {
   amountInput,
   baseUnit,
+  factsLines,
   formatGrams,
   formatKcal,
   nutrientsFor,
   perServing,
-  servingLabel,
   startingAmount,
   unitsFor,
   type Food,
-  type Macros,
   type Unit,
 } from '@/lib/food';
 import { parseNumber } from '@/lib/units';
@@ -97,7 +96,6 @@ function FoodDetails({
   const [focused, setFocused] = useState(false);
   const amount = parseNumber(text) ?? Number.NaN;
   const totals = nutrientsFor(food, amount, unit);
-  const serving = perServing(food);
   const size = food.serving?.size ?? null;
 
   function switchUnit(next: Unit) {
@@ -147,22 +145,8 @@ function FoodDetails({
   }
 
   // The label's own figures are reference, so they sit quietly under the name. A diary entry knows
-  // only the unit it was logged in, so nothing shows for the other. Each figure keeps its name and
-  // unit on one line ("Fat 7.6 g"), so a narrow sheet wraps at the dots, never inside a figure.
-  const keep = (figure: string) => figure.replace(/ /g, '\u00A0');
-  const line = (label: string, n: Macros) =>
-    t('shared.food.sheet.facts', {
-      label,
-      kcal: keep(formatKcal(n.kcal)),
-      protein: keep(formatGrams(n.protein)),
-      carbs: keep(formatGrams(n.carbs)),
-      fat: keep(formatGrams(n.fat)),
-    });
-  const unitOf = baseUnit(food) === 'ml' ? 'ml' : 'g';
-  const facts = [
-    food.per100 ? line(t('shared.food.sheet.per100', { n: 100, unit: unitOf }), food.per100) : null,
-    serving ? line(servingLabel(food), serving) : null,
-  ].filter((f): f is string => !!f);
+  // only the unit it was logged in, so nothing shows for the other (lib/food.ts factsLines).
+  const facts = factsLines(food);
   return (
     <>
       <View style={styles.header}>
@@ -249,7 +233,7 @@ function FoodDetails({
             style={styles.total}
             accessible
             accessibilityLabel={
-              totals ? t('shared.food.sheet.addsUp', { kcal: formatKcal(totals.kcal) }) : t('shared.food.sheet.enterAmount')
+              totals ? t('shared.food.sheet.addsUp', { kcal: Math.round(totals.kcal) }) : t('shared.food.sheet.enterAmount')
             }>
             <Text variant="stat" style={Tabular}>
               {totals ? formatKcal(totals.kcal) : '–'}

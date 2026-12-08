@@ -59,39 +59,27 @@
     "note": "When the typed barcode is too short or too long. {min} and {max} are 6 and 14: how many digits a food barcode has.",
     "fit": "body"
   },
-  "amount": {
-    "text": "{unit, select, serving {{amount, plural, one {# serving} other {# servings}}} ml {{amount, number} ml} other {{amount, number} g}}",
-    "args": { "unit": { "code": ["g", "ml", "serving"] } },
-    "note": "How much of a food was logged, under its name in the food diary. {unit} is g (grams), ml (millilitres, for drinks) or serving; {amount} can have decimals (“1.5 servings”, “150 g”).",
+  "servings": {
+    "text": "{amount, plural, one {# serving} other {# servings}}",
+    "note": "How much of a food was logged, under its name in the food diary, when it was logged in servings. {amount} can have decimals (“1.5 servings”). Amounts in grams and millilitres are written by the app's unit formats.",
     "fit": "row"
   },
-  "serving.size": {
-    "text": "{count, plural, one {# serving} other {# servings}} ({size, number} {unit, select, ml {ml} other {g}})",
-    "args": { "unit": { "code": ["g", "ml"] } },
-    "note": "Before a food's calories for one serving, in the food sheet: {count} is 1, {size} the serving's size in grams or, for a drink ({unit} ml), millilitres (“1 serving (45 g)”).",
-    "fit": "row"
+  "sheet.factsPer100": {
+    "text": "Per {amount}: {kcal, number}\u00a0kcal · Protein\u00a0{protein} · Carbs\u00a0{carbs} · Fat\u00a0{fat}",
+    "args": { "amount": "text", "protein": "text", "carbs": "text", "fat": "text" },
+    "note": "A food's figures in the food sheet, under its name, for 100 grams or, for a drink, 100 millilitres. {amount} is that amount as the app writes it (“100 g”, “100 ml”), {kcal} its calories, {protein}, {carbs} and {fat} its grams as the app writes them (“4.5 g”, or – when not known). Keep each name with its figure: no-break spaces join them, so a narrow screen breaks the line only at the dots.",
+    "fit": "body"
   },
-  "serving.label": {
-    "text": "{count, plural, one {# serving} other {# servings}} ({label})",
-    "args": { "label": "text" },
-    "note": "Before a food's calories for one serving, in the food sheet: {count} is 1, {label} the serving as the pack gives it, in the pack's own words (“2 slices”, “30 g”).",
-    "fit": "row"
+  "sheet.factsServing": {
+    "text": "{count, plural, one {# serving} other {# servings}}: {kcal, number}\u00a0kcal · Protein\u00a0{protein} · Carbs\u00a0{carbs} · Fat\u00a0{fat}",
+    "args": { "protein": "text", "carbs": "text", "fat": "text" },
+    "note": "A food's figures in the food sheet, under its name, for one serving whose size isn't known: {count} is 1. {kcal} is its calories, {protein}, {carbs} and {fat} its grams as the app writes them (“4.5 g”, or – when not known). Keep each name with its figure: no-break spaces join them, so a narrow screen breaks the line only at the dots.",
+    "fit": "body"
   },
-  "serving.one": {
-    "text": "{count, plural, one {# serving} other {# servings}}",
-    "note": "Before a food's calories for one serving, in the food sheet, when the serving's size isn't known: {count} is 1.",
-    "fit": "row"
-  },
-  "sheet.per100": {
-    "text": "Per {n, number} {unit, select, ml {ml} other {g}}",
-    "args": { "unit": { "code": ["g", "ml"] } },
-    "note": "Before a food's calories for 100 grams or, for a drink ({unit} ml), 100 millilitres, in the food sheet. {n} is 100.",
-    "fit": "row"
-  },
-  "sheet.facts": {
-    "text": "{label}: {kcal} · Protein\u00a0{protein} · Carbs\u00a0{carbs} · Fat\u00a0{fat}",
-    "args": { "label": "text", "kcal": "text", "protein": "text", "carbs": "text", "fat": "text" },
-    "note": "A food's figures in the food sheet, under its name. {label} is “Per 100 g” or one serving (“1 serving (45 g)”), {kcal} its calories (“210 kcal”), {protein}, {carbs} and {fat} its grams (“4.5 g”, or – when not known). Keep each name with its figure: no-break spaces join them, so a narrow screen breaks the line only at the dots.",
+  "sheet.factsServingOf": {
+    "text": "{count, plural, one {# serving} other {# servings}} ({size}): {kcal, number}\u00a0kcal · Protein\u00a0{protein} · Carbs\u00a0{carbs} · Fat\u00a0{fat}",
+    "args": { "size": "text", "protein": "text", "carbs": "text", "fat": "text" },
+    "note": "A food's figures in the food sheet, under its name, for one serving: {count} is 1, {size} the serving's size, as the app writes grams or millilitres (“45 g”) or as the pack gives it, in the pack's own words (“2 slices”). {kcal} is its calories, {protein}, {carbs} and {fat} its grams as the app writes them (“4.5 g”, or – when not known). Keep each name with its figure: no-break spaces join them, so a narrow screen breaks the line only at the dots.",
     "fit": "body"
   },
   "sheet.workOut": {
@@ -132,9 +120,8 @@
     "fit": "chip"
   },
   "sheet.addsUp": {
-    "text": "Adds up to {kcal}",
-    "args": { "kcal": "text" },
-    "note": "What screen readers say for the large number of calories in the food sheet: what the chosen amount adds up to. {kcal} is calories (“210 kcal”).",
+    "text": "Adds up to {kcal, number}\u00a0kcal",
+    "note": "What screen readers say for the large number of calories in the food sheet: what the chosen amount adds up to. {kcal} is its calories.",
     "fit": "row"
   },
   "sheet.enterAmount": {

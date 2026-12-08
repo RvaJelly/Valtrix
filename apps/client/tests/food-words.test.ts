@@ -23,6 +23,7 @@ import {
   formatGrams,
   formatKcal,
   formatNumber,
+  foodName,
   lookupBarcode,
   mealLabel,
   mealName,
@@ -359,7 +360,7 @@ test('another language and region: names in the language first, that region’s 
   );
 });
 
-test('a barcode: the product in the language, “Unnamed product” in it, messages in it', async () => {
+test('a barcode: the product in the language, “Unnamed product” kept in English and shown in it, messages in it', async () => {
   activate('af', AF, { formats: null, device: NO_DEVICE });
   const asked = openFoodFacts((url) =>
     url.pathname.endsWith('/6001234567890')
@@ -367,7 +368,11 @@ test('a barcode: the product in the language, “Unnamed product” in it, messa
       : { status: 500, body: null },
   );
   const found = await lookupBarcode('6001234567890');
-  assert.equal(found?.name, AF_WORDS['shared.food.unnamed']);
+  // A product with no name keeps the English, so the diary stores it as before Release C (design-worldwide 7.7), and
+  // shows in the active language's words.
+  assert.equal(found?.name, BEFORE.unnamed);
+  assert.equal(foodName(found?.name ?? ''), AF_WORDS['shared.food.unnamed']);
+  assert.equal(foodName('Hawermout'), 'Hawermout');
   assert.match(asked[0].searchParams.get('fields') ?? '', /product_name_af,product_name_en/);
   await assert.rejects(lookupBarcode('6001234567891'), (e: unknown) => {
     assert.ok(e instanceof FoodError);
@@ -379,6 +384,7 @@ test('a barcode: the product in the language, “Unnamed product” in it, messa
   english();
   const before = openFoodFacts(() => ({ body: { status: 1, product: { code: '6001234567890', nutriments: NUTRIMENTS } } }));
   assert.equal((await lookupBarcode('6001234567890'))?.name, BEFORE.unnamed);
+  assert.equal(foodName(BEFORE.unnamed), BEFORE.unnamed);
   assert.equal(before[0].searchParams.get('fields'), PRODUCT_FIELDS_BEFORE);
   await assert.rejects(lookupBarcode('12'), (e: unknown) => e instanceof FoodError && e.code === 'barcode' && e.message === BEFORE.barcode);
 });

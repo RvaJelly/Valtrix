@@ -11,6 +11,7 @@ import {
   amountInput,
   baseUnit,
   factsLines,
+  foodName,
   formatGrams,
   formatKcal,
   nutrientsFor,
@@ -157,7 +158,7 @@ function FoodDetails({
         )}
         <View style={{ flex: 1, gap: 2 }}>
           <Text variant="headline" numberOfLines={3}>
-            {food.name}
+            {foodName(food.name)}
           </Text>
           {food.brand ? (
             <Text variant="footnote" tone="secondary">
@@ -326,7 +327,7 @@ export function FoodRow({
   const calories = { per, kcal: Math.round(food.per100?.kcal ?? serving?.kcal ?? 0), n: 100 } as const;
   const row = (
     <ListRow
-      title={food.name}
+      title={foodName(food.name)}
       titleLines={2}
       subtitle={
         food.brand
@@ -345,8 +346,8 @@ export function FoodRow({
       chevron={!loading}
       accessibilityLabel={
         food.brand
-          ? t('shared.food.row.spoken', { name: food.name, brand: food.brand, ...calories })
-          : t('shared.food.row.spokenNoBrand', { name: food.name, ...calories })
+          ? t('shared.food.row.spoken', { name: foodName(food.name), brand: food.brand, ...calories })
+          : t('shared.food.row.spokenNoBrand', { name: foodName(food.name), ...calories })
       }
       onPress={loading ? undefined : onPress}
       last={!grouped || last}

@@ -5,8 +5,9 @@ import { LtrOnly } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
 import { Colors, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { Ionicons } from '@/lib/ionicons';
-import { authorName, type Reel } from '@/lib/posts';
+import type { Reel } from '@/lib/posts';
 
 // A reel sent in a chat, shown in the message bubble. Tapping the bubble opens it.
 // `reel` is undefined while it loads and null when it was deleted or can't be seen.
@@ -15,11 +16,11 @@ export function ReelCard({ reel, mine }: { reel: Reel | null | undefined; mine: 
     return (
       <View style={styles.gone}>
         <Ionicons name="film-outline" size={22} color={mine ? Colors.onBubble : Colors.textSecondary} />
-        <Text style={[styles.goneText, mine && { color: Colors.onBubble }]}>This reel is no longer available</Text>
+        <Text style={[styles.goneText, mine && { color: Colors.onBubble }]}>{t('shared.social.card.gone')}</Text>
       </View>
     );
   }
-  const name = reel ? authorName(reel) : '';
+  const name = reel ? reel.author_name || t('shared.social.member') : '';
   return (
     <View style={{ gap: Spacing.one }}>
       <View style={styles.tile}>
@@ -31,7 +32,7 @@ export function ReelCard({ reel, mine }: { reel: Reel | null | undefined; mine: 
             </LtrOnly>
             <View style={styles.badge}>
               <Ionicons name="film" size={14} color="#FFFFFF" />
-              <Text style={styles.badgeText}>Reel</Text>
+              <Text style={styles.badgeText}>{t('shared.social.card.badge')}</Text>
             </View>
             <View style={styles.author}>
               <Avatar url={reel.author_avatar} name={name} size={26} />

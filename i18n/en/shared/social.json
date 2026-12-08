@@ -1,0 +1,553 @@
+{
+  "member": {
+    "text": "Voltrix member",
+    "note": "Shown in place of the name of someone who hasn't given one: next to their photo on a reel, a comment or a reel sent in a chat, and in the list of people who liked a story.",
+    "fit": "row"
+  },
+  "you": {
+    "text": "You",
+    "note": "On your own reel, next to your photo at the bottom, in place of your name.",
+    "fit": "row"
+  },
+  "seeProfile": {
+    "text": "{who, select, named {See {name}'s profile} other {See Voltrix member's profile}}",
+    "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
+    "note": "What screen readers say for a trainer's photo and name on a reel or a comment, which open the trainer's profile. {who} is named when the trainer has a name ({name}: their full name), else unnamed.",
+    "fit": "button"
+  },
+  "actionFailed": {
+    "text": "Something went wrong. Try again.",
+    "note": "In red under the … menu of a reel, a story or a comment when deleting or blocking failed and the reason isn't known.",
+    "fit": "body"
+  },
+  "checkInternet": {
+    "text": "Check your internet and try again.",
+    "note": "Under “Could not load the comments” and under “Could not load” in the list of people who liked a story.",
+    "fit": "body"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "The button that loads the comments or the chats again after they could not load, and the button beside a chat that sends a reel again after it failed.",
+    "fit": "button"
+  },
+  "cancel": {
+    "text": "Cancel",
+    "note": "The button at the bottom of the … menu of a reel, a story, a comment or a person, and of the report form, that closes it without doing anything.",
+    "fit": "button"
+  },
+  "done": {
+    "text": "Done",
+    "note": "The button that closes the list of people who liked a story, the share sheet of a reel, and the report form once the report is sent.",
+    "fit": "button"
+  },
+  "block.row": {
+    "text": "{who, select, named {Block {name}} trainer {Block your trainer} client {Block your client} other {Block Voltrix member}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "A red row in the … menu of someone else's reel, story or comment, and a button once a report is sent. Blocking hides each other's posts and comments. {who} is named when the person's name is known ({name}: their name, or their first name after a report), trainer or client for a trainer or client who hasn't given one, else unnamed.",
+    "fit": "row"
+  },
+  "block.title": {
+    "text": "{who, select, named {Block {name}?} trainer {Block your trainer?} client {Block your client?} other {Block Voltrix member?}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "Title of the question shown before blocking someone from a comment or after reporting them. {who} is named when the person's name is known ({name}: their name, or their first name after a report), trainer or client for a trainer or client who hasn't given one, else unnamed.",
+    "fit": "header"
+  },
+  "block.message": {
+    "text": "{who, select, named {You won’t see each other’s stories, reels or comments. {name} won’t be told. You can unblock them in Settings.} trainer {You won’t see each other’s stories, reels or comments. Your trainer won’t be told. You can unblock them in Settings.} client {You won’t see each other’s stories, reels or comments. Your client won’t be told. You can unblock them in Settings.} other {You won’t see each other’s stories, reels or comments. Voltrix member won’t be told. You can unblock them in Settings.}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "Under “Block …?” before blocking someone from a comment or after reporting them. {who} is named when the person's name is known ({name}: their name, or their first name after a report), trainer or client for a trainer or client who hasn't given one, else unnamed. Settings is the app's Settings page.",
+    "fit": "body"
+  },
+  "block.messagePosts": {
+    "text": "{who, select, named {You won’t see each other’s stories or reels. {name} won’t be told. You can unblock them in Settings.} other {You won’t see each other’s stories or reels. Voltrix member won’t be told. You can unblock them in Settings.}}",
+    "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
+    "note": "Under “Block …?” before blocking the person who posted a reel or a story, from its … menu. {who} is named when the person has a name ({name}: their full name), else unnamed. Settings is the app's Settings page.",
+    "fit": "body"
+  },
+  "block.confirm": {
+    "text": "Block",
+    "note": "The red button of the question “Block …?” that blocks the person.",
+    "fit": "button"
+  },
+  "block.done": {
+    "text": "{who, select, named {{name} is blocked} trainer {Your trainer is blocked} client {Your client is blocked} other {Voltrix member is blocked}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "A short message at the bottom of the screen once someone is blocked after a report. {who} is named when the person's name is known ({name}: their first name), trainer or client for a trainer or client who hasn't given one, else unnamed.",
+    "fit": "body"
+  },
+  "owner.suspend": {
+    "text": "{who, select, named {Suspend {name}…} other {Suspend Voltrix member…}}",
+    "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
+    "note": "A red row only Voltrix's owner sees in the … menu of someone's reel, story or comment; it opens the form to suspend the person's account. {who} is named when the person has a name ({name}: their full name), else unnamed.",
+    "fit": "row"
+  },
+  "owner.removePost": {
+    "text": "{kind, select, story {Remove story…} other {Remove reel…}}",
+    "args": { "kind": { "code": ["story", "reel"] } },
+    "note": "A red row only Voltrix's owner sees in the … menu of someone's story or reel; it opens the form to take it down. {kind} is story or reel.",
+    "fit": "row"
+  },
+  "owner.removeComment": {
+    "text": "Remove comment…",
+    "note": "A red row only Voltrix's owner sees in the options of someone's comment; it opens the form to take it down.",
+    "fit": "row"
+  },
+  "owner.open": {
+    "text": "Open in Owner centre",
+    "note": "A row only Voltrix's owner sees in the … menu of a chat, a call or a trainer's profile; it opens that person's page in the Owner centre, the owner's own part of the app.",
+    "fit": "row"
+  },
+  "reel.soundOn": {
+    "text": "Turn sound on",
+    "note": "What screen readers say for a reel playing without sound: tapping the video turns the sound on.",
+    "fit": "button"
+  },
+  "reel.soundOff": {
+    "text": "Turn sound off",
+    "note": "What screen readers say for a reel playing with sound: tapping the video turns the sound off.",
+    "fit": "button"
+  },
+  "reel.like": {
+    "text": "Like",
+    "note": "What screen readers say for the heart button on a reel you haven't liked.",
+    "fit": "button"
+  },
+  "reel.unlike": {
+    "text": "Unlike",
+    "note": "What screen readers say for the heart button on a reel you have liked: pressing it takes the like back.",
+    "fit": "button"
+  },
+  "reel.comments": {
+    "text": "Comments",
+    "note": "What screen readers say for the speech bubble button on a reel, which opens its comments.",
+    "fit": "button"
+  },
+  "reel.share": {
+    "text": "Share",
+    "note": "What screen readers say for the paper plane button on a reel, which opens ways to share it.",
+    "fit": "button"
+  },
+  "reel.more": {
+    "text": "More options",
+    "note": "What screen readers say for the … button on a reel, which opens Report, Block or Delete.",
+    "fit": "button"
+  },
+  "card.gone": {
+    "text": "This reel is no longer available",
+    "note": "In a chat, in place of a reel someone sent that was deleted since or can no longer be seen.",
+    "fit": "body"
+  },
+  "card.badge": {
+    "text": "Reel",
+    "note": "A small label in the top corner of a reel sent in a chat, white on the dark video.",
+    "fit": "chip"
+  },
+  "comments.title": {
+    "text": "Comments",
+    "note": "Title of the panel of a reel's comments, which slides up over the reel.",
+    "fit": "header"
+  },
+  "comments.close": {
+    "text": "Close comments",
+    "note": "What screen readers say for the X button of the comments panel, and for the strip of the reel above it, which close the panel.",
+    "fit": "button"
+  },
+  "comments.loading": {
+    "text": "Loading comments",
+    "note": "What screen readers say for the grey placeholder rows shown while the comments load.",
+    "fit": "row"
+  },
+  "comments.failed": {
+    "text": "Could not load the comments",
+    "note": "In the comments panel when the comments could not load. “Check your internet and try again.” is under it, then a Try again button.",
+    "fit": "body"
+  },
+  "comments.empty.title": {
+    "text": "No comments yet",
+    "note": "In the comments panel of a reel nobody has commented on.",
+    "fit": "body"
+  },
+  "comments.empty.message": {
+    "text": "Be the first to say something nice.",
+    "note": "Under “No comments yet” in the comments panel of a reel.",
+    "fit": "body"
+  },
+  "comments.lettersLeft": {
+    "text": "{count, plural, one {# letter left} other {# letters left}}",
+    "note": "Above the comment box once 50 or fewer of the 500 letters a comment may have are left; red at 0. {count} is how many are left.",
+    "fit": "row"
+  },
+  "comments.placeholder": {
+    "text": "Add a comment…",
+    "note": "Grey text in the empty comment box at the bottom of the comments panel.",
+    "fit": "row"
+  },
+  "comments.field": {
+    "text": "Add a comment",
+    "note": "What screen readers say for the comment box at the bottom of the comments panel.",
+    "fit": "row"
+  },
+  "comments.post": {
+    "text": "Post comment",
+    "note": "What screen readers say for the round arrow button next to the comment box, which posts the comment.",
+    "fit": "button"
+  },
+  "comments.posting": {
+    "text": "Posting…",
+    "note": "Next to your name on a comment you just wrote, while it is being posted. In place of how long ago it was posted.",
+    "fit": "chip"
+  },
+  "comments.notPosted": {
+    "text": "Not posted",
+    "note": "In red next to your name on a comment that could not be posted. In place of how long ago it was posted; “Tap to try again.” is under the comment.",
+    "fit": "chip"
+  },
+  "comments.retry": {
+    "text": "Tap to try again.",
+    "note": "In red under a comment that could not be posted: tapping the comment posts it again.",
+    "fit": "body"
+  },
+  "comments.options": {
+    "text": "{who, select, named {Options for {name}'s comment} other {Options for Voltrix member's comment}}",
+    "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
+    "note": "What screen readers say for the … button on a comment, which opens Delete, Report or Block. {who} is named when the writer has a name ({name}: their full name), else unnamed.",
+    "fit": "button"
+  },
+  "comments.closeOptions": {
+    "text": "Close options",
+    "note": "What screen readers say for the dark area above a comment's options, which closes them.",
+    "fit": "button"
+  },
+  "comments.delete": {
+    "text": "Delete comment",
+    "note": "A red row in the options of your own comment, or of any comment on your own reel.",
+    "fit": "row"
+  },
+  "comments.report": {
+    "text": "Report comment",
+    "note": "A red row in the options of someone else's comment; it opens the report form.",
+    "fit": "row"
+  },
+  "deleteAsk.title": {
+    "text": "{kind, select, comment {Delete comment?} story {Delete this story?} other {Delete this reel?}}",
+    "args": { "kind": { "code": ["comment", "story", "reel"] } },
+    "note": "Title of the question shown before deleting a comment, or your own story or reel. {kind} is comment, story or reel.",
+    "fit": "header"
+  },
+  "deleteAsk.message": {
+    "text": "{kind, select, comment {It will be removed for everyone.} story {It will be removed for everyone.} other {It will be removed for everyone.}}",
+    "args": { "kind": { "code": ["comment", "story", "reel"] } },
+    "note": "Under “Delete …?” before deleting a comment, or your own story or reel. {kind} is comment, story or reel; “It” is that thing, so the sentence can agree with its word.",
+    "fit": "body"
+  },
+  "deleteAsk.confirm": {
+    "text": "Delete",
+    "note": "The red button of the question “Delete …?” that deletes the comment, story or reel.",
+    "fit": "button"
+  },
+  "likers.title": {
+    "text": "Liked by",
+    "note": "Title of the list of people who liked one of your stories.",
+    "fit": "header"
+  },
+  "likers.failed": {
+    "text": "Could not load",
+    "note": "In the list of people who liked your story, when it could not load. “Check your internet and try again.” is under it.",
+    "fit": "body"
+  },
+  "likers.empty.title": {
+    "text": "No likes yet",
+    "note": "In the list of people who liked your story, when nobody has yet.",
+    "fit": "body"
+  },
+  "likers.empty.message": {
+    "text": "When people like your story, you’ll see them here.",
+    "note": "Under “No likes yet” in the list of people who liked your story.",
+    "fit": "body"
+  },
+  "menu.report": {
+    "text": "Report",
+    "note": "A red row in the … menu of someone else's reel or story; it opens the report form.",
+    "fit": "row"
+  },
+  "menu.delete": {
+    "text": "Delete",
+    "note": "A red row in the … menu of your own reel or story.",
+    "fit": "row"
+  },
+  "menu.deleting": {
+    "text": "Deleting…",
+    "note": "In place of “Delete” in the … menu of your own reel or story while it is being deleted.",
+    "fit": "row"
+  },
+  "report.titleContent": {
+    "text": "{kind, select, reel {Report this reel} story {Report this story} other {Report this comment}}",
+    "args": { "kind": { "code": ["reel", "story", "comment"] } },
+    "note": "Title of the report form for a reel, a story or a comment. {kind} is reel, story or comment.",
+    "fit": "header"
+  },
+  "report.titlePerson": {
+    "text": "{who, select, named {Report {name}} trainer {Report your trainer} client {Report your client} other {Report Voltrix member}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "Title of the report form for a person, opened from the … of a chat, a call or a trainer's profile. {who} is named when their name is known ({name}: their first name), trainer or client for a trainer or client who hasn't given one, else unnamed.",
+    "fit": "header"
+  },
+  "report.urgent": {
+    "text": "Someone may be in danger",
+    "note": "Heading of the first group of reasons in the report form: a child at risk, an intimate image, a threat, self-harm. These reports are looked at first.",
+    "fit": "row"
+  },
+  "report.others": {
+    "text": "Something else wrong",
+    "note": "Heading of the second group of reasons in the report form, under “Someone may be in danger”.",
+    "fit": "row"
+  },
+  "report.note.label": {
+    "text": "What happened?",
+    "note": "Label of the box in the report form where the person can say more, in their own words. The app adds “(optional)” after it.",
+    "fit": "row"
+  },
+  "report.note.placeholder": {
+    "text": "Tell us what happened, in your own words.",
+    "note": "Grey text in the empty box under “What happened?” in the report form.",
+    "fit": "body"
+  },
+  "report.anonymousPerson": {
+    "text": "{who, select, named {{name} won’t know who reported them.} trainer {Your trainer won’t know who reported them.} client {Your client won’t know who reported them.} other {Voltrix member won’t know who reported them.}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "Small grey line above Send report in the report form for a person. {who} is named when their name is known ({name}: their first name), trainer or client for a trainer or client who hasn't given one, else unnamed.",
+    "fit": "body"
+  },
+  "report.anonymousContent": {
+    "text": "{who, select, named {{name} won’t know who reported it.} other {Voltrix member won’t know who reported it.}}",
+    "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
+    "note": "Small grey line above Send report in the report form for a reel, a story or a comment; “it” is that reel, story or comment. {who} is named when the person who posted it has a name ({name}: their first name), else unnamed.",
+    "fit": "body"
+  },
+  "report.send": {
+    "text": "Send report",
+    "note": "The main button of the report form, once a reason is chosen.",
+    "fit": "button"
+  },
+  "report.sendFailed": {
+    "text": "Your report didn’t send. Check your connection and try again.",
+    "note": "In red in the report form when the report could not be sent and the reason isn't known.",
+    "fit": "body"
+  },
+  "report.notReady": {
+    "text": "That isn’t ready yet. Try again later.",
+    "note": "In red in the report form for a person when Voltrix can't take reports about people yet (an older server).",
+    "fit": "body"
+  },
+  "report.commentGone": {
+    "text": "This comment can’t be reported any more.",
+    "note": "In red in the report form for a comment that was deleted meanwhile or can no longer be seen.",
+    "fit": "body"
+  },
+  "report.thanks.title": {
+    "text": "Thanks for telling us",
+    "note": "Title shown once a report is sent.",
+    "fit": "header"
+  },
+  "report.thanks.message": {
+    "text": "{kind, select, person {We look first at reports about children, self-harm, intimate images and threats.} reel {We look first at reports about children, self-harm, intimate images and threats. You won’t see this reel again.} story {We look first at reports about children, self-harm, intimate images and threats. You won’t see this story again.} other {We look first at reports about children, self-harm, intimate images and threats. You won’t see this comment again.}}",
+    "args": { "kind": { "code": ["person", "reel", "story", "comment"] } },
+    "note": "Under “Thanks for telling us” once a report is sent. {kind} is what was reported: a person, a reel, a story or a comment.",
+    "fit": "body"
+  },
+  "report.emergency": {
+    "text": "{place, select, southAfrica {If someone is in danger right now, call your local emergency number. In South Africa, call {police} or {emergency}.} other {If someone is in danger right now, call your local emergency number.}}",
+    "args": { "place": { "code": ["southAfrica", "elsewhere"] }, "police": "ltr", "emergency": "ltr" },
+    "note": "In a box once a report for “Someone may be in danger” is sent. {place} is southAfrica on a phone set to South African time, else elsewhere. {police} is the South African police's number (10111) and {emergency} the emergency number from any phone (112).",
+    "fit": "body"
+  },
+  "report.helpline": {
+    "text": "{place, select, southAfrica {If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at {site}. In South Africa, SADAG’s Suicide Crisis Helpline is free on {phone}, any time.} other {If it’s you, or you’re worried about someone, you can find a free, confidential helpline in your country at {site}.}}",
+    "args": { "place": { "code": ["southAfrica", "elsewhere"] }, "site": "ltr", "phone": "ltr" },
+    "note": "In a box once a report for self-harm or suicide is sent; a Find a helpline button is under it. {place} is southAfrica on a phone set to South African time, else elsewhere. {site} is the website findahelpline.com. SADAG is the South African Depression and Anxiety Group; {phone} is its helpline's number (0800 567 567).",
+    "fit": "body"
+  },
+  "report.findHelpline": {
+    "text": "Find a helpline",
+    "note": "The button under the helpline box once a report for self-harm is sent; it opens findahelpline.com.",
+    "fit": "button"
+  },
+  "person.report": {
+    "text": "{who, select, named {Report {name}} trainer {Report your trainer} client {Report your client} other {Report Voltrix member}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "A red row in the … menu of a chat, a call or a trainer's profile; it opens the report form for that person. {who} is named when their name is known ({name}: their first name), trainer or client for a trainer or client who hasn't given one, else unnamed.",
+    "fit": "row"
+  },
+  "share.title": {
+    "text": "Share reel",
+    "note": "Title of the sheet with ways to share a reel, and of the phone's own share menu that opens from it.",
+    "fit": "header"
+  },
+  "share.inChat": {
+    "text": "Send in chat",
+    "note": "Heading above the list of people you chat with in the share sheet of a reel.",
+    "fit": "row"
+  },
+  "share.chatsFailed": {
+    "text": "Couldn't load your chats.",
+    "note": "In red in the share sheet of a reel when the list of people you chat with could not load. A Try again button is next to it.",
+    "fit": "body"
+  },
+  "share.empty.title": {
+    "text": "No chats yet",
+    "note": "In the share sheet of a reel when you don't chat with anyone yet.",
+    "fit": "body"
+  },
+  "share.empty.message": {
+    "text": "When you have one, you can send reels there.",
+    "note": "Under “No chats yet” in the share sheet of a reel.",
+    "fit": "body"
+  },
+  "person.yourTrainer": {
+    "text": "Your trainer",
+    "note": "In place of the name of your trainer when they haven't given one: in the share sheet's list of chats, and at the top of the … menu of a chat or a call.",
+    "fit": "row"
+  },
+  "person.client": {
+    "text": "Client",
+    "note": "In place of the name of a client who hasn't given one: in the share sheet's list of chats, and at the top of the … menu of a chat or a call.",
+    "fit": "row"
+  },
+  "share.send": {
+    "text": "Send",
+    "note": "The button beside each chat in the share sheet of a reel; it sends the reel in that chat.",
+    "fit": "button"
+  },
+  "share.sent": {
+    "text": "Sent",
+    "note": "The button beside a chat in the share sheet once the reel was sent there.",
+    "fit": "button"
+  },
+  "share.sendTo": {
+    "text": "{who, select, named {Send to {name}} trainer {Send to your trainer} client {Send to your client} other {Send to Voltrix member}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "What screen readers say for the Send button beside a chat in the share sheet of a reel. {who} is named when the other person's name is known ({name}: their name), trainer or client for a trainer or client who hasn't given one, else unnamed.",
+    "fit": "button"
+  },
+  "share.sentTo": {
+    "text": "{who, select, named {Sent to {name}} trainer {Sent to your trainer} client {Sent to your client} other {Sent to Voltrix member}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unnamed"] }, "name": "name" },
+    "note": "What screen readers say for the button beside a chat in the share sheet once the reel was sent there. {who} is named when the other person's name is known ({name}: their name), trainer or client for a trainer or client who hasn't given one, else unnamed.",
+    "fit": "button"
+  },
+  "share.copyLink": {
+    "text": "Copy link",
+    "note": "A row in the share sheet of a reel, in a browser that can't open the phone's share menu: it copies the reel's link.",
+    "fit": "row"
+  },
+  "share.copyHint": {
+    "text": "Paste it in any app",
+    "note": "Small grey line under “Copy link” in the share sheet of a reel.",
+    "fit": "row"
+  },
+  "share.toApps": {
+    "text": "Share to other apps",
+    "note": "A row in the share sheet of a reel that opens the phone's own share menu.",
+    "fit": "row"
+  },
+  "share.appsHint": {
+    "text": "WhatsApp, Instagram and more",
+    "note": "Small grey line under “Share to other apps” in the share sheet of a reel. WhatsApp and Instagram are app names.",
+    "fit": "row"
+  },
+  "share.opening": {
+    "text": "Opening…",
+    "note": "In the share sheet of a reel in a browser, while the share menu opens.",
+    "fit": "body"
+  },
+  "share.preparing": {
+    "text": "Getting the video ready…",
+    "note": "In the share sheet of a reel on a phone, while the video downloads before the share menu opens.",
+    "fit": "body"
+  },
+  "share.copied": {
+    "text": "Link copied",
+    "note": "In the share sheet of a reel once its link was copied; the link shows under it.",
+    "fit": "body"
+  },
+  "share.copyFailed": {
+    "text": "Couldn’t copy the link. You can copy it from here:",
+    "note": "In red in the share sheet of a reel when the browser wouldn't copy its link; the link shows under it, to copy by hand.",
+    "fit": "body"
+  },
+  "share.shareFailed": {
+    "text": "Couldn’t share the video. Check your internet and try again.",
+    "note": "In red in the share sheet of a reel when it could not be shared to another app.",
+    "fit": "body"
+  },
+  "share.refused": {
+    "text": "This reel can’t be shared.",
+    "note": "In red in the share sheet when Voltrix refused to send the reel in a chat (it was hidden, or the person who posted it blocked someone).",
+    "fit": "body"
+  },
+  "share.sendFailed": {
+    "text": "Couldn’t send it. Check your internet and try again.",
+    "note": "In red in the share sheet when the reel could not be sent in a chat for another reason.",
+    "fit": "body"
+  },
+  "share.link": {
+    "text": "Reel link: {link}",
+    "args": { "link": "ltr" },
+    "note": "What screen readers say for the reel's link shown in the share sheet. {link} is the web address.",
+    "fit": "body"
+  },
+  "share.outTitle": {
+    "text": "Voltrix reel",
+    "note": "The title the browser's share menu gives the reel's link when it is shared to another app.",
+    "fit": "row"
+  },
+  "share.outText": {
+    "text": "Watch this reel on Voltrix",
+    "note": "The message that goes with the reel's link when it is shared from a browser to another app and the reel has no caption.",
+    "fit": "body"
+  },
+  "stories.yours": {
+    "text": "Your story",
+    "note": "Under your own circle at the start of the row of stories on Home, and what screen readers say for it once you have a story.",
+    "fit": "chip",
+    "max": 12
+  },
+  "stories.add": {
+    "text": "Add to your story",
+    "note": "What screen readers say for the small + on your own circle in the row of stories on Home, and for the circle while you have no story.",
+    "fit": "button"
+  },
+  "stories.noName": {
+    "text": "Member",
+    "note": "Under the circle of someone without a name in the row of stories on Home, where other circles show a first name. Short for Voltrix member.",
+    "fit": "chip",
+    "max": 10
+  },
+  "stories.story": {
+    "text": "{who, select, named {{name}'s story} other {Voltrix member's story}}",
+    "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
+    "note": "What screen readers say for someone's circle in the row of stories on Home, when you have seen their stories. {who} is named when they have a name ({name}: their full name), else unnamed.",
+    "fit": "button"
+  },
+  "stories.storyNew": {
+    "text": "{who, select, named {{name}'s story, new} other {Voltrix member's story, new}}",
+    "args": { "who": { "code": ["named", "unnamed"] }, "name": "name" },
+    "note": "What screen readers say for someone's circle in the row of stories on Home, when they have a story you haven't seen. {who} is named when they have a name ({name}: their full name), else unnamed.",
+    "fit": "button"
+  },
+  "video.close": {
+    "text": "Close video",
+    "note": "What screen readers say for the X button at the top of a workout video shown full screen.",
+    "fit": "button"
+  },
+  "video.title": {
+    "text": "Video",
+    "note": "At the top of a workout video shown full screen when it has no title of its own.",
+    "fit": "header"
+  },
+  "video.player": {
+    "text": "Workout video",
+    "note": "What screen readers say for a workout video shown full screen, with its play, pause and seek controls.",
+    "fit": "button"
+  }
+}

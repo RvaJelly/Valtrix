@@ -15,10 +15,11 @@ import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
 import { BRAND, fontOf, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
+import { t } from '@/i18n';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
-import { authorName, mediaUrl, timeAgo, type Reel } from '@/lib/posts';
-import { compactCount } from '@/lib/social';
+import { mediaUrl, timeAgo, type Reel } from '@/lib/posts';
+import { compactCount, whoOf } from '@/lib/social';
 import { cachedVideo } from '@/lib/media-cache';
 
 type Props = {
@@ -69,7 +70,8 @@ export function ReelView({
     p.muted = muted;
   });
   const [ready, setReady] = useState(false);
-  const name = authorName(reel);
+  const name = reel.author_name || t('shared.social.member');
+  const named = { who: whoOf(reel.author_name), name: reel.author_name ?? '' };
   // A phone reel is tall. In a landscape window (a computer) it is shown whole, with black at the
   // sides, instead of cropped to its middle.
   const landscape = useWindowDimensions().width > height;
@@ -99,7 +101,7 @@ export function ReelView({
       <Pressable
         style={StyleSheet.absoluteFill}
         accessibilityRole="button"
-        accessibilityLabel={muted ? 'Turn sound on' : 'Turn sound off'}
+        accessibilityLabel={muted ? t('shared.social.reel.soundOn') : t('shared.social.reel.soundOff')}
         onPress={onToggleMute}
       />
 
@@ -112,25 +114,25 @@ export function ReelView({
       <View style={[styles.side, { bottom: bottomInset + Spacing.four }]}>
         <Action
           icon={reel.liked_by_me ? 'heart' : 'heart-outline'}
-          label={reel.liked_by_me ? 'Unlike' : 'Like'}
+          label={reel.liked_by_me ? t('shared.social.reel.unlike') : t('shared.social.reel.like')}
           selected={reel.liked_by_me}
           count={reel.like_count ? compactCount(reel.like_count) : undefined}
           onPress={onLike}
         />
         <Action
           icon="chatbubble-outline"
-          label="Comments"
+          label={t('shared.social.reel.comments')}
           count={reel.comment_count ? compactCount(reel.comment_count) : undefined}
           onPress={onComments}
         />
-        <Action icon="paper-plane-outline" label="Share" onPress={onShare} />
-        <Action icon="ellipsis-horizontal" label="More options" onPress={onMenu} />
+        <Action icon="paper-plane-outline" label={t('shared.social.reel.share')} onPress={onShare} />
+        <Action icon="ellipsis-horizontal" label={t('shared.social.reel.more')} onPress={onMenu} />
       </View>
 
       <View style={[styles.info, { bottom: bottomInset + Spacing.four }]} pointerEvents="box-none">
         <Pressable
           accessibilityRole={onAuthor ? 'button' : undefined}
-          accessibilityLabel={onAuthor ? `See ${name}'s profile` : undefined}
+          accessibilityLabel={onAuthor ? t('shared.social.seeProfile', named) : undefined}
           onPress={onAuthor}
           disabled={!onAuthor}
           pointerEvents={onAuthor ? 'auto' : 'none'}
@@ -138,7 +140,7 @@ export function ReelView({
           style={styles.author}>
           <Avatar url={reel.author_avatar} name={name} size={32} />
           <Text variant="callout" numberOfLines={1} style={styles.name}>
-            {reel.is_mine ? 'You' : name}
+            {reel.is_mine ? t('shared.social.you') : name}
           </Text>
           {reel.is_mine ? null : <VerifiedMark id={reel.author_id} color={BRAND.white} standalone />}
           <Text variant="footnote" style={styles.time}>

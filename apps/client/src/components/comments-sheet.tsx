@@ -34,6 +34,7 @@ import {
   type IconName,
 } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { t } from '@/i18n';
 import { align } from '@/i18n/direction';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
@@ -49,6 +50,7 @@ import {
   deleteComment,
   loadComments,
   type PostComment,
+  whoOf,
 } from '@/lib/social';
 
 type Props = {
@@ -281,7 +283,7 @@ export function CommentsSheet({
     try {
       await action();
     } catch (e) {
-      setError(plainError(e, 'Something went wrong. Try again.'));
+      setError(plainError(e, t('shared.social.actionFailed')));
     }
     setBusy(false);
   }
@@ -292,7 +294,12 @@ export function CommentsSheet({
       setChosen(null);
       return;
     }
-    if (!(await confirm('Delete comment?', 'It will be removed for everyone.', 'Delete'))) return;
+    const sure = await confirm(
+      t('shared.social.deleteAsk.title', { kind: 'comment' }),
+      t('shared.social.deleteAsk.message', { kind: 'comment' }),
+      t('shared.social.deleteAsk.confirm'),
+    );
+    if (!sure) return;
     await run(async () => {
       await deleteComment(comment.id);
       edit((list) => list.filter((c) => c.id !== comment.id));
@@ -317,11 +324,11 @@ export function CommentsSheet({
   }
 
   async function block(comment: PostComment) {
-    const name = authorName(comment);
+    const named = namedOf(comment);
     const sure = await confirm(
-      `Block ${name}?`,
-      `You won’t see each other’s stories, reels or comments. ${name} won’t be told. You can unblock them in Settings.`,
-      'Block',
+      t('shared.social.block.title', named),
+      t('shared.social.block.message', named),
+      t('shared.social.block.confirm'),
     );
     if (!sure) return;
     await run(async () => {
@@ -335,7 +342,9 @@ export function CommentsSheet({
   const sheetHeight = Math.round(height * (wide ? 0.8 : 0.72));
   // Slides up by its own height on a phone; a short rise and a fade on a wide window.
   const travel = wide ? 24 : sheetHeight;
-  const chosenName = chosen ? authorName(chosen) : '';
+  // The Owner centre's sheets are English (decision 19) and take the name as before.
+  const ownerName = chosen ? authorName(chosen) : '';
+  const chosenNamed = namedOf(chosen);
 
   if (!reel) return null;
 
@@ -345,7 +354,7 @@ export function CommentsSheet({
         style={[styles.wrap, wide && styles.wrapWide]}
         behavior={Platform.OS === 'web' ? undefined : 'padding'}>
         <Animated.View style={[StyleSheet.absoluteFill, styles.backdrop, { opacity: slide }]}>
-          <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityLabel="Close comments" />
+          <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityLabel={t('shared.social.comments.close')} />
         </Animated.View>
         <Animated.View
           style={[
@@ -362,21 +371,24 @@ export function CommentsSheet({
             {/* The title and the close button share one 44 pt row, so they line up on their centres. */}
             <View style={styles.titleRow}>
               <Text variant="title" accessibilityRole="header">
-                Comments
+                {t('shared.social.comments.title')}
               </Text>
               <Pressable
                 onPress={onClose}
                 hitSlop={6}
                 style={({ pressed }) => [styles.close, pressed && { backgroundColor: Colors.tint }]}
                 accessibilityRole="button"
-                accessibilityLabel="Close comments">
+                accessibilityLabel={t('shared.social.comments.close')}>
                 <Ionicons name="close" size={22} color={Colors.textSecondary} />
               </Pressable>
             </View>
           </View>
 
           {!shown && failedFor !== postId ? (
-            <View accessible accessibilityLabel="Loading comments" style={{ flex: 1, paddingVertical: Spacing.two }}>
+            <View
+              accessible
+              accessibilityLabel={t('shared.social.comments.loading')}
+              style={{ flex: 1, paddingVertical: Spacing.two }}>
               <CommentSkeleton />
               <CommentSkeleton short />
               <CommentSkeleton />
@@ -384,12 +396,12 @@ export function CommentsSheet({
           ) : !shown ? (
             <View style={styles.empty}>
               <Text variant="headline" style={{ textAlign: 'center' }}>
-                Could not load the comments
+                {t('shared.social.comments.failed')}
               </Text>
               <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-                Check your internet and try again.
+                {t('shared.social.checkInternet')}
               </Text>
-              <Button title="Try again" variant="secondary" size="medium" onPress={retryLoad} />
+              <Button title={t('shared.social.tryAgain')} variant="secondary" size="medium" onPress={retryLoad} />
             </View>
           ) : (
             <FlatList
@@ -405,8 +417,8 @@ export function CommentsSheet({
                 <View style={styles.empty}>
                   <EmptyState
                     icon="chatbubbles-outline"
-                    title="No comments yet"
-                    message="Be the first to say something nice."
+                    title={t('shared.social.comments.empty.title')}
+                    message={t('shared.social.comments.empty.message')}
                   />
                 </View>
               }
@@ -432,14 +444,14 @@ export function CommentsSheet({
                 variant="footnote"
                 tone={remaining <= 0 ? 'danger' : 'secondary'}
                 style={[Tabular, { textAlign: align('end') }]}>
-                {remaining} {remaining === 1 ? 'letter' : 'letters'} left
+                {t('shared.social.comments.lettersLeft', { count: remaining })}
               </Text>
             ) : null}
             <View style={styles.inputRow}>
               <TextInput
                 value={text}
                 onChangeText={setText}
-                placeholder="Add a comment…"
+                placeholder={t('shared.social.comments.placeholder')}
                 placeholderTextColor={Colors.textSecondary}
                 selectionColor={Colors.accent}
                 maxLength={COMMENT_MAX}
@@ -451,7 +463,7 @@ export function CommentsSheet({
                     : undefined
                 }
                 style={[styles.input, Platform.OS === 'web' && { height: text ? webHeight : 44 }]}
-                accessibilityLabel="Add a comment"
+                accessibilityLabel={t('shared.social.comments.field')}
                 onKeyPress={Platform.OS === 'web' ? onKey : undefined}
               />
               {/* Orange only once there is something to post. */}
@@ -460,7 +472,7 @@ export function CommentsSheet({
                 disabled={!canSend}
                 style={styles.sendTarget}
                 accessibilityRole="button"
-                accessibilityLabel="Post comment"
+                accessibilityLabel={t('shared.social.comments.post')}
                 accessibilityState={{ disabled: !canSend }}>
                 <View style={[styles.send, { backgroundColor: canSend ? Colors.accent : Colors.tint }]}>
                   <Ionicons name="arrow-up" size={20} color={canSend ? Colors.onAccent : Colors.textTertiary} />
@@ -471,7 +483,11 @@ export function CommentsSheet({
 
           {chosen ? (
             <View style={styles.overlay}>
-              <Pressable style={{ flex: 1 }} onPress={() => setChosen(null)} accessibilityLabel="Close options" />
+              <Pressable
+                style={{ flex: 1 }}
+                onPress={() => setChosen(null)}
+                accessibilityLabel={t('shared.social.comments.closeOptions')}
+              />
               <View style={[styles.panel, { paddingBottom: Math.max(bottomInset, Spacing.three) }]}>
                 <View style={styles.grabber} />
                 {step === 'menu' ? (
@@ -480,7 +496,7 @@ export function CommentsSheet({
                     {chosen.can_delete && (chosen.is_mine || !owner) ? (
                       <Option
                         icon="trash-outline"
-                        label="Delete comment"
+                        label={t('shared.social.comments.delete')}
                         danger
                         onPress={() => remove(chosen)}
                         disabled={busy}
@@ -491,14 +507,14 @@ export function CommentsSheet({
                       <>
                         <Option
                           icon="flag-outline"
-                          label="Report comment"
+                          label={t('shared.social.comments.report')}
                           danger
                           onPress={() => setStep('report')}
                           disabled={busy}
                         />
                         <Option
                           icon="hand-left-outline"
-                          label={`Block ${chosenName}`}
+                          label={t('shared.social.block.row', chosenNamed)}
                           danger
                           onPress={() => block(chosen)}
                           disabled={busy}
@@ -512,7 +528,7 @@ export function CommentsSheet({
                   <Group style={{ marginTop: Spacing.two }} testID="comment-menu-owner">
                     <Option
                       icon="trash-outline"
-                      label="Remove comment…"
+                      label={t('shared.social.owner.removeComment')}
                       danger
                       onPress={() => {
                         setRemoving({
@@ -521,7 +537,7 @@ export function CommentsSheet({
                             kind: 'comment',
                             id: chosen.id,
                             personId: chosen.author_id,
-                            name: chosenName,
+                            name: ownerName,
                             text: chosen.body,
                             createdAt: chosen.created_at,
                           },
@@ -532,7 +548,7 @@ export function CommentsSheet({
                     />
                     <Option
                       icon="pause-circle-outline"
-                      label={`Suspend ${chosenName}…`}
+                      label={t('shared.social.owner.suspend', chosenNamed)}
                       danger
                       onPress={() => {
                         setSuspending({ personId: chosen.author_id });
@@ -549,7 +565,7 @@ export function CommentsSheet({
                     keyboardShouldPersistTaps="handled"
                     showsVerticalScrollIndicator={false}>
                     <ReportFlow
-                      target={{ kind: 'comment', id: chosen.id, personId: chosen.author_id, name: chosenName }}
+                      target={{ kind: 'comment', id: chosen.id, personId: chosen.author_id, name: chosenNamed.name }}
                       onCancel={() => setChosen(null)}
                       onSent={() => reported(chosen)}
                       onDone={() => setChosen(null)}
@@ -559,7 +575,12 @@ export function CommentsSheet({
                 ) : (
                   <>
                     <ErrorText>{error}</ErrorText>
-                    <Button title="Cancel" variant="ghost" onPress={() => setChosen(null)} disabled={busy} />
+                    <Button
+                      title={t('shared.social.cancel')}
+                      variant="ghost"
+                      onPress={() => setChosen(null)}
+                      disabled={busy}
+                    />
                   </>
                 )}
               </View>
@@ -578,6 +599,12 @@ export function CommentsSheet({
       <SuspendSheet start={suspending} onClose={() => setSuspending(null)} />
     </View>
   );
+}
+
+// A sentence about a comment's writer selects its whole sentence for one without a name.
+function namedOf(comment: PostComment | null) {
+  const name = comment?.author_name ?? '';
+  return { who: whoOf(name), name };
 }
 
 // On the web a multiline box is a <textarea>, which the browser makes two rows high unless told.
@@ -608,12 +635,13 @@ function CommentRow({
   // Set when the writer is a trainer: their name opens their profile.
   onAuthor?: () => void;
 }) {
-  const name = authorName(comment);
+  const name = comment.author_name || t('shared.social.member');
+  const named = namedOf(comment);
   const when =
     comment.pending === 'sending'
-      ? 'Posting…'
+      ? t('shared.social.comments.posting')
       : comment.pending === 'failed'
-        ? 'Not posted'
+        ? t('shared.social.comments.notPosted')
         : timeAgo(comment.created_at);
   return (
     <View style={[styles.row, comment.pending === 'sending' && { opacity: 0.6 }]}>
@@ -621,7 +649,7 @@ function CommentRow({
         onPress={onAuthor}
         disabled={!onAuthor}
         accessibilityRole={onAuthor ? 'button' : undefined}
-        accessibilityLabel={onAuthor ? `See ${name}'s profile` : undefined}
+        accessibilityLabel={onAuthor ? t('shared.social.seeProfile', named) : undefined}
         style={styles.avatarTarget}>
         <View style={styles.avatarRing}>
           <Avatar url={comment.author_avatar} name={name} size={36} />
@@ -649,7 +677,7 @@ function CommentRow({
         <Text variant="callout">{comment.body}</Text>
         {comment.pending === 'failed' ? (
           <Text variant="footnote" tone="danger">
-            Tap to try again.
+            {t('shared.social.comments.retry')}
           </Text>
         ) : null}
       </Pressable>
@@ -658,7 +686,7 @@ function CommentRow({
         hitSlop={4}
         style={({ pressed }) => [styles.more, pressed && { backgroundColor: Colors.tint }]}
         accessibilityRole="button"
-        accessibilityLabel={`Options for ${name}'s comment`}>
+        accessibilityLabel={t('shared.social.comments.options', named)}>
         <Ionicons name="ellipsis-horizontal" size={18} color={Colors.textTertiary} />
       </Pressable>
     </View>
@@ -683,6 +711,8 @@ function Option({
   return (
     <ListRow
       title={label}
+      // A name, or a translation, may take more than one line; none is cut.
+      titleLines={0}
       titleTone={danger ? 'danger' : undefined}
       leading={icon ? <IconTile icon={icon} color={danger ? Colors.danger : undefined} /> : undefined}
       chevron={false}

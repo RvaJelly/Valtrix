@@ -5,16 +5,29 @@ import { Avatar } from '@/components/avatar';
 import { Sheet } from '@/components/sheet';
 import { Button, EmptyState, Group, IconTile, ListRow, Notice, Section, SkeletonRows, Text } from '@/components/ui';
 import { Colors, Radius, Spacing, themed } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
+import errorMap from '@/i18n/generated/data/error-map.json';
 import type { ChatSummary } from '@/lib/chat';
 import { useChat } from '@/lib/chat-live';
 import { Ionicons } from '@/lib/ionicons';
 import { mediaUrl, type Reel } from '@/lib/posts';
 import { canShareLink, CopyFailedError, shareReelToApps } from '@/lib/share-reel';
-import { sendReelInChat } from '@/lib/social';
+import { sendFailedKey, sendReelInChat, whoOf } from '@/lib/social';
 
 type SendState = 'sending' | 'sent' | 'failed';
-// link: shown so it can be copied by hand. Browsers don't always say when copying didn't work.
-type Status = { kind: 'busy' | 'done' | 'error'; text: string; link?: string };
+// What the sheet says under its rows, by key. link: shown so it can be copied by hand. Browsers don't always say when
+// copying didn't work.
+type StatusKey = Extract<
+  Key,
+  | 'shared.social.share.opening'
+  | 'shared.social.share.preparing'
+  | 'shared.social.share.copied'
+  | 'shared.social.share.copyFailed'
+  | 'shared.social.share.shareFailed'
+  | 'shared.social.share.refused'
+  | 'shared.social.share.sendFailed'
+>;
+type Status = { kind: 'busy' | 'done' | 'error'; key: StatusKey; link?: string };
 
 // Share a reel: send it to someone you chat with, or to other apps like WhatsApp.
 export function ShareSheet({ reel, onClose }: { reel: Reel | null; onClose: () => void }) {
@@ -70,11 +83,8 @@ export function ShareSheet({ reel, onClose }: { reel: Reel | null; onClose: () =
       setSent((s) => ({ ...s, [chat.chat_id]: 'sent' }));
     } catch (e) {
       setSent((s) => ({ ...s, [chat.chat_id]: 'failed' }));
-      const blocked = e instanceof Error && /can.t be shared/i.test(e.message);
-      setStatus({
-        kind: 'error',
-        text: blocked ? 'This reel can’t be shared.' : 'Couldn’t send it. Check your internet and try again.',
-      });
+      // The database's refusal by its key; any other failure, the general sentence.
+      setStatus({ kind: 'error', key: sendFailedKey(e, errorMap) });
     }
   }
 
@@ -83,30 +93,37 @@ export function ShareSheet({ reel, onClose }: { reel: Reel | null; onClose: () =
     shareAttempt.current += 1;
     const attempt = shareAttempt.current;
     const stillWanted = () => shareAttempt.current === attempt;
-    setStatus({ kind: 'busy', text: Platform.OS === 'web' ? 'Opening…' : 'Getting the video ready…' });
+    setStatus({
+      kind: 'busy',
+      key: Platform.OS === 'web' ? 'shared.social.share.opening' : 'shared.social.share.preparing',
+    });
     try {
       const result = await shareReelToApps(reel, stillWanted);
       if (!stillWanted()) return;
-      setStatus(result === 'copied' ? { kind: 'done', text: 'Link copied', link: mediaUrl(reel.media_path) } : null);
+      setStatus(
+        result === 'copied'
+          ? { kind: 'done', key: 'shared.social.share.copied', link: mediaUrl(reel.media_path) }
+          : null,
+      );
     } catch (e) {
       if (!stillWanted()) return;
       setStatus(
         e instanceof CopyFailedError
-          ? { kind: 'error', text: 'Couldn’t copy the link. You can copy it from here:', link: e.url }
-          : { kind: 'error', text: 'Couldn’t share the video. Check your internet and try again.' },
+          ? { kind: 'error', key: 'shared.social.share.copyFailed', link: e.url }
+          : { kind: 'error', key: 'shared.social.share.shareFailed' },
       );
     }
   }
 
   const linkOnly = !canShareLink();
-  const outLabel = linkOnly ? 'Copy link' : 'Share to other apps';
+  const outLabel = linkOnly ? t('shared.social.share.copyLink') : t('shared.social.share.toApps');
 
   return (
-    <Sheet visible={open} onClose={close} title="Share reel">
-      <Section title="Send in chat">
+    <Sheet visible={open} onClose={close} title={t('shared.social.share.title')}>
+      <Section title={t('shared.social.share.inChat')}>
         {!ready && chatsFailed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retryChats }}>
-            Couldn&apos;t load your chats.
+          <Notice tone="danger" action={{ label: t('shared.social.tryAgain'), onPress: retryChats }}>
+            {t('shared.social.share.chatsFailed')}
           </Notice>
         ) : !ready ? (
           <SkeletonRows count={2} avatar />
@@ -126,8 +143,8 @@ export function ShareSheet({ reel, onClose }: { reel: Reel | null; onClose: () =
           <EmptyState
             compact
             icon="chatbubbles-outline"
-            title="No chats yet"
-            message="When you have one, you can send reels there."
+            title={t('shared.social.share.empty.title')}
+            message={t('shared.social.share.empty.message')}
           />
         )}
       </Section>
@@ -135,7 +152,7 @@ export function ShareSheet({ reel, onClose }: { reel: Reel | null; onClose: () =
       <Group>
         <ListRow
           title={outLabel}
-          subtitle={linkOnly ? 'Paste it in any app' : 'WhatsApp, Instagram and more'}
+          subtitle={linkOnly ? t('shared.social.share.copyHint') : t('shared.social.share.appsHint')}
           leading={<IconTile icon={linkOnly ? 'link-outline' : 'share-social-outline'} />}
           chevron={false}
           accessibilityLabel={outLabel}
@@ -156,17 +173,21 @@ export function ShareSheet({ reel, onClose }: { reel: Reel | null; onClose: () =
             }
           />
           <Text variant="callout" tone={status.kind === 'error' ? 'danger' : 'primary'} style={{ flex: 1 }}>
-            {status.text}
+            {t(status.key)}
           </Text>
         </View>
       ) : null}
       {status?.link ? (
-        <Text variant="footnote" selectable style={styles.link} accessibilityLabel={`Reel link: ${status.link}`}>
+        <Text
+          variant="footnote"
+          selectable
+          style={styles.link}
+          accessibilityLabel={t('shared.social.share.link', { link: status.link })}>
           {status.link}
         </Text>
       ) : null}
 
-      <Button title="Done" variant="secondary" onPress={close} />
+      <Button title={t('shared.social.done')} variant="secondary" onPress={close} />
     </Sheet>
   );
 }
@@ -183,17 +204,35 @@ function ChatRow({
   last: boolean;
 }) {
   const done = state === 'sent';
+  // A chat's name may be the server's stand-in for a trainer or client without one (design-worldwide 7.8).
+  const who = whoOf(chat.other_name, true);
+  const named = { who, name: who === 'named' ? chat.other_name : '' };
+  const title =
+    who === 'trainer'
+      ? t('shared.social.person.yourTrainer')
+      : who === 'client'
+        ? t('shared.social.person.client')
+        : who === 'named'
+          ? chat.other_name
+          : t('shared.social.member');
   return (
     <ListRow
-      title={chat.other_name}
-      leading={<Avatar url={chat.other_avatar} name={chat.other_name} size={40} />}
+      title={title}
+      titleLines={0}
+      leading={<Avatar url={chat.other_avatar} name={title} size={40} />}
       trailing={
         <Button
-          title={done ? 'Sent' : state === 'failed' ? 'Try again' : 'Send'}
+          title={
+            done
+              ? t('shared.social.share.sent')
+              : state === 'failed'
+                ? t('shared.social.tryAgain')
+                : t('shared.social.share.send')
+          }
           icon={done ? 'checkmark' : undefined}
           variant={done ? 'ghost' : 'secondary'}
           size="medium"
-          accessibilityLabel={done ? `Sent to ${chat.other_name}` : `Send to ${chat.other_name}`}
+          accessibilityLabel={done ? t('shared.social.share.sentTo', named) : t('shared.social.share.sendTo', named)}
           onPress={onSend}
           loading={state === 'sending'}
           disabled={done}

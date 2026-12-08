@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent, useState } from 'react';
 import { Avatar } from '@/components/avatar';
 import { Sheet } from '@/components/sheet';
 import { Button, EmptyState, Group, ListRow, SkeletonRows, Text } from '@/components/ui';
+import { t } from '@/i18n';
 import { timeAgo } from '@/lib/posts';
 import { loadLikers, type Liker } from '@/lib/social';
 
@@ -48,29 +49,30 @@ export function LikersSheet({
   const shown = loaded?.postId === id ? loaded : null;
 
   return (
-    <Sheet visible={!!postId} onClose={onClose} title="Liked by">
+    <Sheet visible={!!postId} onClose={onClose} title={t('shared.social.likers.title')}>
       {!shown ? (
         <SkeletonRows count={3} avatar />
       ) : !shown.likers ? (
         <EmptyState
           compact
           icon="cloud-offline-outline"
-          title="Could not load"
-          message="Check your internet and try again."
+          title={t('shared.social.likers.failed')}
+          message={t('shared.social.checkInternet')}
         />
       ) : !shown.likers.length ? (
         <EmptyState
           compact
           icon="heart-outline"
-          title="No likes yet"
-          message="When people like your story, you’ll see them here."
+          title={t('shared.social.likers.empty.title')}
+          message={t('shared.social.likers.empty.message')}
         />
       ) : (
         <Group>
           {shown.likers.map((item, i, all) => (
             <ListRow
               key={item.user_id}
-              title={item.name || 'Voltrix member'}
+              title={item.name || t('shared.social.member')}
+              titleLines={0}
               leading={<Avatar url={item.avatar_url} name={item.name} size={40} />}
               trailing={
                 <Text variant="footnote" tone="tertiary">
@@ -83,7 +85,7 @@ export function LikersSheet({
           ))}
         </Group>
       )}
-      <Button title="Done" variant="secondary" onPress={onClose} />
+      <Button title={t('shared.social.done')} variant="secondary" onPress={onClose} />
     </Sheet>
   );
 }

@@ -6,7 +6,7 @@
 //
 // What gets copied stays what it is: once a trainer has copied a template, the program is their own text, and the
 // texts templateTexts() gives are written once, in the trainer's language, by use_voltrix_template_v2.
-import { languageOf, locale, t, type Args, type Key } from '@/i18n/runtime';
+import { inEnglish, languageOf, locale, t, type Args, type Key } from '@/i18n/runtime';
 import { HEALTH_KEYS, type HealthKey } from '@/lib/health';
 
 // The part of a key after a prefix, for each key that has it.
@@ -18,7 +18,7 @@ type ExerciseKey = After<Key, 'content.exercises.'>;
 
 // The keys of the 50 exercises of the built-in library (exercises.key, set by
 // supabase/migrations/20261203120000_release_c_content.sql), in the library's order.
-const EXERCISES: ReadonlySet<string> = new Set<ExerciseKey>([
+const EXERCISE_KEYS: readonly ExerciseKey[] = [
   'barbellBenchPress', 'inclineDumbbellPress', 'dumbbellFly', 'pushUp', 'cableCrossover', 'chestPressMachine',
   'pullUp', 'latPulldown', 'barbellRow', 'oneArmDumbbellRow', 'seatedCableRow', 'deadlift', 'overheadPress',
   'seatedDumbbellShoulderPress', 'lateralRaise', 'facePull', 'rearDeltFly', 'barbellCurl',
@@ -27,7 +27,8 @@ const EXERCISES: ReadonlySet<string> = new Set<ExerciseKey>([
   'standingCalfRaise', 'romanianDeadlift', 'hipThrust', 'gluteBridge', 'cableKickback', 'plank', 'sidePlank',
   'hangingLegRaise', 'cableCrunch', 'russianTwist', 'deadBug', 'kettlebellSwing', 'burpee', 'thruster',
   'farmersCarry', 'treadmillRun', 'rowingMachine', 'stationaryBike', 'jumpRope', 'mountainClimber',
-]);
+];
+const EXERCISES: ReadonlySet<string> = new Set<string>(EXERCISE_KEYS);
 
 // An exercise row as the apps read it: the stored name, and the key when the row is one of the built-in library.
 export type ExerciseRow = { name: string; key?: string | null };
@@ -39,6 +40,26 @@ export function exerciseName(row: ExerciseRow): string {
   const key = row.key;
   if (typeof key === 'string' && EXERCISES.has(key)) return t(`content.exercises.${key as ExerciseKey}`);
   return row.name;
+}
+
+// The library's English names, as the database compares them (lower(name)), to their keys. English never changes
+// while the app runs, so it is made once, on first use.
+let byEnglishName: ReadonlyMap<string, ExerciseKey> | null = null;
+
+// The name to show for an exercise of a Voltrix template as voltrix_templates.body names it: by the library's
+// English name, with no key (use_voltrix_template() finds the library's row by that name, compared as lower(name)).
+// The library's name in the reader's language, or the name as the template has it when this build does not know it.
+// Only for a template's body: a trainer's own exercise may carry a library name and shows as typed (exerciseName).
+export function templateExerciseName(name: string): string {
+  if (!byEnglishName) {
+    const names = new Map<string, ExerciseKey>();
+    inEnglish(() => {
+      for (const key of EXERCISE_KEYS) names.set(t(`content.exercises.${key}`).toLowerCase(), key);
+    });
+    byEnglishName = names;
+  }
+  const key = byEnglishName.get(name.toLowerCase());
+  return key ? t(`content.exercises.${key}`) : name;
 }
 
 // ---------- Templates ----------
@@ -347,4 +368,11 @@ export function healthQuestion(key: string, fallback: string): HealthText {
   const catalogue = Object.prototype.hasOwnProperty.call(HEALTH_KEYS, key) ? HEALTH_KEYS[key] : undefined;
   if (native && catalogue) return { text: HEALTH[catalogue](), english: false };
   return { text: fallback, english: locale() !== 'en' };
+}
+
+// The language the health questions show in, which the signed form keeps (save_health_form_v2's p_locale,
+// health_forms.locale, design-worldwide 8.3): the app's language once its health texts are native, and 'en' while
+// they show in English (a pseudo-locale's never are native).
+export function healthLocale(): string {
+  return healthNative() ? locale() : 'en';
 }

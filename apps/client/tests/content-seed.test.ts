@@ -10,7 +10,13 @@ import { test } from 'node:test';
 
 import { en } from '@/i18n/generated/en';
 import { inEnglish } from '@/i18n/runtime';
-import { exerciseName, healthQuestion, templateTexts, type TemplateWorkoutTexts } from '@/lib/content';
+import {
+  exerciseName,
+  healthQuestion,
+  templateExerciseName,
+  templateTexts,
+  type TemplateWorkoutTexts,
+} from '@/lib/content';
 import { HEALTH_KEYS } from '@/lib/health';
 
 const ROOT = new URL('../../../', import.meta.url);
@@ -119,6 +125,25 @@ test('the 12 templates: every text templateTexts() writes is the database’s En
   }
   // 12 names and 12 summaries, 29 workout names, 11 workout notes, and 48 reps and notes of exercises.
   assert.equal(fields, 112);
+});
+
+test('every exercise a template names is one of the library’s, shown by its key', () => {
+  const library = libraryKeys();
+  const keyOf = new Map(Object.entries(library).map(([key, name]) => [name.toLowerCase(), key]));
+  let names = 0;
+  for (const tpl of seededTemplates()) {
+    for (const w of tpl.workouts) {
+      for (const e of w.exercises) {
+        // use_voltrix_template() finds the row by lower(name), among the rows with no trainer.
+        const key = keyOf.get(e.name.toLowerCase());
+        assert.ok(key, `${tpl.slug} ${w.key}: ${e.name} is in the library`);
+        assert.equal(inEnglish(() => templateExerciseName(e.name)), library[key], `${tpl.slug} ${w.key}: ${e.name}`);
+        assert.equal(templateExerciseName(e.name), exerciseName({ name: 'stored', key }), e.name);
+        names++;
+      }
+    }
+  }
+  assert.equal(names, 149);
 });
 
 test('the templates’ catalogue: each slug its own, and every text used', () => {

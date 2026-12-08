@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import type { BundleData } from '@/i18n/generated/core/index';
 import { en } from '@/i18n/generated/en';
 import { activate, inEnglish, languageOf, locale } from '@/i18n/runtime';
-import { exerciseName, healthQuestion, templateTexts } from '@/lib/content';
+import { exerciseName, healthLocale, healthQuestion, templateExerciseName, templateTexts } from '@/lib/content';
 
 const NO_DEVICE = { region: null, hourCycle: null, firstDay: null };
 const PSEUDO = 'en-XA';
@@ -67,6 +67,23 @@ test('exercises: the library by key, everything else by its stored name', () => 
   });
 });
 
+test('a template’s exercises: the library’s by their English name, as the database matches them', () => {
+  inPseudo(() => {
+    assert.equal(templateExerciseName('Goblet Squat'), '[Goblet Squat]');
+    // The database compares lower(name), so the template's case does not matter.
+    assert.equal(templateExerciseName("farmer's carry"), "[Farmer's Carry]");
+    assert.equal(templateExerciseName('PUSH-UP'), '[Push-Up]');
+    // A name the library does not have (a later template's, or none) shows as the template has it.
+    assert.equal(templateExerciseName('Zercher Squat'), 'Zercher Squat');
+    assert.equal(templateExerciseName('Goblet Squat '), 'Goblet Squat ');
+    assert.equal(templateExerciseName(''), '');
+    assert.equal(templateExerciseName('toString'), 'toString');
+    assert.equal(inEnglish(() => templateExerciseName('lat pulldown')), 'Lat Pulldown');
+  });
+  // In English, the library's own names.
+  assert.equal(templateExerciseName('Rowing Machine'), 'Rowing Machine');
+});
+
 test('a program template’s texts in the language, field by field, in the template’s order', () => {
   const texts = inPseudo(() => templateTexts('strength-base'));
   assert.deepEqual(texts, {
@@ -118,7 +135,7 @@ test('a workout template’s one workout is named as the template; the texts car
   for (const slug of SLUGS) {
     const json = JSON.stringify(inPseudo(() => templateTexts(slug)));
     // The texts leave the app: no isolation marks; and use_voltrix_template_v2 takes up to 64 KB.
-    assert.doesNotMatch(json, /[⁦-⁩‎‏]/, slug);
+    assert.doesNotMatch(json, /[\u2066-\u2069\u200e\u200f]/, slug);
     assert.ok(new TextEncoder().encode(json).length < 65536, slug);
   }
   // A template this build does not know is copied in English.
@@ -156,4 +173,10 @@ test('health questions: the server’s English, marked, until the language is na
     english: false,
   });
   assert.deepEqual(healthQuestion('toString', 'Words?'), { text: 'Words?', english: false });
+});
+
+test('the language a signed health form keeps: the app’s once native, else English', () => {
+  assert.equal(healthLocale(), 'en');
+  // The pseudo-locale's questions show in English, so the form keeps 'en'.
+  assert.equal(inPseudo(() => healthLocale()), 'en');
 });

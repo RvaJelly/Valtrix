@@ -2995,5 +2995,23 @@
     "after": "⁨Voltrix can’t make an account with these details.⁩ If you think this is a mistake, email ⁦support@getvoltrix.app⁩.",
     "why": "Sign up refused on a phone Voltrix has blocked (lib/account-status.tsx withContact), one message with the refusal as a text argument and the appeal address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
     "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.blocks.stat.spoken",
+    "before": "1234",
+    "after": "1 234",
+    "why": "StatStrip (components/ui.tsx) writes a numeric value with fmt().number(), as the language writes numbers (DESIGN 4.4; X1's review): in English with region ZA (nothing chosen) a value of four digits or more is now grouped with a no-break space (\"1234\" became \"1 234\"), and with the region Units and formats give (\"1,234\" in the US), as formatNumber already groups it, on the screen and in the spoken label (shared.blocks.stat.spoken). Values under 1000 are as before. No harness state shows a stat of 1000 or more; the strips that pass numbers are coach Home and a template's page, the client's Home and workout summary, and the owner centre's Home.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.blocks.stat.spoken",
+    "before": "1234",
+    "after": "1 234",
+    "why": "StatStrip (components/ui.tsx) writes a numeric value with fmt().number(), as the language writes numbers (DESIGN 4.4; X1's review): in English with region ZA (nothing chosen) a value of four digits or more is now grouped with a no-break space (\"1234\" became \"1 234\"), and with the region Units and formats give (\"1,234\" in the US), as formatNumber already groups it, on the screen and in the spoken label (shared.blocks.stat.spoken). Values under 1000 are as before. No harness state shows a stat of 1000 or more; the strips that pass numbers are coach Home and a template's page, the client's Home and workout summary, and the owner centre's Home.",
+    "kind": "change"
   }
 ]

@@ -523,16 +523,19 @@ async function sendText(page, text) {
   await box.press('Enter');
 }
 
-// A photo chosen from the computer (the web's file picker) for the message box.
-async function choosePhoto(page) {
+// A photo chosen from the computer (the web's file picker) for the message box; by default the fixtures' picture.
+async function choosePhoto(page, file = new URL('./files/story.png', import.meta.url).pathname) {
   const box = messageBox(page);
   if (!(await shows(box))) return complain(page, 'chat: no message box');
   const chooser = page.waitForEvent('filechooser', { timeout: 10000 }).catch(() => null);
   await box.locator('xpath=preceding-sibling::*[1]').click();
   const picker = await chooser;
   if (!picker) return complain(page, 'chat: no file picker');
-  await picker.setFiles(new URL('./files/story.png', import.meta.url).pathname);
+  await picker.setFiles(file);
 }
+
+// A file that says it is a picture and is not one: the app cannot read it (lib/chat-photo.ts).
+const NOT_A_PICTURE = { name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('not a picture') };
 
 // A long press on a message of one's own (its text is the fixture's, the same in every language).
 async function longPress(page, text) {
@@ -647,6 +650,15 @@ export function chatStates(app) {
       },
     },
     { name: 'chat-photo-ready', ...chat(side.thread.chat), act: (page) => choosePhoto(page) },
+    // The bar over the message box when the photo chosen could not be read.
+    {
+      name: 'chat-photo-failed',
+      ...chat(side.thread.chat),
+      act: async (page) => {
+        await choosePhoto(page, NOT_A_PICTURE);
+        if (!(await shows(errorBar(page)))) await complain(page, 'chat: the photo never failed');
+      },
+    },
     {
       name: 'chat-photo',
       ...chat(side.thread.chat),

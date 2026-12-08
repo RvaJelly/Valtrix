@@ -2548,6 +2548,33 @@
   },
   {
     "app": "coach",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "chat-reload-failed",
     "key": "shared.chat.person.more",
     "before": "- button \"More for Naledi Dube\": ",
@@ -2639,6 +2666,33 @@
   {
     "app": "client",
     "screen": "chat-delete-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo-failed",
     "key": "shared.chat.person.more",
     "before": "- button \"More for Zola Dube\": ",
     "after": "- button \"More for ⁨Zola Dube⁩\": ",

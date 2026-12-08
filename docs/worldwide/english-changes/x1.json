@@ -2833,5 +2833,149 @@
     "after": "- tab \"Workouts\" [selected]",
     "why": "The segmented choice (components/ui.tsx Segmented) and the chips (components/chips.tsx) pass aria-selected beside accessibilityState, which react-native-web 0.21 drops, so the selected choice is now announced as selected on the web (TRAINS.md \"Follow-ups\" of Train 0: an English accessibility-tree change, listed in X1's file). Screen readers only; the words and the drawing are the same.",
     "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-email-code-expired",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-email-code-too-many",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-email-code-new",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:53",
+    "after": "You can ask again in ⁨0:53⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-renewed",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:53",
+    "after": "You can ask again in ⁨0:53⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-current",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-taken",
+    "key": "shared.account.email.intro",
+    "before": "We’ll send a code to your new email, and one to thandi@example.com to make sure it’s you.",
+    "after": "We’ll send a code to your new email, and one to ⁦thandi@example.com⁩ to make sure it’s you.",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-renewed",
+    "key": "shared.account.email.renewed",
+    "before": "We sent new codes to both addresses. Start with the one sent to thandi.new@example.com. It works for 10 minutes.",
+    "after": "We sent new codes to both addresses. Start with the one sent to ⁦thandi.new@example.com⁩. It works for 10 minutes.",
+    "why": "New codes for the same new address (components/change-email.tsx), one message with the address as an ltr argument and the minutes as a count. Only the invisible isolating marks are added (LRI U+2066 and PDI U+2069 around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-change-email-current",
+    "key": "shared.account.email.current",
+    "before": "Now enter the code we sent to thandi@example.com. It shows the change is really yours.",
+    "after": "Now enter the code we sent to ⁦thandi@example.com⁩. It shows the change is really yours.",
+    "why": "The code sent to the current address (components/change-email.tsx), one message with the address as an ltr argument. Only the invisible isolating marks are added (LRI U+2066 and PDI U+2069 around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-email-code-expired",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-email-code-too-many",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-email-code-new",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:53",
+    "after": "You can ask again in ⁨0:53⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-renewed",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:53",
+    "after": "You can ask again in ⁨0:53⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-current",
+    "key": "shared.account.code.askAgainIn",
+    "before": "You can ask again in 0:52",
+    "after": "You can ask again in ⁨0:52⁩",
+    "why": "The wait before another code can be asked for (components/email-code.tsx), one message with the time left as a text argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-taken",
+    "key": "shared.account.email.intro",
+    "before": "We’ll send a code to your new email, and one to sipho@example.com to make sure it’s you.",
+    "after": "We’ll send a code to your new email, and one to ⁦sipho@example.com⁩ to make sure it’s you.",
+    "why": "Change email's first step (components/change-email.tsx), one message with the current address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-renewed",
+    "key": "shared.account.email.renewed",
+    "before": "We sent new codes to both addresses. Start with the one sent to sipho.new@example.com. It works for 10 minutes.",
+    "after": "We sent new codes to both addresses. Start with the one sent to ⁦sipho.new@example.com⁩. It works for 10 minutes.",
+    "why": "New codes for the same new address (components/change-email.tsx), one message with the address as an ltr argument and the minutes as a count. Only the invisible isolating marks are added (LRI U+2066 and PDI U+2069 around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-change-email-current",
+    "key": "shared.account.email.current",
+    "before": "Now enter the code we sent to sipho@example.com. It shows the change is really yours.",
+    "after": "Now enter the code we sent to ⁦sipho@example.com⁩. It shows the change is really yours.",
+    "why": "The code sent to the current address (components/change-email.tsx), one message with the address as an ltr argument. Only the invisible isolating marks are added (LRI U+2066 and PDI U+2069 around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
   }
 ]

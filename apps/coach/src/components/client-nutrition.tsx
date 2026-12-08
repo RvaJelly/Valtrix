@@ -18,6 +18,7 @@ import {
   TextField,
 } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { isolate } from '@/i18n/generated/core/index';
 import type { Client } from '@/lib/clients';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
@@ -539,13 +540,13 @@ function FoodDiary({
                       key={e.id}
                       style={styles.food}
                       accessible
-                      accessibilityLabel={`${e.name}, ${formatAmount(e.amount, e.unit)}, ${formatKcal(e.kcal)}`}>
+                      accessibilityLabel={`${isolate(e.name)}, ${formatAmount(e.amount, e.unit)}, ${formatKcal(e.kcal)}`}>
                       <View style={{ flex: 1 }}>
                         <Text variant="rowTitle" numberOfLines={2}>
                           {e.name}
                         </Text>
                         <Text variant="footnote" tone="secondary" numberOfLines={1}>
-                          {[e.brand, formatAmount(e.amount, e.unit)].filter(Boolean).join(' · ')}
+                          {[isolate(e.brand ?? ''), formatAmount(e.amount, e.unit)].filter(Boolean).join(' · ')}
                         </Text>
                       </View>
                       <Text variant="callout" style={Tabular}>

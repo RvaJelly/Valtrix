@@ -3,7 +3,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DeleteAccountLink } from '@/components/delete-account';
-import { LtrOnly } from '@/components/dir';
+import { LtrOnly, useRTL } from '@/components/dir';
 import { ACCEPT_SCREEN, LEGAL_DOCS, TERMS_VERSION, WHATS_CHANGED } from '@/components/legal/legal-content';
 import { ImportantBox, Points, useShortTexts, type ShortTexts } from '@/components/legal/legal-document';
 import { LegalReader, readerTitle, type ReaderDoc } from '@/components/legal/legal-reader';
@@ -381,6 +381,10 @@ function CheckRow({
   last?: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
+  const rtl = useRTL();
+  // On the web, lang on the row would also lay out the row and what it holds in the words' direction
+  // (react-native-web); the row and the column of its words keep the screen's.
+  const keepDir = !hint && lang?.lang ? { dir: rtl ? 'rtl' : 'ltr' } : null;
   return (
     <Pressable
       accessibilityRole="checkbox"
@@ -390,6 +394,7 @@ function CheckRow({
       accessibilityLabel={label}
       // The box's name is the words beside it, in their language; not while it has a hint in the app language.
       {...(hint ? {} : lang)}
+      {...keepDir}
       accessibilityHint={hint}
       testID={`terms-check-${id}`}
       onPress={() => {
@@ -402,7 +407,7 @@ function CheckRow({
       <View style={[styles.box, checked ? styles.boxOn : styles.boxOff]}>
         {checked ? <Ionicons name="checkmark" size={16} color={Colors.background} /> : null}
       </View>
-      <View style={[styles.checkText, !last && styles.checkLine]}>
+      <View style={[styles.checkText, !last && styles.checkLine]} {...keepDir}>
         <Text variant="callout" style={{ ...fontOf('textMedium') }} {...lang}>
           {label}
         </Text>

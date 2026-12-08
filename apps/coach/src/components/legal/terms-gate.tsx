@@ -325,7 +325,7 @@ export function TermsGate({
 
       <StickyFooter>
         {stuck ? <ErrorText testID="terms-stuck">{t('legal.chrome.gate.stuck')}</ErrorText> : null}
-        <Lang lang={short.english ? short.lang : null}>
+        <Lang lang={short.english && all ? short.lang : null}>
           <Button
             title={button}
             onPress={accept}
@@ -353,7 +353,9 @@ export function TermsGate({
   );
 }
 
-// The button in English, marked as English, while the short texts show in English; else the button as it is.
+// The button in English, marked as English, while the short texts show in English and every box is ticked; else
+// the button as it is. While a box is not ticked, a screen reader says an app-language sentence for it (it quotes
+// the English button), so it is not marked.
 function Lang({ lang, children }: PropsWithChildren<{ lang: ShortTexts['lang'] | null }>) {
   return lang ? <View {...lang}>{children}</View> : children;
 }
@@ -386,6 +388,8 @@ function CheckRow({
       // The web reads the state from aria-checked.
       aria-checked={checked}
       accessibilityLabel={label}
+      // The box's name is the words beside it, in their language; not while it has a hint in the app language.
+      {...(hint ? {} : lang)}
       accessibilityHint={hint}
       testID={`terms-check-${id}`}
       onPress={() => {

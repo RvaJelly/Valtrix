@@ -1,9 +1,25 @@
 // Turns a private calendar link into an .ics file (RFC 5545) that Google Calendar, Apple Calendar
 // and Outlook can subscribe to. The token in the link is the only secret: the database function
-// calendar_feed() (service role only) answers null for a token that opens nothing, and never
+// calendar_feed_v2() (service role only) answers null for a token that opens nothing, and never
 // returns notes, prices, payments, phone numbers, emails or health answers.
 //
+// calendar_feed_v2() answers facts (a client's first name and last initial, the session's title, the trainer's
+// first name and business name, whether it is online) with the owner's language and formats; wordFeed() words
+// them from server.calendar.* (i18n/en/server/calendar.json) in that language, by the server rule of
+// docs/worldwide/DESIGN.md 4.1, without isolation marks, as text that leaves the app (DESIGN 1.7). English is
+// word for word what calendar_feed() writes today; a language not visible here gets that English. Where the
+// database has no calendar_feed_v2() yet (PGRST202), calendar_feed() answers with its English, as before
+// (DESIGN 7.4). The HTTP error texts stay English: whose dead link it is, nobody knows.
+//
 // No Deno globals here, so the same file runs under Node for tests (index.ts is the Deno entry).
+import { createI18n, type I18n } from '../_shared/i18n/core/index.ts';
+import { createFormatters } from '../_shared/i18n/core/format/index.ts';
+import { serverPrefs, type StoredFormats } from '../_shared/i18n/core/format/server.ts';
+import { pluralCategory } from '../_shared/i18n/core/plural.ts';
+import { textOps } from '../_shared/i18n/core/text.ts';
+import { packs as builtPacks, type Pack } from '../_shared/i18n/packs.ts';
+import regions from '../_shared/i18n/data/regions.json' with { type: 'json' };
+import tables from '../_shared/i18n/data/text-tables.json' with { type: 'json' };
 
 export type FeedEvent = {
   id: string;
@@ -13,9 +29,35 @@ export type FeedEvent = {
   location: string | null;
   updated_at: string;
 };
+// calendar_feed()'s answer (20261011120000_round3.sql), and the file's contents once worded.
 export type Feed = { name: string; time_zone: string; events: FeedEvent[] };
+
+// calendar_feed_v2()'s answer (20261203110000_release_c_push_calendar.sql).
+export type FactEvent = {
+  id: string;
+  starts_at: string;
+  minutes: number;
+  as: 'trainer' | 'client';
+  client_first: string | null; // as "trainer", when a client is booked
+  client_initial: string | null;
+  title: string | null; // as "trainer", when no client is booked; null: "Busy"
+  trainer_first: string | null; // as "client"
+  business_name: string | null;
+  online: boolean;
+  location: string | null;
+  updated_at: string;
+};
+export type Facts = {
+  app: 'coach' | 'client';
+  locale: string | null;
+  formats: StoredFormats | null;
+  country: string | null;
+  time_zone: string;
+  events: FactEvent[];
+};
 // rest: the PostgREST base URL (SUPABASE_URL + '/rest/v1'); key: the service role key.
 export type Env = { rest: string; key: string };
+export type Loaders = Record<string, () => Promise<{ default: Pack }>>;
 
 // 64 hex characters (256 bits from two random UUIDs, 244 of them random).
 const TOKEN = /^[0-9a-f]{64}$/;
@@ -42,33 +84,139 @@ async function etagOf(body: string): Promise<string> {
   return `"${Array.from(new Uint8Array(digest).slice(0, 16), (b) => b.toString(16).padStart(2, '0')).join('')}"`;
 }
 
-export async function handle(req: Request, env: Env, fetchFn: typeof fetch = fetch): Promise<Response> {
+// One pack per loader, loaded once while warm; a failed load is forgotten, so the next fetch tries again.
+const loaded = new Map<() => Promise<{ default: Pack }>, Promise<Pack>>();
+function packOf(load: () => Promise<{ default: Pack }>): Promise<Pack> {
+  let p = loaded.get(load);
+  if (!p) {
+    p = load().then((m) => m.default);
+    p.catch(() => loaded.delete(load));
+    loaded.set(load, p);
+  }
+  return p;
+}
+
+let textTables: ReturnType<typeof textOps> | null = null;
+// Messages per language and look; a few dozen at most while warm.
+const made = new Map<string, I18n>();
+
+// The owner's language when this build shows it, else English; the formats by the server rule (DESIGN 4.1), for
+// any date or number a calendar text may hold one day (none does yet).
+async function i18nOf(facts: Facts, loaders: Loaders): Promise<I18n> {
+  const shown = typeof facts.locale === 'string' && Object.prototype.hasOwnProperty.call(loaders, facts.locale);
+  const pack = await packOf(loaders[shown ? (facts.locale as string) : 'en']);
+  const prefs = serverPrefs(
+    {
+      locale: shown ? facts.locale : null,
+      account: facts.formats ?? null,
+      country: facts.country ?? null,
+      zone: facts.time_zone ?? null,
+    },
+    regions,
+    pack.format ?? undefined,
+  );
+  const id = `${pack.locale}|${pack.hash}|${JSON.stringify(prefs)}`;
+  let i = made.get(id);
+  if (!i) {
+    if (!pack.format) throw new Error('no format data');
+    textTables ??= textOps(tables as Parameters<typeof textOps>[0]);
+    const formatters = createFormatters(pack.format, regions, prefs, textTables);
+    i = createI18n({ locale: pack.locale, dir: pack.dir, bundle: pack, plural: pluralCategory, formatters });
+    if (made.size >= 64) made.clear();
+    made.set(id, i);
+  }
+  return i;
+}
+
+// SQL's btrim(): spaces only, at both ends.
+const trimSpaces = (s: string) => s.replace(/^ +| +$/g, '');
+
+// calendar_feed_v2()'s facts as the file's words, in the owner's language. In English, word for word what
+// calendar_feed() writes (20261011120000_round3.sql:3089,3096-3108): "Sipho D." (or "Sipho" with no last name),
+// the blocked time's own title or "Busy", "Training with Thandi" (her business name when she has no name, "your
+// trainer" when neither), "Video call in Voltrix" for the place of an online session.
+export async function wordFeed(facts: Facts, loaders: Loaders = builtPacks): Promise<Feed> {
+  const i = await i18nOf(facts, loaders);
+  const words = (key: string, args?: Record<string, unknown>) => i.plain(`server.calendar.${key}`, args);
+  const online = words('event.online');
+  const events = (Array.isArray(facts.events) ? facts.events : []).map((e): FeedEvent => {
+    let summary: string;
+    if (e.as === 'client') {
+      const name = e.trainer_first ?? e.business_name;
+      summary = name == null ? words('event.trainingWithNoName') : words('event.trainingWith', { name });
+    } else if (e.client_first != null) {
+      summary = trimSpaces(
+        e.client_initial ? words('event.client', { first: e.client_first, initial: e.client_initial }) : e.client_first,
+      );
+    } else {
+      summary = e.title ?? words('event.busy');
+    }
+    return {
+      id: e.id,
+      starts_at: e.starts_at,
+      minutes: e.minutes,
+      summary,
+      location: e.online ? online : e.location,
+      updated_at: e.updated_at,
+    };
+  });
+  return { name: words('name', { app: facts.app === 'coach' ? 'coach' : 'client' }), time_zone: facts.time_zone, events };
+}
+
+// PostgREST's code for a function the database doesn't have: calendar_feed_v2() before its migration.
+const NO_FUNCTION = 'PGRST202';
+
+type Answer = { ok: true; value: unknown } | { ok: false; status: number; code: string };
+
+export async function handle(
+  req: Request,
+  env: Env,
+  fetchFn: typeof fetch = fetch,
+  loaders: Loaders = builtPacks,
+): Promise<Response> {
   if (req.method !== 'GET' && req.method !== 'HEAD') return text(405, 'Use GET.', { Allow: 'GET, HEAD' });
   const token = tokenFrom(new URL(req.url));
   if (!token) return text(404, GONE);
 
-  let feed: Feed | null;
-  try {
-    // A new-style secret key (sb_secret_...) goes in apikey only; the older service role JWT in both.
-    const headers: Record<string, string> = { apikey: env.key, 'Content-Type': 'application/json' };
-    if (!env.key.startsWith('sb_')) headers.Authorization = `Bearer ${env.key}`;
-    const res = await fetchFn(`${env.rest}/rpc/calendar_feed`, {
+  // A new-style secret key (sb_secret_...) goes in apikey only; the older service role JWT in both.
+  const auth: Record<string, string> = { apikey: env.key, 'Content-Type': 'application/json' };
+  if (!env.key.startsWith('sb_')) auth.Authorization = `Bearer ${env.key}`;
+  const call = async (fn: string): Promise<Answer> => {
+    const res = await fetchFn(`${env.rest}/rpc/${fn}`, {
       method: 'POST',
-      headers,
+      headers: auth,
       body: JSON.stringify({ p_token: token }),
     });
-    if (!res.ok) {
+    if (res.ok) return { ok: true, value: await res.json() };
+    let code = '';
+    try {
+      const answer = (await res.json()) as { code?: unknown } | null;
+      code = typeof answer?.code === 'string' ? answer.code.slice(0, 10) : '';
+    } catch {}
+    return { ok: false, status: res.status, code };
+  };
+
+  let feed: Feed | null = null;
+  let coach = false;
+  try {
+    let answer = await call('calendar_feed_v2');
+    // A database older than calendar_feed_v2(): calendar_feed() and its English words, as before.
+    const old = !answer.ok && answer.code === NO_FUNCTION;
+    if (old) answer = await call('calendar_feed');
+    if (!answer.ok) {
       // Only the status and the database's error code: never the token, the link or an error's
       // words, which could quote them. (Supabase's own request log still records the path.)
-      let code = '';
-      try {
-        const answer = (await res.json()) as { code?: unknown } | null;
-        code = typeof answer?.code === 'string' ? answer.code.slice(0, 10) : '';
-      } catch {}
-      console.error('calendar_feed failed', res.status, code);
+      console.error('calendar_feed failed', answer.status, answer.code);
       return text(503, LATER, { 'Retry-After': '600' });
     }
-    feed = (await res.json()) as Feed | null;
+    if (old) {
+      feed = answer.value as Feed | null;
+      coach = feed?.name === 'Voltrix Coach';
+    } else if (answer.value) {
+      const facts = answer.value as Facts;
+      feed = await wordFeed(facts, loaders);
+      coach = facts.app === 'coach';
+    }
   } catch (error) {
     console.error('calendar_feed failed', error instanceof Error ? error.name : 'error');
     return text(503, LATER, { 'Retry-After': '600' });
@@ -79,7 +227,7 @@ export async function handle(req: Request, env: Env, fetchFn: typeof fetch = fet
   const etag = await etagOf(body);
   const headers = {
     'Content-Type': 'text/calendar; charset=utf-8',
-    'Content-Disposition': `inline; filename="${feed.name === 'Voltrix Coach' ? 'voltrix-coach' : 'voltrix'}.ics"`,
+    'Content-Disposition': `inline; filename="${coach ? 'voltrix-coach' : 'voltrix'}.ics"`,
     // Calendar apps fetch every few hours at most; five minutes keeps repeat fetches cheap.
     'Cache-Control': 'private, max-age=300',
     ETag: etag,

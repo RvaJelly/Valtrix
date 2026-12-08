@@ -19,6 +19,7 @@
 //
 // No Deno globals here, so the same file runs under Node for tests (index.ts is the Deno entry).
 import { readAppleKey, sendToApple, type AppleRun } from './apns.ts';
+import { localize } from './localize.ts';
 
 // rest: the PostgREST base URL (SUPABASE_URL + '/rest/v1'); key: the service role key;
 // serviceAccount: the FCM_SERVICE_ACCOUNT secret (unset until Ryan adds it); apnsKey, apnsKeyId,
@@ -285,6 +286,8 @@ export async function handle(
   const appleRun: AppleRun = { fresh: null, refused: false };
 
   const sendOne = async (item: Ready): Promise<Outcome> => {
+    // The words in the person's language, and nothing of push_render()'s i18n object sent on (localize.ts).
+    item = await localize(item);
     // iPhones go straight to Apple (apns.ts); Android goes through Firebase.
     if (item.platform === 'ios')
       return apple

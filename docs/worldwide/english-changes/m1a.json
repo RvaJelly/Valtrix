@@ -1,0 +1,326 @@
+[
+  {
+    "app": "client",
+    "screen": "nutrition",
+    "key": "food-row.spoken",
+    "before": "Oats with banana, 1 serving, 380 kcal",
+    "after": "\u2068Oats with banana\u2069, 1 serving, 380 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "food-row.subtitle",
+    "before": "Clover · 250\u00a0ml",
+    "after": "\u2068Clover\u2069 · 250\u00a0ml",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The text, with the no-break space between the amount and its unit.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "food-row.subtitle",
+    "before": "Clover · 250 ml",
+    "after": "\u2068Clover\u2069 · 250 ml",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The same words in the row's line of the accessibility tree, which writes the no-break space as a space.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "food-row.subtitle",
+    "before": "Farm Fresh · 150\u00a0g",
+    "after": "\u2068Farm Fresh\u2069 · 150\u00a0g",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The text, with the no-break space between the amount and its unit.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "food-row.subtitle",
+    "before": "Farm Fresh · 150 g",
+    "after": "\u2068Farm Fresh\u2069 · 150 g",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The same words in the row's line of the accessibility tree, which writes the no-break space as a space.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "food-row.spoken",
+    "before": "Milk, 250 ml, 160 kcal",
+    "after": "\u2068Milk\u2069, 250 ml, 160 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "food-row.spoken",
+    "before": "Oats with banana, 1 serving, 380 kcal",
+    "after": "\u2068Oats with banana\u2069, 1 serving, 380 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "food-row.spoken",
+    "before": "Chicken breast, 150 g, 248 kcal",
+    "after": "\u2068Chicken breast\u2069, 150 g, 248 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "food-row.spoken",
+    "before": "Brown rice, 180 g, 202 kcal",
+    "after": "\u2068Brown rice\u2069, 180 g, 202 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "food-row.spoken",
+    "before": "Buttermilk rusks, 2 servings, 260 kcal",
+    "after": "\u2068Buttermilk rusks\u2069, 2 servings, 260 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "food-row.subtitle",
+    "before": "Clover · 250\u00a0ml",
+    "after": "\u2068Clover\u2069 · 250\u00a0ml",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The text, with the no-break space between the amount and its unit.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "food-row.subtitle",
+    "before": "Clover · 250 ml",
+    "after": "\u2068Clover\u2069 · 250 ml",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The same words in the row's line of the accessibility tree, which writes the no-break space as a space.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "food-row.subtitle",
+    "before": "Farm Fresh · 150\u00a0g",
+    "after": "\u2068Farm Fresh\u2069 · 150\u00a0g",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The text, with the no-break space between the amount and its unit.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "food-row.subtitle",
+    "before": "Farm Fresh · 150 g",
+    "after": "\u2068Farm Fresh\u2069 · 150 g",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The same words in the row's line of the accessibility tree, which writes the no-break space as a space.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "food-row.spoken",
+    "before": "Milk, 250 ml, 160 kcal",
+    "after": "\u2068Milk\u2069, 250 ml, 160 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "food-row.spoken",
+    "before": "Oats with banana, 1 serving, 380 kcal",
+    "after": "\u2068Oats with banana\u2069, 1 serving, 380 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "food-row.spoken",
+    "before": "Chicken breast, 150 g, 248 kcal",
+    "after": "\u2068Chicken breast\u2069, 150 g, 248 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "food-row.spoken",
+    "before": "Brown rice, 180 g, 202 kcal",
+    "after": "\u2068Brown rice\u2069, 180 g, 202 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "food-row.spoken",
+    "before": "Buttermilk rusks, 2 servings, 260 kcal",
+    "after": "\u2068Buttermilk rusks\u2069, 2 servings, 260 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "food-row.subtitle",
+    "before": "Clover · 250\u00a0ml",
+    "after": "\u2068Clover\u2069 · 250\u00a0ml",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The text, with the no-break space between the amount and its unit.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "food-row.subtitle",
+    "before": "Clover · 250 ml",
+    "after": "\u2068Clover\u2069 · 250 ml",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The same words in the row's line of the accessibility tree, which writes the no-break space as a space.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "food-row.subtitle",
+    "before": "Farm Fresh · 150\u00a0g",
+    "after": "\u2068Farm Fresh\u2069 · 150\u00a0g",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The text, with the no-break space between the amount and its unit.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "food-row.subtitle",
+    "before": "Farm Fresh · 150 g",
+    "after": "\u2068Farm Fresh\u2069 · 150 g",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's subtitle; no catalogue key until K4 makes the line one message in Train 3) shows the food's brand through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override beside it (X5's report, section 6). A row with no brand is as it was. Only the two invisible marks are added: the same letters, and the same pixels. The same words in the row's line of the accessibility tree, which writes the no-break space as a space.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "food-row.spoken",
+    "before": "Milk, 250 ml, 160 kcal",
+    "after": "\u2068Milk\u2069, 250 ml, 160 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "food-row.spoken",
+    "before": "Oats with banana, 1 serving, 380 kcal",
+    "after": "\u2068Oats with banana\u2069, 1 serving, 380 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "food-row.spoken",
+    "before": "Chicken breast, 150 g, 248 kcal",
+    "after": "\u2068Chicken breast\u2069, 150 g, 248 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "food-row.spoken",
+    "before": "Brown rice, 180 g, 202 kcal",
+    "after": "\u2068Brown rice\u2069, 180 g, 202 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "food-row.spoken",
+    "before": "Buttermilk rusks, 2 servings, 260 kcal",
+    "after": "\u2068Buttermilk rusks\u2069, 2 servings, 260 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-over",
+    "key": "food-row.spoken",
+    "before": "شكشوكة, 2 servings, 640 kcal",
+    "after": "\u2068شكشوكة\u2069, 2 servings, 640 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-over",
+    "key": "food-row.spoken",
+    "before": "Lamb tagine, 1 serving, 900 kcal",
+    "after": "\u2068Lamb tagine\u2069, 1 serving, 900 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-over",
+    "key": "food-row.spoken",
+    "before": "Medjool dates, 100 g, 282 kcal",
+    "after": "\u2068Medjool dates\u2069, 100 g, 282 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-no-target",
+    "key": "food-row.spoken",
+    "before": "Greek yoghurt, 175 g, 166 kcal",
+    "after": "\u2068Greek yoghurt\u2069, 175 g, 166 kcal",
+    "why": "A food row of the client's diary (app/(app)/(tabs)/nutrition.tsx, the ListRow's accessibilityLabel; no catalogue key until K4 makes the line one message in Train 3) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a). An amount in servings is the message shared.food.servings, which ar-XB wraps in U+202E ... U+202C, and the name beside it was outside any isolate, which checks/bidi.mjs fails (X5's report, section 6); every row isolates its name, whatever its amount. Only the two invisible marks are added: the same letters, and the same pixels (english --base compares the screenshots when only bidi marks differ, and they are the same). The same line in the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-client-food",
+    "key": "food-row.spoken",
+    "before": "Greek yoghurt, 175\u00a0g, 166\u00a0kcal",
+    "after": "\u2068Greek yoghurt\u2069, 175\u00a0g, 166\u00a0kcal",
+    "why": "A food row of a client's diary on the coach's Plan tab (components/client-nutrition.tsx, the row's accessibilityLabel; no catalogue key until C3 makes the line one message in Train 2) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override (X5's report, section 6). The row is a View with no role, so the harness's accessibility tree has no line for its label and english --base sees no difference on this screen (its pixels are the same too); the label is the element's aria-label, read from the DOM on the base build and on this one. The row's subtitle isolates the brand the same way; no food on this screen has one.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-client-food-over",
+    "key": "food-row.spoken",
+    "before": "شكشوكة, 2 servings, 640\u00a0kcal",
+    "after": "\u2068شكشوكة\u2069, 2 servings, 640\u00a0kcal",
+    "why": "A food row of a client's diary on the coach's Plan tab (components/client-nutrition.tsx, the row's accessibilityLabel; no catalogue key until C3 makes the line one message in Train 2) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override (X5's report, section 6). The row is a View with no role, so the harness's accessibility tree has no line for its label and english --base sees no difference on this screen (its pixels are the same too); the label is the element's aria-label, read from the DOM on the base build and on this one. The row's subtitle isolates the brand the same way; no food on this screen has one.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-client-food-over",
+    "key": "food-row.spoken",
+    "before": "Lamb tagine, 1 serving, 900\u00a0kcal",
+    "after": "\u2068Lamb tagine\u2069, 1 serving, 900\u00a0kcal",
+    "why": "A food row of a client's diary on the coach's Plan tab (components/client-nutrition.tsx, the row's accessibilityLabel; no catalogue key until C3 makes the line one message in Train 2) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override (X5's report, section 6). The row is a View with no role, so the harness's accessibility tree has no line for its label and english --base sees no difference on this screen (its pixels are the same too); the label is the element's aria-label, read from the DOM on the base build and on this one. The row's subtitle isolates the brand the same way; no food on this screen has one.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-client-food-over",
+    "key": "food-row.spoken",
+    "before": "Medjool dates, 100\u00a0g, 282\u00a0kcal",
+    "after": "\u2068Medjool dates\u2069, 100\u00a0g, 282\u00a0kcal",
+    "why": "A food row of a client's diary on the coach's Plan tab (components/client-nutrition.tsx, the row's accessibilityLabel; no catalogue key until C3 makes the line one message in Train 2) says the food's name through isolate(), in FSI (U+2068) and PDI (U+2069), as a message argument is (DESIGN 1.7, PLAN M1a), so in ar-XB it stays out of shared.food.servings' override (X5's report, section 6). The row is a View with no role, so the harness's accessibility tree has no line for its label and english --base sees no difference on this screen (its pixels are the same too); the label is the element's aria-label, read from the DOM on the base build and on this one. The row's subtitle isolates the brand the same way; no food on this screen has one.",
+    "kind": "change"
+  }
+]

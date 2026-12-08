@@ -577,7 +577,7 @@ for (const [key, text] of Object.entries(ARABIC)) {
 (ar as { messages: unknown }).messages = arMessages;
 const withArabic: Loaders = { ...packs, ar: async () => ({ default: ar }) };
 
-const LRM = '‎';
+const LRM = '\u200e';
 const ID = '0b5d6a3e-7c1f-4e2a-9d8b-3f4a5b6c7d8e';
 const SERVICE = 'sb_secret_made_up_never_show';
 const envLang: Env = { ...env, serviceKey: SERVICE };

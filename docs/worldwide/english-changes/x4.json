@@ -2037,7 +2037,7 @@
     "app": "coach",
     "screen": "social-comments-counter",
     "key": "shared.social.comments.lettersLeft",
-    "before": "“N characters left” drawn from three pieces",
+    "before": "“N letters left” drawn from three pieces",
     "after": "the same words drawn as one message",
     "why": "The counter under the comment box is now one plural message (it was the number, the word and “left” as separate pieces of one Text): the same words, and a few pixels of the counter move (4 at 360 px).",
     "kind": "pixels"
@@ -2057,14 +2057,14 @@
     "key": "shared.social.report.helpline",
     "before": "“Find a helpline” beside the words, which wrap in a narrow column (360 px)",
     "after": "“Find a helpline” under the words (360 px)",
-    "why": "The helpline notice lets its “Find a helpline” button go under the words when the two do not fit side by side (its style is now flexWrap: wrap; the Notice in ui.tsx, not this package’s, cannot shrink the button). At 360 px that happens in English too, beside the long “findahelpline.com”: the button sits under the words instead of squeezing them into a narrow column, and the page is 53 px shorter (833 to 780). The same words; at 390 and 1280 px nothing moves.",
+    "why": "The helpline notice lets its “Find a helpline” button go under the words when the two do not fit side by side (its style is now flexWrap: wrap; the Notice in ui.tsx, not this package’s, cannot shrink the button). At 360 px that happens in English too, beside the long “findahelpline.com”: the button sits under the words instead of squeezing them into a narrow column, and the page is 53 px shorter (833 to 780). The same words.",
     "kind": "pixels"
   },
   {
     "app": "client",
     "screen": "social-comments-counter",
     "key": "shared.social.comments.lettersLeft",
-    "before": "“N characters left” drawn from three pieces",
+    "before": "“N letters left” drawn from three pieces",
     "after": "the same words drawn as one message",
     "why": "The counter under the comment box is now one plural message (it was the number, the word and “left” as separate pieces of one Text): the same words, and a few pixels of the counter move (4 at 360 px).",
     "kind": "pixels"
@@ -2084,7 +2084,7 @@
     "key": "shared.social.report.helpline",
     "before": "“Find a helpline” beside the words, which wrap in a narrow column (360 px)",
     "after": "“Find a helpline” under the words (360 px)",
-    "why": "The helpline notice lets its “Find a helpline” button go under the words when the two do not fit side by side (its style is now flexWrap: wrap; the Notice in ui.tsx, not this package’s, cannot shrink the button). At 360 px that happens in English too, beside the long “findahelpline.com”: the button sits under the words instead of squeezing them into a narrow column, and the page is 53 px shorter (833 to 780). The same words; at 390 and 1280 px nothing moves.",
+    "why": "The helpline notice lets its “Find a helpline” button go under the words when the two do not fit side by side (its style is now flexWrap: wrap; the Notice in ui.tsx, not this package’s, cannot shrink the button). At 360 px that happens in English too, beside the long “findahelpline.com”: the button sits under the words instead of squeezing them into a narrow column, and the page is 53 px shorter (833 to 780). The same words.",
     "kind": "pixels"
   },
   {

@@ -1183,8 +1183,8 @@
     "screen": "chat-list",
     "key": "shared.chat.list.row",
     "before": "- button \"Your trainer. Say hi\": YT Your trainer Say hi",
-    "after": "- button \"⁨Your trainer⁩. ⁨Say hi⁩\": YT Your trainer Say hi",
-    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "after": "- button \"Your trainer. ⁨Say hi⁩\": YT Your trainer Say hi",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the last message as an argument, a plural on the unread count and a select on who the other person is; a trainer with no name is said in the message's own words (the server's English, “Your trainer”). Only the invisible isolating marks are added around the last message (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
     "kind": "change"
   },
   {
@@ -2499,6 +2499,204 @@
     "before": "- button \"ليلى حسن. Say hi\": لح ليلى حسن Say hi",
     "after": "- button \"⁨ليلى حسن⁩. ⁨Say hi⁩\": لح ليلى حسن Say hi",
     "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-dropped",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-flip-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.call.end.callingYou",
+    "before": "- text: Andile Nkosi Andile Nkosi is calling you.",
+    "after": "- text: Andile Nkosi ⁨Andile Nkosi⁩ is calling you.",
+    "why": "The call screen’s line when both people called each other at the same moment and this call gives way (call.tsx): one message with the other person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.call.end.callingYou",
+    "before": "Andile Nkosi is calling you.",
+    "after": "⁨Andile Nkosi⁩ is calling you.",
+    "why": "The call screen’s line when both people called each other at the same moment and this call gives way (call.tsx): one message with the other person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-dropped",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-flip-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.call.end.callingYou",
+    "before": "- text: Thandi Mokoena Thandi Mokoena is calling you.",
+    "after": "- text: Thandi Mokoena ⁨Thandi Mokoena⁩ is calling you.",
+    "why": "The call screen’s line when both people called each other at the same moment and this call gives way (call.tsx): one message with the other person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.call.end.callingYou",
+    "before": "Thandi Mokoena is calling you.",
+    "after": "⁨Thandi Mokoena⁩ is calling you.",
+    "why": "The call screen’s line when both people called each other at the same moment and this call gives way (call.tsx): one message with the other person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
     "kind": "change"
   }
 ]

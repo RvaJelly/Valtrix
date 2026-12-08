@@ -469,7 +469,7 @@ function searchTerms(query: string) {
 
 // The format region as Open Food Facts tags countries (design-worldwide 4.10): its English name in lower case, accents
 // removed and every other character a hyphen ("ZA" gives "south-africa", "GB" "united-kingdom").
-const DECOMPOSED = 'NFD' as 'NFD';
+const DECOMPOSED = 'NFD' as 'NFD'; // a Unicode normalization form, not words
 export function countrySlug(region: string): string {
   const name = inEnglish(() => fmt().regionName(region));
   return name

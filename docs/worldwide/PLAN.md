@@ -1185,6 +1185,172 @@ file identical in both apps.
   writes the bundle rule; `node scripts/worldwide-gate.mjs --strict`.
 - **Push.** `git push origin worldwide-w1`.
 
+#### M1a. Train 1 merge follow-ups: the gate and the harness
+
+Added at the Train 1 merge (`TRAINS.md`, Train 1, "Sent to M1a and M1b"). It starts from `worldwide-merge-1` at the
+commit that adds this section, with every Train 1 package merged, and runs beside M1b; the conductor merges both into
+`worldwide-merge-1` before the merge step. Line numbers are those of that commit.
+
+- **Goal.** The train gate's `ar-XB` sweep passes: a message's own words that a fixture also stores (a notice's
+  title as the database writes it) are not taken for a typed value, and a food row's name and brand stay out of the
+  servings message's override. The harness waits for a loading view by its test id as well as by its English label,
+  for a reel's spinner, and for the call screen in the `rtl` suite. `contract.mjs` loses the KNOWN entries Train 1
+  left, because the fixtures answer as the database does. The English diff's failure detail names the first line the
+  listed changes do not explain.
+- **Read.** `TRAINS.md` (Train 1); `docs/worldwide/reports/{x1,x2,x3,x4,x5}.md` ("For the conductor"); DESIGN 1.7,
+  11, 12.1; rules 8 and 9; `e2e/checks/bidi.mjs`, `i18n/tools/pseudo.mjs`, `e2e/lib/browser.mjs`,
+  `e2e/lib/english.mjs`, `e2e/tools/contract.mjs`.
+- **Owns.** Only the lines each item needs:
+  - **Bidi.** `e2e/checks/bidi.mjs`: `const PDF = '‬';` beside RLO and PDI (`:7-9`), and `:83` becomes `const
+    ownWords = text[at - 1] === RLO && text[end] === PDF; if (!ownWords && !isolated(text, at, end)) bad.push(value);`,
+    with a comment that `pseudo.mjs` wraps a message's literal words in one RLO … PDF run and keeps every argument
+    outside it (`pseudo.mjs:107-112,137-138`). Not the wider form (any occurrence inside a run): it would pass
+    `<RLM><RLO>htiw noisses Sipho<PDF>`, which must fail. Cases in `e2e/tests/bidi.test.mjs`: `<RLM><RLO>About your
+    report<PDF>` passes for the value "About your report"; `<RLM><RLO>About your report today<PDF>` fails; `Sipho, in
+    Voltrix · <RLM><RLO>just now<PDF>` fails on "Sipho"; a value right after another run's PDF and outside an isolate
+    fails; `<RLM><RLO>🎬 Reel<PDF>` passes for "🎬 Reel".
+  - **A reel as a chat's newest message.** A state `chat-list-reel` in `e2e/fixtures/shared-chat.mjs`, used by both
+    apps' `e2e/screens/<app>/chat.mjs`: one chat's newest message is a shared reel (kind `text`, body "🎬 Reel",
+    `shared_reel` true, `post_id` the base reel), so the Chats list draws `shared.chat.preview.reel`, which no state
+    reaches today. Ayesha's rows stay as they are, so recorded screens do not change; the comment at `:182-184` says
+    so.
+  - **Food rows**, lent from C3 and K4, who make each of these lines one message in Trains 2 and 3: coach
+    `src/components/client-nutrition.tsx:542` (the entry's spoken label) and `:548` (its subtitle), client
+    `src/app/(app)/(tabs)/nutrition.tsx:378` (subtitle) and `:387` (spoken label), and one import line in each file.
+    The food's name and brand go through `isolate()`, imported from `@/i18n/generated/core/index` as M03d did
+    (`sessions/[id].tsx:31`), so in `ar-XB` they stay out of `shared.food.servings`' override (X5's report, section
+    6: 15 screens).
+  - **Readiness wait**, in one commit. `e2e/lib/browser.mjs` (`waitReady`, `:124-149`, and the comments at `:4` and
+    `:131`): a placeholder counts by the selector list `'[aria-label="Loading"], [data-testid="loading"]'`, so each
+    element counts once (`SkeletonRows` has `testID="loading"`, `ui.tsx:1553`); a reel's loading spinner,
+    `[data-testid="reel-view"] [role="progressbar"]`, holds the wait only while it is visible and inside the
+    viewport. Both apps' `src/components/calendar-link-page.tsx:134`: `testID="loading"` on the loading view, whose
+    label is now a message. `e2e/suites/rtl.mjs:575`: the `call` case gets `act: (page) =>
+    page.locator('[data-testid="call-more"]').waitFor({ state: 'visible', timeout: 10000 })`, as the cases at
+    `:501-522` wait for their screen. A case in `e2e/tests/`: a page whose placeholder has `data-testid="loading"` and
+    a label that is not English, removed after a moment; `waitReady` returns only after it is gone.
+  - **Contract**, in one commit: `e2e/tools/contract.mjs`, `e2e/fixtures/base/functions.mjs`, and
+    `e2e/fixtures/shared-chat.mjs` (`payload()` and `callAnswers()`, `:281-356`). Do it before the reel state, which
+    changes other lines of `shared-chat.mjs`.
+    1. `accept_terms`: the `RPC_CALLS` call at `:1346-1348` gets a third argument `{ with: 'shared-legal' }`, which
+       seeds the published version (`shared-legal.mjs:17-19`); the call keeps the old build's payload (X2's payload is
+       replayed through `shared-legal.mjs`'s own `contract` export). Delete the KNOWN entry at `:1583-1588`.
+    2. `my_account_status`: the replay signs callers in with a real session. `caller()` (`:2020`) sets `session_id:
+       id`, and the replay input (`:2109-2117`) inserts one `auth.sessions` row per signed-in caller after `seed.sql`,
+       as `tests.new_session` does (`supabase/tests/lib.sql:313-325`); the rollback removes them. The fake keeps its
+       `owner` key (`base/functions.mjs:596`). Delete the KNOWN entries at `:1581-1582`. Any other function that now
+       answers differently gets its fixture fixed, or a KNOWN entry with its reason, named in the report.
+    3. `start_call` and `update_call`: the base handlers (`base/functions.mjs:756-773`) answer as the database does.
+       `start_call` returns `call_payload`'s row (the call with `caller_name`, `caller_avatar`, `callee_name`,
+       `callee_avatar` and `callee_role`; `payload()` moves from `shared-chat.mjs` into the base or a shared helper),
+       answers `busy` when the callee already has a ringing or accepted call, and keeps its two refusals.
+       `update_call` takes `accept`, `decline`, `cancel`, `missed` and `end` with the transitions of
+       `20261016220000_hang_up_ends_answered_call.sql:31-60`, refuses any other action (`Unknown call action %`) and
+       sets `answered_here` on accept. Delete the six KNOWN entries at `:1591-1607`, and `CALL_ROW` (`:1539`) and
+       `WHY.callRow` (`:1547`) if nothing else uses them. `callAnswers()` keeps only what the base cannot give: busy,
+       yourself and the fixed CALL id.
+    4. `report_content`: the base handler (`base/functions.mjs:748-751`) answers what the function returns (read it
+       from the migration; the readers found `{ reported }`) instead of `{ status, id }`. The app reads only the error
+       (`report-sheet.tsx:68`); check that no fixture reads more. Delete the two KNOWN entries at `:1589-1590`.
+  - **English diff detail.** `e2e/lib/english.mjs`: `function applied(before, changes)` returns `before` with each
+    listed change made (`explained()`'s loop, `:77-82`); `explained` becomes `before === after || applied(before,
+    changes) === after`; the failure detail at `:118` reports `firstDifference(applied(a ?? '', mine), b ?? '')`.
+    Pass and fail stay the same. A case in `e2e/tests/run.test.mjs`: with a listed change on line 1 and an unlisted
+    one on line 2, the detail names line 2.
+  - `docs/worldwide/english-changes/m1a.json`: the food rows' English gains FSI and PDI around the name and brand
+    (kind `change`, the same letters and pixels); the `chat-list-reel` state's differences from the base (isolating
+    marks in `list.row`'s spoken label); any contract change an English screen shows. `docs/worldwide/reports/m1a.md`.
+- **Not.** Anything else: no other app line, no catalogue, no `e2e/known.json` entry, no `lib/auth.tsx`, no
+  `i18n/en/errors/server.json`, none of M1b's lines.
+- **Checks.** In both apps `npx expo lint` (0 errors), `npx tsc --noEmit`, `npm test`; `node --test
+  'e2e/tests/**/*.test.mjs'`; `node i18n/tools/check.mjs --twins`; `node e2e/tools/contract.mjs` (eleven KNOWN
+  entries fewer, and any new difference listed with its reason); `node e2e/run.mjs sweep --screens 'notify*'`, then
+  `'chat*'`, then `'social*'`, each in `en`, `en-XA` and `ar-XB` (no failure, `checks/bidi.mjs` included, and nothing
+  added to `e2e/known.json`); `node e2e/run.mjs suite rtl` three times in a row; `node e2e/run.mjs english --base <the
+  commit M1a starts from> --id m1a` (only the listed changes); `node scripts/worldwide-gate.mjs --strict --workers 2`.
+- **Push.** `git push origin worldwide-m1a`.
+
+#### M1b. Train 1 merge follow-ups: app fixes
+
+Added at the Train 1 merge, like M1a. It starts from the same commit, runs beside M1a, and is merged with it before the
+merge step. Line numbers are those of that commit. Files identical in both apps change the same way in both.
+
+- **Goal.** The owner centre's Home numbers and badges stay English and as today (decision 19). The link dialogs
+  (expired, failed, switch account) show in the person's language when the app opens on a link. The Terms gate's
+  language marks match what a screen reader says. There is one copy each of the refusal lookup and the stand-in check.
+  A food with no name is stored in English and shown in the reader's language. A translated health question shows only
+  when it translates the question the server sent. X2's legal header has its pixels entry.
+- **Read.** `TRAINS.md` (Train 1); `docs/worldwide/reports/{x1,x2,x3,x4,x5,v2}.md` ("For the conductor"); DESIGN 5.4,
+  7.7, 7.8, 7.9, decision 19; rules 6 and 8.
+- **Owns.** Only the lines each item needs:
+  - **Owner Home numbers.** Both apps' `src/components/owner/home.tsx:140,141,146,148`: `value: String(people)`,
+    `String(n.active_7d)`, `String(n.paying)` and `String(n.open_reports)`, as before Release C and as
+    `owner/numbers.tsx:71` does (not `inEnglish(() => fmt().number(n))`, which writes 1000 as "1 234").
+    `src/components/count-badge.tsx:12-24`: an optional `english?: boolean` prop; when it is set the badge renders
+    `inEnglish(() => t('shared.blocks.badge.count', { shown, count: Math.min(count, MOST) }))`, and `home.tsx:175`
+    passes it. The blocks' own words around these numbers (StatStrip's spoken "No {label}") stay in the app language
+    (`TRAINS.md`, Train 1, "Differences from DESIGN.md, kept", X1). A unit case for the badge's English branch: Latin
+    digits, and "99+" above 99.
+  - **Link dialogs.** `src/i18n/provider.tsx`: after `:123`, a module promise settled once `start()` has made the first
+    language active (resolved right after `activate(...)` at `:193`), exported as `languageActive = ():
+    Promise<void>`, with a comment that it is for code outside `LanguageProvider` (`useAuthLinks` runs in
+    `AuthProvider`, which wraps it: `app/_layout.tsx:97-112`). `src/i18n/index.tsx:19` exports it.
+    `src/lib/auth-links.ts` imports it (`:6`) and awaits it after `last = url;` (`:50`), so neither `notice()` nor
+    `confirm()` runs before the language is active. `lib/auth.tsx` does not change. `e2e/fixtures/shared-blocks.mjs`
+    `dialogShown` (`:168-175`), used by the states `blocks-link-expired`, `-failed` and `-switch`: outside `en` (the
+    page's `?locale=`), the recorded dialog's message must not equal the English of its `shared.account.links.*`
+    message; the lines of those states change only if they must pass the locale.
+  - **Terms gate.** `src/components/legal/terms-gate.tsx`: `:328` becomes `<Lang lang={short.english && all ?
+    short.lang : null}>`, because the disabled button's label is an app-language sentence (`:334-340`); in
+    `CheckRow`'s Pressable, after `accessibilityLabel={label}` (`:388`), `{...(hint ? {} : lang)}`, so the checkbox's
+    English name carries its language while no app-language hint shows. `{...lang}` stays on the inner Text.
+  - **One lookup**, in this order. (1) `src/lib/error-lookup.ts:139-158` applies the no-name rule as
+    `raises.mjs:1188-1191` does, whether or not the pattern has a `noName`: `if (p.name && isNoName(groups[p.name],
+    map.standIns ?? [])) { if (!p.noName) return null; delete args[p.name]; return { key: p.noName, args }; }`; the
+    synthetic "Client left the chat" case of `tests/call-keys.test.ts:89-117` is added to
+    `tests/errors-lookup.test.ts`. (2) `src/lib/stand-ins.ts`: `refusalKey` keeps its `vt:` hint check, then returns
+    `typeof message === 'string' ? (lookup(map, message)?.key ?? null) : null` in place of its own loop (`:61-78`),
+    importing `lookup` from `./error-lookup` (relative, so the file keeps no `@/` import); `lookup()` accepts the
+    fields it reads (`exact` required; `standIns`, `patterns`, `args` and `generic` optional); the comment at
+    `:53-56` follows. (3) `src/lib/social.ts` imports `refusalKey`, `whoIs` and `type RefusalMap` from
+    `@/lib/stand-ins`, deletes its own `RefusalMap` and `refusalKey` (`:100-114`), keeps `sendFailedKey`, and builds
+    `whoOf` (`:59-65`) on `whoIs` with its overloads and its `Who` type: `const who = whoIs(name); if (who ===
+    'unknown') return 'unnamed'; return standIns ? who : 'named';`. (4) `tests/social-keys.test.ts:109-119` reads the
+    stand-in words from the migrations instead of literals (extraction step 4: `functionBody()` and
+    `coalesceDefaults()` as in `tests/stand-ins.test.ts:22-45`, over `my_chats`' and `call_payload`'s coalesce
+    defaults in `20261008150000_chat_and_calls.sql`), and asserts for each word that `errorMap.standIns` includes it,
+    `whoOf(word)` is `'named'`, `whoOf(word, true)` is not, and the matching `shared.social.person.*` key's English
+    equals it. Existing cases stay; `tests/call-keys.test.ts` changes only as these changes need.
+  - **Food with no name.** `src/lib/food.ts:457`: `name: name ?? inEnglish(() => t('shared.food.unnamed'))`, so
+    `addToDiary` stores "Unnamed product" as before X5. Next to `mealName()` (`:56-61`), `export function
+    foodName(name: string)`, which gives `t('shared.food.unnamed')` for that English and the name otherwise, with a
+    comment like `mealName`'s. `src/components/food-sheet.tsx:160`, `:329` and `:348-349` draw `foodName(food.name)`.
+    A case in `tests/food-words.test.ts`: a product with no name parses to the English, and `foodName()` gives the
+    active language's words.
+  - **Health questions.** `src/lib/content.ts:363-371`, `healthQuestion`: the catalogue's words only when their
+    English equals the question the server sent: `if (native && catalogue && inEnglish(() => HEALTH[catalogue]()) ===
+    fallback) return { text: HEALTH[catalogue](), english: false }; return { text: fallback, english: locale() !==
+    'en' };`, with the comment at `:363-365` to match. `tests/content-shown.test.ts:146-176`: the calls at `:161` and
+    `:167` pass the question's English as the fallback, and a reworded question (`healthQuestion('heart', 'Has a
+    doctor said your heart is fine?')`) gives that sentence with `english: false` in English.
+  - **Legal header size.** `docs/worldwide/english-changes/m1b.json`: two entries (app `coach` and app `client`), screen
+    "", key `legal.chrome.doc.terms, legal.chrome.doc.health`, before "Settings › Help › Terms of Service / Health and
+    Safety Notice: the header title at 17 at every text size", after "the same title; above 100% text size its size
+    comes down to fit the header, to 13 at the least (17 at 100%)", why "X2 sizes the title with fitFont so longer
+    translated names fit ([doc].tsx:24); the English diff runs at 100% and cannot see it", kind `pixels`. The empty
+    screen lifts no pixel check on the `legal-settings-*` states.
+  - `site/lib/legal.mjs:39`, the comment only: `// '2026-10-13' -> '13 October 2026', '2026-10-11b' -> '11 October
+    2026 (b)': the website's and the attorney's copy's English. The apps format the day with fmt() since Release C
+    (lib/terms.tsx versionArgs: 'Tuesday 13 October 2026').`
+  - `docs/worldwide/reports/m1b.md`.
+- **Not.** Anything else: no other caller, no catalogue, no `lib/auth.tsx`, no new harness state, none of M1a's lines.
+- **Checks.** In both apps `npx expo lint` (0 errors), `npx tsc --noEmit`, `npm test`; `node i18n/tools/check.mjs` and
+  `--twins`; `npm test --prefix site`; `node --test 'e2e/tests/**/*.test.mjs'`; `node e2e/run.mjs sweep --screens
+  'blocks-link*'` and `--screens 'legal-gate*'` in `en`, `en-XA` and `ar-XB`, `--screens 'notify-food*'` in `en` and
+  `en-XA`, `--screens 'social*'` and `--screens 'chat*'` in `en`; `node e2e/run.mjs english --base <the commit M1b
+  starts from> --id m1b` (only the listed changes); `node scripts/worldwide-gate.mjs --strict --workers 2`.
+- **Push.** `git push origin worldwide-m1b`.
+
 ## Train 2. Coach screens (parallel: C1 to C7, O1)
 
 Coach-only files and coach copies of files that differ between the apps. Area numbers are those of `coach-texts.md`.
@@ -1628,12 +1794,12 @@ The same six items as DESIGN 17; nothing else in this plan waits on him.
 | Train | Packages | Count |
 |---|---|---|
 | 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7, M03a, M03b, M03c, M03d, M03e | 21 |
-| 1 | X1, X2, X3, X4, X5, V1, V2, W1 | 8 |
+| 1 | X1, X2, X3, X4, X5, V1, V2, W1, M1a, M1b | 10 |
 | 2 | C1 to C7, O1 | 8 |
 | 3 | K1 to K5 | 5 |
 | 4 | FZ-g, FZ-a, FZ-b, FZ-c, FZ-s, FX-a, FX-b, FX-c, FZ-lock | 9 |
 | 5 to 8 | `cf-A` to `cf-D` (step 6 code fixers), KIT-A (engineering); about 3,040 translation packages and 21 glossary batches | 5 |
 | 9 | REL-1 to REL-4 | 4 |
-| Total engineering packages | | 60 |
+| Total engineering packages | | 62 |
 
 Plus P0 and the merges (conductor), NI packages as checkers answer, and Train 10's packages.

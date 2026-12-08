@@ -447,7 +447,7 @@ commit.
 | X5 notifications, notices, food, calendar link | e52a37e | c8d522b | its own findings fixed in two rounds; the two left need lines outside its list (sent to M1a); third review: its code needs no change |
 | V1 push words and the calendar feed | eaa7819 | ac8c236 | merge on first review |
 | V2 emails and content by key | c52433d | 3a49a61 | merge on first review |
-| W1 web shell, invite page, store, permissions | e1007c9 | f92d355 | three blocking findings, each needing lines outside its list (below); sent back with them |
+| W1 web shell, invite page, store, permissions | fdbbb25 | 586250e | three blocking findings, each needing lines outside its list (below); sent back with them, it applied them as its own commit; third review: merge |
 
 Every review found the changed files inside the package's Owns list (with this section's decisions), except W1's
 `i18n/en/shared/offline.json` (accepted below). No file is changed by two packages.
@@ -457,8 +457,11 @@ Every review found the changed files inside the package's Owns list (with this s
 - `worldwide-merge-1` from the train base 0a1b2ad: X1, X2, X3, X4, X5, V1 and V2 (each at its report commit) merged
   with `--no-ff` in that order (5b1c8ee, c882a4a, 71b833f, a851ac9, dd834b1, c750e4a, cc7c35e), with no conflict.
   On the merged tree both apps' `npm run i18n` and `npx tsc --noEmit` pass, and `check.mjs` reads 1,361 English
-  messages with no error or warning. W1 merges after its fix round; M1a starts from the commit that adds this entry.
-  Both merge before the merge checks.
+  messages with no error or warning.
+- W1 (586250e) merged with `--no-ff` as 0ecb410, with no conflict. `check.mjs` reads 1,409 English messages with no
+  error or warning; `check.mjs --twins` lists 148 files with none differing (five more identical files wait for the
+  merge step's `--write`); `build.mjs --site --store --native --check` passes. M1a and M1b start from the commit that
+  adds the section below and merge before the merge step.
 
 ### W1: lines given and decisions
 
@@ -484,4 +487,310 @@ Every review found the changed files inside the package's Owns list (with this s
   English; FZ-g decides whether it is worth a contract change.
 - X1: the owner centre follows Train 0's "Kept" note: the shared blocks' own words there (a sheet's close label,
   "(optional)", the skeleton's spoken "Loading") are in the app language, and a `Text` inside `LtrOnly` lays out left
-  to right. Its data stay English (decision 19; the Home numbers go to M1a).
+  to right. Its data stay English (decision 19; the Home numbers go to M1b).
+- X1, beside the entry above: on a phone, a dialog opened from the owner centre (`lib/confirm.ts:13`) shows its Cancel
+  button in the app language, like the other blocks' own words. Owner-centre callers do not wrap `confirm()` in
+  `inEnglish()`.
+- X1 and X5: some times reach messages as text arguments, formatted by `time24()` or `minutesSeconds()`. These are the
+  hold screen's `shared.hold.suspended.until` and `maintenance.back` (`components/hold-screen.tsx:128,149-153`), the
+  email code's wait `shared.account.code.askAgainIn` (`components/email-code.tsx:308`), and the quiet-hours lines
+  `shared.notify.quiet.line`, `quiet.fromSpoken` and `quiet.untilSpoken` (`lib/push-rules.ts:130-141`). The contract
+  (`i18n/core/types.ts:36`) has no time style that writes `time24()`'s 'midnight' (`format.app.time.midnight`), and no
+  timer part. FZ-g decides whether that contract change is worth making. If it is made, the conductor switches these
+  calls, because no Train 2 or 3 package owns the identical files. Until then, a language that inflects after a
+  preposition uses a label form in its style guide.
+- X5 and V1, beside the X2 entry above. X5: in Messages from Voltrix, the warning day and the end of free access
+  (`i18n/en/shared/notices.json:193,268`) use `full`, so they show the English weekday too ('Wednesday 25 November
+  2026'). V1: `server.push` `series.new.*`, `series.moved.*`, `sessions.new.*` and `sessions.cancelled.*`
+  (`push.json:72-79`) use `{first, date, dayMonthShort}`, which never shows a year (`i18n/core/format/index.ts:38`),
+  while today's `push_day()` adds the year when the day is in another year (`round4_notifications.sql:220-230`). Today's
+  look keeps the database's words, and so the year. Every other look loses the year from the day V1 deploys, including
+  English readers with a 12-hour phone or a region other than ZA. FZ-g decides both styles before REL-4. If the change
+  is made: add a DateStyle `dayMonthShortOrYear` in `i18n/core/types.ts:7-9` and `message.ts:47`; map it to
+  `['dayMonthShort', 'dayMonthShortYear']` in `format/index.ts` DATE_KEYS (fallback 'd MMM y'); add
+  `dates.dayMonthShortYear` = `best('yMMMd')` and its pseudo fallback in `i18n/tools/cldr.mjs` (next to `:658` and
+  `:883`); regenerate `i18n/data/cldr` and add golden rows. Then FZ-a switches the eight keys and updates their notes.
+  The English in today's look does not change.
+- X2: `legal.chrome.part.sections` takes the section numbers as `ltr` arguments, written the way the English document
+  numbers its sections (Latin digits, like the part's letter), not as number arguments in the reader's digits (DESIGN
+  4.4). The numbers point into the English document. FZ-a keeps them `ltr`: number arguments would also need
+  `legal-document.tsx:470-471`, which no later package owns.
+- X2 kept 5 `i18n-ignore` lines in `apps/*/src/components/privacy-policy.tsx:49-54,63,152`: the website's English
+  document names and 'Our other documents'. They stay because `site/tests/legal.test.mjs:87-140`, which no package owns,
+  reads them from the component. The apps pass their own words. The lines could go only if that test read
+  `englishDocs()` instead.
+- X3: three screen-reader labels take a translated message as a text argument, against DESIGN 1.9 and 10.2.
+  `shared.chat.line.spoken` and `line.spokenCallBack` take `{line}`, the call line as shown (`chat/[id].tsx:813-816`).
+  `shared.chat.list.row` takes `{preview}`, the last message as the row shows it, which may be the app's own call line
+  or its 'Say hi', photo or reel words (`chat-list.tsx:144`). Each is a list that a screen reader reads item by item,
+  each item is the whole message shown beside it, and nothing has to agree with it. Codes would copy every call-line and
+  preview select into these labels. `list.row` already selects on who. `voltrix/no-concat-text` cannot see these,
+  because the value goes through a variable.
+- X3: the Chats list recognises a shared reel by `my_chats.last_body = '🎬 Reel'` (`isReelPreview`,
+  `apps/*/src/lib/stand-ins.ts:40-42`), not by `shared_reel` (DESIGN 7.8), because `my_chats` returns no such column and
+  no Release C migration adds one. So a text typed as exactly '🎬 Reel' shows the app's reel words in the person's
+  language. This ends when a later migration adds `last_shared_reel` (or the message kind) to `my_chats`; then
+  `previewOf()` reads that column and `isReelPreview()` goes.
+- X4: a person with no name gets the initials of the words shown for them: 'VM' in English as before, and in a
+  translation the initials of that language's 'Voltrix member' ('[Ɱ' in en-XA). The likers list passes the raw name and
+  so draws Avatar's 'V', as at the base. If FZ-s or a translation review finds these initials odd, X4's identical files
+  can pass the raw name instead, which changes 'VM' to 'V' in English (`comments-sheet.tsx:638,655`,
+  `reel-card.tsx:23,38`, `reel-view.tsx:73,141`, `stories-row.tsx:82`, `share-sheet.tsx:211-222`).
+- X4 reading, kept: a count standing alone beside an icon is `compactCount(n)` = `fmt().number(n, 'compact')`, with no
+  message (`reel-view.tsx:119,125`). `{n, number, compact}` with `"n": "compact"` is for counts inside a sentence (C7
+  and K5's stories pill). The reel's counts are not spoken, as at the base (`reel-view.tsx:180`).
+- X5: MacroBar draws the number and the gram unit in two Texts (`components/day-summary.tsx:139-146`), so the number
+  always comes first, against CLDR in a language like sw ('gramu 77'). A translation can spell the unit
+  (`shared.food.macro.unit`, `macro.ofTarget`). The fix needs unit parts in `i18n/core` and a MacroBar that draws them:
+  a cf package, only if a language's screenshot review or REL-1 asks for it. The English does not change.
+- V2: the emails' plain-text button line is `server.email.link.line` '{label}: {url}', and it takes the translated
+  button words as a text argument (`supabase/functions/send-email/handler.ts:497-500`; DESIGN 1.9 refuses a `t()` result
+  as an argument). It is a label form: the label stands alone before the colon, and nothing agrees with it, as with X3's
+  screen-reader lists. It is kept instead of turning one key into six. If a translation review finds a language where it
+  does not work, the fix is one `<kind>.buttonLine` message per kind quoting `{@server.email.<kind>.button}`.
+  `send-email` has no later owner, so that would be a cf package.
+- V2: in Release C the client app shows built-in exercises in its plan and live workout by their stored English name,
+  because its plan reads (`my_plan_workout_v2`, `20261009143721_block_keeps_coaching_and_weight_units.sql:107-121`)
+  carry no `exercises.key`. K2 uses `exerciseName(row)` only where a row has a key, and never matches by name (DESIGN
+  7.7). Adding the key needs a new `_v2` read in a migration outside Release C's four files: a follow-up after Release C
+  that REL-1's release report names.
+
+### Sent to M1a and M1b
+
+- M1a (the gate and the harness): the `ar-XB` bidi check takes a message's own words that a fixture also stores
+  (Messages from Voltrix) for a typed value (X5, 9 screens), with a `chat-list-reel` state so the Chats list's reel
+  preview is swept; food rows join the food's name and brand with the servings message (X5, 15 screens; the lines are
+  lent from C3 and K4); the readiness wait misses loading views labelled in another language, X5's calendar link page
+  among them, and a reel's spinner, and the `rtl` suite's call case does not wait for its screen (X1, X4, X5, and W1's
+  flake); `contract.mjs`'s KNOWN entries for `accept_terms`, `my_account_status`, `start_call`, `update_call` and
+  `report_content` (X1, X2, X3; `report_content`, which no reader raised, is decided here: the base handler answers
+  fields the database does not); the English diff's failure detail hiding an unlisted change behind a listed one (X1).
+- M1b (app fixes): the owner Home's numbers and badges (X1); the link dialogs shown before the language is active (X1);
+  the Terms gate's language marks (X2); the legal header's `pixels` entry and `site/lib/legal.mjs`'s comment (X2); one
+  copy of the refusal lookup and the stand-in check (X3, X4); a food with no name stored in the client's language (X5);
+  a reworded health question showing the old translation (V2).
+- Not taken: running `scripts/tests/web-app.test.mjs` in the gate on the harness's web export (W1's report, For the
+  conductor 13). W1's spec ran it, and no later package owns `sw.js` or `offline.web.ts`.
+
+### Follow-ups
+
+Each bullet names the packages it is for. Where one differs from a spec in PLAN.md (C4 and K3's `leadLabel`, C3 and K4's
+`healthQuestion`), the bullet wins.
+
+- C2, C3, C4, C5, C6, C7, K1, K2, K3, K4 (loading placeholders): when you put a placeholder's
+  `accessibilityLabel="Loading"` into a catalogue, also give that view `testID="loading"`. `e2e/lib/browser.mjs` counts
+  that test id (M1a); without it, the readiness wait misses the placeholder outside `en`. C2: coach
+  `(tabs)/index.tsx:764`. C3: coach `components/client-overview.tsx:928` and `client-progress.tsx:148`. C4: coach
+  `sessions/[id].tsx:971`. C5: coach `earnings.tsx:270`. C6: coach `components/give-program-sheet.tsx:526`. C7: coach
+  `settings/privacy.tsx:24`. K1: client `src/app/_layout.tsx:124`, in place of the unused `testID="app-starting"`. K2:
+  client `workouts/[id].tsx:169`, `workouts/live.tsx:808` and `workouts/log/[id].tsx:215`. K3: client `book.tsx:501`,
+  `trainers/[id].tsx:196`, `trainers/index.tsx:257` and `components/trainer-week.tsx:434`. K4: client `habits.tsx:438`,
+  `health.tsx:127`, `progress/check-in.tsx:328` and `progress/photos.tsx:251`, in place of the unused
+  `photos-today-loading`.
+- C1 and K1 (`(auth)/sign-in.tsx`, `(auth)/sign-up.tsx`): `plainError()` now returns the person's language, so comparing
+  its result with an exported English constant fails in every other language. C1: replace `text === SUSPENDED` in coach
+  `sign-in.tsx:53,56` with `isWords(text, SUSPENDED)` or a comparison of `errorKey(error)` (`lib/errors.ts`), and do the
+  same for `CANT_MAKE_ACCOUNT` (`sign-up.tsx:92`) and `NO_MORE_FREE_DAYS` (`components/subscribe-view.tsx:99`). C1 also
+  moves the English of `lib/save-error.ts` (`PLAN_NOT_ACTIVE` at `:9`, and `:15`, `:16`, `:45`) into its catalogue,
+  built with `words(COACH_NOT_ACTIVE)` for the store build, and makes `addFailure` (`:56`) compare a key or a flag, not
+  words. Each of these gets the unit test of extraction step 4. K1: do the same at client `sign-in.tsx:57,60` and
+  `sign-up.tsx:92`.
+- C3 (`lib/progress.ts:220-231`): `replyErrorMessage` returns the database's raw sentence or its own English. Send it
+  through `plainError(error, <fallback from your catalogue>)`, so that DESIGN 7.9's lookup gives the 22023 and 42501
+  sentences by key. Add the unit test of extraction step 4.
+- C1 (coach `components/app-lock.tsx:26-62`), K1 (client `components/app-lock.tsx:26-66`), C7 (coach
+  `components/settings-parts.tsx:355-385`, BiometricRow) and K5 (client `settings-parts.tsx:318-348`): call
+  `biometricKind()` instead of `biometricName()` (`lib/biometrics.ts`). Write each sentence ('Unlock with …', 'Turn on …
+  for Voltrix', '… didn't work, so it is still off.', 'Use … to open Voltrix.') as one message in your own catalogue,
+  with `{kind, select, faceId {Face ID} touchId {Touch ID} face {…} fingerprint {…} other {…}}` and the argument
+  declared `code` (DESIGN 1.9). The lock screen's default 'Face ID or fingerprint' becomes the case for a null kind, or
+  a key of its own.
+- Conductor, at Train 3's merge step (after C1, C3, C7, K1, K4 and K5 have merged): remove the helpers nothing calls any
+  more. These are `biometricName()` (`src/lib/biometrics.ts:24-41`, both apps) with the keys
+  `shared.account.biometrics.faceUnlock`, `.fingerprint` and `.other` (`i18n/en/shared/account.json:259-273`), and
+  `FOOD_CREDIT`, `readCredit()` and its `onLanguageChange` listener (`src/lib/food.ts:332-341`, both apps). No Train 2
+  or 3 package owns these files.
+- C7 and K5 (`settings/help.tsx:20-57`, both apps): show the four document names with `readerTitle('terms' | 'health' |
+  'community' | 'privacy')` from `@/components/legal/legal-reader` (X2's `legal.chrome.doc.*`). Do not use
+  `legalDoc(id).title`, which stays the English document's title, or the literal 'Privacy Policy' (`:44`). Move the
+  private-testing line (`:57`) into your own catalogue with today's English (`legal.chrome.contactSoon` has the same
+  sentence).
+- C2 (coach `src/app/(app)/_layout.tsx`) and K1 (client `src/app/(app)/_layout.tsx`): header titles that name another
+  page. Coach `:99` 'Privacy Policy' and `:131` 'Community Rules', and client `:104` 'Community Rules': use
+  `readerTitle('privacy' | 'community')`, or drop the option, since the pages set their own title. Coach `:86`
+  'Settings' and `:88` 'Notifications', and client `:67` and `:69`: make them keys whose text is
+  `{@shared.notify.label.settings}` and `{@shared.notify.label.notifications}`, or use those shared keys directly, so
+  that X5's sentences quoting these titles always match them.
+- FZ-a (`i18n/en/shared/notify.json:223-237,485`): the notes of `label.settings`, `ask.where` and `reminder.off` call
+  Settings a tab, but it is a page opened from Home's settings button. The `fit` of `label.settings` is a page title. No
+  English changes.
+- FZ-a (`i18n/en/shared/notify.json:379-387`): change `messageText.off` to 'Shows “{@server.push.chat.newMessage}”
+  instead' and delete `messageText.placeholder`, so the quoted words are always the push's own words (V1's
+  `server.push`). The English does not change. `node i18n/tools/check.mjs` must resolve the reference across namespaces.
+- C1 (`components/subscribe-view.tsx:5,65`): Subscribe's six lines are short legal texts (DESIGN 8.2), not
+  `coach/start.json` keys. Call `useShortTexts()` from `@/components/legal/legal-document`. Before filtering by `when`,
+  give each `SUBSCRIPTION_LINES` entry its key by index: `legal.short.subscription.` + trialStart, freeUntilPayments,
+  noAutomaticCharge, cancel, noCommission, agreePartB (the order of `scripts/legal/lib/short.mjs:23`). Show
+  `short.pick(t(key), line.text)`, with `{...short.lang}` on each line and `short.head` above the list, as
+  `terms-gate.tsx` does.
+- C7 and K5 (`stories/[author].tsx`: coach `:223-334`, client `:227-346`). Make the likes pill one plural message,
+  `{count, plural, one {{count, number, compact} like} other {{count, number, compact} likes}}` with `"count":
+  "compact"`; its English stays byte for byte. Make the spoken 'See who liked your story, N likes' one plural with
+  `{count, number}`, and list the change if grouping changes its English. 'See likes', 'No likes yet', 'Your story',
+  'Like story', 'Unlike story' and 'More options' become keys. For 'Story from ${name}' (coach `:240`, client `:246`)
+  and the header (coach `:289`, client `:301`), select on who, as X4's `whoOf` does, with a whole no-name sentence.
+  Never put `authorName()`'s 'Voltrix member' inside a sentence (DESIGN 1.9, 7.8).
+- C7 and K5 (`reel/[id].tsx`, `lib/posts.ts`): give keys to the reel page's 'Reel' header and 'Close' label (coach
+  `:120,127`, client `:131,138`). Rebuild `timeAgo` (coach `lib/posts.ts:69-76`, client `:68-75`) on `fmt()`, keeping
+  its signature `timeAgo(iso, now?)` and giving the same output in both apps, because X4's identical files call it
+  (`comments-sheet.tsx:645`, `likers-sheet.tsx:79`, `reel-view.tsx:147`). Keep `authorName()` English and unchanged:
+  `comments-sheet.tsx:346` and `post-menu.tsx:66` pass it to the owner centre's English sheets (decision 19). Only the
+  stories page's own call moves to a key.
+- K3 (`trainers/[id].tsx:235,421`, `lib/trainers.ts:142-144`): pass `PersonMenu` the name as the server sent it,
+  `trainer.full_name || trainer.business_name || ''`, never `displayName()`'s English 'Trainer', which the menu reads as
+  a real name ('Report Trainer' in every language). Note that the sheet title is then empty for a trainer with no name
+  (`report-sheet.tsx:352-357`). Give the 'Trainer' fallback a key where it shows on its own.
+- C6 and K2 (workout videos). C6: give keys to 'Workout video' and 'Demo video' as passed to the viewer (coach
+  `workouts/[id].tsx:386,544`) and to the Videos sheet's words (`components/workout-video.tsx:115-155,182`). Throw
+  `lib/workout-videos.ts:157`'s `VideoError` with translated text, because `plainError` in `video-viewer.tsx` shows an
+  app error's message as it is. Make the Videos-sheet row fit a long exercise name at 360 px without cutting it, and add
+  a `programs` state with a long exercise name. K2: give keys to the titles passed to `PlanVideo`
+  (`exercise-card.tsx:210`, `workouts/[id].tsx:215,343`) and to `lib/workout-videos.ts:15`'s error, thrown with
+  translated text. Show exercise names through `exerciseName(row)`.
+- C6 (coach `workouts/[id].tsx:86`, `lib/templates.ts:85`) and K2 (client `workouts/[id].tsx:293`,
+  `components/exercise-card.tsx:50`): when the 'sets × reps' line becomes one message (with M03d's note, fourth merge
+  step), pass reps that are only a number or a range (`plannedReps`' pattern, `lib/active-workout.ts:251-256`) as number
+  arguments (`{reps, number}` or `{from, number}–{to, number}`), so they show in the reader's digits. Pass any other
+  reps text as stored. Never write native digits into `reps`: the client parses it with ASCII digits.
+- C6 (`lib/templates.ts:67-72`, harness `programs`): `startFromTemplate` calls `use_voltrix_template_v2` with `{
+  p_template, p_name, p_program, p_texts: templateTexts(slug) }`, and `use_voltrix_template` on PGRST202 (DESIGN 15.4).
+  `e2e/fixtures/coach-programs.mjs` answers `use_voltrix_template_v2` (one handler across fixtures, rule 9) and lists
+  calls with and without `p_texts` in its `contract` export. They must compare without a new KNOWN entry: use a template
+  row the database accepts. The KNOWN entry for `use_voltrix_template` (`e2e/tools/contract.mjs:1571`) stays unless your
+  rows make it go away; then remove only that entry.
+- C5 and C6 (exercise keys): C6 adds `key` to `EXERCISE_COLUMNS` (coach `lib/workouts.ts:39`) and to the embedded
+  `exercises(...)` of `WORKOUT_EXERCISE_COLUMNS` (`:80`). C5 (the exercise library, `exercises/index.tsx:52`, sorted by
+  the name shown) and C6 (workouts and programs) show names with `exerciseName({ name, key })`. C6's template pages show
+  a template's exercises with `templateExerciseName(name)`, and the template's names, notes and word reps from
+  `content.templates.<slug>.*` or `templateTexts(slug)`, by position.
+- C3 (`lib/client-health.ts:9-15`, `clients/[id]/health.tsx`) and K4 (`lib/my-health.ts:10-19`, `health.tsx`): call
+  `healthQuestion(q.key, q.question)`, the shipped signature, with the server's English for the form's version as the
+  fallback. After M1b, the translation shows only when its English equals that fallback. When `english` is true, render
+  the text with `langProps('en')` under the translated line of DESIGN 7.7. K4 saves with `save_health_form_v2(...,
+  p_locale: healthLocale())` and calls `save_health_form` on PGRST202.
+- C3 (coach `components/client-nutrition.tsx:542,545,548`) and K4 (client `(tabs)/nutrition.tsx:377,378,387`,
+  `nutrition/search.tsx:90`): make each diary row's spoken label and its subtitle one message of your catalogue, kind
+  `assembled` (rule 8). The label is name, amount and kcal. The subtitle is brand · amount, with a variant for no brand,
+  and may wrap to two lines as X5's `shared.food.row.subtitle` does. Pass the amount as a `unitText()` result, or as
+  `{amount, number}` with the unit as a `code` (g, ml, serving). Never pass `formatAmount()`'s servings message (DESIGN
+  1.9). Draw every stored food name through `foodName()` (`lib/food.ts`, added by M1b), as plan meals use `mealName()`;
+  K4's search prefill is empty when `foodName()` maps the name. M1a's `isolate()` on these lines goes once each line is
+  one message.
+- C3 (coach `nutrition/check.tsx:97`) and K4 (client `nutrition/search.tsx:207`): replace `{FOOD_CREDIT}. South African
+  products show first.` with one message of your catalogue, read at render, that quotes the credit by reference
+  (`{@shared.food.credit}. …`). Its second sentence follows the format region (DESIGN 4.10), not South Africa: for
+  example 'Products from your region show first.', or a label form with `fmt().regionName(region)`. List the English
+  change, and stop importing `FOOD_CREDIT`.
+- C3 (`components/client-nutrition.tsx:62`): a new plan's four prefilled meal names are the trainer's own editable words
+  in the trainer's language, saved and shown as typed (DESIGN 7.7). Keep the prefill translated, and say so in your
+  report. Do not save them as 'Meal N' or with `inEnglish()`.
+- C4 (coach `lib/reminders.ts:33-37`) and K3 (client `lib/reminders.ts:33`): build `leadLabel` on `unitText(n, 'minute'
+  | 'hour' | 'day')` (a CLDR duration, which handles plurals), not on a catalogue plural as PLAN's 'Also' says. X5's
+  `shared.notify.row.lead`, `row.onLead`, `reminder.on` and `reminder.web` take its result as the text argument
+  `{lead}`, and a `t()` result there breaks DESIGN 1.9. Keep today's English, or list the change ('1 hour' becomes '1
+  hr' in the short width).
+- K4 (`lib/nutrition.ts:28,46,53,66,72`): the diary functions throw Errors with English words, which `plainError()`
+  shows as they are. So the food sheet's own `shared.food.sheet.saveFailed` and `removeFailed` never show. Throw errors
+  without user-facing words (a code), so that the sheet's fallback shows. Use `shared.food.sheet.enterAmount` for the
+  amount case, or throw words from your own catalogue, and list any English change.
+- O1 (`components/announcement-banner.tsx:42,70`, both apps): with the `current_announcements_v2` call, pass each row's
+  language column to `AnnouncementCard` as `lang` ('en' for v1 rows), so a translated title and body carry their own
+  language (DESIGN 7.6). The card already takes `lang` (`:78-96`).
+- C1 to C7 and K1 to K5 (`i18n/tools/provenance.mjs`): a text whose numbers became `{n, number}` or plural arguments
+  (DESIGN 4.4) does not match the base's literal digits, so it shows as 'neither'. List it in your english-changes file
+  with screen "", as X1 to X5 did.
+- FZ-s and FX-a (`Notice` in `components/ui.tsx:807-863,1799-1815`): a Notice's action button does not shrink, and it
+  moves under the words only when `fontScale > 1.15`. FZ-s lists in `defects.md` each Notice with an action whose words
+  are squeezed, or whose row runs off the screen, in en-XA at 360 px. FX-a puts the action under the words when it does
+  not fit beside them, then removes the workaround at `report-sheet.tsx:189-190` (`flexWrap: 'wrap'` and its comment)
+  and lists the pixels entries for the screens that change.
+- FZ-g (`i18n/en/content/templates.json:4-6,14-19,42-43`): the workout names repeat their template's name ('Foundations
+  A', 'Strength Base A, heavy', 'Glutes and Legs 2') instead of quoting `content.templates.<slug>.name`, and their text
+  must equal the stored English, so FZ-a only adds notes. List Foundations, Strength Base and Glutes and Legs as
+  glossary terms, naming those workout keys where they show, so that each translation writes the template name the same
+  way in the workouts.
+- K1 (W1's catalogue, `i18n/en/site/invite.json`): the quote keys are `site.invite.quote.inviteCode` ("I have an invite
+  code") and `site.invite.quote.home` ("Home"), `translate: false`, quoted by `site.invite.openNote` and
+  `site.invite.iosNote`. Turn each into a `{@key}` reference to the client app's own button and tab label, as Decisions
+  for Train 1 says.
+- C1 to C7 and K1 to K5 (`store/claims.md`): `node store/check.mjs`, which the gate runs, checks that each proof file
+  still has the words a claim's note quotes in parentheses (for example client `book.tsx` ("Uses your pack · ") and
+  `health.tsx` ("Saved. Your trainers can see it.")). A package that moves such words into its catalogue changes that
+  row's quoted words to the key the file now names (a `t('…')` call keeps the key in the file), and only that row; no
+  package owns the rest of `store/claims.md`.
+
+### Notes for the freeze and the release
+
+- Freeze question for FZ-g and FZ-a: on an English 12-hour clock, a `{x, time, short}` argument inside a message writes
+  00:00 as '12:00 AM', where `lib/format.ts` `time24()` writes 'midnight' (DECISIONS.md:61). Today this shows in X3's
+  screen-reader labels (`shared.chat.line.spoken`, `line.spokenCallBack`, `bubble.*`, noted in `x3.json:71`) and in any
+  other message with a time argument. If FZ-g decides that 'midnight' covers these, the conductor makes the message time
+  formatter say `format.app.time.midnight` at 00:00 on an English h12 clock before FZ-lock.
+- Under the V1 row. The report's sentence on `fit` (`docs/worldwide/reports/v1.md:88`) is wrong: the `server.push`
+  `title.*` keys are `row`, the messages and the subtitle key `chat.newMessages` are `body`, and no key is `header`. The
+  catalogue stands. `server.push` has 96 keys (no-name sentences and stand-in titles have keys of their own) against
+  PLAN's 69 strings, and `server.calendar` has 6 keys and 7 texts against PLAN's 9, because the HTTP error texts stay
+  English (DESIGN 7.4). There is no `english-changes/v1.json`, because no English changed. The golden files are
+  `supabase/tests/golden/push-render-scenario.sql`, `push-render.mjs`, `push-render.json` (recorded before the change,
+  35515c3) and `push-render-i18n.json`. A later change to `push_render()` re-records them with `node
+  supabase/tests/golden/push-render.mjs` (and `--i18n`), and `--check` compares.
+- FZ-s: `shared.account.code.sending` ('Sending a new code…', `components/email-code.tsx:302`) is not swept: it shows
+  only while a request is out, and the harness records a screen only when nothing is in flight
+  (`e2e/lib/browser.mjs:138-139`). Mark it 'used off screen' at that place in `docs/worldwide/freeze/unused.md`, not
+  'unused'.
+- FZ-s and REL-1 (full sweeps in shards): size the workers so that pages are ready before the 20 s recording moment.
+  Under load, chat-photo was ready at 21.6 to 22.5 s and failed the determinism check
+  (`docs/worldwide/reports/x3.md:204-207`, and once in X5's). Before treating a determinism failure as a defect, rerun
+  the failing state alone.
+- REL-1: no harness state or test reaches X2's `legalShort` summary display or `TermsPayload` `shown: 'summary'` while
+  no `i18n/status/<l>.json` sets `legalShort: summary`. If any visible language sets it at release, sweep the
+  `legal-gate*`, `legal-post-rules` and `legal-reader-*` states in that language before REL-4. Check that accepting
+  sends `p_terms.shown` 'summary', and 'english' after Show the English.
+- REL-1 and REL-4: no language other than English is visible yet, so the functions have been tested only with packs
+  built inside the tests (`send-push/localize.test.ts:42-47`, `send-email/handler.test.ts:544-575`). Once a language is
+  visible, build with `node i18n/tools/build.mjs --functions`. Then render the cases of
+  `supabase/tests/golden/push-render-i18n.json`, one `calendar_feed_v2` answer and each email kind (code, link, both,
+  change of address) from the real packs of one right-to-left and one left-to-right language. Check that nothing falls
+  back to English for a key the pack has and nothing throws, and say so in the release report. REL-4's watch of the
+  first push notifications and calendar refreshes includes one person in that language. The Send Email Hook stays off
+  until Ryan turns it on (Needs Ryan 3).
+- REL-2 (`supabase/RELEASE-C-DEPLOY.md`): keep PLAN's order: the migrations, then `node i18n/tools/build.mjs
+  --functions` (`_shared/i18n/` is generated and not in git), then send-push, calendar-feed and send-email. The
+  read-only preflight also checks file 3's guards: `md5(prosrc)` of `public.use_voltrix_template(uuid,text,uuid)` on
+  live equals 'c062770ae04d9d73b5feec0f286929a4', and `exercises.key` does not exist yet
+  (`20261203120000_release_c_content.sql:90-96`). The roll-back lines can say that either order of database and
+  functions is safe: an older send-push sends `data` and ignores `i18n`, a newer one keeps `data` when `i18n` is
+  missing, and calendar-feed falls back to `calendar_feed()` on PGRST202.
+- FZ-lock: entries in english-changes files may have app "server" and screen "" (V2's `v2.json`). `ENGLISH-CHANGES.md`
+  lists them under the emails (send-email), not under an app screen. The current tools need no change:
+  `e2e/lib/english.mjs` matches entries by app and screen, so these never match a screen.
+
+### For the merge step
+
+- Train 1 merge step (after W1, M1a and M1b): `node i18n/tools/check.mjs --twins --write` must add
+  `src/components/not-available.tsx` and `src/lib/error-lookup.ts` (X1), `src/lib/stand-ins.ts` (X3) and
+  `src/lib/content.ts` (V2), and `src/i18n/offline.web.ts` (W1, its report's For the conductor 6). Files under `tests/`
+  are outside `twins.json` (`i18n/tools/lib/twins.mjs:5`), so X3's and X5's identical tests are not listed. Before Train
+  2 starts, check the list again (PLAN.md:971-972).
+- Train 1 merge step: `node i18n/tools/literals.mjs --write` lowers X3's and X5's files to 0 in both apps (the baseline
+  still has their old counts, for example `call.tsx` 64 and `lib/food.ts` 25). The exceptions are the one `i18n-ignore`
+  line each in `lib/call-page.ts`, `lib/food.ts` and `lib/notices.tsx`.
+- Train 1 merge step: `node i18n/tools/raises.mjs --write` adds `public.set_push_device_formats` (V1) to the 'Raised by'
+  notes of `errors.server.generic` and `errors.server.appSentSomethingUnexpected`, and `public.use_voltrix_template_v2`
+  (V2) to `appSentSomethingUnexpected`, with no new key. Then `raises.mjs --check-map` reports nothing pending. M1a does
+  not touch `i18n/en/errors/server.json`.
+- Closes the follow-up of decision 'X5 and V1': X5's call (`apps/*/src/lib/push.ts:244`) and V1's
+  `set_push_device_formats` (`20261203110000_release_c_push_calendar.sql:72-110`) agree on the merged tree, and both
+  refusal keys exist. No fixture handler is added: the apps send formats only from builds that can push
+  (`push.ts:56-62,239`), never in the web harness, and `contract.mjs` part 1 needs only the function in `schema.json`.
+  Confirm in the merge gate (step 4) that `contract.mjs` reports no `set_push_device_formats` problem.

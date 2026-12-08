@@ -1,5 +1,7 @@
+import { t } from '@/i18n/runtime';
 import { CHAT_ROLE } from '@/lib/chat-role';
-import { dayMonthShort, shortDate, time24, weekdayLong } from '@/lib/format';
+import { dayMonthShort, dayOffset, minutesSeconds, relativeDay, shortDate, time24, weekdayLong } from '@/lib/format';
+import { isReelPreview, noNameKey, whoIs } from '@/lib/stand-ins';
 import { supabase } from '@/lib/supabase';
 
 // Chat between a trainer (Voltrix Coach) and their client (Voltrix), like WhatsApp.
@@ -191,6 +193,30 @@ export async function removeMyChatPhotos() {
 }
 
 // ---------- Words shown in the app ----------
+// In the person's language (i18n/en/shared/chat.json), with times and lengths from the format helpers (lib/format.ts).
+
+// The other person's name where it stands on its own (a chat's title, a row of the Chats list, the call screen): their
+// name as it comes, the app's words for the server's stand-in (lib/stand-ins.ts), or `unknown`'s words while no name
+// has loaded.
+export function shownName(
+  name: string | null | undefined,
+  unknown: 'shared.chat.person.chat' | 'shared.chat.person.call' = 'shared.chat.person.chat',
+) {
+  const who = whoIs(name);
+  const standIn = noNameKey(who);
+  if (standIn) return t(standIn);
+  if (who === 'unknown') return t(unknown);
+  return name as string;
+}
+
+// The arguments of a sentence about the other person (`who` and `name` in shared.chat): a stand-in or a missing name
+// selects the sentence's own no-name words and never shows inside it. `first`: the first word of the name only, as in
+// "Say hi to Naledi".
+export function aboutThem(name: string | null | undefined, first = false) {
+  const who = whoIs(name);
+  const full = who === 'named' ? (name as string) : '';
+  return { who, name: first ? full.split(' ')[0] || full : full };
+}
 
 export function callDuration(call: Pick<CallInfo, 'answered_at' | 'ended_at'>) {
   if (!call.answered_at || !call.ended_at) return null;
@@ -198,33 +224,29 @@ export function callDuration(call: Pick<CallInfo, 'answered_at' | 'ended_at'>) {
   return formatSeconds(seconds);
 }
 
+// '4:05', and from an hour '1:02:03', in the person's digits (fmt().timer).
 export function formatSeconds(total: number) {
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const seconds = total % 60;
-  const ss = String(seconds).padStart(2, '0');
-  return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${ss}` : `${minutes}:${ss}`;
+  return minutesSeconds(total);
 }
 
-// "Missed voice call", "Video call · 3:12", "No answer"...
+// "Missed voice call", "Video call · 3:12", "Voice call · no answer"...
 export function callLabel(
   call: Pick<CallInfo, 'video' | 'status' | 'caller_id' | 'answered_at' | 'ended_at'>,
   myId: string,
 ) {
-  const kind = call.video ? 'video call' : 'voice call';
-  const Kind = call.video ? 'Video call' : 'Voice call';
+  const kind = call.video ? 'video' : 'voice';
   const mine = call.caller_id === myId;
   const length = callDuration(call);
-  if (call.status === 'ended' && length) return `${Kind} · ${length}`;
-  if (call.status === 'ended' || call.status === 'accepted') return Kind;
-  if (call.status === 'ringing') return mine ? `Calling…` : `Incoming ${kind}`;
+  if (call.status === 'ended' && length) return t('shared.chat.line.talked', { kind, length });
+  if (call.status === 'ended' || call.status === 'accepted') return t('shared.chat.line.call', { kind });
+  if (call.status === 'ringing') return mine ? t('shared.chat.line.calling') : t('shared.chat.line.incoming', { kind });
   if (mine) {
-    if (call.status === 'declined') return `${Kind} declined`;
-    if (call.status === 'busy') return `${Kind} · on another call`;
-    if (call.status === 'cancelled') return `Cancelled ${kind}`;
-    return `${Kind} · no answer`;
+    if (call.status === 'declined') return t('shared.chat.line.declined', { kind });
+    if (call.status === 'busy') return t('shared.chat.line.busy', { kind });
+    if (call.status === 'cancelled') return t('shared.chat.line.cancelled', { kind });
+    return t('shared.chat.line.noAnswer', { kind });
   }
-  return `Missed ${kind}`;
+  return t('shared.chat.line.missed', { kind });
 }
 
 export function isMissedCall(call: Pick<CallInfo, 'status' | 'caller_id'>, myId: string) {
@@ -233,7 +255,7 @@ export function isMissedCall(call: Pick<CallInfo, 'status' | 'caller_id'>, myId:
 
 // One line for the chat list.
 export function previewOf(chat: ChatSummary, myId: string) {
-  if (!chat.last_kind) return 'Say hi';
+  if (!chat.last_kind) return t('shared.chat.preview.sayHi');
   if (chat.last_kind === 'call' && chat.last_call_status) {
     return callLabel(
       {
@@ -246,25 +268,31 @@ export function previewOf(chat: ChatSummary, myId: string) {
       myId,
     );
   }
-  if (chat.last_kind === 'image') return chat.last_body ? `📷 ${chat.last_body}` : '📷 Photo';
+  // A caption is the person's own words, shown as typed after the camera.
+  if (chat.last_kind === 'image') return chat.last_body ? `📷 ${chat.last_body}` : t('shared.chat.preview.photo');
+  if (isReelPreview(chat.last_kind, chat.last_body)) return t('shared.chat.preview.reel');
   return chat.last_body ?? '';
+}
+
+// Whether previewOf() shows the person's own words (a message, a photo's caption) rather than the app's.
+export function previewIsTyped(chat: ChatSummary) {
+  if (chat.last_kind === 'call' && chat.last_call_status) return false;
+  if (chat.last_kind === 'image') return !!chat.last_body;
+  if (!chat.last_kind || isReelPreview(chat.last_kind, chat.last_body)) return false;
+  return true;
 }
 
 export function timeOf(iso: string) {
   return time24(new Date(iso));
 }
 
-function sameDay(a: Date, b: Date) {
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-}
+// Days are compared as days on the phone's clock (dayOffset, formats.md 3.7), never by their words.
 
 // "Today", "Yesterday", "Monday", or "Sat 3 Oct" (with the year when it isn't this year).
 export function dayLabel(iso: string, now = new Date()) {
   const day = new Date(iso);
-  if (sameDay(day, now)) return 'Today';
-  const yesterday = new Date(now);
-  yesterday.setDate(now.getDate() - 1);
-  if (sameDay(day, yesterday)) return 'Yesterday';
+  const offset = dayOffset(day, now);
+  if (offset === 0 || offset === -1) return relativeDay(day, now) as string;
   const days = (now.getTime() - day.getTime()) / 86_400_000;
   if (days < 6) return weekdayLong(day);
   return shortDate(day, now);
@@ -272,8 +300,16 @@ export function dayLabel(iso: string, now = new Date()) {
 
 // For the chat list: the time today, "Yesterday", the weekday, or the date.
 export function shortWhen(iso: string, now = new Date()) {
-  const label = dayLabel(iso, now);
-  if (label === 'Today') return timeOf(iso);
-  if (label === 'Yesterday' || !/\d/.test(label)) return label;
-  return dayMonthShort(new Date(iso));
+  const day = new Date(iso);
+  const offset = dayOffset(day, now);
+  if (offset === 0) return timeOf(iso);
+  if (offset === -1) return relativeDay(day, now) as string;
+  const days = (now.getTime() - day.getTime()) / 86_400_000;
+  if (days < 6) return weekdayLong(day);
+  return dayMonthShort(day);
+}
+
+// Whether two times fall on the same day on the phone's clock: the chat's day headings.
+export function sameDay(a: string, b: string) {
+  return dayOffset(a, new Date(b)) === 0;
 }

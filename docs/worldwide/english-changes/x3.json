@@ -1,0 +1,2756 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.line.talked",
+    "before": "`${Kind} · ${length}` (Kind \"Video call\" or \"Voice call\")",
+    "after": "{kind, select, video {Video call · {length}} other {Voice call · {length}}}",
+    "why": "The same English as before. The kind of call was a word put into the line; it is now a select on {kind} (video, voice), so each language words each line whole (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.line.incoming",
+    "before": "`Incoming ${kind}` (kind \"video call\" or \"voice call\")",
+    "after": "{kind, select, video {Incoming video call} other {Incoming voice call}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.line.declined",
+    "before": "`${Kind} declined`",
+    "after": "{kind, select, video {Video call declined} other {Voice call declined}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.line.busy",
+    "before": "`${Kind} · on another call`",
+    "after": "{kind, select, video {Video call · on another call} other {Voice call · on another call}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.line.cancelled",
+    "before": "`Cancelled ${kind}` (kind \"video call\" or \"voice call\")",
+    "after": "{kind, select, video {Cancelled video call} other {Cancelled voice call}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.line.noAnswer",
+    "before": "`${Kind} · no answer`",
+    "after": "{kind, select, video {Video call · no answer} other {Voice call · no answer}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.line.missed",
+    "before": "`Missed ${kind}`",
+    "after": "{kind, select, video {Missed video call} other {Missed voice call}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "`${label}, ${timeOf(message.created_at)}${onCall ? '. Tap to call back.' : ''}`",
+    "after": "{line}, {at, time, short}. Tap to call back.",
+    "why": "The same English as before. What screen readers say for a call line in a chat: the line, its time and \"Tap to call back.\" were joined; it is one message with the line and the time as arguments. Screen readers only. One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.list.row",
+    "before": "`${chat.other_name}. ${preview}${unread ? `. ${chat.unread} unread` : ''}`",
+    "after": "{who, select, named {{unread, plural, =0 {{name}. {preview}} one {{name}. {preview}. # unread} other {{name}. {preview}. # unread}}} trainer {{unread, plural, =0 {Your trainer. {preview}} one {Your trainer. {preview}. # unread} other {Your trainer. {preview}. # unread}}} client {{unread, plural, =0 {Client. {preview}} one {Client. {preview}. # unread} other {Client. {preview}. # unread}}} other {{unread, plural, =0 {{preview}} one {{preview}. # unread} other {{preview}. # unread}}}}",
+    "why": "The same English as before. What screen readers say for a row of the Chats list, one message with a plural on the unread count and a select on who the other person is (design-worldwide 7.8): a trainer or client with no name is said in the message's own words (“Your trainer”, “Client”, the server's English), never put into it as a name. The count is now written as a number in the person's language, so from 1,000 unread English groups its digits (\"1,000 unread\", before \"1000 unread\"). Screen readers only.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.chat.empty.privateCall",
+    "before": "Messages and calls here are just between the two of you.{canCall ? ' Tap the phone or camera at the top to call.' : ''}",
+    "after": "Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "why": "The same English as before. Two sentences joined in JSX by a condition are one message for each case (shared.chat.chat.empty.private without the call sentence).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.person.more",
+    "before": "`More for ${otherName}`",
+    "after": "{who, select, named {More for {name}} trainer {More for your trainer} client {More for your client} other {More}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. What screen readers say for the … button now says \"More for your trainer\", \"More for your client\", or \"More\" while no name has loaded (before \"More for Your trainer\", \"More for Client\", \"More for Chat\"). Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.chat.videoCall",
+    "before": "`Video call ${otherName}`",
+    "after": "{who, select, named {Video call {name}} trainer {Video call your trainer} client {Video call your client} other {Video call}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The video call button now says \"Video call your trainer\", \"Video call your client\", or \"Video call\" (before \"Video call Your trainer\", \"Video call Client\", \"Video call Chat\"). Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "`Voice call ${otherName}`",
+    "after": "{who, select, named {Voice call {name}} trainer {Voice call your trainer} client {Voice call your client} other {Voice call}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The voice call button now says \"Voice call your trainer\", \"Voice call your client\", or \"Voice call\" (before \"Voice call Your trainer\", \"Voice call Client\", \"Voice call Chat\"). Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.chat.empty.title",
+    "before": "Say hi to {otherName.split(' ')[0] || otherName}",
+    "after": "{who, select, named {Say hi to {name}} trainer {Say hi to your trainer} client {Say hi to your client} other {Say hi}}",
+    "why": "With a name, the same English as before (its first word). The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The old title took the stand-in's first word: \"Say hi to Your\" for a trainer with no name. It now reads \"Say hi to your trainer\", \"Say hi to your client\", or \"Say hi\" while no name has loaded.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.chat.paused",
+    "before": "`${otherName.split(' ')[0] || otherName} won’t see your messages for now.`",
+    "after": "{who, select, named {{name} won’t see your messages for now.} trainer {Your trainer won’t see your messages for now.} client {Your client won’t see your messages for now.} other {They won’t see your messages for now.}}",
+    "why": "With a name, the same English as before (its first word). The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The old line read \"Your won’t see your messages for now.\" for a trainer with no name; it now reads \"Your trainer won’t…\", \"Your client won’t…\", or \"They won’t…\" while no name has loaded.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.chat.delete.message",
+    "before": "`This deletes it for you and ${otherName}.`",
+    "after": "{who, select, named {This deletes it for you and {name}.} trainer {This deletes it for you and your trainer.} client {This deletes it for you and your client.} other {This deletes it for both of you.}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The confirmation now reads \"This deletes it for you and your trainer.\" or \"…and your client.\" (before \"…and Your trainer.\", \"…and Client.\"), and \"This deletes it for both of you.\" while no name has loaded (before \"…and Chat.\").",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.call.end.declined",
+    "before": "`${otherName} declined the call.`",
+    "after": "{who, select, named {{name} declined the call.} trainer {Your trainer declined the call.} client {Your client declined the call.} other {The call was declined.}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The call screen now says \"Your trainer declined the call.\", \"Your client declined the call.\" (before \"Client declined the call.\"), or \"The call was declined.\" while no name has loaded (before \"Call declined the call.\").",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.call.end.busy",
+    "before": "`${otherName} is on another call.` and `${started.callee_name} is on another call.`",
+    "after": "{who, select, named {{name} is on another call.} trainer {Your trainer is on another call.} client {Your client is on another call.} other {They’re on another call.}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The call screen now says \"Your trainer is on another call.\", \"Your client is on another call.\" (before \"Client is on another call.\"), or \"They’re on another call.\" while no name has loaded (before \"Call is on another call.\").",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.call.end.callingYou",
+    "before": "`${otherName} is calling you.`",
+    "after": "{who, select, named {{name} is calling you.} trainer {Your trainer is calling you.} client {Your client is calling you.} other {They’re calling you.}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The call screen now says \"Your trainer is calling you.\", \"Your client is calling you.\" (before \"Client is calling you.\"), or \"They’re calling you.\" while no name has loaded (before \"Call is calling you.\").",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.person.yourTrainer",
+    "before": "'Your trainer', written by the database in my_chats.other_name and call_payload's caller_name and callee_name (20261008150000_chat_and_calls.sql:306, :341, :345)",
+    "after": "Your trainer",
+    "why": "No change to what anyone sees: where the server wrote its stand-in for a trainer with no name, the app shows its own words for it, in English the server's (design-worldwide 7.8; lib/stand-ins.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.person.client",
+    "before": "'Client', written by the database in my_chats.other_name and call_payload's caller_name and callee_name (20261008150000_chat_and_calls.sql:305, :342, :346)",
+    "after": "Client",
+    "why": "No change to what anyone sees: where the server wrote its stand-in for a client with no name, the app shows its own words for it, in English the server's (design-worldwide 7.8; lib/stand-ins.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.preview.reel",
+    "before": "'🎬 Reel', the text the database writes for a shared reel (20261008190000_comments_shares_story_likes.sql:376; lib/social.ts REEL_MESSAGE), shown as it came in the Chats list",
+    "after": "🎬 Reel",
+    "why": "No change to what anyone sees: the Chats list words the last message itself when it is a shared reel, in English as the database wrote it (design-worldwide 7.8; server-texts.md section 6).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.text",
+    "before": "`You ${said}, ${timeOf(message.created_at)}, ${status}` with said = `said ${''} ${message.body}`",
+    "after": "You said {body}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "What screen readers say for one of your messages: one message with its words, time and how it stands (Sending, Not sent, Read, Sent). The old label had two spaces after \"said\" (\"You said  See you at 10., 09:00, Read\"); it now has one. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.text",
+    "before": "`They ${said}, ${timeOf(message.created_at)}` with said = `said ${''} ${message.body}`",
+    "after": "They said {body}, {at, time, short}",
+    "why": "What screen readers say for their message: one message with its words and time. The old label had two spaces after \"said\"; it now has one. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.photo",
+    "before": "`You said a photo , ${time}, ${status}`",
+    "after": "You sent a photo, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "A photo with no caption was read \"You said a photo , 18:00, Read\"; it now reads \"You sent a photo, 18:00, Read\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.photo",
+    "before": "`They said a photo , ${time}`",
+    "after": "They sent a photo, {at, time, short}",
+    "why": "A photo with no caption was read \"They said a photo , 18:00\"; it now reads \"They sent a photo, 18:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.photoCaption",
+    "before": "`You said a photo ${caption}, ${time}, ${status}`",
+    "after": "You sent a photo: {caption}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "A photo with a caption was read \"You said a photo My new running shoes, 18:00, Read\"; it now reads \"You sent a photo: My new running shoes, 18:00, Read\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.photoCaption",
+    "before": "`They said a photo ${caption}, ${time}`",
+    "after": "They sent a photo: {caption}, {at, time, short}",
+    "why": "A photo with a caption was read \"They said a photo My new running shoes, 18:00\"; it now reads \"They sent a photo: My new running shoes, 18:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.reel",
+    "before": "`You shared a reel by ${authorName(reel)}, ${time}, ${status}`",
+    "after": "You shared a reel by {author}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "The same English as before. One message with the reel's author, time and how it stands. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.reel",
+    "before": "`They shared a reel by ${authorName(reel)}, ${time}`",
+    "after": "They shared a reel by {author}, {at, time, short}",
+    "why": "The same English as before. One message with the reel's author and time. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.reelGone",
+    "before": "`You shared a reel that is no longer available, ${time}, ${status}`",
+    "after": "You shared a reel that is no longer available, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.reelGone",
+    "before": "`They shared a reel that is no longer available, ${time}`",
+    "after": "They shared a reel that is no longer available, {at, time, short}",
+    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.reelPlain",
+    "before": "`You shared a reel, ${time}, ${status}` (while the reel loads) and `You shared a reel by Voltrix member, ${time}, ${status}` (an author with no name)",
+    "after": "You shared a reel, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\" (lib/posts.ts authorName, a stand-in inside the sentence); it now leaves the author out: \"You shared a reel, 11:00, Sent\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.reelPlain",
+    "before": "`They shared a reel, ${time}` (while the reel loads) and `They shared a reel by Voltrix member, ${time}` (an author with no name)",
+    "after": "They shared a reel, {at, time, short}",
+    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\"; it now leaves the author out: \"They shared a reel, 11:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.chat.line.spoken",
+    "before": "`${label}, ${timeOf(message.created_at)}` (the same template as line.spokenCallBack, when the call line cannot call back)",
+    "after": "{line}, {at, time, short}",
+    "why": "The same English as before. What screen readers say for a call line in a chat when no call can be made from it: one message with the line and its time as arguments. Screen readers only. One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.line.talked",
+    "before": "`${Kind} · ${length}` (Kind \"Video call\" or \"Voice call\")",
+    "after": "{kind, select, video {Video call · {length}} other {Voice call · {length}}}",
+    "why": "The same English as before. The kind of call was a word put into the line; it is now a select on {kind} (video, voice), so each language words each line whole (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.line.incoming",
+    "before": "`Incoming ${kind}` (kind \"video call\" or \"voice call\")",
+    "after": "{kind, select, video {Incoming video call} other {Incoming voice call}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.line.declined",
+    "before": "`${Kind} declined`",
+    "after": "{kind, select, video {Video call declined} other {Voice call declined}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.line.busy",
+    "before": "`${Kind} · on another call`",
+    "after": "{kind, select, video {Video call · on another call} other {Voice call · on another call}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.line.cancelled",
+    "before": "`Cancelled ${kind}` (kind \"video call\" or \"voice call\")",
+    "after": "{kind, select, video {Cancelled video call} other {Cancelled voice call}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.line.noAnswer",
+    "before": "`${Kind} · no answer`",
+    "after": "{kind, select, video {Video call · no answer} other {Voice call · no answer}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.line.missed",
+    "before": "`Missed ${kind}`",
+    "after": "{kind, select, video {Missed video call} other {Missed voice call}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "`${label}, ${timeOf(message.created_at)}${onCall ? '. Tap to call back.' : ''}`",
+    "after": "{line}, {at, time, short}. Tap to call back.",
+    "why": "The same English as before. What screen readers say for a call line in a chat: the line, its time and \"Tap to call back.\" were joined; it is one message with the line and the time as arguments. Screen readers only. One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.list.row",
+    "before": "`${chat.other_name}. ${preview}${unread ? `. ${chat.unread} unread` : ''}`",
+    "after": "{who, select, named {{unread, plural, =0 {{name}. {preview}} one {{name}. {preview}. # unread} other {{name}. {preview}. # unread}}} trainer {{unread, plural, =0 {Your trainer. {preview}} one {Your trainer. {preview}. # unread} other {Your trainer. {preview}. # unread}}} client {{unread, plural, =0 {Client. {preview}} one {Client. {preview}. # unread} other {Client. {preview}. # unread}}} other {{unread, plural, =0 {{preview}} one {{preview}. # unread} other {{preview}. # unread}}}}",
+    "why": "The same English as before. What screen readers say for a row of the Chats list, one message with a plural on the unread count and a select on who the other person is (design-worldwide 7.8): a trainer or client with no name is said in the message's own words (“Your trainer”, “Client”, the server's English), never put into it as a name. The count is now written as a number in the person's language, so from 1,000 unread English groups its digits (\"1,000 unread\", before \"1000 unread\"). Screen readers only.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.chat.empty.privateCall",
+    "before": "Messages and calls here are just between the two of you.{canCall ? ' Tap the phone or camera at the top to call.' : ''}",
+    "after": "Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "why": "The same English as before. Two sentences joined in JSX by a condition are one message for each case (shared.chat.chat.empty.private without the call sentence).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.person.more",
+    "before": "`More for ${otherName}`",
+    "after": "{who, select, named {More for {name}} trainer {More for your trainer} client {More for your client} other {More}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. What screen readers say for the … button now says \"More for your trainer\", \"More for your client\", or \"More\" while no name has loaded (before \"More for Your trainer\", \"More for Client\", \"More for Chat\"). Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.chat.videoCall",
+    "before": "`Video call ${otherName}`",
+    "after": "{who, select, named {Video call {name}} trainer {Video call your trainer} client {Video call your client} other {Video call}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The video call button now says \"Video call your trainer\", \"Video call your client\", or \"Video call\" (before \"Video call Your trainer\", \"Video call Client\", \"Video call Chat\"). Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "`Voice call ${otherName}`",
+    "after": "{who, select, named {Voice call {name}} trainer {Voice call your trainer} client {Voice call your client} other {Voice call}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The voice call button now says \"Voice call your trainer\", \"Voice call your client\", or \"Voice call\" (before \"Voice call Your trainer\", \"Voice call Client\", \"Voice call Chat\"). Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.chat.empty.title",
+    "before": "Say hi to {otherName.split(' ')[0] || otherName}",
+    "after": "{who, select, named {Say hi to {name}} trainer {Say hi to your trainer} client {Say hi to your client} other {Say hi}}",
+    "why": "With a name, the same English as before (its first word). The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The old title took the stand-in's first word: \"Say hi to Your\" for a trainer with no name. It now reads \"Say hi to your trainer\", \"Say hi to your client\", or \"Say hi\" while no name has loaded.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.chat.paused",
+    "before": "`${otherName.split(' ')[0] || otherName} won’t see your messages for now.`",
+    "after": "{who, select, named {{name} won’t see your messages for now.} trainer {Your trainer won’t see your messages for now.} client {Your client won’t see your messages for now.} other {They won’t see your messages for now.}}",
+    "why": "With a name, the same English as before (its first word). The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The old line read \"Your won’t see your messages for now.\" for a trainer with no name; it now reads \"Your trainer won’t…\", \"Your client won’t…\", or \"They won’t…\" while no name has loaded.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.chat.delete.message",
+    "before": "`This deletes it for you and ${otherName}.`",
+    "after": "{who, select, named {This deletes it for you and {name}.} trainer {This deletes it for you and your trainer.} client {This deletes it for you and your client.} other {This deletes it for both of you.}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The confirmation now reads \"This deletes it for you and your trainer.\" or \"…and your client.\" (before \"…and Your trainer.\", \"…and Client.\"), and \"This deletes it for both of you.\" while no name has loaded (before \"…and Chat.\").",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.call.end.declined",
+    "before": "`${otherName} declined the call.`",
+    "after": "{who, select, named {{name} declined the call.} trainer {Your trainer declined the call.} client {Your client declined the call.} other {The call was declined.}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The call screen now says \"Your trainer declined the call.\", \"Your client declined the call.\" (before \"Client declined the call.\"), or \"The call was declined.\" while no name has loaded (before \"Call declined the call.\").",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.call.end.busy",
+    "before": "`${otherName} is on another call.` and `${started.callee_name} is on another call.`",
+    "after": "{who, select, named {{name} is on another call.} trainer {Your trainer is on another call.} client {Your client is on another call.} other {They’re on another call.}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The call screen now says \"Your trainer is on another call.\", \"Your client is on another call.\" (before \"Client is on another call.\"), or \"They’re on another call.\" while no name has loaded (before \"Call is on another call.\").",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.call.end.callingYou",
+    "before": "`${otherName} is calling you.`",
+    "after": "{who, select, named {{name} is calling you.} trainer {Your trainer is calling you.} client {Your client is calling you.} other {They’re calling you.}}",
+    "why": "With a name, the same English as before. The server writes \"Your trainer\" or \"Client\" in the name field when the person has no name (design-worldwide 7.8), and the name field is empty for a moment while the chat or call loads; the old sentence put that word inside it. The call screen now says \"Your trainer is calling you.\", \"Your client is calling you.\" (before \"Client is calling you.\"), or \"They’re calling you.\" while no name has loaded (before \"Call is calling you.\").",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.person.yourTrainer",
+    "before": "'Your trainer', written by the database in my_chats.other_name and call_payload's caller_name and callee_name (20261008150000_chat_and_calls.sql:306, :341, :345)",
+    "after": "Your trainer",
+    "why": "No change to what anyone sees: where the server wrote its stand-in for a trainer with no name, the app shows its own words for it, in English the server's (design-worldwide 7.8; lib/stand-ins.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.person.client",
+    "before": "'Client', written by the database in my_chats.other_name and call_payload's caller_name and callee_name (20261008150000_chat_and_calls.sql:305, :342, :346)",
+    "after": "Client",
+    "why": "No change to what anyone sees: where the server wrote its stand-in for a client with no name, the app shows its own words for it, in English the server's (design-worldwide 7.8; lib/stand-ins.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.preview.reel",
+    "before": "'🎬 Reel', the text the database writes for a shared reel (20261008190000_comments_shares_story_likes.sql:376; lib/social.ts REEL_MESSAGE), shown as it came in the Chats list",
+    "after": "🎬 Reel",
+    "why": "No change to what anyone sees: the Chats list words the last message itself when it is a shared reel, in English as the database wrote it (design-worldwide 7.8; server-texts.md section 6).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.text",
+    "before": "`You ${said}, ${timeOf(message.created_at)}, ${status}` with said = `said ${''} ${message.body}`",
+    "after": "You said {body}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "What screen readers say for one of your messages: one message with its words, time and how it stands (Sending, Not sent, Read, Sent). The old label had two spaces after \"said\" (\"You said  See you at 10., 09:00, Read\"); it now has one. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.text",
+    "before": "`They ${said}, ${timeOf(message.created_at)}` with said = `said ${''} ${message.body}`",
+    "after": "They said {body}, {at, time, short}",
+    "why": "What screen readers say for their message: one message with its words and time. The old label had two spaces after \"said\"; it now has one. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.photo",
+    "before": "`You said a photo , ${time}, ${status}`",
+    "after": "You sent a photo, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "A photo with no caption was read \"You said a photo , 18:00, Read\"; it now reads \"You sent a photo, 18:00, Read\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.photo",
+    "before": "`They said a photo , ${time}`",
+    "after": "They sent a photo, {at, time, short}",
+    "why": "A photo with no caption was read \"They said a photo , 18:00\"; it now reads \"They sent a photo, 18:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.photoCaption",
+    "before": "`You said a photo ${caption}, ${time}, ${status}`",
+    "after": "You sent a photo: {caption}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "A photo with a caption was read \"You said a photo My new running shoes, 18:00, Read\"; it now reads \"You sent a photo: My new running shoes, 18:00, Read\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.photoCaption",
+    "before": "`They said a photo ${caption}, ${time}`",
+    "after": "They sent a photo: {caption}, {at, time, short}",
+    "why": "A photo with a caption was read \"They said a photo My new running shoes, 18:00\"; it now reads \"They sent a photo: My new running shoes, 18:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.reel",
+    "before": "`You shared a reel by ${authorName(reel)}, ${time}, ${status}`",
+    "after": "You shared a reel by {author}, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "The same English as before. One message with the reel's author, time and how it stands. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.reel",
+    "before": "`They shared a reel by ${authorName(reel)}, ${time}`",
+    "after": "They shared a reel by {author}, {at, time, short}",
+    "why": "The same English as before. One message with the reel's author and time. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.reelGone",
+    "before": "`You shared a reel that is no longer available, ${time}, ${status}`",
+    "after": "You shared a reel that is no longer available, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.reelGone",
+    "before": "`They shared a reel that is no longer available, ${time}`",
+    "after": "They shared a reel that is no longer available, {at, time, short}",
+    "why": "The same English as before. One message. Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.mine.reelPlain",
+    "before": "`You shared a reel, ${time}, ${status}` (while the reel loads) and `You shared a reel by Voltrix member, ${time}, ${status}` (an author with no name)",
+    "after": "You shared a reel, {at, time, short}, {status, select, sending {Sending} failed {Not sent} read {Read} other {Sent}}",
+    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\" (lib/posts.ts authorName, a stand-in inside the sentence); it now leaves the author out: \"You shared a reel, 11:00, Sent\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.bubble.theirs.reelPlain",
+    "before": "`They shared a reel, ${time}` (while the reel loads) and `They shared a reel by Voltrix member, ${time}` (an author with no name)",
+    "after": "They shared a reel, {at, time, short}",
+    "why": "While the reel loads, the same English as before. For a reel whose author has no name, the label said \"by Voltrix member\"; it now leaves the author out: \"They shared a reel, 11:00\". Screen readers only (not in the web accessibility tree). One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.chat.line.spoken",
+    "before": "`${label}, ${timeOf(message.created_at)}` (the same template as line.spokenCallBack, when the call line cannot call back)",
+    "after": "{line}, {at, time, short}",
+    "why": "The same English as before. What screen readers say for a call line in a chat when no call can be made from it: one message with the line and its time as arguments. Screen readers only. One edge differs: on a 12-hour English clock, which only a person's choice turns on (DECISIONS.md:61), a time of exactly 00:00 is read \"12:00 am\" where the label said \"midnight\": the time is now the message's {at, time, short} argument (fmt().time), which has no word for midnight, while the time shown beside it keeps lib/format.ts time24's \"midnight\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Thandi Mokoena\": ",
+    "after": "- button \"Video call ⁨Thandi Mokoena⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Thandi Mokoena\": ",
+    "after": "- button \"Voice call ⁨Thandi Mokoena⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · no answer, 18:02. Tap to call back.\":  Voice call · no answer 18:02",
+    "after": "- button \"⁨Voice call · no answer⁩, 18:02. Tap to call back.\":  Voice call · no answer 18:02",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-answer-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-answered-elsewhere",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-busy",
+    "key": "shared.chat.call.end.busy",
+    "before": "- text: Thandi Mokoena Thandi Mokoena is on another call.",
+    "after": "- text: Thandi Mokoena ⁨Thandi Mokoena⁩ is on another call.",
+    "why": "The call screen’s line when the other person is on another call (call.tsx): one message with their name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-busy",
+    "key": "shared.chat.call.end.busy",
+    "before": "Thandi Mokoena is on another call.",
+    "after": "⁨Thandi Mokoena⁩ is on another call.",
+    "why": "The call screen’s line when the other person is on another call (call.tsx): one message with their name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-busy",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-camera-in-use",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-cancelled",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-connected",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-connected-video",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-declined",
+    "key": "shared.chat.call.end.declined",
+    "before": "- text: Thandi Mokoena Thandi Mokoena declined the call.",
+    "after": "- text: Thandi Mokoena ⁨Thandi Mokoena⁩ declined the call.",
+    "why": "The call screen’s line when the other person declines (call.tsx): one message with their name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-declined",
+    "key": "shared.chat.call.end.declined",
+    "before": "Thandi Mokoena declined the call.",
+    "after": "⁨Thandi Mokoena⁩ declined the call.",
+    "why": "The call screen’s line when the other person declines (call.tsx): one message with their name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-declined",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-declined-here",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-ended",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-incoming",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-incoming-no-name",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Your trainer\": ",
+    "after": "- button \"More for your trainer\": ",
+    "why": "The server writes \"Your trainer\" in the name field when the trainer has no name (design-worldwide 7.8); the old sentence put that word inside it, or its first word. What screen readers say for the … button at the top of a chat or of the call screen now reads \"More for your trainer\" (before \"More for Your trainer\"). Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-incoming-video",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-missed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-no-answer",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-no-camera",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-no-microphone",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-not-allowed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-reconnecting",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-ringing",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-ringing-video",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-start-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-yourself",
+    "key": "shared.chat.call.end.yourself",
+    "before": "- text: Thandi Mokoena Could not start the call. Check your internet and try again.",
+    "after": "- text: Thandi Mokoena You can’t call yourself.",
+    "why": "The call screen now says \"You can’t call yourself.\" when the database refuses a call to oneself (start_call, design-worldwide 7.9). The old code tested `e instanceof Error && /yourself/.test(e.message)`, but supabase-js gives an RPC’s error as a plain object, not an Error, so the general \"Could not start the call. Check your internet and try again.\" always showed; the screen now compares the refusal’s key (lib/stand-ins.ts startFailedKey, server-texts.md section 1.2), so the sentence the code meant to show shows.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-yourself",
+    "key": "shared.chat.call.end.yourself",
+    "before": "Could not start the call. Check your internet and try again.",
+    "after": "You can’t call yourself.",
+    "why": "The call screen now says \"You can’t call yourself.\" when the database refuses a call to oneself (start_call, design-worldwide 7.9). The old code tested `e instanceof Error && /yourself/.test(e.message)`, but supabase-js gives an RPC’s error as a plain object, not an Error, so the general \"Could not start the call. Check your internet and try again.\" always showed; the screen now compares the refusal’s key (lib/stand-ins.ts startFailedKey, server-texts.md section 1.2), so the sentence the code meant to show shows.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-yourself",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Thandi Mokoena\": ",
+    "after": "- button \"Video call ⁨Thandi Mokoena⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Thandi Mokoena\": ",
+    "after": "- button \"Voice call ⁨Thandi Mokoena⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Cancelled video call, 09:05. Tap to call back.\":  Cancelled video call 09:05",
+    "after": "- button \"⁨Cancelled video call⁩, 09:05. Tap to call back.\":  Cancelled video call 09:05",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed video call, 08:40. Tap to call back.\":  Missed video call 08:40",
+    "after": "- button \"⁨Missed video call⁩, 08:40. Tap to call back.\":  Missed video call 08:40",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed voice call, 08:30. Tap to call back.\":  Missed voice call 08:30",
+    "after": "- button \"⁨Missed voice call⁩, 08:30. Tap to call back.\":  Missed voice call 08:30",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed voice call, 18:00. Tap to call back.\":  Missed voice call 18:00",
+    "after": "- button \"⁨Missed voice call⁩, 18:00. Tap to call back.\":  Missed voice call 18:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Video call · 1:02:03, 13:02. Tap to call back.\":  Video call · 1:02:03 13:02",
+    "after": "- button \"⁨Video call · ⁨1:02:03⁩⁩, 13:02. Tap to call back.\":  Video call · ⁨1:02:03⁩ 13:02",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Video call declined, 18:00. Tap to call back.\":  Video call declined 18:00",
+    "after": "- button \"⁨Video call declined⁩, 18:00. Tap to call back.\":  Video call declined 18:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · 4:05, 17:04. Tap to call back.\":  Voice call · 4:05 17:04",
+    "after": "- button \"⁨Voice call · ⁨4:05⁩⁩, 17:04. Tap to call back.\":  Voice call · ⁨4:05⁩ 17:04",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · no answer, 10:00. Tap to call back.\":  Voice call · no answer 10:00",
+    "after": "- button \"⁨Voice call · no answer⁩, 10:00. Tap to call back.\":  Voice call · no answer 10:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · no answer, 18:02. Tap to call back.\":  Voice call · no answer 18:02",
+    "after": "- button \"⁨Voice call · no answer⁩, 18:02. Tap to call back.\":  Voice call · no answer 18:02",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · on another call, 09:00. Tap to call back.\":  Voice call · on another call 09:00",
+    "after": "- button \"⁨Voice call · on another call⁩, 09:00. Tap to call back.\":  Voice call · on another call 09:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.talked",
+    "before": "Video call · 1:02:03",
+    "after": "Video call · ⁨1:02:03⁩",
+    "why": "A call line in a chat or in the Chats list (lib/chat.ts callLabel): one message with the call’s length as an argument, a select on the kind of call. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.talked",
+    "before": "Voice call · 4:05",
+    "after": "Voice call · ⁨4:05⁩",
+    "why": "A call line in a chat or in the Chats list (lib/chat.ts callLabel): one message with the call’s length as an argument, a select on the kind of call. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-calls",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete",
+    "key": "shared.chat.chat.delete.message",
+    "before": "This deletes it for you and Zola Dube.",
+    "after": "This deletes it for you and ⁨Zola Dube⁩.",
+    "why": "The confirmation before deleting a message (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-empty",
+    "key": "shared.chat.chat.empty.title",
+    "before": "- text: TM Say hi to Thandi Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "after": "- text: TM Say hi to ⁨Thandi⁩ Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "why": "The title of an empty chat (chat/[id].tsx): one message with the person’s first name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-empty",
+    "key": "shared.chat.chat.empty.title",
+    "before": "Say hi to Thandi",
+    "after": "Say hi to ⁨Thandi⁩",
+    "why": "The title of an empty chat (chat/[id].tsx): one message with the person’s first name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-empty",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Thandi Mokoena\": ",
+    "after": "- button \"Video call ⁨Thandi Mokoena⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-empty",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Thandi Mokoena\": ",
+    "after": "- button \"Voice call ⁨Thandi Mokoena⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-empty",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Johan van Wyk. Wednesday at 18:00 works.\": JV Johan van Wyk Saturday Wednesday at 18:00 works.",
+    "after": "- button \"⁨Johan van Wyk⁩. ⁨Wednesday at 18:00 works.⁩\": JV Johan van Wyk Saturday Wednesday at 18:00 works.",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Mpho Sono. 📷 Here is my form\": MS Mpho Sono Saturday  📷 Here is my form",
+    "after": "- button \"⁨Mpho Sono⁩. ⁨📷 Here is my form⁩\": MS Mpho Sono Saturday  📷 Here is my form",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Thandi Mokoena. Missed video call. 3 unread\": TM Thandi Mokoena 08:40  Missed video call 3",
+    "after": "- button \"⁨Thandi Mokoena⁩. ⁨Missed video call⁩. 3 unread\": TM Thandi Mokoena 08:40  Missed video call 3",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Your trainer. Say hi\": YT Your trainer Say hi",
+    "after": "- button \"Your trainer. ⁨Say hi⁩\": YT Your trainer Say hi",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the last message as an argument, a plural on the unread count and a select on who the other person is; a trainer with no name is said in the message's own words (the server's English, “Your trainer”). Only the invisible isolating marks are added around the last message (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Zola Dube. 📷 Photo. 1 unread\": ZD Zola Dube 07:30 📷 Photo 1",
+    "after": "- button \"⁨Zola Dube⁩. ⁨📷 Photo⁩. 1 unread\": ZD Zola Dube 07:30 📷 Photo 1",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-list-search",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Zola Dube. 📷 Photo. 1 unread\": ZD Zola Dube 07:30 📷 Photo 1",
+    "after": "- button \"⁨Zola Dube⁩. ⁨📷 Photo⁩. 1 unread\": ZD Zola Dube 07:30 📷 Photo 1",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-load-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-load-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-load-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-no-name",
+    "key": "shared.chat.chat.empty.title",
+    "before": "- text: YT Say hi to Your Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "after": "- text: YT Say hi to your trainer Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "why": "The server writes \"Your trainer\" in the name field when the trainer has no name (design-worldwide 7.8); the old sentence put that word inside it, or its first word. The empty chat’s title took the stand-in’s first word, \"Say hi to Your\"; it now reads \"Say hi to your trainer\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-no-name",
+    "key": "shared.chat.chat.empty.title",
+    "before": "Say hi to Your",
+    "after": "Say hi to your trainer",
+    "why": "The server writes \"Your trainer\" in the name field when the trainer has no name (design-worldwide 7.8); the old sentence put that word inside it, or its first word. The empty chat’s title took the stand-in’s first word, \"Say hi to Your\"; it now reads \"Say hi to your trainer\".",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-no-name",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Your trainer\": ",
+    "after": "- button \"Video call your trainer\": ",
+    "why": "The server writes \"Your trainer\" in the name field when the trainer has no name (design-worldwide 7.8); the old sentence put that word inside it, or its first word. The video call button now says \"Video call your trainer\" (before \"Video call Your trainer\"). Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-no-name",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Your trainer\": ",
+    "after": "- button \"Voice call your trainer\": ",
+    "why": "The server writes \"Your trainer\" in the name field when the trainer has no name (design-worldwide 7.8); the old sentence put that word inside it, or its first word. The voice call button now says \"Voice call your trainer\" (before \"Voice call Your trainer\"). Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-no-name",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Your trainer\": ",
+    "after": "- button \"More for your trainer\": ",
+    "why": "The server writes \"Your trainer\" in the name field when the trainer has no name (design-worldwide 7.8); the old sentence put that word inside it, or its first word. What screen readers say for the … button at the top of a chat or of the call screen now reads \"More for your trainer\" (before \"More for Your trainer\"). Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-paused",
+    "key": "shared.chat.chat.paused",
+    "before": "- text: Here is my form 09:00  Saturday Mpho won’t see your messages for now.",
+    "after": "- text: Here is my form 09:00  Saturday ⁨Mpho⁩ won’t see your messages for now.",
+    "why": "The line under a chat the other person has paused (chat/[id].tsx): one message with their first name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-paused",
+    "key": "shared.chat.chat.paused",
+    "before": "Mpho won’t see your messages for now.",
+    "after": "⁨Mpho⁩ won’t see your messages for now.",
+    "why": "The line under a chat the other person has paused (chat/[id].tsx): one message with their first name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-paused",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Mpho Sono\": ",
+    "after": "- button \"Video call ⁨Mpho Sono⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-paused",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Mpho Sono\": ",
+    "after": "- button \"Voice call ⁨Mpho Sono⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-paused",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Mpho Sono\": ",
+    "after": "- button \"More for ⁨Mpho Sono⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo-ready",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo-ready",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo-ready",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-thread",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-thread",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-thread",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Thandi Mokoena\": ",
+    "after": "- button \"Video call ⁨Thandi Mokoena⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Thandi Mokoena\": ",
+    "after": "- button \"Voice call ⁨Thandi Mokoena⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Cancelled video call, 09:05. Tap to call back.\":  Cancelled video call 09:05",
+    "after": "- button \"⁨Cancelled video call⁩, 09:05. Tap to call back.\":  Cancelled video call 09:05",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed video call, 08:40. Tap to call back.\":  Missed video call 08:40",
+    "after": "- button \"⁨Missed video call⁩, 08:40. Tap to call back.\":  Missed video call 08:40",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed voice call, 08:30. Tap to call back.\":  Missed voice call 08:30",
+    "after": "- button \"⁨Missed voice call⁩, 08:30. Tap to call back.\":  Missed voice call 08:30",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed voice call, 18:00. Tap to call back.\":  Missed voice call 18:00",
+    "after": "- button \"⁨Missed voice call⁩, 18:00. Tap to call back.\":  Missed voice call 18:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Video call · 1:02:03, 13:02. Tap to call back.\":  Video call · 1:02:03 13:02",
+    "after": "- button \"⁨Video call · ⁨1:02:03⁩⁩, 13:02. Tap to call back.\":  Video call · ⁨1:02:03⁩ 13:02",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Video call declined, 18:00. Tap to call back.\":  Video call declined 18:00",
+    "after": "- button \"⁨Video call declined⁩, 18:00. Tap to call back.\":  Video call declined 18:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · 4:05, 17:04. Tap to call back.\":  Voice call · 4:05 17:04",
+    "after": "- button \"⁨Voice call · ⁨4:05⁩⁩, 17:04. Tap to call back.\":  Voice call · ⁨4:05⁩ 17:04",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · no answer, 10:00. Tap to call back.\":  Voice call · no answer 10:00",
+    "after": "- button \"⁨Voice call · no answer⁩, 10:00. Tap to call back.\":  Voice call · no answer 10:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · no answer, 18:02. Tap to call back.\":  Voice call · no answer 18:02",
+    "after": "- button \"⁨Voice call · no answer⁩, 18:02. Tap to call back.\":  Voice call · no answer 18:02",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · on another call, 09:00. Tap to call back.\":  Voice call · on another call 09:00",
+    "after": "- button \"⁨Voice call · on another call⁩, 09:00. Tap to call back.\":  Voice call · on another call 09:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.talked",
+    "before": "Video call · 1:02:03",
+    "after": "Video call · ⁨1:02:03⁩",
+    "why": "A call line in a chat or in the Chats list (lib/chat.ts callLabel): one message with the call’s length as an argument, a select on the kind of call. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.talked",
+    "before": "Voice call · 4:05",
+    "after": "Voice call · ⁨4:05⁩",
+    "why": "A call line in a chat or in the Chats list (lib/chat.ts callLabel): one message with the call’s length as an argument, a select on the kind of call. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-typing",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-unsent",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-unsent",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-unsent",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Johan van Wyk. Wednesday at 18:00 works.\": JV Johan van Wyk Saturday Wednesday at 18:00 works.",
+    "after": "- button \"⁨Johan van Wyk⁩. ⁨Wednesday at 18:00 works.⁩\": JV Johan van Wyk Saturday Wednesday at 18:00 works.",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Thandi Mokoena. Yes, by the boathouse. Bring water.\": TM Thandi Mokoena 07:45 Yes, by the boathouse. Bring water.",
+    "after": "- button \"⁨Thandi Mokoena⁩. ⁨Yes, by the boathouse. Bring water.⁩\": TM Thandi Mokoena 07:45 Yes, by the boathouse. Bring water.",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "call",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Sipho Ndlovu\": ",
+    "after": "- button \"More for ⁨Sipho Ndlovu⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Sipho Ndlovu\": ",
+    "after": "- button \"Video call ⁨Sipho Ndlovu⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Sipho Ndlovu\": ",
+    "after": "- button \"Voice call ⁨Sipho Ndlovu⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed voice call, 18:02. Tap to call back.\":  Missed voice call 18:02",
+    "after": "- button \"⁨Missed voice call⁩, 18:02. Tap to call back.\":  Missed voice call 18:02",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Sipho Ndlovu\": ",
+    "after": "- button \"More for ⁨Sipho Ndlovu⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-answer-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-answered-elsewhere",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-busy",
+    "key": "shared.chat.call.end.busy",
+    "before": "- text: Andile Nkosi Andile Nkosi is on another call.",
+    "after": "- text: Andile Nkosi ⁨Andile Nkosi⁩ is on another call.",
+    "why": "The call screen’s line when the other person is on another call (call.tsx): one message with their name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-busy",
+    "key": "shared.chat.call.end.busy",
+    "before": "Andile Nkosi is on another call.",
+    "after": "⁨Andile Nkosi⁩ is on another call.",
+    "why": "The call screen’s line when the other person is on another call (call.tsx): one message with their name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-busy",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-camera-in-use",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-cancelled",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-connected",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-connected-video",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-declined",
+    "key": "shared.chat.call.end.declined",
+    "before": "- text: Andile Nkosi Andile Nkosi declined the call.",
+    "after": "- text: Andile Nkosi ⁨Andile Nkosi⁩ declined the call.",
+    "why": "The call screen’s line when the other person declines (call.tsx): one message with their name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-declined",
+    "key": "shared.chat.call.end.declined",
+    "before": "Andile Nkosi declined the call.",
+    "after": "⁨Andile Nkosi⁩ declined the call.",
+    "why": "The call screen’s line when the other person declines (call.tsx): one message with their name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-declined",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-declined-here",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-ended",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-incoming",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-incoming-video",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-missed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-no-answer",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-no-camera",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-no-microphone",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-not-allowed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-reconnecting",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-ringing",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-ringing-video",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-start-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-yourself",
+    "key": "shared.chat.call.end.yourself",
+    "before": "- text: Andile Nkosi Could not start the call. Check your internet and try again.",
+    "after": "- text: Andile Nkosi You can’t call yourself.",
+    "why": "The call screen now says \"You can’t call yourself.\" when the database refuses a call to oneself (start_call, design-worldwide 7.9). The old code tested `e instanceof Error && /yourself/.test(e.message)`, but supabase-js gives an RPC’s error as a plain object, not an Error, so the general \"Could not start the call. Check your internet and try again.\" always showed; the screen now compares the refusal’s key (lib/stand-ins.ts startFailedKey, server-texts.md section 1.2), so the sentence the code meant to show shows.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-yourself",
+    "key": "shared.chat.call.end.yourself",
+    "before": "Could not start the call. Check your internet and try again.",
+    "after": "You can’t call yourself.",
+    "why": "The call screen now says \"You can’t call yourself.\" when the database refuses a call to oneself (start_call, design-worldwide 7.9). The old code tested `e instanceof Error && /yourself/.test(e.message)`, but supabase-js gives an RPC’s error as a plain object, not an Error, so the general \"Could not start the call. Check your internet and try again.\" always showed; the screen now compares the refusal’s key (lib/stand-ins.ts startFailedKey, server-texts.md section 1.2), so the sentence the code meant to show shows.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-yourself",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Andile Nkosi\": ",
+    "after": "- button \"Video call ⁨Andile Nkosi⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Andile Nkosi\": ",
+    "after": "- button \"Voice call ⁨Andile Nkosi⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Cancelled video call, 09:05. Tap to call back.\":  Cancelled video call 09:05",
+    "after": "- button \"⁨Cancelled video call⁩, 09:05. Tap to call back.\":  Cancelled video call 09:05",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed video call, 08:40. Tap to call back.\":  Missed video call 08:40",
+    "after": "- button \"⁨Missed video call⁩, 08:40. Tap to call back.\":  Missed video call 08:40",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed voice call, 08:30. Tap to call back.\":  Missed voice call 08:30",
+    "after": "- button \"⁨Missed voice call⁩, 08:30. Tap to call back.\":  Missed voice call 08:30",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed voice call, 18:00. Tap to call back.\":  Missed voice call 18:00",
+    "after": "- button \"⁨Missed voice call⁩, 18:00. Tap to call back.\":  Missed voice call 18:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Video call · 1:02:03, 13:02. Tap to call back.\":  Video call · 1:02:03 13:02",
+    "after": "- button \"⁨Video call · ⁨1:02:03⁩⁩, 13:02. Tap to call back.\":  Video call · ⁨1:02:03⁩ 13:02",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Video call declined, 18:00. Tap to call back.\":  Video call declined 18:00",
+    "after": "- button \"⁨Video call declined⁩, 18:00. Tap to call back.\":  Video call declined 18:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · 4:05, 17:04. Tap to call back.\":  Voice call · 4:05 17:04",
+    "after": "- button \"⁨Voice call · ⁨4:05⁩⁩, 17:04. Tap to call back.\":  Voice call · ⁨4:05⁩ 17:04",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · no answer, 10:00. Tap to call back.\":  Voice call · no answer 10:00",
+    "after": "- button \"⁨Voice call · no answer⁩, 10:00. Tap to call back.\":  Voice call · no answer 10:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · on another call, 09:00. Tap to call back.\":  Voice call · on another call 09:00",
+    "after": "- button \"⁨Voice call · on another call⁩, 09:00. Tap to call back.\":  Voice call · on another call 09:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.talked",
+    "before": "Video call · 1:02:03",
+    "after": "Video call · ⁨1:02:03⁩",
+    "why": "A call line in a chat or in the Chats list (lib/chat.ts callLabel): one message with the call’s length as an argument, a select on the kind of call. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.line.talked",
+    "before": "Voice call · 4:05",
+    "after": "Voice call · ⁨4:05⁩",
+    "why": "A call line in a chat or in the Chats list (lib/chat.ts callLabel): one message with the call’s length as an argument, a select on the kind of call. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-calls",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete",
+    "key": "shared.chat.chat.delete.message",
+    "before": "This deletes it for you and Naledi Dube.",
+    "after": "This deletes it for you and ⁨Naledi Dube⁩.",
+    "why": "The confirmation before deleting a message (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-empty",
+    "key": "shared.chat.chat.empty.title",
+    "before": "- text: لح Say hi to ليلى Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "after": "- text: لح Say hi to ⁨ليلى⁩ Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.",
+    "why": "The title of an empty chat (chat/[id].tsx): one message with the person’s first name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-empty",
+    "key": "shared.chat.chat.empty.title",
+    "before": "Say hi to ليلى",
+    "after": "Say hi to ⁨ليلى⁩",
+    "why": "The title of an empty chat (chat/[id].tsx): one message with the person’s first name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-empty",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call ليلى حسن\": ",
+    "after": "- button \"Video call ⁨ليلى حسن⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-empty",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call ليلى حسن\": ",
+    "after": "- button \"Voice call ⁨ليلى حسن⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-empty",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for ليلى حسن\": ",
+    "after": "- button \"More for ⁨ليلى حسن⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Andile Nkosi. Missed video call. 3 unread\": AN Andile Nkosi 08:40  Missed video call 3",
+    "after": "- button \"⁨Andile Nkosi⁩. ⁨Missed video call⁩. 3 unread\": AN Andile Nkosi 08:40  Missed video call 3",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Ayesha. Love this one!\": A Ayesha Friday Love this one!",
+    "after": "- button \"⁨Ayesha⁩. ⁨Love this one!⁩\": A Ayesha Friday Love this one!",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Lerato Dlamini. Can we move Thursday to 6?. 1 unread\": LD Lerato Dlamini Yesterday Can we move Thursday to 6? 1",
+    "after": "- button \"⁨Lerato Dlamini⁩. ⁨Can we move Thursday to 6?⁩. 1 unread\": LD Lerato Dlamini Yesterday Can we move Thursday to 6? 1",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Naledi Dube. Bring them today.. 1 unread\": ND Naledi Dube 08:50  Bring them today. 1",
+    "after": "- button \"⁨Naledi Dube⁩. ⁨Bring them today.⁩. 1 unread\": ND Naledi Dube 08:50  Bring them today. 1",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Nandi Mahlangu. See you soon.. 100 unread\": NM Nandi Mahlangu 06:49 See you soon. 99+",
+    "after": "- button \"⁨Nandi Mahlangu⁩. ⁨See you soon.⁩. 100 unread\": NM Nandi Mahlangu 06:49 See you soon. 99+",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Sipho Ndlovu. Video call · no answer. 4 unread\": SN Sipho Ndlovu 08:40  Video call · no answer 4",
+    "after": "- button \"⁨Sipho Ndlovu⁩. ⁨Video call · no answer⁩. 4 unread\": SN Sipho Ndlovu 08:40  Video call · no answer 4",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list",
+    "key": "shared.chat.list.row",
+    "before": "- button \"ليلى حسن. Say hi\": لح ليلى حسن Say hi",
+    "after": "- button \"⁨ليلى حسن⁩. ⁨Say hi⁩\": لح ليلى حسن Say hi",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-list-search",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Naledi Dube. Bring them today.. 1 unread\": ND Naledi Dube 08:50  Bring them today. 1",
+    "after": "- button \"⁨Naledi Dube⁩. ⁨Bring them today.⁩. 1 unread\": ND Naledi Dube 08:50  Bring them today. 1",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-load-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-load-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-load-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-paused",
+    "key": "shared.chat.chat.paused",
+    "before": "- text: Love this one! 11:20   Reel TM Thandi Mokoena  Three moves for stronger knees 11:00  Thanks for today! 10:00 Friday Ayesha won’t see your messages for now.",
+    "after": "- text: Love this one! 11:20   Reel TM Thandi Mokoena  Three moves for stronger knees 11:00  Thanks for today! 10:00 Friday ⁨Ayesha⁩ won’t see your messages for now.",
+    "why": "The line under a chat the other person has paused (chat/[id].tsx): one message with their first name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-paused",
+    "key": "shared.chat.chat.paused",
+    "before": "Ayesha won’t see your messages for now.",
+    "after": "⁨Ayesha⁩ won’t see your messages for now.",
+    "why": "The line under a chat the other person has paused (chat/[id].tsx): one message with their first name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-paused",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Ayesha\": ",
+    "after": "- button \"Video call ⁨Ayesha⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-paused",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Ayesha\": ",
+    "after": "- button \"Voice call ⁨Ayesha⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-paused",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Ayesha\": ",
+    "after": "- button \"More for ⁨Ayesha⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo-ready",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo-ready",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo-ready",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-thread",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-thread",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-thread",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Andile Nkosi\": ",
+    "after": "- button \"Video call ⁨Andile Nkosi⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Andile Nkosi\": ",
+    "after": "- button \"Voice call ⁨Andile Nkosi⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Cancelled video call, 09:05. Tap to call back.\":  Cancelled video call 09:05",
+    "after": "- button \"⁨Cancelled video call⁩, 09:05. Tap to call back.\":  Cancelled video call 09:05",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed video call, 08:40. Tap to call back.\":  Missed video call 08:40",
+    "after": "- button \"⁨Missed video call⁩, 08:40. Tap to call back.\":  Missed video call 08:40",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed voice call, 08:30. Tap to call back.\":  Missed voice call 08:30",
+    "after": "- button \"⁨Missed voice call⁩, 08:30. Tap to call back.\":  Missed voice call 08:30",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Missed voice call, 18:00. Tap to call back.\":  Missed voice call 18:00",
+    "after": "- button \"⁨Missed voice call⁩, 18:00. Tap to call back.\":  Missed voice call 18:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Video call · 1:02:03, 13:02. Tap to call back.\":  Video call · 1:02:03 13:02",
+    "after": "- button \"⁨Video call · ⁨1:02:03⁩⁩, 13:02. Tap to call back.\":  Video call · ⁨1:02:03⁩ 13:02",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Video call declined, 18:00. Tap to call back.\":  Video call declined 18:00",
+    "after": "- button \"⁨Video call declined⁩, 18:00. Tap to call back.\":  Video call declined 18:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · 4:05, 17:04. Tap to call back.\":  Voice call · 4:05 17:04",
+    "after": "- button \"⁨Voice call · ⁨4:05⁩⁩, 17:04. Tap to call back.\":  Voice call · ⁨4:05⁩ 17:04",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · no answer, 10:00. Tap to call back.\":  Voice call · no answer 10:00",
+    "after": "- button \"⁨Voice call · no answer⁩, 10:00. Tap to call back.\":  Voice call · no answer 10:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.spokenCallBack",
+    "before": "- button \"Voice call · on another call, 09:00. Tap to call back.\":  Voice call · on another call 09:00",
+    "after": "- button \"⁨Voice call · on another call⁩, 09:00. Tap to call back.\":  Voice call · on another call 09:00",
+    "why": "What screen readers say for a call line in a chat (chat/[id].tsx): one message with the line and its time as arguments. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.talked",
+    "before": "Video call · 1:02:03",
+    "after": "Video call · ⁨1:02:03⁩",
+    "why": "A call line in a chat or in the Chats list (lib/chat.ts callLabel): one message with the call’s length as an argument, a select on the kind of call. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.line.talked",
+    "before": "Voice call · 4:05",
+    "after": "Voice call · ⁨4:05⁩",
+    "why": "A call line in a chat or in the Chats list (lib/chat.ts callLabel): one message with the call’s length as an argument, a select on the kind of call. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-typing",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-unsent",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-unsent",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-unsent",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "messages",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Lerato Dlamini. Can we move Thursday to 6?. 1 unread\": LD Lerato Dlamini Yesterday Can we move Thursday to 6? 1",
+    "after": "- button \"⁨Lerato Dlamini⁩. ⁨Can we move Thursday to 6?⁩. 1 unread\": LD Lerato Dlamini Yesterday Can we move Thursday to 6? 1",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "messages",
+    "key": "shared.chat.list.row",
+    "before": "- button \"Sipho Ndlovu. Yes, by the boathouse. Bring water.. 1 unread\": SN Sipho Ndlovu 07:45  Yes, by the boathouse. Bring water. 1",
+    "after": "- button \"⁨Sipho Ndlovu⁩. ⁨Yes, by the boathouse. Bring water.⁩. 1 unread\": SN Sipho Ndlovu 07:45  Yes, by the boathouse. Bring water. 1",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "messages",
+    "key": "shared.chat.list.row",
+    "before": "- button \"ليلى حسن. Say hi\": لح ليلى حسن Say hi",
+    "after": "- button \"⁨ليلى حسن⁩. ⁨Say hi⁩\": لح ليلى حسن Say hi",
+    "why": "What screen readers say for a row of the Chats list (components/chat-list.tsx): one message with the name and the last message as arguments and a plural on the unread count. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Naledi Dube\": ",
+    "after": "- button \"Video call ⁨Naledi Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Naledi Dube\": ",
+    "after": "- button \"Voice call ⁨Naledi Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Naledi Dube\": ",
+    "after": "- button \"More for ⁨Naledi Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-dropped",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-flip-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Andile Nkosi\": ",
+    "after": "- button \"More for ⁨Andile Nkosi⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.call.end.callingYou",
+    "before": "- text: Andile Nkosi Andile Nkosi is calling you.",
+    "after": "- text: Andile Nkosi ⁨Andile Nkosi⁩ is calling you.",
+    "why": "The call screen’s line when both people called each other at the same moment and this call gives way (call.tsx): one message with the other person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.call.end.callingYou",
+    "before": "Andile Nkosi is calling you.",
+    "after": "⁨Andile Nkosi⁩ is calling you.",
+    "why": "The call screen’s line when both people called each other at the same moment and this call gives way (call.tsx): one message with the other person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-delete-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.chat.videoCall",
+    "before": "- button \"Video call Zola Dube\": ",
+    "after": "- button \"Video call ⁨Zola Dube⁩\": ",
+    "why": "The video call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.chat.voiceCall",
+    "before": "- button \"Voice call Zola Dube\": ",
+    "after": "- button \"Voice call ⁨Zola Dube⁩\": ",
+    "why": "The voice call button at the top of a chat (chat/[id].tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-photo-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-reload-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Zola Dube\": ",
+    "after": "- button \"More for ⁨Zola Dube⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-dropped",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-flip-failed",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.person.more",
+    "before": "- button \"More for Thandi Mokoena\": ",
+    "after": "- button \"More for ⁨Thandi Mokoena⁩\": ",
+    "why": "What screen readers say for the … button at the top of a chat or of the call screen (chat/[id].tsx, call.tsx): one message with the person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.call.end.callingYou",
+    "before": "- text: Thandi Mokoena Thandi Mokoena is calling you.",
+    "after": "- text: Thandi Mokoena ⁨Thandi Mokoena⁩ is calling you.",
+    "why": "The call screen’s line when both people called each other at the same moment and this call gives way (call.tsx): one message with the other person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chat-call-calling-you",
+    "key": "shared.chat.call.end.callingYou",
+    "before": "Thandi Mokoena is calling you.",
+    "after": "⁨Thandi Mokoena⁩ is calling you.",
+    "why": "The call screen’s line when both people called each other at the same moment and this call gives way (call.tsx): one message with the other person’s name as an argument, a select on who they are (DESIGN 7.8). Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  }
+]

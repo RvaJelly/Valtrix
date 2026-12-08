@@ -14,6 +14,8 @@ import { CallView, type CallViewHandle } from '@/components/call-view';
 import { PersonMenu } from '@/components/report-sheet';
 import { Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
+import errorMap from '@/i18n/generated/data/error-map.json';
 import type { CallPageEvent, CallSignal } from '@/lib/call-page';
 import {
   callScreenFromBrowser,
@@ -33,10 +35,11 @@ import {
   type Call,
   type CallRow,
 } from '@/lib/calls';
-import { formatSeconds } from '@/lib/chat';
+import { aboutThem, formatSeconds, shownName } from '@/lib/chat';
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { Ionicons } from '@/lib/ionicons';
 import { playTone, stopTone } from '@/lib/ring';
+import { startFailedKey } from '@/lib/stand-ins';
 import { supabase } from '@/lib/supabase';
 
 type Phase = 'starting' | 'ringing-out' | 'ringing-in' | 'connecting' | 'connected' | 'ended';
@@ -48,10 +51,10 @@ const RED = '#EF4444';
 async function askPermissions(video: boolean) {
   if (Platform.OS === 'web') return null;
   const mic = await requestRecordingPermissionsAsync();
-  if (!mic.granted) return 'Allow the microphone in your phone settings to make calls.';
+  if (!mic.granted) return t('shared.chat.call.allow.microphone');
   if (video) {
     const camera = await ImagePicker.requestCameraPermissionsAsync();
-    if (!camera.granted) return 'Allow the camera in your phone settings to make video calls.';
+    if (!camera.granted) return t('shared.chat.call.allow.camera');
   }
   return null;
 }
@@ -59,52 +62,26 @@ async function askPermissions(video: boolean) {
 // What went wrong when the call page couldn't use the camera or microphone (the browser's name for
 // it), in words, and whether the fix is in the phone's settings.
 function mediaProblem(error: string | undefined, video: boolean): { text: string; settings: boolean } {
+  const kind = video ? 'video' : 'voice';
   if (error === 'NotAllowedError' || error === 'PermissionDeniedError' || error === 'SecurityError') {
-    if (Platform.OS === 'web') {
-      return {
-        text: video
-          ? 'Allow the camera and microphone for this site in your browser to make video calls.'
-          : 'Allow the microphone for this site in your browser to make calls.',
-        settings: false,
-      };
-    }
-    return {
-      text: video
-        ? 'Allow the camera and microphone in your phone settings to make video calls.'
-        : 'Allow the microphone in your phone settings to make calls.',
-      settings: true,
-    };
+    if (Platform.OS === 'web') return { text: t('shared.chat.call.media.blockedWeb', { kind }), settings: false };
+    return { text: t('shared.chat.call.media.blockedPhone', { kind }), settings: true };
   }
   if (error === 'NotReadableError' || error === 'TrackStartError' || error === 'AbortError') {
-    return {
-      text: video
-        ? 'Your camera or microphone is in use by another app. Close it and try again.'
-        : 'Your microphone is in use by another app. Close it and try again.',
-      settings: false,
-    };
+    return { text: t('shared.chat.call.media.inUse', { kind }), settings: false };
   }
   if (error === 'NotFoundError' || error === 'DevicesNotFoundError' || error === 'OverconstrainedError') {
-    return {
-      text: video
-        ? 'No camera or microphone was found. Check they are connected and try again.'
-        : 'No microphone was found. Check it is connected and try again.',
-      settings: false,
-    };
+    return { text: t('shared.chat.call.media.notFound', { kind }), settings: false };
   }
-  return {
-    text: video
-      ? 'Could not use your camera or microphone. Allow them in your settings and try again.'
-      : 'Could not use your microphone. Allow it in your settings and try again.',
-    settings: false,
-  };
+  return { text: t('shared.chat.call.media.other', { kind }), settings: false };
 }
 
 // How long a call that was answered may take to connect, and how long a dropped call tries to
 // come back, before it ends with a few words.
 const CONNECT_SECONDS = 45;
 const RECONNECT_SECONDS = 30;
-const COULD_NOT_CONNECT = 'The call could not connect. Check your internet and try again.';
-const DROPPED = 'The call dropped. Check your internet and try again.';
+const COULD_NOT_CONNECT: Key = 'shared.chat.call.end.couldNotConnect';
+const DROPPED: Key = 'shared.chat.call.end.dropped';
 
 // Call screens open now, so a second one (a double tap on the call button) closes itself instead
 // of cutting off the first call.
@@ -112,7 +89,7 @@ let openScreens = 0;
 
 // The same login can be open on two devices (a phone and a computer): both ring, and
 // whichever answers first takes the call.
-const ANSWERED_ELSEWHERE = 'Answered on another device.';
+const ANSWERED_ELSEWHERE: Key = 'shared.chat.call.end.elsewhere';
 
 // Keeps the screen on, so a voice call doesn't go quiet or drop when the screen would
 // turn off. Shown only while the call rings or is going. A browser may say no to keeping
@@ -180,8 +157,13 @@ export default function CallScreen() {
   const summary = chats.find((c) => c.chat_id === chatId);
   const video = call ? call.video : params.video === '1';
   const named = call && 'caller_name' in call ? call : null;
-  const otherName =
-    (named ? (incoming ? named.caller_name : named.callee_name) : null) ?? summary?.other_name ?? params.name ?? 'Call';
+  // The name as the server gives it (it may be a stand-in such as "Your trainer", lib/stand-ins.ts); otherName is how
+  // it shows on its own, and sentences about the other person take aboutThem(). The person menu takes the name as the
+  // server gave it and words a stand-in itself.
+  const otherRaw =
+    (named ? (incoming ? named.caller_name : named.callee_name) : null) ?? summary?.other_name ?? params.name ?? null;
+  const otherName = shownName(otherRaw, 'shared.chat.person.call');
+  const them = aboutThem(otherRaw);
   const otherAvatar =
     (named ? (incoming ? named.caller_avatar : named.callee_avatar) : null) ??
     summary?.other_avatar ??
@@ -262,7 +244,7 @@ export default function CallScreen() {
     if (connectTimer.current) clearTimeout(connectTimer.current);
     connectTimer.current = setTimeout(() => {
       connectTimer.current = null;
-      if (phaseNow.current === 'connecting') hangUp(COULD_NOT_CONNECT);
+      if (phaseNow.current === 'connecting') hangUp(t(COULD_NOT_CONNECT));
     }, CONNECT_SECONDS * 1000);
   }
 
@@ -357,7 +339,7 @@ export default function CallScreen() {
     if (!id || ended()) return;
     hangingUp.current = true;
     updateCall(id, 'end').catch(() => {});
-    finish('Call ended.');
+    finish(t('shared.chat.call.end.ended'));
   }
 
   // Hangs up for both people. A reason is shown a little longer than a plain "Call ended".
@@ -371,7 +353,9 @@ export default function CallScreen() {
       updateCall(id, 'end').catch(() => {});
     }
     const plain =
-      phaseNow.current === 'ringing-out' || phaseNow.current === 'starting' ? 'Call cancelled.' : 'Call ended.';
+      phaseNow.current === 'ringing-out' || phaseNow.current === 'starting'
+        ? t('shared.chat.call.end.cancelled')
+        : t('shared.chat.call.end.ended');
     finish(reason ?? plain, closeAfter !== undefined ? closeAfter : reason ? 3500 : 900);
   }
 
@@ -397,7 +381,7 @@ export default function CallScreen() {
       setRemoteVideo(event.video);
     } else if (event.type === 'flip') {
       if (!event.ok) {
-        setNotice('Couldn’t switch camera.');
+        setNotice(t('shared.chat.call.flipFailed'));
         later(() => setNotice(null), 3000);
       }
     } else if (event.type === 'state') {
@@ -424,11 +408,11 @@ export default function CallScreen() {
         if (!dropTimer.current) {
           dropTimer.current = setTimeout(() => {
             dropTimer.current = null;
-            hangUp(DROPPED);
+            hangUp(t(DROPPED));
           }, RECONNECT_SECONDS * 1000);
         }
       } else if (event.state === 'failed') {
-        hangUp(COULD_NOT_CONNECT);
+        hangUp(t(COULD_NOT_CONNECT));
       }
     }
   }
@@ -436,7 +420,7 @@ export default function CallScreen() {
   // A call that rang here and ended without being answered here.
   function missedText() {
     const id = callId.current;
-    return id && knownCall(id)?.answered_at ? ANSWERED_ELSEWHERE : 'Missed call.';
+    return id && knownCall(id)?.answered_at ? t(ANSWERED_ELSEWHERE) : t('shared.chat.call.end.missed');
   }
 
   // The call as the database has it now (answered, declined, ended on the other phone...), from a live
@@ -451,16 +435,18 @@ export default function CallScreen() {
         waitForConnection();
       } else if (incoming && phaseNow.current === 'ringing-in') {
         // Answered on this person's other device: stop ringing here.
-        finish(ANSWERED_ELSEWHERE);
+        finish(t(ANSWERED_ELSEWHERE));
       }
       return;
     }
     if (!isOver(next.status) || hangingUp.current) return;
-    if (incoming && phaseNow.current === 'ringing-in') finish(next.answered_at ? ANSWERED_ELSEWHERE : 'Missed call.');
-    else if (next.status === 'declined') finish(`${otherName} declined the call.`);
-    else if (next.status === 'busy') finish(`${otherName} is on another call.`, 3000);
-    else if (next.status === 'missed') finish(incoming ? 'Missed call.' : 'No answer.', 2500);
-    else finish('Call ended.');
+    if (incoming && phaseNow.current === 'ringing-in') {
+      finish(next.answered_at ? t(ANSWERED_ELSEWHERE) : t('shared.chat.call.end.missed'));
+    } else if (next.status === 'declined') finish(t('shared.chat.call.end.declined', them));
+    else if (next.status === 'busy') finish(t('shared.chat.call.end.busy', them), 3000);
+    else if (next.status === 'missed') {
+      finish(incoming ? t('shared.chat.call.end.missed') : t('shared.chat.call.end.noAnswer'), 2500);
+    } else finish(t('shared.chat.call.end.ended'));
   }
 
   // Asks the database how the call stands, for when live updates may have been missed (this phone
@@ -510,7 +496,7 @@ export default function CallScreen() {
       updateCall(id, 'end').catch(() => {});
     }
     // The phone is free now, so their call opens on top of this screen (chat-live), which then closes.
-    finish(`${otherName} is calling you.`, 900);
+    finish(t('shared.chat.call.end.callingYou', them), 900);
   }
 
   useChatEvents((event) => {
@@ -536,11 +522,12 @@ export default function CallScreen() {
         current = await fetchCall(id);
         if (current) setCall((c) => c ?? current);
       }
-      if (fromBrowser && current?.answered_at) return finish('Call ended.');
+      if (fromBrowser && current?.answered_at) return finish(t('shared.chat.call.end.ended'));
       if (!current || isOver(current.status)) {
-        return finish(current ? (current.answered_at ? ANSWERED_ELSEWHERE : 'Missed call.') : 'This call has ended.');
+        if (!current) return finish(t('shared.chat.call.end.over'));
+        return finish(current.answered_at ? t(ANSWERED_ELSEWHERE) : t('shared.chat.call.end.missed'));
       }
-      if (current.status === 'accepted') return finish(ANSWERED_ELSEWHERE);
+      if (current.status === 'accepted') return finish(t(ANSWERED_ELSEWHERE));
       playTone('incoming');
       later(
         () => {
@@ -558,7 +545,7 @@ export default function CallScreen() {
       close();
       return;
     }
-    if (fromBrowser || params.id) return finish('Call ended.');
+    if (fromBrowser || params.id) return finish(t('shared.chat.call.end.ended'));
     setCurrentCall('starting');
     const problem = await askPermissions(video);
     if (problem) {
@@ -570,8 +557,8 @@ export default function CallScreen() {
     try {
       started = await startCall(params.chat!, video);
     } catch (e) {
-      const message = e instanceof Error && /yourself/.test(e.message) ? 'You can’t call yourself.' : null;
-      return finish(message ?? 'Could not start the call. Check your internet and try again.', 3000);
+      // start_call's refusal is matched by its key, not its English (lib/stand-ins.ts, tests/call-keys.test.ts).
+      return finish(t(startFailedKey(e, errorMap)), 3000);
     }
     callId.current = started.id;
     setCall(started);
@@ -582,7 +569,7 @@ export default function CallScreen() {
       return;
     }
     setCurrentCall(started.id);
-    if (started.status === 'busy') return finish(`${started.callee_name} is on another call.`, 3000);
+    if (started.status === 'busy') return finish(t('shared.chat.call.end.busy', aboutThem(started.callee_name)), 3000);
     // News of this call may have come before the answer to starting it (the other person called at the
     // same moment and their call ended this one): the latest state counts (rememberCall keeps it).
     if (isOver(started.status)) return applyState(started);
@@ -606,7 +593,7 @@ export default function CallScreen() {
     const now = await updateCall(id, 'missed').catch(() => null);
     if (phaseNow.current !== 'ringing-out') return;
     if (now?.status === 'accepted') applyState(now);
-    else finish('No answer.', 2500);
+    else finish(t('shared.chat.call.end.noAnswer'), 2500);
   }
 
   function leave() {
@@ -639,9 +626,13 @@ export default function CallScreen() {
   const onBack = useEffectEvent(() => {
     if (phaseNow.current === 'ended') return false;
     const ringing = phaseNow.current === 'ringing-in';
-    Alert.alert(ringing ? 'Decline the call?' : 'End the call?', undefined, [
-      { text: 'Stay', style: 'cancel' },
-      { text: ringing ? 'Decline' : 'End call', style: 'destructive', onPress: () => (ringing ? decline() : hangUp()) },
+    Alert.alert(ringing ? t('shared.chat.call.leave.declineTitle') : t('shared.chat.call.leave.endTitle'), undefined, [
+      { text: t('shared.chat.call.leave.stay'), style: 'cancel' },
+      {
+        text: ringing ? t('shared.chat.call.leave.decline') : t('shared.chat.call.leave.end'),
+        style: 'destructive',
+        onPress: () => (ringing ? decline() : hangUp()),
+      },
     ]);
     return true;
   });
@@ -659,7 +650,7 @@ export default function CallScreen() {
     hangingUp.current = true;
     endCallAsPageCloses(id);
     // The screen ends too, for a page the browser keeps in memory and shows again (its back button).
-    finish('Call ended.');
+    finish(t('shared.chat.call.end.ended'));
   });
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof window === 'undefined') return;
@@ -694,21 +685,20 @@ export default function CallScreen() {
       return finish(problem, null);
     }
     // Already answered on another device (that news can arrive while this one asks).
-    if (knownCall(id)?.status === 'accepted') return finish(ANSWERED_ELSEWHERE);
+    if (knownCall(id)?.status === 'accepted') return finish(t(ANSWERED_ELSEWHERE));
     try {
       const answered = await updateCall(id, 'accept');
       if (ended()) return;
       setCall(answered);
       if (answered.status !== 'accepted') {
-        return finish(
-          answered.status === 'ended' ? (answered.answered_at ? ANSWERED_ELSEWHERE : 'Call ended.') : 'Missed call.',
-        );
+        if (answered.status !== 'ended') return finish(t('shared.chat.call.end.missed'));
+        return finish(answered.answered_at ? t(ANSWERED_ELSEWHERE) : t('shared.chat.call.end.ended'));
       }
       // The database says whether this tap is what answered it. Joining as well would
       // add a third device to the call, and hanging up there would end it for everyone.
-      if (answered.answered_here === false) return finish(ANSWERED_ELSEWHERE);
+      if (answered.answered_here === false) return finish(t(ANSWERED_ELSEWHERE));
     } catch {
-      return finish('Could not answer. Check your internet and try again.', 3000);
+      return finish(t('shared.chat.call.end.answerFailed'), 3000);
     }
     waitForConnection();
     join(id);
@@ -722,11 +712,11 @@ export default function CallScreen() {
       updateCall(id, 'decline')
         .then((now) => {
           // Answered on this person's other device a moment before: it goes on there.
-          if (now.status === 'accepted') setEndText(ANSWERED_ELSEWHERE);
+          if (now.status === 'accepted') setEndText(t(ANSWERED_ELSEWHERE));
         })
         .catch(() => {});
     }
-    finish('Call declined.', 600);
+    finish(t('shared.chat.call.end.declinedHere'), 600);
   }
 
   function toggleMute() {
@@ -743,20 +733,18 @@ export default function CallScreen() {
 
   const status =
     phase === 'starting'
-      ? 'Calling…'
+      ? t('shared.chat.call.status.calling')
       : phase === 'ringing-out'
-        ? 'Ringing…'
+        ? t('shared.chat.call.status.ringing')
         : phase === 'ringing-in'
-          ? video
-            ? 'Incoming video call'
-            : 'Incoming voice call'
+          ? t('shared.chat.call.status.incoming', { kind: video ? 'video' : 'voice' })
           : phase === 'connecting'
-            ? 'Connecting…'
+            ? t('shared.chat.call.status.connecting')
             : phase === 'connected'
               ? reconnecting
-                ? 'Reconnecting…'
+                ? t('shared.chat.call.status.reconnecting')
                 : (notice ?? formatSeconds(seconds))
-              : (endText ?? 'Call ended.');
+              : (endText ?? t('shared.chat.call.end.ended'));
 
   // Video calls show the cameras; voice calls (and video before it connects) show the person's photo.
   const showFace = !video || !pageOn || phase === 'ended' || (phase === 'connected' && !remoteVideo && !cameraOn);
@@ -769,8 +757,11 @@ export default function CallScreen() {
       {pageOn ? <CallView ref={page} onEvent={onPageEvent} /> : null}
 
       <View style={[styles.top, { paddingTop: insets.top + Spacing.five }, !showFace && styles.topOverVideo]}>
-        {/* Clear of the "..." button in the corner. */}
-        <Text style={[styles.name, otherId ? { marginHorizontal: Spacing.five } : null]} numberOfLines={1}>
+        {/* Clear of the "..." button in the corner. A name is cut short as before; the app's own words for someone
+            with none may take a second line. */}
+        <Text
+          style={[styles.name, otherId ? { marginHorizontal: Spacing.five } : null]}
+          numberOfLines={them.who === 'named' ? 1 : 2}>
           {otherName}
         </Text>
         <Text style={styles.status} accessibilityLiveRegion="polite">
@@ -782,7 +773,7 @@ export default function CallScreen() {
             hitSlop={8}
             style={({ pressed }) => [styles.more, { top: insets.top + Spacing.two, opacity: pressed ? 0.6 : 1 }]}
             accessibilityRole="button"
-            accessibilityLabel={`More for ${otherName}`}
+            accessibilityLabel={t('shared.chat.person.more', them)}
             testID="call-more">
             <Ionicons name="ellipsis-horizontal" size={22} color="#FFFFFF" />
           </Pressable>
@@ -800,8 +791,19 @@ export default function CallScreen() {
       <View style={[styles.controls, { paddingBottom: insets.bottom + Spacing.five }]}>
         {phase === 'ringing-in' ? (
           <>
-            <RoundButton icon="call" color={RED} rotate label="Decline" onPress={decline} />
-            <RoundButton icon={video ? 'videocam' : 'call'} color={GREEN} label="Answer" onPress={accept} />
+            <RoundButton
+              icon="call"
+              color={RED}
+              rotate
+              label={t('shared.chat.call.control.decline')}
+              onPress={decline}
+            />
+            <RoundButton
+              icon={video ? 'videocam' : 'call'}
+              color={GREEN}
+              label={t('shared.chat.call.control.answer')}
+              onPress={accept}
+            />
           </>
         ) : phase === 'ended' ? (
           <>
@@ -810,11 +812,16 @@ export default function CallScreen() {
                 icon="settings-outline"
                 color="#FFFFFF"
                 iconColor="#0E0E0F"
-                label="Open settings"
+                label={t('shared.chat.call.control.openSettings')}
                 onPress={() => Linking.openSettings().catch(() => {})}
               />
             ) : null}
-            <RoundButton icon="close" color="rgba(255,255,255,0.18)" label="Close" onPress={close} />
+            <RoundButton
+              icon="close"
+              color="rgba(255,255,255,0.18)"
+              label={t('shared.chat.call.control.close')}
+              onPress={close}
+            />
           </>
         ) : (
           <>
@@ -822,7 +829,7 @@ export default function CallScreen() {
               icon={muted ? 'mic-off' : 'mic'}
               color={muted ? '#FFFFFF' : 'rgba(255,255,255,0.18)'}
               iconColor={muted ? '#0E0E0F' : '#FFFFFF'}
-              label={muted ? 'Unmute' : 'Mute'}
+              label={muted ? t('shared.chat.call.control.unmute') : t('shared.chat.call.control.mute')}
               onPress={toggleMute}
             />
             {video ? (
@@ -830,7 +837,7 @@ export default function CallScreen() {
                 icon={cameraOn ? 'videocam' : 'videocam-off'}
                 color={cameraOn ? 'rgba(255,255,255,0.18)' : '#FFFFFF'}
                 iconColor={cameraOn ? '#FFFFFF' : '#0E0E0F'}
-                label={cameraOn ? 'Camera off' : 'Camera on'}
+                label={cameraOn ? t('shared.chat.call.control.cameraOff') : t('shared.chat.call.control.cameraOn')}
                 onPress={toggleCamera}
               />
             ) : null}
@@ -838,15 +845,21 @@ export default function CallScreen() {
               <RoundButton
                 icon="camera-reverse"
                 color="rgba(255,255,255,0.18)"
-                label="Flip camera"
+                label={t('shared.chat.call.control.flip')}
                 onPress={() => page.current?.send({ type: 'flip' })}
               />
             ) : null}
-            <RoundButton icon="call" color={RED} rotate label="End call" onPress={() => hangUp()} />
+            <RoundButton
+              icon="call"
+              color={RED}
+              rotate
+              label={t('shared.chat.call.control.end')}
+              onPress={() => hangUp()}
+            />
           </>
         )}
       </View>
-      <PersonMenu person={menu && otherId ? { id: otherId, name: otherName } : null} onClose={() => setMenu(false)} />
+      <PersonMenu person={menu && otherId ? { id: otherId, name: otherRaw ?? '' } : null} onClose={() => setMenu(false)} />
     </View>
   );
 }

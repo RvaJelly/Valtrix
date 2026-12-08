@@ -86,13 +86,103 @@
   "removed.title": {
     "text": "{kind, select, reel {We removed your reel} story {We removed your story} comment {We removed your comment} other {We removed your profile photo}}",
     "args": { "kind": { "code": ["reel", "story", "comment", "photo"] } },
-    "note": "Title of a message from Voltrix when it removed something the person posted. {kind} is a reel (a short video post), a story (a post that disappears after a day), a comment, or their profile photo. Voltrix's reason follows below, in English as the owner wrote it.",
+    "note": "Title of a message from Voltrix when it removed something the person posted. {kind} is a reel (a short video post), a story (a post that disappears after a day), a comment, or their profile photo. Below it, why, and Voltrix's own note in English as the owner wrote it.",
     "fit": "header"
   },
   "profileChanged.title": {
     "text": "We changed your profile",
-    "note": "Title of a message from Voltrix when it cleared part of the person's profile (the bio, specialties, business name or name). Voltrix's reason follows below, in English as the owner wrote it.",
+    "note": "Title of a message from Voltrix when it cleared part of the person's profile (the bio, specialties, business name or name). Below it, why, and Voltrix's own note in English as the owner wrote it.",
     "fit": "header"
+  },
+  "reason.spam": {
+    "text": "It was spam.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why. “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.nudity": {
+    "text": "Nudity and sexual content aren’t allowed on Voltrix.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.sexual": {
+    "text": "It shared an intimate image without the person’s consent.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why. “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.violence": {
+    "text": "It threatened or encouraged violence.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why. “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.hate": {
+    "text": "It attacked people for who they are.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why (hate speech). “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.bullying": {
+    "text": "It put someone down.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why (bullying). “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.harassment": {
+    "text": "It harassed someone.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why (harassment or stalking). “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.scam": {
+    "text": "It tried to take money or details from people.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why (a scam or fraud). “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.impersonation": {
+    "text": "It pretended to be someone else.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why. “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.underage": {
+    "text": "Voltrix accounts are for people {age, number} and older.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted or cleared part of their profile: why (the person is too young). {age} is the youngest age Voltrix allows (18). Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.childSafety": {
+    "text": "It put children at risk.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why. “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.privacy": {
+    "text": "It shared someone’s personal information without their permission.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why. “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.copyright": {
+    "text": "It used work that belongs to someone else.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why (copyright). “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.safety": {
+    "text": "It put people at risk.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why. “It” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.terms": {
+    "text": "It broke the Community Rules.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why. “It” is what was removed or changed. The Community Rules are Voltrix's rules for posts. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.legal": {
+    "text": "The law requires us to remove it.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted (a reel, a story, a comment or their profile photo) or cleared part of their profile: why. “Us” is Voltrix; “it” is what was removed or changed. Voltrix's own note may follow, in English.",
+    "fit": "body"
+  },
+  "reason.other": {
+    "text": "The reason is in the note below.",
+    "note": "Under the title of a message from Voltrix that removed something the person posted or cleared part of their profile, for a reason that isn't one of Voltrix's usual ones. Below it, “Note from Voltrix” and the words of the people who run Voltrix, in English.",
+    "fit": "body"
+  },
+  "noteFromVoltrix": {
+    "text": "Note from Voltrix",
+    "note": "A small label over the words the people who run Voltrix wrote about why they removed something the person posted or changed their profile. Their words are in English and stay so: say that the note is in English, as in “Note from Voltrix (in English)”.",
+    "fit": "row"
   },
   "warning.title": {
     "text": "A warning from Voltrix",

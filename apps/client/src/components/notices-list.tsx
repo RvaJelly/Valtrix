@@ -10,7 +10,8 @@ import { useNotices, wordsOf, type VoltrixNotice } from '@/lib/notices';
 
 // Messages from Voltrix (design 8.15): the list on its own page, and the one line on Home when a warning or
 // a removal hasn't been read yet. Identical in both apps. Each message shows its title and standard sentence in the
-// language on screen, then the owner's own words as written, in English (design-worldwide 7.5).
+// language on screen, then the owner's own words as written, in English; a removal's under "Note from Voltrix"
+// (design-worldwide 7.5).
 
 const curly = (text: string) => text.replace(/'/g, '’');
 
@@ -106,8 +107,16 @@ function NoticeCard({ notice, fresh }: { notice: VoltrixNotice; fresh: boolean }
           {words.standard}
         </Text>
       ) : null}
+      {words.own && words.note ? (
+        <Text variant="label" tone="secondary" style={{ marginTop: Spacing.three }}>
+          {t('shared.notices.noteFromVoltrix')}
+        </Text>
+      ) : null}
       {words.own ? (
-        <Text variant="callout" style={{ marginTop: words.standard ? Spacing.tight : Spacing.two }} {...langProps('en')}>
+        <Text
+          variant="callout"
+          style={{ marginTop: words.standard && !words.note ? Spacing.tight : Spacing.two }}
+          {...langProps('en')}>
           {curly(words.own)}
         </Text>
       ) : null}

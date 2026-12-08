@@ -285,6 +285,85 @@ test('web deploy: runs for translation changes and serves the language bundles a
   const rules = parseHeaders(text);
   const bundle = headersFor(rules, '/assets/src/i18n/generated/bundles/af.4f1c2b9e0d.i18n');
   assert.equal(bundle.get('content-type'), 'application/json; charset=utf-8');
+  // A language's small peek bundle (bundles/peek/, DESIGN 1.12) too.
+  const peek = headersFor(rules, '/assets/src/i18n/generated/bundles/peek/af.2cb99382e9.i18n');
+  assert.equal(peek.get('content-type'), 'application/json; charset=utf-8');
   assert.equal(headersFor(rules, '/sw.js').get('cache-control'), 'no-cache');
   assert.equal(headersFor(rules, '/assets/index-abc123.js').get('content-type'), undefined);
 });
+
+// A real web build, when one is given (DESIGN 9.1): WEB_EXPORT is the folder `npx expo export --platform web` wrote
+// with the harness's settings (EXPO_PUBLIC_I18N_PSEUDO=1, e2e/lib/export.mjs), and Playwright comes from
+// e2e/node_modules. The app opened in ar-XB posts its offline page's words to the service worker; then, with the site
+// down and the browser offline, a page load gets the offline page in those words with lang="ar-XB" and dir="rtl". In
+// English, the same page left to right. Skipped without WEB_EXPORT: the store workflow runs these tests with no build.
+//
+//   WEB_EXPORT=<folder> PLAYWRIGHT_BROWSERS_PATH=... node --test scripts/tests/web-app.test.mjs
+const WEB_EXPORT = process.env.WEB_EXPORT;
+test(
+  'a web build: the offline page in the language on screen, right to left in ar-XB',
+  { skip: !WEB_EXPORT && 'WEB_EXPORT is not set (a web export made with EXPO_PUBLIC_I18N_PSEUDO=1)' },
+  async () => {
+    assert.ok(existsSync(join(WEB_EXPORT, 'sw.js')), `${WEB_EXPORT} is a web export with the service worker`);
+    const { launch } = await import('../../e2e/lib/browser.mjs');
+    const { serveDir } = await import('../../e2e/lib/serve.mjs');
+    const browser = await launch();
+    try {
+      for (const [locale, dir] of [
+        ['ar-XB', 'rtl'],
+        ['en', 'ltr'],
+      ]) {
+        const served = await serveDir(WEB_EXPORT);
+        const context = await browser.newContext({ serviceWorkers: 'allow' });
+        try {
+          const page = await context.newPage();
+          const bundles = [];
+          page.on('request', (r) => {
+            if (r.url().includes('/bundles/')) bundles.push(new URL(r.url()).pathname);
+          });
+          await page.goto(locale === 'en' ? `${served.origin}/` : `${served.origin}/?locale=${locale}`);
+          // The words the worker keeps, once the app has posted them for this language.
+          let words = null;
+          for (let i = 0; i < 120 && words?.lang !== locale; i++) {
+            await page.waitForTimeout(250);
+            words = await page.evaluate(async () => {
+              const r = await caches.match('/offline-page-words.json', { cacheName: 'voltrix-offline-page' });
+              return r ? r.json() : null;
+            });
+          }
+          assert.equal(words?.lang, locale, `${locale}: the app posted the offline page's words`);
+          assert.equal(words.dir, dir, locale);
+          if (locale !== 'en') {
+            // Its bundle is served from where web-deploy.yml's _headers rule names.
+            assert.ok(bundles.some((p) => /^\/assets\/src\/i18n\/generated\/bundles\/[^/]+\.i18n$/.test(p)), JSON.stringify(bundles));
+            assert.notEqual(words.title, 'No connection', 'the words are the language’s, not English');
+          }
+          const state = await page.evaluate(async () => (await navigator.serviceWorker.ready).active?.state);
+          assert.equal(state, 'activated');
+
+          await served.close();
+          await context.setOffline(true);
+          await page.goto(`${served.origin}/home`);
+          const shown = await page.evaluate(() => ({
+            lang: document.documentElement.getAttribute('lang'),
+            dir: getComputedStyle(document.documentElement).direction,
+            rtl: document.documentElement.getAttribute('dir') === 'rtl',
+            title: document.querySelector('h1')?.textContent,
+            body: document.querySelector('p')?.textContent,
+            button: document.querySelector('button')?.textContent,
+          }));
+          assert.deepEqual(
+            shown,
+            { lang: locale, dir, rtl: dir === 'rtl', title: words.title, body: words.body, button: words.button },
+            locale,
+          );
+        } finally {
+          await context.close();
+          await served.close().catch(() => {});
+        }
+      }
+    } finally {
+      await browser.close();
+    }
+  },
+);

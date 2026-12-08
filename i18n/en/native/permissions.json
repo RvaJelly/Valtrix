@@ -1,0 +1,62 @@
+{
+  "client.photos": {
+    "text": "Allow Voltrix to use your photos so you can share stories, reels and chat photos, add a profile photo and add progress photos.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to use the photos on the phone. Phrase it the way iPhone apps ask in your language. Voltrix is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "client.camera": {
+    "text": "Allow Voltrix to use your camera to scan food barcodes, for video calls, chat photos, stories, reels and progress photos.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to use the camera. Phrase it the way iPhone apps ask in your language. Voltrix is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "client.microphone": {
+    "text": "Allow Voltrix to use your microphone for voice and video calls and so your videos have sound.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to use the microphone. Phrase it the way iPhone apps ask in your language. Voltrix is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "client.faceId": {
+    "text": "Allow Voltrix to use Face ID to unlock the app.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to use Face ID. Phrase it the way iPhone apps ask in your language. Voltrix is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "client.location": {
+    "text": "Allow Voltrix to use your location to find trainers near you.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to use the phone’s location. Phrase it the way iPhone apps ask in your language. Voltrix is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "client.savePhotos": {
+    "text": "Allow Voltrix to save workout videos to your phone.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to save videos to the phone’s photos. Phrase it the way iPhone apps ask in your language. Voltrix is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "coach.photos": {
+    "text": "Allow Voltrix Coach to use your photos so you can share stories, reels, workout videos and chat photos and add a profile photo.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to use the photos on the phone. Phrase it the way iPhone apps ask in your language. Voltrix Coach is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "coach.camera": {
+    "text": "Allow Voltrix Coach to use your camera to scan food barcodes, film workout videos, and for video calls, chat photos, stories and reels.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to use the camera. Phrase it the way iPhone apps ask in your language. Voltrix Coach is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "coach.microphone": {
+    "text": "Allow Voltrix Coach to use your microphone for voice and video calls and so your videos have sound.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to use the microphone. Phrase it the way iPhone apps ask in your language. Voltrix Coach is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "coach.faceId": {
+    "text": "Allow Voltrix Coach to use Face ID to unlock the app.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to use Face ID. Phrase it the way iPhone apps ask in your language. Voltrix Coach is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "coach.location": {
+    "text": "Allow Voltrix Coach to use your location so clients near you can find you.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to use the phone’s location. Phrase it the way iPhone apps ask in your language. Voltrix Coach is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "coach.savePhotos": {
+    "text": "Allow Voltrix Coach to save workout videos to your phone.",
+    "note": "iPhone only: the system shows this under its question when the app first asks to save videos to the phone’s photos. Phrase it the way iPhone apps ask in your language. Voltrix Coach is the app’s name: keep it as it is.",
+    "fit": "body"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "client.play.title": {
+    "text": "Voltrix: Personal Training",
+    "note": "The client app’s name on Google Play, at most 30 characters. Voltrix is the app’s name and stays as it is; translate the part after the colon, which says what the app is for.",
+    "fit": "header",
+    "max": 30
+  },
+  "client.play.shortDescription": {
+    "text": "Train with your personal trainer: workouts, sessions, food and progress.",
+    "note": "The client app’s short description on Google Play, shown under its name, at most 80 characters.",
+    "fit": "body",
+    "max": 80
+  },
+  "client.play.fullDescription": {
+    "text": "Rise with your trainer.\n\nVoltrix brings everything you do with your personal trainer into one calm app: your workouts, your sessions, your food and your progress. No more lost messages, screenshots of programs or guessing what comes next.\n\nYOUR PLAN, SET BY YOUR TRAINER\n• See the workouts and programs your trainer gives you, day by day.\n• Train set by set: log your weight and reps, tick off each set, and let the rest timer tell you when to go again.\n• Weak signal at the gym? Keep going. Your sets stay safe on your phone, and your workout saves when you’re back online.\n• Watch your trainer’s exercise videos, and save them to your phone.\n• Look back at your history and personal bests for every exercise.\n\nSESSIONS WITHOUT THE BACK-AND-FORTH\n• Book sessions in the app when your trainer offers online booking: confirmed at once, or sent to your trainer to accept.\n• See how many sessions are left in your pack.\n• Choose a reminder before each session.\n• Add your sessions to your calendar app with a private link.\n• Join online sessions by video call, right in the app.\n\nFOOD, MADE SIMPLE\n• Keep a food diary for breakfast, lunch, dinner and snacks.\n• Scan a barcode, search for a food, or add your own from the label.\n• See your calories, protein, carbs and fat for the day at a glance.\n• Follow the nutrition plan your trainer sets for you.\nFood details come from Open Food Facts, the open food database.\n\nPROGRESS YOU CAN SEE\n• Track your weight and body measurements on clear charts.\n• Take front, side and back progress photos, and compare your first with your latest.\n• Send your trainer a weekly check-in and read their reply.\n• Build daily habits for water, steps and sleep, against your own targets.\n\nSTAY CLOSE TO YOUR TRAINER\n• Chat with your trainer, share photos and see when your message has been read.\n• Start a voice or video call straight from the chat.\n• Fill in your health form once. Your trainers can see it, and you can change or remove it at any time.\n• Share stories and reels with the Voltrix community, and comment on the posts you like.\n\nFIND A TRAINER\nNo trainer yet? Browse the trainers on Voltrix, sort them by distance, see their specialties and experience, and ask to train with them. Got a code from your trainer? Enter it and accept their invite to connect.\n\nYOURS TO CONTROL\n• Lock Voltrix with your fingerprint or face unlock.\n• Light, dark or automatic look, eight accent colours, and kg or lb.\n• Report or block anyone, at any time.\n• Delete your account in the app, whenever you like.\n\nVoltrix is free for clients, with no ads. You need to be 18 or older to use it.\n\nVoltrix is software, not medical advice. Check with your doctor before you start a new exercise or eating plan.",
+    "note": "The client app’s full description on Google Play, at most 4,000 characters. Keep the blank lines, the lines that start with a bullet (•), and the headings in capital letters where your script has them. Voltrix and Open Food Facts are names. Keep the age (18) as it is: store/check.mjs ties the numbers to the app.",
+    "fit": "long",
+    "max": 4000
+  },
+  "coach.play.title": {
+    "text": "Voltrix Coach",
+    "translate": false,
+    "note": "The trainer app’s name on Google Play. It is the app’s name, the same in every language, so it is not translated.",
+    "fit": "header",
+    "max": 30
+  },
+  "coach.play.shortDescription": {
+    "text": "Run your personal training business: clients, programs, bookings and earnings.",
+    "note": "The trainer app’s short description on Google Play, shown under its name, at most 80 characters. It speaks to personal trainers.",
+    "fit": "body",
+    "max": 80
+  },
+  "coach.play.fullDescription": {
+    "text": "Coach more. Admin less.\n\nVoltrix Coach is the app for personal trainers who would rather be coaching than chasing admin. Your clients, programs, calendar, bookings, money records and chats live together in one calm place, and your clients follow along in the Voltrix app.\n\nYOUR CLIENTS, ALL IN ONE PLACE\n• Add a client and send their personal invite by WhatsApp or any app you like.\n• Give every client one page for their plan, progress, sessions, health form and money records.\n• See the workouts, check-ins, habits, food diary and progress photos they log.\n• Read their health form, and record the day their doctor gave the OK.\n• Reply to their weekly check-ins.\n• “Needs you” lists the clients waiting on you, most important first.\n\nPROGRAMS IN MINUTES\n• Build programs week by week, or start from a ready-made Voltrix template.\n• Choose from 50 built-in exercises, or add your own, with a demo video if you like.\n• Choose the sets, reps, weight and rest for every exercise.\n• Give a program to a client, or add a workout to their plan, in a few taps.\n• Set nutrition targets for calories, protein, carbs and fat, with meals and notes.\n• Look up any food by barcode or by name.\n\nYOUR CALENDAR, SORTED\n• Plan sessions in person, or online by video call.\n• Repeat a session every week, and your calendar fills itself 12 weeks ahead.\n• Let the clients you train book online: confirmed at once, or sent to you to accept. You set your hours and your cancellation rules.\n• Block out time for yourself.\n• Mark each session done or a no-show.\n• Choose a reminder before your sessions.\n• Show your sessions in your calendar app with a private link.\n\nMONEY, KEPT STRAIGHT\n• Set your prices and sell session packs.\n• Mark what’s paid, and see who still owes you.\n• See your earnings by week or by month.\n• Keep your records in one of 12 currencies.\nYour clients pay you directly. Voltrix keeps your records and never touches the money.\n\nCHAT AND CALLS\n• Chat with each client, share photos and see when your message has been read.\n• Call by voice or video, straight from the chat.\n\nGROW YOUR NAME\n• Share stories and reels with the Voltrix community.\n• Show your business name, specialties, experience and whether you’re taking new clients.\n• Let people nearby find you. They see how far away you are, never your exact location.\n• People looking for a trainer can ask to train with you, and you answer in Requests.\n• Want to work only with the clients you have? Turn on ghost mode to leave the Trainers list.\n\nYOURS TO CONTROL\n• Lock Voltrix Coach with your fingerprint or face unlock.\n• Navy, light or automatic look, eight accent colours, and kg or lb.\n• Report or block anyone, at any time.\n• Delete your account in the app, whenever you like.\n\nVoltrix Coach is for personal trainers aged 18 or older. You run your own business, so you stay responsible for your sessions, your advice and your insurance.",
+    "note": "The trainer app’s full description on Google Play, at most 4,000 characters. It speaks to personal trainers. Keep the blank lines, the lines that start with a bullet (•), and the headings in capital letters where your script has them. “Needs you”, “Requests” and the Trainers list are the app’s own labels: use the app’s words for them in your language. Voltrix and Voltrix Coach are names. Keep the numbers (50 exercises, 12 weeks, 12 currencies, 18) as they are: store/check.mjs ties them to the app.",
+    "fit": "long",
+    "max": 4000
+  }
+}

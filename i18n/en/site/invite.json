@@ -1,0 +1,129 @@
+{
+  "title": {
+    "text": "Your trainer invited you",
+    "note": "Heading of the invite page, which a client opens from the link their personal trainer sent them (getvoltrix.app/i/<code>). Also the browser tab’s title, followed by “ · Voltrix”.",
+    "fit": "header"
+  },
+  "lead": {
+    "text": "Get Voltrix, then this code connects you to your trainer.",
+    "note": "Under the heading. “This code” is the invite code shown below it, which connects the client’s Voltrix account to the trainer. Voltrix is the app’s name: keep it as it is.",
+    "fit": "body"
+  },
+  "codeLabel": {
+    "text": "Your invite code",
+    "note": "Small label above the invite code (eight letters and digits, such as K7QM-2XJ9). Drawn in capital letters in scripts that have them.",
+    "fit": "row"
+  },
+  "copy": {
+    "text": "Copy code",
+    "note": "Button under the invite code: copies the code, so the client can paste it in the app.",
+    "fit": "button"
+  },
+  "copied": {
+    "text": "Copied",
+    "note": "Takes the place of “Copy code” on the same button for a moment, once the code is copied.",
+    "fit": "button"
+  },
+  "getPlay": {
+    "text": "Get Voltrix on Google Play",
+    "note": "Main button on Android phones: opens Voltrix in the Google Play store. Write the store’s name as Google Play itself writes it in your language.",
+    "fit": "button"
+  },
+  "getAppStore": {
+    "text": "Get Voltrix on the App Store",
+    "note": "Main button on iPhones: opens Voltrix in Apple’s App Store. Write the store’s name as Apple itself writes it in your language.",
+    "fit": "button"
+  },
+  "getApk": {
+    "text": "Download Voltrix for Android",
+    "note": "Main button on Android phones while Voltrix is not on Google Play: downloads the app’s install file from this website.",
+    "fit": "button"
+  },
+  "getWeb": {
+    "text": "Open Voltrix on the web",
+    "note": "Main button on iPhones and computers when there is no store app to point to: opens the Voltrix web app in the browser.",
+    "fit": "button"
+  },
+  "getMs": {
+    "text": "Get Voltrix for Windows",
+    "note": "Main button on Windows computers: opens Voltrix in the Microsoft Store.",
+    "fit": "button"
+  },
+  "open": {
+    "text": "Already have Voltrix? Open it",
+    "note": "Second button, for someone who already has the Voltrix app on this phone: opens it (“it” is the app).",
+    "fit": "button"
+  },
+  "openNote": {
+    "text": "We’ve copied your code. In Voltrix, tap “{@site.invite.quote.inviteCode}” and paste it.",
+    "note": "Shown after tapping “Already have Voltrix? Open it” when the app cannot read the invite from the link: the code is copied, and the client pastes it in the app. {@site.invite.quote.inviteCode} is the label of the client app’s button, filled in when the page is built in the app’s own words for your language (English while the app is not in your language): leave the reference as it is, inside your language’s quotation marks.",
+    "fit": "body"
+  },
+  "noPlay": {
+    "text": "No Google Play on this phone? Download the app directly",
+    "note": "Small link under the main button on Android phones: for a phone without Google Play, downloads the app’s install file from this website instead.",
+    "fit": "row"
+  },
+  "iosNote": {
+    "text": "We’ll copy your code when you tap. Once you’ve signed up, tap “{@site.invite.quote.inviteCode}” on {@site.invite.quote.home} and paste it.",
+    "note": "Under the App Store button on iPhones. The code is copied when the client taps that button; once they have signed up in the app, they tap the quoted button on the app’s Home tab and paste the code. {@site.invite.quote.inviteCode} is the label of the client app’s button, filled in when the page is built in the app’s own words for your language (English while the app is not in your language): leave the reference as it is, inside your language’s quotation marks. {@site.invite.quote.home} is the app’s first tab, filled in the same way: leave it as it is.",
+    "fit": "body"
+  },
+  "apkNote": {
+    "text": "Voltrix isn’t on Google Play yet. Your phone may ask you to allow the install.",
+    "note": "Under the download button on Android phones while Voltrix is not on Google Play: Android may ask the person to allow an install from outside the store.",
+    "fit": "body"
+  },
+  "desktopNote": {
+    "text": "On your phone, scan this QR code or open the same link.",
+    "note": "Under a QR code shown on computers: the person scans it with their phone’s camera, or opens the same invite link on their phone.",
+    "fit": "body"
+  },
+  "qrLabel": {
+    "text": "QR code of this invite link",
+    "note": "Read out by screen readers for the QR code image of the invite link; not shown on the page.",
+    "fit": "body"
+  },
+  "badTitle": {
+    "text": "This invite link isn’t complete",
+    "note": "Heading of the invite page in place of the usual one when the link holds no complete code, for example when a chat app cut it off.",
+    "fit": "header"
+  },
+  "bad": {
+    "text": "Ask your trainer to send it again.",
+    "note": "Under that heading: the person asks their trainer to send the invite link again.",
+    "fit": "body"
+  },
+  "privacy": {
+    "text": "Privacy",
+    "note": "Link in the invite page’s footer to the Privacy Policy, which is in English.",
+    "fit": "row"
+  },
+  "quiet": {
+    "text": "This page uses no cookies and no trackers.",
+    "note": "Line in the invite page’s footer: the page sets no cookies and loads no tracking tools.",
+    "fit": "body"
+  },
+  "soon": {
+    "text": "Voltrix for iPhone is on its way. Your code lasts 30 days. After that, ask your trainer for a new one.",
+    "note": "Shown on iPhones while the iPhone app is not out yet. The invite code works for 30 days; after that the trainer makes a new one. Keep the number 30 as it is.",
+    "fit": "body"
+  },
+  "language": {
+    "text": "Language",
+    "note": "Read out by screen readers for the page’s language picker, a globe with a list of languages; not shown on the page.",
+    "fit": "row"
+  },
+  "quote.inviteCode": {
+    "text": "I have an invite code",
+    "translate": false,
+    "note": "The client app’s button on Home that opens the invite code sheet, quoted by openNote and iosNote. It is not translated here: it becomes a reference to the app’s own label (PLAN K1), so the page quotes the button exactly as the app shows it in each language.",
+    "fit": "button"
+  },
+  "quote.home": {
+    "text": "Home",
+    "translate": false,
+    "note": "The client app’s first tab, quoted by iosNote. It is not translated here: it becomes a reference to the app’s own tab label (PLAN K1), so the page names the tab exactly as the app shows it in each language.",
+    "fit": "tab"
+  }
+}

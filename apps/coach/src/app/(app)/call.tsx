@@ -158,7 +158,8 @@ export default function CallScreen() {
   const video = call ? call.video : params.video === '1';
   const named = call && 'caller_name' in call ? call : null;
   // The name as the server gives it (it may be a stand-in such as "Your trainer", lib/stand-ins.ts); otherName is how
-  // it shows on its own, and sentences about the other person take aboutThem().
+  // it shows on its own, and sentences about the other person take aboutThem(). The person menu takes the name as the
+  // server gave it and words a stand-in itself.
   const otherRaw =
     (named ? (incoming ? named.caller_name : named.callee_name) : null) ?? summary?.other_name ?? params.name ?? null;
   const otherName = shownName(otherRaw, 'shared.chat.person.call');
@@ -858,7 +859,7 @@ export default function CallScreen() {
           </>
         )}
       </View>
-      <PersonMenu person={menu && otherId ? { id: otherId, name: otherName } : null} onClose={() => setMenu(false)} />
+      <PersonMenu person={menu && otherId ? { id: otherId, name: otherRaw ?? '' } : null} onClose={() => setMenu(false)} />
     </View>
   );
 }

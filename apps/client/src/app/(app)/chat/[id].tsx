@@ -84,7 +84,8 @@ export default function ChatScreen() {
   const { chats, live } = useChat();
   const summary = chats.find((c) => c.chat_id === chatId);
   // The name as the server gives it (it may be a stand-in such as "Your trainer", lib/stand-ins.ts); otherName is how
-  // it shows on its own, and sentences about the other person take aboutThem().
+  // it shows on its own, and sentences about the other person take aboutThem(). The person menu takes the name as the
+  // server gave it and words a stand-in itself.
   const otherRaw = summary?.other_name ?? params.name ?? null;
   const otherName = shownName(otherRaw);
   const them = aboutThem(otherRaw);
@@ -648,7 +649,7 @@ export default function ChatScreen() {
         </View>
       </KeyboardAvoidingView>
 
-      <PersonMenu person={menu && otherId ? { id: otherId, name: otherName } : null} onClose={() => setMenu(false)} />
+      <PersonMenu person={menu && otherId ? { id: otherId, name: otherRaw ?? '' } : null} onClose={() => setMenu(false)} />
 
       <Modal visible={!!viewing} transparent animationType="fade" onRequestClose={() => setViewing(null)}>
         <View style={styles.viewer}>

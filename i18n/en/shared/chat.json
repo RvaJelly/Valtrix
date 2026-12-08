@@ -73,9 +73,9 @@
     "max": 4
   },
   "list.row": {
-    "text": "{unread, plural, =0 {{name}. {preview}} one {{name}. {preview}. # unread} other {{name}. {preview}. # unread}}",
-    "args": { "name": "name", "preview": "text" },
-    "note": "What screen readers say for one row of the Chats list: {name} is the other person's name (or “Your trainer” or “Client”, translated elsewhere, when there is none), {preview} the last message as the row shows it (a message as it was typed, “📷 Photo”, “Missed voice call”), and {unread} how many of the other person's messages this person hasn't read; with none unread, nothing is said about them.",
+    "text": "{who, select, named {{unread, plural, =0 {{name}. {preview}} one {{name}. {preview}. # unread} other {{name}. {preview}. # unread}}} trainer {{unread, plural, =0 {Your trainer. {preview}} one {Your trainer. {preview}. # unread} other {Your trainer. {preview}. # unread}}} client {{unread, plural, =0 {Client. {preview}} one {Client. {preview}. # unread} other {Client. {preview}. # unread}}} other {{unread, plural, =0 {{preview}} one {{preview}. # unread} other {{preview}. # unread}}}}",
+    "args": { "who": { "code": ["named", "trainer", "client", "unknown"] }, "name": "name", "preview": "text" },
+    "note": "What screen readers say for one row of the Chats list, three parts each said on its own: who the chat is with, the last message, and how many of the other person's messages this person hasn't read ({unread}; with none unread, nothing is said about them). {who} is named when the other person's name is known ({name}); trainer or client when they haven't given one, in the same words as the row's title for them (“Your trainer”, “Client”); else unknown, and no name is said. {preview} is the last message as the row shows it: a message as it was typed, or the app's own words for one, translated elsewhere (“📷 Photo”, “Say hi”, “Missed voice call”).",
     "fit": "row"
   },
   "preview.sayHi": {

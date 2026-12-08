@@ -17,7 +17,7 @@ import {
 import { Colors, fontOf, Spacing, Tabular, themed } from '@/constants/theme';
 import { searchMatches, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
-import { previewIsTyped, previewOf, shortWhen, shownName, type ChatSummary } from '@/lib/chat';
+import { aboutThem, previewIsTyped, previewOf, shortWhen, shownName, type ChatSummary } from '@/lib/chat';
 import { useChat } from '@/lib/chat-live';
 import { Ionicons } from '@/lib/ionicons';
 import { whoIs } from '@/lib/stand-ins';
@@ -141,7 +141,7 @@ function ChatRow({ chat, me, last }: { chat: ChatSummary; me: string; last: bool
         (pressed || hovered) && { backgroundColor: Colors.tint },
       ]}
       accessibilityRole="button"
-      accessibilityLabel={t('shared.chat.list.row', { name, preview, unread: chat.unread })}>
+      accessibilityLabel={t('shared.chat.list.row', { ...aboutThem(chat.other_name), preview, unread: chat.unread })}>
       <Avatar url={chat.other_avatar} name={name} size={52} />
       <View style={[styles.body, !last && styles.line]}>
         <View style={styles.top}>

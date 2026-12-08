@@ -138,3 +138,15 @@ test('sentences about the other person take who, never a stand-in inside them', 
     assert.notEqual(say(key, { who: 'trainer', name: '' }), say(key, { who: 'client', name: '' }), key);
   }
 });
+
+test('a row of the Chats list says a stand-in in its own words, the same English as the server’s', () => {
+  const row = (who: Who, name: string, unread: number) =>
+    say('shared.chat.list.row', { who, name, preview: 'Say hi', unread });
+  assert.equal(row('named', 'Thandi Mokoena', 0), 'Thandi Mokoena. Say hi');
+  assert.equal(row('named', 'Thandi Mokoena', 3), 'Thandi Mokoena. Say hi. 3 unread');
+  assert.equal(row('trainer', '', 1), 'Your trainer. Say hi. 1 unread');
+  assert.equal(row('client', '', 0), 'Client. Say hi');
+  assert.equal(row('unknown', '', 2), 'Say hi. 2 unread');
+  // Whatever the server wrote in the name field stays out of a stand-in's row.
+  assert.equal(row('trainer', 'NAME-FIELD', 0), 'Your trainer. Say hi');
+});

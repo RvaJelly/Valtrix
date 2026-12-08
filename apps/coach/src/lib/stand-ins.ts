@@ -52,7 +52,8 @@ export type RefusalMap = {
 
 // The key of a refusal from the database: a `vt:` hint (functions created from Release C on), else the error map's
 // key for its sentence, straight or curly apostrophes alike, as raises.mjs's lookup() finds it; null for anything
-// else (no connection, a sentence the map doesn't know).
+// else (no connection, a sentence the map doesn't know). The same lookup order as X1's lib/error-lookup.ts (design-
+// worldwide 7.9), which this file cannot import before Train 1 merges: the next owner of this file calls that one.
 export function refusalKey(error: unknown, map: RefusalMap): string | null {
   if (!error || typeof error !== 'object') return null;
   const { hint, message } = error as { hint?: unknown; message?: unknown };
@@ -70,7 +71,9 @@ export function refusalKey(error: unknown, map: RefusalMap): string | null {
       const nameless =
         named !== null &&
         (named === '' || named === '<NULL>' || standIns.some((s) => s.toLowerCase() === named.toLowerCase()));
-      return nameless && p.noName ? p.noName : p.key;
+      // As lookup() answers: a sentence whose name is missing or a stand-in takes the pattern's no-name key (none
+      // when the pattern has none).
+      return nameless ? (p.noName ?? null) : p.key;
     }
   }
   return null;

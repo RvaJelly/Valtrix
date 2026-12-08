@@ -11,6 +11,15 @@
   {
     "app": "coach",
     "screen": "",
+    "key": "shared.chat.line.incoming",
+    "before": "`Incoming ${kind}` (kind \"video call\" or \"voice call\")",
+    "after": "{kind, select, video {Incoming video call} other {Incoming voice call}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
     "key": "shared.chat.line.declined",
     "before": "`${Kind} declined`",
     "after": "{kind, select, video {Video call declined} other {Voice call declined}}",
@@ -67,8 +76,8 @@
     "screen": "",
     "key": "shared.chat.list.row",
     "before": "`${chat.other_name}. ${preview}${unread ? `. ${chat.unread} unread` : ''}`",
-    "after": "{unread, plural, =0 {{name}. {preview}} one {{name}. {preview}. # unread} other {{name}. {preview}. # unread}}",
-    "why": "The same English as before. What screen readers say for a row of the Chats list, one message with a plural on the unread count. The count is now written as a number in the person's language, so from 1,000 unread English groups its digits (\"1,000 unread\", before \"1000 unread\"); the name is the one the row shows (a stand-in as the app's own words). Screen readers only.",
+    "after": "{who, select, named {{unread, plural, =0 {{name}. {preview}} one {{name}. {preview}. # unread} other {{name}. {preview}. # unread}}} trainer {{unread, plural, =0 {Your trainer. {preview}} one {Your trainer. {preview}. # unread} other {Your trainer. {preview}. # unread}}} client {{unread, plural, =0 {Client. {preview}} one {Client. {preview}. # unread} other {Client. {preview}. # unread}}} other {{unread, plural, =0 {{preview}} one {{preview}. # unread} other {{preview}. # unread}}}}",
+    "why": "The same English as before. What screen readers say for a row of the Chats list, one message with a plural on the unread count and a select on who the other person is (design-worldwide 7.8): a trainer or client with no name is said in the message's own words (“Your trainer”, “Client”, the server's English), never put into it as a name. The count is now written as a number in the person's language, so from 1,000 unread English groups its digits (\"1,000 unread\", before \"1000 unread\"). Screen readers only.",
     "kind": "assembled"
   },
   {
@@ -317,6 +326,15 @@
   {
     "app": "client",
     "screen": "",
+    "key": "shared.chat.line.incoming",
+    "before": "`Incoming ${kind}` (kind \"video call\" or \"voice call\")",
+    "after": "{kind, select, video {Incoming video call} other {Incoming voice call}}",
+    "why": "The same English as before. One message for each kind of call (lib/chat.ts callLabel).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
     "key": "shared.chat.line.declined",
     "before": "`${Kind} declined`",
     "after": "{kind, select, video {Video call declined} other {Voice call declined}}",
@@ -373,8 +391,8 @@
     "screen": "",
     "key": "shared.chat.list.row",
     "before": "`${chat.other_name}. ${preview}${unread ? `. ${chat.unread} unread` : ''}`",
-    "after": "{unread, plural, =0 {{name}. {preview}} one {{name}. {preview}. # unread} other {{name}. {preview}. # unread}}",
-    "why": "The same English as before. What screen readers say for a row of the Chats list, one message with a plural on the unread count. The count is now written as a number in the person's language, so from 1,000 unread English groups its digits (\"1,000 unread\", before \"1000 unread\"); the name is the one the row shows (a stand-in as the app's own words). Screen readers only.",
+    "after": "{who, select, named {{unread, plural, =0 {{name}. {preview}} one {{name}. {preview}. # unread} other {{name}. {preview}. # unread}}} trainer {{unread, plural, =0 {Your trainer. {preview}} one {Your trainer. {preview}. # unread} other {Your trainer. {preview}. # unread}}} client {{unread, plural, =0 {Client. {preview}} one {Client. {preview}. # unread} other {Client. {preview}. # unread}}} other {{unread, plural, =0 {{preview}} one {{preview}. # unread} other {{preview}. # unread}}}}",
+    "why": "The same English as before. What screen readers say for a row of the Chats list, one message with a plural on the unread count and a select on who the other person is (design-worldwide 7.8): a trainer or client with no name is said in the message's own words (“Your trainer”, “Client”, the server's English), never put into it as a name. The count is now written as a number in the person's language, so from 1,000 unread English groups its digits (\"1,000 unread\", before \"1000 unread\"). Screen readers only.",
     "kind": "assembled"
   },
   {

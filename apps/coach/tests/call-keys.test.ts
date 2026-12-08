@@ -100,6 +100,8 @@ test('patterns: refusalKey agrees with raises.mjs lookup, the no-name rule inclu
         noName: 'errors.server.onAnotherCallNoName',
       },
       { re: '^Wait (?<n>[0-9]+) minutes$', key: 'errors.server.waitMinutes', numbers: ['n'] },
+      // A pattern with a name and no no-name key: a stand-in in it finds no key.
+      { re: '^(?<who>.*) left the chat$', key: 'errors.server.leftChat', name: 'who' },
     ],
   };
   const samples = [
@@ -109,6 +111,8 @@ test('patterns: refusalKey agrees with raises.mjs lookup, the no-name rule inclu
     ' is on another call.',
     '<NULL> is on another call.',
     'Wait 5 minutes',
+    'Sam left the chat',
+    'Client left the chat',
     'Nothing like it',
   ];
   for (const sample of samples) {

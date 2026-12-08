@@ -583,6 +583,49 @@ function report(ctx, kind, target, reason, note) {
   return row;
 }
 
+// What call_payload() answers for a call (20261008150000_chat_and_calls.sql): the call's row, with each person's
+// name as the other sees it (the server's stand-in words when there is none, DESIGN 7.8), their pictures, and the
+// role of the person called. The calls states of e2e/fixtures/shared-chat.mjs broadcast it too, as announce_call does.
+export function callPayload(db, row) {
+  const link = db.rows('clients').find((c) => c.id === row.chat_id);
+  const profile = (who) => db.rows('profiles').find((p) => p.id === who) ?? {};
+  const trainer = profile(link.trainer_id);
+  const client = profile(link.user_id);
+  const text = (v) => (typeof v === 'string' && v.trim() !== '' ? v.trim() : null);
+  const nameOf = (who) =>
+    who === link.trainer_id
+      ? (text(trainer.full_name) ?? trainer.business_name ?? 'Your trainer')
+      : (text([link.first_name, link.last_name].filter((x) => x !== null && x !== undefined).join(' ')) ?? client.full_name ?? 'Client');
+  const avatarOf = (who) => (who === link.trainer_id ? trainer.avatar_url : client.avatar_url) ?? null;
+  return {
+    ...row,
+    callee_role: row.callee_id === link.trainer_id ? 'trainer' : 'client',
+    caller_name: nameOf(row.caller_id),
+    caller_avatar: avatarOf(row.caller_id),
+    callee_name: nameOf(row.callee_id),
+    callee_avatar: avatarOf(row.callee_id),
+  };
+}
+
+// finish_call(): ends a call that is still ringing or going and adds its line to the chat (read at once when it was
+// ended or declined); a call already over stays as it is. The database also announces the call to both people's
+// inboxes (announce_call); the fake sends only the broadcasts a state asks for (fake/realtime.mjs).
+function finishCall(ctx, call, status) {
+  if (call.status !== 'ringing' && call.status !== 'accepted') return call;
+  const now = nowTs(ctx);
+  Object.assign(call, { status, ended_at: now });
+  rows(ctx, 'messages').push(
+    ctx.db.withDefaults(
+      'messages',
+      { chat_id: call.chat_id, sender_id: call.caller_id, kind: 'call', call_id: call.id, read_at: status === 'ended' || status === 'declined' ? now : null },
+      ctx,
+    ),
+  );
+  return call;
+}
+const live = (k) => k.status === 'ringing' || k.status === 'accepted';
+const MINUTE = 60000;
+
 // ---------- The functions ----------
 
 export const rpc = {
@@ -745,31 +788,73 @@ export const rpc = {
     p.terms_accepted_at = nowTs(ctx);
     return { version: p.terms_version, accepted_at: p.terms_accepted_at };
   },
+  // Whether this report is new: one per person and post or comment (post_reports, comment_reports), counted in
+  // private.reports when it is.
   report_content: ({ p_kind, p_target, p_reason, p_note }, ctx) => {
-    const row = report(ctx, p_kind, p_target, p_reason, p_note);
-    return { status: 'reported', id: row.id };
+    const me = signedIn(ctx);
+    const [table, column] = p_kind === 'comment' ? ['comment_reports', 'comment_id'] : ['post_reports', 'post_id'];
+    const mine = rows(ctx, table);
+    if (mine.some((r) => r[column] === p_target && r.reporter_id === me)) return { reported: false };
+    mine.push(ctx.db.withDefaults(table, { [column]: p_target, reporter_id: me, reason: p_reason }, ctx));
+    report(ctx, p_kind, p_target, p_reason, p_note);
+    return { reported: true };
   },
   report_person: ({ p_person, p_reason, p_note }, ctx) => {
     report(ctx, 'person', p_person, p_reason, p_note);
     return null;
   },
+  // start_call (20261008150000_chat_and_calls.sql): first ends the calls that cannot still be going (the caller's own,
+  // one that rang over a minute, one on for over 4 hours), then rings, or answers busy when the person called is on
+  // another call.
   start_call: ({ p_chat, p_video }, ctx) => {
-    const c = rows(ctx, 'clients').find((x) => x.id === p_chat);
-    if (!c) ctx.refuse('generic', { code: '42501', status: 403, sentence: 'You can only call people you chat with' });
-    const callee = c.trainer_id === ctx.uid ? c.user_id : c.trainer_id;
-    const call = { id: newId(ctx), chat_id: p_chat, caller_id: ctx.uid, callee_id: callee, video: Boolean(p_video), status: 'ringing', created_at: nowTs(ctx) };
-    rows(ctx, 'calls').push(call);
-    return { call_id: call.id, status: call.status };
+    const me = signedIn(ctx);
+    const link = rows(ctx, 'clients').find((c) => c.id === p_chat && c.user_id && c.status !== 'archived' && (c.trainer_id === me || c.user_id === me));
+    if (!link) ctx.refuse('generic', { code: '42501', status: 403, sentence: 'You can only call people you chat with' });
+    if (link.trainer_id === link.user_id) ctx.refuse('cantCallYourself');
+    const other = link.trainer_id === me ? link.user_id : link.trainer_id;
+    const now = ms(ctx.now);
+    const calls = rows(ctx, 'calls');
+    for (const k of calls.filter((x) => live(x) && [x.caller_id, x.callee_id].some((p) => p === me || p === other))) {
+      const stale =
+        k.caller_id === me ||
+        k.callee_id === me ||
+        (k.status === 'ringing' && ms(k.created_at) < now - MINUTE) ||
+        (k.status === 'accepted' && ms(k.answered_at) < now - 240 * MINUTE);
+      if (stale) finishCall(ctx, k, k.status === 'accepted' ? 'ended' : k.caller_id === me ? 'cancelled' : 'missed');
+    }
+    const call = { id: newId(ctx), chat_id: p_chat, caller_id: me, callee_id: other, video: Boolean(p_video), status: 'ringing', created_at: nowTs(ctx), answered_at: null, ended_at: null };
+    calls.push(call);
+    if (calls.some((k) => k.id !== call.id && live(k) && (k.caller_id === other || k.callee_id === other))) finishCall(ctx, call, 'busy');
+    return callPayload(ctx.db, call);
   },
+  // update_call (20261016220000_hang_up_ends_answered_call.sql): accept, decline, cancel, missed and end, each
+  // changing the call only in the states it may; the call as it is now, changed or not.
   update_call: ({ p_call, p_action }, ctx) => {
-    const call = rows(ctx, 'calls').find((x) => x.id === p_call);
+    const me = ctx.uid;
+    const call = rows(ctx, 'calls').find((x) => x.id === p_call && (x.caller_id === me || x.callee_id === me));
     if (!call) ctx.refuse('generic', { code: '42501', status: 403, sentence: 'Call not found' });
-    const now = nowTs(ctx);
-    if (p_action === 'answer') Object.assign(call, { status: 'answered', answered_at: now });
-    else if (p_action === 'decline') Object.assign(call, { status: 'declined', ended_at: now });
-    else if (p_action === 'cancel') Object.assign(call, { status: 'missed', ended_at: now });
-    else Object.assign(call, { status: call.answered_at ? 'ended' : 'missed', ended_at: now });
-    return { status: call.status, answered_at: call.answered_at ?? null, ended_at: call.ended_at ?? null };
+    if (p_action === 'accept') {
+      let here = false;
+      if (call.callee_id === me && call.status === 'ringing') {
+        if (ms(call.created_at) < ms(ctx.now) - MINUTE) finishCall(ctx, call, 'missed');
+        else {
+          Object.assign(call, { status: 'accepted', answered_at: nowTs(ctx) });
+          here = true;
+        }
+      }
+      return { ...callPayload(ctx.db, call), answered_here: here };
+    }
+    if (p_action === 'decline') {
+      if (call.callee_id === me && call.status === 'ringing') finishCall(ctx, call, 'declined');
+    } else if (p_action === 'cancel' || p_action === 'missed') {
+      if (call.caller_id === me && call.status === 'ringing') finishCall(ctx, call, p_action === 'missed' ? 'missed' : 'cancelled');
+      // The caller hung up just as the call was answered: that ends it for both people.
+      else if (p_action === 'cancel' && call.caller_id === me && call.status === 'accepted') finishCall(ctx, call, 'ended');
+    } else if (p_action === 'end') {
+      if (call.status === 'accepted') finishCall(ctx, call, 'ended');
+      else if (call.status === 'ringing') finishCall(ctx, call, call.caller_id === me ? 'cancelled' : 'declined');
+    } else ctx.refuse('generic', { sentence: `Unknown call action ${p_action}` });
+    return callPayload(ctx.db, call);
   },
   feed_stories: (_a, ctx) =>
     sortBy(

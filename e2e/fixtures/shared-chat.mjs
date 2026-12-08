@@ -15,10 +15,10 @@
 //   hundred unread messages its "99+".
 // - Calls: no call rings at the start of a state. A state rings one by adding its row and sending the database's
 //   `call` broadcast (announce_call, 20261008150000_chat_and_calls.sql) to the person's inbox, as the database does;
-//   the calls a state starts get their answers from `callAnswers()`, a hook that answers start_call and update_call as
-//   the database does (call_payload; update_call of 20261016220000_hang_up_ends_answered_call.sql), with the row it
-//   writes. The call page (lib/call-page.ts) runs in an iframe whose camera and microphone never answer
-//   (`quietMedia`), and the states send what the page would (media, connected, dropped) themselves.
+//   the base fixtures' start_call and update_call answer as the database does (call_payload, base/functions.mjs
+//   callPayload), and `callAnswers()`, a hook, starts the calls a state makes with a known id, or answers busy or
+//   refuses where the state says. The call page (lib/call-page.ts) runs in an iframe whose camera and microphone never
+//   answer (`quietMedia`), and the states send what the page would (media, connected, dropped) themselves.
 // - Time: a state that ends a call (the screen closes 0.6 to 3.5 s later) holds the page's clock just before the
 //   recording moment (lib/harness.mjs RECORD_AFTER_MS) and ends it then, so every run records the words, not the
 //   screen under them; a connected call connects at 15 s, so its timer reads 0:05.
@@ -28,6 +28,7 @@
 import { unreachable } from '../lib/hooks.mjs';
 import { CLOCK, Refusal } from '../fake/server.mjs';
 import { ids as base, people } from './base.mjs';
+import { callPayload as payload } from './base/functions.mjs';
 import { fixtureId } from './ids.mjs';
 
 export const name = 'shared-chat';
@@ -277,75 +278,35 @@ const SIDES = {
 
 // ---------- The server answering calls ----------
 
-// What call_payload() adds to a call row: each person's name as the other sees it, and the role of the person called.
-function payload(db, row) {
-  const link = db.rows('clients').find((c) => c.id === row.chat_id);
-  const profile = (who) => db.rows('profiles').find((p) => p.id === who) ?? {};
-  const nameOf = (who) => {
-    if (who === link.trainer_id) {
-      const p = profile(who);
-      return (p.full_name ?? '').trim() || p.business_name || 'Your trainer';
-    }
-    return [link.first_name, link.last_name].filter(Boolean).join(' ').trim() || profile(who).full_name || 'Client';
-  };
-  return {
-    ...row,
-    callee_role: row.callee_id === link.trainer_id ? 'trainer' : 'client',
-    caller_name: nameOf(row.caller_id),
-    caller_avatar: profile(row.caller_id).avatar_url ?? null,
-    callee_name: nameOf(row.callee_id),
-    callee_avatar: profile(row.callee_id).avatar_url ?? null,
-  };
-}
-
 // The id of the call a state starts or rings.
 export const CALL = id(0x700);
 // A call from the other person that crosses it (older: a smaller id), and the id of a call that is gone.
 const CROSSING = id(0x6ff);
 
-// start_call and update_call as the database answers them, before the base fixtures' handlers (which answer an older
-// shape, e2e/tools/contract.mjs KNOWN): a hook throws a Refusal with status 200 to answer with its body
-// (fake/postgrest.mjs runs `hooks.rpc` first). `start`: 'ringing' (the person called is free), 'busy' (they are on
-// another call), or 'yourself' (the database refuses: a chat with oneself).
+// What the base fixtures' start_call cannot give, as a hook that runs before it (fake/postgrest.mjs runs `hooks.rpc`
+// first; a Refusal with status 200 answers with its body): the call a state starts has a known id (CALL), so its
+// steps can find its row and change it; `start` 'busy' answers that the person called is on another call, and
+// 'yourself' refuses as the database does for a chat with oneself. update_call is the base fixtures'.
 export function callAnswers({ start = 'ringing' } = {}) {
   return {
     rpc(fn, args, req) {
+      if (fn !== 'start_call') return;
       const { db, uid } = req.ctx;
-      if (fn === 'start_call') {
-        if (start === 'yourself') req.ctx.refuse('cantCallYourself', { code: '22023' });
-        const link = db.rows('clients').find((c) => c.id === args.p_chat);
-        const row = {
-          id: CALL,
-          chat_id: args.p_chat,
-          caller_id: uid,
-          callee_id: link.trainer_id === uid ? link.user_id : link.trainer_id,
-          video: Boolean(args.p_video),
-          status: start === 'busy' ? 'busy' : 'ringing',
-          created_at: new Date().toISOString(),
-          answered_at: null,
-          ended_at: start === 'busy' ? new Date().toISOString() : null,
-        };
-        db.rows('calls').push(row);
-        throw new Refusal(200, payload(db, row));
-      }
-      if (fn === 'update_call') {
-        const row = db.rows('calls').find((c) => c.id === args.p_call && (c.caller_id === uid || c.callee_id === uid));
-        if (!row) req.ctx.refuse('generic', { code: '42501', sentence: 'Call not found' });
-        const now = new Date().toISOString();
-        const finish = (status) => Object.assign(row, { status, ended_at: now });
-        const action = args.p_action;
-        let answeredHere = false;
-        if (action === 'accept' && row.callee_id === uid && row.status === 'ringing') {
-          Object.assign(row, { status: 'accepted', answered_at: now });
-          answeredHere = true;
-        } else if (action === 'decline' && row.callee_id === uid && row.status === 'ringing') finish('declined');
-        else if ((action === 'cancel' || action === 'missed') && row.caller_id === uid && row.status === 'ringing') {
-          finish(action === 'missed' ? 'missed' : 'cancelled');
-        } else if (action === 'cancel' && row.caller_id === uid && row.status === 'accepted') finish('ended');
-        else if (action === 'end' && row.status === 'accepted') finish('ended');
-        else if (action === 'end' && row.status === 'ringing') finish(row.caller_id === uid ? 'cancelled' : 'declined');
-        throw new Refusal(200, action === 'accept' ? { ...payload(db, row), answered_here: answeredHere } : payload(db, row));
-      }
+      if (start === 'yourself') req.ctx.refuse('cantCallYourself', { code: '22023' });
+      const link = db.rows('clients').find((c) => c.id === args.p_chat);
+      const row = {
+        id: CALL,
+        chat_id: args.p_chat,
+        caller_id: uid,
+        callee_id: link.trainer_id === uid ? link.user_id : link.trainer_id,
+        video: Boolean(args.p_video),
+        status: start === 'busy' ? 'busy' : 'ringing',
+        created_at: new Date().toISOString(),
+        answered_at: null,
+        ended_at: start === 'busy' ? new Date().toISOString() : null,
+      };
+      db.rows('calls').push(row);
+      throw new Refusal(200, payload(db, row));
     },
   };
 }

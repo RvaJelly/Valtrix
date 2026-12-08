@@ -157,15 +157,16 @@ test('health questions: the server’s English, marked, until the language is na
       text: 'A later question?',
       english: true,
     });
-    // In English, the catalogue's words.
-    assert.deepEqual(inEnglish(() => healthQuestion('dizzy', 'x')), {
-      text: 'In the last 12 months, have you fainted, or lost your balance because you felt dizzy?',
-      english: false,
-    });
+    // In English, the catalogue's words, which are the question the server sent.
+    const dizzy = 'In the last 12 months, have you fainted, or lost your balance because you felt dizzy?';
+    assert.deepEqual(inEnglish(() => healthQuestion('dizzy', dizzy)), { text: dizzy, english: false });
   });
   // English is native: the catalogue's words, and a key this build does not know in the server's English.
-  assert.deepEqual(healthQuestion('pregnant', 'x'), {
-    text: 'Are you pregnant, or have you given birth in the last 6 months?',
+  const pregnant = 'Are you pregnant, or have you given birth in the last 6 months?';
+  assert.deepEqual(healthQuestion('pregnant', pregnant), { text: pregnant, english: false });
+  // A question the server words differently from the catalogue (a later version) shows as the server sent it.
+  assert.deepEqual(healthQuestion('heart', 'Has a doctor said your heart is fine?'), {
+    text: 'Has a doctor said your heart is fine?',
     english: false,
   });
   assert.deepEqual(healthQuestion('a_later_question', 'A later question?'), {

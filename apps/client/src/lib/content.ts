@@ -361,12 +361,16 @@ function healthNative(): boolean {
 }
 
 // The question the database keys `key` (health_questions), in the app's language once the language's health texts
-// are native, and until then in the server's English (`fallback`, the question as the database sent it). A key this
-// build does not know shows the server's English too. The client signs what this shows.
+// are native and the catalogue's English is the very question the server sent (`fallback`, the question as the
+// database sent it); else the server's English: until the language is native, for a key this build does not know, and
+// for a question the server words differently from this build (a later version), which shows as sent, in English too.
+// The client signs what this shows.
 export function healthQuestion(key: string, fallback: string): HealthText {
   const native = healthNative();
   const catalogue = Object.prototype.hasOwnProperty.call(HEALTH_KEYS, key) ? HEALTH_KEYS[key] : undefined;
-  if (native && catalogue) return { text: HEALTH[catalogue](), english: false };
+  if (native && catalogue && inEnglish(() => HEALTH[catalogue]()) === fallback) {
+    return { text: HEALTH[catalogue](), english: false };
+  }
   return { text: fallback, english: locale() !== 'en' };
 }
 

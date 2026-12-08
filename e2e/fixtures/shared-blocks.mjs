@@ -182,11 +182,14 @@ export async function dialogShown(page, s, what) {
   await complain(page, `blocks: no dialog ${what}`);
 }
 
-// The locale the page was opened in: the ?locale= of the address it loaded (lib/harness.mjs stateUrl), which the app
-// keeps when it takes a link out of the address (lib/links.ts); English without one.
+// The locale the page was opened in: the ?locale= of its address (lib/harness.mjs stateUrl), which the app keeps when
+// it takes a link out of the address (lib/links.ts). A signed-out screen's route leaves the query behind, so then the
+// language the page reads in, which the app took from that ?locale= at start (<html lang>, i18n/direction.tsx
+// setDocumentLanguage); English without either. (The page's clock, lib/browser.mjs, leaves no navigation entry to
+// read the first address from.)
 async function pageLocale(page) {
-  const loaded = await page.evaluate(() => performance.getEntriesByType('navigation')[0]?.name ?? window.location.href);
-  return new URL(loaded).searchParams.get('locale') ?? 'en';
+  const { href, lang } = await page.evaluate(() => ({ href: window.location.href, lang: document.documentElement.lang }));
+  return new URL(href).searchParams.get('locale') ?? (lang || 'en');
 }
 
 async function linkDialogsInLanguage(page, s) {
@@ -194,14 +197,16 @@ async function linkDialogsInLanguage(page, s) {
   if (locale === 'en') return;
   const english = linkDialogsInEnglish();
   for (const { message } of s.seen.dialogs) {
-    const words = message.replace(MARKS, '');
+    const words = message.replace(ISOLATES, '');
     const found = english.find((d) => d.pattern.test(words));
     if (found) await complain(page, `blocks: the ${found.key} dialog is in English in ${locale}: ${JSON.stringify(message)}`);
   }
 }
 
-// The directional marks a message may carry (i18n/core/bidi.ts MARKS): the dialog's words are compared without them.
-const MARKS = /[؜‎‏‪-‮⁦-⁩]/g;
+// The isolates a message puts around its arguments in any language (LRI, RLI, FSI and PDI, i18n/core/bidi.ts): the
+// dialog's words are compared without them. Other marks stay: ar-XB's words are English inside RLM, RLO and PDF,
+// which English never has.
+const ISOLATES = /[\u2066-\u2069]/g;
 
 // The dialogs of a link (lib/auth-links.ts) as the web shows them: the title, a blank line and the message
 // (lib/confirm.ts notice and confirm).

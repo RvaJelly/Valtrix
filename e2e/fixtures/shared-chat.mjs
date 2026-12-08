@@ -180,9 +180,9 @@ const nandi = Array.from({ length: 100 }, (_, i) => ({
 const ayesha = [
   { id: rowId(), chat_id: ids.linkAyesha, sender_id: base.ayesha, kind: 'text', body: 'Thanks for today!', created_at: at(13, '10:00:00'), read_at: at(13, '10:30:00') },
   { id: rowId(), chat_id: ids.linkAyesha, sender_id: base.thandi, kind: 'text', body: '🎬 Reel', post_id: base.reel, shared_reel: true, created_at: at(13, '11:00:00') },
-  // Not the shared reel last: in ar-XB the bidi check (e2e/checks/bidi.mjs) would read the list's own words for it,
-  // shared.chat.preview.reel ("🎬 Reel"), as this row's body, a typed value outside an isolate. The words are
-  // checked against the database's in tests/stand-ins.test.ts.
+  // Not the shared reel last, so the screens recorded with these rows stay as they are: the state chat-list-reel
+  // makes a reel a chat's newest message (REEL_LAST). The list's own words for one, shared.chat.preview.reel, are
+  // checked against the database's text in tests/stand-ins.test.ts.
   { id: rowId(), chat_id: ids.linkAyesha, sender_id: base.ayesha, kind: 'text', body: 'Love this one!', created_at: at(13, '11:20:00'), read_at: at(13, '11:30:00') },
 ];
 
@@ -247,6 +247,28 @@ export const tables = {
 export const storage = Object.fromEntries(
   [...naledi, ...zola, ...mpho].filter((m) => m.media_path).map((m) => [`chat/${m.media_path}`, { file: 'story.png' }]),
 );
+
+// A reel the signed-in person shared this morning in the chat of everything else, its newest message (the state
+// chat-list-reel): a text with the database's words for a shared reel (20261008190000_comments_shares_story_likes.sql),
+// so the Chats list draws its own words for it (shared.chat.preview.reel). It is added when the list first asks for
+// the chats (my_chats), so no other state's list changes.
+const REEL_LAST = id(0x800);
+function reelLast(side) {
+  return {
+    rpc(fn, _args, req) {
+      if (fn !== 'my_chats') return;
+      const { db } = req.ctx;
+      if (db.rows('messages').some((m) => m.id === REEL_LAST)) return;
+      db.rows('messages').push(
+        db.withDefaults(
+          'messages',
+          { id: REEL_LAST, chat_id: side.thread.chat, sender_id: side.me, kind: 'text', body: '🎬 Reel', post_id: base.reel, shared_reel: true, created_at: at(16, '08:55:00'), read_at: null },
+          req.ctx,
+        ),
+      );
+    },
+  };
+}
 
 // ---------- The two sides ----------
 
@@ -545,8 +567,8 @@ export function chatStates(app) {
 
   const states = [
     // The chat list (components/chat-list.tsx): every kind of preview, read and sent marks, unread counts and "99+",
-    // the day or time of each chat's last message; a search, a search with nothing found, and a list that could not
-    // load.
+    // the day or time of each chat's last message; a search, a search with nothing found, a list that could not
+    // load, and a chat whose newest message is a shared reel.
     { name: 'chat-list', ...side.list, as: side.as, fixtures },
     {
       name: 'chat-list-search',
@@ -577,6 +599,8 @@ export function chatStates(app) {
       fixtures,
       hooks: { ...unreachable((method, path) => path === '/rest/v1/rpc/my_chats'), expectConsole: [FAILED] },
     },
+    // A chat whose newest message is a shared reel: the list's own words for it.
+    { name: 'chat-list-reel', ...side.list, as: side.as, fixtures, hooks: reelLast(side) },
 
     // A chat (app/(app)/chat/[id].tsx): every kind of call line under its day; everything else a chat shows; a chat
     // with no messages yet; a chat with someone Voltrix has suspended.

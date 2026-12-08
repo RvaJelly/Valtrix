@@ -22,8 +22,26 @@ saves screenshots. It needs Playwright; see the top of the file.
   Notice and the Community Rules come from `apps/client/src/components/legal/legal-content.ts`; the Privacy Policy
   is the app's own `privacy-policy.tsx`, run by the build, showing `PRIVACY` from the same file. That file is
   built by `scripts/legal` (change the text there), and the site follows.
-- **Invite page:** English is in the HTML; other languages are `src/i/l/<code>.json`, listed in
-  `src/i/l/index.json`. A new language needs every key of `en.json` (the build checks).
+- **Invite page:** English is in the HTML; the words are the catalogue `i18n/en/site/invite.json` and its
+  translations (`i18n/tr/<code>/site/invite.json`). `node i18n/tools/build.mjs --site` writes `src/i/l/<code>.json`
+  for English and every language visible on the web, and `src/i/l/index.json`: the languages (English first, then
+  by their own names), the right-to-left ones, and `aliases`, the apps' language-matching rules as a table (so
+  `zh-TW` finds `zh-Hant` and `es-AR` finds Latin American Spanish, never Spain's). These files are generated and
+  committed: change the catalogue, never the files (`--site --check` and `tests/languages.test.mjs` fail if they
+  differ). Today's hand-made `af.json` and `ar.json` stay as they are until Afrikaans and Arabic are visible; then
+  the build writes them from their translations, which were seeded from them. The page picks `?l=` first, then
+  the visitor's languages in order, by the apps' rules (`src/invite.js`, held to `i18n/core/locale.ts` by
+  `tests/languages.test.mjs`), with `index.json`'s alias table, which `build.mjs` hands to the page
+  (`VOLTRIX_SITE.aliases`). The messages quote the client app's labels through `{@key}` references, so a quote
+  matches the app in that language.
+- **Type per script:** `src/site.css` follows the page's language (`<html lang>`) the way the apps do
+  (design-worldwide §6.2): Inter headings where Chakra Petch lacks the letters, Noto Kufi Arabic for Arabic-script
+  headings, Noto Nastaliq Urdu for Urdu, the system's fonts for the other scripts, no uppercase or letter spacing
+  where they would be wrong, and taller lines where a script needs them. The font files are the client app's
+  (`apps/client/public/fonts`, listed in `build.mjs`), each subset with its `unicode-range`, so a browser downloads
+  one only for the letters a page draws.
+- **Support and account deletion:** the steps quote the apps' English labels, and say where each button or icon
+  is, so they help in any language the app is in.
 - **Everything else:** `lib/pages.mjs`.
 
 ## config.json

@@ -331,6 +331,13 @@ export function supportPage(ctx) {
   ${noIphone.length
     ? html`<p>${names(noIphone)} for iPhone ${noIphone.length > 1 ? 'are on their way' : 'is on its way'}.</p>`
     : ''}`;
+  // The apps speak the person's language, but these answers quote the English labels (design-worldwide §9.2): each
+  // says where to find the button or icon, and that the labels are English.
+  const labelsInEnglish =
+    'We quote the app’s labels as they read in English: in another language, look for the same icon in the same place.';
+  const home =
+    'Home is the first tab, the house, in the bar at the bottom of the screen (on a computer, the first item down the side).';
+  const whereToTap = `${home} Settings is the gear in the top corner of Home (top right, or top left in a right-to-left language), and Delete account is the red row with a bin at the very bottom of Settings. ${labelsInEnglish}`;
   const faq = [
     [
       'My trainer invited me. How do I connect?',
@@ -341,20 +348,23 @@ export function supportPage(ctx) {
         <p>
           If your trainer added you with your email address, sign up with that address and their invite shows up on Home
           for you to accept.
-        </p>`,
+        </p>
+        <p class="small muted">${home} “I have an invite code” is the button with a key on it. ${labelsInEnglish}</p>`,
     ],
     onPlay.length || apkOnly.length ? ['How do I get the apps on Android?', android] : null,
     ['Is there an iPhone app?', iphone],
     [
       'I forgot my password',
-      html`<p>On the sign-in screen, tap “Forgot password?” and follow the steps in the email we send you.</p>`,
+      html`<p>On the sign-in screen, tap “Forgot password?” and follow the steps in the email we send you.</p>
+        <p class="small muted">“Forgot password?” is the link just under the password box. ${labelsInEnglish}</p>`,
     ],
     [
       'How do I delete my account?',
       html`<p>
-        In the app, tap Settings (the gear at the top of Home), then Delete account at the bottom. Our
-        <a href="/delete-account">Delete your account</a> page explains what is deleted and what we keep.
-      </p>`,
+          In the app, tap Settings (the gear at the top of Home), then Delete account at the bottom. Our
+          <a href="/delete-account">Delete your account</a> page explains what is deleted and what we keep.
+        </p>
+        <p class="small muted">${whereToTap}</p>`,
     ],
   ].filter(Boolean);
   const main = html`${pageHead('Help', 'Support', 'We’re here to help with Voltrix and Voltrix Coach.')}
@@ -418,6 +428,14 @@ export function deletePage(ctx) {
       <li>Scroll to the bottom and tap Delete account.</li>
       <li>Tap Delete account again to confirm. Your account is deleted straight away.</li>
     </ol>`;
+  // The apps speak the person's language, but the steps quote the English labels (design-worldwide §9.2): this says
+  // where each one is, and that the labels are English.
+  const whereToTap = html`<p class="small muted">
+    Home is the first tab, the house, in the bar at the bottom of the screen (on a computer, the first item down the
+    side). Settings is the gear in the top corner of Home (top right, or top left in a right-to-left language), and
+    Delete account is the red row with a bin at the very bottom of Settings. We quote the app’s labels as they read in
+    English: in another language, look for the same icon in the same place.
+  </p>`;
   const byEmail = business.email
     ? html`<p>
           Email <a href="mailto:${business.email}?subject=Delete%20my%20Voltrix%20account">${business.email}</a> from
@@ -450,9 +468,10 @@ export function deletePage(ctx) {
             </p>
           </div>
         </div>
+        ${whereToTap}
         <p class="small muted">
           Can’t reach Home yet? If the app is showing our Terms, or in Voltrix Coach the set-up or plan screen, tap
-          Delete account under Sign out.
+          Delete account, the red link just under Sign out.
         </p>
       </section>
 
@@ -542,7 +561,7 @@ ${html`<header class="invite-top">
     <label class="lang-pick" id="lang-pick" hidden
       >${icon('globe')}<span class="sr-only" data-t="language">${t('language')}</span
       ><select id="lang">
-        ${ctx.languages.map((l) => html`<option value="${l.code}" lang="${l.code}">${l.name}</option>`)}</select
+        ${ctx.languages.map((l) => html`<option value="${l.code}" lang="${l.code}" dir="auto">${l.name}</option>`)}</select
       >${icon('chevron', 'icon chevron-down')}</label
     >
   </header>

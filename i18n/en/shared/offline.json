@@ -1,0 +1,25 @@
+{
+  "title": {
+    "text": "No connection",
+    "note": "Heading of the page the web app shows when it is opened with no internet connection.",
+    "fit": "header"
+  },
+  "body": {
+    "text": "{app, select, coach {Voltrix Coach} other {Voltrix}} couldn’t reach the internet. Check your Wi-Fi or mobile data, then try again.",
+    "args": {
+      "app": {
+        "code": [
+          "coach",
+          "client"
+        ]
+      }
+    },
+    "note": "Under that heading. The app’s name stays as it is. Wi-Fi and mobile data are the phone’s or computer’s ways to reach the internet.",
+    "fit": "body"
+  },
+  "button": {
+    "text": "Try again",
+    "note": "Button on that page: loads the app again.",
+    "fit": "button"
+  }
+}

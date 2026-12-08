@@ -1,0 +1,14 @@
+{
+  "client": {
+    "text": "Welcome to the first release of Voltrix. Everything you do with your personal trainer is now in one calm app: follow your plan set by set, see and book your sessions, keep your food diary and watch your progress add up. Thank you for being one of the first.",
+    "note": "The client app’s release notes on Google Play (“What’s new”), at most 500 characters.",
+    "fit": "long",
+    "max": 500
+  },
+  "coach": {
+    "text": "Welcome to the first release of Voltrix Coach. Your clients, programs, calendar, bookings, money records and chats, together in one calm place, so you can coach more and do less admin. Thank you for being one of the first trainers on Voltrix.",
+    "note": "The trainer app’s release notes on Google Play (“What’s new”), at most 500 characters. It speaks to personal trainers.",
+    "fit": "long",
+    "max": 500
+  }
+}

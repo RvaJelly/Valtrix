@@ -44,7 +44,22 @@ import { isDir, listFiles, parseJsonStrict, posix, textHash } from './util.mjs';
 export const USED_NAMESPACES = ['shared', 'coach', 'client', 'language', 'errors.app', 'format.app'];
 
 // Digits allowed in English text (DESIGN 4.4: every other number is an argument).
-export const DIGIT_ALLOW = ['12-hour', '24-hour', '24/7', '2FA', '0–9', '0-9', '1:1'];
+export const DIGIT_ALLOW = [
+  '12-hour',
+  '24-hour',
+  '24/7',
+  '2FA',
+  '0–9',
+  '0-9',
+  '1:1',
+  // The invite page and the store descriptions (DESIGN Appendix C): texts with no arguments, whose numbers
+  // store/check.mjs ties to the apps.
+  '30 days',
+  '18 or older',
+  '50 built-in',
+  '12 weeks',
+  '12 currencies',
+];
 
 const SHOWN = new Set(['text', 'number', 'date', 'time', 'relative', 'pound']);
 const LOCALE_FIELDS = ['code', 'english', 'own', 'script', 'dir', 'wave', 'polite', 'pseudo', 'formatsFrom', 'pluralFrom', 'fonts'];

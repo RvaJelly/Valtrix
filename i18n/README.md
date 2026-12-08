@@ -65,7 +65,7 @@ gender is unknown: use a construction that does not show it." (DESIGN 1.9; `tran
 |---|---|
 | `--app coach`, `--app client` | `apps/<app>/src/i18n/generated/` (each app's `npm run i18n` and `postinstall` run this) |
 | `--functions` | `supabase/functions/_shared/i18n/` |
-| `--site`, `--store`, `--native` | what `tools/lib/targets/<target>.mjs` writes; `skipped: <target>` until W1 adds them |
+| `--site`, `--store`, `--native` | `site/src/i/l/` (the invite page's words and `index.json`), `store/listings/` and `store/whats-new/` (Google Play, languages other than English), both apps' `config/locales/` (permission texts); each writes visible languages only (`tools/lib/targets/<target>.mjs`) |
 | `--memory [--locale <code>]` | translation memory: fills missing and stale messages from identical English already translated in the same language, `by: "memory"` (DESIGN 13.4) |
 
 `--check` compares with what is on disk and exits 1 on any difference, writing nothing. `--out <dir>` writes under

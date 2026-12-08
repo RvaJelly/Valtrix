@@ -12,9 +12,13 @@ import { execFile } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fingerprint, playLanguage, readNotes } from '../play-publish.mjs';
+import { PLAY_LANGUAGES, fingerprint, playLanguage, readListings, readNotes } from '../play-publish.mjs';
+import { loadAll } from '../../i18n/tools/lib/catalog.mjs';
+import { Compiler } from '../../i18n/tools/lib/compile.mjs';
+import { listing, notes } from '../../i18n/tools/lib/targets/store.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
+const REPO = join(here, '..', '..');
 const SCRIPT = join(here, '..', 'play-publish.mjs');
 const PKG = 'com.voltrix.client';
 const TITLE = 'Voltrix: Personal Training';
@@ -34,6 +38,12 @@ function fakePlay() {
     bundles: [{ versionCode: 1003 }],
     apks: [{ versionCode: 7 }],
     defaultLanguage: 'en-GB',
+    // The listings Play has, by Play language: the default language's, typed into Play Console, and German, with a
+    // promo video set there. A committed edit adds what it sent.
+    listings: {
+      'en-GB': { language: 'en-GB', ...play(TITLE, 'Client en') },
+      'de-DE': { language: 'de-DE', ...play('Voltrix (de, by hand)', 'By hand'), video: 'https://example.com/v' },
+    },
     nextUploadCode: 1010,
     edits: new Map(),
     deleted: [],
@@ -81,7 +91,7 @@ function fakePlay() {
 
     if (req.method === 'POST' && rest === '/edits') {
       const id = 'edit-' + (state.edits.size + 1);
-      state.edits.set(id, { tracks: {}, bundles: [], open: true });
+      state.edits.set(id, { tracks: {}, bundles: [], listings: {}, has: structuredClone(state.listings), open: true });
       return send(res, 200, { id, expiryTimeSeconds: '9999999999' });
     }
     const e = rest.match(/^\/edits\/([^/:]+)(.*)$/);
@@ -117,6 +127,23 @@ function fakePlay() {
         edit.tracks[t[1]] = track;
         return send(res, 200, track);
       }
+      if (req.method === 'GET' && sub === '/listings')
+        return send(res, 200, { kind: 'androidpublisher#listingsListResponse', listings: Object.values(edit.has) });
+      const l = sub.match(/^\/listings\/([^/]+)$/);
+      if ((req.method === 'PATCH' || req.method === 'PUT') && l) {
+        const language = decodeURIComponent(l[1]);
+        const sent = JSON.parse(body.toString());
+        if (sent.language !== language) return error(res, 400, 'The language in the body is not the one in the path.');
+        // Whether PATCH creates a listing is not documented, so the fake takes the stricter reading: PATCH changes a
+        // listing Play has (the fields sent only), PUT creates or replaces one.
+        if (req.method === 'PATCH' && !edit.has[language]) return error(res, 404, `No listing for language ${language}.`);
+        const listing = req.method === 'PATCH' ? { ...edit.has[language], ...sent } : sent;
+        for (const [field, max] of Object.entries({ title: 30, shortDescription: 80, fullDescription: 4000 }))
+          if (Array.from(listing[field] ?? '').length > max) return error(res, 400, `The ${field} is too long.`);
+        edit.has[language] = listing;
+        edit.listings[language] = listing;
+        return send(res, 200, listing);
+      }
       if (req.method === 'POST' && sub === ':commit') {
         const statuses = Object.values(edit.tracks).flatMap((track) => track.releases.map((r) => r.status));
         if (state.draftApp && state.draftRuleAt === 'commit' && statuses.some((s) => s !== 'draft'))
@@ -128,7 +155,8 @@ function fakePlay() {
             'Changes cannot be sent for review automatically. Please set the query parameter changesNotSentForReview to true.',
           );
         edit.open = false;
-        state.committed.push({ id, tracks: edit.tracks, bundles: edit.bundles });
+        Object.assign(state.listings, edit.listings);
+        state.committed.push({ id, tracks: edit.tracks, bundles: edit.bundles, listings: edit.listings });
         return send(res, 200, { id });
       }
     }
@@ -210,6 +238,37 @@ function workDir() {
   writeFileSync(join(dir, 'app-release.aab'), randomBytes(2048));
   return dir;
 }
+
+// A listing file in the layout of store/listings/<code>.json: en.json holds the apps' English Play titles, which is
+// how upload finds the app; another language's titles are its own.
+const play = (title, words) => ({ title, shortDescription: `${words}, short.`, fullDescription: `${words}, in full.` });
+function writeListing(dir, code, edit) {
+  const listing = {
+    locale: code,
+    apps: {
+      client: { play: play(code === 'en' ? TITLE : `Voltrix (${code})`, `Client ${code}`) },
+      coach: { play: play(code === 'en' ? 'Voltrix Coach' : `Voltrix Coach (${code})`, `Coach ${code}`) },
+    },
+  };
+  edit?.(listing);
+  mkdirSync(join(dir, 'listings'), { recursive: true });
+  writeFileSync(join(dir, 'listings', `${code}.json`), `${JSON.stringify(listing, null, 2)}\n`);
+}
+
+const uploadArgs = (dir, title = TITLE, ...more) => [
+  'upload',
+  '--package',
+  PKG,
+  '--aab',
+  join(dir, 'app-release.aab'),
+  '--notes',
+  join(dir, 'whats-new'),
+  '--title',
+  title,
+  ...more,
+];
+
+const callsOf = (state) => state.calls.filter((c) => c.path !== '/token').map((c) => `${c.method} ${c.path.split(PKG)[1]}`);
 
 // ---------- Tests ----------
 
@@ -476,6 +535,160 @@ test('upload: a wrong version code or bad notes stop it, and the edit is thrown 
   }
 });
 
+test('upload: the listing in each other language goes in the same edit, never the default language', async () => {
+  const { state, server, root } = await fakePlay();
+  const dir = workDir();
+  try {
+    for (const code of ['en', 'de', 'af']) writeListing(dir, code);
+    // The listings folder beside --notes, as store/listings is beside store/whats-new.
+    let result = await run(root, uploadArgs(dir));
+    assert.equal(result.code, 0, result.stderr);
+    // Play has no Afrikaans listing yet, so it is created (PUT); German is patched, and the promo video set in Play
+    // Console stays.
+    assert.deepEqual(state.committed[0].listings, {
+      af: { language: 'af', ...play('Voltrix (af)', 'Client af') },
+      'de-DE': { language: 'de-DE', ...play('Voltrix (de)', 'Client de'), video: 'https://example.com/v' },
+    });
+    assert.match(result.stderr, /Store listings: af, de-DE\./);
+    assert.deepEqual(callsOf(state), [
+      'POST /edits',
+      'GET /edits/edit-1/details',
+      'POST /edits/edit-1/bundles',
+      'GET /edits/edit-1/listings',
+      'PUT /edits/edit-1/listings/af',
+      'PATCH /edits/edit-1/listings/de-DE',
+      'PUT /edits/edit-1/tracks/internal',
+      'POST /edits/edit-1:commit',
+    ]);
+    // The release notes still go with the release, as before.
+    assert.equal(state.committed[0].tracks.internal.releases[0].releaseNotes.length, 2);
+    assertNoSecrets(result);
+
+    // The coach app finds its own listing in the same files (the fake has one app, so Afrikaans is there now).
+    state.calls.length = 0;
+    result = await run(root, uploadArgs(dir, 'Voltrix Coach'));
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(state.committed[1].listings['de-DE'], {
+      language: 'de-DE',
+      ...play('Voltrix Coach (de)', 'Coach de'),
+      video: 'https://example.com/v',
+    });
+    assert.deepEqual(
+      callsOf(state).filter((c) => c.includes('/listings')),
+      ['GET /edits/edit-2/listings', 'PATCH /edits/edit-2/listings/af', 'PATCH /edits/edit-2/listings/de-DE'],
+    );
+
+    // An app whose default language is German: that listing is the one typed into Play Console, so it isn't sent.
+    state.defaultLanguage = 'de-DE';
+    result = await run(root, uploadArgs(dir));
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(Object.keys(state.committed[2].listings), ['af']);
+    assert.match(result.stderr, /Store listings: af\./);
+
+    // --listings names the folder itself.
+    const elsewhere = join(dir, 'elsewhere');
+    writeListing(elsewhere, 'en');
+    writeListing(elsewhere, 'fr');
+    result = await run(root, uploadArgs(dir, TITLE, '--listings', join(elsewhere, 'listings')));
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(Object.keys(state.committed[3].listings), ['fr-FR']);
+    assert.ok(callsOf(state).includes('PUT /edits/edit-4/listings/fr-FR'), 'a new language is created');
+    assert.equal(state.deleted.length, 0);
+  } finally {
+    server.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('upload: a listing Play would refuse stops it before an edit is opened', async () => {
+  const { state, server, root } = await fakePlay();
+  const dir = workDir();
+  try {
+    const cases = [
+      [() => writeListing(dir, 'xx'), /listings\/xx\.json: Google Play has no listing language for "xx"/],
+      // A Voltrix language Play has no listing language for (build.mjs --store never writes one).
+      [() => writeListing(dir, 'nso'), /listings\/nso\.json: Google Play has no listing language for "nso"/],
+      [
+        () => writeListing(dir, 'de', (v) => (v.apps.client.play.title = 'x'.repeat(31))),
+        /the title of Voltrix: Personal Training is longer than Play allows \(30\)/,
+      ],
+      [
+        () => writeListing(dir, 'de', (v) => (v.apps.client.play.fullDescription = 'x'.repeat(4001))),
+        /the fullDescription of Voltrix: Personal Training is longer than Play allows \(4000\)/,
+      ],
+      [() => writeListing(dir, 'de', (v) => (v.apps.client.play.shortDescription = ' ')), /de\.json: client has no shortDescription/],
+      [() => writeListing(dir, 'de', (v) => delete v.apps.client), /de\.json has no Play listing for Voltrix: Personal Training/],
+      [() => writeFileSync(join(dir, 'listings', 'de.json'), '{"oops'), /de\.json is not valid JSON/],
+      [
+        () => writeListing(dir, 'en', (v) => (v.apps.client.play.title = 'Voltrix')),
+        /en\.json has no app whose Play title is Voltrix: Personal Training/,
+      ],
+      [() => rmSync(join(dir, 'listings', 'en.json')), /listings\/en\.json is missing/],
+    ];
+    for (const [plant, message] of cases) {
+      rmSync(join(dir, 'listings'), { recursive: true, force: true });
+      writeListing(dir, 'en');
+      plant();
+      const result = await run(root, uploadArgs(dir));
+      assert.equal(result.code, 1, String(message));
+      assert.match(result.stderr, message);
+      assertNoSecrets(result);
+    }
+    // Nothing reached Play: no edit was opened, so none is left behind.
+    assert.equal(state.edits.size, 0);
+    assert.equal(state.committed.length, 0);
+    // Play counts characters, not bytes or UTF-16 units: 30 letters fit whatever their script.
+    rmSync(join(dir, 'listings'), { recursive: true, force: true });
+    writeListing(dir, 'en');
+    writeListing(dir, 'de', (v) => (v.apps.client.play.title = 'Ü'.repeat(15) + '𝐕'.repeat(15)));
+    const result = await run(root, uploadArgs(dir));
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(state.committed[0].listings['de-DE'].title, 'Ü'.repeat(15) + '𝐕'.repeat(15));
+  } finally {
+    server.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('what node i18n/tools/build.mjs --store writes is what upload reads, in every language Play takes', () => {
+  const catalog = loadAll(join(REPO, 'i18n'));
+  const ctx = {
+    catalog,
+    compiler: new Compiler(catalog.en, catalog.tr),
+    fail: (message) => {
+      throw new Error(message);
+    },
+  };
+  const dir = mkdtempSync(join(tmpdir(), 'play-store-'));
+  try {
+    mkdirSync(join(dir, 'listings'));
+    mkdirSync(join(dir, 'whats-new'));
+    const en = readFileSync(join(REPO, 'store', 'listings', 'en.json'), 'utf8');
+    writeFileSync(join(dir, 'listings', 'en.json'), en);
+    writeFileSync(join(dir, 'whats-new', 'en.txt'), readFileSync(join(REPO, 'store', 'whats-new', 'en.txt'), 'utf8'));
+    const codes = Object.keys(PLAY_LANGUAGES).sort();
+    const written = new Map(codes.map((code) => [code, listing(ctx, code)]));
+    for (const code of codes) {
+      writeFileSync(join(dir, 'listings', `${code}.json`), `${JSON.stringify(written.get(code), null, 2)}\n`);
+      writeFileSync(join(dir, 'whats-new', `${code}.txt`), notes(ctx, code));
+    }
+    for (const [app, { play: english }] of Object.entries(JSON.parse(en).apps)) {
+      const byLanguage = (a, b) => (a.language < b.language ? -1 : 1);
+      const listings = readListings(join(dir, 'listings'), english.title);
+      assert.deepEqual(
+        listings.sort(byLanguage),
+        codes.map((code) => ({ language: PLAY_LANGUAGES[code], ...written.get(code).apps[app].play })).sort(byLanguage),
+        app,
+      );
+      const releaseNotes = readNotes(join(dir, 'whats-new'), english.title, 'en-US');
+      assert.deepEqual(releaseNotes.map((n) => n.language).sort(), ['en-US', ...codes.map((c) => PLAY_LANGUAGES[c])].sort(), app);
+      for (const n of releaseNotes) assert.ok(n.text.length > 0, `${app} ${n.language}`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('universal-apk waits for Play, then saves the Play-signed APK', async () => {
   const { state, server, root } = await fakePlay();
   const dir = workDir();
@@ -522,7 +735,18 @@ test('helpers: fingerprints, languages, notes', () => {
   assert.equal(playLanguage('en', 'af'), 'en-US');
   assert.equal(playLanguage('de'), 'de-DE');
   assert.equal(playLanguage('zu'), 'zu');
+  assert.equal(playLanguage('zh-Hant'), 'zh-TW');
+  assert.equal(playLanguage('nso'), null);
+  assert.equal(playLanguage('xx'), null);
+  // Every language Play takes is a Voltrix language other than English, each with a Play language of its own.
+  const voltrix = JSON.parse(readFileSync(join(REPO, 'i18n', 'locales.json'), 'utf8'))
+    .filter((l) => !l.pseudo)
+    .map((l) => l.code);
+  for (const code of Object.keys(PLAY_LANGUAGES)) assert.ok(voltrix.includes(code) && code !== 'en', code);
+  assert.equal(new Set(Object.values(PLAY_LANGUAGES)).size, Object.keys(PLAY_LANGUAGES).length);
   assert.deepEqual(readNotes(undefined, TITLE), []);
+  assert.deepEqual(readListings(undefined, TITLE), []);
+  assert.deepEqual(readListings(join(tmpdir(), 'no-such-folder-' + randomBytes(4).toString('hex')), TITLE), []);
   // The real release notes in the repository have a block for each app.
   const repoNotes = join(here, '..', '..', 'store', 'whats-new');
   for (const title of [TITLE, 'Voltrix Coach']) assert.equal(readNotes(repoNotes, title, 'en-US')[0].language, 'en-US');

@@ -39,31 +39,79 @@
     return code.slice(0, 4) + '-' + code.slice(4);
   }
 
-  // A language tag against the site's languages: exactly first, then by its base language ("af-ZA" -> "af").
-  function matchLanguage(tag, codes) {
-    var t = String(tag || '').toLowerCase();
-    if (!/^[a-z]{2,3}(-[a-z0-9]{1,8})*$/.test(t)) return null;
-    var i;
-    for (i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === t) return codes[i];
-    var base = t.split('-')[0];
-    for (i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === base) return codes[i];
-    return null;
+  // A language tag's first parts, read as the apps read them (parseTag in i18n/core/locale.ts): BCP 47, a POSIX
+  // locale ("en_ZA.UTF-8") or Android's "en-rZA"; an extension (-u-, -x-) ends the part used.
+  function parseTag(input) {
+    if (typeof input !== 'string') return null;
+    var s = input.replace(/^\s+|\s+$/g, '');
+    var dot = s.search(/[.@]/);
+    if (dot >= 0) s = s.slice(0, dot);
+    s = s.replace(/_/g, '-');
+    if (s === '' || s === 'C' || s === 'POSIX' || s === 'und' || s === '*') return null;
+    var parts = s.split('-');
+    var language = parts[0].toLowerCase();
+    if (!/^[a-z]{2,3}$/.test(language)) return null;
+    var script = '';
+    var region = '';
+    for (var i = 1; i < parts.length; i++) {
+      var p = parts[i];
+      if (p.length === 1) break;
+      if (/^r[A-Za-z]{2}$/.test(p) && i === 1) p = p.slice(1);
+      if (script === '' && region === '' && /^[A-Za-z]{4}$/.test(p))
+        script = p.charAt(0).toUpperCase() + p.slice(1).toLowerCase();
+      else if (region === '' && /^(?:[A-Za-z]{2}|[0-9]{3})$/.test(p)) region = p.toUpperCase();
+    }
+    return { language: language, script: script, region: region };
+  }
+
+  function has(list, code) {
+    for (var i = 0; i < list.length; i++) if (list[i] === code) return true;
+    return false;
+  }
+
+  // A language tag against the site's languages, by the apps' rules (matchLocale in i18n/core/locale.ts): the
+  // exact tag, then language and script; then index.json's `aliases`, the table of the rules for languages that
+  // come in variants and for old or merged codes ("zh-TW" -> "zh-Hant", "pt-AO" -> "pt-PT", "iw" -> "he"); then the
+  // language alone ("af-ZA" -> "af"). A tag the table names means that language or nothing: "es-AR" is Latin
+  // American Spanish or the next language the visitor reads, never Spain's.
+  function matchLanguage(tag, codes, aliases) {
+    var t = parseTag(tag);
+    if (!t) return null;
+    var table = aliases || {};
+    var withScript = t.script ? t.language + '-' + t.script : '';
+    var exact = t.language + (t.script ? '-' + t.script : '') + (t.region ? '-' + t.region : '');
+    if (has(codes, exact)) return exact;
+    if (withScript && has(codes, withScript)) return withScript;
+    var keys = [exact, withScript, t.region ? t.language + '-' + t.region : '', t.language];
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      if (!key || !Object.prototype.hasOwnProperty.call(table, key)) continue;
+      var target = String(table[key]);
+      // "zh-Latn" is no Chinese Voltrix has: a target in another script is no match.
+      var targetScript = /^[a-z]{2,3}-([A-Z][a-z]{3})$/.exec(target);
+      if (t.script && targetScript && targetScript[1] !== t.script) return null;
+      return has(codes, target) ? target : null;
+    }
+    return has(codes, t.language) ? t.language : null;
   }
 
   // ?l= in the link (the trainer's message language) wins; else the visitor's own languages, in their order;
   // else English. `explicit` says the language was asked for, so it goes on to the app.
-  function pickLanguage(param, wanted, codes) {
-    var fromLink = param ? matchLanguage(param, codes) : null;
+  function pickLanguage(param, wanted, codes, aliases) {
+    var fromLink = param ? matchLanguage(param, codes, aliases) : null;
     if (fromLink) return { lang: fromLink, explicit: true };
     for (var i = 0; i < (wanted || []).length; i++) {
-      var m = matchLanguage(wanted[i], codes);
+      var m = matchLanguage(wanted[i], codes, aliases);
       if (m) return { lang: m, explicit: false };
     }
     return { lang: 'en', explicit: false };
   }
 
+  // index.json's `rtl` lists the site's codes ("ar", "ckb", ...): the code itself, else its language.
   function isRtl(lang, rtl) {
-    return (rtl || []).indexOf(String(lang).split('-')[0]) >= 0;
+    var list = rtl || [];
+    var code = String(lang);
+    return has(list, code) || has(list, code.split('-')[0]);
   }
 
   // The Play Store hands the referrer to the app once, after the install (the Install Referrer API).
@@ -76,6 +124,7 @@
     normalise: normalise,
     codeFromPath: codeFromPath,
     shown: shown,
+    parseTag: parseTag,
     matchLanguage: matchLanguage,
     pickLanguage: pickLanguage,
     isRtl: isRtl,
@@ -93,6 +142,9 @@
   var LANGS = SITE.languages || [{ code: 'en', name: 'English' }];
   var CODES = [];
   for (var li = 0; li < LANGS.length; li++) CODES.push(LANGS[li].code);
+  // index.json's alias table, handed over by the build with the language list (site/tests/languages.test.mjs checks
+  // that it is). Without it, exact codes and languages would still match.
+  var ALIASES = SITE.aliases && typeof SITE.aliases === 'object' ? SITE.aliases : {};
   var EN = SITE.en || {};
 
   var root = document.documentElement;
@@ -385,10 +437,10 @@
       $('lang-pick').hidden = false;
     }
     var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
-    var choice = pickLanguage(param('l'), wanted, CODES);
     // The English page, buttons and all, is ready underneath: if another language is slow to arrive, the
     // page shows in English after a moment, and changes language when it comes.
     draw();
+    var choice = pickLanguage(param('l'), wanted, CODES, ALIASES);
     setLanguage(choice.lang, choice.explicit);
   }
 

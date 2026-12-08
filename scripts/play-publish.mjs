@@ -9,10 +9,13 @@
 //     have yet is no error: it gets the floor and "onPlay": false, because Google Play takes an app's very first
 //     bundle only by hand, in Play Console (store/PIPELINE.md, step 5).
 //   node scripts/play-publish.mjs upload --package com.voltrix.client --aab app-release.aab --track internal
-//       --notes store/whats-new --title "Voltrix: Personal Training" [--version-code 1042] [--release-name 1.0.0]
+//       --notes store/whats-new --title "Voltrix: Personal Training" [--listings store/listings] [--version-code 1042]
+//       [--release-name 1.0.0]
 //     Uploads the bundle to the track and commits it, with the release notes from store/whats-new/<language>.txt
-//     (the block headed [<title>]). While the app has never been published, Play takes only draft releases, so a
-//     release Play refuses for that reason is sent again as a draft. Prints {"versionCode", "track", "status"}.
+//     (the block headed [<title>]) and, in the same edit, the store listing in each other language from
+//     store/listings/<language>.json (--listings, else the listings folder beside --notes). While the app has never
+//     been published, Play takes only draft releases, so a release Play refuses for that reason is sent again as a
+//     draft. Prints {"versionCode", "track", "status"}.
 //   node scripts/play-publish.mjs universal-apk --package com.voltrix.client --version-code 1042 --out voltrix.apk
 //     Waits for Play to make the universal APK of that version (signed with Play's app signing key) and saves it.
 //     Prints {"file", "certificateSha256"}.
@@ -21,7 +24,7 @@
 // command against a fake Play API.
 import { createSign } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const SCOPE = 'https://www.googleapis.com/auth/androidpublisher';
@@ -30,32 +33,83 @@ const ROOT = (process.env.PLAY_API_ROOT || 'https://androidpublisher.googleapis.
 const RETRY_MS = Number(process.env.PLAY_RETRY_MS || 2000);
 const POLL_MS = Number(process.env.PLAY_POLL_MS || 30000);
 const NOTES_MAX = 500;
+// Play's limits for a listing, in characters.
+export const LISTING_MAX = { title: 30, shortDescription: 80, fullDescription: 4000 };
 
-// Play's names for languages whose store code isn't the plain language code. English follows the app's default
+// Google Play's listing language for each Voltrix language Play takes, by its code in i18n/locales.json (from Play
+// Console's list of listing languages; not checked against the API here). A language missing from this list gets no
+// listing or release notes on Play, and build.mjs --store writes none for it. English follows the app's default
 // language on Play (en-US or en-GB, whichever Ryan picked when creating the app).
-const PLAY_LANGUAGES = {
+export const PLAY_LANGUAGES = {
+  af: 'af',
+  am: 'am',
+  ar: 'ar',
+  az: 'az-AZ',
+  bg: 'bg',
+  bn: 'bn-BD',
+  ca: 'ca',
+  cs: 'cs-CZ',
+  da: 'da-DK',
   de: 'de-DE',
+  el: 'el-GR',
   es: 'es-ES',
+  'es-419': 'es-419',
+  et: 'et',
+  eu: 'eu-ES',
+  fa: 'fa',
+  fi: 'fi-FI',
+  fil: 'fil',
   fr: 'fr-FR',
+  gl: 'gl-ES',
+  gu: 'gu',
+  he: 'iw-IL',
+  hi: 'hi-IN',
+  hr: 'hr',
+  hu: 'hu-HU',
+  hy: 'hy-AM',
+  id: 'id',
+  is: 'is-IS',
   it: 'it-IT',
   ja: 'ja-JP',
+  ka: 'ka-GE',
+  kk: 'kk',
+  km: 'km-KH',
+  kn: 'kn-IN',
   ko: 'ko-KR',
-  nl: 'nl-NL',
-  pl: 'pl-PL',
-  pt: 'pt-PT',
-  ru: 'ru-RU',
-  sv: 'sv-SE',
-  tr: 'tr-TR',
-  zh: 'zh-CN',
-  he: 'iw-IL',
-  da: 'da-DK',
-  fi: 'fi-FI',
-  el: 'el-GR',
-  hu: 'hu-HU',
-  cs: 'cs-CZ',
-  no: 'no-NO',
+  lt: 'lt',
+  lv: 'lv',
+  mk: 'mk-MK',
+  ml: 'ml-IN',
+  mn: 'mn-MN',
+  mr: 'mr-IN',
+  ms: 'ms',
+  my: 'my-MM',
   nb: 'no-NO',
-  hi: 'hi-IN',
+  ne: 'ne-NP',
+  nl: 'nl-NL',
+  pa: 'pa',
+  pl: 'pl-PL',
+  'pt-BR': 'pt-BR',
+  'pt-PT': 'pt-PT',
+  ro: 'ro',
+  ru: 'ru-RU',
+  si: 'si-LK',
+  sk: 'sk',
+  sl: 'sl',
+  sq: 'sq',
+  sr: 'sr',
+  sv: 'sv-SE',
+  sw: 'sw',
+  ta: 'ta-IN',
+  te: 'te-IN',
+  th: 'th',
+  tr: 'tr-TR',
+  uk: 'uk',
+  ur: 'ur',
+  vi: 'vi',
+  'zh-Hans': 'zh-CN',
+  'zh-Hant': 'zh-TW',
+  zu: 'zu',
 };
 
 export class PlayError extends Error {
@@ -173,6 +227,13 @@ export function playClient(token, pkg) {
     uploadBundle: (edit, bytes) =>
       call('POST', `/edits/${edit}/bundles`, { upload: bytes, query: { uploadType: 'media' } }),
     updateTrack: (edit, track, body) => call('PUT', `/edits/${edit}/tracks/${track}`, { body }),
+    listings: (edit) => call('GET', `/edits/${edit}/listings`),
+    // A listing Play has: PATCH changes only the fields sent, so a promo video set in Play Console stays.
+    patchListing: (edit, language, body) =>
+      call('PATCH', `/edits/${edit}/listings/${encodeURIComponent(language)}`, { body }),
+    // A language Play has no listing for yet: Google documents only update (PUT) as creating a listing.
+    putListing: (edit, language, body) =>
+      call('PUT', `/edits/${edit}/listings/${encodeURIComponent(language)}`, { body }),
     commit: (edit, notForReview) =>
       call('POST', `/edits/${edit}:commit`, notForReview ? { query: { changesNotSentForReview: true } } : {}),
     generatedApks: (versionCode) => call('GET', `/generatedApks/${versionCode}`),
@@ -250,20 +311,76 @@ export function readNotes(dir, title, defaultLanguage) {
       throw new PlayError(
         `The release notes in ${dir}/${file} for ${title} are longer than Play allows (${NOTES_MAX}).`,
       );
-    notes.push({ language: playLanguage(code, defaultLanguage), text: body });
+    notes.push({ language: playLanguageOf(dir, file, code, defaultLanguage), text: body });
   }
   return notes;
 }
 
+// Play's language for a Voltrix language code, or null when Play has no listing language for it.
 export function playLanguage(code, defaultLanguage = 'en-US') {
   if (code === 'en') return /^en-/.test(defaultLanguage) ? defaultLanguage : 'en-US';
-  return PLAY_LANGUAGES[code] ?? code;
+  return Object.hasOwn(PLAY_LANGUAGES, code) ? PLAY_LANGUAGES[code] : null;
+}
+
+function playLanguageOf(dir, file, code, defaultLanguage) {
+  const language = playLanguage(code, defaultLanguage);
+  if (!language)
+    throw new PlayError(`${dir}/${file}: Google Play has no listing language for "${code}" (PLAY_LANGUAGES).`);
+  return language;
+}
+
+// ---------- Listings ----------
+
+// store/listings/<language>.json (build.mjs --store writes one for each visible language Play takes) holds each
+// app's Play title and descriptions in that language. The app is the one whose Play title in listings/en.json is
+// --title. The English listing itself is typed into Play Console from en.json (store/PIPELINE.md) and is not sent.
+export function readListings(dir, title) {
+  if (!dir || !existsSync(dir)) return [];
+  const read = (file) => {
+    try {
+      return JSON.parse(readFileSync(join(dir, file), 'utf8'));
+    } catch (error) {
+      throw new PlayError(`${dir}/${file} is not valid JSON: ${error.message}`);
+    }
+  };
+  if (!existsSync(join(dir, 'en.json'))) throw new PlayError(`${dir}/en.json is missing.`);
+  const en = read('en.json');
+  const app = Object.keys(en.apps ?? {}).find((name) => en.apps[name]?.play?.title === title);
+  if (!app) throw new PlayError(`${dir}/en.json has no app whose Play title is ${title}.`);
+  const listings = [];
+  for (const file of readdirSync(dir)
+    .filter((name) => name.endsWith('.json') && name !== 'en.json')
+    .sort()) {
+    const code = basename(file, '.json');
+    const play = read(file).apps?.[app]?.play;
+    if (!play) throw new PlayError(`${dir}/${file} has no Play listing for ${title}.`);
+    const listing = { language: playLanguageOf(dir, file, code) };
+    for (const [field, max] of Object.entries(LISTING_MAX)) {
+      const text = play[field];
+      if (typeof text !== 'string' || !text.trim()) throw new PlayError(`${dir}/${file}: ${app} has no ${field}.`);
+      if (Array.from(text).length > max)
+        throw new PlayError(`${dir}/${file}: the ${field} of ${title} is longer than Play allows (${max}).`);
+      listing[field] = text;
+    }
+    listings.push(listing);
+  }
+  return listings;
 }
 
 // ---------- upload ----------
 
-export async function upload(play, { aab, track = 'internal', notesDir, title, versionCode, releaseName }) {
+// The listings folder: --listings, else the `listings` folder beside the release notes' (store/listings beside
+// store/whats-new), when there is one.
+export function listingsFolder(listingsDir, notesDir) {
+  if (listingsDir) return listingsDir;
+  if (!notesDir) return null;
+  const beside = join(dirname(notesDir.replace(/[\\/]+$/, '')), 'listings');
+  return existsSync(beside) ? beside : null;
+}
+
+export async function upload(play, { aab, track = 'internal', notesDir, listingsDir, title, versionCode, releaseName }) {
   const bytes = readFileSync(aab);
+  const listings = readListings(listingsFolder(listingsDir, notesDir), title);
   const { id } = await play.insertEdit();
   let committed = false;
   try {
@@ -284,6 +401,21 @@ export async function upload(play, { aab, track = 'internal', notesDir, title, v
         },
       ],
     });
+    // The store listing in each other language goes in the same edit, so it changes with the release.
+    // The default language's listing is the one typed into Play Console, so it is never sent. A language Play
+    // already has a listing for is patched; one it has none for yet is created.
+    const sent = [];
+    const toSend = listings.filter(({ language }) => language !== defaultLanguage);
+    if (toSend.length) {
+      const has = new Set(((await play.listings(id)).listings ?? []).map((l) => String(l.language).toLowerCase()));
+      for (const { language, ...text } of toSend) {
+        const body = { language, ...text };
+        if (has.has(language.toLowerCase())) await play.patchListing(id, language, body);
+        else await play.putListing(id, language, body);
+        sent.push(language);
+      }
+    }
+    if (sent.length) log(`Store listings: ${sent.join(', ')}.`);
     let status = 'completed';
     try {
       await play.updateTrack(id, track, release(status));
@@ -396,6 +528,7 @@ export async function main(argv = process.argv.slice(2)) {
         aab: opts.aab,
         track: opts.track || 'internal',
         notesDir: opts.notes,
+        listingsDir: opts.listings,
         title: opts.title,
         versionCode: opts['version-code'],
         releaseName: opts['release-name'],

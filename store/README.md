@@ -4,20 +4,21 @@ Everything the Google Play, Apple App Store and Microsoft Store forms ask for, i
 
 ## What each file is
 
-| File                | What it is                                                                                                                                                                                           |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `listings/en.json`  | All the store text: names, short and long descriptions, Apple keywords and promotional text, and the Microsoft feature list. Also the website links and the contact details (empty until they work). |
-| `claims.md`         | Every promise in the store text, with the file in the app that proves it.                                                                                                                            |
-| `whats-new/en.txt`  | The first release notes. Google Play asks for them; Apple doesn't on a first version; leave Microsoft's blank.                                                                                       |
-| `data-safety.md`    | The answers for Google Play's Data safety form.                                                                                                                                                      |
-| `app-privacy.md`    | The answers for Apple's App Privacy form.                                                                                                                                                            |
-| `content-rating.md` | The age rating answers (Google and Microsoft use the same form; Apple has its own).                                                                                                                  |
-| `declarations.md`   | Everything else the stores ask: ads, target age, health, encryption, categories and more.                                                                                                            |
-| `review-notes.md`   | Notes for the people who review the apps, with the demo accounts and where to find each feature.                                                                                                     |
-| `countries.md`      | Where to list the apps, now and later.                                                                                                                                                               |
-| `check.mjs`         | Checks every length limit and store rule, that each proof in `claims.md` still holds, and that the numbers match the apps. Run `node store/check.mjs` after any change to the text or the apps.      |
-| `PIPELINE.md`       | How the store builds are made and sent, and the steps to set them up, click by click.                                                                                                                |
-| `permissions-*.txt` | The Android permissions each app may ask for. A store build that asks for anything else stops.                                                                                                       |
+| File                                           | What it is                                                                                                                                                                                           |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `listings/en.json`                             | All the store text: names, short and long descriptions, Apple keywords and promotional text, and the Microsoft feature list. Also the website links and the contact details (empty until they work). |
+| `claims.md`                                    | Every promise in the store text, with the file in the app that proves it.                                                                                                                            |
+| `whats-new/en.txt`                             | The first release notes. Google Play asks for them; Apple doesn't on a first version; leave Microsoft's blank.                                                                                       |
+| `listings/<code>.json`, `whats-new/<code>.txt` | Google Play's listing and release notes in each other language, made from the translations (see "Other languages" below). Never edit these by hand.                                                  |
+| `data-safety.md`                               | The answers for Google Play's Data safety form.                                                                                                                                                      |
+| `app-privacy.md`                               | The answers for Apple's App Privacy form.                                                                                                                                                            |
+| `content-rating.md`                            | The age rating answers (Google and Microsoft use the same form; Apple has its own).                                                                                                                  |
+| `declarations.md`                              | Everything else the stores ask: ads, target age, health, encryption, categories and more.                                                                                                            |
+| `review-notes.md`                              | Notes for the people who review the apps, with the demo accounts and where to find each feature.                                                                                                     |
+| `countries.md`                                 | Where to list the apps, now and later.                                                                                                                                                               |
+| `check.mjs`                                    | Checks every length limit and store rule, that each proof in `claims.md` still holds, and that the numbers match the apps. Run `node store/check.mjs` after any change to the text or the apps.      |
+| `PIPELINE.md`                                  | How the store builds are made and sent, and the steps to set them up, click by click.                                                                                                                |
+| `permissions-*.txt`                            | The Android permissions each app may ask for. A store build that asks for anything else stops.                                                                                                       |
 
 ## What to paste where
 
@@ -53,6 +54,25 @@ To print any one field ready to copy, run for example `node store/check.mjs --pr
 | Short description | `microsoft.shortDescription`      |
 | Description       | `microsoft.description`           |
 | Product features  | `microsoft.features`, one per box |
+
+## Other languages
+
+Google Play shows the listing and the release notes in the language of the phone. Only the English is written here by
+hand. For every other language that the website shows and Google Play takes, `node i18n/tools/build.mjs --store` makes
+`listings/<code>.json` (each app's Play title and both descriptions) and `whats-new/<code>.txt` (laid out like
+`en.txt`, with the English Play titles in the brackets) from the translations in `i18n/tr/<code>/store/`. To change one,
+change the translation and run the build again; `--store --check` fails when the files here differ from what it makes.
+
+- **English is in two places that must say the same:** `listings/en.json` and `whats-new/en.txt` here, and
+  `i18n/en/store/listing.json` and `i18n/en/store/whatsNew.json`, which the translators work from. Change both
+  together; the build stops while they differ.
+- **Sending them:** each Android store build sends every other language's listing and release notes to Google Play in
+  the same change as the release (`scripts/play-publish.mjs upload` finds `listings/` beside `--notes store/whats-new`).
+  The listing in the app's default language in Play Console (English) is still typed in by hand from `listings/en.json`.
+- **Apple and Microsoft** get English only for now.
+- `node store/check.mjs` checks them too: Google Play's limits, that each file holds the Play fields and nothing else,
+  that every listing has its release notes, Voltrix spelt right, no emoji and no Gmail address. Punctuation and spacing
+  follow each language's own rules, so the English wording rules apply to English only.
 
 ## What you need to decide or do
 

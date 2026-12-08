@@ -19,15 +19,20 @@ export function readStatus(i18nDir, code) {
   }
 }
 
-export function hasTranslations(tr, code) {
+// Whether a language has a translation of one of `keys` (a Set; any translation at all when null). An app build
+// passes its bundle's keys, so a language translated only outside the app (the website's invite page) is not listed.
+export function hasTranslations(tr, code, keys = null) {
   const m = tr.get(code);
-  return !!m && m.size > 0;
+  if (!m || m.size === 0) return false;
+  if (!keys) return true;
+  for (const key of m.keys()) if (keys.has(key)) return true;
+  return false;
 }
 
 // The languages each loader lists, English left out (it is in the JavaScript bundle):
-// web: `visible`; phones: `visibleOnPhones`; with EXPO_PUBLIC_I18N_ALL every language with any translation; with
-// EXPO_PUBLIC_I18N_PSEUDO the two pseudo-locales. In locales.json order.
-export function loaderLists({ locales, tr, i18nDir, all = false, pseudo = false }) {
+// web: `visible`; phones: `visibleOnPhones`; with EXPO_PUBLIC_I18N_ALL every language with a translation of one of
+// `keys` (any translation when left out); with EXPO_PUBLIC_I18N_PSEUDO the two pseudo-locales. In locales.json order.
+export function loaderLists({ locales, tr, i18nDir, all = false, pseudo = false, keys = null }) {
   const web = [];
   const phones = [];
   for (const l of locales) {
@@ -40,7 +45,7 @@ export function loaderLists({ locales, tr, i18nDir, all = false, pseudo = false 
       continue;
     }
     const s = readStatus(i18nDir, l.code);
-    const any = all && hasTranslations(tr, l.code);
+    const any = all && hasTranslations(tr, l.code, keys);
     if ((s && s.visible === true) || any) web.push(l.code);
     if ((s && s.visibleOnPhones === true) || any) phones.push(l.code);
   }

@@ -1,0 +1,10 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "Allow Voltrix Coach to use your photos so you can share stories, reels, workout videos and chat photos and add a profile photo.",
+    "NSCameraUsageDescription": "Allow Voltrix Coach to use your camera to scan food barcodes, film workout videos, and for video calls, chat photos, stories and reels.",
+    "NSMicrophoneUsageDescription": "Allow Voltrix Coach to use your microphone for voice and video calls and so your videos have sound.",
+    "NSFaceIDUsageDescription": "Allow Voltrix Coach to use Face ID to unlock the app.",
+    "NSLocationWhenInUseUsageDescription": "Allow Voltrix Coach to use your location so clients near you can find you.",
+    "NSPhotoLibraryAddUsageDescription": "Allow Voltrix Coach to save workout videos to your phone."
+  }
+}

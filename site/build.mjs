@@ -22,12 +22,23 @@ import { appleAppSiteAssociation, assetLinks } from './lib/well-known.mjs';
 const SITE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(SITE, '..');
 const FONTS = join(REPO, 'apps/client/public/fonts');
+// The client app's web fonts (design-worldwide §6.3, §9.2): the Latin files, the subsets for the other letters
+// (site.css gives each its unicode-range) and the Arabic-script families. Their licences (OFL) are copied to fonts/
+// below.
 const FONT_FILES = [
   'Inter-Regular.woff2',
   'Inter-Medium.woff2',
   'Inter-SemiBold.woff2',
   'ChakraPetch-SemiBold.woff2',
   'ChakraPetch-Bold.woff2',
+  ...['Regular', 'Medium', 'SemiBold'].flatMap((w) =>
+    ['latin-ext', 'cyrillic', 'cyrillic-ext', 'greek', 'vietnamese'].map((s) => `Inter-${w}-${s}.woff2`),
+  ),
+  ...['SemiBold', 'Bold'].flatMap((w) => ['latin-ext', 'vietnamese'].map((s) => `ChakraPetch-${w}-${s}.woff2`)),
+  'NotoKufiArabic-SemiBold.woff2',
+  'NotoKufiArabic-Bold.woff2',
+  'NotoNastaliqUrdu-Regular.woff2',
+  'NotoNastaliqUrdu-Bold.woff2',
 ];
 
 export function build({ out = join(SITE, 'dist'), configFile = join(SITE, 'config.json'), strict = false } = {}) {
@@ -63,8 +74,8 @@ export function build({ out = join(SITE, 'dist'), configFile = join(SITE, 'confi
   };
 
   for (const font of FONT_FILES) addAsset(`fonts/${font}`, readFileSync(join(FONTS, font)));
-  for (const licence of ['OFL-Inter.txt', 'OFL-ChakraPetch.txt'])
-    write(`fonts/${licence}`, readFileSync(join(FONTS, licence)));
+  const licences = ['OFL-Inter.txt', 'OFL-ChakraPetch.txt', 'OFL-NotoKufiArabic.txt', 'OFL-NotoNastaliqUrdu.txt'];
+  for (const licence of licences) write(`fonts/${licence}`, readFileSync(join(FONTS, licence)));
   for (const img of readdirSync(join(SITE, 'src/img')))
     addAsset(`img/${img}`, readFileSync(join(SITE, 'src/img', img)));
   const css = readFileSync(join(SITE, 'src/site.css'), 'utf8').replace(
@@ -105,6 +116,7 @@ export function build({ out = join(SITE, 'dist'), configFile = join(SITE, 'confi
     },
     languages: index.languages,
     rtl: index.rtl,
+    aliases: index.aliases,
     strings: '/i/l/{lang}.json',
     qr,
     en: strings.en,

@@ -1,8 +1,25 @@
 // The health form, the same file in Voltrix and Voltrix Coach. The questions and the "needs a doctor"
 // rule live in the database (health_questions, health_forms.needs_doctor); this file only reads the
-// answers back. Pure: no runtime imports, so the unit checks can load it as it is.
+// answers back, and says which catalogue key shows each question (lib/content.ts healthQuestion()).
+// Pure: no runtime imports, so the unit checks can load it as it is.
+import type { Key } from '@/i18n/runtime';
 
 export type HealthQuestion = { key: string; position: number; question: string };
+
+export type HealthKey = Extract<Key, `content.health.${string}`>;
+
+// The catalogue key of each question, by the database's key (i18n/en/content/health.json keeps the database's key
+// in `stored`). A question keeps its key, and its meaning, for as long as answers to it are kept.
+export const HEALTH_KEYS: Readonly<Record<string, HealthKey>> = {
+  heart: 'content.health.heart',
+  chest_pain: 'content.health.chestPain',
+  dizzy: 'content.health.dizzy',
+  condition: 'content.health.condition',
+  medicine: 'content.health.medicine',
+  joints: 'content.health.joints',
+  supervised: 'content.health.supervised',
+  pregnant: 'content.health.pregnant',
+};
 
 export type HealthForm = {
   version: number;

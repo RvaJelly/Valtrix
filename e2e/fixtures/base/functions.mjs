@@ -698,7 +698,7 @@ export const rpc = {
       .map((f) => ({ id: f.trainer_id })),
   my_notification_settings: ({ p_app }, ctx) => {
     signedIn(ctx);
-    if (p_app !== 'coach' && p_app !== 'client') ctx.fail(400, { code: '22023', message: 'Unknown app.' });
+    if (p_app !== 'coach' && p_app !== 'client') ctx.refuse('generic', { sentence: 'Unknown app.' });
     return notificationSettings(ctx, p_app);
   },
   save_notification_settings: ({ p_app, p_changes }, ctx) => {
@@ -755,7 +755,7 @@ export const rpc = {
   },
   start_call: ({ p_chat, p_video }, ctx) => {
     const c = rows(ctx, 'clients').find((x) => x.id === p_chat);
-    if (!c) ctx.fail(400, { code: '22023', message: 'No such chat.' });
+    if (!c) ctx.refuse('generic', { code: '42501', status: 403, sentence: 'You can only call people you chat with' });
     const callee = c.trainer_id === ctx.uid ? c.user_id : c.trainer_id;
     const call = { id: newId(ctx), chat_id: p_chat, caller_id: ctx.uid, callee_id: callee, video: Boolean(p_video), status: 'ringing', created_at: nowTs(ctx) };
     rows(ctx, 'calls').push(call);
@@ -763,7 +763,7 @@ export const rpc = {
   },
   update_call: ({ p_call, p_action }, ctx) => {
     const call = rows(ctx, 'calls').find((x) => x.id === p_call);
-    if (!call) ctx.fail(400, { code: '22023', message: 'No such call.' });
+    if (!call) ctx.refuse('generic', { code: '42501', status: 403, sentence: 'Call not found' });
     const now = nowTs(ctx);
     if (p_action === 'answer') Object.assign(call, { status: 'answered', answered_at: now });
     else if (p_action === 'decline') Object.assign(call, { status: 'declined', ended_at: now });
@@ -1055,7 +1055,7 @@ export const rpc = {
   workout_videos_in_use: () => [],
   invite_code: ({ p_client }, ctx) => {
     const c = ownLink(ctx, p_client);
-    if (!c) ctx.fail(400, { code: '22023', message: 'No such client.' });
+    if (!c) ctx.refuse('clientCantInvited');
     c.invite_code ??= `E2E${ctx.db.newId().slice(-5).toUpperCase()}`;
     c.invite_code_at = nowTs(ctx);
     return c.invite_code;
@@ -1121,7 +1121,7 @@ export const rpc = {
   },
   answer_booking: ({ p_request, p_approve }, ctx) => {
     const q = rows(ctx, 'booking_requests').find((x) => x.id === p_request && x.trainer_id === ctx.uid);
-    if (!q) ctx.fail(400, { code: '22023', message: 'No such request.' });
+    if (!q) ctx.refuse('requestNoLongerAvailable');
     q.answered_at = nowTs(ctx);
     q.status = p_approve ? 'approved' : 'declined';
     if (!p_approve) return null;
@@ -1136,7 +1136,7 @@ export const rpc = {
   },
   answer_request: ({ p_request, p_accept }, ctx) => {
     const q = rows(ctx, 'training_requests').find((x) => x.id === p_request && x.trainer_id === ctx.uid);
-    if (!q) ctx.fail(400, { code: '22023', message: 'No such request.' });
+    if (!q) ctx.refuse('requestNoLongerAvailable');
     q.answered_at = nowTs(ctx);
     q.status = p_accept ? 'accepted' : 'declined';
     if (!p_accept) return null;
@@ -1335,7 +1335,7 @@ export const rpc = {
   accept_invite_code: ({ p_code }, ctx) => {
     const code = String(p_code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     const c = rows(ctx, 'clients').find((x) => x.invite_code === code && x.status !== 'archived');
-    if (!c) ctx.fail(400, { code: '22023', message: 'That code has expired or is not right.' });
+    if (!c) return null;
     Object.assign(c, { user_id: ctx.uid, last_user_id: ctx.uid, invite_status: 'joined', invite_answered_at: nowTs(ctx) });
     return c.id;
   },
@@ -1550,7 +1550,7 @@ export const rpc = {
   },
   book_slot: ({ p_trainer, p_starts_at, p_minutes, p_note }, ctx) => {
     const info = bookingInfo(ctx, p_trainer);
-    if (!info.can_book) ctx.fail(400, { code: '22023', message: 'Booking is off.' });
+    if (!info.can_book) ctx.refuse({ paused: 'trainerPausedSessionsMessage', off: 'trainerDoesntTakeBookings', lapsed: 'trainerCantTakeBookings' }[info.reason] ?? 'bookOwnTrainerOnly');
     if (info.mode === 'instant') {
       const s = ctx.db.withDefaults(
         'sessions',

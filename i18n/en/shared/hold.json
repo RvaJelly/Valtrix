@@ -1,0 +1,267 @@
+{
+  "title.suspended": {
+    "text": "Your account is suspended",
+    "note": "Title of the screen someone sees instead of the app while the people who run Voltrix have suspended their account.",
+    "fit": "header"
+  },
+  "title.deviceBlocked": {
+    "text": "This phone can’t use Voltrix",
+    "note": "Title of the screen someone sees instead of the app when Voltrix has blocked their phone.",
+    "fit": "header"
+  },
+  "title.emailBlocked": {
+    "text": "This account can’t use Voltrix",
+    "note": "Title of the screen someone sees instead of the app when Voltrix has blocked the email address they sign in with.",
+    "fit": "header"
+  },
+  "title.signedOut": {
+    "text": "You’ve been signed out",
+    "note": "Title of the screen someone sees when the people who run Voltrix ended their login on this phone.",
+    "fit": "header"
+  },
+  "title.maintenance": {
+    "text": "Voltrix is being updated",
+    "note": "Title of the screen everyone sees while Voltrix is closed for maintenance.",
+    "fit": "header"
+  },
+  "title.update": {
+    "text": "Update Voltrix to carry on",
+    "note": "Title of the screen someone sees when this version of the app is too old to use.",
+    "fit": "header"
+  },
+  "suspended.until": {
+    "text": "You can’t use Voltrix until {until, date, medium}, {time}.",
+    "args": { "time": "text" },
+    "note": "Under “Your account is suspended”, for a suspension that ends. {until} is the day it ends (“Sat 21 Nov”, with the year when it isn't this year) and {time} the time of day it ends, as the app shows times (“12:00”, or “midnight” on an English 12-hour clock).",
+    "fit": "body"
+  },
+  "suspended.forNow": {
+    "text": "You can’t use Voltrix for now.",
+    "note": "Under “Your account is suspended”, for a suspension with no end date.",
+    "fit": "body"
+  },
+  "appeal": {
+    "text": "If you think this is a mistake, email {contact} within {days, plural, one {# day} other {# days}}, from the email address you sign in with. A person reads every request.",
+    "args": { "contact": "ltr" },
+    "note": "Under a suspension: how to ask the people who run Voltrix to look again. {contact} is their email address; {days} how long there is to ask (30).",
+    "fit": "body"
+  },
+  "checkTip": {
+    "text": "Tap {@shared.hold.button.check} to see if this has changed.",
+    "note": "Under a suspension when there's no email address to write to. It quotes the Check again button below it.",
+    "fit": "body"
+  },
+  "deviceBlocked.body": {
+    "text": "Voltrix has stopped new accounts and sign-ins on this phone.",
+    "note": "Under “This phone can’t use Voltrix”, when there's no email address to write to.",
+    "fit": "body"
+  },
+  "deviceBlocked.bodyContact": {
+    "text": "Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email {contact}.",
+    "args": { "contact": "ltr" },
+    "note": "Under “This phone can’t use Voltrix”. {contact} is the email address of the people who run Voltrix.",
+    "fit": "body"
+  },
+  "emailBlocked.body": {
+    "text": "Voltrix has stopped sign-ins with this email address.",
+    "note": "Under “This account can’t use Voltrix”, when there's no email address to write to.",
+    "fit": "body"
+  },
+  "emailBlocked.bodyContact": {
+    "text": "Voltrix has stopped sign-ins with this email address. If you think this is a mistake, email {contact}.",
+    "args": { "contact": "ltr" },
+    "note": "Under “This account can’t use Voltrix”. {contact} is the email address of the people who run Voltrix.",
+    "fit": "body"
+  },
+  "signedOut.body": {
+    "text": "For your security, you’ve been signed out on this phone. Sign in again to carry on.",
+    "note": "Under “You’ve been signed out”.",
+    "fit": "body"
+  },
+  "maintenance.body": {
+    "text": "We’re making Voltrix better. Everything you saved is safe.",
+    "note": "Under “Voltrix is being updated”, unless the people who run Voltrix wrote their own message (which shows in English).",
+    "fit": "body"
+  },
+  "maintenance.back": {
+    "text": "{when, select, today {Back by {time}.} other {Back by {back, date, medium}, {time}.}}",
+    "args": { "when": { "code": ["today", "later"] }, "time": "text" },
+    "note": "Under “Voltrix is being updated”: when Voltrix should be open again. {when} is today when that is today (only the time shows), else later. {back} is the day (“Tue 17 Nov”) and {time} the time of day, as the app shows times (“08:00”).",
+    "fit": "body"
+  },
+  "update.body": {
+    "text": "This version is too old to keep using. Update it to carry on. Everything you saved is kept.",
+    "note": "Under “Update Voltrix to carry on”.",
+    "fit": "body"
+  },
+  "update.sameWay": {
+    "text": "Get the new version the same way you got this one.",
+    "note": "Under “Update Voltrix to carry on” when there's no Update button.",
+    "fit": "body"
+  },
+  "why": {
+    "text": "Why",
+    "note": "A small label over the reason for a suspension, in a box under the title.",
+    "fit": "chip"
+  },
+  "noteFromVoltrix": {
+    "text": "Note from Voltrix",
+    "note": "A small label over the words the people who run Voltrix wrote about a suspension. Their words are in English and stay so: say that the note is in English, as in “Note from Voltrix (in English)”.",
+    "fit": "row"
+  },
+  "reason.spam": {
+    "text": "Your account was used to send spam.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended.",
+    "fit": "body"
+  },
+  "reason.nudity": {
+    "text": "Your posts broke the Community Rules on nudity and sexual content.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended. The Community Rules are Voltrix's rules for posts.",
+    "fit": "body"
+  },
+  "reason.sexual": {
+    "text": "Your account shared intimate images without the person’s consent.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended.",
+    "fit": "body"
+  },
+  "reason.violence": {
+    "text": "Your account was used to threaten or encourage violence.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended.",
+    "fit": "body"
+  },
+  "reason.hate": {
+    "text": "Your account was used to attack people for who they are.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended (hate speech).",
+    "fit": "body"
+  },
+  "reason.bullying": {
+    "text": "Your account was used to bully people.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended.",
+    "fit": "body"
+  },
+  "reason.harassment": {
+    "text": "Your account was used to harass someone.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended (harassment or stalking).",
+    "fit": "body"
+  },
+  "reason.scam": {
+    "text": "Your account was used to try to take money or details from people.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended (a scam or fraud).",
+    "fit": "body"
+  },
+  "reason.impersonation": {
+    "text": "Your account pretended to be someone else.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended.",
+    "fit": "body"
+  },
+  "reason.underage": {
+    "text": "Voltrix accounts are for people {age, number} and older.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended (the person is too young). {age} is the youngest age Voltrix allows (18).",
+    "fit": "body"
+  },
+  "reason.childSafety": {
+    "text": "Your account was used for content that puts children at risk.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended.",
+    "fit": "body"
+  },
+  "reason.privacy": {
+    "text": "Your account misused someone’s personal or health information.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended.",
+    "fit": "body"
+  },
+  "reason.copyright": {
+    "text": "Your account posted work that belongs to someone else.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended (copyright).",
+    "fit": "body"
+  },
+  "reason.safety": {
+    "text": "We paused your account to keep people safe while we look into a report.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended.",
+    "fit": "body"
+  },
+  "reason.terms": {
+    "text": "Your account broke the Voltrix Terms.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended. The Voltrix Terms are the agreement everyone accepts to use Voltrix.",
+    "fit": "body"
+  },
+  "reason.legal": {
+    "text": "We suspended your account because the law requires it.",
+    "note": "Under “Why” on the suspended screen: the reason the account is suspended.",
+    "fit": "body"
+  },
+  "reason.other": {
+    "text": "Voltrix suspended your account for the reason in the note below.",
+    "note": "Under “Why” on the suspended screen, for a reason that isn't one of Voltrix's usual ones; below it, “Note from Voltrix” and the words of the people who run Voltrix, in English.",
+    "fit": "body"
+  },
+  "button.email": {
+    "text": "Email Voltrix",
+    "note": "A button on the suspended and blocked screens: opens an email to the people who run Voltrix.",
+    "fit": "button"
+  },
+  "button.check": {
+    "text": "Check again",
+    "note": "A button on the suspended screen: asks Voltrix again whether the account is still suspended.",
+    "fit": "button"
+  },
+  "button.signOut": {
+    "text": "Sign out",
+    "note": "A button on the suspended and blocked screens.",
+    "fit": "button"
+  },
+  "button.signIn": {
+    "text": "Sign in",
+    "note": "A button on the screen for someone whose login was ended, and a link on the maintenance screen on a phone where nobody is signed in.",
+    "fit": "button"
+  },
+  "button.tryAgain": {
+    "text": "Try again",
+    "note": "A button on the maintenance screen: asks Voltrix whether it is open again.",
+    "fit": "button"
+  },
+  "button.update": {
+    "text": "Update",
+    "note": "A button on the screen for a version that is too old: opens where the new version can be got.",
+    "fit": "button"
+  },
+  "link.otherAccount": {
+    "text": "Use another account",
+    "note": "A link on the maintenance screen: signs out, so another account can sign in.",
+    "fit": "button"
+  },
+  "link.information": {
+    "text": "Ask for a copy of your information, or\u00a0to\u00a0delete\u00a0it",
+    "note": "A link on the suspended screen: opens an email to the people who run Voltrix asking for a copy of the person's information, or for it to be deleted. The spaces in “or to delete it” don't break, so the last words stay together.",
+    "fit": "body"
+  },
+  "subject.suspended": {
+    "text": "Please look again: suspended account [hold-suspended]",
+    "translate": false,
+    "note": "The subject of the email “Email Voltrix” opens on the suspended screen. Always English, with the code in brackets, so the people who run Voltrix can sort the emails whatever the sender's language.",
+    "fit": "row"
+  },
+  "subject.blocked": {
+    "text": "Please look again: blocked [hold-blocked]",
+    "translate": false,
+    "note": "The subject of the email “Email Voltrix” opens on the blocked screens. Always English, with the code in brackets.",
+    "fit": "row"
+  },
+  "subject.information": {
+    "text": "My information [my-information]",
+    "translate": false,
+    "note": "The subject of the email the link “Ask for a copy of your information” opens. Always English, with the code in brackets.",
+    "fit": "row"
+  },
+  "preview.title": {
+    "text": "Preview",
+    "translate": false,
+    "note": "Over the suspended screen when the people who run Voltrix look at it before suspending someone, in the Owner centre, which is English only.",
+    "fit": "chip"
+  },
+  "preview.done": {
+    "text": "Done",
+    "translate": false,
+    "note": "Closes that preview, in the Owner centre, which is English only.",
+    "fit": "button"
+  }
+}

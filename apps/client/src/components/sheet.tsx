@@ -16,6 +16,7 @@ import { LtrOnly, useInsideLtr } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { Duration, Ease, NATIVE_DRIVER, Spring, useReducedMotion } from '@/constants/motion';
 import { Colors, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 
 type Props = PropsWithChildren<{
   visible: boolean;
@@ -75,7 +76,7 @@ export function Sheet({ visible, onClose, onClosed, title, footer, children }: P
           style={StyleSheet.absoluteFill}
           onPress={onClose}
           accessibilityRole="button"
-          accessibilityLabel="Close"
+          accessibilityLabel={t('shared.blocks.close')}
         />
       </Animated.View>
       <Animated.View

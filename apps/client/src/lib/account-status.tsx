@@ -2,8 +2,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
 import { AppState } from 'react-native';
 
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { appVersion, buildNumber, deviceHashes, deviceLabel, platformName } from '@/lib/device';
+import { words } from '@/lib/errors';
 import { onGate } from '@/lib/gate-events';
 import { supabase } from '@/lib/supabase';
 
@@ -83,9 +85,11 @@ const MINUTE = 60 * 1000;
 const StatusContext = createContext<AccountStatus | null>(null);
 
 // A refusal at sign-up or sign-in, with how to ask a person at Voltrix to look again (when the owner has
-// set an address for that).
+// set an address for that). `sentence` is in the person's language, or one of lib/errors.ts's English sentences,
+// which words() translates.
 export function withContact(sentence: string, contact: string | null): string {
-  return contact ? `${sentence} If you think this is a mistake, email ${contact}.` : sentence;
+  const said = words(sentence);
+  return contact ? t('shared.account.withContact', { sentence: said, contact }) : said;
 }
 
 const expired = (r: Remembered | null) =>
@@ -425,6 +429,7 @@ export function AccountStatusProvider({ app, children }: PropsWithChildren<{ app
 
 export function useAccountStatus() {
   const value = use(StatusContext);
+  // i18n-ignore: a mistake in the code, for developers only
   if (!value) throw new Error('useAccountStatus must be used inside AccountStatusProvider');
   return value;
 }

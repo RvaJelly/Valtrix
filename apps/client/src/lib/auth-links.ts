@@ -3,6 +3,7 @@ import * as Linking from 'expo-linking';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
+import { t } from '@/i18n';
 import { confirm, notice } from '@/lib/confirm';
 import { authLink, takeHeldLink, type AuthLink } from '@/lib/links';
 import { replaceReminders } from '@/lib/notify';
@@ -48,7 +49,7 @@ async function openLink(url: string, onRecovery: (recovering: boolean) => void) 
   if (!link) return;
   last = url;
   if (link.kind === 'error') {
-    notice('This link has expired', 'Links in our emails work once, for a short time. Go to Sign in to get a new one.');
+    notice(t('shared.account.links.expired.title'), t('shared.account.links.expired.message'));
     return;
   }
   const recovery = link.type === 'recovery';
@@ -66,10 +67,16 @@ async function openLink(url: string, onRecovery: (recovering: boolean) => void) 
     const checked = await checkLink(link);
     if (!checked) return failed();
     if (checked.user.id !== current.user.id) {
+      const mine = current.user.email ?? '';
+      const theirs = checked.user.email ?? '';
       const switching = await confirm(
-        'Sign in as the account in this link?',
-        `You’re signed in as ${current.user.email ?? 'someone else'}. This link is for ${checked.user.email ?? 'another account'}. Switch only if you asked for this email yourself.`,
-        'Switch account',
+        t('shared.account.links.switch.title'),
+        t('shared.account.links.switch.message', {
+          known: mine && theirs ? 'both' : mine ? 'current' : theirs ? 'link' : 'neither',
+          current: mine,
+          other: theirs,
+        }),
+        t('shared.account.links.switch.confirm'),
       );
       if (!switching) return;
       // This phone stops getting the other account's notifications (told while it is still signed in),
@@ -102,5 +109,5 @@ async function checkLink(link: Exclude<AuthLink, { kind: 'error' }>): Promise<Se
 }
 
 function failed() {
-  notice('This link didn’t work', 'It may have expired or been used already. Go to Sign in to get a new one.');
+  notice(t('shared.account.links.failed.title'), t('shared.account.links.failed.message'));
 }

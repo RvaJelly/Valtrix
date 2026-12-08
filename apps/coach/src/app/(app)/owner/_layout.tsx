@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 
 import { LtrOnly } from '@/components/dir';
-import { Button, EmptyState, IconButton } from '@/components/ui';
-import { Colors, fontOf, Layout, Spacing } from '@/constants/theme';
+import { NotAvailable } from '@/components/not-available';
+import { IconButton } from '@/components/ui';
+import { Colors, fontOf, Layout } from '@/constants/theme';
 import { useAccountStatus } from '@/lib/account-status';
 import { ownerConfirm } from '@/lib/owner-confirm';
 
@@ -40,17 +41,7 @@ export default function OwnerLayout() {
 
   if (!settled) return <View style={{ flex: 1, backgroundColor: Colors.background }} />;
   if (!owner) {
-    return (
-      <View style={{ flex: 1, backgroundColor: Colors.background, padding: Spacing.gutter }}>
-        <EmptyState
-          icon="lock-closed-outline"
-          title="This page isn’t available"
-          message="It’s only for the people who run Voltrix."
-          action={<Button title="Go back" variant="secondary" size="medium" onPress={leave} />}
-          testID="owner-not-available"
-        />
-      </View>
-    );
+    return <NotAvailable onBack={leave} />;
   }
   if (!confirmed) return <View style={{ flex: 1, backgroundColor: Colors.background }} />;
 

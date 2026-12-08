@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useToast } from '@/components/toast';
 import { ErrorText, Group, IconTile, ListRow } from '@/components/ui';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
@@ -16,13 +17,18 @@ export function SignOutOthersRow() {
 
   async function run() {
     if (busy) return;
-    const sure = await confirm('Sign out everywhere else?', 'This phone stays signed in.', 'Sign out', false);
+    const sure = await confirm(
+      t('shared.account.signOutOthers.title'),
+      t('shared.account.signOutOthers.message'),
+      t('shared.account.signOutOthers.confirm'),
+      false,
+    );
     if (!sure) return;
     setBusy(true);
     setError(null);
     try {
       await signOutOthers();
-      toast('Signed out on your other phones and computers');
+      toast(t('shared.account.signOutOthers.done'));
     } catch (e) {
       setError(plainError(e));
     } finally {
@@ -34,8 +40,8 @@ export function SignOutOthersRow() {
     <>
       <Group>
         <ListRow
-          title={busy ? 'Signing out…' : 'Sign out on other phones and computers'}
-          titleLines={2}
+          title={busy ? t('shared.account.signOutOthers.busy') : t('shared.account.signOutOthers.row')}
+          titleLines={0}
           leading={<IconTile icon="phone-portrait-outline" />}
           chevron={false}
           onPress={run}

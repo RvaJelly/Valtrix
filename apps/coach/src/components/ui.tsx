@@ -1,5 +1,7 @@
+import { getLocales } from 'expo-localization';
 import {
   createContext,
+  Fragment,
   useContext,
   useEffect,
   useState,
@@ -25,11 +27,12 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { DirIcon, useDirSign, useRTL } from '@/components/dir';
+import { DirIcon, useDirSign, useInsideLtr, useRTL } from '@/components/dir';
 import { VMark } from '@/components/v-mark';
 import { Duration, Ease, NATIVE_DRIVER, Spring, useReducedMotion } from '@/constants/motion';
 import {
   BRAND,
+  charWidth,
   Colors,
   fontOf,
   mix,
@@ -41,6 +44,10 @@ import {
   withAlpha,
   type TypeName,
 } from '@/constants/theme';
+import { textOps, type Text as TextTools, type TextTables } from '@/i18n/generated/core/index';
+import tables from '@/i18n/generated/data/text-tables.json';
+// The runtime, not '@/i18n': the language provider shows toasts, which are drawn with this file's Text.
+import { fmt, locale, parts, t, type RichPart } from '@/i18n/runtime';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 
@@ -49,13 +56,37 @@ export type IconName = ComponentProps<typeof Ionicons>['name'];
 // The selected segment's pill sits this far inside the track.
 const SEGMENT_INSET = 3;
 
+// Counting and cutting text by what a reader sees as one character (a grapheme: a letter with its marks, an emoji),
+// never by UTF-16 code units (design-worldwide 4.11, 6.4).
+let tools: TextTools | null = null;
+export function textTools(): TextTools {
+  return (tools ??= textOps(tables as unknown as TextTables));
+}
+
 // The font size that keeps a short label (a switch choice, a shortcut) whole on one line in `width`,
 // from `base` down to three quarters of it. The phone's text size scales it again, so it counts too.
-// Inter's letters average a little under 0.6 of the size; 0.62 leaves room for wide ones (W, M).
-export function fitFont(label: string, width: number, base: number, fontScale: number) {
+// A character's width is the language's script's average for the style `variant` (Inter's letters average a
+// little under 0.6 of the size; 0.62 leaves room for wide ones, W and M), counted in graphemes (DESIGN 6.4).
+export function fitFont(label: string, width: number, base: number, fontScale: number, variant?: TypeName) {
   if (width <= 0 || !label) return base;
-  const fits = width / (label.length * 0.62 * Math.max(1, fontScale));
+  const fits = width / (textTools().count(label) * charWidth(variant) * Math.max(1, fontScale));
   return Math.max(Math.round(base * 0.75), Math.min(base, Math.floor(fits * 2) / 2));
+}
+
+// The longest of some labels, in graphemes.
+function longestOf(labels: readonly string[]): string {
+  const count = textTools().count;
+  return labels.reduce((a, label) => (count(label) > count(a) ? label : a), '');
+}
+
+// A message's parts with each tag drawn by its function, as <T> of '@/i18n' draws them.
+function drawn(list: readonly RichPart[], tags: Record<string, (chunk: ReactNode) => ReactNode>): ReactNode[] {
+  return list.map((part, i) => {
+    if (typeof part === 'string') return <Fragment key={i}>{part}</Fragment>;
+    const children = drawn(part.children, tags);
+    const draw = tags[part.tag];
+    return <Fragment key={i}>{draw ? draw(children) : children}</Fragment>;
+  });
 }
 
 // Pointer cursor and hover states only mean something in a browser.
@@ -119,15 +150,54 @@ const looseBody = (): TextStyle => ({ fontFamily: Type.body.fontFamily, letterSp
 // Text inside a Text inherits its parent's font and colour unless it asks for its own.
 const InsideText = createContext(false);
 
+// Android upper-cases with the phone's language, not the app's (React Native's TextTransform), so a Turkish or
+// Azerbaijani phone shows "SETTİNGS" in an English app. There the capitals are made here, without a language
+// (DESIGN 6.2). Read once: Android restarts the app when the phone's language changes.
+let dottedCaps: boolean | null = null;
+function phoneDotsCapitalI(): boolean {
+  if (dottedCaps === null) {
+    const code = (getLocales()[0]?.languageCode ?? '').toLowerCase();
+    dottedCaps = code === 'tr' || code === 'az';
+  }
+  return dottedCaps;
+}
+
+// The words of a Text whose children are only words and numbers, or null.
+function wordsOf(children: ReactNode): string | null {
+  if (typeof children === 'string' || typeof children === 'number') return String(children);
+  if (!Array.isArray(children)) return null;
+  let out = '';
+  for (const child of children) {
+    if (typeof child === 'string' || typeof child === 'number') out += String(child);
+    else if (child !== null && child !== undefined && child !== false) return null;
+  }
+  return out;
+}
+
+// The styles that hold sentences: on Android, words break with a hyphen in every language but English, so long
+// words fit (DESIGN 6.4). English keeps today's line breaks.
+const SENTENCES: readonly (TypeName | undefined)[] = [undefined, 'body', 'callout', 'footnote'];
+
+// Inside <LtrOnly> (an address, a code, the owner centre) words are laid out left to right in every language
+// (DESIGN 5.4), also where they are translated, as a block's own words there are (a field's "(optional)", a link's
+// lead): the paragraph is left to right instead of taking the direction of its first letter, and on the web each
+// run inside it is isolated, so a run in a right-to-left language keeps the place it has in English. React Native's
+// types list no dir.
+const LTR_PARAGRAPH = WEB ? ({ dir: 'ltr' } as object) : null;
+const LTR_RUN = WEB ? ({ dir: 'auto' } as object) : null;
+const NATIVE_LTR: TextStyle | null = WEB ? null : { writingDirection: 'ltr' };
+
 // The app's text: a type role (`variant`, body by default) and a colour role (`tone`).
 export function Text({
   variant,
   tone,
   style,
   maxFontSizeMultiplier,
+  children,
   ...rest
 }: TextProps & { variant?: TypeName; tone?: Tone }) {
   const nested = useContext(InsideText);
+  const ltr = useInsideLtr();
   let own = StyleSheet.flatten(style) as TextStyle | undefined;
   if (own && own.fontWeight != null && !own.fontFamily) {
     const { fontWeight, ...others } = own;
@@ -140,7 +210,34 @@ export function Text({
     ? [variant ? Type[variant] : null, tone ? { color: toneColor(tone) } : null]
     : [type, { color: toneColor(tone ?? 'primary') }];
   const multiplier = maxFontSizeMultiplier ?? (variant && CAPPED.includes(variant) ? 1.3 : undefined);
-  const text = <RNText {...rest} maxFontSizeMultiplier={multiplier} style={[...base, own]} />;
+  let shown = children;
+  let spoken = rest.accessibilityLabel;
+  let caps: TextStyle | null = null;
+  if (Platform.OS === 'android') {
+    const transform = own?.textTransform ?? (variant ? Type[variant].textTransform : undefined);
+    const words = transform === 'uppercase' && phoneDotsCapitalI() ? wordsOf(children) : null;
+    if (words !== null) {
+      // Screen readers read the words as written, not letter by letter as capitals may be.
+      shown = words.toUpperCase();
+      spoken ??= words;
+      caps = { textTransform: 'none' };
+    }
+  }
+  const hyphens =
+    Platform.OS === 'android' && SENTENCES.includes(variant) && locale().split('-')[0] !== 'en'
+      ? ({ android_hyphenationFrequency: 'normal' } as const)
+      : null;
+  const text = (
+    <RNText
+      {...hyphens}
+      {...(ltr ? (nested ? LTR_RUN : LTR_PARAGRAPH) : null)}
+      {...rest}
+      accessibilityLabel={spoken}
+      maxFontSizeMultiplier={multiplier}
+      style={[...base, ltr && !nested ? NATIVE_LTR : null, own, caps]}>
+      {shown}
+    </RNText>
+  );
   return nested ? text : <InsideText.Provider value>{text}</InsideText.Provider>;
 }
 
@@ -287,24 +384,28 @@ export function TextLink({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={lead ? `${lead} ${label}` : label}
+      accessibilityLabel={lead ? t('shared.blocks.textLink.spoken', { lead, label }) : label}
       testID={testID}
       onPress={onPress}
       {...hover}
       style={[styles.textLink, end && styles.textLinkEnd, pointer]}>
-      {({ pressed }) => (
-        <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-          {lead ? `${lead} ` : null}
+      {({ pressed }) => {
+        const link = (words: ReactNode) => (
           <Text
             tone={tone}
             style={{
               ...fontOf(lead ? 'textSemi' : 'textMedium'),
               textDecorationLine: pressed || hovered ? 'underline' : 'none',
             }}>
-            {label}
+            {words}
           </Text>
-        </Text>
-      )}
+        );
+        return (
+          <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
+            {lead ? drawn(parts('shared.blocks.textLink.lead', { lead, label }), { link }) : link(label)}
+          </Text>
+        );
+      }}
     </Pressable>
   );
 }
@@ -410,8 +511,11 @@ export function TextField({
   return (
     <View style={{ gap: Spacing.two }}>
       <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
-        {label}
-        {optional ? <Text style={{ ...fontOf('text') }}> (optional)</Text> : null}
+        {optional
+          ? drawn(parts('shared.blocks.field.optional', { label }), {
+              optional: (words) => <Text style={{ ...fontOf('text') }}>{words}</Text>,
+            })
+          : label}
       </Text>
       {boxed ? (
         <View style={[styles.inputBox, styles.inputRow, password && styles.inputBoxEnd, { borderColor: border }]}>
@@ -425,7 +529,7 @@ export function TextField({
           {password ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={shown ? 'Hide password' : 'Show password'}
+              accessibilityLabel={t(shown ? 'shared.blocks.password.hide' : 'shared.blocks.password.show')}
               onPress={() => setShown((s) => !s)}
               style={[styles.eye, pointer]}>
               {({ pressed }) => (
@@ -490,7 +594,7 @@ export function SearchField({
         // The x is small; the button around it is a full 44 square (hitSlop does nothing on the web).
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Clear search"
+          accessibilityLabel={t('shared.blocks.search.clear')}
           onPress={() => onChangeText('')}
           style={[styles.searchClear, pointer]}>
           {({ pressed }) => (
@@ -545,8 +649,8 @@ export function Segmented<T extends string>({
   const segment = width > 0 ? (width - 2 * SEGMENT_INSET) / (grid ? 2 : options.length) : 0;
   const last = Math.max(1, options.length - 1);
   // One size for every label, the one the longest fits at.
-  const longest = options.reduce((a, o) => (o.label.length > a.length ? o.label : a), '');
-  const size = fitFont(longest, segment - 2 * Spacing.two, Type.callout.fontSize ?? 15, fontScale);
+  const longest = longestOf(options.map((o) => o.label));
+  const size = fitFont(longest, segment - 2 * Spacing.two, Type.callout.fontSize ?? 15, fontScale, 'callout');
   return (
     <View
       style={[styles.segmented, grid && styles.segmentedGrid, style]}
@@ -579,6 +683,8 @@ export function Segmented<T extends string>({
             accessibilityRole="tab"
             accessibilityLabel={o.accessibilityLabel}
             accessibilityState={{ selected, disabled: !!o.disabled }}
+            aria-selected={selected}
+            aria-disabled={!!o.disabled}
             disabled={o.disabled}
             onPress={() => {
               if (selected) return;
@@ -650,6 +756,8 @@ export function Toggle({
       accessibilityRole="switch"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ checked: value, disabled: !!disabled }}
+      aria-checked={value}
+      aria-disabled={!!disabled}
       testID={testID}
       disabled={disabled}
       onPress={() => {
@@ -1087,7 +1195,7 @@ export function Shortcuts({
   items: { icon: IconName; label: string; onPress: () => void; accessibilityLabel?: string }[];
 }) {
   // Every label is drawn at the size that fits the longest one, so the row reads as one.
-  const longest = items.reduce((a, item) => (item.label.length > a.length ? item.label : a), '');
+  const longest = longestOf(items.map((item) => item.label));
   return (
     <View style={styles.shortcuts}>
       {items.map((item) => (
@@ -1114,7 +1222,7 @@ function Shortcut({
   const { fontScale } = useWindowDimensions();
   // The label stays whole on one line ("WhatsApp"), a little smaller when the text is large.
   const [width, setWidth] = useState(0);
-  const size = fitFont(longest, width, Type.footnote.fontSize ?? 13, fontScale);
+  const size = fitFont(longest, width, Type.footnote.fontSize ?? 13, fontScale, 'footnote');
   return (
     <Pressable
       accessibilityRole="button"
@@ -1209,10 +1317,13 @@ export function StatStrip({
   const grid = fontScale > 1.2 && items.length > 2;
   // A long value ("R12 400", "35–55" in a strip of three, "2 200" in four) makes every number in the
   // strip a little smaller, so none breaks over two lines and they still match. Narrower columns
-  // take fewer characters at full size.
-  const longest = Math.max(...items.map((item) => String(item.value ?? '–').length));
+  // take fewer characters at full size: as many Latin characters as below, fewer of a wider script's (DESIGN 6.4).
+  // A number is written as the language writes numbers (its digits and grouping, DESIGN 4.4); text comes as it is.
+  const values = items.map((item) => (typeof item.value === 'number' ? fmt().number(item.value) : item.value));
+  const count = textTools().count;
+  const longest = Math.max(...values.map((value) => count(value ?? '–')));
   const room = grid || items.length <= 2 ? 5 : items.length === 3 ? 4 : 3;
-  const over = longest - room;
+  const over = Math.ceil(Math.round(longest * (charWidth('stat') / charWidth('stat', 'en')) * 100) / 100 - room);
   const size = over <= 0 ? null : over === 1 ? 24 : over === 2 ? 21 : 18;
   // The numbers' line keeps its full height whatever their size, so a strip of dashes (still loading) is as tall as
   // the strip that replaces it, however long its values are. Stat text grows to 1.3 at most.
@@ -1220,6 +1331,7 @@ export function StatStrip({
   return (
     <View style={[styles.statStrip, grid && styles.statGrid]}>
       {items.map((item, i) => {
+        const value = values[i];
         const content = (
           <>
             <View style={{ minHeight: line, justifyContent: 'center' }}>
@@ -1233,7 +1345,7 @@ export function StatStrip({
                   size ? { fontSize: size, lineHeight: size + 4 } : null,
                   item.plain && { ...fontOf('textSemi') },
                 ]}>
-                {item.value ?? '–'}
+                {value ?? '–'}
               </Text>
             </View>
             <Text variant="footnote" tone="secondary" numberOfLines={2} style={{ ...fontOf('textMedium') }}>
@@ -1242,11 +1354,16 @@ export function StatStrip({
           </>
         );
         const look = [styles.statItem, grid && styles.statItemGrid, (grid ? i % 2 === 1 : i > 0) && styles.statDivider];
+        const spoken =
+          item.spoken ??
+          (value === null || value === undefined
+            ? t('shared.blocks.stat.none', { label: item.label })
+            : t('shared.blocks.stat.spoken', { value, label: item.label }));
         return item.onPress ? (
           <Pressable
             key={item.label}
             accessibilityRole="button"
-            accessibilityLabel={item.spoken ?? `${item.value ?? 'No'} ${item.label}`}
+            accessibilityLabel={spoken}
             testID={item.testID}
             onPress={item.onPress}
             style={({ pressed }) => [look, pointer, pressed && { backgroundColor: Colors.tint }]}>
@@ -1258,7 +1375,7 @@ export function StatStrip({
             style={look}
             testID={item.testID}
             accessible
-            accessibilityLabel={item.spoken ?? `${item.value ?? 'No'} ${item.label}`}>
+            accessibilityLabel={spoken}>
             {content}
           </View>
         );
@@ -1433,7 +1550,7 @@ export function SkeletonRows({
   toggle?: boolean;
 }) {
   const rows = (
-    <View accessible accessibilityLabel="Loading">
+    <View accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading">
       {Array.from({ length: count }, (_, i) => (
         <View key={i} style={styles.row}>
           {avatar ? (

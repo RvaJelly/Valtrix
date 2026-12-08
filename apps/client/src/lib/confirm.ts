@@ -1,5 +1,6 @@
 import { Alert, Platform } from 'react-native';
 
+import { t } from '@/i18n';
 import { haptic } from '@/lib/haptics';
 
 // Ask before a destructive action, with a short warning buzz on a phone. Alert.alert has no
@@ -9,7 +10,7 @@ export function confirm(title: string, message: string, action: string, destruct
   if (Platform.OS === 'web') return Promise.resolve(window.confirm(`${title}\n\n${message}`));
   return new Promise((resolve) =>
     Alert.alert(title, message, [
-      { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
+      { text: t('shared.blocks.cancel'), style: 'cancel', onPress: () => resolve(false) },
       { text: action, style: destructive ? 'destructive' : 'default', onPress: () => resolve(true) },
     ]),
   );

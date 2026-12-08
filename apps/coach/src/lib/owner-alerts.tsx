@@ -119,7 +119,9 @@ export function OwnerAlertsProvider({ children }: PropsWithChildren) {
         },
         () => 'Urgent report',
       )
-      .then((words) => toast(words, { action: { label: 'Open', onPress: () => router.push(`/owner/report/${id}`) } }));
+      .then((words) =>
+        toast(words, { ltr: true, action: { label: 'Open', onPress: () => router.push(`/owner/report/${id}`) } }),
+      );
   });
 
   // Someone who stops being the owner (or signs out) keeps no counts.

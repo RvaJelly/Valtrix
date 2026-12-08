@@ -1,4 +1,5 @@
 import { plainError } from '@/lib/errors';
+import { inEnglish } from '@/lib/format';
 import { supabase } from '@/lib/supabase';
 
 // The Owner centre's calls, identical in both apps. Every owner_* database function starts by checking
@@ -27,7 +28,7 @@ async function call<T>(name: string, args?: Record<string, unknown>): Promise<T>
   if (error) {
     if (error.code === 'PGRST202') throw new OwnerError(NOT_READY, 'missing');
     const hint = (error as { hint?: string | null }).hint;
-    throw new OwnerError(plainError(error), hint === 'mfa' ? 'mfa' : (error.code ?? null));
+    throw new OwnerError(inEnglish(() => plainError(error)), hint === 'mfa' ? 'mfa' : (error.code ?? null));
   }
   return data as T;
 }
@@ -491,11 +492,11 @@ export async function ownerAction<T = unknown>(
     // a function that isn't there yet (404) isn't ready, and the rest is the connection or a passing fault.
     const context = (error as { context?: { status?: number; json?: () => Promise<unknown> } }).context;
     const reply = (await context?.json?.().catch(() => null)) as { error?: string; code?: string } | null;
-    const words = reply?.error ? curly(reply.error) : context?.status === 404 ? NOT_READY : plainError(null);
+    const words = reply?.error ? curly(reply.error) : context?.status === 404 ? NOT_READY : inEnglish(() => plainError(null));
     throw new OwnerError(words, reply?.code ?? null);
   }
   const answer = data as OwnerReply<T> | null;
-  if (!answer || answer.ok !== true) throw new OwnerError(plainError(null), null);
+  if (!answer || answer.ok !== true) throw new OwnerError(inEnglish(() => plainError(null)), null);
   return { ...answer, pending: answer.pending ?? [] };
 }
 

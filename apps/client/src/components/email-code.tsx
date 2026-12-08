@@ -6,6 +6,7 @@ import { AuthPage } from '@/components/auth-page';
 import { LtrOnly } from '@/components/dir';
 import { Button, ErrorText, Text, TextLink } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
 import type { EmailMode } from '@/lib/email-mode';
 import { plainError } from '@/lib/errors';
 import { minutesSeconds } from '@/lib/format';
@@ -21,14 +22,12 @@ export const CODE_DIGITS = 8;
 export const RESEND_SECONDS = 60;
 export const CODE_MINUTES = 10;
 
-const WRONG = 'That code doesn’t match. Check the 8 digits, or ask for a new one.';
-const WRONG_AFTER_NEW = 'That code doesn’t match. Use the code in the newest email.';
-const EXPIRED = 'This code has expired. Ask for a new one.';
-const TOO_MANY = 'Too many tries. Wait a few minutes, then try again.';
-const WAIT = 'Wait a minute, then ask for another code.';
-const SHORT = 'Enter all 8 digits from the email.';
-const EMPTY_CLIPBOARD = 'There’s no code on your clipboard. Copy it from the email first.';
-const NEW_CODE = 'We sent a new code. The one before it no longer works.';
+const WRONG_AFTER_NEW: Key = 'shared.account.code.wrongAfterNew';
+const EXPIRED: Key = 'shared.account.code.expired';
+const TOO_MANY: Key = 'shared.account.code.tooMany';
+const WAIT: Key = 'shared.account.code.wait';
+const EMPTY_CLIPBOARD: Key = 'shared.account.code.emptyClipboard';
+const NEW_CODE: Key = 'shared.account.code.newCode';
 
 // The web can only read the clipboard where the browser offers it.
 const CAN_PASTE =
@@ -63,10 +62,10 @@ export function waitSeconds(error: AuthProblem): number | null {
 // asked for more than 10 minutes ago has expired and anything sooner doesn't match.
 export function codeProblem(error: AuthProblem, sentAt: number, renewed: boolean, now = Date.now()): string {
   if (codeOf(error) === 'otp_expired' || /token has expired or is invalid/i.test(messageOf(error))) {
-    if (now - sentAt >= CODE_MINUTES * 60_000) return EXPIRED;
-    return renewed ? WRONG_AFTER_NEW : WRONG;
+    if (now - sentAt >= CODE_MINUTES * 60_000) return t(EXPIRED);
+    return renewed ? t(WRONG_AFTER_NEW) : t('shared.account.code.wrong', { digits: CODE_DIGITS });
   }
-  if (tooMany(error)) return TOO_MANY;
+  if (tooMany(error)) return t(TOO_MANY);
   return plainError(error);
 }
 
@@ -76,8 +75,8 @@ export function resendProblem(error: AuthProblem): string {
     codeOf(error) === 'over_email_send_rate_limit' ||
     /for security purposes|email rate limit/i.test(messageOf(error))
   )
-    return WAIT;
-  if (tooMany(error)) return TOO_MANY;
+    return t(WAIT);
+  if (tooMany(error)) return t(TOO_MANY);
   return plainError(error);
 }
 
@@ -138,7 +137,7 @@ export function useEmailCode({
     if (checking.current) return;
     if (value.length < CODE_DIGITS) {
       haptic.error();
-      setError(SHORT);
+      setError(t('shared.account.code.short', { digits: CODE_DIGITS }));
       return;
     }
     checking.current = true;
@@ -176,7 +175,7 @@ export function useEmailCode({
       void check(found);
     } else {
       haptic.error();
-      setError(EMPTY_CLIPBOARD);
+      setError(t(EMPTY_CLIPBOARD));
     }
   }
 
@@ -196,7 +195,7 @@ export function useEmailCode({
       haptic.success();
       setSent((s) => ({ ...s, at, renewed: true, waitUntil: at + RESEND_SECONDS * 1000 }));
       setCode('');
-      setNotice(NEW_CODE);
+      setNotice(t(NEW_CODE));
       return;
     }
     haptic.error();
@@ -243,7 +242,7 @@ export function EmailCodeField({
     <View style={{ gap: Spacing.tight }}>
       <View style={{ gap: Spacing.two }}>
         <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
-          8-digit code
+          {t('shared.account.code.label', { digits: CODE_DIGITS })}
         </Text>
         <View style={styles.field}>
           <LtrOnly
@@ -284,7 +283,7 @@ export function EmailCodeField({
             caretHidden
             selectionColor="transparent"
             readOnly={entry.busy}
-            accessibilityLabel="8-digit code from the email"
+            accessibilityLabel={t('shared.account.code.spoken', { digits: CODE_DIGITS })}
             style={styles.input}
             testID={testID}
           />
@@ -300,34 +299,34 @@ export function EmailCodeField({
         {entry.resending ? (
           <View style={styles.rowSlot}>
             <Text variant="footnote" tone="secondary">
-              Sending a new code…
+              {t('shared.account.code.sending')}
             </Text>
           </View>
         ) : entry.secondsLeft > 0 ? (
           <View style={styles.rowSlot}>
             <Text variant="footnote" tone="secondary" style={Tabular} testID={`${testID}-wait`}>
-              {`You can ask again in ${minutesSeconds(entry.secondsLeft)}`}
+              {t('shared.account.code.askAgainIn', { time: minutesSeconds(entry.secondsLeft) })}
             </Text>
           </View>
         ) : (
           <View style={styles.linkStart}>
-            <TextLink label="Send a new code" onPress={entry.sendAgain} testID={`${testID}-resend`} />
+            <TextLink label={t('shared.account.code.resend')} onPress={entry.sendAgain} testID={`${testID}-resend`} />
           </View>
         )}
         {CAN_PASTE ? (
           <View style={styles.linkEnd}>
-            <TextLink label="Paste" onPress={entry.paste} testID={`${testID}-paste`} />
+            <TextLink label={t('shared.account.code.paste')} onPress={entry.paste} testID={`${testID}-paste`} />
           </View>
         ) : null}
       </View>
       {MAIL_INBOX ? (
         <View style={styles.linkStart}>
-          <TextLink label="Open mail app" onPress={() => Linking.openURL(MAIL_INBOX).catch(() => {})} />
+          <TextLink label={t('shared.account.code.openMail')} onPress={() => Linking.openURL(MAIL_INBOX).catch(() => {})} />
         </View>
       ) : null}
       {mode === 'both' ? (
         <Text variant="footnote" tone="secondary" testID={`${testID}-link-note`}>
-          Got a link instead? Open it on this phone.
+          {t('shared.account.code.linkNote')}
         </Text>
       ) : null}
     </View>
@@ -354,12 +353,12 @@ export function EmailCodePage({
   const entry = useEmailCode({ sentAt, verify, resend });
   return (
     <AuthPage
-      title="Check your email"
+      title={t('shared.account.code.title')}
       icon="mail-outline"
       intro={intro}
       footer={
         <>
-          <Button title="Confirm" onPress={entry.submit} loading={entry.busy} testID="email-code-confirm" />
+          <Button title={t('shared.account.code.confirm')} onPress={entry.submit} loading={entry.busy} testID="email-code-confirm" />
           <TextLink label={back.label} onPress={back.onPress} testID="email-code-back" />
         </>
       }>
@@ -369,7 +368,8 @@ export function EmailCodePage({
 }
 
 // "We sent an 8-digit code to you@example.com. It works for 10 minutes."
-export const sentTo = (email: string) => `We sent an 8-digit code to ${email}. It works for 10 minutes.`;
+export const sentTo = (email: string) =>
+  t('shared.account.code.sentTo', { digits: CODE_DIGITS, email, minutes: CODE_MINUTES });
 
 const styles = themed(() => ({
   field: {

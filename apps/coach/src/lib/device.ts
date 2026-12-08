@@ -9,7 +9,7 @@ import { sha256Hex } from '@/lib/sha256';
 // on the phone before they leave it; the server adds its own secret and never sees them. Never the IMEI
 // or the advertising id. The web has its own file (device.web.ts) with the same answers for a browser.
 const KEY = 'voltrix.install-id';
-const PREFIX = 'voltrix-device|';
+const PREFIX = 'voltrix-device|'; // i18n-ignore: part of the hashed id, never shown
 
 function randomId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();

@@ -6,10 +6,13 @@ import { LtrOnly, useInsideLtr } from '@/components/dir';
 import { androidUpdate } from '@/components/legal/update-app';
 import { Button, Card, Text, TextLink, type IconName } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { inEnglish, langProps, t, type Key } from '@/i18n';
 import { useAccountStatus, type BanInfo, type HoldKind } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
-import { shortDate, time24 } from '@/lib/format';
+import { curly } from '@/lib/error-lookup';
+import { dayOffset, time24 } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
+import type { ReasonCode } from '@/lib/owner-rules';
 import { useTerms } from '@/lib/terms';
 
 // What someone sees when Voltrix can't let them in: a suspension, a blocked phone or email address, a login
@@ -25,16 +28,59 @@ const ICONS: Record<HoldKind, IconName> = {
   update: 'download-outline',
 };
 
-const TITLES: Record<HoldKind, string> = {
-  suspended: 'Your account is suspended',
-  device_blocked: 'This phone can’t use Voltrix',
-  email_blocked: 'This account can’t use Voltrix',
-  signed_out: 'You’ve been signed out',
-  maintenance: 'Voltrix is being updated',
-  update: 'Update Voltrix to carry on',
+const TITLES: Record<HoldKind, Key> = {
+  suspended: 'shared.hold.title.suspended',
+  device_blocked: 'shared.hold.title.deviceBlocked',
+  email_blocked: 'shared.hold.title.emailBlocked',
+  signed_out: 'shared.hold.title.signedOut',
+  maintenance: 'shared.hold.title.maintenance',
+  update: 'shared.hold.title.update',
 };
 
-const curly = (text: string) => text.replace(/'/g, '’');
+// The standard sentence of each reason code a ban carries (private.reason_ok, design-worldwide 7.5), in the person's
+// language. The owner's own words show below it, as written.
+const REASONS: Record<ReasonCode, Key> = {
+  spam: 'shared.hold.reason.spam',
+  nudity: 'shared.hold.reason.nudity',
+  sexual: 'shared.hold.reason.sexual',
+  violence: 'shared.hold.reason.violence',
+  hate: 'shared.hold.reason.hate',
+  bullying: 'shared.hold.reason.bullying',
+  harassment: 'shared.hold.reason.harassment',
+  scam: 'shared.hold.reason.scam',
+  impersonation: 'shared.hold.reason.impersonation',
+  underage: 'shared.hold.reason.underage',
+  child_safety: 'shared.hold.reason.childSafety',
+  privacy: 'shared.hold.reason.privacy',
+  copyright: 'shared.hold.reason.copyright',
+  safety: 'shared.hold.reason.safety',
+  terms: 'shared.hold.reason.terms',
+  legal: 'shared.hold.reason.legal',
+  other: 'shared.hold.reason.other',
+};
+
+// The youngest age Voltrix accounts are for (the Terms), in the underage sentence.
+const ADULT_AGE = 18;
+// How long there is to ask for a suspension to be looked at again.
+const APPEAL_DAYS = 30;
+
+// A reason code's sentence, as a key and its arguments, or null for a code this version doesn't know.
+function reasonSentence(code: string | null | undefined): { key: Key; args?: { age: number } } | null {
+  if (!code || !Object.hasOwn(REASONS, code)) return null;
+  const key = REASONS[code as ReasonCode];
+  return code === 'underage' ? { key, args: { age: ADULT_AGE } } : { key };
+}
+
+// What the reason card shows for a ban: the code's sentence, and the owner's words (in English) when they say more
+// than the English of that sentence (the Suspend sheet suggests that sentence as the words). 'other' points to the
+// note below it, so it shows only with one. An older ban with no code has the owner's words only.
+function whyOf(ban: BanInfo | null | undefined): { sentence: string | null; note: string | null } | null {
+  const words = ban?.reason?.trim() ? curly(ban.reason.trim()) : null;
+  const found = reasonSentence(ban?.reason_code);
+  if (!found || (ban?.reason_code === 'other' && !words)) return words ? { sentence: null, note: words } : null;
+  const english = inEnglish(() => t.plain(found.key, found.args as never));
+  return { sentence: t(found.key, found.args as never), note: words && words !== english ? words : null };
+}
 
 function mail(to: string, subject: string) {
   Linking.openURL(`mailto:${to}?subject=${encodeURIComponent(subject)}`).catch(() => {});
@@ -47,7 +93,7 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
   const { app } = useTerms();
   // Anything this version doesn't know shows as signed out, which always has a way on (Sign in).
   const kind = preview ? 'suspended' : status.kind in TITLES ? (status.kind as HoldKind) : 'signed_out';
-  const title = TITLES[kind];
+  const title = t(TITLES[kind]);
   const contact = (preview ? preview.contact : status.contact)?.trim() || null;
   const service = status.service;
   const ban = preview ? preview.ban : status.ban;
@@ -66,51 +112,55 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
 
   const until = ban?.until ? new Date(ban.until) : null;
   // Only what is true: without an address to write to, there is nobody to reply to.
-  const appeal = contact
-    ? `If you think this is a mistake, email ${contact} within 30 days, from the email address you sign in with. A person reads every request.`
-    : 'Tap Check again to see if this has changed.';
-  const blockedAppeal = contact ? ` If you think this is a mistake, email ${contact}.` : '';
+  const appeal = contact ? t('shared.hold.appeal', { contact, days: APPEAL_DAYS }) : t('shared.hold.checkTip');
   // Without the owner's link, Android gets this app's own download. A store build on Android always goes to
   // Google Play, which allows no other way to update.
   const android = Platform.OS === 'android' ? androidUpdate(app) : null;
   const updateUrl = (android?.store ? android.url : service?.update_url) || android?.url || null;
 
   let body: string;
+  // The owner's own maintenance message shows as written, in English.
+  let ownWords = false;
   let extra: string | null = null;
   switch (kind) {
     case 'suspended':
       body = until
-        ? `You can’t use Voltrix until ${shortDate(until)}, ${time24(until)}.`
-        : 'You can’t use Voltrix for now.';
+        ? t('shared.hold.suspended.until', { until, time: time24(until) })
+        : t('shared.hold.suspended.forNow');
       extra = appeal;
       break;
     case 'device_blocked':
-      body = `Voltrix has stopped new accounts and sign-ins on this phone.${blockedAppeal}`;
+      body = contact ? t('shared.hold.deviceBlocked.bodyContact', { contact }) : t('shared.hold.deviceBlocked.body');
       break;
     case 'email_blocked':
-      body = `Voltrix has stopped sign-ins with this email address.${blockedAppeal}`;
+      body = contact ? t('shared.hold.emailBlocked.bodyContact', { contact }) : t('shared.hold.emailBlocked.body');
       break;
     case 'signed_out':
-      body = 'For your security, you’ve been signed out on this phone. Sign in again to carry on.';
+      body = t('shared.hold.signedOut.body');
       break;
     case 'maintenance': {
-      body = service?.message?.trim()
-        ? curly(service.message.trim())
-        : 'We’re making Voltrix better. Everything you saved is safe.';
+      const message = service?.message?.trim();
+      ownWords = !!message;
+      body = message ? curly(message) : t('shared.hold.maintenance.body');
       const back = service?.back_by ? new Date(service.back_by) : null;
       if (back && back.getTime() > now) {
-        const today = new Date(now).toDateString() === back.toDateString();
-        extra = `Back by ${today ? time24(back) : `${shortDate(back)}, ${time24(back)}`}.`;
+        // The day shows unless it is today, by the dates on the phone's clock.
+        const today = new Date(now);
+        extra = t('shared.hold.maintenance.back', {
+          when: dayOffset(back, today) === 0 ? 'today' : 'later',
+          back,
+          time: time24(back),
+        });
       }
       break;
     }
     case 'update':
-      body = 'This version is too old to keep using. Update it to carry on. Everything you saved is kept.';
-      if (!updateUrl) extra = 'Get the new version the same way you got this one.';
+      body = t('shared.hold.update.body');
+      if (!updateUrl) extra = t('shared.hold.update.sameWay');
       break;
   }
 
-  const why = kind === 'suspended' && ban?.reason?.trim() ? curly(ban.reason.trim()) : null;
+  const why = kind === 'suspended' ? whyOf(ban) : null;
   const canMail = !!contact && (kind === 'suspended' || kind === 'device_blocked' || kind === 'email_blocked');
 
   return (
@@ -126,19 +176,33 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
           <Text variant="largeTitle" accessibilityRole="header" style={styles.center}>
             {title}
           </Text>
-          <Text variant="body" tone="secondary" style={styles.center}>
+          <Text variant="body" tone="secondary" style={styles.center} {...(ownWords ? langProps('en') : null)}>
             {body}
           </Text>
         </View>
 
         {why ? (
           <Card>
-            <Text variant="label" tone="secondary">
-              Why
-            </Text>
-            <Text variant="body" style={{ marginTop: Spacing.two }}>
-              {why}
-            </Text>
+            {why.sentence ? (
+              <>
+                <Text variant="label" tone="secondary">
+                  {t('shared.hold.why')}
+                </Text>
+                <Text variant="body" style={{ marginTop: Spacing.two }} testID="hold-why">
+                  {why.sentence}
+                </Text>
+              </>
+            ) : null}
+            {why.note ? (
+              <>
+                <Text variant="label" tone="secondary" style={why.sentence ? { marginTop: Spacing.four } : null}>
+                  {t('shared.hold.noteFromVoltrix')}
+                </Text>
+                <Text variant="body" style={{ marginTop: Spacing.two }} testID="hold-note" {...langProps('en')}>
+                  {why.note}
+                </Text>
+              </>
+            ) : null}
           </Card>
         ) : null}
 
@@ -151,13 +215,13 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
         <View style={styles.actions}>
           {canMail && contact ? (
             <Button
-              title="Email Voltrix"
+              title={t('shared.hold.button.email')}
               icon="mail-outline"
               size="large"
               onPress={act(() =>
                 mail(
                   contact,
-                  kind === 'suspended' ? 'Please look again: suspended account' : 'Please look again: blocked',
+                  t.plain(kind === 'suspended' ? 'shared.hold.subject.suspended' : 'shared.hold.subject.blocked'),
                 ),
               )}
               testID="hold-email"
@@ -165,7 +229,7 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
           ) : null}
           {kind === 'suspended' ? (
             <Button
-              title="Check again"
+              title={t('shared.hold.button.check')}
               variant="secondary"
               size="large"
               loading={!preview && status.checking}
@@ -174,14 +238,20 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
             />
           ) : null}
           {kind === 'suspended' || kind === 'device_blocked' || kind === 'email_blocked' ? (
-            <Button title="Sign out" variant="ghost" size="large" onPress={act(status.leave)} testID="hold-sign-out" />
+            <Button
+              title={t('shared.hold.button.signOut')}
+              variant="ghost"
+              size="large"
+              onPress={act(status.leave)}
+              testID="hold-sign-out"
+            />
           ) : null}
           {kind === 'signed_out' ? (
-            <Button title="Sign in" size="large" onPress={status.leave} testID="hold-sign-in" />
+            <Button title={t('shared.hold.button.signIn')} size="large" onPress={status.leave} testID="hold-sign-in" />
           ) : null}
           {kind === 'maintenance' ? (
             <Button
-              title="Try again"
+              title={t('shared.hold.button.tryAgain')}
               variant="secondary"
               size="large"
               loading={status.checking}
@@ -191,7 +261,7 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
           ) : null}
           {kind === 'update' && updateUrl ? (
             <Button
-              title="Update"
+              title={t('shared.hold.button.update')}
               icon="download-outline"
               size="large"
               onPress={() => Linking.openURL(updateUrl).catch(() => {})}
@@ -203,17 +273,21 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
         {kind === 'maintenance' ? (
           <View style={styles.links}>
             {session ? (
-              <TextLink label="Use another account" onPress={status.leave} testID="hold-other-account" />
+              <TextLink label={t('shared.hold.link.otherAccount')} onPress={status.leave} testID="hold-other-account" />
             ) : (
-              <TextLink label="Sign in" onPress={status.allowSignIn} testID="hold-maintenance-sign-in" />
+              <TextLink
+                label={t('shared.hold.button.signIn')}
+                onPress={status.allowSignIn}
+                testID="hold-maintenance-sign-in"
+              />
             )}
           </View>
         ) : null}
         {kind === 'suspended' && contact ? (
           <View style={styles.links}>
             <TextLink
-              label={'Ask for a copy of your information, or\u00A0to\u00A0delete\u00A0it'}
-              onPress={act(() => mail(contact, 'My information'))}
+              label={t('shared.hold.link.information')}
+              onPress={act(() => mail(contact, t.plain('shared.hold.subject.information')))}
               testID="hold-information"
             />
           </View>
@@ -245,9 +319,15 @@ export function HoldPreview({
         <SafeAreaView edges={['top']} style={styles.previewBar} pointerEvents="box-none">
           <View style={styles.previewBarInner}>
             <Text variant="footnote" tone="secondary">
-              Preview
+              {t('shared.hold.preview.title')}
             </Text>
-            <Button title="Done" variant="secondary" size="small" onPress={onClose} testID="hold-preview-done" />
+            <Button
+              title={t('shared.hold.preview.done')}
+              variant="secondary"
+              size="small"
+              onPress={onClose}
+              testID="hold-preview-done"
+            />
           </View>
         </SafeAreaView>
       </Screen>

@@ -7,9 +7,10 @@ import { refreshReminders, type Reminder } from '@/lib/reminders';
 let timers: ReturnType<typeof setTimeout>[] = [];
 
 // After a change of language the reminders already set are set again, so each shows in the new language (as
-// lib/notify.ts does on phones).
+// lib/notify.ts does on phones). With none set (signed out, or the browser not allowed to show them) there is
+// nothing to set again, and nothing is asked of the server.
 onLanguageChange(() => {
-  refreshReminders().catch(() => {});
+  if (timers.length > 0) refreshReminders().catch(() => {});
 });
 // Browsers cap timers at about 24.8 days.
 const MAX_DELAY = 2 ** 31 - 1;

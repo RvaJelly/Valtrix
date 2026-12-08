@@ -74,6 +74,11 @@ function accountNotices(person, base) {
     // The owner's own title and words (owner_send_notice): no ref.
     row(9, 'warning', 'About your sessions', 'Please cancel sessions at least a day before, so the other person can plan.', {}, WHEN.onDay, true),
     row(10, 'ban_lifted', 'Your account is active again', 'You can use Voltrix Coach and Voltrix again. Thank you for your patience.', { ban_id: id(base + 0x61) }, WHEN.onDay, true),
+    // Removals whose owner sent the reason's suggested words as they are (components/owner/remove-sheet.tsx, curly
+    // apostrophes), and a reason that isn't one of the usual ones.
+    row(12, 'content_removed', 'We removed your story', 'It was spam.', { kind: 'story', post_id: id(base + 0x43), reason_code: 'spam' }, WHEN.onDay, true),
+    row(13, 'profile_changed', 'We changed your profile', 'It shared someone’s personal information without their permission.', { fields: ['bio'], reason_code: 'privacy' }, WHEN.onDay, true),
+    row(14, 'content_removed', 'We removed your comment', 'Links to other apps are not allowed in comments.', { kind: 'comment', comment_id: id(base + 0x44), post_id: id(base + 0x43), reason_code: 'other' }, WHEN.onDay, true),
     // Older than 180 days: my_notices still returns it here, the apps leave it out.
     row(11, 'ban_lifted', 'Your account is active again', 'You can use Voltrix Coach and Voltrix again. Thank you for your patience.', { ban_id: id(base + 0x62) }, WHEN.tooOld, true),
   ];
@@ -237,6 +242,17 @@ export function missing(fn) {
   };
 }
 
+// A change to a table that the database refuses with an error the app has no words of its own for (a 500).
+export function refused(table, method) {
+  return {
+    table(req) {
+      if (req.table !== table || req.method !== method) return;
+      throw new RestError(500, { code: 'XX000', message: 'internal error', details: null, hint: null });
+    },
+    expectConsole: [/status of 500/],
+  };
+}
+
 // A function whose request never reaches the server (no signal).
 export function offline(fn) {
   return {
@@ -267,6 +283,18 @@ const byId = (page, testId) => page.locator(`[data-testid="${testId}"]`).first()
 export const click = (page, testId) => press(page, byId(page, testId), testId);
 // A row found by a fixture's own words (a food's name), which stay the same in every locale.
 export const clickText = (page, text) => press(page, page.getByText(text, { exact: true }).first(), `"${text}"`);
+
+// The open food sheet's amount field, and its button that adds or saves: the second button after the field (the +
+// step comes first). Found by their shape, which the build from before Release C has too (english --base), in every
+// locale.
+const amountField = (page) => page.locator('input[inputmode="decimal"]').first();
+export async function typeAmount(page, text) {
+  const field = amountField(page);
+  if (await shows(field)) await field.fill(text);
+  else await complain(page, 'notify: no amount field');
+}
+export const submitSheet = (page) =>
+  press(page, amountField(page).locator('xpath=following::*[@role="button"][2]'), 'the food sheet’s Add button');
 
 // Waits for an element the state is about, and says so when it never shows.
 export async function expect(page, testId, state = 'visible') {
@@ -407,6 +435,33 @@ export function notifyStates(app) {
       { name: 'notify-food-recent', ...search, path: '/nutrition/search?mode=recent&meal=lunch', as: people.sipho },
       { name: 'notify-food-add', ...search, path: '/nutrition/search?mode=recent&meal=lunch', as: people.sipho, act: (page) => clickText(page, 'Granola') },
       { name: 'notify-food-add-serving', ...search, path: '/nutrition/search?mode=recent&meal=lunch', as: people.sipho, act: (page) => clickText(page, 'Morning shake') },
+      // The food sheet's own check of the amount (0 is too little), and an add the server refused.
+      {
+        name: 'notify-food-add-too-little',
+        ...search,
+        path: '/nutrition/search?mode=recent&meal=lunch',
+        as: people.sipho,
+        act: async (page) => {
+          await clickText(page, 'Granola');
+          await typeAmount(page, '0');
+          await submitSheet(page);
+        },
+      },
+      {
+        name: 'notify-food-add-failed',
+        ...search,
+        path: '/nutrition/search?mode=recent&meal=lunch',
+        as: people.sipho,
+        hooks: refused('food_diary', 'POST'),
+        act: async (page) => {
+          await clickText(page, 'Granola');
+          await submitSheet(page);
+        },
+      },
+      // The day while the trainer's targets can't be loaded (no signal): Eaten stays, the target shows a dash. A
+      // target still loading never makes a finished screen (the harness waits for every request), and draws the same
+      // words without the dash.
+      { name: 'notify-food-target-failed', ...nutrition, as: people.sipho, hooks: offline('my_nutrition_plans') },
       // The weight chart, and the chart with nothing logged yet.
       { name: 'notify-chart', route: '(app)/progress/index.tsx', path: '/progress', as: people.sipho, fixtures },
       { name: 'notify-chart-empty', route: '(app)/progress/index.tsx', path: '/progress', as: people.lerato, fixtures },

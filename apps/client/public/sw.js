@@ -1,9 +1,13 @@
 // The service worker for the web app, and for the Microsoft Store app made from it (store/PIPELINE.md).
 //
-// It keeps nothing. Pages, app files and Supabase calls all go to the network exactly as they would with no service
-// worker: only page loads pass through it, and everything else is left alone. Its one job is a friendly page when the
-// app is opened with no connection, instead of the browser's error page. That page is written into this file, so
-// nothing is ever stored on the device.
+// Pages, app files and Supabase calls all go to the network exactly as they would with no service worker: only page
+// loads pass through it, and everything else is left alone. Its one job is a friendly page when the app is opened with
+// no connection, instead of the browser's error page. That page is written into this file.
+//
+// What it keeps: the offline page's words in the app's language (design-worldwide §9.1). After each language load the
+// app posts the heading, the sentence, the button, the language code and the direction (src/i18n/offline.web.ts), and
+// the worker keeps them in Cache Storage (`voltrix-offline-page`). Nothing about the person, and nothing else. Until
+// the app has posted them, the page is in English.
 //
 // Voltrix Coach has the same file with its own name and colours in APP.
 
@@ -23,8 +27,35 @@ const APP = {
 const base = APP.other === 'dark' ? APP.light : APP.dark;
 const other = APP[APP.other];
 
-const OFFLINE_PAGE = `<!DOCTYPE html>
-<html lang="en">
+// The page's words when the app has posted none: English.
+const ENGLISH = {
+  lang: 'en',
+  dir: 'ltr',
+  title: 'No connection',
+  body: `${APP.name} couldn’t reach the internet. Check your Wi-Fi or mobile data, then try again.`,
+  button: 'Try again',
+};
+
+// Where the words in the app's language are kept: a cache of their own, under a key that is never a page.
+const WORDS_CACHE = 'voltrix-offline-page';
+const WORDS_KEY = '/offline-page-words.json';
+
+// Posted words, checked: a language code, a direction and three short texts, or null.
+function readWords(data) {
+  if (!data || typeof data !== 'object') return null;
+  const { lang, dir, title, body, button } = data;
+  if (typeof lang !== 'string' || !/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(lang)) return null;
+  if (dir !== 'ltr' && dir !== 'rtl') return null;
+  for (const text of [title, body, button]) if (typeof text !== 'string' || !text.trim() || text.length > 500) return null;
+  return { lang, dir, title, body, button };
+}
+
+const escapeHtml = (text) =>
+  text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function offlinePage(words) {
+  return `<!DOCTYPE html>
+<html lang="${words.lang}"${words.dir === 'rtl' ? ' dir="rtl"' : ''}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,19 +93,45 @@ const OFFLINE_PAGE = `<!DOCTYPE html>
     <path class="mark" d="M0,0 L22,0 L51,100 L29,100 Z" />
     <path fill="#FF5B14" d="M63.8,-20 L85.8,-20 L51,100 L29,100 Z" />
   </svg>
-  <h1>No connection</h1>
-  <p>${APP.name} couldn’t reach the internet. Check your Wi-Fi or mobile data, then try again.</p>
-  <button type="button" onclick="location.reload()">Try again</button>
+  <h1>${escapeHtml(words.title)}</h1>
+  <p>${escapeHtml(words.body)}</p>
+  <button type="button" onclick="location.reload()">${escapeHtml(words.button)}</button>
 </main>
 </body>
 </html>
 `;
+}
+
+// The kept words, or English when there are none or they can't be read.
+async function savedWords() {
+  try {
+    const response = await caches.match(WORDS_KEY, { cacheName: WORDS_CACHE });
+    return (response && readWords(await response.json())) || ENGLISH;
+  } catch {
+    return ENGLISH;
+  }
+}
 
 self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (event) => {
   // The browser starts loading the page while this worker wakes up, so pages open as fast as with no worker.
   if (self.registration.navigationPreload) event.waitUntil(self.registration.navigationPreload.enable());
+});
+
+// The app posts the offline page's words after each language load (src/i18n/offline.web.ts).
+self.addEventListener('message', (event) => {
+  if (!event.data || event.data.type !== 'offline-page') return;
+  if (event.origin && self.location && event.origin !== self.location.origin) return;
+  const words = readWords(event.data);
+  if (!words) return;
+  const saved = caches
+    .open(WORDS_CACHE)
+    .then((cache) =>
+      cache.put(WORDS_KEY, new Response(JSON.stringify(words), { headers: { 'Content-Type': 'application/json' } })),
+    )
+    .catch(() => {});
+  if (event.waitUntil) event.waitUntil(saved);
 });
 
 self.addEventListener('fetch', (event) => {
@@ -84,7 +141,7 @@ self.addEventListener('fetch', (event) => {
       try {
         return (await event.preloadResponse) || (await fetch(event.request));
       } catch {
-        return new Response(OFFLINE_PAGE, {
+        return new Response(offlinePage(await savedWords()), {
           headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
         });
       }

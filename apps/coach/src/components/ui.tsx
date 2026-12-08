@@ -47,7 +47,7 @@ import {
 import { textOps, type Text as TextTools, type TextTables } from '@/i18n/generated/core/index';
 import tables from '@/i18n/generated/data/text-tables.json';
 // The runtime, not '@/i18n': the language provider shows toasts, which are drawn with this file's Text.
-import { locale, parts, t, type RichPart } from '@/i18n/runtime';
+import { fmt, locale, parts, t, type RichPart } from '@/i18n/runtime';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 
@@ -1318,8 +1318,10 @@ export function StatStrip({
   // A long value ("R12 400", "35–55" in a strip of three, "2 200" in four) makes every number in the
   // strip a little smaller, so none breaks over two lines and they still match. Narrower columns
   // take fewer characters at full size: as many Latin characters as below, fewer of a wider script's (DESIGN 6.4).
+  // A number is written as the language writes numbers (its digits and grouping, DESIGN 4.4); text comes as it is.
+  const values = items.map((item) => (typeof item.value === 'number' ? fmt().number(item.value) : item.value));
   const count = textTools().count;
-  const longest = Math.max(...items.map((item) => count(String(item.value ?? '–'))));
+  const longest = Math.max(...values.map((value) => count(value ?? '–')));
   const room = grid || items.length <= 2 ? 5 : items.length === 3 ? 4 : 3;
   const over = Math.ceil(Math.round(longest * (charWidth('stat') / charWidth('stat', 'en')) * 100) / 100 - room);
   const size = over <= 0 ? null : over === 1 ? 24 : over === 2 ? 21 : 18;
@@ -1329,6 +1331,7 @@ export function StatStrip({
   return (
     <View style={[styles.statStrip, grid && styles.statGrid]}>
       {items.map((item, i) => {
+        const value = values[i];
         const content = (
           <>
             <View style={{ minHeight: line, justifyContent: 'center' }}>
@@ -1342,7 +1345,7 @@ export function StatStrip({
                   size ? { fontSize: size, lineHeight: size + 4 } : null,
                   item.plain && { ...fontOf('textSemi') },
                 ]}>
-                {item.value ?? '–'}
+                {value ?? '–'}
               </Text>
             </View>
             <Text variant="footnote" tone="secondary" numberOfLines={2} style={{ ...fontOf('textMedium') }}>
@@ -1353,9 +1356,9 @@ export function StatStrip({
         const look = [styles.statItem, grid && styles.statItemGrid, (grid ? i % 2 === 1 : i > 0) && styles.statDivider];
         const spoken =
           item.spoken ??
-          (item.value === null || item.value === undefined
+          (value === null || value === undefined
             ? t('shared.blocks.stat.none', { label: item.label })
-            : t('shared.blocks.stat.spoken', { value: String(item.value), label: item.label }));
+            : t('shared.blocks.stat.spoken', { value, label: item.label }));
         return item.onPress ? (
           <Pressable
             key={item.label}

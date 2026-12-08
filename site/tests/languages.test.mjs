@@ -151,21 +151,14 @@ describe('the page picks a language exactly as the apps do (matchLocale in i18n/
     });
   }
 
-  test('the page has the alias table whenever a listed language needs it', () => {
+  test('the page has index.json’s alias table, and the Noto licences ship beside the others', () => {
     const built = buildTo();
     const script = built.files.find((f) => /^assets\/invite\.[0-9a-f]+\.js$/.test(f));
     const siteData = JSON.parse(/^var VOLTRIX_SITE = (.*);$/m.exec(built.read(script))[1]);
-    if (siteData.aliases) {
-      assert.deepEqual(siteData.aliases, index.aliases);
-      return;
-    }
-    // site/build.mjs doesn't hand the table to the page yet: the page must pick the same without it.
-    for (const tag of tags) {
-      assert.equal(
-        site.matchLanguage(tag, visibleToday, {}),
-        site.matchLanguage(tag, visibleToday, index.aliases),
-        `${tag}: a listed language needs index.json's aliases; site/build.mjs must pass them to the page (VOLTRIX_SITE.aliases)`,
-      );
+    assert.deepEqual(siteData.aliases, index.aliases);
+    for (const licence of ['OFL-NotoKufiArabic.txt', 'OFL-NotoNastaliqUrdu.txt']) {
+      assert.ok(built.files.includes(`fonts/${licence}`), licence);
+      assert.ok(!built.files.some((f) => f.startsWith(`assets/${licence.replace('.txt', '.')}`)), `${licence} is not an asset`);
     }
   });
 

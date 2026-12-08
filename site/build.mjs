@@ -23,8 +23,8 @@ const SITE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(SITE, '..');
 const FONTS = join(REPO, 'apps/client/public/fonts');
 // The client app's web fonts (design-worldwide §6.3, §9.2): the Latin files, the subsets for the other letters
-// (site.css gives each its unicode-range) and the Arabic-script families with their licences (OFL; the Inter and
-// Chakra Petch licences are copied to fonts/ below).
+// (site.css gives each its unicode-range) and the Arabic-script families. Their licences (OFL) are copied to fonts/
+// below.
 const FONT_FILES = [
   'Inter-Regular.woff2',
   'Inter-Medium.woff2',
@@ -39,8 +39,6 @@ const FONT_FILES = [
   'NotoKufiArabic-Bold.woff2',
   'NotoNastaliqUrdu-Regular.woff2',
   'NotoNastaliqUrdu-Bold.woff2',
-  'OFL-NotoKufiArabic.txt',
-  'OFL-NotoNastaliqUrdu.txt',
 ];
 
 export function build({ out = join(SITE, 'dist'), configFile = join(SITE, 'config.json'), strict = false } = {}) {
@@ -76,8 +74,8 @@ export function build({ out = join(SITE, 'dist'), configFile = join(SITE, 'confi
   };
 
   for (const font of FONT_FILES) addAsset(`fonts/${font}`, readFileSync(join(FONTS, font)));
-  for (const licence of ['OFL-Inter.txt', 'OFL-ChakraPetch.txt'])
-    write(`fonts/${licence}`, readFileSync(join(FONTS, licence)));
+  const licences = ['OFL-Inter.txt', 'OFL-ChakraPetch.txt', 'OFL-NotoKufiArabic.txt', 'OFL-NotoNastaliqUrdu.txt'];
+  for (const licence of licences) write(`fonts/${licence}`, readFileSync(join(FONTS, licence)));
   for (const img of readdirSync(join(SITE, 'src/img')))
     addAsset(`img/${img}`, readFileSync(join(SITE, 'src/img', img)));
   const css = readFileSync(join(SITE, 'src/site.css'), 'utf8').replace(
@@ -118,6 +116,7 @@ export function build({ out = join(SITE, 'dist'), configFile = join(SITE, 'confi
     },
     languages: index.languages,
     rtl: index.rtl,
+    aliases: index.aliases,
     strings: '/i/l/{lang}.json',
     qr,
     en: strings.en,

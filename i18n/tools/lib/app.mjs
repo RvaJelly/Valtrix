@@ -50,7 +50,7 @@ export function buildApp(ctx) {
   files.set('keys.ts', keysTs(keys, en, compiler, hash, { keys: peekKeys, hash: peekHash }));
 
   // Every other language listed by either loader.
-  const lists = loaderLists({ locales, tr, i18nDir, all, pseudo });
+  const lists = loaderLists({ locales, tr, i18nDir, all, pseudo, keys: new Set(keys) });
   const codes = locales.map((l) => l.code).filter((c) => lists.web.includes(c) || lists.phones.includes(c));
   const index = new Map(keys.map((k, i) => [k, i]));
   const summary = [];

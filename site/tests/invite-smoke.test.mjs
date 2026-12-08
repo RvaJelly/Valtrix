@@ -459,7 +459,7 @@ describe('computers, once there is a Windows app and a web app', () => {
 test('the script has the store links baked in, and nothing else of the config', () => {
   const head = scriptOf(now).split('\n')[0];
   const site = JSON.parse(head.replace(/^var VOLTRIX_SITE = /, '').replace(/;$/, ''));
-  assert.deepEqual(Object.keys(site).sort(), ['client', 'en', 'languages', 'qr', 'rtl', 'strings']);
+  assert.deepEqual(Object.keys(site).sort(), ['aliases', 'client', 'en', 'languages', 'qr', 'rtl', 'strings']);
   assert.deepEqual(site.client, {
     playUrl: null,
     appStoreId: null,

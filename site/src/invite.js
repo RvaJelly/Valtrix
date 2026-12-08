@@ -142,9 +142,8 @@
   var LANGS = SITE.languages || [{ code: 'en', name: 'English' }];
   var CODES = [];
   for (var li = 0; li < LANGS.length; li++) CODES.push(LANGS[li].code);
-  // index.json's alias table, handed over by the build with the language list. Without it, exact codes and
-  // languages still match; site/tests/languages.test.mjs fails if a listed language needs the table and the build
-  // doesn't hand it over.
+  // index.json's alias table, handed over by the build with the language list (site/tests/languages.test.mjs checks
+  // that it is). Without it, exact codes and languages would still match.
   var ALIASES = SITE.aliases && typeof SITE.aliases === 'object' ? SITE.aliases : {};
   var EN = SITE.en || {};
 

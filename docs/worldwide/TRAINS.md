@@ -435,3 +435,53 @@ commit.
 - W1's first outputs of `build.mjs --site --store --native` are `site/src/i/l/en.json`, `site/src/i/l/index.json` and
   both apps' `config/locales/en.json`; `store/listings/en.json` and `store/whats-new/en.txt` stay as they are (W1's
   Not), and `--check` reproduces them.
+
+### Train 1 packages and reviews
+
+| Package | Handover | Report | Review |
+|---|---|---|---|
+| X1 shared blocks, account, holds, app errors | 5308ee6 | 713985b | one blocking finding (the owner centre's blocks kept in English, against Train 0's "Kept" note), fixed by following the note; second review: merge |
+| X2 legal chrome and short texts | d15b077 | a44f7b6 | merge on first review |
+| X3 chat and calls | 988ec76 | bd06c18 | one blocking finding (the call screen's menu given a translated name), fixed; second review: merge |
+| X4 reels, stories, comments, reports | c894079 | cc4dabb | merge on first review |
+| X5 notifications, notices, food, calendar link | e52a37e | c8d522b | its own findings fixed in two rounds; the two left need lines outside its list (sent to M1a); third review: its code needs no change |
+| V1 push words and the calendar feed | eaa7819 | ac8c236 | merge on first review |
+| V2 emails and content by key | c52433d | 3a49a61 | merge on first review |
+| W1 web shell, invite page, store, permissions | e1007c9 | f92d355 | three blocking findings, each needing lines outside its list (below); sent back with them |
+
+Every review found the changed files inside the package's Owns list (with this section's decisions), except W1's
+`i18n/en/shared/offline.json` (accepted below). No file is changed by two packages.
+
+### Merge
+
+- `worldwide-merge-1` from the train base 0a1b2ad: X1, X2, X3, X4, X5, V1 and V2 (each at its report commit) merged
+  with `--no-ff` in that order (5b1c8ee, c882a4a, 71b833f, a851ac9, dd834b1, c750e4a, cc7c35e), with no conflict.
+  On the merged tree both apps' `npm run i18n` and `npx tsc --noEmit` pass, and `check.mjs` reads 1,361 English
+  messages with no error or warning. W1 merges after its fix round; M1a starts from the commit that adds this entry.
+  Both merge before the merge checks.
+
+### W1: lines given and decisions
+
+- W1 is given the lines of "The patch" at the end of its report (`docs/worldwide/reports/w1.md` on `worldwide-w1`,
+  against e1007c9): `i18n/tools/lib/sources.mjs` and `i18n/tools/lib/app.mjs` (a language is listed for an app only
+  when it has translations of that app's own keys, so the `af` and `ar` site seeds list no language in the apps'
+  harness builds), `i18n/tools/lib/checks.mjs` (`DIGIT_ALLOW` gains Appendix C's "30 days" and the store
+  descriptions' numbers), `i18n/README.md` (the `--site`, `--store`, `--native` row), `site/build.mjs` (the
+  `VOLTRIX_SITE` object carries `aliases`; the licence loop copies the two Noto licences to `fonts/`) and
+  `site/tests/invite-smoke.test.mjs` (the pinned key list), with the lines of its own files that depend on them. W1
+  applies them as its own commit, runs every check of its spec with the gate, and reports.
+- `i18n/en/shared/offline.json` (the offline page's three messages, which `offline.web.ts` posts) is W1's: none of
+  W1's own namespaces reaches the app bundles.
+
+### Differences from DESIGN.md, kept
+
+- W1: a language Google Play has no listing language for gets no Play listing (DESIGN Appendix C says "or the language
+  code itself"): Play refuses a code it does not know, and the whole upload would fail. Before REL-4, check
+  `PLAY_LANGUAGES` and the listing calls (`GET` the edit's listings, `PATCH` a language Play has, `PUT` a new one)
+  against the real Play API (W1's tests use a fake Play).
+- X2: a Terms version's date shows the weekday in English ("Version Tuesday 13 October 2026", listed in `x2.json`):
+  of the contract's date styles only `full` has a year. A `yMMMMd` style in the i18n contract would bring back today's
+  English; FZ-g decides whether it is worth a contract change.
+- X1: the owner centre follows Train 0's "Kept" note: the shared blocks' own words there (a sheet's close label,
+  "(optional)", the skeleton's spoken "Loading") are in the app language, and a `Text` inside `LtrOnly` lays out left
+  to right. Its data stay English (decision 19; the Home numbers go to M1a).

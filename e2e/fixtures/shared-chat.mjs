@@ -300,6 +300,8 @@ function payload(db, row) {
 
 // The id of the call a state starts or rings.
 export const CALL = id(0x700);
+// A call from the other person that crosses it (older: a smaller id), and the id of a call that is gone.
+const CROSSING = id(0x6ff);
 
 // start_call and update_call as the database answers them, before the base fixtures' handlers (which answer an older
 // shape, e2e/tools/contract.mjs KNOWN): a hook throws a Refusal with status 200 to answer with its body
@@ -353,6 +355,8 @@ export function callAnswers({ start = 'ringing' } = {}) {
 const TONE = /expo-audio: Programmatic volume control|The play\(\) request was interrupted by a call to pause\(\)/;
 const callHooks = (more = {}) => ({ ...callAnswers(more), expectConsole: [TONE] });
 const FAILED = /Failed to load resource: net::ERR_FAILED/;
+// A message's delete that never reaches the server.
+const noDelete = unreachable((method, path) => method === 'DELETE' && path === '/rest/v1/messages');
 
 // ---------- Steps ----------
 
@@ -502,6 +506,13 @@ async function endsWith(page, trigger, at = 19500) {
   if (!(await callButtonsAre(page, 1))) await complain(page, 'chat: the call never ended');
 }
 
+// Sets the page's clock to just before the recording moment without running its timers (a timer keeps the time it
+// had left), for a screen whose words come from a timer longer than the time left before that moment (a dropped
+// call's 30 s) or that closes itself soon after it opens.
+async function backTo(page, ms = 19500) {
+  await page.clock.setSystemTime(new Date(new Date(CLOCK).getTime() + ms));
+}
+
 // ---------- Chat steps ----------
 
 // A typed message sent with Enter, as on a computer.
@@ -541,6 +552,20 @@ async function dialogShown(page, s, what) {
     await page.waitForTimeout(100);
   }
   await complain(page, `chat: no dialog ${what}`);
+}
+
+// The bar over the message box that says what went wrong (app/(app)/chat/[id].tsx; a tap on it loads the messages
+// again): the button just before the box's own row, found by its place, so the same in every language and build.
+const errorBar = (page) => messageBox(page).locator('xpath=../../preceding-sibling::*[1][@role="button"]');
+
+// Deletes a message of one's own and the delete never reaches the server: Yes to "Delete message?" (the harness
+// answers No to every dialog, so the page's confirm answers Yes here without one).
+async function deleteFails(page, text) {
+  await page.evaluate(() => {
+    window.confirm = () => true;
+  });
+  await longPress(page, text);
+  if (!(await shows(errorBar(page)))) await complain(page, 'chat: the delete never failed');
 }
 
 // ---------- The states ----------
@@ -640,6 +665,29 @@ export function chatStates(app) {
         await dialogShown(page, s, 'asking to delete the message');
       },
     },
+    // The bar over the message box: a message that could not be deleted, and the messages that could not load again
+    // after a tap on that bar.
+    {
+      name: 'chat-delete-failed',
+      ...chat(side.thread.chat, { hooks: { ...noDelete, expectConsole: [FAILED] } }),
+      act: (page) => deleteFails(page, side.thread.ownText),
+    },
+    {
+      name: 'chat-reload-failed',
+      ...chat(side.thread.chat, { hooks: { ...noDelete, expectConsole: [FAILED] } }),
+      act: async (page, s) => {
+        await deleteFails(page, side.thread.ownText);
+        // From here the messages can't load either: this run's fake only, so every run starts as the first.
+        s.fake.hooks = { ...s.fake.hooks, ...unreachable((method, path) => path === '/rest/v1/messages') };
+        const bar = errorBar(page);
+        if (!(await shows(bar))) return;
+        await bar.click();
+        const failed = () => s.fake.requests.some((r) => r.status === 'aborted' && r.method === 'GET' && r.path === '/rest/v1/messages');
+        for (let i = 0; i < 100 && !failed(); i += 1) await page.waitForTimeout(100);
+        await page.waitForTimeout(300);
+        if (!failed() || !(await shows(errorBar(page)))) await complain(page, 'chat: the messages never failed to load again');
+      },
+    },
 
     // A call ringing here (app/(app)/call.tsx), voice and video, and how it can end before it is answered: the caller
     // gave up, it was answered on another device, it was declined here, and answering failed.
@@ -709,6 +757,32 @@ export function chatStates(app) {
           await connect(page, s);
           await fromPage(page, { type: 'state', state: 'disconnected' });
           await page.waitForTimeout(500);
+        },
+      }),
+    },
+    {
+      name: 'chat-call-dropped',
+      ...onCall({
+        act: async (page, s) => {
+          await connect(page, s);
+          await fromPage(page, { type: 'state', state: 'disconnected' });
+          // The line never comes back: the 30 s the call waits for it (call.tsx RECONNECT_SECONDS) run on the page's
+          // timers, short of the screen closing (1.8 s later), and its clock goes back to the recording moment.
+          await page.clock.runFor(30_500);
+          if (!(await callButtonsAre(page, 1))) await complain(page, 'chat: the dropped call never ended');
+          await backTo(page);
+        },
+      }),
+    },
+    {
+      name: 'chat-call-flip-failed',
+      ...onCall({
+        act: async (page, s) => {
+          await connect(page, s, { video: true });
+          // The camera could not turn round: a few words for 3 s, still on screen at the recording moment.
+          await holdAt(page, 18500);
+          await fromPage(page, { type: 'flip', ok: false });
+          await page.waitForTimeout(300);
         },
       }),
     },
@@ -827,6 +901,63 @@ export function chatStates(app) {
           await endsWith(page, () => fromPage(page, { type: 'state', state: 'failed' }));
         },
       }),
+    },
+    {
+      // They called at the same moment (call.tsx crossed()): their call is the older one (a smaller id), so this
+      // one gives way and says so. The app then opens their call on top at once (lib/chat-live.tsx onFree), which
+      // would hide these words: the broadcast names the other app's side of the chat as the one called (callee_role),
+      // so this app's chat-live does not ring it, and only the call screen hears of it.
+      name: 'chat-call-calling-you',
+      ...onCall({
+        act: async (page, s) => {
+          await callFromChat(page, s);
+          await endsWith(page, async () => {
+            const theirs = {
+              id: CROSSING,
+              chat_id: side.calls.chat,
+              caller_id: side.calls.them,
+              callee_id: side.me,
+              video: false,
+              status: 'ringing',
+              created_at: new Date(await page.evaluate(() => Date.now())).toISOString(),
+              answered_at: null,
+              ended_at: null,
+            };
+            s.fake.db.rows('calls').push(theirs);
+            const other = side.role === 'trainer' ? 'client' : 'trainer';
+            s.fake.realtime.broadcast(`inbox:${side.me}`, 'call', { ...payload(s.fake.db, theirs), callee_role: other });
+          });
+        },
+      }),
+    },
+    {
+      // A call screen opened for a call that is gone (a reload of the page of a call that rang here, the call since
+      // deleted): it says the call is over and closes 1.8 s later, so the page's clock stops at once and goes on to
+      // the recording moment without running that timer.
+      name: 'chat-call-over',
+      route: callRoute,
+      path: `/call?id=${CROSSING}&incoming=1`,
+      as: side.as,
+      fixtures,
+      hooks: callHooks(),
+      act: async (page) => {
+        // A moment ahead, as the page's clock runs on while this step reaches it.
+        const stopped = await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 100)).then(
+          () => true,
+          () => false,
+        );
+        if (!stopped) return complain(page, 'chat: the page clock could not stop');
+        await backTo(page);
+        // Its one button, Close (no More button: nobody is on the other end).
+        const shown = () =>
+          page.evaluate(() => [...document.querySelectorAll('[role="button"]')].filter((b) => b.checkVisibility()).length);
+        let count = await shown();
+        for (let i = 0; i < 50 && count !== 1; i += 1) {
+          await page.waitForTimeout(100);
+          count = await shown();
+        }
+        if (count !== 1) await complain(page, `chat: the call screen never said the call is over (${count} buttons)`);
+      },
     },
   ];
 

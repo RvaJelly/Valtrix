@@ -1,6 +1,7 @@
 // The site in a real browser (Chromium through Playwright), served the way Cloudflare Pages serves it
 // (lib/serve.mjs): every page on a 360 px phone and a 1280 px computer, light and dark, the invite page in
-// English, Afrikaans and Arabic, on Android, iPhone and a computer, and every page with text at 1.3x.
+// every language it lists and its headings in every script, on Android, iPhone and a computer, and every page with
+// text at 1.3x.
 // For each it checks: no sideways scrolling or cut-off text, links and buttons big enough to tap on a
 // phone, nothing loaded from anywhere else, no script errors or blocked content (the real security headers
 // apply), readable contrast, the fonts and images loaded; and on the invite page what each button does.
@@ -10,11 +11,11 @@
 //   [JSQR=<path to jsqr's dist/jsQR.js, to read the QR code back>] node site/tests/e2e.mjs
 //
 // Not part of `npm test` (it needs a browser); the GitHub workflow runs the Node tests only.
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
-import { buildTo } from './helpers.mjs';
+import { REPO, buildTo } from './helpers.mjs';
 import { startServer } from '../lib/serve.mjs';
 
 const require = createRequire(import.meta.url);
@@ -54,6 +55,8 @@ const site = buildTo();
 const en = JSON.parse(site.read('i/l/en.json'));
 const af = JSON.parse(site.read('i/l/af.json'));
 const ar = JSON.parse(site.read('i/l/ar.json'));
+const index = JSON.parse(site.read('i/l/index.json'));
+const locales = JSON.parse(readFileSync(join(REPO, 'i18n/locales.json'), 'utf8'));
 const { server, port } = await startServer(site.out, 0);
 const origin = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
@@ -457,16 +460,26 @@ for (const scheme of ['light', 'dark']) {
   await context.close();
 }
 
-for (const [lang, strings, dir] of [
-  ['af', af, 'ltr'],
-  ['ar', ar, 'rtl'],
-]) {
+// Every language the page lists (i/l/index.json: English and the visible languages, and today's Afrikaans and
+// Arabic until those are visible), from the link's ?l=.
+for (const { code: lang } of index.languages.filter((l) => l.code !== 'en')) {
+  const strings = JSON.parse(site.read(`i/l/${lang}.json`));
+  const dir = index.rtl.includes(lang) || index.rtl.includes(lang.split('-')[0]) ? 'rtl' : 'ltr';
   for (const scheme of ['light', 'dark']) {
     const { context, page, seen } = await open('phone', { scheme });
     await load(page, `/i/K7QM2XJ9?l=${lang}`);
     const v = await invite(page);
     const label = `/i/?l=${lang} phone ${scheme}`;
     expect(v.lang === lang && v.dir === dir, `${label}: language and direction`, `${v.lang} ${v.dir}`);
+    const heading = await page.evaluate(() => {
+      const s = getComputedStyle(document.getElementById('title'));
+      return { transform: s.textTransform, spacing: s.letterSpacing };
+    });
+    expect(
+      dir === 'ltr' || (heading.transform === 'none' && (heading.spacing === 'normal' || parseFloat(heading.spacing) === 0)),
+      `${label}: a right-to-left heading is neither upper-cased nor spaced out`,
+      JSON.stringify(heading),
+    );
     expect(
       v.title === strings.title && v.getText === strings.getApk && v.note === strings.apkNote,
       `${label}: translated`,
@@ -486,6 +499,56 @@ for (const [lang, strings, dir] of [
     expect(read === `${origin}/i/K7QM2XJ9?l=${lang}`, `/i/?l=${lang} desktop: the QR code keeps the language`, read);
   }
   await shoot(page, `i-K7QM2XJ9-l-${lang}-1280-light`);
+  await context.close();
+}
+
+{
+  // Type per script (design-worldwide §6.2): the invite page's heading and code label in one language of each row,
+  // set as the page sets it (<html lang>), against i18n/locales.json. In the Arabic and Urdu samples the heading is
+  // in their script, so the Noto file it needs loads; the code keeps its own font in every language.
+  const { context, page } = await open('phone');
+  await load(page, '/i/K7QM2XJ9');
+  const plain = ['latin', 'cyrillic-greek'];
+  const samples = { ar: 'ادعوك إلى فولتريكس', ur: 'آپ کو وولٹرکس میں دعوت ہے' };
+  for (const code of ['en', 'tr', 'az', 'ga', 'vi', 'ha', 'ru', 'el', 'hy', 'ka', 'ar', 'ps', 'ur', 'he', 'am', 'hi', 'th', 'my', 'zh-Hant', 'ja']) {
+    const l = locales.find((x) => x.code === code);
+    const r = await page.evaluate(
+      async ({ code, dir, sample }) => {
+        document.documentElement.lang = code;
+        document.documentElement.dir = dir;
+        const title = document.getElementById('title');
+        if (sample) title.textContent = sample;
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        await document.fonts.ready;
+        const s = getComputedStyle(title);
+        const e = getComputedStyle(document.querySelector('.code-box .eyebrow'));
+        const loaded = [];
+        for (const f of document.fonts) if (f.status === 'loaded') loaded.push(f.family);
+        return {
+          transform: s.textTransform,
+          spacing: s.letterSpacing,
+          eyebrowTransform: e.textTransform,
+          eyebrowSpacing: e.letterSpacing,
+          family: s.fontFamily.split(',')[0].trim().replace(/["']/g, ''),
+          code: getComputedStyle(document.getElementById('code')).fontFamily.split(',')[0].trim().replace(/["']/g, ''),
+          loaded,
+        };
+      },
+      { code, dir: index.rtl.includes(code) ? 'rtl' : 'ltr', sample: samples[code] ?? null },
+    );
+    const label = `/i/ type per script, ${code}`;
+    const noCaps = (!plain.includes(l.fonts.class) && code !== 'hy') || ['tr', 'az', 'ga', 'el'].includes(code);
+    const spaced = (v) => v !== 'normal' && parseFloat(v) !== 0;
+    expect(r.transform === (noCaps ? 'none' : 'uppercase'), `${label}: heading uppercase`, r.transform);
+    expect(r.eyebrowTransform === (noCaps ? 'none' : 'uppercase'), `${label}: label uppercase`, r.eyebrowTransform);
+    expect(spaced(r.eyebrowSpacing) === plain.includes(l.fonts.class), `${label}: letter spacing`, r.eyebrowSpacing);
+    expect(plain.includes(l.fonts.class) || !spaced(r.spacing), `${label}: no heading letter spacing`, r.spacing);
+    const heading = l.fonts.heading === 'system' ? 'system-ui' : l.fonts.heading;
+    expect(r.family === heading, `${label}: heading font ${heading}`, r.family);
+    expect(r.code === 'Chakra Petch', `${label}: the code in Chakra Petch`, r.code);
+    if (samples[code]) expect(r.loaded.includes(heading), `${label}: ${heading} loaded`, r.loaded.join(', '));
+  }
   await context.close();
 }
 

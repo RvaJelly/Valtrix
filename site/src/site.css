@@ -38,6 +38,194 @@
   font-display: swap;
   src: url('asset:fonts/ChakraPetch-Bold.woff2') format('woff2');
 }
+/* The same families for the other letters, as the client app has them (design-worldwide §6.3): Inter and Chakra
+   Petch for Latin Extended, Cyrillic, Greek and Vietnamese, Noto Kufi Arabic for Arabic-script headings and Noto
+   Nastaliq Urdu for Urdu, each with its unicode-range and not preloaded, so a browser downloads one only when a
+   page draws its letters. SIL Open Font License (the licences are published with the fonts). */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('asset:fonts/Inter-Regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('asset:fonts/Inter-Regular-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('asset:fonts/Inter-Regular-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('asset:fonts/Inter-Regular-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('asset:fonts/Inter-Regular-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('asset:fonts/Inter-Medium-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('asset:fonts/Inter-Medium-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('asset:fonts/Inter-Medium-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('asset:fonts/Inter-Medium-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('asset:fonts/Inter-Medium-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('asset:fonts/Inter-SemiBold-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('asset:fonts/Inter-SemiBold-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('asset:fonts/Inter-SemiBold-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('asset:fonts/Inter-SemiBold-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('asset:fonts/Inter-SemiBold-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('asset:fonts/ChakraPetch-SemiBold-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('asset:fonts/ChakraPetch-SemiBold-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('asset:fonts/ChakraPetch-Bold-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('asset:fonts/ChakraPetch-Bold-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('asset:fonts/NotoKufiArabic-SemiBold.woff2') format('woff2');
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('asset:fonts/NotoKufiArabic-Bold.woff2') format('woff2');
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('asset:fonts/NotoNastaliqUrdu-Regular.woff2') format('woff2');
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('asset:fonts/NotoNastaliqUrdu-Bold.woff2') format('woff2');
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
 
 :root {
   color-scheme: light dark;
@@ -68,8 +256,17 @@
   --radius: 16px;
   --radius-lg: 24px;
   --gutter: 20px;
-  --text-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif;
+  --system-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif;
+  --text-font: 'Inter', var(--system-font);
   --display-font: 'Chakra Petch', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* The invite code is letters and digits in every language. */
+  --code-font: 'Chakra Petch', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* What the page's language changes (below): uppercase headings, their letter spacing (a factor), and line
+     heights (factors for text and for headings). */
+  --caps: uppercase;
+  --track: 1;
+  --leading: 1;
+  --heading-leading: 1;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -97,6 +294,124 @@
   }
 }
 
+/* Type per script, by the page's language (design-worldwide §6.2, the rules of the apps' theme.ts; the invite page
+   sets <html lang>). Headings are Chakra Petch where its letters cover the language, else Inter; Arabic, Persian,
+   Pashto and Sorani headings are Noto Kufi Arabic, and Urdu is Noto Nastaliq Urdu throughout; the other scripts use
+   the system's fonts. Uppercase stays off where it would be wrong (Turkish and Azerbaijani dotted i, Greek accents,
+   Irish mutations, Georgian Mtavruli) or means nothing, and letter spacing is 0 for every joined or complex script.
+   Line heights grow by the apps' factors for scripts that need the room. site/tests/languages.test.mjs holds these
+   lists to i18n/locales.json. */
+html:lang(ve),
+html:lang(ha),
+html:lang(ln),
+html:lang(ak),
+html:lang(sr),
+html:lang(mk),
+html:lang(bg),
+html:lang(uk),
+html:lang(ru),
+html:lang(kk),
+html:lang(mn),
+html:lang(el) {
+  --display-font: 'Inter', var(--system-font);
+}
+html:lang(tr),
+html:lang(az),
+html:lang(ga),
+html:lang(el) {
+  --caps: none;
+}
+html:lang(vi) {
+  --leading: 1.1;
+  --heading-leading: 1.1;
+}
+html:lang(hy),
+html:lang(ka) {
+  --text-font: var(--system-font);
+  --display-font: var(--system-font);
+  --track: 0;
+  --leading: 1.1;
+  --heading-leading: 1.25;
+}
+html:lang(ka) {
+  --caps: none;
+}
+html:lang(ar),
+html:lang(fa),
+html:lang(ps),
+html:lang(ckb) {
+  --text-font: var(--system-font);
+  --display-font: 'Noto Kufi Arabic', var(--system-font);
+  --caps: none;
+  --track: 0;
+  --leading: 1.25;
+  --heading-leading: 1.45;
+}
+html:lang(ur) {
+  --text-font: 'Noto Nastaliq Urdu', var(--system-font);
+  --display-font: 'Noto Nastaliq Urdu', var(--system-font);
+  --caps: none;
+  --track: 0;
+  --leading: 1.8;
+  --heading-leading: 2.15;
+}
+html:lang(he) {
+  --text-font: var(--system-font);
+  --display-font: var(--system-font);
+  --caps: none;
+  --track: 0;
+  --leading: 1.1;
+  --heading-leading: 1.1;
+}
+html:lang(am),
+html:lang(ti) {
+  --text-font: var(--system-font);
+  --display-font: var(--system-font);
+  --caps: none;
+  --track: 0;
+  --leading: 1.2;
+  --heading-leading: 1.2;
+}
+html:lang(hi),
+html:lang(bn),
+html:lang(pa),
+html:lang(gu),
+html:lang(mr),
+html:lang(ta),
+html:lang(te),
+html:lang(kn),
+html:lang(ml),
+html:lang(or),
+html:lang(si),
+html:lang(ne),
+html:lang(th),
+html:lang(km) {
+  --text-font: var(--system-font);
+  --display-font: var(--system-font);
+  --caps: none;
+  --track: 0;
+  --leading: 1.35;
+  --heading-leading: 1.35;
+}
+html:lang(my) {
+  --text-font: var(--system-font);
+  --display-font: var(--system-font);
+  --caps: none;
+  --track: 0;
+  --leading: 1.6;
+  --heading-leading: 1.6;
+}
+html:lang(zh),
+html:lang(ja),
+html:lang(ko) {
+  --text-font: var(--system-font);
+  --display-font: var(--system-font);
+  --caps: none;
+  --track: 0;
+  --leading: 1.2;
+  --heading-leading: 1.2;
+}
+
 *,
 *::before,
 *::after {
@@ -117,7 +432,7 @@ body {
   color: var(--text);
   font-family: var(--text-font);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--leading, 1));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-wrap: break-word;
@@ -223,15 +538,15 @@ ol {
 }
 .small {
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--leading, 1));
 }
 
 .eyebrow {
   font-size: 0.75rem;
-  line-height: 1.4;
+  line-height: calc(1.4 * var(--leading, 1));
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.1em * var(--track, 1));
+  text-transform: var(--caps, uppercase);
   color: var(--text2);
   margin: 0;
 }
@@ -242,25 +557,25 @@ ol {
 .display {
   font-family: var(--display-font);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  text-transform: var(--caps, uppercase);
+  letter-spacing: calc(0.01em * var(--track, 1));
   font-size: clamp(2.25rem, 1.35rem + 4.6vw, 4.5rem);
-  line-height: 1.02;
+  line-height: calc(1.02 * var(--heading-leading, 1));
 }
 
 .title {
   font-family: var(--display-font);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.015em;
+  text-transform: var(--caps, uppercase);
+  letter-spacing: calc(0.015em * var(--track, 1));
   font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
-  line-height: 1.1;
+  line-height: calc(1.1 * var(--heading-leading, 1));
   margin-top: 10px;
 }
 
 .lead {
   font-size: 1.125rem;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--leading, 1));
   color: var(--text2);
 }
 
@@ -294,7 +609,7 @@ ol {
   border-radius: 14px;
   font: inherit;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: calc(1.25 * var(--leading, 1));
   text-align: center;
   text-wrap: balance;
   text-decoration: none;
@@ -347,7 +662,7 @@ ol {
 .store-small {
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: calc(0.02em * var(--track, 1));
   opacity: 0.85;
 }
 .store-big {
@@ -436,7 +751,7 @@ ol {
 .footer-address {
   font-style: normal;
   font-size: 0.875rem;
-  line-height: 1.7;
+  line-height: calc(1.7 * var(--leading, 1));
   color: var(--text2);
 }
 .footer-address strong {
@@ -451,8 +766,8 @@ ol {
 .footer-title {
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.1em * var(--track, 1));
+  text-transform: var(--caps, uppercase);
   color: var(--text3);
   margin-bottom: 8px;
 }
@@ -546,7 +861,7 @@ ol {
 .hero-tile p {
   display: flex;
   flex-direction: column;
-  line-height: 1.35;
+  line-height: calc(1.35 * var(--leading, 1));
 }
 .hero-tile strong {
   font-weight: 600;
@@ -648,10 +963,10 @@ ol {
 .app-card h3 {
   font-family: var(--display-font);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  text-transform: var(--caps, uppercase);
+  letter-spacing: calc(0.02em * var(--track, 1));
   font-size: 1.75rem;
-  line-height: 1.1;
+  line-height: calc(1.1 * var(--heading-leading, 1));
   margin-top: 2px;
 }
 .app-card-lead {
@@ -738,7 +1053,7 @@ ol {
 }
 .trust-item h3 {
   font-size: 1.0625rem;
-  line-height: 1.35;
+  line-height: calc(1.35 * var(--leading, 1));
 }
 .trust-item p {
   color: var(--text2);
@@ -780,7 +1095,7 @@ ol {
 }
 .card-title {
   font-size: 1.1875rem;
-  line-height: 1.3;
+  line-height: calc(1.3 * var(--leading, 1));
 }
 .stack {
   display: flex;
@@ -842,14 +1157,14 @@ ol {
 .page-title {
   font-family: var(--display-font);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.015em;
+  text-transform: var(--caps, uppercase);
+  letter-spacing: calc(0.015em * var(--track, 1));
   font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
-  line-height: 1.05;
+  line-height: calc(1.05 * var(--heading-leading, 1));
 }
 .section-heading {
   font-size: 1.25rem;
-  line-height: 1.3;
+  line-height: calc(1.3 * var(--leading, 1));
 }
 .not-found {
   padding-block: 96px 0;
@@ -990,7 +1305,7 @@ ol {
   flex-direction: column;
   gap: 32px;
   font-size: 0.9375rem;
-  line-height: 1.65;
+  line-height: calc(1.65 * var(--leading, 1));
 }
 .legal p + p {
   margin-top: 12px;
@@ -1021,7 +1336,7 @@ ol {
   gap: 12px;
   align-items: baseline;
   font-size: 1.0625rem;
-  line-height: 1.4;
+  line-height: calc(1.4 * var(--leading, 1));
   font-weight: 600;
   margin-bottom: 12px;
   scroll-margin-top: 5rem;
@@ -1097,8 +1412,8 @@ ol {
   color: var(--warning-ink);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.1em * var(--track, 1));
+  text-transform: var(--caps, uppercase);
 }
 .important .points li::before {
   background: var(--warning-ink);
@@ -1124,10 +1439,10 @@ ol {
 .part-title {
   font-family: var(--display-font);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.015em;
+  text-transform: var(--caps, uppercase);
+  letter-spacing: calc(0.015em * var(--track, 1));
   font-size: 1.625rem;
-  line-height: 1.15;
+  line-height: calc(1.15 * var(--heading-leading, 1));
 }
 .part-title + p {
   margin-top: -16px;
@@ -1169,7 +1484,7 @@ ol {
   flex: 1;
   display: flex;
   flex-direction: column;
-  line-height: 1.35;
+  line-height: calc(1.35 * var(--leading, 1));
 }
 .part-name strong {
   font-weight: 600;
@@ -1311,20 +1626,10 @@ ol {
 .invite-title {
   font-family: var(--display-font);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  text-transform: var(--caps, uppercase);
+  letter-spacing: calc(0.01em * var(--track, 1));
   font-size: clamp(1.875rem, 1.45rem + 2vw, 2.5rem);
-  line-height: 1.05;
-}
-:lang(ar) .invite-title,
-:lang(fa) .invite-title,
-:lang(he) .invite-title,
-:lang(ur) .invite-title {
-  font-family: var(--text-font);
-  font-weight: 700;
-  text-transform: none;
-  letter-spacing: 0;
-  line-height: 1.3;
+  line-height: calc(1.05 * var(--heading-leading, 1));
 }
 .invite-card .lead {
   font-size: 1.0625rem;
@@ -1344,7 +1649,7 @@ ol {
 .code {
   direction: ltr;
   unicode-bidi: isolate;
-  font-family: var(--display-font);
+  font-family: var(--code-font);
   font-weight: 700;
   font-size: clamp(1.75rem, 10.5vw, 3rem);
   line-height: 1.15;

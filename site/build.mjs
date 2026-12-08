@@ -22,12 +22,25 @@ import { appleAppSiteAssociation, assetLinks } from './lib/well-known.mjs';
 const SITE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(SITE, '..');
 const FONTS = join(REPO, 'apps/client/public/fonts');
+// The client app's web fonts (design-worldwide §6.3, §9.2): the Latin files, the subsets for the other letters
+// (site.css gives each its unicode-range) and the Arabic-script families with their licences (OFL; the Inter and
+// Chakra Petch licences are copied to fonts/ below).
 const FONT_FILES = [
   'Inter-Regular.woff2',
   'Inter-Medium.woff2',
   'Inter-SemiBold.woff2',
   'ChakraPetch-SemiBold.woff2',
   'ChakraPetch-Bold.woff2',
+  ...['Regular', 'Medium', 'SemiBold'].flatMap((w) =>
+    ['latin-ext', 'cyrillic', 'cyrillic-ext', 'greek', 'vietnamese'].map((s) => `Inter-${w}-${s}.woff2`),
+  ),
+  ...['SemiBold', 'Bold'].flatMap((w) => ['latin-ext', 'vietnamese'].map((s) => `ChakraPetch-${w}-${s}.woff2`)),
+  'NotoKufiArabic-SemiBold.woff2',
+  'NotoKufiArabic-Bold.woff2',
+  'NotoNastaliqUrdu-Regular.woff2',
+  'NotoNastaliqUrdu-Bold.woff2',
+  'OFL-NotoKufiArabic.txt',
+  'OFL-NotoNastaliqUrdu.txt',
 ];
 
 export function build({ out = join(SITE, 'dist'), configFile = join(SITE, 'config.json'), strict = false } = {}) {

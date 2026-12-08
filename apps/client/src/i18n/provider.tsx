@@ -122,6 +122,15 @@ let snap: Snapshot = {
 };
 const subscribers = new Set<() => void>();
 
+// Settles once start() has made the first language active, so its words are the person's. For code outside
+// LanguageProvider that may speak before the provider has started: useAuthLinks (lib/auth-links.ts) runs in
+// AuthProvider, which wraps it (app/_layout.tsx), and a link that opens the app raises its dialog at once.
+let firstActive: () => void = () => {};
+const active = new Promise<void>((resolve) => {
+  firstActive = resolve;
+});
+export const languageActive = (): Promise<void> => active;
+
 function update(changes: Partial<Snapshot>) {
   snap = { ...snap, ...changes };
   subscribers.forEach((s) => s());
@@ -191,6 +200,7 @@ async function start(signedIn: boolean) {
   }
   await showScript(code);
   activate(code, bundle, { formats: record.formats, device: device.formats, keyMap: switches.keys });
+  firstActive();
   if (mustSave) await save(record);
   update({ failed, offer: offerFor(record, device.tags, codes, code, web) });
   shown(code, bundle.dir, record);

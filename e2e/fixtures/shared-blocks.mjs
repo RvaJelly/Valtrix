@@ -8,8 +8,13 @@
 // A step never throws: an element that never shows is reported on the page's console, so the sweep's console check
 // (e2e/checks/layout.mjs) fails that state with the reason, and the same states open on the train base for the English
 // diff.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
 import { TEST_CODE } from '../fake/auth.mjs';
 import { CLOCK, Refusal } from '../fake/server.mjs';
+import { REPO } from '../lib/paths.mjs';
 import { rpc as baseRpc } from './base.mjs';
 import { languageSaved } from './shared-language.mjs';
 
@@ -164,14 +169,107 @@ export async function goBack(page) {
   else await complain(page, 'blocks: no back button');
 }
 
-// A dialog the app raised (window.confirm or window.alert on the web; the harness answers No and records it).
+// A dialog the app raised (window.confirm or window.alert on the web; the harness answers No and records it). Outside
+// English (the page's ?locale=), a dialog of a link from Voltrix's emails must be in the page's language: its message
+// is never the English of a shared.account.links dialog, as it was when the link opened the app before the language
+// was active (lib/auth-links.ts waits for it).
 export async function dialogShown(page, s, what) {
   const deadline = Date.now() + 10000;
   while (Date.now() < deadline) {
-    if (s.seen.dialogs.length) return;
+    if (s.seen.dialogs.length) return linkDialogsInLanguage(page, s);
     await page.waitForTimeout(100);
   }
   await complain(page, `blocks: no dialog ${what}`);
+}
+
+// The locale the page was opened in: the ?locale= of the address it loaded (lib/harness.mjs stateUrl), which the app
+// keeps when it takes a link out of the address (lib/links.ts); English without one.
+async function pageLocale(page) {
+  const loaded = await page.evaluate(() => performance.getEntriesByType('navigation')[0]?.name ?? window.location.href);
+  return new URL(loaded).searchParams.get('locale') ?? 'en';
+}
+
+async function linkDialogsInLanguage(page, s) {
+  const locale = await pageLocale(page);
+  if (locale === 'en') return;
+  const english = linkDialogsInEnglish();
+  for (const { message } of s.seen.dialogs) {
+    const words = message.replace(MARKS, '');
+    const found = english.find((d) => d.pattern.test(words));
+    if (found) await complain(page, `blocks: the ${found.key} dialog is in English in ${locale}: ${JSON.stringify(message)}`);
+  }
+}
+
+// The directional marks a message may carry (i18n/core/bidi.ts MARKS): the dialog's words are compared without them.
+const MARKS = /[؜‎‏‪-‮⁦-⁩]/g;
+
+// The dialogs of a link (lib/auth-links.ts) as the web shows them: the title, a blank line and the message
+// (lib/confirm.ts notice and confirm).
+const LINK_DIALOGS = ['expired', 'failed', 'switch'].map((kind) => `shared.account.links.${kind}`);
+
+// A message of the English catalogue (i18n/en/<namespace>/<area>.json) by its key.
+function englishEntry(key) {
+  const [ns, area, ...rest] = key.split('.');
+  const entry = JSON.parse(readFileSync(join(REPO, 'i18n', 'en', ns, `${area}.json`), 'utf8'))[rest.join('.')];
+  if (!entry || typeof entry.text !== 'string') throw new Error(`blocks: no English message ${key}`);
+  return entry;
+}
+
+// i18n/core's own parser and interpreter (as fake/server.mjs renders the server's sentences), so the English is the
+// catalogue's, never retyped.
+const { compileText } = await import(pathToFileURL(join(REPO, 'i18n', 'core', 'message.ts')).href);
+const { renderText } = await import(pathToFileURL(join(REPO, 'i18n', 'core', 'render.ts')).href);
+const ENGLISH = {
+  locale: 'en',
+  rtl: false,
+  plural: (_, operand) => (operand === '1' ? 'one' : 'other'),
+  formatters: { number: String, operand: String, date: String, time: String, relative: String },
+  now: () => new Date(0),
+};
+
+function compiled(key) {
+  const entry = englishEntry(key);
+  // A reference ({@shared.account.signIn}) quotes a label: its own words, resolved the same way.
+  const label = (ref) => {
+    const words = compiled(ref).parts;
+    if (typeof words !== 'string') throw new Error(`blocks: ${key} quotes ${ref}, which is not plain words`);
+    return words;
+  };
+  return { parts: compileText(entry.text, entry.args, label), args: entry.args ?? {} };
+}
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Each link dialog's English as a pattern: its title and message rendered for every case of the message's selects,
+// with any words in place of each other argument (the addresses of the switch dialog).
+let linkEnglish = null;
+function linkDialogsInEnglish() {
+  if (linkEnglish) return linkEnglish;
+  linkEnglish = LINK_DIALOGS.map((key) => {
+    const title = renderText(compiled(`${key}.title`).parts, {}, ENGLISH, 'plain');
+    const { parts, args } = compiled(`${key}.message`);
+    let cases = [{}];
+    const anyWords = new Map();
+    for (const [name, kind] of Object.entries(args)) {
+      if (kind && typeof kind === 'object' && Array.isArray(kind.code)) {
+        cases = cases.flatMap((values) => kind.code.map((code) => ({ ...values, [name]: code })));
+      } else {
+        anyWords.set(name, `\u{F0000}${name}\u{F0001}`);
+      }
+    }
+    const texts = cases.map((values) =>
+      renderText(parts, { ...values, ...Object.fromEntries(anyWords) }, ENGLISH, 'plain'),
+    );
+    const source = texts
+      .map((message) => {
+        let pattern = escape(`${title}\n\n${message}`);
+        for (const stand of anyWords.values()) pattern = pattern.split(stand).join('[\\s\\S]*');
+        return pattern;
+      })
+      .join('|');
+    return { key, pattern: new RegExp(`^(?:${source})$`) };
+  });
+  return linkEnglish;
 }
 
 // The countdown to "Send a new code" counts from the moment the code went out, so that moment is fixed: the page's

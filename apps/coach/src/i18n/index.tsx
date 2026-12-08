@@ -16,7 +16,7 @@ import type { Args, Key, TagFns, Tags } from './generated/keys';
 import { parts, type RichPart } from './runtime';
 
 export * from './runtime';
-export { LanguageNotice, LanguageProvider, useI18n, type App, type How, type I18nState } from './provider';
+export { LanguageNotice, LanguageProvider, languageActive, useI18n, type App, type How, type I18nState } from './provider';
 export { align, DirectionRoot, langProps, useNavAfterReload } from './direction';
 
 type ArgsProp<K extends Key> = K extends keyof Args ? { args: Args[K] } : { args?: undefined };

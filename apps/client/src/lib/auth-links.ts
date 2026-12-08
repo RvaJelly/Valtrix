@@ -3,7 +3,7 @@ import * as Linking from 'expo-linking';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
-import { t } from '@/i18n';
+import { languageActive, t } from '@/i18n';
 import { confirm, notice } from '@/lib/confirm';
 import { authLink, takeHeldLink, type AuthLink } from '@/lib/links';
 import { replaceReminders } from '@/lib/notify';
@@ -48,6 +48,9 @@ async function openLink(url: string, onRecovery: (recovering: boolean) => void) 
   const link = authLink(url);
   if (!link) return;
   last = url;
+  // A link can open the app: its dialogs wait until the person's language is active, so they never show in English
+  // in another language.
+  await languageActive();
   if (link.kind === 'error') {
     notice(t('shared.account.links.expired.title'), t('shared.account.links.expired.message'));
     return;

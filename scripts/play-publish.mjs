@@ -398,11 +398,14 @@ export async function upload(play, { aab, track = 'internal', notesDir, listings
       ],
     });
     // The store listing in each other language goes in the same edit, so it changes with the release.
+    // The default language's listing is the one typed into Play Console, so it is never sent.
+    const sent = [];
     for (const { language, ...text } of listings) {
       if (language === defaultLanguage) continue;
       await play.updateListing(id, language, { language, ...text });
+      sent.push(language);
     }
-    if (listings.length) log(`Store listings: ${listings.map((l) => l.language).join(', ')}.`);
+    if (sent.length) log(`Store listings: ${sent.join(', ')}.`);
     let status = 'completed';
     try {
       await play.updateTrack(id, track, release(status));

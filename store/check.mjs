@@ -8,9 +8,15 @@
 //   node store/check.mjs --print coach microsoft features      (features print one per line)
 //
 // Lengths are counted the way the stores count them: characters (so "’" is one), and bytes for Apple keywords.
+//
+// Google Play's listing and release notes in other languages (listings/<code>.json and whats-new/<code>.txt, written
+// by `node i18n/tools/build.mjs --store` from the translations) are checked for Play's limits, their shape and the
+// rules that hold in every language; the English wording rules apply to English only.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { LISTING_MAX, playLanguage } from '../scripts/play-publish.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -321,6 +327,100 @@ for (const app of Object.keys(APPS)) {
 }
 if (blocks.length !== Object.keys(APPS).length) fail('whats-new/en.txt', `expected 2 blocks, found ${blocks.length}`);
 
+// ---------- Other languages (Google Play only) ----------
+// What holds in every language: the brand's spelling, no emoji, no Gmail address. Punctuation and spacing follow
+// each language's own rules (a French narrow space, a Persian zero-width non-joiner), which the translation checks
+// in i18n/ cover.
+const EVERY_LANGUAGE = [
+  [/valtrix/i, 'misspelt brand (Voltrix)'],
+  [/\p{Extended_Pictographic}/u, 'emoji'],
+  [/@gmail\.|@googlemail\./i, 'a Gmail address'],
+  [/\r|\t/, 'a tab or a Windows line ending'],
+];
+function everyLanguage(where, value) {
+  if (typeof value !== 'string') return;
+  for (const [pattern, why] of EVERY_LANGUAGE) {
+    const found = [...new Set([...value.matchAll(new RegExp(pattern.source, `${pattern.flags}g`))].map((m) => m[0]))];
+    if (found.length) fail(where, `${why}: ${found.map(show).join(', ')}`);
+  }
+}
+const NOTES_MAX = 500;
+const isTranslation = (path) => /^(listings\/(?!en\.json$)[^/]+\.json|whats-new\/(?!en\.txt$)[^/]+\.txt)$/.test(path);
+const voltrixCodes = new Set(
+  JSON.parse(readFileSync(join(root, 'i18n/locales.json'), 'utf8'))
+    .filter((l) => !l.pseudo)
+    .map((l) => l.code),
+);
+const playCode = (where, code) => {
+  if (!voltrixCodes.has(code) || !playLanguage(code)) {
+    fail(where, `"${code}" is not a Voltrix language that Google Play takes (i18n/locales.json, scripts/play-publish.mjs)`);
+    return false;
+  }
+  return true;
+};
+const translated = { listings: [], notes: [] };
+const fileCodes = (dir, ext) =>
+  existsSync(join(here, dir))
+    ? readdirSync(join(here, dir))
+        .filter((f) => f.endsWith(ext) && f !== `en${ext}`)
+        .map((f) => f.slice(0, -ext.length))
+        .sort()
+    : [];
+for (const code of fileCodes('listings', '.json')) {
+  const where = `listings/${code}.json`;
+  if (!playCode(where, code)) continue;
+  let data;
+  try {
+    data = JSON.parse(read(where));
+  } catch (e) {
+    fail(where, `not valid JSON: ${e.message}`);
+    continue;
+  }
+  if (data.locale !== code) fail(where, `"locale" is ${JSON.stringify(data.locale)}, not "${code}"`);
+  if (Object.keys(data).sort().join() !== 'apps,locale')
+    fail(where, 'only "locale" and "apps" (the App Store, Microsoft and contact fields stay in en.json)');
+  if (Object.keys(data.apps ?? {}).sort().join() !== Object.keys(APPS).sort().join())
+    fail(where, `"apps" must be ${Object.keys(APPS).join(' and ')}`);
+  for (const app of Object.keys(APPS)) {
+    const play = data.apps?.[app]?.play;
+    if (!play || Object.keys(data.apps[app]).join() !== 'play') {
+      fail(where, `apps.${app} must hold "play" only`);
+      continue;
+    }
+    if (Object.keys(play).sort().join() !== Object.keys(LISTING_MAX).sort().join())
+      fail(where, `apps.${app}.play must hold ${Object.keys(LISTING_MAX).join(', ')}`);
+    for (const [field, max] of Object.entries(LISTING_MAX)) {
+      text(`${where} ${app}.play.${field}`, play[field], { max });
+      everyLanguage(`${where} ${app}.play.${field}`, play[field]);
+    }
+    if (typeof play.title === 'string' && !play.title.includes('Voltrix'))
+      fail(`${where} ${app}.play.title`, 'must name Voltrix');
+  }
+  translated.listings.push(code);
+}
+for (const code of fileCodes('whats-new', '.txt')) {
+  const where = `whats-new/${code}.txt`;
+  if (!playCode(where, code)) continue;
+  const body = read(where);
+  const found = [...body.matchAll(/^\[([^\]]+)\]\n([\s\S]*?)(?=\n\[|\s*(?![\s\S]))/gm)].map(([, name, note]) => ({
+    name,
+    note: note.trim(),
+  }));
+  // Headed by the English Play titles, as en.txt is: that is how scripts/play-publish.mjs finds each app's notes.
+  const titles = Object.keys(APPS).map((app) => listings.apps?.[app]?.play?.title);
+  if (found.map((b) => b.name).join('\n') !== titles.join('\n'))
+    fail(where, `blocks must be headed ${titles.map((t) => `[${t}]`).join(' and ')}, in that order`);
+  for (const b of found) {
+    text(`${where} [${b.name}]`, b.note, { max: NOTES_MAX });
+    everyLanguage(`${where} [${b.name}]`, b.note);
+  }
+  translated.notes.push(code);
+}
+for (const code of translated.listings)
+  if (!translated.notes.includes(code)) fail(`listings/${code}.json`, `no whats-new/${code}.txt beside it`);
+for (const code of translated.notes)
+  if (!translated.listings.includes(code)) fail(`whats-new/${code}.txt`, `no listings/${code}.json beside it`);
+
 // ---------- Reviewer notes ----------
 const reviewNotes = read('review-notes.md');
 const pasteBlocks = [...reviewNotes.matchAll(/```text ([a-z-]+)\n([\s\S]*?)\n```/g)].map(([, id, body]) => ({
@@ -477,6 +577,8 @@ const storeFiles = [];
 })('');
 for (const path of storeFiles) {
   const body = read(path);
+  // Another language's punctuation and spacing are its own; its texts were checked above, field by field.
+  if (isTranslation(path)) continue;
   for (const [pattern, why] of [
     [/[—–]/, 'em or en dash'],
     [/valtrix/i, 'misspelt brand (Voltrix)'],
@@ -515,6 +617,10 @@ console.log(
     (errors.some((e) => e.startsWith('claims.md')) ? ', problems below' : ', all present'),
 );
 console.log(`Numbers checked against the apps: ${numbers.length ? numbers.map((n) => `"${n}"`).join(', ') : 'none'}`);
+console.log(
+  `Google Play in other languages: ${translated.listings.length ? `listings ${translated.listings.join(' ')}` : 'no listings yet'}, ` +
+    `${translated.notes.length ? `release notes ${translated.notes.join(' ')}` : 'no release notes yet'}`,
+);
 
 if (notes.length) console.log(`\nTo do before submitting:\n${notes.map((n) => `- ${n}`).join('\n')}`);
 if (errors.length) {

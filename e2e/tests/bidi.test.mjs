@@ -33,6 +33,27 @@ test('a value outside an isolate fails', () => {
   assert.deepEqual(unisolated(`${RLO}x${PDF} ${FSI}Sipho${PDI} Ndlovu`, values), ['Ndlovu']);
 });
 
+// A message's own words that a fixture also stores: a notice's title as the database writes it, the database's text
+// for a shared reel. pseudo.mjs wraps a message's literal words in one RLO ... PDF run and keeps arguments outside it.
+const stored = fixtureValues({
+  'private.owner_notices': [{ kind: 'report_closed', title: 'About your report' }],
+  messages: [{ kind: 'text', body: '🎬 Reel' }],
+  clients: [{ first_name: 'Sipho', last_name: 'Ndlovu' }],
+});
+
+test("a value that is exactly one override run is a message's own words and passes", () => {
+  assert.deepEqual(unisolated(`${RLM}${RLO}About your report${PDF}`, stored), []);
+  assert.deepEqual(unisolated(`${RLM}${RLO}🎬 Reel${PDF}`, stored), []);
+});
+
+test('a value inside a longer run, before a run, or right after a run outside an isolate still fails', () => {
+  assert.deepEqual(unisolated(`${RLM}${RLO}About your report today${PDF}`, stored), ['About your report']);
+  assert.deepEqual(unisolated(`Sipho, in Voltrix · ${RLM}${RLO}just now${PDF}`, stored), ['Sipho']);
+  assert.deepEqual(unisolated(`${RLM}${RLO}htiw noisses${PDF}Sipho`, stored), ['Sipho']);
+  assert.deepEqual(unisolated(`${RLM}${RLO}htiw noisses${PDF}Sipho${RLO}x${PDF}`, stored), ['Sipho']);
+  assert.deepEqual(unisolated(`${RLM}${RLO}htiw noisses Sipho${PDF}`, stored), ['Sipho']);
+});
+
 test('text without U+202E is not checked', () => {
   assert.deepEqual(unisolated('Session with Sipho Ndlovu', values), []);
 });

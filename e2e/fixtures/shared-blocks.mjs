@@ -1,13 +1,13 @@
-// What the blocks states of both apps share (PLAN X1; design-worldwide 5.4, 6.4, 7.5, 7.9): the hold screens, the
-// page for someone who is not the owner, the email code, the change-email sheet, sign-out everywhere else, the
-// verified sheet and the links from Voltrix's emails. No rows and no RPC handlers of its own: the base fixtures'
-// people and functions, with the server answering otherwise through hooks (e2e/lib/hooks.mjs) where a hold needs
-// it, the sign-in service through page routes (authAnswers) where a code or an address needs it, and what a phone
+// What the blocks states of both apps share (PLAN X1; design-worldwide 5.4, 6.4, 7.5, 7.9): the hold screens, the page
+// for someone who is not the owner, the email code, the change-email sheet, sign-out everywhere else, a refused
+// sign-up, the verified sheet and the links from Voltrix's emails. No rows and no RPC handlers of its own: the base
+// fixtures' people and functions, with the server answering otherwise through hooks (e2e/lib/hooks.mjs) where a hold
+// needs it, the sign-in service through page routes (authAnswers) where a code or an address needs it, and what a phone
 // kept through `storage`.
 //
 // A step never throws: an element that never shows is reported on the page's console, so the sweep's console check
-// (e2e/checks/layout.mjs) fails that state with the reason, and the same states open on the train base for the
-// English diff.
+// (e2e/checks/layout.mjs) fails that state with the reason, and the same states open on the train base for the English
+// diff.
 import { TEST_CODE } from '../fake/auth.mjs';
 import { CLOCK, Refusal } from '../fake/server.mjs';
 import { rpc as baseRpc } from './base.mjs';
@@ -287,6 +287,40 @@ export async function changeEmailNext(page) {
       () => false,
     );
   if (!moved) await complain(page, 'blocks: the change-email sheet stayed on its code');
+}
+
+// signup_check() answering that this phone may not make an account (owner_centre.sql: a blocked device), so Sign up
+// refuses with how to ask Voltrix to look again (lib/account-status.tsx withContact, the base fixtures' address). The
+// fake sends a string body as it is, so the function's text result goes as JSON text.
+export const phoneBlocked = answers({ signup_check: JSON.stringify('blocked') });
+
+// Sign up as far as its refusal: the Terms ticked (the Health notice's box opens the Notice, and closing it ticks the
+// box), the form filled, and the refusal under it. Fields are found by what they are, not by their words, so the
+// step runs in every language.
+export async function signUpRefused(page) {
+  await waitFor(page, 'terms-gate');
+  const boxes = page.locator('[data-testid^="terms-check-"]');
+  const count = await boxes.count();
+  if (!count) return complain(page, 'blocks: no Terms boxes to tick');
+  for (let i = 0; i < count; i++) {
+    await boxes.nth(i).click();
+    const reader = byId(page, 'legal-reader');
+    if (await shows(reader, 'visible', 1500)) {
+      await click(page, 'legal-reader-close');
+      if (!(await shows(reader, 'hidden'))) await complain(page, 'blocks: the Notice stayed open');
+    }
+  }
+  await click(page, 'terms-accept');
+  const name = page.locator('input[autocomplete="name"]').first();
+  if (!(await shows(name))) return complain(page, 'blocks: no sign-up form after the Terms');
+  await name.fill('Nomsa Dube');
+  await page.locator('input[type="email"]').first().fill('nomsa@example.com');
+  const password = page.locator('input[type="password"]').first();
+  await password.fill('long enough');
+  await password.press('Enter');
+  // The refusal under the form, which stays (a sign-up that went on would leave it).
+  const refused = (await shows(page.locator('[role="alert"]').first())) && (await shows(password));
+  if (!refused) await complain(page, 'blocks: Sign up showed no refusal');
 }
 
 // An urgent report for the owner, as the database's inbox broadcast sends it (lib/chat-live.ts 'owner').

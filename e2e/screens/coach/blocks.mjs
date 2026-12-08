@@ -1,9 +1,9 @@
 // The shared building blocks, account pieces, hold screens and the not-found page of Voltrix Coach (PLAN X1;
 // design-worldwide 5.4, 6.4, 7.5, 7.9): every hold kind and its variants, the page someone who is not the owner meets
 // at /owner, the email code page with its errors and a new code, the change-email sheet at each step with its errors
-// and its toast, sign-out everywhere else asked and done, leaving a form with changes, and the notices of a link from
-// Voltrix's emails. The same states as e2e/screens/client/blocks.mjs, with the coach's people; their data and steps
-// are e2e/fixtures/shared-blocks.mjs.
+// and its toast, sign-out everywhere else asked and done, a sign-up refused with the address to write to, leaving a
+// form with changes, and the notices of a link from Voltrix's emails. The same states as e2e/screens/client/blocks.mjs,
+// with the coach's people; their data and steps are e2e/fixtures/shared-blocks.mjs.
 import { ids, people } from '../../fixtures/base.mjs';
 import {
   addressTaken,
@@ -26,9 +26,11 @@ import {
   newCode,
   noContact,
   openChangeEmail,
+  phoneBlocked,
   rightCode,
   sendChangeEmail,
   sentAgo,
+  signUpRefused,
   toastShown,
   tooOften,
   update,
@@ -231,6 +233,17 @@ export default [
       await click(page, 'sign-out-others');
       await toastShown(page);
     },
+  },
+
+  // Sign up on a phone Voltrix has blocked (signup_check 'blocked'): the refusal with the address to ask Voltrix to
+  // look again (lib/account-status.tsx withContact).
+  {
+    name: 'blocks-sign-up-refused',
+    route: '(auth)/sign-up.tsx',
+    path: '/sign-up',
+    ...signedOut,
+    hooks: phoneBlocked,
+    act: signUpRefused,
   },
 
   // Leaving Prices with a change not saved (lib/leave-guard.ts): the header's back asks first.

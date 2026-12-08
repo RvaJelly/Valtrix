@@ -1,5 +1,5 @@
 /// <reference types="node" />
-// Messages from Voltrix in the language on screen (PLAN X5; design-worldwide 7.5): lib/notice-words.ts noticeWords
+// Messages from Voltrix in the language on screen (PLAN X5; design-worldwide 7.5): lib/news.ts noticeWords
 // takes the title and the standard sentence of each kind from shared.notices keys when the stored English is exactly
 // what the database writes for it, and keeps the owner's own words (a reason, a warning) in English below. The
 // database's words are read from supabase/migrations/20261015090000_owner_centre.sql (private.send_notice and the
@@ -12,9 +12,13 @@ import { afterEach, test } from 'node:test';
 import { en } from '@/i18n/generated/en';
 import { activate, t } from '@/i18n/runtime';
 import { KEPT } from '@/i18n/storage';
-import { noticeWords, type NoticeFacts, type NoticeWords } from '@/lib/notice-words';
+import type { NoticeFacts, NoticeWords } from '@/lib/news';
 
 process.env.TZ = 'Africa/Johannesburg';
+// lib/news.ts makes the Supabase client when it loads, which needs an address and a key; nothing is sent.
+process.env.EXPO_PUBLIC_SUPABASE_URL ??= 'http://127.0.0.1:54321';
+process.env.EXPO_PUBLIC_SUPABASE_KEY ??= 'test';
+const { noticeWords } = await import('@/lib/news');
 const NO_DEVICE = { region: null, hourCycle: null, firstDay: null };
 
 function english() {

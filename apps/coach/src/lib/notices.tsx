@@ -4,12 +4,12 @@ import { createContext, use, useCallback, useMemo, useState, type PropsWithChild
 import { useFresh } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
-import { noticeWords, type NoticeWords } from '@/lib/notice-words';
+import { noticeWords, type NoticeWords } from '@/lib/news';
 import { supabase } from '@/lib/supabase';
 
 // Messages from Voltrix: what the owner told this person (a warning, a removal and why, an answer to their
 // report, a change to their listing or plan). Kept on the server in English; shown for 180 days, newest first, in
-// the language on screen from their kind and facts (lib/notice-words.ts).
+// the language on screen from their kind and facts (lib/news.ts).
 // A new one arrives live ('notice'); otherwise the list loads again when the app comes back or the live connection
 // returns, if it is more than a minute old or a message was sent meanwhile (lib/app-active.ts).
 // Identical in both apps.
@@ -57,7 +57,7 @@ const IMPORTANT: string[] = ['warning', 'content_removed', 'profile_changed', 't
 
 // A store build of Voltrix Coach (extra.storeBuild, Voltrix Coach's lib/store-build.ts) names no plan, trial or
 // subscription, so the messages a trainer gets when their free days or free access end take the store build's keys
-// there (lib/notice-words.ts). Voltrix gets no such messages; the tester APK and the web app keep the usual words.
+// there (lib/news.ts). Voltrix gets no such messages; the tester APK and the web app keep the usual words.
 const STORE_BUILD = Constants.expoConfig?.extra?.storeBuild === true;
 
 // A message's words in the language on screen, worked out each time it is drawn (design-worldwide 7.5).

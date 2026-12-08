@@ -47,7 +47,7 @@ import {
 import { textOps, type Text as TextTools, type TextTables } from '@/i18n/generated/core/index';
 import tables from '@/i18n/generated/data/text-tables.json';
 // The runtime, not '@/i18n': the language provider shows toasts, which are drawn with this file's Text.
-import { inEnglish, locale, parts, t, type RichPart } from '@/i18n/runtime';
+import { locale, parts, t, type RichPart } from '@/i18n/runtime';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 
@@ -87,18 +87,6 @@ function drawn(list: readonly RichPart[], tags: Record<string, (chunk: ReactNode
     const draw = tags[part.tag];
     return <Fragment key={i}>{draw ? draw(children) : children}</Fragment>;
   });
-}
-
-// The owner centre stays in English, as before Release C (decision 19, DESIGN 5.4). It is drawn whole inside <LtrOnly>,
-// which reaches across a sheet's Modal (useInsideLtr, components/dir.tsx), and nothing else inside an <LtrOnly> has
-// words of a block's own (it holds logos, the email code's boxes, an email address). So a block drawn inside one reads
-// its own words, and how it draws words, in English: `const read = useBlockLanguage(); read(() => t('...'))`. Elsewhere
-// `read` runs what it is given as it is.
-export function useBlockLanguage(): <T>(run: () => T) => T {
-  return useInsideLtr() ? inEnglish : asIs;
-}
-function asIs<T>(run: () => T): T {
-  return run();
 }
 
 // Pointer cursor and hover states only mean something in a browser.
@@ -190,6 +178,15 @@ function wordsOf(children: ReactNode): string | null {
 // words fit (DESIGN 6.4). English keeps today's line breaks.
 const SENTENCES: readonly (TypeName | undefined)[] = [undefined, 'body', 'callout', 'footnote'];
 
+// Inside <LtrOnly> (an address, a code, the owner centre) words are laid out left to right in every language
+// (DESIGN 5.4), also where they are translated, as a block's own words there are (a field's "(optional)", a link's
+// lead): the paragraph is left to right instead of taking the direction of its first letter, and on the web each
+// run inside it is isolated, so a run in a right-to-left language keeps the place it has in English. React Native's
+// types list no dir.
+const LTR_PARAGRAPH = WEB ? ({ dir: 'ltr' } as object) : null;
+const LTR_RUN = WEB ? ({ dir: 'auto' } as object) : null;
+const NATIVE_LTR: TextStyle | null = WEB ? null : { writingDirection: 'ltr' };
+
 // The app's text: a type role (`variant`, body by default) and a colour role (`tone`).
 export function Text({
   variant,
@@ -200,7 +197,7 @@ export function Text({
   ...rest
 }: TextProps & { variant?: TypeName; tone?: Tone }) {
   const nested = useContext(InsideText);
-  const read = useBlockLanguage();
+  const ltr = useInsideLtr();
   let own = StyleSheet.flatten(style) as TextStyle | undefined;
   if (own && own.fontWeight != null && !own.fontFamily) {
     const { fontWeight, ...others } = own;
@@ -227,16 +224,17 @@ export function Text({
     }
   }
   const hyphens =
-    Platform.OS === 'android' && SENTENCES.includes(variant) && read(locale).split('-')[0] !== 'en'
+    Platform.OS === 'android' && SENTENCES.includes(variant) && locale().split('-')[0] !== 'en'
       ? ({ android_hyphenationFrequency: 'normal' } as const)
       : null;
   const text = (
     <RNText
       {...hyphens}
+      {...(ltr ? (nested ? LTR_RUN : LTR_PARAGRAPH) : null)}
       {...rest}
       accessibilityLabel={spoken}
       maxFontSizeMultiplier={multiplier}
-      style={[...base, own, caps]}>
+      style={[...base, ltr && !nested ? NATIVE_LTR : null, own, caps]}>
       {shown}
     </RNText>
   );
@@ -383,11 +381,10 @@ export function TextLink({
   testID?: string;
 }) {
   const { hovered, hover } = useHover();
-  const read = useBlockLanguage();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={lead ? read(() => t('shared.blocks.textLink.spoken', { lead, label })) : label}
+      accessibilityLabel={lead ? t('shared.blocks.textLink.spoken', { lead, label }) : label}
       testID={testID}
       onPress={onPress}
       {...hover}
@@ -405,7 +402,7 @@ export function TextLink({
         );
         return (
           <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-            {lead ? drawn(read(() => parts('shared.blocks.textLink.lead', { lead, label })), { link }) : link(label)}
+            {lead ? drawn(parts('shared.blocks.textLink.lead', { lead, label }), { link }) : link(label)}
           </Text>
         );
       }}
@@ -491,7 +488,6 @@ export function TextField({
 }: FieldProps) {
   const [focused, setFocused] = useState(false);
   const [shown, setShown] = useState(false);
-  const read = useBlockLanguage();
   const border = error ? Colors.danger : focused ? Colors.text : 'transparent';
   const boxed = !!icon || !!password || !!prefix;
   const input = (
@@ -516,7 +512,7 @@ export function TextField({
     <View style={{ gap: Spacing.two }}>
       <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
         {optional
-          ? drawn(read(() => parts('shared.blocks.field.optional', { label })), {
+          ? drawn(parts('shared.blocks.field.optional', { label }), {
               optional: (words) => <Text style={{ ...fontOf('text') }}>{words}</Text>,
             })
           : label}
@@ -533,7 +529,7 @@ export function TextField({
           {password ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={read(() => t(shown ? 'shared.blocks.password.hide' : 'shared.blocks.password.show'))}
+              accessibilityLabel={t(shown ? 'shared.blocks.password.hide' : 'shared.blocks.password.show')}
               onPress={() => setShown((s) => !s)}
               style={[styles.eye, pointer]}>
               {({ pressed }) => (
@@ -570,7 +566,6 @@ export function SearchField({
   style?: StyleProp<ViewStyle>;
 }) {
   const [focused, setFocused] = useState(false);
-  const read = useBlockLanguage();
   return (
     <View style={[styles.search, focused && { borderColor: Colors.text }, style]}>
       <Ionicons name="search-outline" size={18} color={Colors.textSecondary} />
@@ -599,7 +594,7 @@ export function SearchField({
         // The x is small; the button around it is a full 44 square (hitSlop does nothing on the web).
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={read(() => t('shared.blocks.search.clear'))}
+          accessibilityLabel={t('shared.blocks.search.clear')}
           onPress={() => onChangeText('')}
           style={[styles.searchClear, pointer]}>
           {({ pressed }) => (
@@ -1320,7 +1315,6 @@ export function StatStrip({
 }) {
   const { fontScale } = useWindowDimensions();
   const grid = fontScale > 1.2 && items.length > 2;
-  const read = useBlockLanguage();
   // A long value ("R12 400", "35–55" in a strip of three, "2 200" in four) makes every number in the
   // strip a little smaller, so none breaks over two lines and they still match. Narrower columns
   // take fewer characters at full size: as many Latin characters as below, fewer of a wider script's (DESIGN 6.4).
@@ -1359,11 +1353,9 @@ export function StatStrip({
         const look = [styles.statItem, grid && styles.statItemGrid, (grid ? i % 2 === 1 : i > 0) && styles.statDivider];
         const spoken =
           item.spoken ??
-          read(() =>
-            item.value === null || item.value === undefined
-              ? t('shared.blocks.stat.none', { label: item.label })
-              : t('shared.blocks.stat.spoken', { value: String(item.value), label: item.label }),
-          );
+          (item.value === null || item.value === undefined
+            ? t('shared.blocks.stat.none', { label: item.label })
+            : t('shared.blocks.stat.spoken', { value: String(item.value), label: item.label }));
         return item.onPress ? (
           <Pressable
             key={item.label}
@@ -1554,9 +1546,8 @@ export function SkeletonRows({
   // Rows that end in a switch: the switch's place, so each row is as tall as the one it stands in for.
   toggle?: boolean;
 }) {
-  const read = useBlockLanguage();
   const rows = (
-    <View accessible accessibilityLabel={read(() => t('shared.blocks.loading'))} testID="loading">
+    <View accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading">
       {Array.from({ length: count }, (_, i) => (
         <View key={i} style={styles.row}>
           {avatar ? (

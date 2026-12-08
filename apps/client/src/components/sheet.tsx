@@ -13,7 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LtrOnly, useInsideLtr } from '@/components/dir';
-import { Text, useBlockLanguage } from '@/components/ui';
+import { Text } from '@/components/ui';
 import { Duration, Ease, NATIVE_DRIVER, Spring, useReducedMotion } from '@/constants/motion';
 import { Colors, Radius, Spacing, themed } from '@/constants/theme';
 import { t } from '@/i18n';
@@ -38,8 +38,6 @@ export function Sheet({ visible, onClose, onClosed, title, footer, children }: P
   // Modal is a portal outside that page on the web and a root of its own on a phone, so the page's direction does
   // not reach it, and the sheet wraps itself in <LtrOnly> again (DESIGN 5.4).
   const ltr = useInsideLtr();
-  // And it says Close in English there, like the owner centre (decision 19).
-  const read = useBlockLanguage();
   const wide = width > 600;
   // The modal stays up while the sheet slides away, then goes.
   const [open, setOpen] = useState(visible);
@@ -78,7 +76,7 @@ export function Sheet({ visible, onClose, onClosed, title, footer, children }: P
           style={StyleSheet.absoluteFill}
           onPress={onClose}
           accessibilityRole="button"
-          accessibilityLabel={read(() => t('shared.blocks.close'))}
+          accessibilityLabel={t('shared.blocks.close')}
         />
       </Animated.View>
       <Animated.View

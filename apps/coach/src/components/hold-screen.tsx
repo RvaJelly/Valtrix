@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LtrOnly, useInsideLtr } from '@/components/dir';
 import { androidUpdate } from '@/components/legal/update-app';
-import { Button, Card, Text, TextLink, useBlockLanguage, type IconName } from '@/components/ui';
+import { Button, Card, Text, TextLink, type IconName } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { inEnglish, langProps, t, type Key } from '@/i18n';
 import { useAccountStatus, type BanInfo, type HoldKind } from '@/lib/account-status';
@@ -91,12 +91,13 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
   const status = useAccountStatus();
   const { session } = useAuth();
   const { app } = useTerms();
-  // The owner's preview is drawn in the owner centre (inside <LtrOnly>), so it is in English like the rest of it
-  // (decision 19, DESIGN 5.4); everywhere else in the person's language.
-  const read = useBlockLanguage();
   // Anything this version doesn't know shows as signed out, which always has a way on (Sign in).
   const kind = preview ? 'suspended' : status.kind in TITLES ? (status.kind as HoldKind) : 'signed_out';
-  const title = read(() => t(TITLES[kind]));
+  const title = t(TITLES[kind]);
+  const contact = (preview ? preview.contact : status.contact)?.trim() || null;
+  const service = status.service;
+  const ban = preview ? preview.ban : status.ban;
+  const act = (run: () => void) => (preview ? () => {} : run);
 
   useEffect(() => {
     if (!preview) AccessibilityInfo.announceForAccessibility(title);
@@ -109,31 +110,6 @@ export function HoldScreen({ preview }: { preview?: { ban: BanInfo; contact: str
     return () => clearInterval(timer);
   }, []);
 
-  return read(() => holdView({ preview, status, session, app, kind, title, now }));
-}
-
-// What HoldScreen draws, with its words read in the language HoldScreen reads them in.
-function holdView({
-  preview,
-  status,
-  session,
-  app,
-  kind,
-  title,
-  now,
-}: {
-  preview?: { ban: BanInfo; contact: string | null };
-  status: ReturnType<typeof useAccountStatus>;
-  session: ReturnType<typeof useAuth>['session'];
-  app: ReturnType<typeof useTerms>['app'];
-  kind: HoldKind;
-  title: string;
-  now: number;
-}) {
-  const contact = (preview ? preview.contact : status.contact)?.trim() || null;
-  const service = status.service;
-  const ban = preview ? preview.ban : status.ban;
-  const act = (run: () => void) => (preview ? () => {} : run);
   const until = ban?.until ? new Date(ban.until) : null;
   // Only what is true: without an address to write to, there is nobody to reply to.
   const appeal = contact ? t('shared.hold.appeal', { contact, days: APPEAL_DAYS }) : t('shared.hold.checkTip');
@@ -336,8 +312,6 @@ export function HoldPreview({
   // The owner centre opens it (inside <LtrOnly>), so it stays left to right like the owner centre. The Modal is a
   // portal outside the page on the web and a root of its own on a phone, so it wraps itself again (DESIGN 5.4).
   const Screen = useInsideLtr() ? LtrOnly : View;
-  // In English there too (decision 19).
-  const read = useBlockLanguage();
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <Screen style={styles.screen}>
@@ -345,10 +319,10 @@ export function HoldPreview({
         <SafeAreaView edges={['top']} style={styles.previewBar} pointerEvents="box-none">
           <View style={styles.previewBarInner}>
             <Text variant="footnote" tone="secondary">
-              {read(() => t('shared.hold.preview.title'))}
+              {t('shared.hold.preview.title')}
             </Text>
             <Button
-              title={read(() => t('shared.hold.preview.done'))}
+              title={t('shared.hold.preview.done')}
               variant="secondary"
               size="small"
               onPress={onClose}

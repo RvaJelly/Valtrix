@@ -300,6 +300,13 @@ test('web deploy: runs for translation changes and serves the language bundles a
 //
 //   WEB_EXPORT=<folder> PLAYWRIGHT_BROWSERS_PATH=... node --test scripts/tests/web-app.test.mjs
 const WEB_EXPORT = process.env.WEB_EXPORT;
+// The site goes down: it stops listening and cuts the connections still open, as a stopped server does (the app may
+// be in the middle of a request; server.close() alone would wait for it).
+const takeDown = (served) => {
+  const closed = served.close();
+  served.server.closeAllConnections();
+  return closed;
+};
 test(
   'a web build: the offline page in the language on screen, right to left in ar-XB',
   { skip: !WEB_EXPORT && 'WEB_EXPORT is not set (a web export made with EXPO_PUBLIC_I18N_PSEUDO=1)' },
@@ -341,7 +348,7 @@ test(
           const state = await page.evaluate(async () => (await navigator.serviceWorker.ready).active?.state);
           assert.equal(state, 'activated');
 
-          await served.close();
+          await takeDown(served);
           await context.setOffline(true);
           await page.goto(`${served.origin}/home`);
           const shown = await page.evaluate(() => ({
@@ -359,7 +366,7 @@ test(
           );
         } finally {
           await context.close();
-          await served.close().catch(() => {});
+          await takeDown(served);
         }
       }
     } finally {

@@ -118,11 +118,13 @@ function NoticeCard({ notice, fresh }: { notice: VoltrixNotice; fresh: boolean }
   );
 }
 
-// When it was sent: "just now", then "25 min ago" or "yesterday" for a week, then the day.
+// When it was sent: "just now", then "25 min ago" or "yesterday" for a week, then the day. The relative time is a
+// message of its own, so it is written as a phrase on its own line (design-worldwide 4.3, `standalone`).
 function sent(when: Date, now = new Date()): string {
   const minutes = Math.floor((now.getTime() - when.getTime()) / 60_000);
-  const age = !(minutes >= 1) ? 'now' : dayOffset(when, now) <= -7 ? 'older' : 'recent';
-  return t('shared.notices.sent', { age, when });
+  if (!(minutes >= 1)) return t('shared.notices.sentNow');
+  if (dayOffset(when, now) <= -7) return t('shared.notices.sentOn', { when });
+  return t('shared.notices.sentRecent', { when });
 }
 
 // Home's line for an unread warning or removal.

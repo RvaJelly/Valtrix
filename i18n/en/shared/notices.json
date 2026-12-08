@@ -25,10 +25,19 @@
     "fit": "chip",
     "max": 10
   },
-  "sent": {
-    "text": "{age, select, now {just now} recent {{when, relative}} other {on {when, date, dayMonthShort}}}",
-    "args": { "age": { "code": ["now", "recent", "older"] } },
-    "note": "Under a message from Voltrix: when it came. {age} is now within the last minute, recent within the last week ({when} as “25 min ago”, “Yesterday”, “3 days ago”), else older, with {when} as a day and month (“on 2 Nov”).",
+  "sentNow": {
+    "text": "just now",
+    "note": "On a line of its own under a message from Voltrix that came within the last minute: when it came. In English it starts in lower case, as “25 min ago” does on the same line of other messages.",
+    "fit": "row"
+  },
+  "sentRecent": {
+    "text": "{when, relative}",
+    "note": "On a line of its own under a message from Voltrix that came within the last week: when it came. {when} is the time as the language writes a relative time standing on its own (“25 min ago”, “3 hours ago”, “Yesterday”, “3 days ago”).",
+    "fit": "row"
+  },
+  "sentOn": {
+    "text": "on {when, date, dayMonthShort}",
+    "note": "On a line of its own under a message from Voltrix that came more than a week ago: when it came. {when} is a day and month (“on 2 Nov”). In English it starts in lower case, as “25 min ago” does on the same line of other messages.",
     "fit": "row"
   },
   "home.line": {

@@ -1,0 +1,1550 @@
+[
+ {
+  "case": "signup",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your email for Voltrix",
+     "text": "Confirm your email\n\nOpen this link to finish signing up for Voltrix.\n\nConfirm your email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=signup&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "e847249f77a318f806788457bf510c2ef6d268308a71a7fb0884f093dbffcdd3"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to finish signing up:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Confirm your email here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=signup&redirect_to=voltrixcoach%3A%2F%2F\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "fedd66b8b358c64066596227dfe071c4bdd3b675f840f4ae5c17e4e9067db271"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to finish signing up:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "c873728174422c6a2951403678498749b3ce9a1996ad42a45e7051eaceda0f9f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, no code",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your email for Voltrix",
+     "text": "Confirm your email\n\nOpen this link to finish signing up for Voltrix.\n\nConfirm your email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=signup&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "e847249f77a318f806788457bf510c2ef6d268308a71a7fb0884f093dbffcdd3"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, no code",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your email for Voltrix",
+     "text": "Confirm your email\n\nOpen this link to finish signing up for Voltrix.\n\nConfirm your email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=signup&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "e847249f77a318f806788457bf510c2ef6d268308a71a7fb0884f093dbffcdd3"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, no code",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your email for Voltrix",
+     "text": "Confirm your email\n\nOpen this link to finish signing up for Voltrix.\n\nConfirm your email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=signup&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "e847249f77a318f806788457bf510c2ef6d268308a71a7fb0884f093dbffcdd3"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, no link",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to finish signing up:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "c873728174422c6a2951403678498749b3ce9a1996ad42a45e7051eaceda0f9f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, no link",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to finish signing up:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "c873728174422c6a2951403678498749b3ce9a1996ad42a45e7051eaceda0f9f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, no link",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to finish signing up:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "c873728174422c6a2951403678498749b3ce9a1996ad42a45e7051eaceda0f9f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, no redirect",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your email for Voltrix",
+     "text": "Confirm your email\n\nOpen this link to finish signing up for Voltrix.\n\nConfirm your email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=signup\n\nThe link works once, for a short time.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "a4c30726aae36e4194d198847432364d9046c30ac4ba62500cf8868f55c21ab2"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, no redirect",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to finish signing up:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Confirm your email here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=signup\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "41cefee67bc1f836be5dfb214a4f893a98793c771cdfbb3fca7f9544cf4aba84"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, no redirect",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to finish signing up:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "c873728174422c6a2951403678498749b3ce9a1996ad42a45e7051eaceda0f9f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Choose a new Voltrix password",
+     "text": "Choose a new password\n\nOpen this link to choose a new password for Voltrix.\n\nChoose a new password: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=recovery&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "08818f964b0e83745000720e585a653e974c211a60a6d5c0eb453711022b6072"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to choose a new password:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Choose a new password here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=recovery&redirect_to=voltrixcoach%3A%2F%2F\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "6df3970422656c8a5d944770eb507c702b8028380eacfd9f0d32bbb41bdfc97d"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to choose a new password:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "78b1fcd62ff4befd9a918ac23a42d2c7568ccce48725c50826f9bd6941b3962c"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery, no code",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Choose a new Voltrix password",
+     "text": "Choose a new password\n\nOpen this link to choose a new password for Voltrix.\n\nChoose a new password: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=recovery&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "08818f964b0e83745000720e585a653e974c211a60a6d5c0eb453711022b6072"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery, no code",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Choose a new Voltrix password",
+     "text": "Choose a new password\n\nOpen this link to choose a new password for Voltrix.\n\nChoose a new password: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=recovery&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "08818f964b0e83745000720e585a653e974c211a60a6d5c0eb453711022b6072"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery, no code",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Choose a new Voltrix password",
+     "text": "Choose a new password\n\nOpen this link to choose a new password for Voltrix.\n\nChoose a new password: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=recovery&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "08818f964b0e83745000720e585a653e974c211a60a6d5c0eb453711022b6072"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery, no link",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to choose a new password:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "78b1fcd62ff4befd9a918ac23a42d2c7568ccce48725c50826f9bd6941b3962c"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery, no link",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to choose a new password:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "78b1fcd62ff4befd9a918ac23a42d2c7568ccce48725c50826f9bd6941b3962c"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery, no link",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to choose a new password:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "78b1fcd62ff4befd9a918ac23a42d2c7568ccce48725c50826f9bd6941b3962c"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery, no redirect",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Choose a new Voltrix password",
+     "text": "Choose a new password\n\nOpen this link to choose a new password for Voltrix.\n\nChoose a new password: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=recovery\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "3ace51ce35129ccc14aacbe328200afaff6c4ba713d3080261eae8f2388f8932"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery, no redirect",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to choose a new password:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Choose a new password here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=recovery\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "cbc318307372dfcf8bd88d3215d6b805495aa0c85d152606718681569aaec418"
+    }
+   ]
+  }
+ },
+ {
+  "case": "recovery, no redirect",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to choose a new password:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, your password hasn’t changed and you can ignore this email.\n",
+     "html": "78b1fcd62ff4befd9a918ac23a42d2c7568ccce48725c50826f9bd6941b3962c"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Sign in to Voltrix",
+     "text": "Sign in to Voltrix\n\nOpen this link to sign in to Voltrix.\n\nSign in: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "b66aa1ad8083afe8f6771eda058847beed626a3dac8f420086dcda90a732abcf"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Sign in here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink&redirect_to=voltrixcoach%3A%2F%2F\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "8b20d2dd36afe38126e572a0d40b5c49489e688baba407955dd46aef7ec27f12"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "519cdbf92cd93f804dd034931f46a65fbb9c6ac813a7fd42d811746dbe11a71b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink, no code",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Sign in to Voltrix",
+     "text": "Sign in to Voltrix\n\nOpen this link to sign in to Voltrix.\n\nSign in: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "b66aa1ad8083afe8f6771eda058847beed626a3dac8f420086dcda90a732abcf"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink, no code",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Sign in to Voltrix",
+     "text": "Sign in to Voltrix\n\nOpen this link to sign in to Voltrix.\n\nSign in: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "b66aa1ad8083afe8f6771eda058847beed626a3dac8f420086dcda90a732abcf"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink, no code",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Sign in to Voltrix",
+     "text": "Sign in to Voltrix\n\nOpen this link to sign in to Voltrix.\n\nSign in: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "b66aa1ad8083afe8f6771eda058847beed626a3dac8f420086dcda90a732abcf"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink, no link",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "519cdbf92cd93f804dd034931f46a65fbb9c6ac813a7fd42d811746dbe11a71b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink, no link",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "519cdbf92cd93f804dd034931f46a65fbb9c6ac813a7fd42d811746dbe11a71b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink, no link",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "519cdbf92cd93f804dd034931f46a65fbb9c6ac813a7fd42d811746dbe11a71b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink, no redirect",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Sign in to Voltrix",
+     "text": "Sign in to Voltrix\n\nOpen this link to sign in to Voltrix.\n\nSign in: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "31e289dc49964dd6167efa0ca6348c6807bdd8b8bf3f1d68c37cb2c0484b20b9"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink, no redirect",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Sign in here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "40f9f6447da6de95a9b4a712eaa0984577d844bfdf015ecfd620576b3b2f1f01"
+    }
+   ]
+  }
+ },
+ {
+  "case": "magiclink, no redirect",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "519cdbf92cd93f804dd034931f46a65fbb9c6ac813a7fd42d811746dbe11a71b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Sign in to Voltrix",
+     "text": "Sign in to Voltrix\n\nOpen this link to sign in to Voltrix.\n\nSign in: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "b66aa1ad8083afe8f6771eda058847beed626a3dac8f420086dcda90a732abcf"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Sign in here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink&redirect_to=voltrixcoach%3A%2F%2F\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "8b20d2dd36afe38126e572a0d40b5c49489e688baba407955dd46aef7ec27f12"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "519cdbf92cd93f804dd034931f46a65fbb9c6ac813a7fd42d811746dbe11a71b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email, no code",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Sign in to Voltrix",
+     "text": "Sign in to Voltrix\n\nOpen this link to sign in to Voltrix.\n\nSign in: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "b66aa1ad8083afe8f6771eda058847beed626a3dac8f420086dcda90a732abcf"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email, no code",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Sign in to Voltrix",
+     "text": "Sign in to Voltrix\n\nOpen this link to sign in to Voltrix.\n\nSign in: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "b66aa1ad8083afe8f6771eda058847beed626a3dac8f420086dcda90a732abcf"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email, no code",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Sign in to Voltrix",
+     "text": "Sign in to Voltrix\n\nOpen this link to sign in to Voltrix.\n\nSign in: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "b66aa1ad8083afe8f6771eda058847beed626a3dac8f420086dcda90a732abcf"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email, no link",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "519cdbf92cd93f804dd034931f46a65fbb9c6ac813a7fd42d811746dbe11a71b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email, no link",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "519cdbf92cd93f804dd034931f46a65fbb9c6ac813a7fd42d811746dbe11a71b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email, no link",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "519cdbf92cd93f804dd034931f46a65fbb9c6ac813a7fd42d811746dbe11a71b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email, no redirect",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Sign in to Voltrix",
+     "text": "Sign in to Voltrix\n\nOpen this link to sign in to Voltrix.\n\nSign in: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink\n\nThe link works once, for a short time.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "31e289dc49964dd6167efa0ca6348c6807bdd8b8bf3f1d68c37cb2c0484b20b9"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email, no redirect",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Sign in here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=magiclink\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "40f9f6447da6de95a9b4a712eaa0984577d844bfdf015ecfd620576b3b2f1f01"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email, no redirect",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to sign in:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "519cdbf92cd93f804dd034931f46a65fbb9c6ac813a7fd42d811746dbe11a71b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "invite",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "You’re invited to Voltrix",
+     "text": "You’re invited to Voltrix\n\nOpen this link to set up your Voltrix account.\n\nSet up your account: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=invite&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you weren’t expecting this, you can ignore this email.\n",
+     "html": "ca065630c3a5bae8c3168251b8e5d4001984ab32802d9120c19842825628639d"
+    }
+   ]
+  }
+ },
+ {
+  "case": "invite",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "You’re invited to Voltrix",
+     "text": "You’re invited to Voltrix\n\nOpen this link to set up your Voltrix account.\n\nSet up your account: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=invite&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you weren’t expecting this, you can ignore this email.\n",
+     "html": "ca065630c3a5bae8c3168251b8e5d4001984ab32802d9120c19842825628639d"
+    }
+   ]
+  }
+ },
+ {
+  "case": "invite",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "You’re invited to Voltrix",
+     "text": "You’re invited to Voltrix\n\nOpen this link to set up your Voltrix account.\n\nSet up your account: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=invite&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you weren’t expecting this, you can ignore this email.\n",
+     "html": "ca065630c3a5bae8c3168251b8e5d4001984ab32802d9120c19842825628639d"
+    }
+   ]
+  }
+ },
+ {
+  "case": "invite, no code",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "You’re invited to Voltrix",
+     "text": "You’re invited to Voltrix\n\nOpen this link to set up your Voltrix account.\n\nSet up your account: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=invite&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you weren’t expecting this, you can ignore this email.\n",
+     "html": "ca065630c3a5bae8c3168251b8e5d4001984ab32802d9120c19842825628639d"
+    }
+   ]
+  }
+ },
+ {
+  "case": "invite, no code",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "You’re invited to Voltrix",
+     "text": "You’re invited to Voltrix\n\nOpen this link to set up your Voltrix account.\n\nSet up your account: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=invite&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you weren’t expecting this, you can ignore this email.\n",
+     "html": "ca065630c3a5bae8c3168251b8e5d4001984ab32802d9120c19842825628639d"
+    }
+   ]
+  }
+ },
+ {
+  "case": "invite, no code",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "You’re invited to Voltrix",
+     "text": "You’re invited to Voltrix\n\nOpen this link to set up your Voltrix account.\n\nSet up your account: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=invite&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you weren’t expecting this, you can ignore this email.\n",
+     "html": "ca065630c3a5bae8c3168251b8e5d4001984ab32802d9120c19842825628639d"
+    }
+   ]
+  }
+ },
+ {
+  "case": "invite, no link",
+  "mode": "link",
+  "result": {
+   "problem": "no link"
+  }
+ },
+ {
+  "case": "invite, no link",
+  "mode": "both",
+  "result": {
+   "problem": "no link"
+  }
+ },
+ {
+  "case": "invite, no link",
+  "mode": "code",
+  "result": {
+   "problem": "no link"
+  }
+ },
+ {
+  "case": "invite, no redirect",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "You’re invited to Voltrix",
+     "text": "You’re invited to Voltrix\n\nOpen this link to set up your Voltrix account.\n\nSet up your account: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=invite\n\nThe link works once, for a short time.\n\nIf you weren’t expecting this, you can ignore this email.\n",
+     "html": "d2dbaea63161b245e9fcca9b76e36d92b5c64607cb27980b0958f5c8ba999fca"
+    }
+   ]
+  }
+ },
+ {
+  "case": "invite, no redirect",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "You’re invited to Voltrix",
+     "text": "You’re invited to Voltrix\n\nOpen this link to set up your Voltrix account.\n\nSet up your account: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=invite\n\nThe link works once, for a short time.\n\nIf you weren’t expecting this, you can ignore this email.\n",
+     "html": "d2dbaea63161b245e9fcca9b76e36d92b5c64607cb27980b0958f5c8ba999fca"
+    }
+   ]
+  }
+ },
+ {
+  "case": "invite, no redirect",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "You’re invited to Voltrix",
+     "text": "You’re invited to Voltrix\n\nOpen this link to set up your Voltrix account.\n\nSet up your account: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=invite\n\nThe link works once, for a short time.\n\nIf you weren’t expecting this, you can ignore this email.\n",
+     "html": "d2dbaea63161b245e9fcca9b76e36d92b5c64607cb27980b0958f5c8ba999fca"
+    }
+   ]
+  }
+ },
+ {
+  "case": "reauthentication",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm it’s you:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, sign in to Voltrix and change your password.\n",
+     "html": "5e19e344bb81a80569a67d891e160c36178a702760aac8b019891895b572860f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "reauthentication",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm it’s you:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, sign in to Voltrix and change your password.\n",
+     "html": "5e19e344bb81a80569a67d891e160c36178a702760aac8b019891895b572860f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "reauthentication",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm it’s you:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, sign in to Voltrix and change your password.\n",
+     "html": "5e19e344bb81a80569a67d891e160c36178a702760aac8b019891895b572860f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "reauthentication, no code",
+  "mode": "link",
+  "result": {
+   "problem": "no code"
+  }
+ },
+ {
+  "case": "reauthentication, no code",
+  "mode": "both",
+  "result": {
+   "problem": "no code"
+  }
+ },
+ {
+  "case": "reauthentication, no code",
+  "mode": "code",
+  "result": {
+   "problem": "no code"
+  }
+ },
+ {
+  "case": "reauthentication, no link",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm it’s you:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, sign in to Voltrix and change your password.\n",
+     "html": "5e19e344bb81a80569a67d891e160c36178a702760aac8b019891895b572860f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "reauthentication, no link",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm it’s you:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, sign in to Voltrix and change your password.\n",
+     "html": "5e19e344bb81a80569a67d891e160c36178a702760aac8b019891895b572860f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "reauthentication, no link",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm it’s you:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, sign in to Voltrix and change your password.\n",
+     "html": "5e19e344bb81a80569a67d891e160c36178a702760aac8b019891895b572860f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "reauthentication, no redirect",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm it’s you:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, sign in to Voltrix and change your password.\n",
+     "html": "5e19e344bb81a80569a67d891e160c36178a702760aac8b019891895b572860f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "reauthentication, no redirect",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm it’s you:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, sign in to Voltrix and change your password.\n",
+     "html": "5e19e344bb81a80569a67d891e160c36178a702760aac8b019891895b572860f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "reauthentication, no redirect",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm it’s you:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, sign in to Voltrix and change your password.\n",
+     "html": "5e19e344bb81a80569a67d891e160c36178a702760aac8b019891895b572860f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "new_kind",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "new_kind",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "new_kind",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "new_kind, no code",
+  "mode": "link",
+  "result": {
+   "emails": []
+  }
+ },
+ {
+  "case": "new_kind, no code",
+  "mode": "both",
+  "result": {
+   "emails": []
+  }
+ },
+ {
+  "case": "new_kind, no code",
+  "mode": "code",
+  "result": {
+   "emails": []
+  }
+ },
+ {
+  "case": "new_kind, no link",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "new_kind, no link",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "new_kind, no link",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "new_kind, no redirect",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "new_kind, no redirect",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "new_kind, no redirect",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "password_changed_notification",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "password_changed_notification",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "password_changed_notification",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "password_changed_notification, no code",
+  "mode": "link",
+  "result": {
+   "emails": []
+  }
+ },
+ {
+  "case": "password_changed_notification, no code",
+  "mode": "both",
+  "result": {
+   "emails": []
+  }
+ },
+ {
+  "case": "password_changed_notification, no code",
+  "mode": "code",
+  "result": {
+   "emails": []
+  }
+ },
+ {
+  "case": "password_changed_notification, no link",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "password_changed_notification, no link",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "password_changed_notification, no link",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "password_changed_notification, no redirect",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "password_changed_notification, no redirect",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "password_changed_notification, no redirect",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for it, you can ignore this email.\n",
+     "html": "544886d944e769a35b65edc99b0dd6f375aaaade587db97ec646c4c710b484e6"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email_change, secure",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess.new@example.test",
+     "subject": "Confirm your new email for Voltrix",
+     "text": "Confirm your new email\n\nOpen this link to confirm tess.new@example.test as your new email address for Voltrix.\n\nConfirm your new email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=email_change&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for this, you can ignore this email.\n",
+     "html": "8190e2ba7e20cf9c969297ba6c5068ca45f2bdd0a9799dc99a3781d88c19cfdf"
+    },
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your new email for Voltrix",
+     "text": "Confirm the change\n\nOpen this link to confirm you’re changing your Voltrix email to tess.new@example.test.\n\nConfirm the change: https://project.supabase.example/auth/v1/verify?token=hash-made-up-bbbbbbbbbbbbbbbb&type=email_change&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for this, sign in to Voltrix and change your password.\n",
+     "html": "acb1e3dbd57bc7695381b0f3cfe0b4fa62d006757072fe843648cea63b4fe3ba"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email_change, secure",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess.new@example.test",
+     "subject": "Your Voltrix code: 87654321",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm tess.new@example.test as your new email address:\n\n87654321\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Confirm it here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=email_change&redirect_to=voltrixcoach%3A%2F%2F\n\nIf you didn’t ask for this, you can ignore this email.\n",
+     "html": "31fa73482b4d4df0694d4837b5b85103bea739df0c2e2dc677069c1235291a87"
+    },
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm you’re changing your email to tess.new@example.test:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Confirm it here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-bbbbbbbbbbbbbbbb&type=email_change&redirect_to=voltrixcoach%3A%2F%2F\n\nIf you didn’t ask for this, sign in to Voltrix and change your password.\n",
+     "html": "0ff6fbd0b55a3eae0a786b1e401883e934281f34ccb1a68fc9f58884ded7f264"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email_change, secure",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess.new@example.test",
+     "subject": "Your Voltrix code: 87654321",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm tess.new@example.test as your new email address:\n\n87654321\n\nIt works for 10 minutes.\n\nIf you didn’t ask for this, you can ignore this email.\n",
+     "html": "ff6c440e70776451ae4b41e38cc6d075e7de8c19f3d68172a665300b91a85ddf"
+    },
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm you’re changing your email to tess.new@example.test:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for this, sign in to Voltrix and change your password.\n",
+     "html": "df22001c26cc3f845853869b0c72b729fafd16a02273926f52304da0bc77602e"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email_change, single",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess.new@example.test",
+     "subject": "Confirm your new email for Voltrix",
+     "text": "Confirm your new email\n\nOpen this link to confirm tess.new@example.test as your new email address for Voltrix.\n\nConfirm your new email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=email_change&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for this, you can ignore this email.\n",
+     "html": "8190e2ba7e20cf9c969297ba6c5068ca45f2bdd0a9799dc99a3781d88c19cfdf"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email_change, single",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess.new@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm tess.new@example.test as your new email address:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Confirm it here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=email_change&redirect_to=voltrixcoach%3A%2F%2F\n\nIf you didn’t ask for this, you can ignore this email.\n",
+     "html": "2f71b8c20c778743aa00523acc316d5b3816244c47eba79ea1e4e8879f0fc64f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email_change, single",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess.new@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm tess.new@example.test as your new email address:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for this, you can ignore this email.\n",
+     "html": "1a9b28d092250ef9a708cebffc27ef75a49f8b0574e075a784e483df751b4f9b"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email_change, odd address",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "o'brien&co@example.test",
+     "subject": "Confirm your new email for Voltrix",
+     "text": "Confirm your new email\n\nOpen this link to confirm o'brien&co@example.test as your new email address for Voltrix.\n\nConfirm your new email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=email_change&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for this, you can ignore this email.\n",
+     "html": "6909c55aa3cbfbb9337fa7f406a47b51192dd757cc0032aaae40e4413022c0f6"
+    },
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your new email for Voltrix",
+     "text": "Confirm the change\n\nOpen this link to confirm you’re changing your Voltrix email to o'brien&co@example.test.\n\nConfirm the change: https://project.supabase.example/auth/v1/verify?token=hash-made-up-bbbbbbbbbbbbbbbb&type=email_change&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t ask for this, sign in to Voltrix and change your password.\n",
+     "html": "91f4058a7b4392e6189721aad8311c51a981fb4400a21cec6f577b8c649ffbf2"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email_change, odd address",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "o'brien&co@example.test",
+     "subject": "Your Voltrix code: 87654321",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm o'brien&co@example.test as your new email address:\n\n87654321\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Confirm it here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=email_change&redirect_to=voltrixcoach%3A%2F%2F\n\nIf you didn’t ask for this, you can ignore this email.\n",
+     "html": "09bd78376e9145beb5a1ea89d60b3c29d13a2455b321ad5bd8df61d450f69032"
+    },
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm you’re changing your email to o'brien&co@example.test:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Confirm it here instead: https://project.supabase.example/auth/v1/verify?token=hash-made-up-bbbbbbbbbbbbbbbb&type=email_change&redirect_to=voltrixcoach%3A%2F%2F\n\nIf you didn’t ask for this, sign in to Voltrix and change your password.\n",
+     "html": "8bdca8db128046b3c1288cf19ecbc946d92f50e98e8097d8df54e849b414791c"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email_change, odd address",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "o'brien&co@example.test",
+     "subject": "Your Voltrix code: 87654321",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm o'brien&co@example.test as your new email address:\n\n87654321\n\nIt works for 10 minutes.\n\nIf you didn’t ask for this, you can ignore this email.\n",
+     "html": "2aa499e39c9efdb994048f88cb979fe835695cb166908cc428872806d4a30f22"
+    },
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to confirm you’re changing your email to o'brien&co@example.test:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t ask for this, sign in to Voltrix and change your password.\n",
+     "html": "a89c9bc1530c9b366cfac45bb5f23631d2715bfa3e833b4bd292976af12489c2"
+    }
+   ]
+  }
+ },
+ {
+  "case": "email_change, no new address",
+  "mode": "link",
+  "result": {
+   "problem": "no new address"
+  }
+ },
+ {
+  "case": "email_change, no new address",
+  "mode": "both",
+  "result": {
+   "problem": "no new address"
+  }
+ },
+ {
+  "case": "email_change, no new address",
+  "mode": "code",
+  "result": {
+   "problem": "no new address"
+  }
+ },
+ {
+  "case": "signup, escaped link",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your email for Voltrix",
+     "text": "Confirm your email\n\nOpen this link to finish signing up for Voltrix.\n\nConfirm your email: https://project.supabase.example/auth/v1/verify?token=x%22%26%3Cy%3E&type=signup&redirect_to=https%3A%2F%2Fa.example%2F%3Fq%3D%22%3Cb%3E%22\n\nThe link works once, for a short time.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "48351c5ab9c8bdaec27ffa6ed5faa65808e42ce54d8e26355ea809c229e2bb45"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, escaped link",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to finish signing up:\n\n12345678\n\nIt works for 10 minutes.\n\nUsing an older version of the app? Confirm your email here instead: https://project.supabase.example/auth/v1/verify?token=x%22%26%3Cy%3E&type=signup&redirect_to=https%3A%2F%2Fa.example%2F%3Fq%3D%22%3Cb%3E%22\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "9143c496eb94f1add7c33832a429eed3ea382bc16f6659a511c89fd339101788"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, escaped link",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Your Voltrix code: 12345678",
+     "text": "Your Voltrix code\n\nEnter this code in the Voltrix app to finish signing up:\n\n12345678\n\nIt works for 10 minutes.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "c873728174422c6a2951403678498749b3ce9a1996ad42a45e7051eaceda0f9f"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, not an address",
+  "mode": "link",
+  "result": {
+   "problem": "no address"
+  }
+ },
+ {
+  "case": "signup, not an address",
+  "mode": "both",
+  "result": {
+   "problem": "no address"
+  }
+ },
+ {
+  "case": "signup, not an address",
+  "mode": "code",
+  "result": {
+   "problem": "no address"
+  }
+ },
+ {
+  "case": "signup, short code",
+  "mode": "link",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your email for Voltrix",
+     "text": "Confirm your email\n\nOpen this link to finish signing up for Voltrix.\n\nConfirm your email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=signup&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "e847249f77a318f806788457bf510c2ef6d268308a71a7fb0884f093dbffcdd3"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, short code",
+  "mode": "both",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your email for Voltrix",
+     "text": "Confirm your email\n\nOpen this link to finish signing up for Voltrix.\n\nConfirm your email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=signup&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "e847249f77a318f806788457bf510c2ef6d268308a71a7fb0884f093dbffcdd3"
+    }
+   ]
+  }
+ },
+ {
+  "case": "signup, short code",
+  "mode": "code",
+  "result": {
+   "emails": [
+    {
+     "to": "tess@example.test",
+     "subject": "Confirm your email for Voltrix",
+     "text": "Confirm your email\n\nOpen this link to finish signing up for Voltrix.\n\nConfirm your email: https://project.supabase.example/auth/v1/verify?token=hash-made-up-aaaaaaaaaaaaaaaa&type=signup&redirect_to=voltrixcoach%3A%2F%2F\n\nThe link works once, for a short time.\n\nIf you didn’t sign up for Voltrix, you can ignore this email.\n",
+     "html": "e847249f77a318f806788457bf510c2ef6d268308a71a7fb0884f093dbffcdd3"
+    }
+   ]
+  }
+ }
+]

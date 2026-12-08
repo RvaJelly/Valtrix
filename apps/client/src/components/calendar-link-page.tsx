@@ -5,16 +5,17 @@ import { Linking, Platform, ScrollView, View } from 'react-native';
 import { useToast } from '@/components/toast';
 import { Button, Card, ErrorText, Group, IconTile, ListRow, Notice, Skeleton, Text, useDelayed } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { feedUrl, googleAddUrl, webcalUrl, type CalendarLink } from '@/lib/calendar-link';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
-import { ago } from '@/lib/format';
+import { dayOffset } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { callRpc } from '@/lib/rpc';
 
 // Settings, Calendar link: the same page in Voltrix and Voltrix Coach. The person's sessions in
 // Google Calendar, Apple Calendar or Outlook through a private link that updates by itself. The link
-// is never shown as text; only the buttons use it.
+// is never shown as text; only the buttons use it. The app's name comes into the words through `app`.
 
 type State = { kind: 'loading' } | { kind: 'missing' } | { kind: 'failed' } | { kind: 'ready'; link: CalendarLink };
 
@@ -37,7 +38,6 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
   const [retrying, setRetrying] = useState(false);
   const showSkeleton = useDelayed(300);
   const loads = useRef(0);
-  const appName = app === 'coach' ? 'Voltrix Coach' : 'Voltrix';
 
   // Reads the link without making one. Only the newest read may show its answer.
   const load = useCallback(() => {
@@ -82,10 +82,10 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
       setState({ kind: 'ready', link: asLink(answer.data) });
       if (which === 'off') {
         haptic.select();
-        toast('Calendar link turned off');
+        toast(t('shared.calendarLink.toast.off'));
       } else {
         haptic.success();
-        if (which === 'new') toast('New link ready');
+        if (which === 'new') toast(t('shared.calendarLink.toast.new'));
       }
     } catch (e) {
       haptic.warning();
@@ -97,15 +97,19 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
 
   async function makeNew() {
     const sure = await confirm(
-      'Make a new link?',
-      'The old link stops working at once. Add the new one to your calendar again.',
-      'Make new link',
+      t('shared.calendarLink.confirmNew.title'),
+      t('shared.calendarLink.confirmNew.message'),
+      t('shared.calendarLink.confirmNew.button'),
     );
     if (sure) change('new');
   }
 
   async function turnOff() {
-    const sure = await confirm('Turn off your calendar link?', 'Calendars using it stop updating.', 'Turn off');
+    const sure = await confirm(
+      t('shared.calendarLink.confirmOff.title'),
+      t('shared.calendarLink.confirmOff.message'),
+      t('shared.calendarLink.off'),
+    );
     if (sure) change('off');
   }
 
@@ -113,30 +117,30 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
     try {
       await Clipboard.setStringAsync(feedUrl(token));
       haptic.select();
-      toast('Link copied');
+      toast(t('shared.calendarLink.toast.copied'));
     } catch {
-      toast('Couldn’t copy the link. Try again.');
+      toast(t('shared.calendarLink.toast.copyFailed'));
     }
   }
 
   // webcal:// asks the phone's or computer's calendar app to subscribe.
   function addElsewhere(token: string) {
-    Linking.openURL(webcalUrl(token)).catch(() => toast('Copy the link and add it in your calendar app.'));
+    Linking.openURL(webcalUrl(token)).catch(() => toast(t('shared.calendarLink.toast.addElsewhere')));
   }
 
   let body;
   if (state.kind === 'loading') {
     body = showSkeleton ? (
-      <View accessible accessibilityLabel="Loading">
+      <View accessible accessibilityLabel={t('shared.calendarLink.loading')}>
         <Skeleton height={168} radius={Radius.large} />
       </View>
     ) : null;
   } else if (state.kind === 'missing') {
-    body = <Notice>This isn’t available yet. It arrives with the next update of {appName}.</Notice>;
+    body = <Notice>{t('shared.calendarLink.missing', { app })}</Notice>;
   } else if (state.kind === 'failed') {
     body = (
-      <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-        Your calendar link couldn’t be loaded.
+      <Notice tone="danger" action={{ label: t('shared.calendarLink.tryAgain'), onPress: retry, loading: retrying }}>
+        {t('shared.calendarLink.failed')}
       </Notice>
     );
   } else if (!state.link.token) {
@@ -145,13 +149,13 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
         <View style={styles.offTop}>
           <IconTile icon="link-outline" />
           <Text variant="callout" style={{ flex: 1 }}>
-            See your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.
+            {t('shared.calendarLink.intro')}
           </Text>
         </View>
         <View style={{ marginTop: Spacing.gutter, gap: Spacing.tight }}>
           <ErrorText>{error}</ErrorText>
           <Button
-            title="Get my calendar link"
+            title={t('shared.calendarLink.get')}
             onPress={() => change('get')}
             loading={busy === 'get'}
             testID="calendar-get"
@@ -167,20 +171,22 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
         <View style={{ gap: Spacing.tight }}>
           <Group testID="calendar-on">
             <ListRow
-              title="Add to Google Calendar"
+              title={t('shared.calendarLink.google')}
+              titleLines={0}
               leading={<IconTile icon="logo-google" />}
               onPress={() => openNow(googleAddUrl(token))}
               testID="calendar-google"
             />
             <ListRow
-              title="Add to Apple Calendar or Outlook"
-              titleLines={2}
+              title={t('shared.calendarLink.elsewhere')}
+              titleLines={0}
               leading={<IconTile icon="calendar-outline" />}
               onPress={() => addElsewhere(token)}
               testID="calendar-webcal"
             />
             <ListRow
-              title="Copy link"
+              title={t('shared.calendarLink.copy')}
+              titleLines={0}
               leading={<IconTile icon="copy-outline" />}
               onPress={() => copy(token)}
               testID="calendar-copy"
@@ -188,27 +194,27 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
             />
           </Group>
           <Text variant="footnote" tone="secondary">
-            It shows as “{appName}” in your calendar app. Anyone with this link can see your session times and places,
-            and who each session is with: a first name and, for clients, a last initial. Notes, prices and health
-            answers are never in it. Google Calendar can take up to a day to show a change; {appName} always has the
-            latest.
-            {Platform.OS === 'android'
-              ? ' Google opens in your browser. Use the same Google account as your phone’s calendar.'
-              : ''}
+            {t('shared.calendarLink.footnote', {
+              app,
+              platform: Platform.OS === 'android' ? 'android' : Platform.OS === 'ios' ? 'ios' : 'web',
+            })}
           </Text>
         </View>
         <View style={{ gap: Spacing.tight }}>
           <Group>
             <ListRow
-              title={busy === 'new' ? 'Making a new link…' : 'Make a new link'}
-              subtitle="The old link stops working"
+              title={t(busy === 'new' ? 'shared.calendarLink.newBusy' : 'shared.calendarLink.new')}
+              titleLines={0}
+              subtitle={t('shared.calendarLink.newNote')}
+              subtitleLines={3}
               leading={<IconTile icon="refresh-outline" />}
               onPress={makeNew}
               accessibilityState={{ disabled: !!busy }}
               testID="calendar-new"
             />
             <ListRow
-              title={busy === 'off' ? 'Turning off…' : 'Turn off'}
+              title={t(busy === 'off' ? 'shared.calendarLink.offBusy' : 'shared.calendarLink.off')}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="close-circle-outline" color={Colors.danger} />}
               chevron={false}
@@ -221,7 +227,7 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
           <ErrorText>{error}</ErrorText>
           {used ? (
             <Text variant="footnote" tone="secondary">
-              Last used by a calendar app {ago(new Date(used))}.
+              {lastUsed(new Date(used))}
             </Text>
           ) : null}
         </View>
@@ -234,6 +240,13 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
       <ScrollView contentContainerStyle={styles.content}>{body}</ScrollView>
     </View>
   );
+}
+
+// "Last used by a calendar app just now", then "25 min ago" or "yesterday" for a week, then on the day.
+function lastUsed(when: Date, now = new Date()): string {
+  const minutes = Math.floor((now.getTime() - when.getTime()) / 60_000);
+  const age = !(minutes >= 1) ? 'now' : dayOffset(when, now) <= -7 ? 'older' : 'recent';
+  return t('shared.calendarLink.lastUsed', { age, when });
 }
 
 const styles = themed(() => ({

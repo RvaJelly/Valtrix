@@ -1,0 +1,135 @@
+{
+  "loading": {
+    "text": "Loading",
+    "note": "What screen readers say for the grey block shown on the Calendar link page (Settings) while the link is read.",
+    "fit": "chip"
+  },
+  "missing": {
+    "text": "This isn’t available yet. It arrives with the next update of {app, select, coach {Voltrix Coach} other {Voltrix}}.",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "On the Calendar link page when the server does not have calendar links yet. {app} is coach in Voltrix Coach (the trainers' app) and client in Voltrix (the clients' app); the app names stay as they are.",
+    "fit": "body"
+  },
+  "failed": {
+    "text": "Your calendar link couldn’t be loaded.",
+    "note": "On the Calendar link page when the link could not be read (offline, a server error). A Try again button is beside it.",
+    "fit": "body"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "The button beside “Your calendar link couldn’t be loaded.” that reads the link again.",
+    "fit": "button"
+  },
+  "intro": {
+    "text": "See your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.",
+    "note": "On the Calendar link page before the person has a link, above the button that makes one. Google Calendar, Apple Calendar and Outlook are product names.",
+    "fit": "body"
+  },
+  "get": {
+    "text": "Get my calendar link",
+    "note": "The button that makes the person's private calendar link, so their sessions show in a calendar app.",
+    "fit": "button"
+  },
+  "google": {
+    "text": "Add to Google Calendar",
+    "note": "A row that opens Google Calendar's page for adding the person's sessions as a calendar. Google Calendar is a product name.",
+    "fit": "row"
+  },
+  "elsewhere": {
+    "text": "Add to Apple Calendar or Outlook",
+    "note": "A row that asks the phone's or computer's calendar app to subscribe to the person's sessions. Apple Calendar and Outlook are product names. Two lines at most.",
+    "fit": "row"
+  },
+  "copy": {
+    "text": "Copy link",
+    "note": "A row that copies the private calendar link, to paste into another calendar app.",
+    "fit": "row"
+  },
+  "footnote": {
+    "text": "It shows as “{app, select, coach {Voltrix Coach} other {Voltrix}}” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; {app, select, coach {Voltrix Coach} other {Voltrix}} always has the latest.{platform, select, android { Google opens in your browser. Use the same Google account as your phone’s calendar.} other {}}",
+    "args": { "app": { "code": ["coach", "client"] }, "platform": { "code": ["android", "ios", "web"] } },
+    "note": "Under the Calendar link page's three rows. {app} is coach in Voltrix Coach and client in Voltrix: the calendar takes the app's name, which stays as it is. {platform} is android on an Android phone, where the last two sentences are added (Google Calendar opens in the browser there), else ios or web.",
+    "fit": "long"
+  },
+  "new": {
+    "text": "Make a new link",
+    "note": "A row on the Calendar link page that replaces the link with a new one (after a question). Under it: “The old link stops working”.",
+    "fit": "row"
+  },
+  "newBusy": {
+    "text": "Making a new link…",
+    "note": "In place of “Make a new link” while the new link is being made.",
+    "fit": "row"
+  },
+  "newNote": {
+    "text": "The old link stops working",
+    "note": "Under “Make a new link” on the Calendar link page.",
+    "fit": "row"
+  },
+  "off": {
+    "text": "Turn off",
+    "note": "A red row on the Calendar link page that turns the link off (after a question), and the button of that question. Calendars using the link stop updating.",
+    "fit": "button"
+  },
+  "offBusy": {
+    "text": "Turning off…",
+    "note": "In place of “Turn off” on the Calendar link page while the link is being turned off.",
+    "fit": "row"
+  },
+  "lastUsed": {
+    "text": "{age, select, now {Last used by a calendar app just now.} recent {Last used by a calendar app {when, relative}.} other {Last used by a calendar app on {when, date, dayMonthShort}.}}",
+    "args": { "age": { "code": ["now", "recent", "older"] } },
+    "note": "Under the Calendar link page's buttons, once a calendar app has read the link. {age} is now within the last minute, recent within the last week ({when} as “25 min ago”, “yesterday”, “3 days ago”), else older, with {when} as a day and month.",
+    "fit": "body"
+  },
+  "confirmNew.title": {
+    "text": "Make a new link?",
+    "note": "The question asked before the calendar link is replaced by a new one.",
+    "fit": "header"
+  },
+  "confirmNew.message": {
+    "text": "The old link stops working at once. Add the new one to your calendar again.",
+    "note": "Under “Make a new link?”.",
+    "fit": "body"
+  },
+  "confirmNew.button": {
+    "text": "Make new link",
+    "note": "The button of “Make a new link?” that replaces the link.",
+    "fit": "button"
+  },
+  "confirmOff.title": {
+    "text": "Turn off your calendar link?",
+    "note": "The question asked before the calendar link is turned off. Its button is “Turn off”.",
+    "fit": "header"
+  },
+  "confirmOff.message": {
+    "text": "Calendars using it stop updating.",
+    "note": "Under “Turn off your calendar link?”.",
+    "fit": "body"
+  },
+  "toast.off": {
+    "text": "Calendar link turned off",
+    "note": "A short note at the bottom of the screen once the calendar link is off.",
+    "fit": "body"
+  },
+  "toast.new": {
+    "text": "New link ready",
+    "note": "A short note at the bottom of the screen once a new calendar link was made.",
+    "fit": "body"
+  },
+  "toast.copied": {
+    "text": "Link copied",
+    "note": "A short note at the bottom of the screen once the calendar link was copied.",
+    "fit": "body"
+  },
+  "toast.copyFailed": {
+    "text": "Couldn’t copy the link. Try again.",
+    "note": "A short note at the bottom of the screen when the calendar link could not be copied.",
+    "fit": "body"
+  },
+  "toast.addElsewhere": {
+    "text": "Copy the link and add it in your calendar app.",
+    "note": "A short note at the bottom of the screen when “Add to Apple Calendar or Outlook” found no calendar app to open.",
+    "fit": "body"
+  }
+}

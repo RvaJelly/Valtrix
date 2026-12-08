@@ -4,11 +4,13 @@ import { Platform, View } from 'react-native';
 import { useToast } from '@/components/toast';
 import { Button, Card, EnterUp, IconButton, IconTile, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { askPermission } from '@/lib/notify';
 import { closeReminderOffer, leadLabel, refreshReminders, useReminderOffer } from '@/lib/reminders';
 
 // Home's offer of session reminders, once there's a session booked to be reminded about. Turn on is
-// what shows the phone's own question, so it comes with a reason and never cold at sign-in.
+// what shows the phone's own question, so it comes with a reason and never cold at sign-in. The lead time comes
+// from leadLabel (lib/reminders.ts) as it words it.
 export function ReminderOffer() {
   const lead = useReminderOffer();
   const toast = useToast();
@@ -22,10 +24,10 @@ export function ReminderOffer() {
     await closeReminderOffer();
     setAsking(false);
     if (granted) {
-      toast(`Reminders on, ${before} before each session.`);
+      toast(t('shared.notify.reminder.on', { lead: before }));
       refreshReminders();
     } else {
-      toast('Reminders stay off. Turn them on any time in Settings\u00a0›\u00a0Notifications.');
+      toast(t('shared.notify.reminder.off'));
     }
   }
 
@@ -35,17 +37,22 @@ export function ReminderOffer() {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.tight }}>
           <IconTile icon="notifications-outline" />
           <Text variant="headline" style={{ flex: 1 }}>
-            Get a reminder before each session
+            {t('shared.notify.reminder.title')}
           </Text>
-          <IconButton icon="close" label="Not now" onPress={closeReminderOffer} testID="reminder-offer-later" />
+          <IconButton
+            icon="close"
+            label={t('shared.notify.notNow')}
+            onPress={closeReminderOffer}
+            testID="reminder-offer-later"
+          />
         </View>
         <Text variant="callout" tone="secondary">
           {Platform.OS === 'web'
-            ? `A notification ${before} before every booked session, while this page is open.`
-            : `A notification on this phone ${before} before every booked session.`}
+            ? t('shared.notify.reminder.web', { lead: before })
+            : t('shared.notify.reminder.phone', { lead: before })}
         </Text>
         <Button
-          title="Turn on"
+          title={t('shared.notify.reminder.turnOn')}
           variant="secondary"
           size="medium"
           onPress={turnOn}

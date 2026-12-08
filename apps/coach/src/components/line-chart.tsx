@@ -4,8 +4,9 @@ import { View } from 'react-native';
 import { useDirSign } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { align } from '@/i18n/direction';
-import { dayMonthShort } from '@/lib/format';
+import { dateText } from '@/lib/format';
 
 // A small line chart drawn with plain Views (lines are thin rotated boxes), so it works the
 // same on Android, iPhone and the web without a drawing library. The line and its dots are in the
@@ -35,9 +36,9 @@ function dayTime(day: string) {
   return Date.parse(`${day}T12:00:00Z`);
 }
 
-// '9 Oct', from the day itself (local noon), whatever the phone's time zone.
+// '9 Oct' in the format locale, from the day itself ('YYYY-MM-DD' is that day wherever the phone is).
 function shortDate(day: string) {
-  return dayMonthShort(new Date(`${day}T12:00:00`));
+  return dateText(day, 'dayMonthShort');
 }
 
 function isoDay(time: number) {
@@ -184,7 +185,7 @@ export function LineChart({ points, height = 160, format, target, accessibilityL
           ) : null}
           {!shown.length ? (
             <Text variant="footnote" tone="secondary" style={styles.empty}>
-              Nothing logged yet.
+              {t('shared.food.chart.empty')}
             </Text>
           ) : null}
         </View>

@@ -1,0 +1,522 @@
+{
+  "channel.messages": {
+    "text": "Messages",
+    "note": "The name of a kind of notification in the phone's own settings for the app (Android notification category): messages in chats.",
+    "fit": "row"
+  },
+  "channel.calls": {
+    "text": "Calls",
+    "note": "The name of a kind of notification in the phone's own settings for the app (Android notification category): a call ringing.",
+    "fit": "row"
+  },
+  "channel.missed": {
+    "text": "Missed calls",
+    "note": "The name of a kind of notification in the phone's own settings for the app (Android notification category): calls nobody answered.",
+    "fit": "row"
+  },
+  "channel.bookings": {
+    "text": "Bookings",
+    "note": "The name of a kind of notification in the phone's own settings for Voltrix Coach (Android notification category): clients booking, asking and cancelling.",
+    "fit": "row"
+  },
+  "channel.sessions": {
+    "text": "Sessions",
+    "note": "The name of a kind of notification in the phone's own settings for Voltrix (Android notification category): training sessions booked, moved or cancelled.",
+    "fit": "row"
+  },
+  "channel.updates": {
+    "text": "Updates",
+    "note": "The name of a kind of notification in the phone's own settings for the app (Android notification category): check-ins, health forms, plan changes and the like.",
+    "fit": "row"
+  },
+  "channel.quiet": {
+    "text": "Quiet hours",
+    "note": "The name of a kind of notification in the phone's own settings for the app (Android notification category): notifications that arrive without a sound during the person's quiet hours.",
+    "fit": "row"
+  },
+  "channel.reminders": {
+    "text": "Session reminders",
+    "note": "The name of a kind of notification in the phone's own settings for the app (Android notification category): the reminder before each training session.",
+    "fit": "row"
+  },
+  "channel.rest": {
+    "text": "Rest timer",
+    "note": "The name of a kind of notification in the phone's own settings for Voltrix (Android notification category): the alert when a rest between two sets of an exercise is over.",
+    "fit": "row"
+  },
+  "rest.title": {
+    "text": "Rest over",
+    "note": "The title of the notification on a locked phone when the rest between two sets of an exercise is over.",
+    "fit": "row"
+  },
+  "rest.body": {
+    "text": "Time for your next set.",
+    "note": "Under “Rest over” in the notification on a locked phone. A set is one round of an exercise.",
+    "fit": "body"
+  },
+  "choice.messages.title": {
+    "text": "Messages",
+    "note": "A switch in Settings, Notifications, under “Notify me about”: notifications about chat messages.",
+    "fit": "row"
+  },
+  "choice.messages.coach": {
+    "text": "When a client writes to you",
+    "note": "Under the “Messages” switch in Voltrix Coach's notification settings.",
+    "fit": "row"
+  },
+  "choice.messages.client": {
+    "text": "When your trainer writes to you",
+    "note": "Under the “Messages” switch in Voltrix's notification settings.",
+    "fit": "row"
+  },
+  "choice.calls.title": {
+    "text": "Calls",
+    "note": "A switch in Settings, Notifications, under “Notify me about”: calls ringing and missed calls.",
+    "fit": "row"
+  },
+  "choice.calls.coach": {
+    "text": "Rings when a client calls, and tells you about missed calls",
+    "note": "Under the “Calls” switch in Voltrix Coach's notification settings.",
+    "fit": "row"
+  },
+  "choice.calls.client": {
+    "text": "Rings when your trainer calls, and tells you about missed calls",
+    "note": "Under the “Calls” switch in Voltrix's notification settings.",
+    "fit": "row"
+  },
+  "choice.bookings.title": {
+    "text": "Bookings",
+    "note": "A switch in Voltrix Coach's notification settings, under “Notify me about”: clients booking, asking and cancelling.",
+    "fit": "row"
+  },
+  "choice.bookings.coach": {
+    "text": "Bookings, requests and cancellations",
+    "note": "Under the “Bookings” switch in Voltrix Coach's notification settings.",
+    "fit": "row"
+  },
+  "choice.sessions.title": {
+    "text": "Sessions",
+    "note": "A switch in Voltrix's notification settings, under “Notify me about”: training sessions with the trainer.",
+    "fit": "row"
+  },
+  "choice.sessions.client": {
+    "text": "Sessions booked, moved or cancelled, answers to your bookings, and new packs",
+    "note": "Under the “Sessions” switch in Voltrix's notification settings. A pack is a number of sessions bought together.",
+    "fit": "row"
+  },
+  "choice.updates.title": {
+    "text": "Updates",
+    "note": "A switch in Settings, Notifications, under “Notify me about”: everything else the person may want to hear about.",
+    "fit": "row"
+  },
+  "choice.updates.coach": {
+    "text": "Check-ins, health forms, and clients joining or leaving",
+    "note": "Under the “Updates” switch in Voltrix Coach's notification settings.",
+    "fit": "row"
+  },
+  "choice.updates.client": {
+    "text": "Plan changes, check-in replies, invites and answers to requests to train",
+    "note": "Under the “Updates” switch in Voltrix's notification settings.",
+    "fit": "row"
+  },
+  "ask.coach.message": {
+    "text": "Get replies straight away",
+    "note": "Title of the sheet asking a trainer to turn notifications on, right after they sent a client a message.",
+    "fit": "header"
+  },
+  "ask.coach.invite": {
+    "text": "Know when they join",
+    "note": "Title of the sheet asking a trainer to turn notifications on, right after they invited a client.",
+    "fit": "header"
+  },
+  "ask.coach.booking": {
+    "text": "Know when clients book",
+    "note": "Title of the sheet asking a trainer to turn notifications on, right after they set their hours or booked a session.",
+    "fit": "header"
+  },
+  "ask.coach.answered": {
+    "text": "Know when clients need you",
+    "note": "Title of the sheet asking a trainer to turn notifications on, right after they answered a client's request.",
+    "fit": "header"
+  },
+  "ask.client.message": {
+    "text": "Get your trainer’s replies",
+    "note": "Title of the sheet asking a client to turn notifications on, right after they sent their trainer a message.",
+    "fit": "header"
+  },
+  "ask.client.joined": {
+    "text": "Hear from your trainer",
+    "note": "Title of the sheet asking a client to turn notifications on, right after they joined a trainer.",
+    "fit": "header"
+  },
+  "ask.client.requested": {
+    "text": "Know when your trainer answers",
+    "note": "Title of the sheet asking a client to turn notifications on, right after they asked their trainer for a session.",
+    "fit": "header"
+  },
+  "ask.client.booked": {
+    "text": "Know if your session changes",
+    "note": "Title of the sheet asking a client to turn notifications on, right after they booked a session.",
+    "fit": "header"
+  },
+  "ask.client.asked": {
+    "text": "Know when they answer",
+    "note": "Title of the sheet asking a client to turn notifications on, right after they asked a trainer to train them.",
+    "fit": "header"
+  },
+  "ask.intro": {
+    "text": "{app, select, coach {Voltrix Coach} other {Voltrix}} can tell you, even when the app is closed.",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "At the top of the sheet asking the person to turn notifications on. {app} is coach in Voltrix Coach (the trainers' app) and client in Voltrix (the clients' app); the names stay as they are.",
+    "fit": "body"
+  },
+  "ask.messages.title": {
+    "text": "Messages and calls",
+    "note": "A row of the sheet asking the person to turn notifications on: what comes through.",
+    "fit": "row"
+  },
+  "ask.messages.coach": {
+    "text": "The moment a client writes or calls",
+    "note": "Under “Messages and calls” in Voltrix Coach's sheet asking to turn notifications on.",
+    "fit": "row"
+  },
+  "ask.messages.client": {
+    "text": "When your trainer writes or calls",
+    "note": "Under “Messages and calls” in Voltrix's sheet asking to turn notifications on.",
+    "fit": "row"
+  },
+  "ask.bookings.title": {
+    "text": "Bookings and requests",
+    "note": "A row of Voltrix Coach's sheet asking to turn notifications on: what comes through.",
+    "fit": "row"
+  },
+  "ask.bookings.coach": {
+    "text": "New bookings, cancellations, requests to train",
+    "note": "Under “Bookings and requests” in Voltrix Coach's sheet asking to turn notifications on.",
+    "fit": "row"
+  },
+  "ask.sessions.title": {
+    "text": "Sessions",
+    "note": "A row of Voltrix's sheet asking to turn notifications on: training sessions with the trainer.",
+    "fit": "row"
+  },
+  "ask.sessions.client": {
+    "text": "Booked, moved, answered or cancelled",
+    "note": "Under “Sessions” in Voltrix's sheet asking to turn notifications on: what happens to a session.",
+    "fit": "row"
+  },
+  "ask.updates.title": {
+    "text": "Updates",
+    "note": "A row of the sheet asking the person to turn notifications on: everything else.",
+    "fit": "row"
+  },
+  "ask.updates.coach": {
+    "text": "Health forms, check-ins, clients joining",
+    "note": "Under “Updates” in Voltrix Coach's sheet asking to turn notifications on.",
+    "fit": "row"
+  },
+  "ask.updates.client": {
+    "text": "Plan changes, check-in replies, invites",
+    "note": "Under “Updates” in Voltrix's sheet asking to turn notifications on.",
+    "fit": "row"
+  },
+  "ask.where": {
+    "text": "Choose which ones in {@shared.notify.label.settings}, {@shared.notify.label.notifications}. Message text can be hidden there too.",
+    "note": "Under the rows of the sheet asking the person to turn notifications on. It names the Settings tab and its Notifications page.",
+    "fit": "body"
+  },
+  "label.settings": {
+    "text": "Settings",
+    "note": "The name of the app's Settings tab, as other sentences quote it (“Choose which ones in Settings, Notifications.”). Use the same word as the tab itself.",
+    "fit": "tab"
+  },
+  "label.notifications": {
+    "text": "Notifications",
+    "note": "The name of the Notifications page in Settings, as other sentences quote it. Use the same word as the page's own title.",
+    "fit": "row"
+  },
+  "turnOn": {
+    "text": "Turn on notifications",
+    "note": "The button that asks the phone to allow notifications, in the sheet asking for them and at the top of Settings, Notifications.",
+    "fit": "button"
+  },
+  "notNow": {
+    "text": "Not now",
+    "note": "The button that closes the sheet asking to turn notifications on, and what screen readers say for the × that closes the card offering session reminders on Home.",
+    "fit": "button"
+  },
+  "on": {
+    "text": "Notifications are on",
+    "note": "A short note at the bottom of the screen once the phone allowed notifications.",
+    "fit": "body"
+  },
+  "view": {
+    "text": "View",
+    "note": "The button of a short note at the bottom of the screen for a notification that came while the app was open (“Lerato booked Fri 13 Nov at 07:00.”): it opens what the notification is about.",
+    "fit": "button"
+  },
+  "announcement.close": {
+    "text": "Close this message",
+    "note": "What screen readers say for the × on a message from Voltrix to everyone at the top of Home (planned maintenance, a new feature). Closing hides it on this phone.",
+    "fit": "button"
+  },
+  "settings.saved": {
+    "text": "Saved",
+    "note": "A short note at the bottom of the screen once a change in Settings, Notifications was saved.",
+    "fit": "body"
+  },
+  "settings.saveFailed": {
+    "text": "Couldn’t save. Try again.",
+    "note": "A short note at the bottom of the screen when a change in Settings, Notifications could not be saved; the change is undone.",
+    "fit": "body"
+  },
+  "settings.loadFailed": {
+    "text": "Couldn’t load your notification choices.",
+    "note": "In Settings, Notifications when the choices could not be read (offline, a server error). A Try again button is beside it.",
+    "fit": "body"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "The button beside “Couldn’t load your notification choices.” that reads them again.",
+    "fit": "button"
+  },
+  "settings.later": {
+    "text": "These choices start working when notifications arrive in an update.",
+    "note": "Above the choices in Settings, Notifications on an app version that can't get notifications yet; the choices are saved now.",
+    "fit": "body"
+  },
+  "settings.sound.title": {
+    "text": "Sound and vibration",
+    "note": "A row in Settings, Notifications on Android that opens the phone's own notification settings for the app.",
+    "fit": "row"
+  },
+  "settings.sound.where": {
+    "text": "In your phone’s settings",
+    "note": "Under “Sound and vibration” in Settings, Notifications: the row opens the phone's own settings.",
+    "fit": "row"
+  },
+  "status.ask.title": {
+    "text": "Notifications are off on this phone",
+    "note": "Title of a card at the top of Settings, Notifications when the phone hasn't allowed notifications yet and can still ask.",
+    "fit": "header"
+  },
+  "status.ask.body": {
+    "text": "Turn them on to hear about messages, calls and bookings when {app, select, coach {Voltrix Coach} other {Voltrix}} is closed.",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "Under “Notifications are off on this phone”, above the Turn on notifications button. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are.",
+    "fit": "body"
+  },
+  "status.blocked.title": {
+    "text": "Notifications are off for {app, select, coach {Voltrix Coach} other {Voltrix}}",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "Title of a card at the top of Settings, Notifications when the person turned the app's notifications off in the phone's settings. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are.",
+    "fit": "header"
+  },
+  "status.blocked.body": {
+    "text": "They were turned off in your phone’s settings. Turn them on there to hear about messages, calls and bookings.",
+    "note": "Under “Notifications are off for …”, above the Open phone settings button.",
+    "fit": "body"
+  },
+  "status.blocked.open": {
+    "text": "Open phone settings",
+    "note": "The button that opens the phone's own notification settings for the app.",
+    "fit": "button"
+  },
+  "status.unavailable.ios": {
+    "text": "This iPhone couldn’t set up notifications just now. {app, select, coach {Voltrix Coach} other {Voltrix}} tries again each time you open it.",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "At the top of Settings, Notifications on an iPhone when Apple gave the app no address for notifications this time. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are.",
+    "fit": "body"
+  },
+  "status.unavailable.android": {
+    "text": "This phone can’t get notifications when {app, select, coach {Voltrix Coach} other {Voltrix}} is closed. It needs Google Play services, which some phones don’t have. Everything still shows when you open the app.",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "At the top of Settings, Notifications on an Android phone without Google Play services (Google's own name for them). {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are.",
+    "fit": "body"
+  },
+  "status.web": {
+    "text": "Notifications come to the {app, select, coach {Voltrix Coach} other {Voltrix}} app on your phone. What you choose here applies to every phone you’re signed in on.",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "At the top of Settings, Notifications in a web browser, which gets no notifications. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are.",
+    "fit": "body"
+  },
+  "status.expoGo": {
+    "text": "Notifications when the app is closed don’t work in Expo Go.",
+    "note": "At the top of Settings, Notifications in Expo Go, a testing app for developers (a product name).",
+    "fit": "body"
+  },
+  "status.later.ios": {
+    "text": "On iPhone, notifications when the app is closed are coming later. Session reminders still work.",
+    "note": "At the top of Settings, Notifications on an iPhone app version that can't get notifications yet.",
+    "fit": "body"
+  },
+  "status.later.android": {
+    "text": "This version of {app, select, coach {Voltrix Coach} other {Voltrix}} can’t get notifications when it’s closed yet. Session reminders still work.",
+    "args": { "app": { "code": ["coach", "client"] } },
+    "note": "At the top of Settings, Notifications on an app version that can't get notifications yet. {app} is coach in Voltrix Coach and client in Voltrix; the names stay as they are.",
+    "fit": "body"
+  },
+  "section.notifyAbout": {
+    "text": "Notify me about",
+    "note": "Heading of the switches in Settings, Notifications: Messages, Calls, Bookings (or Sessions) and Updates.",
+    "fit": "header"
+  },
+  "section.lockScreen": {
+    "text": "On the lock screen",
+    "note": "Heading in Settings, Notifications above “Show message text”.",
+    "fit": "header"
+  },
+  "messageText.title": {
+    "text": "Show message text",
+    "note": "A switch in Settings, Notifications: whether a message's notification shows what was written.",
+    "fit": "row"
+  },
+  "messageText.on": {
+    "text": "Shows what was written",
+    "note": "Under “Show message text” while it is on.",
+    "fit": "row"
+  },
+  "messageText.off": {
+    "text": "Shows “{@shared.notify.messageText.placeholder}” instead",
+    "note": "Under “Show message text” while it is off: the notification says “New message” in place of the message.",
+    "fit": "row"
+  },
+  "messageText.placeholder": {
+    "text": "New message",
+    "note": "The words a message's notification shows in place of what was written, when Show message text is off. Use the same words as that notification.",
+    "fit": "row"
+  },
+  "privacy": {
+    "text": "Health forms, check-ins, notes and prices never show in a notification.",
+    "note": "Under “Show message text” in Settings, Notifications.",
+    "fit": "body"
+  },
+  "quiet.title": {
+    "text": "Quiet hours",
+    "note": "A heading and a switch in Settings, Notifications: hours when notifications arrive without a sound.",
+    "fit": "row"
+  },
+  "quiet.off": {
+    "text": "Off",
+    "note": "Under the “Quiet hours” switch while it is off.",
+    "fit": "row"
+  },
+  "quiet.line": {
+    "text": "{from} to {to} · {ring, select, on {Calls still ring} other {Calls are silent too}}",
+    "args": { "from": "text", "to": "text", "ring": { "code": ["on", "off"] } },
+    "note": "Under the “Quiet hours” switch while it is on. {from} and {to} are times of day (“22:00”, “06:00”, “10:00 pm”, “midnight”). {ring} is on when calls still ring in quiet hours, else off.",
+    "fit": "row"
+  },
+  "quiet.from": {
+    "text": "From",
+    "note": "A row under the Quiet hours switch: the time quiet hours start. The time shows at the end of the row; it opens a list of times.",
+    "fit": "row"
+  },
+  "quiet.until": {
+    "text": "Until",
+    "note": "A row under the Quiet hours switch: the time quiet hours end. The time shows at the end of the row; it opens a list of times.",
+    "fit": "row"
+  },
+  "quiet.fromSpoken": {
+    "text": "Quiet hours from {time}",
+    "args": { "time": "text" },
+    "note": "What screen readers say for the From row of quiet hours. {time} is a time of day (“22:00”, “10:00 pm”, “midnight”).",
+    "fit": "row"
+  },
+  "quiet.untilSpoken": {
+    "text": "Quiet hours until {time}",
+    "args": { "time": "text" },
+    "note": "What screen readers say for the Until row of quiet hours. {time} is a time of day (“06:00”, “6:00 am”, “midnight”).",
+    "fit": "row"
+  },
+  "quiet.ring": {
+    "text": "Calls still ring",
+    "note": "A switch under the Quiet hours switch: whether calls still ring during quiet hours.",
+    "fit": "row"
+  },
+  "quiet.noteOn": {
+    "text": "Notifications still arrive, without a sound. Times are on this phone’s clock.",
+    "note": "Under the quiet hours rows while quiet hours are on.",
+    "fit": "body"
+  },
+  "quiet.noteOff": {
+    "text": "Silence notifications overnight. They still arrive, without a sound.",
+    "note": "Under the Quiet hours switch while it is off.",
+    "fit": "body"
+  },
+  "quiet.sheetFrom": {
+    "text": "Quiet from",
+    "note": "Title of the list of times for when quiet hours start.",
+    "fit": "header"
+  },
+  "quiet.sheetUntil": {
+    "text": "Quiet until",
+    "note": "Title of the list of times for when quiet hours end.",
+    "fit": "header"
+  },
+  "reminder.title": {
+    "text": "Get a reminder before each session",
+    "note": "Title of a card on Home that offers session reminders, once a training session is booked.",
+    "fit": "header"
+  },
+  "reminder.web": {
+    "text": "A notification {lead} before every booked session, while this page is open.",
+    "args": { "lead": "text" },
+    "note": "Under “Get a reminder before each session” in a web browser. {lead} is how long before (“30 min”, “1 hour”, “1 day”).",
+    "fit": "body"
+  },
+  "reminder.phone": {
+    "text": "A notification on this phone {lead} before every booked session.",
+    "args": { "lead": "text" },
+    "note": "Under “Get a reminder before each session” on a phone. {lead} is how long before (“30 min”, “1 hour”, “1 day”).",
+    "fit": "body"
+  },
+  "reminder.turnOn": {
+    "text": "Turn on",
+    "note": "The button of the card offering session reminders on Home: it asks the phone to allow notifications.",
+    "fit": "button"
+  },
+  "reminder.on": {
+    "text": "Reminders on, {lead} before each session.",
+    "args": { "lead": "text" },
+    "note": "A short note at the bottom of the screen once session reminders are on. {lead} is how long before (“30 min”, “1 hour”, “1 day”).",
+    "fit": "body"
+  },
+  "reminder.off": {
+    "text": "Reminders stay off. Turn them on any time in {@shared.notify.label.settings}\u00a0›\u00a0{@shared.notify.label.notifications}.",
+    "note": "A short note at the bottom of the screen when the phone did not allow notifications. It names the Settings tab and its Notifications page; the › between them stays on one line with them.",
+    "fit": "body"
+  },
+  "row.offPhone": {
+    "text": "Off on this phone",
+    "note": "Under the Notifications row in Settings while the phone hasn't allowed notifications.",
+    "fit": "row"
+  },
+  "row.offSettings": {
+    "text": "Off in phone settings",
+    "note": "Under the Notifications row in Settings while the app's notifications are off in the phone's settings.",
+    "fit": "row"
+  },
+  "row.onLead": {
+    "text": "On · Reminders {lead} before",
+    "args": { "lead": "text" },
+    "note": "Under the Notifications row in Settings while notifications are on and session reminders are set. {lead} is how long before a session (“30 min”, “1 hour”, “1 day”).",
+    "fit": "row"
+  },
+  "row.on": {
+    "text": "On",
+    "note": "Under the Notifications row in Settings while notifications are on and session reminders are off.",
+    "fit": "row"
+  },
+  "row.lead": {
+    "text": "Reminders {lead} before sessions",
+    "args": { "lead": "text" },
+    "note": "Under the Notifications row in Settings when the phone can't get notifications from the server but session reminders are set. {lead} is how long before (“30 min”, “1 hour”, “1 day”).",
+    "fit": "row"
+  },
+  "row.remindersOff": {
+    "text": "Session reminders off",
+    "note": "Under the Notifications row in Settings when the phone can't get notifications from the server and session reminders are off.",
+    "fit": "row"
+  }
+}

@@ -1,0 +1,3080 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.calendarLink.footnote",
+    "before": "It shows as “{appName}” in your calendar app. … Google Calendar can take up to a day to show a change; {appName} always has the latest.{Platform.OS === 'android' ? ' Google opens in your browser. Use the same Google account as your phone’s calendar.' : ''}",
+    "after": "It shows as “{app, select, coach {Voltrix Coach} other {Voltrix}}” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; {app, select, coach {Voltrix Coach} other {Voltrix}} always has the latest.{platform, select, android { Google opens in your browser. Use the same Google account as your phone’s calendar.} other {}}",
+    "why": "The same English as before. The footnote under the calendar link (components/calendar-link-page.tsx) put the app’s name and, on Android, a sentence about Google into the JSX text; it is one message with {app} and {platform} as selects.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.calendarLink.footnote",
+    "before": "It shows as “{appName}” in your calendar app. … Google Calendar can take up to a day to show a change; {appName} always has the latest.{Platform.OS === 'android' ? ' Google opens in your browser. Use the same Google account as your phone’s calendar.' : ''}",
+    "after": "It shows as “{app, select, coach {Voltrix Coach} other {Voltrix}}” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; {app, select, coach {Voltrix Coach} other {Voltrix}} always has the latest.{platform, select, android { Google opens in your browser. Use the same Google account as your phone’s calendar.} other {}}",
+    "why": "The same English as before. The footnote under the calendar link (components/calendar-link-page.tsx) put the app’s name and, on Android, a sentence about Google into the JSX text; it is one message with {app} and {platform} as selects.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.calendarLink.lastUsed",
+    "before": "Last used by a calendar app {ago(new Date(used))}.",
+    "after": "{age, select, now {Last used by a calendar app just now.} recent {Last used by a calendar app {when, relative}.} other {Last used by a calendar app on {when, date, dayMonthShort}.}}",
+    "why": "The same English as before. lib/format.ts ago() gave “just now”, a relative time or “on 3 Oct” inside the sentence; the sentence is one message with each of those as a branch of {age}, so a language words each whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.calendarLink.lastUsed",
+    "before": "Last used by a calendar app {ago(new Date(used))}.",
+    "after": "{age, select, now {Last used by a calendar app just now.} recent {Last used by a calendar app {when, relative}.} other {Last used by a calendar app on {when, date, dayMonthShort}.}}",
+    "why": "The same English as before. lib/format.ts ago() gave “just now”, a relative time or “on 3 Oct” inside the sentence; the sentence is one message with each of those as a branch of {age}, so a language words each whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.servings",
+    "before": "`${tidy(amount)} ${amount === 1 ? 'serving' : 'servings'}`",
+    "after": "{amount, plural, one {# serving} other {# servings}}",
+    "why": "An amount in servings in a diary entry (lib/food.ts formatAmount). The same words, with the number in the format locale: below 1 000 the English is the same, byte for byte (tests/food-words.test.ts); from 1 000 on the number is grouped the region’s way, as every other number in the app. The plural follows the language’s rules.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.servings",
+    "before": "`${tidy(amount)} ${amount === 1 ? 'serving' : 'servings'}`",
+    "after": "{amount, plural, one {# serving} other {# servings}}",
+    "why": "An amount in servings in a diary entry (lib/food.ts formatAmount). The same words, with the number in the format locale: below 1 000 the English is the same, byte for byte (tests/food-words.test.ts); from 1 000 on the number is grouped the region’s way, as every other number in the app. The plural follows the language’s rules.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "core:unit.gram",
+    "before": "150 g",
+    "after": "150 g",
+    "why": "An amount in grams in a diary entry, and a serving’s size (lib/food.ts formatAmount and factsLines), is CLDR’s short unit pattern for a gram (design-worldwide 4.4; lib/format.ts unitText), not catalogue words: in English a no-break space joins the number and “g” where the code before wrote a plain space, and from 1 000 on the number is grouped the region’s way (“1 500 g” where it said “1500 g”). The words are the same (tests/food-words.test.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "core:unit.gram",
+    "before": "150 g",
+    "after": "150 g",
+    "why": "An amount in grams in a diary entry, and a serving’s size (lib/food.ts formatAmount and factsLines), is CLDR’s short unit pattern for a gram (design-worldwide 4.4; lib/format.ts unitText), not catalogue words: in English a no-break space joins the number and “g” where the code before wrote a plain space, and from 1 000 on the number is grouped the region’s way (“1 500 g” where it said “1500 g”). The words are the same (tests/food-words.test.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "core:unit.milliliter",
+    "before": "250 ml",
+    "after": "250 ml",
+    "why": "An amount in millilitres in a diary entry, and a drink’s serving size (lib/food.ts formatAmount and factsLines), is CLDR’s short unit pattern for a millilitre (design-worldwide 4.4; lib/format.ts unitText): in English a no-break space joins the number and “ml” where the code before wrote a plain space, and from 1 000 on the number is grouped (“1 500 ml” where it said “1500 ml”). The words are the same (tests/food-words.test.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "core:unit.milliliter",
+    "before": "250 ml",
+    "after": "250 ml",
+    "why": "An amount in millilitres in a diary entry, and a drink’s serving size (lib/food.ts formatAmount and factsLines), is CLDR’s short unit pattern for a millilitre (design-worldwide 4.4; lib/format.ts unitText): in English a no-break space joins the number and “ml” where the code before wrote a plain space, and from 1 000 on the number is grouped (“1 500 ml” where it said “1500 ml”). The words are the same (tests/food-words.test.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.sheet.factsPer100",
+    "before": "[`Per 100 ${baseUnit(food)}: ${keep(formatKcal(n.kcal))}`, keep(`Protein ${formatGrams(n.protein)}`), keep(`Carbs …`), keep(`Fat …`)].join(' · ')",
+    "after": "Per {amount}: {kcal, number} kcal · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "why": "A food’s figures for 100 g or 100 ml under its name in the food sheet (lib/food.ts factsLines): four pieces joined with “ · ” are one message, with the amount (CLDR’s “100 g”, design-worldwide 4.4) as an isolated argument and the calories a number. The same words; in English “Per 100 g” has a no-break space between 100 and g where it had a plain one (tests/food-words.test.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.factsPer100",
+    "before": "[`Per 100 ${baseUnit(food)}: ${keep(formatKcal(n.kcal))}`, keep(`Protein ${formatGrams(n.protein)}`), keep(`Carbs …`), keep(`Fat …`)].join(' · ')",
+    "after": "Per {amount}: {kcal, number} kcal · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "why": "A food’s figures for 100 g or 100 ml under its name in the food sheet (lib/food.ts factsLines): four pieces joined with “ · ” are one message, with the amount (CLDR’s “100 g”, design-worldwide 4.4) as an isolated argument and the calories a number. The same words; in English “Per 100 g” has a no-break space between 100 and g where it had a plain one (tests/food-words.test.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.sheet.factsServingOf",
+    "before": "[`1 serving (${tidy(size)} ${baseUnit(food)}): …` or `1 serving (${food.serving.label}): …`, keep(`Protein …`), keep(`Carbs …`), keep(`Fat …`)].join(' · ')",
+    "after": "{count, plural, one {# serving} other {# servings}} ({size}): {kcal, number} kcal · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "why": "A food’s figures for one serving under its name in the food sheet (lib/food.ts factsLines): one message, with the serving’s size as an isolated argument, written by CLDR’s unit pattern (“45 g”) or in the pack’s own words (“2 slices”). The same words; in English “1 serving (45 g)” has a no-break space between 45 and g where it had a plain one (tests/food-words.test.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.factsServingOf",
+    "before": "[`1 serving (${tidy(size)} ${baseUnit(food)}): …` or `1 serving (${food.serving.label}): …`, keep(`Protein …`), keep(`Carbs …`), keep(`Fat …`)].join(' · ')",
+    "after": "{count, plural, one {# serving} other {# servings}} ({size}): {kcal, number} kcal · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "why": "A food’s figures for one serving under its name in the food sheet (lib/food.ts factsLines): one message, with the serving’s size as an isolated argument, written by CLDR’s unit pattern (“45 g”) or in the pack’s own words (“2 slices”). The same words; in English “1 serving (45 g)” has a no-break space between 45 and g where it had a plain one (tests/food-words.test.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.sheet.factsServing",
+    "before": "[`1 serving: ${keep(formatKcal(n.kcal))}`, keep(`Protein …`), keep(`Carbs …`), keep(`Fat …`)].join(' · ')",
+    "after": "{count, plural, one {# serving} other {# servings}}: {kcal, number} kcal · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "why": "The same English as before. A food’s figures for one serving whose size isn’t known (lib/food.ts factsLines): one message, with the calories a number and no-break spaces between each name and its figure, as before.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.factsServing",
+    "before": "[`1 serving: ${keep(formatKcal(n.kcal))}`, keep(`Protein …`), keep(`Carbs …`), keep(`Fat …`)].join(' · ')",
+    "after": "{count, plural, one {# serving} other {# servings}}: {kcal, number} kcal · Protein {protein} · Carbs {carbs} · Fat {fat}",
+    "why": "The same English as before. A food’s figures for one serving whose size isn’t known (lib/food.ts factsLines): one message, with the calories a number and no-break spaces between each name and its figure, as before.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.sheet.addsUp",
+    "before": "`Adds up to ${formatKcal(totals.kcal)}`",
+    "after": "Adds up to {kcal, number} kcal",
+    "why": "The same English as before. What screen readers say for the food sheet’s calories (components/food-sheet.tsx): the calories are a number argument, with the no-break space formatKcal wrote.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.addsUp",
+    "before": "`Adds up to ${formatKcal(totals.kcal)}`",
+    "after": "Adds up to {kcal, number} kcal",
+    "why": "The same English as before. What screen readers say for the food sheet’s calories (components/food-sheet.tsx): the calories are a number argument, with the no-break space formatKcal wrote.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.day.eaten",
+    "before": "`${formatKcal(totals.kcal)} eaten.`",
+    "after": "{eaten, number} kcal eaten.",
+    "why": "The same English as before. What screen readers say for the day’s calories (components/day-summary.tsx): formatKcal and “eaten.” were joined; it is one message with the number as an argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.day.eaten",
+    "before": "`${formatKcal(totals.kcal)} eaten.`",
+    "after": "{eaten, number} kcal eaten.",
+    "why": "The same English as before. What screen readers say for the day’s calories (components/day-summary.tsx): formatKcal and “eaten.” were joined; it is one message with the number as an argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.day.noTarget",
+    "before": "`${formatKcal(totals.kcal)} eaten. No daily target set.`",
+    "after": "{eaten, number} kcal eaten. No daily target set.",
+    "why": "The same English as before. As shared.food.day.eaten, with no target set.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.day.noTarget",
+    "before": "`${formatKcal(totals.kcal)} eaten. No daily target set.`",
+    "after": "{eaten, number} kcal eaten. No daily target set.",
+    "why": "The same English as before. As shared.food.day.eaten, with no target set.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.day.ofTarget",
+    "before": "`${formatKcal(totals.kcal)} eaten of ${formatKcal(target)}. ${formatKcal(Math.abs(left!))} ${over ? 'over' : 'left'}.`",
+    "after": "{eaten, number} kcal eaten of {target, number} kcal. {state, select, over {{rest, number} kcal over.} other {{rest, number} kcal left.}}",
+    "why": "The same English as before. As shared.food.day.eaten, with the target and what is left or over; “over” and “left” are a select on {state}.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.day.ofTarget",
+    "before": "`${formatKcal(totals.kcal)} eaten of ${formatKcal(target)}. ${formatKcal(Math.abs(left!))} ${over ? 'over' : 'left'}.`",
+    "after": "{eaten, number} kcal eaten of {target, number} kcal. {state, select, over {{rest, number} kcal over.} other {{rest, number} kcal left.}}",
+    "why": "The same English as before. As shared.food.day.eaten, with the target and what is left or over; “over” and “left” are a select on {state}.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.error.barcode",
+    "before": "Barcodes have 6 to 14 numbers. Check the number and try again.",
+    "after": "Barcodes have {min, number} to {max, number} numbers. Check the number and try again.",
+    "why": "The same English as before. The numbers 6 and 14 are arguments (lib/food.ts and components/barcode-scanner.tsx), so they show in the format locale’s digits.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.error.barcode",
+    "before": "Barcodes have 6 to 14 numbers. Check the number and try again.",
+    "after": "Barcodes have {min, number} to {max, number} numbers. Check the number and try again.",
+    "why": "The same English as before. The numbers 6 and 14 are arguments (lib/food.ts and components/barcode-scanner.tsx), so they show in the format locale’s digits.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.macro.spoken",
+    "before": "`${label}: ${formatGrams(grams)}`",
+    "after": "{macro, select, protein {Protein: {grams, number} g} carbs {Carbs: {grams, number} g} other {Fat: {grams, number} g}}",
+    "why": "The same English as before. What screen readers say for protein, carbs or fat (components/day-summary.tsx MacroBar): the label and the grams were joined; it is one message with the macro as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.macro.spoken",
+    "before": "`${label}: ${formatGrams(grams)}`",
+    "after": "{macro, select, protein {Protein: {grams, number} g} carbs {Carbs: {grams, number} g} other {Fat: {grams, number} g}}",
+    "why": "The same English as before. What screen readers say for protein, carbs or fat (components/day-summary.tsx MacroBar): the label and the grams were joined; it is one message with the macro as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.macro.spokenTarget",
+    "before": "`${label}: ${formatGrams(grams)} of ${target} g`",
+    "after": "{macro, select, protein {Protein: {grams, number} g of {target, number} g} carbs {Carbs: {grams, number} g of {target, number} g} other {Fat: {grams, number} g of {target, number} g}}",
+    "why": "The same English as before. As shared.food.macro.spoken, with the target.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.macro.spokenTarget",
+    "before": "`${label}: ${formatGrams(grams)} of ${target} g`",
+    "after": "{macro, select, protein {Protein: {grams, number} g of {target, number} g} carbs {Carbs: {grams, number} g of {target, number} g} other {Fat: {grams, number} g of {target, number} g}}",
+    "why": "The same English as before. As shared.food.macro.spoken, with the target.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.mealDefault",
+    "before": "“Meal 1”, “Meal 2” as a trainer’s plan stores a meal left unnamed",
+    "after": "Meal {n, number}",
+    "why": "The same English as before. A plan’s meal left unnamed is stored in English as “Meal <n>” and showed as stored; lib/food.ts mealName() now shows this key for exactly that name (design-worldwide 7.7), and any other name as typed.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.mealDefault",
+    "before": "“Meal 1”, “Meal 2” as a trainer’s plan stores a meal left unnamed",
+    "after": "Meal {n, number}",
+    "why": "The same English as before. A plan’s meal left unnamed is stored in English as “Meal <n>” and showed as stored; lib/food.ts mealName() now shows this key for exactly that name (design-worldwide 7.7), and any other name as typed.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.row.detail",
+    "before": "`${formatKcal(food.per100.kcal)} per 100 ${baseUnit(food)}` / `${formatKcal(serving.kcal)} per serving` / 'No calories listed'",
+    "after": "{per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. Under a food’s name in a list (components/food-sheet.tsx FoodRow): the calories and “per 100 g”, “per 100 ml” or “per serving” were joined; it is one message with {per} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.row.detail",
+    "before": "`${formatKcal(food.per100.kcal)} per 100 ${baseUnit(food)}` / `${formatKcal(serving.kcal)} per serving` / 'No calories listed'",
+    "after": "{per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. Under a food’s name in a list (components/food-sheet.tsx FoodRow): the calories and “per 100 g”, “per 100 ml” or “per serving” were joined; it is one message with {per} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.row.subtitle",
+    "before": "`[food.brand, detail].filter(Boolean).join(' · ')`",
+    "after": "{brand} · {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. The brand and shared.food.row.detail were joined with “ · ”; it is one message, the brand isolated as text.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.row.subtitle",
+    "before": "`[food.brand, detail].filter(Boolean).join(' · ')`",
+    "after": "{brand} · {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. The brand and shared.food.row.detail were joined with “ · ”; it is one message, the brand isolated as text.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.row.spoken",
+    "before": "`${food.name}, ${food.brand}. ${detail}`",
+    "after": "{name}, {brand}. {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. What screen readers say for a food in a list: the name, brand and detail were joined; it is one message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.row.spoken",
+    "before": "`${food.name}, ${food.brand}. ${detail}`",
+    "after": "{name}, {brand}. {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. What screen readers say for a food in a list: the name, brand and detail were joined; it is one message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "`${food.name}. ${detail}`",
+    "after": "{name}. {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. As shared.food.row.spoken, for a food with no brand.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "`${food.name}. ${detail}`",
+    "after": "{name}. {per, select, g {{kcal, number} kcal per {n, number} g} ml {{kcal, number} kcal per {n, number} ml} serving {{kcal, number} kcal per serving} other {No calories listed}}",
+    "why": "The same English as before. As shared.food.row.spoken, for a food with no brand.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.scan.example",
+    "before": "For example 6001234567890",
+    "after": "For example {code}",
+    "why": "The same English as before. The barcode is an argument (components/barcode-scanner.tsx EXAMPLE_BARCODE), so the words can move around it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.scan.example",
+    "before": "For example 6001234567890",
+    "after": "For example {code}",
+    "why": "The same English as before. The barcode is an argument (components/barcode-scanner.tsx EXAMPLE_BARCODE), so the words can move around it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.food.sheet.amountTooSmall",
+    "before": "'Enter an amount above 0.'",
+    "after": "Enter an amount above {min, number}.",
+    "why": "The same English as before. The 0 is an argument (components/food-sheet.tsx), so it shows in the format locale’s digits.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.amountTooSmall",
+    "before": "'Enter an amount above 0.'",
+    "after": "Enter an amount above {min, number}.",
+    "why": "The same English as before. The 0 is an argument (components/food-sheet.tsx), so it shows in the format locale’s digits.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.banLifted.title",
+    "before": "Your account is active again",
+    "after": "Your account is active again",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:1461) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.banLifted.title",
+    "before": "Your account is active again",
+    "after": "Your account is active again",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:1461) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.banLifted.body",
+    "before": "You can use Voltrix Coach and Voltrix again. Thank you for your patience.",
+    "after": "You can use Voltrix Coach and Voltrix again. Thank you for your patience.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2312) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.banLifted.body",
+    "before": "You can use Voltrix Coach and Voltrix again. Thank you for your patience.",
+    "after": "You can use Voltrix Coach and Voltrix again. Thank you for your patience.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2312) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.listingHidden.title",
+    "before": "You're not in the Trainers list for now",
+    "after": "You’re not in the Trainers list for now",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3018) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.listingHidden.title",
+    "before": "You're not in the Trainers list for now",
+    "after": "You’re not in the Trainers list for now",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3018) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.listingHidden.body",
+    "before": "Clients can't find you in the Voltrix Trainers list for now. Your clients, sessions and chats carry on as normal.",
+    "after": "Clients can’t find you in the Voltrix Trainers list for now. Your clients, sessions and chats carry on as normal.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3019) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.listingHidden.body",
+    "before": "Clients can't find you in the Voltrix Trainers list for now. Your clients, sessions and chats carry on as normal.",
+    "after": "Clients can’t find you in the Voltrix Trainers list for now. Your clients, sessions and chats carry on as normal.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3019) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.listingRestored.title",
+    "before": "You're back in the Trainers list",
+    "after": "You’re back in the Trainers list",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3022) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.listingRestored.title",
+    "before": "You're back in the Trainers list",
+    "after": "You’re back in the Trainers list",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3022) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.listingRestored.body",
+    "before": "Clients can find you in the Voltrix Trainers list again.",
+    "after": "Clients can find you in the Voltrix Trainers list again.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3023) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.listingRestored.body",
+    "before": "Clients can find you in the Voltrix Trainers list again.",
+    "after": "Clients can find you in the Voltrix Trainers list again.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3023) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.verified.title",
+    "before": "Your profile is verified",
+    "after": "Your profile is verified",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3066) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.verified.title",
+    "before": "Your profile is verified",
+    "after": "Your profile is verified",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3066) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.verified.body",
+    "before": "Voltrix checked your ID and qualification. Clients now see a Verified badge on your profile.",
+    "after": "Voltrix checked your ID and qualification. Clients now see a Verified badge on your profile.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3067) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.verified.body",
+    "before": "Voltrix checked your ID and qualification. Clients now see a Verified badge on your profile.",
+    "after": "Voltrix checked your ID and qualification. Clients now see a Verified badge on your profile.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3067) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.unverified.title",
+    "before": "Your Verified badge was removed",
+    "after": "Your Verified badge was removed",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3069) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.unverified.title",
+    "before": "Your Verified badge was removed",
+    "after": "Your Verified badge was removed",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3069) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.unverified.body",
+    "before": "Your profile no longer shows the Verified badge. Reply to Voltrix if you'd like it checked again.",
+    "after": "Your profile no longer shows the Verified badge. Reply to Voltrix if you’d like it checked again.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3070) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.unverified.body",
+    "before": "Your profile no longer shows the Verified badge. Reply to Voltrix if you'd like it checked again.",
+    "after": "Your profile no longer shows the Verified badge. Reply to Voltrix if you’d like it checked again.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3070) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.carriesOn.title",
+    "before": "Your free access carries on",
+    "after": "Your free access carries on",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3173) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.carriesOn.title",
+    "before": "Your free access carries on",
+    "after": "Your free access carries on",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3173) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.carriesOn.body",
+    "before": "Voltrix Coach stays free for you, with everything in it, until Voltrix tells you otherwise.",
+    "after": "Voltrix Coach stays free for you, with everything in it, until Voltrix tells you otherwise.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3174) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.carriesOn.body",
+    "before": "Voltrix Coach stays free for you, with everything in it, until Voltrix tells you otherwise.",
+    "after": "Voltrix Coach stays free for you, with everything in it, until Voltrix tells you otherwise.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3174) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ended.title",
+    "before": "Your free access has ended",
+    "after": "Your free access has ended",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3225) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ended.title",
+    "before": "Your free access has ended",
+    "after": "Your free access has ended",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3225) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ended.body",
+    "before": "Subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "after": "Subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3226) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ended.body",
+    "before": "Subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "after": "Subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:3226) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.profileChanged.title",
+    "before": "We changed your profile",
+    "after": "We changed your profile",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2901) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.profileChanged.title",
+    "before": "We changed your profile",
+    "after": "We changed your profile",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2901) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.report.title",
+    "before": "About your report",
+    "after": "About your report",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2684) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.report.title",
+    "before": "About your report",
+    "after": "About your report",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2684) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.warning.title",
+    "before": "A warning from Voltrix",
+    "after": "A warning from Voltrix",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2970) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.warning.title",
+    "before": "A warning from Voltrix",
+    "after": "A warning from Voltrix",
+    "why": "The same English as before. A message from Voltrix showed the words the database stored for it (private.send_notice, owner_centre.sql:2970) through curly(); lib/notice-words.ts now shows this key, in the person’s language, when the stored words are exactly these (design-worldwide 7.5), and the stored words otherwise.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.removed.title",
+    "before": "'We removed your ' || p.kind, 'We removed your comment', 'We removed your profile photo'",
+    "after": "{kind, select, reel {We removed your reel} story {We removed your story} comment {We removed your comment} other {We removed your profile photo}}",
+    "why": "The same English as before. The title of a removal notice (owner_centre.sql:2779,2819,2857); one message with what was removed (ref.kind) as a select (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.removed.title",
+    "before": "'We removed your ' || p.kind, 'We removed your comment', 'We removed your profile photo'",
+    "after": "{kind, select, reel {We removed your reel} story {We removed your story} comment {We removed your comment} other {We removed your profile photo}}",
+    "why": "The same English as before. The title of a removal notice (owner_centre.sql:2779,2819,2857); one message with what was removed (ref.kind) as a select (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.report.removed",
+    "before": "'We removed the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We removed the account you reported.} comment {We removed the comment you reported.} reel {We removed the reel you reported.} story {We removed the story you reported.} profile {We removed the profile you reported.} other {We removed the post you reported.}} Thanks for helping keep Voltrix safe.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2677) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.report.removed",
+    "before": "'We removed the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We removed the account you reported.} comment {We removed the comment you reported.} reel {We removed the reel you reported.} story {We removed the story you reported.} profile {We removed the profile you reported.} other {We removed the post you reported.}} Thanks for helping keep Voltrix safe.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2677) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.report.banned",
+    "before": "'We took action on the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We took action on the account you reported.} comment {We took action on the comment you reported.} reel {We took action on the reel you reported.} story {We took action on the story you reported.} profile {We took action on the profile you reported.} other {We took action on the post you reported.}} Thanks for helping keep Voltrix safe.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2678) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.report.banned",
+    "before": "'We took action on the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We took action on the account you reported.} comment {We took action on the comment you reported.} reel {We took action on the reel you reported.} story {We took action on the story you reported.} profile {We took action on the profile you reported.} other {We took action on the post you reported.}} Thanks for helping keep Voltrix safe.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2678) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.report.kept",
+    "before": "'We looked at the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We looked at the account you reported.} comment {We looked at the comment you reported.} reel {We looked at the reel you reported.} story {We looked at the story you reported.} profile {We looked at the profile you reported.} other {We looked at the post you reported.}} It doesn’t break the Community rules, so it stays up. You can block the person if you’d rather not see them.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2679) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.report.kept",
+    "before": "'We looked at the ' || v_what || ' you reported. …'",
+    "after": "{what, select, account {We looked at the account you reported.} comment {We looked at the comment you reported.} reel {We looked at the reel you reported.} story {We looked at the story you reported.} profile {We looked at the profile you reported.} other {We looked at the post you reported.}} It doesn’t break the Community rules, so it stays up. You can block the person if you’d rather not see them.",
+    "why": "The same English as before. The answer to a report (owner_centre.sql:2679) put what was reported (v_what) into the sentence; one message with it as a select on {what}, matched against the stored words (lib/notice-words.ts).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.warning.until",
+    "before": "' If this continues, your account will be suspended from ' || to_char(p_notice_until, 'FMDD FMMonth YYYY') || '.' after the owner’s words",
+    "after": "If this continues, your account will be suspended from {until, date, full}.",
+    "why": "A warning with a day (owner_centre.sql:2972) ended with this sentence after the owner’s words, the day as “25 October 2026”. The sentence now shows first, from ref.notice_until with the day in full (“Sunday 25 October 2026”), and the owner’s words below it, in English (design-worldwide 7.5: the standard sentence, then the owner’s own words below).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.warning.until",
+    "before": "' If this continues, your account will be suspended from ' || to_char(p_notice_until, 'FMDD FMMonth YYYY') || '.' after the owner’s words",
+    "after": "If this continues, your account will be suspended from {until, date, full}.",
+    "why": "A warning with a day (owner_centre.sql:2972) ended with this sentence after the owner’s words, the day as “25 October 2026”. The sentence now shows first, from ref.notice_until with the day in full (“Sunday 25 October 2026”), and the owner’s words below it, in English (design-worldwide 7.5: the standard sentence, then the owner’s own words below).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ends.title",
+    "before": "'Your free access ends on ' || to_char(p_on, 'FMDD FMMonth YYYY')",
+    "after": "Your free access ends on {ends, date, full}",
+    "why": "The title of a planned end of free access (owner_centre.sql:3195): the day comes from ref.ends_on and shows in full (“Your free access ends on Friday 15 January 2027” where it said “… on 15 January 2027”).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ends.title",
+    "before": "'Your free access ends on ' || to_char(p_on, 'FMDD FMMonth YYYY')",
+    "after": "Your free access ends on {ends, date, full}",
+    "why": "The title of a planned end of free access (owner_centre.sql:3195): the day comes from ref.ends_on and shows in full (“Your free access ends on Friday 15 January 2027” where it said “… on 15 January 2027”).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ends.body",
+    "before": "coalesce(v_reason || ' ', '') || 'After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.'",
+    "after": "After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "why": "The planned end of free access (owner_centre.sql:3196) put the owner’s reason before this sentence. The sentence now shows first, the reason below it, in English (design-worldwide 7.5).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.freeAccess.ends.body",
+    "before": "coalesce(v_reason || ' ', '') || 'After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.'",
+    "after": "After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.",
+    "why": "The planned end of free access (owner_centre.sql:3196) put the owner’s reason before this sentence. The sentence now shows first, the reason below it, in English (design-worldwide 7.5).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.sentNow",
+    "before": "{ago(new Date(n.created_at))} within a minute: “just now”",
+    "after": "just now",
+    "why": "The same English as before. When a message from Voltrix came (components/notices-list.tsx) was lib/format.ts ago(): “just now” within a minute, a relative time within a week, else “on 2 Nov”. Each is now its own message: this one within a minute.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.sentRecent",
+    "before": "{ago(new Date(n.created_at))} within a week: “25 min ago”, “yesterday”",
+    "after": "{when, relative}",
+    "why": "When a message from Voltrix came, within a week. The relative time is a message of its own, which the renderer writes as a phrase standing on its own line (design-worldwide 4.3, `standalone`, CLDR’s context transform for relative times): “25 min ago” and “3 days ago” as before; in English the first word takes a capital there, so “yesterday” reads “Yesterday”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.sentOn",
+    "before": "{ago(new Date(n.created_at))} after a week: “on 2 Nov”",
+    "after": "on {when, date, dayMonthShort}",
+    "why": "The same English as before. When a message from Voltrix came, more than a week ago: the day and month as ago() wrote them (“on 2 Nov”), the date in the format locale.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.sentNow",
+    "before": "{ago(new Date(n.created_at))} within a minute: “just now”",
+    "after": "just now",
+    "why": "The same English as before. When a message from Voltrix came (components/notices-list.tsx) was lib/format.ts ago(): “just now” within a minute, a relative time within a week, else “on 2 Nov”. Each is now its own message: this one within a minute.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.sentRecent",
+    "before": "{ago(new Date(n.created_at))} within a week: “25 min ago”, “yesterday”",
+    "after": "{when, relative}",
+    "why": "When a message from Voltrix came, within a week. The relative time is a message of its own, which the renderer writes as a phrase standing on its own line (design-worldwide 4.3, `standalone`, CLDR’s context transform for relative times): “25 min ago” and “3 days ago” as before; in English the first word takes a capital there, so “yesterday” reads “Yesterday”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.sentOn",
+    "before": "{ago(new Date(n.created_at))} after a week: “on 2 Nov”",
+    "after": "on {when, date, dayMonthShort}",
+    "why": "The same English as before. When a message from Voltrix came, more than a week ago: the day and month as ago() wrote them (“on 2 Nov”), the date in the format locale.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.spam",
+    "before": "It was spam.",
+    "after": "It was spam.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “spam” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.nudity",
+    "before": "Nudity and sexual content aren’t allowed on Voltrix.",
+    "after": "Nudity and sexual content aren’t allowed on Voltrix.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “nudity” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.sexual",
+    "before": "It shared an intimate image without the person’s consent.",
+    "after": "It shared an intimate image without the person’s consent.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “sexual” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.violence",
+    "before": "It threatened or encouraged violence.",
+    "after": "It threatened or encouraged violence.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “violence” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.hate",
+    "before": "It attacked people for who they are.",
+    "after": "It attacked people for who they are.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “hate” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.bullying",
+    "before": "It put someone down.",
+    "after": "It put someone down.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “bullying” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.harassment",
+    "before": "It harassed someone.",
+    "after": "It harassed someone.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “harassment” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.scam",
+    "before": "It tried to take money or details from people.",
+    "after": "It tried to take money or details from people.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “scam” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.impersonation",
+    "before": "It pretended to be someone else.",
+    "after": "It pretended to be someone else.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “impersonation” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.underage",
+    "before": "Voltrix accounts are for people 18 and older.",
+    "after": "Voltrix accounts are for people {age, number} and older.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “underage” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.childSafety",
+    "before": "It put children at risk.",
+    "after": "It put children at risk.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “child_safety” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.privacy",
+    "before": "It shared someone’s personal information without their permission.",
+    "after": "It shared someone’s personal information without their permission.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “privacy” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.copyright",
+    "before": "It used work that belongs to someone else.",
+    "after": "It used work that belongs to someone else.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “copyright” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.safety",
+    "before": "It put people at risk.",
+    "after": "It put people at risk.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “safety” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.terms",
+    "before": "It broke the Community Rules.",
+    "after": "It broke the Community Rules.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “terms” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.legal",
+    "before": "The law requires us to remove it.",
+    "after": "The law requires us to remove it.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “legal” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.reason.other",
+    "before": "The reason is in the note below.",
+    "after": "The reason is in the note below.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “other” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notices.noteFromVoltrix",
+    "before": "",
+    "after": "Note from Voltrix",
+    "why": "New: the label over the owner’s own words in a removal notice whose reason code has a sentence (components/notices-list.tsx; design-worldwide 7.5). The words follow in English, as the owner wrote them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.spam",
+    "before": "It was spam.",
+    "after": "It was spam.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “spam” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.nudity",
+    "before": "Nudity and sexual content aren’t allowed on Voltrix.",
+    "after": "Nudity and sexual content aren’t allowed on Voltrix.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “nudity” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.sexual",
+    "before": "It shared an intimate image without the person’s consent.",
+    "after": "It shared an intimate image without the person’s consent.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “sexual” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.violence",
+    "before": "It threatened or encouraged violence.",
+    "after": "It threatened or encouraged violence.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “violence” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.hate",
+    "before": "It attacked people for who they are.",
+    "after": "It attacked people for who they are.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “hate” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.bullying",
+    "before": "It put someone down.",
+    "after": "It put someone down.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “bullying” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.harassment",
+    "before": "It harassed someone.",
+    "after": "It harassed someone.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “harassment” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.scam",
+    "before": "It tried to take money or details from people.",
+    "after": "It tried to take money or details from people.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “scam” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.impersonation",
+    "before": "It pretended to be someone else.",
+    "after": "It pretended to be someone else.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “impersonation” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.underage",
+    "before": "Voltrix accounts are for people 18 and older.",
+    "after": "Voltrix accounts are for people {age, number} and older.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “underage” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.childSafety",
+    "before": "It put children at risk.",
+    "after": "It put children at risk.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “child_safety” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.privacy",
+    "before": "It shared someone’s personal information without their permission.",
+    "after": "It shared someone’s personal information without their permission.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “privacy” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.copyright",
+    "before": "It used work that belongs to someone else.",
+    "after": "It used work that belongs to someone else.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “copyright” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.safety",
+    "before": "It put people at risk.",
+    "after": "It put people at risk.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “safety” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.terms",
+    "before": "It broke the Community Rules.",
+    "after": "It broke the Community Rules.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “terms” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.legal",
+    "before": "The law requires us to remove it.",
+    "after": "The law requires us to remove it.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “legal” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.reason.other",
+    "before": "The reason is in the note below.",
+    "after": "The reason is in the note below.",
+    "why": "Why a removal notice (content_removed, profile_changed) was sent, for ref.reason_code “other” (lib/news.ts; design-worldwide 7.5). It was the body the database stored, the Owner centre’s suggestion (lib/owner-rules.ts REASONS); the notice now shows this sentence in the person’s language first. When the stored words are the suggestion, the English is the same; when the owner wrote their own, they follow under “Note from Voltrix” in English.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notices.noteFromVoltrix",
+    "before": "",
+    "after": "Note from Voltrix",
+    "why": "New: the label over the owner’s own words in a removal notice whose reason code has a sentence (components/notices-list.tsx; design-worldwide 7.5). The words follow in English, as the owner wrote them.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notify.label.settings",
+    "before": "Settings, in “Choose which ones in Settings, Notifications.” and “Reminders stay off. Turn them on any time in Settings › Notifications.”",
+    "after": "Settings",
+    "why": "The same English as before. The Settings tab’s name as two sentences quote it; the sentences take it by reference ({@shared.notify.label.settings}), so they use the tab’s own word.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notify.label.settings",
+    "before": "Settings, in “Choose which ones in Settings, Notifications.” and “Reminders stay off. Turn them on any time in Settings › Notifications.”",
+    "after": "Settings",
+    "why": "The same English as before. The Settings tab’s name as two sentences quote it; the sentences take it by reference ({@shared.notify.label.settings}), so they use the tab’s own word.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notify.label.notifications",
+    "before": "Notifications, in the same two sentences",
+    "after": "Notifications",
+    "why": "The same English as before. The Notifications page’s name as the same sentences quote it, by reference.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notify.label.notifications",
+    "before": "Notifications, in the same two sentences",
+    "after": "Notifications",
+    "why": "The same English as before. The Notifications page’s name as the same sentences quote it, by reference.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "shared.notify.messageText.placeholder",
+    "before": "New message, in ‘Shows “New message” instead’",
+    "after": "New message",
+    "why": "The same English as before. The words a hidden message’s notification shows, as the row under Show message text quotes them, by reference ({@shared.notify.messageText.placeholder}).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.notify.messageText.placeholder",
+    "before": "New message, in ‘Shows “New message” instead’",
+    "after": "New message",
+    "why": "The same English as before. The words a hidden message’s notification shows, as the row under Show message text quotes them, by reference ({@shared.notify.messageText.placeholder}).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-calendar-made",
+    "key": "shared.calendarLink.footnote",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-calendar-missing",
+    "key": "shared.calendarLink.missing",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-calendar-new-asked",
+    "key": "shared.calendarLink.footnote",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-calendar-off-asked",
+    "key": "shared.calendarLink.footnote",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-calendar-on",
+    "key": "shared.calendarLink.footnote",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-calendar-used",
+    "key": "shared.calendarLink.footnote",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.subtitle",
+    "before": "Farm Fresh · 165 kcal per 100 g",
+    "after": "⁨Farm Fresh⁩ · 165 kcal per 100 g",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.subtitle",
+    "before": "Clover · 64 kcal per 100 ml",
+    "after": "⁨Clover⁩ · 64 kcal per 100 ml",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.subtitle",
+    "before": "Home made · 450 kcal per 100 g",
+    "after": "⁨Home made⁩ · 450 kcal per 100 g",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.subtitle",
+    "before": "Corner Shop · 32 kcal per 100 ml",
+    "after": "⁨Corner Shop⁩ · 32 kcal per 100 ml",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Oats with banana.",
+    "after": "⁨Oats with banana⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Buttermilk rusks.",
+    "after": "⁨Buttermilk rusks⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Brown rice.",
+    "after": "⁨Brown rice⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.spoken",
+    "before": "Chicken breast, Farm Fresh.",
+    "after": "⁨Chicken breast⁩, ⁨Farm Fresh⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.subtitle",
+    "before": "Chicken breast Farm Fresh · 165 kcal per 100 g ",
+    "after": "Chicken breast ⁨Farm Fresh⁩ · 165 kcal per 100 g ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.spoken",
+    "before": "Milk, Clover.",
+    "after": "⁨Milk⁩, ⁨Clover⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.subtitle",
+    "before": "Milk Clover · 64 kcal per 100 ml ",
+    "after": "Milk ⁨Clover⁩ · 64 kcal per 100 ml ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.spoken",
+    "before": "Granola, Home made.",
+    "after": "⁨Granola⁩, ⁨Home made⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.subtitle",
+    "before": "Granola Home made · 450 kcal per 100 g ",
+    "after": "Granola ⁨Home made⁩ · 450 kcal per 100 g ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.spoken",
+    "before": "Iced tea, Corner Shop.",
+    "after": "⁨Iced tea⁩, ⁨Corner Shop⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.subtitle",
+    "before": "Iced tea Corner Shop · 32 kcal per 100 ml ",
+    "after": "Iced tea ⁨Corner Shop⁩ · 32 kcal per 100 ml ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Morning shake.",
+    "after": "⁨Morning shake⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.subtitle",
+    "before": "Farm Fresh · 165 kcal per 100 g",
+    "after": "⁨Farm Fresh⁩ · 165 kcal per 100 g",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.subtitle",
+    "before": "Clover · 64 kcal per 100 ml",
+    "after": "⁨Clover⁩ · 64 kcal per 100 ml",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.subtitle",
+    "before": "Home made · 450 kcal per 100 g",
+    "after": "⁨Home made⁩ · 450 kcal per 100 g",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.subtitle",
+    "before": "Corner Shop · 32 kcal per 100 ml",
+    "after": "⁨Corner Shop⁩ · 32 kcal per 100 ml",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Oats with banana.",
+    "after": "⁨Oats with banana⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Buttermilk rusks.",
+    "after": "⁨Buttermilk rusks⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Brown rice.",
+    "after": "⁨Brown rice⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.spoken",
+    "before": "Chicken breast, Farm Fresh.",
+    "after": "⁨Chicken breast⁩, ⁨Farm Fresh⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.subtitle",
+    "before": "Chicken breast Farm Fresh · 165 kcal per 100 g ",
+    "after": "Chicken breast ⁨Farm Fresh⁩ · 165 kcal per 100 g ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.spoken",
+    "before": "Milk, Clover.",
+    "after": "⁨Milk⁩, ⁨Clover⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.subtitle",
+    "before": "Milk Clover · 64 kcal per 100 ml ",
+    "after": "Milk ⁨Clover⁩ · 64 kcal per 100 ml ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.spoken",
+    "before": "Granola, Home made.",
+    "after": "⁨Granola⁩, ⁨Home made⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.subtitle",
+    "before": "Granola Home made · 450 kcal per 100 g ",
+    "after": "Granola ⁨Home made⁩ · 450 kcal per 100 g ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.spoken",
+    "before": "Iced tea, Corner Shop.",
+    "after": "⁨Iced tea⁩, ⁨Corner Shop⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.subtitle",
+    "before": "Iced tea Corner Shop · 32 kcal per 100 ml ",
+    "after": "Iced tea ⁨Corner Shop⁩ · 32 kcal per 100 ml ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Morning shake.",
+    "after": "⁨Morning shake⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.subtitle",
+    "before": "Farm Fresh · 165 kcal per 100 g",
+    "after": "⁨Farm Fresh⁩ · 165 kcal per 100 g",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.subtitle",
+    "before": "Clover · 64 kcal per 100 ml",
+    "after": "⁨Clover⁩ · 64 kcal per 100 ml",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.subtitle",
+    "before": "Home made · 450 kcal per 100 g",
+    "after": "⁨Home made⁩ · 450 kcal per 100 g",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.subtitle",
+    "before": "Corner Shop · 32 kcal per 100 ml",
+    "after": "⁨Corner Shop⁩ · 32 kcal per 100 ml",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Oats with banana.",
+    "after": "⁨Oats with banana⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Buttermilk rusks.",
+    "after": "⁨Buttermilk rusks⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Brown rice.",
+    "after": "⁨Brown rice⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.spoken",
+    "before": "Chicken breast, Farm Fresh.",
+    "after": "⁨Chicken breast⁩, ⁨Farm Fresh⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.subtitle",
+    "before": "Chicken breast Farm Fresh · 165 kcal per 100 g ",
+    "after": "Chicken breast ⁨Farm Fresh⁩ · 165 kcal per 100 g ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.spoken",
+    "before": "Milk, Clover.",
+    "after": "⁨Milk⁩, ⁨Clover⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.subtitle",
+    "before": "Milk Clover · 64 kcal per 100 ml ",
+    "after": "Milk ⁨Clover⁩ · 64 kcal per 100 ml ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.spoken",
+    "before": "Granola, Home made.",
+    "after": "⁨Granola⁩, ⁨Home made⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.subtitle",
+    "before": "Granola Home made · 450 kcal per 100 g ",
+    "after": "Granola ⁨Home made⁩ · 450 kcal per 100 g ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.spoken",
+    "before": "Iced tea, Corner Shop.",
+    "after": "⁨Iced tea⁩, ⁨Corner Shop⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.subtitle",
+    "before": "Iced tea Corner Shop · 32 kcal per 100 ml ",
+    "after": "Iced tea ⁨Corner Shop⁩ · 32 kcal per 100 ml ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-recent",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Morning shake.",
+    "after": "⁨Morning shake⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-home",
+    "key": "shared.notify.reminder.web",
+    "before": "A notification 30 min before every booked session, while this page is open.",
+    "after": "A notification ⁨30 min⁩ before every booked session, while this page is open.",
+    "why": "The same words. How long before a session the reminder comes (“30 min”, written by lib/reminders.ts, another package’s file) is now a text argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.warning.until",
+    "before": "Please keep your messages to other people polite. If this continues, your account will be suspended from 25 November 2026.\n",
+    "after": "If this continues, your account will be suspended from Wednesday 25 November 2026.\nPlease keep your messages to other people polite.\n",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the title and the standard sentence in the language on screen first, then the owner’s own words as written, below. A warning with a day: the sentence about the suspension comes first and the owner’s words under it, and the day is written by the format locale in the date style `full` (“Wednesday 25 November 2026”, with no-break spaces inside the date as in every date the app writes), the contract’s only style with the day, month and year (it adds the weekday).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.warning.until",
+    "before": "New Please keep your messages to other people polite. If this continues, your account will be suspended from 25 November 2026. just now",
+    "after": "New If this continues, your account will be suspended from Wednesday 25 November 2026. Please keep your messages to other people polite. just now",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the title and the standard sentence in the language on screen first, then the owner’s own words as written, below. A warning with a day: the sentence about the suspension comes first and the owner’s words under it, and the day is written by the format locale in the date style `full` (“Wednesday 25 November 2026”, with no-break spaces inside the date as in every date the app writes), the contract’s only style with the day, month and year (it adds the weekday).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.sentRecent",
+    "before": "\nyesterday\n",
+    "after": "\nYesterday\n",
+    "why": "When a message from Voltrix came is a relative time on a line of its own, which the renderer writes as a phrase standing alone (design-worldwide 4.3, `standalone`, CLDR’s context transform for relative times): in English its first word takes a capital there, so “yesterday” reads “Yesterday”; “25 min ago”, “3 days ago”, “just now” and “on 2 Nov” are as before.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.sentRecent",
+    "before": " yesterday ",
+    "after": " Yesterday ",
+    "why": "When a message from Voltrix came is a relative time on a line of its own, which the renderer writes as a phrase standing alone (design-worldwide 4.3, `standalone`, CLDR’s context transform for relative times): in English its first word takes a capital there, so “yesterday” reads “Yesterday”; “25 min ago”, “3 days ago”, “just now” and “on 2 Nov” are as before.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-scan-short",
+    "key": "shared.food.scan.example",
+    "before": "For example 6001234567890",
+    "after": "For example ⁦6001234567890⁩",
+    "why": "The same words. The example barcode is now an ltr argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so it reads left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings",
+    "key": "shared.notify.status.web",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-ask",
+    "key": "shared.notify.status.ask.body",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-failed",
+    "key": "shared.notify.status.web",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet",
+    "key": "shared.notify.quiet.line",
+    "before": "22:30 to 05:30 · Calls are silent too",
+    "after": "⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet",
+    "key": "shared.notify.quiet.line",
+    "before": "Quiet hours 22:30 to 05:30 · Calls are silent too",
+    "after": "Quiet hours ⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet",
+    "key": "shared.notify.quiet.fromSpoken",
+    "before": "Quiet hours from 22:30",
+    "after": "Quiet hours from ⁨22:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet",
+    "key": "shared.notify.quiet.untilSpoken",
+    "before": "Quiet hours until 05:30",
+    "after": "Quiet hours until ⁨05:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet",
+    "key": "shared.notify.status.web",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-from",
+    "key": "shared.notify.quiet.line",
+    "before": "22:30 to 05:30 · Calls are silent too",
+    "after": "⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-from",
+    "key": "shared.notify.quiet.line",
+    "before": "Quiet hours 22:30 to 05:30 · Calls are silent too",
+    "after": "Quiet hours ⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-from",
+    "key": "shared.notify.quiet.fromSpoken",
+    "before": "Quiet hours from 22:30",
+    "after": "Quiet hours from ⁨22:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-from",
+    "key": "shared.notify.quiet.untilSpoken",
+    "before": "Quiet hours until 05:30",
+    "after": "Quiet hours until ⁨05:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-from",
+    "key": "shared.notify.status.web",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-to",
+    "key": "shared.notify.quiet.line",
+    "before": "22:30 to 05:30 · Calls are silent too",
+    "after": "⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-to",
+    "key": "shared.notify.quiet.line",
+    "before": "Quiet hours 22:30 to 05:30 · Calls are silent too",
+    "after": "Quiet hours ⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-to",
+    "key": "shared.notify.quiet.fromSpoken",
+    "before": "Quiet hours from 22:30",
+    "after": "Quiet hours from ⁨22:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-to",
+    "key": "shared.notify.quiet.untilSpoken",
+    "before": "Quiet hours until 05:30",
+    "after": "Quiet hours until ⁨05:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-to",
+    "key": "shared.notify.status.web",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-scan",
+    "key": "shared.food.scan.example",
+    "before": "For example 6001234567890",
+    "after": "For example ⁦6001234567890⁩",
+    "why": "The same words. The example barcode is now an ltr argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so it reads left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "nutrition-search",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Oats with banana.",
+    "after": "⁨Oats with banana⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings",
+    "key": "shared.notify.row.lead",
+    "before": "Reminders 30 min before sessions",
+    "after": "Reminders ⁨30 min⁩ before sessions",
+    "why": "The same words. How long before a session the reminder comes (“30 min”, written by lib/reminders.ts, another package’s file) is now a text argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings",
+    "key": "shared.notify.row.lead",
+    "before": "Notifications Reminders 30 min before sessions ",
+    "after": "Notifications Reminders ⁨30 min⁩ before sessions ",
+    "why": "The same words. How long before a session the reminder comes (“30 min”, written by lib/reminders.ts, another package’s file) is now a text argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "settings-notifications",
+    "key": "shared.notify.status.web",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-calendar-made",
+    "key": "shared.calendarLink.footnote",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-calendar-missing",
+    "key": "shared.calendarLink.missing",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-calendar-new-asked",
+    "key": "shared.calendarLink.footnote",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-calendar-off-asked",
+    "key": "shared.calendarLink.footnote",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-calendar-on",
+    "key": "shared.calendarLink.footnote",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-calendar-used",
+    "key": "shared.calendarLink.footnote",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-home",
+    "key": "shared.notify.reminder.web",
+    "before": "A notification 30 min before every booked session, while this page is open.",
+    "after": "A notification ⁨30 min⁩ before every booked session, while this page is open.",
+    "why": "The same words. How long before a session the reminder comes (“30 min”, written by lib/reminders.ts, another package’s file) is now a text argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.warning.until",
+    "before": "Please keep your messages to other people polite. If this continues, your account will be suspended from 25 November 2026.\n",
+    "after": "If this continues, your account will be suspended from Wednesday 25 November 2026.\nPlease keep your messages to other people polite.\n",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the title and the standard sentence in the language on screen first, then the owner’s own words as written, below. A warning with a day: the sentence about the suspension comes first and the owner’s words under it, and the day is written by the format locale in the date style `full` (“Wednesday 25 November 2026”, with no-break spaces inside the date as in every date the app writes), the contract’s only style with the day, month and year (it adds the weekday).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.warning.until",
+    "before": "New Please keep your messages to other people polite. If this continues, your account will be suspended from 25 November 2026. just now",
+    "after": "New If this continues, your account will be suspended from Wednesday 25 November 2026. Please keep your messages to other people polite. just now",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the title and the standard sentence in the language on screen first, then the owner’s own words as written, below. A warning with a day: the sentence about the suspension comes first and the owner’s words under it, and the day is written by the format locale in the date style `full` (“Wednesday 25 November 2026”, with no-break spaces inside the date as in every date the app writes), the contract’s only style with the day, month and year (it adds the weekday).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.sentRecent",
+    "before": "\nyesterday\n",
+    "after": "\nYesterday\n",
+    "why": "When a message from Voltrix came is a relative time on a line of its own, which the renderer writes as a phrase standing alone (design-worldwide 4.3, `standalone`, CLDR’s context transform for relative times): in English its first word takes a capital there, so “yesterday” reads “Yesterday”; “25 min ago”, “3 days ago”, “just now” and “on 2 Nov” are as before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.sentRecent",
+    "before": " yesterday ",
+    "after": " Yesterday ",
+    "why": "When a message from Voltrix came is a relative time on a line of its own, which the renderer writes as a phrase standing alone (design-worldwide 4.3, `standalone`, CLDR’s context transform for relative times): in English its first word takes a capital there, so “yesterday” reads “Yesterday”; “25 min ago”, “3 days ago”, “just now” and “on 2 Nov” are as before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices-trainer",
+    "key": "shared.notices.trialEnded.body",
+    "before": "This business already had a free trial. Subscribe to keep adding clients, workouts and sessions.\n",
+    "after": "Subscribe to keep adding clients, workouts and sessions.\nThis business already had a free trial.\n",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the standard sentence in the language on screen first, then the owner’s reason as written, below (it came first in the stored English).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices-trainer",
+    "key": "shared.notices.trialEnded.body",
+    "before": "New This business already had a free trial. Subscribe to keep adding clients, workouts and sessions. just now",
+    "after": "New Subscribe to keep adding clients, workouts and sessions. This business already had a free trial. just now",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the standard sentence in the language on screen first, then the owner’s reason as written, below (it came first in the stored English).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices-trainer",
+    "key": "shared.notices.freeAccess.ends.title",
+    "before": "Your free access ends on 20 December 2026\n",
+    "after": "Your free access ends on Sunday 20 December 2026\n",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the day in the title is written by the format locale in the date style `full` (“Sunday 20 December 2026”, with no-break spaces inside the date as in every date the app writes; the contract’s only style with the day, month and year; it adds the weekday), and the standard sentence in the language on screen comes first, then the owner’s reason as written, below.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices-trainer",
+    "key": "shared.notices.freeAccess.ends.title",
+    "before": "Your free access ends on 20 December 2026 New",
+    "after": "Your free access ends on Sunday 20 December 2026 New",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the day in the title is written by the format locale in the date style `full` (“Sunday 20 December 2026”, with no-break spaces inside the date as in every date the app writes; the contract’s only style with the day, month and year; it adds the weekday), and the standard sentence in the language on screen comes first, then the owner’s reason as written, below.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices-trainer",
+    "key": "shared.notices.freeAccess.ends.title",
+    "before": "Your free access ends on 15 January 2027\n",
+    "after": "Your free access ends on Friday 15 January 2027\n",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the day in the title is written by the format locale in the date style `full` (“Sunday 20 December 2026”, with no-break spaces inside the date as in every date the app writes; the contract’s only style with the day, month and year; it adds the weekday), and the standard sentence in the language on screen comes first, then the owner’s reason as written, below.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices-trainer",
+    "key": "shared.notices.freeAccess.ends.title",
+    "before": "Your free access ends on 15 January 2027 New",
+    "after": "Your free access ends on Friday 15 January 2027 New",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the day in the title is written by the format locale in the date style `full` (“Sunday 20 December 2026”, with no-break spaces inside the date as in every date the app writes; the contract’s only style with the day, month and year; it adds the weekday), and the standard sentence in the language on screen comes first, then the owner’s reason as written, below.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices-trainer",
+    "key": "shared.notices.freeAccess.ends.body",
+    "before": "The founding trainers offer ends this year. After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.\n",
+    "after": "After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay.\nThe founding trainers offer ends this year.\n",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the day in the title is written by the format locale in the date style `full` (“Sunday 20 December 2026”, with no-break spaces inside the date as in every date the app writes; the contract’s only style with the day, month and year; it adds the weekday), and the standard sentence in the language on screen comes first, then the owner’s reason as written, below.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices-trainer",
+    "key": "shared.notices.freeAccess.ends.body",
+    "before": "New The founding trainers offer ends this year. After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay. 25 min ago",
+    "after": "New After that, subscribe to keep using Voltrix Coach. Your clients, sessions and records stay. The founding trainers offer ends this year. 25 min ago",
+    "why": "Messages from Voltrix are written from each message’s kind and facts (design-worldwide 7.5): the day in the title is written by the format locale in the date style `full` (“Sunday 20 December 2026”, with no-break spaces inside the date as in every date the app writes; the contract’s only style with the day, month and year; it adds the weekday), and the standard sentence in the language on screen comes first, then the owner’s reason as written, below.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices-trainer",
+    "key": "shared.notices.sentRecent",
+    "before": "\nyesterday\n",
+    "after": "\nYesterday\n",
+    "why": "When a message from Voltrix came is a relative time on a line of its own, which the renderer writes as a phrase standing alone (design-worldwide 4.3, `standalone`, CLDR’s context transform for relative times): in English its first word takes a capital there, so “yesterday” reads “Yesterday”; “25 min ago”, “3 days ago”, “just now” and “on 2 Nov” are as before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices-trainer",
+    "key": "shared.notices.sentRecent",
+    "before": " yesterday ",
+    "after": " Yesterday ",
+    "why": "When a message from Voltrix came is a relative time on a line of its own, which the renderer writes as a phrase standing alone (design-worldwide 4.3, `standalone`, CLDR’s context transform for relative times): in English its first word takes a capital there, so “yesterday” reads “Yesterday”; “25 min ago”, “3 days ago”, “just now” and “on 2 Nov” are as before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-scan-short",
+    "key": "shared.food.scan.example",
+    "before": "For example 6001234567890",
+    "after": "For example ⁦6001234567890⁩",
+    "why": "The same words. The example barcode is now an ltr argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so it reads left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-ask",
+    "key": "shared.notify.status.ask.body",
+    "before": "",
+    "after": "",
+    "why": "The same words. A sentence the page drew in pieces (the app’s name, “Voltrix” or “Voltrix Coach”, put into the text around it) is now one message with the name in a select, drawn as one text: the letters next to where the pieces met sit a fraction of a pixel apart (a few pixels of the screenshot; DESIGN 12.1, TRAINS Train 1 decision on assembled sentences).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet",
+    "key": "shared.notify.quiet.line",
+    "before": "22:30 to 05:30 · Calls are silent too",
+    "after": "⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet",
+    "key": "shared.notify.quiet.line",
+    "before": "Quiet hours 22:30 to 05:30 · Calls are silent too",
+    "after": "Quiet hours ⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet",
+    "key": "shared.notify.quiet.fromSpoken",
+    "before": "Quiet hours from 22:30",
+    "after": "Quiet hours from ⁨22:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet",
+    "key": "shared.notify.quiet.untilSpoken",
+    "before": "Quiet hours until 05:30",
+    "after": "Quiet hours until ⁨05:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-from",
+    "key": "shared.notify.quiet.line",
+    "before": "22:30 to 05:30 · Calls are silent too",
+    "after": "⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-from",
+    "key": "shared.notify.quiet.line",
+    "before": "Quiet hours 22:30 to 05:30 · Calls are silent too",
+    "after": "Quiet hours ⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-from",
+    "key": "shared.notify.quiet.fromSpoken",
+    "before": "Quiet hours from 22:30",
+    "after": "Quiet hours from ⁨22:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-from",
+    "key": "shared.notify.quiet.untilSpoken",
+    "before": "Quiet hours until 05:30",
+    "after": "Quiet hours until ⁨05:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-to",
+    "key": "shared.notify.quiet.line",
+    "before": "22:30 to 05:30 · Calls are silent too",
+    "after": "⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-to",
+    "key": "shared.notify.quiet.line",
+    "before": "Quiet hours 22:30 to 05:30 · Calls are silent too",
+    "after": "Quiet hours ⁨22:30⁩ to ⁨05:30⁩ · Calls are silent too",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-to",
+    "key": "shared.notify.quiet.fromSpoken",
+    "before": "Quiet hours from 22:30",
+    "after": "Quiet hours from ⁨22:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-to",
+    "key": "shared.notify.quiet.untilSpoken",
+    "before": "Quiet hours until 05:30",
+    "after": "Quiet hours until ⁨05:30⁩",
+    "why": "The same words. The times of quiet hours are now text arguments of the message, written in the person’s hour cycle by lib/format.ts time24 (22:30 as before in English with a 24-hour clock), which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "nutrition-scan",
+    "key": "shared.food.scan.example",
+    "before": "For example 6001234567890",
+    "after": "For example ⁦6001234567890⁩",
+    "why": "The same words. The example barcode is now an ltr argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so it reads left to right in any sentence: only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings",
+    "key": "shared.notify.row.lead",
+    "before": "Reminders 30 min before sessions",
+    "after": "Reminders ⁨30 min⁩ before sessions",
+    "why": "The same words. How long before a session the reminder comes (“30 min”, written by lib/reminders.ts, another package’s file) is now a text argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings",
+    "key": "shared.notify.row.lead",
+    "before": "Notifications Reminders 30 min before sessions ",
+    "after": "Notifications Reminders ⁨30 min⁩ before sessions ",
+    "why": "The same words. How long before a session the reminder comes (“30 min”, written by lib/reminders.ts, another package’s file) is now a text argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.sheet.factsPer100",
+    "before": "Per 100 g: 450 kcal · Protein 10 g · Carbs 64 g · Fat 16 g",
+    "after": "Per ⁨100 g⁩: 450 kcal · Protein ⁨10 g⁩ · Carbs ⁨64 g⁩ · Fat ⁨16 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.sheet.factsPer100",
+    "before": "Per 100 g: 450 kcal · Protein 10 g · Carbs 64 g · Fat 16 g",
+    "after": "Per ⁨100 g⁩: 450 kcal · Protein ⁨10 g⁩ · Carbs ⁨64 g⁩ · Fat ⁨16 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.sheet.factsServingOf",
+    "before": "1 serving (45 g): 203 kcal · Protein 4.5 g · Carbs 29 g · Fat 7.2 g",
+    "after": "1 serving (⁨45 g⁩): 203 kcal · Protein ⁨4.5 g⁩ · Carbs ⁨29 g⁩ · Fat ⁨7.2 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add",
+    "key": "shared.food.sheet.factsServingOf",
+    "before": "1 serving (45 g): 203 kcal · Protein 4.5 g · Carbs 29 g · Fat 7.2 g",
+    "after": "1 serving (⁨45 g⁩): 203 kcal · Protein ⁨4.5 g⁩ · Carbs ⁨29 g⁩ · Fat ⁨7.2 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.sheet.factsPer100",
+    "before": "Per 100 g: 450 kcal · Protein 10 g · Carbs 64 g · Fat 16 g",
+    "after": "Per ⁨100 g⁩: 450 kcal · Protein ⁨10 g⁩ · Carbs ⁨64 g⁩ · Fat ⁨16 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.sheet.factsPer100",
+    "before": "Per 100 g: 450 kcal · Protein 10 g · Carbs 64 g · Fat 16 g",
+    "after": "Per ⁨100 g⁩: 450 kcal · Protein ⁨10 g⁩ · Carbs ⁨64 g⁩ · Fat ⁨16 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.sheet.factsServingOf",
+    "before": "1 serving (45 g): 203 kcal · Protein 4.5 g · Carbs 29 g · Fat 7.2 g",
+    "after": "1 serving (⁨45 g⁩): 203 kcal · Protein ⁨4.5 g⁩ · Carbs ⁨29 g⁩ · Fat ⁨7.2 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.sheet.factsServingOf",
+    "before": "1 serving (45 g): 203 kcal · Protein 4.5 g · Carbs 29 g · Fat 7.2 g",
+    "after": "1 serving (⁨45 g⁩): 203 kcal · Protein ⁨4.5 g⁩ · Carbs ⁨29 g⁩ · Fat ⁨7.2 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.sheet.factsPer100",
+    "before": "Per 100 g: 450 kcal · Protein 10 g · Carbs 64 g · Fat 16 g",
+    "after": "Per ⁨100 g⁩: 450 kcal · Protein ⁨10 g⁩ · Carbs ⁨64 g⁩ · Fat ⁨16 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.sheet.factsPer100",
+    "before": "Per 100 g: 450 kcal · Protein 10 g · Carbs 64 g · Fat 16 g",
+    "after": "Per ⁨100 g⁩: 450 kcal · Protein ⁨10 g⁩ · Carbs ⁨64 g⁩ · Fat ⁨16 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.sheet.factsServingOf",
+    "before": "1 serving (45 g): 203 kcal · Protein 4.5 g · Carbs 29 g · Fat 7.2 g",
+    "after": "1 serving (⁨45 g⁩): 203 kcal · Protein ⁨4.5 g⁩ · Carbs ⁨29 g⁩ · Fat ⁨7.2 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.sheet.factsServingOf",
+    "before": "1 serving (45 g): 203 kcal · Protein 4.5 g · Carbs 29 g · Fat 7.2 g",
+    "after": "1 serving (⁨45 g⁩): 203 kcal · Protein ⁨4.5 g⁩ · Carbs ⁨29 g⁩ · Fat ⁨7.2 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.sheet.factsServingOf",
+    "before": "1 serving (300 ml): 210 kcal · Protein 30 g · Carbs 12 g · Fat 4 g",
+    "after": "1 serving (⁨300 ml⁩): 210 kcal · Protein ⁨30 g⁩ · Carbs ⁨12 g⁩ · Fat ⁨4 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-serving",
+    "key": "shared.food.sheet.factsServingOf",
+    "before": "1 serving (300 ml): 210 kcal · Protein 30 g · Carbs 12 g · Fat 4 g",
+    "after": "1 serving (⁨300 ml⁩): 210 kcal · Protein ⁨30 g⁩ · Carbs ⁨12 g⁩ · Fat ⁨4 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "shared.food.sheet.factsPer100",
+    "before": "Per 100 g: 165 kcal · Protein 31 g · Carbs 0 g · Fat 3.6 g",
+    "after": "Per ⁨100 g⁩: 165 kcal · Protein ⁨31 g⁩ · Carbs ⁨0 g⁩ · Fat ⁨3.6 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "shared.food.sheet.factsPer100",
+    "before": "Per 100 g: 165 kcal · Protein 31 g · Carbs 0 g · Fat 3.6 g",
+    "after": "Per ⁨100 g⁩: 165 kcal · Protein ⁨31 g⁩ · Carbs ⁨0 g⁩ · Fat ⁨3.6 g⁩",
+    "why": "The food sheet’s line of figures is one message (lib/food.ts factsLines): the amount it is for (“100 g”, “45 g”) is CLDR’s unit pattern, an isolated argument with a no-break space; the figures are isolated as before. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.subtitle",
+    "before": "Farm Fresh · 165 kcal per 100 g",
+    "after": "⁨Farm Fresh⁩ · 165 kcal per 100 g",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.subtitle",
+    "before": "Clover · 64 kcal per 100 ml",
+    "after": "⁨Clover⁩ · 64 kcal per 100 ml",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.subtitle",
+    "before": "Home made · 450 kcal per 100 g",
+    "after": "⁨Home made⁩ · 450 kcal per 100 g",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.subtitle",
+    "before": "Corner Shop · 32 kcal per 100 ml",
+    "after": "⁨Corner Shop⁩ · 32 kcal per 100 ml",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Oats with banana.",
+    "after": "⁨Oats with banana⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Buttermilk rusks.",
+    "after": "⁨Buttermilk rusks⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Brown rice.",
+    "after": "⁨Brown rice⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.spoken",
+    "before": "Chicken breast, Farm Fresh.",
+    "after": "⁨Chicken breast⁩, ⁨Farm Fresh⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.subtitle",
+    "before": "Chicken breast Farm Fresh · 165 kcal per 100 g ",
+    "after": "Chicken breast ⁨Farm Fresh⁩ · 165 kcal per 100 g ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.spoken",
+    "before": "Milk, Clover.",
+    "after": "⁨Milk⁩, ⁨Clover⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.subtitle",
+    "before": "Milk Clover · 64 kcal per 100 ml ",
+    "after": "Milk ⁨Clover⁩ · 64 kcal per 100 ml ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.spoken",
+    "before": "Granola, Home made.",
+    "after": "⁨Granola⁩, ⁨Home made⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.subtitle",
+    "before": "Granola Home made · 450 kcal per 100 g ",
+    "after": "Granola ⁨Home made⁩ · 450 kcal per 100 g ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.spoken",
+    "before": "Iced tea, Corner Shop.",
+    "after": "⁨Iced tea⁩, ⁨Corner Shop⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.subtitle",
+    "before": "Iced tea Corner Shop · 32 kcal per 100 ml ",
+    "after": "Iced tea ⁨Corner Shop⁩ · 32 kcal per 100 ml ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-too-little",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Morning shake.",
+    "after": "⁨Morning shake⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.subtitle",
+    "before": "Farm Fresh · 165 kcal per 100 g",
+    "after": "⁨Farm Fresh⁩ · 165 kcal per 100 g",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.subtitle",
+    "before": "Clover · 64 kcal per 100 ml",
+    "after": "⁨Clover⁩ · 64 kcal per 100 ml",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.subtitle",
+    "before": "Home made · 450 kcal per 100 g",
+    "after": "⁨Home made⁩ · 450 kcal per 100 g",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.subtitle",
+    "before": "Corner Shop · 32 kcal per 100 ml",
+    "after": "⁨Corner Shop⁩ · 32 kcal per 100 ml",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Oats with banana.",
+    "after": "⁨Oats with banana⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Buttermilk rusks.",
+    "after": "⁨Buttermilk rusks⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Brown rice.",
+    "after": "⁨Brown rice⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.spoken",
+    "before": "Chicken breast, Farm Fresh.",
+    "after": "⁨Chicken breast⁩, ⁨Farm Fresh⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.subtitle",
+    "before": "Chicken breast Farm Fresh · 165 kcal per 100 g ",
+    "after": "Chicken breast ⁨Farm Fresh⁩ · 165 kcal per 100 g ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.spoken",
+    "before": "Milk, Clover.",
+    "after": "⁨Milk⁩, ⁨Clover⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.subtitle",
+    "before": "Milk Clover · 64 kcal per 100 ml ",
+    "after": "Milk ⁨Clover⁩ · 64 kcal per 100 ml ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.spoken",
+    "before": "Granola, Home made.",
+    "after": "⁨Granola⁩, ⁨Home made⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.subtitle",
+    "before": "Granola Home made · 450 kcal per 100 g ",
+    "after": "Granola ⁨Home made⁩ · 450 kcal per 100 g ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.spoken",
+    "before": "Iced tea, Corner Shop.",
+    "after": "⁨Iced tea⁩, ⁨Corner Shop⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.subtitle",
+    "before": "Iced tea Corner Shop · 32 kcal per 100 ml ",
+    "after": "Iced tea ⁨Corner Shop⁩ · 32 kcal per 100 ml ",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-add-failed",
+    "key": "shared.food.row.spokenNoBrand",
+    "before": "Morning shake.",
+    "after": "⁨Morning shake⁩.",
+    "why": "The same words. A food’s name and brand, and the amounts written by lib/food.ts (“Per 100 g”, “165 kcal”, “3.6 g”), are now text arguments of the messages, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "core:unit.milliliter",
+    "before": "\nClover · 250 ml\n",
+    "after": "\nClover · 250 ml\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "core:unit.gram",
+    "before": "\nFarm Fresh · 150 g\n",
+    "after": "\nFarm Fresh · 150 g\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-day",
+    "key": "core:unit.gram",
+    "before": "\n180 g\n",
+    "after": "\n180 g\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "core:unit.milliliter",
+    "before": "\nClover · 250 ml\n",
+    "after": "\nClover · 250 ml\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "core:unit.gram",
+    "before": "\nFarm Fresh · 150 g\n",
+    "after": "\nFarm Fresh · 150 g\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-edit",
+    "key": "core:unit.gram",
+    "before": "\n180 g\n",
+    "after": "\n180 g\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "core:unit.milliliter",
+    "before": "\nClover · 250 ml\n",
+    "after": "\nClover · 250 ml\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "core:unit.gram",
+    "before": "\nFarm Fresh · 150 g\n",
+    "after": "\nFarm Fresh · 150 g\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-target-failed",
+    "key": "core:unit.gram",
+    "before": "\n180 g\n",
+    "after": "\n180 g\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-over",
+    "key": "core:unit.gram",
+    "before": "\n100 g\n",
+    "after": "\n100 g\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-food-no-target",
+    "key": "core:unit.gram",
+    "before": "\n175 g\n",
+    "after": "\n175 g\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-client-food",
+    "key": "core:unit.gram",
+    "before": "\n175 g\n",
+    "after": "\n175 g\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-client-food-over",
+    "key": "core:unit.gram",
+    "before": "\n100 g\n",
+    "after": "\n100 g\n",
+    "why": "An amount in grams or millilitres in a diary entry is CLDR’s unit pattern (lib/food.ts formatAmount; design-worldwide 4.4): in English a no-break space between the number and the unit, where the code before wrote a plain space. Same words.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.privacy",
+    "before": "\nIt showed another person without their consent.",
+    "after": "\nIt shared someone’s personal information without their permission.\nNOTE FROM VOLTRIX\nIt showed another person without their consent.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.privacy",
+    "before": " It showed another person without their consent.",
+    "after": " It shared someone’s personal information without their permission. Note from Voltrix It showed another person without their consent.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.bullying",
+    "before": "\nInsults are not allowed in comments.",
+    "after": "\nIt put someone down.\nNOTE FROM VOLTRIX\nInsults are not allowed in comments.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.bullying",
+    "before": " Insults are not allowed in comments.",
+    "after": " It put someone down. Note from Voltrix Insults are not allowed in comments.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.impersonation",
+    "before": "\nProfile photos must show you, not a logo.",
+    "after": "\nIt pretended to be someone else.\nNOTE FROM VOLTRIX\nProfile photos must show you, not a logo.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.impersonation",
+    "before": " Profile photos must show you, not a logo.",
+    "after": " It pretended to be someone else. Note from Voltrix Profile photos must show you, not a logo.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.spam",
+    "before": "\nYour bio had a phone number in it.",
+    "after": "\nIt was spam.\nNOTE FROM VOLTRIX\nYour bio had a phone number in it.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.spam",
+    "before": " Your bio had a phone number in it.",
+    "after": " It was spam. Note from Voltrix Your bio had a phone number in it.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.other",
+    "before": "\nLinks to other apps are not allowed in comments.",
+    "after": "\nThe reason is in the note below.\nNOTE FROM VOLTRIX\nLinks to other apps are not allowed in comments.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.other",
+    "before": " Links to other apps are not allowed in comments.",
+    "after": " The reason is in the note below. Note from Voltrix Links to other apps are not allowed in comments.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.privacy",
+    "before": "\nIt showed another person without their consent.",
+    "after": "\nIt shared someone’s personal information without their permission.\nNOTE FROM VOLTRIX\nIt showed another person without their consent.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.privacy",
+    "before": " It showed another person without their consent.",
+    "after": " It shared someone’s personal information without their permission. Note from Voltrix It showed another person without their consent.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.bullying",
+    "before": "\nInsults are not allowed in comments.",
+    "after": "\nIt put someone down.\nNOTE FROM VOLTRIX\nInsults are not allowed in comments.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.bullying",
+    "before": " Insults are not allowed in comments.",
+    "after": " It put someone down. Note from Voltrix Insults are not allowed in comments.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.impersonation",
+    "before": "\nProfile photos must show you, not a logo.",
+    "after": "\nIt pretended to be someone else.\nNOTE FROM VOLTRIX\nProfile photos must show you, not a logo.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.impersonation",
+    "before": " Profile photos must show you, not a logo.",
+    "after": " It pretended to be someone else. Note from Voltrix Profile photos must show you, not a logo.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.spam",
+    "before": "\nYour bio had a phone number in it.",
+    "after": "\nIt was spam.\nNOTE FROM VOLTRIX\nYour bio had a phone number in it.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.spam",
+    "before": " Your bio had a phone number in it.",
+    "after": " It was spam. Note from Voltrix Your bio had a phone number in it.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.other",
+    "before": "\nLinks to other apps are not allowed in comments.",
+    "after": "\nThe reason is in the note below.\nNOTE FROM VOLTRIX\nLinks to other apps are not allowed in comments.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-notices",
+    "key": "shared.notices.reason.other",
+    "before": " Links to other apps are not allowed in comments.",
+    "after": " The reason is in the note below. Note from Voltrix Links to other apps are not allowed in comments.",
+    "why": "A removal notice shows its reason code’s sentence (shared.notices.reason.*) in the person’s language first; the owner’s own words, which differ from it, follow under “Note from Voltrix” (shown in capitals by the label style), in English (design-worldwide 7.5). The fixture’s stored words are kept.",
+    "kind": "change"
+  }
+]

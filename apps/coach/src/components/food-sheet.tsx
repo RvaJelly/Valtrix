@@ -5,21 +5,22 @@ import { ActivityIndicator, TextInput, View } from 'react-native';
 import { Sheet } from '@/components/sheet';
 import { Button, ErrorText, Group, IconButton, IconTile, ListRow, Segmented, StatStrip, Text } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { plainError } from '@/lib/errors';
 import {
+  amountInput,
   baseUnit,
-  FOOD_CREDIT,
+  factsLines,
   formatGrams,
   formatKcal,
   nutrientsFor,
   perServing,
-  servingLabel,
   startingAmount,
   unitsFor,
   type Food,
-  type Macros,
   type Unit,
 } from '@/lib/food';
+import { parseNumber } from '@/lib/units';
 
 type Props = {
   // The food to show; null hides the sheet.
@@ -70,9 +71,11 @@ export function FoodSheet({ food, onClose, ...rest }: Props) {
 
 const STEP: Record<Unit, number> = { g: 10, ml: 10, serving: 0.5 };
 
-function unitName(unit: Unit) {
-  return unit === 'serving' ? 'Servings' : unit === 'ml' ? 'ml' : 'Grams';
-}
+// The largest amount a diary entry takes, per unit.
+const MOST: Record<Unit, number> = { g: 100000, ml: 100000, serving: 100 };
+
+// What a typed amount may hold: digits of any script and the decimal marks (lib/units.ts parseNumber reads them).
+const NOT_AMOUNT = /[^\p{Nd}.,\u066b\u066c]/gu;
 
 function FoodDetails({
   food,
@@ -87,13 +90,12 @@ function FoodDetails({
   const units = unitsFor(food);
   const start = initial ?? startingAmount(food);
   const [unit, setUnit] = useState<Unit>(units.includes(start.unit) ? start.unit : (units[0] ?? 'g'));
-  const [text, setText] = useState(String(start.amount));
+  const [text, setText] = useState(amountInput(start.amount));
   const [busy, setBusy] = useState<'save' | 'remove' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [focused, setFocused] = useState(false);
-  const amount = Number(text.replace(',', '.'));
+  const amount = parseNumber(text) ?? Number.NaN;
   const totals = nutrientsFor(food, amount, unit);
-  const serving = perServing(food);
   const size = food.serving?.size ?? null;
 
   function switchUnit(next: Unit) {
@@ -101,9 +103,9 @@ function FoodDetails({
     // Keep the same food on the plate when switching between grams and servings.
     if (Number.isFinite(amount) && amount > 0 && size) {
       const converted = next === 'serving' ? amount / size : amount * size;
-      setText(String(Math.round(converted * (next === 'serving' ? 100 : 1)) / (next === 'serving' ? 100 : 1)));
+      setText(amountInput(Math.round(converted * (next === 'serving' ? 100 : 1)) / (next === 'serving' ? 100 : 1)));
     } else {
-      setText(next === 'serving' ? '1' : '100');
+      setText(amountInput(next === 'serving' ? 1 : 100));
     }
     setUnit(next);
   }
@@ -111,13 +113,13 @@ function FoodDetails({
   function step(direction: 1 | -1) {
     const current = Number.isFinite(amount) ? amount : 0;
     const next = Math.max(STEP[unit], Math.round((current + direction * STEP[unit]) * 100) / 100);
-    setText(String(next));
+    setText(amountInput(next));
   }
 
   async function submit() {
     if (!onSubmit) return;
-    if (!(amount > 0) || amount > (unit === 'serving' ? 100 : 100000)) {
-      setError('Enter an amount above 0.');
+    if (!(amount > 0) || amount > MOST[unit]) {
+      setError(t('shared.food.sheet.amountTooSmall', { min: 0 }));
       return;
     }
     setError(null);
@@ -125,7 +127,7 @@ function FoodDetails({
     try {
       await onSubmit(amount, unit);
     } catch (e) {
-      setError(plainError(e, 'Could not save that. Try again.'));
+      setError(plainError(e, t('shared.food.sheet.saveFailed')));
       setBusy(null);
     }
   }
@@ -137,26 +139,14 @@ function FoodDetails({
     try {
       await onRemove();
     } catch (e) {
-      setError(plainError(e, 'Could not remove that. Try again.'));
+      setError(plainError(e, t('shared.food.sheet.removeFailed')));
       setBusy(null);
     }
   }
 
   // The label's own figures are reference, so they sit quietly under the name. A diary entry knows
-  // only the unit it was logged in, so nothing shows for the other. Each figure keeps its name and
-  // unit on one line ("Fat 7.6 g"), so a narrow sheet wraps at the dots, never inside a figure.
-  const keep = (text: string) => text.replace(/ /g, '\u00A0');
-  const line = (label: string, n: Macros) =>
-    [
-      `${label}: ${keep(formatKcal(n.kcal))}`,
-      keep(`Protein ${formatGrams(n.protein)}`),
-      keep(`Carbs ${formatGrams(n.carbs)}`),
-      keep(`Fat ${formatGrams(n.fat)}`),
-    ].join(' · ');
-  const facts = [
-    food.per100 ? line(`Per 100 ${baseUnit(food)}`, food.per100) : null,
-    serving ? line(servingLabel(food), serving) : null,
-  ].filter((f): f is string => !!f);
+  // only the unit it was logged in, so nothing shows for the other (lib/food.ts factsLines).
+  const facts = factsLines(food);
   return (
     <>
       <View style={styles.header}>
@@ -190,22 +180,28 @@ function FoodDetails({
       {units.length ? (
         <View style={{ gap: Spacing.tight }}>
           <Text variant="label" tone="secondary">
-            {mode === 'info' ? 'Work out an amount' : 'How much?'}
+            {t(mode === 'info' ? 'shared.food.sheet.workOut' : 'shared.food.sheet.howMuch')}
           </Text>
           {units.length > 1 ? (
             <Segmented
-              options={units.map((u) => ({ value: u, label: unitName(u) }))}
+              options={units.map((u) => ({ value: u, label: t('shared.food.sheet.unitName', { unit: u }) }))}
               value={unit}
               onChange={switchUnit}
             />
           ) : null}
           <View style={styles.amountRow}>
-            <IconButton icon="remove" label="Less" variant="tonal" onPress={() => step(-1)} style={styles.stepper} />
+            <IconButton
+              icon="remove"
+              label={t('shared.food.sheet.less')}
+              variant="tonal"
+              onPress={() => step(-1)}
+              style={styles.stepper}
+            />
             <View style={[styles.amountBox, focused && styles.amountBoxFocused]}>
               <TextInput
-                accessibilityLabel="Amount"
+                accessibilityLabel={t('shared.food.sheet.amount')}
                 value={text}
-                onChangeText={(t) => setText(t.replace(/[^0-9.,]/g, ''))}
+                onChangeText={(typed) => setText(typed.replace(NOT_AMOUNT, ''))}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
                 keyboardType="decimal-pad"
@@ -215,9 +211,17 @@ function FoodDetails({
                 style={styles.amountInput}
               />
               {/* In the text colour: grey on the box's fill is too faint in a dark sheet. */}
-              <Text variant="callout">{unit === 'serving' ? (amount === 1 ? 'serving' : 'servings') : unit}</Text>
+              <Text variant="callout">
+                {t('shared.food.sheet.unitWord', { unit, amount: Number.isFinite(amount) ? amount : 0 })}
+              </Text>
             </View>
-            <IconButton icon="add" label="More" variant="tonal" onPress={() => step(1)} style={styles.stepper} />
+            <IconButton
+              icon="add"
+              label={t('shared.food.sheet.more')}
+              variant="tonal"
+              onPress={() => step(1)}
+              style={styles.stepper}
+            />
           </View>
         </View>
       ) : null}
@@ -228,22 +232,24 @@ function FoodDetails({
           <View
             style={styles.total}
             accessible
-            accessibilityLabel={totals ? `Adds up to ${formatKcal(totals.kcal)}` : 'Enter an amount'}>
+            accessibilityLabel={
+              totals ? t('shared.food.sheet.addsUp', { kcal: Math.round(totals.kcal) }) : t('shared.food.sheet.enterAmount')
+            }>
             <Text variant="stat" style={Tabular}>
               {totals ? formatKcal(totals.kcal) : '–'}
             </Text>
             {totals ? null : (
               <Text variant="footnote" tone="secondary">
-                Enter an amount
+                {t('shared.food.sheet.enterAmount')}
               </Text>
             )}
           </View>
           <View style={styles.facts}>
             <StatStrip
               items={[
-                { value: totals ? formatGrams(totals.protein) : null, label: 'Protein' },
-                { value: totals ? formatGrams(totals.carbs) : null, label: 'Carbs' },
-                { value: totals ? formatGrams(totals.fat) : null, label: 'Fat' },
+                { value: totals ? formatGrams(totals.protein) : null, label: t('shared.food.macro.protein') },
+                { value: totals ? formatGrams(totals.carbs) : null, label: t('shared.food.macro.carbs') },
+                { value: totals ? formatGrams(totals.fat) : null, label: t('shared.food.macro.fat') },
               ]}
             />
           </View>
@@ -252,7 +258,7 @@ function FoodDetails({
 
       {!units.length ? (
         <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-          No calories are listed for this one yet.
+          {t('shared.food.sheet.noCalories')}
         </Text>
       ) : null}
 
@@ -260,7 +266,7 @@ function FoodDetails({
       <View style={{ gap: Spacing.two }}>
         {onSubmit && units.length ? (
           <Button
-            title={actionLabel ?? (mode === 'edit' ? 'Save' : 'Add')}
+            title={actionLabel ?? t(mode === 'edit' ? 'shared.food.sheet.save' : 'shared.food.sheet.add')}
             onPress={submit}
             loading={busy === 'save'}
             disabled={!!busy}
@@ -269,7 +275,7 @@ function FoodDetails({
         {footer}
         {onRemove ? (
           <Button
-            title="Remove from diary"
+            title={t('shared.food.sheet.remove')}
             icon="trash-outline"
             variant="destructive"
             onPress={remove}
@@ -277,16 +283,21 @@ function FoodDetails({
             disabled={!!busy}
           />
         ) : null}
-        <Button title={mode === 'info' ? 'Done' : 'Cancel'} variant="ghost" onPress={onClose} disabled={!!busy} />
+        <Button
+          title={t(mode === 'info' ? 'shared.food.sheet.done' : 'shared.food.sheet.cancel')}
+          variant="ghost"
+          onPress={onClose}
+          disabled={!!busy}
+        />
       </View>
       {food.source === 'off' ? (
         <Text variant="footnote" tone="tertiary" style={{ textAlign: 'center' }}>
-          {FOOD_CREDIT}
+          {t('shared.food.credit')}
         </Text>
       ) : null}
       {food.source === 'mine' ? (
         <Text variant="footnote" tone="tertiary" style={{ textAlign: 'center' }}>
-          One of your own foods
+          {t('shared.food.sheet.mine')}
         </Text>
       ) : null}
     </>
@@ -294,7 +305,8 @@ function FoodDetails({
 }
 
 // One food in a list, with its calories. On its own it is a small card; `grouped` makes it a row
-// of a Group (`last` drops its hairline).
+// of a Group (`last` drops its hairline). The line under the name is the app's own words about its calories (with the
+// brand before them), so it takes a second line where a language needs one (design-worldwide 6.4).
 export function FoodRow({
   food,
   onPress,
@@ -308,17 +320,20 @@ export function FoodRow({
   grouped?: boolean;
   last?: boolean;
 }) {
+  // Its calories per 100 g (100 ml for a drink), else per serving, else none listed.
   const serving = perServing(food);
-  const detail = food.per100
-    ? `${formatKcal(food.per100.kcal)} per 100 ${baseUnit(food)}`
-    : serving
-      ? `${formatKcal(serving.kcal)} per serving`
-      : 'No calories listed';
+  const per = food.per100 ? baseUnit(food) : serving ? 'serving' : 'none';
+  const calories = { per, kcal: Math.round(food.per100?.kcal ?? serving?.kcal ?? 0), n: 100 } as const;
   const row = (
     <ListRow
       title={food.name}
       titleLines={2}
-      subtitle={[food.brand, detail].filter(Boolean).join(' · ')}
+      subtitle={
+        food.brand
+          ? t('shared.food.row.subtitle', { brand: food.brand, ...calories })
+          : t('shared.food.row.detail', calories)
+      }
+      subtitleLines={2}
       leading={
         food.image ? (
           <Image source={{ uri: food.image }} style={styles.rowImage} contentFit="cover" accessibilityLabel="" />
@@ -328,7 +343,11 @@ export function FoodRow({
       }
       trailing={loading ? <ActivityIndicator size="small" color={Colors.textSecondary} /> : null}
       chevron={!loading}
-      accessibilityLabel={`${food.name}${food.brand ? `, ${food.brand}` : ''}. ${detail}`}
+      accessibilityLabel={
+        food.brand
+          ? t('shared.food.row.spoken', { name: food.name, brand: food.brand, ...calories })
+          : t('shared.food.row.spokenNoBrand', { name: food.name, ...calories })
+      }
       onPress={loading ? undefined : onPress}
       last={!grouped || last}
     />

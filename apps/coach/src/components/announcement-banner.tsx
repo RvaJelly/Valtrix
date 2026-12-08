@@ -5,11 +5,12 @@ import { View } from 'react-native';
 
 import { Card, IconButton, Text } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { langProps, t } from '@/i18n';
 import { supabase } from '@/lib/supabase';
 
 // News from Voltrix to everyone (planned maintenance, a new feature), at the top of Home (design 8.15). Up
 // to two show, newest first, in the quiet tint, never orange. Closing one hides it on this phone. Identical
-// in both apps.
+// in both apps. The frame's words are keys; the title and body are the owner's own words as the database gives them.
 
 type Announcement = { id: string; title: string; body: string; starts_at: string; ends_at: string };
 
@@ -72,20 +73,33 @@ export function AnnouncementBanner({ app }: { app: 'coach' | 'client' }) {
   );
 }
 
-// One message as everyone sees it (also the Owner centre's live preview, where closing does nothing).
-export function AnnouncementCard({ title, body, onClose }: { title: string; body: string; onClose?: () => void }) {
+// One message as everyone sees it (also the Owner centre's live preview, where closing does nothing). Its title and
+// body are the owner's own words, in `lang` (English unless a translation says otherwise, design-worldwide 7.6).
+export function AnnouncementCard({
+  title,
+  body,
+  onClose,
+  lang = 'en',
+}: {
+  title: string;
+  body: string;
+  onClose?: () => void;
+  lang?: string;
+}) {
   return (
     <Card style={{ backgroundColor: Colors.tint, paddingEnd: Spacing.two }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.two }}>
         <View style={{ flex: 1, gap: Spacing.one }}>
-          <Text variant="rowTitle">{curly(title)}</Text>
-          <Text variant="callout" tone="secondary">
+          <Text variant="rowTitle" {...langProps(lang)}>
+            {curly(title)}
+          </Text>
+          <Text variant="callout" tone="secondary" {...langProps(lang)}>
             {curly(body)}
           </Text>
         </View>
         <IconButton
           icon="close"
-          label="Close this message"
+          label={t('shared.notify.announcement.close')}
           onPress={onClose ?? (() => {})}
           style={{ marginTop: -10 }}
         />

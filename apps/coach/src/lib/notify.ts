@@ -3,8 +3,9 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
+import { onLanguageChange, t } from '@/i18n';
 import { refreshPushStatus, registerPush } from '@/lib/push';
-import type { Reminder } from '@/lib/reminders';
+import { refreshReminders, type Reminder } from '@/lib/reminders';
 
 // push.ts sets the one notification handler: reminders still show as a banner when the app is open.
 
@@ -15,11 +16,21 @@ let channelReady = false;
 async function ensureChannel() {
   if (Platform.OS !== 'android' || channelReady) return;
   await Notifications.setNotificationChannelAsync(CHANNEL, {
-    name: 'Session reminders',
+    name: t('shared.notify.channel.reminders'),
     importance: Notifications.AndroidImportance.HIGH,
   });
   channelReady = true;
 }
+
+// After a change of language: a channel that was made takes the new language's name (same id, so the person's own
+// settings for it stay), and the reminders already set are set again in the new language.
+onLanguageChange(() => {
+  if (channelReady) {
+    channelReady = false;
+    ensureChannel().catch(() => {});
+  }
+  refreshReminders().catch(() => {});
+});
 
 // Whether reminders can show: 'granted'; 'ask' when the phone can still ask the person; 'blocked' when
 // only the phone's settings can turn them on.

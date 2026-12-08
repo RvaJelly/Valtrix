@@ -1,5 +1,4 @@
 import { CameraView, useCameraPermissions, type BarcodeScanningResult, type BarcodeType } from 'expo-camera';
-import Constants from 'expo-constants';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { ActivityIndicator, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -7,11 +6,19 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Body, Button, EmptyState, ErrorText, IconButton, Text, TextField } from '@/components/ui';
 import { BRAND, Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { isBarcode } from '@/lib/food';
 import { Ionicons } from '@/lib/ionicons';
+import { APP } from '@/lib/push-app';
+import { parseNumber } from '@/lib/units';
 
-// This file is the same in both apps: the camera setting to change is the one under this app's own name.
-const APP_NAME = Constants.expoConfig?.name ?? 'Voltrix';
+// This file is the same in both apps: the camera setting to change is the one under this app's own name, which the
+// messages give from APP ({app, select}).
+
+// A barcode printed as an example (an ordinary South African product number).
+const EXAMPLE_BARCODE = '6001234567890';
+// A barcode holds 6 to 14 digits (lib/food.ts isBarcode).
+const BARCODE_DIGITS = { min: 6, max: 14 };
 
 // Food packs use these barcodes. Leaving out QR codes and the rest keeps scanning quick.
 const BARCODE_TYPES: BarcodeType[] = ['ean13', 'ean8', 'upc_a', 'upc_e'];
@@ -101,20 +108,20 @@ export function BarcodeScanner({ onCode, busy, message, onClose }: Props) {
           </View>
           <View style={[styles.shade, { alignItems: 'center', paddingTop: Spacing.four }]}>
             <Text variant="callout" style={styles.hint}>
-              Line up the barcode inside the box
+              {t('shared.food.scan.lineUp')}
             </Text>
           </View>
         </View>
         <View style={[styles.cameraBar, { paddingTop: insets.top + Spacing.two }]}>
-          <RoundButton icon="close" label="Close" onPress={onClose} />
+          <RoundButton icon="close" label={t('shared.food.scan.close')} onPress={onClose} />
           <Text variant="headline" style={styles.onCamera}>
-            Scan a barcode
+            {t('shared.food.scan.title')}
           </Text>
           {Platform.OS !== 'web' ? (
             <RoundButton
               icon={torch ? 'flashlight' : 'flashlight-outline'}
-              label={torch ? 'Turn the light off' : 'Turn the light on'}
-              onPress={() => setTorch((t) => !t)}
+              label={t(torch ? 'shared.food.scan.lightOff' : 'shared.food.scan.lightOn')}
+              onPress={() => setTorch((on) => !on)}
             />
           ) : (
             <View style={{ width: 44 }} />
@@ -125,7 +132,7 @@ export function BarcodeScanner({ onCode, busy, message, onClose }: Props) {
             <View style={styles.pill} accessibilityLiveRegion="polite">
               {busy ? <ActivityIndicator color={BRAND.white} /> : null}
               <Text variant="callout" style={[styles.onCamera, { flexShrink: 1 }]}>
-                {busy ? 'Looking it up…' : message}
+                {busy ? t('shared.food.scan.lookingUp') : message}
               </Text>
             </View>
           ) : null}
@@ -135,7 +142,7 @@ export function BarcodeScanner({ onCode, busy, message, onClose }: Props) {
             style={({ pressed }) => [styles.typeButton, pressed && { opacity: 0.7 }]}>
             <Ionicons name="keypad-outline" size={20} color={BRAND.white} />
             <Text variant="button" style={styles.onCamera}>
-              Type the barcode number
+              {t('shared.food.scan.type')}
             </Text>
           </Pressable>
         </View>
@@ -153,7 +160,7 @@ export function BarcodeScanner({ onCode, busy, message, onClose }: Props) {
         onCode={onCode}
         busy={busy}
         message={message}
-        note={hasCamera ? null : 'No camera here. Type the number under the barcode instead.'}
+        note={hasCamera ? null : t('shared.food.scan.noCamera')}
         onCamera={hasCamera ? () => setTyping(false) : null}
       />
     );
@@ -161,25 +168,27 @@ export function BarcodeScanner({ onCode, busy, message, onClose }: Props) {
     body = (
       <Explain
         icon="videocam-off-outline"
-        title="The camera didn’t start"
-        text="Close any other app using the camera and try again, or type the number under the barcode.">
-        <Button title="Try again" onPress={turnOn} />
-        <Button title="Type the barcode number" variant="secondary" onPress={() => setTyping(true)} />
+        title={t('shared.food.scan.failed.title')}
+        text={t('shared.food.scan.failed.body')}>
+        <Button title={t('shared.food.scan.tryAgain')} onPress={turnOn} />
+        <Button title={t('shared.food.scan.type')} variant="secondary" onPress={() => setTyping(true)} />
       </Explain>
     );
   } else if (blocked) {
     body = (
       <Explain
         icon="videocam-off-outline"
-        title="Your camera is off"
+        title={t('shared.food.scan.blocked.title')}
         text={
           Platform.OS === 'web'
-            ? `This browser is not letting ${APP_NAME} use the camera. Allow the camera for this site in your browser settings, or type the number under the barcode.`
-            : `${APP_NAME} is not allowed to use your camera. Turn it on in your phone’s Settings, or type the number under the barcode.`
+            ? t('shared.food.scan.blocked.web', { app: APP })
+            : t('shared.food.scan.blocked.phone', { app: APP })
         }>
-        {Platform.OS !== 'web' ? <Button title="Open Settings" onPress={() => Linking.openSettings()} /> : null}
+        {Platform.OS !== 'web' ? (
+          <Button title={t('shared.food.scan.openSettings')} onPress={() => Linking.openSettings()} />
+        ) : null}
         <Button
-          title="Type the barcode number"
+          title={t('shared.food.scan.type')}
           variant={Platform.OS === 'web' ? 'primary' : 'secondary'}
           onPress={() => setTyping(true)}
         />
@@ -189,10 +198,10 @@ export function BarcodeScanner({ onCode, busy, message, onClose }: Props) {
     body = (
       <Explain
         icon="barcode-outline"
-        title="Scan food barcodes"
-        text={`Point your camera at the barcode on the pack to see its calories. ${APP_NAME} only uses the camera while this screen is open.`}>
-        <Button title="Turn on camera" onPress={turnOn} />
-        <Button title="Type the barcode number" variant="secondary" onPress={() => setTyping(true)} />
+        title={t('shared.food.scan.intro.title')}
+        text={t('shared.food.scan.intro.body', { app: APP })}>
+        <Button title={t('shared.food.scan.turnOn')} onPress={turnOn} />
+        <Button title={t('shared.food.scan.type')} variant="secondary" onPress={() => setTyping(true)} />
       </Explain>
     );
   }
@@ -200,8 +209,10 @@ export function BarcodeScanner({ onCode, busy, message, onClose }: Props) {
   return (
     <View style={[styles.page, { paddingTop: insets.top }]}>
       <View style={styles.bar}>
-        <IconButton icon="close" label="Close" onPress={onClose} />
-        <Text variant="headline">{typing || !hasCamera ? 'Type a barcode' : 'Scan a barcode'}</Text>
+        <IconButton icon="close" label={t('shared.food.scan.close')} onPress={onClose} />
+        <Text variant="headline">
+          {t(typing || !hasCamera ? 'shared.food.scan.typeTitle' : 'shared.food.scan.title')}
+        </Text>
         <View style={{ width: 44 }} />
       </View>
       <ScrollView
@@ -272,9 +283,9 @@ function TypeBarcode({
   const [problem, setProblem] = useState<string | null>(null);
 
   function submit() {
-    const digits = code.replace(/\D/g, '');
+    const digits = asciiDigits(code).replace(/\D/g, '');
     if (!isBarcode(digits)) {
-      setProblem('Barcodes have 6 to 14 numbers. Check the number and try again.');
+      setProblem(t('shared.food.error.barcode', BARCODE_DIGITS));
       return;
     }
     setProblem(null);
@@ -283,24 +294,32 @@ function TypeBarcode({
 
   return (
     <View style={{ gap: Spacing.three }}>
-      <Body secondary>{note ?? 'Type the row of numbers printed under the bars.'}</Body>
+      <Body secondary>{note ?? t('shared.food.scan.hint')}</Body>
       <TextField
-        label="Barcode number"
+        label={t('shared.food.scan.field')}
         value={code}
-        onChangeText={(t) => setCode(t.replace(/[^0-9 ]/g, ''))}
+        onChangeText={(typed) => setCode(typed.replace(/[^\p{Nd} ]/gu, ''))}
         keyboardType="number-pad"
         inputMode="numeric"
         autoFocus
         maxLength={18}
-        placeholder="For example 6001234567890"
+        placeholder={t('shared.food.scan.example', { code: EXAMPLE_BARCODE })}
         returnKeyType="search"
         onSubmitEditing={submit}
       />
       <ErrorText>{problem ?? (busy ? null : message)}</ErrorText>
-      <Button title="Look it up" onPress={submit} loading={busy} />
-      {onCamera ? <Button title="Use the camera" variant="ghost" onPress={onCamera} /> : null}
+      <Button title={t('shared.food.scan.lookUp')} onPress={submit} loading={busy} />
+      {onCamera ? <Button title={t('shared.food.scan.useCamera')} variant="ghost" onPress={onCamera} /> : null}
     </View>
   );
+}
+
+// Digits of any script the format locale reads (Arabic-Indic, full-width) as 0 to 9, for the barcode number.
+function asciiDigits(typed: string): string {
+  return typed.replace(/\p{Nd}/gu, (d) => {
+    const value = /[0-9]/.test(d) ? Number(d) : parseNumber(d);
+    return value === null ? '' : String(value);
+  });
 }
 
 const FRAME_WIDTH = 280;

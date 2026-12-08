@@ -81,6 +81,51 @@ test('lookup() answers as raises.mjs lookup() does, for every sentence, straight
   assert.equal(lookup(map, 42), null);
 });
 
+test('a name that is missing or a stand-in gives the no-name key, and no key when the pattern has none', () => {
+  // The real map's name patterns each have a no-name key; this one has a pattern without (tests/call-keys.test.ts).
+  const synthetic: ErrorMap = {
+    version: 1,
+    generic: 'errors.server.generic',
+    standIns: ['Client', 'Your trainer'],
+    exact: {},
+    args: {},
+    patterns: [
+      {
+        format: '%s is on another call.',
+        re: '^(?<name>.*) is on another call\\.?$',
+        key: 'errors.server.onAnotherCall',
+        name: 'name',
+        noName: 'errors.server.onAnotherCallNoName',
+      },
+      { format: 'Wait %s minutes', re: '^Wait (?<n>[0-9]+) minutes$', key: 'errors.server.waitMinutes', numbers: ['n'] },
+      { format: '%s left the chat', re: '^(?<who>.*) left the chat$', key: 'errors.server.leftChat', name: 'who' },
+    ],
+  };
+  const samples = [
+    'Sam is on another call.',
+    'Your trainer is on another call.',
+    'client is on another call',
+    ' is on another call.',
+    '<NULL> is on another call.',
+    'Wait 5 minutes',
+    'Sam left the chat',
+    'Client left the chat',
+    'Nothing like it',
+  ];
+  for (const sample of samples) {
+    // raises.mjs answers a no-name sentence of a pattern without a no-name key with no key ({ key: undefined }).
+    const reference = raises.lookup(synthetic, sample);
+    assert.deepEqual(lookup(synthetic, sample), reference?.key ? reference : null, sample);
+  }
+  assert.equal(lookup(synthetic, 'Client left the chat'), null);
+  assert.deepEqual(lookup(synthetic, 'Sam left the chat'), { key: 'errors.server.leftChat', args: { who: 'Sam' } });
+  assert.deepEqual(lookup(synthetic, 'Your trainer is on another call.'), {
+    key: 'errors.server.onAnotherCallNoName',
+    args: {},
+  });
+  assert.deepEqual(lookup(synthetic, 'Wait 5 minutes'), { key: 'errors.server.waitMinutes', args: { n: 5 } });
+});
+
 test('every sentence the map knows shows its key’s English, as the database wrote it', () => {
   for (const { message, exact } of ALL) {
     const found = lookup(map, message);

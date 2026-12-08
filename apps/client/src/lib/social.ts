@@ -1,6 +1,7 @@
 import { fmt, t, type Key } from '@/i18n/runtime';
 import { newId } from '@/lib/chat';
 import type { Reel, ReportReason } from '@/lib/posts';
+import { refusalKey, whoIs, type RefusalMap } from '@/lib/stand-ins';
 import { supabase } from '@/lib/supabase';
 
 // Comments and shares on reels, and who liked a post. Counts only include what the
@@ -57,11 +58,10 @@ export type Who = 'named' | 'trainer' | 'client' | 'unnamed';
 export function whoOf(name: string | null | undefined): 'named' | 'unnamed';
 export function whoOf(name: string | null | undefined, standIns: boolean): Who;
 export function whoOf(name: string | null | undefined, standIns = false): Who {
-  const value = typeof name === 'string' ? name.trim() : '';
-  if (!value) return 'unnamed';
-  if (standIns && value === 'Your trainer') return 'trainer';
-  if (standIns && value === 'Client') return 'client';
-  return 'named';
+  // lib/stand-ins.ts recognises the server's stand-ins, the same words in the same fields.
+  const who = whoIs(name);
+  if (who === 'unknown') return 'unnamed';
+  return standIns ? who : 'named';
 }
 
 // The report reasons' words by their code (REPORT_REASONS, lib/owner-rules.ts; design-worldwide 7.7): each entry of
@@ -97,25 +97,10 @@ export function reasonLabel(reason: { code: string; label: string }): string {
   return key === 'content.reportReasons.underage' ? t(key, { age: MIN_AGE }) : t(key);
 }
 
-// What the error map gives (i18n/data/error-map.json, written by i18n/tools/raises.mjs): the database's sentences to
-// their keys.
-export type RefusalMap = { exact: Readonly<Record<string, string>> };
-
-// The key of a refusal from the database: its `vt:` hint (functions made from Release C on), else the error map's key
-// for its sentence, with straight or curly apostrophes; null for anything else. PostgREST's errors are plain objects,
-// not Errors, so this reads their fields.
-function refusalKey(error: unknown, map: RefusalMap): string | null {
-  if (!error || typeof error !== 'object') return null;
-  const { hint, message } = error as { hint?: unknown; message?: unknown };
-  if (typeof hint === 'string' && hint.startsWith('vt:')) return hint.slice(3);
-  if (typeof message !== 'string') return null;
-  const sentence = message.trim();
-  return map.exact[sentence] ?? map.exact[sentence.replace(/’/g, "'")] ?? null;
-}
-
 // What the share sheet says when sending a reel in a chat failed: its own sentence when the database refused the reel
-// (send_reel_check's `This reel can't be shared`, errors.server.reelCantShared), found by the refusal's key and never
-// by its English; the general one for anything else (no connection, another refusal).
+// (send_reel_check's `This reel can't be shared`, errors.server.reelCantShared), found by the refusal's key
+// (lib/stand-ins.ts refusalKey, the error map's lookup) and never by its English; the general one for anything else
+// (no connection, another refusal).
 export function sendFailedKey(
   error: unknown,
   map: RefusalMap,

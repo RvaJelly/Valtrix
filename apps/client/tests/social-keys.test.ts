@@ -106,6 +106,31 @@ test('a shared reel is recognised by shared_reel, never by its text', () => {
   assert.equal(isReelMessage({ kind: 'text', post_id: null, shared_reel: false, body: REEL_MESSAGE } as never), false);
 });
 
+// The body of `create function public.<name>` in a migration, up to its closing `$$;` (as tests/stand-ins.test.ts).
+function functionBody(sql: string, name: string): string {
+  const start = sql.indexOf(`create function public.${name}(`);
+  assert.ok(start >= 0, `public.${name} is in the migration`);
+  const open = sql.indexOf('$$', start);
+  const close = sql.indexOf('$$;', open + 2);
+  return sql.slice(open + 2, close);
+}
+
+// The last string of every coalesce(...) in a body: what the database writes when every name before it is empty.
+function coalesceDefaults(body: string): string[] {
+  const out: string[] = [];
+  for (let at = body.indexOf('coalesce('); at >= 0; at = body.indexOf('coalesce(', at + 1)) {
+    let depth = 0;
+    let end = at + 'coalesce'.length;
+    for (; end < body.length; end++) {
+      if (body[end] === '(') depth++;
+      else if (body[end] === ')' && --depth === 0) break;
+    }
+    const strings = [...body.slice(at, end + 1).matchAll(/'((?:[^']|'')*)'/g)].map((m) => m[1].replace(/''/g, "'"));
+    if (strings.length) out.push(strings[strings.length - 1]);
+  }
+  return out;
+}
+
 test('who a name stands for: stand-ins only in a chat’s or a call’s name field', () => {
   const { whoOf } = social;
   assert.equal(whoOf('Thandi Mokoena'), 'named');
@@ -116,6 +141,30 @@ test('who a name stands for: stand-ins only in a chat’s or a call’s name fie
   assert.equal(whoOf('Client', true), 'client');
   assert.equal(whoOf('', true), 'unnamed');
   assert.equal(whoOf('Clientele', true), 'named');
+
+  // The words the server writes in the name fields of design-worldwide 7.8 (my_chats.other_name, call_payload's
+  // caller_name and callee_name), read from the migration.
+  const sql = read('supabase/migrations/20261008150000_chat_and_calls.sql');
+  const words = new Set([
+    ...coalesceDefaults(functionBody(sql, 'my_chats')),
+    ...coalesceDefaults(functionBody(sql, 'call_payload')),
+  ]);
+  assert.ok(words.size >= 2, `the migration writes stand-ins: ${[...words].join(', ')}`);
+  // The share sheet's and the … menu's words for each.
+  const keys: Record<string, string> = {
+    trainer: 'shared.social.person.yourTrainer',
+    client: 'shared.social.person.client',
+  };
+  const say = t.plain as unknown as (key: string) => string;
+  for (const word of words) {
+    assert.ok(errorMap.standIns.includes(word), `${word} is one of the error map's stand-ins`);
+    // A post's or a comment's author is named whatever the name reads.
+    assert.equal(whoOf(word), 'named', word);
+    const who = whoOf(word, true);
+    assert.notEqual(who, 'named', word);
+    assert.ok(keys[who], `${word}: ${who} has a shared.social.person key`);
+    assert.equal(say(keys[who]), word, word);
+  }
 });
 
 test('counts and whole sentences give today’s English', () => {

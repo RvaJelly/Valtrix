@@ -133,10 +133,19 @@ function isNoName(v: unknown, standIns: readonly string[]) {
   return s === '' || s === '<NULL>' || standIns.some((x) => x.toLowerCase() === s.toLowerCase());
 }
 
+// What lookup() reads of the map: the whole ErrorMap, or the part lib/stand-ins.ts keeps (its RefusalMap).
+export type LookupMap = {
+  exact: Readonly<Record<string, string>>;
+  standIns?: readonly string[];
+  patterns?: readonly { re: string; key: string; name?: string; noName?: string; numbers?: readonly string[] }[];
+  args?: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
+  generic?: string;
+};
+
 // The key and arguments for a database sentence, or null: i18n/tools/raises.mjs lookup(), as written there. Straight
 // and curly apostrophes match alike. A name the sentence carries that is empty, <NULL> or a stand-in ("your trainer",
-// 7.8) gives the key without a name.
-export function lookup(map: ErrorMap, message: unknown): Found | null {
+// 7.8) gives the key without a name, and no key when the pattern has none: no English stand-in inside a sentence.
+export function lookup(map: LookupMap, message: unknown): Found | null {
   if (typeof message !== 'string' || !map) return null;
   for (const m of new Set([message, message.trim(), straight(message), straight(message.trim())])) {
     const key = map.exact?.[m];
@@ -147,7 +156,8 @@ export function lookup(map: ErrorMap, message: unknown): Found | null {
       const groups = hit.groups ?? {};
       const args: Record<string, unknown> = {};
       for (const [g, v] of Object.entries(groups)) args[g] = p.numbers?.includes(g) ? Number(v) : v;
-      if (p.name && p.noName && isNoName(groups[p.name], map.standIns ?? [])) {
+      if (p.name && isNoName(groups[p.name], map.standIns ?? [])) {
+        if (!p.noName) return null;
         delete args[p.name];
         return { key: p.noName, args };
       }

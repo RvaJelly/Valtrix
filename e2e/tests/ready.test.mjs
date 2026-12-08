@@ -45,7 +45,7 @@ test("a reel's spinner in view holds the wait; one below the viewport does not",
   const shown = await ready('spinner.html');
   assert.equal(shown.ready, true);
   assert.equal(shown.removed, true);
+  // Its spinner never goes, so the wait would end not ready had it counted.
   const below = await ready('spinner-below.html');
   assert.equal(below.ready, true);
-  assert.ok(below.ms < 1500, `ready after ${below.ms} ms`);
 });

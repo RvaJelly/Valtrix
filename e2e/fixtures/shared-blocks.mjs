@@ -2,11 +2,13 @@
 // page for someone who is not the owner, the email code, the change-email sheet, sign-out everywhere else, the
 // verified sheet and the links from Voltrix's emails. No rows and no RPC handlers of its own: the base fixtures'
 // people and functions, with the server answering otherwise through hooks (e2e/lib/hooks.mjs) where a hold needs
-// it, and what a phone kept through `storage`.
+// it, the sign-in service through page routes (authAnswers) where a code or an address needs it, and what a phone
+// kept through `storage`.
 //
 // A step never throws: an element that never shows is reported on the page's console, so the sweep's console check
 // (e2e/checks/layout.mjs) fails that state with the reason, and the same states open on the train base for the
 // English diff.
+import { TEST_CODE } from '../fake/auth.mjs';
 import { CLOCK, Refusal } from '../fake/server.mjs';
 import { rpc as baseRpc } from './base.mjs';
 import { languageSaved } from './shared-language.mjs';
@@ -54,6 +56,50 @@ export const maintenance = ({ backBy = null, message = null } = {}) =>
 // This build is older than the oldest the owner allows, with or without the owner's link to the new one.
 export const update = ({ url = null } = {}) =>
   answers({ service_status: service({ min_build: 99, update_required: true, update_url: url }) });
+
+// ---------- The sign-in service answering otherwise ----------
+
+// Answers of Supabase's sign-in service that the fake's (fake/auth.mjs) does not give, for one page: a page route
+// sees /auth/v1/<path> before the fake's route for the whole browser does (Playwright runs a page's routes first).
+// `answer(body)` gives { status, body } to answer with (the fake's CORS header too), or { forward } to pass the
+// request on to the fake with that body in place of the app's. A preflight goes to the fake as it is.
+export async function authAnswers(page, path, method, answer) {
+  await page.route(
+    (url) => url.pathname === `/auth/v1/${path}`,
+    async (route) => {
+      const req = route.request();
+      if (req.method() !== method) return route.fallback();
+      const out = answer(req.postDataJSON() ?? {});
+      if (out.forward) return route.fallback({ postData: JSON.stringify(out.forward) });
+      return route.fulfill({
+        status: out.status,
+        headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(out.body),
+      });
+    },
+  );
+}
+
+// Supabase's answer when a code is tried too often (status 429, as GoTrue sends it).
+export const tooOften = () => ({
+  status: 429,
+  body: { code: 429, error_code: 'over_request_rate_limit', msg: 'Request rate limit reached' },
+});
+
+// Supabase's answer to a new address that another account has (GoTrue's email_exists).
+export const addressTaken = () => ({
+  status: 422,
+  body: { code: 422, error_code: 'email_exists', msg: 'A user with this email address has already been registered' },
+});
+
+// The code typed is taken as the right one: the request goes on to the fake with the one code it knows, so the
+// fake's sign-in service does what Supabase does with a right code. The fake finds a person by their current address
+// only, so a code for a new one (email_change) names `current`, the address it replaces.
+export const rightCode = (current) => (body) => ({ forward: { ...body, email: current, token: TEST_CODE } });
+
+// The first of two codes for a new address confirmed (Supabase's secure email change): a user and no session, so the
+// sheet asks for the code sent to the current address.
+export const firstOfTwo = (user) => () => ({ status: 200, body: { user } });
 
 // ---------- What the phone kept ----------
 
@@ -139,6 +185,46 @@ export async function holdClock(page) {
   await page.clock.pauseAt(new Date(at));
 }
 
+// The moment holdClock pauses at, when the code goes out.
+const SENT = new Date(CLOCK).getTime() + 12000;
+// When the sweep records a screen (lib/harness.mjs RECORD_AFTER_MS after the fixtures' clock).
+const RECORDED = new Date(CLOCK).getTime() + 20000;
+
+// The page's clock set `ms` after the code went out, without running its timers: what the app reads as now when it
+// checks a code or sends a new one. A state that moved it on sets it back before its act ends, so the recording moment
+// is still ahead and the countdown shows the same seconds on every run (it reads the clock each second and counts
+// from the newest code).
+export async function sentAgo(page, ms) {
+  await page.clock.setSystemTime(new Date(SENT + ms));
+}
+
+// The minute before another code may be asked for, run out (the countdown's timer runs): "Send a new code" shows.
+export async function waitOutCountdown(page, id = 'email-code') {
+  await page.clock.runFor(61000);
+  await waitFor(page, `${id}-resend`);
+}
+
+// The page's clock paused a second before the sweep records it, so a toast raised now (it shows for 2.5 s,
+// components/toast.tsx) is on the screen then. A page already past that moment is reported.
+export async function justBeforeRecording(page) {
+  const at = RECORDED - 1000;
+  const now = await page.evaluate(() => Date.now());
+  if (now >= at) return complain(page, `blocks: the page's clock is ${now - at} ms past the moment a toast is raised`);
+  await page.clock.pauseAt(new Date(at));
+}
+
+// The toast the app raised (components/toast.tsx), drawn.
+export async function toastShown(page) {
+  await waitFor(page, 'toast');
+}
+
+// The web's confirm() answered Yes, for a step that goes on past the question (the harness answers No to a dialog).
+export async function answerYes(page) {
+  await page.evaluate(() => {
+    window.confirm = () => true;
+  });
+}
+
 // Forgot password, with email codes on (base service_status: email_mode 'code'): the address, then the code page.
 export async function askForCode(page, email) {
   const field = page.locator('input[type="email"]').first();
@@ -156,6 +242,15 @@ export async function wrongCode(page, id = 'email-code') {
   await waitFor(page, `${id}-error`);
 }
 
+// A new code asked for once the minute has run out, with the clock back at 1 s after the first one went out, so the
+// recording moment is still ahead and the new one's countdown shows "0:53"; then `shown` (a test id) drawn.
+export async function newCode(page, id = 'email-code', shown = `${id}-notice`) {
+  await waitOutCountdown(page, id);
+  await sentAgo(page, 1000);
+  await click(page, `${id}-resend`);
+  await waitFor(page, shown);
+}
+
 // Settings, Account and password: the email row's sheet (email codes on), at its first step.
 export async function openChangeEmail(page) {
   await click(page, 'account-email');
@@ -167,6 +262,31 @@ export async function sendChangeEmail(page, email) {
   await openChangeEmail(page);
   await fill(page, 'change-email-field', email);
   await click(page, 'change-email-send');
+}
+
+// The new address sent with the clock held (holdClock), on to the code for it.
+export async function changeEmailCode(page, email) {
+  await openChangeEmail(page);
+  await holdClock(page);
+  await fill(page, 'change-email-field', email);
+  await click(page, 'change-email-send');
+  await waitFor(page, 'change-email-code');
+}
+
+// Eight digits typed into the change-email sheet's code field, and the sheet's next step drawn: the field empty again
+// (the next step's own), or the sheet gone.
+export async function changeEmailNext(page) {
+  await fill(page, 'change-email-code', '12345678');
+  const moved = await page
+    .waitForFunction(() => {
+      const field = document.querySelector('[data-testid="change-email-code"]');
+      return !field || field.value === '';
+    }, null, { timeout: 10000 })
+    .then(
+      () => true,
+      () => false,
+    );
+  if (!moved) await complain(page, 'blocks: the change-email sheet stayed on its code');
 }
 
 // An urgent report for the owner, as the database's inbox broadcast sends it (lib/chat-live.ts 'owner').

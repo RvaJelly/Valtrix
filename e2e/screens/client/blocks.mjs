@@ -1,24 +1,37 @@
 // The shared building blocks, account pieces, hold screens and the not-found page of Voltrix (PLAN X1;
 // design-worldwide 5.4, 6.4, 7.5, 7.9): every hold kind and its variants, the page someone who is not the owner meets
-// at /owner, the email code page and its errors, the change-email sheet, sign-out everywhere else, the verified sheet,
-// leaving a form with changes, and the notices of a link from Voltrix's emails. The same states as
-// e2e/screens/coach/blocks.mjs, with the client app's people; their data and steps are e2e/fixtures/shared-blocks.mjs.
+// at /owner, the email code page with its errors and a new code, the change-email sheet at each step with its errors
+// and its toast, sign-out everywhere else asked and done, the verified sheet, leaving a form with changes, and the
+// notices of a link from Voltrix's emails. The same states as e2e/screens/coach/blocks.mjs, with the client app's
+// people; their data and steps are e2e/fixtures/shared-blocks.mjs.
 import { ids, people } from '../../fixtures/base.mjs';
 import {
+  addressTaken,
+  answerYes,
   askForCode,
+  authAnswers,
   ban,
+  changeEmailCode,
+  changeEmailNext,
   click,
   dialogShown,
   ended,
   fill,
+  firstOfTwo,
   goBack,
   heldOnPhone,
   holdClock,
+  justBeforeRecording,
   maintenance,
+  newCode,
   noContact,
   openChangeEmail,
+  rightCode,
   sendChangeEmail,
+  sentAgo,
   sheetShown,
+  toastShown,
+  tooOften,
   update,
   waitFor,
   wrongCode,
@@ -67,7 +80,8 @@ export default [
   { name: 'blocks-not-found', route: '+not-found.tsx', path: '/no-such-page', as: sipho, fixtures },
 
   // The email code (components/email-code.tsx): Forgot password with codes on, the code page with its countdown, a
-  // code too short, and a wrong one.
+  // code too short, a wrong one, an expired one, too many tries, and a new code sent. Not recorded: "Sending a new
+  // code…", which shows only while the request is out (a screen is ready once no request is).
   { name: 'blocks-email-code', route: '(auth)/forgot-password.tsx', path: '/forgot-password', ...signedOut, act: (page) => askForCode(page, sipho) },
   {
     name: 'blocks-email-code-short',
@@ -93,6 +107,45 @@ export default [
     // The sign-in service refuses the code (403), as Supabase does.
     expectConsole: [/status of 403/],
   },
+  // A code tried more than 10 minutes after it was sent: Supabase answers as for a wrong one, and the page says the
+  // code expired.
+  {
+    name: 'blocks-email-code-expired',
+    route: '(auth)/forgot-password.tsx',
+    path: '/forgot-password',
+    ...signedOut,
+    act: async (page) => {
+      await askForCode(page, sipho);
+      await sentAgo(page, 10 * 60000 + 1000);
+      await wrongCode(page);
+      await sentAgo(page, 1000);
+    },
+    expectConsole: [/status of 403/],
+  },
+  // Codes tried too often (Supabase's 429).
+  {
+    name: 'blocks-email-code-too-many',
+    route: '(auth)/forgot-password.tsx',
+    path: '/forgot-password',
+    ...signedOut,
+    act: async (page) => {
+      await askForCode(page, sipho);
+      await authAnswers(page, 'verify', 'POST', tooOften);
+      await wrongCode(page);
+    },
+    expectConsole: [/status of 429/],
+  },
+  // A new code asked for once the minute ran out: "We sent a new code" and the next minute's countdown.
+  {
+    name: 'blocks-email-code-new',
+    route: '(auth)/forgot-password.tsx',
+    path: '/forgot-password',
+    ...signedOut,
+    act: async (page) => {
+      await askForCode(page, sipho);
+      await newCode(page);
+    },
+  },
 
   // Settings, Account and password (components/change-email.tsx, sign-out-others.tsx).
   { name: 'blocks-change-email', ...account, act: openChangeEmail },
@@ -117,12 +170,67 @@ export default [
       await waitFor(page, 'change-email-code');
     },
   },
+  // An address another account has (Supabase's email_exists).
+  {
+    name: 'blocks-change-email-taken',
+    ...account,
+    act: async (page) => {
+      await authAnswers(page, 'user', 'PUT', addressTaken);
+      await sendChangeEmail(page, people.kagiso);
+      await waitFor(page, 'change-email-field');
+    },
+    expectConsole: [/status of 422/],
+  },
+  // New codes sent for the same address once the minute ran out: the earlier ones stop working.
+  {
+    name: 'blocks-change-email-renewed',
+    ...account,
+    act: async (page) => {
+      await changeEmailCode(page, 'sipho.new@example.com');
+      // The sheet draws the step again for the new codes, without the code page's notice.
+      await newCode(page, 'change-email-code', 'change-email-code-wait');
+    },
+  },
+  // The new address's code right, and the current address's code to come (Supabase's secure email change).
+  {
+    name: 'blocks-change-email-current',
+    ...account,
+    act: async (page) => {
+      await changeEmailCode(page, 'sipho.new@example.com');
+      await authAnswers(page, 'verify', 'POST', firstOfTwo({ id: ids.sipho, email: people.sipho, new_email: 'sipho.new@example.com' }));
+      await changeEmailNext(page);
+    },
+  },
+  // The code right and the address changed: the sheet closes with "Email changed".
+  {
+    name: 'blocks-change-email-done',
+    ...account,
+    act: async (page) => {
+      await changeEmailCode(page, 'sipho.new@example.com');
+      await authAnswers(page, 'verify', 'POST', rightCode(people.sipho));
+      await justBeforeRecording(page);
+      // The sheet slides away once the clock runs on to the recording moment.
+      await fill(page, 'change-email-code', '12345678');
+      await toastShown(page);
+    },
+  },
   {
     name: 'blocks-sign-out-others',
     ...account,
     act: async (page, s) => {
       await click(page, 'sign-out-others');
       await dialogShown(page, s, 'asking to sign out everywhere else');
+    },
+  },
+  // Yes to that question: the other devices signed out.
+  {
+    name: 'blocks-sign-out-others-done',
+    ...account,
+    act: async (page) => {
+      await answerYes(page);
+      await justBeforeRecording(page);
+      await click(page, 'sign-out-others');
+      await toastShown(page);
     },
   },
 

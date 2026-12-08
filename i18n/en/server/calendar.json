@@ -1,0 +1,8 @@
+{
+  "name": { "text": "{app, select, coach {Voltrix Coach} other {Voltrix}}", "note": "The name of the calendar a person adds to their calendar app with the calendar link in Settings; it holds their Voltrix sessions. Write the app’s name as Voltrix’s other texts in your language write it.", "fit": "row", "args": { "app": { "code": ["coach", "client"] } } },
+  "event.client": { "text": "{first} {initial}.", "note": "An event in a trainer’s calendar app (the calendar link): a session with a client, named by the client’s first name and the first letter of their last name (“Sipho D.”). Write the short form of a name your language uses. When the client has no last name, the first name shows alone.", "fit": "row", "args": { "first": "name", "initial": "text" } },
+  "event.busy": { "text": "Busy", "note": "An event in a trainer’s calendar app (the calendar link): time the trainer blocked out with no client and no title.", "fit": "row" },
+  "event.trainingWith": { "text": "Training with {name}", "note": "An event in a client’s calendar app (the calendar link): a session with their trainer. {name} is the trainer’s first name, or their business name.", "fit": "row", "args": { "name": "name" } },
+  "event.trainingWithNoName": { "text": "Training with your trainer", "note": "An event in a client’s calendar app (the calendar link): a session with their trainer. The same as server.calendar.event.trainingWith, for when the trainer has no name and no business name in Voltrix.", "fit": "row" },
+  "event.online": { "text": "Video call in Voltrix", "note": "The place of an event in a calendar app (the calendar link): the session is a video call in the Voltrix apps, not at an address.", "fit": "row" }
+}

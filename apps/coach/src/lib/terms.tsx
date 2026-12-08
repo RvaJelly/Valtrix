@@ -3,6 +3,7 @@ import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, 
 import { AppState, Platform } from 'react-native';
 
 import { TERMS_VERSION } from '@/components/legal/legal-content';
+import { accountLocale, languageOf, locale } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 
@@ -30,13 +31,21 @@ export type CheckId = 'age' | 'terms' | 'health';
 export type TermsChecks = Record<CheckId, boolean>;
 type DevicePlatform = 'ios' | 'android' | 'web' | 'other';
 
-// What the database is sent: the same object at sign-up and in accept_terms(p_terms).
+// How the short legal texts showed on the acceptance screen (design-worldwide 8.2): 'english' (in English, the app's
+// language or under a translated note) or 'summary' (a checked translation, marked as a summary).
+export type ShownAs = 'english' | 'summary';
+
+// What the database is sent: the same object at sign-up and in accept_terms(p_terms). locale: the app language the
+// person accepted in (never a pseudo-locale); shown: how the short texts showed. The record of the acceptance keeps
+// both (terms_acceptances.locale and shown); a record an older build saved on the phone has neither.
 export type TermsPayload = {
   version: string;
   app: AppId;
   checks: TermsChecks;
   platform: DevicePlatform;
   accepted_at: string;
+  locale?: string;
+  shown?: ShownAs;
 };
 
 // A record waiting to be sent for one account. since: when the first unsent acceptance of this version
@@ -50,6 +59,8 @@ type Pending = {
   app: AppId;
   platform: DevicePlatform;
   checks: TermsChecks;
+  locale?: string;
+  shown?: ShownAs;
   olderDb?: boolean;
   early?: boolean;
 };
@@ -57,6 +68,36 @@ type Pending = {
 // The acceptance the person can see in Settings. recorded: the database has it. early: it waits for the
 // server to publish its version (not for a connection).
 export type AcceptedInfo = { version: string; at: Date; recorded: boolean; early: boolean };
+
+// How the short legal texts (the acceptance screen, What's changed, the Community Rules' short version) show in the
+// app language (design-worldwide 8.2): 'app' in English, the app language; 'english' in another language until a
+// native speaker has checked its translation (the English under a translated note); 'summary' once one has (the
+// translation, marked as a summary, with the English a tap away).
+export type ShortDisplay = 'app' | 'english' | 'summary';
+
+export function shortDisplay(): ShortDisplay {
+  const code = locale();
+  if (code === 'en') return 'app';
+  return languageOf(code)?.legalShort === 'summary' ? 'summary' : 'english';
+}
+
+// How the short texts showed when the person last ticked the boxes: the acceptance screen notes it as it accepts
+// (it knows whether the person chose the English over the summary), else what the app language shows.
+let shownLast: ShownAs | null = null;
+
+export function noteShown(shown: ShownAs) {
+  shownLast = shown;
+}
+
+function shownNow(): ShownAs {
+  return shownLast ?? (shortDisplay() === 'summary' ? 'summary' : 'english');
+}
+
+// The app language and how the short texts showed, for an acceptance made now.
+function madeIn(): { locale?: string; shown: ShownAs } {
+  const code = accountLocale();
+  return code ? { locale: code, shown: shownNow() } : { shown: shownNow() };
+}
 
 // 'update': this build is older than the current version. 'accept': show the acceptance screen.
 // 'in': carry on (signed in and accepted). 'out': signed out (Welcome, sign-in and sign-up).
@@ -76,32 +117,21 @@ const DAY_MS = 86_400_000;
 // How long a sign-up's ticks count for.
 export const SIGN_UP_TICKS_MS = 15 * 60_000;
 const VERSION = /^[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z]?$/;
+// A version's day and its letter.
+const VERSION_PARTS = /^([0-9]{4}-[0-9]{2}-[0-9]{2})([a-z]?)$/;
 // accept_terms()'s answer for a version the server hasn't published yet.
 const NOT_PUBLISHED = 'VT001';
-const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
 
 const platformName = (): DevicePlatform =>
   Platform.OS === 'ios' || Platform.OS === 'android' || Platform.OS === 'web' ? Platform.OS : 'other';
 
-// '2026-10-11' as '11 October 2026' (a second version on the same day: '11 October 2026 (b)').
-export function versionDate(version: string) {
-  const m = /^([0-9]{4})-([0-9]{2})-([0-9]{2})([a-z]?)$/.exec(version);
-  const month = m ? MONTHS[Number(m[2]) - 1] : undefined;
-  if (!m || !month) return version;
-  return `${Number(m[3])} ${month} ${m[1]}${m[4] ? ` (${m[4]})` : ''}`;
+// A version, '2026-10-13', as the arguments of the messages that name it (i18n/en/legal/chrome.json): the day it
+// takes effect, which the message formats with fmt() in the app language ('Tuesday 13 October 2026', design-worldwide
+// 1.9, 4.3), and, for a second version on the same day ('2026-10-13b'), its letter ('Tuesday 13 October 2026 (b)').
+export function versionArgs(version: string): { version: string; letter: string; lettered: 'yes' | 'no' } {
+  const m = VERSION_PARTS.exec(version);
+  if (!m) return { version, letter: '', lettered: 'no' };
+  return { version: m[1], letter: m[2], lettered: m[2] ? 'yes' : 'no' };
 }
 
 // A sign-up's acceptance, made when its boxes are ticked.
@@ -112,6 +142,7 @@ export function termsPayload(app: AppId, at: Date): TermsPayload {
     checks: { ...ALL_TICKED },
     platform: platformName(),
     accepted_at: at.toISOString(),
+    ...madeIn(),
   };
 }
 
@@ -130,7 +161,9 @@ function isPending(x: unknown): x is Pending {
     !Number.isNaN(Date.parse(a.acceptedAt)) &&
     (a.app === 'coach' || a.app === 'client') &&
     (a.platform === 'ios' || a.platform === 'android' || a.platform === 'web' || a.platform === 'other') &&
-    allTicked(a.checks)
+    allTicked(a.checks) &&
+    (a.locale === undefined || typeof a.locale === 'string') &&
+    (a.shown === undefined || a.shown === 'english' || a.shown === 'summary')
   );
 }
 
@@ -148,7 +181,16 @@ function writeJson(key: string, value: unknown) {
 }
 
 function payloadOf(p: Pending): TermsPayload {
-  return { version: p.version, app: p.app, checks: p.checks, platform: p.platform, accepted_at: p.acceptedAt };
+  const payload: TermsPayload = {
+    version: p.version,
+    app: p.app,
+    checks: p.checks,
+    platform: p.platform,
+    accepted_at: p.acceptedAt,
+  };
+  if (p.locale) payload.locale = p.locale;
+  if (p.shown) payload.shown = p.shown;
+  return payload;
 }
 
 // Sends one waiting record. 'done': recorded (with the account's newest version); 'missing': the
@@ -439,6 +481,7 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
         app,
         platform: platformName(),
         checks: { ...ALL_TICKED },
+        ...madeIn(),
         olderDb: earlier?.olderDb,
         early: earlier?.early,
       };
@@ -466,6 +509,8 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
           app: payload.app,
           platform: payload.platform,
           checks: { ...ALL_TICKED },
+          ...(payload.locale ? { locale: payload.locale } : {}),
+          ...(payload.shown ? { shown: payload.shown } : {}),
         },
       ]);
       // Signed in straight away (no email to confirm): send it now.
@@ -511,7 +556,7 @@ export function TermsProvider({ app, children }: PropsWithChildren<{ app: AppId 
 
 export function useTerms() {
   const value = use(TermsContext);
-  if (!value) throw new Error('useTerms must be used inside TermsProvider');
+  if (!value) throw new Error('useTerms must be used inside TermsProvider'); // i18n-ignore: a mistake in the code, for developers
   return value;
 }
 

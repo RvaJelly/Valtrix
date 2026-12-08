@@ -4,9 +4,10 @@ import { Linking, Platform } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { Button, Notice, Text, TextLink } from '@/components/ui';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
-import { useTerms, versionDate } from '@/lib/terms';
+import { useTerms, versionArgs } from '@/lib/terms';
 
 // The latest Android builds (the release workflows name them by app). The hold screen's Update uses them too.
 export const DOWNLOADS = {
@@ -54,42 +55,48 @@ export function UpdateApp() {
 
   return (
     <AuthPage
-      title={`Please update ${name} to continue`}
-      intro={`Our Terms were updated on ${versionDate(terms.current).replace(/ /g, '\u00A0')}. This version of ${name} can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.`}
+      title={t('legal.chrome.update.title', { app: name })}
+      intro={t('legal.chrome.update.intro', { ...versionArgs(terms.current), app: name })}
       footer={
         <>
           <Button
             title={
               Platform.OS === 'web'
-                ? 'Reload'
+                ? t('legal.chrome.update.reload')
                 : Platform.OS !== 'android'
-                  ? 'Check again'
+                  ? t('legal.chrome.update.checkAgain')
                   : android.store
-                    ? 'Open Google Play'
-                    : 'Download the update'
+                    ? t('legal.chrome.update.openPlay')
+                    : t('legal.chrome.update.download')
             }
             icon={Platform.OS === 'android' ? 'download-outline' : 'refresh-outline'}
             onPress={act}
             loading={busy}
             testID="update-app"
           />
-          {session ? <TextLink lead="Not your account?" label={'Sign\u00A0out'} onPress={signOut} /> : null}
+          {session ? (
+            <TextLink
+              lead={t('legal.chrome.account.notYours')}
+              label={t('legal.chrome.account.signOut')}
+              onPress={signOut}
+            />
+          ) : null}
         </>
       }>
       {Platform.OS === 'android' && android.store ? (
         <Text variant="footnote" tone="secondary">
-          Google Play opens at {name}. Tap Update there, then open {name} again.
+          {t('legal.chrome.update.playNote', { app: name })}
         </Text>
       ) : Platform.OS === 'android' ? (
         <Text variant="footnote" tone="secondary">
-          The download opens in your browser. Open the file when it has finished, then tap Update.
+          {t('legal.chrome.update.downloadNote')}
         </Text>
       ) : Platform.OS === 'ios' ? (
         <Text variant="footnote" tone="secondary">
-          Install the latest version of {name} the way you installed this one, then open it again.
+          {t('legal.chrome.update.iosNote', { app: name })}
         </Text>
       ) : null}
-      {tried ? <Notice>This is still the version before the update.</Notice> : null}
+      {tried ? <Notice>{t('legal.chrome.update.stillOld')}</Notice> : null}
     </AuthPage>
   );
 }

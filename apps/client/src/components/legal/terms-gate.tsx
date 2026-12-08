@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState, type PropsWithChildren } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DeleteAccountLink } from '@/components/delete-account';
 import { LtrOnly } from '@/components/dir';
 import { ACCEPT_SCREEN, LEGAL_DOCS, TERMS_VERSION, WHATS_CHANGED } from '@/components/legal/legal-content';
-import { ImportantBox, Points } from '@/components/legal/legal-document';
+import { ImportantBox, Points, useShortTexts, type ShortTexts } from '@/components/legal/legal-document';
 import { LegalReader, readerTitle, type ReaderDoc } from '@/components/legal/legal-reader';
 import { Logo } from '@/components/logo';
 import { StickyFooter } from '@/components/sticky-footer';
@@ -24,10 +24,11 @@ import {
 } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
 import { Colors, fontOf, Layout, Spacing, themed } from '@/constants/theme';
+import { fmt, t, type Key } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
-import { fillApp, useTerms, versionDate, type CheckId, type TermsChecks } from '@/lib/terms';
+import { fillApp, noteShown, useTerms, versionArgs, type CheckId, type TermsChecks } from '@/lib/terms';
 
 const DOC_ICONS: Record<ReaderDoc, IconName> = {
   terms: 'document-text-outline',
@@ -35,6 +36,51 @@ const DOC_ICONS: Record<ReaderDoc, IconName> = {
   community: 'people-outline',
   privacy: 'shield-checkmark-outline',
 };
+
+// What a screen reader says for each document's row.
+const READ = {
+  terms: 'legal.chrome.doc.read.terms',
+  health: 'legal.chrome.doc.read.health',
+  community: 'legal.chrome.doc.read.community',
+  privacy: 'legal.chrome.doc.read.privacy',
+} as const satisfies Record<ReaderDoc, Key>;
+
+// The screen's short texts in the app language (i18n/en/legal/short.json, built by scripts/legal from the same
+// content as ACCEPT_SCREEN and WHATS_CHANGED), one key for each place in their lists.
+const KEY_POINTS = [
+  { title: 'legal.short.accept.point1.title', body: 'legal.short.accept.point1.body' },
+  { title: 'legal.short.accept.point2.title', body: 'legal.short.accept.point2.body' },
+  { title: 'legal.short.accept.point3.title', body: 'legal.short.accept.point3.body' },
+  { title: 'legal.short.accept.point4.title', body: 'legal.short.accept.point4.body' },
+] as const satisfies readonly { title: Key; body: Key }[];
+const IMPORTANT = [
+  'legal.short.accept.important1',
+  'legal.short.accept.important2',
+  'legal.short.accept.important3',
+  'legal.short.accept.important4',
+  'legal.short.accept.important5',
+  'legal.short.accept.important6',
+] as const satisfies readonly Key[];
+const CHECKS = {
+  age: 'legal.short.accept.check.age',
+  terms: 'legal.short.accept.check.terms',
+  health: 'legal.short.accept.check.health',
+} as const satisfies Record<CheckId, Key>;
+const CHANGED = [
+  'legal.short.whatsChanged.point1',
+  'legal.short.whatsChanged.point2',
+  'legal.short.whatsChanged.point3',
+  'legal.short.whatsChanged.point4',
+] as const satisfies readonly Key[];
+
+type ShortKey =
+  | 'legal.short.accept.title'
+  | 'legal.short.accept.lead'
+  | 'legal.short.whatsChanged.title'
+  | (typeof KEY_POINTS)[number]['title' | 'body']
+  | (typeof IMPORTANT)[number]
+  | (typeof CHECKS)[CheckId]
+  | (typeof CHANGED)[number];
 
 const NONE: TermsChecks = { age: false, terms: false, health: false };
 
@@ -53,6 +99,10 @@ const NONE: TermsChecks = { age: false, terms: false, health: false };
 //   screen writes its own when an acceptance made on this phone hasn't reached us within a day).
 // `underHeader`: inside the sign-up screen, under its header and back arrow (a bar in the page colour,
 // from the (auth) layout, so the long page never scrolls up behind the arrow): room at the top for them.
+// - In another app language, the short texts (the key points, the Important box's lines, What's changed, the ticks,
+//   the button) show as legal-document's useShortTexts says (design-worldwide 8.2): in English under a note until a
+//   native speaker has checked their translation, then translated, marked as a summary, with the English a tap away.
+//   The screen's own words (headings, notes, the links) are in the app language.
 export function TermsGate({
   underHeader,
   onAccept,
@@ -72,6 +122,14 @@ export function TermsGate({
   const [busy, setBusy] = useState(false);
   const [stuck, setStuck] = useState(false);
   const fill = (text: string) => fillApp(text, terms.appName);
+  const short = useShortTexts();
+  // A short text: its key, in the app language, or the English (ACCEPT_SCREEN, WHATS_CHANGED). A text the content
+  // gained that has no key here yet shows in English.
+  const say = (key: ShortKey | undefined, english: string) => (key ? short.pick(t(key), fill(english)) : fill(english));
+  // The button's label, and its English for the notes that name it while the short texts show in English.
+  const english = fill(ACCEPT_SCREEN.button);
+  const button = short.english ? english : t('legal.short.accept.button');
+  const boxes = ACCEPT_SCREEN.checks.length;
   const ticked = ACCEPT_SCREEN.checks.filter((c) => checks[c.id]).length;
   const all = ticked === ACCEPT_SCREEN.checks.length && checks.age && checks.terms && checks.health;
   const signedIn = terms.signedIn && !onAccept;
@@ -86,7 +144,9 @@ export function TermsGate({
   const why =
     notice ??
     (overdue
-      ? `You agreed on this phone more than a day ago, but it hasn’t reached us yet. Connect to the internet, then tick the boxes and tap ${fill(ACCEPT_SCREEN.button)}.`
+      ? short.english
+        ? t('legal.chrome.gate.overdueQuoting', { button: english })
+        : t('legal.chrome.gate.overdue')
       : undefined);
   // Back because the Terms changed since this person last agreed: what changed, before anything else.
   const changed =
@@ -97,6 +157,8 @@ export function TermsGate({
     terms.accepted.version < TERMS_VERSION;
   async function accept() {
     if (!all || busy) return;
+    // The record of the acceptance keeps how the short texts showed (design-worldwide 8.2).
+    noteShown(short.shown);
     if (onAccept) {
       haptic.success();
       onAccept(checks);
@@ -112,10 +174,7 @@ export function TermsGate({
     } else haptic.success();
   }
 
-  const docs: { id: ReaderDoc; title: string }[] = [
-    ...LEGAL_DOCS.map((d) => ({ id: d.id as ReaderDoc, title: d.title })),
-    { id: 'privacy', title: readerTitle('privacy') },
-  ];
+  const docs: ReaderDoc[] = [...LEGAL_DOCS.map((d) => d.id), 'privacy'];
   const read = (doc: ReaderDoc, fromBox = false) => {
     if (doc === 'health') {
       setHealthRead(true);
@@ -147,13 +206,16 @@ export function TermsGate({
         </LtrOnly>
 
         <View style={styles.head}>
+          {short.head}
           <Text variant="label" tone="secondary" testID="terms-version">
-            Version {versionDate(TERMS_VERSION)}
+            {t('legal.chrome.version', versionArgs(TERMS_VERSION))}
           </Text>
-          <Text variant="largeTitle" accessibilityRole="header">
-            {fill(ACCEPT_SCREEN.title)}
+          <Text variant="largeTitle" accessibilityRole="header" {...short.lang}>
+            {say('legal.short.accept.title', ACCEPT_SCREEN.title)}
           </Text>
-          <Text tone="secondary">{fill(ACCEPT_SCREEN.lead)}</Text>
+          <Text tone="secondary" {...short.lang}>
+            {say('legal.short.accept.lead', ACCEPT_SCREEN.lead)}
+          </Text>
           {/* Why the screen is back (for example, the ticks ran out): at the top, where it is seen first. */}
           {why ? (
             <View style={{ marginTop: Spacing.two }} testID="terms-notice">
@@ -164,12 +226,12 @@ export function TermsGate({
 
         {changed ? (
           <Card style={{ gap: Spacing.tight }} testID="terms-changed">
-            <Text variant="headline" accessibilityRole="header">
-              {fill(WHATS_CHANGED.title)}
+            <Text variant="headline" accessibilityRole="header" {...short.lang}>
+              {say('legal.short.whatsChanged.title', WHATS_CHANGED.title)}
             </Text>
-            <Points items={WHATS_CHANGED.points.map(fill)} />
+            <Points items={WHATS_CHANGED.points.map((p, i) => say(CHANGED[i], p))} lang={short.lang} />
             <Text variant="footnote" tone="secondary">
-              In effect from {versionDate(TERMS_VERSION)}.
+              {t('legal.chrome.gate.changedFrom', versionArgs(TERMS_VERSION))}
             </Text>
           </Card>
         ) : null}
@@ -177,31 +239,34 @@ export function TermsGate({
         <View style={styles.list}>
           {ACCEPT_SCREEN.keyPoints.map((point, i) => (
             <View key={`${i}-${point.title}`} style={styles.item}>
-              <Text style={styles.number}>{String(i + 1).padStart(2, '0')}</Text>
+              <Text style={styles.number}>{fmt().digits(String(i + 1).padStart(2, '0'))}</Text>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text variant="rowTitle">{fill(point.title)}</Text>
-                <Text variant="callout" tone="secondary">
-                  {fill(point.body)}
+                <Text variant="rowTitle" {...short.lang}>
+                  {say(KEY_POINTS[i]?.title, point.title)}
+                </Text>
+                <Text variant="callout" tone="secondary" {...short.lang}>
+                  {say(KEY_POINTS[i]?.body, point.body)}
                 </Text>
               </View>
             </View>
           ))}
         </View>
 
-        <ImportantBox title="Read this before you accept" testID="terms-important">
-          <Points items={ACCEPT_SCREEN.important.map(fill)} />
+        <ImportantBox title={t('legal.chrome.gate.importantTitle')} testID="terms-important">
+          <Points items={ACCEPT_SCREEN.important.map((p, i) => say(IMPORTANT[i], p))} lang={short.lang} />
         </ImportantBox>
 
-        <Section title="Read in full">
+        <Section title={t('legal.chrome.gate.readInFull')}>
           <Group>
             {docs.map((d, i) => (
               <ListRow
-                key={d.id}
-                title={d.title}
-                leading={<IconTile icon={DOC_ICONS[d.id]} />}
-                onPress={() => read(d.id)}
-                accessibilityLabel={`Read the ${d.title}`}
-                testID={`terms-doc-${d.id}`}
+                key={d}
+                title={readerTitle(d)}
+                titleLines={2}
+                leading={<IconTile icon={DOC_ICONS[d]} />}
+                onPress={() => read(d)}
+                accessibilityLabel={t(READ[d])}
+                testID={`terms-doc-${d}`}
                 compact
                 last={i === docs.length - 1}
               />
@@ -209,7 +274,7 @@ export function TermsGate({
           </Group>
         </Section>
 
-        <Section title="To continue">
+        <Section title={t('legal.chrome.gate.toContinue')}>
           <Group>
             {ACCEPT_SCREEN.checks.map((c, i) => {
               const first = c.id === 'health' && !healthRead;
@@ -217,8 +282,9 @@ export function TermsGate({
                 <CheckRow
                   key={c.id}
                   id={c.id}
-                  label={fill(c.label)}
-                  hint={first ? 'Tap to read the Notice. Closing it ticks this box.' : undefined}
+                  label={say(CHECKS[c.id], c.label)}
+                  lang={short.lang}
+                  hint={first ? t('legal.chrome.gate.healthHint') : undefined}
                   checked={checks[c.id]}
                   onToggle={() => (first ? read('health', true) : setChecks((now) => ({ ...now, [c.id]: !now[c.id] })))}
                   last={i === ACCEPT_SCREEN.checks.length - 1}
@@ -227,21 +293,29 @@ export function TermsGate({
             })}
           </Group>
           {/* The decline note sits with the boxes, so the footer stays one short line. */}
-          <Text variant="footnote" tone="secondary" style={styles.decline} testID="terms-decline-note">
-            {fill(ACCEPT_SCREEN.declineNote)}
+          <Text variant="footnote" tone="secondary" style={styles.decline} testID="terms-decline-note" {...short.lang}>
+            {short.english
+              ? fill(ACCEPT_SCREEN.declineNote)
+              : t('legal.short.accept.declineNote', { app: terms.appName })}
           </Text>
         </Section>
 
         {/* Sign out and Delete account: two quiet links, as on every screen before the app. */}
         {signedIn ? (
-          <Section title="Your account">
+          <Section title={t('legal.chrome.gate.yourAccount')}>
             <View style={{ gap: Spacing.one }}>
-              <TextLink lead="Not your account?" label={'Sign\u00A0out'} onPress={signOut} />
+              <TextLink
+                lead={t('legal.chrome.account.notYours')}
+                label={t('legal.chrome.account.signOut')}
+                onPress={signOut}
+              />
               {ownAccount ? (
                 <DeleteAccountLink />
               ) : profile ? (
                 <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-                  To delete your account, use {terms.app === 'coach' ? 'Voltrix' : 'Voltrix Coach'}.
+                  {terms.app === 'coach'
+                    ? t('legal.chrome.gate.deleteInVoltrix')
+                    : t('legal.chrome.gate.deleteInCoach')}
                 </Text>
               ) : null}
             </View>
@@ -250,20 +324,26 @@ export function TermsGate({
       </ScrollView>
 
       <StickyFooter>
-        {stuck ? <ErrorText testID="terms-stuck">Not sent yet. Check your connection and try again.</ErrorText> : null}
-        <Button
-          title={fill(ACCEPT_SCREEN.button)}
-          onPress={accept}
-          disabled={!all}
-          loading={busy}
-          accessibilityLabel={
-            all ? undefined : `${fill(ACCEPT_SCREEN.button)}. Tick all ${ACCEPT_SCREEN.checks.length} boxes first.`
-          }
-          testID="terms-accept"
-        />
+        {stuck ? <ErrorText testID="terms-stuck">{t('legal.chrome.gate.stuck')}</ErrorText> : null}
+        <Lang lang={short.english ? short.lang : null}>
+          <Button
+            title={button}
+            onPress={accept}
+            disabled={!all}
+            loading={busy}
+            accessibilityLabel={
+              all
+                ? undefined
+                : short.english
+                  ? t('legal.chrome.gate.acceptLabelQuoting', { button: english, count: boxes })
+                  : t('legal.chrome.gate.acceptLabel', { count: boxes })
+            }
+            testID="terms-accept"
+          />
+        </Lang>
         {all ? null : (
           <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} testID="terms-ticked">
-            {ticked} of {ACCEPT_SCREEN.checks.length} ticked
+            {t('legal.chrome.gate.ticked', { ticked, total: boxes })}
           </Text>
         )}
       </StickyFooter>
@@ -273,11 +353,17 @@ export function TermsGate({
   );
 }
 
+// The button in English, marked as English, while the short texts show in English; else the button as it is.
+function Lang({ lang, children }: PropsWithChildren<{ lang: ShortTexts['lang'] | null }>) {
+  return lang ? <View {...lang}>{children}</View> : children;
+}
+
 // A tick box and its words: the whole row is the target. Ticked is drawn in the text colour, like
-// every selected control (never orange).
+// every selected control (never orange). `lang`: the language of the words, when it isn't the app's.
 function CheckRow({
   id,
   label,
+  lang,
   hint,
   checked,
   onToggle,
@@ -285,6 +371,7 @@ function CheckRow({
 }: {
   id: CheckId;
   label: string;
+  lang?: ShortTexts['lang'];
   // What a tap does first, when it doesn't tick the box yet.
   hint?: string;
   checked: boolean;
@@ -312,7 +399,7 @@ function CheckRow({
         {checked ? <Ionicons name="checkmark" size={16} color={Colors.background} /> : null}
       </View>
       <View style={[styles.checkText, !last && styles.checkLine]}>
-        <Text variant="callout" style={{ ...fontOf('textMedium') }}>
+        <Text variant="callout" style={{ ...fontOf('textMedium') }} {...lang}>
           {label}
         </Text>
         {hint ? (

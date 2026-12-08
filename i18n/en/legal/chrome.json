@@ -1,0 +1,428 @@
+{
+  "doc.terms": {
+    "text": "Terms of Service",
+    "note": "The name of the Terms of Service, in lists of documents and over the document. The document itself stays in English: this is its name in the app’s language.",
+    "fit": "header"
+  },
+  "doc.health": {
+    "text": "Health and Safety Notice",
+    "note": "The name of the Health and Safety Notice, in lists of documents and over the document. The document itself stays in English.",
+    "fit": "header"
+  },
+  "doc.community": {
+    "text": "Community Rules",
+    "note": "The name of the Community Rules, in lists of documents and over the document. The document itself stays in English.",
+    "fit": "header"
+  },
+  "doc.privacy": {
+    "text": "Privacy Policy",
+    "note": "The name of the Privacy Policy, in lists of documents and over the document. The document itself stays in English.",
+    "fit": "header"
+  },
+  "doc.read.terms": {
+    "text": "Read the Terms of Service",
+    "note": "What a screen reader says for a row that opens the Terms of Service. Use the same name as legal.chrome.doc.terms.",
+    "fit": "body"
+  },
+  "doc.read.health": {
+    "text": "Read the Health and Safety Notice",
+    "note": "What a screen reader says for a row that opens the Health and Safety Notice. Use the same name as legal.chrome.doc.health.",
+    "fit": "body"
+  },
+  "doc.read.community": {
+    "text": "Read the Community Rules",
+    "note": "What a screen reader says for a row that opens the Community Rules. Use the same name as legal.chrome.doc.community.",
+    "fit": "body"
+  },
+  "doc.read.privacy": {
+    "text": "Read the Privacy Policy",
+    "note": "What a screen reader says for a row that opens the Privacy Policy. Use the same name as legal.chrome.doc.privacy.",
+    "fit": "body"
+  },
+  "reader.back.terms": {
+    "text": "Back to the Terms of Service",
+    "note": "What a screen reader says for the back arrow of the document reader, after a link inside the Terms of Service opened another document.",
+    "fit": "body"
+  },
+  "reader.back.health": {
+    "text": "Back to the Health and Safety Notice",
+    "note": "What a screen reader says for the back arrow of the document reader, after a link inside the Health and Safety Notice opened another document.",
+    "fit": "body"
+  },
+  "reader.back.community": {
+    "text": "Back to the Community Rules",
+    "note": "What a screen reader says for the back arrow of the document reader, after a link inside the Community Rules opened another document.",
+    "fit": "body"
+  },
+  "reader.back.privacy": {
+    "text": "Back to the Privacy Policy",
+    "note": "What a screen reader says for the back arrow of the document reader, after a link inside the Privacy Policy opened another document.",
+    "fit": "body"
+  },
+  "reader.close": {
+    "text": "Close",
+    "note": "What a screen reader says for the close button of the document reader.",
+    "fit": "button"
+  },
+  "inEnglish": {
+    "text": "This document is in English. The English text is the agreement.",
+    "note": "Above a legal document (Terms of Service, Health and Safety Notice, Community Rules, Privacy Policy) when the app is in another language: the document is shown in English, which is what people agree to.",
+    "fit": "body"
+  },
+  "important": {
+    "text": "Important",
+    "note": "The label of a highlighted box in a legal document or on the acceptance screen: terms the law requires to stand out (limits on what Voltrix is responsible for, risks a person accepts).",
+    "fit": "row"
+  },
+  "contactSoon": {
+    "text": "Voltrix is in private testing. Contact details will be shown here before public launch.",
+    "note": "In a legal document, where Voltrix’s email address and phone number will be shown: they are not filled in yet.",
+    "fit": "body"
+  },
+  "business.title": {
+    "text": "Business details",
+    "note": "Heading of the card with the company’s details (name, registration number, address, contacts) at the top of the Terms of Service and the Privacy Policy.",
+    "fit": "row"
+  },
+  "business.name": {
+    "text": "Name",
+    "note": "Label of the company’s registered name in the Business details card.",
+    "fit": "row"
+  },
+  "business.registration": {
+    "text": "Registration number",
+    "note": "Label of the company’s registration number in the Business details card.",
+    "fit": "row"
+  },
+  "business.address": {
+    "text": "Address",
+    "note": "Label of the company’s registered address in the Business details card.",
+    "fit": "row"
+  },
+  "business.email": {
+    "text": "Email",
+    "note": "Label of the company’s email address in the Business details card.",
+    "fit": "row"
+  },
+  "business.phone": {
+    "text": "Phone",
+    "note": "Label of the company’s phone number in the Business details card.",
+    "fit": "row"
+  },
+  "business.website": {
+    "text": "Website",
+    "note": "Label of the company’s website in the Business details card.",
+    "fit": "row"
+  },
+  "business.officer": {
+    "text": "Information Officer",
+    "note": "Label of the person responsible for personal information under South Africa’s POPIA, in the Business details card. Use the usual name for this role, or say what it is.",
+    "fit": "row"
+  },
+  "business.contactSoon": {
+    "text": "Voltrix is in private testing. Our contact details will be shown here before public launch.",
+    "note": "In the Business details card while the company’s email address is not filled in yet.",
+    "fit": "body"
+  },
+  "business.allSoon": {
+    "text": "Voltrix is in private testing. Our business and contact details will be shown here before public launch.",
+    "note": "In the Business details card while the company’s name or address is not filled in yet.",
+    "fit": "body"
+  },
+  "version": {
+    "text": "Version {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}",
+    "note": "Under a legal document’s introduction and at the top of the acceptance screen: which version of the documents this is. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "fit": "body",
+    "args": {
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
+    }
+  },
+  "part.label": {
+    "text": "Part {letter}",
+    "note": "Above the name of a part of the Terms of Service (“Part A”), and under it in the list of parts. {letter} is the part’s letter in the English document.",
+    "fit": "row",
+    "args": {
+      "letter": "ltr"
+    }
+  },
+  "part.sections": {
+    "text": "Part {letter} · sections {first} to {last}",
+    "note": "Under the name of a part of the Terms of Service in the list of parts: its letter, and the numbers of its first and last sections (“Part A · sections 1 to 20”), as the English document numbers them.",
+    "fit": "row",
+    "args": {
+      "letter": "ltr",
+      "first": "ltr",
+      "last": "ltr"
+    }
+  },
+  "part.go": {
+    "text": "Go to Part {letter}, {name}",
+    "note": "What a screen reader says for a row in the list of parts of the Terms of Service. {name} is the part’s name in the English document (“For everyone”).",
+    "fit": "body",
+    "args": {
+      "letter": "ltr",
+      "name": "text"
+    }
+  },
+  "gate.overdue": {
+    "text": "You agreed on this phone more than a day ago, but it hasn’t reached us yet. Connect to the internet, then tick the boxes and tap {@legal.short.accept.button}.",
+    "note": "At the top of the acceptance screen when the person accepted on this phone more than a day ago and it never reached the server. It names the button at the foot of the screen.",
+    "fit": "body"
+  },
+  "gate.overdueQuoting": {
+    "text": "You agreed on this phone more than a day ago, but it hasn’t reached us yet. Connect to the internet, then tick the boxes and tap {button}.",
+    "note": "The same as legal.chrome.gate.overdue, while the acceptance screen shows its texts in English: {button} is the English label of the button at the foot of the screen (“Agree and continue”).",
+    "fit": "body",
+    "args": {
+      "button": "ltr"
+    }
+  },
+  "gate.changedFrom": {
+    "text": "In effect from {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}.",
+    "note": "At the end of the card that says what changed in the Terms: when this version takes effect. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "fit": "body",
+    "args": {
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
+    }
+  },
+  "gate.importantTitle": {
+    "text": "Read this before you accept",
+    "note": "Heading of the highlighted box on the acceptance screen: the limits on what Voltrix is responsible for and the risks the person accepts.",
+    "fit": "header"
+  },
+  "gate.readInFull": {
+    "text": "Read in full",
+    "note": "Heading of the list of documents on the acceptance screen: each row opens one of them.",
+    "fit": "row"
+  },
+  "gate.toContinue": {
+    "text": "To continue",
+    "note": "Heading of the tick boxes on the acceptance screen.",
+    "fit": "row"
+  },
+  "gate.healthHint": {
+    "text": "Tap to read the Notice. Closing it ticks this box.",
+    "note": "Under the tick box about the Health and Safety Notice until the person has opened the Notice: tapping the box opens it, and closing it ticks the box.",
+    "fit": "body"
+  },
+  "gate.yourAccount": {
+    "text": "Your account",
+    "note": "Heading of the links to sign out and to delete the account, at the end of the acceptance screen.",
+    "fit": "row"
+  },
+  "gate.deleteInCoach": {
+    "text": "To delete your account, use Voltrix Coach.",
+    "note": "At the end of the acceptance screen in Voltrix when the person has a trainer’s account: Voltrix Coach deletes it. Voltrix Coach is a name: keep it.",
+    "fit": "body"
+  },
+  "gate.deleteInVoltrix": {
+    "text": "To delete your account, use Voltrix.",
+    "note": "At the end of the acceptance screen in Voltrix Coach when the person has a client’s account: Voltrix deletes it. Voltrix is a name: keep it.",
+    "fit": "body"
+  },
+  "gate.stuck": {
+    "text": "Not sent yet. Check your connection and try again.",
+    "note": "Over the button of the acceptance screen when accepting could not reach the server.",
+    "fit": "body"
+  },
+  "gate.acceptLabel": {
+    "text": "{@legal.short.accept.button}. Tick all {count, plural, one {# box} other {# boxes}} first.",
+    "note": "What a screen reader says for the button of the acceptance screen while some boxes are not ticked yet: its label, then what to do.",
+    "fit": "body"
+  },
+  "gate.acceptLabelQuoting": {
+    "text": "{button}. Tick all {count, plural, one {# box} other {# boxes}} first.",
+    "note": "The same as legal.chrome.gate.acceptLabel, while the acceptance screen shows its texts in English: {button} is the English label of the button (“Agree and continue”).",
+    "fit": "body",
+    "args": {
+      "button": "ltr"
+    }
+  },
+  "gate.ticked": {
+    "text": "{ticked, plural, one {# of {total, number} ticked} other {# of {total, number} ticked}}",
+    "note": "Under the button of the acceptance screen: how many of the tick boxes are ticked (“1 of 3 ticked”).",
+    "fit": "body"
+  },
+  "account.notYours": {
+    "text": "Not your account?",
+    "note": "Before the link that signs out, on the acceptance screen and the update screen.",
+    "fit": "body"
+  },
+  "account.signOut": {
+    "text": "Sign out",
+    "note": "The link that signs out, after “Not your account?”. The space between the words is one that never breaks a line.",
+    "fit": "button"
+  },
+  "short.shownInEnglish": {
+    "text": "Shown in English until a native speaker has checked the translation.",
+    "note": "Above the texts of the acceptance screen, or the short version of the Community Rules, while they are shown in English: their translation has not been checked by a native speaker yet.",
+    "fit": "body"
+  },
+  "short.summary": {
+    "text": "A summary in this language. The English text is the agreement.",
+    "note": "Above the translated texts of the acceptance screen, or the short version of the Community Rules: they are a summary, and the English is what people agree to. Name your language instead of “this language” (“A summary in isiZulu.”).",
+    "fit": "body"
+  },
+  "short.englishShown": {
+    "text": "The English text is the agreement.",
+    "note": "Above the texts of the acceptance screen, or the short version of the Community Rules, after the person chose to see them in English.",
+    "fit": "body"
+  },
+  "short.showEnglish": {
+    "text": "Show the English",
+    "note": "A link under the summary note: shows the texts in English instead of the translation.",
+    "fit": "button"
+  },
+  "short.showSummary": {
+    "text": "Show the summary",
+    "note": "A link that shows the translated summary again after the English.",
+    "fit": "button"
+  },
+  "notes.acceptedAtSignUp": {
+    "text": "You accepted the Terms, the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}. <link>Read them again</link>",
+    "note": "On the sign-up form, after the acceptance screen. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”. <link> opens the Terms of Service.",
+    "fit": "body",
+    "args": {
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
+    }
+  },
+  "notes.accepted": {
+    "text": "You accepted the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}} on {day, date, full}.",
+    "note": "In Settings › Help: which version of the documents the person accepted, and the day they accepted it ({day}). {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "fit": "body",
+    "args": {
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
+    }
+  },
+  "notes.acceptedEarly": {
+    "text": "You accepted the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}} on {day, date, full}. It’s saved on this phone and added to your account once that version takes effect.",
+    "note": "In Settings › Help when the version the person accepted takes effect later: it waits on the phone until then. {day} is the day they accepted it. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "fit": "body",
+    "args": {
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
+    }
+  },
+  "notes.acceptedWaiting": {
+    "text": "You accepted the version of {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}} on {day, date, full}. It’s saved on this phone and added to your account the next time you’re online.",
+    "note": "In Settings › Help when what the person accepted has not reached the server yet: it waits on the phone for a connection. {day} is the day they accepted it. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "fit": "body",
+    "args": {
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr"
+    }
+  },
+  "update.title": {
+    "text": "Please update {app} to continue",
+    "note": "Heading of the screen shown when the Terms are newer than this version of the app. {app} is the app’s name, Voltrix or Voltrix Coach.",
+    "fit": "header",
+    "args": {
+      "app": "ltr"
+    }
+  },
+  "update.intro": {
+    "text": "Our Terms were updated on {lettered, select, yes {{version, date, full} ({letter})} other {{version, date, full}}}. This version of {app} can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.",
+    "note": "Under the heading of the update screen. {app} is the app’s name, Voltrix or Voltrix Coach. {version} is the day that version of the documents took effect (“Tuesday 13 October 2026”). {lettered} is yes for a second version on the same day, which its {letter} (b, c…) tells apart: “Tuesday 13 October 2026 (b)”.",
+    "fit": "body",
+    "args": {
+      "lettered": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "letter": "ltr",
+      "app": "ltr"
+    }
+  },
+  "update.reload": {
+    "text": "Reload",
+    "note": "The button of the update screen on the web: loads the newest version of the page.",
+    "fit": "button"
+  },
+  "update.checkAgain": {
+    "text": "Check again",
+    "note": "The button of the update screen on an iPhone: asks the server again which version of the Terms is current.",
+    "fit": "button"
+  },
+  "update.openPlay": {
+    "text": "Open Google Play",
+    "note": "The button of the update screen on Android when the app came from Google Play.",
+    "fit": "button"
+  },
+  "update.download": {
+    "text": "Download the update",
+    "note": "The button of the update screen on Android when the app was installed from a download.",
+    "fit": "button"
+  },
+  "update.playNote": {
+    "text": "Google Play opens at {app}. Tap Update there, then open {app} again.",
+    "note": "Under the button that opens Google Play. “Update” is Google Play’s own button: use the word Google Play shows in your language.",
+    "fit": "body",
+    "args": {
+      "app": "ltr"
+    }
+  },
+  "update.downloadNote": {
+    "text": "The download opens in your browser. Open the file when it has finished, then tap Update.",
+    "note": "Under the button that downloads the update on Android. “Update” is the button Android shows to install it: use the word Android shows in your language.",
+    "fit": "body"
+  },
+  "update.iosNote": {
+    "text": "Install the latest version of {app} the way you installed this one, then open it again.",
+    "note": "Under the button of the update screen on an iPhone. {app} is the app’s name.",
+    "fit": "body",
+    "args": {
+      "app": "ltr"
+    }
+  },
+  "update.stillOld": {
+    "text": "This is still the version before the update.",
+    "note": "After “Check again” on an iPhone, when the app is still the old version.",
+    "fit": "body"
+  },
+  "privacy.otherDocs": {
+    "text": "Our other documents",
+    "note": "Heading of the list at the end of the Privacy Policy that opens the other documents.",
+    "fit": "header"
+  },
+  "rules.readFull": {
+    "text": "Read the full Community Rules",
+    "note": "A link under the short version of the Community Rules, before someone’s first story or reel: opens the full Rules.",
+    "fit": "button"
+  }
+}

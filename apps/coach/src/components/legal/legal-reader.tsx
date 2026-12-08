@@ -2,16 +2,33 @@ import { useState } from 'react';
 import { Modal, Platform, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { legalDoc, LegalDocument } from '@/components/legal/legal-document';
+import { EnglishDocument, LegalDocument, privacyWords } from '@/components/legal/legal-document';
 import type { LegalDoc } from '@/components/legal/legal-content';
 import { PrivacyPolicy } from '@/components/privacy-policy';
 import { IconButton, Text } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
 
 export type ReaderDoc = LegalDoc['id'] | 'privacy';
 
+// The documents' names in the app language (the documents themselves stay English, design-worldwide 8.1).
+const NAMES = {
+  terms: 'legal.chrome.doc.terms',
+  health: 'legal.chrome.doc.health',
+  community: 'legal.chrome.doc.community',
+  privacy: 'legal.chrome.doc.privacy',
+} as const satisfies Record<ReaderDoc, Key>;
+
+// What the back arrow says after a link inside a document opened another one.
+const BACK = {
+  terms: 'legal.chrome.reader.back.terms',
+  health: 'legal.chrome.reader.back.health',
+  community: 'legal.chrome.reader.back.community',
+  privacy: 'legal.chrome.reader.back.privacy',
+} as const satisfies Record<ReaderDoc, Key>;
+
 export function readerTitle(doc: ReaderDoc) {
-  return doc === 'privacy' ? 'Privacy Policy' : legalDoc(doc).title;
+  return t(NAMES[doc]);
 }
 
 // A full document over the screen, for places outside Settings (the acceptance screen, sign-up and
@@ -56,7 +73,7 @@ export function LegalReader({
               {moved ? (
                 <IconButton
                   icon="chevron-back"
-                  label={`Back to the ${readerTitle(asked ?? 'privacy')}`}
+                  label={t(BACK[asked ?? 'privacy'])}
                   onPress={() => setMoved(null)}
                   testID="legal-reader-back"
                 />
@@ -66,11 +83,16 @@ export function LegalReader({
               {readerTitle(doc)}
             </Text>
             <View style={styles.side}>
-              <IconButton icon="close" label="Close" onPress={close} testID="legal-reader-close" />
+              <IconButton
+                icon="close"
+                label={t('legal.chrome.reader.close')}
+                onPress={close}
+                testID="legal-reader-close"
+              />
             </View>
           </View>
           {doc === 'privacy' ? (
-            <PrivacyPolicy onOpenDoc={setMoved} />
+            <PrivacyPolicy onOpenDoc={setMoved} words={privacyWords()} document={EnglishDocument} />
           ) : (
             <LegalDocument key={doc} doc={doc} section={moved ? undefined : section} />
           )}

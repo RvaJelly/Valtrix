@@ -4,35 +4,35 @@ import { View } from 'react-native';
 import { LegalReader } from '@/components/legal/legal-reader';
 import { Text } from '@/components/ui';
 import { Colors, fontOf, Spacing } from '@/constants/theme';
-import { dayMonth } from '@/lib/format';
+import { T, t } from '@/i18n';
 import { Ionicons } from '@/lib/ionicons';
-import { useTerms, versionDate } from '@/lib/terms';
-
-// '11 October 2026'.
-export function fullDate(d: Date) {
-  return `${dayMonth(d)} ${d.getFullYear()}`;
-}
-
-// A date that never breaks across two lines.
-const keep = (date: string) => date.replace(/ /g, '\u00A0');
+import { useTerms, versionArgs } from '@/lib/terms';
 
 // On the sign-up form, after its Terms screen: the ticks go with this sign-up, so one quiet line and a
-// way to read them again. The same file in both apps.
+// way to read them again. The same file in both apps. The messages format the version's day and the day accepted
+// themselves (fmt(), the format locale's full date).
 export function TermsAcceptedLine({ version }: { version: string }) {
   const [open, setOpen] = useState(false);
   return (
     <View style={{ flexDirection: 'row', gap: Spacing.two, alignItems: 'flex-start' }} testID="terms-accepted-line">
       <Ionicons name="checkmark-circle-outline" size={16} color={Colors.textSecondary} style={{ marginTop: 1 }} />
       <Text variant="footnote" tone="secondary" style={{ flex: 1 }}>
-        You accepted the Terms, the version of {keep(versionDate(version))}.{' '}
-        <Text
-          tone="primary"
-          accessibilityRole="link"
-          onPress={() => setOpen(true)}
-          testID="terms-read-again"
-          style={{ ...fontOf('textMedium'), textDecorationLine: 'underline' }}>
-          Read them again
-        </Text>
+        <T
+          k="legal.chrome.notes.acceptedAtSignUp"
+          args={versionArgs(version)}
+          tags={{
+            link: (words) => (
+              <Text
+                tone="primary"
+                accessibilityRole="link"
+                onPress={() => setOpen(true)}
+                testID="terms-read-again"
+                style={{ ...fontOf('textMedium'), textDecorationLine: 'underline' }}>
+                {words}
+              </Text>
+            ),
+          }}
+        />
       </Text>
       <LegalReader doc={open ? 'terms' : null} onClose={() => setOpen(false)} />
     </View>
@@ -43,14 +43,14 @@ export function TermsAcceptedLine({ version }: { version: string }) {
 export function TermsAcceptedNote() {
   const { accepted } = useTerms();
   if (!accepted) return null;
+  const args = { ...versionArgs(accepted.version), day: accepted.at };
   return (
     <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} testID="terms-accepted-note">
-      You accepted the version of {keep(versionDate(accepted.version))} on {keep(fullDate(accepted.at))}.
       {accepted.recorded
-        ? ''
+        ? t('legal.chrome.notes.accepted', args)
         : accepted.early
-          ? ' It’s saved on this phone and added to your account once that version takes effect.'
-          : ' It’s saved on this phone and added to your account the next time you’re online.'}
+          ? t('legal.chrome.notes.acceptedEarly', args)
+          : t('legal.chrome.notes.acceptedWaiting', args)}
     </Text>
   );
 }

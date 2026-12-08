@@ -1,0 +1,210 @@
+{
+  "accept.title": {
+    "text": "Before you start",
+    "note": "Heading of the acceptance screen (shown before someone creates an account, and when the Terms change). Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "header"
+  },
+  "accept.lead": {
+    "text": "The key points of our terms, in plain words. Tap a document to read it in full.",
+    "note": "Under the heading of the acceptance screen. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.point1.title": {
+    "text": "Software, not medical advice",
+    "note": "Title of key point 1 of 4 on the acceptance screen: what matters most in the Terms. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "row"
+  },
+  "accept.point1.body": {
+    "text": "Nothing Voltrix itself provides is medical or dietary advice. Training and nutrition advice comes from the trainer.",
+    "note": "Key point 1 of 4 on the acceptance screen, under its title “Software, not medical advice”. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.point2.title": {
+    "text": "Trainers run their own businesses",
+    "note": "Title of key point 2 of 4 on the acceptance screen: what matters most in the Terms. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "row"
+  },
+  "accept.point2.body": {
+    "text": "They’re responsible for their own sessions, advice and insurance. Unless you see a Verified badge, we haven’t checked them. Clients pay them directly.",
+    "note": "Key point 2 of 4 on the acceptance screen, under its title “Trainers run their own businesses”. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.point3.title": {
+    "text": "You choose what you share",
+    "note": "Title of key point 3 of 4 on the acceptance screen: what matters most in the Terms. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "row"
+  },
+  "accept.point3.body": {
+    "text": "Stories and reels are seen by everyone on Voltrix. In the apps, what a client logs is seen only by them, and by their trainers while they train together.",
+    "note": "Key point 3 of 4 on the acceptance screen, under its title “You choose what you share”. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.point4.title": {
+    "text": "Rules that keep everyone safe",
+    "note": "Title of key point 4 of 4 on the acceptance screen: what matters most in the Terms. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "row"
+  },
+  "accept.point4.body": {
+    "text": "We may remove anything that breaks our rules, and warn, suspend or close accounts. We can block the phones, email addresses and numbers a suspended account used.",
+    "note": "Key point 4 of 4 on the acceptance screen, under its title “Rules that keep everyone safe”. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.important1": {
+    "text": "Exercise and diet changes can cause injury, illness and, rarely, a heart attack, stroke or death. Stop and get help if you feel chest pain, faintness or severe breathlessness.",
+    "note": "Point 1 of 6 in the highlighted box “Read this before you accept” on the acceptance screen: a limit on what Voltrix is responsible for, a risk the person accepts or a cost they cover, which the law requires to stand out. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.important2": {
+    "text": "Even if we were careless, we aren’t responsible for a trainer’s sessions or advice, what other users post or do, exercise you choose to do, or wrong food data from others.",
+    "note": "Point 2 of 6 in the highlighted box “Read this before you accept” on the acceptance screen: a limit on what Voltrix is responsible for, a risk the person accepts or a cost they cover, which the law requires to stand out. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.important3": {
+    "text": "For other loss we cause, even by carelessness, we don’t pay lost profits or income, and we pay at most R1,000 or what you paid us in the past 12 months, if that is more.",
+    "note": "Point 3 of 6 in the highlighted box “Read this before you accept” on the acceptance screen: a limit on what Voltrix is responsible for, a risk the person accepts or a cost they cover, which the law requires to stand out. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.important4": {
+    "text": "These limits never cover death or injury we cause, gross negligence (extreme carelessness), fraud, or rights the law says can’t be taken away.",
+    "note": "Point 4 of 6 in the highlighted box “Read this before you accept” on the acceptance screen: a limit on what Voltrix is responsible for, a risk the person accepts or a cost they cover, which the law requires to stand out. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.important5": {
+    "text": "If something you post, or something unlawful you do, leads to a claim against us, you pay back the part of the loss you caused.",
+    "note": "Point 5 of 6 in the highlighted box “Read this before you accept” on the acceptance screen: a limit on what Voltrix is responsible for, a risk the person accepts or a cost they cover, which the law requires to stand out. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.important6": {
+    "text": "Trainers: you run your own business, and you’re responsible for your clients’ safety, their information under POPIA and your insurance. You cover claims about your services in the same way.",
+    "note": "Point 6 of 6 in the highlighted box “Read this before you accept” on the acceptance screen: a limit on what Voltrix is responsible for, a risk the person accepts or a cost they cover, which the law requires to stand out. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.check.age": {
+    "text": "I’m 18 or older, and I’ll be truthful about myself and my health.",
+    "note": "A tick box on the acceptance screen, in the person's own words: they agree about their age and honesty by ticking it. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.check.terms": {
+    "text": "I agree to the Terms of Service and the Community Rules, including the box above.",
+    "note": "A tick box on the acceptance screen, in the person's own words: they agree about the Terms and the Community Rules by ticking it. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.check.health": {
+    "text": "I’ve read the Health and Safety Notice. I understand exercise and diet changes can cause injury, illness and, rarely, death, and I accept their normal risks.",
+    "note": "A tick box on the acceptance screen, in the person's own words: they agree about the Health and Safety Notice by ticking it. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "accept.button": {
+    "text": "Agree and continue",
+    "note": "The button at the foot of the acceptance screen that accepts the Terms once every box is ticked. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "button"
+  },
+  "accept.declineNote": {
+    "text": "You need to agree to use {app}. You’re free to leave at any time.",
+    "note": "Under the tick boxes of the acceptance screen. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing. {app} is the name of the app: Voltrix or Voltrix Coach.",
+    "fit": "body",
+    "args": {
+      "app": "ltr"
+    }
+  },
+  "whatsChanged.title": {
+    "text": "We’ve updated our terms",
+    "note": "Heading of the card at the top of the acceptance screen for someone who accepted an earlier version: what changed in this version. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "header"
+  },
+  "whatsChanged.point1": {
+    "text": "Voltrix is now run by a company, the one in Business details at the top of the Terms. It takes on everything we promised you.",
+    "note": "Point 1 of 4 in the card at the top of the acceptance screen for someone who accepted an earlier version (“We’ve updated our terms”). Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "whatsChanged.point2": {
+    "text": "Keeping Voltrix safe: you can report people too, and we can warn, suspend or close accounts and block the phones, email addresses and numbers they used. For this, we keep a coded id for each phone you use Voltrix on.",
+    "note": "Point 2 of 4 in the card at the top of the acceptance screen for someone who accepted an earlier version (“We’ve updated our terms”). Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "whatsChanged.point3": {
+    "text": "Phone notifications, if you turn them on, and what they may show.",
+    "note": "Point 3 of 4 in the card at the top of the acceptance screen for someone who accepted an earlier version (“We’ve updated our terms”). Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "whatsChanged.point4": {
+    "text": "Ghost mode for trainers, trainers’ free and booked times, and the Verified badge.",
+    "note": "Point 4 of 4 in the card at the top of the acceptance screen for someone who accepted an earlier version (“We’ve updated our terms”). Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "subscription.trialStart": {
+    "text": "Your 14-day free trial starts when you tap to start it. No card is needed.",
+    "note": "Line 1 of 6 on the Subscribe screen of Voltrix Coach: the subscription terms (Part B of the Terms of Service) in short. Shown only to a trainer starting their free trial. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "subscription.freeUntilPayments": {
+    "text": "Until card payments open, Voltrix Coach is free. When 14 days end, you can start 14 more yourself.",
+    "note": "Line 2 of 6 on the Subscribe screen of Voltrix Coach: the subscription terms (Part B of the Terms of Service) in short. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "subscription.noAutomaticCharge": {
+    "text": "Nothing is ever charged automatically. Before any charge, we’ll show you the price and ask you to agree.",
+    "note": "Line 3 of 6 on the Subscribe screen of Voltrix Coach: the subscription terms (Part B of the Terms of Service) in short. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "subscription.cancel": {
+    "text": "No minimum term and no cancellation fee, once you subscribe.",
+    "note": "Line 4 of 6 on the Subscribe screen of Voltrix Coach: the subscription terms (Part B of the Terms of Service) in short. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "subscription.noCommission": {
+    "text": "We never take money from your clients or charge commission.",
+    "note": "Line 5 of 6 on the Subscribe screen of Voltrix Coach: the subscription terms (Part B of the Terms of Service) in short. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "subscription.agreePartB": {
+    "text": "By starting your free trial, you agree to Part B of our Terms of Service, about the subscription.",
+    "note": "Line 6 of 6 on the Subscribe screen of Voltrix Coach: the subscription terms (Part B of the Terms of Service) in short. Shown only to a trainer starting their free trial. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "community.rule1": {
+    "text": "You must be 18 or older. Nothing sexual involving anyone under 18, ever.",
+    "note": "Rule 1 of 8 in the short version of the Community Rules, shown before someone’s first story or reel, with the full Community Rules one tap away. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "community.rule2": {
+    "text": "No nudity or sexual content.",
+    "note": "Rule 2 of 8 in the short version of the Community Rules, shown before someone’s first story or reel, with the full Community Rules one tap away. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "community.rule3": {
+    "text": "No threats, violence, hate, bullying or harassment.",
+    "note": "Rule 3 of 8 in the short version of the Community Rules, shown before someone’s first story or reel, with the full Community Rules one tap away. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "community.rule4": {
+    "text": "Ask before you show, record or share anyone.",
+    "note": "Rule 4 of 8 in the short version of the Community Rules, shown before someone’s first story or reel, with the full Community Rules one tap away. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "community.rule5": {
+    "text": "Only post what you own or are allowed to use.",
+    "note": "Rule 5 of 8 in the short version of the Community Rules, shown before someone’s first story or reel, with the full Community Rules one tap away. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "community.rule6": {
+    "text": "No dangerous challenges, self-harm content, harmful diets or banned substances.",
+    "note": "Rule 6 of 8 in the short version of the Community Rules, shown before someone’s first story or reel, with the full Community Rules one tap away. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "community.rule7": {
+    "text": "Be honest about yourself and others. No scams or spam.",
+    "note": "Rule 7 of 8 in the short version of the Community Rules, shown before someone’s first story or reel, with the full Community Rules one tap away. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "community.rule8": {
+    "text": "Report anything that doesn’t belong, and block anyone you don’t want to see.",
+    "note": "Rule 8 of 8 in the short version of the Community Rules, shown before someone’s first story or reel, with the full Community Rules one tap away. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  },
+  "community.line": {
+    "text": "We have zero tolerance for objectionable content and abusive users. We remove content that breaks these rules, and people who break them seriously or repeatedly lose their account.",
+    "note": "Under the short version of the Community Rules, shown before someone’s first story or reel, with the full Community Rules one tap away. Legal text: a summary of the binding English, shown with the English one tap away. Keep the meaning exact; add or leave out nothing.",
+    "fit": "body"
+  }
+}

@@ -2,6 +2,8 @@
 // Builds the legal text from scripts/legal/content (the Terms, the Health and Safety Notice, the Community Rules,
 // the Privacy Policy and the acceptance screen): both apps' legal-content.ts (the same bytes in each) and the
 // attorney's copy in scripts/legal/out. Needs Node 22.18 or newer, and npx (or LEGAL_PRETTIER) for prettier.
+// Beside them, the short texts as an English catalogue for translators, i18n/en/legal/short.json (lib/short.mjs),
+// reported on its own line.
 //
 //   node scripts/legal/build.mjs            write every file
 //   node scripts/legal/build.mjs --check    change nothing; exit 1 if any file differs from a fresh build
@@ -11,6 +13,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 import { APP_FILES, generate, readExisting, REPO_ROOT } from './lib/generate.mjs';
+import { buildShort, SHORT_FILE } from './lib/short.mjs';
 
 const USAGE = 'usage: node scripts/legal/build.mjs [--check] [--root <folder>]';
 
@@ -61,6 +64,8 @@ async function main() {
   }
   const { files, model } = await generate();
   const { TERMS_VERSION, TERMS_UPDATED } = model.json;
+  const short = buildShort(model.json);
+  const shortCount = Object.keys(JSON.parse(short)).length;
 
   if (opts.check) {
     const differ = [];
@@ -69,9 +74,20 @@ async function main() {
       if (existing !== text) differ.push(...describeDifference(path, existing, text));
     }
     const count = differ.filter((l) => !l.startsWith('    ')).length;
+    const shortExisting = readExisting(opts.root, SHORT_FILE);
+    const shortFresh = shortExisting === short;
+    if (shortFresh) console.log(`Short legal texts: ${SHORT_FILE} matches a fresh build (${shortCount} texts).`);
+    else {
+      console.log(`Short legal texts: ${SHORT_FILE} differs from a fresh build:`);
+      console.log(describeDifference(SHORT_FILE, shortExisting, short).join('\n'));
+      console.log(
+        `To fix: run node scripts/legal/build.mjs and commit ${SHORT_FILE}. It is written from scripts/legal/content ` +
+          '(lib/short.mjs), never by hand.',
+      );
+    }
     if (!count) {
       console.log(`Legal text: all ${files.size} files match a fresh build (version ${TERMS_VERSION}).`);
-      return 0;
+      return shortFresh ? 0 : 1;
     }
     console.log(`Legal text: ${count} of ${files.size} files differ from a fresh build of scripts/legal/content:`);
     console.log(differ.join('\n'));
@@ -103,6 +119,15 @@ async function main() {
     writeFileSync(join(opts.root, path), text);
     console.log(`  ${existing === null ? 'written' : 'updated'}    ${path}`);
   }
+  const shortExisting = readExisting(opts.root, SHORT_FILE);
+  if (shortExisting !== short) {
+    mkdirSync(dirname(join(opts.root, SHORT_FILE)), { recursive: true });
+    writeFileSync(join(opts.root, SHORT_FILE), short);
+  }
+  console.log(
+    `Short legal texts: ${shortExisting === short ? 'unchanged' : shortExisting === null ? 'written' : 'updated'} ` +
+      `${SHORT_FILE} (${shortCount} texts).`,
+  );
   const s = model.stats;
   const doc = (id, name) => {
     const d = s.docs.find((x) => x.id === id);

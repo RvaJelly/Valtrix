@@ -2,8 +2,10 @@
 -- 7.2, 7.4, 15.1; PLAN.md V1). push_render() against the golden answers recorded before the file
 -- (golden/push-render.json, made by golden/push-render.mjs from golden/push-render-scenario.sql): `data` byte for
 -- byte the same, the rest of each answer the same, and `i18n` added with the keys, the arguments and whose
--- language and formats they are; set_push_device_formats() and its refusals; calendar_feed_v2() beside
--- calendar_feed(); the grants; and the guard. Run by supabase/tests/run.mjs inside a transaction it rolls back.
+-- language and formats they are; each whole answer the one in golden/push-render-i18n.json, which send-push's
+-- tests (supabase/functions/send-push/localize.test.ts) word; set_push_device_formats() and its refusals;
+-- calendar_feed_v2() beside calendar_feed(); the grants; and the guard. Run by supabase/tests/run.mjs inside a
+-- transaction it rolls back.
 
 -- What a statement raised, as '<SQLSTATE>: <message>' (null when it raised nothing). Its effects are rolled back
 -- either way, like those of tests.throws().
@@ -30,10 +32,13 @@ $$;
 select m.sql as push_file from tests.migrations m where m.name = '20261203110000_release_c_push_calendar.sql' \gset
 select m.sql as round4_file from tests.migrations m where m.name = '20261012090000_round4_notifications.sql' \gset
 \set golden `cat supabase/tests/golden/push-render.json`
+\set golden_i18n `cat supabase/tests/golden/push-render-i18n.json`
 \set catalogue `cat i18n/en/server/push.json`
 create temp table golden as
   select g.ord::integer as ord, g.value ->> 'case' as name, g.value -> 'result' as result
     from jsonb_array_elements(:'golden'::jsonb) with ordinality g(value, ord);
+create temp table golden_i18n as
+  select g.value ->> 'case' as name, g.value -> 'result' as result from jsonb_array_elements(:'golden_i18n'::jsonb) g(value);
 create temp table catalogue as select k as key from jsonb_object_keys(:'catalogue'::jsonb) k;
 
 -- ---------------------------------------------------------------------------------------------------------
@@ -103,6 +108,9 @@ select tests.is((select array_agg(a.name order by a.ord) from pg_temp.answer a
                     and (jsonb_typeof(a.result -> 'i18n' -> 'message') <> 'array'
                          or (a.result -> 'i18n' -> 'subtitle' <> 'null'::jsonb) <> (a.result -> 'data' ? 'subtitle'))),
                 null::text[], 'every message has its key, and a subtitle has one exactly when the words have a subtitle');
+select tests.is((select array_agg(a.name order by a.ord) from pg_temp.answer a full join pg_temp.golden_i18n g on g.name = a.name
+                  where a.result is distinct from g.result),
+                null::text[], 'each whole answer is the one in golden/push-render-i18n.json, which send-push''s tests word');
 
 -- Each key is in i18n/en/server/push.json, with its arguments as a JSON object.
 select tests.is((select array_agg(distinct w ->> 0 order by w ->> 0) from pg_temp.answer a,

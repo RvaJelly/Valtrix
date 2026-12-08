@@ -273,9 +273,10 @@ select pg_temp.push_case('session.newMany', '3', 'session', null,
 select pg_temp.push_case('session.cancelledMany', '3', 'session', null,
                          '{"change": "cancelled_many", "client_id": "0b1c0000-0000-4000-8000-000000000001", "n": 3, "starts_at": "2099-01-04T06:15:00+02:00"}');
 select pg_temp.push_case('session.changedMany', '3', 'session', null,
-                         '{"change": "changed_many", "client_id": "0b1c0000-0000-4000-8000-000000000001", "n": 2, "starts_at": "2099-10-16T07:00:00+02:00"}');
+                         '{"change": "many", "client_id": "0b1c0000-0000-4000-8000-000000000001", "n": 2, "starts_at": "2099-10-16T07:00:00+02:00"}');
+-- A count of one under "many", which sessions_push() never sends (it sends one session by its own change).
 select pg_temp.push_case('session.changedOne', '3', 'session', null,
-                         '{"change": "changed_many", "client_id": "0b1c0000-0000-4000-8000-000000000001", "n": 1, "starts_at": "2099-10-16T07:00:00+02:00"}');
+                         '{"change": "many", "client_id": "0b1c0000-0000-4000-8000-000000000001", "n": 1, "starts_at": "2099-10-16T07:00:00+02:00"}');
 select pg_temp.push_case('session.new.noName', '3', 'session', '0b150000-0000-4000-8000-000000000005',
                          '{"change": "new", "client_id": "0b1c0000-0000-4000-8000-000000000002", "n": 1}');
 select pg_temp.push_case('session.series.noName', '3', 'session', null,

@@ -321,7 +321,8 @@ function FoodDetails({
 }
 
 // One food in a list, with its calories. On its own it is a small card; `grouped` makes it a row
-// of a Group (`last` drops its hairline).
+// of a Group (`last` drops its hairline). The line under the name is the app's own words about its calories (with the
+// brand before them), so it takes a second line where a language needs one (design-worldwide 6.4).
 export function FoodRow({
   food,
   onPress,
@@ -348,6 +349,7 @@ export function FoodRow({
           ? t('shared.food.row.subtitle', { brand: food.brand, ...calories })
           : t('shared.food.row.detail', calories)
       }
+      subtitleLines={2}
       leading={
         food.image ? (
           <Image source={{ uri: food.image }} style={styles.rowImage} contentFit="cover" accessibilityLabel="" />

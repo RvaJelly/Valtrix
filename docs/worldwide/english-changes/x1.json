@@ -2977,5 +2977,23 @@
     "after": "Now enter the code we sent to ⁦sipho@example.com⁩. It shows the change is really yours.",
     "why": "The code sent to the current address (components/change-email.tsx), one message with the address as an ltr argument. Only the invisible isolating marks are added (LRI U+2066 and PDI U+2069 around an email address, DESIGN 1.7): the same letters and the same pixels.",
     "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-sign-up-refused",
+    "key": "shared.account.withContact",
+    "before": "Voltrix can’t make an account with these details. If you think this is a mistake, email support@getvoltrix.app.",
+    "after": "⁨Voltrix can’t make an account with these details.⁩ If you think this is a mistake, email ⁦support@getvoltrix.app⁩.",
+    "why": "Sign up refused on a phone Voltrix has blocked (lib/account-status.tsx withContact), one message with the refusal as a text argument and the appeal address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-sign-up-refused",
+    "key": "shared.account.withContact",
+    "before": "Voltrix can’t make an account with these details. If you think this is a mistake, email support@getvoltrix.app.",
+    "after": "⁨Voltrix can’t make an account with these details.⁩ If you think this is a mistake, email ⁦support@getvoltrix.app⁩.",
+    "why": "Sign up refused on a phone Voltrix has blocked (lib/account-status.tsx withContact), one message with the refusal as a text argument and the appeal address as an ltr argument. Only the invisible isolating marks are added (FSI U+2068 and PDI U+2069 around a text argument, LRI U+2066 and PDI around an email address, DESIGN 1.7): the same letters and the same pixels.",
+    "kind": "change"
   }
 ]

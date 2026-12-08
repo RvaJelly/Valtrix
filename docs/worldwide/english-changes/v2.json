@@ -1,0 +1,92 @@
+[
+  {
+    "app": "server",
+    "screen": "",
+    "key": "server.email.signUp.older",
+    "before": "Using an older version of the app? Confirm your email here instead.",
+    "after": "Using an older version of the app? <link>Confirm your email here</link> instead.",
+    "why": "The sign-up email of the Send Email Hook (supabase/functions/send-email/handler.ts, in mode \"both\"): handler.ts built this sentence from its frame, \"Using an older version of the app? … instead.\", around the link's words for each kind of email (\"Confirm your email here\"). Now it is one message per kind, the link's words inside <link>. The same words; golden-english.json holds the English emails byte for byte. No app screen shows it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "server",
+    "screen": "",
+    "key": "server.email.signUp.olderText",
+    "before": "Using an older version of the app? Confirm your email here instead: {url}",
+    "after": "Using an older version of the app? Confirm your email here instead: {url}",
+    "why": "The same sentence in the plain-text part of the sign-up email, where handler.ts built it from the frame \"Using an older version of the app? … instead: <link>\" and the link's words (\"Confirm your email here\"). Now one message per kind, with the link as an argument. The same words; golden-english.json holds the English emails byte for byte. No app screen shows it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "server",
+    "screen": "",
+    "key": "server.email.newPassword.older",
+    "before": "Using an older version of the app? Choose a new password here instead.",
+    "after": "Using an older version of the app? <link>Choose a new password here</link> instead.",
+    "why": "The new-password email of the Send Email Hook (supabase/functions/send-email/handler.ts, in mode \"both\"): handler.ts built this sentence from its frame, \"Using an older version of the app? … instead.\", around the link's words for each kind of email (\"Choose a new password here\"). Now it is one message per kind, the link's words inside <link>. The same words; golden-english.json holds the English emails byte for byte. No app screen shows it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "server",
+    "screen": "",
+    "key": "server.email.newPassword.olderText",
+    "before": "Using an older version of the app? Choose a new password here instead: {url}",
+    "after": "Using an older version of the app? Choose a new password here instead: {url}",
+    "why": "The same sentence in the plain-text part of the new-password email, where handler.ts built it from the frame \"Using an older version of the app? … instead: <link>\" and the link's words (\"Choose a new password here\"). Now one message per kind, with the link as an argument. The same words; golden-english.json holds the English emails byte for byte. No app screen shows it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "server",
+    "screen": "",
+    "key": "server.email.signIn.older",
+    "before": "Using an older version of the app? Sign in here instead.",
+    "after": "Using an older version of the app? <link>Sign in here</link> instead.",
+    "why": "The sign-in email of the Send Email Hook (supabase/functions/send-email/handler.ts, in mode \"both\"): handler.ts built this sentence from its frame, \"Using an older version of the app? … instead.\", around the link's words for each kind of email (\"Sign in here\"). Now it is one message per kind, the link's words inside <link>. The same words; golden-english.json holds the English emails byte for byte. No app screen shows it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "server",
+    "screen": "",
+    "key": "server.email.signIn.olderText",
+    "before": "Using an older version of the app? Sign in here instead: {url}",
+    "after": "Using an older version of the app? Sign in here instead: {url}",
+    "why": "The same sentence in the plain-text part of the sign-in email, where handler.ts built it from the frame \"Using an older version of the app? … instead: <link>\" and the link's words (\"Sign in here\"). Now one message per kind, with the link as an argument. The same words; golden-english.json holds the English emails byte for byte. No app screen shows it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "server",
+    "screen": "",
+    "key": "server.email.newAddress.older",
+    "before": "Using an older version of the app? Confirm it here instead.",
+    "after": "Using an older version of the app? <link>Confirm it here</link> instead.",
+    "why": "The new-address email of the Send Email Hook (supabase/functions/send-email/handler.ts, in mode \"both\"): handler.ts built this sentence from its frame, \"Using an older version of the app? … instead.\", around the link's words for each kind of email (\"Confirm it here\"). Now it is one message per kind, the link's words inside <link>. The same words; golden-english.json holds the English emails byte for byte. No app screen shows it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "server",
+    "screen": "",
+    "key": "server.email.newAddress.olderText",
+    "before": "Using an older version of the app? Confirm it here instead: {url}",
+    "after": "Using an older version of the app? Confirm it here instead: {url}",
+    "why": "The same sentence in the plain-text part of the new-address email, where handler.ts built it from the frame \"Using an older version of the app? … instead: <link>\" and the link's words (\"Confirm it here\"). Now one message per kind, with the link as an argument. The same words; golden-english.json holds the English emails byte for byte. No app screen shows it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "server",
+    "screen": "",
+    "key": "server.email.currentAddress.older",
+    "before": "Using an older version of the app? Confirm it here instead.",
+    "after": "Using an older version of the app? <link>Confirm it here</link> instead.",
+    "why": "The current-address email of the Send Email Hook (supabase/functions/send-email/handler.ts, in mode \"both\"): handler.ts built this sentence from its frame, \"Using an older version of the app? … instead.\", around the link's words for each kind of email (\"Confirm it here\"). Now it is one message per kind, the link's words inside <link>. The same words; golden-english.json holds the English emails byte for byte. No app screen shows it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "server",
+    "screen": "",
+    "key": "server.email.currentAddress.olderText",
+    "before": "Using an older version of the app? Confirm it here instead: {url}",
+    "after": "Using an older version of the app? Confirm it here instead: {url}",
+    "why": "The same sentence in the plain-text part of the current-address email, where handler.ts built it from the frame \"Using an older version of the app? … instead: <link>\" and the link's words (\"Confirm it here\"). Now one message per kind, with the link as an argument. The same words; golden-english.json holds the English emails byte for byte. No app screen shows it.",
+    "kind": "assembled"
+  }
+]

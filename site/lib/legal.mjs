@@ -36,7 +36,8 @@ const MONTHS = [
   'December',
 ];
 
-// '2026-10-13' -> '13 October 2026', '2026-10-11b' -> '11 October 2026 (b)': as the apps' versionDate.
+// '2026-10-13' -> '13 October 2026', '2026-10-11b' -> '11 October 2026 (b)': the website's and the attorney's copy's
+// English. The apps format the day with fmt() since Release C (lib/terms.tsx versionArgs: 'Tuesday 13 October 2026').
 export function versionDate(version) {
   const m = /^([0-9]{4})-([0-9]{2})-([0-9]{2})([a-z]?)$/.exec(version);
   const month = m ? MONTHS[Number(m[2]) - 1] : undefined;

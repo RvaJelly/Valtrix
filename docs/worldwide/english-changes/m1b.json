@@ -1,0 +1,20 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "legal.chrome.doc.terms, legal.chrome.doc.health",
+    "before": "Settings › Help › Terms of Service / Health and Safety Notice: the header title at 17 at every text size",
+    "after": "the same title; above 100% text size its size comes down to fit the header, to 13 at the least (17 at 100%)",
+    "why": "X2 sizes the title with fitFont so longer translated names fit ([doc].tsx:24); the English diff runs at 100% and cannot see it",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "legal.chrome.doc.terms, legal.chrome.doc.health",
+    "before": "Settings › Help › Terms of Service / Health and Safety Notice: the header title at 17 at every text size",
+    "after": "the same title; above 100% text size its size comes down to fit the header, to 13 at the least (17 at 100%)",
+    "why": "X2 sizes the title with fitFont so longer translated names fit ([doc].tsx:24); the English diff runs at 100% and cannot see it",
+    "kind": "pixels"
+  }
+]

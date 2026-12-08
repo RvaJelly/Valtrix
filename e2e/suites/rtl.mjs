@@ -572,7 +572,13 @@ const SHARED = [
   { name: 'terms', state: 'terms', scopes: ['[data-testid^="terms-check-"]', '[data-testid^="terms-doc-"]', '[data-ltr-only]'], chevrons: 'page' },
   { name: 'email-code', state: 'forgot-password', act: sendResetCode, scopes: ['[data-ltr-only]'] },
   { name: 'chat', state: 'chat', scopes: ['body'], chevrons: 'page' },
-  { name: 'call', state: 'call', scopes: ['body'], chevrons: 'page' },
+  {
+    name: 'call',
+    state: 'call',
+    act: (page) => page.locator('[data-testid="call-more"]').waitFor({ state: 'visible', timeout: 10000 }),
+    scopes: ['body'],
+    chevrons: 'page',
+  },
   { name: 'reel', state: 'reel', scopes: ['[data-testid="reel-view"]'] },
   { name: 'comments', state: 'reel', act: openComments, scopes: ['[role="dialog"][aria-modal="true"]'], chevrons: ['[role="dialog"][aria-modal="true"]'] },
   // The reader's bar mirrored (its back chevron at the start, pointing the reading way back; Close at the end).

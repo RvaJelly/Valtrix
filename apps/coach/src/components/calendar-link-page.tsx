@@ -131,7 +131,7 @@ export function CalendarLinkPage({ app }: { app: 'coach' | 'client' }) {
   let body;
   if (state.kind === 'loading') {
     body = showSkeleton ? (
-      <View accessible accessibilityLabel={t('shared.calendarLink.loading')}>
+      <View accessible accessibilityLabel={t('shared.calendarLink.loading')} testID="loading">
         <Skeleton height={168} radius={Radius.large} />
       </View>
     ) : null;

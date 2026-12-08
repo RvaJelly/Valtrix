@@ -1,7 +1,8 @@
 // Opening one screen state in Chromium the same way every time (DESIGN 12.1): the fake plugged into the context,
 // en-ZA, Africa/Johannesburg, reduced motion, time starting at the fixtures' clock, the person signed in by the saved
 // login, every outside request stopped and noted, console errors, page errors and dialogs recorded, and a ready
-// condition (the fake has no open request, no Loading skeleton, fonts loaded, the start-up V gone, the page quiet).
+// condition (the fake has no open request, no loading placeholder, no reel spinner in view, fonts loaded, the start-up
+// V gone, the page quiet).
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
@@ -128,8 +129,20 @@ export async function waitReady(page, fake, { timeout = 20000, quiet = 400 } = {
   while (Date.now() - start < timeout) {
     const state = await page
       .evaluate(() => ({
-        // A Loading skeleton on a screen the navigator keeps hidden behind this one does not count.
-        loading: [...document.querySelectorAll('[aria-label="Loading"]')].filter((e) => e.checkVisibility()).length,
+        // A loading placeholder counts by its English label or by its test id, which it keeps in every language
+        // (SkeletonRows and the views given testID="loading"); a selector list matches each element once. One on a
+        // screen the navigator keeps hidden behind this one does not count. A reel's spinner (components/reel-view.tsx,
+        // until its video can play) counts only while it is visible and inside the viewport, so a reel out of view,
+        // which the screen does not show, does not hold the wait.
+        loading:
+          [...document.querySelectorAll('[aria-label="Loading"], [data-testid="loading"]')].filter((e) =>
+            e.checkVisibility(),
+          ).length +
+          [...document.querySelectorAll('[data-testid="reel-view"] [role="progressbar"]')].filter((e) => {
+            if (!e.checkVisibility()) return false;
+            const r = e.getBoundingClientRect();
+            return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+          }).length,
         splash: !!document.getElementById('voltrix-splash'),
         fonts: document.fonts.status,
         root: !!document.getElementById('root')?.children.length,

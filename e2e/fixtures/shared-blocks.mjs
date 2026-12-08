@@ -299,17 +299,17 @@ export const phoneBlocked = answers({ signup_check: JSON.stringify('blocked') })
 // step runs in every language.
 export async function signUpRefused(page) {
   await waitFor(page, 'terms-gate');
-  const boxes = page.locator('[data-testid^="terms-check-"]');
-  const count = await boxes.count();
+  // The other boxes tick at once; the page's clock runs meanwhile, so no step waits on a box that opens nothing.
+  const others = page.locator('[data-testid^="terms-check-"]:not([data-testid="terms-check-health"])');
+  const count = await others.count();
   if (!count) return complain(page, 'blocks: no Terms boxes to tick');
-  for (let i = 0; i < count; i++) {
-    await boxes.nth(i).click();
-    const reader = byId(page, 'legal-reader');
-    if (await shows(reader, 'visible', 1500)) {
-      await click(page, 'legal-reader-close');
-      if (!(await shows(reader, 'hidden'))) await complain(page, 'blocks: the Notice stayed open');
-    }
-  }
+  for (let i = 0; i < count; i++) await others.nth(i).click();
+  await click(page, 'terms-check-health');
+  const reader = byId(page, 'legal-reader');
+  if (await shows(reader)) {
+    await click(page, 'legal-reader-close');
+    if (!(await shows(reader, 'hidden'))) await complain(page, 'blocks: the Notice stayed open');
+  } else await complain(page, 'blocks: the Health notice did not open');
   await click(page, 'terms-accept');
   const name = page.locator('input[autocomplete="name"]').first();
   if (!(await shows(name))) return complain(page, 'blocks: no sign-up form after the Terms');

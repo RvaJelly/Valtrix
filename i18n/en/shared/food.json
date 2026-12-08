@@ -192,32 +192,28 @@
     "note": "At the bottom of the food sheet for a food the person made themselves.",
     "fit": "body"
   },
-  "row.per100": {
-    "text": "{kcal, number}\u00a0kcal per {n, number} {unit, select, ml {ml} other {g}}",
-    "args": { "unit": { "code": ["g", "ml"] } },
-    "note": "Under a food's name in a list of foods: its calories ({kcal}) in 100 grams or, for a drink ({unit} ml), 100 millilitres. {n} is 100. A no-break space joins the number and kcal.",
+  "row.detail": {
+    "text": "{per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
+    "args": { "per": { "code": ["g", "ml", "serving", "none"] } },
+    "note": "Under a food's name in a list of foods: its calories ({kcal}) in 100 grams ({per} g), 100 millilitres for a drink ({per} ml) or one serving ({per} serving), or none listed when Open Food Facts has no calories for it ({per} none). {n} is 100. A no-break space joins the number and kcal.",
     "fit": "row"
   },
-  "row.perServing": {
-    "text": "{kcal, number}\u00a0kcal per serving",
-    "note": "Under a food's name in a list of foods: its calories ({kcal}) in one serving. A no-break space joins the number and kcal.",
-    "fit": "row"
-  },
-  "row.none": {
-    "text": "No calories listed",
-    "note": "Under a food's name in a list of foods when Open Food Facts has no calories for it.",
+  "row.subtitle": {
+    "text": "{brand} · {per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
+    "args": { "brand": "text", "per": { "code": ["g", "ml", "serving", "none"] } },
+    "note": "Under a food's name in a list of foods: its {brand} as the pack gives it, then its calories as in shared.food.row.detail ({kcal} in 100 g, 100 ml or one serving, or none listed). {n} is 100.",
     "fit": "row"
   },
   "row.spoken": {
-    "text": "{name}, {brand}. {detail}",
-    "args": { "name": "text", "brand": "text" , "detail": "text" },
-    "note": "What screen readers say for a food in a list of foods: {name} and {brand} as the pack gives them, {detail} its calories (“210 kcal per serving”).",
+    "text": "{name}, {brand}. {per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
+    "args": { "name": "text", "brand": "text", "per": { "code": ["g", "ml", "serving", "none"] } },
+    "note": "What screen readers say for a food in a list of foods: {name} and {brand} as the pack gives them, then its calories as in shared.food.row.detail. {n} is 100.",
     "fit": "row"
   },
   "row.spokenNoBrand": {
-    "text": "{name}. {detail}",
-    "args": { "name": "text", "detail": "text" },
-    "note": "What screen readers say for a food with no brand in a list of foods: {name} as typed or as the pack gives it, {detail} its calories (“210 kcal per serving”).",
+    "text": "{name}. {per, select, g {{kcal, number}\u00a0kcal per {n, number} g} ml {{kcal, number}\u00a0kcal per {n, number} ml} serving {{kcal, number}\u00a0kcal per serving} other {No calories listed}}",
+    "args": { "name": "text", "per": { "code": ["g", "ml", "serving", "none"] } },
+    "note": "What screen readers say for a food with no brand in a list of foods: {name} as typed or as the pack gives it, then its calories as in shared.food.row.detail. {n} is 100.",
     "fit": "row"
   },
   "macro.protein": {
@@ -248,7 +244,7 @@
     "fit": "row"
   },
   "macro.ofTarget": {
-    "text": "/ {target, number} g",
+    "text": "/ {target, number}\u00a0g",
     "note": "After the grams eaten in a day, small: the trainer's daily target ({target} grams), as in “77 / 150 g”. Very little room.",
     "fit": "chip"
   },

@@ -1,49 +1,58 @@
-// Phone notifications: what differs in Voltrix Coach (lib/push.ts and the settings page are shared).
+// Phone notifications: what differs in Voltrix Coach (lib/push.ts and the settings page are shared). The constants
+// hold catalogue keys (shared/notify.json), never words: whoever shows one looks it up in the language on screen
+// (design-worldwide 1.6), and the app's name comes from APP through the messages' {app, select}.
 import type { IconName } from '@/components/ui';
+import type { Key } from '@/i18n';
 import type { Choices, PushData } from '@/lib/push-rules';
 
 export const APP: PushData['app'] = 'coach';
-export const APP_NAME = 'Voltrix Coach';
 
 // The names people see in the phone's own settings for this app.
 export const CHANNEL_NAMES = {
-  messages: 'Messages',
-  calls: 'Calls',
-  missed: 'Missed calls',
-  bookings: 'Bookings',
-  updates: 'Updates',
-  quiet: 'Quiet hours',
-} as const;
+  messages: 'shared.notify.channel.messages',
+  calls: 'shared.notify.channel.calls',
+  missed: 'shared.notify.channel.missed',
+  bookings: 'shared.notify.channel.bookings',
+  updates: 'shared.notify.channel.updates',
+  quiet: 'shared.notify.channel.quiet',
+} as const satisfies Record<string, Key>;
 
 export const SWITCHES: {
   key: keyof Pick<Choices, 'messages' | 'calls' | 'bookings' | 'updates'>;
-  title: string;
-  subtitle: string;
+  title: Key;
+  subtitle: Key;
 }[] = [
-  { key: 'messages', title: 'Messages', subtitle: 'When a client writes to you' },
-  { key: 'calls', title: 'Calls', subtitle: 'Rings when a client calls, and tells you about missed calls' },
-  { key: 'bookings', title: 'Bookings', subtitle: 'Bookings, requests and cancellations' },
-  { key: 'updates', title: 'Updates', subtitle: 'Check-ins, health forms, and clients joining or leaving' },
+  { key: 'messages', title: 'shared.notify.choice.messages.title', subtitle: 'shared.notify.choice.messages.coach' },
+  { key: 'calls', title: 'shared.notify.choice.calls.title', subtitle: 'shared.notify.choice.calls.coach' },
+  { key: 'bookings', title: 'shared.notify.choice.bookings.title', subtitle: 'shared.notify.choice.bookings.coach' },
+  { key: 'updates', title: 'shared.notify.choice.updates.title', subtitle: 'shared.notify.choice.updates.coach' },
 ];
 
 // The moments Voltrix Coach may ask (see mayAsk in push-rules.ts), each with its own title.
 export type AskMoment = 'message' | 'invite' | 'booking' | 'answered';
-export const ASK_TITLES: Record<AskMoment, string> = {
-  message: 'Get replies straight away',
-  invite: 'Know when they join',
-  booking: 'Know when clients book',
-  answered: 'Know when clients need you',
+export const ASK_TITLES: Record<AskMoment, Key> = {
+  message: 'shared.notify.ask.coach.message',
+  invite: 'shared.notify.ask.coach.invite',
+  booking: 'shared.notify.ask.coach.booking',
+  answered: 'shared.notify.ask.coach.answered',
 };
-// The sheet under the title: what comes through, in three rows.
-export const ASK_SHEET: { intro: string; rows: { icon: IconName; title: string; subtitle: string }[] } = {
-  intro: 'Voltrix Coach can tell you, even when the app is closed.',
+// The sheet under the title: what comes through, in three rows (its intro names the app from APP).
+export const ASK_SHEET: { rows: { icon: IconName; title: Key; subtitle: Key }[] } = {
   rows: [
-    { icon: 'chatbubble-outline', title: 'Messages and calls', subtitle: 'The moment a client writes or calls' },
+    {
+      icon: 'chatbubble-outline',
+      title: 'shared.notify.ask.messages.title',
+      subtitle: 'shared.notify.ask.messages.coach',
+    },
     {
       icon: 'calendar-outline',
-      title: 'Bookings and requests',
-      subtitle: 'New bookings, cancellations, requests to train',
+      title: 'shared.notify.ask.bookings.title',
+      subtitle: 'shared.notify.ask.bookings.coach',
     },
-    { icon: 'notifications-outline', title: 'Updates', subtitle: 'Health forms, check-ins, clients joining' },
+    {
+      icon: 'notifications-outline',
+      title: 'shared.notify.ask.updates.title',
+      subtitle: 'shared.notify.ask.updates.coach',
+    },
   ],
 };

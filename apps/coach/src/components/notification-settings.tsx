@@ -1,7 +1,8 @@
 // Settings, Notifications: whether this phone gets them, what comes through, the lock screen,
-// quiet hours, and session reminders. The same file in Voltrix and Voltrix Coach (the words that
-// differ come from push-app.ts). The choices live on the account, so they are shown and saved on
-// the web too, where they apply to the person's phones.
+// quiet hours, and session reminders. The same file in Voltrix and Voltrix Coach (the keys that
+// differ come from push-app.ts, the app's name from APP). The choices live on the account, so they are shown and saved
+// on the web too, where they apply to the person's phones. Quiet hours show in the person's hour cycle; the stored
+// values stay "HH:MM".
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 
@@ -10,11 +11,12 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, Card, Group, ListRow, Notice, Section, SkeletonRows, Text, Toggle, useDelayed } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { loadChoices, openPhoneSettings, saveChoices, turnOnPush, usePushStatus } from '@/lib/push';
-import { APP_NAME, SWITCHES } from '@/lib/push-app';
-import { HALF_HOURS, quietLine, type Choices, type PushStatus } from '@/lib/push-rules';
+import { APP, SWITCHES } from '@/lib/push-app';
+import { HALF_HOURS, quietLine, quietTime, type Choices, type PushStatus } from '@/lib/push-rules';
 
 type Loaded = { state: 'loading' } | { state: 'error' } | { state: 'missing' } | { state: 'ready'; choices: Choices };
 
@@ -51,13 +53,13 @@ export function NotificationSettings() {
       setLoaded((l) =>
         l.state === 'ready' ? { state: 'ready', choices: { ...l.choices, ...pick(saved, patch) } } : l,
       );
-      toast('Saved');
+      toast(t('shared.notify.settings.saved'));
     } catch {
       setLoaded((l) =>
         l.state === 'ready' ? { state: 'ready', choices: { ...l.choices, ...pick(before, patch) } } : l,
       );
       haptic.warning();
-      toast('Couldn’t save. Try again.');
+      toast(t('shared.notify.settings.saveFailed'));
     }
   }
 
@@ -72,15 +74,15 @@ export function NotificationSettings() {
           </Group>
         ) : null
       ) : loaded.state === 'error' ? (
-        <Notice tone="warning" action={{ label: 'Try again', onPress: retry, testID: 'push-retry' }}>
-          Couldn’t load your notification choices.
+        <Notice tone="warning" action={{ label: t('shared.notify.tryAgain'), onPress: retry, testID: 'push-retry' }}>
+          {t('shared.notify.settings.loadFailed')}
         </Notice>
       ) : loaded.state === 'ready' ? (
         <>
           {/* Saved now, but nothing reaches a closed app on this version yet. */}
           {status === 'later' ? (
             <Text variant="footnote" tone="secondary" testID="push-later-note">
-              These choices start working when notifications arrive in an update.
+              {t('shared.notify.settings.later')}
             </Text>
           ) : null}
           <ChoiceList choices={loaded.choices} change={change} pickTime={setPicking} />
@@ -92,8 +94,8 @@ export function NotificationSettings() {
       {Platform.OS === 'android' && (status === 'on' || status === 'blocked') ? (
         <Group>
           <ListRow
-            title="Sound and vibration"
-            subtitle="In your phone’s settings"
+            title={t('shared.notify.settings.sound.title')}
+            subtitle={t('shared.notify.settings.sound.where')}
             onPress={openPhoneSettings}
             last
             testID="push-phone-settings"
@@ -146,7 +148,7 @@ function StatusBody({ status }: { status: Exclude<PushStatus, 'on'> }) {
     setBusy(false);
     if (now === 'on') {
       haptic.success();
-      toast('Notifications are on');
+      toast(t('shared.notify.on'));
     }
   }
 
@@ -154,13 +156,13 @@ function StatusBody({ status }: { status: Exclude<PushStatus, 'on'> }) {
     return (
       <Card>
         <View style={{ gap: Spacing.tight }}>
-          <Text variant="headline">Notifications are off on this phone</Text>
+          <Text variant="headline">{t('shared.notify.status.ask.title')}</Text>
           <Text variant="callout" tone="secondary">
-            Turn them on to hear about messages, calls and bookings when {APP_NAME} is closed.
+            {t('shared.notify.status.ask.body', { app: APP })}
           </Text>
         </View>
         <Button
-          title="Turn on notifications"
+          title={t('shared.notify.turnOn')}
           onPress={turnOn}
           loading={busy}
           style={{ marginTop: Spacing.gutter }}
@@ -173,14 +175,13 @@ function StatusBody({ status }: { status: Exclude<PushStatus, 'on'> }) {
     return (
       <Card>
         <View style={{ gap: Spacing.tight }}>
-          <Text variant="headline">Notifications are off for {APP_NAME}</Text>
+          <Text variant="headline">{t('shared.notify.status.blocked.title', { app: APP })}</Text>
           <Text variant="callout" tone="secondary">
-            They were turned off in your phone’s settings. Turn them on there to hear about messages, calls and
-            bookings.
+            {t('shared.notify.status.blocked.body')}
           </Text>
         </View>
         <Button
-          title="Open phone settings"
+          title={t('shared.notify.status.blocked.open')}
           variant="secondary"
           onPress={openPhoneSettings}
           style={{ marginTop: Spacing.gutter }}
@@ -192,23 +193,20 @@ function StatusBody({ status }: { status: Exclude<PushStatus, 'on'> }) {
     return (
       <Notice>
         {Platform.OS === 'ios'
-          ? `This iPhone couldn’t set up notifications just now. ${APP_NAME} tries again each time you open it.`
-          : `This phone can’t get notifications when ${APP_NAME} is closed. It needs Google Play services, which some phones don’t have. Everything still shows when you open the app.`}
+          ? t('shared.notify.status.unavailable.ios', { app: APP })
+          : t('shared.notify.status.unavailable.android', { app: APP })}
       </Notice>
     );
   if (status === 'web')
     return (
-      <Notice>
-        Notifications come to the {APP_NAME} app on your phone. What you choose here applies to every phone you’re
-        signed in on.
-      </Notice>
+      <Notice>{t('shared.notify.status.web', { app: APP })}</Notice>
     );
-  if (status === 'expo-go') return <Notice>Notifications when the app is closed don’t work in Expo Go.</Notice>;
+  if (status === 'expo-go') return <Notice>{t('shared.notify.status.expoGo')}</Notice>;
   return (
     <Notice>
       {Platform.OS === 'ios'
-        ? 'On iPhone, notifications when the app is closed are coming later. Session reminders still work.'
-        : `This version of ${APP_NAME} can’t get notifications when it’s closed yet. Session reminders still work.`}
+        ? t('shared.notify.status.later.ios')
+        : t('shared.notify.status.later.android', { app: APP })}
     </Notice>
   );
 }
@@ -224,19 +222,19 @@ function ChoiceList({
 }) {
   return (
     <>
-      <Section title="Notify me about">
+      <Section title={t('shared.notify.section.notifyAbout')}>
         <Group testID="push-switches">
           {SWITCHES.map((s, i) => (
             <ListRow
               key={s.key}
-              title={s.title}
-              subtitle={s.subtitle}
+              title={t(s.title)}
+              subtitle={t(s.subtitle)}
               subtitleLines={3}
               trailing={
                 <Toggle
                   value={choices[s.key]}
                   onValueChange={(on) => change({ [s.key]: on })}
-                  accessibilityLabel={s.title}
+                  accessibilityLabel={t(s.title)}
                   testID={`push-${s.key}`}
                 />
               }
@@ -246,16 +244,16 @@ function ChoiceList({
         </Group>
       </Section>
 
-      <Section title="On the lock screen">
+      <Section title={t('shared.notify.section.lockScreen')}>
         <Group>
           <ListRow
-            title="Show message text"
-            subtitle={choices.message_text ? 'Shows what was written' : 'Shows “New message” instead'}
+            title={t('shared.notify.messageText.title')}
+            subtitle={t(choices.message_text ? 'shared.notify.messageText.on' : 'shared.notify.messageText.off')}
             trailing={
               <Toggle
                 value={choices.message_text}
                 onValueChange={(on) => change({ message_text: on })}
-                accessibilityLabel="Show message text"
+                accessibilityLabel={t('shared.notify.messageText.title')}
                 testID="push-message-text"
               />
             }
@@ -263,20 +261,20 @@ function ChoiceList({
           />
         </Group>
         <Text variant="footnote" tone="secondary">
-          Health forms, check-ins, notes and prices never show in a notification.
+          {t('shared.notify.privacy')}
         </Text>
       </Section>
 
-      <Section title="Quiet hours">
+      <Section title={t('shared.notify.quiet.title')}>
         <Group testID="push-quiet">
           <ListRow
-            title="Quiet hours"
+            title={t('shared.notify.quiet.title')}
             subtitle={quietLine(choices)}
             trailing={
               <Toggle
                 value={choices.quiet}
                 onValueChange={(on) => change({ quiet: on })}
-                accessibilityLabel="Quiet hours"
+                accessibilityLabel={t('shared.notify.quiet.title')}
                 testID="push-quiet-toggle"
               />
             }
@@ -285,26 +283,26 @@ function ChoiceList({
           {choices.quiet ? (
             <>
               <ListRow
-                title="From"
-                trailing={<Text tone="secondary">{choices.quiet_from}</Text>}
+                title={t('shared.notify.quiet.from')}
+                trailing={<Text tone="secondary">{quietTime(choices.quiet_from)}</Text>}
                 onPress={() => pickTime('quiet_from')}
-                accessibilityLabel={`Quiet hours from ${choices.quiet_from}`}
+                accessibilityLabel={t('shared.notify.quiet.fromSpoken', { time: quietTime(choices.quiet_from) })}
                 testID="push-quiet-from"
               />
               <ListRow
-                title="Until"
-                trailing={<Text tone="secondary">{choices.quiet_to}</Text>}
+                title={t('shared.notify.quiet.until')}
+                trailing={<Text tone="secondary">{quietTime(choices.quiet_to)}</Text>}
                 onPress={() => pickTime('quiet_to')}
-                accessibilityLabel={`Quiet hours until ${choices.quiet_to}`}
+                accessibilityLabel={t('shared.notify.quiet.untilSpoken', { time: quietTime(choices.quiet_to) })}
                 testID="push-quiet-to"
               />
               <ListRow
-                title="Calls still ring"
+                title={t('shared.notify.quiet.ring')}
                 trailing={
                   <Toggle
                     value={choices.ring_in_quiet}
                     onValueChange={(on) => change({ ring_in_quiet: on })}
-                    accessibilityLabel="Calls still ring"
+                    accessibilityLabel={t('shared.notify.quiet.ring')}
                     testID="push-ring-in-quiet"
                   />
                 }
@@ -314,9 +312,7 @@ function ChoiceList({
           ) : null}
         </Group>
         <Text variant="footnote" tone="secondary">
-          {choices.quiet
-            ? 'Notifications still arrive, without a sound. Times are on this phone’s clock.'
-            : 'Silence notifications overnight. They still arrive, without a sound.'}
+          {t(choices.quiet ? 'shared.notify.quiet.noteOn' : 'shared.notify.quiet.noteOff')}
         </Text>
       </Section>
     </>
@@ -343,21 +339,25 @@ function TimeSheet({
   onClose: () => void;
 }) {
   return (
-    <Sheet visible={!!which} onClose={onClose} title={which === 'quiet_to' ? 'Quiet until' : 'Quiet from'}>
+    <Sheet
+      visible={!!which}
+      onClose={onClose}
+      title={t(which === 'quiet_to' ? 'shared.notify.quiet.sheetUntil' : 'shared.notify.quiet.sheetFrom')}
+    >
       <Group testID="push-time-sheet">
         {timesFor(which)
-          .filter((t) => t !== other)
-          .map((t, i, all) => (
+          .filter((time) => time !== other)
+          .map((time, i, all) => (
             <ListRow
-              key={t}
+              key={time}
               compact
-              title={t}
-              trailing={t === value ? <Ionicons name="checkmark" size={20} color={Colors.text} /> : null}
-              onPress={() => onPick(t)}
+              title={quietTime(time)}
+              trailing={time === value ? <Ionicons name="checkmark" size={20} color={Colors.text} /> : null}
+              onPress={() => onPick(time)}
               chevron={false}
-              accessibilityState={{ selected: t === value }}
+              accessibilityState={{ selected: time === value }}
               last={i === all.length - 1}
-              testID={`push-time-${t.replace(':', '')}`}
+              testID={`push-time-${time.replace(':', '')}`}
             />
           ))}
       </Group>

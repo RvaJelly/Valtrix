@@ -7,6 +7,10 @@
 // Never in Expo Go or on the web (push.web.ts), and nothing at all on an Android build without
 // Firebase (config/push.js sets extra.pushReady only when google-services.json is there) or an
 // iPhone build without extra.pushReadyIos.
+//
+// In the person's language (design-worldwide 2.6 step 6, 7.2): the Android channels take their names from the
+// catalogue and are named again after each change of language, and the phone sends its resolved formats to its own
+// push device row (set_push_device_formats), so the server writes each notification as this phone would.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Notifications from 'expo-notifications';
@@ -14,6 +18,7 @@ import { router, type Href } from 'expo-router';
 import { useEffect, useEffectEvent, useState } from 'react';
 import { AppState, Linking, Platform } from 'react-native';
 
+import { formatPrefs, onLanguageChange, t } from '@/i18n';
 import { fetchCall } from '@/lib/calls';
 import { APP, CHANNEL_NAMES, type AskMoment } from '@/lib/push-app';
 import {
@@ -35,7 +40,8 @@ const ASK_KEY = `voltrix.pushAsk.${APP}`;
 // Set when signing out couldn't reach the database: the next start removes the token then.
 const FORGET_KEY = `voltrix.pushForget.${APP}`;
 
-type Saved = { token: string; person: string; at: number };
+// device: this phone's push device row, as register_push_device answered (older saves have none).
+type Saved = { token: string; person: string; at: number; device?: string };
 
 // ---------- Where this phone stands ----------
 
@@ -93,20 +99,21 @@ export function usePushStatus() {
 let channelsReady = false;
 
 // The phone's own settings list these for the app; their sound and importance can't change once
-// made, which is why the ids end in _v1. Made at start, before any notification can arrive.
+// made, which is why the ids end in _v1. Made at start, before any notification can arrive, and made again with the
+// same ids after a change of language: Android keeps everything but the name.
 export async function setUpChannels() {
   if (Platform.OS !== 'android' || channelsReady) return;
   channelsReady = true;
   const N = Notifications;
   try {
     await N.setNotificationChannelAsync('messages_v1', {
-      name: CHANNEL_NAMES.messages,
+      name: t(CHANNEL_NAMES.messages),
       importance: N.AndroidImportance.HIGH,
       lockscreenVisibility: N.AndroidNotificationVisibility.PRIVATE,
       showBadge: true,
     });
     await N.setNotificationChannelAsync('calls_v1', {
-      name: CHANNEL_NAMES.calls,
+      name: t(CHANNEL_NAMES.calls),
       importance: N.AndroidImportance.MAX,
       sound: 'ring_long.wav',
       audioAttributes: {
@@ -121,23 +128,23 @@ export async function setUpChannels() {
     // Its own channel, so a missed call keeps the normal notification sound (not the ringtone) and
     // the person can turn ringing off in the phone's settings without losing missed calls.
     await N.setNotificationChannelAsync('missed_calls_v1', {
-      name: CHANNEL_NAMES.missed,
+      name: t(CHANNEL_NAMES.missed),
       importance: N.AndroidImportance.HIGH,
       lockscreenVisibility: N.AndroidNotificationVisibility.PRIVATE,
       showBadge: true,
     });
     await N.setNotificationChannelAsync('bookings_v1', {
-      name: CHANNEL_NAMES.bookings,
+      name: t(CHANNEL_NAMES.bookings),
       importance: N.AndroidImportance.HIGH,
       lockscreenVisibility: N.AndroidNotificationVisibility.PRIVATE,
     });
     await N.setNotificationChannelAsync('updates_v1', {
-      name: CHANNEL_NAMES.updates,
+      name: t(CHANNEL_NAMES.updates),
       importance: N.AndroidImportance.DEFAULT,
       lockscreenVisibility: N.AndroidNotificationVisibility.PRIVATE,
     });
     await N.setNotificationChannelAsync('quiet_v1', {
-      name: CHANNEL_NAMES.quiet,
+      name: t(CHANNEL_NAMES.quiet),
       importance: N.AndroidImportance.LOW,
       sound: null,
       enableVibrate: false,
@@ -147,6 +154,16 @@ export async function setUpChannels() {
     channelsReady = false;
   }
 }
+
+// After a change of language or formats: the channels that were made take the new language's names, and the
+// phone's formats go to its device row.
+onLanguageChange(() => {
+  if (channelsReady) {
+    channelsReady = false;
+    setUpChannels();
+  }
+  sendFormats();
+});
 
 // ---------- Registering this phone ----------
 
@@ -184,7 +201,8 @@ export function registerPush(force = false, replaces?: string): Promise<void> {
         return;
       }
       const saved = await readJson<Saved>(TOKEN_KEY);
-      if (!force && !needsRegister(saved, token, person)) return;
+      // A save from before the device id was kept registers again, so the formats can be sent.
+      if (!force && saved?.device && !needsRegister(saved, token, person)) return;
       const answer = await callRpc<string>('register_push_device', {
         p_app: APP,
         p_platform: Platform.OS === 'ios' ? 'ios' : 'android',
@@ -199,7 +217,9 @@ export function registerPush(force = false, replaces?: string): Promise<void> {
         return;
       }
       problem = null;
-      await AsyncStorage.setItem(TOKEN_KEY, JSON.stringify({ token, person, at: Date.now() } satisfies Saved));
+      const device = typeof answer.data === 'string' ? answer.data : undefined;
+      await AsyncStorage.setItem(TOKEN_KEY, JSON.stringify({ token, person, at: Date.now(), device } satisfies Saved));
+      await sendFormats(device);
       // Signed in again after an offline sign-out: the phone now belongs to whoever registered last.
       await AsyncStorage.removeItem(FORGET_KEY);
       changed();
@@ -210,6 +230,21 @@ export function registerPush(force = false, replaces?: string): Promise<void> {
     }
   })();
   return registering;
+}
+
+// This phone's formats as it resolved them (region, hour cycle, first day of the week, digits) on its own push device
+// row. Quietly does nothing without a device id, on a database without the function (PGRST202) or offline: the next
+// registration or change sends them again.
+async function sendFormats(device?: string): Promise<void> {
+  if (buildCanPush()) return;
+  try {
+    const id = device ?? (await readJson<Saved>(TOKEN_KEY))?.device;
+    if (!id) return;
+    const { region, hourCycle, firstDay, digits } = formatPrefs();
+    await callRpc<null>('set_push_device_formats', { p_device: id, p_formats: { region, hourCycle, firstDay, digits } });
+  } catch {
+    // Offline or refused: the next registration sends them.
+  }
 }
 
 // Asks the phone for permission (Android 13 and later, and every iPhone), then registers. Only

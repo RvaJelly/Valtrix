@@ -4,7 +4,9 @@ import { StyleSheet, View, type ColorValue } from 'react-native';
 import { useDirSign } from '@/components/dir';
 import { Card, EnterUp, ProgressBar, Skeleton, Text } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
-import { formatGrams, formatKcal, formatNumber, type Targets, type Totals } from '@/lib/food';
+import { t, type Key } from '@/i18n';
+import { formatKcal, formatNumber, type Targets, type Totals } from '@/lib/food';
+import { formatNumber as numberText } from '@/lib/units';
 
 type Props = {
   totals: Totals;
@@ -25,11 +27,17 @@ export function DaySummary({ totals, targets, failed }: Props) {
   const target = targets?.kcal ?? null;
   const left = target === null ? null : Math.round(target) - Math.round(totals.kcal);
   const over = left !== null && left < 0;
+  const eaten = Math.round(totals.kcal);
   const summary = !known
-    ? `${formatKcal(totals.kcal)} eaten.`
+    ? t('shared.food.day.eaten', { eaten })
     : target === null
-      ? `${formatKcal(totals.kcal)} eaten. No daily target set.`
-      : `${formatKcal(totals.kcal)} eaten of ${formatKcal(target)}. ${formatKcal(Math.abs(left!))} ${over ? 'over' : 'left'}.`;
+      ? t('shared.food.day.noTarget', { eaten })
+      : t('shared.food.day.ofTarget', {
+          eaten,
+          target: Math.round(target),
+          rest: Math.abs(left ?? 0),
+          state: over ? 'over' : 'left',
+        });
 
   return (
     <EnterUp>
@@ -45,14 +53,14 @@ export function DaySummary({ totals, targets, failed }: Props) {
               {formatNumber(left === null ? totals.kcal : Math.abs(left))}
             </Text>
             <Text variant="footnote" tone="secondary" style={{ marginTop: 2 }}>
-              {left === null ? 'kcal eaten' : over ? 'kcal over' : 'kcal left'}
+              {t('shared.food.day.ring', { state: left === null ? 'eaten' : over ? 'over' : 'left' })}
             </Text>
           </Ring>
           <View style={{ flex: 1, gap: Spacing.three }}>
             {target !== null || waiting ? (
               <View style={{ gap: 2 }}>
                 <Text variant="label" tone="secondary">
-                  Eaten
+                  {t('shared.food.day.eatenLabel')}
                 </Text>
                 <Text variant="headline" style={Tabular}>
                   {formatKcal(totals.kcal)}
@@ -61,7 +69,7 @@ export function DaySummary({ totals, targets, failed }: Props) {
             ) : null}
             <View style={{ gap: 2 }}>
               <Text variant="label" tone="secondary">
-                Target
+                {t('shared.food.day.target')}
               </Text>
               {waiting ? (
                 <View style={styles.targetLoading} testID="day-summary-target-loading">
@@ -73,7 +81,7 @@ export function DaySummary({ totals, targets, failed }: Props) {
                 </Text>
               ) : target === null ? (
                 <Text variant="callout" tone="secondary">
-                  Not set yet
+                  {t('shared.food.day.notSet')}
                 </Text>
               ) : (
                 <Text variant="headline" style={Tabular}>
@@ -84,42 +92,56 @@ export function DaySummary({ totals, targets, failed }: Props) {
           </View>
         </View>
         <View style={styles.macros}>
-          <MacroBar label="Protein" grams={totals.protein} target={targets?.protein_g ?? null} waiting={waiting} />
-          <MacroBar label="Carbs" grams={totals.carbs} target={targets?.carbs_g ?? null} waiting={waiting} />
-          <MacroBar label="Fat" grams={totals.fat} target={targets?.fat_g ?? null} waiting={waiting} />
+          <MacroBar macro="protein" grams={totals.protein} target={targets?.protein_g ?? null} waiting={waiting} />
+          <MacroBar macro="carbs" grams={totals.carbs} target={targets?.carbs_g ?? null} waiting={waiting} />
+          <MacroBar macro="fat" grams={totals.fat} target={targets?.fat_g ?? null} waiting={waiting} />
         </View>
       </Card>
     </EnterUp>
   );
 }
 
+type Macro = 'protein' | 'carbs' | 'fat';
+const MACRO_NAMES: Record<Macro, Key> = {
+  protein: 'shared.food.macro.protein',
+  carbs: 'shared.food.macro.carbs',
+  fat: 'shared.food.macro.fat',
+};
+
 function MacroBar({
-  label,
+  macro,
   grams,
   target,
   waiting,
 }: {
-  label: string;
+  macro: Macro;
   grams: number;
   target: number | null;
   // The target is still loading: a still loading bar where its bar goes.
   waiting?: boolean;
 }) {
+  // One decimal for small amounts, as lib/food.ts formatGrams shows them.
+  const decimals = grams < 10 ? 1 : 0;
+  const shown = Math.round(grams * 10 ** decimals) / 10 ** decimals;
   return (
     <View
       style={{ flex: 1 }}
       accessible
-      accessibilityLabel={`${label}: ${formatGrams(grams)}${target ? ` of ${target} g` : ''}`}>
+      accessibilityLabel={
+        target
+          ? t('shared.food.macro.spokenTarget', { macro, grams: shown, target })
+          : t('shared.food.macro.spoken', { macro, grams: shown })
+      }>
       <Text variant="label" tone="secondary">
-        {label}
+        {t(MACRO_NAMES[macro])}
       </Text>
       {/* On a narrow phone the target moves under the amount instead of being cut off. */}
       <View style={styles.macroValueRow}>
         <Text variant="rowTitle" style={Tabular}>
-          {formatGrams(grams).replace(/\s*g$/, '')}
+          {numberText(grams, decimals)}
         </Text>
         <Text variant="footnote" tone="secondary" style={Tabular}>
-          {target ? `/ ${target} g` : 'g'}
+          {target ? t('shared.food.macro.ofTarget', { target }) : t('shared.food.macro.unit')}
         </Text>
       </View>
       {target ? (

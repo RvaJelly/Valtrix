@@ -1,10 +1,16 @@
 import { Platform } from 'react-native';
 
-import { longDate } from '@/lib/format';
+import { fmt, formatPrefs, inEnglish, locale, onLanguageChange, t, type Key } from '@/i18n/runtime';
+import { longDate, relativeDay, unitText } from '@/lib/format';
+import { formatNumber as numberText, trim } from '@/lib/units';
 
 // Food facts and diary sums shared by Voltrix and Voltrix Coach (the same file is in both apps).
 // Products come from Open Food Facts (openfoodfacts.org), a free food database with many
 // South African products. Its data is open, and it asks apps to say where it came from.
+//
+// In the person's language and formats (design-worldwide 4.4, 4.10, 7.7): meal names and messages are keys, numbers
+// and units come from fmt(), and searches ask for product names in the app language first and put the products of
+// the format region first.
 
 export type Macros = { kcal: number; protein: number | null; carbs: number | null; fat: number | null };
 export type Unit = 'g' | 'ml' | 'serving';
@@ -26,22 +32,39 @@ export type Food = {
 
 export type Meal = 'breakfast' | 'lunch' | 'dinner' | 'snacks';
 
-export const MEALS: { key: Meal; label: string }[] = [
-  { key: 'breakfast', label: 'Breakfast' },
-  { key: 'lunch', label: 'Lunch' },
-  { key: 'dinner', label: 'Dinner' },
-  { key: 'snacks', label: 'Snacks' },
-];
+const MEAL_NAMES: Record<Meal, Key> = {
+  breakfast: 'shared.food.meal.breakfast',
+  lunch: 'shared.food.meal.lunch',
+  dinner: 'shared.food.meal.dinner',
+  snacks: 'shared.food.meal.snacks',
+};
+
+// The four meals in order; each label is read in the language on screen when it is used.
+export const MEALS: readonly { readonly key: Meal; readonly label: string }[] = (Object.keys(MEAL_NAMES) as Meal[]).map(
+  (key) => ({
+    key,
+    get label() {
+      return t(MEAL_NAMES[key]);
+    },
+  }),
+);
 
 export function mealLabel(meal: string | undefined) {
-  return MEALS.find((m) => m.key === meal)?.label ?? 'Snacks';
+  return t(MEAL_NAMES[isMeal(meal) ? meal : 'snacks']);
+}
+
+// A meal of a trainer's plan by its stored name (design-worldwide 7.7): a meal left unnamed is saved as the English
+// "Meal 1", "Meal 2", and shows as the reader's own words for it; any other name shows as typed.
+export function mealName(name: string) {
+  const unnamed = /^Meal (\d+)$/.exec(name.trim());
+  return unnamed ? t('shared.food.mealDefault', { n: Number(unnamed[1]) }) : name;
 }
 
 export function isMeal(value: unknown): value is Meal {
   return MEALS.some((m) => m.key === value);
 }
 
-// The meal people are most likely having now.
+// The meal people are most likely having now (the hours are the same in every language).
 export function mealForNow(date = new Date()): Meal {
   const hour = date.getHours();
   if (hour < 11) return 'breakfast';
@@ -186,35 +209,44 @@ export function foodFromEntry(
 }
 
 // ---------- Words and numbers ----------
+// In the format locale's digits, grouping and unit patterns (design-worldwide 4.4). In English, region ZA, as before:
+// "1 250", "1 250 kcal", "4.5 g", with no-break spaces.
 
-// 1250 -> "1 250", the South African way, with a space that never breaks the number.
+// A whole number: 1250 -> "1 250".
 export function formatNumber(n: number) {
-  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return numberText(n);
 }
 
 export function formatKcal(n: number) {
-  return `${formatNumber(n)}\u00a0kcal`;
+  return unitText(Math.round(n), 'kilocalorie');
 }
 
 // Grams of protein, carbs or fat: one decimal for small amounts.
 export function formatGrams(n: number | null) {
   if (n === null) return '–';
-  return n < 10 ? `${Math.round(n * 10) / 10}\u00a0g` : `${Math.round(n)}\u00a0g`;
+  return unitText(n, 'gram', 'short', n < 10 ? 1 : 0);
 }
 
+// Rounded to at most two decimals, as amounts are kept.
 function tidy(n: number) {
-  return String(Math.round(n * 100) / 100);
+  return Math.round(n * 100) / 100;
 }
 
 export function formatAmount(amount: number, unit: Unit) {
-  if (unit === 'serving') return `${tidy(amount)} ${amount === 1 ? 'serving' : 'servings'}`;
-  return `${tidy(amount)} ${unit}`;
+  return t('shared.food.amount', { unit, amount: tidy(amount) });
 }
 
 export function servingLabel(food: Food) {
   const size = food.serving?.size;
-  if (size) return `1 serving (${tidy(size)} ${baseUnit(food)})`;
-  return food.serving?.label ? `1 serving (${food.serving.label})` : '1 serving';
+  if (size) return t('shared.food.serving.size', { count: 1, size: tidy(size), unit: baseUnit(food) === 'ml' ? 'ml' : 'g' });
+  const label = food.serving?.label;
+  return label ? t('shared.food.serving.label', { count: 1, label }) : t('shared.food.serving.one', { count: 1 });
+}
+
+// An amount as a text field holds it: at most two decimals, no grouping, in the format locale's digits and decimal
+// mark, so lib/units.ts parseNumber reads it back.
+export function amountInput(n: number) {
+  return trim(n, 2);
 }
 
 // ---------- Days ----------
@@ -239,12 +271,9 @@ export function isDayKey(value: unknown): value is string {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
 
+// "Today", "Yesterday", "Tomorrow", or the day in full ("Wednesday 8 October"), in the language on screen.
 export function dayTitle(key: string, today = new Date()) {
-  const todayKey = dayKey(today);
-  if (key === todayKey) return 'Today';
-  if (key === shiftDay(todayKey, -1)) return 'Yesterday';
-  if (key === shiftDay(todayKey, 1)) return 'Tomorrow';
-  return longDate(fromDayKey(key), today);
+  return relativeDay(key, today) ?? longDate(fromDayKey(key), today);
 }
 
 // ---------- Open Food Facts ----------
@@ -252,37 +281,69 @@ export function dayTitle(key: string, today = new Date()) {
 const PRODUCT_URL = 'https://world.openfoodfacts.org/api/v2/product/';
 const LEGACY_SEARCH_URL = 'https://world.openfoodfacts.org/cgi/search.pl';
 const SEARCH_URL = 'https://search.openfoodfacts.org/search';
-const PRODUCT_FIELDS =
-  'code,product_name,product_name_en,generic_name,brands,nutriments,serving_size,serving_quantity,serving_quantity_unit,quantity,image_front_small_url';
-const SEARCH_FIELDS =
-  'code,product_name,brands,nutriments,serving_size,serving_quantity,quantity,image_front_small_url,countries';
+// With product_name_<language> for the app language (design-worldwide 4.10).
+const productFields = (lang: string) =>
+  `code,product_name,${langField(lang)}product_name_en,generic_name,brands,nutriments,serving_size,serving_quantity,serving_quantity_unit,quantity,image_front_small_url`;
+const searchFields = (lang: string) =>
+  `code,product_name,${langField(lang)}brands,nutriments,serving_size,serving_quantity,quantity,image_front_small_url,countries`;
+const langField = (lang: string) => (lang === 'en' ? '' : `product_name_${lang},`);
 // Open Food Facts asks apps to say who they are. Browsers don't allow setting this.
-const HEADERS: Record<string, string> = Platform.OS === 'web' ? {} : { 'User-Agent': 'Voltrix/1.0 (fitness app)' };
+const HEADERS: Record<string, string> =
+  Platform.OS === 'web' ? {} : { 'User-Agent': 'Voltrix/1.0 (fitness app)' }; // i18n-ignore: an HTTP header for Open Food Facts, never shown
 
-export const FOOD_CREDIT = 'Food facts from Open Food Facts';
+// The language Open Food Facts is asked for: the app language's own code ("af", "pt"), lower case.
+function foodLanguage(): string {
+  const lang = locale().split('-')[0].toLowerCase();
+  return /^[a-z]{2,3}$/.test(lang) ? lang : 'en';
+}
 
-// A problem looking food up, with a message to show as it is.
-export class FoodError extends Error {}
+// "Food facts from Open Food Facts" in the language on screen, kept up to date for the screens that show it as a
+// value.
+export let FOOD_CREDIT = '';
+function readCredit() {
+  FOOD_CREDIT = t('shared.food.credit');
+}
+readCredit();
+onLanguageChange(readCredit);
 
-const OFFLINE = 'You’re offline. Check your internet connection and try again.';
-const SLOW = 'Food search is slow right now. Try again in a moment.';
-const BUSY = 'Food search is busy. Try again in a minute.';
-const TROUBLE = 'Couldn’t look that up right now. Try again.';
+// What went wrong looking food up: `code` for code to compare, `message` to show as it is (in the language on screen
+// when it happened).
+export type FoodProblem = 'offline' | 'slow' | 'busy' | 'trouble' | 'barcode';
+const PROBLEMS: Record<Exclude<FoodProblem, 'barcode'>, Key> = {
+  offline: 'shared.food.error.offline',
+  slow: 'shared.food.error.slow',
+  busy: 'shared.food.error.busy',
+  trouble: 'shared.food.error.trouble',
+};
+// A barcode holds 6 to 14 digits (isBarcode).
+const BARCODE_DIGITS = { min: 6, max: 14 };
+
+export class FoodError extends Error {
+  readonly code: FoodProblem;
+  constructor(code: FoodProblem, message: string) {
+    super(message);
+    this.code = code;
+  }
+}
+
+function problem(code: FoodProblem): FoodError {
+  return new FoodError(code, code === 'barcode' ? t('shared.food.error.barcode', BARCODE_DIGITS) : t(PROBLEMS[code]));
+}
 
 async function getJson(url: string, timeoutMs: number): Promise<{ status: number; body: unknown }> {
   if (Platform.OS === 'web' && typeof navigator !== 'undefined' && navigator.onLine === false) {
-    throw new FoodError(OFFLINE);
+    throw problem('offline');
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, { headers: HEADERS, signal: controller.signal });
-    if (res.status === 429 || res.status === 503) throw new FoodError(BUSY);
+    if (res.status === 429 || res.status === 503) throw problem('busy');
     const body = await res.json().catch(() => null);
     return { status: res.status, body };
   } catch (e) {
     if (e instanceof FoodError) throw e;
-    throw new FoodError(controller.signal.aborted ? SLOW : OFFLINE);
+    throw problem(controller.signal.aborted ? 'slow' : 'offline');
   } finally {
     clearTimeout(timer);
   }
@@ -292,16 +353,16 @@ export function isBarcode(code: string) {
   return /^\d{6,14}$/.test(code);
 }
 
-// Product names can come as text or as text per language.
-function text(value: unknown): string | null {
+// Product names can come as text or as text per language: the app language first, then English.
+function text(value: unknown, lang = 'en'): string | null {
   if (typeof value === 'string') return value.trim() || null;
   if (Array.isArray(value)) {
-    const parts = value.map(text).filter(Boolean);
+    const parts = value.map((v) => text(v, lang)).filter(Boolean);
     return parts.length ? parts.join(', ') : null;
   }
   if (value && typeof value === 'object') {
     const byLang = value as Record<string, unknown>;
-    return text(byLang.en) ?? text(byLang.main) ?? text(Object.values(byLang)[0]);
+    return text(byLang[lang], lang) ?? text(byLang.en) ?? text(byLang.main) ?? text(Object.values(byLang)[0]);
   }
   return null;
 }
@@ -342,8 +403,15 @@ function brandName(brands: string | null) {
     .join(' ');
 }
 
-function parseProduct(p: Record<string, unknown>, code: string | null): Food | null {
-  const name = text(p.product_name) ?? text(p.product_name_en) ?? text(p.generic_name);
+// A product's name: in the app language, then as the product gives it, then in English (design-worldwide 4.10). In
+// English, as before: as the product gives it, then in English.
+function nameOf(p: Record<string, unknown>, lang: string): string | null {
+  const own = lang === 'en' ? null : text(p[`product_name_${lang}`], lang);
+  return own ?? text(p.product_name, lang) ?? text(p.product_name_en) ?? text(p.generic_name, lang);
+}
+
+function parseProduct(p: Record<string, unknown>, code: string | null, lang: string): Food | null {
+  const name = nameOf(p, lang);
   const barcode = text(p.code) ?? code;
   if (!name && !barcode) return null;
   const n = (p.nutriments ?? {}) as Nutriments;
@@ -352,7 +420,7 @@ function parseProduct(p: Record<string, unknown>, code: string | null): Food | n
   const servingMacros = macrosFrom(n, 'serving');
   return {
     barcode: barcode && isBarcode(barcode) ? barcode : null,
-    name: name ?? 'Unnamed product',
+    name: name ?? t('shared.food.unnamed'),
     brand: brandName(text(p.brands)),
     image: text(p.image_front_small_url),
     liquid: p.serving_quantity_unit === 'ml' || LIQUID.test(servingLabel ?? '') || LIQUID.test(text(p.quantity) ?? ''),
@@ -367,12 +435,13 @@ function parseProduct(p: Record<string, unknown>, code: string | null): Food | n
 
 // Looks a barcode up. Null when Open Food Facts doesn't know it.
 export async function lookupBarcode(code: string): Promise<Food | null> {
-  if (!isBarcode(code)) throw new FoodError('Barcodes have 6 to 14 numbers. Check the number and try again.');
-  const { status, body } = await getJson(`${PRODUCT_URL}${code}?fields=${PRODUCT_FIELDS}`, 12000);
+  if (!isBarcode(code)) throw problem('barcode');
+  const lang = foodLanguage();
+  const { status, body } = await getJson(`${PRODUCT_URL}${code}?fields=${productFields(lang)}`, 12000);
   const data = (body ?? {}) as { status?: number; product?: Record<string, unknown> };
   if (status === 404 || data.status === 0) return null;
-  if (status >= 400 || !data.product) throw new FoodError(TROUBLE);
-  return parseProduct(data.product, code);
+  if (status >= 400 || !data.product) throw problem('trouble');
+  return parseProduct(data.product, code, lang);
 }
 
 // Search results leave out serving sizes and pictures, so a product from a search is
@@ -398,47 +467,73 @@ function searchTerms(query: string) {
     .slice(0, 100);
 }
 
-const SOUTH_AFRICA = /south[-_ ]?africa/i;
+// The format region as Open Food Facts tags countries (design-worldwide 4.10): its English name in lower case, accents
+// removed and every other character a hyphen ("ZA" gives "south-africa", "GB" "united-kingdom").
+const DECOMPOSED = 'NFD' as 'NFD';
+export function countrySlug(region: string): string {
+  const name = inEnglish(() => fmt().regionName(region));
+  return name
+    .normalize(DECOMPOSED)
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
-async function searchalicious(q: string, size: number) {
-  const url = `${SEARCH_URL}?q=${encodeURIComponent(q)}&page_size=${size}&langs=en&fields=${SEARCH_FIELDS}`;
+// Search-a-licious's filter for products sold in that country.
+function countryFilter(slug: string) {
+  return `countries:"en:${slug}"`;
+}
+
+// Whether a product's countries name that country, written with hyphens, underscores or spaces (the slug holds only
+// letters, digits and hyphens).
+function countryPattern(slug: string): RegExp {
+  return new RegExp(slug.split('-').join('[-_ ]?'), 'i');
+}
+
+async function searchalicious(q: string, size: number, lang: string) {
+  const langs = lang === 'en' ? 'en' : `${lang},en`;
+  const url = `${SEARCH_URL}?q=${encodeURIComponent(q)}&page_size=${size}&langs=${langs}&fields=${searchFields(lang)}`;
   const { status, body } = await getJson(url, 15000);
   const hits = (body as { hits?: unknown })?.hits;
-  if (status >= 400 || !Array.isArray(hits)) throw new FoodError(TROUBLE);
+  if (status >= 400 || !Array.isArray(hits)) throw problem('trouble');
   return hits as Record<string, unknown>[];
 }
 
-async function legacySearch(terms: string) {
-  const url = `${LEGACY_SEARCH_URL}?search_terms=${encodeURIComponent(terms)}&search_simple=1&action=process&json=1&page_size=24&fields=${PRODUCT_FIELDS},countries_tags`;
+async function legacySearch(terms: string, lang: string) {
+  const url = `${LEGACY_SEARCH_URL}?search_terms=${encodeURIComponent(terms)}&search_simple=1&action=process&json=1&page_size=24&fields=${productFields(lang)},countries_tags`;
   const { status, body } = await getJson(url, 15000);
   const products = (body as { products?: unknown })?.products;
-  if (status >= 400 || !Array.isArray(products)) throw new FoodError(TROUBLE);
+  if (status >= 400 || !Array.isArray(products)) throw problem('trouble');
   return products as Record<string, unknown>[];
 }
 
-// Searches products by name: ones with calories first, South African products before
-// the rest of the world.
+// Searches products by name: ones with calories first, the format region's products (South African ones for region
+// ZA) before the rest of the world, names in the app language where Open Food Facts has them.
 export async function searchFoods(query: string): Promise<Food[]> {
   const terms = searchTerms(query);
   if (!terms) return [];
+  const lang = foodLanguage();
+  const slug = countrySlug(formatPrefs().region);
+  const inRegion = countryPattern(slug);
   const [local, world] = await Promise.allSettled([
-    searchalicious(`${terms} countries:"en:south-africa"`, 20),
-    searchalicious(terms, 30),
+    searchalicious(`${terms} ${countryFilter(slug)}`, 20, lang),
+    searchalicious(terms, 30, lang),
   ]);
   let rows: { hit: Record<string, unknown>; local: boolean }[] = [];
   if (local.status === 'fulfilled') rows.push(...local.value.map((hit) => ({ hit, local: true })));
   if (world.status === 'fulfilled') {
-    rows.push(...world.value.map((hit) => ({ hit, local: SOUTH_AFRICA.test(JSON.stringify(hit.countries ?? '')) })));
+    rows.push(...world.value.map((hit) => ({ hit, local: inRegion.test(JSON.stringify(hit.countries ?? '')) })));
   }
   if (local.status === 'rejected' && world.status === 'rejected') {
     // A slow connection would only keep people waiting longer for the older search.
-    const slow = [local.reason, world.reason].find((e) => e instanceof FoodError && e.message === SLOW);
+    const slow = [local.reason, world.reason].find((e) => e instanceof FoodError && e.code === 'slow');
     if (slow) throw slow;
     // The newer search is down: try the older one before giving up.
     try {
-      rows = (await legacySearch(terms)).map((hit) => ({
+      rows = (await legacySearch(terms, lang)).map((hit) => ({
         hit,
-        local: SOUTH_AFRICA.test(JSON.stringify(hit.countries_tags ?? '')),
+        local: inRegion.test(JSON.stringify(hit.countries_tags ?? '')),
       }));
     } catch {
       throw world.reason;
@@ -447,8 +542,8 @@ export async function searchFoods(query: string): Promise<Food[]> {
   const seen = new Set<string>();
   const foods: { food: Food; rank: number }[] = [];
   rows.forEach(({ hit, local: isLocal }, i) => {
-    const food = parseProduct(hit, null);
-    if (!food || !text(hit.product_name)) return;
+    const food = parseProduct(hit, null, lang);
+    if (!food || !nameOf(hit, lang)) return;
     const key = food.barcode ?? `${food.name}|${food.brand}`;
     if (seen.has(key)) return;
     seen.add(key);

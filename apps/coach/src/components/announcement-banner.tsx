@@ -5,11 +5,12 @@ import { View } from 'react-native';
 
 import { Card, IconButton, Text } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { supabase } from '@/lib/supabase';
 
 // News from Voltrix to everyone (planned maintenance, a new feature), at the top of Home (design 8.15). Up
 // to two show, newest first, in the quiet tint, never orange. Closing one hides it on this phone. Identical
-// in both apps.
+// in both apps. The frame's words are keys; the title and body are the owner's own words as the database gives them.
 
 type Announcement = { id: string; title: string; body: string; starts_at: string; ends_at: string };
 
@@ -85,7 +86,7 @@ export function AnnouncementCard({ title, body, onClose }: { title: string; body
         </View>
         <IconButton
           icon="close"
-          label="Close this message"
+          label={t('shared.notify.announcement.close')}
           onPress={onClose ?? (() => {})}
           style={{ marginTop: -10 }}
         />

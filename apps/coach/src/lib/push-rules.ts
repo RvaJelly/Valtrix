@@ -1,5 +1,7 @@
-// Phone notifications: the rules, the same file in Voltrix and Voltrix Coach. Pure: no runtime
-// imports, so the unit checks load it as it is.
+// Phone notifications: the rules, the same file in Voltrix and Voltrix Coach. No React Native imports, so the unit
+// checks load it as it is; its two lines of words come from the catalogue (shared/notify.json).
+import { t } from '@/i18n/runtime';
+import { time24 } from '@/lib/format';
 
 // What a notification carries for the app (the "body" Firebase hands over on a tap).
 export type PushData = {
@@ -123,8 +125,21 @@ export function snoozed(memory: AskMemory, now = Date.now()): AskMemory {
 
 // "22:00 to 06:00 · Calls still ring"
 export function quietLine(c: Pick<Choices, 'quiet' | 'quiet_from' | 'quiet_to' | 'ring_in_quiet'>) {
-  if (!c.quiet) return 'Off';
-  return `${c.quiet_from} to ${c.quiet_to} · ${c.ring_in_quiet ? 'Calls still ring' : 'Calls are silent too'}`;
+  if (!c.quiet) return t('shared.notify.quiet.off');
+  return t('shared.notify.quiet.line', {
+    from: quietTime(c.quiet_from),
+    to: quietTime(c.quiet_to),
+    ring: c.ring_in_quiet ? 'on' : 'off',
+  });
+}
+
+// A saved quiet hours time ("22:30", or "22:30:00" as the database writes it) as the person reads times of day on
+// this phone's clock: "22:30", "10:30 pm", "midnight" (lib/format.ts time24, in their hour cycle).
+export function quietTime(hhmm: string): string {
+  const [hours, minutes] = hhmm.split(':').map(Number);
+  const at = new Date();
+  at.setHours(hours || 0, minutes || 0, 0, 0);
+  return time24(at);
 }
 
 // Every half hour of the day, for the time picker ("00:00" ... "23:30").
@@ -135,10 +150,10 @@ export const HALF_HOURS = Array.from(
 
 // The Settings row's subtitle. `lead` is the session reminder time in words ("30 minutes"), or null.
 export function settingsLine(status: PushStatus | null, lead: string | null) {
-  if (status === 'ask') return 'Off on this phone';
-  if (status === 'blocked') return 'Off in phone settings';
-  if (status === 'on') return lead ? `On · Reminders ${lead} before` : 'On';
-  return lead ? `Reminders ${lead} before sessions` : 'Session reminders off';
+  if (status === 'ask') return t('shared.notify.row.offPhone');
+  if (status === 'blocked') return t('shared.notify.row.offSettings');
+  if (status === 'on') return lead ? t('shared.notify.row.onLead', { lead }) : t('shared.notify.row.on');
+  return lead ? t('shared.notify.row.lead', { lead }) : t('shared.notify.row.remindersOff');
 }
 
 // Should the phone register again? When the token or the person changed, or after 12 hours.

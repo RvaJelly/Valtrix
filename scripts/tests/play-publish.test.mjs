@@ -38,6 +38,12 @@ function fakePlay() {
     bundles: [{ versionCode: 1003 }],
     apks: [{ versionCode: 7 }],
     defaultLanguage: 'en-GB',
+    // The listings Play has, by Play language: the default language's, typed into Play Console, and German, with a
+    // promo video set there. A committed edit adds what it sent.
+    listings: {
+      'en-GB': { language: 'en-GB', ...play(TITLE, 'Client en') },
+      'de-DE': { language: 'de-DE', ...play('Voltrix (de, by hand)', 'By hand'), video: 'https://example.com/v' },
+    },
     nextUploadCode: 1010,
     edits: new Map(),
     deleted: [],
@@ -85,7 +91,7 @@ function fakePlay() {
 
     if (req.method === 'POST' && rest === '/edits') {
       const id = 'edit-' + (state.edits.size + 1);
-      state.edits.set(id, { tracks: {}, bundles: [], listings: {}, open: true });
+      state.edits.set(id, { tracks: {}, bundles: [], listings: {}, has: structuredClone(state.listings), open: true });
       return send(res, 200, { id, expiryTimeSeconds: '9999999999' });
     }
     const e = rest.match(/^\/edits\/([^/:]+)(.*)$/);
@@ -121,13 +127,20 @@ function fakePlay() {
         edit.tracks[t[1]] = track;
         return send(res, 200, track);
       }
+      if (req.method === 'GET' && sub === '/listings')
+        return send(res, 200, { kind: 'androidpublisher#listingsListResponse', listings: Object.values(edit.has) });
       const l = sub.match(/^\/listings\/([^/]+)$/);
-      if (req.method === 'PATCH' && l) {
+      if ((req.method === 'PATCH' || req.method === 'PUT') && l) {
         const language = decodeURIComponent(l[1]);
-        const listing = JSON.parse(body.toString());
-        if (listing.language !== language) return error(res, 400, 'The language in the body is not the one in the path.');
+        const sent = JSON.parse(body.toString());
+        if (sent.language !== language) return error(res, 400, 'The language in the body is not the one in the path.');
+        // Whether PATCH creates a listing is not documented, so the fake takes the stricter reading: PATCH changes a
+        // listing Play has (the fields sent only), PUT creates or replaces one.
+        if (req.method === 'PATCH' && !edit.has[language]) return error(res, 404, `No listing for language ${language}.`);
+        const listing = req.method === 'PATCH' ? { ...edit.has[language], ...sent } : sent;
         for (const [field, max] of Object.entries({ title: 30, shortDescription: 80, fullDescription: 4000 }))
           if (Array.from(listing[field] ?? '').length > max) return error(res, 400, `The ${field} is too long.`);
+        edit.has[language] = listing;
         edit.listings[language] = listing;
         return send(res, 200, listing);
       }
@@ -142,6 +155,7 @@ function fakePlay() {
             'Changes cannot be sent for review automatically. Please set the query parameter changesNotSentForReview to true.',
           );
         edit.open = false;
+        Object.assign(state.listings, edit.listings);
         state.committed.push({ id, tracks: edit.tracks, bundles: edit.bundles, listings: edit.listings });
         return send(res, 200, { id });
       }
@@ -529,16 +543,19 @@ test('upload: the listing in each other language goes in the same edit, never th
     // The listings folder beside --notes, as store/listings is beside store/whats-new.
     let result = await run(root, uploadArgs(dir));
     assert.equal(result.code, 0, result.stderr);
+    // Play has no Afrikaans listing yet, so it is created (PUT); German is patched, and the promo video set in Play
+    // Console stays.
     assert.deepEqual(state.committed[0].listings, {
       af: { language: 'af', ...play('Voltrix (af)', 'Client af') },
-      'de-DE': { language: 'de-DE', ...play('Voltrix (de)', 'Client de') },
+      'de-DE': { language: 'de-DE', ...play('Voltrix (de)', 'Client de'), video: 'https://example.com/v' },
     });
     assert.match(result.stderr, /Store listings: af, de-DE\./);
     assert.deepEqual(callsOf(state), [
       'POST /edits',
       'GET /edits/edit-1/details',
       'POST /edits/edit-1/bundles',
-      'PATCH /edits/edit-1/listings/af',
+      'GET /edits/edit-1/listings',
+      'PUT /edits/edit-1/listings/af',
       'PATCH /edits/edit-1/listings/de-DE',
       'PUT /edits/edit-1/tracks/internal',
       'POST /edits/edit-1:commit',
@@ -547,10 +564,19 @@ test('upload: the listing in each other language goes in the same edit, never th
     assert.equal(state.committed[0].tracks.internal.releases[0].releaseNotes.length, 2);
     assertNoSecrets(result);
 
-    // The coach app finds its own listing in the same files.
+    // The coach app finds its own listing in the same files (the fake has one app, so Afrikaans is there now).
+    state.calls.length = 0;
     result = await run(root, uploadArgs(dir, 'Voltrix Coach'));
     assert.equal(result.code, 0, result.stderr);
-    assert.deepEqual(state.committed[1].listings['de-DE'], { language: 'de-DE', ...play('Voltrix Coach (de)', 'Coach de') });
+    assert.deepEqual(state.committed[1].listings['de-DE'], {
+      language: 'de-DE',
+      ...play('Voltrix Coach (de)', 'Coach de'),
+      video: 'https://example.com/v',
+    });
+    assert.deepEqual(
+      callsOf(state).filter((c) => c.includes('/listings')),
+      ['GET /edits/edit-2/listings', 'PATCH /edits/edit-2/listings/af', 'PATCH /edits/edit-2/listings/de-DE'],
+    );
 
     // An app whose default language is German: that listing is the one typed into Play Console, so it isn't sent.
     state.defaultLanguage = 'de-DE';
@@ -566,6 +592,7 @@ test('upload: the listing in each other language goes in the same edit, never th
     result = await run(root, uploadArgs(dir, TITLE, '--listings', join(elsewhere, 'listings')));
     assert.equal(result.code, 0, result.stderr);
     assert.deepEqual(Object.keys(state.committed[3].listings), ['fr-FR']);
+    assert.ok(callsOf(state).includes('PUT /edits/edit-4/listings/fr-FR'), 'a new language is created');
     assert.equal(state.deleted.length, 0);
   } finally {
     server.close();

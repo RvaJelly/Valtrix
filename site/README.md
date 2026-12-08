@@ -31,8 +31,11 @@ saves screenshots. It needs Playwright; see the top of the file.
   differ). Today's hand-made `af.json` and `ar.json` stay as they are until Afrikaans and Arabic are visible; then
   the build writes them from their translations, which were seeded from them. The page picks `?l=` first, then
   the visitor's languages in order, by the apps' rules (`src/invite.js`, held to `i18n/core/locale.ts` by
-  `tests/languages.test.mjs`). The messages quote the client app's labels through `{@key}` references, so a quote
-  matches the app in that language.
+  `tests/languages.test.mjs`). The alias table reaches the page only once `build.mjs` passes it on
+  (`VOLTRIX_SITE.aliases`, not yet): until then the page matches exact codes and languages, which picks the same for
+  every language listed today, and `tests/languages.test.mjs` fails as soon as a listed language needs the table
+  (`zh-Hant` for `zh-TW`, `es-419` for `es-AR`). The messages quote the client app's labels through `{@key}`
+  references, so a quote matches the app in that language.
 - **Type per script:** `src/site.css` follows the page's language (`<html lang>`) the way the apps do
   (design-worldwide §6.2): Inter headings where Chakra Petch lacks the letters, Noto Kufi Arabic for Arabic-script
   headings, Noto Nastaliq Urdu for Urdu, the system's fonts for the other scripts, no uppercase or letter spacing

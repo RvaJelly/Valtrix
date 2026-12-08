@@ -227,9 +227,13 @@ export function playClient(token, pkg) {
     uploadBundle: (edit, bytes) =>
       call('POST', `/edits/${edit}/bundles`, { upload: bytes, query: { uploadType: 'media' } }),
     updateTrack: (edit, track, body) => call('PUT', `/edits/${edit}/tracks/${track}`, { body }),
-    // PATCH changes only the fields sent, so a promo video set in Play Console stays.
-    updateListing: (edit, language, body) =>
+    listings: (edit) => call('GET', `/edits/${edit}/listings`),
+    // A listing Play has: PATCH changes only the fields sent, so a promo video set in Play Console stays.
+    patchListing: (edit, language, body) =>
       call('PATCH', `/edits/${edit}/listings/${encodeURIComponent(language)}`, { body }),
+    // A language Play has no listing for yet: Google documents only update (PUT) as creating a listing.
+    putListing: (edit, language, body) =>
+      call('PUT', `/edits/${edit}/listings/${encodeURIComponent(language)}`, { body }),
     commit: (edit, notForReview) =>
       call('POST', `/edits/${edit}:commit`, notForReview ? { query: { changesNotSentForReview: true } } : {}),
     generatedApks: (versionCode) => call('GET', `/generatedApks/${versionCode}`),
@@ -398,12 +402,18 @@ export async function upload(play, { aab, track = 'internal', notesDir, listings
       ],
     });
     // The store listing in each other language goes in the same edit, so it changes with the release.
-    // The default language's listing is the one typed into Play Console, so it is never sent.
+    // The default language's listing is the one typed into Play Console, so it is never sent. A language Play
+    // already has a listing for is patched; one it has none for yet is created.
     const sent = [];
-    for (const { language, ...text } of listings) {
-      if (language === defaultLanguage) continue;
-      await play.updateListing(id, language, { language, ...text });
-      sent.push(language);
+    const toSend = listings.filter(({ language }) => language !== defaultLanguage);
+    if (toSend.length) {
+      const has = new Set(((await play.listings(id)).listings ?? []).map((l) => String(l.language).toLowerCase()));
+      for (const { language, ...text } of toSend) {
+        const body = { language, ...text };
+        if (has.has(language.toLowerCase())) await play.patchListing(id, language, body);
+        else await play.putListing(id, language, body);
+        sent.push(language);
+      }
     }
     if (sent.length) log(`Store listings: ${sent.join(', ')}.`);
     let status = 'completed';

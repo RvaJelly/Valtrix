@@ -20463,7 +20463,7 @@
     "key": "coach.records.planWeek.starts",
     "before": "Plan this week: the program row's title \"Lift · Starts Monday 7 December\" cut to one line with an ellipsis at 360 and 390",
     "after": "the whole title on two lines: the page is 29 px taller at 360 and 20 px at 390; at 1280 a few pixels of \"Not who you expected? Ask Ben Dube, …\" move",
-    "why": "The rows of the client page wrap their titles in two lines instead of cutting them to one (components/client-overview.tsx, titleLines; commit 89925bc), so a longer language keeps the whole title; in English the one title too long for a phone now shows whole. At 1280 the words next to the isolated name (DESIGN 1.7) sit a fraction of a pixel apart. The words are the same."
+    "why": "The rows of the client page take as many lines as their titles need instead of cutting them to one (components/client-overview.tsx, titleLines={0}; commit 07de4c8), so a longer language keeps the whole title; in English the one title too long for a phone now shows whole, on two lines. At 1280 the words next to the isolated name (DESIGN 1.7) sit a fraction of a pixel apart. The words are the same."
   },
   {
     "app": "coach",
@@ -20472,7 +20472,7 @@
     "key": "coach.records.planWeek.starts",
     "before": "Plan this week: the program row's title \"Lift · Starts Monday 7 December\" cut to one line with an ellipsis at 360 and 390",
     "after": "the whole title on two lines: the page is 29 px taller at 360 and 20 px at 390; at 1280 a few pixels of \"Not who you expected? Ask Ben Dube, …\" move",
-    "why": "The same client page as records-client-bongani, under the archive confirm: its rows wrap their titles in two lines instead of cutting them to one (components/client-overview.tsx, titleLines; commit 89925bc). At 1280 the words next to the isolated name (DESIGN 1.7) sit a fraction of a pixel apart. The words are the same."
+    "why": "The same client page as records-client-bongani, under the archive confirm: its rows take as many lines as their titles need instead of cutting them to one (components/client-overview.tsx, titleLines={0}; commit 07de4c8). At 1280 the words next to the isolated name (DESIGN 1.7) sit a fraction of a pixel apart. The words are the same."
   },
   {
     "app": "coach",

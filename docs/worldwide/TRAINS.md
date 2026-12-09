@@ -825,3 +825,40 @@ Each bullet names the packages it is for. Where one differs from a spec in PLAN.
   match, and since `:182-183` pass `q.question` nothing checks it); in both apps' `src/components/legal/terms-gate.tsx`,
   `Lang`'s `View` (`:359`), which keeps the page's direction like `CheckRow`, so that `langProps('en')` cannot lay out
   the accept button's wrapper left to right in a right-to-left language.
+
+### M1a and M1b
+
+| Package | Handover | Report | Review |
+|---|---|---|---|
+| M1a the gate and the harness | 80f144b | 0c20fb7 | built across two container restarts; merge on first review, with three minor notes (below) |
+| M1b app fixes | 3ad771d | 29c8c40 | its build left `npm test` red (a V2 test, lines given) and found the language picker's rows taking their language's direction (lines given); fixed; second review: merge with two minors, given and fixed; third review: merge |
+
+Merged into `worldwide-merge-1` with `--no-ff`: M1a as 82b530b and M1b as 88a883a, with no conflict and no file changed
+by both. Each review found every changed file inside the package's spec and the lines given here; M1b's
+`tests/count-badge.test.ts` (both apps, new) is accepted as the spec's unit case for the badge. `check.mjs` reads 1,409
+English messages with no error or warning.
+
+Notes from M1a's and M1b's reports and reviews:
+
+- Conductor, at Train 2's merge follow-up (no Train 2 or 3 package owns these identical files): `testID="loading"` on
+  the loading views at `src/app/(app)/chat/[id].tsx:680` (`shared.chat.chat.loading`) and
+  `src/components/comments-sheet.tsx:390` (`shared.social.comments.loading`), both apps. Their labels never matched the
+  readiness wait's `[aria-label="Loading"]`, so they never held it in any language. The English does not change.
+- The English diff can record a reel state while the reel's spinner is still on screen under CPU load (M1a's review:
+  client `social-comments-options` at 1280 once; M1b's build: coach `social-share-refused` at 360 once; each passed when
+  run again). After `page.clock.pauseAt` the harness waits at most 5 s (`e2e/lib/harness.mjs:114`) and then records. If
+  it comes back at a train gate, the conductor makes that settle retry a screen whose reel spinner is in view instead of
+  recording it.
+- `e2e/fixtures/shared-chat.mjs` `callAnswers({ start: 'busy' })` writes the busy call row but not the chat's call line
+  that the database's `finish_call(k.id, 'busy')` inserts (`20261008150000_chat_and_calls.sql:394-396`); the base
+  `start_call` now does it. No recorded screen shows that line. For the chat harness's next owner.
+- `contract.mjs` keeps 34 KNOWN entries (45 at the train base): `book_series`, `book_slot`, `cancel_my_session`,
+  `finish_workout`, `my_plan_workout_v2`, `my_nutrition_plans`, seed values and others. Decisions for Train 1's rule
+  goes on in Trains 2 and 3: a package whose fixture makes one of them go away removes that entry, and only that.
+- `healthQuestion` and `foodName()` have no caller on a screen yet besides the food sheet: C3 and K4 (Follow-ups, the
+  health and food rows bullets). M1a's `isolate()` on the food rows (coach `client-nutrition.tsx:543,549`, client
+  `(tabs)/nutrition.tsx:379,388`) goes when C3 and K4 make each line one message; their entries then replace the 36 in
+  `m1a.json`.
+- Every `View` that carries a language mark now keeps the page's direction on the web (the language picker's rows, the
+  Terms gate's check rows and accept button); only the legal document's `LtrOnly` takes its mark's direction. A later
+  `View` with `langProps()` needs the same `keepDir`, or react-native-web lays it out in that language's direction.

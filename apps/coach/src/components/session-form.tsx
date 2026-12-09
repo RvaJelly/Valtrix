@@ -35,33 +35,36 @@ import {
   Toggle,
 } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
+import { t } from '@/i18n';
 import { align } from '@/i18n/direction';
+import { searchMatches } from '@/i18n/runtime';
 import { useAuth } from '@/lib/auth';
 import { fullName, type Client } from '@/lib/clients';
-import { dayMonth, dayMonthShort, shortDate, time24 } from '@/lib/format';
+import { hoursTime } from '@/lib/hours';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { formatMoney, moneyInput, parseMoney, priceFor } from '@/lib/money';
 import { packFor } from '@/lib/pack-rules';
 import { loadPacks, type Pack } from '@/lib/packs';
-import { repeatLabel, seriesCount, untilDay } from '@/lib/repeat-rules';
+import { clockTime, repeatLabel, seriesCount, untilDay, untilOptions, weekdayCode } from '@/lib/repeat-rules';
 import { repeatClashes, type Clash } from '@/lib/repeats';
 import {
   addDays,
   combine,
   dayKey,
-  DURATIONS,
+  durationOptions,
   formatDay,
-  formatTime,
   overlaps,
   SESSION_COLUMNS,
   sessionName,
+  sessionWho,
   START_TIMES,
   startOfDay,
   timeKey,
   type Session,
 } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
+import { isSessionStandIn } from '@/lib/stand-ins';
 import { addDaysKey, deviceZone, HOME_ZONE, sameZone, zonedParts, zoneCity } from '@/lib/zones';
 
 export type SessionInput = {
@@ -83,14 +86,8 @@ const NO_CLIENT = 'none';
 // is booked then, and how many sessions that makes now.
 export type RepeatChoice = { until: string | null; skip: string[]; count: number };
 
-// No end first. The week keys start with a letter: number-like keys would come first in the chips.
-const UNTIL: Record<string, string> = {
-  none: 'No end date',
-  w4: '4 weeks',
-  w8: '8 weeks',
-  w12: '12 weeks',
-  pick: 'Pick a day',
-};
+// How far ahead the database books a repeat with no end date, in weeks.
+const AHEAD_WEEKS = 12;
 
 type Props = {
   // The session being edited (with its id), or the day and client to start a new one with.
@@ -299,14 +296,10 @@ export function SessionForm({
         : 'ready';
   const retryingPacks = packState === 'failed' && packs?.load !== packsLoad;
 
-  const clientName =
-    who === NO_CLIENT
-      ? null
-      : (() => {
-          const c = clients?.find((x) => x.id === who);
-          // A paused or archived client stays on their own session while it is edited.
-          return c ? fullName(c) : who && clients ? 'Current client' : null;
-        })();
+  const listed = who === NO_CLIENT ? null : (clients?.find((x) => x.id === who) ?? null);
+  // A paused or archived client stays on their own session while it is edited: "Current client".
+  const current = !listed && !!who && who !== NO_CLIENT && !!clients;
+  const clientName = listed ? fullName(listed) : current ? t('coach.calendar.form.currentClient') : null;
   // A client is chosen but the list with their name hasn't come yet.
   const nameLoading = !!who && who !== NO_CLIENT && !clients;
 
@@ -320,20 +313,23 @@ export function SessionForm({
   const parsedPrice = parseMoney(price, currency);
   const picked = clients?.find((x) => x.id === who) ?? null;
   // What the database will use when no price is typed. The field shows the currency, so only the amount.
-  const amount = (cents: number) => (cents === 0 ? 'Free' : moneyInput(cents));
+  const amount = (cents: number) => ({ cost: cents === 0 ? 'free' : 'amount', amount: moneyInput(cents) }) as const;
   const pack =
     packClient && packs?.client === packClient && packs.list !== 'failed' ? packFor(packs.list, firstDay) : null;
+  // The picked client's first name in sentences; 'unknown' while the list with it hasn't come (they say "their").
+  const first = picked?.first_name ?? '';
+  const whose = first ? 'named' : 'unknown';
   const pricePlaceholder = pack
-    ? `From ${picked?.first_name ?? 'their'}’s pack`
+    ? t('coach.calendar.form.price.fromPack', { person: whose, first })
     : editing && (priceTouched || who === initial?.client_id)
-      ? 'No price'
-      : packState === 'loading' || packState === 'failed' || !clients
+      ? t('coach.calendar.form.price.none')
+      : packState === 'loading' || packState === 'failed' || !Array.isArray(clients)
         ? ''
         : picked?.session_price_cents != null
-          ? `${amount(picked.session_price_cents)} · ${picked.first_name}’s price`
+          ? t('coach.calendar.form.price.theirs', { ...amount(picked.session_price_cents), first: picked.first_name })
           : usual != null
-            ? `${amount(usual)} · your usual price`
-            : 'No price set';
+            ? t('coach.calendar.form.price.usual', amount(usual))
+            : t('coach.calendar.form.price.noneSet');
 
   // The price to send, if any: a typed one; on an edit, a cleared one (null), or null for a new client
   // so the database prices it for them.
@@ -347,14 +343,13 @@ export function SessionForm({
 
   async function submit() {
     setError(null);
-    if (!who) return setError('Choose a client, or block time without one.');
-    if (who === NO_CLIENT && !title.trim()) return setError('Give this time a name, like “Group class”.');
-    if (!time) return setError('Pick a start time.');
+    if (!who) return setError(t('coach.calendar.form.error.client'));
+    if (who === NO_CLIENT && !title.trim()) return setError(t('coach.calendar.form.error.title'));
+    if (!time) return setError(t('coach.calendar.form.error.time'));
     if (who !== NO_CLIENT && parsedPrice.error) return setError(parsedPrice.error);
-    if (repeatOn && untilChoice === 'pick' && !untilPicked) return setError('Pick the last day of the repeat.');
-    if (clashWait) return setError('Checking for clashes. Try again in a moment.');
-    if (repeatOn && count === 0)
-      return setError('Every week clashes with something else. Pick another time, or book them anyway.');
+    if (repeatOn && untilChoice === 'pick' && !untilPicked) return setError(t('coach.calendar.form.error.lastDay'));
+    if (clashWait) return setError(t('coach.calendar.form.error.checking'));
+    if (repeatOn && count === 0) return setError(t('coach.calendar.form.error.allClash'));
     setBusy(true);
     const problem = await onSubmit(
       {
@@ -382,10 +377,8 @@ export function SessionForm({
       title={
         repeatOn
           ? !counted
-            ? 'Book sessions'
-            : count === 1
-              ? 'Book 1 session'
-              : `Book ${count} sessions`
+            ? t('coach.calendar.form.book.sessions')
+            : t('coach.calendar.form.book.count', { count })
           : submitLabel
       }
       onPress={submit}
@@ -396,7 +389,6 @@ export function SessionForm({
   );
 
   // The price line under the field: the pack the session will use, if any.
-  const first = picked?.first_name ?? '';
   const rate = priceFor(picked?.session_price_cents ?? null, usual).cents;
   const lastSessionDay = (() => {
     let last: string | null = null;
@@ -404,36 +396,55 @@ export function SessionForm({
     for (let d = firstDay; d <= end; d = addDaysKey(d, 7)) if (!skip.includes(d)) last = d;
     return last;
   })();
-  const packLine = !pack
-    ? null
-    : repeatOn && count > pack.sessions_left
-      ? `The first ${pack.sessions_left} use ${first}’s pack, then ${rate == null ? 'no price' : rate === 0 ? 'free' : `${formatMoney(rate, currency)} each`}.`
-      : `Uses ${first}’s pack: ${pack.sessions_left} of ${pack.sessions_total} left. Type a price to charge ${repeatOn ? 'these sessions on their own' : 'this session on its own'}.`;
+  // The pack's last day, when a repeat runs past it.
   const packEnds =
     pack && repeatOn && pack.expires_on && lastSessionDay && lastSessionDay > pack.expires_on
-      ? ` ${first}’s pack ends ${dayMonth(dayFromKeyLocal(pack.expires_on))}.`
-      : '';
+      ? ({ ends: 'yes', endsOn: dayFromKeyLocal(pack.expires_on) } as const)
+      : ({ ends: 'no', endsOn: dayFromKeyLocal(firstDay) } as const);
+  // More sessions than the pack has left: the first ones use it, the rest are priced.
+  const packUse = !pack ? null : repeatOn && count > pack.sessions_left ? 'split' : 'uses';
+  const packLine = !pack
+    ? null
+    : packUse === 'split'
+      ? t('coach.calendar.form.pack.split', {
+          person: whose,
+          first,
+          remaining: pack.sessions_left,
+          cost: rate == null ? 'none' : rate === 0 ? 'free' : 'price',
+          price: rate ? formatMoney(rate, currency) : '',
+          ...packEnds,
+        } as const)
+      : t('coach.calendar.form.pack.uses', {
+          person: whose,
+          first,
+          remaining: pack.sessions_left,
+          total: pack.sessions_total,
+          repeat: repeatOn ? 'yes' : 'no',
+          ...packEnds,
+        } as const);
 
   const untilValue =
     until == null
       ? untilChoice === 'pick'
-        ? 'Pick a day'
-        : 'No end date'
+        ? t('coach.calendar.repeat.until.pick')
+        : t('coach.calendar.repeat.until.none')
       : !counted
-        ? `Until ${dayMonth(dayFromKeyLocal(until))}`
-        : `Until ${dayMonth(dayFromKeyLocal(until))} · ${count === 1 ? '1 session' : `${count} sessions`}`;
+        ? t('coach.calendar.form.until.day', { until: dayFromKeyLocal(until) })
+        : t('coach.calendar.form.until.dayCount', { until: dayFromKeyLocal(until), count });
 
   const repeatBlock =
     repeatable && !editing ? (
       <View style={styles.field}>
         <Group style={inSheet ? { backgroundColor: Colors.tint } : undefined}>
           <ListRow
-            title="Repeat every week"
-            subtitle={onClock ? repeatLabel(onClock.weekday, onClock.time) : 'Pick a start time'}
+            title={t('coach.calendar.form.repeat.title')}
+            subtitle={
+              onClock ? repeatLabel(onClock.weekday, onClock.time) : t('coach.calendar.form.repeat.pickTime')
+            }
             leading={<IconTile icon="repeat-outline" />}
             trailing={
               <Toggle
-                accessibilityLabel="Repeat every week"
+                accessibilityLabel={t('coach.calendar.form.repeat.title')}
                 value={repeat}
                 onValueChange={(on) => {
                   setRepeat(on);
@@ -450,7 +461,7 @@ export function SessionForm({
           />
           {repeat ? (
             <ListRow
-              title="Until"
+              title={t('coach.calendar.repeat.until.title')}
               trailing={
                 <Text
                   variant="callout"
@@ -470,8 +481,14 @@ export function SessionForm({
           <>
             <Text variant="footnote" tone="secondary">
               {onClock
-                ? `${repeatLabel(onClock.weekday, onClock.time)} from ${dayMonthShort(dayFromKeyLocal(firstDay))}.${until == null ? ' Voltrix books 12 weeks ahead and keeps adding weeks.' : ''}`
-                : 'Pick a start time to see the weeks.'}
+                ? t('coach.calendar.form.repeat.from', {
+                    weekday: weekdayCode(onClock.weekday),
+                    start: clockTime(onClock.time),
+                    from: dayFromKeyLocal(firstDay),
+                    end: until == null ? 'none' : 'until',
+                    weeks: AHEAD_WEEKS,
+                  })
+                : t('coach.calendar.form.repeat.pickTimeWeeks')}
             </Text>
             {clashDays.length ? (
               <View
@@ -482,22 +499,25 @@ export function SessionForm({
                   tone="warning"
                   onCard={inSheet}
                   action={{
-                    label: showClashes ? 'Hide' : 'Show',
+                    label: showClashes ? t('coach.calendar.form.clash.hide') : t('coach.calendar.form.clash.show'),
                     onPress: () => setShowClashes((v) => !v),
                     testID: 'session-form-clash-show',
                   }}>
                   {bookAnyway
-                    ? `${clashDays.length === 1 ? '1 week' : `${clashDays.length} weeks`} will be double-booked.`
-                    : clashDays.length === 1
-                      ? '1 week clashes with something else. It’ll be skipped.'
-                      : `${clashDays.length} weeks clash with something else. They’ll be skipped.`}
+                    ? t('coach.calendar.form.clash.doubleBooked', { count: clashDays.length })
+                    : t('coach.calendar.form.clash.skipped', { count: clashDays.length })}
                 </Notice>
                 {showClashes ? (
                   <Group style={inSheet ? { backgroundColor: Colors.tint } : undefined}>
                     {found.map((c, i, all) => (
                       <ListRow
                         key={`${c.day}-${c.starts_at}-${i}`}
-                        title={`${shortDate(new Date(c.starts_at))} · ${time24(new Date(c.starts_at))} · ${c.name}`}
+                        title={t('coach.calendar.form.clash.row', {
+                          at: new Date(c.starts_at),
+                          // The database names a booking with neither a client nor a title 'Session' (a stand-in).
+                          person: isSessionStandIn(c.name) ? 'untitled' : 'named',
+                          name: c.name,
+                        })}
                         titleStyle={Tabular}
                         compact
                         last={i === all.length - 1}
@@ -508,13 +528,13 @@ export function SessionForm({
                 <View style={{ alignItems: 'flex-start' }}>
                   {bookAnyway ? (
                     <TextLink
-                      label="Skip them instead"
+                      label={t('coach.calendar.form.clash.skip')}
                       onPress={() => setBookAnyway(false)}
                       testID="session-form-clash-skip"
                     />
                   ) : (
                     <TextLink
-                      label="Book them anyway"
+                      label={t('coach.calendar.form.clash.anyway')}
                       onPress={() => setBookAnyway(true)}
                       testID="session-form-clash-anyway"
                     />
@@ -526,25 +546,25 @@ export function SessionForm({
                 tone="danger"
                 onCard={inSheet}
                 action={{
-                  label: 'Try again',
+                  label: t('coach.calendar.tryAgain'),
                   onPress: () => setClashTries((n) => n + 1),
                   loading: checking,
                   testID: 'session-form-clash-retry',
                 }}>
-                Couldn’t check for clashes, so these can’t be booked yet.
+                {t('coach.calendar.form.clash.failed')}
               </Notice>
             ) : Array.isArray(shownClashes) && !checking && onClock ? (
               <Text variant="footnote" tone="secondary" testID="session-form-no-clashes">
-                No clashes in the next 12 weeks.
+                {t('coach.calendar.form.clash.none', { weeks: AHEAD_WEEKS })}
               </Text>
             ) : (Array.isArray(shownClashes) || shownClashes === 'loading') && checking && onClock ? (
               <Text variant="footnote" tone="secondary" testID="session-form-clash-checking">
-                Checking the next 12 weeks…
+                {t('coach.calendar.form.clash.checking', { weeks: AHEAD_WEEKS })}
               </Text>
             ) : null}
             {otherZone && onClock ? (
               <Text variant="footnote" tone="secondary">
-                {`Repeats stay at ${onClock.time} ${zoneCity(zone)} time.`}
+                {t('coach.calendar.form.repeat.zone', { start: clockTime(onClock.time), city: zoneCity(zone) })}
               </Text>
             ) : null}
           </>
@@ -556,20 +576,25 @@ export function SessionForm({
     <>
       <View style={styles.field}>
         <Text variant="footnote" tone="secondary" style={styles.label}>
-          Client
+          {t('coach.calendar.form.client.label')}
         </Text>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={
-            who === NO_CLIENT
-              ? 'Client: no client, blocked time. Change'
-              : clientName
-                ? `Client: ${clientName}. Change`
-                : nameLoading
-                  ? 'Client: loading. Change'
-                  : 'Choose a client'
-          }
+          accessibilityLabel={t('coach.calendar.form.client.spoken', {
+            state:
+              who === NO_CLIENT
+                ? 'none'
+                : current
+                  ? 'current'
+                  : clientName
+                    ? 'named'
+                    : nameLoading
+                      ? 'loading'
+                      : 'empty',
+            name: listed ? fullName(listed) : '',
+          })}
           onPress={() => setPicking(true)}
+          testID="session-form-client"
           style={({ pressed }) => [styles.picker, pressed && { backgroundColor: Colors.tintPressed }]}>
           {who === NO_CLIENT ? (
             <Ionicons name="time-outline" size={22} color={Colors.textSecondary} />
@@ -586,7 +611,9 @@ export function SessionForm({
               tone={who ? 'primary' : 'secondary'}
               numberOfLines={1}
               style={{ flex: 1, ...fontOf(who ? 'textMedium' : 'text') }}>
-              {who === NO_CLIENT ? 'No client (block time)' : (clientName ?? 'Choose a client')}
+              {who === NO_CLIENT
+                ? t('coach.calendar.form.client.none')
+                : (clientName ?? t('coach.calendar.form.client.choose'))}
             </Text>
           )}
           <Ionicons name="chevron-down" size={18} color={Colors.textSecondary} />
@@ -596,39 +623,40 @@ export function SessionForm({
             tone="danger"
             onCard={inSheet}
             action={{
-              label: 'Try again',
+              label: t('coach.calendar.tryAgain'),
               onPress: () => setClientsLoad((n) => n + 1),
               loading: retryingClients,
               testID: 'session-form-clients-retry',
             }}>
-            Your clients couldn’t be loaded.
+            {t('coach.calendar.form.client.loadFailed')}
           </Notice>
         ) : clients && clients.length === 0 && !initial?.client_id ? (
           <Text variant="footnote" tone="secondary">
-            You have no active clients yet. Add one first, or block time without a client.
+            {t('coach.calendar.form.client.noneActive')}
           </Text>
         ) : null}
       </View>
       {who === NO_CLIENT ? (
         <TextField
-          label="What is it?"
+          label={t('coach.calendar.form.title.label')}
           value={title}
           onChangeText={setTitle}
           autoCapitalize="sentences"
-          placeholder="For example: Group class"
+          placeholder={t('coach.calendar.form.title.placeholder')}
           maxLength={120}
         />
       ) : null}
 
       <View style={styles.field}>
         <Text variant="footnote" tone="secondary" style={styles.label}>
-          Day
+          {t('coach.calendar.form.day.label')}
         </Text>
         <View style={styles.dayRow}>
           <IconButton
             icon="chevron-back"
             variant="tonal"
-            label="Previous day"
+            label={t('coach.calendar.form.day.previous')}
+            testID="session-form-prev-day"
             onPress={() => {
               haptic.select();
               setDayBookings(null);
@@ -641,7 +669,8 @@ export function SessionForm({
           <IconButton
             icon="chevron-forward"
             variant="tonal"
-            label="Next day"
+            label={t('coach.calendar.form.day.next')}
+            testID="session-form-next-day"
             onPress={() => {
               haptic.select();
               setDayBookings(null);
@@ -653,7 +682,7 @@ export function SessionForm({
 
       <View style={styles.field}>
         <Text variant="footnote" tone="secondary" style={styles.label}>
-          Start time
+          {t('coach.calendar.form.time.label')}
         </Text>
         <TimeChips
           key={dayKeyOf(day)}
@@ -668,31 +697,35 @@ export function SessionForm({
         />
         {clash ? (
           <Notice tone="warning" onCard={inSheet}>
-            This overlaps with {sessionName(clash)} at {formatTime(new Date(clash.starts_at))}.
+            {t('coach.calendar.form.overlap', {
+              person: sessionWho(clash),
+              name: sessionName(clash),
+              at: new Date(clash.starts_at),
+            })}
           </Notice>
         ) : dayBookings === 'failed' ? (
           <Notice
             tone="danger"
             onCard={inSheet}
             action={{
-              label: 'Try again',
+              label: t('coach.calendar.tryAgain'),
               onPress: () => {
                 setDayBookings(null);
                 setDayLoad((n) => n + 1);
               },
               testID: 'session-form-day-retry',
             }}>
-            This day’s bookings couldn’t be checked, so a clash won’t show.
+            {t('coach.calendar.form.dayFailed')}
           </Notice>
         ) : null}
       </View>
 
       <View style={styles.field}>
         <Text variant="footnote" tone="secondary" style={styles.label}>
-          Length
+          {t('coach.calendar.form.length.label')}
         </Text>
         <Chips
-          options={DURATIONS}
+          options={durationOptions()}
           value={duration}
           onChange={(d) => setDuration(d ?? '60')}
           background={inSheet ? Colors.surfaceHigh : undefined}
@@ -704,7 +737,7 @@ export function SessionForm({
       {who && who !== NO_CLIENT ? (
         <View style={styles.field}>
           <PriceField
-            label="Price"
+            label={t('coach.calendar.form.price.label')}
             value={price}
             onChangeText={(text) => {
               setPrice(text);
@@ -717,24 +750,27 @@ export function SessionForm({
           />
           {packLine && !price.trim() ? (
             <Text variant="footnote" tone="secondary" testID="session-form-pack">
-              {packLine + packEnds}
+              {packLine}
             </Text>
           ) : packState === 'failed' ? (
             <Notice
               tone="danger"
               onCard={inSheet}
               action={{
-                label: 'Try again',
+                label: t('coach.calendar.tryAgain'),
                 onPress: () => setPacksLoad((n) => n + 1),
                 loading: retryingPacks,
                 testID: 'session-form-packs-retry',
               }}>
-              {`Couldn’t check ${first ? `${first}’s` : 'their'} packs. If one has sessions left, it’s used unless you type a price.`}
+              {t('coach.calendar.form.pack.failed', { person: whose, first })}
             </Notice>
           ) : null}
           {usual == null && !inSheet && !pack && packState !== 'loading' && packState !== 'failed' ? (
             <View style={{ alignItems: 'flex-start' }}>
-              <TextLink label="Set your usual price" onPress={() => router.push('/settings/prices')} />
+              <TextLink
+                label={t('coach.calendar.form.price.setUsual')}
+                onPress={() => router.push('/settings/prices')}
+              />
             </View>
           ) : null}
         </View>
@@ -743,38 +779,44 @@ export function SessionForm({
       {who && who !== NO_CLIENT ? (
         <Group style={inSheet ? { backgroundColor: Colors.tint } : undefined}>
           <ListRow
-            title="Online (video call)"
+            title={t('coach.calendar.form.online')}
             leading={<IconTile icon="videocam-outline" />}
             compact
             last
-            trailing={<Toggle accessibilityLabel="Online (video call)" value={online} onValueChange={setOnline} />}
+            trailing={
+              <Toggle accessibilityLabel={t('coach.calendar.form.online')} value={online} onValueChange={setOnline} />
+            }
           />
         </Group>
       ) : null}
 
       <TextField
-        label="Where"
+        label={t('coach.calendar.form.where.label')}
         optional
         value={location}
         onChangeText={setLocation}
         autoCapitalize="sentences"
-        placeholder={online && who !== NO_CLIENT ? 'For example: their home gym' : 'For example: Main gym'}
+        placeholder={
+          online && who !== NO_CLIENT
+            ? t('coach.calendar.form.where.placeholderOnline')
+            : t('coach.calendar.form.where.placeholder')
+        }
         maxLength={200}
       />
       <TextField
-        label="Notes"
+        label={t('coach.calendar.form.notes.label')}
         optional
         value={notes}
         onChangeText={setNotes}
         autoCapitalize="sentences"
-        placeholder="Anything to remember for this session"
+        placeholder={t('coach.calendar.form.notes.placeholder')}
         maxLength={2000}
         multiline
         style={styles.notes}
       />
       {inRepeat ? (
         <Text variant="footnote" tone="secondary">
-          Client, price and notes change this session only.
+          {t('coach.calendar.form.inRepeat')}
         </Text>
       ) : null}
       <ErrorText>{error}</ErrorText>
@@ -783,9 +825,9 @@ export function SessionForm({
 
   const untilSheets = repeatable ? (
     <>
-      <Sheet visible={untilOpen} onClose={() => setUntilOpen(false)} title="Until">
+      <Sheet visible={untilOpen} onClose={() => setUntilOpen(false)} title={t('coach.calendar.repeat.until.title')}>
         <Chips
-          options={UNTIL}
+          options={untilOptions()}
           value={untilChoice}
           onChange={(v) => {
             if (!v) return;
@@ -797,12 +839,12 @@ export function SessionForm({
           testIDPrefix="until-"
         />
         <Text variant="footnote" tone="secondary">
-          With no end date, Voltrix keeps booking 12 weeks ahead until you stop it.
+          {t('coach.calendar.form.until.explain', { weeks: AHEAD_WEEKS })}
         </Text>
       </Sheet>
       <DayPickSheet
         visible={pickingUntil}
-        title="Last day"
+        title={t('coach.calendar.repeat.lastDay')}
         from={firstDay}
         to={addDaysKey(firstDay, 365)}
         value={untilPicked}
@@ -941,26 +983,29 @@ function TimeChips({
     ) as ViewStyle;
   };
 
-  const chips = times.map((t) => {
-    const selected = t === value;
+  // Each time is stored as 'HH:MM' and shown in the person's hour cycle.
+  const chips = times.map((time) => {
+    const selected = time === value;
     const taken = booked.some((b) =>
-      overlaps({ starts_at: combine(day, t).toISOString(), duration_minutes: duration }, b),
+      overlaps({ starts_at: combine(day, time).toISOString(), duration_minutes: duration }, b),
     );
+    const shown = hoursTime(time);
     return (
       <Pressable
-        key={t}
+        key={time}
         accessibilityRole="button"
         accessibilityState={{ selected }}
-        accessibilityLabel={taken ? `${t}, overlaps another booking` : t}
+        accessibilityLabel={taken ? t('coach.calendar.form.time.taken', { at: clockTime(time) }) : shown}
         onPress={() => {
           if (!selected) haptic.select();
-          onChange(t);
+          onChange(time);
         }}
         onLayout={(e) => {
           const { x, width } = e.nativeEvent.layout;
-          spots.current.set(t, { x, width });
+          spots.current.set(time, { x, width });
           placeLatest.current();
         }}
+        testID={`time-${time}`}
         style={styles.timeTarget}>
         {({ pressed }) => (
           <View
@@ -970,7 +1015,7 @@ function TimeChips({
               selected && { backgroundColor: Colors.text },
             ]}>
             <Text variant="callout" style={[styles.timeText, selected && { color: Colors.background }]}>
-              {t}
+              {shown}
             </Text>
             {taken && !selected ? <View style={styles.takenDot} /> : null}
           </View>
@@ -1033,20 +1078,34 @@ function ClientPicker({
   onPick: (id: string) => void;
 }) {
   const [query, setQuery] = useState('');
-  const q = query.trim().toLowerCase();
-  const shown = (clients ?? []).filter((c) => !q || fullName(c).toLowerCase().includes(q));
+  const q = query.trim();
+  const shown = (clients ?? []).filter((c) => !q || searchMatches(q, fullName(c)));
   const check = <Ionicons name="checkmark" size={20} color={Colors.text} />;
   return (
-    <Sheet visible={visible} onClose={onClose} onClosed={() => setQuery('')} title="Choose a client">
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      onClosed={() => setQuery('')}
+      title={t('coach.calendar.form.picker.title')}>
       {(clients?.length ?? 0) > 6 ? (
-        <SearchField value={query} onChangeText={setQuery} placeholder="Search clients" />
+        <SearchField
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t('coach.calendar.form.picker.search')}
+          testID="client-search"
+        />
       ) : null}
       {!clients && failed ? (
         <Notice
           tone="danger"
           onCard
-          action={{ label: 'Try again', onPress: onRetry, loading: retrying, testID: 'client-picker-retry' }}>
-          Your clients couldn’t be loaded.
+          action={{
+            label: t('coach.calendar.tryAgain'),
+            onPress: onRetry,
+            loading: retrying,
+            testID: 'client-picker-retry',
+          }}>
+          {t('coach.calendar.form.client.loadFailed')}
         </Notice>
       ) : null}
       {!clients && !failed ? (
@@ -1063,11 +1122,12 @@ function ClientPicker({
               compact
               onPress={() => onPick(c.id)}
               accessibilityState={{ selected: selected === c.id }}
+              testID={`client-pick-${c.id}`}
             />
           ))}
           <ListRow
-            title="No client (block time)"
-            subtitle="A class, a break or admin"
+            title={t('coach.calendar.form.client.none')}
+            subtitle={t('coach.calendar.form.picker.noneSub')}
             leading={<IconTile icon="time-outline" />}
             trailing={selected === NO_CLIENT ? check : null}
             chevron={false}
@@ -1075,12 +1135,13 @@ function ClientPicker({
             last
             onPress={() => onPick(NO_CLIENT)}
             accessibilityState={{ selected: selected === NO_CLIENT }}
+            testID="client-pick-none"
           />
         </Group>
       )}
       {clients && q && shown.length === 0 ? (
         <Text variant="callout" tone="secondary">
-          No client called “{query.trim()}”.
+          {t('coach.calendar.form.picker.noMatch', { query: query.trim() })}
         </Text>
       ) : null}
     </Sheet>

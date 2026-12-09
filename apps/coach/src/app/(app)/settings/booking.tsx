@@ -26,15 +26,24 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Spacing, Tabular } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
 import { align } from '@/i18n/direction';
 import { useAuth } from '@/lib/auth';
-import { DEFAULT_RULES, loadRules, saveRules, type BookingRules, type HoursRange } from '@/lib/booking-rules';
+import {
+  DEFAULT_RULES,
+  durationArgs,
+  loadRules,
+  saveRules,
+  type BookingRules,
+  type HoursRange,
+} from '@/lib/booking-rules';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
+import { listText, unitText } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { dayHours, durationWords, hoursProblem, normaliseHours } from '@/lib/hours';
 import { useLeaveGuard } from '@/lib/leave-guard';
-import { weekdayName } from '@/lib/repeat-rules';
+import { weekdayCode, weekdayName } from '@/lib/repeat-rules';
 import { supabase } from '@/lib/supabase';
 import { HOME_ZONE, zoneCity } from '@/lib/zones';
 
@@ -44,47 +53,31 @@ type Day = HoursRange['day'];
 
 const DAYS: Day[] = [1, 2, 3, 4, 5, 6, 7];
 
-const MODE_NOTES: Record<Mode, string> = {
-  off: 'Clients message you to book.',
-  approve: 'Requests wait on Home until you approve them.',
-  auto: 'Bookings go straight into your calendar.',
-};
+const MODE_NOTES = {
+  off: 'coach.booking.modeNote.off',
+  approve: 'coach.booking.modeNote.approve',
+  auto: 'coach.booking.modeNote.auto',
+} as const satisfies Record<Mode, string>;
 
-const NOTICE: Record<string, string> = {
-  '0': 'No notice',
-  '60': '1 hour',
-  '120': '2 hours',
-  '720': '12 hours',
-  '1440': '1 day',
-  '2880': '2 days',
-};
-const HORIZON: Record<string, string> = {
-  '7': '1 week',
-  '14': '2 weeks',
-  '28': '4 weeks',
-  '56': '8 weeks',
-  '84': '12 weeks',
-};
-const GAP: Record<string, string> = { '0': 'None', '10': '10 min', '15': '15 min', '30': '30 min' };
-const CANCEL: Record<string, string> = {
-  none: 'Not in the app',
-  '120': '2 hours',
-  '720': '12 hours',
-  '1440': '1 day',
-  '2880': '2 days',
-};
-const STEPS = [
-  { value: '15', label: '15 min' },
-  { value: '30', label: '30 min' },
-  { value: '60', label: '60 min' },
-] as const;
+// The choices of each rule, in minutes (Book up to: in days). Their words are read when the sheet is drawn.
+const NOTICE = [60, 120, 720, 1440, 2880];
+const HORIZON = [7, 14, 28, 56, 84];
+const GAP = [10, 15, 30];
+const CANCEL = [120, 720, 1440, 2880];
+const STEPS = ['15', '30', '60'] as const;
+
+// Lengths of time as choices: minutes (or days) to words, after the choice for none when there is one.
+function choices(values: number[], words: (value: number) => string, none?: [key: string, label: string]) {
+  return { ...(none ? { [none[0]]: none[1] } : {}), ...Object.fromEntries(values.map((v) => [String(v), words(v)])) };
+}
 
 // A saved value that isn't one of the choices still shows, as itself.
 function withValue(options: Record<string, string>, key: string, label: string) {
   return key in options ? options : { ...options, [key]: label };
 }
 
-const horizonWords = (days: number) => (days % 7 === 0 ? durationWords(days * 1440) : `${days} days`);
+// '1 week', '3 days': how far ahead, from days.
+const horizonWords = (days: number) => durationWords(days * 1440);
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 // Settings › Online booking: whether clients you train can book your open times in Voltrix, your
@@ -94,7 +87,7 @@ export default function OnlineBooking() {
   if (profileStatus !== 'fresh')
     return (
       <SettingsPage>
-        <ProfileWait what="Your booking settings" />
+        <ProfileWait what={t('coach.booking.waitWhat')} />
       </SettingsPage>
     );
   return <BookingForm />;
@@ -179,7 +172,7 @@ function BookingForm() {
     const weekdays = ([1, 2, 3, 4, 5] as Day[]).flatMap((day) => ranges.map((r) => ({ day, ...r })));
     set({ hours: [...others, ...weekdays] });
     haptic.success();
-    toast('Copied to Monday to Friday');
+    toast(t('coach.booking.copied'));
   }
 
   // ---------- Save ----------
@@ -194,9 +187,9 @@ function BookingForm() {
     }
     if (draft.enabled && !draft.hours.length) {
       const add = await confirm(
-        'Add your hours first?',
-        'Clients can’t see any times until you add your hours.',
-        'Add hours',
+        t('coach.booking.addFirst.title'),
+        t('coach.booking.addFirst.body'),
+        t('coach.booking.addFirst.confirm'),
       );
       if (add) return setHoursDay(1);
     }
@@ -208,8 +201,8 @@ function BookingForm() {
         haptic.warning();
         return setError(
           failure.code === '23514' || failure.code === '22023'
-            ? 'That time zone isn’t known. Pick one from the list.'
-            : plainError(failure, 'Couldn’t save. Try again.'),
+            ? t('coach.booking.zoneUnknown')
+            : plainError(failure, t('coach.booking.saveFailed')),
         );
       }
       await refreshProfile();
@@ -223,17 +216,17 @@ function BookingForm() {
       const text = String((e as { message?: unknown })?.message ?? '');
       return setError(
         text.includes('location_check')
-          ? 'Some of that is too long. Shorten it and try again.'
+          ? t('coach.booking.tooLong')
           : text.includes('hours_check')
-            ? 'Check your hours and try again.'
-            : plainError(e, 'Couldn’t save. Try again.'),
+            ? t('coach.booking.checkHours')
+            : plainError(e, t('coach.booking.saveFailed')),
       );
     }
     haptic.success();
     setSaved(rules);
     setDraft(rules);
     setSaving(false);
-    toast('Saved');
+    toast(t('coach.booking.saved'));
   }
 
   // ---------- Page ----------
@@ -241,8 +234,8 @@ function BookingForm() {
   if (failed && !saved)
     return (
       <SettingsPage>
-        <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-          Your booking settings couldn’t be loaded.
+        <Notice tone="danger" action={{ label: t('coach.booking.tryAgain'), onPress: retry, loading: retrying }}>
+          {t('coach.booking.loadFailed')}
         </Notice>
       </SettingsPage>
     );
@@ -251,6 +244,18 @@ function BookingForm() {
   const mode: Mode = draft.enabled ? draft.mode : 'off';
   const dim = draft.enabled ? null : { opacity: 0.55 };
   const cancelKey = draft.cancel_minutes == null ? 'none' : String(draft.cancel_minutes);
+  // The gap's choices, with a saved gap that isn't one of them; the row shows the chosen one's words.
+  const gapOptions = withValue(
+    choices(GAP, (m) => unitText(m, 'minute'), ['0', t('coach.booking.gap.none')]),
+    String(draft.buffer_minutes),
+    unitText(draft.buffer_minutes, 'minute'),
+  );
+  // One day's hours, one stretch a line: each range on its own, never the joined list taken apart (formats.md 3.7).
+  const dayLines = (day: Day) => {
+    const mine = normaliseHours(draft.hours).filter((r) => r.day === day);
+    return mine.length ? mine.map((r) => dayHours([r], day)).join('\n') : dayHours(draft.hours, day);
+  };
+  const dayHoursOpen = (day: Day) => draft.hours.some((r) => r.day === day);
   const trailing = (text: string, lines = 2) => (
     <Text variant="callout" tone="secondary" numberOfLines={lines} style={[Tabular, { textAlign: align('end') }]}>
       {text}
@@ -262,35 +267,41 @@ function BookingForm() {
       footer={
         <StickyFooter>
           <ErrorText>{error}</ErrorText>
-          <Button title="Save" onPress={save} loading={saving} disabled={!changed} testID="booking-save" />
+          <Button
+            title={t('coach.booking.save')}
+            onPress={save}
+            loading={saving}
+            disabled={!changed}
+            testID="booking-save"
+          />
         </StickyFooter>
       }>
       <View style={{ gap: Spacing.tight }}>
         <Segmented
           options={[
-            { value: 'off', label: 'Off' },
-            { value: 'approve', label: 'Ask me first' },
-            { value: 'auto', label: 'Instant' },
+            { value: 'off', label: t('coach.booking.mode.off') },
+            { value: 'approve', label: t('coach.booking.mode.approve') },
+            { value: 'auto', label: t('coach.booking.mode.auto') },
           ]}
           value={mode}
           onChange={chooseMode}
           testID="booking-mode"
         />
         <Text variant="footnote" tone="secondary" testID="booking-mode-note">
-          {MODE_NOTES[mode]}
+          {t(MODE_NOTES[mode])}
         </Text>
         {draft.enabled ? (
           <Text variant="footnote" tone="secondary">
-            New bookings and requests show on Home.
+            {t('coach.booking.onHome')}
           </Text>
         ) : (
           <Text variant="footnote" tone="secondary">
-            Clients you train pick a time you’re free in Voltrix. With Ask me first, you approve each one.
+            {t('coach.booking.offExplain')}
           </Text>
         )}
       </View>
 
-      <Section title="Your hours" style={dim}>
+      <Section title={t('coach.booking.hours.title')} style={dim}>
         <Group>
           {DAYS.map((day, i) => (
             <ListRow
@@ -300,43 +311,52 @@ function BookingForm() {
               // the hours go under the day, so "Wednesday" keeps the row's width.
               subtitle={large ? dayHours(draft.hours, day) : undefined}
               subtitleLines={4}
-              trailing={large ? undefined : trailing(dayHours(draft.hours, day).split(', ').join('\n'), 4)}
+              trailing={large ? undefined : trailing(dayLines(day), 4)}
               onPress={() => setHoursDay(day)}
-              accessibilityLabel={`${weekdayName(day)}: ${dayHours(draft.hours, day)}`}
+              accessibilityLabel={t('coach.booking.hours.daySpoken', {
+                state: dayHoursOpen(day) ? 'open' : 'closed',
+                weekday: weekdayCode(day),
+                hours: dayHoursOpen(day) ? dayHours(draft.hours, day) : '',
+              })}
               testID={`booking-day-${day}`}
               last={i === DAYS.length - 1}
             />
           ))}
         </Group>
         <Text variant="footnote" tone="secondary">
-          {`On your clock: ${zoneCity(zone)}. Clients only see times inside these hours that are free in your calendar.`}
+          {t('coach.booking.hours.note', { city: zoneCity(zone) })}
         </Text>
       </Section>
 
-      <Section title="Rules" style={dim}>
+      <Section title={t('coach.booking.rules.title')} style={dim}>
         <Group>
           <ListRow
-            title="Session lengths"
-            trailing={trailing(draft.lengths.map((m) => `${m} min`).join(', '))}
+            title={t('coach.booking.lengths.title')}
+            trailing={trailing(
+              listText(
+                draft.lengths.map((m) => unitText(m, 'minute')),
+                'unit',
+              ),
+            )}
             onPress={() => setPicker('lengths')}
             testID="booking-lengths"
           />
           <ListRow
-            title="Book at least"
-            trailing={trailing(draft.notice_minutes ? `${durationWords(draft.notice_minutes)} ahead` : 'No notice')}
+            title={t('coach.booking.notice.title')}
+            trailing={trailing(t('coach.booking.notice.ahead', durationArgs(draft.notice_minutes)))}
             onPress={() => setPicker('notice')}
             testID="booking-notice"
           />
           <ListRow
-            title="Book up to"
-            trailing={trailing(`${horizonWords(draft.horizon_days)} ahead`)}
+            title={t('coach.booking.horizon.title')}
+            trailing={trailing(t('coach.booking.horizon.ahead', durationArgs(draft.horizon_days * 1440)))}
             onPress={() => setPicker('horizon')}
             testID="booking-horizon"
           />
           <View style={{ paddingHorizontal: Spacing.gutter, paddingVertical: Spacing.tight, gap: Spacing.two }}>
-            <Text variant="rowTitle">Start times every</Text>
+            <Text variant="rowTitle">{t('coach.booking.step.title')}</Text>
             <Segmented
-              options={STEPS}
+              options={STEPS.map((value) => ({ value, label: unitText(Number(value), 'minute') }))}
               value={String(draft.step_minutes) as '15' | '30' | '60'}
               onChange={(v) => set({ step_minutes: Number(v) as 15 | 30 | 60 })}
               testID="booking-step"
@@ -344,28 +364,26 @@ function BookingForm() {
           </View>
           <Divider inset={Spacing.gutter} />
           <ListRow
-            title="Gap between sessions"
-            trailing={trailing(draft.buffer_minutes ? `${draft.buffer_minutes} min` : 'None')}
+            title={t('coach.booking.gap.title')}
+            trailing={trailing(gapOptions[String(draft.buffer_minutes)])}
             onPress={() => setPicker('gap')}
             testID="booking-gap"
           />
           <ListRow
-            title="Cancel in the app"
+            title={t('coach.booking.cancel.title')}
             trailing={trailing(
-              draft.cancel_minutes == null
-                ? 'Not in the app'
-                : draft.cancel_minutes === 0
-                  ? 'Until it starts'
-                  : `Until ${durationWords(draft.cancel_minutes)} before`,
+              cancelKey === 'none'
+                ? t('coach.booking.cancel.none')
+                : t('coach.booking.cancel.until', durationArgs(draft.cancel_minutes ?? 0)),
             )}
             onPress={() => setPicker('cancel')}
             testID="booking-cancel"
           />
           <View style={{ paddingHorizontal: Spacing.gutter, paddingVertical: Spacing.two, gap: Spacing.one }}>
             <Stepper
-              label="Sessions a client can hold"
-              value={String(draft.max_ahead)}
-              spoken={`${draft.max_ahead} booked sessions`}
+              label={t('coach.booking.hold.title')}
+              value={fmt().number(draft.max_ahead)}
+              spoken={t('coach.booking.hold.spoken', { count: draft.max_ahead })}
               onLess={() => set({ max_ahead: Math.max(1, draft.max_ahead - 1) })}
               onMore={() => set({ max_ahead: Math.min(20, draft.max_ahead + 1) })}
               lessDisabled={draft.max_ahead <= 1}
@@ -373,13 +391,13 @@ function BookingForm() {
               testID="booking-hold"
             />
             <Text variant="footnote" tone="secondary">
-              A client can hold this many booked sessions at once. Sessions you book for them don’t count.
+              {t('coach.booking.hold.note')}
             </Text>
           </View>
           <Divider inset={Spacing.gutter} />
           <ListRow
-            title="Place"
-            trailing={trailing(draft.location?.trim() || 'Not set')}
+            title={t('coach.booking.place.title')}
+            trailing={trailing(draft.location?.trim() || t('coach.booking.place.none'))}
             onPress={() => {
               setPlace(draft.location ?? '');
               setPicker('place');
@@ -387,12 +405,17 @@ function BookingForm() {
             testID="booking-place"
           />
           <ListRow
-            title="Time zone"
+            title={t('coach.booking.zone.title')}
             trailing={trailing(zoneCity(zone))}
             onPress={() => setPicker('zone')}
             testID="booking-zone"
           />
-          <ListRow title="What clients see" onPress={() => setPicker('preview')} testID="booking-preview" last />
+          <ListRow
+            title={t('coach.booking.preview.title')}
+            onPress={() => setPicker('preview')}
+            testID="booking-preview"
+            last
+          />
         </Group>
       </Section>
 
@@ -411,53 +434,61 @@ function BookingForm() {
       />
       <ChoiceSheet
         visible={picker === 'notice'}
-        title="Book at least"
-        options={withValue(NOTICE, String(draft.notice_minutes), durationWords(draft.notice_minutes))}
+        title={t('coach.booking.notice.title')}
+        options={withValue(
+          choices(NOTICE, durationWords, ['0', t('coach.booking.notice.none')]),
+          String(draft.notice_minutes),
+          durationWords(draft.notice_minutes),
+        )}
         value={String(draft.notice_minutes)}
         onChoose={(v) => set({ notice_minutes: Number(v) })}
         onClose={() => setPicker(null)}
-        note="How long before a session clients can still book it."
+        note={t('coach.booking.notice.note')}
         testIDPrefix="notice-"
       />
       <ChoiceSheet
         visible={picker === 'horizon'}
-        title="Book up to"
-        options={withValue(HORIZON, String(draft.horizon_days), horizonWords(draft.horizon_days))}
+        title={t('coach.booking.horizon.title')}
+        options={withValue(choices(HORIZON, horizonWords), String(draft.horizon_days), horizonWords(draft.horizon_days))}
         value={String(draft.horizon_days)}
         onChoose={(v) => set({ horizon_days: Number(v) })}
         onClose={() => setPicker(null)}
-        note="How far ahead clients can see your open times."
+        note={t('coach.booking.horizon.note')}
         testIDPrefix="horizon-"
       />
       <ChoiceSheet
         visible={picker === 'gap'}
-        title="Gap between sessions"
-        options={withValue(GAP, String(draft.buffer_minutes), `${draft.buffer_minutes} min`)}
+        title={t('coach.booking.gap.title')}
+        options={gapOptions}
         value={String(draft.buffer_minutes)}
         onChoose={(v) => set({ buffer_minutes: Number(v) })}
         onClose={() => setPicker(null)}
-        note="Time kept free before and after each session, for travel or a breather."
+        note={t('coach.booking.gap.note')}
         testIDPrefix="gap-"
       />
       <ChoiceSheet
         visible={picker === 'cancel'}
-        title="Cancel in the app"
-        options={withValue(CANCEL, cancelKey, durationWords(draft.cancel_minutes ?? 0))}
+        title={t('coach.booking.cancel.title')}
+        options={withValue(
+          choices(CANCEL, durationWords, ['none', t('coach.booking.cancel.none')]),
+          cancelKey,
+          durationWords(draft.cancel_minutes ?? 0),
+        )}
         value={cancelKey}
         onChoose={(v) => set({ cancel_minutes: v === 'none' ? null : Number(v) })}
         onClose={() => setPicker(null)}
-        note="Until when clients can cancel a session themselves. After that they message you."
+        note={t('coach.booking.cancel.note')}
         testIDPrefix="cancel-"
       />
-      <Sheet visible={picker === 'place'} onClose={() => setPicker(null)} title="Place">
+      <Sheet visible={picker === 'place'} onClose={() => setPicker(null)} title={t('coach.booking.place.title')}>
         <TextField
-          label="Where you train"
+          label={t('coach.booking.place.label')}
           optional
           value={place}
           onChangeText={setPlace}
           maxLength={200}
           autoCapitalize="words"
-          placeholder="For example: Sea Point Gym"
+          placeholder={t('coach.booking.place.placeholder')}
           enterKeyHint="done"
           onSubmitEditing={() => {
             set({ location: place.trim() || null });
@@ -466,10 +497,10 @@ function BookingForm() {
           testID="booking-place-field"
         />
         <Text variant="footnote" tone="secondary">
-          Sessions clients book get this place. You can change it on any session.
+          {t('coach.booking.place.note')}
         </Text>
         <Button
-          title="Done"
+          title={t('coach.booking.done')}
           variant="secondary"
           onPress={() => {
             set({ location: place.trim() || null });

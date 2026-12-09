@@ -6,7 +6,7 @@ import { HeaderTextButton } from '@/components/header-button';
 import { canJoin, JoinCall } from '@/components/join-call';
 import { PaySheet, type PayItem } from '@/components/pay-sheet';
 import { PriceField } from '@/components/price-field';
-import { repeatEnd, RepeatSheet } from '@/components/repeat-sheet';
+import { repeatEndArgs, RepeatSheet } from '@/components/repeat-sheet';
 import { ScopeSheet } from '@/components/scope-sheet';
 import { SessionForm, type SessionInput } from '@/components/session-form';
 import { Sheet } from '@/components/sheet';
@@ -28,12 +28,12 @@ import {
   type StatusTone,
 } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
-import { isolate } from '@/i18n/generated/core/index';
+import { T, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { useChat } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
-import { ago, dayMonth, longDate, shortDate, time24, timeRange } from '@/lib/format';
+import { dayOffset, timeRange, unitText } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { formatMoney, moneyInput, parseMoney, priceFor, priceLabel } from '@/lib/money';
@@ -41,9 +41,9 @@ import { useGoBack } from '@/lib/nav';
 import { loadOverview } from '@/lib/overview';
 import { packFor } from '@/lib/pack-rules';
 import { loadPacks, type Pack } from '@/lib/packs';
-import { PAY_METHODS } from '@/lib/paid';
+import type { PayMethod } from '@/lib/paid';
 import { refreshReminders } from '@/lib/reminders';
-import { weekdayName } from '@/lib/repeat-rules';
+import { clockTime, isSameWeekRefusal, repeatLabel, weekdayCode } from '@/lib/repeat-rules';
 import { loadRepeat, moveThisAndLater, repeatClashes, stopRepeat, StopUnfinished, type Repeat } from '@/lib/repeats';
 import { saveError } from '@/lib/save-error';
 import {
@@ -53,8 +53,8 @@ import {
   endOf,
   formatDay,
   SESSION_COLUMNS,
-  SESSION_STATUS,
   sessionName,
+  STATUS_KEYS,
   timeKey,
   type Session,
   type SessionStatus,
@@ -70,13 +70,24 @@ const PILLS: Partial<Record<SessionStatus, StatusTone>> = {
 
 // The status control, one choice for each status: Booked / Done / No-show / Cancelled. No-show shows
 // once the session has started, and never for the trainer's own time (no client to miss it).
-const CHOICES: readonly { value: SessionStatus; label: string; accessibilityLabel?: string }[] = (
-  ['scheduled', 'completed', 'no_show', 'cancelled'] as const
-).map((value) => ({
-  value,
-  label: SESSION_STATUS[value],
-  accessibilityLabel: value === 'no_show' ? 'No-show: client didn’t show' : undefined,
-}));
+const CHOICES: readonly SessionStatus[] = ['scheduled', 'completed', 'no_show', 'cancelled'];
+
+// A price as a message's arguments: { cost: 'price', price: 'R400' }, or cost 'free' (0) or 'none'.
+function costArgs(cents: number | null, currency: string): { cost: 'price' | 'free' | 'none'; price: string } {
+  if (cents == null) return { cost: 'none', price: '' };
+  if (cents === 0) return { cost: 'free', price: '' };
+  return { cost: 'price', price: formatMoney(cents, currency) };
+}
+
+// A way of paying as a message's code: 'other' is a select's own fallback, so the method Other is 'otherWay'.
+function methodCode(method: PayMethod | null | undefined) {
+  return method === 'other' ? 'otherWay' : (method ?? 'none');
+}
+
+// Monday 1 … Sunday 7 for a moment on the phone's clock.
+function isoWeekday(d: Date) {
+  return ((d.getDay() + 6) % 7) + 1;
+}
 
 function loadSession(id: string) {
   return supabase.from('sessions').select(SESSION_COLUMNS).eq('id', id).maybeSingle();
@@ -89,25 +100,11 @@ async function loadClientPrice(clientId: string) {
   return (data as { session_price_cents: number | null } | null)?.session_price_cents ?? null;
 }
 
-// The database's answer when "This and later" moves to a day outside the session's week.
-const SAME_WEEK = 'Pick a day in the same week to move every session to.';
-
-// What the toast says after the status changes.
-const MARKED: Record<SessionStatus, string> = {
-  scheduled: 'Back to booked',
-  completed: 'Marked as done',
-  no_show: 'Marked as a no-show',
-  cancelled: 'Cancelled',
-};
-
 // "Marked done Thu 8 Oct, 19:05".
-function markedNote(s: Session, now: Date) {
+function markedNote(s: Session) {
   if (!s.marked_at || s.status === 'scheduled') return null;
-  const at = new Date(s.marked_at);
-  const when = `${shortDate(at, now)}, ${time24(at)}`;
-  if (s.status === 'completed') return `Marked done ${when}`;
-  if (s.status === 'no_show') return `Marked as a no-show ${when}`;
-  return `Cancelled ${when}`;
+  const status = s.status === 'completed' ? 'completed' : s.status === 'no_show' ? 'noShow' : 'cancelled';
+  return t('coach.calendar.session.markedNote', { status, at: new Date(s.marked_at) });
 }
 
 export default function SessionDetail() {
@@ -150,7 +147,7 @@ export default function SessionDetail() {
   useEffect(() => {
     loadSession(id).then(({ data, error }) => {
       if (error) setError(plainError(error));
-      else if (!data) setError('This session could not be found.');
+      else if (!data) setError(t('coach.calendar.session.notFound'));
       else setSession(data as unknown as Session);
     });
   }, [id]);
@@ -233,17 +230,24 @@ export default function SessionDetail() {
       return setError(plainError(error));
     }
     refreshReminders();
-    let words = MARKED[status];
+    let words = t('coach.calendar.session.markedToast', { status: status === 'no_show' ? 'noShow' : status });
     // A second no-show in 30 days is worth knowing about.
     if (status === 'no_show' && session.client_id) {
       const rows = await loadOverview(dayKey(new Date()), session.client_id).catch(() => null);
       const count = rows?.[0]?.no_shows_30d ?? 0;
+      const first = session.clients?.first_name;
       if (count >= 2)
-        words = `Marked as a no-show. ${session.clients?.first_name ?? 'They'} has ${count} in the last 30 days.`;
+        words = t('coach.calendar.session.noShowAgain', {
+          person: first ? 'named' : 'unknown',
+          first: first ?? '',
+          count,
+        });
     }
     toast(
       words,
-      undoable ? { action: { label: 'Undo', onPress: () => changeStatus(before, status, false) } } : undefined,
+      undoable
+        ? { action: { label: t('coach.calendar.session.undo'), onPress: () => changeStatus(before, status, false) } }
+        : undefined,
     );
   }
 
@@ -253,7 +257,15 @@ export default function SessionDetail() {
   }
 
   async function remove() {
-    if (deleting || !(await confirm('Delete session?', 'It will be removed from your calendar.', 'Delete'))) return;
+    if (
+      deleting ||
+      !(await confirm(
+        t('coach.calendar.session.deleteAsk.title'),
+        t('coach.calendar.session.deleteAsk.body'),
+        t('coach.calendar.session.deleteAsk.confirm'),
+      ))
+    )
+      return;
     setDeleting(true);
     setError(null);
     const { error } = await supabase.from('sessions').delete().eq('id', id);
@@ -276,7 +288,7 @@ export default function SessionDetail() {
       setLaterLine(null);
       setLaterClashFailed(false);
     }
-    const from = dayMonth(new Date(session.starts_at));
+    const from = new Date(session.starts_at);
     const [{ count, error: countError }, clashes] = await Promise.all([
       supabase
         .from('sessions')
@@ -294,11 +306,15 @@ export default function SessionDetail() {
         : Promise.resolve([]),
     ]);
     if (ask !== laterAsk.current) return;
-    const booked =
-      countError || count == null ? 'Booked sessions' : count === 1 ? '1 booked session' : `${count} booked sessions`;
     const days = Array.isArray(clashes) ? new Set(clashes.map((c) => c.day)).size : 0;
-    const clashWords = days ? ` · ${days} clash with something else` : '';
-    setLaterLine(`${booked} from ${from}${clashWords}`);
+    setLaterLine(
+      t('coach.calendar.session.later', {
+        booked: countError || count == null ? 'unknown' : 'counted',
+        count: count ?? 0,
+        from,
+        clashes: days,
+      }),
+    );
     // A clash check that couldn't be done shows as its own notice, which large text never cuts off.
     setLaterClashFailed(clashes === 'failed');
   }
@@ -318,12 +334,13 @@ export default function SessionDetail() {
     // Stay on the session: show what was saved and say so.
     await reload();
     setEditing(false);
-    toast('Session updated');
+    toast(t('coach.calendar.session.updated'));
     return null;
   }
 
-  // This session and the later ones move; the client, price and notes change on this one only.
-  async function saveLater(input: SessionInput) {
+  // This session and the later ones move; the client, price and notes change on this one only. Asked from the scope
+  // sheet, a refusal for a day outside the week makes the sheet say why next time.
+  async function saveLater(input: SessionInput, fromScope = false) {
     if (!session) return null;
     try {
       const moved = await moveThisAndLater(
@@ -349,10 +366,11 @@ export default function SessionDetail() {
       setLaterRefused(false);
       setEditing(false);
       setEditScope('ask');
-      toast(moved === 1 ? 'Moved 1 session.' : `Moved ${moved} sessions.`);
+      toast(t('coach.calendar.session.moved', { count: moved }));
       return null;
     } catch (e) {
-      return plainError(e, 'Couldn’t move them. Try again.');
+      if (fromScope && isSameWeekRefusal(e)) setLaterRefused(true);
+      return plainError(e, t('coach.calendar.session.moveFailed'));
     }
   }
 
@@ -378,24 +396,22 @@ export default function SessionDetail() {
     setScope(null);
     if (!chosen) return;
     if (chosen.kind === 'remove') return later ? stop() : remove();
-    const problem = later ? await saveLater(chosen.input) : await saveOnly(chosen.input);
+    const problem = later ? await saveLater(chosen.input, true) : await saveOnly(chosen.input);
     if (problem) {
       haptic.warning();
       setError(problem);
-      if (later && problem.startsWith(SAME_WEEK)) setLaterRefused(true);
     }
   }
 
   // Stops the repeat from this session's day: its booked sessions from then on go.
   async function stop() {
     if (!session?.series_id || stopping) return;
-    const who = session.clients?.first_name;
+    const first = session.clients?.first_name ?? '';
+    const person = first ? 'named' : 'unknown';
     const ok = await confirm(
-      who ? `Stop ${who}’s repeat booking?` : 'Stop this repeat booking?',
-      who
-        ? `Booked sessions from ${longDate(start0())} are removed, and ${who} sees the change in Voltrix. Earlier sessions stay.`
-        : `Booked times from ${longDate(start0())} are removed. Earlier ones stay.`,
-      'Stop repeating',
+      t('coach.calendar.session.stopAsk.title', { person, first }),
+      t('coach.calendar.session.stopAsk.body', { person, first, from: start0() }),
+      t('coach.calendar.session.stopAsk.confirm'),
     );
     if (!ok) return;
     setRepeatOpen(false);
@@ -408,7 +424,7 @@ export default function SessionDetail() {
         const n = await stopRepeat(seriesOf, fromDay);
         haptic.success();
         refreshReminders();
-        toast(`Stopped repeating. ${n === 1 ? '1 session' : `${n} sessions`} removed.`);
+        toast(t('coach.calendar.session.stopped', { count: n }));
         if (wasBooked) goBack('/calendar');
         else {
           setRepeat((r) => (r ? { ...r, ends_on: fromDay } : r));
@@ -417,8 +433,8 @@ export default function SessionDetail() {
         }
       } catch (e) {
         haptic.warning();
-        if (e instanceof StopUnfinished) toast(e.message, { action: { label: 'Try again', onPress: run } });
-        else setError(plainError(e, 'Couldn’t stop it. Try again.'));
+        if (e instanceof StopUnfinished) toast(e.message, { action: { label: t('coach.calendar.tryAgain'), onPress: run } });
+        else setError(plainError(e, t('coach.calendar.session.stopFailed')));
       }
     };
     await run();
@@ -440,9 +456,15 @@ export default function SessionDetail() {
     return error ? (
       <EmptyState
         icon="calendar-clear-outline"
-        title="Session not found"
+        title={t('coach.calendar.session.missing.title')}
         message={error}
-        action={<Button title="Back to calendar" variant="secondary" onPress={() => goBack('/calendar')} />}
+        action={
+          <Button
+            title={t('coach.calendar.session.missing.back')}
+            variant="secondary"
+            onPress={() => goBack('/calendar')}
+          />
+        }
       />
     ) : (
       <View style={styles.content}>
@@ -465,23 +487,29 @@ export default function SessionDetail() {
   const pill = PILLS[session.status];
   const onApp = !!session.clients?.user_id;
   const joinable = canJoin(session, new Date().getTime());
-  const place = session.online ? 'Video call' : session.location || 'No place set';
+  const place = session.online
+    ? t('coach.calendar.session.videoCall')
+    : session.location || t('coach.calendar.session.noPlace');
   // Done and a no-show only make sense once the session has (nearly) started, and a no-show only with a client.
   const canNoShow = (markable && !!session.client_id) || session.status === 'no_show';
-  const choices = CHOICES.filter((c) => c.value !== 'no_show' || canNoShow).map((c) => ({
-    ...c,
-    disabled: c.value === 'completed' && !markable && session.status !== 'completed',
+  const choices = CHOICES.filter((value) => value !== 'no_show' || canNoShow).map((value) => ({
+    value,
+    label: t(STATUS_KEYS[value]),
+    accessibilityLabel: value === 'no_show' ? t('coach.calendar.session.noShowSpoken') : undefined,
+    disabled: value === 'completed' && !markable && session.status !== 'completed',
   }));
   const note =
     markable || session.status !== 'scheduled'
-      ? markedNote(session, now)
+      ? markedNote(session)
       : session.client_id
-        ? 'You can mark it done or as a no-show once it has started.'
-        : 'You can mark it done once it has started.';
+        ? t('coach.calendar.session.markLater.client')
+        : t('coach.calendar.session.markLater.own');
   const currency = profile?.currency ?? 'ZAR';
   const showPrice = !!session.client_id || session.price_cents != null;
   const price = priceLabel(session.price_cents, session.currency ?? currency);
-  const first = session.clients?.first_name ?? 'the client';
+  // The client's first name in sentences: 'unknown' when it couldn't be read, and the sentence says "the client".
+  const first = session.clients?.first_name ?? '';
+  const person = first ? 'named' : 'unknown';
   const zone = repeat?.time_zone || profile?.time_zone || HOME_ZONE;
   const clock = zonedParts(start, zone);
   const onPack = session.pack_id ? (packs?.find((p) => p.id === session.pack_id) ?? null) : null;
@@ -501,8 +529,17 @@ export default function SessionDetail() {
   };
   const cancelledBy =
     session.status === 'cancelled' && session.cancelled_by && session.marked_at
-      ? `Cancelled by ${first} in Voltrix on ${shortDate(new Date(session.marked_at), now)} at ${time24(new Date(session.marked_at))}`
+      ? t('coach.calendar.session.cancelledBy', { person, first, at: new Date(session.marked_at) })
       : null;
+  const created = session.created_at ? new Date(session.created_at) : null;
+  // When the client booked it: under a minute ago, a relative time, or the day when over a week ago.
+  const age = !created
+    ? 'unknown'
+    : !(now.getTime() - created.getTime() >= 60_000)
+      ? 'now'
+      : dayOffset(created, now) <= -7
+        ? 'old'
+        : 'recent';
   const canRepeat = !session.series_id && !!session.client_id && start > now && session.status !== 'cancelled';
   const bookAgain = () =>
     router.push({
@@ -524,7 +561,12 @@ export default function SessionDetail() {
           title: name,
           headerTitle: '',
           headerRight: () => (
-            <HeaderTextButton title="Edit" accessibilityLabel="Edit session" onPress={() => setEditing(true)} />
+            <HeaderTextButton
+              title={t('coach.calendar.session.edit')}
+              accessibilityLabel={t('coach.calendar.session.editSpoken')}
+              onPress={() => setEditing(true)}
+              testID="session-edit"
+            />
           ),
         }}
       />
@@ -534,7 +576,7 @@ export default function SessionDetail() {
             <Text variant="label" tone="secondary" style={{ flex: 1 }}>
               {formatDay(start)}
             </Text>
-            {pill ? <StatusPill tone={pill} label={SESSION_STATUS[session.status]} /> : null}
+            {pill ? <StatusPill tone={pill} label={t(STATUS_KEYS[session.status])} /> : null}
           </View>
           <Text
             variant="title"
@@ -545,11 +587,17 @@ export default function SessionDetail() {
           </Text>
           <View style={{ gap: Spacing.one }}>
             <Text variant="headline" style={Tabular}>
-              {timeRange(start, end)}
-              <Text variant="callout" tone="secondary">
-                {'  '}
-                {session.duration_minutes} min
-              </Text>
+              <T
+                k="coach.calendar.session.timeLength"
+                args={{ range: timeRange(start, end), length: unitText(session.duration_minutes, 'minute') }}
+                tags={{
+                  length: (words) => (
+                    <Text variant="callout" tone="secondary">
+                      {words}
+                    </Text>
+                  ),
+                }}
+              />
             </Text>
             <View style={styles.place}>
               <Ionicons
@@ -565,7 +613,7 @@ export default function SessionDetail() {
               <View style={styles.place} testID="session-repeat-line">
                 <Ionicons name="repeat-outline" size={14} color={Colors.textSecondary} />
                 <Text variant="footnote" tone="secondary" style={[Tabular, { flex: 1 }]}>
-                  {`Every ${weekdayName(repeat?.weekday ?? clock.weekday)} at ${repeat?.start_time.slice(0, 5) ?? clock.time}`}
+                  {repeatLabel(repeat?.weekday ?? clock.weekday, repeat?.start_time.slice(0, 5) ?? clock.time)}
                 </Text>
               </View>
             ) : null}
@@ -580,11 +628,11 @@ export default function SessionDetail() {
               />
               {session.client_id && onApp ? (
                 <Button
-                  title="Message"
+                  title={t('coach.calendar.session.message')}
                   icon="chatbubble-outline"
                   variant="secondary"
                   size="medium"
-                  accessibilityLabel={`Message ${name}`}
+                  accessibilityLabel={t('coach.calendar.session.messageSpoken', { name })}
                   onPress={() => router.push({ pathname: '/chat/[id]', params: { id: session.client_id!, name } })}
                 />
               ) : null}
@@ -594,17 +642,20 @@ export default function SessionDetail() {
         {session.client_id ? (
           <View style={styles.again}>
             <Button
-              title="Book again"
+              title={t('coach.calendar.session.bookAgain')}
               icon="add-circle-outline"
               variant="secondary"
               size="small"
               onPress={bookAgain}
-              accessibilityLabel={`Book ${name} again next ${formatDay(addDays(start, 7)).split(' ')[0]}`}
+              accessibilityLabel={t('coach.calendar.session.bookAgainSpoken', {
+                name,
+                weekday: weekdayCode(isoWeekday(addDays(start, 7))),
+              })}
               testID="session-book-again"
             />
             {canRepeat ? (
               <Button
-                title="Repeat every week"
+                title={t('coach.calendar.session.repeatWeekly')}
                 icon="repeat-outline"
                 variant="ghost"
                 size="small"
@@ -615,7 +666,7 @@ export default function SessionDetail() {
           </View>
         ) : null}
 
-        <Section title="Status">
+        <Section title={t('coach.calendar.session.status')}>
           <Segmented options={choices} value={session.status} onChange={setStatus} testID="session-status" />
           {cancelledBy || note ? (
             <Text variant="footnote" tone="secondary" testID="session-mark-note">
@@ -624,7 +675,7 @@ export default function SessionDetail() {
           ) : null}
           {session.status === 'cancelled' && session.paid_on && !session.pack_id ? (
             <Text variant="footnote" tone="secondary">
-              Paid sessions stay paid when cancelled. Mark it as not paid if you refunded it.
+              {t('coach.calendar.session.paidCancelled')}
             </Text>
           ) : null}
         </Section>
@@ -635,10 +686,10 @@ export default function SessionDetail() {
               <ListRow
                 key="client"
                 title={name}
-                subtitle="Client"
+                subtitle={t('coach.calendar.session.client')}
                 leading={<IconTile icon="person-outline" />}
                 onPress={() => router.push({ pathname: '/clients/[id]', params: { id: session.client_id! } })}
-                accessibilityLabel={`${name}. Open their page`}
+                accessibilityLabel={t('coach.calendar.session.clientSpoken', { name })}
                 compact
               />
             ) : null,
@@ -646,12 +697,12 @@ export default function SessionDetail() {
               // A cancelled session gives its place back to the pack: nothing was used or charged.
               <ListRow
                 key="price"
-                title="Price"
-                subtitle={`Place back on ${first}’s pack`}
+                title={t('coach.calendar.session.price.title')}
+                subtitle={t('coach.calendar.session.price.backOnPack', { person, first })}
                 leading={<IconTile icon="cash-outline" />}
                 trailing={
                   <Text variant="callout" tone="secondary">
-                    Not charged
+                    {t('coach.calendar.session.price.notCharged')}
                   </Text>
                 }
                 testID="session-price"
@@ -660,16 +711,20 @@ export default function SessionDetail() {
             ) : showPrice ? (
               <ListRow
                 key="price"
-                title="Price"
-                subtitle={session.pack_id ? `From ${first}’s pack` : undefined}
+                title={t('coach.calendar.session.price.title')}
+                subtitle={session.pack_id ? t('coach.calendar.session.price.fromPack', { person, first }) : undefined}
                 leading={<IconTile icon="cash-outline" />}
                 trailing={
                   <Text variant="callout" tone={price ? 'primary' : 'tertiary'} style={Tabular}>
-                    {price ?? 'No price'}
+                    {price ?? t('coach.calendar.session.price.none')}
                   </Text>
                 }
                 onPress={openPrice}
-                accessibilityLabel={`Price: ${price ?? 'no price'}${session.pack_id ? `, from ${first}’s pack` : ''}. Change`}
+                accessibilityLabel={t('coach.calendar.session.price.spoken', {
+                  pack: session.pack_id ? person : 'none',
+                  ...costArgs(session.price_cents, session.currency ?? currency),
+                  first,
+                })}
                 testID="session-price"
                 compact
               />
@@ -678,12 +733,15 @@ export default function SessionDetail() {
               session.paid_on ? (
                 <ListRow
                   key="payment"
-                  title="Payment"
-                  subtitle={`${session.paid_method ? `${PAY_METHODS[session.paid_method]} · ` : ''}${dayMonth(dayFromKey(session.paid_on))}`}
+                  title={t('coach.calendar.session.payment.title')}
+                  subtitle={t('coach.calendar.session.payment.paidOn', {
+                    method: methodCode(session.paid_method),
+                    paid: dayFromKey(session.paid_on),
+                  })}
                   leading={<IconTile icon="checkmark-circle-outline" />}
                   trailing={
                     <Text variant="callout" tone="secondary">
-                      Paid
+                      {t('coach.calendar.session.payment.paid')}
                     </Text>
                   }
                   onPress={() => setPaying(payItem)}
@@ -693,12 +751,12 @@ export default function SessionDetail() {
               ) : (
                 <ListRow
                   key="payment"
-                  title="Payment"
-                  subtitle="Not paid"
+                  title={t('coach.calendar.session.payment.title')}
+                  subtitle={t('coach.calendar.session.payment.notPaid')}
                   leading={<IconTile icon="wallet-outline" />}
                   trailing={
                     <Button
-                      title="Mark paid"
+                      title={t('coach.calendar.session.payment.markPaid')}
                       variant="secondary"
                       size="small"
                       onPress={() => setPaying(payItem)}
@@ -713,15 +771,12 @@ export default function SessionDetail() {
             session.pack_id && session.status !== 'cancelled' ? (
               <ListRow
                 key="pack-payment"
-                title="Payment"
+                title={t('coach.calendar.session.payment.title')}
                 // The whole line under the title, so the day is never cut short.
-                subtitle={
-                  onPack?.paid_on
-                    ? `With the pack · paid ${dayMonth(dayFromKey(onPack.paid_on))}`
-                    : onPack
-                      ? 'With the pack · not paid yet'
-                      : 'With the pack'
-                }
+                subtitle={t('coach.calendar.session.payment.pack', {
+                  state: onPack?.paid_on ? 'paid' : onPack ? 'unpaid' : 'unknown',
+                  paid: onPack?.paid_on ? dayFromKey(onPack.paid_on) : start,
+                })}
                 subtitleLines={2}
                 leading={<IconTile icon="albums-outline" />}
                 onPress={() => router.push({ pathname: '/clients/[id]/money', params: { id: session.client_id! } })}
@@ -732,13 +787,20 @@ export default function SessionDetail() {
             session.series_id ? (
               <ListRow
                 key="repeat"
-                title="Repeats"
-                subtitle={repeat ? `${repeat.start_time.slice(0, 5)} · ${repeatEnd(repeat)}` : undefined}
+                title={t('coach.calendar.session.repeats')}
+                subtitle={
+                  repeat
+                    ? t('coach.calendar.repeat.startEnd', {
+                        start: clockTime(repeat.start_time.slice(0, 5)),
+                        ...repeatEndArgs(repeat),
+                      })
+                    : undefined
+                }
                 subtitleLines={2}
                 leading={<IconTile icon="repeat-outline" />}
                 trailing={
                   <Text variant="callout" tone="secondary">
-                    {`Every ${weekdayName(repeat?.weekday ?? clock.weekday)}`}
+                    {t('coach.calendar.session.repeatsEvery', { weekday: weekdayCode(repeat?.weekday ?? clock.weekday) })}
                   </Text>
                 }
                 onPress={repeat ? () => setRepeatOpen(true) : undefined}
@@ -749,8 +811,8 @@ export default function SessionDetail() {
             session.booked_by ? (
               <ListRow
                 key="booked-by"
-                title="Booked by"
-                subtitle={`${isolate(first)}, in Voltrix${session.created_at ? ` · ${ago(new Date(session.created_at))}` : ''}`}
+                title={t('coach.calendar.session.bookedBy.title')}
+                subtitle={t('coach.calendar.session.bookedBy.line', { person, first, age, when: created ?? now })}
                 leading={<IconTile icon="phone-portrait-outline" />}
                 compact
               />
@@ -758,8 +820,8 @@ export default function SessionDetail() {
             session.client_note ? (
               <ListRow
                 key="note"
-                title={`${first}’s note`}
-                subtitle={`“${session.client_note}”`}
+                title={t('coach.calendar.session.clientNote.title', { person, first })}
+                subtitle={t('coach.calendar.session.clientNote.quote', { note: session.client_note })}
                 subtitleLines={3}
                 leading={<IconTile icon="chatbox-ellipses-outline" />}
                 compact
@@ -769,7 +831,7 @@ export default function SessionDetail() {
         />
 
         {session.notes ? (
-          <Section title="Notes">
+          <Section title={t('coach.calendar.session.notes')}>
             <Card>
               <Text variant="callout">{session.notes}</Text>
             </Card>
@@ -780,7 +842,7 @@ export default function SessionDetail() {
 
         <Group>
           <ListRow
-            title={deleting ? 'Deleting…' : 'Delete session'}
+            title={deleting ? t('coach.calendar.session.deleting') : t('coach.calendar.session.delete')}
             titleTone="danger"
             leading={<IconTile icon="trash-outline" color={Colors.danger} />}
             chevron={false}
@@ -788,11 +850,12 @@ export default function SessionDetail() {
             last
             onPress={askRemove}
             accessibilityState={{ disabled: deleting || stopping }}
+            testID="session-delete"
           />
         </Group>
       </ScrollView>
 
-      <Sheet visible={pricing} onClose={() => setPricing(false)} title="Session price">
+      <Sheet visible={pricing} onClose={() => setPricing(false)} title={t('coach.calendar.session.priceSheet')}>
         <SessionPrice
           key={pricing ? 'open' : 'closed'}
           session={session}
@@ -803,6 +866,7 @@ export default function SessionDetail() {
               : null
           }
           priceLoading={!!session.client_id && clientPrice === undefined && priceFailedFor !== session.client_id}
+          person={person}
           first={first}
           onPack={!!session.pack_id}
           usablePack={usablePack}
@@ -811,7 +875,7 @@ export default function SessionDetail() {
             reloadPacks();
             setPricing(false);
             haptic.success();
-            toast('Saved');
+            toast(t('coach.calendar.session.saved'));
           }}
           onPackChanged={async (on) => {
             const fresh = await reload();
@@ -820,8 +884,8 @@ export default function SessionDetail() {
             haptic.success();
             toast(
               on
-                ? `On ${first}’s pack.`
-                : `Off the pack. Priced ${priceLabel(fresh?.price_cents ?? null, fresh?.currency ?? currency) ?? 'with no price'}.`,
+                ? t('coach.calendar.session.packOn', { person, first })
+                : t('coach.calendar.session.packOff', costArgs(fresh?.price_cents ?? null, fresh?.currency ?? currency)),
             );
           }}
         />
@@ -837,7 +901,8 @@ export default function SessionDetail() {
       <RepeatSheet
         visible={repeatOpen}
         repeat={repeat}
-        first={session.clients?.first_name ?? session.title ?? 'the client'}
+        person={session.client_id ? person : 'own'}
+        first={first}
         onClose={() => setRepeatOpen(false)}
         onChangeLater={() => {
           setRepeatOpen(false);
@@ -856,12 +921,14 @@ export default function SessionDetail() {
 
       <ScopeSheet
         visible={!!scope}
-        title={scope?.kind === 'remove' ? 'Remove which sessions?' : 'Change which sessions?'}
+        title={
+          scope?.kind === 'remove' ? t('coach.calendar.session.scope.remove') : t('coach.calendar.session.scope.change')
+        }
         laterSubtitle={laterLine}
         clashCheck={
           scope?.kind === 'edit' ? { failed: laterClashFailed, retrying: recounting, onRetry: recountLater } : undefined
         }
-        note={scope?.kind === 'edit' && laterRefused ? SAME_WEEK : undefined}
+        note={scope?.kind === 'edit' && laterRefused ? t('errors.server.pickDayInSame') : undefined}
         danger={scope?.kind === 'remove'}
         onOnly={() => chooseScope(false)}
         onLater={() => chooseScope(true)}
@@ -874,12 +941,18 @@ export default function SessionDetail() {
           setEditing(false);
           setEditScope('ask');
         }}
-        title={editScope === 'later' ? 'Change this and later' : 'Edit session'}>
+        title={
+          editScope === 'later' ? t('coach.calendar.session.editSheet.later') : t('coach.calendar.session.editSheet.title')
+        }>
         <SessionForm
           inSheet
           initial={session}
           day={start}
-          submitLabel={editScope === 'later' ? 'Move this and later' : 'Save changes'}
+          submitLabel={
+            editScope === 'later'
+              ? t('coach.calendar.session.editSheet.submitLater')
+              : t('coach.calendar.session.editSheet.submit')
+          }
           inRepeat={!!session.series_id}
           onSubmit={saveEdit}
         />
@@ -894,6 +967,7 @@ function SessionPrice({
   currency,
   clientPrice,
   priceLoading,
+  person,
   first,
   onPack,
   usablePack,
@@ -905,6 +979,8 @@ function SessionPrice({
   clientPrice: { cents: number | null; own: boolean } | null;
   // The client's price is still loading: its "Use … price" line keeps a place.
   priceLoading: boolean;
+  // The client's first name, or 'unknown' when it couldn't be read.
+  person: 'named' | 'unknown';
   first: string;
   // On a pack now; or a pack it could use.
   onPack: boolean;
@@ -929,7 +1005,7 @@ function SessionPrice({
     setBusy(false);
     if (failure) {
       haptic.warning();
-      return setError(plainError(failure, 'Couldn’t save. Try again.'));
+      return setError(plainError(failure, t('coach.calendar.session.price.saveFailed')));
     }
     onSaved(parsed.cents);
   }
@@ -942,7 +1018,7 @@ function SessionPrice({
     setPackBusy(false);
     if (failure) {
       haptic.warning();
-      return setError(plainError(failure, 'Couldn’t change it. Try again.'));
+      return setError(plainError(failure, t('coach.calendar.session.price.changeFailed')));
     }
     onPackChanged(!!packId);
   }
@@ -950,17 +1026,21 @@ function SessionPrice({
   return (
     <View style={{ gap: Spacing.three }}>
       <PriceField
-        label="Price"
+        label={t('coach.calendar.session.price.field')}
         value={text}
         onChangeText={setText}
         currency={currency}
-        placeholder="No price"
+        placeholder={t('coach.calendar.session.price.placeholder')}
         error={parsed.error}
       />
       {clientPrice?.cents != null && clientPrice.cents !== parsed.cents ? (
         <View style={{ alignItems: 'flex-start' }}>
           <TextLink
-            label={`Use ${clientPrice.own ? `${first}’s price` : 'your usual price'} (${formatMoney(clientPrice.cents, currency)})`}
+            label={t('coach.calendar.session.price.use', {
+              whose: clientPrice.own ? person : 'usual',
+              first,
+              price: formatMoney(clientPrice.cents, currency),
+            })}
             onPress={() => setText(moneyInput(clientPrice.cents))}
           />
         </View>
@@ -968,21 +1048,24 @@ function SessionPrice({
         <View
           style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: Spacing.two }}
           accessible
-          accessibilityLabel="Loading"
-          testID="price-suggestion-loading">
+          accessibilityLabel={t('shared.blocks.loading')}
+          testID="loading">
           <Skeleton width={180} height={14} radius={7} />
         </View>
       ) : null}
       <Text variant="footnote" tone="secondary">
-        {onPack
-          ? 'This is the session’s share of the pack. A typed price takes this session off the pack.'
-          : 'Earnings count this price once the session is marked done.'}
+        {onPack ? t('coach.calendar.session.price.packShare') : t('coach.calendar.session.price.earnings')}
       </Text>
       <ErrorText>{error}</ErrorText>
-      <Button title="Save" onPress={save} loading={busy} disabled={!!parsed.error || packBusy} />
+      <Button
+        title={t('coach.calendar.session.price.save')}
+        onPress={save}
+        loading={busy}
+        disabled={!!parsed.error || packBusy}
+      />
       {onPack ? (
         <Button
-          title="Take off the pack"
+          title={t('coach.calendar.session.price.offPack')}
           variant="ghost"
           onPress={() => setPack(null)}
           loading={packBusy}
@@ -991,7 +1074,7 @@ function SessionPrice({
         />
       ) : usablePack ? (
         <Button
-          title={`Use ${first}’s pack`}
+          title={t('coach.calendar.session.price.usePack', { person, first })}
           variant="ghost"
           onPress={() => setPack(usablePack.id)}
           loading={packBusy}

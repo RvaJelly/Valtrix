@@ -1,6 +1,7 @@
 import { Sheet } from '@/components/sheet';
 import { Group, IconTile, ListRow, Notice, Text } from '@/components/ui';
 import { Colors } from '@/constants/theme';
+import { t } from '@/i18n';
 
 // A session of a repeat: change or remove only this one, or this and the later ones.
 export function ScopeSheet({
@@ -31,14 +32,14 @@ export function ScopeSheet({
     <Sheet visible={visible} onClose={onClose} title={title}>
       <Group style={{ backgroundColor: Colors.tint }}>
         <ListRow
-          title="Only this one"
+          title={t('coach.calendar.scope.only')}
           leading={<IconTile icon="calendar-clear-outline" color={danger ? Colors.danger : undefined} />}
           titleTone={danger ? 'danger' : undefined}
           onPress={onOnly}
           testID="scope-this"
         />
         <ListRow
-          title="This and later ones"
+          title={t('coach.calendar.scope.later')}
           subtitle={laterSubtitle ?? ' '}
           subtitleLines={3}
           leading={<IconTile icon="repeat-outline" color={danger ? Colors.danger : undefined} />}
@@ -53,12 +54,12 @@ export function ScopeSheet({
           tone="danger"
           onCard
           action={{
-            label: 'Try again',
+            label: t('coach.calendar.tryAgain'),
             onPress: clashCheck.onRetry,
             loading: clashCheck.retrying,
             testID: 'scope-clash-retry',
           }}>
-          Couldn’t check the later sessions for clashes.
+          {t('coach.calendar.scope.clashCheckFailed')}
         </Notice>
       ) : null}
       {note ? (

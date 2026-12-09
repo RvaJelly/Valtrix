@@ -2,17 +2,19 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { canJoin, JoinCall } from '@/components/join-call';
-import { Group, ListRow, StatusPill, Text, type StatusTone } from '@/components/ui';
-import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
-import { shortDate } from '@/lib/format';
+import { Group, ListRow, StatusPill, Text, textTools, type StatusTone } from '@/components/ui';
+import { charWidth, Colors, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { t } from '@/i18n';
+import { dayOffset, shortDate, unitText } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
-import { priceLabel } from '@/lib/money';
+import { formatMoney } from '@/lib/money';
 import {
   endOf,
   formatDay,
   formatTime,
-  SESSION_STATUS,
   sessionName,
+  sessionWho,
+  STATUS_KEYS,
   type Session,
   type SessionStatus,
 } from '@/lib/sessions';
@@ -47,30 +49,43 @@ export function SessionRow({
   const start = new Date(session.starts_at);
   const cancelled = session.status === 'cancelled';
   const pill = PILLS[session.status];
-  const where = session.online ? 'Video call' : session.location || `${session.duration_minutes} min`;
+  const place = {
+    where: session.online ? 'online' : session.location ? 'place' : 'length',
+    place: session.location ?? '',
+    length: unitText(session.duration_minutes, 'minute'),
+  } as const;
   const joinable = now !== undefined && canJoin(session, now);
   const lastLine = variant === 'card' || last;
   // 'Today', 'Tomorrow' or 'Mon 5 Oct': short, so a pill and a price still fit beside it.
   const title = showDay ? shortDay(start) : sessionName(session);
   // A pack session's price is its share of the pack: "From pack" says where it comes from instead.
-  const cost = price
-    ? session.pack_id
-      ? 'From pack'
-      : priceLabel(session.price_cents, session.currency ?? 'ZAR')
-    : null;
+  const cost: 'pack' | 'free' | 'price' | 'none' = !price
+    ? 'none'
+    : session.pack_id
+      ? 'pack'
+      : session.price_cents == null
+        ? 'none'
+        : session.price_cents === 0
+          ? 'free'
+          : 'price';
+  const money = cost === 'price' ? formatMoney(session.price_cents ?? 0, session.currency ?? 'ZAR') : '';
   const repeats = !!session.series_id;
   // With a pill too, the price moves under the place, so the day and the place keep their room.
-  const costBelow = !!pill && !!cost;
+  const costBelow = !!pill && cost !== 'none';
   const row = (
     <>
       <ListRow
         title={title}
         titleStyle={cancelled ? { color: Colors.textTertiary, textDecorationLine: 'line-through' } : undefined}
-        subtitle={costBelow ? `${where} · ${cost}` : where}
+        subtitle={
+          costBelow
+            ? t('coach.calendar.row.whereCost', { ...place, cost, price: money })
+            : t('coach.calendar.row.where', place)
+        }
         // A long place takes a second line rather than being cut.
         subtitleLines={2}
         leading={
-          <View style={styles.time}>
+          <View style={[styles.time, { minWidth: timeColumnWidth() }]}>
             <Text variant="rowTitle" style={Tabular}>
               {formatTime(start)}
             </Text>
@@ -82,22 +97,36 @@ export function SessionRow({
             </View>
           </View>
         }
-        status={pill ? <StatusPill tone={pill} label={SESSION_STATUS[session.status]} /> : null}
+        status={pill ? <StatusPill tone={pill} label={t(STATUS_KEYS[session.status])} /> : null}
         trailing={
-          cost && !costBelow ? (
+          cost !== 'none' && !costBelow ? (
             <Text variant="footnote" tone="secondary" style={Tabular}>
-              {cost}
+              {cost === 'pack'
+                ? t('coach.calendar.row.fromPack')
+                : cost === 'free'
+                  ? t('format.app.money.free')
+                  : money}
             </Text>
           ) : null
         }
         onPress={() => router.push({ pathname: '/sessions/[id]', params: { id: session.id } })}
-        accessibilityLabel={`${showDay ? `${formatDay(start)}, ` : ''}${formatTime(start)} to ${formatTime(endOf(session))}, ${sessionName(session)}${repeats ? ', repeats every week' : ''}, ${where}${
-          pill ? `, ${SESSION_STATUS[session.status]}` : ''
-        }${cost ? `, ${cost}` : ''}`}
+        accessibilityLabel={t('coach.calendar.row.spoken', {
+          day: !showDay ? 'none' : dayKind(start),
+          on: start,
+          start,
+          end: endOf(session),
+          person: sessionWho(session),
+          name: sessionName(session),
+          repeats: repeats ? 'yes' : 'no',
+          ...place,
+          status: pill ? STATUS_CODES[session.status] : 'scheduled',
+          cost,
+          price: money,
+        })}
         last={lastLine || joinable}
       />
       {joinable ? (
-        <View style={[styles.join, !lastLine && styles.joinLine]}>
+        <View style={[styles.join, { paddingStart: Spacing.gutter + timeColumnWidth() + Spacing.tight }, !lastLine && styles.joinLine]}>
           <JoinCall session={session} name={sessionName(session)} onApp={!!session.clients?.user_id} size="medium" />
         </View>
       ) : null}
@@ -106,9 +135,31 @@ export function SessionRow({
   return variant === 'card' ? <Group>{row}</Group> : row;
 }
 
+// The status as the spoken label's code.
+const STATUS_CODES = {
+  scheduled: 'scheduled',
+  completed: 'completed',
+  cancelled: 'cancelled',
+  no_show: 'noShow',
+} as const satisfies Record<SessionStatus, string>;
+
+// Whether a day is today, tomorrow or another day, by its date (never by its words).
+function dayKind(date: Date): 'today' | 'tomorrow' | 'date' {
+  const offset = dayOffset(date);
+  return offset === 0 ? 'today' : offset === 1 ? 'tomorrow' : 'date';
+}
+
 function shortDay(date: Date) {
-  const day = formatDay(date);
-  return day === 'Today' || day === 'Tomorrow' ? day : shortDate(date);
+  return dayKind(date) === 'date' ? shortDate(date) : formatDay(date);
+}
+
+// The width of a list's time column: room for a late start time as the person's clock writes it ('22:30', or
+// '10:30 PM', which is wider), measured from that formatted sample (design-worldwide 6.4) in the row title's type,
+// and never narrower than the 54 it always had. Large text still grows it (a minimum, not a width).
+export function timeColumnWidth(): number {
+  const sample = formatTime(new Date(2000, 0, 1, 22, 30));
+  const size = Number(Type.rowTitle.fontSize ?? 16);
+  return Math.max(54, Math.ceil(textTools().count(sample) * charWidth('rowTitle') * size));
 }
 
 const styles = themed(() => ({
@@ -121,9 +172,8 @@ const styles = themed(() => ({
     alignItems: 'center',
     gap: 3,
   },
-  // Lines up with the row's title.
+  // Lines up with the row's title: its start padding, with the time column's width, is set where it is drawn.
   join: {
-    paddingStart: Spacing.gutter + 54 + Spacing.tight,
     paddingEnd: Spacing.gutter,
     paddingBottom: Spacing.tight,
   },

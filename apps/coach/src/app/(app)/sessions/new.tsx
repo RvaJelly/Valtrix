@@ -6,12 +6,13 @@ import { SessionForm, type SessionInput } from '@/components/session-form';
 import { useToast } from '@/components/toast';
 import { Notice, SkeletonRows, useDelayed } from '@/components/ui';
 import { Colors, Layout, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 import { useGoBack } from '@/lib/nav';
 import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
-import { weekdayName } from '@/lib/repeat-rules';
+import { clockTime, weekdayCode } from '@/lib/repeat-rules';
 import { bookRepeat } from '@/lib/repeats';
 import { addError, addFailure } from '@/lib/save-error';
 import { addDays, combine, dayKey, fromDayKey, SESSION_COLUMNS, startOfDay, type Session } from '@/lib/sessions';
@@ -79,18 +80,19 @@ export default function NewSession() {
         skip: every.skip,
       });
       haptic.success();
+      // Every <weekday> at <time> on the trainer's clock.
       const clock = zonedParts(start, profile?.time_zone || HOME_ZONE);
-      const when = `${weekdayName(clock.weekday)} at ${clock.time}`;
-      let first = input.title ?? '';
+      const when = { weekday: weekdayCode(clock.weekday), start: clockTime(clock.time) };
       if (input.client_id) {
         const { data } = await supabase.from('clients').select('first_name').eq('id', input.client_id).maybeSingle();
-        first = (data as { first_name: string } | null)?.first_name ?? 'your client';
+        const first = (data as { first_name: string } | null)?.first_name ?? '';
+        toast(
+          t('coach.calendar.book.repeatBooked', { ...when, count: booked.booked, person: first ? 'named' : 'unknown', first }),
+        );
+      } else {
+        const title = input.title ?? '';
+        toast(t('coach.calendar.book.repeatBookedOwn', { ...when, person: title ? 'named' : 'untitled', title }));
       }
-      toast(
-        input.client_id
-          ? `Booked ${booked.booked === 1 ? '1 session' : `${booked.booked} sessions`} with ${first}, every ${when}.`
-          : `Booked ${first} every ${when}.`,
-      );
       refreshReminders();
       if (input.client_id) askForPush('booking');
       router.dismissTo({ pathname: '/calendar', params: { date: dayKey(start) } });
@@ -104,7 +106,7 @@ export default function NewSession() {
     if (source === 'failed')
       return (
         <View style={{ flex: 1, backgroundColor: Colors.background, padding: Spacing.gutter }}>
-          <Notice tone="danger">That session couldn’t be found. It may have been removed.</Notice>
+          <Notice tone="danger">{t('coach.calendar.book.repeatFromGone')}</Notice>
         </View>
       );
     if (!source)
@@ -129,7 +131,7 @@ export default function NewSession() {
           online: source.online,
           notes: source.notes,
         }}
-        submitLabel="Book session"
+        submitLabel={t('coach.calendar.book.submit')}
         repeatable
         startRepeat
         onSubmit={submit}
@@ -149,7 +151,7 @@ export default function NewSession() {
     <SessionForm
       day={day}
       initial={Object.keys(initial).length ? initial : undefined}
-      submitLabel="Book session"
+      submitLabel={t('coach.calendar.book.submit')}
       repeatable
       startRepeat={repeat === '1'}
       onSubmit={submit}

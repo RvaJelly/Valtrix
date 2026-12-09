@@ -4,12 +4,22 @@ import { Platform, Pressable, View } from 'react-native';
 import { Sheet } from '@/components/sheet';
 import { IconButton, Text } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
-import { longDate, monthYear } from '@/lib/format';
+import { fmt, t } from '@/i18n';
+import { dateText, longDate, monthYear } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { dayKey } from '@/lib/sessions';
 import { dayFromKey } from '@/lib/zones';
 
-const LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+// A Monday, for the letters of the days.
+const A_MONDAY = new Date(2026, 9, 5, 12);
+
+// The days' one-letter names (CLDR's narrow weekdays, 'M' … 'S' in English), from the person's first day of the week.
+function letters(firstDay: number): string[] {
+  return Array.from({ length: 7 }, (_, i) => {
+    const weekday = ((firstDay - 1 + i) % 7) + 1;
+    return dateText(new Date(2026, 9, A_MONDAY.getDate() + weekday - 1, 12), 'weekdayNarrow');
+  });
+}
 
 function monthStart(key: string) {
   const d = dayFromKey(key);
@@ -52,8 +62,9 @@ export function DayPickSheet({
   const last = monthStart(to);
   const canBack = month > first;
   const canOn = month < last;
-  // Monday-first grid: blanks before the 1st, then each day.
-  const lead = (month.getDay() + 6) % 7;
+  // A grid from the person's first day of the week (design-worldwide 4.8): blanks before the 1st, then each day.
+  const firstDay = fmt().firstDay();
+  const lead = (month.getDay() - (firstDay % 7) + 7) % 7;
   const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   const cells: (string | null)[] = [
     ...Array.from({ length: lead }, () => null),
@@ -73,7 +84,7 @@ export function DayPickSheet({
         <IconButton
           icon="chevron-back"
           variant="tonal"
-          label="Previous month"
+          label={t('coach.calendar.dayPick.previousMonth')}
           onPress={() => move(-1)}
           disabled={!canBack}
         />
@@ -83,14 +94,14 @@ export function DayPickSheet({
         <IconButton
           icon="chevron-forward"
           variant="tonal"
-          label="Next month"
+          label={t('coach.calendar.dayPick.nextMonth')}
           onPress={() => move(1)}
           disabled={!canOn}
         />
       </View>
       <View>
         <View style={styles.week}>
-          {LETTERS.map((l, i) => (
+          {letters(firstDay).map((l, i) => (
             <Text key={i} variant="footnote" tone="tertiary" style={styles.letter} importantForAccessibility="no">
               {l}
             </Text>
@@ -132,7 +143,7 @@ export function DayPickSheet({
                           chosen && { color: Colors.background },
                           !allowed && { opacity: 0.5 },
                         ]}>
-                        {Number(key.slice(8))}
+                        {fmt().number(Number(key.slice(8)))}
                       </Text>
                     </View>
                   )}

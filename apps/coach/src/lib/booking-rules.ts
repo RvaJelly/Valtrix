@@ -1,3 +1,4 @@
+import { t } from '@/i18n/runtime';
 import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
 
@@ -102,6 +103,15 @@ export async function previewTimes(
 
 // Whether clients can book in Voltrix now: 'Off', 'Ask me first' or 'Instant'.
 export function modeLabel(rules: Pick<BookingRules, 'enabled' | 'mode'> | null): string {
-  if (!rules || !rules.enabled) return 'Off';
-  return rules.mode === 'auto' ? 'Instant' : 'Ask me first';
+  if (!rules || !rules.enabled) return t('coach.booking.mode.off');
+  return rules.mode === 'auto' ? t('coach.booking.mode.auto') : t('coach.booking.mode.approve');
+}
+
+// A length of time in the booking rules as a message's arguments, in its largest whole unit, as durationWords
+// (lib/hours.ts) words it: 2880 is { unit: 'days', count: 2 }, 90 is { unit: 'minutes', count: 90 }.
+export function durationArgs(total: number): { unit: 'weeks' | 'days' | 'hours' | 'minutes'; count: number } {
+  if (total >= 10080 && total % 10080 === 0) return { unit: 'weeks', count: total / 10080 };
+  if (total >= 1440 && total % 1440 === 0) return { unit: 'days', count: total / 1440 };
+  if (total >= 60 && total % 60 === 0) return { unit: 'hours', count: total / 60 };
+  return { unit: 'minutes', count: total };
 }

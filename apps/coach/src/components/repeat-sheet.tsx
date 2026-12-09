@@ -7,34 +7,27 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Group, IconTile, ListRow, Text } from '@/components/ui';
 import { Colors, Spacing, Tabular } from '@/constants/theme';
+import { t } from '@/i18n';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { dayMonth } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { refreshReminders } from '@/lib/reminders';
-import { untilDay, weekdayName } from '@/lib/repeat-rules';
+import { clockTime, untilDay, untilOptions, weekdayCode } from '@/lib/repeat-rules';
 import { removeSessions, setRepeatEnd, type Repeat } from '@/lib/repeats';
 import { supabase } from '@/lib/supabase';
 import { addDaysKey, dayFromKey, zonedParts } from '@/lib/zones';
 
-// No end first. The week keys start with a letter: number-like keys would come first in the chips.
-const UNTIL: Record<string, string> = {
-  none: 'No end date',
-  w4: '4 weeks',
-  w8: '8 weeks',
-  w12: '12 weeks',
-  pick: 'Pick a day',
-};
-
-// "until 8 December", "no end date".
-export function repeatEnd(r: Pick<Repeat, 'ends_on'>) {
-  return r.ends_on ? `until ${dayMonth(dayFromKey(r.ends_on))}` : 'no end date';
+// A repeat's last day as a message's arguments: { end: 'until', last } or { end: 'none' } (no end date).
+export function repeatEndArgs(r: Pick<Repeat, 'ends_on'>): { end: 'until' | 'none'; last: Date } {
+  return r.ends_on ? { end: 'until', last: dayFromKey(r.ends_on) } : { end: 'none', last: new Date(0) };
 }
 
 // A repeat booking from one of its sessions: change this and later ones, when it ends, or stop it.
 export function RepeatSheet({
   visible,
   repeat,
+  person,
   first,
   onClose,
   onChangeLater,
@@ -43,7 +36,9 @@ export function RepeatSheet({
 }: {
   visible: boolean;
   repeat: Repeat | null;
-  // The client's first name, or the blocked time's title.
+  // Who sees a change in Voltrix: a client with their first name, a client whose name couldn't be read, or nobody
+  // (time the trainer booked for themselves).
+  person: 'named' | 'unknown' | 'own';
   first: string;
   onClose: () => void;
   onChangeLater: () => void;
@@ -66,7 +61,6 @@ export function RepeatSheet({
   }
   if (!repeat) return <Sheet visible={false} onClose={onClose} />;
   const r = repeat;
-  const time = r.start_time.slice(0, 5);
 
   // Sets the last day; booked sessions after it are named in a confirm first, then removed.
   async function setEnd(last: string | null) {
@@ -84,9 +78,9 @@ export function RepeatSheet({
       ).length;
       if (after) {
         const ok = await confirm(
-          after === 1 ? 'Remove 1 booked session?' : `Remove ${after} booked sessions?`,
-          `Booked sessions after ${dayMonth(dayFromKey(last))} are removed, and ${first} sees the change in Voltrix.`,
-          'Remove',
+          t('coach.calendar.repeat.removeAsk.title', { count: after }),
+          t('coach.calendar.repeat.removeAsk.body', { last: dayFromKey(last), person, first }),
+          t('coach.calendar.repeat.removeAsk.confirm'),
         );
         if (!ok) return;
       }
@@ -98,18 +92,18 @@ export function RepeatSheet({
     } catch (e) {
       setBusy(false);
       haptic.warning();
-      return setError(plainError(e, 'Couldn’t change it. Try again.'));
+      return setError(plainError(e, t('coach.calendar.repeat.endFailed')));
     }
-    const ends = last ? `Repeat ends ${dayMonth(dayFromKey(last))}.` : 'The repeat has no end date now.';
+    const ends = last ? ({ end: 'until', last: dayFromKey(last) } as const) : ({ end: 'none', last: new Date(0) } as const);
     try {
       await removeSessions(ids);
       haptic.success();
-      toast(ids.length ? `${ends} ${ids.length === 1 ? '1 session' : `${ids.length} sessions`} removed.` : ends);
+      toast(t('coach.calendar.repeat.ended', { ...ends, removed: ids.length }));
     } catch {
       haptic.warning();
-      toast(`${ends} ${ids.length === 1 ? '1 booked session is' : `${ids.length} booked sessions are`} still there.`, {
+      toast(t('coach.calendar.repeat.endedLeft', { ...ends, remaining: ids.length }), {
         action: {
-          label: 'Try again',
+          label: t('coach.calendar.tryAgain'),
           onPress: () =>
             removeSessions(ids).then(
               () => onEnded(last),
@@ -132,31 +126,34 @@ export function RepeatSheet({
 
   const untilKey = r.ends_on == null ? 'none' : 'pick';
   return (
-    <Sheet visible={visible} onClose={onClose} title={`Every ${weekdayName(r.weekday)} at ${time}`}>
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      title={t('coach.calendar.repeat.every', { weekday: weekdayCode(r.weekday), start: clockTime(r.start_time) })}>
       <Text variant="callout" tone="secondary" style={{ marginTop: -Spacing.two }}>
-        {`From ${dayMonth(dayFromKey(r.starts_on))} · ${repeatEnd(r)}`}
+        {t('coach.calendar.repeat.span', { from: dayFromKey(r.starts_on), ...repeatEndArgs(r) })}
       </Text>
       {step === 'main' ? (
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
-            title="Change this and later…"
+            title={t('coach.calendar.repeat.changeLater')}
             leading={<IconTile icon="create-outline" />}
             onPress={onChangeLater}
             testID="repeat-change"
           />
           <ListRow
-            title="Until"
+            title={t('coach.calendar.repeat.until.title')}
             leading={<IconTile icon="calendar-outline" />}
             trailing={
               <Text variant="callout" tone="secondary" style={Tabular}>
-                {r.ends_on ? dayMonth(dayFromKey(r.ends_on)) : 'No end date'}
+                {r.ends_on ? dayMonth(dayFromKey(r.ends_on)) : t('coach.calendar.repeat.until.none')}
               </Text>
             }
             onPress={() => setStep('until')}
             testID="repeat-until"
           />
           <ListRow
-            title="Stop repeating from here"
+            title={t('coach.calendar.repeat.stopFromHere')}
             titleTone="danger"
             leading={<IconTile icon="stop-circle-outline" color={Colors.danger} />}
             chevron={false}
@@ -168,25 +165,25 @@ export function RepeatSheet({
       ) : (
         <View style={{ gap: Spacing.three }}>
           <Text variant="label" tone="secondary">
-            Until
+            {t('coach.calendar.repeat.until.title')}
           </Text>
           <Chips
-            options={r.ends_on ? { ...UNTIL, pick: dayMonth(dayFromKey(r.ends_on)) } : UNTIL}
+            options={untilOptions(r.ends_on)}
             value={untilKey}
             onChange={chooseUntil}
             wrap
             testIDPrefix="repeat-until-"
           />
           <Text variant="footnote" tone="secondary">
-            Weeks count from the first session. With no end date, Voltrix keeps booking 12 weeks ahead.
+            {t('coach.calendar.repeat.until.explain', { weeks: 12 })}
           </Text>
-          <Button title="Back" variant="ghost" onPress={() => setStep('main')} disabled={busy} />
+          <Button title={t('coach.calendar.repeat.back')} variant="ghost" onPress={() => setStep('main')} disabled={busy} />
         </View>
       )}
       <ErrorText>{error}</ErrorText>
       <DayPickSheet
         visible={picking}
-        title="Last day"
+        title={t('coach.calendar.repeat.lastDay')}
         from={r.starts_on}
         to={addDaysKey(r.starts_on, 365)}
         value={r.ends_on}

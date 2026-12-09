@@ -7,6 +7,7 @@ import { SessionRow } from '@/components/session-row';
 import { useToast } from '@/components/toast';
 import { Button, EmptyState, Group, Notice, SkeletonRows, Text, useDelayed } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
 import { fullName } from '@/lib/clients';
 import { plainError } from '@/lib/errors';
 import { monthYear } from '@/lib/format';
@@ -15,12 +16,21 @@ import { dayKey, SESSION_COLUMNS, type Session } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 
 type Show = 'upcoming' | 'completed' | 'no_show' | 'cancelled';
-const SHOWS: Record<Show, string> = {
-  upcoming: 'Upcoming',
-  completed: 'Done',
-  no_show: 'No-shows',
-  cancelled: 'Cancelled',
+const SHOWS: Record<Show, Key> = {
+  upcoming: 'coach.calendar.client.show.upcoming',
+  completed: 'coach.calendar.client.show.completed',
+  no_show: 'coach.calendar.client.show.noShow',
+  cancelled: 'coach.calendar.client.show.cancelled',
 };
+// The filter as the empty message's code.
+const SHOW_CODES = {
+  upcoming: 'upcoming',
+  completed: 'completed',
+  no_show: 'noShow',
+  cancelled: 'cancelled',
+} as const satisfies Record<Show, string>;
+const UPCOMING: Key = 'coach.calendar.client.part.upcoming';
+const PAST: Key = 'coach.calendar.client.part.past';
 const PAGE = 50;
 
 function showOf(value: string | undefined): Show | null {
@@ -111,7 +121,7 @@ export default function ClientSessions() {
     setLoadingMore(true);
     const { data, error } = await query(sessions.length);
     setLoadingMore(false);
-    if (error) return toast(plainError(error, 'Couldn’t load more. Try again.'));
+    if (error) return toast(plainError(error, t('coach.calendar.client.moreFailed')));
     const rows = (data ?? []) as unknown as Session[];
     setSessions([...sessions, ...rows]);
     setMore(rows.length === PAGE);
@@ -136,14 +146,15 @@ export default function ClientSessions() {
   };
   const ahead = show ? [] : upcoming;
   const parts = [
-    { key: 'upcoming', title: ahead.length ? 'Upcoming' : null, months: byMonth(ahead) },
-    { key: 'past', title: ahead.length && sessions?.length ? 'Past' : null, months: byMonth(sessions ?? []) },
+    // A heading only over both: upcoming sessions, then past ones.
+    { key: 'upcoming', title: ahead.length ? UPCOMING : null, months: byMonth(ahead) },
+    { key: 'past', title: ahead.length && sessions?.length ? PAST : null, months: byMonth(sessions ?? []) },
   ];
   const first = client?.first_name ?? '';
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ title: 'Sessions' }} />
+      <Stack.Screen options={{ title: t('coach.calendar.client.title') }} />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={{ gap: Spacing.tight }}>
           <Text variant="label" tone="secondary" numberOfLines={2}>
@@ -151,15 +162,20 @@ export default function ClientSessions() {
           </Text>
           {counts ? (
             <Text variant="footnote" tone="secondary">
-              {summaryOf(counts)}
+              {t('coach.calendar.client.summary', counts)}
             </Text>
           ) : null}
         </View>
-        <Chips options={SHOWS} value={show} onChange={choose} all="All" />
+        <Chips
+          options={Object.fromEntries(Object.entries(SHOWS).map(([value, key]) => [value, t(key)])) as Record<Show, string>}
+          value={show}
+          onChange={choose}
+          all={t('coach.calendar.client.show.all')}
+        />
 
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            {sessions ? 'Couldn’t refresh the sessions.' : 'The sessions couldn’t be loaded.'}
+          <Notice tone="danger" action={{ label: t('coach.calendar.tryAgain'), onPress: retry, loading: retrying }}>
+            {t(sessions ? 'coach.calendar.client.refreshFailed' : 'coach.calendar.client.loadFailed')}
           </Notice>
         ) : null}
 
@@ -172,12 +188,12 @@ export default function ClientSessions() {
         ) : sessions.length === 0 && ahead.length === 0 ? (
           <EmptyState
             icon="calendar-outline"
-            title={show ? `No ${SHOWS[show].toLowerCase()} sessions` : 'No sessions yet'}
-            message={first ? `Book one with ${first}.` : 'Sessions show here.'}
+            title={t('coach.calendar.client.empty.title', { show: show ? SHOW_CODES[show] : 'all' })}
+            message={t('coach.calendar.client.empty.message', { person: first ? 'named' : 'none', first })}
             action={
               client?.status === 'active' ? (
                 <Button
-                  title="Book"
+                  title={t('coach.calendar.client.empty.book')}
                   variant="secondary"
                   onPress={() => router.push({ pathname: '/sessions/new', params: { clientId: id } })}
                 />
@@ -189,7 +205,7 @@ export default function ClientSessions() {
             {parts.map((part) => [
               part.title ? (
                 <Text key={part.key} variant="headline" accessibilityRole="header" testID={`sessions-${part.key}`}>
-                  {part.title}
+                  {t(part.title)}
                 </Text>
               ) : null,
               ...part.months.map((m) => (
@@ -214,7 +230,7 @@ export default function ClientSessions() {
             ])}
             {more ? (
               <Button
-                title="Show more"
+                title={t('coach.calendar.client.showMore')}
                 variant="ghost"
                 onPress={showMore}
                 loading={loadingMore}
@@ -244,14 +260,5 @@ const styles = themed(() => ({
   },
 }));
 
-// "4 done · 1 no-show": the counts there are, all time. Done always shows; no-shows and cancelled only when
-// there are some.
-function summaryOf({ done, noShows, cancelled }: Counts) {
-  return [
-    `${done} done`,
-    noShows ? `${noShows} ${noShows === 1 ? 'no-show' : 'no-shows'}` : null,
-    cancelled ? `${cancelled} cancelled` : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
-}
+// The summary under the name, "4 done · 1 no-show" (coach.calendar.client.summary), is the counts there are, all
+// time: done always shows; no-shows and cancelled only when there are some.

@@ -1,6 +1,7 @@
+import { t, type Key } from '@/i18n/runtime';
 import type { Client } from '@/lib/clients';
+import { dayOffset, listText, longDate, time24, unitText } from '@/lib/format';
 import type { PayMethod } from '@/lib/paid';
-import { longDate, time24 } from '@/lib/format';
 
 export type SessionStatus = 'scheduled' | 'completed' | 'cancelled' | 'no_show';
 
@@ -53,40 +54,61 @@ export function toMark(s: Pick<Session, 'status' | 'starts_at' | 'duration_minut
   return s.status === 'scheduled' && endOf(s).getTime() <= now;
 }
 
-export const ONLINE_LABEL = 'Online · Video call';
+// A status's words, by key: 'Booked', 'Done', 'Cancelled', 'No-show'.
+export const STATUS_KEYS = {
+  scheduled: 'coach.calendar.status.scheduled',
+  completed: 'coach.calendar.status.completed',
+  cancelled: 'coach.calendar.status.cancelled',
+  no_show: 'coach.calendar.status.noShow',
+} as const satisfies Record<SessionStatus, Key>;
 
-export const SESSION_STATUS: Record<SessionStatus, string> = {
-  scheduled: 'Booked',
-  completed: 'Done',
-  cancelled: 'Cancelled',
-  no_show: 'No-show',
-};
+// The same words in the person's language, read when used (each property is a getter), for the screens that still
+// index this record.
+export const SESSION_STATUS = {} as Record<SessionStatus, string>;
+for (const status of Object.keys(STATUS_KEYS) as SessionStatus[]) {
+  Object.defineProperty(SESSION_STATUS, status, { enumerable: true, get: () => t(STATUS_KEYS[status]) });
+}
 
-export const DURATIONS: Record<string, string> = {
-  '30': '30 min',
-  '45': '45 min',
-  '60': '1 hour',
-  '90': '1½ hours',
-  '120': '2 hours',
-};
+// The lengths the booking form offers, in minutes.
+export const LENGTHS = [30, 45, 60, 90, 120] as const;
+
+// A session's length in words, as the booking form's choices show it: '30 min', '45 min', '1 hour', '1.5 hours',
+// '2 hours' (CLDR's unit patterns: short minutes, hours in full).
+export function lengthLabel(minutes: number): string {
+  return minutes < 60 ? unitText(minutes, 'minute') : unitText(minutes / 60, 'hour', 'long');
+}
+
+// The choices of the booking form's length: minutes to words, read when drawn.
+export function durationOptions(): Record<string, string> {
+  return Object.fromEntries(LENGTHS.map((m) => [String(m), lengthLabel(m)]));
+}
 
 // Bookable start times, every 15 minutes from 04:00 to 23:00, as clients booking online can pick quarter
-// hours too (06:45 after a 45-minute session).
+// hours too (06:45 after a 45-minute session). Stored and compared as 'HH:MM'; shown with hoursTime() (lib/hours.ts) in
+// the person's hour cycle.
 export const START_TIMES = Array.from({ length: 77 }, (_, i) => {
   const minutes = 4 * 60 + i * 15;
   return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 });
 
-export function sessionName(s: Pick<Session, 'title' | 'clients'>) {
-  if (s.clients) return [s.clients.first_name, s.clients.last_name].filter(Boolean).join(' ');
-  return s.title ?? 'Session';
+// Whether a session has a name of its own: a client or a title. One without (time the trainer blocked with no
+// title) is 'untitled', and its sentences are their own branch of the message (design-worldwide 7.8).
+export function sessionWho(s: Pick<Session, 'title' | 'clients'>): 'named' | 'untitled' {
+  if (s.clients) return 'named';
+  return s.title ? 'named' : 'untitled';
 }
 
-// "Sam Jones and Pieter Botha", "Sam Jones, Pieter Botha and 2 more".
+// The session's name on its own: the client's name, else its title, else 'Session'.
+export function sessionName(s: Pick<Session, 'title' | 'clients'>) {
+  if (s.clients) return [s.clients.first_name, s.clients.last_name].filter(Boolean).join(' ');
+  return s.title || t('coach.calendar.session.untitled');
+}
+
+// "Sam Jones and Pieter Botha", "Sam Jones, Pieter Botha and 2 more": the names as a label under a row.
 export function namesOf(sessions: Pick<Session, 'title' | 'clients'>[]) {
   const names = sessions.map(sessionName);
-  if (names.length <= 2) return names.join(' and ');
-  return `${names.slice(0, 2).join(', ')} and ${names.length - 2} more`;
+  if (names.length <= 2) return listText(names);
+  return t('coach.calendar.names.andMore', { first: names[0], second: names[1], more: names.length - 2 });
 }
 
 export function startOfDay(date: Date) {
@@ -101,10 +123,12 @@ export function addDays(date: Date, days: number) {
   return d;
 }
 
-// Weeks start on Monday.
-export function startOfWeek(date: Date) {
+// The first day of the week of `date`: Monday unless `firstDay` (ISO, 1 Monday … 7 Sunday) says otherwise. Week strips
+// pass fmt().firstDay(), the person's first day of the week (design-worldwide 4.8); earnings and the rest stay on
+// Monday weeks.
+export function startOfWeek(date: Date, firstDay = 1) {
   const d = startOfDay(date);
-  return addDays(d, -((d.getDay() + 6) % 7));
+  return addDays(d, -((d.getDay() - (firstDay % 7) + 7) % 7));
 }
 
 export function sameDay(a: Date, b: Date) {
@@ -121,8 +145,9 @@ export function fromDayKey(key: string | undefined) {
   return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : startOfDay(new Date());
 }
 
+// 'HH:MM' on the phone's clock, as START_TIMES and the database hold times, whatever the person's hour cycle.
 export function timeKey(date: Date) {
-  return time24(date);
+  return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
 }
 
 export function combine(day: Date, time: string) {
@@ -132,15 +157,16 @@ export function combine(day: Date, time: string) {
   return d;
 }
 
-// '18:00', the same on every phone.
+// '18:00' (or '6:00 PM'), in the person's hour cycle.
 export function formatTime(date: Date) {
   return time24(date);
 }
 
 // 'Today', 'Tomorrow' or 'Monday 12 October'.
 export function formatDay(date: Date, today = new Date()) {
-  if (sameDay(date, today)) return 'Today';
-  if (sameDay(date, addDays(today, 1))) return 'Tomorrow';
+  const offset = dayOffset(date, today);
+  if (offset === 0) return t('format.app.day.today');
+  if (offset === 1) return t('format.app.day.tomorrow');
   return longDate(date, today);
 }
 

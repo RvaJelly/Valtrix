@@ -1,3 +1,4 @@
+import { t } from '@/i18n/runtime';
 import { rpcOrThrow, callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
 
@@ -19,6 +20,8 @@ export type Repeat = {
   made_until: string;
 };
 
+// A session in the way of a repeat. `name` is the client's name, the session's title, or the database's stand-in
+// `Session` for one with neither (lib/stand-ins.ts isSessionStandIn).
 export type Clash = { day: string; starts_at: string; duration_minutes: number; name: string };
 
 const REPEAT_COLUMNS =
@@ -112,7 +115,7 @@ export class StopUnfinished extends Error {
   readonly ended = true;
   readonly left: number;
   constructor(left: number) {
-    super(`Repeating stopped. ${left} booked ${left === 1 ? 'session is' : 'sessions are'} still there.`);
+    super(t('coach.calendar.repeat.stopUnfinished', { remaining: left }));
     this.left = left;
   }
 }

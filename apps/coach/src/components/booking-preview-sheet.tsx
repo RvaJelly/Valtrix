@@ -5,12 +5,16 @@ import { Chips } from '@/components/chips';
 import { Sheet } from '@/components/sheet';
 import { Notice, Skeleton, Text } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
-import { previewTimes } from '@/lib/booking-rules';
-import { longDate } from '@/lib/format';
-import { durationWords } from '@/lib/hours';
+import { t } from '@/i18n';
+import { durationArgs, previewTimes } from '@/lib/booking-rules';
+import { longDate, unitText } from '@/lib/format';
+import { hoursTime } from '@/lib/hours';
 import { dayFromKey, zonedParts } from '@/lib/zones';
 
 type Slot = { starts_at: string; local_day: string; local_time: string };
+
+// How many days of open times the sheet shows.
+const DAYS = 7;
 
 // What clients see: the open times of the next 7 days from the saved rules, by day, as the time
 // pills clients tap (here only to look at). Works with booking off.
@@ -43,7 +47,7 @@ export function BookingPreviewSheet({
   useEffect(() => {
     if (!visible) return;
     let live = true;
-    previewTimes(zonedParts(new Date(), zone).day, 7, minutes).then(
+    previewTimes(zonedParts(new Date(), zone).day, DAYS, minutes).then(
       (found) => live && setLoaded({ key, slots: found }),
       () => live && setLoaded({ key, slots: 'failed' }),
     );
@@ -54,7 +58,7 @@ export function BookingPreviewSheet({
 
   // A new key: the effect above reads again (and shows the skeleton meanwhile).
   function retry() {
-    setTries((t) => t + 1);
+    setTries((n) => n + 1);
   }
 
   const days: { day: string; times: string[] }[] = [];
@@ -65,15 +69,15 @@ export function BookingPreviewSheet({
   }
 
   return (
-    <Sheet visible={visible} onClose={onClose} title="What clients see">
+    <Sheet visible={visible} onClose={onClose} title={t('coach.booking.preview.title')}>
       {unsaved ? (
         <Notice tone="warning" onCard>
-          Save to see your changes.
+          {t('coach.booking.preview.unsaved')}
         </Notice>
       ) : null}
       {lengths.length > 1 ? (
         <Chips
-          options={Object.fromEntries(lengths.map((m) => [String(m), `${m} min`]))}
+          options={Object.fromEntries(lengths.map((m) => [String(m), unitText(m, 'minute')]))}
           value={String(minutes)}
           onChange={(v) => v && setLength(Number(v))}
           background={Colors.surfaceHigh}
@@ -81,8 +85,8 @@ export function BookingPreviewSheet({
         />
       ) : null}
       {failed ? (
-        <Notice tone="danger" onCard action={{ label: 'Try again', onPress: retry }}>
-          The times couldn’t be loaded.
+        <Notice tone="danger" onCard action={{ label: t('coach.booking.tryAgain'), onPress: retry }}>
+          {t('coach.booking.preview.failed')}
         </Notice>
       ) : !slots ? (
         <View style={{ gap: Spacing.three }}>
@@ -101,10 +105,10 @@ export function BookingPreviewSheet({
                 {longDate(dayFromKey(d.day))}
               </Text>
               <View style={styles.pills}>
-                {d.times.map((t) => (
-                  <View key={t} style={styles.pill} accessibilityRole="text">
+                {d.times.map((time) => (
+                  <View key={time} style={styles.pill} accessibilityRole="text">
                     <Text variant="callout" style={[Tabular, { ...fontOf('textMedium') }]}>
-                      {t}
+                      {hoursTime(time)}
                     </Text>
                   </View>
                 ))}
@@ -114,13 +118,11 @@ export function BookingPreviewSheet({
         </View>
       ) : (
         <Text variant="body" tone="secondary" testID="booking-preview-empty">
-          No open times in the next 7 days. Add your hours first.
+          {t('coach.booking.preview.empty', { days: DAYS })}
         </Text>
       )}
       <Text variant="footnote" tone="secondary">
-        {notice > 0
-          ? `Times you’re booked, with your gap around them, and times sooner than ${durationWords(notice)} from now aren’t shown.`
-          : 'Times you’re booked, with your gap around them, aren’t shown.'}
+        {t('coach.booking.preview.hidden', durationArgs(notice))}
       </Text>
     </Sheet>
   );

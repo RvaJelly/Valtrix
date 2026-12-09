@@ -1,8 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
+import { t } from '@/i18n';
+import { unitText } from '@/lib/format';
 import { permissionState, replaceReminders } from '@/lib/notify';
-import { formatTime, SESSION_COLUMNS, sessionName, type Session } from '@/lib/sessions';
+import { SESSION_COLUMNS, sessionName, sessionWho, type Session } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 
 export type Reminder = {
@@ -12,16 +14,21 @@ export type Reminder = {
   body: string;
 };
 
-// How long before a session the trainer is reminded. 0 means no reminders.
-export const REMINDER_OPTIONS: Record<string, string> = {
-  '0': 'Off',
-  '10': '10 min',
-  '15': '15 min',
-  '30': '30 min',
-  '60': '1 hour',
-  '120': '2 hours',
-  '1440': '1 day',
-};
+// How long before a session the trainer is reminded, in minutes. 0 means no reminders.
+const REMINDER_MINUTES = [0, 10, 15, 30, 60, 120, 1440];
+
+// The choices, minutes to words ('Off', '10 min', '1 hour', '24 hours'), read in the person's language when used:
+// each property is a getter.
+export const REMINDER_OPTIONS = {} as Record<string, string>;
+// The choice for no reminders.
+const OFF = '0';
+for (const minutes of REMINDER_MINUTES) {
+  const key = String(minutes);
+  Object.defineProperty(REMINDER_OPTIONS, key, {
+    enumerable: true,
+    get: () => (key === OFF ? t('coach.calendar.reminder.off') : leadLabel(minutes)),
+  });
+}
 
 export const DEFAULT_REMINDER = 30;
 
@@ -31,10 +38,11 @@ const DAYS_AHEAD = 14;
 
 let lead = DEFAULT_REMINDER;
 
+// How long before: '10 min', '1 hour', '2 hours', '24 hours' (CLDR's unit patterns: short minutes, hours in full).
+// Other files' sentences take it as their {lead} text.
 export function leadLabel(minutes: number) {
-  if (minutes >= 1440) return minutes === 1440 ? '1 day' : `${minutes / 1440} days`;
-  if (minutes >= 60) return minutes === 60 ? '1 hour' : `${minutes / 60} hours`;
-  return `${minutes} min`;
+  if (minutes >= 60) return unitText(minutes / 60, 'hour', 'long');
+  return unitText(minutes, 'minute');
 }
 
 export function buildReminders(sessions: Session[], minutes: number, now = new Date()): Reminder[] {
@@ -45,10 +53,13 @@ export function buildReminders(sessions: Session[], minutes: number, now = new D
       return {
         sessionId: s.id,
         at: new Date(start.getTime() - minutes * 60_000),
-        title: `${sessionName(s)} in ${leadLabel(minutes)}`,
-        body: [`Session at ${formatTime(start)}`, s.online ? 'Online video call' : s.location]
-          .filter(Boolean)
-          .join(' · '),
+        // Shown by the phone, outside the app: plain text, without isolation marks.
+        title: t.plain('coach.calendar.reminder.title', { person: sessionWho(s), name: sessionName(s), lead: leadLabel(minutes) }),
+        body: t.plain('coach.calendar.reminder.body', {
+          start,
+          where: s.online ? 'online' : s.location ? 'place' : 'none',
+          place: s.location ?? '',
+        }),
       };
     })
     .filter((r) => r.at > now);

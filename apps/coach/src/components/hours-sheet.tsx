@@ -5,8 +5,9 @@ import { Chips } from '@/components/chips';
 import { Sheet } from '@/components/sheet';
 import { Button, ErrorText, Group, IconButton, ListRow, Text, TextLink } from '@/components/ui';
 import { Colors, Spacing, Tabular } from '@/constants/theme';
+import { t } from '@/i18n';
 import type { HoursRange } from '@/lib/booking-rules';
-import { hoursProblem } from '@/lib/hours';
+import { hoursProblem, hoursTime } from '@/lib/hours';
 import { weekdayName } from '@/lib/repeat-rules';
 
 type Range = { from: string; to: string };
@@ -19,13 +20,13 @@ const clock = (total: number) =>
   `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 
 // Every 15 minutes: starts from 05:00 to 22:45, ends after the start up to 24:00. A saved time off
-// that grid is kept in the list, so it shows as chosen.
+// that grid is kept in the list, so it shows as chosen. Stored as 'HH:MM', shown in the person's hour cycle.
 function timeOptions(first: number, last: number, keep: string): Record<string, string> {
   const times: string[] = [];
-  for (let t = first; t <= last; t += 15) times.push(clock(t));
+  for (let m = first; m <= last; m += 15) times.push(clock(m));
   if (keep && !times.includes(keep)) times.push(keep);
   times.sort();
-  return Object.fromEntries(times.map((t) => [t, t]));
+  return Object.fromEntries(times.map((time) => [time, hoursTime(time)]));
 }
 
 // A new set of hours: 06:00 to 10:00 on an empty day, else the next free 2 hours after the last ones,
@@ -107,17 +108,21 @@ export function HoursSheet({
           {ranges.map((r, i) => (
             <View key={i}>
               <ListRow
-                title={`${r.from} to ${r.to}`}
+                title={t('coach.booking.hours.range', { from: hoursTime(r.from), to: hoursTime(r.to) })}
                 titleStyle={Tabular}
                 onPress={() => setOpen(open === i ? null : i)}
                 chevron={false}
-                accessibilityLabel={`${r.from} to ${r.to}. ${open === i ? 'Close' : 'Change the times'}`}
+                accessibilityLabel={t('coach.booking.hours.rangeSpoken', {
+                  from: hoursTime(r.from),
+                  to: hoursTime(r.to),
+                  open: open === i ? 'yes' : 'no',
+                })}
                 accessibilityState={{ expanded: open === i }}
                 trailing={
                   <IconButton
                     icon="trash-outline"
                     tone="secondary"
-                    label="Remove these hours"
+                    label={t('coach.booking.hours.remove')}
                     onPress={() => remove(i)}
                     testID={`hours-remove-${i}`}
                   />
@@ -128,7 +133,7 @@ export function HoursSheet({
               {open === i ? (
                 <View style={{ gap: Spacing.two, paddingHorizontal: Spacing.gutter, paddingBottom: Spacing.three }}>
                   <Text variant="label" tone="secondary">
-                    From
+                    {t('coach.booking.hours.from')}
                   </Text>
                   <Chips
                     options={timeOptions(5 * 60, 22 * 60 + 45, r.from)}
@@ -138,7 +143,7 @@ export function HoursSheet({
                     testIDPrefix="hours-from-"
                   />
                   <Text variant="label" tone="secondary">
-                    To
+                    {t('coach.booking.hours.to')}
                   </Text>
                   <Chips
                     // Remounted with a new start, so the row opens at the chosen end again.
@@ -156,13 +161,13 @@ export function HoursSheet({
         </Group>
       ) : (
         <Text variant="body" tone="secondary">
-          Closed. Clients can’t book this day.
+          {t('coach.booking.hours.closed')}
         </Text>
       )}
       <ErrorText testID="hours-problem">{problem}</ErrorText>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.three }}>
         <Button
-          title="Add hours"
+          title={t('coach.booking.hours.add')}
           variant="ghost"
           size="medium"
           icon="add"
@@ -170,9 +175,11 @@ export function HoursSheet({
           disabled={!next}
           testID="hours-add"
         />
-        {ranges.length ? <TextLink label="Copy to every weekday" onPress={onCopy} testID="hours-copy" /> : null}
+        {ranges.length ? (
+          <TextLink label={t('coach.booking.hours.copy')} onPress={onCopy} testID="hours-copy" />
+        ) : null}
       </View>
-      <Button title="Done" variant="secondary" onPress={onClose} testID="hours-done" />
+      <Button title={t('coach.booking.done')} variant="secondary" onPress={onClose} testID="hours-done" />
     </Sheet>
   );
 }

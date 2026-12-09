@@ -186,23 +186,27 @@
   },
   "status.scheduled": {
     "text": "Booked",
-    "note": "A session’s status: booked and not yet marked. Also a choice in the session page’s status control.",
-    "fit": "chip"
+    "note": "A session’s status: booked and not yet marked. Also a choice in the session page’s status control. Four of these share one row on a phone: at most 11 characters.",
+    "fit": "chip",
+    "max": 11
   },
   "status.completed": {
     "text": "Done",
-    "note": "A session’s status: it happened. Also a choice in the session page’s status control and a small label on the session in lists.",
-    "fit": "chip"
+    "note": "A session’s status: it happened. Also a choice in the session page’s status control and a small label on the session in lists. Four of these share one row on a phone: at most 11 characters.",
+    "fit": "chip",
+    "max": 11
   },
   "status.cancelled": {
     "text": "Cancelled",
-    "note": "A session’s status: it was cancelled. Also a choice in the session page’s status control and a small label on the session in lists.",
-    "fit": "chip"
+    "note": "A session’s status: it was cancelled. Also a choice in the session page’s status control and a small label on the session in lists. Four of these share one row on a phone: at most 11 characters.",
+    "fit": "chip",
+    "max": 11
   },
   "status.noShow": {
     "text": "No-show",
-    "note": "A session’s status: the client didn’t come. Also a choice in the session page’s status control and a small label on the session in lists.",
-    "fit": "chip"
+    "note": "A session’s status: the client didn’t come. Also a choice in the session page’s status control and a small label on the session in lists. Four of these share one row on a phone: at most 11 characters.",
+    "fit": "chip",
+    "max": 11
   },
   "session.untitled": {
     "text": "Session",

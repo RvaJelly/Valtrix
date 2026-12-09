@@ -1,18 +1,21 @@
 {
   "mode.off": {
     "text": "Off",
-    "note": "Online booking is off: clients message the trainer to book. A choice on Settings › Online booking, and its state on Settings.",
-    "fit": "chip"
+    "note": "Online booking is off: clients message the trainer to book. A choice on Settings › Online booking, and its state on Settings. Three of these share one row on a phone: at most 16 characters.",
+    "fit": "chip",
+    "max": 16
   },
   "mode.approve": {
     "text": "Ask me first",
-    "note": "Online booking where the trainer approves each request. A choice on Settings › Online booking, and its state on Settings.",
-    "fit": "chip"
+    "note": "Online booking where the trainer approves each request. A choice on Settings › Online booking, and its state on Settings. Three of these share one row on a phone: at most 16 characters.",
+    "fit": "chip",
+    "max": 16
   },
   "mode.auto": {
     "text": "Instant",
-    "note": "Online booking where bookings go straight into the trainer’s calendar. A choice on Settings › Online booking, and its state on Settings.",
-    "fit": "chip"
+    "note": "Online booking where bookings go straight into the trainer’s calendar. A choice on Settings › Online booking, and its state on Settings. Three of these share one row on a phone: at most 16 characters.",
+    "fit": "chip",
+    "max": 16
   },
   "modeNote.off": {
     "text": "Clients message you to book.",
@@ -272,9 +275,19 @@
     "fit": "row"
   },
   "hold.spoken": {
-    "text": "{count, plural, one {# booked session} other {# booked sessions}}",
-    "note": "What screen readers say for the value of “Sessions a client can hold”.",
+    "text": "{@coach.booking.hold.title}: {count, plural, one {# booked session} other {# booked sessions}}",
+    "note": "What screen readers say for the number between − and + of “Sessions a client can hold” (quoted by reference): how many booked sessions a client can have at once.",
     "fit": "row"
+  },
+  "hold.less": {
+    "text": "Less, {@coach.booking.hold.title}",
+    "note": "What screen readers say for the − button of “Sessions a client can hold” (quoted by reference): one session fewer.",
+    "fit": "button"
+  },
+  "hold.more": {
+    "text": "More, {@coach.booking.hold.title}",
+    "note": "What screen readers say for the + button of “Sessions a client can hold” (quoted by reference): one session more.",
+    "fit": "button"
   },
   "hold.note": {
     "text": "A client can hold this many booked sessions at once. Sessions you book for them don’t count.",

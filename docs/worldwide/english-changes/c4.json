@@ -66,10 +66,28 @@
     "app": "coach",
     "screen": "",
     "key": "coach.booking.hold.spoken",
-    "before": "${draft.max_ahead} booked sessions",
-    "after": "{count, plural, one {# booked session} other {# booked sessions}}",
-    "why": "The spoken value of the stepper said “1 booked sessions” for one; it is a plural now: “1 booked session”.",
+    "before": "${label}: ${draft.max_ahead} booked sessions",
+    "after": "{@coach.booking.hold.title}: {count, plural, one {# booked session} other {# booked sessions}}",
+    "why": "What screen readers say for the number of “Sessions a client can hold”. The stepper joined its label to “${draft.max_ahead} booked sessions”, which said “1 booked sessions” for one; it is one message now, with a plural: “Sessions a client can hold: 1 booked session”. The page draws this control itself now (settings/booking.tsx, HoldStepper), so that its label wraps.",
     "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.booking.hold.less",
+    "before": "Less, ${label}",
+    "after": "Less, {@coach.booking.hold.title}",
+    "why": "The same English as before (“Less, Sessions a client can hold”). The stepper built it from its label; it is one message now that quotes the label by reference.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.booking.hold.more",
+    "before": "More, ${label}",
+    "after": "More, {@coach.booking.hold.title}",
+    "why": "The same English as before (“More, Sessions a client can hold”). The stepper built it from its label; it is one message now that quotes the label by reference.",
+    "kind": "assembled"
   },
   {
     "app": "coach",

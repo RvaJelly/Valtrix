@@ -7,7 +7,6 @@ import { HoursSheet } from '@/components/hours-sheet';
 import { LengthsSheet } from '@/components/lengths-sheet';
 import { ProfileWait, SettingsPage } from '@/components/settings-parts';
 import { Sheet } from '@/components/sheet';
-import { Stepper } from '@/components/stepper';
 import { StickyFooter } from '@/components/sticky-footer';
 import { TimeZoneSheet } from '@/components/time-zone-sheet';
 import { useToast } from '@/components/toast';
@@ -16,6 +15,7 @@ import {
   Divider,
   ErrorText,
   Group,
+  IconButton,
   ListRow,
   Notice,
   Section,
@@ -25,7 +25,7 @@ import {
   TextField,
   useDelayed,
 } from '@/components/ui';
-import { Spacing, Tabular } from '@/constants/theme';
+import { fontOf, Spacing, Tabular } from '@/constants/theme';
 import { fmt, t } from '@/i18n';
 import { align } from '@/i18n/direction';
 import { useAuth } from '@/lib/auth';
@@ -385,15 +385,10 @@ function BookingForm() {
             testID="booking-cancel"
           />
           <View style={{ paddingHorizontal: Spacing.gutter, paddingVertical: Spacing.two, gap: Spacing.one }}>
-            <Stepper
-              label={t('coach.booking.hold.title')}
-              value={fmt().number(draft.max_ahead)}
-              spoken={t('coach.booking.hold.spoken', { count: draft.max_ahead })}
+            <HoldStepper
+              value={draft.max_ahead}
               onLess={() => set({ max_ahead: Math.max(1, draft.max_ahead - 1) })}
               onMore={() => set({ max_ahead: Math.min(20, draft.max_ahead + 1) })}
-              lessDisabled={draft.max_ahead <= 1}
-              moreDisabled={draft.max_ahead >= 20}
-              testID="booking-hold"
             />
             <Text variant="footnote" tone="secondary">
               {t('coach.booking.hold.note')}
@@ -536,6 +531,50 @@ function BookingForm() {
         unsaved={changed}
       />
     </SettingsPage>
+  );
+}
+
+// The − value + control of components/stepper.tsx, with a label that wraps instead of being cut at two lines. When the
+// label would get less than a third of the row beside the buttons (a narrow phone, a longer language), the buttons go
+// under it, at the end of the row.
+function HoldStepper({ value, onLess, onMore }: { value: number; onLess: () => void; onMore: () => void }) {
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.two }} testID="booking-hold">
+      <Text variant="rowTitle" style={{ flex: 1, minWidth: '33%' }}>
+        {t('coach.booking.hold.title')}
+      </Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.two, marginStart: 'auto' }}>
+        <IconButton
+          icon="remove"
+          variant="tonal"
+          label={t('coach.booking.hold.less')}
+          onPress={() => {
+            haptic.select();
+            onLess();
+          }}
+          disabled={value <= 1}
+          testID="booking-hold-less"
+        />
+        <Text
+          variant="body"
+          accessibilityLabel={t('coach.booking.hold.spoken', { count: value })}
+          accessibilityLiveRegion="polite"
+          style={[Tabular, { minWidth: 92, textAlign: 'center', ...fontOf('textSemi') }]}>
+          {fmt().number(value)}
+        </Text>
+        <IconButton
+          icon="add"
+          variant="tonal"
+          label={t('coach.booking.hold.more')}
+          onPress={() => {
+            haptic.select();
+            onMore();
+          }}
+          disabled={value >= 20}
+          testID="booking-hold-more"
+        />
+      </View>
+    </View>
   );
 }
 

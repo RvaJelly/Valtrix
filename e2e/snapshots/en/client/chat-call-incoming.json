@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Thandi Mokoena\nIncoming voice call\n\nTM\n\nDecline\n\nAnswer",
+    "dialogs": [],
+    "aria": "- text: Thandi Mokoena Incoming voice call\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Decline\": \n- text: Decline\n- button \"Answer\": \n- text: Answer"
+  },
+  "390": {
+    "text": "Thandi Mokoena\nIncoming voice call\n\nTM\n\nDecline\n\nAnswer",
+    "dialogs": [],
+    "aria": "- text: Thandi Mokoena Incoming voice call\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Decline\": \n- text: Decline\n- button \"Answer\": \n- text: Answer"
+  },
+  "1280": {
+    "text": "Thandi Mokoena\nIncoming voice call\n\nTM\n\nDecline\n\nAnswer",
+    "dialogs": [],
+    "aria": "- text: Thandi Mokoena Incoming voice call\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Decline\": \n- text: Decline\n- button \"Answer\": \n- text: Answer"
+  }
+}

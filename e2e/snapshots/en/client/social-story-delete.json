@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "SN\nYour story\n2h\n\n\n\n3 likes\n\nDelete\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this story?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- img \"Story from Sipho Ndlovu\"\n- text: SN Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 3 likes\":  3 likes\n- dialog:\n  - button \"Close\"\n  - button \"Delete\":  Delete\n  - button \"Cancel\""
+  },
+  "390": {
+    "text": "SN\nYour story\n2h\n\n\n\n3 likes\n\nDelete\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this story?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- img \"Story from Sipho Ndlovu\"\n- text: SN Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 3 likes\":  3 likes\n- dialog:\n  - button \"Close\"\n  - button \"Delete\":  Delete\n  - button \"Cancel\""
+  },
+  "1280": {
+    "text": "SN\nYour story\n2h\n\n\n\n3 likes\n\nDelete\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this story?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- img \"Story from Sipho Ndlovu\"\n- text: SN Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 3 likes\":  3 likes\n- dialog:\n  - button \"Close\"\n  - button \"Delete\":  Delete\n  - button \"Cancel\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHATS\n\nTM\nThandi Mokoena\n08:40\n\nMissed video call\n3\nZD\nZola Dube\n07:30\n📷 Photo\n1\nJV\nJohan van Wyk\nSaturday\nWednesday at 18:00 works.\nMS\nMpho Sono\nSaturday\n\n📷 Here is my form\nYT\nYour trainer\nSay hi\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\n4\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Chats\" [level=1]\n- text: \n- textbox \"Search chats\"\n- button \"⁨Thandi Mokoena⁩. ⁨Missed video call⁩. 3 unread\": TM Thandi Mokoena 08:40  Missed video call 3\n- button \"⁨Zola Dube⁩. ⁨📷 Photo⁩. 1 unread\": ZD Zola Dube 07:30 📷 Photo 1\n- button \"⁨Johan van Wyk⁩. ⁨Wednesday at 18:00 works.⁩\": JV Johan van Wyk Saturday Wednesday at 18:00 works.\n- button \"⁨Mpho Sono⁩. ⁨📷 Here is my form⁩\": MS Mpho Sono Saturday  📷 Here is my form\n- button \"Your trainer. ⁨Say hi⁩\": YT Your trainer Say hi\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  4 Chats\" [selected]\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "CHATS\n\nTM\nThandi Mokoena\n08:40\n\nMissed video call\n3\nZD\nZola Dube\n07:30\n📷 Photo\n1\nJV\nJohan van Wyk\nSaturday\nWednesday at 18:00 works.\nMS\nMpho Sono\nSaturday\n\n📷 Here is my form\nYT\nYour trainer\nSay hi\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\n4\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Chats\" [level=1]\n- text: \n- textbox \"Search chats\"\n- button \"⁨Thandi Mokoena⁩. ⁨Missed video call⁩. 3 unread\": TM Thandi Mokoena 08:40  Missed video call 3\n- button \"⁨Zola Dube⁩. ⁨📷 Photo⁩. 1 unread\": ZD Zola Dube 07:30 📷 Photo 1\n- button \"⁨Johan van Wyk⁩. ⁨Wednesday at 18:00 works.⁩\": JV Johan van Wyk Saturday Wednesday at 18:00 works.\n- button \"⁨Mpho Sono⁩. ⁨📷 Here is my form⁩\": MS Mpho Sono Saturday  📷 Here is my form\n- button \"Your trainer. ⁨Say hi⁩\": YT Your trainer Say hi\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  4 Chats\" [selected]\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\n4\nChats\n\n\nReels\nCHATS\n\nTM\nThandi Mokoena\n08:40\n\nMissed video call\n3\nZD\nZola Dube\n07:30\n📷 Photo\n1\nJV\nJohan van Wyk\nSaturday\nWednesday at 18:00 works.\nMS\nMpho Sono\nSaturday\n\n📷 Here is my form\nYT\nYour trainer\nSay hi",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  4 Chats\" [selected]\n  - tab \"  Reels\"\n- heading \"Chats\" [level=1]\n- text: \n- textbox \"Search chats\"\n- button \"⁨Thandi Mokoena⁩. ⁨Missed video call⁩. 3 unread\": TM Thandi Mokoena 08:40  Missed video call 3\n- button \"⁨Zola Dube⁩. ⁨📷 Photo⁩. 1 unread\": ZD Zola Dube 07:30 📷 Photo 1\n- button \"⁨Johan van Wyk⁩. ⁨Wednesday at 18:00 works.⁩\": JV Johan van Wyk Saturday Wednesday at 18:00 works.\n- button \"⁨Mpho Sono⁩. ⁨📷 Here is my form⁩\": MS Mpho Sono Saturday  📷 Here is my form\n- button \"Your trainer. ⁨Say hi⁩\": YT Your trainer Say hi"
+  }
+}

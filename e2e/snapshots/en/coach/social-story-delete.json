@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "TM\nYour story\n2h\n\n\n\n4 likes\n\nDelete\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this story?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 4 likes\":  4 likes\n- dialog:\n  - button \"Close\"\n  - button \"Delete\":  Delete\n  - button \"Cancel\""
+  },
+  "390": {
+    "text": "TM\nYour story\n2h\n\n\n\n4 likes\n\nDelete\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this story?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 4 likes\":  4 likes\n- dialog:\n  - button \"Close\"\n  - button \"Delete\":  Delete\n  - button \"Cancel\""
+  },
+  "1280": {
+    "text": "TM\nYour story\n2h\n\n\n\n4 likes\n\nDelete\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this story?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 4 likes\":  4 likes\n- dialog:\n  - button \"Close\"\n  - button \"Delete\":  Delete\n  - button \"Cancel\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Your trainer\nIncoming voice call\n\nYT\n\nDecline\n\nAnswer",
+    "dialogs": [],
+    "aria": "- text: Your trainer Incoming voice call\n- button \"More for your trainer\": \n- text: YT\n- button \"Decline\": \n- text: Decline\n- button \"Answer\": \n- text: Answer"
+  },
+  "390": {
+    "text": "Your trainer\nIncoming voice call\n\nYT\n\nDecline\n\nAnswer",
+    "dialogs": [],
+    "aria": "- text: Your trainer Incoming voice call\n- button \"More for your trainer\": \n- text: YT\n- button \"Decline\": \n- text: Decline\n- button \"Answer\": \n- text: Answer"
+  },
+  "1280": {
+    "text": "Your trainer\nIncoming voice call\n\nYT\n\nDecline\n\nAnswer",
+    "dialogs": [],
+    "aria": "- text: Your trainer Incoming voice call\n- button \"More for your trainer\": \n- text: YT\n- button \"Decline\": \n- text: Decline\n- button \"Answer\": \n- text: Answer"
+  }
+}

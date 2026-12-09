@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Andile Nkosi\nNo camera or microphone was found. Check they are connected and try again.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Andile Nkosi No camera or microphone was found. Check they are connected and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  },
+  "390": {
+    "text": "Andile Nkosi\nNo camera or microphone was found. Check they are connected and try again.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Andile Nkosi No camera or microphone was found. Check they are connected and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  },
+  "1280": {
+    "text": "Andile Nkosi\nNo camera or microphone was found. Check they are connected and try again.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Andile Nkosi No camera or microphone was found. Check they are connected and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  }
+}

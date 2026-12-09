@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "\n\n\n6\n\n\nTM\nYou\n2d\nThree moves for stronger knees\n\nREEL\n\nDelete\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this reel?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM You 2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - button \"Delete\":  Delete\n  - button \"Cancel\""
+  },
+  "390": {
+    "text": "\n\n\n6\n\n\nTM\nYou\n2d\nThree moves for stronger knees\n\nREEL\n\nDelete\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this reel?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM You 2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - button \"Delete\":  Delete\n  - button \"Cancel\""
+  },
+  "1280": {
+    "text": "\n\n\n6\n\n\nTM\nYou\n2d\nThree moves for stronger knees\n\nREEL\n\nDelete\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete this reel?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM You 2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - button \"Delete\":  Delete\n  - button \"Cancel\""
+  }
+}

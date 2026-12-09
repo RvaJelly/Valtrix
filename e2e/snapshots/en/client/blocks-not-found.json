@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "dialogs": [],
+    "aria": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\""
+  },
+  "390": {
+    "text": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "dialogs": [],
+    "aria": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\""
+  },
+  "1280": {
+    "text": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "dialogs": [],
+    "aria": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\""
+  }
+}

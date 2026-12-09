@@ -2,16 +2,16 @@
   "360": {
     "text": "Search foods\n\n\nScan a barcode\n\n\nEnter it yourself\n\nRECENT FOODS\n\nOats with banana\n380 kcal per serving\n",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Search foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- heading \"Recent foods\" [level=1]\n- button \"Oats with banana. 380 kcal per serving\":  Oats with banana 380 kcal per serving "
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Search foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- heading \"Recent foods\" [level=1]\n- button \"⁨Oats with banana⁩. 380 kcal per serving\":  Oats with banana 380 kcal per serving "
   },
   "390": {
     "text": "Search foods\n\n\nScan a barcode\n\n\nEnter it yourself\n\nRECENT FOODS\n\nOats with banana\n380 kcal per serving\n",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Search foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- heading \"Recent foods\" [level=1]\n- button \"Oats with banana. 380 kcal per serving\":  Oats with banana 380 kcal per serving "
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Search foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- heading \"Recent foods\" [level=1]\n- button \"⁨Oats with banana⁩. 380 kcal per serving\":  Oats with banana 380 kcal per serving "
   },
   "1280": {
     "text": "Search foods\n\n\nScan a barcode\n\n\nEnter it yourself\n\nRECENT FOODS\n\nOats with banana\n380 kcal per serving\n",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Search foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- heading \"Recent foods\" [level=1]\n- button \"Oats with banana. 380 kcal per serving\":  Oats with banana 380 kcal per serving "
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Search foods\" [level=1]\n- text: \n- textbox \"Search foods\":\n  - /placeholder: Search foods, like Weet-Bix\n- button \" Scan a barcode \"\n- button \" Enter it yourself \"\n- heading \"Recent foods\" [level=1]\n- button \"⁨Oats with banana⁩. 380 kcal per serving\":  Oats with banana 380 kcal per serving "
   }
 }

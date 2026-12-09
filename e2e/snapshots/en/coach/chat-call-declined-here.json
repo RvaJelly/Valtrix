@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Andile Nkosi\nCall declined.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Andile Nkosi Call declined.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  },
+  "390": {
+    "text": "Andile Nkosi\nCall declined.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Andile Nkosi Call declined.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  },
+  "1280": {
+    "text": "Andile Nkosi\nCall declined.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Andile Nkosi Call declined.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  }
+}

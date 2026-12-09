@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Calendar link\n\nSee your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\nGet my calendar link",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  See your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\n- button \"Get my calendar link\""
+  },
+  "390": {
+    "text": "Calendar link\n\nSee your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\nGet my calendar link",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  See your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\n- button \"Get my calendar link\""
+  },
+  "1280": {
+    "text": "Calendar link\n\nSee your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\nGet my calendar link",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  See your sessions in Google Calendar, Apple Calendar or Outlook. They update by themselves.\n- button \"Get my calendar link\""
+  }
+}

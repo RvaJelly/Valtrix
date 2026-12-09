@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "Account and password\nSIGN-IN\n\nEmail\nthandi@example.com\n\n\nSign out on other phones and computers\nYour clients, programs and settings are saved to your account, so a new phone brings everything back.\nPASSWORD\nNew password\n\nChange password",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Sign out everywhere else?\n\nThis phone stays signed in."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Account and password\" [level=1]\n- heading \"Sign-in\" [level=1]\n- button \" Email thandi@example.com \"\n- button \" Sign out on other phones and computers\"\n- text: Your clients, programs and settings are saved to your account, so a new phone brings everything back.\n- heading \"Password\" [level=1]\n- text: New password\n- textbox \"New password\"\n- button \"Show password\": \n- button \"Change password\" [disabled]"
+  },
+  "390": {
+    "text": "Account and password\nSIGN-IN\n\nEmail\nthandi@example.com\n\n\nSign out on other phones and computers\nYour clients, programs and settings are saved to your account, so a new phone brings everything back.\nPASSWORD\nNew password\n\nChange password",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Sign out everywhere else?\n\nThis phone stays signed in."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Account and password\" [level=1]\n- heading \"Sign-in\" [level=1]\n- button \" Email thandi@example.com \"\n- button \" Sign out on other phones and computers\"\n- text: Your clients, programs and settings are saved to your account, so a new phone brings everything back.\n- heading \"Password\" [level=1]\n- text: New password\n- textbox \"New password\"\n- button \"Show password\": \n- button \"Change password\" [disabled]"
+  },
+  "1280": {
+    "text": "Account and password\nSIGN-IN\n\nEmail\nthandi@example.com\n\n\nSign out on other phones and computers\nYour clients, programs and settings are saved to your account, so a new phone brings everything back.\nPASSWORD\nNew password\n\nChange password",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Sign out everywhere else?\n\nThis phone stays signed in."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Account and password\" [level=1]\n- heading \"Sign-in\" [level=1]\n- button \" Email thandi@example.com \"\n- button \" Sign out on other phones and computers\"\n- text: Your clients, programs and settings are saved to your account, so a new phone brings everything back.\n- heading \"Password\" [level=1]\n- text: New password\n- textbox \"New password\"\n- button \"Show password\": \n- button \"Change password\" [disabled]"
+  }
+}

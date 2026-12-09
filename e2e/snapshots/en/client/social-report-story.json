@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "TM\nThandi Mokoena\n\n2h\n\n\n\n\nThanks for telling us\nWe look first at reports about children, self-harm, intimate images and threats. You won’t see this story again.\nDone\nBlock ⁨Thandi⁩",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Thandi Mokoena  2h\n- button \"More options\": \n- button \"Close\": \n- button \"Unlike story\": \n- dialog:\n  - button \"Close\"\n  - text: \n  - heading \"Thanks for telling us\" [level=1]\n  - text: We look first at reports about children, self-harm, intimate images and threats. You won’t see this story again.\n  - button \"Done\"\n  - button \"Block ⁨Thandi⁩\""
+  },
+  "390": {
+    "text": "TM\nThandi Mokoena\n\n2h\n\n\n\n\nThanks for telling us\nWe look first at reports about children, self-harm, intimate images and threats. You won’t see this story again.\nDone\nBlock ⁨Thandi⁩",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Thandi Mokoena  2h\n- button \"More options\": \n- button \"Close\": \n- button \"Unlike story\": \n- dialog:\n  - button \"Close\"\n  - text: \n  - heading \"Thanks for telling us\" [level=1]\n  - text: We look first at reports about children, self-harm, intimate images and threats. You won’t see this story again.\n  - button \"Done\"\n  - button \"Block ⁨Thandi⁩\""
+  },
+  "1280": {
+    "text": "TM\nThandi Mokoena\n\n2h\n\n\n\n\nThanks for telling us\nWe look first at reports about children, self-harm, intimate images and threats. You won’t see this story again.\nDone\nBlock ⁨Thandi⁩",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Thandi Mokoena  2h\n- button \"More options\": \n- button \"Close\": \n- button \"Unlike story\": \n- dialog:\n  - button \"Close\"\n  - text: \n  - heading \"Thanks for telling us\" [level=1]\n  - text: We look first at reports about children, self-harm, intimate images and threats. You won’t see this story again.\n  - button \"Done\"\n  - button \"Block ⁨Thandi⁩\""
+  }
+}

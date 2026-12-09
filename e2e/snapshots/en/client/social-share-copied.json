@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\nSHARE REEL\nSEND IN CHAT\nTM\nThandi Mokoena\nSend\nJV\nJohan van Wyk\nSend\nYT\nYour trainer\nSend\n\nCopy link\nPaste it in any app\n\nLink copied\nhttp://127.0.0.1:54321/storage/v1/object/public/posts/ba5e0000-0000-4000-8000-000000000001/reel.mp4\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - text: TM Thandi Mokoena\n  - button \"Send to ⁨Thandi Mokoena⁩\": Send\n  - text: JV Johan van Wyk\n  - button \"Send to ⁨Johan van Wyk⁩\": Send\n  - text: YT Your trainer\n  - button \"Send to your trainer\": Send\n  - button \"Copy link\":  Copy link Paste it in any app\n  - text:  Link copied http://127.0.0.1:54321/storage/v1/object/public/posts/ba5e0000-0000-4000-8000-000000000001/reel.mp4\n  - button \"Done\""
+  },
+  "390": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\nSHARE REEL\nSEND IN CHAT\nTM\nThandi Mokoena\nSend\nJV\nJohan van Wyk\nSend\nYT\nYour trainer\nSend\n\nCopy link\nPaste it in any app\n\nLink copied\nhttp://127.0.0.1:54321/storage/v1/object/public/posts/ba5e0000-0000-4000-8000-000000000001/reel.mp4\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - text: TM Thandi Mokoena\n  - button \"Send to ⁨Thandi Mokoena⁩\": Send\n  - text: JV Johan van Wyk\n  - button \"Send to ⁨Johan van Wyk⁩\": Send\n  - text: YT Your trainer\n  - button \"Send to your trainer\": Send\n  - button \"Copy link\":  Copy link Paste it in any app\n  - text:  Link copied http://127.0.0.1:54321/storage/v1/object/public/posts/ba5e0000-0000-4000-8000-000000000001/reel.mp4\n  - button \"Done\""
+  },
+  "1280": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\nSHARE REEL\nSEND IN CHAT\nTM\nThandi Mokoena\nSend\nJV\nJohan van Wyk\nSend\nYT\nYour trainer\nSend\n\nCopy link\nPaste it in any app\n\nLink copied\nhttp://127.0.0.1:54321/storage/v1/object/public/posts/ba5e0000-0000-4000-8000-000000000001/reel.mp4\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - text: TM Thandi Mokoena\n  - button \"Send to ⁨Thandi Mokoena⁩\": Send\n  - text: JV Johan van Wyk\n  - button \"Send to ⁨Johan van Wyk⁩\": Send\n  - text: YT Your trainer\n  - button \"Send to your trainer\": Send\n  - button \"Copy link\":  Copy link Paste it in any app\n  - text:  Link copied http://127.0.0.1:54321/storage/v1/object/public/posts/ba5e0000-0000-4000-8000-000000000001/reel.mp4\n  - button \"Done\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nZD\nZola Dube\n\n\n\n\nYour messages couldn’t be loaded.\nTry again\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: ZD Zola Dube\n- button \"Video call ⁨Zola Dube⁩\": \n- button \"Voice call ⁨Zola Dube⁩\": \n- button \"More for ⁨Zola Dube⁩\": \n- alert:\n  - text:  Your messages couldn’t be loaded.\n  - button \"Try again\"\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  },
+  "390": {
+    "text": "\nZD\nZola Dube\n\n\n\n\nYour messages couldn’t be loaded.\nTry again\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: ZD Zola Dube\n- button \"Video call ⁨Zola Dube⁩\": \n- button \"Voice call ⁨Zola Dube⁩\": \n- button \"More for ⁨Zola Dube⁩\": \n- alert:\n  - text:  Your messages couldn’t be loaded.\n  - button \"Try again\"\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  },
+  "1280": {
+    "text": "\nZD\nZola Dube\n\n\n\n\nYour messages couldn’t be loaded.\nTry again\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: ZD Zola Dube\n- button \"Video call ⁨Zola Dube⁩\": \n- button \"Voice call ⁨Zola Dube⁩\": \n- button \"More for ⁨Zola Dube⁩\": \n- alert:\n  - text:  Your messages couldn’t be loaded.\n  - button \"Try again\"\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  }
+}

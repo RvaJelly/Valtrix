@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHAT\n\n\nND\nNaledi Dube\n08:50\n\nBring them today.\n1\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n99+\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Chat\" [level=1]\n- text: \n- textbox \"Search chats\": nal\n- button \"Clear search\": \n- button \"⁨Naledi Dube⁩. ⁨Bring them today.⁩. 1 unread\": ND Naledi Dube 08:50  Bring them today. 1\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  99+ Chat\" [selected]"
+  },
+  "390": {
+    "text": "CHAT\n\n\nND\nNaledi Dube\n08:50\n\nBring them today.\n1\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n99+\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Chat\" [level=1]\n- text: \n- textbox \"Search chats\": nal\n- button \"Clear search\": \n- button \"⁨Naledi Dube⁩. ⁨Bring them today.⁩. 1 unread\": ND Naledi Dube 08:50  Bring them today. 1\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  99+ Chat\" [selected]"
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n99+\nChat\n\n\nReels\nCHAT\n\n\nND\nNaledi Dube\n08:50\n\nBring them today.\n1",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  99+ Chat\" [selected]\n  - tab \"  Reels\"\n- heading \"Chat\" [level=1]\n- text: \n- textbox \"Search chats\": nal\n- button \"Clear search\": \n- button \"⁨Naledi Dube⁩. ⁨Bring them today.⁩. 1 unread\": ND Naledi Dube 08:50  Bring them today. 1"
+  }
+}

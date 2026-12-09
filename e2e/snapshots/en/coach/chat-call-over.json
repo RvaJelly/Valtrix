@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Call\nThis call has ended.\nC\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Call This call has ended. C\n- button \"Close\": \n- text: Close"
+  },
+  "390": {
+    "text": "Call\nThis call has ended.\nC\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Call This call has ended. C\n- button \"Close\": \n- text: Close"
+  },
+  "1280": {
+    "text": "Call\nThis call has ended.\nC\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Call This call has ended. C\n- button \"Close\": \n- text: Close"
+  }
+}

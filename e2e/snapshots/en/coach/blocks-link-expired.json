@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "FOR PERSONAL TRAINERS\nCOACH MORE.\nADMIN LESS.\nClients, programs, bookings and chat in one calm place, so you can focus on coaching.\n01\nAll your clients\nGoals, notes and progress together.\n02\nPrograms in minutes\nBuild from a ready-made library.\n03\nBookings and chat\nBookings without the WhatsApp chaos.\nStart your 14-day free trial\nI already have an account",
+    "dialogs": [
+      {
+        "type": "alert",
+        "message": "This link has expired\n\nLinks in our emails work once, for a short time. Go to Sign in to get a new one."
+      }
+    ],
+    "aria": "- img \"Voltrix Coach\"\n- text: For personal trainers\n- heading \"Coach more. Admin less.\" [level=1]\n- text: Clients, programs, bookings and chat in one calm place, so you can focus on coaching. 01 All your clients Goals, notes and progress together. 02 Programs in minutes Build from a ready-made library. 03 Bookings and chat Bookings without the WhatsApp chaos.\n- button \"Start your 14-day free trial\"\n- button \"I already have an account\""
+  },
+  "390": {
+    "text": "FOR PERSONAL TRAINERS\nCOACH MORE.\nADMIN LESS.\nClients, programs, bookings and chat in one calm place, so you can focus on coaching.\n01\nAll your clients\nGoals, notes and progress together.\n02\nPrograms in minutes\nBuild from a ready-made library.\n03\nBookings and chat\nBookings without the WhatsApp chaos.\nStart your 14-day free trial\nI already have an account",
+    "dialogs": [
+      {
+        "type": "alert",
+        "message": "This link has expired\n\nLinks in our emails work once, for a short time. Go to Sign in to get a new one."
+      }
+    ],
+    "aria": "- img \"Voltrix Coach\"\n- text: For personal trainers\n- heading \"Coach more. Admin less.\" [level=1]\n- text: Clients, programs, bookings and chat in one calm place, so you can focus on coaching. 01 All your clients Goals, notes and progress together. 02 Programs in minutes Build from a ready-made library. 03 Bookings and chat Bookings without the WhatsApp chaos.\n- button \"Start your 14-day free trial\"\n- button \"I already have an account\""
+  },
+  "1280": {
+    "text": "FOR PERSONAL TRAINERS\nCOACH MORE.\nADMIN LESS.\nClients, programs, bookings and chat in one calm place, so you can focus on coaching.\n01\nAll your clients\nGoals, notes and progress together.\n02\nPrograms in minutes\nBuild from a ready-made library.\n03\nBookings and chat\nBookings without the WhatsApp chaos.\nStart your 14-day free trial\nI already have an account",
+    "dialogs": [
+      {
+        "type": "alert",
+        "message": "This link has expired\n\nLinks in our emails work once, for a short time. Go to Sign in to get a new one."
+      }
+    ],
+    "aria": "- img \"Voltrix Coach\"\n- text: For personal trainers\n- heading \"Coach more. Admin less.\" [level=1]\n- text: Clients, programs, bookings and chat in one calm place, so you can focus on coaching. 01 All your clients Goals, notes and progress together. 02 Programs in minutes Build from a ready-made library. 03 Bookings and chat Bookings without the WhatsApp chaos.\n- button \"Start your 14-day free trial\"\n- button \"I already have an account\""
+  }
+}

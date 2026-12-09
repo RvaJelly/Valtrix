@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nCHECK YOUR EMAIL\nIf thandi@example.com has a Voltrix Coach account, we sent it an 8-digit code. It works for 10 minutes.\n8-digit code\n1\n2\n3\n4\n\nEnter all 8 digits from the email.\nYou can ask again in ⁨0:52⁩\nPaste\nConfirm\nUse a different email",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix Coach\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: If thandi@example.com has a Voltrix Coach account, we sent it an 8-digit code. It works for 10 minutes. 8-digit code\n- textbox \"8-digit code from the email\": \"1234\"\n- alert:  Enter all 8 digits from the email.\n- text: You can ask again in ⁨0:52⁩\n- button \"Paste\"\n- button \"Confirm\"\n- button \"Use a different email\""
+  },
+  "390": {
+    "text": "\nCHECK YOUR EMAIL\nIf thandi@example.com has a Voltrix Coach account, we sent it an 8-digit code. It works for 10 minutes.\n8-digit code\n1\n2\n3\n4\n\nEnter all 8 digits from the email.\nYou can ask again in ⁨0:52⁩\nPaste\nConfirm\nUse a different email",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix Coach\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: If thandi@example.com has a Voltrix Coach account, we sent it an 8-digit code. It works for 10 minutes. 8-digit code\n- textbox \"8-digit code from the email\": \"1234\"\n- alert:  Enter all 8 digits from the email.\n- text: You can ask again in ⁨0:52⁩\n- button \"Paste\"\n- button \"Confirm\"\n- button \"Use a different email\""
+  },
+  "1280": {
+    "text": "\nCHECK YOUR EMAIL\nIf thandi@example.com has a Voltrix Coach account, we sent it an 8-digit code. It works for 10 minutes.\n8-digit code\n1\n2\n3\n4\n\nEnter all 8 digits from the email.\nYou can ask again in ⁨0:52⁩\nPaste\nConfirm\nUse a different email",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix Coach\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: If thandi@example.com has a Voltrix Coach account, we sent it an 8-digit code. It works for 10 minutes. 8-digit code\n- textbox \"8-digit code from the email\": \"1234\"\n- alert:  Enter all 8 digits from the email.\n- text: You can ask again in ⁨0:52⁩\n- button \"Paste\"\n- button \"Confirm\"\n- button \"Use a different email\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nUPDATE VOLTRIX TO CARRY ON\nThis version is too old to keep using. Update it to carry on. Everything you saved is kept.\n\nUpdate",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Update Voltrix to carry on\" [level=1]\n- text: This version is too old to keep using. Update it to carry on. Everything you saved is kept.\n- button \" Update\""
+  },
+  "390": {
+    "text": "\nUPDATE VOLTRIX TO CARRY ON\nThis version is too old to keep using. Update it to carry on. Everything you saved is kept.\n\nUpdate",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Update Voltrix to carry on\" [level=1]\n- text: This version is too old to keep using. Update it to carry on. Everything you saved is kept.\n- button \" Update\""
+  },
+  "1280": {
+    "text": "\nUPDATE VOLTRIX TO CARRY ON\nThis version is too old to keep using. Update it to carry on. Everything you saved is kept.\n\nUpdate",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Update Voltrix to carry on\" [level=1]\n- text: This version is too old to keep using. Update it to carry on. Everything you saved is kept.\n- button \" Update\""
+  }
+}

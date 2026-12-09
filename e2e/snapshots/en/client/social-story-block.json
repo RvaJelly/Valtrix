@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "TM\nThandi Mokoena\n\n2h\n\n\n\n\nReport\n\nBlock ⁨Thandi Mokoena⁩\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Block ⁨Thandi Mokoena⁩?\n\nYou won’t see each other’s stories or reels. ⁨Thandi Mokoena⁩ won’t be told. You can unblock them in Settings."
+      }
+    ],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Thandi Mokoena  2h\n- button \"More options\": \n- button \"Close\": \n- button \"Unlike story\": \n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Thandi Mokoena⁩\":  Block ⁨Thandi Mokoena⁩\n  - button \"Cancel\""
+  },
+  "390": {
+    "text": "TM\nThandi Mokoena\n\n2h\n\n\n\n\nReport\n\nBlock ⁨Thandi Mokoena⁩\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Block ⁨Thandi Mokoena⁩?\n\nYou won’t see each other’s stories or reels. ⁨Thandi Mokoena⁩ won’t be told. You can unblock them in Settings."
+      }
+    ],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Thandi Mokoena  2h\n- button \"More options\": \n- button \"Close\": \n- button \"Unlike story\": \n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Thandi Mokoena⁩\":  Block ⁨Thandi Mokoena⁩\n  - button \"Cancel\""
+  },
+  "1280": {
+    "text": "TM\nThandi Mokoena\n\n2h\n\n\n\n\nReport\n\nBlock ⁨Thandi Mokoena⁩\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Block ⁨Thandi Mokoena⁩?\n\nYou won’t see each other’s stories or reels. ⁨Thandi Mokoena⁩ won’t be told. You can unblock them in Settings."
+      }
+    ],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Thandi Mokoena  2h\n- button \"More options\": \n- button \"Close\": \n- button \"Unlike story\": \n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Thandi Mokoena⁩\":  Block ⁨Thandi Mokoena⁩\n  - button \"Cancel\""
+  }
+}

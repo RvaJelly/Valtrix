@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Help\n\nTerms of Service\nWhat you and Voltrix agree to\n\n\nHealth and Safety Notice\nWhen to stop and see a doctor\n\n\nCommunity Rules\nHow we look after each other\n\n\nPrivacy Policy\nWhat we keep and who sees it\n\n\nContact Voltrix\nVoltrix is in private testing. Contact details will be shown here before public launch.\nYou accepted the version of Tuesday 13 October 2026 on Thursday 22 October 2026.\nVoltrix 1.0.0",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Help\" [level=1]\n- button \" Terms of Service What you and Voltrix agree to \"\n- button \" Health and Safety Notice When to stop and see a doctor \"\n- button \" Community Rules How we look after each other \"\n- button \" Privacy Policy What we keep and who sees it \"\n- text:  Contact Voltrix Voltrix is in private testing. Contact details will be shown here before public launch. You accepted the version of Tuesday 13 October 2026 on Thursday 22 October 2026. Voltrix 1.0.0"
+  },
+  "390": {
+    "text": "Help\n\nTerms of Service\nWhat you and Voltrix agree to\n\n\nHealth and Safety Notice\nWhen to stop and see a doctor\n\n\nCommunity Rules\nHow we look after each other\n\n\nPrivacy Policy\nWhat we keep and who sees it\n\n\nContact Voltrix\nVoltrix is in private testing. Contact details will be shown here before public launch.\nYou accepted the version of Tuesday 13 October 2026 on Thursday 22 October 2026.\nVoltrix 1.0.0",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Help\" [level=1]\n- button \" Terms of Service What you and Voltrix agree to \"\n- button \" Health and Safety Notice When to stop and see a doctor \"\n- button \" Community Rules How we look after each other \"\n- button \" Privacy Policy What we keep and who sees it \"\n- text:  Contact Voltrix Voltrix is in private testing. Contact details will be shown here before public launch. You accepted the version of Tuesday 13 October 2026 on Thursday 22 October 2026. Voltrix 1.0.0"
+  },
+  "1280": {
+    "text": "Help\n\nTerms of Service\nWhat you and Voltrix agree to\n\n\nHealth and Safety Notice\nWhen to stop and see a doctor\n\n\nCommunity Rules\nHow we look after each other\n\n\nPrivacy Policy\nWhat we keep and who sees it\n\n\nContact Voltrix\nVoltrix is in private testing. Contact details will be shown here before public launch.\nYou accepted the version of Tuesday 13 October 2026 on Thursday 22 October 2026.\nVoltrix 1.0.0",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Help\" [level=1]\n- button \" Terms of Service What you and Voltrix agree to \"\n- button \" Health and Safety Notice When to stop and see a doctor \"\n- button \" Community Rules How we look after each other \"\n- button \" Privacy Policy What we keep and who sees it \"\n- text:  Contact Voltrix Voltrix is in private testing. Contact details will be shown here before public launch. You accepted the version of Tuesday 13 October 2026 on Thursday 22 October 2026. Voltrix 1.0.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Calendar link\n\nThis isn’t available yet. It arrives with the next update of Voltrix.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  This isn’t available yet. It arrives with the next update of Voltrix."
+  },
+  "390": {
+    "text": "Calendar link\n\nThis isn’t available yet. It arrives with the next update of Voltrix.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  This isn’t available yet. It arrives with the next update of Voltrix."
+  },
+  "1280": {
+    "text": "Calendar link\n\nThis isn’t available yet. It arrives with the next update of Voltrix.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- text:  This isn’t available yet. It arrives with the next update of Voltrix."
+  }
+}

@@ -2,16 +2,16 @@
   "360": {
     "text": "Appearance\nTHEME\nLight\nDark\nAuto\nAuto follows your phone.\nCOLOUR\n\nVoltrix orange, for the main button on each screen.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Appearance\" [level=1]\n- heading \"Theme\" [level=1]\n- tablist:\n  - tab \"Light\"\n  - tab \"Dark\"\n  - tab \"Auto\"\n- text: Auto follows your phone.\n- heading \"Colour\" [level=1]\n- button \"Voltrix orange\": \n- button \"Blue\"\n- button \"Green\"\n- button \"Teal\"\n- button \"Purple\"\n- button \"Pink\"\n- button \"Red\"\n- button \"Yellow\"\n- text: Voltrix orange, for the main button on each screen."
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Appearance\" [level=1]\n- heading \"Theme\" [level=1]\n- tablist:\n  - tab \"Light\" [selected]\n  - tab \"Dark\"\n  - tab \"Auto\"\n- text: Auto follows your phone.\n- heading \"Colour\" [level=1]\n- button \"Voltrix orange\": \n- button \"Blue\"\n- button \"Green\"\n- button \"Teal\"\n- button \"Purple\"\n- button \"Pink\"\n- button \"Red\"\n- button \"Yellow\"\n- text: Voltrix orange, for the main button on each screen."
   },
   "390": {
     "text": "Appearance\nTHEME\nLight\nDark\nAuto\nAuto follows your phone.\nCOLOUR\n\nVoltrix orange, for the main button on each screen.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Appearance\" [level=1]\n- heading \"Theme\" [level=1]\n- tablist:\n  - tab \"Light\"\n  - tab \"Dark\"\n  - tab \"Auto\"\n- text: Auto follows your phone.\n- heading \"Colour\" [level=1]\n- button \"Voltrix orange\": \n- button \"Blue\"\n- button \"Green\"\n- button \"Teal\"\n- button \"Purple\"\n- button \"Pink\"\n- button \"Red\"\n- button \"Yellow\"\n- text: Voltrix orange, for the main button on each screen."
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Appearance\" [level=1]\n- heading \"Theme\" [level=1]\n- tablist:\n  - tab \"Light\" [selected]\n  - tab \"Dark\"\n  - tab \"Auto\"\n- text: Auto follows your phone.\n- heading \"Colour\" [level=1]\n- button \"Voltrix orange\": \n- button \"Blue\"\n- button \"Green\"\n- button \"Teal\"\n- button \"Purple\"\n- button \"Pink\"\n- button \"Red\"\n- button \"Yellow\"\n- text: Voltrix orange, for the main button on each screen."
   },
   "1280": {
     "text": "Appearance\nTHEME\nLight\nDark\nAuto\nAuto follows your phone.\nCOLOUR\n\nVoltrix orange, for the main button on each screen.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Appearance\" [level=1]\n- heading \"Theme\" [level=1]\n- tablist:\n  - tab \"Light\"\n  - tab \"Dark\"\n  - tab \"Auto\"\n- text: Auto follows your phone.\n- heading \"Colour\" [level=1]\n- button \"Voltrix orange\": \n- button \"Blue\"\n- button \"Green\"\n- button \"Teal\"\n- button \"Purple\"\n- button \"Pink\"\n- button \"Red\"\n- button \"Yellow\"\n- text: Voltrix orange, for the main button on each screen."
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Appearance\" [level=1]\n- heading \"Theme\" [level=1]\n- tablist:\n  - tab \"Light\" [selected]\n  - tab \"Dark\"\n  - tab \"Auto\"\n- text: Auto follows your phone.\n- heading \"Colour\" [level=1]\n- button \"Voltrix orange\": \n- button \"Blue\"\n- button \"Green\"\n- button \"Teal\"\n- button \"Purple\"\n- button \"Pink\"\n- button \"Red\"\n- button \"Yellow\"\n- text: Voltrix orange, for the main button on each screen."
   }
 }

@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\n\nREEL\n\nReport\n\nBlock ⁨Johan van Wyk⁩\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Block ⁨Johan van Wyk⁩?\n\nYou won’t see each other’s stories or reels. ⁨Johan van Wyk⁩ won’t be told. You can unblock them in Settings."
+      }
+    ],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Johan van Wyk⁩\":  Block ⁨Johan van Wyk⁩\n  - button \"Cancel\""
+  },
+  "390": {
+    "text": "\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\n\nREEL\n\nReport\n\nBlock ⁨Johan van Wyk⁩\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Block ⁨Johan van Wyk⁩?\n\nYou won’t see each other’s stories or reels. ⁨Johan van Wyk⁩ won’t be told. You can unblock them in Settings."
+      }
+    ],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Johan van Wyk⁩\":  Block ⁨Johan van Wyk⁩\n  - button \"Cancel\""
+  },
+  "1280": {
+    "text": "\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\n\nREEL\n\nReport\n\nBlock ⁨Johan van Wyk⁩\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Block ⁨Johan van Wyk⁩?\n\nYou won’t see each other’s stories or reels. ⁨Johan van Wyk⁩ won’t be told. You can unblock them in Settings."
+      }
+    ],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Johan van Wyk⁩\":  Block ⁨Johan van Wyk⁩\n  - button \"Cancel\""
+  }
+}

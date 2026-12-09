@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nTM\nThandi Mokoena\n\n\n\nTM\nSay hi to ⁨Thandi⁩\nMessages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: TM Thandi Mokoena\n- button \"Video call ⁨Thandi Mokoena⁩\": \n- button \"Voice call ⁨Thandi Mokoena⁩\": \n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM Say hi to ⁨Thandi⁩ Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  },
+  "390": {
+    "text": "\nTM\nThandi Mokoena\n\n\n\nTM\nSay hi to ⁨Thandi⁩\nMessages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: TM Thandi Mokoena\n- button \"Video call ⁨Thandi Mokoena⁩\": \n- button \"Voice call ⁨Thandi Mokoena⁩\": \n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM Say hi to ⁨Thandi⁩ Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  },
+  "1280": {
+    "text": "\nTM\nThandi Mokoena\n\n\n\nTM\nSay hi to ⁨Thandi⁩\nMessages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: TM Thandi Mokoena\n- button \"Video call ⁨Thandi Mokoena⁩\": \n- button \"Voice call ⁨Thandi Mokoena⁩\": \n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM Say hi to ⁨Thandi⁩ Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  }
+}

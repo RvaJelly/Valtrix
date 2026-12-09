@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nMS\nMpho Sono\n\n\n\nHere is my form\n09:00\n\nSaturday\n⁨Mpho⁩ won’t see your messages for now.\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: MS Mpho Sono\n- button \"Video call ⁨Mpho Sono⁩\": \n- button \"Voice call ⁨Mpho Sono⁩\": \n- button \"More for ⁨Mpho Sono⁩\": \n- img\n- text: Here is my form 09:00  Saturday ⁨Mpho⁩ won’t see your messages for now.\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  },
+  "390": {
+    "text": "\nMS\nMpho Sono\n\n\n\nHere is my form\n09:00\n\nSaturday\n⁨Mpho⁩ won’t see your messages for now.\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: MS Mpho Sono\n- button \"Video call ⁨Mpho Sono⁩\": \n- button \"Voice call ⁨Mpho Sono⁩\": \n- button \"More for ⁨Mpho Sono⁩\": \n- img\n- text: Here is my form 09:00  Saturday ⁨Mpho⁩ won’t see your messages for now.\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  },
+  "1280": {
+    "text": "\nMS\nMpho Sono\n\n\n\nHere is my form\n09:00\n\nSaturday\n⁨Mpho⁩ won’t see your messages for now.\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: MS Mpho Sono\n- button \"Video call ⁨Mpho Sono⁩\": \n- button \"Voice call ⁨Mpho Sono⁩\": \n- button \"More for ⁨Mpho Sono⁩\": \n- img\n- text: Here is my form 09:00  Saturday ⁨Mpho⁩ won’t see your messages for now.\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  }
+}

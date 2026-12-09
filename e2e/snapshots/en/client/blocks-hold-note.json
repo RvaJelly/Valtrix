@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nYOUR ACCOUNT IS SUSPENDED\nYou can’t use Voltrix until Mon 30 Nov, ⁨12:00⁩.\nNOTE FROM VOLTRIX\nMessages asking trainers for money outside Voltrix.\nTap Check again to see if this has changed.\nCheck again\nSign out",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Your account is suspended\" [level=1]\n- text: You can’t use Voltrix until Mon 30 Nov, ⁨12:00⁩. Note from Voltrix Messages asking trainers for money outside Voltrix. Tap Check again to see if this has changed.\n- button \"Check again\"\n- button \"Sign out\""
+  },
+  "390": {
+    "text": "\nYOUR ACCOUNT IS SUSPENDED\nYou can’t use Voltrix until Mon 30 Nov, ⁨12:00⁩.\nNOTE FROM VOLTRIX\nMessages asking trainers for money outside Voltrix.\nTap Check again to see if this has changed.\nCheck again\nSign out",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Your account is suspended\" [level=1]\n- text: You can’t use Voltrix until Mon 30 Nov, ⁨12:00⁩. Note from Voltrix Messages asking trainers for money outside Voltrix. Tap Check again to see if this has changed.\n- button \"Check again\"\n- button \"Sign out\""
+  },
+  "1280": {
+    "text": "\nYOUR ACCOUNT IS SUSPENDED\nYou can’t use Voltrix until Mon 30 Nov, ⁨12:00⁩.\nNOTE FROM VOLTRIX\nMessages asking trainers for money outside Voltrix.\nTap Check again to see if this has changed.\nCheck again\nSign out",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Your account is suspended\" [level=1]\n- text: You can’t use Voltrix until Mon 30 Nov, ⁨12:00⁩. Note from Voltrix Messages asking trainers for money outside Voltrix. Tap Check again to see if this has changed.\n- button \"Check again\"\n- button \"Sign out\""
+  }
+}

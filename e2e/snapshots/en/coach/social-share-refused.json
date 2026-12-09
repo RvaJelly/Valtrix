@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\n\nREEL\nSHARE REEL\nSEND IN CHAT\nSN\nSipho Ndlovu\nTry again\nLD\nLerato Dlamini\nSend\nلح\nليلى حسن\nSend\n\nCopy link\nPaste it in any app\n\nThis reel can’t be shared.\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - text: SN Sipho Ndlovu\n  - button \"Send to ⁨Sipho Ndlovu⁩\": Try again\n  - text: LD Lerato Dlamini\n  - button \"Send to ⁨Lerato Dlamini⁩\": Send\n  - text: لح ليلى حسن\n  - button \"Send to ⁨ليلى حسن⁩\": Send\n  - button \"Copy link\":  Copy link Paste it in any app\n  - text:  This reel can’t be shared.\n  - button \"Done\""
+  },
+  "390": {
+    "text": "\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\n\nREEL\nSHARE REEL\nSEND IN CHAT\nSN\nSipho Ndlovu\nTry again\nLD\nLerato Dlamini\nSend\nلح\nليلى حسن\nSend\n\nCopy link\nPaste it in any app\n\nThis reel can’t be shared.\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - text: SN Sipho Ndlovu\n  - button \"Send to ⁨Sipho Ndlovu⁩\": Try again\n  - text: LD Lerato Dlamini\n  - button \"Send to ⁨Lerato Dlamini⁩\": Send\n  - text: لح ليلى حسن\n  - button \"Send to ⁨ليلى حسن⁩\": Send\n  - button \"Copy link\":  Copy link Paste it in any app\n  - text:  This reel can’t be shared.\n  - button \"Done\""
+  },
+  "1280": {
+    "text": "\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\n\nREEL\nSHARE REEL\nSEND IN CHAT\nSN\nSipho Ndlovu\nTry again\nLD\nLerato Dlamini\nSend\nلح\nليلى حسن\nSend\n\nCopy link\nPaste it in any app\n\nThis reel can’t be shared.\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - text: SN Sipho Ndlovu\n  - button \"Send to ⁨Sipho Ndlovu⁩\": Try again\n  - text: LD Lerato Dlamini\n  - button \"Send to ⁨Lerato Dlamini⁩\": Send\n  - text: لح ليلى حسن\n  - button \"Send to ⁨ليلى حسن⁩\": Send\n  - button \"Copy link\":  Copy link Paste it in any app\n  - text:  This reel can’t be shared.\n  - button \"Done\""
+  }
+}

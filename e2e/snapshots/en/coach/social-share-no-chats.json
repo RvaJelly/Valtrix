@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\n\nREEL\nSHARE REEL\nSEND IN CHAT\n\nNo chats yet\nWhen you have one, you can send reels there.\n\nCopy link\nPaste it in any app\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - text:  No chats yet When you have one, you can send reels there.\n  - button \"Copy link\":  Copy link Paste it in any app\n  - button \"Done\""
+  },
+  "390": {
+    "text": "\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\n\nREEL\nSHARE REEL\nSEND IN CHAT\n\nNo chats yet\nWhen you have one, you can send reels there.\n\nCopy link\nPaste it in any app\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - text:  No chats yet When you have one, you can send reels there.\n  - button \"Copy link\":  Copy link Paste it in any app\n  - button \"Done\""
+  },
+  "1280": {
+    "text": "\n\n\n\n\nJV\nJohan van Wyk\n3d\nDeadlift set-up in 30 seconds\n\nREEL\nSHARE REEL\nSEND IN CHAT\n\nNo chats yet\nWhen you have one, you can send reels there.\n\nCopy link\nPaste it in any app\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\": \n- button \"Share\": \n- button \"More options\": \n- text: JV Johan van Wyk 3d Deadlift set-up in 30 seconds\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - text:  No chats yet When you have one, you can send reels there.\n  - button \"Copy link\":  Copy link Paste it in any app\n  - button \"Done\""
+  }
+}

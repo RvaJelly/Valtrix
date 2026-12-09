@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\nCOMMENTS\n\nTM\nThandi Mokoena\n30m\nTwo sets of ten is plenty to start.\n\nSN\nSipho Ndlovu\n1h\nTrying these tonight after work.\n\nVM\nVoltrix member\n1h\nCan I do these every day?\n\nلح\nليلى حسن\n13h\nتمرين رائع، شكراً لك\n\nLD\nLerato Dlamini\n15h\nThese helped my knees so much, thank you!\n\nJV\nJohan van Wyk\n1d\nGreat cues. I would add a slow three-second lowering on the last move: it makes a big difference for people coming back from a knee injury.\n\n\n\nDelete comment\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete comment?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - heading \"Comments\" [level=1]\n  - button \"Close comments\": \n  - text: TM Thandi Mokoena 30m Two sets of ten is plenty to start.\n  - button \"Options for ⁨Thandi Mokoena⁩'s comment\": \n  - text: SN Sipho Ndlovu 1h Trying these tonight after work.\n  - button \"Options for ⁨Sipho Ndlovu⁩'s comment\": \n  - text: VM Voltrix member 1h Can I do these every day?\n  - button \"Options for Voltrix member's comment\": \n  - text: لح ليلى حسن 13h تمرين رائع، شكراً لك\n  - button \"Options for ⁨ليلى حسن⁩'s comment\": \n  - text: LD Lerato Dlamini 15h These helped my knees so much, thank you!\n  - button \"Options for ⁨Lerato Dlamini⁩'s comment\": \n  - text: \"JV Johan van Wyk 1d Great cues. I would add a slow three-second lowering on the last move: it makes a big difference for people coming back from a knee injury.\"\n  - button \"Options for ⁨Johan van Wyk⁩'s comment\": \n  - textbox \"Add a comment\":\n    - /placeholder: Add a comment…\n  - button \"Post comment\" [disabled]: \n  - button \"Delete comment\":  Delete comment\n  - button \"Cancel\""
+  },
+  "390": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\nCOMMENTS\n\nTM\nThandi Mokoena\n30m\nTwo sets of ten is plenty to start.\n\nSN\nSipho Ndlovu\n1h\nTrying these tonight after work.\n\nVM\nVoltrix member\n1h\nCan I do these every day?\n\nلح\nليلى حسن\n13h\nتمرين رائع، شكراً لك\n\nLD\nLerato Dlamini\n15h\nThese helped my knees so much, thank you!\n\nJV\nJohan van Wyk\n1d\nGreat cues. I would add a slow three-second lowering on the last move: it makes a big difference for people coming back from a knee injury.\n\n\n\nDelete comment\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete comment?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - heading \"Comments\" [level=1]\n  - button \"Close comments\": \n  - text: TM Thandi Mokoena 30m Two sets of ten is plenty to start.\n  - button \"Options for ⁨Thandi Mokoena⁩'s comment\": \n  - text: SN Sipho Ndlovu 1h Trying these tonight after work.\n  - button \"Options for ⁨Sipho Ndlovu⁩'s comment\": \n  - text: VM Voltrix member 1h Can I do these every day?\n  - button \"Options for Voltrix member's comment\": \n  - text: لح ليلى حسن 13h تمرين رائع، شكراً لك\n  - button \"Options for ⁨ليلى حسن⁩'s comment\": \n  - text: LD Lerato Dlamini 15h These helped my knees so much, thank you!\n  - button \"Options for ⁨Lerato Dlamini⁩'s comment\": \n  - text: \"JV Johan van Wyk 1d Great cues. I would add a slow three-second lowering on the last move: it makes a big difference for people coming back from a knee injury.\"\n  - button \"Options for ⁨Johan van Wyk⁩'s comment\": \n  - textbox \"Add a comment\":\n    - /placeholder: Add a comment…\n  - button \"Post comment\" [disabled]: \n  - button \"Delete comment\":  Delete comment\n  - button \"Cancel\""
+  },
+  "1280": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\nCOMMENTS\n\nTM\nThandi Mokoena\n30m\nTwo sets of ten is plenty to start.\n\nSN\nSipho Ndlovu\n1h\nTrying these tonight after work.\n\nVM\nVoltrix member\n1h\nCan I do these every day?\n\nلح\nليلى حسن\n13h\nتمرين رائع، شكراً لك\n\nLD\nLerato Dlamini\n15h\nThese helped my knees so much, thank you!\n\nJV\nJohan van Wyk\n1d\nGreat cues. I would add a slow three-second lowering on the last move: it makes a big difference for people coming back from a knee injury.\n\n\n\nDelete comment\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Delete comment?\n\nIt will be removed for everyone."
+      }
+    ],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - heading \"Comments\" [level=1]\n  - button \"Close comments\": \n  - text: TM Thandi Mokoena 30m Two sets of ten is plenty to start.\n  - button \"Options for ⁨Thandi Mokoena⁩'s comment\": \n  - text: SN Sipho Ndlovu 1h Trying these tonight after work.\n  - button \"Options for ⁨Sipho Ndlovu⁩'s comment\": \n  - text: VM Voltrix member 1h Can I do these every day?\n  - button \"Options for Voltrix member's comment\": \n  - text: لح ليلى حسن 13h تمرين رائع، شكراً لك\n  - button \"Options for ⁨ليلى حسن⁩'s comment\": \n  - text: LD Lerato Dlamini 15h These helped my knees so much, thank you!\n  - button \"Options for ⁨Lerato Dlamini⁩'s comment\": \n  - text: \"JV Johan van Wyk 1d Great cues. I would add a slow three-second lowering on the last move: it makes a big difference for people coming back from a knee injury.\"\n  - button \"Options for ⁨Johan van Wyk⁩'s comment\": \n  - textbox \"Add a comment\":\n    - /placeholder: Add a comment…\n  - button \"Post comment\" [disabled]: \n  - button \"Delete comment\":  Delete comment\n  - button \"Cancel\""
+  }
+}

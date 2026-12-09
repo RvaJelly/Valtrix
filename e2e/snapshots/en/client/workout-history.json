@@ -2,16 +2,16 @@
   "360": {
     "text": "History\nWorkouts\nPersonal bests\n\nFull body B\nThu 12 Nov · 45 min · 2 sets\n\nYour trainers can see this.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Personal bests\"\n- button \" Full body B Thu 12 Nov · 45 min · 2 sets \"\n- text: Your trainers can see this."
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Personal bests\"\n- button \" Full body B Thu 12 Nov · 45 min · 2 sets \"\n- text: Your trainers can see this."
   },
   "390": {
     "text": "History\nWorkouts\nPersonal bests\n\nFull body B\nThu 12 Nov · 45 min · 2 sets\n\nYour trainers can see this.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Personal bests\"\n- button \" Full body B Thu 12 Nov · 45 min · 2 sets \"\n- text: Your trainers can see this."
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Personal bests\"\n- button \" Full body B Thu 12 Nov · 45 min · 2 sets \"\n- text: Your trainers can see this."
   },
   "1280": {
     "text": "History\nWorkouts\nPersonal bests\n\nFull body B\nThu 12 Nov · 45 min · 2 sets\n\nYour trainers can see this.",
     "dialogs": [],
-    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\"\n  - tab \"Personal bests\"\n- button \" Full body B Thu 12 Nov · 45 min · 2 sets \"\n- text: Your trainers can see this."
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"History\" [level=1]\n- tablist:\n  - tab \"Workouts\" [selected]\n  - tab \"Personal bests\"\n- button \" Full body B Thu 12 Nov · 45 min · 2 sets \"\n- text: Your trainers can see this."
   }
 }

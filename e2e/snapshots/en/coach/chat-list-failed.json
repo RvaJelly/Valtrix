@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHAT\n\nChats could not be loaded\nCheck your internet connection and try again.\nTry again\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Chat\" [level=1]\n- text:  Chats could not be loaded Check your internet connection and try again.\n- button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chat\" [selected]"
+  },
+  "390": {
+    "text": "CHAT\n\nChats could not be loaded\nCheck your internet connection and try again.\nTry again\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Chat\" [level=1]\n- text:  Chats could not be loaded Check your internet connection and try again.\n- button \"Try again\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chat\" [selected]"
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\nChat\n\n\nReels\nCHAT\n\nChats could not be loaded\nCheck your internet connection and try again.\nTry again",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  Chat\" [selected]\n  - tab \"  Reels\"\n- heading \"Chat\" [level=1]\n- text:  Chats could not be loaded Check your internet connection and try again.\n- button \"Try again\""
+  }
+}

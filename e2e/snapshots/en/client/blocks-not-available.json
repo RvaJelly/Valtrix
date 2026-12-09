@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nThis page isn’t available\nIt’s only for the people who run Voltrix.\nGo back",
+    "dialogs": [],
+    "aria": "- text:  This page isn’t available It’s only for the people who run Voltrix.\n- button \"Go back\""
+  },
+  "390": {
+    "text": "\nThis page isn’t available\nIt’s only for the people who run Voltrix.\nGo back",
+    "dialogs": [],
+    "aria": "- text:  This page isn’t available It’s only for the people who run Voltrix.\n- button \"Go back\""
+  },
+  "1280": {
+    "text": "\nThis page isn’t available\nIt’s only for the people who run Voltrix.\nGo back",
+    "dialogs": [],
+    "aria": "- text:  This page isn’t available It’s only for the people who run Voltrix.\n- button \"Go back\""
+  }
+}

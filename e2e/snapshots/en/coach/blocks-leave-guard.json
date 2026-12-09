@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "Sessions and prices\nUSUAL PRICE\nPrice per session\nR\nCurrency\nSouth African rand (R)\n\nCountry\nSouth Africa (+27)\n\nNew bookings use this price. Sessions already booked keep theirs. The country sets the code for WhatsApp numbers.\nNO-SHOWS\nCharge for no-shows\nOn: a no-show uses a session from a pack, or is owed like a session done. Off: no-shows cost nothing.\nGive a client their own price on their page, under More.\nSave",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Leave without saving?\n\nYour changes aren’t saved."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Sessions and prices\" [level=1]\n- heading \"Usual price\" [level=1]\n- text: Price per session R\n- textbox \"Price per session\":\n  - /placeholder: \"400\"\n  - text: \"500\"\n- 'button \"Currency: South African rand\"': Currency South African rand (R) \n- 'button \"Country: South Africa, +27\"': Country South Africa (+27) \n- text: New bookings use this price. Sessions already booked keep theirs. The country sets the code for WhatsApp numbers.\n- heading \"No-shows\" [level=1]\n- text: Charge for no-shows\n- switch \"Charge for no-shows\" [checked]\n- text: \"On: a no-show uses a session from a pack, or is owed like a session done. Off: no-shows cost nothing. Give a client their own price on their page, under More.\"\n- button \"Save\""
+  },
+  "390": {
+    "text": "Sessions and prices\nUSUAL PRICE\nPrice per session\nR\nCurrency\nSouth African rand (R)\n\nCountry\nSouth Africa (+27)\n\nNew bookings use this price. Sessions already booked keep theirs. The country sets the code for WhatsApp numbers.\nNO-SHOWS\nCharge for no-shows\nOn: a no-show uses a session from a pack, or is owed like a session done. Off: no-shows cost nothing.\nGive a client their own price on their page, under More.\nSave",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Leave without saving?\n\nYour changes aren’t saved."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Sessions and prices\" [level=1]\n- heading \"Usual price\" [level=1]\n- text: Price per session R\n- textbox \"Price per session\":\n  - /placeholder: \"400\"\n  - text: \"500\"\n- 'button \"Currency: South African rand\"': Currency South African rand (R) \n- 'button \"Country: South Africa, +27\"': Country South Africa (+27) \n- text: New bookings use this price. Sessions already booked keep theirs. The country sets the code for WhatsApp numbers.\n- heading \"No-shows\" [level=1]\n- text: Charge for no-shows\n- switch \"Charge for no-shows\" [checked]\n- text: \"On: a no-show uses a session from a pack, or is owed like a session done. Off: no-shows cost nothing. Give a client their own price on their page, under More.\"\n- button \"Save\""
+  },
+  "1280": {
+    "text": "Sessions and prices\nUSUAL PRICE\nPrice per session\nR\nCurrency\nSouth African rand (R)\n\nCountry\nSouth Africa (+27)\n\nNew bookings use this price. Sessions already booked keep theirs. The country sets the code for WhatsApp numbers.\nNO-SHOWS\nCharge for no-shows\nOn: a no-show uses a session from a pack, or is owed like a session done. Off: no-shows cost nothing.\nGive a client their own price on their page, under More.\nSave",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Leave without saving?\n\nYour changes aren’t saved."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Sessions and prices\" [level=1]\n- heading \"Usual price\" [level=1]\n- text: Price per session R\n- textbox \"Price per session\":\n  - /placeholder: \"400\"\n  - text: \"500\"\n- 'button \"Currency: South African rand\"': Currency South African rand (R) \n- 'button \"Country: South Africa, +27\"': Country South Africa (+27) \n- text: New bookings use this price. Sessions already booked keep theirs. The country sets the code for WhatsApp numbers.\n- heading \"No-shows\" [level=1]\n- text: Charge for no-shows\n- switch \"Charge for no-shows\" [checked]\n- text: \"On: a no-show uses a session from a pack, or is owed like a session done. Off: no-shows cost nothing. Give a client their own price on their page, under More.\"\n- button \"Save\""
+  }
+}

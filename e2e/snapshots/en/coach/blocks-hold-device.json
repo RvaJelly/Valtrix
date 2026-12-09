@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nTHIS PHONE CAN’T USE VOLTRIX\nVoltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email ⁦support@getvoltrix.app⁩.\n\nEmail Voltrix\nSign out",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"This phone can’t use Voltrix\" [level=1]\n- text: Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email ⁦support@getvoltrix.app⁩.\n- button \" Email Voltrix\"\n- button \"Sign out\""
+  },
+  "390": {
+    "text": "\nTHIS PHONE CAN’T USE VOLTRIX\nVoltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email ⁦support@getvoltrix.app⁩.\n\nEmail Voltrix\nSign out",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"This phone can’t use Voltrix\" [level=1]\n- text: Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email ⁦support@getvoltrix.app⁩.\n- button \" Email Voltrix\"\n- button \"Sign out\""
+  },
+  "1280": {
+    "text": "\nTHIS PHONE CAN’T USE VOLTRIX\nVoltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email ⁦support@getvoltrix.app⁩.\n\nEmail Voltrix\nSign out",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"This phone can’t use Voltrix\" [level=1]\n- text: Voltrix has stopped new accounts and sign-ins on this phone. If you think this is a mistake, email ⁦support@getvoltrix.app⁩.\n- button \" Email Voltrix\"\n- button \"Sign out\""
+  }
+}

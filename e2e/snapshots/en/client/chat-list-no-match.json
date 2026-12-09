@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHATS\n\n\n\nNo chats match\nTry another name.\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\n4\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Chats\" [level=1]\n- text: \n- textbox \"Search chats\": zzz\n- button \"Clear search\": \n- text:  No chats match Try another name.\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  4 Chats\" [selected]\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "CHATS\n\n\n\nNo chats match\nTry another name.\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\n4\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Chats\" [level=1]\n- text: \n- textbox \"Search chats\": zzz\n- button \"Clear search\": \n- text:  No chats match Try another name.\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  4 Chats\" [selected]\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\n4\nChats\n\n\nReels\nCHATS\n\n\n\nNo chats match\nTry another name.",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  4 Chats\" [selected]\n  - tab \"  Reels\"\n- heading \"Chats\" [level=1]\n- text: \n- textbox \"Search chats\": zzz\n- button \"Clear search\": \n- text:  No chats match Try another name."
+  }
+}

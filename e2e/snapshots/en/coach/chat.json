@@ -2,16 +2,16 @@
   "360": {
     "text": "\nSN\nSipho Ndlovu\n\n\n\nYes, by the boathouse. Bring water.\n07:45\n\nMorning! See you at 10 at the park?\n07:40\nToday\n\nMissed voice call\n18:02\nYesterday\n\n",
     "dialogs": [],
-    "aria": "- button \"Back\": \n- text: SN Sipho Ndlovu\n- button \"Video call Sipho Ndlovu\": \n- button \"Voice call Sipho Ndlovu\": \n- button \"More for Sipho Ndlovu\": \n- text: Yes, by the boathouse. Bring water. 07:45  Morning! See you at 10 at the park? 07:40 Today\n- button \"Missed voice call, 18:02. Tap to call back.\":  Missed voice call 18:02\n- text: Yesterday\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+    "aria": "- button \"Back\": \n- text: SN Sipho Ndlovu\n- button \"Video call ⁨Sipho Ndlovu⁩\": \n- button \"Voice call ⁨Sipho Ndlovu⁩\": \n- button \"More for ⁨Sipho Ndlovu⁩\": \n- text: Yes, by the boathouse. Bring water. 07:45  Morning! See you at 10 at the park? 07:40 Today\n- button \"⁨Missed voice call⁩, 18:02. Tap to call back.\":  Missed voice call 18:02\n- text: Yesterday\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
   },
   "390": {
     "text": "\nSN\nSipho Ndlovu\n\n\n\nYes, by the boathouse. Bring water.\n07:45\n\nMorning! See you at 10 at the park?\n07:40\nToday\n\nMissed voice call\n18:02\nYesterday\n\n",
     "dialogs": [],
-    "aria": "- button \"Back\": \n- text: SN Sipho Ndlovu\n- button \"Video call Sipho Ndlovu\": \n- button \"Voice call Sipho Ndlovu\": \n- button \"More for Sipho Ndlovu\": \n- text: Yes, by the boathouse. Bring water. 07:45  Morning! See you at 10 at the park? 07:40 Today\n- button \"Missed voice call, 18:02. Tap to call back.\":  Missed voice call 18:02\n- text: Yesterday\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+    "aria": "- button \"Back\": \n- text: SN Sipho Ndlovu\n- button \"Video call ⁨Sipho Ndlovu⁩\": \n- button \"Voice call ⁨Sipho Ndlovu⁩\": \n- button \"More for ⁨Sipho Ndlovu⁩\": \n- text: Yes, by the boathouse. Bring water. 07:45  Morning! See you at 10 at the park? 07:40 Today\n- button \"⁨Missed voice call⁩, 18:02. Tap to call back.\":  Missed voice call 18:02\n- text: Yesterday\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
   },
   "1280": {
     "text": "\nSN\nSipho Ndlovu\n\n\n\nYes, by the boathouse. Bring water.\n07:45\n\nMorning! See you at 10 at the park?\n07:40\nToday\n\nMissed voice call\n18:02\nYesterday\n\n",
     "dialogs": [],
-    "aria": "- button \"Back\": \n- text: SN Sipho Ndlovu\n- button \"Video call Sipho Ndlovu\": \n- button \"Voice call Sipho Ndlovu\": \n- button \"More for Sipho Ndlovu\": \n- text: Yes, by the boathouse. Bring water. 07:45  Morning! See you at 10 at the park? 07:40 Today\n- button \"Missed voice call, 18:02. Tap to call back.\":  Missed voice call 18:02\n- text: Yesterday\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+    "aria": "- button \"Back\": \n- text: SN Sipho Ndlovu\n- button \"Video call ⁨Sipho Ndlovu⁩\": \n- button \"Voice call ⁨Sipho Ndlovu⁩\": \n- button \"More for ⁨Sipho Ndlovu⁩\": \n- text: Yes, by the boathouse. Bring water. 07:45  Morning! See you at 10 at the park? 07:40 Today\n- button \"⁨Missed voice call⁩, 18:02. Tap to call back.\":  Missed voice call 18:02\n- text: Yesterday\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
   }
 }

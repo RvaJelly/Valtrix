@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "SN\nYour story\n2h\n\n\n\n3 likes\nLIKED BY\n\nCould not load\nCheck your internet and try again.\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Sipho Ndlovu\"\n- text: SN Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 3 likes\":  3 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text:  Could not load Check your internet and try again.\n  - button \"Done\""
+  },
+  "390": {
+    "text": "SN\nYour story\n2h\n\n\n\n3 likes\nLIKED BY\n\nCould not load\nCheck your internet and try again.\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Sipho Ndlovu\"\n- text: SN Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 3 likes\":  3 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text:  Could not load Check your internet and try again.\n  - button \"Done\""
+  },
+  "1280": {
+    "text": "SN\nYour story\n2h\n\n\n\n3 likes\nLIKED BY\n\nCould not load\nCheck your internet and try again.\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Sipho Ndlovu\"\n- text: SN Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 3 likes\":  3 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text:  Could not load Check your internet and try again.\n  - button \"Done\""
+  }
+}

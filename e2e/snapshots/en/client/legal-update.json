@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "PLEASE UPDATE ⁦VOLTRIX⁩ TO CONTINUE\nOur Terms were updated on Friday 15 January 2027. This version of ⁦Voltrix⁩ can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.\n\nReload\n⁨Not your account?⁩ ⁨Sign out⁩",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- heading \"Please update ⁦Voltrix⁩ to continue\" [level=1]\n- text: Our Terms were updated on Friday 15 January 2027. This version of ⁦Voltrix⁩ can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.\n- button \" Reload\"\n- button \"⁨Not your account?⁩ ⁨Sign out⁩\""
+  },
+  "390": {
+    "text": "PLEASE UPDATE ⁦VOLTRIX⁩ TO CONTINUE\nOur Terms were updated on Friday 15 January 2027. This version of ⁦Voltrix⁩ can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.\n\nReload\n⁨Not your account?⁩ ⁨Sign out⁩",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- heading \"Please update ⁦Voltrix⁩ to continue\" [level=1]\n- text: Our Terms were updated on Friday 15 January 2027. This version of ⁦Voltrix⁩ can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.\n- button \" Reload\"\n- button \"⁨Not your account?⁩ ⁨Sign out⁩\""
+  },
+  "1280": {
+    "text": "PLEASE UPDATE ⁦VOLTRIX⁩ TO CONTINUE\nOur Terms were updated on Friday 15 January 2027. This version of ⁦Voltrix⁩ can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.\n\nReload\n⁨Not your account?⁩ ⁨Sign out⁩",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- heading \"Please update ⁦Voltrix⁩ to continue\" [level=1]\n- text: Our Terms were updated on Friday 15 January 2027. This version of ⁦Voltrix⁩ can’t show them, so it needs updating before you carry on. Nothing you’ve saved is lost.\n- button \" Reload\"\n- button \"⁨Not your account?⁩ ⁨Sign out⁩\""
+  }
+}

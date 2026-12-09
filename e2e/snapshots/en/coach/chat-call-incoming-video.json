@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Andile Nkosi\nIncoming video call\n\nAN\n\nDecline\n\nAnswer",
+    "dialogs": [],
+    "aria": "- text: Andile Nkosi Incoming video call\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Decline\": \n- text: Decline\n- button \"Answer\": \n- text: Answer"
+  },
+  "390": {
+    "text": "Andile Nkosi\nIncoming video call\n\nAN\n\nDecline\n\nAnswer",
+    "dialogs": [],
+    "aria": "- text: Andile Nkosi Incoming video call\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Decline\": \n- text: Decline\n- button \"Answer\": \n- text: Answer"
+  },
+  "1280": {
+    "text": "Andile Nkosi\nIncoming video call\n\nAN\n\nDecline\n\nAnswer",
+    "dialogs": [],
+    "aria": "- text: Andile Nkosi Incoming video call\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Decline\": \n- text: Decline\n- button \"Answer\": \n- text: Answer"
+  }
+}

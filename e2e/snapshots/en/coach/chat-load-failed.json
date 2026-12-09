@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nND\nNaledi Dube\n\n\n\n\nYour messages couldn’t be loaded.\nTry again\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: ND Naledi Dube\n- button \"Video call ⁨Naledi Dube⁩\": \n- button \"Voice call ⁨Naledi Dube⁩\": \n- button \"More for ⁨Naledi Dube⁩\": \n- alert:\n  - text:  Your messages couldn’t be loaded.\n  - button \"Try again\"\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  },
+  "390": {
+    "text": "\nND\nNaledi Dube\n\n\n\n\nYour messages couldn’t be loaded.\nTry again\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: ND Naledi Dube\n- button \"Video call ⁨Naledi Dube⁩\": \n- button \"Voice call ⁨Naledi Dube⁩\": \n- button \"More for ⁨Naledi Dube⁩\": \n- alert:\n  - text:  Your messages couldn’t be loaded.\n  - button \"Try again\"\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  },
+  "1280": {
+    "text": "\nND\nNaledi Dube\n\n\n\n\nYour messages couldn’t be loaded.\nTry again\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: ND Naledi Dube\n- button \"Video call ⁨Naledi Dube⁩\": \n- button \"Voice call ⁨Naledi Dube⁩\": \n- button \"More for ⁨Naledi Dube⁩\": \n- alert:\n  - text:  Your messages couldn’t be loaded.\n  - button \"Try again\"\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  }
+}

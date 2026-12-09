@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "TM\nYour story\n2h\n\n\n\n4 likes\nLIKED BY\n\nCould not load\nCheck your internet and try again.\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 4 likes\":  4 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text:  Could not load Check your internet and try again.\n  - button \"Done\""
+  },
+  "390": {
+    "text": "TM\nYour story\n2h\n\n\n\n4 likes\nLIKED BY\n\nCould not load\nCheck your internet and try again.\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 4 likes\":  4 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text:  Could not load Check your internet and try again.\n  - button \"Done\""
+  },
+  "1280": {
+    "text": "TM\nYour story\n2h\n\n\n\n4 likes\nLIKED BY\n\nCould not load\nCheck your internet and try again.\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 4 likes\":  4 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text:  Could not load Check your internet and try again.\n  - button \"Done\""
+  }
+}

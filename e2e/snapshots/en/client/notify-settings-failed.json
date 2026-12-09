@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Notifications\n\nNotifications come to the Voltrix app on your phone. What you choose here applies to every phone you’re signed in on.\n\nCouldn’t load your notification choices.\nTry again\nBEFORE EACH SESSION\nOff\n10 min\n15 min\n30 min\n1 hour\n2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix is open.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Notifications\" [level=1]\n- text:  Notifications come to the Voltrix app on your phone. What you choose here applies to every phone you’re signed in on.  Couldn’t load your notification choices.\n- button \"Try again\"\n- heading \"Before each session\" [level=1]\n- button \"Off\"\n- button \"10 min\"\n- button \"15 min\"\n- button \"30 min\"\n- button \"1 hour\"\n- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix is open."
+  },
+  "390": {
+    "text": "Notifications\n\nNotifications come to the Voltrix app on your phone. What you choose here applies to every phone you’re signed in on.\n\nCouldn’t load your notification choices.\nTry again\nBEFORE EACH SESSION\nOff\n10 min\n15 min\n30 min\n1 hour\n2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix is open.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Notifications\" [level=1]\n- text:  Notifications come to the Voltrix app on your phone. What you choose here applies to every phone you’re signed in on.  Couldn’t load your notification choices.\n- button \"Try again\"\n- heading \"Before each session\" [level=1]\n- button \"Off\"\n- button \"10 min\"\n- button \"15 min\"\n- button \"30 min\"\n- button \"1 hour\"\n- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix is open."
+  },
+  "1280": {
+    "text": "Notifications\n\nNotifications come to the Voltrix app on your phone. What you choose here applies to every phone you’re signed in on.\n\nCouldn’t load your notification choices.\nTry again\nBEFORE EACH SESSION\nOff\n10 min\n15 min\n30 min\n1 hour\n2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix is open.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Notifications\" [level=1]\n- text:  Notifications come to the Voltrix app on your phone. What you choose here applies to every phone you’re signed in on.  Couldn’t load your notification choices.\n- button \"Try again\"\n- heading \"Before each session\" [level=1]\n- button \"Off\"\n- button \"10 min\"\n- button \"15 min\"\n- button \"30 min\"\n- button \"1 hour\"\n- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix is open."
+  }
+}

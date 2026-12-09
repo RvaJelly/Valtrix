@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "SN\nYour story\n2h\n\n\n\n3 likes\nLIKED BY\nV\nVoltrix member\n20m\nJV\nJohan van Wyk\n45m\nTM\nThandi Mokoena\n1h\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Sipho Ndlovu\"\n- text: SN Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 3 likes\":  3 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text: V Voltrix member 20m JV Johan van Wyk 45m TM Thandi Mokoena 1h\n  - button \"Done\""
+  },
+  "390": {
+    "text": "SN\nYour story\n2h\n\n\n\n3 likes\nLIKED BY\nV\nVoltrix member\n20m\nJV\nJohan van Wyk\n45m\nTM\nThandi Mokoena\n1h\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Sipho Ndlovu\"\n- text: SN Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 3 likes\":  3 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text: V Voltrix member 20m JV Johan van Wyk 45m TM Thandi Mokoena 1h\n  - button \"Done\""
+  },
+  "1280": {
+    "text": "SN\nYour story\n2h\n\n\n\n3 likes\nLIKED BY\nV\nVoltrix member\n20m\nJV\nJohan van Wyk\n45m\nTM\nThandi Mokoena\n1h\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Sipho Ndlovu\"\n- text: SN Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 3 likes\":  3 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text: V Voltrix member 20m JV Johan van Wyk 45m TM Thandi Mokoena 1h\n  - button \"Done\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "TM\nYour story\n2h\n\n\n\n4 likes\nLIKED BY\nV\nVoltrix member\n30m\nلح\nليلى حسن\n1h\nLD\nLerato Dlamini\n1h\nSN\nSipho Ndlovu\n2h\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 4 likes\":  4 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text: V Voltrix member 30m لح ليلى حسن 1h LD Lerato Dlamini 1h SN Sipho Ndlovu 2h\n  - button \"Done\""
+  },
+  "390": {
+    "text": "TM\nYour story\n2h\n\n\n\n4 likes\nLIKED BY\nV\nVoltrix member\n30m\nلح\nليلى حسن\n1h\nLD\nLerato Dlamini\n1h\nSN\nSipho Ndlovu\n2h\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 4 likes\":  4 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text: V Voltrix member 30m لح ليلى حسن 1h LD Lerato Dlamini 1h SN Sipho Ndlovu 2h\n  - button \"Done\""
+  },
+  "1280": {
+    "text": "TM\nYour story\n2h\n\n\n\n4 likes\nLIKED BY\nV\nVoltrix member\n30m\nلح\nليلى حسن\n1h\nLD\nLerato Dlamini\n1h\nSN\nSipho Ndlovu\n2h\nDone",
+    "dialogs": [],
+    "aria": "- img \"Story from Thandi Mokoena\"\n- text: TM Your story 2h\n- button \"More options\": \n- button \"Close\": \n- button \"See who liked your story, 4 likes\":  4 likes\n- dialog:\n  - button \"Close\"\n  - heading \"Liked by\" [level=1]\n  - text: V Voltrix member 30m لح ليلى حسن 1h LD Lerato Dlamini 1h SN Sipho Ndlovu 2h\n  - button \"Done\""
+  }
+}

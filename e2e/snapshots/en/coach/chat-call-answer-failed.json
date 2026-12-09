@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Andile Nkosi\nCould not answer. Check your internet and try again.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Andile Nkosi Could not answer. Check your internet and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  },
+  "390": {
+    "text": "Andile Nkosi\nCould not answer. Check your internet and try again.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Andile Nkosi Could not answer. Check your internet and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  },
+  "1280": {
+    "text": "Andile Nkosi\nCould not answer. Check your internet and try again.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Andile Nkosi Could not answer. Check your internet and try again.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  }
+}

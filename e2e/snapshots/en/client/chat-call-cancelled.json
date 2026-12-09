@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Thandi Mokoena\nCall cancelled.\n\nTM\n\nClose",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Thandi Mokoena Call cancelled.\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Close\": \n- text: Close"
+  },
+  "390": {
+    "text": "Thandi Mokoena\nCall cancelled.\n\nTM\n\nClose",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Thandi Mokoena Call cancelled.\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Close\": \n- text: Close"
+  },
+  "1280": {
+    "text": "Thandi Mokoena\nCall cancelled.\n\nTM\n\nClose",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Thandi Mokoena Call cancelled.\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Close\": \n- text: Close"
+  }
+}

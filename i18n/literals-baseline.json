@@ -11,13 +11,13 @@
     "eslint-disable"
   ],
   "totals": {
-    "no-literal-text": 5677,
-    "no-plural-ternary": 216,
-    "no-concat-text": 151,
+    "no-literal-text": 4168,
+    "no-plural-ternary": 200,
+    "no-concat-text": 107,
     "no-top-level-t": 0,
     "no-physical-sides": 0,
     "no-static-fonts": 0,
-    "i18n-ignore": 0,
+    "i18n-ignore": 59,
     "eslint-disable": 0
   },
   "files": {
@@ -52,13 +52,6 @@
       "no-literal-text": 50,
       "no-plural-ternary": 3,
       "no-concat-text": 4
-    },
-    "apps/client/src/app/(app)/call.tsx": {
-      "no-literal-text": 64
-    },
-    "apps/client/src/app/(app)/chat/[id].tsx": {
-      "no-literal-text": 45,
-      "no-concat-text": 2
     },
     "apps/client/src/app/(app)/habits.tsx": {
       "no-literal-text": 61,
@@ -112,9 +105,6 @@
     },
     "apps/client/src/app/(app)/settings/index.tsx": {
       "no-literal-text": 14
-    },
-    "apps/client/src/app/(app)/settings/privacy-policy.tsx": {
-      "no-literal-text": 1
     },
     "apps/client/src/app/(app)/settings/privacy.tsx": {
       "no-literal-text": 7,
@@ -172,17 +162,11 @@
     "apps/client/src/app/(auth)/sign-up.tsx": {
       "no-literal-text": 23
     },
-    "apps/client/src/app/+not-found.tsx": {
-      "no-literal-text": 3
-    },
     "apps/client/src/app/_layout.tsx": {
       "no-literal-text": 1
     },
     "apps/client/src/app/new-password.tsx": {
       "no-literal-text": 7
-    },
-    "apps/client/src/components/announcement-banner.tsx": {
-      "no-literal-text": 1
     },
     "apps/client/src/components/answer-notice.tsx": {
       "no-literal-text": 6
@@ -199,43 +183,14 @@
       "no-literal-text": 3
     },
     "apps/client/src/components/avatar.tsx": {
-      "no-literal-text": 3
-    },
-    "apps/client/src/components/barcode-scanner.tsx": {
-      "no-literal-text": 30
-    },
-    "apps/client/src/components/calendar-link-page.tsx": {
-      "no-literal-text": 30,
-      "no-concat-text": 3
-    },
-    "apps/client/src/components/call-view.web.tsx": {
-      "no-literal-text": 1
+      "i18n-ignore": 1
     },
     "apps/client/src/components/cancelled-notice.tsx": {
       "no-literal-text": 5,
       "no-plural-ternary": 2
     },
-    "apps/client/src/components/change-email.tsx": {
-      "no-literal-text": 19
-    },
-    "apps/client/src/components/chat-list.tsx": {
-      "no-literal-text": 9,
-      "no-plural-ternary": 1
-    },
-    "apps/client/src/components/comments-sheet.tsx": {
-      "no-literal-text": 34,
-      "no-plural-ternary": 1,
-      "no-concat-text": 1
-    },
-    "apps/client/src/components/community-rules.tsx": {
-      "no-literal-text": 2
-    },
     "apps/client/src/components/day-strip.tsx": {
       "no-literal-text": 4,
-      "no-plural-ternary": 3
-    },
-    "apps/client/src/components/day-summary.tsx": {
-      "no-literal-text": 17,
       "no-plural-ternary": 3
     },
     "apps/client/src/components/day-switcher.tsx": {
@@ -247,20 +202,10 @@
     "apps/client/src/components/elapsed-clock.tsx": {
       "no-literal-text": 1
     },
-    "apps/client/src/components/email-code.tsx": {
-      "no-literal-text": 19
-    },
     "apps/client/src/components/exercise-card.tsx": {
       "no-literal-text": 28,
       "no-plural-ternary": 2,
       "no-concat-text": 1
-    },
-    "apps/client/src/components/food-sheet.tsx": {
-      "no-literal-text": 33,
-      "no-plural-ternary": 1
-    },
-    "apps/client/src/components/hold-screen.tsx": {
-      "no-literal-text": 33
     },
     "apps/client/src/components/invite-card.tsx": {
       "no-literal-text": 19,
@@ -275,40 +220,8 @@
     "apps/client/src/components/join-call.tsx": {
       "no-literal-text": 4
     },
-    "apps/client/src/components/legal/legal-document.tsx": {
-      "no-literal-text": 17,
-      "no-concat-text": 2
-    },
-    "apps/client/src/components/legal/legal-reader.tsx": {
-      "no-literal-text": 3
-    },
-    "apps/client/src/components/legal/terms-gate.tsx": {
-      "no-literal-text": 16,
-      "no-concat-text": 4
-    },
-    "apps/client/src/components/legal/terms-notes.tsx": {
-      "no-literal-text": 6,
-      "no-concat-text": 2
-    },
-    "apps/client/src/components/legal/update-app.tsx": {
-      "no-literal-text": 15,
-      "no-concat-text": 2
-    },
-    "apps/client/src/components/likers-sheet.tsx": {
-      "no-literal-text": 7
-    },
-    "apps/client/src/components/line-chart.tsx": {
-      "no-literal-text": 1
-    },
     "apps/client/src/components/link-invite.tsx": {
       "no-literal-text": 1
-    },
-    "apps/client/src/components/notices-list.tsx": {
-      "no-literal-text": 7
-    },
-    "apps/client/src/components/notification-settings.tsx": {
-      "no-literal-text": 42,
-      "no-concat-text": 3
     },
     "apps/client/src/components/photo-viewer.tsx": {
       "no-literal-text": 5
@@ -316,27 +229,11 @@
     "apps/client/src/components/plan-video.tsx": {
       "no-literal-text": 11
     },
-    "apps/client/src/components/post-menu.tsx": {
-      "no-literal-text": 16
-    },
     "apps/client/src/components/privacy-policy.tsx": {
-      "no-literal-text": 9
-    },
-    "apps/client/src/components/push-ask.tsx": {
-      "no-literal-text": 5
-    },
-    "apps/client/src/components/reel-card.tsx": {
-      "no-literal-text": 2
-    },
-    "apps/client/src/components/reel-view.tsx": {
-      "no-literal-text": 9
-    },
-    "apps/client/src/components/reminder-offer.tsx": {
-      "no-literal-text": 7
+      "i18n-ignore": 5
     },
     "apps/client/src/components/report-sheet.tsx": {
-      "no-literal-text": 28,
-      "no-concat-text": 1
+      "i18n-ignore": 1
     },
     "apps/client/src/components/rest-timer.tsx": {
       "no-literal-text": 7
@@ -355,18 +252,6 @@
       "no-literal-text": 46,
       "no-concat-text": 1
     },
-    "apps/client/src/components/share-sheet.tsx": {
-      "no-literal-text": 24
-    },
-    "apps/client/src/components/sheet.tsx": {
-      "no-literal-text": 1
-    },
-    "apps/client/src/components/sign-out-others.tsx": {
-      "no-literal-text": 6
-    },
-    "apps/client/src/components/stories-row.tsx": {
-      "no-literal-text": 6
-    },
     "apps/client/src/components/today-card.tsx": {
       "no-literal-text": 51,
       "no-plural-ternary": 3,
@@ -377,16 +262,6 @@
       "no-plural-ternary": 1,
       "no-concat-text": 2
     },
-    "apps/client/src/components/ui.tsx": {
-      "no-literal-text": 7,
-      "no-concat-text": 2
-    },
-    "apps/client/src/components/verified-badge.tsx": {
-      "no-literal-text": 7
-    },
-    "apps/client/src/components/video-viewer.tsx": {
-      "no-literal-text": 3
-    },
     "apps/client/src/components/waiting-sheet.tsx": {
       "no-literal-text": 17,
       "no-concat-text": 3
@@ -395,19 +270,16 @@
       "no-literal-text": 9
     },
     "apps/client/src/lib/account-status.tsx": {
-      "no-literal-text": 2
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/active-workout.ts": {
       "no-literal-text": 2
-    },
-    "apps/client/src/lib/auth-links.ts": {
-      "no-literal-text": 9
     },
     "apps/client/src/lib/auth.tsx": {
       "no-literal-text": 1
     },
     "apps/client/src/lib/biometrics.ts": {
-      "no-literal-text": 6
+      "i18n-ignore": 2
     },
     "apps/client/src/lib/book-times.ts": {
       "no-literal-text": 35,
@@ -417,44 +289,31 @@
       "no-literal-text": 2
     },
     "apps/client/src/lib/call-page.ts": {
-      "no-literal-text": 1
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/chat-live.tsx": {
-      "no-literal-text": 1
-    },
-    "apps/client/src/lib/chat-photo.ts": {
-      "no-literal-text": 2
-    },
-    "apps/client/src/lib/chat.ts": {
-      "no-literal-text": 15
-    },
-    "apps/client/src/lib/confirm.ts": {
       "no-literal-text": 1
     },
     "apps/client/src/lib/days.ts": {
       "no-literal-text": 2
     },
     "apps/client/src/lib/device.ts": {
-      "no-literal-text": 1
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/device.web.ts": {
-      "no-literal-text": 9
+      "i18n-ignore": 9
     },
     "apps/client/src/lib/errors.ts": {
-      "no-literal-text": 25
+      "i18n-ignore": 4
     },
     "apps/client/src/lib/food.ts": {
-      "no-literal-text": 25,
-      "no-plural-ternary": 2
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/habits.ts": {
       "no-literal-text": 1
     },
     "apps/client/src/lib/invite-link.ts": {
       "no-literal-text": 1
-    },
-    "apps/client/src/lib/leave-guard.ts": {
-      "no-literal-text": 3
     },
     "apps/client/src/lib/location.ts": {
       "no-literal-text": 1
@@ -463,10 +322,7 @@
       "no-literal-text": 10
     },
     "apps/client/src/lib/notices.tsx": {
-      "no-literal-text": 7
-    },
-    "apps/client/src/lib/notify.ts": {
-      "no-literal-text": 4
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/nutrition.ts": {
       "no-literal-text": 6
@@ -483,15 +339,6 @@
     },
     "apps/client/src/lib/progress.ts": {
       "no-literal-text": 44
-    },
-    "apps/client/src/lib/push-app.ts": {
-      "no-literal-text": 26
-    },
-    "apps/client/src/lib/push-choices.ts": {
-      "no-literal-text": 1
-    },
-    "apps/client/src/lib/push-rules.ts": {
-      "no-literal-text": 10
     },
     "apps/client/src/lib/reminders.ts": {
       "no-literal-text": 15,
@@ -512,11 +359,8 @@
     "apps/client/src/lib/settings.tsx": {
       "no-literal-text": 1
     },
-    "apps/client/src/lib/share-reel.ts": {
-      "no-literal-text": 4
-    },
     "apps/client/src/lib/social.ts": {
-      "no-literal-text": 4
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/start-rules.ts": {
       "no-literal-text": 1
@@ -525,7 +369,7 @@
       "no-literal-text": 4
     },
     "apps/client/src/lib/terms.tsx": {
-      "no-literal-text": 13
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/trainer-week.ts": {
       "no-literal-text": 44,
@@ -569,13 +413,6 @@
     },
     "apps/coach/src/app/(app)/_layout.tsx": {
       "no-literal-text": 39
-    },
-    "apps/coach/src/app/(app)/call.tsx": {
-      "no-literal-text": 64
-    },
-    "apps/coach/src/app/(app)/chat/[id].tsx": {
-      "no-literal-text": 45,
-      "no-concat-text": 2
     },
     "apps/coach/src/app/(app)/clients/[id]/health.tsx": {
       "no-literal-text": 26
@@ -669,9 +506,6 @@
       "no-literal-text": 37,
       "no-plural-ternary": 3
     },
-    "apps/coach/src/app/(app)/settings/privacy-policy.tsx": {
-      "no-literal-text": 1
-    },
     "apps/coach/src/app/(app)/settings/privacy.tsx": {
       "no-literal-text": 9
     },
@@ -709,9 +543,6 @@
     "apps/coach/src/app/(setup)/index.tsx": {
       "no-literal-text": 11
     },
-    "apps/coach/src/app/+not-found.tsx": {
-      "no-literal-text": 3
-    },
     "apps/coach/src/app/connecting.tsx": {
       "no-literal-text": 5
     },
@@ -728,9 +559,6 @@
     "apps/coach/src/components/add-to-plan-sheet.tsx": {
       "no-literal-text": 30
     },
-    "apps/coach/src/components/announcement-banner.tsx": {
-      "no-literal-text": 1
-    },
     "apps/coach/src/components/app-lock.tsx": {
       "no-literal-text": 6
     },
@@ -738,27 +566,10 @@
       "no-literal-text": 6
     },
     "apps/coach/src/components/avatar.tsx": {
-      "no-literal-text": 3
-    },
-    "apps/coach/src/components/barcode-scanner.tsx": {
-      "no-literal-text": 30
+      "i18n-ignore": 1
     },
     "apps/coach/src/components/booking-preview-sheet.tsx": {
       "no-literal-text": 8,
-      "no-plural-ternary": 1
-    },
-    "apps/coach/src/components/calendar-link-page.tsx": {
-      "no-literal-text": 30,
-      "no-concat-text": 3
-    },
-    "apps/coach/src/components/call-view.web.tsx": {
-      "no-literal-text": 1
-    },
-    "apps/coach/src/components/change-email.tsx": {
-      "no-literal-text": 19
-    },
-    "apps/coach/src/components/chat-list.tsx": {
-      "no-literal-text": 9,
       "no-plural-ternary": 1
     },
     "apps/coach/src/components/client-form.tsx": {
@@ -794,20 +605,8 @@
       "no-plural-ternary": 5,
       "no-concat-text": 5
     },
-    "apps/coach/src/components/comments-sheet.tsx": {
-      "no-literal-text": 34,
-      "no-plural-ternary": 1,
-      "no-concat-text": 1
-    },
-    "apps/coach/src/components/community-rules.tsx": {
-      "no-literal-text": 2
-    },
     "apps/coach/src/components/day-pick-sheet.tsx": {
       "no-literal-text": 9
-    },
-    "apps/coach/src/components/day-summary.tsx": {
-      "no-literal-text": 17,
-      "no-plural-ternary": 3
     },
     "apps/coach/src/components/days-form.tsx": {
       "no-literal-text": 10,
@@ -819,23 +618,13 @@
     "apps/coach/src/components/doctor-ok-sheet.tsx": {
       "no-literal-text": 8
     },
-    "apps/coach/src/components/email-code.tsx": {
-      "no-literal-text": 19
-    },
     "apps/coach/src/components/exercise-usage-sheet.tsx": {
       "no-literal-text": 10
-    },
-    "apps/coach/src/components/food-sheet.tsx": {
-      "no-literal-text": 33,
-      "no-plural-ternary": 1
     },
     "apps/coach/src/components/give-program-sheet.tsx": {
       "no-literal-text": 44,
       "no-plural-ternary": 2,
       "no-concat-text": 4
-    },
-    "apps/coach/src/components/hold-screen.tsx": {
-      "no-literal-text": 33
     },
     "apps/coach/src/components/hours-sheet.tsx": {
       "no-literal-text": 11
@@ -849,34 +638,9 @@
       "no-literal-text": 4,
       "no-concat-text": 1
     },
-    "apps/coach/src/components/legal/legal-document.tsx": {
-      "no-literal-text": 17,
-      "no-concat-text": 2
-    },
-    "apps/coach/src/components/legal/legal-reader.tsx": {
-      "no-literal-text": 3
-    },
-    "apps/coach/src/components/legal/terms-gate.tsx": {
-      "no-literal-text": 16,
-      "no-concat-text": 4
-    },
-    "apps/coach/src/components/legal/terms-notes.tsx": {
-      "no-literal-text": 6,
-      "no-concat-text": 2
-    },
-    "apps/coach/src/components/legal/update-app.tsx": {
-      "no-literal-text": 15,
-      "no-concat-text": 2
-    },
     "apps/coach/src/components/lengths-sheet.tsx": {
       "no-literal-text": 6,
       "no-plural-ternary": 1
-    },
-    "apps/coach/src/components/likers-sheet.tsx": {
-      "no-literal-text": 7
-    },
-    "apps/coach/src/components/line-chart.tsx": {
-      "no-literal-text": 1
     },
     "apps/coach/src/components/mark-paid-sheet.tsx": {
       "no-literal-text": 20,
@@ -884,13 +648,6 @@
     },
     "apps/coach/src/components/needs-you-row.tsx": {
       "no-literal-text": 6
-    },
-    "apps/coach/src/components/notices-list.tsx": {
-      "no-literal-text": 7
-    },
-    "apps/coach/src/components/notification-settings.tsx": {
-      "no-literal-text": 42,
-      "no-concat-text": 3
     },
     "apps/coach/src/components/pack-sheet.tsx": {
       "no-literal-text": 32,
@@ -909,38 +666,22 @@
     "apps/coach/src/components/photo-viewer.tsx": {
       "no-literal-text": 5
     },
-    "apps/coach/src/components/post-menu.tsx": {
-      "no-literal-text": 16
-    },
     "apps/coach/src/components/price-sheet.tsx": {
       "no-literal-text": 9
     },
     "apps/coach/src/components/privacy-policy.tsx": {
-      "no-literal-text": 9
+      "i18n-ignore": 5
     },
     "apps/coach/src/components/profile-editor.tsx": {
       "no-literal-text": 37,
       "no-plural-ternary": 1
-    },
-    "apps/coach/src/components/push-ask.tsx": {
-      "no-literal-text": 5
-    },
-    "apps/coach/src/components/reel-card.tsx": {
-      "no-literal-text": 2
-    },
-    "apps/coach/src/components/reel-view.tsx": {
-      "no-literal-text": 9
-    },
-    "apps/coach/src/components/reminder-offer.tsx": {
-      "no-literal-text": 7
     },
     "apps/coach/src/components/repeat-sheet.tsx": {
       "no-literal-text": 31,
       "no-plural-ternary": 4
     },
     "apps/coach/src/components/report-sheet.tsx": {
-      "no-literal-text": 28,
-      "no-concat-text": 1
+      "i18n-ignore": 1
     },
     "apps/coach/src/components/request-rows.tsx": {
       "no-literal-text": 11
@@ -967,20 +708,8 @@
       "no-literal-text": 43,
       "no-concat-text": 1
     },
-    "apps/coach/src/components/share-sheet.tsx": {
-      "no-literal-text": 24
-    },
-    "apps/coach/src/components/sheet.tsx": {
-      "no-literal-text": 1
-    },
-    "apps/coach/src/components/sign-out-others.tsx": {
-      "no-literal-text": 6
-    },
     "apps/coach/src/components/stepper.tsx": {
       "no-literal-text": 2
-    },
-    "apps/coach/src/components/stories-row.tsx": {
-      "no-literal-text": 6
     },
     "apps/coach/src/components/subscribe-view.tsx": {
       "no-literal-text": 44,
@@ -990,18 +719,8 @@
     "apps/coach/src/components/to-mark-sheet.tsx": {
       "no-literal-text": 14
     },
-    "apps/coach/src/components/ui.tsx": {
-      "no-literal-text": 7,
-      "no-concat-text": 2
-    },
     "apps/coach/src/components/update-row.tsx": {
       "no-literal-text": 5
-    },
-    "apps/coach/src/components/verified-badge.tsx": {
-      "no-literal-text": 7
-    },
-    "apps/coach/src/components/video-viewer.tsx": {
-      "no-literal-text": 3
     },
     "apps/coach/src/components/visibility.tsx": {
       "no-literal-text": 15,
@@ -1018,53 +737,37 @@
       "no-plural-ternary": 2
     },
     "apps/coach/src/lib/account-status.tsx": {
-      "no-literal-text": 2
-    },
-    "apps/coach/src/lib/auth-links.ts": {
-      "no-literal-text": 9
+      "i18n-ignore": 1
     },
     "apps/coach/src/lib/auth.tsx": {
       "no-literal-text": 1
     },
     "apps/coach/src/lib/biometrics.ts": {
-      "no-literal-text": 6
+      "i18n-ignore": 2
     },
     "apps/coach/src/lib/booking-rules.ts": {
       "no-literal-text": 3
     },
     "apps/coach/src/lib/call-page.ts": {
-      "no-literal-text": 1
+      "i18n-ignore": 1
     },
     "apps/coach/src/lib/chat-live.tsx": {
       "no-literal-text": 1
     },
-    "apps/coach/src/lib/chat-photo.ts": {
-      "no-literal-text": 2
-    },
-    "apps/coach/src/lib/chat.ts": {
-      "no-literal-text": 15
-    },
     "apps/coach/src/lib/clients.ts": {
       "no-literal-text": 9
     },
-    "apps/coach/src/lib/confirm.ts": {
-      "no-literal-text": 1
-    },
     "apps/coach/src/lib/device.ts": {
-      "no-literal-text": 1
+      "i18n-ignore": 1
     },
     "apps/coach/src/lib/device.web.ts": {
-      "no-literal-text": 9
+      "i18n-ignore": 9
     },
     "apps/coach/src/lib/errors.ts": {
-      "no-literal-text": 26
+      "i18n-ignore": 5
     },
     "apps/coach/src/lib/food.ts": {
-      "no-literal-text": 25,
-      "no-plural-ternary": 2
-    },
-    "apps/coach/src/lib/leave-guard.ts": {
-      "no-literal-text": 3
+      "i18n-ignore": 1
     },
     "apps/coach/src/lib/location.ts": {
       "no-literal-text": 1
@@ -1077,10 +780,7 @@
       "no-plural-ternary": 2
     },
     "apps/coach/src/lib/notices.tsx": {
-      "no-literal-text": 7
-    },
-    "apps/coach/src/lib/notify.ts": {
-      "no-literal-text": 1
+      "i18n-ignore": 1
     },
     "apps/coach/src/lib/nutrition.ts": {
       "no-literal-text": 2
@@ -1104,15 +804,6 @@
     },
     "apps/coach/src/lib/progress.ts": {
       "no-literal-text": 44
-    },
-    "apps/coach/src/lib/push-app.ts": {
-      "no-literal-text": 25
-    },
-    "apps/coach/src/lib/push-choices.ts": {
-      "no-literal-text": 1
-    },
-    "apps/coach/src/lib/push-rules.ts": {
-      "no-literal-text": 10
     },
     "apps/coach/src/lib/reminders.ts": {
       "no-literal-text": 15,
@@ -1140,11 +831,8 @@
     "apps/coach/src/lib/settings.tsx": {
       "no-literal-text": 1
     },
-    "apps/coach/src/lib/share-reel.ts": {
-      "no-literal-text": 4
-    },
     "apps/coach/src/lib/social.ts": {
-      "no-literal-text": 4
+      "i18n-ignore": 1
     },
     "apps/coach/src/lib/specialties.ts": {
       "no-literal-text": 17
@@ -1160,7 +848,7 @@
       "no-plural-ternary": 2
     },
     "apps/coach/src/lib/terms.tsx": {
-      "no-literal-text": 13
+      "i18n-ignore": 1
     },
     "apps/coach/src/lib/update-words.ts": {
       "no-literal-text": 8
@@ -1176,5 +864,294 @@
       "no-plural-ternary": 1
     }
   },
-  "ignores": {}
+  "ignores": {
+    "apps/client/src/components/avatar.tsx": [
+      {
+        "line": 19,
+        "reason": "Voltrix's V, for someone with no name"
+      }
+    ],
+    "apps/client/src/components/privacy-policy.tsx": [
+      {
+        "line": 50,
+        "reason": "the website's English; the apps pass words"
+      },
+      {
+        "line": 52,
+        "reason": "the website's English; the apps pass words"
+      },
+      {
+        "line": 54,
+        "reason": "the website's English; the apps pass words"
+      },
+      {
+        "line": 64,
+        "reason": "the website's English; the apps pass words"
+      },
+      {
+        "line": 153,
+        "reason": "the website's English; the apps pass words"
+      }
+    ],
+    "apps/client/src/components/report-sheet.tsx": [
+      {
+        "line": 45,
+        "reason": "a web address, shown as it is"
+      }
+    ],
+    "apps/client/src/lib/account-status.tsx": [
+      {
+        "line": 433,
+        "reason": "a mistake in the code, for developers only"
+      }
+    ],
+    "apps/client/src/lib/biometrics.ts": [
+      {
+        "line": 31,
+        "reason": "Apple's name for it, the same in every language"
+      },
+      {
+        "line": 33,
+        "reason": "Apple's name for it, the same in every language"
+      }
+    ],
+    "apps/client/src/lib/call-page.ts": [
+      {
+        "line": 46,
+        "reason": "the call page's markup, styles and script, which show no words (the call screen draws them, call.tsx)"
+      }
+    ],
+    "apps/client/src/lib/device.ts": [
+      {
+        "line": 12,
+        "reason": "part of the hashed id, never shown"
+      }
+    ],
+    "apps/client/src/lib/device.web.ts": [
+      {
+        "line": 6,
+        "reason": "part of the hashed id, never shown"
+      },
+      {
+        "line": 51,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 52,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 53,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 54,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 57,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 60,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 61,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 66,
+        "reason": "stored for the Owner centre, English"
+      }
+    ],
+    "apps/client/src/lib/errors.ts": [
+      {
+        "line": 13,
+        "reason": "English kept for the files that pass and compare it (rule 6); words() and plainError translate it"
+      },
+      {
+        "line": 15,
+        "reason": "English kept for the files that pass and compare it (rule 6); words() and plainError translate it"
+      },
+      {
+        "line": 17,
+        "reason": "English kept for the files that pass and compare it (rule 6); words() and plainError translate it"
+      },
+      {
+        "line": 19,
+        "reason": "English kept for the files that pass and compare it (rule 6); words() and plainError translate it"
+      }
+    ],
+    "apps/client/src/lib/food.ts": [
+      {
+        "line": 325,
+        "reason": "an HTTP header for Open Food Facts, never shown"
+      }
+    ],
+    "apps/client/src/lib/notices.tsx": [
+      {
+        "line": 147,
+        "reason": "a mistake in the code, for developers"
+      }
+    ],
+    "apps/client/src/lib/social.ts": [
+      {
+        "line": 36,
+        "reason": "the database's stored stand-in for a shared reel, sent as the message's body, never shown as written"
+      }
+    ],
+    "apps/client/src/lib/terms.tsx": [
+      {
+        "line": 559,
+        "reason": "a mistake in the code, for developers"
+      }
+    ],
+    "apps/coach/src/components/avatar.tsx": [
+      {
+        "line": 19,
+        "reason": "Voltrix's V, for someone with no name"
+      }
+    ],
+    "apps/coach/src/components/privacy-policy.tsx": [
+      {
+        "line": 50,
+        "reason": "the website's English; the apps pass words"
+      },
+      {
+        "line": 52,
+        "reason": "the website's English; the apps pass words"
+      },
+      {
+        "line": 54,
+        "reason": "the website's English; the apps pass words"
+      },
+      {
+        "line": 64,
+        "reason": "the website's English; the apps pass words"
+      },
+      {
+        "line": 153,
+        "reason": "the website's English; the apps pass words"
+      }
+    ],
+    "apps/coach/src/components/report-sheet.tsx": [
+      {
+        "line": 45,
+        "reason": "a web address, shown as it is"
+      }
+    ],
+    "apps/coach/src/lib/account-status.tsx": [
+      {
+        "line": 433,
+        "reason": "a mistake in the code, for developers only"
+      }
+    ],
+    "apps/coach/src/lib/biometrics.ts": [
+      {
+        "line": 31,
+        "reason": "Apple's name for it, the same in every language"
+      },
+      {
+        "line": 33,
+        "reason": "Apple's name for it, the same in every language"
+      }
+    ],
+    "apps/coach/src/lib/call-page.ts": [
+      {
+        "line": 46,
+        "reason": "the call page's markup, styles and script, which show no words (the call screen draws them, call.tsx)"
+      }
+    ],
+    "apps/coach/src/lib/device.ts": [
+      {
+        "line": 12,
+        "reason": "part of the hashed id, never shown"
+      }
+    ],
+    "apps/coach/src/lib/device.web.ts": [
+      {
+        "line": 6,
+        "reason": "part of the hashed id, never shown"
+      },
+      {
+        "line": 51,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 52,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 53,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 54,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 57,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 60,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 61,
+        "reason": "a product name, stored for the Owner centre"
+      },
+      {
+        "line": 66,
+        "reason": "stored for the Owner centre, English"
+      }
+    ],
+    "apps/coach/src/lib/errors.ts": [
+      {
+        "line": 12,
+        "reason": "English kept for the files that pass and compare it (rule 6); words() and plainError translate it"
+      },
+      {
+        "line": 14,
+        "reason": "English kept for the files that pass and compare it (rule 6); words() and plainError translate it"
+      },
+      {
+        "line": 16,
+        "reason": "English kept for the files that pass and compare it (rule 6); words() and plainError translate it"
+      },
+      {
+        "line": 22,
+        "reason": "English kept for the files that pass and compare it (rule 6); words() and plainError translate it"
+      },
+      {
+        "line": 24,
+        "reason": "English kept for the files that pass and compare it (rule 6); words() and plainError translate it"
+      }
+    ],
+    "apps/coach/src/lib/food.ts": [
+      {
+        "line": 325,
+        "reason": "an HTTP header for Open Food Facts, never shown"
+      }
+    ],
+    "apps/coach/src/lib/notices.tsx": [
+      {
+        "line": 147,
+        "reason": "a mistake in the code, for developers"
+      }
+    ],
+    "apps/coach/src/lib/social.ts": [
+      {
+        "line": 36,
+        "reason": "the database's stored stand-in for a shared reel, sent as the message's body, never shown as written"
+      }
+    ],
+    "apps/coach/src/lib/terms.tsx": [
+      {
+        "line": 559,
+        "reason": "a mistake in the code, for developers"
+      }
+    ]
+  }
 }

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Messages from Voltrix\n\nCouldn’t load your messages. Check your connection.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Messages from Voltrix\" [level=1]\n- alert:\n  - text:  Couldn’t load your messages. Check your connection.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Messages from Voltrix\n\nCouldn’t load your messages. Check your connection.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Messages from Voltrix\" [level=1]\n- alert:\n  - text:  Couldn’t load your messages. Check your connection.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Messages from Voltrix\n\nCouldn’t load your messages. Check your connection.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Messages from Voltrix\" [level=1]\n- alert:\n  - text:  Couldn’t load your messages. Check your connection.\n  - button \"Try again\""
+  }
+}

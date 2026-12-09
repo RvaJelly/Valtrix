@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Andile Nkosi\nRinging…\n\n\nMute\n\nCamera off\n\nEnd call",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Andile Nkosi Ringing…\n- button \"More for ⁨Andile Nkosi⁩\": \n- button \"Mute\": \n- text: Mute\n- button \"Camera off\": \n- text: Camera off\n- button \"End call\": \n- text: End call"
+  },
+  "390": {
+    "text": "Andile Nkosi\nRinging…\n\n\nMute\n\nCamera off\n\nEnd call",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Andile Nkosi Ringing…\n- button \"More for ⁨Andile Nkosi⁩\": \n- button \"Mute\": \n- text: Mute\n- button \"Camera off\": \n- text: Camera off\n- button \"End call\": \n- text: End call"
+  },
+  "1280": {
+    "text": "Andile Nkosi\nRinging…\n\n\nMute\n\nCamera off\n\nEnd call",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Andile Nkosi Ringing…\n- button \"More for ⁨Andile Nkosi⁩\": \n- button \"Mute\": \n- text: Mute\n- button \"Camera off\": \n- text: Camera off\n- button \"End call\": \n- text: End call"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nVOLTRIX IS BEING UPDATED\nWe’re moving Voltrix to faster servers.\nBack by Tue 17 Nov, ⁨08:00⁩.\nTry again\nSign in",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Voltrix is being updated\" [level=1]\n- text: We’re moving Voltrix to faster servers. Back by Tue 17 Nov, ⁨08:00⁩.\n- button \"Try again\"\n- button \"Sign in\""
+  },
+  "390": {
+    "text": "\nVOLTRIX IS BEING UPDATED\nWe’re moving Voltrix to faster servers.\nBack by Tue 17 Nov, ⁨08:00⁩.\nTry again\nSign in",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Voltrix is being updated\" [level=1]\n- text: We’re moving Voltrix to faster servers. Back by Tue 17 Nov, ⁨08:00⁩.\n- button \"Try again\"\n- button \"Sign in\""
+  },
+  "1280": {
+    "text": "\nVOLTRIX IS BEING UPDATED\nWe’re moving Voltrix to faster servers.\nBack by Tue 17 Nov, ⁨08:00⁩.\nTry again\nSign in",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Voltrix is being updated\" [level=1]\n- text: We’re moving Voltrix to faster servers. Back by Tue 17 Nov, ⁨08:00⁩.\n- button \"Try again\"\n- button \"Sign in\""
+  }
+}

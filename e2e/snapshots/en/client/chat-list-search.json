@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHATS\n\n\nZD\nZola Dube\n07:30\n📷 Photo\n1\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\n4\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Chats\" [level=1]\n- text: \n- textbox \"Search chats\": zo\n- button \"Clear search\": \n- button \"⁨Zola Dube⁩. ⁨📷 Photo⁩. 1 unread\": ZD Zola Dube 07:30 📷 Photo 1\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  4 Chats\" [selected]\n  - tab \"  Reels\""
+  },
+  "390": {
+    "text": "CHATS\n\n\nZD\nZola Dube\n07:30\n📷 Photo\n1\n\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\n4\nChats\n\n\nReels",
+    "dialogs": [],
+    "aria": "- heading \"Chats\" [level=1]\n- text: \n- textbox \"Search chats\": zo\n- button \"Clear search\": \n- button \"⁨Zola Dube⁩. ⁨📷 Photo⁩. 1 unread\": ZD Zola Dube 07:30 📷 Photo 1\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  4 Chats\" [selected]\n  - tab \"  Reels\""
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nPlan\n\n\nNutrition\n\n\n4\nChats\n\n\nReels\nCHATS\n\n\nZD\nZola Dube\n07:30\n📷 Photo\n1",
+    "dialogs": [],
+    "aria": "- img \"Voltrix\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Plan\"\n  - tab \"  Nutrition\"\n  - tab \"  4 Chats\" [selected]\n  - tab \"  Reels\"\n- heading \"Chats\" [level=1]\n- text: \n- textbox \"Search chats\": zo\n- button \"Clear search\": \n- button \"⁨Zola Dube⁩. ⁨📷 Photo⁩. 1 unread\": ZD Zola Dube 07:30 📷 Photo 1"
+  }
+}

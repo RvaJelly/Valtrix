@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Calendar link\n\nYour calendar link couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- alert:\n  - text:  Your calendar link couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Calendar link\n\nYour calendar link couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- alert:\n  - text:  Your calendar link couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Calendar link\n\nYour calendar link couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- alert:\n  - text:  Your calendar link couldn’t be loaded.\n  - button \"Try again\""
+  }
+}

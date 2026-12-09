@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Thandi Mokoena\nCouldn’t switch camera.\n\n\nMute\n\nCamera off\n\nEnd call",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Thandi Mokoena Couldn’t switch camera.\n- button \"More for ⁨Thandi Mokoena⁩\": \n- button \"Mute\": \n- text: Mute\n- button \"Camera off\": \n- text: Camera off\n- button \"End call\": \n- text: End call"
+  },
+  "390": {
+    "text": "Thandi Mokoena\nCouldn’t switch camera.\n\n\nMute\n\nCamera off\n\nEnd call",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Thandi Mokoena Couldn’t switch camera.\n- button \"More for ⁨Thandi Mokoena⁩\": \n- button \"Mute\": \n- text: Mute\n- button \"Camera off\": \n- text: Camera off\n- button \"End call\": \n- text: End call"
+  },
+  "1280": {
+    "text": "Thandi Mokoena\nCouldn’t switch camera.\n\n\nMute\n\nCamera off\n\nEnd call",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Thandi Mokoena Couldn’t switch camera.\n- button \"More for ⁨Thandi Mokoena⁩\": \n- button \"Mute\": \n- text: Mute\n- button \"Camera off\": \n- text: Camera off\n- button \"End call\": \n- text: End call"
+  }
+}

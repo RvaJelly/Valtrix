@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nTHIS ACCOUNT CAN’T USE VOLTRIX\nVoltrix has stopped sign-ins with this email address.\nSign out",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"This account can’t use Voltrix\" [level=1]\n- text: Voltrix has stopped sign-ins with this email address.\n- button \"Sign out\""
+  },
+  "390": {
+    "text": "\nTHIS ACCOUNT CAN’T USE VOLTRIX\nVoltrix has stopped sign-ins with this email address.\nSign out",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"This account can’t use Voltrix\" [level=1]\n- text: Voltrix has stopped sign-ins with this email address.\n- button \"Sign out\""
+  },
+  "1280": {
+    "text": "\nTHIS ACCOUNT CAN’T USE VOLTRIX\nVoltrix has stopped sign-ins with this email address.\nSign out",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"This account can’t use Voltrix\" [level=1]\n- text: Voltrix has stopped sign-ins with this email address.\n- button \"Sign out\""
+  }
+}

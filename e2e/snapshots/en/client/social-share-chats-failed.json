@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\nSHARE REEL\nSEND IN CHAT\n\nCouldn't load your chats.\nTry again\n\nCopy link\nPaste it in any app\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - alert:\n    - text:  Couldn't load your chats.\n    - button \"Try again\"\n  - button \"Copy link\":  Copy link Paste it in any app\n  - button \"Done\""
+  },
+  "390": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\nSHARE REEL\nSEND IN CHAT\n\nCouldn't load your chats.\nTry again\n\nCopy link\nPaste it in any app\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - alert:\n    - text:  Couldn't load your chats.\n    - button \"Try again\"\n  - button \"Copy link\":  Copy link Paste it in any app\n  - button \"Done\""
+  },
+  "1280": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\nSHARE REEL\nSEND IN CHAT\n\nCouldn't load your chats.\nTry again\n\nCopy link\nPaste it in any app\nDone",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - heading \"Share reel\" [level=1]\n  - heading \"Send in chat\" [level=1]\n  - alert:\n    - text:  Couldn't load your chats.\n    - button \"Try again\"\n  - button \"Copy link\":  Copy link Paste it in any app\n  - button \"Done\""
+  }
+}

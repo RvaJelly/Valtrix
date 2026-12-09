@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "FULL BODY A\nTM\nFrom Thandi Mokoena · Mon\n\nWorkout video\n\n2 EXERCISES\n1\nGoblet squat\nLegs · Dumbbell\n3 × 10 · 12 kg · 90 s rest\n2\nPush-up\nChest · Bodyweight\n3 × 12 · 60 s rest\n\nStart workout\nJust tick it off\n\nFull body A",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000331\n- heading [level=1]\n- heading \"Full body A\" [level=1]\n- text: TM From Thandi Mokoena · Mon\n- button \"Play workout video\":  Workout video\n- button \"Download workout video\": \n- heading \"2 exercises\" [level=1]\n- text: 1 Goblet squat Legs · Dumbbell 3 × 10 · 12 kg · 90 s rest 2 Push-up Chest · Bodyweight 3 × 12 · 60 s rest\n- button \"Start Full body A\":  Start workout\n- button \"Just tick it off\"\n- dialog:\n  - button \"Close video\": \n  - text: Full body A"
+  },
+  "390": {
+    "text": "FULL BODY A\nTM\nFrom Thandi Mokoena · Mon\n\nWorkout video\n\nDownload\n2 EXERCISES\n1\nGoblet squat\nLegs · Dumbbell\n3 × 10 · 12 kg · 90 s rest\n2\nPush-up\nChest · Bodyweight\n3 × 12 · 60 s rest\n\nStart workout\nJust tick it off\n\nFull body A",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000331\n- heading [level=1]\n- heading \"Full body A\" [level=1]\n- text: TM From Thandi Mokoena · Mon\n- button \"Play workout video\":  Workout video\n- button \"Download workout video\":  Download\n- heading \"2 exercises\" [level=1]\n- text: 1 Goblet squat Legs · Dumbbell 3 × 10 · 12 kg · 90 s rest 2 Push-up Chest · Bodyweight 3 × 12 · 60 s rest\n- button \"Start Full body A\":  Start workout\n- button \"Just tick it off\"\n- dialog:\n  - button \"Close video\": \n  - text: Full body A"
+  },
+  "1280": {
+    "text": "FULL BODY A\nTM\nFrom Thandi Mokoena · Mon\n\nWorkout video\n\nDownload\n2 EXERCISES\n1\nGoblet squat\nLegs · Dumbbell\n3 × 10 · 12 kg · 90 s rest\n2\nPush-up\nChest · Bodyweight\n3 × 12 · 60 s rest\n\nStart workout\nJust tick it off\n\nFull body A",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000331\n- heading [level=1]\n- heading \"Full body A\" [level=1]\n- text: TM From Thandi Mokoena · Mon\n- button \"Play workout video\":  Workout video\n- button \"Download workout video\":  Download\n- heading \"2 exercises\" [level=1]\n- text: 1 Goblet squat Legs · Dumbbell 3 × 10 · 12 kg · 90 s rest 2 Push-up Chest · Bodyweight 3 × 12 · 60 s rest\n- button \"Start Full body A\":  Start workout\n- button \"Just tick it off\"\n- dialog:\n  - button \"Close video\": \n  - text: Full body A"
+  }
+}

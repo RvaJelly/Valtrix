@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Thandi Mokoena\n0:05\n\nTM\n\nMute\n\nEnd call",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Thandi Mokoena 0:05\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Mute\": \n- text: Mute\n- button \"End call\": \n- text: End call"
+  },
+  "390": {
+    "text": "Thandi Mokoena\n0:05\n\nTM\n\nMute\n\nEnd call",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Thandi Mokoena 0:05\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Mute\": \n- text: Mute\n- button \"End call\": \n- text: End call"
+  },
+  "1280": {
+    "text": "Thandi Mokoena\n0:05\n\nTM\n\nMute\n\nEnd call",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Thandi Mokoena 0:05\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Mute\": \n- text: Mute\n- button \"End call\": \n- text: End call"
+  }
+}

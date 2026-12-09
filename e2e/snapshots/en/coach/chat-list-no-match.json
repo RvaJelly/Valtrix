@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CHAT\n\n\n\nNo chats match\nTry another name.\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n99+\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Chat\" [level=1]\n- text: \n- textbox \"Search chats\": zzz\n- button \"Clear search\": \n- text:  No chats match Try another name.\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  99+ Chat\" [selected]"
+  },
+  "390": {
+    "text": "CHAT\n\n\n\nNo chats match\nTry another name.\n\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n99+\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Chat\" [level=1]\n- text: \n- textbox \"Search chats\": zzz\n- button \"Clear search\": \n- text:  No chats match Try another name.\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  99+ Chat\" [selected]"
+  },
+  "1280": {
+    "text": "\n\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n99+\nChat\n\n\nReels\nCHAT\n\n\n\nNo chats match\nTry another name.",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"  Home\"\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\"\n  - tab \"  99+ Chat\" [selected]\n  - tab \"  Reels\"\n- heading \"Chat\" [level=1]\n- text: \n- textbox \"Search chats\": zzz\n- button \"Clear search\": \n- text:  No chats match Try another name."
+  }
+}

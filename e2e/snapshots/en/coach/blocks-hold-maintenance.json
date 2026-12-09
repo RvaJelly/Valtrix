@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nVOLTRIX IS BEING UPDATED\nWe’re making Voltrix better. Everything you saved is safe.\nBack by ⁨14:00⁩.\nTry again\nUse another account",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Voltrix is being updated\" [level=1]\n- text: We’re making Voltrix better. Everything you saved is safe. Back by ⁨14:00⁩.\n- button \"Try again\"\n- button \"Use another account\""
+  },
+  "390": {
+    "text": "\nVOLTRIX IS BEING UPDATED\nWe’re making Voltrix better. Everything you saved is safe.\nBack by ⁨14:00⁩.\nTry again\nUse another account",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Voltrix is being updated\" [level=1]\n- text: We’re making Voltrix better. Everything you saved is safe. Back by ⁨14:00⁩.\n- button \"Try again\"\n- button \"Use another account\""
+  },
+  "1280": {
+    "text": "\nVOLTRIX IS BEING UPDATED\nWe’re making Voltrix better. Everything you saved is safe.\nBack by ⁨14:00⁩.\nTry again\nUse another account",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"Voltrix is being updated\" [level=1]\n- text: We’re making Voltrix better. Everything you saved is safe. Back by ⁨14:00⁩.\n- button \"Try again\"\n- button \"Use another account\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\n\nReport\n\nBlock ⁨Thandi Mokoena⁩\n\nRemove reel…\n\nSuspend ⁨Thandi Mokoena⁩…\nCancel",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Thandi Mokoena⁩\":  Block ⁨Thandi Mokoena⁩\n  - button \"Remove reel…\":  Remove reel…\n  - button \"Suspend ⁨Thandi Mokoena⁩…\":  Suspend ⁨Thandi Mokoena⁩…\n  - button \"Cancel\""
+  },
+  "390": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\n\nReport\n\nBlock ⁨Thandi Mokoena⁩\n\nRemove reel…\n\nSuspend ⁨Thandi Mokoena⁩…\nCancel",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Thandi Mokoena⁩\":  Block ⁨Thandi Mokoena⁩\n  - button \"Remove reel…\":  Remove reel…\n  - button \"Suspend ⁨Thandi Mokoena⁩…\":  Suspend ⁨Thandi Mokoena⁩…\n  - button \"Cancel\""
+  },
+  "1280": {
+    "text": "\n\n\n6\n\n\nTM\nThandi Mokoena\n\n2d\nThree moves for stronger knees\n\nREEL\n\nReport\n\nBlock ⁨Thandi Mokoena⁩\n\nRemove reel…\n\nSuspend ⁨Thandi Mokoena⁩…\nCancel",
+    "dialogs": [],
+    "aria": "- button \"Turn sound on\"\n- text: \n- button \"Like\": \n- button \"Comments\":  6\n- button \"Share\": \n- button \"More options\": \n- text: TM Thandi Mokoena  2d Three moves for stronger knees\n- button \"Close\": \n- text: Reel\n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Thandi Mokoena⁩\":  Block ⁨Thandi Mokoena⁩\n  - button \"Remove reel…\":  Remove reel…\n  - button \"Suspend ⁨Thandi Mokoena⁩…\":  Suspend ⁨Thandi Mokoena⁩…\n  - button \"Cancel\""
+  }
+}

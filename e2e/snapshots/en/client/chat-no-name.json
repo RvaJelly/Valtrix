@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nYT\nYour trainer\n\n\n\nYT\nSay hi to your trainer\nMessages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: YT Your trainer\n- button \"Video call your trainer\": \n- button \"Voice call your trainer\": \n- button \"More for your trainer\": \n- text: YT Say hi to your trainer Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  },
+  "390": {
+    "text": "\nYT\nYour trainer\n\n\n\nYT\nSay hi to your trainer\nMessages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: YT Your trainer\n- button \"Video call your trainer\": \n- button \"Voice call your trainer\": \n- button \"More for your trainer\": \n- text: YT Say hi to your trainer Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  },
+  "1280": {
+    "text": "\nYT\nYour trainer\n\n\n\nYT\nSay hi to your trainer\nMessages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n\n",
+    "dialogs": [],
+    "aria": "- button \"Back\": \n- text: YT Your trainer\n- button \"Video call your trainer\": \n- button \"Voice call your trainer\": \n- button \"More for your trainer\": \n- text: YT Say hi to your trainer Messages and calls here are just between the two of you. Tap the phone or camera at the top to call.\n- button \"Send a photo\": \n- textbox \"Message\"\n- button \"Send\" [disabled]: "
+  }
+}

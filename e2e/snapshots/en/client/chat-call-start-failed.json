@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Thandi Mokoena\nCould not start the call. Check your internet and try again.\n\nTM\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Thandi Mokoena Could not start the call. Check your internet and try again.\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Close\": \n- text: Close"
+  },
+  "390": {
+    "text": "Thandi Mokoena\nCould not start the call. Check your internet and try again.\n\nTM\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Thandi Mokoena Could not start the call. Check your internet and try again.\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Close\": \n- text: Close"
+  },
+  "1280": {
+    "text": "Thandi Mokoena\nCould not start the call. Check your internet and try again.\n\nTM\n\nClose",
+    "dialogs": [],
+    "aria": "- text: Thandi Mokoena Could not start the call. Check your internet and try again.\n- button \"More for ⁨Thandi Mokoena⁩\": \n- text: TM\n- button \"Close\": \n- text: Close"
+  }
+}

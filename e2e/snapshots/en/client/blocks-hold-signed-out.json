@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nYOU’VE BEEN SIGNED OUT\nFor your security, you’ve been signed out on this phone. Sign in again to carry on.\nSign in",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"You’ve been signed out\" [level=1]\n- text: For your security, you’ve been signed out on this phone. Sign in again to carry on.\n- button \"Sign in\""
+  },
+  "390": {
+    "text": "\nYOU’VE BEEN SIGNED OUT\nFor your security, you’ve been signed out on this phone. Sign in again to carry on.\nSign in",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"You’ve been signed out\" [level=1]\n- text: For your security, you’ve been signed out on this phone. Sign in again to carry on.\n- button \"Sign in\""
+  },
+  "1280": {
+    "text": "\nYOU’VE BEEN SIGNED OUT\nFor your security, you’ve been signed out on this phone. Sign in again to carry on.\nSign in",
+    "dialogs": [],
+    "aria": "- text: \n- heading \"You’ve been signed out\" [level=1]\n- text: For your security, you’ve been signed out on this phone. Sign in again to carry on.\n- button \"Sign in\""
+  }
+}

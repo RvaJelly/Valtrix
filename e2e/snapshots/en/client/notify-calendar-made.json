@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Calendar link\n\nAdd to Google Calendar\n\n\nAdd to Apple Calendar or Outlook\n\n\nCopy link\n\nIt shows as “Voltrix” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; Voltrix always has the latest.\n\nMake a new link\nThe old link stops working\n\n\nTurn off",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- button \" Add to Google Calendar \"\n- button \" Add to Apple Calendar or Outlook \"\n- button \" Copy link \"\n- text: \"It shows as “Voltrix” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; Voltrix always has the latest.\"\n- button \" Make a new link The old link stops working \"\n- button \" Turn off\""
+  },
+  "390": {
+    "text": "Calendar link\n\nAdd to Google Calendar\n\n\nAdd to Apple Calendar or Outlook\n\n\nCopy link\n\nIt shows as “Voltrix” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; Voltrix always has the latest.\n\nMake a new link\nThe old link stops working\n\n\nTurn off",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- button \" Add to Google Calendar \"\n- button \" Add to Apple Calendar or Outlook \"\n- button \" Copy link \"\n- text: \"It shows as “Voltrix” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; Voltrix always has the latest.\"\n- button \" Make a new link The old link stops working \"\n- button \" Turn off\""
+  },
+  "1280": {
+    "text": "Calendar link\n\nAdd to Google Calendar\n\n\nAdd to Apple Calendar or Outlook\n\n\nCopy link\n\nIt shows as “Voltrix” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; Voltrix always has the latest.\n\nMake a new link\nThe old link stops working\n\n\nTurn off",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Calendar link\" [level=1]\n- button \" Add to Google Calendar \"\n- button \" Add to Apple Calendar or Outlook \"\n- button \" Copy link \"\n- text: \"It shows as “Voltrix” in your calendar app. Anyone with this link can see your session times and places, and who each session is with: a first name and, for clients, a last initial. Notes, prices and health answers are never in it. Google Calendar can take up to a day to show a change; Voltrix always has the latest.\"\n- button \" Make a new link The old link stops working \"\n- button \" Turn off\""
+  }
+}

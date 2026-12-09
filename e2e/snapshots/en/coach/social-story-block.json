@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "JV\nJohan van Wyk\n2h\n\n\n\n\nReport\n\nBlock ⁨Johan van Wyk⁩\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Block ⁨Johan van Wyk⁩?\n\nYou won’t see each other’s stories or reels. ⁨Johan van Wyk⁩ won’t be told. You can unblock them in Settings."
+      }
+    ],
+    "aria": "- img \"Story from Johan van Wyk\"\n- text: JV Johan van Wyk 2h\n- button \"More options\": \n- button \"Close\": \n- button \"Like story\": \n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Johan van Wyk⁩\":  Block ⁨Johan van Wyk⁩\n  - button \"Cancel\""
+  },
+  "390": {
+    "text": "JV\nJohan van Wyk\n2h\n\n\n\n\nReport\n\nBlock ⁨Johan van Wyk⁩\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Block ⁨Johan van Wyk⁩?\n\nYou won’t see each other’s stories or reels. ⁨Johan van Wyk⁩ won’t be told. You can unblock them in Settings."
+      }
+    ],
+    "aria": "- img \"Story from Johan van Wyk\"\n- text: JV Johan van Wyk 2h\n- button \"More options\": \n- button \"Close\": \n- button \"Like story\": \n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Johan van Wyk⁩\":  Block ⁨Johan van Wyk⁩\n  - button \"Cancel\""
+  },
+  "1280": {
+    "text": "JV\nJohan van Wyk\n2h\n\n\n\n\nReport\n\nBlock ⁨Johan van Wyk⁩\nCancel",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Block ⁨Johan van Wyk⁩?\n\nYou won’t see each other’s stories or reels. ⁨Johan van Wyk⁩ won’t be told. You can unblock them in Settings."
+      }
+    ],
+    "aria": "- img \"Story from Johan van Wyk\"\n- text: JV Johan van Wyk 2h\n- button \"More options\": \n- button \"Close\": \n- button \"Like story\": \n- dialog:\n  - button \"Close\"\n  - button \"Report\":  Report\n  - button \"Block ⁨Johan van Wyk⁩\":  Block ⁨Johan van Wyk⁩\n  - button \"Cancel\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Andile Nkosi\nCall cancelled.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Andile Nkosi Call cancelled.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  },
+  "390": {
+    "text": "Andile Nkosi\nCall cancelled.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Andile Nkosi Call cancelled.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  },
+  "1280": {
+    "text": "Andile Nkosi\nCall cancelled.\n\nAN\n\nClose",
+    "dialogs": [],
+    "aria": "- iframe\n- text: Andile Nkosi Call cancelled.\n- button \"More for ⁨Andile Nkosi⁩\": \n- text: AN\n- button \"Close\": \n- text: Close"
+  }
+}

@@ -18,26 +18,28 @@ import {
   TextField,
 } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
-import { isolate } from '@/i18n/generated/core/index';
+import { t } from '@/i18n';
 import type { Client } from '@/lib/clients';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import {
   dayKey,
   dayTitle,
-  formatAmount,
+  foodName,
   formatKcal,
   formatNumber,
   fromDayKey,
   kcalFromMacros,
+  mealName,
   MEALS,
   shiftDay,
   totalsOf,
   type DiaryEntry,
   type Targets,
 } from '@/lib/food';
-import { weekdayShort } from '@/lib/format';
+import { unitText, weekdayShort } from '@/lib/format';
 import { deletePlan, loadClientDiary, loadPlan, savePlan, type NutritionPlan } from '@/lib/nutrition';
+import { parseNumber, trim } from '@/lib/units';
 
 type Draft = {
   kcal: string;
@@ -50,14 +52,21 @@ type Draft = {
 
 const MAX_MEALS = 12;
 
+// The grams of a day's protein, carbs and fat, each a field of the plan editor.
+const MACROS = ['protein', 'carbs', 'fat'] as const;
+
+// What a typed number may hold: digits of any script (lib/units.ts parseNumber reads them).
+const NOT_DIGITS = /[^\p{Nd}]/gu;
+
 function draftFrom(plan: NutritionPlan | null): Draft {
-  const text = (n: number | null) => (n === null || n === undefined ? '' : String(n));
+  // As a text field holds it: no grouping, in the format locale's digits.
+  const text = (n: number | null) => (n === null || n === undefined ? '' : trim(n, 0));
   return {
     kcal: text(plan?.kcal ?? null),
     protein: text(plan?.protein_g ?? null),
     carbs: text(plan?.carbs_g ?? null),
     fat: text(plan?.fat_g ?? null),
-    // A new plan starts with the usual meals to fill in.
+    // A new plan starts with the usual meals to fill in, named in the language on screen and saved as they read.
     meals: plan
       ? plan.meals.map((m) => ({ name: m.name, food: m.food ?? '' }))
       : MEALS.map((m) => ({ name: m.label, food: '' })),
@@ -67,9 +76,10 @@ function draftFrom(plan: NutritionPlan | null): Draft {
 
 // Whole numbers, or null when left empty.
 function whole(text: string): number | null | undefined {
-  const t = text.trim();
-  if (!t) return null;
-  return /^\d+$/.test(t) ? Number(t) : undefined;
+  const typed = text.trim();
+  if (!typed) return null;
+  const value = /^\p{Nd}+$/u.test(typed) ? parseNumber(typed) : null;
+  return value !== null && Number.isInteger(value) ? value : undefined;
 }
 
 function targetsOf(plan: NutritionPlan | null | undefined): Targets | null {
@@ -126,20 +136,23 @@ export function ClientNutrition({
     if (!draft) return;
     const [kcal, protein, carbs, fat] = [draft.kcal, draft.protein, draft.carbs, draft.fat].map(whole);
     if ([kcal, protein, carbs, fat].includes(undefined)) {
-      return setError('Use whole numbers for calories, protein, carbs and fat.');
+      return setError(t('coach.nutrition.plan.wholeNumbers'));
     }
-    if (kcal != null && (kcal < 500 || kcal > 10000)) {
-      return setError('Daily calories should be between 500 and 10 000.');
+    if (kcal != null && (kcal < KCAL.min || kcal > KCAL.max)) {
+      return setError(t('coach.nutrition.plan.kcalRange', KCAL));
     }
     if ((protein ?? 0) > 1000 || (carbs ?? 0) > 2000 || (fat ?? 0) > 1000) {
-      return setError('Those grams look too high. Check them.');
+      return setError(t('coach.nutrition.plan.gramsHigh'));
     }
     const meals = draft.meals
-      .map((m, i) => ({ name: (m.name.trim() || `Meal ${i + 1}`).slice(0, 100), food: m.food.trim().slice(0, 1000) }))
+      .map((m, i) => ({
+        name: (m.name.trim() || unnamedMeal(i + 1)).slice(0, 100),
+        food: m.food.trim().slice(0, 1000),
+      }))
       .filter((m) => m.food);
     const notes = draft.notes.trim().slice(0, 4000) || null;
     if (kcal == null && protein == null && carbs == null && fat == null && !meals.length && !notes) {
-      return setError('Add daily calories, a meal or a note first.');
+      return setError(t('coach.nutrition.plan.nothing'));
     }
     setError(null);
     setSaving(true);
@@ -152,7 +165,7 @@ export function ClientNutrition({
       setPlan(saved);
       setDraft(null);
     } catch (e) {
-      setError(plainError(e, 'Could not save the plan. Try again.'));
+      setError(plainError(e, t('coach.nutrition.plan.saveFailed')));
     }
     setSaving(false);
   }
@@ -160,9 +173,9 @@ export function ClientNutrition({
   async function remove() {
     if (!plan) return;
     const ok = await confirm(
-      'Remove nutrition plan?',
-      `${client.first_name} will no longer see it in the Voltrix app.`,
-      'Remove',
+      t('coach.nutrition.plan.removeTitle'),
+      t('coach.nutrition.plan.removeBody', { first: client.first_name }),
+      t('coach.nutrition.plan.removeConfirm'),
     );
     if (!ok) return;
     try {
@@ -170,7 +183,7 @@ export function ClientNutrition({
       setPlan(null);
       setDraft(null);
     } catch (e) {
-      setError(plainError(e, 'Could not remove the plan. Try again.'));
+      setError(plainError(e, t('coach.nutrition.plan.removeFailed')));
     }
   }
 
@@ -179,14 +192,17 @@ export function ClientNutrition({
     : 0;
   const draftKcal = draft ? whole(draft.kcal) : null;
   const emptyMeals = draft ? draft.meals.filter((m) => !m.food.trim()).length : 0;
+  // How far the grams' calories are from the daily calories typed, under or over; none before any grams are typed.
+  const macroDiff = draftKcal ? draftKcal - macroKcal : 0;
+  const macroState = !(macroKcal > 0) ? 'none' : Math.abs(macroDiff) < 1 ? 'same' : macroDiff > 0 ? 'under' : 'over';
 
   return (
     <Section
-      title="Nutrition plan"
+      title={t('coach.nutrition.plan.title')}
       action={{
-        label: 'Check a food',
+        label: t('coach.nutrition.plan.checkFood'),
         onPress: () => router.push('/nutrition/check'),
-        accessibilityLabel: 'Check a food: look up calories and macros',
+        accessibilityLabel: t('coach.nutrition.plan.checkFoodSpoken'),
       }}>
       {plan === undefined && !loadFailed ? (
         <Card style={{ gap: Spacing.tight }}>
@@ -199,88 +215,84 @@ export function ClientNutrition({
         <Notice
           tone="danger"
           action={{
-            label: 'Try again',
+            label: t('coach.records.tryAgain'),
             onPress: () => {
               setLoadFailed(false);
               setAttempt((n) => n + 1);
             },
             testID: 'client-nutrition-retry',
           }}>
-          {`${client.first_name}’s nutrition plan couldn’t be loaded.`}
+          {t('coach.nutrition.plan.loadFailed', { first: client.first_name })}
         </Notice>
       ) : null}
 
       {draft ? (
         <Card style={{ gap: Spacing.three }}>
           <TextField
-            label="Daily calories (kcal)"
+            label={t('coach.nutrition.plan.kcalField')}
             value={draft.kcal}
-            onChangeText={(t) => edit({ kcal: t.replace(/[^0-9]/g, '') })}
+            onChangeText={(text) => edit({ kcal: text.replace(NOT_DIGITS, '') })}
             keyboardType="number-pad"
-            placeholder="For example 2000"
+            placeholder={t('coach.nutrition.plan.kcalExample', { example: trim(2000, 0) })}
             maxLength={5}
           />
           <View style={styles.row}>
-            {(
-              [
-                ['protein', 'Protein (g)'],
-                ['carbs', 'Carbs (g)'],
-                ['fat', 'Fat (g)'],
-              ] as const
-            ).map(([key, label]) => (
+            {MACROS.map((key) => (
               <View key={key} style={{ flex: 1 }}>
                 <TextField
-                  label={label}
+                  label={t('coach.nutrition.plan.macroField', { macro: key })}
                   value={draft[key]}
-                  onChangeText={(t) => edit({ [key]: t.replace(/[^0-9]/g, '') })}
+                  onChangeText={(text) => edit({ [key]: text.replace(NOT_DIGITS, '') })}
                   keyboardType="number-pad"
-                  placeholder="0"
+                  placeholder={trim(0, 0)}
                   maxLength={4}
                 />
               </View>
             ))}
           </View>
           <Text variant="footnote" tone="secondary">
-            {macroKcal > 0
-              ? `Protein, carbs and fat add up to ${formatKcal(macroKcal)}.${
-                  draftKcal && Math.abs(draftKcal - macroKcal) >= 1
-                    ? ` That’s ${formatKcal(Math.abs(draftKcal - macroKcal))} ${
-                        macroKcal < draftKcal ? 'under' : 'over'
-                      } the daily calories.`
-                    : ''
-                }`
-              : 'Protein and carbs have 4 kcal a gram, fat has 9.'}
+            {t('coach.nutrition.plan.macroSum', {
+              state: macroState,
+              kcal: Math.round(macroKcal),
+              diff: Math.round(Math.abs(macroDiff)),
+              carbs: 4,
+              fat: 9,
+            })}
           </Text>
 
           <Divider />
           <Text variant="label" tone="secondary" accessibilityRole="header">
-            Meals
+            {t('coach.nutrition.plan.meals')}
           </Text>
           {draft.meals.map((meal, i) => (
             <View key={i} style={[styles.mealEditor, i > 0 && styles.mealEditorLine]}>
               <View style={styles.mealEditorTop}>
                 <View style={{ flex: 1 }}>
                   <TextField
-                    label={`Meal ${i + 1}`}
+                    label={t('coach.nutrition.plan.mealField', { n: i + 1 })}
                     value={meal.name}
-                    onChangeText={(t) => editMeal(i, { name: t })}
-                    placeholder="For example Breakfast"
+                    onChangeText={(text) => editMeal(i, { name: text })}
+                    placeholder={t('coach.nutrition.plan.mealExample')}
                     maxLength={100}
                   />
                 </View>
                 <IconButton
                   icon="trash-outline"
                   tone="secondary"
-                  label={`Remove ${meal.name || `meal ${i + 1}`}`}
+                  label={t('coach.nutrition.plan.removeMeal', {
+                    named: meal.name ? 'yes' : 'no',
+                    name: meal.name,
+                    n: i + 1,
+                  })}
                   onPress={() => edit({ meals: draft.meals.filter((_, j) => j !== i) })}
                   style={{ marginBottom: 4 }}
                 />
               </View>
               <TextField
-                label="What to eat"
+                label={t('coach.nutrition.plan.whatToEat')}
                 value={meal.food}
-                onChangeText={(t) => editMeal(i, { food: t })}
-                placeholder="For example: 3 eggs, 2 slices of brown toast, coffee"
+                onChangeText={(text) => editMeal(i, { food: text })}
+                placeholder={t('coach.nutrition.plan.whatToEatExample')}
                 multiline
                 maxLength={1000}
                 style={styles.multiline}
@@ -289,7 +301,7 @@ export function ClientNutrition({
           ))}
           {draft.meals.length < MAX_MEALS ? (
             <Button
-              title="Add a meal"
+              title={t('coach.nutrition.plan.addMeal')}
               icon="add"
               variant="ghost"
               size="medium"
@@ -300,26 +312,24 @@ export function ClientNutrition({
 
           <Divider />
           <TextField
-            label="Plan notes"
+            label={t('coach.nutrition.plan.notesField')}
             value={draft.notes}
-            onChangeText={(t) => edit({ notes: t })}
-            placeholder="For example: drink 2 litres of water a day"
+            onChangeText={(text) => edit({ notes: text })}
+            placeholder={t('coach.nutrition.plan.notesExample')}
             multiline
             maxLength={4000}
             style={styles.multiline}
           />
           {emptyMeals ? (
             <Text variant="footnote" tone="secondary">
-              {emptyMeals === 1
-                ? 'The meal with nothing in “What to eat” won’t be saved.'
-                : 'Meals with nothing in “What to eat” won’t be saved.'}
+              {t('coach.nutrition.plan.emptyMeals', { count: emptyMeals })}
             </Text>
           ) : null}
           <ErrorText>{error}</ErrorText>
           <View style={{ gap: Spacing.tight }}>
-            <Button title="Save plan" onPress={save} loading={saving} />
+            <Button title={t('coach.nutrition.plan.save')} onPress={save} loading={saving} />
             <Button
-              title="Cancel"
+              title={t('coach.nutrition.plan.cancel')}
               variant="ghost"
               onPress={() => {
                 setDraft(null);
@@ -327,7 +337,14 @@ export function ClientNutrition({
               }}
               disabled={saving}
             />
-            {plan ? <Button title="Remove plan" variant="destructive" onPress={remove} disabled={saving} /> : null}
+            {plan ? (
+              <Button
+                title={t('coach.nutrition.plan.remove')}
+                variant="destructive"
+                onPress={remove}
+                disabled={saving}
+              />
+            ) : null}
           </View>
         </Card>
       ) : plan ? (
@@ -335,12 +352,10 @@ export function ClientNutrition({
       ) : plan === null ? (
         <Card style={{ gap: Spacing.three }}>
           <Text variant="callout" tone="secondary">
-            {client.user_id
-              ? `Set ${client.first_name}’s daily calories, protein, carbs and fat, and what to eat at each meal. They see it in the Voltrix app.`
-              : `Set ${client.first_name}’s daily calories, protein, carbs and fat, and what to eat at each meal. They’ll see it once they accept your invite in the Voltrix app.`}
+            {t('coach.nutrition.plan.intro', { linked: client.user_id ? 'yes' : 'no', first: client.first_name })}
           </Text>
           <Button
-            title="Set a nutrition plan"
+            title={t('coach.nutrition.plan.set')}
             icon="add"
             variant="secondary"
             size="medium"
@@ -366,41 +381,45 @@ function PlanView({ plan, client, onEdit }: { plan: NutritionPlan; client: Clien
     <Card style={{ gap: Spacing.three }}>
       <View style={{ gap: 2 }}>
         <Text variant="label" tone="secondary">
-          Daily calories
+          {t('coach.nutrition.plan.dailyCalories')}
         </Text>
         <Text variant="stat" style={Tabular}>
-          {plan.kcal ? formatKcal(plan.kcal) : 'Not set'}
+          {plan.kcal ? formatKcal(plan.kcal) : t('coach.nutrition.plan.notSet')}
         </Text>
       </View>
       <StatStrip
         items={[
-          { value: plan.protein_g === null ? '–' : `${plan.protein_g}\u00a0g`, label: 'Protein' },
-          { value: plan.carbs_g === null ? '–' : `${plan.carbs_g}\u00a0g`, label: 'Carbs' },
-          { value: plan.fat_g === null ? '–' : `${plan.fat_g}\u00a0g`, label: 'Fat' },
+          { value: grams(plan.protein_g), label: t('shared.food.macro.protein') },
+          { value: grams(plan.carbs_g), label: t('shared.food.macro.carbs') },
+          { value: grams(plan.fat_g), label: t('shared.food.macro.fat') },
         ]}
       />
       {plan.meals.length || plan.notes ? (
         <View>
           {plan.meals.map((m, i) => (
             <View key={i} style={styles.planMeal}>
-              <Text variant="rowTitle">{m.name}</Text>
+              <Text variant="rowTitle">{mealName(m.name)}</Text>
               {m.food ? <Text variant="callout">{m.food}</Text> : null}
             </View>
           ))}
           {plan.notes ? (
             <View style={styles.planMeal}>
-              <Text variant="rowTitle">Notes</Text>
+              <Text variant="rowTitle">{t('coach.nutrition.plan.notes')}</Text>
               <Text variant="callout">{plan.notes}</Text>
             </View>
           ) : null}
         </View>
       ) : null}
       <Text variant="footnote" tone="secondary">
-        {client.user_id
-          ? `${client.first_name} sees this plan in the Voltrix app.`
-          : `${client.first_name} will see this plan once they accept your invite in the Voltrix app.`}
+        {t('coach.nutrition.plan.seen', { linked: client.user_id ? 'yes' : 'no', first: client.first_name })}
       </Text>
-      <Button title="Edit plan" variant="secondary" size="medium" icon="create-outline" onPress={onEdit} />
+      <Button
+        title={t('coach.nutrition.plan.edit')}
+        variant="secondary"
+        size="medium"
+        icon="create-outline"
+        onPress={onEdit}
+      />
     </Card>
   );
 }
@@ -464,23 +483,34 @@ function FoodDiary({
   return (
     <View style={{ gap: Spacing.tight, marginTop: Spacing.three }}>
       <Text variant="label" tone="secondary" accessibilityRole="header">
-        Food diary
+        {t('coach.nutrition.diary.title')}
       </Text>
       <View style={styles.dayNav}>
-        <IconButton icon="chevron-back" variant="tonal" label="Day before" onPress={() => go(shiftDay(day, -1))} />
+        <IconButton
+          icon="chevron-back"
+          variant="tonal"
+          label={t('coach.nutrition.diary.dayBefore')}
+          onPress={() => go(shiftDay(day, -1))}
+        />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={day === today ? 'Today' : `${dayTitle(day, fromDayKey(today))}. Go to today`}
+          accessibilityLabel={t('coach.nutrition.diary.dayTitle', {
+            today: day === today ? 'yes' : 'no',
+            title: dayTitle(day, fromDayKey(today)),
+          })}
           onPress={() => setPicked(null)}
           style={styles.dayTitle}>
           <Text variant="headline">{dayTitle(day, fromDayKey(today))}</Text>
         </Pressable>
-        <IconButton icon="chevron-forward" variant="tonal" label="Day after" onPress={() => go(shiftDay(day, 1))} />
+        <IconButton
+          icon="chevron-forward"
+          variant="tonal"
+          label={t('coach.nutrition.diary.dayAfter')}
+          onPress={() => go(shiftDay(day, 1))}
+        />
       </View>
 
-      {failedDay === day && !shown ? (
-        <ErrorText>Could not load the food diary. Check your internet connection and try again.</ErrorText>
-      ) : null}
+      {failedDay === day && !shown ? <ErrorText>{t('coach.nutrition.diary.loadFailed')}</ErrorText> : null}
       {!shown && failedDay !== day ? <Skeleton height={56} radius={Radius.large} /> : null}
 
       {shown ? (
@@ -496,7 +526,11 @@ function FoodDiary({
                   key={key}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
-                  accessibilityLabel={`${dayTitle(key, fromDayKey(today))}: ${logged ? formatKcal(kcal) : 'nothing logged'}`}
+                  accessibilityLabel={t('coach.nutrition.diary.daySpoken', {
+                    logged: logged ? 'yes' : 'no',
+                    title: dayTitle(key, fromDayKey(today)),
+                    kcal: Math.round(kcal),
+                  })}
                   onPress={() => go(key)}
                   style={({ pressed }) => [
                     styles.weekDay,
@@ -519,7 +553,7 @@ function FoodDiary({
           <DaySummary totals={totalsOf(onDay)} targets={targets} failed={targetsFailed} />
           {onDay.length === 0 ? (
             <Text variant="callout" tone="secondary">
-              {client.first_name} hasn’t logged any food on this day.
+              {t('coach.nutrition.diary.empty', { first: client.first_name })}
             </Text>
           ) : (
             MEALS.map((meal) => {
@@ -540,13 +574,23 @@ function FoodDiary({
                       key={e.id}
                       style={styles.food}
                       accessible
-                      accessibilityLabel={`${isolate(e.name)}, ${formatAmount(e.amount, e.unit)}, ${formatKcal(e.kcal)}`}>
+                      accessibilityLabel={t('coach.nutrition.diary.foodSpoken', {
+                        name: foodName(e.name),
+                        unit: e.unit,
+                        amount: tidy(e.amount),
+                        kcal: Math.round(e.kcal),
+                      })}>
                       <View style={{ flex: 1 }}>
                         <Text variant="rowTitle" numberOfLines={2}>
-                          {e.name}
+                          {foodName(e.name)}
                         </Text>
-                        <Text variant="footnote" tone="secondary" numberOfLines={1}>
-                          {[isolate(e.brand ?? ''), formatAmount(e.amount, e.unit)].filter(Boolean).join(' · ')}
+                        <Text variant="footnote" tone="secondary" numberOfLines={2}>
+                          {t('coach.nutrition.diary.foodLine', {
+                            branded: e.brand ? 'yes' : 'no',
+                            brand: e.brand ?? '',
+                            unit: e.unit,
+                            amount: tidy(e.amount),
+                          })}
                         </Text>
                       </View>
                       <Text variant="callout" style={Tabular}>
@@ -562,6 +606,25 @@ function FoodDiary({
       ) : null}
     </View>
   );
+}
+
+// The daily calories a plan may set.
+const KCAL = { min: 500, max: 10000 };
+
+// The name a meal left unnamed is saved with: the English "Meal 1", "Meal 2", which every app shows in the reader's
+// language (lib/food.ts mealName, design-worldwide 7.7).
+function unnamedMeal(n: number): string {
+  return `Meal ${n}`; // i18n-ignore: stored in English, shown by mealName()
+}
+
+// Grams of a plan's protein, carbs or fat; a dash when not set.
+function grams(value: number | null): string {
+  return value === null ? '–' : unitText(value, 'gram');
+}
+
+// An amount as the diary keeps it: at most two decimals.
+function tidy(amount: number): number {
+  return Math.round(amount * 100) / 100;
 }
 
 const styles = themed(() => ({

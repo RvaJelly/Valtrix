@@ -5,7 +5,8 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { FoodRow, FoodSheet } from '@/components/food-sheet';
 import { Body, Button, ErrorText, Group, IconTile, ListRow, SearchField, SkeletonRows, Text } from '@/components/ui';
 import { Spacing, themed } from '@/constants/theme';
-import { FOOD_CREDIT, FoodError, fullProduct, searchFoods, type Food } from '@/lib/food';
+import { t } from '@/i18n';
+import { FoodError, fullProduct, searchFoods, type Food } from '@/lib/food';
 
 // Look up any food's calories, protein, carbs and fat, by barcode or by name.
 export default function CheckFood() {
@@ -24,7 +25,7 @@ export default function CheckFood() {
     try {
       setResults({ query: q, foods: await searchFoods(q) });
     } catch (e) {
-      setError(e instanceof FoodError ? e.message : 'Couldn’t search right now. Try again.');
+      setError(e instanceof FoodError ? e.message : t('coach.nutrition.check.searchFailed'));
     }
     setSearching(false);
   }
@@ -37,19 +38,19 @@ export default function CheckFood() {
     try {
       setFood(await fullProduct(item));
     } catch (e) {
-      setError(e instanceof FoodError ? e.message : 'Couldn’t open that one. Try again.');
+      setError(e instanceof FoodError ? e.message : t('coach.nutrition.check.openFailed'));
     }
     setOpening(null);
   }
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
-      <Stack.Screen options={{ title: 'Check a food' }} />
+      <Stack.Screen options={{ title: t('coach.nutrition.check.title') }} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Group>
           <ListRow
-            title="Scan a barcode"
-            subtitle="Point the camera at the pack"
+            title={t('coach.nutrition.check.scan')}
+            subtitle={t('coach.nutrition.check.scanHint')}
             leading={<IconTile icon="barcode-outline" />}
             onPress={() => router.push('/nutrition/scan')}
             last
@@ -57,20 +58,20 @@ export default function CheckFood() {
         </Group>
 
         <Text variant="label" tone="secondary" style={styles.or}>
-          or search by name
+          {t('coach.nutrition.check.or')}
         </Text>
         <View style={styles.searchRow}>
           <SearchField
             value={query}
             onChangeText={setQuery}
-            placeholder="For example Weet-Bix"
-            accessibilityLabel="Search foods"
+            placeholder={t('coach.nutrition.check.example')}
+            accessibilityLabel={t('coach.nutrition.check.searchSpoken')}
             autoCapitalize="sentences"
             onSubmitEditing={search}
             style={{ flex: 1 }}
           />
           <Button
-            title="Search"
+            title={t('coach.nutrition.check.search')}
             variant="secondary"
             onPress={search}
             loading={searching}
@@ -94,11 +95,11 @@ export default function CheckFood() {
                 />
               ))}
               <Text variant="footnote" tone="secondary" style={styles.credit}>
-                {FOOD_CREDIT}. South African products show first.
+                {t('coach.nutrition.check.credit')}
               </Text>
             </View>
           ) : (
-            <Body secondary>Nothing found for “{results.query}”. Try other words or scan the barcode.</Body>
+            <Body secondary>{t('coach.nutrition.check.nothing', { query: results.query })}</Body>
           )
         ) : null}
       </ScrollView>

@@ -1,3 +1,4 @@
+import { t } from '@/i18n/runtime';
 import { cleanEntry, type PlanMeal } from '@/lib/food';
 import { accessRefused } from '@/lib/save-error';
 import { supabase } from '@/lib/supabase';
@@ -45,14 +46,14 @@ export async function savePlan(clientId: string, input: PlanInput, existingId?: 
   if (error) {
     // A new plan needs an active trial, plan or free access (42501).
     if (!existingId && error.code === '42501') throw new Error(await accessRefused());
-    throw new Error('Could not save the plan. Check your internet connection and try again.');
+    throw new Error(t('coach.nutrition.plan.saveOffline'));
   }
   return cleanPlan(data as NutritionPlan);
 }
 
 export async function deletePlan(id: string) {
   const { error } = await supabase.from('nutrition_plans').delete().eq('id', id);
-  if (error) throw new Error('Could not remove the plan. Try again.');
+  if (error) throw new Error(t('coach.nutrition.plan.removeFailed'));
 }
 
 // What the client logged between two days ("2026-10-02" to "2026-10-08").

@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { BarcodeScanner } from '@/components/barcode-scanner';
 import { FoodSheet } from '@/components/food-sheet';
+import { t } from '@/i18n';
 import { FoodError, lookupBarcode, type Food } from '@/lib/food';
 import { useGoBack } from '@/lib/nav';
 
@@ -23,9 +24,9 @@ export default function ScanFood() {
         setFood(found);
         return;
       }
-      setMessage(`We couldn’t find ${code}. Try searching for it by name.`);
+      setMessage(t('coach.nutrition.scan.notFound', { code }));
     } catch (e) {
-      setMessage(e instanceof FoodError ? e.message : 'Couldn’t look that up right now. Try again.');
+      setMessage(e instanceof FoodError ? e.message : t('coach.nutrition.scan.failed'));
     }
     setBusy(false);
   }

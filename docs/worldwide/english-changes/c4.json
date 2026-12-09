@@ -4667,7 +4667,7 @@
     "key": "",
     "before": "the day and time cut short at 360 px",
     "after": "the day and time on two lines at 360 px",
-    "why": "Pixels only: on a 360 px phone the to-mark sheet cut a row’s day and time (“Mon 16 Nov · 06:00”) short beside its Done and No-show buttons; the line wraps to two lines now (to-mark-sheet.tsx, numberOfLines 2), so the rows are taller there. No word changed (the marks around names are listed above).",
+    "why": "Pixels only: on a 360 px phone the to-mark sheet cut a row’s day and time (“Mon 16 Nov · 06:00”) short beside its Done and No-show buttons; the line wraps now (to-mark-sheet.tsx: no line limit, and the buttons go under the name when the name would keep less than a third of the row), so the rows are taller there. No word changed (the marks around names are listed above).",
     "kind": "pixels"
   },
   {
@@ -4676,7 +4676,7 @@
     "key": "",
     "before": "the day and time cut short at 360 px",
     "after": "the day and time on two lines at 360 px",
-    "why": "Pixels only: on a 360 px phone the to-mark sheet cut a row’s day and time (“Mon 16 Nov · 06:00”) short beside its Done and No-show buttons; the line wraps to two lines now (to-mark-sheet.tsx, numberOfLines 2), so the rows are taller there. No word changed (the marks around names are listed above).",
+    "why": "Pixels only: on a 360 px phone the to-mark sheet cut a row’s day and time (“Mon 16 Nov · 06:00”) short beside its Done and No-show buttons; the line wraps now (to-mark-sheet.tsx: no line limit, and the buttons go under the name when the name would keep less than a third of the row), so the rows are taller there. No word changed (the marks around names are listed above).",
     "kind": "pixels"
   }
 ]

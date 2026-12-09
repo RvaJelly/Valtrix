@@ -7,6 +7,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { useRTL } from '@/components/dir';
 import { Group, SearchField, Section, StatusPill, Text } from '@/components/ui';
 import { Colors, Spacing, themed } from '@/constants/theme';
 import { compareRoot, langProps, languageName, listed, searchMatches, t, type Language } from '@/i18n';
@@ -89,6 +90,12 @@ function LanguageRow({
   const name = languageName(language.code);
   // The own name alone when the two are the same (English in English).
   const both = name !== language.own;
+  const lang = langProps(language.code);
+  const rtl = useRTL();
+  // On the web, lang on a view also lays out the view and what it holds in that language's direction
+  // (react-native-web): the row, what it holds and the line of the own name keep the screen's, and the own name
+  // keeps its language (and so its direction) inside that line.
+  const keepDir = lang.lang ? ({ dir: rtl ? 'rtl' : 'ltr' } as const) : null;
   return (
     <Pressable
       accessibilityRole="radio"
@@ -98,12 +105,13 @@ function LanguageRow({
       accessibilityLabel={both ? t('language.picker.rowLabel', { own: language.own, name }) : language.own}
       onPress={onPress}
       testID={testID}
-      {...langProps(language.code)}
+      {...lang}
+      {...keepDir}
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.tint }]}>
-      <View style={[styles.body, !last && styles.line]}>
+      <View style={[styles.body, !last && styles.line]} {...keepDir}>
         <View style={styles.text}>
-          <Text variant="rowTitle" {...langProps(language.code)}>
-            {language.own}
+          <Text variant="rowTitle" {...keepDir}>
+            <Text {...lang}>{language.own}</Text>
           </Text>
           {both ? (
             <Text variant="footnote" tone="secondary">

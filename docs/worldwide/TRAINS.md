@@ -899,3 +899,14 @@ Notes from M1a's and M1b's reports and reviews:
 - The train gate (`--train --strict --workers 2`) runs again on the commit that adds this entry. Before M1c, its other
   checks on 9b2c90c had passed up to `coverage` (41 of 46); `english --train` and the four sweep shards had not
   finished.
+
+### Train 1 published
+
+- The train gate (`node scripts/worldwide-gate.mjs --train --strict --workers 2`) passed on 4d870b5, in two runs on
+  that commit: every check through `english --train` (30 min 02 s) and the sweep's shards 1 to 3 (22 min 38 s to 22
+  min 54 s each) passed in the first, which the conductor's session stopped at its two-hour limit during shard 4;
+  shard 4 then passed on its own (`--only sweep-4of4`, 22 min 52 s). `contract.mjs` reports no
+  `set_push_device_formats` problem (the last item of "For the merge step"). The whole train gate now runs longer than
+  two hours, so the conductor runs it in two parts from Train 2 on: every check but the sweep, then the four shards.
+- `worldwide` fast-forwarded from 0a1b2ad to the commit that adds this entry (4d870b5, then this log, docs only).
+  Train 1 is complete: X1 to X5, V1, V2, W1, M1a, M1b and M1c.

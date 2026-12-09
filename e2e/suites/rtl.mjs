@@ -572,10 +572,13 @@ const SHARED = [
   { name: 'terms', state: 'terms', scopes: ['[data-testid^="terms-check-"]', '[data-testid^="terms-doc-"]', '[data-ltr-only]'], chevrons: 'page' },
   { name: 'email-code', state: 'forgot-password', act: sendResetCode, scopes: ['[data-ltr-only]'] },
   { name: 'chat', state: 'chat', scopes: ['body'], chevrons: 'page' },
+  // The call screen, waited for as the cases above wait for theirs. In Voltrix Coach the inbox can open a second call
+  // screen for the same ringing call while the one the address opened starts (lib/chat-live.tsx ring()); the one
+  // behind stays hidden with its own menu button, so the wait is for a visible one.
   {
     name: 'call',
     state: 'call',
-    act: (page) => page.locator('[data-testid="call-more"]').waitFor({ state: 'visible', timeout: 10000 }),
+    act: (page) => page.locator('[data-testid="call-more"]').filter({ visible: true }).first().waitFor({ state: 'visible', timeout: 10000 }),
     scopes: ['body'],
     chevrons: 'page',
   },

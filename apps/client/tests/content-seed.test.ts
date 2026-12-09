@@ -179,8 +179,8 @@ test('the 8 health questions: by the database’s key, in its English', () => {
     HEALTH_KEYS,
   );
   for (const q of seeded) {
-    assert.deepEqual(healthQuestion(q.key, 'the server’s words'), { text: q.question, english: false }, q.key);
-    assert.deepEqual(inEnglish(() => healthQuestion(q.key, 'the server’s words')), {
+    assert.deepEqual(healthQuestion(q.key, q.question), { text: q.question, english: false }, q.key);
+    assert.deepEqual(inEnglish(() => healthQuestion(q.key, q.question)), {
       text: q.question,
       english: false,
     });

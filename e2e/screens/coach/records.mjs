@@ -115,6 +115,9 @@ export default [
   { name: 'records-client', ...client(r.linkNaledi) },
   // Paused: a doctor's OK, owes only in another currency, the pack used up, can't be booked (online booking off).
   { name: 'records-client-paused', ...client(r.linkMpho), hooks: bookingOff },
+  // Can't book himself, another name on his account, nothing booked, a program that starts next week, his health form
+  // signed again after the doctor's OK. Added with the code: on the base, the program's row clipped at 360 and 390.
+  { name: 'records-client-bongani', ...client(r.linkBongani) },
   // A pack paid, a session today, no health form yet (base fixtures).
   { name: 'records-client-lerato', ...client(ids.linkLerato) },
   // Not in Voltrix: with an email (base), and with only a phone number and free sessions.
@@ -183,11 +186,12 @@ export default [
     hooks: refused('clients', 'PATCH'),
     act: (page) => press(page, page.locator('[data-testid="overview-archived"] [role="button"]').first(), 'Restore client'),
   },
-  // Archive asked: with money owed and three sessions booked; with one session booked; and the check of sessions
-  // and money that couldn't be made.
+  // Archive asked: with money owed and three sessions booked; with one session booked; with nothing booked or owed
+  // (added with the code, as records-client-bongani); and the check of sessions and money that couldn't be made.
   ...[
     ['records-client-archive', r.linkNaledi],
     ['records-client-archive-one', ids.linkLerato],
+    ['records-client-archive-plain', r.linkBongani],
   ].map(([name, link]) => ({
     name,
     ...client(link),

@@ -1351,6 +1351,33 @@ merge step. Line numbers are those of that commit. Files identical in both apps 
   starts from> --id m1b` (only the listed changes); `node scripts/worldwide-gate.mjs --strict --workers 2`.
 - **Push.** `git push origin worldwide-m1b`.
 
+#### M1c. Train 1 merge follow-up: the raises test's later package
+
+Added at the Train 1 train gate (`TRAINS.md`, Train 1, "Train gate"). It starts from `worldwide-merge-1` at the commit
+that adds this section, after the merge step's writes (9b2c90c), and the conductor merges it into
+`worldwide-merge-1` before the train gate runs again. Line numbers are those of that commit.
+
+- **Goal.** The gate's first check, `node --test 'i18n/tests/**/*.test.*'`, passes on the merged tree. The test "the
+  repository with a later Release C migration of hinted refusals: --check-map passes with them pending"
+  (`i18n/tests/raises-check.test.mjs:197-235`, F3's) imitates a later package with a migration that creates
+  `public.set_push_device_formats`. V1 has since created that function for real
+  (`supabase/migrations/20261203110000_release_c_push_calendar.sql:72-110`), and the merge step's `raises.mjs --write`
+  named it in the notes of `errors.server.generic` and `errors.server.appSentSomethingUnexpected`. The test's later
+  migration now replaces the real function, so `checkMap` reports `errors.server.appSentSomethingUnexpected: its note
+  drops public.set_push_device_formats` and the assertion `r.problems` is empty fails. The test's later migration
+  creates a function that no migration has (for example `public.later_package_check`), with the same two hinted
+  refusals (the generic key and a new key), and its assertions and comment name that function. It still checks what
+  it checked: `--check-map` passes with both pending, and the conductor's `--write` adds them and leaves the map as it
+  is. Nothing else in the file changes.
+- **Read.** The test file; `i18n/tools/raises.mjs` (`checkMap`, `build`); this section's entry in `TRAINS.md`.
+- **Owns.** `i18n/tests/raises-check.test.mjs` (that test and its comment only); `docs/worldwide/reports/m1c.md`.
+- **Not.** `i18n/tools/**`, the migrations, the catalogues and the generated map: they are right as the merge step
+  wrote them.
+- **Checks.** `node --test i18n/tests/raises-check.test.mjs` fails on the commit M1c starts from and passes after;
+  `node --test 'i18n/tests/**/*.test.*'`; `node i18n/tools/raises.mjs --check` and `--check-map`; `node
+  scripts/worldwide-gate.mjs --strict --workers 2`.
+- **Push.** `git push origin worldwide-m1c`.
+
 ## Train 2. Coach screens (parallel: C1 to C7, O1)
 
 Coach-only files and coach copies of files that differ between the apps. Area numbers are those of `coach-texts.md`.
@@ -1794,12 +1821,12 @@ The same six items as DESIGN 17; nothing else in this plan waits on him.
 | Train | Packages | Count |
 |---|---|---|
 | 0 | F1a, F1b, F1c, F2a, F2b, F2d, F2c, F3, F4, F1d, M02, F5, F6a, F6b, F6c, F7, M03a, M03b, M03c, M03d, M03e | 21 |
-| 1 | X1, X2, X3, X4, X5, V1, V2, W1, M1a, M1b | 10 |
+| 1 | X1, X2, X3, X4, X5, V1, V2, W1, M1a, M1b, M1c | 11 |
 | 2 | C1 to C7, O1 | 8 |
 | 3 | K1 to K5 | 5 |
 | 4 | FZ-g, FZ-a, FZ-b, FZ-c, FZ-s, FX-a, FX-b, FX-c, FZ-lock | 9 |
 | 5 to 8 | `cf-A` to `cf-D` (step 6 code fixers), KIT-A (engineering); about 3,040 translation packages and 21 glossary batches | 5 |
 | 9 | REL-1 to REL-4 | 4 |
-| Total engineering packages | | 62 |
+| Total engineering packages | | 63 |
 
 Plus P0 and the merges (conductor), NI packages as checkers answer, and Train 10's packages.

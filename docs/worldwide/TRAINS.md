@@ -862,3 +862,29 @@ Notes from M1a's and M1b's reports and reviews:
 - Every `View` that carries a language mark now keeps the page's direction on the web (the language picker's rows, the
   Terms gate's check rows and accept button); only the legal document's `LtrOnly` takes its mark's direction. A later
   `View` with `langProps()` needs the same `keepDir`, or react-native-web lays it out in that language's direction.
+
+### Merge step
+
+- On 823f98a, `twins`, `literals --check` and `english --train` (X1 to X5, V1, V2, W1, M1a and M1b) passed. The
+  writes are 9b2c90c ("Merge step: regenerate (Train 1, after W1, M1a and M1b)"):
+  - the English snapshots of the new and changed screens (345 files);
+  - `i18n/twins.json` with the five identical files "For the merge step" names (`not-available.tsx`,
+    `error-lookup.ts`, `stand-ins.ts`, `content.ts`, `offline.web.ts`), so it lists every file identical in both
+    apps before Train 2 (PLAN.md, Train 1's opening paragraph);
+  - the literals baseline lowered for the Train 1 files;
+  - `i18n/en/errors/server.json`, whose notes of `generic` and `appSentSomethingUnexpected` name
+    `public.set_push_device_formats` (V1) and `public.use_voltrix_template_v2` (V2), with no new key.
+  - `build.mjs --site --store --native` changed nothing.
+
+### Train gate
+
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on 9b2c90c failed its first check, `node --test
+  'i18n/tests/**/*.test.*'` (456 of 457 passed). The failing test is `i18n/tests/raises-check.test.mjs:200`, "the
+  repository with a later Release C migration of hinted refusals". It imitates a later package with a migration that
+  creates `public.set_push_device_formats`, which V1 has since created for real. After the writes named it in two
+  notes, the imitation reads as dropping it: `errors.server.appSentSomethingUnexpected: its note drops
+  public.set_push_device_formats`. The test is stale, not the tools or the map.
+- Sent to M1c (PLAN.md, Train 1), from the commit that adds this entry: the test's later package creates a function no
+  migration has. M1c merges into `worldwide-merge-1`, and the train gate runs again.
+- Meanwhile the gate's 46 other checks run on 9b2c90c (`--only`, every check but `i18n-tests`); their result is in the
+  entry that publishes Train 1.

@@ -90,6 +90,18 @@ export default [
   { name: 'calendar-region-week', ...calendar, ...regionFormats },
   // Tomorrow on a 12-hour clock: its sessions' times and the time column beside them.
   { name: 'calendar-12-hour', ...calendar, ...twelveHours, act: (page) => pressDay(page, 1) },
+  // Sessions that ended and aren't marked yet, in their sheet; then one marked as done (its toast).
+  { name: 'calendar-to-mark', ...calendar, act: (page) => press(page, 'calendar-to-mark') },
+  {
+    name: 'calendar-to-mark-done',
+    ...calendar,
+    act: async (page) => {
+      await press(page, 'calendar-to-mark');
+      await justBeforeRecording(page);
+      await press(page, `mark-done-${c.laylaEarly}`);
+      await toastShown(page);
+    },
+  },
 
   // ---------- A session ----------
   { name: 'calendar-session-done', ...sessionAt(ids.sessionLastWeek) },
@@ -192,6 +204,8 @@ export default [
   { name: 'calendar-book-pack', ...book(`?clientId=${ids.linkLerato}&date=2026-11-17`) },
   // A time that overlaps Sipho's session.
   { name: 'calendar-book-clash', ...book(`?clientId=${ids.linkLayla}&date=2026-11-16&time=10:00`) },
+  // The start times on a 12-hour clock; the time chosen is still stored as 08:00.
+  { name: 'calendar-book-12-hour', ...book(`?clientId=${ids.linkSipho}&date=2026-11-17&time=08:00`, twelveHours) },
   // Nothing chosen: what Book asks for first.
   { name: 'calendar-book-errors', ...book(), act: (page) => press(page, 'session-form-submit') },
   // The client picker, searched (an accent folds away) and searched for no one; blocked time chosen.

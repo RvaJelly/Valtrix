@@ -161,7 +161,8 @@ export function ToMarkSheet({
                     <Text variant="rowTitle" numberOfLines={large ? 2 : 1}>
                       {name}
                     </Text>
-                    <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={large ? 2 : 1}>
+                    {/* Two lines at most: on a narrow phone the day and time wrap beside the buttons. */}
+                    <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={2}>
                       {large ? when : shown}
                     </Text>
                   </Pressable>

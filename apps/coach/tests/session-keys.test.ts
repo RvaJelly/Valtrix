@@ -5,6 +5,7 @@
 // words, which may be in another language. change_series's refusals are read from the migrations with raises.mjs
 // itself. And the values the database and the booking form store stay the same whatever the person's formats: start
 // times are 'HH:MM' in ASCII digits, weekdays go into sentences as codes, and weeks start on the person's first day.
+// A session with no name is counted in a list of names, and its word is never a sentence's {name} (design-worldwide 1.9).
 import assert from 'node:assert/strict';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { test } from 'node:test';
@@ -14,7 +15,16 @@ import { en } from '@/i18n/generated/en';
 import { applyFormats } from '@/i18n/runtime';
 import { KEPT } from '@/i18n/storage';
 import { isSameWeekRefusal, repeatLabel, SAME_WEEK_KEY, weekdayCode } from '@/lib/repeat-rules';
-import { combine, lengthLabel, START_TIMES, startOfWeek, timeKey } from '@/lib/sessions';
+import {
+  combine,
+  lengthLabel,
+  namesOf,
+  ownName,
+  sessionName,
+  START_TIMES,
+  startOfWeek,
+  timeKey,
+} from '@/lib/sessions';
 
 process.env.TZ = 'Africa/Johannesburg';
 
@@ -101,6 +111,31 @@ test('weekdays go into sentences as codes', () => {
   applyFormats({ ...KEPT });
   assert.equal(bare(repeatLabel(2, '07:00')), 'Every Tuesday at 07:00');
   assert.equal(bare(repeatLabel(7, '18:30')), 'Every Sunday at 18:30');
+});
+
+test('a session with no name is counted under a row, never named in the sentence', () => {
+  applyFormats({ ...KEPT });
+  const client = (first_name: string, last_name: string) => ({
+    title: null,
+    clients: { first_name, last_name, user_id: null },
+  });
+  const sam = client('Sam', 'Jones');
+  const pieter = client('Pieter', 'Botha');
+  const gym = { title: 'Gym', clients: null };
+  const blocked = { title: null, clients: null };
+  const names = (list: Parameters<typeof namesOf>[0]) => bare(namesOf(list));
+  assert.equal(names([sam, gym]), 'Sam Jones and Gym');
+  assert.equal(names([sam, pieter, gym]), 'Sam Jones, Pieter Botha and 1 more');
+  assert.equal(names([sam, blocked, pieter]), 'Sam Jones, Pieter Botha and 1 more');
+  assert.equal(names([blocked, sam]), 'Sam Jones and 1 more');
+  assert.equal(names([sam, blocked, blocked]), 'Sam Jones and 2 more');
+  assert.equal(names([blocked]), 'Session');
+  assert.equal(names([blocked, blocked]), '2 sessions');
+  // The word for a session with no name is a title on its own, and never a sentence's {name}.
+  assert.equal(sessionName(blocked), 'Session');
+  assert.equal(ownName(blocked), '');
+  assert.equal(ownName(gym), 'Gym');
+  assert.equal(ownName(sam), 'Sam Jones');
 });
 
 test("a session's length in words", () => {

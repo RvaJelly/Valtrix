@@ -56,7 +56,7 @@ import {
   formatDay,
   overlaps,
   SESSION_COLUMNS,
-  sessionName,
+  ownName,
   sessionWho,
   START_TIMES,
   startOfDay,
@@ -699,7 +699,7 @@ export function SessionForm({
           <Notice tone="warning" onCard={inSheet}>
             {t('coach.calendar.form.overlap', {
               person: sessionWho(clash),
-              name: sessionName(clash),
+              name: ownName(clash),
               at: new Date(clash.starts_at),
             })}
           </Notice>

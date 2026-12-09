@@ -98,17 +98,29 @@ export function sessionWho(s: Pick<Session, 'title' | 'clients'>): 'named' | 'un
   return s.title ? 'named' : 'untitled';
 }
 
-// The session's name on its own: the client's name, else its title, else 'Session'.
-export function sessionName(s: Pick<Session, 'title' | 'clients'>) {
+// The session's own name, for a sentence's {name}: the client's name, else its title, else '' (its sentences take
+// their untitled branch, so a translated word never goes into another message, design-worldwide 1.9).
+export function ownName(s: Pick<Session, 'title' | 'clients'>) {
   if (s.clients) return [s.clients.first_name, s.clients.last_name].filter(Boolean).join(' ');
-  return s.title || t('coach.calendar.session.untitled');
+  return s.title ?? '';
 }
 
-// "Sam Jones and Pieter Botha", "Sam Jones, Pieter Botha and 2 more": the names as a label under a row.
+// The session's name on its own, as a title: the client's name, else its title, else 'Session'.
+export function sessionName(s: Pick<Session, 'title' | 'clients'>) {
+  return sessionWho(s) === 'named' ? ownName(s) : t('coach.calendar.session.untitled');
+}
+
+// "Sam Jones and Pieter Botha", "Sam Jones, Pieter Botha and 2 more": the names as a label under a row. Sessions with
+// no name are counted among the more, never named ("Sam Jones and 1 more"), and only those: "2 sessions".
 export function namesOf(sessions: Pick<Session, 'title' | 'clients'>[]) {
-  const names = sessions.map(sessionName);
-  if (names.length <= 2) return listText(names);
-  return t('coach.calendar.names.andMore', { first: names[0], second: names[1], more: names.length - 2 });
+  const names = sessions.filter((s) => sessionWho(s) === 'named').map(ownName);
+  const unnamed = sessions.length - names.length;
+  if (!unnamed && names.length <= 2) return listText(names);
+  if (names.length >= 2) {
+    return t('coach.calendar.names.andMore', { first: names[0], second: names[1], more: sessions.length - 2 });
+  }
+  if (names.length === 1) return t('coach.calendar.names.oneAndMore', { first: names[0], more: unnamed });
+  return t('coach.calendar.names.untitled', { count: unnamed });
 }
 
 export function startOfDay(date: Date) {

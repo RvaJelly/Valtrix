@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 import { t } from '@/i18n';
 import { unitText } from '@/lib/format';
 import { permissionState, replaceReminders } from '@/lib/notify';
-import { SESSION_COLUMNS, sessionName, sessionWho, type Session } from '@/lib/sessions';
+import { ownName, SESSION_COLUMNS, sessionWho, type Session } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 
 export type Reminder = {
@@ -54,7 +54,7 @@ export function buildReminders(sessions: Session[], minutes: number, now = new D
         sessionId: s.id,
         at: new Date(start.getTime() - minutes * 60_000),
         // Shown by the phone, outside the app: plain text, without isolation marks.
-        title: t.plain('coach.calendar.reminder.title', { person: sessionWho(s), name: sessionName(s), lead: leadLabel(minutes) }),
+        title: t.plain('coach.calendar.reminder.title', { person: sessionWho(s), name: ownName(s), lead: leadLabel(minutes) }),
         body: t.plain('coach.calendar.reminder.body', {
           start,
           where: s.online ? 'online' : s.location ? 'place' : 'none',

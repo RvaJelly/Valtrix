@@ -53,6 +53,7 @@ import {
   endOf,
   formatDay,
   SESSION_COLUMNS,
+  ownName,
   sessionName,
   STATUS_KEYS,
   timeKey,
@@ -482,6 +483,8 @@ export default function SessionDetail() {
   const start = new Date(session.starts_at);
   const end = endOf(session);
   const name = sessionName(session);
+  // The client's name for the sentences shown only for a session with a client.
+  const clientName = ownName(session);
   const now = new Date();
   const markable = canMark(session, now.getTime());
   const pill = PILLS[session.status];
@@ -632,7 +635,7 @@ export default function SessionDetail() {
                   icon="chatbubble-outline"
                   variant="secondary"
                   size="medium"
-                  accessibilityLabel={t('coach.calendar.session.messageSpoken', { name })}
+                  accessibilityLabel={t('coach.calendar.session.messageSpoken', { name: clientName })}
                   onPress={() => router.push({ pathname: '/chat/[id]', params: { id: session.client_id!, name } })}
                 />
               ) : null}
@@ -648,7 +651,7 @@ export default function SessionDetail() {
               size="small"
               onPress={bookAgain}
               accessibilityLabel={t('coach.calendar.session.bookAgainSpoken', {
-                name,
+                name: clientName,
                 weekday: weekdayCode(isoWeekday(addDays(start, 7))),
               })}
               testID="session-book-again"
@@ -689,7 +692,7 @@ export default function SessionDetail() {
                 subtitle={t('coach.calendar.session.client')}
                 leading={<IconTile icon="person-outline" />}
                 onPress={() => router.push({ pathname: '/clients/[id]', params: { id: session.client_id! } })}
-                accessibilityLabel={t('coach.calendar.session.clientSpoken', { name })}
+                accessibilityLabel={t('coach.calendar.session.clientSpoken', { name: clientName })}
                 compact
               />
             ) : null,

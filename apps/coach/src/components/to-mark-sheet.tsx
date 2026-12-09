@@ -11,7 +11,7 @@ import { plainError } from '@/lib/errors';
 import { timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { refreshReminders } from '@/lib/reminders';
-import { endOf, sessionName, sessionWho, STATUS_KEYS, type Session } from '@/lib/sessions';
+import { endOf, ownName, sessionName, sessionWho, STATUS_KEYS, type Session } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 
 type Mark = 'completed' | 'no_show';
@@ -123,7 +123,7 @@ export function ToMarkSheet({
           {rows.map((s, i) => {
             const start = new Date(s.starts_at);
             const name = sessionName(s);
-            const said = { person: sessionWho(s), name, start, range: timeRange(start, endOf(s)) };
+            const said = { person: sessionWho(s), name: ownName(s), start, range: timeRange(start, endOf(s)) };
             const when = t('coach.calendar.toMark.whenRange', said);
             // The start is enough to tell sessions apart, and it leaves room for both buttons.
             const shown = t('coach.calendar.toMark.when', { start });

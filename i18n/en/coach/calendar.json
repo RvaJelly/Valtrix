@@ -211,8 +211,19 @@
   },
   "names.andMore": {
     "text": "{first}, {second} and {more, plural, one {# more} other {# more}}",
-    "note": "Under “2 sessions to mark” and similar rows, when there are three or more: two of the sessions’ names ({first} and {second}: a client’s name or a session’s title) and how many more. Two names are joined as the language joins a list.",
+    "note": "Under “2 sessions to mark” and similar rows, when there are three or more: two of the sessions’ names ({first} and {second}: a client’s name or a session’s title) and how many more. Sessions with no name are among the more. Two names alone are joined as the language joins a list.",
     "args": {"first": "text", "second": "text"},
+    "fit": "row"
+  },
+  "names.oneAndMore": {
+    "text": "{first} and {more, plural, one {# more} other {# more}}",
+    "note": "Under “2 sessions to mark” and similar rows, when only one of the sessions has a name: that name ({first}: a client’s name or a session’s title) and how many more, which are time the trainer blocked with no client and no title.",
+    "args": {"first": "text"},
+    "fit": "row"
+  },
+  "names.untitled": {
+    "text": "{count, plural, =1 {{@coach.calendar.session.untitled}} one {# session} other {# sessions}}",
+    "note": "Under “2 sessions to mark” and similar rows, when none of the sessions has a name (time the trainer blocked with no client and no title): the word for such a session when there is one, else how many.",
     "fit": "row"
   },
   "reminder.off": {

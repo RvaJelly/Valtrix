@@ -9,8 +9,8 @@
 // with only a phone number and a free price. Ids start with `c0a4` (fixtures/ids.mjs).
 //
 // No RPC handlers: clients_overview_v2, client_* and the rest are the base fixture's (base.mjs has client_records
-// answer nothing, so "New bests" never shows here; a unit test of the coach app covers its words). The hooks below
-// make a request fail, a function be missing, or a reload fail after the first load.
+// answer nothing, so "New bests" never shows here; apps/coach/tests/records-bests.test.ts holds its words). The
+// hooks below make a request fail, a function be missing, or a reload fail after the first load.
 //
 // The steps never throw: an element that does not show is reported on the page's console, so the sweep's console
 // check fails that state with the reason, and the same states open on a build from before the change (english --base).

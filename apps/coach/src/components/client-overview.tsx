@@ -252,13 +252,7 @@ export function ClientOverview({
         done,
         noShows,
         {
-          value:
-            price.cents == null
-              ? '–'
-              : t('coach.records.stat.priceValue', {
-                  free: price.cents === 0 ? 'yes' : 'no',
-                  price: formatMoney(price.cents, currency),
-                }),
+          value: priceValue(price.cents, currency),
           label: t('coach.records.stat.price'),
           spoken: t('coach.records.stat.priceSpoken', {
             whose: price.cents == null ? 'none' : price.own ? 'own' : 'usual',
@@ -332,8 +326,9 @@ export function ClientOverview({
             {owed > 0 || row?.owed_other ? (
               <ListRow
                 title={t('coach.records.owes', { known: owed > 0 ? 'yes' : 'no', amount: formatMoney(owed, currency) })}
+                titleLines={0}
                 subtitle={owedLine}
-                subtitleLines={2}
+                subtitleLines={0}
                 leading={<IconTile icon="wallet-outline" />}
                 trailing={
                   <Button
@@ -349,6 +344,7 @@ export function ClientOverview({
             ) : (
               <ListRow
                 title={t('coach.records.paidUp')}
+                titleLines={0}
                 leading={<IconTile icon="checkmark-circle-outline" />}
                 onPress={toMoney}
                 compact
@@ -362,7 +358,7 @@ export function ClientOverview({
                   hasBooked: row.pack_booked > 0 ? 'yes' : 'no',
                   booked: row.pack_booked,
                 })}
-                titleLines={2}
+                titleLines={0}
                 subtitle={
                   <View style={{ gap: Spacing.two, marginTop: 2 }}>
                     <Text variant="footnote" tone="secondary">
@@ -381,6 +377,7 @@ export function ClientOverview({
             ) : (
               <ListRow
                 title={row?.pack_id ? t('coach.records.pack.usedUp') : t('coach.records.pack.none')}
+                titleLines={0}
                 leading={<IconTile icon="albums-outline" />}
                 trailing={sellButton}
                 compact
@@ -399,6 +396,8 @@ export function ClientOverview({
     archived || (!health && linked) ? null : (
       <ListRow
         title={t('coach.records.health')}
+        titleLines={0}
+        subtitleLines={0}
         subtitle={
           health === 'doctor'
             ? undefined
@@ -460,6 +459,7 @@ export function ClientOverview({
         <Group>
           <ListRow
             title={t('coach.records.toMark', { count: toMarkCount })}
+            titleLines={0}
             leading={<IconTile icon="checkmark-done-outline" />}
             onPress={() => setMarking(true)}
             testID="overview-to-mark"
@@ -495,7 +495,9 @@ export function ClientOverview({
           <Group>
             <ListRow
               title={t('coach.records.nothingBooked')}
+              titleLines={0}
               subtitle={t('coach.records.bookNext', { first })}
+              subtitleLines={0}
               leading={<IconTile icon="calendar-clear-outline" />}
               compact
               last
@@ -534,7 +536,8 @@ export function ClientOverview({
           <Group>
             <ListRow
               title={planTitle(row, today)}
-              titleLines={2}
+              titleLines={0}
+              subtitleLines={0}
               subtitle={
                 row.plan_planned_week
                   ? linked && row.plan_done_week != null
@@ -555,8 +558,9 @@ export function ClientOverview({
           <Group>
             <ListRow
               title={t('coach.records.waiting.since', { since: new Date(row.unanswered_since) })}
-              titleLines={2}
+              titleLines={0}
               subtitle={t('coach.records.waiting.count', { count: row.unanswered_check_ins })}
+              subtitleLines={0}
               leading={<IconTile icon="chatbox-ellipses-outline" />}
               onPress={() => onTab('progress', row.unanswered_check_in_id ?? undefined)}
               last
@@ -620,6 +624,7 @@ export function ClientOverview({
           ) : null}
           <ListRow
             title={t('coach.records.price.title')}
+            titleLines={0}
             subtitle={
               <Text variant="footnote" tone="secondary" style={Tabular}>
                 {price.cents == null
@@ -648,6 +653,7 @@ export function ClientOverview({
                 ? t('coach.records.joined', { day: new Date(row.joined_at) })
                 : APP_STATUS_LABELS[status]
             }
+            subtitleLines={0}
             leading={<IconTile icon="phone-portrait-outline" />}
             compact
           />
@@ -657,6 +663,7 @@ export function ClientOverview({
             // switch's room stand in for them, so the row is already the height it will be.
             <ListRow
               title={t('coach.records.booking.title')}
+              titleLines={0}
               subtitle={
                 <View>
                   {(['85%', '50%'] as const).map((width) => (
@@ -682,7 +689,8 @@ export function ClientOverview({
                     ? t('coach.records.booking.on', { first })
                     : t('coach.records.booking.off', { first })
               }
-              subtitleLines={2}
+              titleLines={0}
+              subtitleLines={0}
               leading={<IconTile icon="calendar-number-outline" />}
               trailing={
                 <Toggle
@@ -700,6 +708,7 @@ export function ClientOverview({
             <View testID="overview-account">
               <ListRow
                 title={t('coach.records.account.title')}
+                titleLines={0}
                 leading={<IconTile icon="person-circle-outline" />}
                 subtitle={
                   <View style={{ gap: 2 }}>
@@ -719,6 +728,7 @@ export function ClientOverview({
           ) : null}
           <ListRow
             title={t('coach.records.since', { since: new Date(client.created_at) })}
+            titleLines={0}
             leading={<IconTile icon="time-outline" />}
             compact
             last
@@ -817,6 +827,15 @@ function sameName(a: string, b: string) {
   const x = norm(a);
   const y = norm(b);
   return x === y || x.split(' ')[0] === y.split(' ')[0];
+}
+
+// The Price figure: no price yet, the word for a session the trainer charges nothing for (a state of its own, not
+// a count, so no plural), or the amount as the app writes amounts (no message, so it keeps the strip's room in
+// every language).
+function priceValue(cents: number | null, currency: string) {
+  if (cents == null) return '–';
+  if (cents === 0) return t('coach.records.stat.free');
+  return formatMoney(cents, currency);
 }
 
 // When they last logged a workout, short enough for the strip ("Today", "Yesterday", "3 days"), and the

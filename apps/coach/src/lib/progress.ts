@@ -1,4 +1,4 @@
-import { t, type Key } from '@/i18n/runtime';
+import { fmt, t, type Key } from '@/i18n/runtime';
 import { TECHNICAL } from '@/lib/error-lookup';
 import { plainError } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
@@ -249,16 +249,12 @@ export function topRecords<T extends Pick<RecordRow, 'exercise_name' | 'kind'> &
   return records.filter((record) => keep.has(record));
 }
 
-// '48 min', '1 h 5 min', '2 h' (coach.records.log.duration).
+// '48 min', '1 h 5 min', '2 h': CLDR's short units in the format locale, joined as it joins units (DESIGN 4.3), so it
+// can be an argument of a message (a formatted value, not a translated text).
 export function durationLabel(startedAt: string, finishedAt: string): string {
   const minutes = Math.max(0, Math.round((Date.parse(finishedAt) - Date.parse(startedAt)) / 60_000));
   if (!Number.isFinite(minutes)) return '–';
-  const rest = minutes % 60;
-  return t('coach.records.log.duration', {
-    shape: minutes < 60 ? 'minutes' : rest ? 'both' : 'hours',
-    hours: Math.floor(minutes / 60),
-    minutes: minutes < 60 ? minutes : rest,
-  });
+  return fmt().duration(minutes * 60, 'short');
 }
 
 // The words for one check-in answer: 'Very high'. Blank for a number out of range.

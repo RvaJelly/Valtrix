@@ -390,11 +390,11 @@
     "fit": "chip",
     "max": 14
   },
-  "stat.priceValue": {
-    "text": "{free, select, yes {Free} other {{price}}}",
-    "args": { "price": "text", "free": {"code": ["yes", "no"]} },
-    "note": "A value on the Overview of a client who isn't in Voltrix, over the word Price: Free when {free} is yes, else {price}, the price of a session as the app writes it (“R 350”). Very little room.",
-    "fit": "chip"
+  "stat.free": {
+    "text": "Free",
+    "note": "A value on the Overview of a client who isn't in Voltrix, over the word Price, in large type where the price of a session shows (“R 350”): the trainer charges this client nothing. One of three figures side by side, so very little room.",
+    "fit": "chip",
+    "max": 8
   },
   "stat.priceSpoken": {
     "text": "{whose, select, none {No price set} own {{price} a session, own price} other {{price} a session}}",
@@ -1710,12 +1710,6 @@
     "args": { "first": "name" },
     "note": "A note under a client's personal bests that explains “Best one-rep max (estimated)”. {first} is the client's first name.",
     "fit": "body"
-  },
-  "log.duration": {
-    "text": "{shape, select, minutes {{minutes, plural, one {# min} other {# min}}} hours {{hours, plural, one {# h} other {# h}}} other {{hours, plural, one {# h} other {# h}} {minutes, plural, one {# min} other {# min}}}}",
-    "args": { "shape": {"code": ["minutes", "hours", "both"]} },
-    "note": "How long a workout took: by {shape}, minutes alone under an hour (“48 min”), whole hours (“2 h”), or both (“1 h 5 min”); {hours} and {minutes} are the counts. Short unit words, as on a watch. It sits between the day and the number of sets.",
-    "fit": "chip"
   },
   "log.summary": {
     "text": "{day, date, weekdayDayMonth} · {duration} · {sets, plural, one {# set} other {# sets}}",

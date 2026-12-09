@@ -332,6 +332,7 @@ function BookingForm() {
         <Group>
           <ListRow
             title={t('coach.booking.lengths.title')}
+            titleLines={0}
             trailing={trailing(
               listText(
                 draft.lengths.map((m) => unitText(m, 'minute')),
@@ -343,12 +344,14 @@ function BookingForm() {
           />
           <ListRow
             title={t('coach.booking.notice.title')}
+            titleLines={0}
             trailing={trailing(t('coach.booking.notice.ahead', durationArgs(draft.notice_minutes)))}
             onPress={() => setPicker('notice')}
             testID="booking-notice"
           />
           <ListRow
             title={t('coach.booking.horizon.title')}
+            titleLines={0}
             trailing={trailing(t('coach.booking.horizon.ahead', durationArgs(draft.horizon_days * 1440)))}
             onPress={() => setPicker('horizon')}
             testID="booking-horizon"
@@ -365,12 +368,14 @@ function BookingForm() {
           <Divider inset={Spacing.gutter} />
           <ListRow
             title={t('coach.booking.gap.title')}
+            titleLines={0}
             trailing={trailing(gapOptions[String(draft.buffer_minutes)])}
             onPress={() => setPicker('gap')}
             testID="booking-gap"
           />
           <ListRow
             title={t('coach.booking.cancel.title')}
+            titleLines={0}
             trailing={trailing(
               cancelKey === 'none'
                 ? t('coach.booking.cancel.none')
@@ -397,6 +402,7 @@ function BookingForm() {
           <Divider inset={Spacing.gutter} />
           <ListRow
             title={t('coach.booking.place.title')}
+            titleLines={0}
             trailing={trailing(draft.location?.trim() || t('coach.booking.place.none'))}
             onPress={() => {
               setPlace(draft.location ?? '');
@@ -406,12 +412,14 @@ function BookingForm() {
           />
           <ListRow
             title={t('coach.booking.zone.title')}
+            titleLines={0}
             trailing={trailing(zoneCity(zone))}
             onPress={() => setPicker('zone')}
             testID="booking-zone"
           />
           <ListRow
             title={t('coach.booking.preview.title')}
+            titleLines={0}
             onPress={() => setPicker('preview')}
             testID="booking-preview"
             last

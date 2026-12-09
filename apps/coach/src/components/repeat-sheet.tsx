@@ -137,12 +137,14 @@ export function RepeatSheet({
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
             title={t('coach.calendar.repeat.changeLater')}
+            titleLines={0}
             leading={<IconTile icon="create-outline" />}
             onPress={onChangeLater}
             testID="repeat-change"
           />
           <ListRow
             title={t('coach.calendar.repeat.until.title')}
+            titleLines={0}
             leading={<IconTile icon="calendar-outline" />}
             trailing={
               <Text variant="callout" tone="secondary" style={Tabular}>
@@ -154,6 +156,7 @@ export function RepeatSheet({
           />
           <ListRow
             title={t('coach.calendar.repeat.stopFromHere')}
+            titleLines={0}
             titleTone="danger"
             leading={<IconTile icon="stop-circle-outline" color={Colors.danger} />}
             chevron={false}

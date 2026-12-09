@@ -109,6 +109,7 @@ export function HoursSheet({
             <View key={i}>
               <ListRow
                 title={t('coach.booking.hours.range', { from: hoursTime(r.from), to: hoursTime(r.to) })}
+                titleLines={0}
                 titleStyle={Tabular}
                 onPress={() => setOpen(open === i ? null : i)}
                 chevron={false}

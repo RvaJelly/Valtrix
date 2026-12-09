@@ -77,14 +77,15 @@ export function SessionRow({
     <>
       <ListRow
         title={title}
+        titleLines={0}
         titleStyle={cancelled ? { color: Colors.textTertiary, textDecorationLine: 'line-through' } : undefined}
         subtitle={
           costBelow
             ? t('coach.calendar.row.whereCost', { ...place, cost, price: money })
             : t('coach.calendar.row.where', place)
         }
-        // A long place takes a second line rather than being cut.
-        subtitleLines={2}
+        // A long place takes more lines rather than being cut.
+        subtitleLines={0}
         leading={
           <View style={[styles.time, { minWidth: timeColumnWidth() }]}>
             <Text variant="rowTitle" style={Tabular}>

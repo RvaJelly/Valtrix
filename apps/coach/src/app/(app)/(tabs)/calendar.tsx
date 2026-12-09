@@ -237,7 +237,7 @@ export default function CalendarScreen() {
             <View style={{ flex: 1, alignItems: 'center' }}>
               <Text
                 variant="headline"
-                numberOfLines={1}
+                style={{ textAlign: 'center' }}
                 accessibilityLabel={t('coach.calendar.tab.weekSpoken', { first })}>
                 {weekLabel}
               </Text>
@@ -312,7 +312,9 @@ export default function CalendarScreen() {
           <Group>
             <ListRow
               title={t('coach.calendar.tab.toMark', { count: unmarked.length })}
+              titleLines={0}
               subtitle={namesOf(unmarked)}
+              subtitleLines={0}
               leading={<IconTile icon="checkmark-done-outline" />}
               onPress={() => setMarking(true)}
               testID="calendar-to-mark"
@@ -383,8 +385,10 @@ function AskedRow({ request, onPress, last }: { request: TimeRequest; onPress: (
   return (
     <ListRow
       title={name}
+      titleLines={0}
       // The time is on the left already; the line says what it is.
       subtitle={request.clashes ? t('coach.calendar.tab.asked.lineClash') : t('coach.calendar.tab.asked.line')}
+      subtitleLines={0}
       leading={
         <View style={{ minWidth: timeColumnWidth() }}>
           <Text variant="rowTitle" tone="secondary" style={Tabular}>

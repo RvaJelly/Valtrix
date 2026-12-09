@@ -33,6 +33,7 @@ export function ScopeSheet({
       <Group style={{ backgroundColor: Colors.tint }}>
         <ListRow
           title={t('coach.calendar.scope.only')}
+          titleLines={0}
           leading={<IconTile icon="calendar-clear-outline" color={danger ? Colors.danger : undefined} />}
           titleTone={danger ? 'danger' : undefined}
           onPress={onOnly}
@@ -40,8 +41,9 @@ export function ScopeSheet({
         />
         <ListRow
           title={t('coach.calendar.scope.later')}
+          titleLines={0}
           subtitle={laterSubtitle ?? ' '}
-          subtitleLines={3}
+          subtitleLines={0}
           leading={<IconTile icon="repeat-outline" color={danger ? Colors.danger : undefined} />}
           titleTone={danger ? 'danger' : undefined}
           onPress={onLater}

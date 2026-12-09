@@ -438,9 +438,11 @@ export function SessionForm({
         <Group style={inSheet ? { backgroundColor: Colors.tint } : undefined}>
           <ListRow
             title={t('coach.calendar.form.repeat.title')}
+            titleLines={0}
             subtitle={
               onClock ? repeatLabel(onClock.weekday, onClock.time) : t('coach.calendar.form.repeat.pickTime')
             }
+            subtitleLines={0}
             leading={<IconTile icon="repeat-outline" />}
             trailing={
               <Toggle
@@ -462,11 +464,11 @@ export function SessionForm({
           {repeat ? (
             <ListRow
               title={t('coach.calendar.repeat.until.title')}
+              titleLines={0}
               trailing={
                 <Text
                   variant="callout"
                   tone={checking && counted ? 'tertiary' : 'secondary'}
-                  numberOfLines={2}
                   style={[Tabular, { textAlign: align('end') }]}>
                   {untilValue}
                 </Text>
@@ -518,6 +520,7 @@ export function SessionForm({
                           person: isSessionStandIn(c.name) ? 'untitled' : 'named',
                           name: c.name,
                         })}
+                        titleLines={0}
                         titleStyle={Tabular}
                         compact
                         last={i === all.length - 1}
@@ -609,7 +612,6 @@ export function SessionForm({
             <Text
               variant="body"
               tone={who ? 'primary' : 'secondary'}
-              numberOfLines={1}
               style={{ flex: 1, ...fontOf(who ? 'textMedium' : 'text') }}>
               {who === NO_CLIENT
                 ? t('coach.calendar.form.client.none')
@@ -780,6 +782,7 @@ export function SessionForm({
         <Group style={inSheet ? { backgroundColor: Colors.tint } : undefined}>
           <ListRow
             title={t('coach.calendar.form.online')}
+            titleLines={0}
             leading={<IconTile icon="videocam-outline" />}
             compact
             last
@@ -1127,7 +1130,9 @@ function ClientPicker({
           ))}
           <ListRow
             title={t('coach.calendar.form.client.none')}
+            titleLines={0}
             subtitle={t('coach.calendar.form.picker.noneSub')}
+            subtitleLines={0}
             leading={<IconTile icon="time-outline" />}
             trailing={selected === NO_CLIENT ? check : null}
             chevron={false}

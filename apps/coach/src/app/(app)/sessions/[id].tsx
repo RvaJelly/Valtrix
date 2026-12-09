@@ -701,7 +701,9 @@ export default function SessionDetail() {
               <ListRow
                 key="price"
                 title={t('coach.calendar.session.price.title')}
+                titleLines={0}
                 subtitle={t('coach.calendar.session.price.backOnPack', { person, first })}
+                subtitleLines={0}
                 leading={<IconTile icon="cash-outline" />}
                 trailing={
                   <Text variant="callout" tone="secondary">
@@ -715,7 +717,9 @@ export default function SessionDetail() {
               <ListRow
                 key="price"
                 title={t('coach.calendar.session.price.title')}
+                titleLines={0}
                 subtitle={session.pack_id ? t('coach.calendar.session.price.fromPack', { person, first }) : undefined}
+                subtitleLines={0}
                 leading={<IconTile icon="cash-outline" />}
                 trailing={
                   <Text variant="callout" tone={price ? 'primary' : 'tertiary'} style={Tabular}>
@@ -737,10 +741,12 @@ export default function SessionDetail() {
                 <ListRow
                   key="payment"
                   title={t('coach.calendar.session.payment.title')}
+                  titleLines={0}
                   subtitle={t('coach.calendar.session.payment.paidOn', {
                     method: methodCode(session.paid_method),
                     paid: dayFromKey(session.paid_on),
                   })}
+                  subtitleLines={0}
                   leading={<IconTile icon="checkmark-circle-outline" />}
                   trailing={
                     <Text variant="callout" tone="secondary">
@@ -755,7 +761,9 @@ export default function SessionDetail() {
                 <ListRow
                   key="payment"
                   title={t('coach.calendar.session.payment.title')}
+                  titleLines={0}
                   subtitle={t('coach.calendar.session.payment.notPaid')}
+                  subtitleLines={0}
                   leading={<IconTile icon="wallet-outline" />}
                   trailing={
                     <Button
@@ -775,12 +783,13 @@ export default function SessionDetail() {
               <ListRow
                 key="pack-payment"
                 title={t('coach.calendar.session.payment.title')}
+                titleLines={0}
                 // The whole line under the title, so the day is never cut short.
                 subtitle={t('coach.calendar.session.payment.pack', {
                   state: onPack?.paid_on ? 'paid' : onPack ? 'unpaid' : 'unknown',
                   paid: onPack?.paid_on ? dayFromKey(onPack.paid_on) : start,
                 })}
-                subtitleLines={2}
+                subtitleLines={0}
                 leading={<IconTile icon="albums-outline" />}
                 onPress={() => router.push({ pathname: '/clients/[id]/money', params: { id: session.client_id! } })}
                 testID="session-payment"
@@ -791,6 +800,7 @@ export default function SessionDetail() {
               <ListRow
                 key="repeat"
                 title={t('coach.calendar.session.repeats')}
+                titleLines={0}
                 subtitle={
                   repeat
                     ? t('coach.calendar.repeat.startEnd', {
@@ -799,7 +809,7 @@ export default function SessionDetail() {
                       })
                     : undefined
                 }
-                subtitleLines={2}
+                subtitleLines={0}
                 leading={<IconTile icon="repeat-outline" />}
                 trailing={
                   <Text variant="callout" tone="secondary">
@@ -815,7 +825,9 @@ export default function SessionDetail() {
               <ListRow
                 key="booked-by"
                 title={t('coach.calendar.session.bookedBy.title')}
+                titleLines={0}
                 subtitle={t('coach.calendar.session.bookedBy.line', { person, first, age, when: created ?? now })}
+                subtitleLines={0}
                 leading={<IconTile icon="phone-portrait-outline" />}
                 compact
               />
@@ -824,6 +836,7 @@ export default function SessionDetail() {
               <ListRow
                 key="note"
                 title={t('coach.calendar.session.clientNote.title', { person, first })}
+                titleLines={0}
                 subtitle={t('coach.calendar.session.clientNote.quote', { note: session.client_note })}
                 subtitleLines={3}
                 leading={<IconTile icon="chatbox-ellipses-outline" />}
@@ -846,6 +859,7 @@ export default function SessionDetail() {
         <Group>
           <ListRow
             title={deleting ? t('coach.calendar.session.deleting') : t('coach.calendar.session.delete')}
+            titleLines={0}
             titleTone="danger"
             leading={<IconTile icon="trash-outline" color={Colors.danger} />}
             chevron={false}

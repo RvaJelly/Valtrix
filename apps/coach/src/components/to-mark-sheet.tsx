@@ -158,11 +158,11 @@ export function ToMarkSheet({
                     accessibilityLabel={t('coach.calendar.toMark.openSpoken', said)}
                     onPress={() => open(s)}
                     style={({ pressed }) => [styles.who, pressed && { opacity: 0.6 }]}>
-                    <Text variant="rowTitle" numberOfLines={large ? 2 : 1}>
+                    <Text variant="rowTitle" numberOfLines={2}>
                       {name}
                     </Text>
-                    {/* Two lines at most: on a narrow phone the day and time wrap beside the buttons. */}
-                    <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={2}>
+                    {/* On a narrow phone the day and time wrap beside the buttons. */}
+                    <Text variant="footnote" tone="secondary" style={Tabular}>
                       {large ? when : shown}
                     </Text>
                   </Pressable>
@@ -193,8 +193,10 @@ const styles = themed(() => ({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: Colors.border,
   },
+  // When the buttons' words leave the name less than a third of the row, the buttons go under it.
   rowInner: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: Spacing.tight,
     minHeight: 44,
@@ -205,7 +207,7 @@ const styles = themed(() => ({
   },
   who: {
     flex: 1,
-    minWidth: 0,
+    minWidth: '30%',
     gap: 2,
     minHeight: 44,
     justifyContent: 'center',
@@ -213,6 +215,7 @@ const styles = themed(() => ({
   },
   buttons: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: Spacing.two,
   },
 }));

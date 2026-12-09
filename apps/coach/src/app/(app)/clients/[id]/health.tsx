@@ -150,6 +150,7 @@ export default function ClientHealth() {
       <Group>
         <ListRow
           title={t('coach.records.healthForm.okRow')}
+          titleLines={0}
           trailing={
             <Text variant="callout" tone={data.doctor_ok_on ? 'primary' : 'secondary'}>
               {data.doctor_ok_on ? dayMonth(dayFromKey(data.doctor_ok_on)) : t('coach.records.healthForm.addDate')}

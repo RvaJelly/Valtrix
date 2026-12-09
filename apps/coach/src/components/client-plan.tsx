@@ -447,6 +447,7 @@ export function ClientPlan({
         <Group>
           <ListRow
             title={t('coach.records.plan.pastPrograms', { count: past.length })}
+            titleLines={0}
             leading={<IconTile icon="time-outline" />}
             onPress={() => setSheet({ kind: 'past' })}
             last
@@ -467,6 +468,7 @@ export function ClientPlan({
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
               title={t('coach.records.plan.rename')}
+              titleLines={0}
               leading={<IconTile icon="create-outline" />}
               chevron={false}
               compact
@@ -475,6 +477,7 @@ export function ClientPlan({
             {shown.a.starts_on <= today ? (
               <ListRow
                 title={t('coach.records.plan.endProgram')}
+                titleLines={0}
                 leading={<IconTile icon="stop-circle-outline" />}
                 chevron={false}
                 compact
@@ -483,6 +486,7 @@ export function ClientPlan({
             ) : null}
             <ListRow
               title={t('coach.records.plan.takeOffRow')}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="trash-outline" color={Colors.danger} />}
               chevron={false}
@@ -497,6 +501,7 @@ export function ClientPlan({
             {addDaysTo(thisMonday, 6) < shown.a.ends_on ? (
               <ListRow
                 title={t('coach.records.plan.endAfterWeek', { day: fromDayKey(addDaysTo(thisMonday, 6)) })}
+                titleLines={0}
                 chevron={false}
                 compact
                 onPress={() => openAfter(() => endProgram(shown.a, addDaysTo(thisMonday, 6)))}
@@ -504,6 +509,7 @@ export function ClientPlan({
             ) : null}
             <ListRow
               title={t('coach.records.plan.endToday')}
+              titleLines={0}
               chevron={false}
               compact
               last
@@ -540,6 +546,7 @@ export function ClientPlan({
                   from: fromDayKey(a.starts_on),
                   to: fromDayKey(a.ends_on),
                 })}
+                subtitleLines={0}
                 trailing={
                   <Button
                     title={t('coach.records.plan.saveTemplate')}
@@ -558,6 +565,7 @@ export function ClientPlan({
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
               title={t('coach.records.plan.daysAndNote')}
+              titleLines={0}
               leading={<IconTile icon="calendar-outline" />}
               chevron={false}
               compact
@@ -567,6 +575,7 @@ export function ClientPlan({
               <>
                 <ListRow
                   title={t('coach.records.plan.moveUp')}
+                  titleLines={0}
                   leading={<IconTile icon="arrow-up" />}
                   chevron={false}
                   compact
@@ -577,6 +586,7 @@ export function ClientPlan({
                 />
                 <ListRow
                   title={t('coach.records.plan.moveDown')}
+                  titleLines={0}
                   leading={<IconTile icon="arrow-down" />}
                   chevron={false}
                   compact
@@ -589,6 +599,7 @@ export function ClientPlan({
             ) : null}
             <ListRow
               title={t('coach.records.plan.removeRow')}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="trash-outline" color={Colors.danger} />}
               chevron={false}

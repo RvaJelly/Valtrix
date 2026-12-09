@@ -556,6 +556,7 @@ export default function ClientDetail() {
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
             title={t('coach.records.price.title')}
+            titleLines={0}
             subtitle={
               price.cents == null
                 ? t('coach.records.price.notSet')
@@ -566,12 +567,15 @@ export default function ClientDetail() {
                     whose: price.own ? 'own' : 'usual',
                   })
             }
+            subtitleLines={0}
             leading={<IconTile icon="cash-outline" />}
             onPress={() => fromMore(() => setPricing(true))}
           />
           <ListRow
             title={t('coach.records.more.sessions')}
+            titleLines={0}
             subtitle={counts || undefined}
+            subtitleLines={0}
             leading={<IconTile icon="calendar-outline" />}
             onPress={() => {
               setMore(false);
@@ -581,6 +585,7 @@ export default function ClientDetail() {
           {archived ? null : (
             <ListRow
               title={t('coach.records.sellPack')}
+              titleLines={0}
               leading={<IconTile icon="albums-outline" />}
               onPress={() => fromMore(() => setSelling(true))}
               testID="more-sell-pack"
@@ -588,6 +593,7 @@ export default function ClientDetail() {
           )}
           <ListRow
             title={t('coach.records.money')}
+            titleLines={0}
             leading={<IconTile icon="wallet-outline" />}
             onPress={() => {
               setMore(false);
@@ -597,6 +603,7 @@ export default function ClientDetail() {
           />
           <ListRow
             title={t('coach.records.health')}
+            titleLines={0}
             leading={<IconTile icon="medkit-outline" />}
             onPress={() => {
               setMore(false);
@@ -607,7 +614,9 @@ export default function ClientDetail() {
           {client.status === 'active' ? (
             <ListRow
               title={t('coach.records.more.pause')}
+              titleLines={0}
               subtitle={t('coach.records.more.pauseHint')}
+              subtitleLines={0}
               leading={<IconTile icon="pause-outline" />}
               chevron={false}
               compact
@@ -616,7 +625,9 @@ export default function ClientDetail() {
           ) : archived ? (
             <ListRow
               title={t('coach.records.restore')}
+              titleLines={0}
               subtitle={t('coach.records.more.restoreHint')}
+              subtitleLines={0}
               leading={<IconTile icon="arrow-undo-outline" />}
               chevron={false}
               compact
@@ -626,6 +637,7 @@ export default function ClientDetail() {
           ) : (
             <ListRow
               title={t('coach.records.more.active')}
+              titleLines={0}
               leading={<IconTile icon="play-outline" />}
               chevron={false}
               compact
@@ -635,6 +647,7 @@ export default function ClientDetail() {
           {archived ? null : (
             <ListRow
               title={t('coach.records.more.archive')}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="archive-outline" color={Colors.danger} />}
               chevron={false}
@@ -649,6 +662,7 @@ export default function ClientDetail() {
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
               title={t('coach.records.more.report', { first: client.first_name })}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="flag-outline" color={Colors.danger} />}
               chevron={false}

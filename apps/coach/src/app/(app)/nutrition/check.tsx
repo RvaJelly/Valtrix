@@ -50,7 +50,9 @@ export default function CheckFood() {
         <Group>
           <ListRow
             title={t('coach.nutrition.check.scan')}
+            titleLines={0}
             subtitle={t('coach.nutrition.check.scanHint')}
+            subtitleLines={0}
             leading={<IconTile icon="barcode-outline" />}
             onPress={() => router.push('/nutrition/scan')}
             last

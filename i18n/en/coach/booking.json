@@ -1,0 +1,340 @@
+{
+  "mode.off": {
+    "text": "Off",
+    "note": "Online booking is off: clients message the trainer to book. A choice on Settings › Online booking, and its state on Settings.",
+    "fit": "chip"
+  },
+  "mode.approve": {
+    "text": "Ask me first",
+    "note": "Online booking where the trainer approves each request. A choice on Settings › Online booking, and its state on Settings.",
+    "fit": "chip"
+  },
+  "mode.auto": {
+    "text": "Instant",
+    "note": "Online booking where bookings go straight into the trainer’s calendar. A choice on Settings › Online booking, and its state on Settings.",
+    "fit": "chip"
+  },
+  "modeNote.off": {
+    "text": "Clients message you to book.",
+    "note": "Under the choice of online booking when it is Off.",
+    "fit": "body"
+  },
+  "modeNote.approve": {
+    "text": "Requests wait on Home until you approve them.",
+    "note": "Under the choice of online booking when it is “Ask me first”.",
+    "fit": "body"
+  },
+  "modeNote.auto": {
+    "text": "Bookings go straight into your calendar.",
+    "note": "Under the choice of online booking when it is “Instant”.",
+    "fit": "body"
+  },
+  "onHome": {
+    "text": "New bookings and requests show on Home.",
+    "note": "Under the choice of online booking when it is on.",
+    "fit": "body"
+  },
+  "offExplain": {
+    "text": "Clients you train pick a time you’re free in Voltrix. With Ask me first, you approve each one.",
+    "note": "Under the choice of online booking when it is off: what turning it on does. “Ask me first” is the name of one of the choices.",
+    "fit": "body"
+  },
+  "waitWhat": {
+    "text": "Your booking settings",
+    "note": "Start of the sentence “Your booking settings couldn’t be loaded.”, which the settings page puts together while it can’t check the account.",
+    "fit": "row"
+  },
+  "loadFailed": {
+    "text": "Your booking settings couldn’t be loaded.",
+    "note": "On Settings › Online booking when the rules couldn’t be read. With a Try again button.",
+    "fit": "body"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "Button on a notice in online booking’s settings when something couldn’t be loaded.",
+    "fit": "button"
+  },
+  "save": {
+    "text": "Save",
+    "note": "The button at the bottom of Settings › Online booking: saves every change on the page.",
+    "fit": "button"
+  },
+  "saved": {
+    "text": "Saved",
+    "note": "Short note at the bottom of the screen after the online booking settings were saved.",
+    "fit": "chip"
+  },
+  "saveFailed": {
+    "text": "Couldn’t save. Try again.",
+    "note": "Under Save on Settings › Online booking when saving failed.",
+    "fit": "body"
+  },
+  "zoneUnknown": {
+    "text": "That time zone isn’t known. Pick one from the list.",
+    "note": "Under Save on Settings › Online booking when the time zone wasn’t accepted.",
+    "fit": "body"
+  },
+  "tooLong": {
+    "text": "Some of that is too long. Shorten it and try again.",
+    "note": "Under Save on Settings › Online booking when the place was too long.",
+    "fit": "body"
+  },
+  "checkHours": {
+    "text": "Check your hours and try again.",
+    "note": "Under Save on Settings › Online booking when the hours weren’t accepted.",
+    "fit": "body"
+  },
+  "addFirst.title": {
+    "text": "Add your hours first?",
+    "note": "Question when online booking is turned on and saved with no hours.",
+    "fit": "row"
+  },
+  "addFirst.body": {
+    "text": "Clients can’t see any times until you add your hours.",
+    "note": "Under “Add your hours first?”.",
+    "fit": "body"
+  },
+  "addFirst.confirm": {
+    "text": "Add hours",
+    "note": "The button that opens Monday’s hours from the “Add your hours first?” question.",
+    "fit": "button"
+  },
+  "copied": {
+    "text": "Copied to Monday to Friday",
+    "note": "Short note at the bottom of the screen after a day’s hours were copied to every weekday, Monday to Friday.",
+    "fit": "row"
+  },
+  "done": {
+    "text": "Done",
+    "note": "Button at the bottom of a sheet in online booking’s settings: closes it.",
+    "fit": "button"
+  },
+  "hours.title": {
+    "text": "Your hours",
+    "note": "Heading over the days of the week on Settings › Online booking, each with the hours clients can book.",
+    "fit": "header"
+  },
+  "hours.daySpoken": {
+    "text": "{state, select, closed {{weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}}: {@format.app.hours.closed}} other {{weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}}: {hours}}}",
+    "note": "What screen readers say for a day of the week on Settings › Online booking. {weekday} is the day as a code (mon … sun); {hours} its hours (“06:00–12:00, 16:00–19:00”), or {state} is closed when it has none.",
+    "args": {"state": {"code": ["open", "closed"]}, "weekday": {"code": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}, "hours": "text"},
+    "fit": "row"
+  },
+  "hours.note": {
+    "text": "On your clock: {city}. Clients only see times inside these hours that are free in your calendar.",
+    "note": "Under the days of the week on Settings › Online booking. {city} names the trainer’s time zone (“Johannesburg”).",
+    "args": {"city": "name"},
+    "fit": "body"
+  },
+  "hours.range": {
+    "text": "{from} to {to}",
+    "note": "A set of hours in the sheet of a day’s hours: from a time to a time (“06:00 to 12:00”, “6:00 AM to midnight”).",
+    "args": {"from": "text", "to": "text"},
+    "fit": "row"
+  },
+  "hours.rangeSpoken": {
+    "text": "{open, select, yes {{from} to {to}. Close} other {{from} to {to}. Change the times}}",
+    "note": "What screen readers say for a set of hours in the sheet of a day’s hours: the times, then what a tap does ({open} is yes when its time choices are showing).",
+    "args": {"from": "text", "to": "text", "open": {"code": ["yes", "no"]}},
+    "fit": "row"
+  },
+  "hours.remove": {
+    "text": "Remove these hours",
+    "note": "What screen readers say for the bin button beside a set of hours.",
+    "fit": "button"
+  },
+  "hours.from": {
+    "text": "From",
+    "note": "Label over the start times of a set of hours.",
+    "fit": "chip"
+  },
+  "hours.to": {
+    "text": "To",
+    "note": "Label over the end times of a set of hours.",
+    "fit": "chip"
+  },
+  "hours.closed": {
+    "text": "Closed. Clients can’t book this day.",
+    "note": "In the sheet of a day’s hours when the day has none.",
+    "fit": "body"
+  },
+  "hours.add": {
+    "text": "Add hours",
+    "note": "Button in the sheet of a day’s hours: adds a set of hours.",
+    "fit": "button"
+  },
+  "hours.copy": {
+    "text": "Copy to every weekday",
+    "note": "Link in the sheet of a day’s hours: copies them to Monday to Friday.",
+    "fit": "row"
+  },
+  "rules.title": {
+    "text": "Rules",
+    "note": "Heading over the rules of online booking (lengths, notice, how far ahead…).",
+    "fit": "header"
+  },
+  "lengths.title": {
+    "text": "Session lengths",
+    "note": "A row on Settings › Online booking, and the title of its sheet: the lengths clients can book.",
+    "fit": "row"
+  },
+  "lengths.keepOne": {
+    "text": "Keep at least one length.",
+    "note": "In the sheet of session lengths when only one is on.",
+    "fit": "body"
+  },
+  "lengths.note": {
+    "text": "Clients pick one of these when they book.",
+    "note": "In the sheet of session lengths.",
+    "fit": "body"
+  },
+  "notice.title": {
+    "text": "Book at least",
+    "note": "A row on Settings › Online booking, and the title of its sheet: how long before a session clients can still book it. The length shows beside it (“12 hours ahead”).",
+    "fit": "row"
+  },
+  "notice.ahead": {
+    "text": "{unit, select, weeks {{count, plural, one {# week ahead} other {# weeks ahead}}} days {{count, plural, one {# day ahead} other {# days ahead}}} hours {{count, plural, one {# hour ahead} other {# hours ahead}}} other {{count, plural, =0 {{@coach.booking.notice.none}} one {# min ahead} other {# min ahead}}}}",
+    "note": "Beside “Book at least”: clients book at least this long before a session, or no notice when {count} is 0 (they can book right up to the start). {unit} is the unit of the length ({count} weeks, days, hours or minutes; minutes in their short form, “30 min”).",
+    "args": {"unit": {"code": ["weeks", "days", "hours", "minutes"]}},
+    "fit": "chip"
+  },
+  "notice.none": {
+    "text": "No notice",
+    "note": "Beside “Book at least”, and a choice in its sheet: clients can book right up to the start.",
+    "fit": "chip"
+  },
+  "notice.note": {
+    "text": "How long before a session clients can still book it.",
+    "note": "In the sheet of “Book at least”.",
+    "fit": "body"
+  },
+  "horizon.title": {
+    "text": "Book up to",
+    "note": "A row on Settings › Online booking, and the title of its sheet: how far ahead clients can book. The length shows beside it (“4 weeks ahead”).",
+    "fit": "row"
+  },
+  "horizon.ahead": {
+    "text": "{unit, select, weeks {{count, plural, one {# week ahead} other {# weeks ahead}}} days {{count, plural, one {# day ahead} other {# days ahead}}} hours {{count, plural, one {# hour ahead} other {# hours ahead}}} other {{count, plural, one {# min ahead} other {# min ahead}}}}",
+    "note": "Beside “Book up to”: clients can book up to this far ahead. {unit} is the unit of the length ({count} weeks, days, hours or minutes; minutes in their short form, “30 min”).",
+    "args": {"unit": {"code": ["weeks", "days", "hours", "minutes"]}},
+    "fit": "chip"
+  },
+  "horizon.note": {
+    "text": "How far ahead clients can see your open times.",
+    "note": "In the sheet of “Book up to”.",
+    "fit": "body"
+  },
+  "step.title": {
+    "text": "Start times every",
+    "note": "Over the choices of how often clients’ start times fall (15 min, 30 min, 60 min).",
+    "fit": "row"
+  },
+  "gap.title": {
+    "text": "Gap between sessions",
+    "note": "A row on Settings › Online booking, and the title of its sheet: time kept free around each session.",
+    "fit": "row"
+  },
+  "gap.none": {
+    "text": "None",
+    "note": "Beside “Gap between sessions”, and a choice in its sheet: no gap.",
+    "fit": "chip"
+  },
+  "gap.note": {
+    "text": "Time kept free before and after each session, for travel or a breather.",
+    "note": "In the sheet of “Gap between sessions”.",
+    "fit": "body"
+  },
+  "cancel.title": {
+    "text": "Cancel in the app",
+    "note": "A row on Settings › Online booking, and the title of its sheet: until when clients can cancel in Voltrix.",
+    "fit": "row"
+  },
+  "cancel.none": {
+    "text": "Not in the app",
+    "note": "Beside “Cancel in the app”, and a choice in its sheet: clients can’t cancel in Voltrix.",
+    "fit": "chip"
+  },
+  "cancel.until": {
+    "text": "{unit, select, weeks {{count, plural, one {Until # week before} other {Until # weeks before}}} days {{count, plural, one {Until # day before} other {Until # days before}}} hours {{count, plural, one {Until # hour before} other {Until # hours before}}} other {{count, plural, =0 {Until it starts} one {Until # min before} other {Until # min before}}}}",
+    "note": "Beside “Cancel in the app”: clients can cancel until this long before a session, or right up to its start when {count} is 0. {unit} is the unit of the length ({count} weeks, days, hours or minutes; minutes in their short form, “30 min”).",
+    "args": {"unit": {"code": ["weeks", "days", "hours", "minutes"]}},
+    "fit": "chip"
+  },
+  "cancel.note": {
+    "text": "Until when clients can cancel a session themselves. After that they message you.",
+    "note": "In the sheet of “Cancel in the app”.",
+    "fit": "body"
+  },
+  "hold.title": {
+    "text": "Sessions a client can hold",
+    "note": "Label of the − and + control on Settings › Online booking: how many booked sessions a client can have at once.",
+    "fit": "row"
+  },
+  "hold.spoken": {
+    "text": "{count, plural, one {# booked session} other {# booked sessions}}",
+    "note": "What screen readers say for the value of “Sessions a client can hold”.",
+    "fit": "row"
+  },
+  "hold.note": {
+    "text": "A client can hold this many booked sessions at once. Sessions you book for them don’t count.",
+    "note": "Under “Sessions a client can hold”.",
+    "fit": "body"
+  },
+  "place.title": {
+    "text": "Place",
+    "note": "A row on Settings › Online booking, and the title of its sheet: where sessions clients book take place.",
+    "fit": "row"
+  },
+  "place.none": {
+    "text": "Not set",
+    "note": "Beside “Place” when the trainer gave none.",
+    "fit": "chip"
+  },
+  "place.label": {
+    "text": "Where you train",
+    "note": "Label of the place field in the sheet of “Place”.",
+    "fit": "row"
+  },
+  "place.placeholder": {
+    "text": "For example: Sea Point Gym",
+    "note": "Placeholder of the place field in the sheet of “Place”. Use a gym name that fits your language’s countries.",
+    "fit": "row"
+  },
+  "place.note": {
+    "text": "Sessions clients book get this place. You can change it on any session.",
+    "note": "In the sheet of “Place”.",
+    "fit": "body"
+  },
+  "zone.title": {
+    "text": "Time zone",
+    "note": "A row on Settings › Online booking: the time zone of the trainer’s hours. The city shows beside it.",
+    "fit": "row"
+  },
+  "preview.title": {
+    "text": "What clients see",
+    "note": "A row on Settings › Online booking, and the title of its sheet: the open times clients would see.",
+    "fit": "row"
+  },
+  "preview.unsaved": {
+    "text": "Save to see your changes.",
+    "note": "Notice in the sheet of what clients see when the page has unsaved changes: it shows the saved rules.",
+    "fit": "body"
+  },
+  "preview.failed": {
+    "text": "The times couldn’t be loaded.",
+    "note": "In the sheet of what clients see when the open times couldn’t be read. With a Try again button.",
+    "fit": "body"
+  },
+  "preview.empty": {
+    "text": "No open times in the next {days, plural, one {# day} other {# days}}. Add your hours first.",
+    "note": "In the sheet of what clients see when there are no open times. {days} is how many days it shows (7).",
+    "fit": "body"
+  },
+  "preview.hidden": {
+    "text": "{unit, select, weeks {{count, plural, one {Times you’re booked, with your gap around them, and times sooner than # week from now aren’t shown.} other {Times you’re booked, with your gap around them, and times sooner than # weeks from now aren’t shown.}}} days {{count, plural, one {Times you’re booked, with your gap around them, and times sooner than # day from now aren’t shown.} other {Times you’re booked, with your gap around them, and times sooner than # days from now aren’t shown.}}} hours {{count, plural, one {Times you’re booked, with your gap around them, and times sooner than # hour from now aren’t shown.} other {Times you’re booked, with your gap around them, and times sooner than # hours from now aren’t shown.}}} other {{count, plural, =0 {Times you’re booked, with your gap around them, aren’t shown.} one {Times you’re booked, with your gap around them, and times sooner than # min from now aren’t shown.} other {Times you’re booked, with your gap around them, and times sooner than # min from now aren’t shown.}}}}",
+    "note": "At the bottom of the sheet of what clients see. The length is how long before a session clients must book; when {count} is 0 (no notice) the sentence names only booked times. {unit} is the unit of the length ({count} weeks, days, hours or minutes; minutes in their short form, “30 min”).",
+    "args": {"unit": {"code": ["weeks", "days", "hours", "minutes"]}},
+    "fit": "body"
+  }
+}

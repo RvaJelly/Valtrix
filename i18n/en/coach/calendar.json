@@ -1,0 +1,1216 @@
+{
+  "tab.title": {
+    "text": "Calendar",
+    "note": "Title at the top of the Calendar tab, where a trainer sees their sessions week by week.",
+    "fit": "header"
+  },
+  "tab.book": {
+    "text": "Book a session",
+    "note": "What screen readers say for the + button at the top of the Calendar tab, which opens the booking form.",
+    "fit": "button"
+  },
+  "tab.previousWeek": {
+    "text": "Previous week",
+    "note": "What screen readers say for the arrow before the week shown on the Calendar tab.",
+    "fit": "button"
+  },
+  "tab.nextWeek": {
+    "text": "Next week",
+    "note": "What screen readers say for the arrow after the week shown on the Calendar tab.",
+    "fit": "button"
+  },
+  "tab.week": {
+    "text": "{shape, select, month {{firstDay, number}–{last, date, dayMonth}} monthYear {{firstDay, number}–{last, date, dayMonth} {year}} months {{first, date, dayMonthShort} – {last, date, dayMonthShort}} other {{first, date, dayMonthShort} – {last, date, dayMonthShort} {year}}}",
+    "note": "The week shown on the Calendar tab, between its two arrows: “16–22 November” when the week is in one month, “30 Nov – 6 Dec” across two. {firstDay} is the number of the week’s first day ({first}), {last} its last day. {shape} is month (one month), monthYear (one month, in another year than now), months (two months) or monthsYear (two months, in another year): the year shows only then, as {year}, its digits (“28 Dec – 3 Jan 2027”).",
+    "args": {"shape": {"code": ["month", "monthYear", "months", "monthsYear"]}, "year": "ltr"},
+    "fit": "row"
+  },
+  "tab.weekSpoken": {
+    "text": "Week of {first, date, long}",
+    "note": "What screen readers say for the week shown on the Calendar tab. {first} is the week’s first day.",
+    "fit": "row"
+  },
+  "tab.summary": {
+    "text": "{sessions, plural, one {# session} other {# sessions}} · {done, plural, one {# done} other {# done}}{noShows, plural, =0 {} one { · # no-show} other { · # no-shows}}",
+    "note": "The line under the week on the Calendar tab: how many sessions the week has (cancelled ones left out), how many are done, and how many clients didn’t come, left out when none.",
+    "fit": "row"
+  },
+  "tab.daySpoken": {
+    "text": "{today, select, yes {Today, {day, date, long}} other {{day, date, long}}}{sessions, plural, =0 {} one {, # session} other {, # sessions}}",
+    "note": "What screen readers say for each day of the week strip on the Calendar tab: the day, with “Today” before it when it is today ({today} is yes or no), and how many sessions it has, left out when none.",
+    "args": {"today": {"code": ["yes", "no"]}},
+    "fit": "row"
+  },
+  "tab.toMark": {
+    "text": "{count, plural, one {# session to mark} other {# sessions to mark}}",
+    "note": "A row above the day on the Calendar tab, Home and a client’s page: sessions this week that have ended and are still booked. Under it, whose they are. Opens “Sessions to mark”.",
+    "fit": "row"
+  },
+  "tab.today": {
+    "text": "Today",
+    "note": "Button beside the day’s title on the Calendar tab, shown when another day is open: goes back to today.",
+    "fit": "button"
+  },
+  "tab.empty.title": {
+    "text": "Nothing booked",
+    "note": "Shown on the Calendar tab for a day with no sessions.",
+    "fit": "row"
+  },
+  "tab.empty.message": {
+    "text": "A free day.",
+    "note": "Under “Nothing booked” on the Calendar tab.",
+    "fit": "body"
+  },
+  "tab.empty.book": {
+    "text": "Book",
+    "note": "Button under “A free day.” on the Calendar tab: books a session on that day.",
+    "fit": "button"
+  },
+  "tab.asked.line": {
+    "text": "Asked in Voltrix",
+    "note": "Under a client’s name in the day on the Calendar tab: a time the client asked for in Voltrix, waiting for the trainer’s answer. The time is beside it.",
+    "fit": "row"
+  },
+  "tab.asked.lineClash": {
+    "text": "Asked in Voltrix · clashes",
+    "note": "Under a client’s name in the day on the Calendar tab: a time the client asked for in Voltrix that overlaps something already booked.",
+    "fit": "row"
+  },
+  "tab.asked.pill": {
+    "text": "Asked",
+    "note": "A small label on a time a client asked for, in the day on the Calendar tab.",
+    "fit": "chip"
+  },
+  "tab.asked.spoken": {
+    "text": "{name} asks for {range}{clashes, select, yes {, clashes with something else} other {}}. Answer",
+    "note": "What screen readers say for a time a client asked for, in the day on the Calendar tab. {range} is the time asked for (“10:30–11:15”). {clashes} is yes when it overlaps something already booked. Opens the request, to answer it.",
+    "args": {"name": "name", "range": "text", "clashes": {"code": ["yes", "no"]}},
+    "fit": "row"
+  },
+  "row.where": {
+    "text": "{where, select, online {Video call} place {{place}} other {{length}}}",
+    "note": "Under a session in a list (the Calendar tab, Home, a client’s sessions): where it is. {where} is online (a video call in the apps), place (the place the trainer typed, {place}) or length (no place: how long it is, {length}, such as “45 min”).",
+    "args": {"where": {"code": ["online", "place", "length"]}, "place": "text", "length": "text"},
+    "fit": "row"
+  },
+  "row.whereCost": {
+    "text": "{where, select, online {Video call} place {{place}} other {{length}}} · {cost, select, pack {From pack} free {{@format.app.money.free}} other {{price}}}",
+    "note": "Under a session in a list, when its status is shown beside it too: where it is (as in coach.calendar.row.where) and what it costs. {cost} is pack (paid with a pack of sessions), free, or price ({price}, such as “R400”).",
+    "args": {"where": {"code": ["online", "place", "length"]}, "place": "text", "length": "text", "cost": {"code": ["pack", "free", "price"]}, "price": "text"},
+    "fit": "row"
+  },
+  "row.fromPack": {
+    "text": "From pack",
+    "note": "At the end of a session in a list, in place of its price: the session is paid with a pack of sessions.",
+    "fit": "chip"
+  },
+  "row.spoken": {
+    "text": "{day, select, today {Today, } tomorrow {Tomorrow, } date {{on, date, long}, } other {}}{start, time, short} to {end, time, short}, {person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}{repeats, select, yes {, repeats every week} other {}}, {where, select, online {Video call} place {{place}} other {{length}}}{status, select, completed {, {@coach.calendar.status.completed}} noShow {, {@coach.calendar.status.noShow}} cancelled {, {@coach.calendar.status.cancelled}} other {}}{cost, select, pack {, From pack} free {, {@format.app.money.free}} price {, {price}} other {}}",
+    "note": "What screen readers say for a session in a list. {day} is today, tomorrow or date ({on}) in a client’s list of sessions, none elsewhere. Then its time, who it is with ({name}, the client or the title the trainer gave it; {person} is untitled for time with neither), whether it repeats every week, where it is (as in coach.calendar.row.where), its status once it is no longer booked, and what it costs where the list shows prices ({cost}: pack, free, price or none).",
+    "args": {"day": {"code": ["today", "tomorrow", "date", "none"]}, "person": {"code": ["named", "untitled"]}, "name": "text", "repeats": {"code": ["yes", "no"]}, "where": {"code": ["online", "place", "length"]}, "place": "text", "length": "text", "status": {"code": ["scheduled", "completed", "noShow", "cancelled"]}, "cost": {"code": ["pack", "free", "price", "none"]}, "price": "text"},
+    "fit": "long"
+  },
+  "toMark.title": {
+    "text": "Sessions to mark",
+    "note": "Title of the sheet that lists sessions that have ended and are still booked, opened from the Calendar tab, Home and a client’s page.",
+    "fit": "header"
+  },
+  "toMark.explain": {
+    "text": "Mark what happened. Done sessions count towards your earnings.",
+    "note": "At the top of “Sessions to mark”.",
+    "fit": "body"
+  },
+  "toMark.when": {
+    "text": "{start, date, medium} · {start, time, short}",
+    "note": "Under a client’s name in “Sessions to mark”: the session’s day and start.",
+    "fit": "row"
+  },
+  "toMark.whenRange": {
+    "text": "{start, date, medium} · {range}",
+    "note": "Under a client’s name in “Sessions to mark” with large text: the session’s day and its time ({range}, “06:00–06:45”).",
+    "args": {"range": "text"},
+    "fit": "row"
+  },
+  "toMark.done": {
+    "text": "Done",
+    "note": "Button beside a session in “Sessions to mark”: it happened.",
+    "fit": "button"
+  },
+  "toMark.noShow": {
+    "text": "No-show",
+    "note": "Button beside a session in “Sessions to mark”: the client didn’t come.",
+    "fit": "button"
+  },
+  "toMark.doneSpoken": {
+    "text": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}, {start, date, medium} · {range}: done",
+    "note": "What screen readers say for the Done button beside a session in “Sessions to mark”. {name} is the client or the session’s title ({person} is untitled when it has neither); {range} its time (“06:00–06:45”).",
+    "args": {"person": {"code": ["named", "untitled"]}, "name": "text", "range": "text"},
+    "fit": "row"
+  },
+  "toMark.noShowSpoken": {
+    "text": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}, {start, date, medium} · {range}: no-show",
+    "note": "What screen readers say for the No-show button beside a session in “Sessions to mark”, as coach.calendar.toMark.doneSpoken.",
+    "args": {"person": {"code": ["named", "untitled"]}, "name": "text", "range": "text"},
+    "fit": "row"
+  },
+  "toMark.openSpoken": {
+    "text": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}, {start, date, medium} · {range}. Open the session",
+    "note": "What screen readers say for a session’s name in “Sessions to mark”, which opens the session, as coach.calendar.toMark.doneSpoken.",
+    "args": {"person": {"code": ["named", "untitled"]}, "name": "text", "range": "text"},
+    "fit": "row"
+  },
+  "toMark.markedDone": {
+    "text": "Marked as done",
+    "note": "Short note at the bottom of the screen after a session is marked done, with an Undo button.",
+    "fit": "row"
+  },
+  "toMark.markedNoShow": {
+    "text": "Marked as a no-show",
+    "note": "Short note at the bottom of the screen after a session is marked as a no-show (the client didn’t come), with an Undo button.",
+    "fit": "row"
+  },
+  "toMark.undo": {
+    "text": "Undo",
+    "note": "Button in the note after a session is marked: back to booked.",
+    "fit": "button"
+  },
+  "toMark.saveFailed": {
+    "text": "Couldn’t save. Try again.",
+    "note": "Under a session in “Sessions to mark” when marking it failed.",
+    "fit": "body"
+  },
+  "toMark.undoFailed": {
+    "text": "Couldn’t undo. Try again.",
+    "note": "Short note at the bottom of the screen when Undo after marking a session failed.",
+    "fit": "body"
+  },
+  "status.scheduled": {
+    "text": "Booked",
+    "note": "A session’s status: booked and not yet marked. Also a choice in the session page’s status control.",
+    "fit": "chip"
+  },
+  "status.completed": {
+    "text": "Done",
+    "note": "A session’s status: it happened. Also a choice in the session page’s status control and a small label on the session in lists.",
+    "fit": "chip"
+  },
+  "status.cancelled": {
+    "text": "Cancelled",
+    "note": "A session’s status: it was cancelled. Also a choice in the session page’s status control and a small label on the session in lists.",
+    "fit": "chip"
+  },
+  "status.noShow": {
+    "text": "No-show",
+    "note": "A session’s status: the client didn’t come. Also a choice in the session page’s status control and a small label on the session in lists.",
+    "fit": "chip"
+  },
+  "session.untitled": {
+    "text": "Session",
+    "note": "In place of a name for time the trainer booked with no client and no title (a session’s title in lists and on its page, and in reminders).",
+    "fit": "row"
+  },
+  "names.andMore": {
+    "text": "{first}, {second} and {more, plural, one {# more} other {# more}}",
+    "note": "Under “2 sessions to mark” and similar rows, when there are three or more: two of the sessions’ names ({first} and {second}: a client’s name or a session’s title) and how many more. Two names are joined as the language joins a list.",
+    "args": {"first": "text", "second": "text"},
+    "fit": "row"
+  },
+  "reminder.off": {
+    "text": "Off",
+    "note": "The first choice for session reminders in Settings › Notifications: no reminders. The others are how long before a session (“10 min”, “1 hour”).",
+    "fit": "chip"
+  },
+  "reminder.title": {
+    "text": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}} in {lead}",
+    "note": "Title of the notification on the trainer’s phone before a session: who it is with ({name}, the client or the session’s title; {person} is untitled when it has neither) and how soon ({lead}, such as “30 min” or “1 hour”).",
+    "args": {"person": {"code": ["named", "untitled"]}, "name": "text", "lead": "text"},
+    "fit": "row"
+  },
+  "reminder.body": {
+    "text": "Session at {start, time, short}{where, select, online { · Online video call} place { · {place}} other {}}",
+    "note": "Text of the notification on the trainer’s phone before a session: when it starts, and where: a video call in the apps (online), the place the trainer typed ({place}), or nothing when no place is set.",
+    "args": {"where": {"code": ["online", "place", "none"]}, "place": "text"},
+    "fit": "body"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "Button beside a message that something on a calendar or session screen couldn’t be loaded or saved.",
+    "fit": "button"
+  },
+  "client.title": {
+    "text": "Sessions",
+    "note": "Title at the top of the page that lists every session with one client, opened from the client’s page.",
+    "fit": "header"
+  },
+  "client.show.upcoming": {
+    "text": "Upcoming",
+    "note": "A filter chip on a client’s sessions page: only the sessions still to come.",
+    "fit": "chip"
+  },
+  "client.show.completed": {
+    "text": "Done",
+    "note": "A filter chip on a client’s sessions page: only the sessions that happened.",
+    "fit": "chip"
+  },
+  "client.show.noShow": {
+    "text": "No-shows",
+    "note": "A filter chip on a client’s sessions page: only the sessions the client didn’t come to.",
+    "fit": "chip"
+  },
+  "client.show.cancelled": {
+    "text": "Cancelled",
+    "note": "A filter chip on a client’s sessions page: only the cancelled sessions.",
+    "fit": "chip"
+  },
+  "client.show.all": {
+    "text": "All",
+    "note": "The first filter chip on a client’s sessions page: every session.",
+    "fit": "chip"
+  },
+  "client.part.upcoming": {
+    "text": "Upcoming",
+    "note": "Heading over the sessions still to come on a client’s sessions page, above the past ones.",
+    "fit": "row"
+  },
+  "client.part.past": {
+    "text": "Past",
+    "note": "Heading over the sessions that are over on a client’s sessions page, under the upcoming ones.",
+    "fit": "row"
+  },
+  "client.summary": {
+    "text": "{done, plural, one {# done} other {# done}}{noShows, plural, =0 {} one { · # no-show} other { · # no-shows}}{cancelled, plural, =0 {} one { · # cancelled} other { · # cancelled}}",
+    "note": "Under the client’s name on their sessions page: how many of their sessions happened, of all time; then how many they didn’t come to and how many were cancelled, each left out when none.",
+    "fit": "row"
+  },
+  "client.refreshFailed": {
+    "text": "Couldn’t refresh the sessions.",
+    "note": "On a client’s sessions page when loading them again failed; the ones shown are older. With a Try again button.",
+    "fit": "body"
+  },
+  "client.loadFailed": {
+    "text": "The sessions couldn’t be loaded.",
+    "note": "On a client’s sessions page when they couldn’t be loaded at all. With a Try again button.",
+    "fit": "body"
+  },
+  "client.moreFailed": {
+    "text": "Couldn’t load more. Try again.",
+    "note": "Short note at the bottom of the screen when “Show more” on a client’s sessions page failed.",
+    "fit": "body"
+  },
+  "client.showMore": {
+    "text": "Show more",
+    "note": "Button at the end of a client’s sessions: loads older ones.",
+    "fit": "button"
+  },
+  "client.empty.title": {
+    "text": "{show, select, upcoming {No upcoming sessions} completed {No done sessions} noShow {No no-show sessions} cancelled {No cancelled sessions} other {No sessions yet}}",
+    "note": "On a client’s sessions page with nothing to list. {show} is the filter chosen: upcoming, completed (done), noShow, cancelled, or all (no filter).",
+    "args": {"show": {"code": ["upcoming", "completed", "noShow", "cancelled", "all"]}},
+    "fit": "row"
+  },
+  "client.empty.message": {
+    "text": "{person, select, named {Book one with {first}.} other {Sessions show here.}}",
+    "note": "Under “No sessions yet” on a client’s sessions page. {first} is the client’s first name; {person} is none while it hasn’t loaded.",
+    "args": {"person": {"code": ["named", "none"]}, "first": "name"},
+    "fit": "body"
+  },
+  "client.empty.book": {
+    "text": "Book",
+    "note": "Button under “No sessions yet” on a client’s sessions page: books a session with them.",
+    "fit": "button"
+  },
+  "repeat.every": {
+    "text": "Every {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}} at {start, time, short}",
+    "note": "A repeat booking: the same time every week. {weekday} is the day, as a code (mon … sun), so a translation can use the form its sentence needs; {start} the time on the trainer’s clock.",
+    "args": {"weekday": {"code": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}},
+    "fit": "row"
+  },
+  "repeat.stopUnfinished": {
+    "text": "Repeating stopped. {remaining, plural, one {# booked session is still there.} other {# booked sessions are still there.}}",
+    "note": "On a session’s page after Stop repeating: the repeat ended, but its later booked sessions couldn’t be removed. {remaining} is how many are left. A Try again button follows.",
+    "fit": "body"
+  },
+  "book.submit": {
+    "text": "Book session",
+    "note": "The button at the bottom of the booking form.",
+    "fit": "button"
+  },
+  "book.repeatFromGone": {
+    "text": "That session couldn’t be found. It may have been removed.",
+    "note": "On the booking form opened from a session’s “Repeat every week”, when that session can’t be found.",
+    "fit": "body"
+  },
+  "book.repeatBooked": {
+    "text": "{person, select, named {Booked {count, plural, one {# session} other {# sessions}} with {first}, every {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}} at {start, time, short}.} other {Booked {count, plural, one {# session} other {# sessions}} with your client, every {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}} at {start, time, short}.}}",
+    "note": "Short note at the bottom of the screen after booking a client every week. {count} is how many sessions were booked now (the next 12 weeks); {first} the client’s first name ({person} is unknown when it couldn’t be read: then “your client”); {weekday} the day as a code (mon … sun); {start} the time on the trainer’s clock.",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name", "weekday": {"code": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}},
+    "fit": "body"
+  },
+  "book.repeatBookedOwn": {
+    "text": "{person, select, named {Booked {title} every {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}} at {start, time, short}.} other {Booked every {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}} at {start, time, short}.}}",
+    "note": "Short note at the bottom of the screen after booking time for the trainer alone (no client) every week. {title} is what the trainer called it, such as “Admin” ({person} is untitled when it has no title); {weekday} the day as a code (mon … sun); {start} the time on the trainer’s clock.",
+    "args": {"person": {"code": ["named", "untitled"]}, "title": "text", "weekday": {"code": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}},
+    "fit": "body"
+  },
+  "scope.only": {
+    "text": "Only this one",
+    "note": "A choice in the sheet that asks which sessions of a repeat booking to change or remove: only the one open.",
+    "fit": "row"
+  },
+  "scope.later": {
+    "text": "This and later ones",
+    "note": "A choice in the sheet that asks which sessions of a repeat booking to change or remove: the one open and every later one.",
+    "fit": "row"
+  },
+  "scope.clashCheckFailed": {
+    "text": "Couldn’t check the later sessions for clashes.",
+    "note": "Under the choices of the sheet that asks which sessions of a repeat to move, when checking the later ones for clashes failed. With a Try again button.",
+    "fit": "body"
+  },
+  "dayPick.previousMonth": {
+    "text": "Previous month",
+    "note": "What screen readers say for the arrow before the month in the sheet for picking a day.",
+    "fit": "button"
+  },
+  "dayPick.nextMonth": {
+    "text": "Next month",
+    "note": "What screen readers say for the arrow after the month in the sheet for picking a day.",
+    "fit": "button"
+  },
+  "repeat.span": {
+    "text": "From {from, date, dayMonth} · {end, select, until {until {last, date, dayMonth}} other {no end date}}",
+    "note": "Under the title of the sheet of a repeat booking (“Every Tuesday at 07:00”): its first day, and its last day ({end} is until, with the day {last}) or none (no end date).",
+    "args": {"end": {"code": ["until", "none"]}},
+    "fit": "row"
+  },
+  "repeat.startEnd": {
+    "text": "{start, time, short} · {end, select, until {until {last, date, dayMonth}} other {no end date}}",
+    "note": "Under “Repeats” on a session’s page: the time of the repeat booking on the trainer’s clock, and its last day ({end} is until, with the day {last}) or none (no end date).",
+    "args": {"end": {"code": ["until", "none"]}},
+    "fit": "row"
+  },
+  "repeat.changeLater": {
+    "text": "Change this and later…",
+    "note": "A row in the sheet of a repeat booking: opens the form to change this session and every later one of the repeat.",
+    "fit": "row"
+  },
+  "repeat.until.title": {
+    "text": "Until",
+    "note": "A row in the sheet of a repeat booking, and the heading of its choices: when the repeat ends. The last day shows beside it.",
+    "fit": "row"
+  },
+  "repeat.until.none": {
+    "text": "No end date",
+    "note": "A choice for when a repeat booking ends, and what shows beside “Until” when it has none: it goes on, booked 12 weeks ahead.",
+    "fit": "chip"
+  },
+  "repeat.until.weeks": {
+    "text": "{count, plural, one {# week} other {# weeks}}",
+    "note": "A choice for when a repeat booking ends: after this many weeks, counted from its first session.",
+    "fit": "chip"
+  },
+  "repeat.until.pick": {
+    "text": "Pick a day",
+    "note": "A choice for when a repeat booking ends: opens a calendar to pick its last day.",
+    "fit": "chip"
+  },
+  "repeat.until.explain": {
+    "text": "Weeks count from the first session. With no end date, Voltrix keeps booking {weeks, plural, one {# week} other {# weeks}} ahead.",
+    "note": "Under the choices for when a repeat booking ends. {weeks} is how far ahead Voltrix books (12).",
+    "fit": "body"
+  },
+  "repeat.stopFromHere": {
+    "text": "Stop repeating from here",
+    "note": "A red row in the sheet of a repeat booking: ends the repeat before this session and removes the booked sessions from it on (a question comes first).",
+    "fit": "row"
+  },
+  "repeat.back": {
+    "text": "Back",
+    "note": "Button under the Until choices of a repeat booking: back to the sheet’s first view.",
+    "fit": "button"
+  },
+  "repeat.lastDay": {
+    "text": "Last day",
+    "note": "Title of the calendar for picking the last day of a repeat booking.",
+    "fit": "header"
+  },
+  "repeat.removeAsk.title": {
+    "text": "Remove {count, plural, one {# booked session} other {# booked sessions}}?",
+    "note": "Question before ending a repeat booking earlier: its booked sessions after the new last day go.",
+    "fit": "row"
+  },
+  "repeat.removeAsk.body": {
+    "text": "{person, select, named {Booked sessions after {last, date, dayMonth} are removed, and {first} sees the change in Voltrix.} unknown {Booked sessions after {last, date, dayMonth} are removed, and your client sees the change in Voltrix.} other {Booked sessions after {last, date, dayMonth} are removed.}}",
+    "note": "Under “Remove 3 booked sessions?” when ending a repeat booking earlier. {last} is the new last day; {first} the client’s first name. {person} is named, unknown (a client whose name couldn’t be read) or own (time the trainer booked for themselves: nobody else sees it).",
+    "args": {"person": {"code": ["named", "unknown", "own"]}, "first": "name"},
+    "fit": "body"
+  },
+  "repeat.removeAsk.confirm": {
+    "text": "Remove",
+    "note": "The button that confirms removing the booked sessions after a repeat’s new last day.",
+    "fit": "button"
+  },
+  "repeat.endFailed": {
+    "text": "Couldn’t change it. Try again.",
+    "note": "In the sheet of a repeat booking when changing its last day failed.",
+    "fit": "body"
+  },
+  "repeat.ended": {
+    "text": "{end, select, until {Repeat ends {last, date, dayMonth}.} other {The repeat has no end date now.}}{removed, plural, =0 {} one { # session removed.} other { # sessions removed.}}",
+    "note": "Short note at the bottom of the screen after changing when a repeat booking ends: its new last day ({end} is until, with {last}) or none, and how many booked sessions after it were removed, left out when none.",
+    "args": {"end": {"code": ["until", "none"]}},
+    "fit": "body"
+  },
+  "repeat.endedLeft": {
+    "text": "{end, select, until {Repeat ends {last, date, dayMonth}.} other {The repeat has no end date now.}} {remaining, plural, one {# booked session is still there.} other {# booked sessions are still there.}}",
+    "note": "Short note at the bottom of the screen when a repeat booking’s end changed but its later booked sessions couldn’t be removed: the new last day ({end} is until, with {last}) or none, and how many are left. With a Try again button.",
+    "args": {"end": {"code": ["until", "none"]}},
+    "fit": "body"
+  },
+  "session.noShowSpoken": {
+    "text": "No-show: client didn’t show",
+    "note": "What screen readers say for the No-show choice of a session’s status: the client didn’t come.",
+    "fit": "row"
+  },
+  "session.markedToast": {
+    "text": "{status, select, scheduled {Back to booked} completed {Marked as done} noShow {Marked as a no-show} other {Cancelled}}",
+    "note": "Short note at the bottom of the screen after the trainer changes a session’s status. {status} is the new one: scheduled (booked again), completed (done), noShow (the client didn’t come) or cancelled. An Undo button follows.",
+    "args": {"status": {"code": ["scheduled", "completed", "noShow", "cancelled"]}},
+    "fit": "row"
+  },
+  "session.markedNote": {
+    "text": "{status, select, completed {Marked done {at, date, medium}, {at, time, short}} noShow {Marked as a no-show {at, date, medium}, {at, time, short}} other {Cancelled {at, date, medium}, {at, time, short}}}",
+    "note": "Under a session’s status: when the trainer marked it. {status} is completed (done), noShow (the client didn’t come) or cancelled; {at} the day and time they did.",
+    "args": {"status": {"code": ["completed", "noShow", "cancelled"]}},
+    "fit": "body"
+  },
+  "session.noShowAgain": {
+    "text": "{person, select, named {Marked as a no-show. {count, plural, one {{first} has # in the last 30 days.} other {{first} has # in the last 30 days.}}} other {Marked as a no-show. {count, plural, one {They have # in the last 30 days.} other {They have # in the last 30 days.}}}}",
+    "note": "Short note at the bottom of the screen after marking a client’s second (or later) no-show in 30 days. {count} is how many no-shows they have in the last 30 days, this one included (2 or more). {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “they”).",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "body"
+  },
+  "session.notFound": {
+    "text": "This session could not be found.",
+    "note": "On a session’s page when the session doesn’t exist any more (it was removed), under “Session not found”.",
+    "fit": "body"
+  },
+  "session.missing.title": {
+    "text": "Session not found",
+    "note": "Title of a session’s page when it can’t be shown: it was removed, or reading it failed.",
+    "fit": "header"
+  },
+  "session.missing.back": {
+    "text": "Back to calendar",
+    "note": "Button on a session’s page that can’t be shown: back to the calendar.",
+    "fit": "button"
+  },
+  "session.undo": {
+    "text": "Undo",
+    "note": "Button in the note at the bottom of the screen after a session’s status changed: puts the status back.",
+    "fit": "button"
+  },
+  "session.deleteAsk.title": {
+    "text": "Delete session?",
+    "note": "Question before deleting a session.",
+    "fit": "row"
+  },
+  "session.deleteAsk.body": {
+    "text": "It will be removed from your calendar.",
+    "note": "Under “Delete session?”.",
+    "fit": "body"
+  },
+  "session.deleteAsk.confirm": {
+    "text": "Delete",
+    "note": "The button that confirms deleting a session.",
+    "fit": "button"
+  },
+  "session.later": {
+    "text": "{booked, select, counted {{count, plural, one {# booked session} other {# booked sessions}} from {from, date, dayMonth}} other {Booked sessions from {from, date, dayMonth}}}{clashes, plural, =0 {} one { · # clash with something else} other { · # clash with something else}}",
+    "note": "Under “This and later ones” when changing or removing sessions of a repeat booking. {count} is how many booked sessions that is ({booked} is unknown when they couldn’t be counted); {from} this session’s day; {clashes} on how many days the moved sessions would clash with other bookings (left out when none).",
+    "args": {"booked": {"code": ["counted", "unknown"]}},
+    "fit": "row"
+  },
+  "session.updated": {
+    "text": "Session updated",
+    "note": "Short note at the bottom of the screen after saving changes to one session.",
+    "fit": "row"
+  },
+  "session.moved": {
+    "text": "Moved {count, plural, one {# session} other {# sessions}}.",
+    "note": "Short note at the bottom of the screen after moving a session and the later ones of its repeat booking. {count} is how many moved.",
+    "fit": "row"
+  },
+  "session.moveFailed": {
+    "text": "Couldn’t move them. Try again.",
+    "note": "On a session’s page when moving it and the later sessions of its repeat booking failed.",
+    "fit": "body"
+  },
+  "session.stopAsk.title": {
+    "text": "{person, select, named {Stop {first}’s repeat booking?} other {Stop this repeat booking?}}",
+    "note": "Question before stopping a repeat booking from this session on. {first} is the client’s first name; {person} is unknown when it couldn’t be read. Time the trainer booked for themselves is unknown too.",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "row"
+  },
+  "session.stopAsk.body": {
+    "text": "{person, select, named {Booked sessions from {from, date, long} are removed, and {first} sees the change in Voltrix. Earlier sessions stay.} other {Booked times from {from, date, long} are removed. Earlier ones stay.}}",
+    "note": "Under “Stop Sam’s repeat booking?”. {from} is this session’s day; {first} the client’s first name. {person} is unknown for a client whose name couldn’t be read and for time the trainer booked for themselves.",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "body"
+  },
+  "session.stopAsk.confirm": {
+    "text": "Stop repeating",
+    "note": "The button that confirms stopping a repeat booking.",
+    "fit": "button"
+  },
+  "session.stopped": {
+    "text": "Stopped repeating. {count, plural, one {# session} other {# sessions}} removed.",
+    "note": "Short note at the bottom of the screen after stopping a repeat booking. {count} is how many booked sessions were removed.",
+    "fit": "row"
+  },
+  "session.stopFailed": {
+    "text": "Couldn’t stop it. Try again.",
+    "note": "On a session’s page when stopping its repeat booking failed.",
+    "fit": "body"
+  },
+  "session.timeLength": {
+    "text": "{range}  <length>{length}</length>",
+    "note": "The time of a session at the top of its page (“06:00–07:00”), then its length (“60 min”) in smaller grey type: <length> marks it. The two spaces keep them apart.",
+    "args": {"range": "text", "length": "text"},
+    "fit": "row"
+  },
+  "session.videoCall": {
+    "text": "Video call",
+    "note": "Where a session is, when it is online: a video call in Voltrix.",
+    "fit": "row"
+  },
+  "session.noPlace": {
+    "text": "No place set",
+    "note": "Where a session is, when the trainer gave it no place.",
+    "fit": "row"
+  },
+  "session.markLater.client": {
+    "text": "You can mark it done or as a no-show once it has started.",
+    "note": "Under the status of a client’s session that hasn’t started yet.",
+    "fit": "body"
+  },
+  "session.markLater.own": {
+    "text": "You can mark it done once it has started.",
+    "note": "Under the status of time the trainer booked for themselves that hasn’t started yet.",
+    "fit": "body"
+  },
+  "session.cancelledBy": {
+    "text": "{person, select, named {Cancelled by {first} in Voltrix on {at, date, medium} at {at, time, short}} other {Cancelled by the client in Voltrix on {at, date, medium} at {at, time, short}}}",
+    "note": "Under the status of a session the client cancelled in their app. {at} is when. {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “the client”).",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "body"
+  },
+  "session.edit": {
+    "text": "Edit",
+    "note": "Button at the top of a session’s page: opens the form to change it.",
+    "fit": "button"
+  },
+  "session.editSpoken": {
+    "text": "Edit session",
+    "note": "What screen readers say for the Edit button at the top of a session’s page.",
+    "fit": "button"
+  },
+  "session.message": {
+    "text": "Message",
+    "note": "Button on a session’s page: opens the chat with its client.",
+    "fit": "button"
+  },
+  "session.messageSpoken": {
+    "text": "Message {name}",
+    "note": "What screen readers say for the Message button on a session’s page. {name} is the client’s name.",
+    "args": {"name": "name"},
+    "fit": "row"
+  },
+  "session.bookAgain": {
+    "text": "Book again",
+    "note": "Button on a session’s page: opens the booking form for the same client, a week later at the same time.",
+    "fit": "button"
+  },
+  "session.bookAgainSpoken": {
+    "text": "Book {name} again next {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}}",
+    "note": "What screen readers say for the “Book again” button. {name} is the client’s name; {weekday} the day a week after this session, as a code (mon … sun).",
+    "args": {"name": "name", "weekday": {"code": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}},
+    "fit": "row"
+  },
+  "session.repeatWeekly": {
+    "text": "Repeat every week",
+    "note": "Button on a session’s page: opens the booking form to book this client at this time every week.",
+    "fit": "button"
+  },
+  "session.status": {
+    "text": "Status",
+    "note": "Heading over the status of a session (booked, done, no-show or cancelled).",
+    "fit": "header"
+  },
+  "session.paidCancelled": {
+    "text": "Paid sessions stay paid when cancelled. Mark it as not paid if you refunded it.",
+    "note": "Under the status of a cancelled session that was paid for.",
+    "fit": "body"
+  },
+  "session.client": {
+    "text": "Client",
+    "note": "Under the client’s name in a row of a session’s page.",
+    "fit": "row"
+  },
+  "session.clientSpoken": {
+    "text": "{name}. Open their page",
+    "note": "What screen readers say for the client’s row on a session’s page. {name} is the client’s name.",
+    "args": {"name": "name"},
+    "fit": "row"
+  },
+  "session.price.title": {
+    "text": "Price",
+    "note": "A row on a session’s page: what the session costs. The price shows beside it.",
+    "fit": "row"
+  },
+  "session.price.backOnPack": {
+    "text": "{person, select, named {Place back on {first}’s pack} other {Place back on the client’s pack}}",
+    "note": "Under “Price” on a cancelled session that was on a pack of sessions: its place goes back to the pack. {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “the client”).",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "row"
+  },
+  "session.price.notCharged": {
+    "text": "Not charged",
+    "note": "Beside “Price” on a cancelled session that was on a pack of sessions.",
+    "fit": "chip"
+  },
+  "session.price.fromPack": {
+    "text": "{person, select, named {From {first}’s pack} other {From the client’s pack}}",
+    "note": "Under “Price” on a session that is on a pack of sessions: its price is its share of the pack. {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “the client”).",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "row"
+  },
+  "session.price.none": {
+    "text": "No price",
+    "note": "Beside “Price” on a session that has no price.",
+    "fit": "chip"
+  },
+  "session.price.spoken": {
+    "text": "{pack, select, named {{cost, select, price {Price: {price}, from {first}’s pack. Change} free {Price: {@format.app.money.free}, from {first}’s pack. Change} other {Price: no price, from {first}’s pack. Change}}} unknown {{cost, select, price {Price: {price}, from the client’s pack. Change} free {Price: {@format.app.money.free}, from the client’s pack. Change} other {Price: no price, from the client’s pack. Change}}} other {{cost, select, price {Price: {price}. Change} free {Price: {@format.app.money.free}. Change} other {Price: no price. Change}}}}",
+    "note": "What screen readers say for the Price row of a session’s page. {cost} is price (with {price}, an amount with its currency), free or none; {pack} is named or unknown when the session is on the client’s pack ({first} is their first name; unknown when it couldn’t be read), else none.",
+    "args": {"pack": {"code": ["named", "unknown", "none"]}, "cost": {"code": ["price", "free", "none"]}, "price": "text", "first": "name"},
+    "fit": "long"
+  },
+  "session.payment.title": {
+    "text": "Payment",
+    "note": "A row on a session’s page: whether the client paid for it.",
+    "fit": "row"
+  },
+  "session.payment.paidOn": {
+    "text": "{method, select, cash {Cash · {paid, date, dayMonth}} eft {EFT · {paid, date, dayMonth}} card {Card · {paid, date, dayMonth}} otherWay {Other · {paid, date, dayMonth}} other {{paid, date, dayMonth}}}",
+    "note": "Under “Payment” on a session that was paid: how (cash, eft a bank transfer, card, otherWay some other way, or none when not said) and the day.",
+    "args": {"method": {"code": ["cash", "eft", "card", "otherWay", "none"]}},
+    "fit": "row"
+  },
+  "session.payment.paid": {
+    "text": "Paid",
+    "note": "Beside “Payment” on a session that was paid.",
+    "fit": "chip"
+  },
+  "session.payment.notPaid": {
+    "text": "Not paid",
+    "note": "Under “Payment” on a session that wasn’t paid yet.",
+    "fit": "row"
+  },
+  "session.payment.markPaid": {
+    "text": "Mark paid",
+    "note": "Button beside “Payment” on a session that wasn’t paid yet: opens the sheet to say how it was paid.",
+    "fit": "button"
+  },
+  "session.payment.pack": {
+    "text": "{state, select, paid {With the pack · paid {paid, date, dayMonth}} unpaid {With the pack · not paid yet} other {With the pack}}",
+    "note": "Under “Payment” on a session that is on a pack of sessions: the pack is paid for as a whole. {state} is paid (on the day {paid}), unpaid, or unknown when the pack couldn’t be read.",
+    "args": {"state": {"code": ["paid", "unpaid", "unknown"]}},
+    "fit": "row"
+  },
+  "session.repeats": {
+    "text": "Repeats",
+    "note": "A row on a session’s page that is part of a repeat booking: opens its sheet.",
+    "fit": "row"
+  },
+  "session.repeatsEvery": {
+    "text": "Every {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}}",
+    "note": "Beside “Repeats” on a session’s page: the day of the week the repeat booking is on. {weekday} is the day as a code (mon … sun).",
+    "args": {"weekday": {"code": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}},
+    "fit": "chip"
+  },
+  "session.bookedBy.title": {
+    "text": "Booked by",
+    "note": "A row on a session’s page when the client booked it themselves in their app.",
+    "fit": "row"
+  },
+  "session.bookedBy.line": {
+    "text": "{person, select, named {{age, select, now {{first}, in Voltrix · {@format.app.ago.justNow}} recent {{first}, in Voltrix · {when, relative}} old {{first}, in Voltrix · on {when, date, dayMonthShort}} other {{first}, in Voltrix}}} other {{age, select, now {the client, in Voltrix · {@format.app.ago.justNow}} recent {the client, in Voltrix · {when, relative}} old {the client, in Voltrix · on {when, date, dayMonthShort}} other {the client, in Voltrix}}}}",
+    "note": "Under “Booked by”: the client booked it in their app, and when. {age} is now (under a minute ago), recent ({when} as “5 min ago”, “yesterday”), old (more than a week ago: the day) or unknown (no time). {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “the client”).",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name", "age": {"code": ["now", "recent", "old", "unknown"]}},
+    "fit": "row"
+  },
+  "session.clientNote.title": {
+    "text": "{person, select, named {{first}’s note} other {the client’s note}}",
+    "note": "A row on a session’s page with the note the client left when they booked. {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “the client”).",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "row"
+  },
+  "session.clientNote.quote": {
+    "text": "“{note}”",
+    "note": "The client’s note under “Sam’s note”, in quotation marks: use the ones your language uses.",
+    "args": {"note": "text"},
+    "fit": "body"
+  },
+  "session.notes": {
+    "text": "Notes",
+    "note": "Heading over the trainer’s own notes on a session.",
+    "fit": "header"
+  },
+  "session.delete": {
+    "text": "Delete session",
+    "note": "A red row at the bottom of a session’s page: deletes it (a question comes first).",
+    "fit": "row"
+  },
+  "session.deleting": {
+    "text": "Deleting…",
+    "note": "The Delete session row while the session is being deleted.",
+    "fit": "row"
+  },
+  "session.priceSheet": {
+    "text": "Session price",
+    "note": "Title of the sheet for changing a session’s price.",
+    "fit": "header"
+  },
+  "session.saved": {
+    "text": "Saved",
+    "note": "Short note at the bottom of the screen after a session’s price was saved.",
+    "fit": "chip"
+  },
+  "session.packOn": {
+    "text": "{person, select, named {On {first}’s pack.} other {On the client’s pack.}}",
+    "note": "Short note at the bottom of the screen after putting a session on the client’s pack of sessions. {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “the client”).",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "row"
+  },
+  "session.packOff": {
+    "text": "{cost, select, price {Off the pack. Priced {price}.} free {Off the pack. Priced {@format.app.money.free}.} other {Off the pack. Priced with no price.}}",
+    "note": "Short note at the bottom of the screen after taking a session off the client’s pack of sessions: it is now priced as a booking on its own. {cost} is price (with {price}, an amount with its currency), free or none.",
+    "args": {"cost": {"code": ["price", "free", "none"]}, "price": "text"},
+    "fit": "body"
+  },
+  "session.scope.remove": {
+    "text": "Remove which sessions?",
+    "note": "Title of the sheet that asks which sessions of a repeat booking to remove.",
+    "fit": "header"
+  },
+  "session.scope.change": {
+    "text": "Change which sessions?",
+    "note": "Title of the sheet that asks which sessions of a repeat booking to change.",
+    "fit": "header"
+  },
+  "session.editSheet.later": {
+    "text": "Change this and later",
+    "note": "Title of the form for changing a session and the later ones of its repeat booking.",
+    "fit": "header"
+  },
+  "session.editSheet.title": {
+    "text": "Edit session",
+    "note": "Title of the form for changing a session.",
+    "fit": "header"
+  },
+  "session.editSheet.submitLater": {
+    "text": "Move this and later",
+    "note": "The button at the bottom of the form for changing a session and the later ones of its repeat booking.",
+    "fit": "button"
+  },
+  "session.editSheet.submit": {
+    "text": "Save changes",
+    "note": "The button at the bottom of the form for changing a session.",
+    "fit": "button"
+  },
+  "session.price.saveFailed": {
+    "text": "Couldn’t save. Try again.",
+    "note": "In the sheet for a session’s price when saving it failed.",
+    "fit": "body"
+  },
+  "session.price.changeFailed": {
+    "text": "Couldn’t change it. Try again.",
+    "note": "In the sheet for a session’s price when putting it on the pack, or taking it off, failed.",
+    "fit": "body"
+  },
+  "session.price.field": {
+    "text": "Price",
+    "note": "Label of the price field in the sheet for a session’s price.",
+    "fit": "row"
+  },
+  "session.price.placeholder": {
+    "text": "No price",
+    "note": "Placeholder of the empty price field in the sheet for a session’s price: a session can have none.",
+    "fit": "row"
+  },
+  "session.price.use": {
+    "text": "{whose, select, named {Use {first}’s price ({price})} unknown {Use the client’s price ({price})} other {Use your usual price ({price})}}",
+    "note": "A link in the sheet for a session’s price: puts this price in the field. {whose} is named (the client’s own price; {first} is their first name), unknown (the client’s own price, their name couldn’t be read) or usual (the trainer’s usual price). {price} is an amount with its currency.",
+    "args": {"whose": {"code": ["named", "unknown", "usual"]}, "first": "name", "price": "text"},
+    "fit": "row"
+  },
+  "session.price.packShare": {
+    "text": "This is the session’s share of the pack. A typed price takes this session off the pack.",
+    "note": "Under the price field of a session on a pack of sessions.",
+    "fit": "body"
+  },
+  "session.price.earnings": {
+    "text": "Earnings count this price once the session is marked done.",
+    "note": "Under the price field of a session not on a pack.",
+    "fit": "body"
+  },
+  "session.price.save": {
+    "text": "Save",
+    "note": "Button in the sheet for a session’s price: saves the price.",
+    "fit": "button"
+  },
+  "session.price.offPack": {
+    "text": "Take off the pack",
+    "note": "Button in the sheet for a session’s price: takes the session off the client’s pack of sessions.",
+    "fit": "button"
+  },
+  "session.price.usePack": {
+    "text": "{person, select, named {Use {first}’s pack} other {Use the client’s pack}}",
+    "note": "Button in the sheet for a session’s price: puts the session on the client’s pack of sessions. {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “the client”).",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "button"
+  },
+  "form.currentClient": {
+    "text": "Current client",
+    "note": "In the booking form, in place of the client’s name when the session’s client is paused or archived (not in the list of active clients).",
+    "fit": "row"
+  },
+  "form.price.fromPack": {
+    "text": "{person, select, named {From {first}’s pack} other {From their pack}}",
+    "note": "Placeholder of the empty price field in the booking form when the session will use the client’s pack of sessions. {first} is the client’s first name ({person} is unknown when it couldn’t be read).",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "row"
+  },
+  "form.price.none": {
+    "text": "No price",
+    "note": "Placeholder of the empty price field when changing a session: it has no price.",
+    "fit": "row"
+  },
+  "form.price.theirs": {
+    "text": "{cost, select, free {{@format.app.money.free} · {first}’s price} other {{amount} · {first}’s price}}",
+    "note": "Placeholder of the empty price field in the booking form: the client’s own price is used unless one is typed. {amount} is the price as the field shows it, without the currency (“400”); {cost} is free when it is 0. {first} is the client’s first name.",
+    "args": {"cost": {"code": ["free", "amount"]}, "amount": "text", "first": "name"},
+    "fit": "row"
+  },
+  "form.price.usual": {
+    "text": "{cost, select, free {{@format.app.money.free} · your usual price} other {{amount} · your usual price}}",
+    "note": "Placeholder of the empty price field in the booking form: the trainer’s usual price is used unless one is typed. {amount} is the price as the field shows it, without the currency (“400”); {cost} is free when it is 0.",
+    "args": {"cost": {"code": ["free", "amount"]}, "amount": "text"},
+    "fit": "row"
+  },
+  "form.price.noneSet": {
+    "text": "No price set",
+    "note": "Placeholder of the empty price field in the booking form when neither the client nor the trainer has a price.",
+    "fit": "row"
+  },
+  "form.price.label": {
+    "text": "Price",
+    "note": "Label of the price field in the booking form.",
+    "fit": "row"
+  },
+  "form.price.setUsual": {
+    "text": "Set your usual price",
+    "note": "Link under the price field of the booking form when the trainer has no usual price: opens the setting.",
+    "fit": "row"
+  },
+  "form.error.client": {
+    "text": "Choose a client, or block time without one.",
+    "note": "Under the booking form when Book was pressed with no client chosen.",
+    "fit": "body"
+  },
+  "form.error.title": {
+    "text": "Give this time a name, like “Group class”.",
+    "note": "Under the booking form when time without a client was booked with no name.",
+    "fit": "body"
+  },
+  "form.error.time": {
+    "text": "Pick a start time.",
+    "note": "Under the booking form when Book was pressed with no start time.",
+    "fit": "body"
+  },
+  "form.error.lastDay": {
+    "text": "Pick the last day of the repeat.",
+    "note": "Under the booking form when “Pick a day” was chosen for when a repeat ends, but no day was picked.",
+    "fit": "body"
+  },
+  "form.error.checking": {
+    "text": "Checking for clashes. Try again in a moment.",
+    "note": "Under the booking form when Book was pressed while the weeks of a repeat were still being checked for clashes.",
+    "fit": "body"
+  },
+  "form.error.allClash": {
+    "text": "Every week clashes with something else. Pick another time, or book them anyway.",
+    "note": "Under the booking form when every week of a repeat clashes with another booking, so none would be booked.",
+    "fit": "body"
+  },
+  "form.book.sessions": {
+    "text": "Book sessions",
+    "note": "The button at the bottom of the booking form for a repeat, before it is known how many sessions it books.",
+    "fit": "button"
+  },
+  "form.book.count": {
+    "text": "{count, plural, one {Book # session} other {Book # sessions}}",
+    "note": "The button at the bottom of the booking form for a repeat. {count} is how many sessions it books now (the next 12 weeks, less skipped ones).",
+    "fit": "button"
+  },
+  "form.pack.split": {
+    "text": "{person, select, named {{remaining, plural, one {{cost, select, price {The first # use {first}’s pack, then {price} each.{ends, select, yes { {first}’s pack ends {endsOn, date, dayMonth}.} other {}}} free {The first # use {first}’s pack, then free.{ends, select, yes { {first}’s pack ends {endsOn, date, dayMonth}.} other {}}} other {The first # use {first}’s pack, then no price.{ends, select, yes { {first}’s pack ends {endsOn, date, dayMonth}.} other {}}}}} other {{cost, select, price {The first # use {first}’s pack, then {price} each.{ends, select, yes { {first}’s pack ends {endsOn, date, dayMonth}.} other {}}} free {The first # use {first}’s pack, then free.{ends, select, yes { {first}’s pack ends {endsOn, date, dayMonth}.} other {}}} other {The first # use {first}’s pack, then no price.{ends, select, yes { {first}’s pack ends {endsOn, date, dayMonth}.} other {}}}}}}} other {{remaining, plural, one {{cost, select, price {The first # use their pack, then {price} each.{ends, select, yes { Their pack ends {endsOn, date, dayMonth}.} other {}}} free {The first # use their pack, then free.{ends, select, yes { Their pack ends {endsOn, date, dayMonth}.} other {}}} other {The first # use their pack, then no price.{ends, select, yes { Their pack ends {endsOn, date, dayMonth}.} other {}}}}} other {{cost, select, price {The first # use their pack, then {price} each.{ends, select, yes { Their pack ends {endsOn, date, dayMonth}.} other {}}} free {The first # use their pack, then free.{ends, select, yes { Their pack ends {endsOn, date, dayMonth}.} other {}}} other {The first # use their pack, then no price.{ends, select, yes { Their pack ends {endsOn, date, dayMonth}.} other {}}}}}}}}",
+    "note": "Under the price field when booking a repeat that books more sessions than the client’s pack has left. {remaining} is how many the pack has left; after those, each costs {price} (with its currency) when {cost} is price, nothing when free, or has no price when none. {first} is the client’s first name ({person} is unknown when it couldn’t be read: then “their pack”). The last sentence shows only when {ends} is yes: a repeat runs past the pack’s last day, {endsOn}.",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name", "cost": {"code": ["price", "free", "none"]}, "price": "text", "ends": {"code": ["yes", "no"]}},
+    "fit": "body"
+  },
+  "form.pack.uses": {
+    "text": "{person, select, named {{remaining, plural, one {{repeat, select, yes {Uses {first}’s pack: # of {total, number} left. Type a price to charge these sessions on their own.{ends, select, yes { {first}’s pack ends {endsOn, date, dayMonth}.} other {}}} other {Uses {first}’s pack: # of {total, number} left. Type a price to charge this session on its own.{ends, select, yes { {first}’s pack ends {endsOn, date, dayMonth}.} other {}}}}} other {{repeat, select, yes {Uses {first}’s pack: # of {total, number} left. Type a price to charge these sessions on their own.{ends, select, yes { {first}’s pack ends {endsOn, date, dayMonth}.} other {}}} other {Uses {first}’s pack: # of {total, number} left. Type a price to charge this session on its own.{ends, select, yes { {first}’s pack ends {endsOn, date, dayMonth}.} other {}}}}}}} other {{remaining, plural, one {{repeat, select, yes {Uses their pack: # of {total, number} left. Type a price to charge these sessions on their own.{ends, select, yes { Their pack ends {endsOn, date, dayMonth}.} other {}}} other {Uses their pack: # of {total, number} left. Type a price to charge this session on its own.{ends, select, yes { Their pack ends {endsOn, date, dayMonth}.} other {}}}}} other {{repeat, select, yes {Uses their pack: # of {total, number} left. Type a price to charge these sessions on their own.{ends, select, yes { Their pack ends {endsOn, date, dayMonth}.} other {}}} other {Uses their pack: # of {total, number} left. Type a price to charge this session on its own.{ends, select, yes { Their pack ends {endsOn, date, dayMonth}.} other {}}}}}}}}",
+    "note": "Under the price field when the booking will use the client’s pack of sessions. {remaining} and {total} are the sessions the pack has left and had in all. {repeat} is yes when booking every week (then “these sessions”). {first} is the client’s first name ({person} is unknown when it couldn’t be read: then “their pack”). The last sentence shows only when {ends} is yes: a repeat runs past the pack’s last day, {endsOn}.",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name", "repeat": {"code": ["yes", "no"]}, "ends": {"code": ["yes", "no"]}},
+    "fit": "body"
+  },
+  "form.pack.failed": {
+    "text": "{person, select, named {Couldn’t check {first}’s packs. If one has sessions left, it’s used unless you type a price.} other {Couldn’t check their packs. If one has sessions left, it’s used unless you type a price.}}",
+    "note": "Under the price field of the booking form when the client’s packs of sessions couldn’t be read. With a Try again button. {first} is the client’s first name ({person} is unknown when it couldn’t be read).",
+    "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
+    "fit": "body"
+  },
+  "form.until.day": {
+    "text": "Until {until, date, dayMonth}",
+    "note": "Beside “Until” in the booking form: the last day of the repeat.",
+    "fit": "row"
+  },
+  "form.until.dayCount": {
+    "text": "Until {until, date, dayMonth} · {count, plural, one {# session} other {# sessions}}",
+    "note": "Beside “Until” in the booking form: the last day of the repeat, and how many sessions it books.",
+    "fit": "row"
+  },
+  "form.until.explain": {
+    "text": "With no end date, Voltrix keeps booking {weeks, plural, one {# week} other {# weeks}} ahead until you stop it.",
+    "note": "In the sheet of choices for when a repeat ends, in the booking form. {weeks} is how far ahead Voltrix books (12).",
+    "fit": "body"
+  },
+  "form.repeat.title": {
+    "text": "Repeat every week",
+    "note": "A row with a switch in the booking form: books the same time every week.",
+    "fit": "row"
+  },
+  "form.repeat.pickTime": {
+    "text": "Pick a start time",
+    "note": "Under “Repeat every week” in the booking form before a start time is picked.",
+    "fit": "row"
+  },
+  "form.repeat.from": {
+    "text": "Every {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}} at {start, time, short} from {from, date, dayMonthShort}.{end, select, none { Voltrix books {weeks, plural, one {# week} other {# weeks}} ahead and keeps adding weeks.} other {}}",
+    "note": "Under the repeat in the booking form: the day and time of every week, and the first day. {weekday} is the day as a code (mon … sun); {start} the time on the trainer’s clock. The last sentence shows when the repeat has no end date ({end} is none); {weeks} is how far ahead Voltrix books (12).",
+    "args": {"weekday": {"code": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}, "end": {"code": ["none", "until"]}},
+    "fit": "body"
+  },
+  "form.repeat.pickTimeWeeks": {
+    "text": "Pick a start time to see the weeks.",
+    "note": "Under the repeat in the booking form before a start time is picked.",
+    "fit": "body"
+  },
+  "form.repeat.zone": {
+    "text": "Repeats stay at {start, time, short} {city} time.",
+    "note": "Under the repeat in the booking form when the phone is in another time zone than the trainer’s. {start} is the time on the trainer’s clock; {city} names their time zone (“Johannesburg”).",
+    "args": {"city": "name"},
+    "fit": "body"
+  },
+  "form.clash.show": {
+    "text": "Show",
+    "note": "Button on the notice about weeks of a repeat that clash with other bookings: shows them.",
+    "fit": "button"
+  },
+  "form.clash.hide": {
+    "text": "Hide",
+    "note": "Button on the notice about weeks of a repeat that clash with other bookings: hides the list again.",
+    "fit": "button"
+  },
+  "form.clash.skipped": {
+    "text": "{count, plural, one {# week clashes with something else. It’ll be skipped.} other {# weeks clash with something else. They’ll be skipped.}}",
+    "note": "Notice in the booking form: weeks of the repeat that clash with other bookings, which won’t be booked.",
+    "fit": "body"
+  },
+  "form.clash.doubleBooked": {
+    "text": "{count, plural, one {# week will be double-booked.} other {# weeks will be double-booked.}}",
+    "note": "Notice in the booking form after “Book them anyway”: weeks of the repeat that clash with other bookings are booked too.",
+    "fit": "body"
+  },
+  "form.clash.row": {
+    "text": "{at, date, medium} · {at, time, short} · {person, select, named {{name}} other {{@coach.calendar.session.untitled}}}",
+    "note": "A booking that clashes with a week of the repeat, in the booking form: its day and time, and who it is with ({name}, a client’s name or the title of the trainer’s own time; untitled when it has neither).",
+    "args": {"person": {"code": ["named", "untitled"]}, "name": "name"},
+    "fit": "row"
+  },
+  "form.clash.skip": {
+    "text": "Skip them instead",
+    "note": "Link in the booking form after “Book them anyway”: the clashing weeks are skipped again.",
+    "fit": "row"
+  },
+  "form.clash.anyway": {
+    "text": "Book them anyway",
+    "note": "Link in the booking form: books the weeks that clash with other bookings too.",
+    "fit": "row"
+  },
+  "form.clash.failed": {
+    "text": "Couldn’t check for clashes, so these can’t be booked yet.",
+    "note": "Notice in the booking form when the weeks of a repeat couldn’t be checked for clashes. With a Try again button.",
+    "fit": "body"
+  },
+  "form.clash.none": {
+    "text": "No clashes in the next {weeks, plural, one {# week} other {# weeks}}.",
+    "note": "Under the repeat in the booking form when no week clashes with another booking. {weeks} is how far ahead Voltrix books (12).",
+    "fit": "body"
+  },
+  "form.clash.checking": {
+    "text": "Checking the next {weeks, plural, one {# week} other {# weeks}}…",
+    "note": "Under the repeat in the booking form while its weeks are checked for clashes. {weeks} is how far ahead Voltrix books (12).",
+    "fit": "body"
+  },
+  "form.client.label": {
+    "text": "Client",
+    "note": "Label over the client chooser in the booking form.",
+    "fit": "row"
+  },
+  "form.client.spoken": {
+    "text": "{state, select, none {Client: no client, blocked time. Change} named {Client: {name}. Change} current {Client: {@coach.calendar.form.currentClient}. Change} loading {Client: loading. Change} other {Choose a client}}",
+    "note": "What screen readers say for the client chooser in the booking form. {state} is none (time without a client), named ({name} is the client), current (a paused or archived client), loading, or empty (nobody chosen yet).",
+    "args": {"state": {"code": ["none", "named", "current", "loading", "empty"]}, "name": "name"},
+    "fit": "row"
+  },
+  "form.client.none": {
+    "text": "No client (block time)",
+    "note": "In the booking form and its client list: time the trainer books for themselves, with no client.",
+    "fit": "row"
+  },
+  "form.client.choose": {
+    "text": "Choose a client",
+    "note": "The client chooser in the booking form before anyone is chosen.",
+    "fit": "row"
+  },
+  "form.client.loadFailed": {
+    "text": "Your clients couldn’t be loaded.",
+    "note": "Notice in the booking form when the list of clients couldn’t be read. With a Try again button.",
+    "fit": "body"
+  },
+  "form.client.noneActive": {
+    "text": "You have no active clients yet. Add one first, or block time without a client.",
+    "note": "Under the client chooser in the booking form when the trainer has no active clients.",
+    "fit": "body"
+  },
+  "form.title.label": {
+    "text": "What is it?",
+    "note": "Label of the name field for time the trainer books without a client.",
+    "fit": "row"
+  },
+  "form.title.placeholder": {
+    "text": "For example: Group class",
+    "note": "Placeholder of the name field for time the trainer books without a client.",
+    "fit": "row"
+  },
+  "form.day.label": {
+    "text": "Day",
+    "note": "Label over the day in the booking form.",
+    "fit": "row"
+  },
+  "form.day.previous": {
+    "text": "Previous day",
+    "note": "What screen readers say for the arrow before the day in the booking form.",
+    "fit": "button"
+  },
+  "form.day.next": {
+    "text": "Next day",
+    "note": "What screen readers say for the arrow after the day in the booking form.",
+    "fit": "button"
+  },
+  "form.time.label": {
+    "text": "Start time",
+    "note": "Label over the start times in the booking form.",
+    "fit": "row"
+  },
+  "form.time.taken": {
+    "text": "{at, time, short}, overlaps another booking",
+    "note": "What screen readers say for a start time in the booking form that clashes with another booking that day.",
+    "fit": "row"
+  },
+  "form.overlap": {
+    "text": "{person, select, named {This overlaps with {name} at {at, time, short}.} other {This overlaps with {@coach.calendar.session.untitled} at {at, time, short}.}}",
+    "note": "Notice in the booking form when the time picked clashes with another booking. {name} is that booking’s client or title (untitled when it has neither); {at} its start time.",
+    "args": {"person": {"code": ["named", "untitled"]}, "name": "name"},
+    "fit": "body"
+  },
+  "form.dayFailed": {
+    "text": "This day’s bookings couldn’t be checked, so a clash won’t show.",
+    "note": "Notice in the booking form when the day’s other bookings couldn’t be read. With a Try again button.",
+    "fit": "body"
+  },
+  "form.length.label": {
+    "text": "Length",
+    "note": "Label over the lengths of a session in the booking form (30 min, 1 hour…).",
+    "fit": "row"
+  },
+  "form.online": {
+    "text": "Online (video call)",
+    "note": "A row with a switch in the booking form: the session is a video call in Voltrix.",
+    "fit": "row"
+  },
+  "form.where.label": {
+    "text": "Where",
+    "note": "Label of the place field in the booking form.",
+    "fit": "row"
+  },
+  "form.where.placeholder": {
+    "text": "For example: Main gym",
+    "note": "Placeholder of the place field in the booking form.",
+    "fit": "row"
+  },
+  "form.where.placeholderOnline": {
+    "text": "For example: their home gym",
+    "note": "Placeholder of the place field in the booking form for a video call: where the client will be.",
+    "fit": "row"
+  },
+  "form.notes.label": {
+    "text": "Notes",
+    "note": "Label of the notes field in the booking form.",
+    "fit": "row"
+  },
+  "form.notes.placeholder": {
+    "text": "Anything to remember for this session",
+    "note": "Placeholder of the notes field in the booking form.",
+    "fit": "row"
+  },
+  "form.inRepeat": {
+    "text": "Client, price and notes change this session only.",
+    "note": "At the bottom of the form for changing a session of a repeat booking.",
+    "fit": "body"
+  },
+  "form.picker.title": {
+    "text": "Choose a client",
+    "note": "Title of the sheet listing clients to book a session with.",
+    "fit": "header"
+  },
+  "form.picker.search": {
+    "text": "Search clients",
+    "note": "Placeholder of the search field in the sheet listing clients to book.",
+    "fit": "row"
+  },
+  "form.picker.noneSub": {
+    "text": "A class, a break or admin",
+    "note": "Under “No client (block time)” in the sheet listing clients to book: what such time is for.",
+    "fit": "row"
+  },
+  "form.picker.noMatch": {
+    "text": "No client called “{query}”.",
+    "note": "In the sheet listing clients when the search finds none. {query} is what was typed.",
+    "args": {"query": "text"},
+    "fit": "body"
+  }
+}

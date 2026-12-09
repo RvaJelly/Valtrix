@@ -266,8 +266,8 @@
     "key": "coach.records.invite.sentShared",
     "before": "`You sent ${first} an invite ${waitedFor(…)} ago. They connect by entering the code from your message.`",
     "after": "You sent {first} an invite {when, relative}. They connect by entering the code from your message.",
-    "why": "The same English. The callout after the trainer shared an invite (components/client-overview.tsx:870) wrote how long ago with a helper and \"ago\"; the time is a relative date argument ({when, relative}).",
-    "kind": "assembled"
+    "why": "The callout after the trainer shared an invite (components/client-overview.tsx:870) wrote how long ago with a helper (waitedFor, whole 24-hour periods) and \"ago\"; the time is a relative date argument ({when, relative}, DESIGN 4.3), which counts calendar days. The words are the same except the count of days when the invite went out less than a whole number of 24-hour periods before the same hour of the day: shared on a Friday at 10:05 and read on Monday at 09:00, the base said \"2 days ago\", the message says \"3 days ago\" (records-client-invited).",
+    "kind": "change"
   },
   {
     "app": "coach",

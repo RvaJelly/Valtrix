@@ -2,7 +2,8 @@
 
 - **Package.** M1b (docs/worldwide/PLAN.md, "#### M1b." under "## Train 1."; `TRAINS.md` Train 1; the "For the
   conductor" sections of `reports/{x1,x2,x3,x4,x5,v2}.md`; DESIGN 2.2, 5.4, 7.7, 7.8, 7.9, decision 19; rules 6, 8
-  and 9). After the review: `TRAINS.md` at `c2f2bc0` (Train 1, "M1b: lines given").
+  and 9). After the review: `TRAINS.md` at `c2f2bc0` (Train 1, "M1b: lines given"); after the second review:
+  `TRAINS.md` at `df14a5c` (the same heading, its last bullet).
 - **Branch.** `worldwide-m1b`, from `68f43776c0fad582e75d0f67a42ab0fa4cd8a747` (`68f4377`, "Release C plan and log: W1
   merged, M1a and M1b, Train 1 follow-ups and records", on `worldwide-merge-1`). Commits, in order: `acec6c2` (owner
   Home numbers and badge), `b83a6c0` (link dialogs), `17a0084` (Terms gate), `054973c` (one lookup), `1b4769a` (food
@@ -12,21 +13,73 @@
   health questions' test, finding 1), `25814e0` (the language suite's new `rows` case, before the fix), `3224306` (the
   language picker's rows, finding 2), `6f8de47` (`m1b.json`: the language screens' `pixels` entries and the legal
   header's line, findings 2 and 3), `357ee38` (the picker's name in the app's language, finding 2, found by the
-  gate's language suite on `6f8de47`). This report is committed alone after them. Nothing force-pushed, no history
-  rewritten, none of M1a's lines touched.
-- **Handover commit (the checks below ran on it).** `357ee38547b5efeabbf8d05336a1e282710627e6` (`357ee38`; before
-  the review: `e5e41825f14e66820fd24c78a115f92b9152504b`).
-- **Files.** `git diff --name-only 68f4377 357ee38` lists 42 files, and this report: in both apps
+  gate's language suite on `6f8de47`), `b6157f9` (the report after the review); after the second review: `73bab21`
+  (the 8 health questions' English, minor 1) and `3ad771d` (the Terms gate's accept button, minor 2). This report is
+  committed alone after them. Nothing force-pushed, no history rewritten, none of M1a's lines touched.
+- **Handover commit (the checks below ran on it).** `3ad771df2796b76495c0ae4d22fcedde803b4e2a` (`3ad771d`; after
+  the first review: `357ee38547b5efeabbf8d05336a1e282710627e6`; before the review:
+  `e5e41825f14e66820fd24c78a115f92b9152504b`).
+- **Files.** `git diff --name-only 68f4377 3ad771d` lists 42 files, and this report: in both apps
   `src/components/owner/home.tsx`, `src/components/count-badge.tsx`, `src/i18n/provider.tsx`, `src/i18n/index.tsx`,
   `src/lib/auth-links.ts`, `src/components/legal/terms-gate.tsx`, `src/lib/error-lookup.ts`, `src/lib/stand-ins.ts`,
   `src/lib/social.ts`, `src/lib/food.ts`, `src/components/food-sheet.tsx`, `src/lib/content.ts`,
   `src/components/language-list.tsx` (the row, given), `tests/errors-lookup.test.ts`, `tests/social-keys.test.ts`,
-  `tests/food-words.test.ts`, `tests/content-shown.test.ts`, `tests/content-seed.test.ts` (`:182-183`, given),
-  `tests/count-badge.test.ts` (new); and `e2e/fixtures/shared-blocks.mjs`, `e2e/suites/language.mjs` (one new case,
-  given), `docs/worldwide/english-changes/m1b.json` (new), `site/lib/legal.mjs`. Each app file is the same in both apps
-  (`node i18n/tools/check.mjs --twins`: 148 listed, 0 differ).
+  `tests/food-words.test.ts`, `tests/content-shown.test.ts`, `tests/content-seed.test.ts` (the 8 health questions'
+  test, given), `tests/count-badge.test.ts` (new); and `e2e/fixtures/shared-blocks.mjs`, `e2e/suites/language.mjs`
+  (one new case, given), `docs/worldwide/english-changes/m1b.json` (new), `site/lib/legal.mjs`. Each app file is the
+  same in both apps (`node i18n/tools/check.mjs --twins`: 148 listed, 0 differ).
 
-## Fixes after the review
+## Fixes after the second review
+
+The second review said merge, with two minor findings. Each was checked before anything changed, and both hold. The
+lines changed are the ones `TRAINS.md` gives M1b at `df14a5c` (Train 1, "M1b: lines given", the last bullet) and no
+others; none of M1a's.
+
+1. **Nothing checked the 8 health questions' English (minor).** Under M1b's rule `healthQuestion(q.key, q.question)`
+   gives `q.question` either way: the catalogue's words when their English is that question, the question itself
+   when it is not, and in English the two read the same. So since `dc446c0` the test held nothing about the
+   catalogue's English, and a catalogue entry worded differently from the database would show every language's
+   question in English with no test failing. Shown first: with `content.health.medicine`'s English in
+   `i18n/en/content/health.json` changed ("long-term" to "long-lasting") and the bundles rebuilt (`npm run i18n`), the
+   test as at `b6157f9` passed in apps/coach.
+   - The fix (`73bab21`, both apps' `tests/content-seed.test.ts`: the 8 health questions' test and two of its
+     imports, the same in both apps). After the existing checks the test makes English active with every message in
+     brackets (English is native, so `healthQuestion` may show the catalogue's words) and asserts, for each seeded
+     question, that `healthQuestion(q.key, q.question).text` is `q.question` in brackets. `healthQuestion` shows the
+     catalogue's words, here in brackets, only when `inEnglish(() => HEALTH[catalogue]())` (the English of the
+     catalogue entry whose `stored ?? key` is `q.key`, as `lib/content.ts` words it) equals `q.question`; otherwise it
+     shows `q.question` unchanged. A failure names the entry, for example `the English of content.health.medicine is the
+     seeded medicine question`. The test goes through `healthQuestion` rather than the catalogue's `text` because
+     `dizzy` and `pregnant` take `{months}`, which `lib/content.ts`'s `HEALTH` fills (12 and 6). `HEALTH` is neither
+     exported nor in M1b's lines, and going through it checks those numbers too.
+   - Proof (04:05 to 04:08 UTC). With the catalogue change above and the bundles rebuilt, the new test fails in both
+     apps: actual `'Do you take prescribed medicine for a long-term condition?'`, expected the same in brackets. The
+     file as at `b6157f9` passes on that tree. With `months: 12` changed to `11` in coach `lib/content.ts`, the test
+     fails on `content.health.dizzy`. Both files were restored from copies and the bundles rebuilt; the tree was clean
+     after. `npm test` passes in both apps (Checks).
+   - The report had no sentence saying the seed test compares every field of the health questions. "Health
+     questions" below now says what the test checks.
+2. **The accept button's wrapper took English's direction on the web (minor).** Shown first in a browser on `73bab21`
+   (`Lang` as at the first handover), coach `legal-gate-all` at 390 px: in `ar-XB` (every box ticked, the short texts
+   in English, so `Lang` draws its View with `langProps('en')`) the page was `dir="rtl"` and `Lang`'s View `<div
+   lang="en" dir="ltr">`, and the button inside it resolved `direction: ltr`. Nothing moved on screen: the button
+   holds only its centred title, which sits in the middle either way (x 120, 149 px wide), so no check saw it. In `en`
+   the View is not drawn (the short texts are the app's own); in `en-XA` it is `dir="ltr"`, like the page.
+   - The fix (`3ad771d`, `src/components/legal/terms-gate.tsx` `Lang`, the same in both apps) works as `CheckRow`'s
+     does: `const rtl = useRTL()` and `const keepDir = lang?.lang ? { dir: rtl ? 'rtl' : 'ltr' } : null`, spread
+     after the mark (`<View {...lang} {...keepDir}>`), with a two-line comment. The View keeps `lang="en"`, which a
+     screen reader reads the button's English name with. Measured on `3ad771d`, both apps, `legal-gate-all` at 390
+     px: in `ar-XB` the View is `<div lang="en" dir="rtl">` and the button resolves `rtl`, its title still `dir="auto"`
+     (left to right, English words) at x 120; in `en-XA` and `en` it is as before. On a phone `lang.lang` is unset, so
+     nothing changes. The rtl suite, the `legal-gate*` sweep in `en`, `en-XA` and `ar-XB`, and the English diff of the
+     `legal-gate*` screens against `68f4377` pass on it (Checks).
+   - The first report's sentence ("For the conductor", 9) that no View carries `langProps()` but the legal document's
+     `LtrOnly` was not true: the language list's row, the Terms gate's check rows and `Lang`'s View carry it too. The
+     first two kept the page's direction (`keepDir`); `Lang`'s did not until `3ad771d`. The item now says what holds:
+     each of the three keeps the page's direction, so the `LtrOnly` is the only View whose language mark sets its
+     direction.
+
+## Fixes after the first review
 
 Each finding was checked before anything changed; all three hold. The lines outside M1b's spec are the ones
 `TRAINS.md` gives M1b at `c2f2bc0` (Train 1, "M1b: lines given") and, next to the language row, the `useRTL` import
@@ -145,6 +198,9 @@ and the row's constants that it needs ("For the conductor", 9), and no others.
   row and the column take the screen's direction; the words' Text keeps its own `lang`. `lang?.lang` is set only on
   the web (`langProps`), so phones are unchanged. With `dir` on the row alone the column still resolved its
   `paddingEnd` left to right (12 failures: the words at x 0, not 20), hence the column too. The suite passes with both.
+- `Lang` the same way (`3ad771d`, given after the second review): its View keeps the screen's direction with its own
+  `keepDir` (`lang?.lang`, so only on the web and only when the mark is drawn), with a two-line comment, so the accept
+  button is not laid out left to right in a right-to-left language (Fixes after the second review, 2).
 
 ### One lookup
 
@@ -190,18 +246,23 @@ and the row's constants that it needs ("For the conductor", 9), and no others.
   fallback) return { text: HEALTH[catalogue](), english: false }` (in braces, as the formatter wants the line), else `{
   text: fallback, english: locale() !== 'en' }`; the comment says the catalogue's words show only when their English is
   the very question the server sent, and a question the server words differently shows as sent. The eight questions of
-  `health_questions` (`20261011120000_round3.sql:2739-2746`) are each the catalogue's English exactly.
+  `health_questions` (`20261011120000_round3.sql:2739-2746`) are each the catalogue's English exactly, which the seed
+  test checks since `73bab21`.
 - `tests/content-shown.test.ts`: the calls at `:161` and `:167` pass the question's English as the fallback, and
   `healthQuestion('heart', 'Has a doctor said your heart is fine?')` gives that sentence with `english: false` in
   English.
-- `tests/content-seed.test.ts:182-183`, both apps (V2's test, given to M1b after the review): the seeded questions'
-  check passes each question's English, `q.question`, as the fallback, so it holds the new rule (Fixes, 1).
+- `tests/content-seed.test.ts`, both apps, the 8 health questions' test (V2's test, given to M1b after each review):
+  its two `healthQuestion(q.key, ...)` checks (`:182-183` at `b6157f9`, `:183-184` now) pass each question's English,
+  `q.question`, as the fallback, so they hold the new rule (Fixes after the first review, 1); after them the test
+  checks that the English of each catalogue entry, as `lib/content.ts` words it, is the question the database seeds
+  under the entry's key (`:189-214`; Fixes after the second review, 1).
 
 ### Legal header size, site comment
 
 - `docs/worldwide/english-changes/m1b.json`: the two `pixels` entries the spec gives (app `coach` and `client`, screen
   "", key `legal.chrome.doc.terms, legal.chrome.doc.health`), word for word but for the line they cite: `fitFont` is
-  called at `[doc].tsx:23`, which they now say (the spec's `:24`; Fixes, 3). The empty screen lifts no pixel check.
+  called at `[doc].tsx:23`, which they now say (the spec's `:24`; Fixes after the first review, 3). The empty screen
+  lifts no pixel check.
 - `site/lib/legal.mjs:39-40`, the comment above `versionDate` only, in two lines of the file's width: "'2026-10-13' ->
   '13 October 2026', '2026-10-11b' -> '11 October 2026 (b)': the website's and the attorney's copy's English. The apps
   format the day with fmt() since Release C (lib/terms.tsx versionArgs: 'Tuesday 13 October 2026')."
@@ -215,12 +276,12 @@ and the row's constants that it needs ("For the conductor", 9), and no others.
     down above 100% text size to fit the header (13 at the least, 17 at 100%), X2's `fitFont` (`[doc].tsx:23`). It is a
     record only: with the empty screen it lifts no pixel check, and the English diff runs at 100%, where nothing
     changes.
-  - Five for the language list's rows (Fixes, 2), key "language names": coach `language` and `language-settings`,
-    client `language`, `language-invite` and `language-settings`. In English the Pseudo-Bidi row (`ar-XB`) laid out
-    right to left (its badge and the place of its check mark on the left, its names from the right); it now lays out
-    like the others. `english --base 68f4377` on the `language*` screens without the entries: those five screens
-    differ in pixels only, at 360, 390 and 1280 (1583 to 1688 pixels each), and `language-none` (no rows) is the same
-    in both apps; with the entries all 21 runs pass (Checks).
+  - Five for the language list's rows (Fixes after the first review, 2), key "language names": coach `language` and
+    `language-settings`, client `language`, `language-invite` and `language-settings`. In English the Pseudo-Bidi row
+    (`ar-XB`) laid out right to left (its badge and the place of its check mark on the left, its names from the
+    right); it now lays out like the others. `english --base 68f4377` on the `language*` screens without the entries:
+    those five screens differ in pixels only, at 360, 390 and 1280 (1583 to 1688 pixels each), and `language-none` (no
+    rows) is the same in both apps; with the entries all 21 runs pass (Checks).
 - No other English change. The owner centre's Home numbers and badge are as before Release C (Latin digits, no
   grouping, the English `99+`); the link dialogs, the Terms gate's marks, the lookups, the food rows and the health
   questions change no English text, pixel or spoken label in English. "Unnamed product" is stored and shown in English
@@ -233,14 +294,59 @@ and the row's constants that it needs ("For the conductor", 9), and no others.
   them (Checks; "For the conductor", 7). `e5e4182` changes only the Terms gate's check rows, and nothing in English
   (the row has no `lang` there): the `legal-gate*` screens of both apps, rerun against the base on it, are all 36 the
   same.
+- After the second review: `73bab21` changes a unit test only. `3ad771d` changes nothing in English: there the short
+  texts are the app's own, so `Lang` draws no View. `english --base 68f4377 --id m1b --screens 'legal-gate*'` on
+  `3ad771d`: all 36 runs the same (Checks). `m1b.json` is unchanged (seven entries).
 
 ## Checks
 
-All on the handover `357ee38` unless said otherwise, times UTC on 2026-12-09, 4 shared CPUs, test files and screens
-2 at a time (`--workers 2`). The checks of the first handover (`e5e4182`, 2026-12-08) follow under "Before the
-review".
+Times UTC on 2026-12-09 unless said otherwise, 4 shared CPUs, test files and screens 2 at a time (`--workers 2`).
+The checks of the handover `3ad771d` come first; those of the first fix round (on `357ee38`) and of the first
+handover (`e5e4182`, 2026-12-08) follow.
 
-### The gate on the handover
+### On the handover `3ad771d`
+
+- `node scripts/worldwide-gate.mjs --strict --workers 2`: 04:19:04, 15 min 51 s, **passed**, all 39 checks.
+  - Step 1, 1 min 14 s: `node --test 'i18n/tests/**/*.test.*'` 457 of 457; the i18n type check; `check.mjs` "1409
+    English messages, translations in af ar: 0 errors, 0 warnings"; `--twins` "148 listed, 0 differ"; `literals.mjs
+    --check`; `raises.mjs --check` and `--check-map`; `build.mjs --site --store --native --check`; `cldr.mjs
+    --check`; the legal pin.
+  - Step 2, 1 min 36 s: in both apps `npm run i18n`, `npx tsc --noEmit`, `npx expo lint` (0 errors; 2800 warnings in
+    apps/coach and 1675 in apps/client, as before), `npm test` (327 of 327 in apps/coach, 279 of 279 in apps/client)
+    and `hermesc`.
+  - Step 3, 23 s: scripts tests 35 pass, 1 skipped; legal tests 41; legal build; `npm test --prefix site` 125 of 125;
+    functions build; function tests 82; store check.
+  - Step 4, 44 s: database (43 migrations, 4 test files); schema; `node --test 'e2e/tests/**/*.test.mjs'` 101 pass, 1
+    skipped; contract (45 known differences).
+  - Step 5, 11 min 54 s: smoke for both apps in en, en-XA and ar-XB; suites language (3 min 12 s; its `rows` case "3
+    rows ltr, names from 20 px" in en and en-XA, "3 rows rtl, names from 20 px" in ar-XB, both apps), rtl (2 min
+    17 s), rtl-client, rtl-coach, scripts; coverage.
+- In both apps `npm test`: apps/coach 04:10:39, 6 s, 327 of 327; apps/client 04:10:56, 4 s, 279 of 279. `npx tsc
+  --noEmit`: apps/coach 04:10:45, 11 s, and apps/client 04:11:00, 9 s, no errors. `npx eslint --max-warnings 0` on
+  `src/components/legal/terms-gate.tsx` and `tests/content-seed.test.ts` in each app reports nothing.
+- `node i18n/tools/check.mjs --twins`: 04:11:09, "148 listed, 0 differ" (and the note of 5 identical files not
+  listed, "For the conductor", 3).
+- `node e2e/run.mjs suite rtl --locale en --locale en-XA --locale ar-XB --workers 2`: 04:11:22, 136 s, passed (90
+  case runs, both apps at 360, 390 and 1280; en-XA is left to right, so en is its reference).
+- `node e2e/run.mjs sweep --screens 'legal-gate*' --locale en --locale en-XA --locale ar-XB --workers 2`: 04:13:38,
+  138 s, passed, 108 runs (54 per app), none known.
+- `node e2e/run.mjs english --base 68f4377 --id m1b --screens 'legal-gate*' --workers 2`: 04:15:56, 180 s, passed,
+  36 runs (18 per app) the same.
+- Also, as the sign-up's Terms screen draws `Lang` too: `node e2e/run.mjs sweep --screens 'legal-signup*' --locale
+  ar-XB --workers 2`: 04:34:55, 31 s, passed, 18 runs.
+- The proofs of "Fixes after the second review": the seed test with one catalogue English changed fails in both apps
+  and the file as at `b6157f9` passes (04:05 to 04:07), and with `months: 11` it fails on `dizzy` (04:08); the
+  accept button's wrapper measured in a browser on `73bab21` (before the fix) and on `3ad771d` (after it, both apps).
+- Not rerun on `3ad771d`: the `blocks-link*`, `notify-food*`, `social*`, `chat*` and `language*` sweeps and the full
+  English diff ("After the first review" below). Since `357ee38` the code changes only `Lang` in `terms-gate.tsx`,
+  which draws its View only on the Terms screen with every box ticked (the `legal-gate*` states above, and the
+  sign-up's Terms screen), and a unit test.
+
+### After the first review, on `357ee38`
+
+All on `357ee38` unless said otherwise.
+
+#### The gate on the handover
 
 - `node scripts/worldwide-gate.mjs --strict --workers 2`: 01:33:58, 14 min 17 s, **passed**, all 39 checks.
   - Step 1, 1 min 11 s: `node --test 'i18n/tests/**/*.test.*'` 457 of 457; the i18n type check; `check.mjs` "1409
@@ -259,10 +365,10 @@ review".
     ar-XB), rtl, rtl-client, rtl-coach, scripts; coverage.
 - The run before it, on `6f8de47` (01:15:04): steps 1 to 4 passed, and step 5 **failed** after 8 min 21 s at `suite
   language`: 2 failures, the new `rows` case in ar-XB in both apps, `"Pseudo-English (accented, longer)" (en-XA)
-  starts 52 px from the row's start, the others 18` (the name in the app's language; "Fixes after the review", 2).
+  starts 52 px from the row's start, the others 18` (the name in the app's language; "Fixes after the first review", 2).
   `357ee38` fixed it, and the run above is on it.
 
-### The spec's checks
+#### The spec's checks
 
 - `npx expo lint` (0 errors), `npx tsc --noEmit`, `npm test` in both apps; `node i18n/tools/check.mjs` and `--twins`;
   `npm test --prefix site`; `node --test 'e2e/tests/**/*.test.mjs'`: as the gate ran them above. `npx eslint
@@ -288,7 +394,7 @@ review".
   the Terms gate's check rows (`e5e4182`, the `legal-gate*` screens), the picker's rows (`3224306` and `357ee38`, the
   `language*` screens, the only ones that draw `language-list.tsx`) and two lines of a unit test (`dc446c0`).
 
-### Runs for the fixes
+#### Runs for the fixes
 
 - The seeded health questions' test (`dc446c0`): `node --import ./tests/loader.mjs --test tests/content-seed.test.ts`
   and `npm test` in both apps at 01:08:40 to 01:08:52 passed (327 of 327 and 279 of 279).
@@ -318,11 +424,11 @@ all 39 checks on `e5e4182`.
 
 1. `node scripts/worldwide-gate.mjs --strict --workers 2`: 23:15:58, 2 min 12 s, **failed** at step 2, `npm test in
    apps/coach`: 326 of 327 tests pass; the one failing test is `tests/content-seed.test.ts` "the 8 health questions"
-   ("Fixes after the review", 1). Before it, all of step 1 passed (`node --test 'i18n/tests/**/*.test.*'` 457 of 457;
-   the i18n type check; `check.mjs` "1409 English messages, translations in af ar: 0 errors, 0 warnings"; `--twins`
-   "148 listed, 0 differ"; `literals.mjs --check`; `raises.mjs --check` and `--check-map`; `build.mjs --site --store
-   --native --check`; `cldr.mjs --check`; the legal pin), and in apps/coach `npm run i18n`, `npx tsc --noEmit` and
-   `npx expo lint` (0 errors, 2800 warnings) passed. 25 checks after it did not run, so:
+   ("Fixes after the first review", 1). Before it, all of step 1 passed (`node --test 'i18n/tests/**/*.test.*'` 457
+   of 457; the i18n type check; `check.mjs` "1409 English messages, translations in af ar: 0 errors, 0 warnings";
+   `--twins` "148 listed, 0 differ"; `literals.mjs --check`; `raises.mjs --check` and `--check-map`; `build.mjs --site
+   --store --native --check`; `cldr.mjs --check`; the legal pin), and in apps/coach `npm run i18n`, `npx tsc --noEmit`
+   and `npx expo lint` (0 errors, 2800 warnings) passed. 25 checks after it did not run, so:
 2. `node scripts/worldwide-gate.mjs --strict --workers 2 --only coach-hermesc --only client-i18n --only client-tsc
    --only client-lint --only client-hermesc`: 23:18:10, 22 s, passed (client lint 0 errors, 1675 warnings).
 3. `node scripts/worldwide-gate.mjs --strict --workers 2 --only client-test`: 23:18:32, 6 s, **failed**: 278 of 279,
@@ -379,17 +485,20 @@ and passes in full with the two-line fix.
 
 ## Anything left
 
-- Nothing of the spec or of the review is left. The two blocking findings and the minor one are fixed (Fixes after
-  the review), and every check of the spec and the gate passes on the handover `357ee38` (Checks).
+- Nothing of the spec or of either review is left. The first review's two blocking findings and one minor finding
+  (Fixes after the first review) and the second review's two minor findings (Fixes after the second review) are
+  fixed. Every check of the spec and the gate passes on the handover `3ad771d` (Checks).
 - Outside M1b's lines, as before: the places that show a stored English food name without `foodName()`, and
   `healthQuestion`'s missing screen caller ("For the conductor", 2 and 6).
 
 ## For the conductor
 
 1. **`tests/content-seed.test.ts`, both apps.** Done with the lines `TRAINS.md` gives M1b at `c2f2bc0` (`dc446c0`,
-   "Fixes after the review", 1): `:182` and `:183` pass the seeded question, `q.question`, as the fallback, the
-   first report's patch byte for byte. `npm test` passes in full in both apps (327 and 279 tests) and the file stays
-   the same in both apps.
+   "Fixes after the first review", 1): `:182` and `:183` pass the seeded question, `q.question`, as the fallback, the
+   first report's patch byte for byte. With the lines given at `df14a5c` (`73bab21`, "Fixes after the second review",
+   1) the test also holds each catalogue entry's English, with `lib/content.ts`'s arguments, to the question the
+   database seeds under its key. `npm test` passes in full in both apps (327 and 279 tests), and the file is the same
+   in both apps.
 2. **Stored food names shown without `foodName()` (X5's lines, outside M1b's).** A product with no name is again
    stored as the English "Unnamed product"; `food-sheet.tsx` shows it in the reader's words, but these places show the
    stored name as it is, so in English in every language: client `src/app/(app)/(tabs)/nutrition.tsx:377` (the diary
@@ -424,6 +533,10 @@ and passes in full with the two-line fix.
    ("the row of `src/components/language-list.tsx`, the Pressable at `:93-103` and the views inside"), and the row
    needs lines just outside that range: the `useRTL` import (`:10`) and, in `LanguageRow` before its `return`, `const
    lang`, `const rtl`, `keepDir` and `keepRun` with a four-line comment (`:93-100`), the same in both apps (`3224306`
-   and `357ee38`). After it no View in either app carries `langProps()` but the legal document's `LtrOnly`
-   (`legal-document.tsx:43`, English, left to right on purpose); the other calls are on `Text`, whose line takes its
-   language's direction, as a text in that language should.
+   and `357ee38`). With the lines given at `df14a5c`, the Terms gate's `Lang` keeps the page's direction the same way
+   (`3ad771d`: `const rtl`, `keepDir` with a two-line comment, and `{...keepDir}` on its View). So every View that
+   carries a language mark on the web (the language list's row, the Terms gate's check rows, the accept button's
+   wrapper) keeps the page's direction, and the only View whose mark sets its direction is the legal document's
+   `LtrOnly` (`legal-document.tsx:43`, English, left to right on purpose). (The first report said here that no View
+   carries `langProps()` but that `LtrOnly`; that was not true, as the second review found.) The other calls are on
+   `Text`, whose line takes its language's direction, as a text in that language should.

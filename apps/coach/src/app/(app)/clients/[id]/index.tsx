@@ -34,6 +34,7 @@ import {
   Text,
 } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
 import {
@@ -48,6 +49,7 @@ import {
 } from '@/lib/clients';
 import { confirm, notice } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
+import { listText } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { useLeaveGuard } from '@/lib/leave-guard';
 import { formatMoney, priceFor } from '@/lib/money';
@@ -62,7 +64,11 @@ import { waChat, waNumber } from '@/lib/whatsapp';
 
 // The page's tabs. Workouts and nutrition share "Plan" (what the trainer sets); "Progress" is what the
 // client logs. Three short words fit one row at any text size.
-const TABS: Record<OverviewTab, string> = { overview: 'Overview', plan: 'Plan', progress: 'Progress' };
+const TABS: Record<OverviewTab, Key> = {
+  overview: 'coach.records.tab.overview',
+  plan: 'coach.records.tab.plan',
+  progress: 'coach.records.tab.progress',
+};
 
 function tabOf(value: string | undefined): OverviewTab {
   return value === 'plan' || value === 'progress' ? value : 'overview';
@@ -117,14 +123,15 @@ export default function ClientDetail() {
   // Large text: the shortcuts take the whole width, so "WhatsApp" never breaks inside the word.
   const large = fontScale > 1.15;
 
-  const first = client?.first_name ?? 'this client';
+  // Nothing is unsaved before the client has loaded, so the name is always there when this is asked.
+  const first = client?.first_name ?? '';
   useLeaveGuard(
     nutritionUnsaved || replyUnsaved,
     nutritionUnsaved && replyUnsaved
-      ? `Your nutrition plan changes and your reply to ${first} aren’t saved.`
+      ? t('coach.records.leave.both', { first })
       : nutritionUnsaved
-        ? `Your changes to ${first}’s nutrition plan aren’t saved.`
-        : `Your reply to ${first}’s check-in isn’t sent.`,
+        ? t('coach.records.leave.nutrition', { first })
+        : t('coach.records.leave.reply', { first }),
   );
 
   // The client and their overview, each time the page loads. Answers whether both loaded.
@@ -147,7 +154,7 @@ export default function ClientDetail() {
             }
             return true;
           }
-          if (newest && !loaded.current) setError(error ? plainError(error) : 'This client could not be found.');
+          if (newest && !loaded.current) setError(error ? plainError(error) : t('coach.records.notFound.message'));
           // A failed reload keeps the page as it was.
           return false;
         }),
@@ -212,17 +219,18 @@ export default function ClientDetail() {
       setClient((c) => (c ? { ...c, status } : c));
       toast(
         status === 'paused'
-          ? 'Client paused'
+          ? t('coach.records.toast.paused')
           : restored
-            ? `${client?.first_name ?? 'Client'} is back`
-            : 'Marked as active',
+            ? t('coach.records.toast.restored', { first: client?.first_name ?? '' })
+            : t('coach.records.toast.active'),
       );
     }
   }
 
   // Says what archiving leaves behind (money owed, sessions still booked), so nothing is a surprise later.
   async function archive() {
-    const first = client?.first_name ?? 'This client';
+    // The More menu, where Archive is, shows only once the client has loaded.
+    const first = client?.first_name ?? '';
     const [{ count, error: countError }, owed] = await Promise.all([
       supabase
         .from('sessions')
@@ -235,11 +243,9 @@ export default function ClientDetail() {
     ]);
     // A confirm without these lines reads as "nothing left behind", so it waits until both are known.
     if (countError || count == null || (!owed && !row)) {
-      notice(`Couldn’t check ${first}’s sessions and money`, 'Check your connection and try again.');
+      notice(t('coach.records.archive.checkFailed', { first }), t('coach.records.archive.checkFailedMessage'));
       return;
     }
-    const booked = count;
-    const lines = [`${first} leaves your client list. Restore them any time from Archived, at the end of Clients.`];
     const currency = profile?.currency ?? 'ZAR';
     const totals = new Map<string, number>();
     if (owed) for (const i of owed) totals.set(i.currency, (totals.get(i.currency) ?? 0) + i.cents);
@@ -249,22 +255,17 @@ export default function ClientDetail() {
       .filter(([, cents]) => cents > 0)
       .sort(([a], [b]) => Number(b === currency) - Number(a === currency))
       .map(([code, cents]) => formatMoney(cents, code));
-    if (!owed && row?.owed_other) {
-      amounts.push(amounts.length ? 'more in another currency' : 'money in another currency');
-    }
-    if (amounts.length) {
-      const all =
-        amounts.length > 2 ? `${amounts.slice(0, -1).join(', ')} and ${amounts.at(-1)}` : amounts.join(' and ');
-      lines.push(`${first} still owes ${all}. That stays on Who owes you.`);
-    }
-    if (booked > 0) {
-      lines.push(
-        booked === 1
-          ? `${first} has 1\u00a0session booked. It stays in your calendar until you cancel it.`
-          : `${first} has ${booked}\u00a0sessions booked. They stay in your calendar until you cancel them.`,
-      );
-    }
-    if (await confirm(`Archive ${first}?`, lines.join('\n\n'), 'Archive')) {
+    // Without a connection only the trainer's own currency is known, and whether there is more in another.
+    const other = !owed && !!row?.owed_other;
+    const known = amounts.length > 0;
+    const message = t('coach.records.archive.message', {
+      first,
+      owes: other ? (known ? 'more' : 'otherOnly') : known ? 'amounts' : 'none',
+      amounts: listText(amounts),
+      booked: count > 0 ? 'yes' : 'no',
+      count,
+    });
+    if (await confirm(t('coach.records.archive.title', { first }), message, t('coach.records.archive.confirm'))) {
       await setStatus('archived');
     }
   }
@@ -285,9 +286,11 @@ export default function ClientDetail() {
     return (
       <EmptyState
         icon="person-outline"
-        title="Client not found"
+        title={t('coach.records.notFound.title')}
         message={error}
-        action={<Button title="Back to clients" variant="secondary" onPress={() => goBack('/clients')} />}
+        action={
+          <Button title={t('coach.records.notFound.back')} variant="secondary" onPress={() => goBack('/clients')} />
+        }
       />
     );
   }
@@ -315,14 +318,14 @@ export default function ClientDetail() {
       ? [
           {
             icon: 'chatbubble-outline' as const,
-            label: 'Message',
-            accessibilityLabel: `Message ${name}`,
+            label: t('coach.records.shortcut.message'),
+            accessibilityLabel: t('coach.records.shortcut.messageLabel', { name }),
             onPress: () => router.push({ pathname: '/chat/[id]', params: { id: client.id, name } }),
           },
           {
             icon: 'call-outline' as const,
-            label: 'Call',
-            accessibilityLabel: `Call ${name}`,
+            label: t('coach.records.shortcut.call'),
+            accessibilityLabel: t('coach.records.shortcut.callLabel', { name }),
             onPress: () => router.push({ pathname: '/call', params: { chat: client.id, video: '0', name } }),
           },
         ]
@@ -331,8 +334,8 @@ export default function ClientDetail() {
       ? [
           {
             icon: 'calendar-clear-outline' as const,
-            label: 'Book',
-            accessibilityLabel: `Book a session with ${name}`,
+            label: t('coach.records.shortcut.book'),
+            accessibilityLabel: t('coach.records.shortcut.bookLabel', { name }),
             onPress: book,
           },
         ]
@@ -341,8 +344,8 @@ export default function ClientDetail() {
       ? [
           {
             icon: 'logo-whatsapp' as const,
-            label: 'WhatsApp',
-            accessibilityLabel: `WhatsApp ${name}`,
+            label: t('coach.records.shortcut.whatsapp'),
+            accessibilityLabel: t('coach.records.shortcut.whatsappLabel', { name }),
             onPress: () => openOutside(waChat(number)),
           },
         ]
@@ -350,17 +353,15 @@ export default function ClientDetail() {
         ? [
             {
               icon: 'logo-whatsapp' as const,
-              label: 'Invite',
-              accessibilityLabel: `Invite ${name} on WhatsApp`,
+              label: t('coach.records.shortcut.invite'),
+              accessibilityLabel: t('coach.records.shortcut.inviteLabel', { name }),
               onPress: invite,
             },
           ]
         : []),
   ];
   const hiddenUnless = (v: OverviewTab) => (tab === v ? null : styles.hidden);
-  const counts = row
-    ? `${row.sessions_done} done · ${row.no_shows} ${row.no_shows === 1 ? 'no-show' : 'no-shows'}`
-    : '';
+  const counts = row ? t('coach.records.counts', { done: row.sessions_done, noShows: row.no_shows }) : '';
 
   return (
     <>
@@ -371,14 +372,14 @@ export default function ClientDetail() {
           headerRight: () => (
             <View style={styles.headerActions}>
               <HeaderTextButton
-                title="Edit"
-                accessibilityLabel={`Edit ${name}`}
+                title={t('coach.records.header.edit')}
+                accessibilityLabel={t('coach.records.header.editLabel', { name })}
                 onPress={() => setEditing(true)}
                 testID="client-edit"
               />
               <IconButton
                 icon="ellipsis-horizontal"
-                label={`More for ${name}`}
+                label={t('coach.records.header.more', { name })}
                 onPress={() => setMore(true)}
                 style={styles.headerMore}
                 testID="client-more"
@@ -433,7 +434,7 @@ export default function ClientDetail() {
             tabsY.current = e.nativeEvent.layout.y;
           }}>
           <Segmented
-            options={(Object.keys(TABS) as OverviewTab[]).map((value) => ({ value, label: TABS[value] }))}
+            options={(Object.keys(TABS) as OverviewTab[]).map((value) => ({ value, label: t(TABS[value]) }))}
             value={tab}
             onChange={(next) => show(next)}
             testID="client-tabs"
@@ -485,11 +486,16 @@ export default function ClientDetail() {
               ) : (
                 <EmptyState
                   icon="trending-up-outline"
-                  title={`Progress shows once ${client.first_name} joins`}
-                  message="Their workouts, weight, photos and check-ins appear here after they accept your invite."
+                  title={t('coach.records.progressEmpty.title', { first: client.first_name })}
+                  message={t('coach.records.progressEmpty.message')}
                   action={
                     canInvite ? (
-                      <Button title="Invite on WhatsApp" variant="secondary" icon="logo-whatsapp" onPress={invite} />
+                      <Button
+                        title={t('coach.records.inviteOnWhatsApp')}
+                        variant="secondary"
+                        icon="logo-whatsapp"
+                        onPress={invite}
+                      />
                     ) : undefined
                   }
                 />
@@ -499,14 +505,17 @@ export default function ClientDetail() {
         </View>
       </ScrollView>
 
-      <Sheet visible={editing} onClose={() => setEditing(false)} title={`Edit ${client.first_name}`}>
+      <Sheet
+        visible={editing}
+        onClose={() => setEditing(false)}
+        title={t('coach.records.edit.title', { first: client.first_name })}>
         <ClientForm
           key={editing ? 'open' : 'closed'}
           inSheet
           initial={client}
           linked={linked}
-          submitLabel="Save changes"
-          titles={['Details', 'Contact and goal']}
+          submitLabel={t('coach.records.edit.save')}
+          titles={[t('coach.records.edit.details'), t('coach.records.edit.contact')]}
           onSubmit={async (input) => {
             const same =
               input.email?.toLowerCase() !== client.email?.trim().toLowerCase()
@@ -515,9 +524,9 @@ export default function ClientDetail() {
             if (
               same &&
               !(await confirm(
-                `You already have ${fullName(same)}`,
-                `${fullName(same)} has the email ${same.email} too. If this is the same person, there’s no need to add them twice. Save anyway?`,
-                'Save anyway',
+                t('coach.records.same.title', { name: fullName(same) }),
+                t('coach.records.same.message', { name: fullName(same), email: same.email ?? '' }),
+                t('coach.records.same.confirm'),
               ))
             ) {
               return null;
@@ -527,7 +536,7 @@ export default function ClientDetail() {
             setClient((c) => (c ? { ...c, ...input } : c));
             setEditing(false);
             haptic.success();
-            toast('Saved');
+            toast(t('coach.records.saved'));
             // A new email can mean a new invite: the status catches up.
             load();
             return null;
@@ -546,17 +555,22 @@ export default function ClientDetail() {
         title={name}>
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
-            title="Session price"
+            title={t('coach.records.price.title')}
             subtitle={
               price.cents == null
-                ? 'Not set'
-                : `${price.cents === 0 ? 'Free' : formatMoney(price.cents, currency)} · ${price.own ? `${client.first_name}’s own price` : 'your usual price'}`
+                ? t('coach.records.price.notSet')
+                : t('coach.records.price.line', {
+                    free: price.cents === 0 ? 'yes' : 'no',
+                    price: formatMoney(price.cents, currency),
+                    first: client.first_name,
+                    whose: price.own ? 'own' : 'usual',
+                  })
             }
             leading={<IconTile icon="cash-outline" />}
             onPress={() => fromMore(() => setPricing(true))}
           />
           <ListRow
-            title="Sessions and no-shows"
+            title={t('coach.records.more.sessions')}
             subtitle={counts || undefined}
             leading={<IconTile icon="calendar-outline" />}
             onPress={() => {
@@ -566,14 +580,14 @@ export default function ClientDetail() {
           />
           {archived ? null : (
             <ListRow
-              title="Sell a pack"
+              title={t('coach.records.sellPack')}
               leading={<IconTile icon="albums-outline" />}
               onPress={() => fromMore(() => setSelling(true))}
               testID="more-sell-pack"
             />
           )}
           <ListRow
-            title="Money"
+            title={t('coach.records.money')}
             leading={<IconTile icon="wallet-outline" />}
             onPress={() => {
               setMore(false);
@@ -582,7 +596,7 @@ export default function ClientDetail() {
             testID="more-money"
           />
           <ListRow
-            title="Health form"
+            title={t('coach.records.health')}
             leading={<IconTile icon="medkit-outline" />}
             onPress={() => {
               setMore(false);
@@ -592,8 +606,8 @@ export default function ClientDetail() {
           />
           {client.status === 'active' ? (
             <ListRow
-              title="Pause client"
-              subtitle="Off the active list; nothing is deleted"
+              title={t('coach.records.more.pause')}
+              subtitle={t('coach.records.more.pauseHint')}
               leading={<IconTile icon="pause-outline" />}
               chevron={false}
               compact
@@ -601,8 +615,8 @@ export default function ClientDetail() {
             />
           ) : archived ? (
             <ListRow
-              title="Restore client"
-              subtitle="Back on your client list"
+              title={t('coach.records.restore')}
+              subtitle={t('coach.records.more.restoreHint')}
               leading={<IconTile icon="arrow-undo-outline" />}
               chevron={false}
               compact
@@ -611,7 +625,7 @@ export default function ClientDetail() {
             />
           ) : (
             <ListRow
-              title="Mark as active"
+              title={t('coach.records.more.active')}
               leading={<IconTile icon="play-outline" />}
               chevron={false}
               compact
@@ -620,7 +634,7 @@ export default function ClientDetail() {
           )}
           {archived ? null : (
             <ListRow
-              title="Archive client"
+              title={t('coach.records.more.archive')}
               titleTone="danger"
               leading={<IconTile icon="archive-outline" color={Colors.danger} />}
               chevron={false}
@@ -634,7 +648,7 @@ export default function ClientDetail() {
           // Reporting the person behind the record, to Voltrix (only for someone with a Voltrix account).
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
-              title={`Report ${client.first_name}`}
+              title={t('coach.records.more.report', { first: client.first_name })}
               titleTone="danger"
               leading={<IconTile icon="flag-outline" color={Colors.danger} />}
               chevron={false}
@@ -697,7 +711,7 @@ export default function ClientDetail() {
 // The page's shape while it loads: the photo, the name, the tabs and a few rows.
 function ClientSkeleton() {
   return (
-    <View style={styles.skeleton} accessibilityLabel="Loading client" accessibilityRole="progressbar">
+    <View style={styles.skeleton} accessibilityLabel={t('coach.records.loading')} accessibilityRole="progressbar">
       <View style={styles.profile}>
         <Skeleton width={96} height={96} radius={48} />
         <Skeleton width={200} height={28} />

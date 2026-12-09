@@ -1,7 +1,8 @@
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Linking, ScrollView, View } from 'react-native';
 
+import { useRTL } from '@/components/dir';
 import { DoctorOkSheet } from '@/components/doctor-ok-sheet';
 import {
   Button,
@@ -19,10 +20,12 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { langProps, locale, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
 import { loadClientForm, loadQuestions } from '@/lib/client-health';
 import { fullName } from '@/lib/clients';
+import { healthQuestion } from '@/lib/content';
 import { dayMonth } from '@/lib/format';
 import { healthState, type HealthForm, type HealthQuestion } from '@/lib/health';
 import { loadOverview } from '@/lib/overview';
@@ -102,7 +105,7 @@ export default function ClientHealth() {
 
   const header = (
     <>
-      <Stack.Screen options={{ title: 'Health form' }} />
+      <Stack.Screen options={{ title: t('coach.records.health') }} />
       <Text variant="label" tone="secondary" numberOfLines={2}>
         {data ? fullName(data) : ' '}
       </Text>
@@ -115,8 +118,8 @@ export default function ClientHealth() {
         <ScrollView contentContainerStyle={styles.content}>
           {header}
           {failed ? (
-            <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-              The health form couldn’t be loaded.
+            <Notice tone="danger" action={{ label: t('coach.records.tryAgain'), onPress: retry, loading: retrying }}>
+              {t('coach.records.healthForm.loadFailed')}
             </Notice>
           ) : showSkeleton ? (
             <>
@@ -138,15 +141,18 @@ export default function ClientHealth() {
   const no = form ? data.questions.filter((q) => form.answers[q.key] !== true) : [];
   const signedAgain =
     form?.needs_doctor && data.doctor_ok_on && signedDay && data.doctor_ok_on < signedDay ? signedDay : null;
+  // Whether a question shows in English in a language that is not (healthQuestion): the line that says why goes above
+  // the answers.
+  const english = data.questions.some((q) => healthQuestion(q.key, q.question).english);
 
   const doctorOk = (
-    <Section title="Doctor’s OK">
+    <Section title={t('coach.records.doctorOk.title')}>
       <Group>
         <ListRow
-          title="Doctor said it’s OK"
+          title={t('coach.records.healthForm.okRow')}
           trailing={
             <Text variant="callout" tone={data.doctor_ok_on ? 'primary' : 'secondary'}>
-              {data.doctor_ok_on ? dayMonth(dayFromKey(data.doctor_ok_on)) : 'Add the date'}
+              {data.doctor_ok_on ? dayMonth(dayFromKey(data.doctor_ok_on)) : t('coach.records.healthForm.addDate')}
             </Text>
           }
           onPress={() => setOkOpen(true)}
@@ -162,8 +168,8 @@ export default function ClientHealth() {
       <ScrollView contentContainerStyle={styles.content}>
         {header}
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            Couldn’t refresh the health form.
+          <Notice tone="danger" action={{ label: t('coach.records.tryAgain'), onPress: retry, loading: retrying }}>
+            {t('coach.records.healthForm.refreshFailed')}
           </Notice>
         ) : null}
 
@@ -173,76 +179,74 @@ export default function ClientHealth() {
               <View style={{ alignItems: 'flex-start' }}>
                 <StatusPill
                   tone={state === 'doctor' ? 'warning' : 'success'}
-                  label={
-                    state === 'doctor' ? 'Check with a doctor' : state === 'doctor_ok' ? 'Doctor’s OK' : 'No flags'
-                  }
+                  label={t('coach.records.healthForm.state', { state })}
                   testID="health-pill"
                 />
               </View>
               <Text variant="footnote" tone="secondary">
-                {`Signed by ${form.signed_name} on ${dayMonth(dayFromKey(signedDay!))}${
-                  changedDay && changedDay !== signedDay ? ` · changed ${dayMonth(dayFromKey(changedDay))}` : ''
-                }`}
+                {t('coach.records.healthForm.signed', {
+                  edited: changedDay && changedDay !== signedDay ? 'yes' : 'no',
+                  name: form.signed_name,
+                  signed: signedDay!,
+                  changed: changedDay ?? '',
+                })}
               </Text>
               {signedAgain ? (
                 <Text variant="footnote" tone="secondary">
-                  {`Signed again on ${dayMonth(dayFromKey(signedAgain))} after the doctor’s OK.`}
+                  {t('coach.records.healthForm.signedAgain', { day: signedAgain })}
                 </Text>
               ) : null}
             </Card>
 
+            {english && (yes.length || no.length) ? (
+              <Text variant="footnote" tone="secondary">
+                {t('coach.records.healthForm.inEnglish')}
+              </Text>
+            ) : null}
             {yes.length ? (
-              <Section title="Answered yes">
+              <Section title={t('coach.records.healthForm.answeredYes')}>
                 <Group>
                   {yes.map((q, i) => (
-                    <ListRow
-                      key={q.key}
-                      title={q.question}
-                      titleLines={0}
-                      status={<StatusPill tone="warning" label="Yes" />}
-                      last={i === yes.length - 1}
-                    />
+                    <QuestionRow key={q.key} question={q} yes last={i === yes.length - 1} />
                   ))}
                 </Group>
               </Section>
             ) : null}
             {no.length ? (
-              <Section title="Answered no">
+              <Section title={t('coach.records.healthForm.answeredNo')}>
                 <Group>
                   {no.map((q, i) => (
-                    <ListRow
-                      key={q.key}
-                      title={q.question}
-                      titleLines={0}
-                      trailing={
-                        <Text variant="callout" tone="secondary">
-                          No
-                        </Text>
-                      }
-                      last={i === no.length - 1}
-                    />
+                    <QuestionRow key={q.key} question={q} yes={false} last={i === no.length - 1} />
                   ))}
                 </Group>
               </Section>
             ) : null}
             {form.details ? (
-              <Section title="Anything else">
+              <Section title={t('coach.records.healthForm.details')}>
                 <Card>
-                  <Text variant="callout">{`“${form.details}”`}</Text>
+                  <Text variant="callout">{t('coach.records.healthForm.quote', { details: form.details })}</Text>
                 </Card>
               </Section>
             ) : null}
             {form.emergency_name || form.emergency_phone ? (
-              <Section title="Emergency contact">
+              <Section title={t('coach.records.healthForm.emergency')}>
                 <Group>
                   <ListRow
-                    title={[form.emergency_name, form.emergency_phone].filter(Boolean).join(' · ')}
+                    title={t('coach.records.healthForm.contact', {
+                      shape: form.emergency_name ? (form.emergency_phone ? 'both' : 'name') : 'phone',
+                      name: form.emergency_name ?? '',
+                      phone: form.emergency_phone ?? '',
+                    })}
                     titleLines={2}
                     trailing={
                       form.emergency_phone ? (
                         <IconButton
                           icon="call-outline"
-                          label={`Call ${form.emergency_name ?? form.emergency_phone}`}
+                          label={t('coach.records.healthForm.call', {
+                            shape: form.emergency_name ? 'name' : 'phone',
+                            name: form.emergency_name ?? '',
+                            phone: form.emergency_phone,
+                          })}
                           onPress={() =>
                             Linking.openURL(`tel:${form.emergency_phone!.replace(/\s+/g, '')}`).catch(() => {})
                           }
@@ -256,18 +260,18 @@ export default function ClientHealth() {
             ) : null}
             {doctorOk}
             <Text variant="footnote" tone="secondary">
-              {`This is ${first}’s own answer, not medical advice. Ask ${first} what their doctor said before training hard.`}
+              {t('coach.records.healthForm.disclaimer', { first })}
             </Text>
           </>
         ) : data.linked ? (
           <>
             <EmptyState
               icon="medkit-outline"
-              title="No health form yet"
-              message={`${first} fills it in once in Voltrix, and you see it here.`}
+              title={t('coach.records.healthForm.emptyTitle')}
+              message={t('coach.records.healthForm.emptyBody', { first })}
               action={
                 <Button
-                  title={`Message ${first}`}
+                  title={t('coach.records.healthForm.message', { first })}
                   variant="secondary"
                   onPress={() => router.push({ pathname: '/chat/[id]', params: { id, name: first } })}
                 />
@@ -279,7 +283,7 @@ export default function ClientHealth() {
           <>
             {doctorOk}
             <Text variant="footnote" tone="secondary">
-              Health forms come from the Voltrix app.
+              {t('coach.records.healthForm.notOnApp')}
             </Text>
           </>
         )}
@@ -295,6 +299,47 @@ export default function ClientHealth() {
         onSaved={(day) => setData((d) => (d ? { ...d, doctor_ok_on: day } : d))}
       />
     </View>
+  );
+}
+
+// A question and the client's answer. While the question shows in English in a language that is not
+// (healthQuestion), the row is marked as English and the answer as the app's language; on the web, lang on a view
+// would also lay out what it holds in that language's direction (react-native-web), so both keep the screen's.
+function QuestionRow({ question, yes, last }: { question: HealthQuestion; yes: boolean; last: boolean }) {
+  const rtl = useRTL();
+  const shown = healthQuestion(question.key, question.question);
+  const keepDir = shown.english ? ({ dir: rtl ? 'rtl' : 'ltr' } as const) : null;
+  const own = (node: ReactNode) =>
+    shown.english ? (
+      <View {...langProps(locale())} {...keepDir}>
+        {node}
+      </View>
+    ) : (
+      node
+    );
+  const row = (
+    <ListRow
+      title={shown.text}
+      titleLines={0}
+      status={yes ? own(<StatusPill tone="warning" label={t('coach.records.healthForm.yes')} />) : undefined}
+      trailing={
+        !yes
+          ? own(
+              <Text variant="callout" tone="secondary">
+                {t('coach.records.healthForm.no')}
+              </Text>,
+            )
+          : undefined
+      }
+      last={last}
+    />
+  );
+  return shown.english ? (
+    <View {...langProps('en')} {...keepDir}>
+      {row}
+    </View>
+  ) : (
+    row
   );
 }
 

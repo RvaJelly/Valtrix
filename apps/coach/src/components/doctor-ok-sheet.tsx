@@ -4,6 +4,7 @@ import { PaidOn } from '@/components/paid-on';
 import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Text } from '@/components/ui';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { saveDoctorOk } from '@/lib/client-health';
 import { plainError } from '@/lib/errors';
@@ -53,34 +54,39 @@ export function DoctorOkSheet({
     } catch (e) {
       setBusy(null);
       haptic.warning();
-      return setError(plainError(e, 'Couldn’t save. Try again.'));
+      return setError(plainError(e, t('coach.records.saveFailed')));
     }
     setBusy(null);
     if (next) haptic.success();
     else haptic.select();
-    toast(next ? 'Saved' : 'Doctor’s OK cleared');
+    toast(next ? t('coach.records.saved') : t('coach.records.doctorOk.cleared'));
     onSaved(next);
     onClose();
   }
 
   return (
-    <Sheet visible={visible} onClose={onClose} title="Doctor’s OK">
+    <Sheet visible={visible} onClose={onClose} title={t('coach.records.doctorOk.title')}>
       <Text variant="footnote" tone="secondary">
-        {`The day ${first}’s doctor said training is fine.`}
+        {t('coach.records.doctorOk.hint', { first })}
       </Text>
       <PaidOn
         day={day}
         today={today}
         from={from > today ? today : from}
         onChange={setDay}
-        title="Doctor’s OK"
+        title={t('coach.records.doctorOk.title')}
         testIDPrefix="doctor-ok-day-"
       />
       <ErrorText>{error}</ErrorText>
-      <Button title="Save" onPress={() => save(day)} loading={busy === 'save'} testID="doctor-ok-save" />
+      <Button
+        title={t('coach.records.doctorOk.save')}
+        onPress={() => save(day)}
+        loading={busy === 'save'}
+        testID="doctor-ok-save"
+      />
       {value ? (
         <Button
-          title="Clear"
+          title={t('coach.records.doctorOk.clear')}
           variant="ghost"
           onPress={() => save(null)}
           loading={busy === 'clear'}

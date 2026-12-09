@@ -5,7 +5,7 @@
     "key": "legal.chrome.doc.terms, legal.chrome.doc.health",
     "before": "Settings › Help › Terms of Service / Health and Safety Notice: the header title at 17 at every text size",
     "after": "the same title; above 100% text size its size comes down to fit the header, to 13 at the least (17 at 100%)",
-    "why": "X2 sizes the title with fitFont so longer translated names fit ([doc].tsx:24); the English diff runs at 100% and cannot see it",
+    "why": "X2 sizes the title with fitFont so longer translated names fit ([doc].tsx:23); the English diff runs at 100% and cannot see it",
     "kind": "pixels"
   },
   {
@@ -14,7 +14,52 @@
     "key": "legal.chrome.doc.terms, legal.chrome.doc.health",
     "before": "Settings › Help › Terms of Service / Health and Safety Notice: the header title at 17 at every text size",
     "after": "the same title; above 100% text size its size comes down to fit the header, to 13 at the least (17 at 100%)",
-    "why": "X2 sizes the title with fitFont so longer translated names fit ([doc].tsx:24); the English diff runs at 100% and cannot see it",
+    "why": "X2 sizes the title with fitFont so longer translated names fit ([doc].tsx:23); the English diff runs at 100% and cannot see it",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "language",
+    "key": "language names",
+    "before": "the Pseudo-Bidi row laid out right to left: its badge and the place of its check mark on the left, its names from the right",
+    "after": "the same row laid out left to right like the others: its names from the left, its badge and the place of its check mark on the right",
+    "why": "Pixels only (TRAINS Train 1, \"M1b: lines given\"): on the web, the language mark on a row of the language list (langProps on its Pressable) made react-native-web lay out that row in its language's direction, so in English the Pseudo-Bidi row (ar-XB) read right to left: its badge and the place of its check mark on the left, its names starting on the right. Each row now keeps the page's direction (language-list.tsx: dir on the row and its body; the own name keeps its lang on a nested Text), as design-worldwide 2.2 asks for the mark for the voice only. That row now lays out like the others. No text, dialog or spoken label changed.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "language-settings",
+    "key": "language names",
+    "before": "the Pseudo-Bidi row laid out right to left: its badge and the place of its check mark on the left, its names from the right",
+    "after": "the same row laid out left to right like the others: its names from the left, its badge and the place of its check mark on the right",
+    "why": "Pixels only (TRAINS Train 1, \"M1b: lines given\"): on the web, the language mark on a row of the language list (langProps on its Pressable) made react-native-web lay out that row in its language's direction, so in English the Pseudo-Bidi row (ar-XB) read right to left: its badge and the place of its check mark on the left, its names starting on the right. Each row now keeps the page's direction (language-list.tsx: dir on the row and its body; the own name keeps its lang on a nested Text), as design-worldwide 2.2 asks for the mark for the voice only. That row now lays out like the others. No text, dialog or spoken label changed.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "language",
+    "key": "language names",
+    "before": "the Pseudo-Bidi row laid out right to left: its badge and the place of its check mark on the left, its names from the right",
+    "after": "the same row laid out left to right like the others: its names from the left, its badge and the place of its check mark on the right",
+    "why": "Pixels only (TRAINS Train 1, \"M1b: lines given\"): on the web, the language mark on a row of the language list (langProps on its Pressable) made react-native-web lay out that row in its language's direction, so in English the Pseudo-Bidi row (ar-XB) read right to left: its badge and the place of its check mark on the left, its names starting on the right. Each row now keeps the page's direction (language-list.tsx: dir on the row and its body; the own name keeps its lang on a nested Text), as design-worldwide 2.2 asks for the mark for the voice only. That row now lays out like the others. No text, dialog or spoken label changed.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "language-invite",
+    "key": "language names",
+    "before": "the Pseudo-Bidi row laid out right to left: its badge and the place of its check mark on the left, its names from the right",
+    "after": "the same row laid out left to right like the others: its names from the left, its badge and the place of its check mark on the right",
+    "why": "Pixels only (TRAINS Train 1, \"M1b: lines given\"): on the web, the language mark on a row of the language list (langProps on its Pressable) made react-native-web lay out that row in its language's direction, so in English the Pseudo-Bidi row (ar-XB) read right to left: its badge and the place of its check mark on the left, its names starting on the right. Each row now keeps the page's direction (language-list.tsx: dir on the row and its body; the own name keeps its lang on a nested Text), as design-worldwide 2.2 asks for the mark for the voice only. That row now lays out like the others. No text, dialog or spoken label changed.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "language-settings",
+    "key": "language names",
+    "before": "the Pseudo-Bidi row laid out right to left: its badge and the place of its check mark on the left, its names from the right",
+    "after": "the same row laid out left to right like the others: its names from the left, its badge and the place of its check mark on the right",
+    "why": "Pixels only (TRAINS Train 1, \"M1b: lines given\"): on the web, the language mark on a row of the language list (langProps on its Pressable) made react-native-web lay out that row in its language's direction, so in English the Pseudo-Bidi row (ar-XB) read right to left: its badge and the place of its check mark on the left, its names starting on the right. Each row now keeps the page's direction (language-list.tsx: dir on the row and its body; the own name keeps its lang on a nested Text), as design-worldwide 2.2 asks for the mark for the voice only. That row now lays out like the others. No text, dialog or spoken label changed.",
     "kind": "pixels"
   }
 ]

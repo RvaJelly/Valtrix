@@ -95,8 +95,26 @@
     "key": "coach.calendar.names.andMore",
     "before": "`${names.slice(0, 2).join(', ')} and ${names.length - 2} more`",
     "after": "{first}, {second} and {more, plural, one {# more} other {# more}}",
-    "why": "The same English as before. The code built it from pieces; it is one message now.",
+    "why": "With every session named, the same English as before, as one message with a plural. A session with no name is counted among the more now, never named: see names.oneAndMore.",
     "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.calendar.names.oneAndMore",
+    "before": "names.length <= 2 ? listText(names) : `${names.slice(0, 2).join(', ')} and ${names.length - 2} more` (names: sessionName() of each session, “Session” for time with no client and no title)",
+    "after": "{first} and {more, plural, one {# more} other {# more}}",
+    "why": "A row’s names put “Session”, the word for time blocked with no client and no title, among the names (“Sam Jones and Session”, “Sam Jones, Session and 1 more”), a translated word inside a sentence (design-worldwide 1.9). Such sessions are counted now, never named: “Sam Jones and 1 more”, and the first two named sessions are the ones shown (“Sam Jones, Pieter Botha and 1 more”). With every session named it reads as before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.calendar.names.untitled",
+    "before": "listText(names) (names: sessionName() of each session, “Session” for time with no client and no title)",
+    "after": "{count, plural, =1 {{@coach.calendar.session.untitled}} one {# session} other {# sessions}}",
+    "why": "When none of a row’s sessions had a name, the list read “Session and Session”; it reads “2 sessions” now. One such session still reads “Session”.",
+    "kind": "change"
   },
   {
     "app": "coach",

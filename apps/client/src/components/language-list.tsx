@@ -93,9 +93,11 @@ function LanguageRow({
   const lang = langProps(language.code);
   const rtl = useRTL();
   // On the web, lang on a view also lays out the view and what it holds in that language's direction
-  // (react-native-web): the row, what it holds and the line of the own name keep the screen's, and the own name
-  // keeps its language (and so its direction) inside that line.
+  // (react-native-web): the row, what it holds and the lines of both names keep the screen's. Inside its line the own
+  // name keeps its language (and so its direction), and the other name the direction of its first letter, as a text
+  // by itself has it there (a name in Latin letters keeps its order in a right-to-left screen).
   const keepDir = lang.lang ? ({ dir: rtl ? 'rtl' : 'ltr' } as const) : null;
+  const keepRun = keepDir ? ({ dir: 'auto' } as const) : null;
   return (
     <Pressable
       accessibilityRole="radio"
@@ -114,8 +116,8 @@ function LanguageRow({
             <Text {...lang}>{language.own}</Text>
           </Text>
           {both ? (
-            <Text variant="footnote" tone="secondary">
-              {name}
+            <Text variant="footnote" tone="secondary" {...keepDir}>
+              <Text {...keepRun}>{name}</Text>
             </Text>
           ) : null}
         </View>

@@ -194,9 +194,11 @@ test('the repository: --check passes on the migrations from Release C on, and --
   assert.deepEqual(checkMap(ROOT).problems, []);
 });
 
-// What a later package does (V1's set_push_device_formats "refuses a malformed object"): a Release C migration newer
-// than every other, with a refusal hinted with the generic key and one with a new key. The package cannot run
-// --write, so --check-map passes with both pending, and the conductor's --write at the merge adds them.
+// What a later package does: a Release C migration newer than every other that creates a function no migration has
+// (public.later_package_check), with a refusal hinted with the generic key and one with a new key. A function an
+// earlier migration has would not do (this test once replaced V1's set_push_device_formats): the replacement drops it
+// from the notes of the keys it no longer raises. The package cannot run --write, so --check-map passes with both
+// pending, and the conductor's --write at the merge adds them.
 test('the repository with a later Release C migration of hinted refusals: --check-map passes with them pending', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'raises-repo-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -207,7 +209,7 @@ test('the repository with a later Release C migration of hinted refusals: --chec
   }
   const name = '29991231000000_later_package.sql';
   writeFileSync(join(root, 'supabase', 'migrations', name), [
-    'create or replace function public.set_push_device_formats(p_device uuid, p_formats jsonb) returns jsonb',
+    'create or replace function public.later_package_check(p_device uuid, p_formats jsonb) returns jsonb',
     "language plpgsql security definer set search_path = '' as $$",
     'begin',
     "  if auth.uid() is null then raise exception 'Not signed in' using errcode = '42501', hint = 'vt:errors.server.generic', detail = '{}'; end if;",
@@ -223,8 +225,8 @@ test('the repository with a later Release C migration of hinted refusals: --chec
   const r = checkMap(root);
   assert.deepEqual(r.problems, []);
   assert.equal(r.newer.at(-1), name);
-  assert.ok(r.pending.includes('errors.server.generic: its note adds public.set_push_device_formats'), r.pending.join('\n'));
-  assert.ok(r.pending.includes(`errors.server.push.formatsInvalid: a new key, "Those formats aren’t valid." (supabase/migrations/${name}:6 public.set_push_device_formats)`), r.pending.join('\n'));
+  assert.ok(r.pending.includes('errors.server.generic: its note adds public.later_package_check'), r.pending.join('\n'));
+  assert.ok(r.pending.includes(`errors.server.push.formatsInvalid: a new key, "Those formats aren’t valid." (supabase/migrations/${name}:6 public.later_package_check)`), r.pending.join('\n'));
 
   // The conductor's --write: both files as the migrations make them, nothing pending, the map unchanged.
   const b = build(later, readCommitted(root));

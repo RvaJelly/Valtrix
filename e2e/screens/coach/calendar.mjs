@@ -204,8 +204,14 @@ export default [
   { name: 'calendar-book-pack', ...book(`?clientId=${ids.linkLerato}&date=2026-11-17`) },
   // A time that overlaps Sipho's session.
   { name: 'calendar-book-clash', ...book(`?clientId=${ids.linkLayla}&date=2026-11-16&time=10:00`) },
-  // The start times on a 12-hour clock; the time chosen is still stored as 08:00.
-  { name: 'calendar-book-12-hour', ...book(`?clientId=${ids.linkSipho}&date=2026-11-17&time=08:00`, twelveHours) },
+  // The start times on a 12-hour clock, 08:00 chosen (still stored as 08:00). The time is pressed, not given in the
+  // link: a time in the link crashed the form on a 12-hour clock before C4 (timeKey() read the formatted time; tests/
+  // session-keys.test.ts), and a screen that is blank on the base can't be compared with it in English.
+  {
+    name: 'calendar-book-12-hour',
+    ...book(`?clientId=${ids.linkSipho}&date=2026-11-17`, twelveHours),
+    act: (page) => pressTime(page, '08:00'),
+  },
   // Nothing chosen: what Book asks for first.
   { name: 'calendar-book-errors', ...book(), act: (page) => press(page, 'session-form-submit') },
   // The client picker, searched (an accent folds away) and searched for no one; blocked time chosen.

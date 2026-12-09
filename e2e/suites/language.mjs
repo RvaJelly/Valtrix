@@ -4,6 +4,8 @@
 //   switch     a row on the gate switches the app at once (no reload), and the gate stays until Continue;
 //   reload     the language on the gate survives a reload; after Continue the gate is gone and the choice survives
 //              another;
+//   rows       every row of the gate's list lays out in L's direction, a language of the other direction included:
+//              marked with its language, its check mark and badge at the end, both names from the same start;
 //   settings   Settings › Language: a row switches at once and the screen stays open; the choice is sent to the
 //              account (never a pseudo-locale) and survives a reload;
 //   mirror     at 1280 px: switching between a left-to-right language and ar-XB mirrors the web at once, the
@@ -176,6 +178,42 @@ async function goInApp(page, to) {
 }
 const sends = (calls) => calls.filter((c) => c.fn === 'set_my_language');
 
+// Each row of the picker's All languages: its language mark and direction, the sides of what follows its names
+// (the badge and the check mark), and how far each name's words start from the row's start edge.
+function pickerRows(page, dir) {
+  return page.evaluate((d) => {
+    const out = [];
+    for (const row of document.querySelectorAll('[data-testid="language-all"] [role="radio"]')) {
+      const code = row.dataset.testid.replace(/^language-/, '');
+      const r = row.getBoundingClientRect();
+      const [text, ...after] = row.firstElementChild.children;
+      const t = text.getBoundingClientRect();
+      // The own name, first: its language mark is on it or on what it holds.
+      const own = text.firstElementChild;
+      const mark = own.querySelector('[lang]') ?? (own.hasAttribute('lang') ? own : null);
+      const names = [...text.children].map((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const w = range.getBoundingClientRect();
+        return { words: el.textContent, start: Math.round(d === 'rtl' ? r.right - w.right : w.left - r.left) };
+      });
+      out.push({
+        code,
+        lang: row.getAttribute('lang'),
+        ownLang: mark?.getAttribute('lang') ?? null,
+        dir: getComputedStyle(row).direction,
+        // What follows the names sits after them in the page's direction.
+        afterEnd: after.every((el) => {
+          const a = el.getBoundingClientRect();
+          return d === 'rtl' ? a.right <= t.left + 1 : a.left >= t.right - 1;
+        }),
+        names,
+      });
+    }
+    return out;
+  }, dir);
+}
+
 // The cases of one app in one locale.
 async function appCases(browser, app, origin, { locale: L, failures, log }) {
   const who = WHO[app];
@@ -235,6 +273,37 @@ async function appCases(browser, app, origin, { locale: L, failures, log }) {
         expect(!(await s.page.locator('[data-testid="language-continue"]').count()), 'the gate came back');
         expect(path(s.page) !== '/language', 'the gate came back');
         return `${other}, no gate`;
+      });
+    } finally {
+      await s.close();
+    }
+  }
+
+  // The gate's rows keep the page's direction. Each row is marked with its language so that a browser reads its
+  // name with the right voice (design-worldwide 2.2), but every row lays out like the others: the check mark and the
+  // badge at the end, both names starting at the start, a language of the other direction (mirrorOf) included.
+  {
+    const s = await session(browser, origin, { ...ctx, label: 'rows', languages: browserLanguages(L) });
+    try {
+      await s.step('sides', async () => {
+        await s.page.goto(new URL('/', origin).href);
+        await s.page.locator('[data-testid="language-continue"]').waitFor({ timeout: 10000 });
+        await waitReady(s.page, s.fake);
+        const dir = (await html(s.page)).dir;
+        expect(dir === dirOf(L), `the gate is ${dir}, not ${dirOf(L)}`);
+        const rows = await pickerRows(s.page, dir);
+        expect(rows.some((r) => r.code === mirrorOf(L)), `no ${mirrorOf(L)} row in All languages`);
+        const starts = [];
+        for (const r of rows) {
+          expect(r.lang === r.code && r.ownLang === r.code, `the ${r.code} row is marked ${r.lang}, its name ${r.ownLang}`);
+          expect(r.dir === dir, `the ${r.code} row lays out ${r.dir} in a ${dir} page`);
+          expect(r.afterEnd, `the ${r.code} row's check mark or badge is not after its names in ${dir}`);
+          for (const n of r.names) starts.push({ code: r.code, ...n });
+        }
+        const first = Math.min(...starts.map((n) => n.start));
+        const off = starts.find((n) => n.start - first > 4);
+        expect(!off, off && `"${off.words}" (${off.code}) starts ${off.start} px from the row's start, the others ${first}`);
+        return `${rows.length} rows ${dir}, names from ${first} px`;
       });
     } finally {
       await s.close();

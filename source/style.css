@@ -1,0 +1,27 @@
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+html { font-size: 11pt; }
+body { font-family: "Segoe UI", Inter, Arial, "Liberation Sans", sans-serif; color: #141414; line-height: 1.45; margin: 0; }
+.band { border-top: 6px solid #F26A1B; padding-top: 10px; margin-bottom: 18px; }
+.kicker { font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #6b6b6b; margin: 0 0 4px; }
+h1 { font-size: 22pt; margin: 0 0 6px; line-height: 1.15; }
+.lead { font-size: 12pt; color: #333; margin: 0 0 14px; }
+h2 { font-size: 14pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #e3e3e3; }
+h3 { font-size: 11.5pt; margin: 14px 0 4px; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 0 0 10px; padding-left: 22px; }
+li { margin: 0 0 5px; }
+li.done { color: #777; }
+li.done::marker { color: #2e8b57; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 10pt; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid #e3e3e3; }
+th { background: #f6f6f6; font-weight: 600; }
+.tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 1px 7px; border-radius: 10px; margin-right: 4px; }
+.live { background: #e5f4e4; color: #1e6b36; }
+.build { background: #f9ece7; color: #a84a12; }
+.you { background: #e7f1fb; color: #1d4f8a; }
+.off { background: #f0efec; color: #555; }
+a { color: #0b57d0; text-decoration: none; }
+.small { font-size: 9.5pt; color: #666; }
+.box { background: #f7f7f7; border-left: 4px solid #F26A1B; padding: 8px 12px; margin: 10px 0 14px; }
+.foot { margin-top: 26px; font-size: 9pt; color: #777; border-top: 1px solid #e3e3e3; padding-top: 6px; }
+.break { page-break-before: always; }

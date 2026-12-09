@@ -7,3 +7,8 @@ Desktop folder, and never deletes a file or writes into "09 Company documents".
 
 This branch holds no app code and never merges into main. Nothing private goes here: no ID numbers, email
 addresses, passwords or keys.
+
+`source/` holds the HTML the folder's own PDFs are made from. To refresh them: edit the HTML, build the site at the
+live main commit (`node site/build.mjs --out <dir>/site-dist --quiet`, for the legal pages), run
+`node source/make-pdfs.mjs <dir>` where `<dir>` has `src/` (this source folder), `site-dist/` and `owner/`, then commit
+the new PDFs under `owner/` and push. Ryan's PC picks them up within 4 hours.

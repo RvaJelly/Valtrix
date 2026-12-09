@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Start here</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="band">
+<p class="kicker">Voltrix · Everything you need · updated 9 December 2026</p>
+<h1>Start here</h1>
+<p class="lead">This folder holds everything about Voltrix that you may need: your to-do list, the legal texts that are live in the apps, where the build stands, your company papers and the map of every account and service. It updates itself.</p>
+</div>
+
+<h2>What is where</h2>
+<table>
+<tr><th style="width:34%">Folder or file</th><th>What it holds</th></tr>
+<tr><td>00 Start here.pdf</td><td>This page.</td></tr>
+<tr><td>05 To do</td><td><b>Everything still to do</b>: every step that is yours, in order, with a link for each. The live version you can tick is your doc <a href="https://claude.ai/artifact/7y5Zfk8BMNLx8qkXmuGzwV">Voltrix: everything still to do</a>.</td></tr>
+<tr><td>07 Terms and legal</td><td>The Terms of Service, Privacy Policy, Health and Safety Notice and Community Rules exactly as they are live in both apps today (version 13 October 2026), printed from the getvoltrix.app pages. Older versions you had before stay in the folder.</td></tr>
+<tr><td>08 Progress</td><td><b>Where Voltrix stands</b>: what is live, what is being built, what waits on one of your steps, and the install links.</td></tr>
+<tr><td>09 Company documents</td><td>Your CIPC papers and the signed share papers. These are yours alone: the automatic update never writes there.</td></tr>
+<tr><td>10 Your system</td><td>The map of your whole system (ten files written on 14 October 2026: accounts and logins, domain and email, the two apps, what runs behind them, Claude, company and legal, costs, keeping it safe) and the <b>Accounts list</b> spreadsheet. Costs and progress in those files are as of 14 October; the newer numbers are in 05 To do and 08 Progress.</td></tr>
+<tr><td>Last updated.txt</td><td>When this folder last refreshed itself, and from which version.</td></tr>
+</table>
+
+<h2>How the folder updates itself</h2>
+<p>Your PC checks for a new version when you sign in and every 4 hours, and copies new or changed files into this folder from the Voltrix code on GitHub (branch <i>owner-folder</i>). The rules it follows:</p>
+<ul>
+<li>It never deletes anything. A file it placed earlier that is retired moves to a subfolder called <b>_old</b>.</li>
+<li>A file you put here yourself is never overwritten. If a new file has the same name, the new one lands beside it with "(Voltrix update)" in its name.</li>
+<li>It never touches <b>09 Company documents</b>.</li>
+<li>It runs as a normal scheduled task called "Voltrix folder update" (Task Scheduler), with no administrator rights, and writes a short log at <i>%LOCALAPPDATA%\Voltrix\folder-update.log</i>.</li>
+</ul>
+<div class="box">If something looks wrong or missing, say so in the Voltrix project chat with Claude. Nothing in this folder holds a password, a key, your ID number or your email address, so it is safe to show to your attorney or accountant.</div>
+
+<p class="foot">Voltrix (Pty) Ltd · getvoltrix.app · this page is rewritten whenever the folder's contents change.</p>
+</body></html>

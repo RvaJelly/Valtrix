@@ -15,10 +15,10 @@
 //   hundred unread messages its "99+".
 // - Calls: no call rings at the start of a state. A state rings one by adding its row and sending the database's
 //   `call` broadcast (announce_call, 20261008150000_chat_and_calls.sql) to the person's inbox, as the database does;
-//   the calls a state starts get their answers from `callAnswers()`, a hook that answers start_call and update_call as
-//   the database does (call_payload; update_call of 20261016220000_hang_up_ends_answered_call.sql), with the row it
-//   writes. The call page (lib/call-page.ts) runs in an iframe whose camera and microphone never answer
-//   (`quietMedia`), and the states send what the page would (media, connected, dropped) themselves.
+//   the base fixtures' start_call and update_call answer as the database does (call_payload, base/functions.mjs
+//   callPayload), and `callAnswers()`, a hook, starts the calls a state makes with a known id, or answers busy or
+//   refuses where the state says. The call page (lib/call-page.ts) runs in an iframe whose camera and microphone never
+//   answer (`quietMedia`), and the states send what the page would (media, connected, dropped) themselves.
 // - Time: a state that ends a call (the screen closes 0.6 to 3.5 s later) holds the page's clock just before the
 //   recording moment (lib/harness.mjs RECORD_AFTER_MS) and ends it then, so every run records the words, not the
 //   screen under them; a connected call connects at 15 s, so its timer reads 0:05.
@@ -28,6 +28,7 @@
 import { unreachable } from '../lib/hooks.mjs';
 import { CLOCK, Refusal } from '../fake/server.mjs';
 import { ids as base, people } from './base.mjs';
+import { callPayload as payload } from './base/functions.mjs';
 import { fixtureId } from './ids.mjs';
 
 export const name = 'shared-chat';
@@ -179,9 +180,9 @@ const nandi = Array.from({ length: 100 }, (_, i) => ({
 const ayesha = [
   { id: rowId(), chat_id: ids.linkAyesha, sender_id: base.ayesha, kind: 'text', body: 'Thanks for today!', created_at: at(13, '10:00:00'), read_at: at(13, '10:30:00') },
   { id: rowId(), chat_id: ids.linkAyesha, sender_id: base.thandi, kind: 'text', body: '🎬 Reel', post_id: base.reel, shared_reel: true, created_at: at(13, '11:00:00') },
-  // Not the shared reel last: in ar-XB the bidi check (e2e/checks/bidi.mjs) would read the list's own words for it,
-  // shared.chat.preview.reel ("🎬 Reel"), as this row's body, a typed value outside an isolate. The words are
-  // checked against the database's in tests/stand-ins.test.ts.
+  // Not the shared reel last, so the screens recorded with these rows stay as they are: the state chat-list-reel
+  // makes a reel a chat's newest message (REEL_LAST). The list's own words for one, shared.chat.preview.reel, are
+  // checked against the database's text in tests/stand-ins.test.ts.
   { id: rowId(), chat_id: ids.linkAyesha, sender_id: base.ayesha, kind: 'text', body: 'Love this one!', created_at: at(13, '11:20:00'), read_at: at(13, '11:30:00') },
 ];
 
@@ -247,6 +248,28 @@ export const storage = Object.fromEntries(
   [...naledi, ...zola, ...mpho].filter((m) => m.media_path).map((m) => [`chat/${m.media_path}`, { file: 'story.png' }]),
 );
 
+// A reel the signed-in person shared this morning in the chat of everything else, its newest message (the state
+// chat-list-reel): a text with the database's words for a shared reel (20261008190000_comments_shares_story_likes.sql),
+// so the Chats list draws its own words for it (shared.chat.preview.reel). It is added when the list first asks for
+// the chats (my_chats), so no other state's list changes.
+const REEL_LAST = id(0x800);
+function reelLast(side) {
+  return {
+    rpc(fn, _args, req) {
+      if (fn !== 'my_chats') return;
+      const { db } = req.ctx;
+      if (db.rows('messages').some((m) => m.id === REEL_LAST)) return;
+      db.rows('messages').push(
+        db.withDefaults(
+          'messages',
+          { id: REEL_LAST, chat_id: side.thread.chat, sender_id: side.me, kind: 'text', body: '🎬 Reel', post_id: base.reel, shared_reel: true, created_at: at(16, '08:55:00'), read_at: null },
+          req.ctx,
+        ),
+      );
+    },
+  };
+}
+
 // ---------- The two sides ----------
 
 // Who the person is in each app, the chats each state opens, and who is on the other end of each.
@@ -277,75 +300,35 @@ const SIDES = {
 
 // ---------- The server answering calls ----------
 
-// What call_payload() adds to a call row: each person's name as the other sees it, and the role of the person called.
-function payload(db, row) {
-  const link = db.rows('clients').find((c) => c.id === row.chat_id);
-  const profile = (who) => db.rows('profiles').find((p) => p.id === who) ?? {};
-  const nameOf = (who) => {
-    if (who === link.trainer_id) {
-      const p = profile(who);
-      return (p.full_name ?? '').trim() || p.business_name || 'Your trainer';
-    }
-    return [link.first_name, link.last_name].filter(Boolean).join(' ').trim() || profile(who).full_name || 'Client';
-  };
-  return {
-    ...row,
-    callee_role: row.callee_id === link.trainer_id ? 'trainer' : 'client',
-    caller_name: nameOf(row.caller_id),
-    caller_avatar: profile(row.caller_id).avatar_url ?? null,
-    callee_name: nameOf(row.callee_id),
-    callee_avatar: profile(row.callee_id).avatar_url ?? null,
-  };
-}
-
 // The id of the call a state starts or rings.
 export const CALL = id(0x700);
 // A call from the other person that crosses it (older: a smaller id), and the id of a call that is gone.
 const CROSSING = id(0x6ff);
 
-// start_call and update_call as the database answers them, before the base fixtures' handlers (which answer an older
-// shape, e2e/tools/contract.mjs KNOWN): a hook throws a Refusal with status 200 to answer with its body
-// (fake/postgrest.mjs runs `hooks.rpc` first). `start`: 'ringing' (the person called is free), 'busy' (they are on
-// another call), or 'yourself' (the database refuses: a chat with oneself).
+// What the base fixtures' start_call cannot give, as a hook that runs before it (fake/postgrest.mjs runs `hooks.rpc`
+// first; a Refusal with status 200 answers with its body): the call a state starts has a known id (CALL), so its
+// steps can find its row and change it; `start` 'busy' answers that the person called is on another call, and
+// 'yourself' refuses as the database does for a chat with oneself. update_call is the base fixtures'.
 export function callAnswers({ start = 'ringing' } = {}) {
   return {
     rpc(fn, args, req) {
+      if (fn !== 'start_call') return;
       const { db, uid } = req.ctx;
-      if (fn === 'start_call') {
-        if (start === 'yourself') req.ctx.refuse('cantCallYourself', { code: '22023' });
-        const link = db.rows('clients').find((c) => c.id === args.p_chat);
-        const row = {
-          id: CALL,
-          chat_id: args.p_chat,
-          caller_id: uid,
-          callee_id: link.trainer_id === uid ? link.user_id : link.trainer_id,
-          video: Boolean(args.p_video),
-          status: start === 'busy' ? 'busy' : 'ringing',
-          created_at: new Date().toISOString(),
-          answered_at: null,
-          ended_at: start === 'busy' ? new Date().toISOString() : null,
-        };
-        db.rows('calls').push(row);
-        throw new Refusal(200, payload(db, row));
-      }
-      if (fn === 'update_call') {
-        const row = db.rows('calls').find((c) => c.id === args.p_call && (c.caller_id === uid || c.callee_id === uid));
-        if (!row) req.ctx.refuse('generic', { code: '42501', sentence: 'Call not found' });
-        const now = new Date().toISOString();
-        const finish = (status) => Object.assign(row, { status, ended_at: now });
-        const action = args.p_action;
-        let answeredHere = false;
-        if (action === 'accept' && row.callee_id === uid && row.status === 'ringing') {
-          Object.assign(row, { status: 'accepted', answered_at: now });
-          answeredHere = true;
-        } else if (action === 'decline' && row.callee_id === uid && row.status === 'ringing') finish('declined');
-        else if ((action === 'cancel' || action === 'missed') && row.caller_id === uid && row.status === 'ringing') {
-          finish(action === 'missed' ? 'missed' : 'cancelled');
-        } else if (action === 'cancel' && row.caller_id === uid && row.status === 'accepted') finish('ended');
-        else if (action === 'end' && row.status === 'accepted') finish('ended');
-        else if (action === 'end' && row.status === 'ringing') finish(row.caller_id === uid ? 'cancelled' : 'declined');
-        throw new Refusal(200, action === 'accept' ? { ...payload(db, row), answered_here: answeredHere } : payload(db, row));
-      }
+      if (start === 'yourself') req.ctx.refuse('cantCallYourself', { code: '22023' });
+      const link = db.rows('clients').find((c) => c.id === args.p_chat);
+      const row = {
+        id: CALL,
+        chat_id: args.p_chat,
+        caller_id: uid,
+        callee_id: link.trainer_id === uid ? link.user_id : link.trainer_id,
+        video: Boolean(args.p_video),
+        status: start === 'busy' ? 'busy' : 'ringing',
+        created_at: new Date().toISOString(),
+        answered_at: null,
+        ended_at: start === 'busy' ? new Date().toISOString() : null,
+      };
+      db.rows('calls').push(row);
+      throw new Refusal(200, payload(db, row));
     },
   };
 }
@@ -584,8 +567,8 @@ export function chatStates(app) {
 
   const states = [
     // The chat list (components/chat-list.tsx): every kind of preview, read and sent marks, unread counts and "99+",
-    // the day or time of each chat's last message; a search, a search with nothing found, and a list that could not
-    // load.
+    // the day or time of each chat's last message; a search, a search with nothing found, a list that could not
+    // load, and a chat whose newest message is a shared reel.
     { name: 'chat-list', ...side.list, as: side.as, fixtures },
     {
       name: 'chat-list-search',
@@ -616,6 +599,8 @@ export function chatStates(app) {
       fixtures,
       hooks: { ...unreachable((method, path) => path === '/rest/v1/rpc/my_chats'), expectConsole: [FAILED] },
     },
+    // A chat whose newest message is a shared reel: the list's own words for it.
+    { name: 'chat-list-reel', ...side.list, as: side.as, fixtures, hooks: reelLast(side) },
 
     // A chat (app/(app)/chat/[id].tsx): every kind of call line under its day; everything else a chat shows; a chat
     // with no messages yet; a chat with someone Voltrix has suspended.

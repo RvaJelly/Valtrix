@@ -8,7 +8,7 @@ import { test } from 'node:test';
 
 import { PNG } from 'pngjs';
 
-import { compareEnglish, english, explained, packageId, readChanges } from '../lib/english.mjs';
+import { applied, compareEnglish, english, explained, packageId, readChanges } from '../lib/english.mjs';
 import { coverage, routeFiles } from '../lib/coverage.mjs';
 import { inputFiles, inputHash } from '../lib/export.mjs';
 import { globMatcher, isKnown, loadStates, shard, stateUrl } from '../lib/harness.mjs';
@@ -72,6 +72,17 @@ test('an English change passes only when listed', () => {
   assert.deepEqual(other.map((f) => f.check), ['english-text', 'english-accessibility']);
   const dialog = compareEnglish({ ...was, dialogs: [{ type: 'confirm', message: 'Delete?' }] }, { ...now, dialogs: [{ type: 'confirm', message: 'Remove?' }] }, changes, { pixels: false });
   assert.deepEqual(dialog.map((f) => f.check), ['english-dialogs']);
+});
+
+test('a failure names the first line the listed changes do not explain, not a listed change before it', () => {
+  const changes = [{ app: 'coach', screen: 'home', key: 'home.greeting', before: 'Good morning, Thandi', after: 'Morning, Thandi', kind: 'change' }];
+  assert.equal(applied('Good morning, Thandi\nUp next', changes), 'Morning, Thandi\nUp next');
+  const was = { text: 'Good morning, Thandi\nUp next', dialogs: [], aria: '- heading "Good morning, Thandi"\n- text: Up next' };
+  const now = { app: 'coach', name: 'home', text: 'Morning, Thandi\nComing up', dialogs: [], aria: '- heading "Morning, Thandi"\n- text: Coming up' };
+  const failures = compareEnglish(was, now, changes, { pixels: false });
+  assert.deepEqual(failures.map((f) => f.check), ['english-text', 'english-accessibility']);
+  assert.equal(failures[0].detail, 'line 2: "Up next" became "Coming up"');
+  assert.equal(failures[1].detail, 'line 2: "- text: Up next" became "- text: Coming up"');
 });
 
 // A 4 x 4 screenshot, white, with the pixels listed black.

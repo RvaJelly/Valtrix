@@ -1342,10 +1342,16 @@ const client = (key) => (f) => ({ p_client: f.ids[key] });
 // arguments here aim at an answer where the fixtures' rows allow one.
 export const RPC_CALLS = {
   accept_invite_code: [call('kagiso', { p_code: 'K7QM2XJ9' })],
+  // An app from before Release C (no locale or shown), with the fixtures' Terms version published as shared-legal
+  // seeds it; shared-legal.mjs's own contract export replays today's apps' call.
   accept_terms: [
-    call('zanele', (f) => ({
-      p_terms: { version: f.base.TERMS, app: 'coach', platform: 'ios', accepted_at: f.dbNow, checks: { age: true, terms: true, health: true } },
-    })),
+    call(
+      'zanele',
+      (f) => ({
+        p_terms: { version: f.base.TERMS, app: 'coach', platform: 'ios', accepted_at: f.dbNow, checks: { age: true, terms: true, health: true } },
+      }),
+      { with: 'shared-legal' },
+    ),
   ],
   accept_trainer_invite: [call('kagiso', client('linkPieter'))],
   answer_booking: [call('thandi', { p_request: NONE, p_approve: true })],
@@ -1536,7 +1542,6 @@ const refusedBy = (table, constraint) => `the database refuses it: 23514 new row
 const seedValue = (table, n, difference, why) => ({ file: BASE_FILE, table, row: baseRow(n), difference, why });
 const answer = (fn, as, difference, why, more = {}) => ({ fn, as, ...more, difference, why });
 const NO_EXERCISES = 'the database refuses with 23503 (insert or update on table "workout_exercises" violates foreign key constraint "workout_exercises_exercise_id_fkey")';
-const CALL_ROW = '$: the fake leaves out id, video, chat_id, callee_id, caller_id, created_at, callee_name, callee_role, caller_name, callee_avatar, caller_avatar';
 
 const WHY = {
   bookedBy: 'sessions.booked_by is the uuid of the person who booked in Voltrix (20261011120000_round3.sql:305); base.mjs and the booking handlers write "trainer" or "client"',
@@ -1544,7 +1549,6 @@ const WHY = {
   exercises: "exercises.video_path is null or a path in the trainer's own folder (exercises_video_path_check); base.mjs writes '' for every exercise",
   templates: "voltrix_templates.equipment is 'gym' or 'home'; base.mjs writes 'dumbbells' and 'none'",
   meals: 'nutrition_plans.meals must pass valid_plan_meals(); base.mjs writes {}',
-  callRow: "the database answers the call's row with both people's names and avatars, the fake { call_id, status } (start_call) or { status, answered_at, ended_at } (update_call)",
 };
 
 export const KNOWN = [
@@ -1578,33 +1582,6 @@ export const KNOWN = [
     'the database answers no rows, the fake 1 row',
     'the fake answers every suspended person asked about; the database only those the caller coaches or is coached by (20261015090000_owner_centre.sql:1683-1685)',
   ),
-  answer('my_account_status', 'thandi', '$: the fake adds owner, which the database does not answer', 'the fake adds an owner key that my_account_status does not answer'),
-  answer('my_account_status', 'sipho', '$: the fake adds owner, which the database does not answer', 'the fake adds an owner key that my_account_status does not answer'),
-  answer(
-    'accept_terms',
-    'zanele',
-    "the database refuses with VT001 (That version of the Terms isn't published yet.), the fake answers an object (version, accepted_at)",
-    "the fixtures' Terms version (base/functions.mjs TERMS, 2026-10-13) is not published in the database, whose only version is 2026-10-11 (20261011130000_terms.sql:131,146)",
-  ),
-  answer('report_content', 'sipho', '$: the fake leaves out reported', 'the database answers { reported }, the fake { status, id }'),
-  answer('report_content', 'sipho', '$: the fake adds status, id, which the database does not answer', 'the database answers { reported }, the fake { status, id }'),
-  answer(
-    'start_call',
-    'thandi',
-    '$: the fake leaves out id, video, chat_id, ended_at, callee_id, caller_id, created_at, answered_at, callee_name, callee_role, caller_name, callee_avatar, caller_avatar',
-    WHY.callRow,
-  ),
-  answer('start_call', 'thandi', '$: the fake adds call_id, which the database does not answer', WHY.callRow),
-  answer('update_call', 'thandi', CALL_ROW, WHY.callRow, { args: { p_action: 'end' } }),
-  answer(
-    'update_call',
-    'thandi',
-    '$: the fake leaves out id, video, chat_id, callee_id, caller_id, created_at, callee_name, callee_role, caller_name, answered_here, callee_avatar, caller_avatar',
-    WHY.callRow,
-    { with: ['call-ringing'], args: { p_action: 'accept' } },
-  ),
-  answer('update_call', 'thandi', CALL_ROW, WHY.callRow, { with: ['call-ringing'], args: { p_action: 'decline' } }),
-  answer('update_call', 'sipho', CALL_ROW, WHY.callRow, { with: ['call-ringing'], args: { p_action: 'cancel' } }),
   answer('book_series', 'thandi', '$: the fake leaves out last, first, booked', 'the database answers { booked, first, last }, the fake { made, skipped }'),
   answer('book_series', 'thandi', '$: the fake adds made, skipped, which the database does not answer', 'the database answers { booked, first, last }, the fake { made, skipped }'),
   answer('book_slot', 'sipho', '$: the fake leaves out kind, starts_at', 'the database answers { kind, starts_at, ... }, the fake { status, ... }'),
@@ -2008,7 +1985,9 @@ export function planFunctionCalls(mods, schema, calls = RPC_CALLS) {
   return { problems, sets, waiting };
 }
 
-// Who a call is made as: { id, email, claims, role } (id null for signed out).
+// Who a call is made as: { id, email, claims, role } (id null for signed out). A signed-in person calls from a real
+// session whose id is their own (sessionsSql makes it), as the apps do: the database ends a session it does not
+// know (private.session_ended, with strict_sessions on), and my_account_status then answers signed_out.
 function caller(as, ids, fake) {
   if (as === null || as === undefined) return { id: null, label: 'signed out', claims: { role: 'anon' }, role: 'anon' };
   const id = UUID.test(as) ? as : ids[as];
@@ -2017,9 +1996,23 @@ function caller(as, ids, fake) {
   return {
     id,
     label: UUID.test(as) ? (user?.email ?? as) : as,
-    claims: { sub: id, role: 'authenticated', aud: 'authenticated', email: user?.email ?? null, aal: 'aal1', session_id: NONE },
+    claims: { sub: id, role: 'authenticated', aud: 'authenticated', email: user?.email ?? null, aal: 'aal1', session_id: id },
     role: 'authenticated',
   };
+}
+
+// One auth.sessions row for each signed-in caller, with the id caller() puts in session_id, as tests.new_session
+// makes one (supabase/tests/lib.sql); run after the seed, inside the transaction the replay rolls back. A caller
+// with no auth.users row gets none.
+export function sessionsSql(people) {
+  const list = [...new Set(people.filter(Boolean))];
+  if (!list.length) return '';
+  return [
+    'insert into auth.sessions (id, user_id, created_at, updated_at, aal, refreshed_at)',
+    "select u.id, u.id, now(), now(), 'aal1'::auth.aal_level, (now() at time zone 'UTC')",
+    `  from auth.users u where u.id = any(${dollar(`{${list.join(',')}}`)}::uuid[])`,
+    'on conflict (id) do nothing;',
+  ].join('\n');
 }
 
 // The fake's answer to a call: { ok, result } or { ok: false, code, message, details, hint }.
@@ -2112,6 +2105,7 @@ export async function checkFunctions(schema, { log = () => {}, verbose = false, 
           CALL_HELPER,
           plantClockSql(clock),
           seed.sql,
+          sessionsSql(runs.map((run) => run.who.id)),
           `select 'SEEDED ' || translate(coalesce(json_agg(s), '[]'::json)::text, E'\\n', ' ') from contract_seed s;`,
           `select 'CONTRACT ' || translate(coalesce(json_agg(contract.call(v.q, v.claims, v.role) order by v.n), '[]'::json)::text, E'\\n', ' ') from (values\n${values.join(',\n')}\n) as v(n, q, claims, role);`,
           'rollback;',

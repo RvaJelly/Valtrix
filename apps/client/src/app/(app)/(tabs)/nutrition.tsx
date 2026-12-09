@@ -22,6 +22,7 @@ import {
   type IconName,
 } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { isolate } from '@/i18n/generated/core/index';
 import {
   dayKey,
   dayTitle,
@@ -375,7 +376,7 @@ function MealCard({
           <ListRow
             key={entry.id}
             title={entry.name}
-            subtitle={[entry.brand, formatAmount(entry.amount, entry.unit)].filter(Boolean).join(' · ')}
+            subtitle={[isolate(entry.brand ?? ''), formatAmount(entry.amount, entry.unit)].filter(Boolean).join(' · ')}
             trailing={
               <Text variant="callout" tone="secondary" style={Tabular}>
                 {formatNumber(entry.kcal)}
@@ -384,7 +385,7 @@ function MealCard({
             }
             chevron={false}
             onPress={() => onEdit(entry)}
-            accessibilityLabel={`${entry.name}, ${formatAmount(entry.amount, entry.unit)}, ${formatKcal(entry.kcal)}`}
+            accessibilityLabel={`${isolate(entry.name)}, ${formatAmount(entry.amount, entry.unit)}, ${formatKcal(entry.kcal)}`}
             accessibilityHint="Change the amount or remove it"
           />
         ))}

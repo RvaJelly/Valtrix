@@ -71,15 +71,20 @@ export function readChanges(ids) {
   return out;
 }
 
-// Whether `after` is `before` with the listed changes made (each `before` replaced by its `after`).
-export function explained(before, after, changes) {
-  if (before === after) return true;
+// `before` with the listed changes made: each change's `before` replaced by its `after` (a `pixels` entry changes no
+// text).
+export function applied(before, changes) {
   let text = before;
   for (const c of changes) {
     if (c.kind === 'pixels' || typeof c.before !== 'string' || typeof c.after !== 'string' || !c.before) continue;
     text = text.split(c.before).join(c.after);
   }
-  return text === after;
+  return text;
+}
+
+// Whether `after` is `before` with the listed changes made.
+export function explained(before, after, changes) {
+  return before === after || applied(before, changes) === after;
 }
 
 // The first lines where two texts part, for a failure's detail.
@@ -115,7 +120,8 @@ export function compareEnglish(was, now, changes, { pixels = true } = {}) {
     ['accessibility', was.aria, now.aria],
   ];
   for (const [what, a, b] of parts) {
-    if (!explained(a ?? '', b ?? '', mine)) out.push({ check: `english-${what}`, element: now.name, detail: firstDifference(a ?? '', b ?? '') });
+    // The detail names the first line the listed changes do not explain: `before` with them made, against now.
+    if (!explained(a ?? '', b ?? '', mine)) out.push({ check: `english-${what}`, element: now.name, detail: firstDifference(applied(a ?? '', mine), b ?? '') });
   }
   const words = parts.some(([, a, b]) => withoutMarks(a) !== withoutMarks(b));
   const listed = mine.some((c) => c.kind === 'pixels');

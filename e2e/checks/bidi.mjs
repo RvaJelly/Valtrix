@@ -5,6 +5,7 @@
 // outside one fails, by screen.
 
 export const RLO = '‮';
+const PDF = '‬';
 const OPENERS = new Set(['⁦', '⁧', '⁨']);
 const PDI = '⁩';
 
@@ -80,7 +81,13 @@ export function unisolated(text, values) {
       const end = at + value.length;
       if (!covered.slice(at, end).some(Boolean)) {
         for (let i = at; i < end; i += 1) covered[i] = true;
-        if (!isolated(text, at, end)) bad.push(value);
+        // A value that is exactly one override run is a message's own words that a fixture also stores (a notice's
+        // title as the database writes it, "🎬 Reel" for a shared reel): i18n/tools/pseudo.mjs wraps the literal
+        // words of a message in one RLO ... PDF run and keeps every argument outside it, isolated
+        // (pseudo.mjs:107-112,137-138). A value inside a longer run, or right after a run's PDF, is still an argument
+        // outside an isolate.
+        const ownWords = text[at - 1] === RLO && text[end] === PDF;
+        if (!ownWords && !isolated(text, at, end)) bad.push(value);
       }
       at = text.indexOf(value, at + 1);
     }

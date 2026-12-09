@@ -357,7 +357,11 @@ export function TermsGate({
 // the button as it is. While a box is not ticked, a screen reader says an app-language sentence for it (it quotes
 // the English button), so it is not marked.
 function Lang({ lang, children }: PropsWithChildren<{ lang: ShortTexts['lang'] | null }>) {
-  return lang ? <View {...lang}>{children}</View> : children;
+  const rtl = useRTL();
+  // On the web, lang on the view would also lay out the button in English's direction (react-native-web); it keeps
+  // the screen's, as CheckRow's rows do.
+  const keepDir = lang?.lang ? { dir: rtl ? 'rtl' : 'ltr' } : null;
+  return lang ? <View {...lang} {...keepDir}>{children}</View> : children;
 }
 
 // A tick box and its words: the whole row is the target. Ticked is drawn in the text colour, like

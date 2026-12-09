@@ -3,7 +3,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DeleteAccountLink } from '@/components/delete-account';
-import { LtrOnly } from '@/components/dir';
+import { LtrOnly, useRTL } from '@/components/dir';
 import { ACCEPT_SCREEN, LEGAL_DOCS, TERMS_VERSION, WHATS_CHANGED } from '@/components/legal/legal-content';
 import { ImportantBox, Points, useShortTexts, type ShortTexts } from '@/components/legal/legal-document';
 import { LegalReader, readerTitle, type ReaderDoc } from '@/components/legal/legal-reader';
@@ -325,7 +325,7 @@ export function TermsGate({
 
       <StickyFooter>
         {stuck ? <ErrorText testID="terms-stuck">{t('legal.chrome.gate.stuck')}</ErrorText> : null}
-        <Lang lang={short.english ? short.lang : null}>
+        <Lang lang={short.english && all ? short.lang : null}>
           <Button
             title={button}
             onPress={accept}
@@ -353,9 +353,15 @@ export function TermsGate({
   );
 }
 
-// The button in English, marked as English, while the short texts show in English; else the button as it is.
+// The button in English, marked as English, while the short texts show in English and every box is ticked; else
+// the button as it is. While a box is not ticked, a screen reader says an app-language sentence for it (it quotes
+// the English button), so it is not marked.
 function Lang({ lang, children }: PropsWithChildren<{ lang: ShortTexts['lang'] | null }>) {
-  return lang ? <View {...lang}>{children}</View> : children;
+  const rtl = useRTL();
+  // On the web, lang on the view would also lay out the button in English's direction (react-native-web); it keeps
+  // the screen's, as CheckRow's rows do.
+  const keepDir = lang?.lang ? { dir: rtl ? 'rtl' : 'ltr' } : null;
+  return lang ? <View {...lang} {...keepDir}>{children}</View> : children;
 }
 
 // A tick box and its words: the whole row is the target. Ticked is drawn in the text colour, like
@@ -379,6 +385,10 @@ function CheckRow({
   last?: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
+  const rtl = useRTL();
+  // On the web, lang on the row would also lay out the row and what it holds in the words' direction
+  // (react-native-web); the row and the column of its words keep the screen's.
+  const keepDir = !hint && lang?.lang ? { dir: rtl ? 'rtl' : 'ltr' } : null;
   return (
     <Pressable
       accessibilityRole="checkbox"
@@ -386,6 +396,9 @@ function CheckRow({
       // The web reads the state from aria-checked.
       aria-checked={checked}
       accessibilityLabel={label}
+      // The box's name is the words beside it, in their language; not while it has a hint in the app language.
+      {...(hint ? {} : lang)}
+      {...keepDir}
       accessibilityHint={hint}
       testID={`terms-check-${id}`}
       onPress={() => {
@@ -398,7 +411,7 @@ function CheckRow({
       <View style={[styles.box, checked ? styles.boxOn : styles.boxOff]}>
         {checked ? <Ionicons name="checkmark" size={16} color={Colors.background} /> : null}
       </View>
-      <View style={[styles.checkText, !last && styles.checkLine]}>
+      <View style={[styles.checkText, !last && styles.checkLine]} {...keepDir}>
         <Text variant="callout" style={{ ...fontOf('textMedium') }} {...lang}>
           {label}
         </Text>

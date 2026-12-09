@@ -13,6 +13,7 @@
 //
 // No `@/` imports, so Node's tests load it (tests/stand-ins.test.ts, tests/call-keys.test.ts). The same file in both
 // apps.
+import { lookup } from './error-lookup';
 
 // Who a name field stands for: a real name, the server's stand-in for a trainer or a client who has none, or nothing
 // yet (the name has not loaded).
@@ -51,32 +52,14 @@ export type RefusalMap = {
 };
 
 // The key of a refusal from the database: a `vt:` hint (functions created from Release C on), else the error map's
-// key for its sentence, straight or curly apostrophes alike, as raises.mjs's lookup() finds it; null for anything
-// else (no connection, a sentence the map doesn't know). The same lookup order as X1's lib/error-lookup.ts (design-
-// worldwide 7.9), which this file cannot import before Train 1 merges: the next owner of this file calls that one.
+// key for its sentence as lib/error-lookup.ts lookup() finds it (design-worldwide 7.9; raises.mjs's lookup(), straight
+// or curly apostrophes alike, a name that is missing or a stand-in giving the no-name key); null for anything else
+// (no connection, a sentence the map doesn't know).
 export function refusalKey(error: unknown, map: RefusalMap): string | null {
   if (!error || typeof error !== 'object') return null;
   const { hint, message } = error as { hint?: unknown; message?: unknown };
   if (typeof hint === 'string' && hint.startsWith('vt:')) return hint.slice(3);
-  if (typeof message !== 'string') return null;
-  const straight = (s: string) => s.replace(/’/g, "'");
-  for (const m of new Set([message, message.trim(), straight(message), straight(message.trim())])) {
-    const key = map.exact[m];
-    if (key) return key;
-    for (const p of map.patterns ?? []) {
-      const hit = new RegExp(p.re).exec(m);
-      if (!hit) continue;
-      const named = p.name ? String(hit.groups?.[p.name] ?? '').trim() : null;
-      const standIns = map.standIns ?? [];
-      const nameless =
-        named !== null &&
-        (named === '' || named === '<NULL>' || standIns.some((s) => s.toLowerCase() === named.toLowerCase()));
-      // As lookup() answers: a sentence whose name is missing or a stand-in takes the pattern's no-name key (none
-      // when the pattern has none).
-      return nameless ? (p.noName ?? null) : p.key;
-    }
-  }
-  return null;
+  return typeof message === 'string' ? (lookup(map, message)?.key ?? null) : null;
 }
 
 // The words the call screen shows when starting a call fails (app/(app)/call.tsx): its own sentence when start_call

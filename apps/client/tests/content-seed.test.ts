@@ -8,8 +8,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import type { BundleData } from '@/i18n/generated/core/index';
 import { en } from '@/i18n/generated/en';
-import { inEnglish } from '@/i18n/runtime';
+import { activate, inEnglish } from '@/i18n/runtime';
 import {
   exerciseName,
   healthQuestion,
@@ -179,10 +180,36 @@ test('the 8 health questions: by the database’s key, in its English', () => {
     HEALTH_KEYS,
   );
   for (const q of seeded) {
-    assert.deepEqual(healthQuestion(q.key, 'the server’s words'), { text: q.question, english: false }, q.key);
-    assert.deepEqual(inEnglish(() => healthQuestion(q.key, 'the server’s words')), {
+    assert.deepEqual(healthQuestion(q.key, q.question), { text: q.question, english: false }, q.key);
+    assert.deepEqual(inEnglish(() => healthQuestion(q.key, q.question)), {
       text: q.question,
       english: false,
     });
+  }
+  // The catalogue's words show only when their English is the question the server sent (healthQuestion), so the
+  // English of each catalogue entry, as lib/content.ts words it, is the question seeded under the entry's key (stored
+  // ?? key). With every English message in brackets active (English is native), healthQuestion() gives the entry's
+  // words in brackets when their English is the question it is given, and that question as it is when not.
+  const entries = new Map(Object.keys(catalogue).map((key) => [catalogue[key].stored ?? key, key]));
+  const bracketed: BundleData = {
+    v: 1,
+    locale: 'en',
+    dir: 'ltr',
+    hash: en.hash,
+    messages: en.messages.map((m) => (typeof m === 'string' ? `[${m}]` : ['[', ...m, ']'])),
+    format: en.format,
+  };
+  const device = { region: null, hourCycle: null, firstDay: null };
+  activate('en', bracketed, { formats: null, device });
+  try {
+    for (const q of seeded) {
+      assert.equal(
+        healthQuestion(q.key, q.question).text,
+        `[${q.question}]`,
+        `the English of content.health.${entries.get(q.key)} is the seeded ${q.key} question`,
+      );
+    }
+  } finally {
+    activate('en', en, { formats: null, device });
   }
 });

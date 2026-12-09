@@ -2,16 +2,18 @@ import { View } from 'react-native';
 
 import { Text } from '@/components/ui';
 import { Colors, fontOf, Tabular, themed } from '@/constants/theme';
-import { t } from '@/i18n';
+import { inEnglish, t } from '@/i18n';
 
 // The most a badge counts; above it, "99+".
 const MOST = 99;
 
 // A small count in the text colour (never orange): unread Messages from Voltrix, the owner's open
-// reports. Screen readers hear the row's own words, so the badge itself is hidden from them.
-export function CountBadge({ count, testID }: { count: number; testID?: string }) {
+// reports. Screen readers hear the row's own words, so the badge itself is hidden from them. `english`: the count as
+// English writes it, Latin digits whatever the app language, for the owner centre (decision 19).
+export function CountBadge({ count, english, testID }: { count: number; english?: boolean; testID?: string }) {
   if (count <= 0) return null;
   const shown = count > MOST ? 'more' : 'all';
+  const words = () => t('shared.blocks.badge.count', { shown, count: Math.min(count, MOST) });
   return (
     <View
       style={styles.badge}
@@ -19,7 +21,7 @@ export function CountBadge({ count, testID }: { count: number; testID?: string }
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants">
       <Text variant="footnote" style={[styles.text, Tabular]} maxFontSizeMultiplier={1.3}>
-        {t('shared.blocks.badge.count', { shown, count: Math.min(count, MOST) })}
+        {english ? inEnglish(words) : words()}
       </Text>
     </View>
   );

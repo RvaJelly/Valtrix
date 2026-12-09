@@ -137,15 +137,15 @@ export function OwnerHome() {
         <View style={{ gap: Spacing.two }} testID="owner-stats">
           <StatStrip
             items={[
-              { value: people, label: 'People', onPress: () => router.push('/owner/numbers') },
-              { value: n.active_7d, label: 'Active this week', onPress: () => router.push('/owner/numbers') },
+              { value: String(people), label: 'People', onPress: () => router.push('/owner/numbers') },
+              { value: String(n.active_7d), label: 'Active this week', onPress: () => router.push('/owner/numbers') },
             ]}
           />
           <StatStrip
             items={[
-              { value: n.paying, label: 'Paying trainers', onPress: () => router.push('/owner/numbers') },
+              { value: String(n.paying), label: 'Paying trainers', onPress: () => router.push('/owner/numbers') },
               {
-                value: n.open_reports,
+                value: String(n.open_reports),
                 label: 'Open reports',
                 onPress: () => router.push('/owner/reports'),
                 testID: 'owner-stat-reports',
@@ -172,7 +172,7 @@ export function OwnerHome() {
                 leading={<IconTile icon={row.icon} />}
                 status={
                   row.badge ? (
-                    <CountBadge count={row.badge} />
+                    <CountBadge count={row.badge} english />
                   ) : row.value ? (
                     <Text variant="footnote" tone="secondary">
                       {row.value}

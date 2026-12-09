@@ -60,6 +60,12 @@ export function mealName(name: string) {
   return unnamed ? t('shared.food.mealDefault', { n: Number(unnamed[1]) }) : name;
 }
 
+// A food by its stored name (design-worldwide 7.7): a product from Open Food Facts with no name is saved as the English
+// "Unnamed product" (parseProduct below), and shows as the reader's own words for it; any other name shows as it is.
+export function foodName(name: string) {
+  return name === inEnglish(() => t('shared.food.unnamed')) ? t('shared.food.unnamed') : name;
+}
+
 export function isMeal(value: unknown): value is Meal {
   return MEALS.some((m) => m.key === value);
 }
@@ -454,7 +460,7 @@ function parseProduct(p: Record<string, unknown>, code: string | null, lang: str
   const servingMacros = macrosFrom(n, 'serving');
   return {
     barcode: barcode && isBarcode(barcode) ? barcode : null,
-    name: name ?? t('shared.food.unnamed'),
+    name: name ?? inEnglish(() => t('shared.food.unnamed')),
     brand: brandName(text(p.brands)),
     image: text(p.image_front_small_url),
     liquid: p.serving_quantity_unit === 'ml' || LIQUID.test(servingLabel ?? '') || LIQUID.test(text(p.quantity) ?? ''),

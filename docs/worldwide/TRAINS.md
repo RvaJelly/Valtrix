@@ -910,3 +910,108 @@ Notes from M1a's and M1b's reports and reviews:
   two hours, so the conductor runs it in two parts from Train 2 on: every check but the sweep, then the four shards.
 - `worldwide` fast-forwarded from 0a1b2ad to the commit that adds this entry (4d870b5, then this log, docs only).
   Train 1 is complete: X1 to X5, V1, V2, W1, M1a, M1b and M1c.
+
+### Notes for Train 2
+
+- Every bullet above for "C1 to C7" (the provenance rule and `store/claims.md`) or for "C2, C3, C4, C5, C6, C7, ..." (the
+  loading placeholders) is for each Train 2 extraction package it covers, as if it named it.
+- Every `View` that carries a language mark (`langProps()`, `{...short.lang}`) keeps the page's direction on the web
+  with `keepDir` (M1a and M1b notes); only the legal document's `LtrOnly` takes its mark's direction.
+- `contract.mjs`'s KNOWN rule of Decisions for Train 1 goes on: a package whose fixture makes one of the 34 entries go
+  away removes that entry, and only that, named in its report.
+- The English diff compares a screen's pixels unless its words changed or a `pixels` entry names it (M03e): an
+  `assembled` sentence that moves pixels on a screen whose words stay the same needs a `pixels` entry too.
+- State names are unique across `e2e/screens/coach` (`e2e/lib/harness.mjs:38`). F2a's `routes.mjs` already has `home`,
+  `calendar`, `programs`, `settings` and `settings-*`: name your states `<area>-<what>`. Your sweep's `'<area>*'` also
+  takes the route states of that name, and C7's `'settings*'` takes pages other packages draw (`settings-booking` and
+  `settings-calendar` C4, `settings-prices` C5, `settings-legal` and `settings-privacy-policy` X2, `settings-messages`
+  and `settings-notifications` X5, `settings-units` F5): your report names their unaccented texts in `en-XA` as text
+  from a file another package owns.
+
+## Train 2. Coach screens
+
+Started 2026-12-09. The train base is the `worldwide` commit that adds this section, right after b17b038 (Train 1
+complete: X1 to X5, V1, V2, W1, M1a and M1b). Packages, two at a time: C1, C2, C3, C4, C5, C6, C7, O1, each on
+`worldwide-<id>` from the train base, each reading this section, "Notes for Train 2" and every bullet above that names
+it (Train 1's "Follow-ups" above all).
+
+### Ownership check
+
+- Two readers expanded every Owns list of PLAN.md's Train 2 to repository paths (206 in all: C1 37, C2 28, C3 25, C4
+  29, C5 24, C6 20, C7 29, O1 14). No path is owned by two Train 2 packages or by a Train 3 package. Every app file a
+  list names exists at the train base; the rest are files the package creates (catalogues, harness files, new tests,
+  O1's migration and test, the english-changes and report files). No C1 to C7 file is in `i18n/twins.json` or
+  identical to its client copy; O1's six files are twins and O1 owns both copies of each. `i18n/twins.json` lists
+  every file identical in both apps (PLAN.md, Train 1's opening paragraph): Train 1's merge step added the five it
+  waited for.
+- Every coach file with words on screen has an owner in Trains 0 to 3, or a rule that leaves it out (the owner
+  centre). Coach `src/lib/supabase.ts` has no owner; its two error messages are never shown (Follow-ups for Train 3).
+- The decisions below settle what the lists leave open.
+
+### Decisions for Train 2
+
+- New unit tests: a package adds the unit tests its spec or a bullet asks for as new files under `apps/coach/tests/`,
+  named in its report (C1's sign-in, sign-up, subscribe and save-error comparisons; C2's `ring()`; C3's
+  `replyErrorMessage`; `tests/whatsapp-*.test.ts` matches no file at the base and means new files). It changes no
+  existing test file except the lines given here. C1 is given the `waNumber` lines of coach
+  `tests/phone-whatsapp.test.ts` (`:33-45`), only if its change to `waNumber` (`lib/whatsapp.ts`) changes what they
+  assert.
+- Face and fingerprint unlock on the web: `src/lib/biometrics.web.ts` (both apps, identical, no owner) has no
+  `biometricKind()`, and Metro gives the web that file, so a call of `biometricKind()` would throw on the web: C1's `AppLock`
+  on every page, C7's `BiometricRow` on Settings › Account. C1 and C7 are each given the same three lines in both apps' copies,
+  byte for byte, right after the file's first comment line, before `biometricName`:
+
+  ```ts
+  export async function biometricKind(): Promise<null> {
+    return null;
+  }
+  ```
+
+  followed by one blank line. At the merge the two identical changes meet in one hunk; if git does not take them as
+  one, keeping one copy is the conductor's hand edit, logged here. The Train 3 removal of `biometricName()` (Train 1
+  Follow-ups) includes the web file's.
+- Stand-in words in C4's screens: C4 is given `src/lib/stand-ins.ts` (both apps, identical: the same change in each,
+  no other line) for what DESIGN 7.8 asks of `Session` and `Busy`: a recogniser for each stand-in a coach screen
+  shows (at the base `series_clashes` writes `Session` as a clash's name, `20261011120000_round3.sql:1020`, read by
+  `lib/repeats.ts:63`), and its cases in `tests/stand-ins.test.ts` (both apps). A sentence about a clash with no name
+  is its own whole branch (`select` on who), as X3's `whoIs()` sentences are. `Busy` appears only in the calendar feed
+  (V1's) at the base; C4 adds nothing for it unless a coach screen shows it.
+- Exercise keys (Train 1 Follow-ups, C5 and C6): C6 changes `lib/workouts.ts` as the bullet says, `key` in
+  `EXERCISE_COLUMNS` (`:39`), in the `Exercise` type and in `WORKOUT_EXERCISE_COLUMNS`' embedded `exercises(...)`
+  (`:76-80`). C5 does not change `lib/workouts.ts`: it calls `exerciseName(row)` with its rows (`ExerciseRow`'s `key`
+  is optional, `lib/content.ts:34`), which shows the stored name until C6's columns are merged and the library's own
+  name after. C5's fixture rows for built-in exercises carry their `key`; its report names the built-in names it
+  shows unaccented in `en-XA` as waiting for C6's columns.
+- C1's WhatsApp invite (`lib/whatsapp.ts:151-172`) quotes the client app's "I have an invite code" and "Home" by
+  reference to W1's keys, `{@site.invite.quote.inviteCode}` and `{@site.invite.quote.home}` (references resolve when
+  the catalogues are compiled, `i18n/tools/lib/compile.mjs:81-92`, across namespaces). K1 turns those two keys into
+  references to the client's own labels (Train 1 Follow-ups), and every quote follows.
+- `store/claims.md` (Train 1 Follow-ups): C7 changes row `:80`'s quoted words ("Clients only see how far away you
+  are", `components/profile-editor.tsx`) to the key the file then names, and only that row. C2 keeps the name
+  `NEED_KINDS` (row `:57`) and C7 keeps `APPEARANCE`, `UNITS` and `ACCENTS` (row `:84`), so no other row changes.
+- C3 does not touch `docs/worldwide/english-changes/m1a.json`: its own `c3.json` lists the coach food rows' changes
+  against the train base, and from then on its entries are the ones that describe those rows (M1a and M1b notes).
+- Coach `lib/money.ts:59` (Notes for Train 1) was the hand-made minus of `amount()`; F5 rebuilt it on `fmt().money`
+  (`:88-104` at the base). No Train 2 package has it.
+- O1's harness: by Decisions for Train 1, O1 may keep its data in one `e2e/fixtures/shared-announcements.mjs` imported
+  by both apps' `e2e/screens/<app>/announcements.mjs`. Today's announcement rows are in X5's
+  `e2e/fixtures/shared-notify.mjs` and the v1 handler in `e2e/fixtures/base/functions.mjs:685`; O1 changes neither,
+  defines `current_announcements_v2` once in its own fixture and lists its calls in that fixture's `contract` export.
+  O1 changes each of its twin files the same way in both apps.
+- `i18n/twins.json` stays the conductor's (rule 5), as in Train 1.
+- `contract.mjs`: two removals that meet in one hunk at the merge are resolved by keeping both, the conductor's only
+  other hand edit, logged here.
+
+### For Train 2's merge step
+
+- After the merge, a follow-up package gives `testID="loading"` to the loading views at `src/app/(app)/chat/[id].tsx:680`
+  and `src/components/comments-sheet.tsx:390`, both apps (M1a and M1b notes); no Train 2 or 3 package owns them.
+- If the English diff records a reel state with its spinner still on screen again, the conductor makes the settle
+  wait of `e2e/lib/harness.mjs:114` retry while a reel spinner is in view (M1a and M1b notes).
+
+### Follow-ups for Train 3
+
+- K5 (client `src/lib/supabase.ts`) is also given coach `src/lib/supabase.ts:42,75`: the two `connectionError()`
+  messages ('Network request timed out', 'Network request failed') are never shown (`lib/error-lookup.ts` maps them
+  to the offline words), so each gets `// i18n-ignore: <reason>` in both apps, and the literals baseline drops their
+  counts at Train 3's merge step.

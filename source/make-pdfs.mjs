@@ -42,7 +42,11 @@ mkdirSync(join(OWNER, '08 Progress'), { recursive: true });
 await pdf(`http://127.0.0.1:${own.port}/00-start-here.html`, join(OWNER, '00 Start here.pdf'));
 await pdf(`http://127.0.0.1:${own.port}/05-everything-still-to-do.html`, join(OWNER, '05 To do', 'Everything still to do (9 December 2026).pdf'));
 await pdf(`http://127.0.0.1:${own.port}/08-where-voltrix-stands.html`, join(OWNER, '08 Progress', 'Where Voltrix stands (9 December 2026).pdf'));
+mkdirSync(join(OWNER, '10 Your system'), { recursive: true });
+await pdf(`http://127.0.0.1:${own.port}/10-what-changed.html`, join(OWNER, '10 Your system', 'What changed since 14 October (9 December 2026).pdf'));
 own.server.close();
+
+if (process.env.SKIP_LEGAL === '1') { await browser.close(); process.exit(0); }
 
 // 2. The legal pages as they are live (version 13 October 2026), from the site built at main a372cae.
 const site = await serve(DIST);

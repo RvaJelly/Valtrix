@@ -7,26 +7,26 @@
 <p class="lead">Every step that is yours, in the order that works best. The live copy you can tick is your doc <a href="https://claude.ai/artifact/7y5Zfk8BMNLx8qkXmuGzwV">Voltrix: everything still to do</a>. For any step, say its name in the project chat and Claude sends the clicks one at a time.</p>
 </div>
 
-<h2>Do now (about 15 minutes)</h2>
-<p>Release B and B+1 went live on 2 December, and the new Terms on 7 December. These steps put them on your phone and PC and get this folder updating by itself.</p>
+<h2>Do now (about 5 minutes)</h2>
+<p>Release B and B+1 went live on 2 December, and the new Terms on 7 December. On 9 December you accepted the Terms, updated both apps on your phone and PC, and allowed this folder to update itself. One thing is left: have a look at what is new.</p>
 <ol>
 <li class="done">Answer the Terms card in the chat. Done: you tapped Yes, publish, and the new Terms went live on 7 December.</li>
-<li>Accept the new Terms once in Voltrix Coach and once in Voltrix: each app asks on its next open.</li>
-<li>Tap Allow on the card in the chat, so your PC can keep this folder up to date by itself.</li>
-<li>On your Android phone, install both new apps over the old ones (your data stays): <a href="https://github.com/RvaJelly/valtrix/releases/download/android-11/voltrix-coach.apk">Voltrix Coach</a> and <a href="https://github.com/RvaJelly/valtrix/releases/download/android-11/voltrix.apk">Voltrix</a>.</li>
-<li>On your PC, close both Voltrix windows and open the desktop icons again. The first open takes a few minutes while it updates.</li>
+<li class="done">Accept the new Terms once in Voltrix Coach and once in Voltrix. Done 9 December.</li>
+<li class="done">Tap Allow on the card in the chat, so your PC can keep this folder up to date by itself. Done 9 December: your PC now refreshes this folder when you sign in and every 4 hours.</li>
+<li class="done">On your Android phone, install both new apps over the old ones: <a href="https://github.com/RvaJelly/valtrix/releases/download/android-11/voltrix-coach.apk">Voltrix Coach</a> and <a href="https://github.com/RvaJelly/valtrix/releases/download/android-11/voltrix.apk">Voltrix</a>. Done 9 December (build android-11).</li>
+<li class="done">On your PC, close both Voltrix windows and open the desktop icons again. Done 9 December.</li>
 <li>Look around: your Owner centre in Settings, ghost mode in Voltrix Coach Settings, and a trainer's free and booked times on their profile in Voltrix.</li>
 </ol>
 
 <h2>Your setup steps, in order</h2>
-<p>Each step switches on something that is already built. Do them top to bottom: the business email unlocks most of the rest.</p>
+<p>Each step switches on something that is already built. Do them top to bottom. The business email is done; Firebase is next.</p>
 <ol>
-<li><b>Business email</b> on getvoltrix.app with Zoho Mail (free): <a href="https://www.zoho.com/mail/zohomail-pricing.html">Zoho Mail free plan</a>. Unlocks blocking banned accounts (they need an address to appeal to), the Google account for Firebase, and the contact email in the Terms and on the website.</li>
-<li><b>Firebase</b> (free), on a Google account made with the business email: <a href="https://console.firebase.google.com/">Firebase console</a>. Unlocks notifications when the app is closed. Steps: <a href="https://claude.ai/artifact/BV45Uzy2SQRtWvYvxiBDdk">Turn on Voltrix notifications</a>.</li>
+<li class="done"><b>Business email</b>: done 9 December. hello@getvoltrix.app on Zoho Mail (free plan), read at <a href="https://mail.zoho.com">mail.zoho.com</a>. Claude puts the address into the apps, the Terms and the website with the next release; blocking banned accounts switches on with it (they need an address to appeal to). Still to do on Zoho: two-step sign-in (accounts.zoho.com, Security).</li>
+<li><b>Firebase</b> (free), your next step. First a Google account made with hello@getvoltrix.app: at <a href="https://accounts.google.com/signup">accounts.google.com</a> pick "For my personal use", then "Use your existing email address instead" (never the business option: that is paid Google Workspace). Then the project at the <a href="https://console.firebase.google.com/">Firebase console</a>. Unlocks notifications when the app is closed. Steps: <a href="https://claude.ai/artifact/BV45Uzy2SQRtWvYvxiBDdk">Turn on Voltrix notifications</a>.</li>
 <li><b>Supabase Pro</b> (US$25, about R408 a month): <a href="https://supabase.com/dashboard/org/_/billing">Supabase billing</a>. Daily backups, the database never pauses, and leaked-password protection. Your account also holds an older project, "RvaJelly's Project": while it exists, Pro costs about US$35, so remove it first if you don't use it.</li>
 <li><b>How trainers pay:</b> reply "Google" (Claude's pick) or "Paystack" in the chat. Unlocks taking cards for the US$50 trainer plan.</li>
 <li><b>Cloudflare website token</b> (free): <a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Cloudflare dashboard, Workers and Pages</a>. Puts getvoltrix.app and the web apps online, so iPhone and PC users can use Voltrix in a browser and invite links open a real page.</li>
-<li><b>Resend</b> (free while testing, US$20 a month from launch), after the business email: <a href="https://resend.com/signup">Resend sign-up</a>. Sign-up codes then come from Voltrix's own address.</li>
+<li><b>Resend</b> (free while testing, US$20 a month from launch); the business email it needs is ready: <a href="https://resend.com/signup">Resend sign-up</a>. Sign-up codes then come from Voltrix's own address.</li>
 <li><b>One Supabase setting:</b> refresh token reuse interval to 30 seconds: <a href="https://supabase.com/dashboard/project/jmnmqxhkcpcdnwlcoiuq/settings/auth">Supabase auth settings</a>. Stops rare sign-outs on bad signal.</li>
 <li><b>Two-step sign-in on GitHub:</b> <a href="https://github.com/settings/security">GitHub security settings</a>. GitHub holds the code, and Supabase and Cloudflare sign in through it.</li>
 <li><b>Expo account</b> (free): <a href="https://expo.dev/signup">Expo sign-up</a>, then send Claude the username. Needed for iPhone builds.</li>

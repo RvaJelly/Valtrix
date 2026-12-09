@@ -626,6 +626,28 @@ function finishCall(ctx, call, status) {
 const live = (k) => k.status === 'ringing' || k.status === 'accepted';
 const MINUTE = 60000;
 
+// The reason report_content files a post or comment report under, of the six post_reports and comment_reports keep
+// (20261015090000_owner_centre.sql); a reason not listed is refused.
+const OLDER_REASON = {
+  spam: 'spam',
+  scam: 'spam',
+  nudity: 'nudity',
+  intimate_image: 'nudity',
+  violence: 'violence',
+  threat: 'violence',
+  hate: 'hate',
+  bullying: 'bullying',
+  harassment: 'bullying',
+  child_safety: 'other',
+  false_claims: 'other',
+  copyright: 'other',
+  dangerous: 'other',
+  self_harm: 'other',
+  impersonation: 'other',
+  underage: 'other',
+  other: 'other',
+};
+
 // ---------- The functions ----------
 
 export const rpc = {
@@ -788,14 +810,17 @@ export const rpc = {
     p.terms_accepted_at = nowTs(ctx);
     return { version: p.terms_version, accepted_at: p.terms_accepted_at };
   },
-  // Whether this report is new: one per person and post or comment (post_reports, comment_reports), counted in
-  // private.reports when it is.
+  // Whether this report is new: one per person and post or comment (post_reports, comment_reports, which keep the
+  // nearest of their six reasons), counted in private.reports when it is.
   report_content: ({ p_kind, p_target, p_reason, p_note }, ctx) => {
     const me = signedIn(ctx);
+    const older = OLDER_REASON[p_reason];
+    if (!older) ctx.refuse('chooseReason');
+    if (p_kind !== 'post' && p_kind !== 'comment') ctx.refuse('chooseReport');
     const [table, column] = p_kind === 'comment' ? ['comment_reports', 'comment_id'] : ['post_reports', 'post_id'];
     const mine = rows(ctx, table);
     if (mine.some((r) => r[column] === p_target && r.reporter_id === me)) return { reported: false };
-    mine.push(ctx.db.withDefaults(table, { [column]: p_target, reporter_id: me, reason: p_reason }, ctx));
+    mine.push(ctx.db.withDefaults(table, { [column]: p_target, reporter_id: me, reason: older }, ctx));
     report(ctx, p_kind, p_target, p_reason, p_note);
     return { reported: true };
   },

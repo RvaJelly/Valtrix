@@ -794,3 +794,22 @@ Each bullet names the packages it is for. Where one differs from a spec in PLAN.
   refusal keys exist. No fixture handler is added: the apps send formats only from builds that can push
   (`push.ts:56-62,239`), never in the web harness, and `contract.mjs` part 1 needs only the function in `schema.json`.
   Confirm in the merge gate (step 4) that `contract.mjs` reports no `set_push_device_formats` problem.
+
+### M1b: lines given
+
+- M1b's build (handover e5e4182, report 1926be7) leaves `npm test` red in both apps:
+  `tests/content-seed.test.ts:182-183` (V2's test; no later package owns it) calls `healthQuestion(q.key, 'the server’s
+  words')`, which under M1b's rule asserts the old behaviour. M1b is given those two lines in both apps: the fallback
+  becomes `q.question` (its report's For the conductor 1).
+- M1b is given the row of `src/components/language-list.tsx` (F4's file, identical in both apps: the `Pressable` at
+  `:93-103` and the views inside it) and one new case in `e2e/suites/language.mjs` (F4's suite). On the web,
+  `langProps(code)` on the row's `Pressable` makes react-native-web give the row that language's direction (M1b found
+  the same on the Terms gate's rows, its report's For the conductor 9): in an English page a right-to-left language's
+  row lays out right to left, and in `ar-XB` an English row left to right. DESIGN 2.2 asks for the language mark so that
+  browsers read each name with the right voice, not for a direction per row. Each row keeps the page's direction and
+  alignment (check mark, badge and the start of both names on the same sides as the other rows), and each name keeps its
+  language mark. The new case fails on today's code in `en` and in `ar-XB`, and passes after the fix. English screens
+  whose pixels change get `pixels` entries in `m1b.json`.
+- Not given to M1b: the diary rows that show a stored food name without `foodName()` (its For the conductor 2) stay with
+  C3 and K4 (Follow-ups, the food rows bullet), and K4 also gives client `nutrition/scan.tsx:43`'s prefill the same
+  treatment as `search.tsx:90`.

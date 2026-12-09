@@ -20455,5 +20455,104 @@
     "after": "We couldn’t find ⁦6009880001234⁩. Try searching for it by name.",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.nutrition.scan.notFound (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-client-bongani",
+    "key": "coach.records.planWeek.starts",
+    "before": "Plan this week: the program row's title \"Lift · Starts Monday 7 December\" cut to one line with an ellipsis at 360 and 390",
+    "after": "the whole title on two lines: the page is 29 px taller at 360 and 20 px at 390; at 1280 a few pixels of \"Not who you expected? Ask Ben Dube, …\" move",
+    "why": "The rows of the client page wrap their titles in two lines instead of cutting them to one (components/client-overview.tsx, titleLines; commit 89925bc), so a longer language keeps the whole title; in English the one title too long for a phone now shows whole. At 1280 the words next to the isolated name (DESIGN 1.7) sit a fraction of a pixel apart. The words are the same."
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-client-archive-plain",
+    "key": "coach.records.planWeek.starts",
+    "before": "Plan this week: the program row's title \"Lift · Starts Monday 7 December\" cut to one line with an ellipsis at 360 and 390",
+    "after": "the whole title on two lines: the page is 29 px taller at 360 and 20 px at 390; at 1280 a few pixels of \"Not who you expected? Ask Ben Dube, …\" move",
+    "why": "The same client page as records-client-bongani, under the archive confirm: its rows wrap their titles in two lines instead of cutting them to one (components/client-overview.tsx, titleLines; commit 89925bc). At 1280 the words next to the isolated name (DESIGN 1.7) sit a fraction of a pixel apart. The words are the same."
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-client-archived",
+    "key": "coach.records.archived.body",
+    "before": "\"Archived clients are off your lists, … Restore Karen to work together again.\" at 360",
+    "after": "the same words; 5 pixels of the letters next to the name move",
+    "why": "The archived notice is one message with the first name an argument, isolated in FSI and PDI (DESIGN 1.7): the letters next to the name sit a fraction of a pixel apart at 360. The words are the same."
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-client-restore-failed",
+    "key": "coach.records.archived.body",
+    "before": "\"Archived clients are off your lists, … Restore Karen to work together again.\" at 360",
+    "after": "the same words; 5 pixels of the letters next to the name move",
+    "why": "As records-client-archived, under the restore failure toast: the letters next to the isolated first name (DESIGN 1.7) sit a fraction of a pixel apart at 360. The words are the same."
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-nutrition-protein",
+    "key": "coach.nutrition.diary.empty",
+    "before": "\"Bongani hasn’t logged any food on this day.\"",
+    "after": "the same words; 5 pixels of the letters next to the name move",
+    "why": "The empty food diary line is one message with the first name an argument, isolated in FSI and PDI (DESIGN 1.7): the letters next to the name sit a fraction of a pixel apart. The words are the same."
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-plan-starts",
+    "key": "coach.nutrition.diary.empty",
+    "before": "\"Bongani hasn’t logged any food on this day.\"",
+    "after": "the same words; 5 pixels of the letters next to the name move",
+    "why": "As records-nutrition-protein (the same client page further down): the letters next to the isolated first name (DESIGN 1.7) sit a fraction of a pixel apart. The words are the same."
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-progress-empty",
+    "key": "coach.records.log.empty, coach.records.progress.empty",
+    "before": "\"No workouts logged yet. When Lerato finishes a workout in Voltrix, it shows here.\" and \"Nothing logged yet. Lerato’s weight, measurements, photos and check-ins show here.\" at 1280",
+    "after": "the same words; 15 pixels of the letters next to the name move",
+    "why": "Both empty notes are one message with the first name an argument, isolated in FSI and PDI (DESIGN 1.7): the letters next to the name sit a fraction of a pixel apart at 1280. The words are the same."
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-progress-failed",
+    "key": "coach.records.log.failed, coach.records.progress.failed, coach.records.habits.failed",
+    "before": "\"Couldn’t load Naledi’s workouts / progress / habits. Check your connection and try again.\" at 360 and 1280",
+    "after": "the same words; 7 pixels at 360 and 103 at 1280 of the letters next to the name move",
+    "why": "The three load failures are one message each with the first name an argument, isolated in FSI and PDI (DESIGN 1.7): the letters next to the name sit a fraction of a pixel apart. The words are the same."
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-progress-paused",
+    "key": "coach.records.log.empty, coach.records.checkIn.answers",
+    "before": "\"No workouts logged yet. When Mpho finishes a workout in Voltrix, it shows here.\" and the check-in line \"Energy: Okay · Sleep: Okay · Stress: Some\" at 360 and 1280",
+    "after": "the same words; 7 and 9 pixels move",
+    "why": "The empty workouts note is one message with the first name isolated in FSI and PDI (DESIGN 1.7), and the check-in's answers, put together from pieces before, are one message: the letters next to the name and where the pieces met sit a fraction of a pixel apart. The words are the same."
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-progress-steady",
+    "key": "coach.records.log.empty, coach.records.progress.weightChange",
+    "before": "\"No workouts logged yet. When Bongani finishes a workout in Voltrix, it shows here.\" and \"No change in 30 days\"",
+    "after": "the same words; 16 pixels at 360 and 390 and 35 at 1280 move",
+    "why": "The empty workouts note is one message with the first name isolated in FSI and PDI (DESIGN 1.7), and the body weight change line, drawn from two pieces before (\"No change\" and \"in 30 days\"), is one message: the letters next to the name and where the pieces met sit a fraction of a pixel apart. The words are the same."
+  },
+  {
+    "app": "coach",
+    "kind": "pixels",
+    "screen": "records-check-nothing",
+    "key": "coach.nutrition.check.nothing",
+    "before": "\"Nothing found for “moon cheese”. Try other words or scan the barcode.\"",
+    "after": "the same words; 10 pixels at 360 and 390 and 17 at 1280 move",
+    "why": "The food check's empty result is one message with what the trainer searched for an argument, isolated in FSI and PDI inside the quotes (DESIGN 1.7): the letters next to it sit a fraction of a pixel apart. The words are the same."
   }
 ]

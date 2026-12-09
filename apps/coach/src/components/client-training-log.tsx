@@ -3,9 +3,10 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Body, Button, ErrorText, Notice, SkeletonRows, StatusPill, Text, useDelayed } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { t, T } from '@/i18n';
 import { useClientData } from '@/lib/client-data';
 import type { Client } from '@/lib/clients';
-import { dayMonth, weekdayDayMonth } from '@/lib/days';
+import { dayMonth } from '@/lib/days';
 import { Ionicons } from '@/lib/ionicons';
 import {
   durationLabel,
@@ -22,7 +23,7 @@ import {
 } from '@/lib/progress';
 import { addDays, dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';
-import { formatEstimate, formatNumber, formatWeight, type WeightUnit } from '@/lib/units';
+import { formatEstimate, formatWeight, type WeightUnit } from '@/lib/units';
 
 type Data = {
   logs: WorkoutLog[];
@@ -80,8 +81,7 @@ export function ClientTrainingLog({ client }: { client: Pick<Client, 'id' | 'fir
   // Asked for more than is on screen and still waiting (or it failed).
   const waitingForMore = !!data && data.more && data.logs.length < count;
   const loadingMore = waitingForMore && !failed;
-  const moreError =
-    waitingForMore && failed ? 'Couldn’t load more workouts. Check your connection and try again.' : null;
+  const moreError = waitingForMore && failed ? t('coach.records.log.moreFailed') : null;
 
   function showMore() {
     if (waitingForMore) again();
@@ -98,18 +98,18 @@ export function ClientTrainingLog({ client }: { client: Pick<Client, 'id' | 'fir
   return (
     <View testID="client-training-log" style={styles.part}>
       <Text variant="label" tone="secondary" accessibilityRole="header">
-        Workout log
+        {t('coach.records.log.title')}
       </Text>
       {!data && !failed ? <Loading /> : null}
       {!data && failed ? (
-        <Notice tone="danger" action={{ label: 'Try again', onPress: again }}>
-          Couldn’t load {client.first_name}’s workouts. Check your connection and try again.
+        <Notice tone="danger" action={{ label: t('coach.records.tryAgain'), onPress: again }}>
+          {t('coach.records.log.failed', { first: client.first_name })}
         </Notice>
       ) : null}
 
       {data && !data.logs.length && !data.bests.length ? (
         <Body secondary style={styles.small}>
-          No workouts logged yet. When {client.first_name} finishes a workout in Voltrix, it shows here.
+          {t('coach.records.log.empty', { first: client.first_name })}
         </Body>
       ) : null}
 
@@ -126,28 +126,32 @@ export function ClientTrainingLog({ client }: { client: Pick<Client, 'id' | 'fir
       ))}
       {data?.more ? (
         <Button
-          title="Show more"
+          title={t('coach.records.log.showMore')}
           variant="secondary"
           onPress={showMore}
           loading={loadingMore}
-          accessibilityLabel={`Show more of ${client.first_name}’s workouts`}
+          accessibilityLabel={t('coach.records.log.showMoreLabel', { first: client.first_name })}
         />
       ) : null}
       <ErrorText>{moreError}</ErrorText>
 
       {recent.length ? (
         <View style={styles.card}>
-          <Text style={styles.subhead}>New bests</Text>
+          <Text style={styles.subhead}>{t('coach.records.log.newBests')}</Text>
           {recent.map((r) => (
             <View
               key={`${r.log_id}-${r.exercise_name}-${r.kind}`}
               style={styles.recordRow}
               accessible
-              accessibilityLabel={`${r.exercise_name}, ${recordLabel(r, unit)}, ${dayMonth(r.day)}`}>
+              accessibilityLabel={t('coach.records.log.recordSpoken', {
+                exercise: r.exercise_name,
+                record: recordLabel(r, unit),
+                day: r.day,
+              })}>
               <Ionicons name="trophy-outline" size={18} color={Colors.text} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.recordText}>
-                  {r.exercise_name} · {recordLabel(r, unit)}
+                  {t('coach.records.log.recordLine', { exercise: r.exercise_name, record: recordLabel(r, unit) })}
                 </Text>
                 <Text style={styles.meta}>{dayMonth(r.day)}</Text>
               </View>
@@ -158,21 +162,23 @@ export function ClientTrainingLog({ client }: { client: Pick<Client, 'id' | 'fir
 
       {data?.bests.length ? (
         <View style={styles.card}>
-          <Text style={styles.subhead}>Personal bests</Text>
+          <Text style={styles.subhead}>{t('coach.records.log.personalBests')}</Text>
           {(allBests ? data.bests : data.bests.slice(0, BESTS_SHOWN)).map((best) => (
             <BestRow key={exerciseKey(best.exercise_name)} best={best} unit={unit} />
           ))}
           {data.bests.length > BESTS_SHOWN ? (
             <Button
-              title={allBests ? 'Show fewer' : 'Show all'}
+              title={allBests ? t('coach.records.log.showFewer') : t('coach.records.log.showAll')}
               variant="ghost"
               onPress={() => setAllBests((a) => !a)}
-              accessibilityLabel={allBests ? 'Show fewer personal bests' : 'Show all personal bests'}
+              accessibilityLabel={
+                allBests ? t('coach.records.log.showFewerLabel') : t('coach.records.log.showAllLabel')
+              }
             />
           ) : null}
           {data.bests.some((b) => b.best_e1rm_kg !== null) ? (
             <Body secondary style={styles.small}>
-              Best one-rep max is what {client.first_name} could likely lift once, worked out from their sets.
+              {t('coach.records.log.e1rmNote', { first: client.first_name })}
             </Body>
           ) : null}
         </View>
@@ -181,13 +187,18 @@ export function ClientTrainingLog({ client }: { client: Pick<Client, 'id' | 'fir
   );
 }
 
-// "Set 1  62.5 kg × 8", "Set 2  15 reps", or "Set 1 ✓" for a set that was just done.
-function setValue(set: LoggedSet, unit: WeightUnit) {
-  const weight = set.weight_kg !== null && set.weight_kg > 0 ? formatWeight(set.weight_kg, unit) : null;
-  if (weight && set.reps !== null) return `${weight} × ${set.reps}`;
-  if (weight) return weight;
-  if (set.reps !== null) return set.reps === 1 ? '1 rep' : `${formatNumber(set.reps)} reps`;
-  return null;
+// What a set holds, for coach.records.log.setLine: "Set 1  62.5 kg × 8", "Set 2  15 reps", or
+// "Set 1 ✓" for a set that was just done.
+function setParts(set: LoggedSet, unit: WeightUnit) {
+  const weighed = set.weight_kg !== null && set.weight_kg > 0;
+  const kind: 'both' | 'weight' | 'reps' | 'done' = weighed
+    ? set.reps !== null
+      ? 'both'
+      : 'weight'
+    : set.reps !== null
+      ? 'reps'
+      : 'done';
+  return { kind, weight: weighed ? formatWeight(set.weight_kg, unit) : '', reps: set.reps ?? 0 };
 }
 
 // The sets grouped by exercise, in the order they were done.
@@ -216,14 +227,21 @@ function LogCard({
   bestIn: Set<string>;
   onToggle: () => void;
 }) {
-  const sets = log.sets.length === 1 ? '1 set' : `${log.sets.length} sets`;
-  const summary = `${weekdayDayMonth(log.day)} · ${durationLabel(log.started_at, log.finished_at)} · ${sets}`;
+  const duration = durationLabel(log.started_at, log.finished_at);
+  const summary = t('coach.records.log.summary', { day: log.day, duration, sets: log.sets.length });
   return (
     <View style={styles.card}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        accessibilityLabel={`${log.workout_name}, ${summary}${bests ? `, ${bests === 1 ? '1 new best' : `${bests} new bests`}` : ''}. ${open ? 'Hide the sets' : 'Show the sets'}`}
+        accessibilityLabel={t('coach.records.log.cardSpoken', {
+          name: log.workout_name,
+          day: log.day,
+          duration,
+          sets: log.sets.length,
+          bests,
+          open: open ? 'yes' : 'no',
+        })}
         onPress={onToggle}
         style={({ pressed }) => [styles.logHeader, pressed && { opacity: 0.7 }]}>
         <View style={{ flex: 1, gap: Spacing.one }}>
@@ -231,12 +249,12 @@ function LogCard({
             <Text style={styles.logName} numberOfLines={2}>
               {log.workout_name}
             </Text>
-            {log.from_my_plan ? <StatusPill tone="neutral" label="Your plan" /> : null}
+            {log.from_my_plan ? <StatusPill tone="neutral" label={t('coach.records.log.yourPlan')} /> : null}
           </View>
           <Text style={styles.meta}>{summary}</Text>
           {bests ? (
             <View style={styles.bestsLine}>
-              <StatusPill tone="success" label={bests === 1 ? '1 new best' : `${bests} new bests`} />
+              <StatusPill tone="success" label={t('coach.records.log.newBestsCount', { count: bests })} />
             </View>
           ) : null}
         </View>
@@ -249,18 +267,23 @@ function LogCard({
               <View style={styles.exerciseRow}>
                 <Text style={styles.exercise}>{group.name}</Text>
                 {bestIn.has(`${log.id}|${exerciseKey(group.name)}`) ? (
-                  <Ionicons name="trophy-outline" size={14} color={Colors.text} accessibilityLabel="New best" />
+                  <Ionicons
+                    name="trophy-outline"
+                    size={14}
+                    color={Colors.text}
+                    accessibilityLabel={t('coach.records.log.newBest')}
+                  />
                 ) : null}
               </View>
-              {group.sets.map((set) => {
-                const value = setValue(set, unit);
-                return (
-                  <Text key={set.set_number} style={styles.setLine}>
-                    <Text style={styles.setNumber}>Set {set.set_number}</Text>
-                    {value ? `  ${value}` : ' ✓'}
-                  </Text>
-                );
-              })}
+              {group.sets.map((set) => (
+                <Text key={set.set_number} style={styles.setLine}>
+                  <T
+                    k="coach.records.log.setLine"
+                    args={{ set: set.set_number, ...setParts(set, unit) }}
+                    tags={{ number: (chunk) => <Text style={styles.setNumber}>{chunk}</Text> }}
+                  />
+                </Text>
+              ))}
             </View>
           ))}
           {log.note ? <Text style={styles.note}>“{log.note}”</Text> : null}
@@ -277,24 +300,43 @@ function Loading() {
 }
 
 function BestRow({ best, unit }: { best: PersonalBest; unit: WeightUnit }) {
-  const lines: string[] = [];
-  if (best.best_weight_kg !== null) {
-    const reps = best.best_weight_reps ? ` × ${best.best_weight_reps}` : '';
-    const on = best.best_weight_on ? ` · ${dayMonth(best.best_weight_on)}` : '';
-    lines.push(`Heaviest ${formatWeight(best.best_weight_kg, unit)}${reps}${on}`);
-  }
-  if (best.best_e1rm_kg !== null) lines.push(`Best one-rep max (estimated) ${formatEstimate(best.best_e1rm_kg, unit)}`);
-  if (best.most_reps !== null) lines.push(`Most reps ${formatNumber(best.most_reps)}`);
-  const times = best.times_done === 1 ? 'Done once' : `Done ${formatNumber(best.times_done)} times`;
-  lines.push(best.last_done_on ? `${times} · last ${dayMonth(best.last_done_on)}` : times);
+  const weight = best.best_weight_kg !== null ? formatWeight(best.best_weight_kg, unit) : '';
+  const estimate = best.best_e1rm_kg !== null ? formatEstimate(best.best_e1rm_kg, unit) : '';
+  const reps = best.best_weight_reps ?? 0;
+  const heavyDay = best.best_weight_on ?? '';
+  const last = best.last_done_on ?? '';
+  const spoken = t('coach.records.log.bestSpoken', {
+    exercise: best.exercise_name,
+    heavy: best.best_weight_kg !== null ? 'yes' : 'no',
+    weight,
+    reps,
+    heavyDated: heavyDay ? 'yes' : 'no',
+    heavyDay,
+    e1rm: best.best_e1rm_kg !== null ? 'yes' : 'no',
+    estimate,
+    most: best.most_reps !== null ? 'yes' : 'no',
+    mostReps: best.most_reps ?? 0,
+    times: best.times_done,
+    dated: last ? 'yes' : 'no',
+    day: last,
+  });
   return (
-    <View style={styles.best} accessible accessibilityLabel={`${best.exercise_name}. ${lines.join('. ')}`}>
+    <View style={styles.best} accessible accessibilityLabel={spoken}>
       <Text style={styles.exercise}>{best.exercise_name}</Text>
-      {lines.map((line, i) => (
-        <Text key={i} style={i === lines.length - 1 ? styles.meta : styles.bestLine}>
-          {line}
+      {best.best_weight_kg !== null ? (
+        <Text style={styles.bestLine}>
+          {t('coach.records.log.best.heaviest', { weight, reps, dated: heavyDay ? 'yes' : 'no', day: heavyDay })}
         </Text>
-      ))}
+      ) : null}
+      {best.best_e1rm_kg !== null ? (
+        <Text style={styles.bestLine}>{t('coach.records.log.best.e1rm', { estimate })}</Text>
+      ) : null}
+      {best.most_reps !== null ? (
+        <Text style={styles.bestLine}>{t('coach.records.log.best.mostReps', { reps: best.most_reps })}</Text>
+      ) : null}
+      <Text style={styles.meta}>
+        {t('coach.records.log.best.done', { times: best.times_done, dated: last ? 'yes' : 'no', day: last })}
+      </Text>
     </View>
   );
 }

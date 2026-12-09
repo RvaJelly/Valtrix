@@ -7,13 +7,14 @@ import { LineChart } from '@/components/line-chart';
 import { PhotoViewer } from '@/components/photo-viewer';
 import { Body, Button, ErrorText, Notice, Skeleton, Text, TextField, useDelayed } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { t, T } from '@/i18n';
 import { useClientData } from '@/lib/client-data';
 import type { Client } from '@/lib/clients';
 import { dayMonth } from '@/lib/days';
 import { plainError } from '@/lib/errors';
 import { fromDayKey } from '@/lib/food';
+import { signedNumber } from '@/lib/format';
 import {
-  CHECK_IN_QUESTIONS,
   freshPhotoUrl,
   loadClientBodyWeights,
   loadClientCheckIns,
@@ -72,9 +73,16 @@ async function load(clientId: string): Promise<Data> {
 
 const KINDS = ['weight', 'measurements', 'photo', 'check_in'] as const;
 
-// "−2.6 kg", "+1.2 kg" (with a real minus sign).
-function signed(value: number, text: string) {
-  return value > 0 ? `+${text}` : value < 0 ? `−${text}` : text;
+// A change with its sign, '−2.6', '+1.2' (DESIGN 4.4: in English a real minus sign). Never called for no
+// change at all, which reads "No change"; a change too small to show keeps its sign ('+0').
+function signed(value: number, decimals: number) {
+  return signedNumber(value, decimals, 'always');
+}
+
+// What the last column of a measurement shows: nothing to compare, no change, or the change.
+function changeKind(diff: number | null): 'none' | 'same' | 'changed' {
+  if (diff === null) return 'none';
+  return diff === 0 ? 'same' : 'changed';
 }
 
 function daysBetween(a: string, b: string) {
@@ -107,17 +115,17 @@ export function ClientProgress({
   return (
     <View testID="client-progress" style={styles.part}>
       <Text variant="label" tone="secondary" accessibilityRole="header">
-        Progress
+        {t('coach.records.progress.title')}
       </Text>
       {!data && !failed ? <Loading /> : null}
       {!data && failed ? (
-        <Notice tone="danger" action={{ label: 'Try again', onPress: again }}>
-          Couldn’t load {client.first_name}’s progress. Check your connection and try again.
+        <Notice tone="danger" action={{ label: t('coach.records.tryAgain'), onPress: again }}>
+          {t('coach.records.progress.failed', { first: client.first_name })}
         </Notice>
       ) : null}
       {empty ? (
         <Body secondary style={styles.small}>
-          Nothing logged yet. {client.first_name}’s weight, measurements, photos and check-ins show here.
+          {t('coach.records.progress.empty', { first: client.first_name })}
         </Body>
       ) : null}
       {data?.weights.length ? <BodyWeightCard weights={data.weights} unit={settings.units} /> : null}
@@ -145,7 +153,7 @@ function Loading() {
   const shown = useDelayed();
   if (!shown) return null;
   return (
-    <View accessible accessibilityLabel="Loading" style={{ gap: Spacing.tight }}>
+    <View accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading" style={{ gap: Spacing.tight }}>
       <Skeleton height={260} radius={Radius.large} />
       <Skeleton height={200} radius={Radius.large} />
     </View>
@@ -166,21 +174,28 @@ function BodyWeightCard({ weights, unit }: { weights: BodyWeight[]; unit: Weight
     ? Math.round((fromKg(latest.weight_kg, unit) - fromKg(before.weight_kg, unit)) * 10) / 10
     : null;
   const first = weights[0];
-  const label =
-    weights.length > 1
-      ? `Body weight from ${formatWeight(first.weight_kg, unit)} on ${dayMonth(first.day)} to ${formatWeight(latest.weight_kg, unit)} on ${dayMonth(latest.day)}`
-      : `Body weight ${formatWeight(latest.weight_kg, unit)} on ${dayMonth(latest.day)}`;
+  const label = t('coach.records.progress.weightSpoken', {
+    many: weights.length > 1 ? 'yes' : 'no',
+    from: formatWeight(first.weight_kg, unit),
+    fromDay: first.day,
+    to: formatWeight(latest.weight_kg, unit),
+    toDay: latest.day,
+  });
 
   return (
     <View style={styles.card}>
-      <Text style={styles.subhead}>Body weight</Text>
+      <Text style={styles.subhead}>{t('coach.records.progress.bodyWeight')}</Text>
       <View style={styles.bigRow}>
         <Text style={styles.big}>{formatWeight(latest.weight_kg, unit)}</Text>
         <Text style={styles.meta}>{dayMonth(latest.day)}</Text>
       </View>
       {change !== null ? (
         <Text style={styles.change}>
-          {change === 0 ? 'No change' : signed(change, `${formatNumber(Math.abs(change), 1)} ${unit}`)} in 30 days
+          {t('coach.records.progress.weightChange', {
+            same: change === 0 ? 'yes' : 'no',
+            change: signed(change, 1),
+            unit,
+          })}
         </Text>
       ) : null}
       <LineChart
@@ -202,12 +217,12 @@ function MeasurementsCard({ measurements, unit }: { measurements: Measurements[]
     .filter((row) => row[chosen.key] !== null)
     .map((row) => ({ day: row.day, value: fromCm(row[chosen.key] as number, unit) }));
   const latestDay = measurements[measurements.length - 1].day;
-  const options = Object.fromEntries(logged.map((m) => [m.key, m.label])) as Record<MeasurementKey, string>;
+  const options = Object.fromEntries(logged.map((m) => [m.key, t(m.label)])) as Record<MeasurementKey, string>;
 
   return (
     <View style={styles.card}>
-      <Text style={styles.subhead}>Measurements</Text>
-      <Text style={styles.meta}>Latest {dayMonth(latestDay)} · change since first logged</Text>
+      <Text style={styles.subhead}>{t('coach.records.progress.measurements')}</Text>
+      <Text style={styles.meta}>{t('coach.records.progress.measurementsLatest', { day: latestDay })}</Text>
       <View style={styles.table}>
         {logged.map((m) => {
           // Each measurement's own days: one not taken on the latest day shows when it was.
@@ -217,18 +232,26 @@ function MeasurementsCard({ measurements, unit }: { measurements: Measurements[]
           const lastDay = rows[rows.length - 1].day;
           const older = lastDay !== latestDay ? dayMonth(lastDay) : null;
           const diff = values.length > 1 ? fromCm(last, unit) - fromCm(values[0], unit) : null;
-          const diffText =
-            diff === null ? '–' : diff === 0 ? 'No change' : signed(diff, `${formatNumber(Math.abs(diff), 2)} ${unit}`);
+          const kind = changeKind(diff);
+          const change = diff ? signed(diff, 2) : '';
+          const diffText = t('coach.records.progress.measureChange', { kind, change, unit });
           return (
             <View
               key={m.key}
               style={styles.tableRow}
               accessible
-              accessibilityLabel={`${m.label} ${formatLength(last, unit)}${older ? ` on ${older}` : ''}${
-                diff !== null ? `, ${diffText} since ${dayMonth(rows[0].day)}` : ''
-              }`}>
+              accessibilityLabel={t('coach.records.progress.measureSpoken', {
+                measure: m.key,
+                value: formatLength(last, unit),
+                older: older ? 'yes' : 'no',
+                lastDay,
+                kind,
+                change,
+                unit,
+                firstDay: rows[0].day,
+              })}>
               <View style={styles.tableNameBox}>
-                <Text style={styles.tableName}>{m.label}</Text>
+                <Text style={styles.tableName}>{t(m.label)}</Text>
                 {older ? <Text style={styles.tableDay}>{older}</Text> : null}
               </View>
               <Text style={styles.tableValue}>{formatLength(last, unit)}</Text>
@@ -248,11 +271,13 @@ function MeasurementsCard({ measurements, unit }: { measurements: Measurements[]
       <LineChart
         points={points}
         format={(v) => formatNumber(v, 1)}
-        accessibilityLabel={
-          points.length > 1
-            ? `${chosen.label} from ${formatNumber(points[0].value, 2)} ${unit} to ${formatNumber(points[points.length - 1].value, 2)} ${unit}`
-            : `${chosen.label} ${formatNumber(points[0]?.value ?? 0, 2)} ${unit}`
-        }
+        accessibilityLabel={t('coach.records.progress.measureChart', {
+          measure: chosen.key,
+          many: points.length > 1 ? 'yes' : 'no',
+          from: points[0]?.value ?? 0,
+          to: points[points.length - 1]?.value ?? 0,
+          unit,
+        })}
       />
     </View>
   );
@@ -276,7 +301,7 @@ function PhotosCard({
 
   return (
     <View style={styles.card}>
-      <Text style={styles.subhead}>Photos</Text>
+      <Text style={styles.subhead}>{t('coach.records.progress.photos')}</Text>
       {shown.map((day) => (
         <View key={day} style={{ gap: Spacing.two }}>
           <Text style={styles.meta}>{dayMonth(day)}</Text>
@@ -289,7 +314,7 @@ function PhotosCard({
                   {photo ? (
                     <Pressable
                       accessibilityRole="imagebutton"
-                      accessibilityLabel={`${name}'s ${pose.label.toLowerCase()} photo, ${dayMonth(day)}. Open it bigger`}
+                      accessibilityLabel={t('coach.records.progress.photoSpoken', { name, pose: pose.key, day })}
                       onPress={() => onOpen(photo)}
                       style={({ pressed }) => [styles.photo, pressed && { opacity: 0.8 }]}>
                       <PhotoThumb key={photo.path} photo={photo} initial={url} />
@@ -297,7 +322,9 @@ function PhotosCard({
                   ) : (
                     <View style={[styles.photo, styles.noPhoto]} />
                   )}
-                  <Text style={styles.poseLabel}>{photo ? pose.label : `No ${pose.label.toLowerCase()}`}</Text>
+                  <Text style={styles.poseLabel}>
+                    {photo ? t(pose.label) : t('coach.records.progress.noPose', { pose: pose.key })}
+                  </Text>
                 </View>
               );
             })}
@@ -306,10 +333,12 @@ function PhotosCard({
       ))}
       {days.length > 1 ? (
         <Button
-          title={all ? 'Show fewer' : 'Show all'}
+          title={all ? t('coach.records.progress.showFewer') : t('coach.records.progress.showAll')}
           variant="ghost"
           onPress={() => setAll((a) => !a)}
-          accessibilityLabel={all ? 'Show only the latest photos' : `Show all of ${name}’s photos`}
+          accessibilityLabel={
+            all ? t('coach.records.progress.showLatestPhotos') : t('coach.records.progress.showAllPhotos', { name })
+          }
         />
       ) : null}
     </View>
@@ -422,7 +451,7 @@ function CheckIns({
 
   async function send(ci: ClientCheckIn) {
     const body = (drafts[ci.id] ?? '').trim();
-    if (!body) return setErrors((e) => ({ ...e, [ci.id]: 'Write a reply first.' }));
+    if (!body) return setErrors((e) => ({ ...e, [ci.id]: t('coach.records.checkIn.writeFirst') }));
     setErrors((e) => ({ ...e, [ci.id]: null }));
     setSending((s) => ({ ...s, [ci.id]: true }));
     try {
@@ -434,7 +463,7 @@ function CheckIns({
     } catch (e) {
       setErrors((errs) => ({
         ...errs,
-        [ci.id]: plainError(e, 'That didn’t save. Check your connection and try again.'),
+        [ci.id]: plainError(e, t('coach.records.progress.replyFailed')),
       }));
     }
     setSending((s) => ({ ...s, [ci.id]: false }));
@@ -443,54 +472,61 @@ function CheckIns({
   return (
     <View style={styles.part}>
       <Text variant="label" tone="secondary" accessibilityRole="header" style={{ marginTop: Spacing.one }}>
-        Check-ins
+        {t('coach.records.checkIns.title')}
       </Text>
       {(all ? checkIns : checkIns.slice(0, CHECK_INS_SHOWN)).map((ci) => {
         const reply = replyOf(ci);
         const open = !reply || editing[ci.id];
         return (
           <View key={ci.id} style={styles.card}>
-            <Text style={styles.week}>Week of {dayMonth(ci.week_start)}</Text>
+            <Text style={styles.week}>{t('coach.records.checkIn.week', { week: ci.week_start })}</Text>
             <Text
               style={styles.answers}
-              accessibilityLabel={CHECK_IN_QUESTIONS.map(
-                (q) => `${q.short}: ${q.words[ci[q.key] - 1] ?? ci[q.key]}`,
-              ).join(', ')}>
-              {CHECK_IN_QUESTIONS.map((q, i) => (
-                <Text key={q.key}>
-                  {i ? ' · ' : ''}
-                  <Text style={worrying(q.key, ci[q.key]) ? styles.worry : null}>
-                    {q.short}: {q.words[ci[q.key] - 1] ?? ci[q.key]}
-                  </Text>
-                </Text>
-              ))}
+              accessibilityLabel={t('coach.records.checkIn.answersSpoken', {
+                rating: ci.rating,
+                energy: ci.energy,
+                sleep: ci.sleep,
+                stress: ci.stress,
+              })}>
+              <T
+                k="coach.records.checkIn.answers"
+                args={{ rating: ci.rating, energy: ci.energy, sleep: ci.sleep, stress: ci.stress }}
+                tags={{
+                  rating: (chunk) => <Text style={worrying('rating', ci.rating) ? styles.worry : null}>{chunk}</Text>,
+                  energy: (chunk) => <Text style={worrying('energy', ci.energy) ? styles.worry : null}>{chunk}</Text>,
+                  sleep: (chunk) => <Text style={worrying('sleep', ci.sleep) ? styles.worry : null}>{chunk}</Text>,
+                  stress: (chunk) => <Text style={worrying('stress', ci.stress) ? styles.worry : null}>{chunk}</Text>,
+                }}
+              />
             </Text>
-            {ci.wins ? <Answer label="Wins" text={ci.wins} /> : null}
-            {ci.struggles ? <Answer label="Struggles" text={ci.struggles} /> : null}
-            {ci.weight_kg !== null ? <Answer label="Weight" text={formatWeight(ci.weight_kg, unit)} /> : null}
+            {ci.wins ? <Answer label={t('coach.records.checkIn.wins')} text={ci.wins} /> : null}
+            {ci.struggles ? <Answer label={t('coach.records.checkIn.struggles')} text={ci.struggles} /> : null}
+            {ci.weight_kg !== null ? (
+              <Answer label={t('coach.records.checkIn.weight')} text={formatWeight(ci.weight_kg, unit)} />
+            ) : null}
 
             <View style={styles.reply}>
               {!open && reply ? (
                 <>
-                  <Text style={styles.replyLabel}>Your reply</Text>
+                  <Text style={styles.replyLabel}>{t('coach.records.checkIn.yourReply')}</Text>
                   <Text style={styles.answerText}>{reply.body}</Text>
                   <Button
-                    title="Edit"
+                    title={t('coach.records.checkIn.edit')}
                     variant="ghost"
                     onPress={() => {
                       setDrafts((d) => ({ ...d, [ci.id]: reply.body }));
                       setEditing((e) => ({ ...e, [ci.id]: true }));
                     }}
-                    accessibilityLabel={`Edit your reply for the week of ${dayMonth(ci.week_start)}`}
+                    accessibilityLabel={t('coach.records.checkIn.editLabel', { week: ci.week_start })}
                   />
                 </>
               ) : (
                 <>
                   <TextField
-                    label={`Your reply to ${name}`}
+                    label={t('coach.records.checkIn.replyTo', { name })}
                     value={drafts[ci.id] ?? ''}
-                    onChangeText={(t) => setDrafts((d) => ({ ...d, [ci.id]: t }))}
-                    placeholder="For example: Great week, keep it up!"
+                    onChangeText={(text) => setDrafts((d) => ({ ...d, [ci.id]: text }))}
+                    placeholder={t('coach.records.checkIn.placeholder')}
                     multiline
                     maxLength={REPLY_MAX}
                     testID={`reply-${ci.id}`}
@@ -499,7 +535,7 @@ function CheckIns({
                   />
                   <ErrorText>{errors[ci.id]}</ErrorText>
                   <Button
-                    title="Send reply"
+                    title={t('coach.records.checkIn.send')}
                     onPress={() => send(ci)}
                     loading={!!sending[ci.id]}
                     disabled={!!sending[ci.id]}
@@ -507,7 +543,7 @@ function CheckIns({
                   />
                   {reply ? (
                     <Button
-                      title="Cancel"
+                      title={t('coach.records.checkIn.cancel')}
                       variant="ghost"
                       onPress={() => {
                         setEditing((e) => ({ ...e, [ci.id]: false }));
@@ -524,10 +560,12 @@ function CheckIns({
       })}
       {checkIns.length > CHECK_INS_SHOWN ? (
         <Button
-          title={all ? 'Show fewer' : 'Show more'}
+          title={all ? t('coach.records.checkIns.showFewer') : t('coach.records.checkIns.showMore')}
           variant="secondary"
           onPress={() => setAll((a) => !a)}
-          accessibilityLabel={all ? 'Show fewer check-ins' : 'Show more check-ins'}
+          accessibilityLabel={
+            all ? t('coach.records.checkIns.showFewerLabel') : t('coach.records.checkIns.showMoreLabel')
+          }
         />
       ) : null}
     </View>

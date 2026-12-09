@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Notice, Skeleton, Text, useDelayed } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
 import { useClientData } from '@/lib/client-data';
 import type { Client } from '@/lib/clients';
 import { weekdayOf } from '@/lib/days';
@@ -10,12 +11,14 @@ import { Ionicons } from '@/lib/ionicons';
 import { loadClientHabits, loadClientHabitTargets, type HabitDay, type HabitTargets } from '@/lib/progress';
 import { addDays, dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';
-import { formatNumber, formatSleep, formatSteps, formatWater, ML_PER_FL_OZ, type WeightUnit } from '@/lib/units';
+import { formatSleep, formatSteps, formatWater, ML_PER_FL_OZ, type WeightUnit } from '@/lib/units';
 
 type Data = { days: HabitDay[]; targets: HabitTargets | null };
 
 // The client's defaults, for the moment the targets can't be read.
 const DEFAULT_TARGETS: HabitTargets = { water_ml: 2500, steps: 8000, sleep_minutes: 480 };
+// The days shown: the last week.
+const DAYS = 7;
 
 function load(clientId: string): Promise<Data> {
   const today = new Date();
@@ -32,7 +35,7 @@ const KINDS = [] as const;
 
 type Row = {
   key: 'water' | 'steps' | 'sleep';
-  title: string;
+  title: Key;
   // The day's amount, or null when nothing was logged.
   value: (day: HabitDay | undefined) => number | null;
   target: number;
@@ -44,40 +47,41 @@ type Row = {
 // '7 hours 30 minutes', for a screen reader.
 function spokenSleep(minutes: number) {
   const total = Math.max(0, Math.round(minutes));
-  const hours = Math.floor(total / 60);
   const rest = total % 60;
-  const parts = [];
-  if (hours) parts.push(hours === 1 ? '1 hour' : `${hours} hours`);
-  if (rest || !hours) parts.push(rest === 1 ? '1 minute' : `${rest} minutes`);
-  return parts.join(' ');
+  return t('coach.records.habits.sleepSpoken', {
+    shape: total < 60 ? 'minutes' : rest ? 'both' : 'hours',
+    hours: Math.floor(total / 60),
+    minutes: total < 60 ? total : rest,
+  });
 }
 
 function rows(targets: HabitTargets, unit: WeightUnit): Row[] {
   return [
     {
       key: 'water',
-      title: 'Water',
+      title: 'coach.records.habits.water',
       value: (d) => (d && d.water_ml > 0 ? d.water_ml : null),
       target: targets.water_ml,
       short: (ml) => formatWater(ml, unit),
+      // Whole ounces or millilitres; litres from 1 000 ml, with one decimal.
       spoken: (ml) =>
-        unit === 'lb'
-          ? `${formatNumber(ml / ML_PER_FL_OZ)} ounces`
-          : ml < 1000
-            ? `${formatNumber(ml)} millilitres`
-            : `${formatNumber(ml / 1000, 1)} litres`,
+        t('coach.records.habits.waterSpoken', {
+          unit: unit === 'lb' ? 'oz' : ml < 1000 ? 'ml' : 'l',
+          amount:
+            unit === 'lb' ? Math.round(ml / ML_PER_FL_OZ) : ml < 1000 ? Math.round(ml) : Math.round(ml / 100) / 10,
+        }),
     },
     {
       key: 'steps',
-      title: 'Steps',
+      title: 'coach.records.habits.steps',
       value: (d) => (d && d.steps > 0 ? d.steps : null),
       target: targets.steps,
       short: formatSteps,
-      spoken: (steps) => `${formatSteps(steps)} steps`,
+      spoken: (steps) => t('coach.records.habits.stepsSpoken', { steps: Math.round(steps) }),
     },
     {
       key: 'sleep',
-      title: 'Sleep',
+      title: 'coach.records.habits.sleep',
       value: (d) => d?.sleep_minutes ?? null,
       target: targets.sleep_minutes,
       short: formatSleep,
@@ -95,24 +99,24 @@ export function ClientHabits({ client }: { client: Pick<Client, 'id' | 'first_na
   // The 7 days end on the trainer's today, or on the client's newest day when they are ahead.
   const today = dayKey(new Date());
   const newest = data?.days.reduce((max, d) => (d.day > max ? d.day : max), today) ?? today;
-  const week = Array.from({ length: 7 }, (_, i) => shiftDay(newest, i - 6));
+  const week = Array.from({ length: DAYS }, (_, i) => shiftDay(newest, i - (DAYS - 1)));
   const byDay = new Map((data?.days ?? []).map((d) => [d.day, d]));
   const logged = week.some((day) => byDay.has(day));
 
   return (
     <View testID="client-habits" style={styles.part}>
       <Text variant="label" tone="secondary" accessibilityRole="header">
-        Habits
+        {t('coach.records.habits.title')}
       </Text>
       {!data && !failed ? <Loading height={300} /> : null}
       {!data && failed ? (
-        <Notice tone="danger" action={{ label: 'Try again', onPress: again }}>
-          Couldn’t load {client.first_name}’s habits. Check your connection and try again.
+        <Notice tone="danger" action={{ label: t('coach.records.tryAgain'), onPress: again }}>
+          {t('coach.records.habits.failed', { first: client.first_name })}
         </Notice>
       ) : null}
       {data && !logged ? (
         <Text variant="callout" tone="secondary">
-          No habits logged in the last 7 days.
+          {t('coach.records.habits.none', { days: DAYS })}
         </Text>
       ) : null}
       {data && logged ? (
@@ -147,9 +151,13 @@ function HabitRow({
   const done = values.filter((v): v is number => v !== null);
   const average = done.length ? done.reduce((a, b) => a + b, 0) / done.length : null;
   const onTarget = done.filter((v) => v >= row.target).length;
-  const label = `${row.title}, last 7 days: on target ${onTarget} of 7 days, ${
-    average !== null ? `average ${row.spoken(average)}` : 'nothing logged'
-  }`;
+  const label = t('coach.records.habits.rowSpoken', {
+    habit: row.key,
+    days: week.length,
+    hit: onTarget,
+    logged: average !== null ? 'yes' : 'no',
+    average: average !== null ? row.spoken(average) : '',
+  });
 
   return (
     <View
@@ -158,8 +166,8 @@ function HabitRow({
       accessibilityRole="image"
       accessibilityLabel={label}>
       <View style={styles.rowHead}>
-        <Text style={styles.rowTitle}>{row.title}</Text>
-        <Text style={styles.onTarget}>On target {onTarget} of 7 days</Text>
+        <Text style={styles.rowTitle}>{t(row.title)}</Text>
+        <Text style={styles.onTarget}>{t('coach.records.habits.onTarget', { hit: onTarget, days: week.length })}</Text>
       </View>
       <View style={styles.bars} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         {week.map((day, i) => {
@@ -180,7 +188,11 @@ function HabitRow({
         })}
       </View>
       <Text style={styles.meta}>
-        {average !== null ? `Avg ${row.short(average)}` : 'Nothing logged'} · target {row.short(row.target)}
+        {t('coach.records.habits.meta', {
+          logged: average !== null ? 'yes' : 'no',
+          average: average !== null ? row.short(average) : '',
+          target: row.short(row.target),
+        })}
       </Text>
     </View>
   );

@@ -1,0 +1,2018 @@
+{
+  "tab.overview": {
+    "text": "Overview",
+    "note": "A tab of a client's page, in a row of three (Overview, Plan, Progress): a summary of the client, their money, sessions and details.",
+    "fit": "tab",
+    "max": 12
+  },
+  "tab.plan": {
+    "text": "Plan",
+    "note": "A tab of a client's page, in a row of three (Overview, Plan, Progress): the workouts and nutrition plan the trainer sets for the client.",
+    "fit": "tab",
+    "max": 12
+  },
+  "tab.progress": {
+    "text": "Progress",
+    "note": "A tab of a client's page, in a row of three (Overview, Plan, Progress): what the client logs in Voltrix (workouts, weight, photos, check-ins, habits).",
+    "fit": "tab",
+    "max": 12
+  },
+  "leave.both": {
+    "text": "Your nutrition plan changes and your reply to {first} aren’t saved.",
+    "args": { "first": "name" },
+    "note": "Asked when the trainer leaves a client's page with changes to the client's nutrition plan and a reply to their check-in not yet saved. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "leave.nutrition": {
+    "text": "Your changes to {first}’s nutrition plan aren’t saved.",
+    "args": { "first": "name" },
+    "note": "Asked when the trainer leaves a client's page with changes to the client's nutrition plan not yet saved. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "leave.reply": {
+    "text": "Your reply to {first}’s check-in isn’t sent.",
+    "args": { "first": "name" },
+    "note": "Asked when the trainer leaves a client's page with a reply to the client's weekly check-in written but not sent. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "notFound.title": {
+    "text": "Client not found",
+    "note": "The title of a client's page when the client couldn't be loaded or no longer exists.",
+    "fit": "header"
+  },
+  "notFound.message": {
+    "text": "This client could not be found.",
+    "note": "Under “Client not found” when the client no longer exists (removed, or the link is old).",
+    "fit": "body"
+  },
+  "notFound.back": {
+    "text": "Back to clients",
+    "note": "A button under “Client not found”: goes back to the list of clients.",
+    "fit": "button"
+  },
+  "loading": {
+    "text": "Loading client",
+    "note": "What screen readers say while a client's page loads.",
+    "fit": "row"
+  },
+  "toast.paused": {
+    "text": "Client paused",
+    "note": "A short message after the trainer paused a client (took them off the active list).",
+    "fit": "row"
+  },
+  "toast.active": {
+    "text": "Marked as active",
+    "note": "A short message after the trainer put a paused client back on the active list.",
+    "fit": "row"
+  },
+  "toast.restored": {
+    "text": "{first} is back",
+    "args": { "first": "name" },
+    "note": "A short message after the trainer restored an archived client. {first} is the client's first name.",
+    "fit": "row"
+  },
+  "saved": {
+    "text": "Saved",
+    "note": "A short message after a change on a client's page saved.",
+    "fit": "row"
+  },
+  "saveFailed": {
+    "text": "Couldn’t save. Try again.",
+    "note": "A short message when a change on a client's page (a switch, a date) didn't save.",
+    "fit": "row"
+  },
+  "header.edit": {
+    "text": "Edit",
+    "note": "A button at the top of a client's page: opens the form with the client's details.",
+    "fit": "button",
+    "max": 8
+  },
+  "header.editLabel": {
+    "text": "Edit {name}",
+    "args": { "name": "name" },
+    "note": "What screen readers say for Edit at the top of a client's page. {name} is the client's full name.",
+    "fit": "row"
+  },
+  "header.more": {
+    "text": "More for {name}",
+    "args": { "name": "name" },
+    "note": "What screen readers say for the “…” button at the top of a client's page, which opens a menu (price, sessions, money, health form, pause, archive). {name} is the client's full name.",
+    "fit": "row"
+  },
+  "shortcut.message": {
+    "text": "Message",
+    "note": "A round shortcut under a client's name: opens the chat with the client. Up to four shortcuts share a row.",
+    "fit": "chip",
+    "max": 10
+  },
+  "shortcut.messageLabel": {
+    "text": "Message {name}",
+    "args": { "name": "name" },
+    "note": "What screen readers say for the Message shortcut on a client's page. {name} is the client's full name.",
+    "fit": "row"
+  },
+  "shortcut.call": {
+    "text": "Call",
+    "note": "A round shortcut under a client's name: calls the client in Voltrix. Up to four shortcuts share a row.",
+    "fit": "chip",
+    "max": 10
+  },
+  "shortcut.callLabel": {
+    "text": "Call {name}",
+    "args": { "name": "name" },
+    "note": "What screen readers say for the Call shortcut on a client's page. {name} is the client's full name.",
+    "fit": "row"
+  },
+  "shortcut.book": {
+    "text": "Book",
+    "note": "A round shortcut under a client's name: books a session with the client. Up to four shortcuts share a row.",
+    "fit": "chip",
+    "max": 10
+  },
+  "shortcut.bookLabel": {
+    "text": "Book a session with {name}",
+    "args": { "name": "name" },
+    "note": "What screen readers say for the Book shortcut on a client's page. {name} is the client's full name.",
+    "fit": "row"
+  },
+  "shortcut.whatsapp": {
+    "text": "WhatsApp",
+    "note": "A round shortcut under a client's name: opens a WhatsApp chat with the client. WhatsApp is the app's name; keep it as your language writes it. Up to four shortcuts share a row.",
+    "fit": "chip",
+    "max": 10
+  },
+  "shortcut.whatsappLabel": {
+    "text": "WhatsApp {name}",
+    "args": { "name": "name" },
+    "note": "What screen readers say for the WhatsApp shortcut on a client's page: opens a WhatsApp chat with the client. {name} is the client's full name.",
+    "fit": "row"
+  },
+  "shortcut.invite": {
+    "text": "Invite",
+    "note": "A round shortcut under a client's name, with the WhatsApp icon: sends the client an invite to Voltrix on WhatsApp. Up to four shortcuts share a row.",
+    "fit": "chip",
+    "max": 10
+  },
+  "shortcut.inviteLabel": {
+    "text": "Invite {name} on WhatsApp",
+    "args": { "name": "name" },
+    "note": "What screen readers say for the Invite shortcut on a client's page. {name} is the client's full name.",
+    "fit": "row"
+  },
+  "counts": {
+    "text": "{done, plural, one {# done} other {# done}} · {noShows, plural, one {# no-show} other {# no-shows}}",
+    "note": "Under “Sessions and no-shows” in a client's menu: how many of the client's sessions took place, and how many the client didn't come to.",
+    "fit": "row"
+  },
+  "progressEmpty.title": {
+    "text": "Progress shows once {first} joins",
+    "args": { "first": "name" },
+    "note": "The Progress tab of a client who isn't in Voltrix yet. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "progressEmpty.message": {
+    "text": "Their workouts, weight, photos and check-ins appear here after they accept your invite.",
+    "note": "Under “Progress shows once … joins”, on the Progress tab of a client who isn't in Voltrix yet.",
+    "fit": "body"
+  },
+  "inviteOnWhatsApp": {
+    "text": "Invite on WhatsApp",
+    "note": "A button, with the WhatsApp icon, on the page of a client who isn't in Voltrix: sends them an invite on WhatsApp.",
+    "fit": "button"
+  },
+  "edit.title": {
+    "text": "Edit {first}",
+    "args": { "first": "name" },
+    "note": "The title of the sheet with a client's details. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "edit.save": {
+    "text": "Save changes",
+    "note": "The button at the end of the sheet with a client's details.",
+    "fit": "button"
+  },
+  "edit.details": {
+    "text": "Details",
+    "note": "A heading in the sheet with a client's details, over their name fields.",
+    "fit": "header"
+  },
+  "edit.contact": {
+    "text": "Contact and goal",
+    "note": "A heading in the sheet with a client's details, over their phone, email and goal.",
+    "fit": "header"
+  },
+  "same.title": {
+    "text": "You already have {name}",
+    "args": { "name": "name" },
+    "note": "Asked when the trainer changes a client's email to one another of their clients has. {name} is that other client's full name.",
+    "fit": "header"
+  },
+  "same.message": {
+    "text": "{name} has the email {email} too. If this is the same person, there’s no need to add them twice. Save anyway?",
+    "args": { "name": "name", "email": "ltr" },
+    "note": "Under “You already have …”. {name} is the other client's full name, {email} the email address both have.",
+    "fit": "body"
+  },
+  "same.confirm": {
+    "text": "Save anyway",
+    "note": "The button that saves the email although another client has it.",
+    "fit": "button"
+  },
+  "price.title": {
+    "text": "Session price",
+    "note": "A row of a client's page and menu: what a session with this client costs.",
+    "fit": "row"
+  },
+  "price.notSet": {
+    "text": "Not set",
+    "note": "Under “Session price” when neither the client nor the trainer has a price.",
+    "fit": "row"
+  },
+  "price.line": {
+    "text": "{free, select, yes {Free} other {{price}}} · {whose, select, own {{first}’s own price} other {your usual price}}",
+    "args": { "price": "text", "first": "name", "free": {"code": ["yes", "no"]}, "whose": {"code": ["own", "usual"]} },
+    "note": "Under “Session price”: the price, and whose it is. {free} is yes when sessions with this client are free, else {price} is the price as the app writes it (“R 350”). {first} is the client's first name. {whose} is own when the client has a price of their own, usual when the trainer's usual price applies.",
+    "fit": "row"
+  },
+  "price.spoken": {
+    "text": "{whose, select, none {Session price: not set} own {Session price: {price}, own price} other {Session price: {price}, usual price}}",
+    "args": { "price": "text", "whose": {"code": ["none", "own", "usual"]} },
+    "note": "What screen readers say for the Session price row of a client's page. {price} is the price as screen readers say it (“350 rand”). {whose}: none when no price is set, own for the client's own price, usual for the trainer's usual price.",
+    "fit": "row"
+  },
+  "more.sessions": {
+    "text": "Sessions and no-shows",
+    "note": "A row of a client's menu: opens the list of the client's sessions.",
+    "fit": "row"
+  },
+  "sellPack": {
+    "text": "Sell a pack",
+    "note": "A button and a row of a client's menu: sells the client a pack of sessions paid up front.",
+    "fit": "button"
+  },
+  "money": {
+    "text": "Money",
+    "note": "A section of a client's page and a row of their menu: what the client owes and their pack, and a link to all their payments.",
+    "fit": "header"
+  },
+  "health": {
+    "text": "Health form",
+    "note": "A row of a client's page and menu that opens the client's health questionnaire (questions about their health before training), and the title of that screen.",
+    "fit": "row"
+  },
+  "more.pause": {
+    "text": "Pause client",
+    "note": "A row of a client's menu: takes the client off the active list for a while.",
+    "fit": "row"
+  },
+  "more.pauseHint": {
+    "text": "Off the active list; nothing is deleted",
+    "note": "Under “Pause client” in a client's menu.",
+    "fit": "row"
+  },
+  "restore": {
+    "text": "Restore client",
+    "note": "A button and a row of an archived client's menu: puts the client back on the list.",
+    "fit": "button"
+  },
+  "more.restoreHint": {
+    "text": "Back on your client list",
+    "note": "Under “Restore client” in an archived client's menu.",
+    "fit": "row"
+  },
+  "more.active": {
+    "text": "Mark as active",
+    "note": "A row of a paused client's menu: puts the client back on the active list.",
+    "fit": "row"
+  },
+  "more.archive": {
+    "text": "Archive client",
+    "note": "A row of a client's menu, in red: takes the client off the client list (they can be restored).",
+    "fit": "row"
+  },
+  "more.report": {
+    "text": "Report {first}",
+    "args": { "first": "name" },
+    "note": "A row of a client's menu, in red, for a client with a Voltrix account: reports the person to Voltrix. {first} is the client's first name.",
+    "fit": "row"
+  },
+  "archive.title": {
+    "text": "Archive {first}?",
+    "args": { "first": "name" },
+    "note": "Asked before a client is archived. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "archive.message": {
+    "text": "{first} leaves your client list. Restore them any time from {@coach.records.quote.archived}, at the end of {@coach.records.quote.clients}.{owes, select, amounts {\n\n{first} still owes {amounts}. That stays on {@coach.records.quote.whoOwesYou}.} more {\n\n{first} still owes {amounts} and more in another currency. That stays on {@coach.records.quote.whoOwesYou}.} otherOnly {\n\n{first} still owes money in another currency. That stays on {@coach.records.quote.whoOwesYou}.} other {}}{booked, select, yes {\n\n{count, plural, one {{first} has #\u00a0session booked. It stays in your calendar until you cancel it.} other {{first} has #\u00a0sessions booked. They stay in your calendar until you cancel them.}}} other {}}",
+    "args": { "first": "name", "amounts": "text", "owes": {"code": ["amounts", "more", "otherOnly", "none"]}, "booked": {"code": ["yes", "no"]} },
+    "note": "Under “Archive …?”, asked before a client is archived: one to three paragraphs, each after a blank line. {first} is the client's first name. The first paragraph quotes the section of archived clients at the end of the client list, and the Clients tab. Then, by {owes}: amounts when the client owes money, {amounts} being what they owe in each currency as the app writes it, joined as a list (“R 300 and US$60”); more when only the amount in the trainer's currency is known (offline), {amounts} being that amount, and there is more in another currency; otherOnly when they owe only in another currency and the amount isn't known; none when they owe nothing (no paragraph). The second paragraph quotes the page of what clients owe. Then, when {booked} is yes, how many sessions the client has booked from now on ({count}).",
+    "fit": "long"
+  },
+  "archive.confirm": {
+    "text": "Archive",
+    "note": "The button that archives a client, under “Archive …?”.",
+    "fit": "button"
+  },
+  "archive.checkFailed": {
+    "text": "Couldn’t check {first}’s sessions and money",
+    "args": { "first": "name" },
+    "note": "Said instead of “Archive …?” when the app couldn't find out what the client still owes and has booked. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "archive.checkFailedMessage": {
+    "text": "Check your connection and try again.",
+    "note": "Under “Couldn’t check …’s sessions and money”.",
+    "fit": "body"
+  },
+  "quote.archived": {
+    "text": "Archived",
+    "note": "Quoted in a sentence: the name of the section of archived clients at the end of the client list. Write it as that section's title is written.",
+    "fit": "row"
+  },
+  "quote.clients": {
+    "text": "Clients",
+    "note": "Quoted in a sentence: the name of the Clients tab, the list of the trainer's clients. Write it as the tab is written.",
+    "fit": "row"
+  },
+  "quote.whoOwesYou": {
+    "text": "Who owes you",
+    "note": "Quoted in a sentence: the title of the page that lists what clients owe the trainer. Write it as that page's title is written.",
+    "fit": "row"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "A button beside a message that something on a client's page couldn't be loaded or saved: tries again.",
+    "fit": "button"
+  },
+  "stat.unknown": {
+    "text": "{state, select, loading {{label}: loading} failed {{label} couldn’t be loaded} other {{label} not shown yet}}",
+    "args": { "label": "text", "state": {"code": ["loading", "failed", "missing"]} },
+    "note": "What screen readers say for a number on a client's Overview that shows a dash because it isn't known. {label} is the words under the number (“Done”, “Last workout”). {state}: loading while it loads, failed when it couldn't be loaded, missing when this version of Voltrix can't show it yet.",
+    "fit": "row"
+  },
+  "stat.done": {
+    "text": "Done",
+    "note": "Under a number on a client's Overview: how many of the client's sessions took place. Very little room: four numbers share two rows.",
+    "fit": "chip",
+    "max": 14
+  },
+  "stat.doneSpoken": {
+    "text": "{count, plural, one {# session done} other {# sessions done}}",
+    "note": "What screen readers say for the Done number on a client's Overview.",
+    "fit": "row"
+  },
+  "stat.noShows": {
+    "text": "No-shows",
+    "note": "Under a number on a client's Overview: how many sessions the client didn't come to. Very little room.",
+    "fit": "chip",
+    "max": 14
+  },
+  "stat.noShowsSpoken": {
+    "text": "{count, plural, one {# no-show} other {# no-shows}}, {recent, number} in the last {days, plural, one {# day} other {# days}}",
+    "note": "What screen readers say for the No-shows number on a client's Overview: all the client's no-shows, and those of the last {days} days (30).",
+    "fit": "row"
+  },
+  "stat.lastWorkout": {
+    "text": "Last workout",
+    "note": "Under a value on a client's Overview: when the client last logged a workout (“Today”, “3 days”). Very little room.",
+    "fit": "chip",
+    "max": 14
+  },
+  "stat.lastCheckIn": {
+    "text": "Last check-in",
+    "note": "Under a value on a client's Overview: when the client last sent their weekly check-in (“Yesterday”, “2 weeks”). Very little room.",
+    "fit": "chip",
+    "max": 14
+  },
+  "stat.price": {
+    "text": "Price",
+    "note": "Under a value on the Overview of a client who isn't in Voltrix: what a session with them costs. Very little room.",
+    "fit": "chip",
+    "max": 14
+  },
+  "stat.priceValue": {
+    "text": "{free, select, yes {Free} other {{price}}}",
+    "args": { "price": "text", "free": {"code": ["yes", "no"]} },
+    "note": "A value on the Overview of a client who isn't in Voltrix, over the word Price: Free when {free} is yes, else {price}, the price of a session as the app writes it (“R 350”). Very little room.",
+    "fit": "chip"
+  },
+  "stat.priceSpoken": {
+    "text": "{whose, select, none {No price set} own {{price} a session, own price} other {{price} a session}}",
+    "args": { "price": "text", "whose": {"code": ["none", "own", "usual"]} },
+    "note": "What screen readers say for the Price value on a client's Overview. {price} is the price as screen readers say it (“350 rand”). {whose}: none when no price is set, own when the client has a price of their own, usual for the trainer's usual price.",
+    "fit": "row"
+  },
+  "stat.noneYet": {
+    "text": "None yet",
+    "note": "The value of Last workout or Last check-in on a client's Overview when the client hasn't logged one yet. Very little room.",
+    "fit": "chip",
+    "max": 12
+  },
+  "stat.day": {
+    "text": "{which, select, today {Today} yesterday {Yesterday} other {{days, plural, one {#\u00a0day} other {#\u00a0days}}}}",
+    "args": { "which": {"code": ["today", "yesterday", "days"]} },
+    "note": "The value of Last workout or Last check-in on a client's Overview: today, yesterday, or how many days ago ({which} is days, {days} the count). The words under it say what it is. Very little room.",
+    "fit": "chip",
+    "max": 12
+  },
+  "stat.week": {
+    "text": "{which, select, this {This week} last {Last week} other {{weeks, plural, one {#\u00a0week} other {#\u00a0weeks}}}}",
+    "args": { "which": {"code": ["this", "last", "weeks"]} },
+    "note": "The value of Last check-in on a client's Overview while only the week of the check-in is known: this week, last week, or how many weeks ago ({which} is weeks, {weeks} the count). Very little room.",
+    "fit": "chip",
+    "max": 12
+  },
+  "stat.noWorkout": {
+    "text": "No workout logged yet",
+    "note": "What screen readers say for Last workout on a client's Overview when the client hasn't logged one.",
+    "fit": "row"
+  },
+  "stat.lastWorkoutSpoken": {
+    "text": "Last workout {when, relative}",
+    "note": "What screen readers say for Last workout on a client's Overview. {when} is the day of the workout as a relative time (“today”, “yesterday”, “3 days ago”).",
+    "fit": "row"
+  },
+  "stat.noCheckIn": {
+    "text": "No check-in yet",
+    "note": "What screen readers say for Last check-in on a client's Overview when the client hasn't sent one.",
+    "fit": "row"
+  },
+  "stat.lastCheckInSpoken": {
+    "text": "Last check-in {when, relative}",
+    "note": "What screen readers say for Last check-in on a client's Overview. {when} is the day the client sent it, as a relative time (“today”, “yesterday”, “3 days ago”).",
+    "fit": "row"
+  },
+  "stat.weekSpoken": {
+    "text": "{which, select, this {Checked in this week} last {Last checked in last week} other {Last check-in {weeks, plural, one {# week ago} other {# weeks ago}}}}",
+    "args": { "which": {"code": ["this", "last", "weeks"]} },
+    "note": "What screen readers say for Last check-in on a client's Overview while only the week of the check-in is known: this week, last week, or {weeks} weeks ago ({which} is weeks).",
+    "fit": "row"
+  },
+  "moneyLabel": {
+    "text": "{first}’s money",
+    "args": { "first": "name" },
+    "note": "What screen readers say for the Money link beside the Money heading of a client's Overview: opens all the client's payments. {first} is the client's first name.",
+    "fit": "row"
+  },
+  "money.failed": {
+    "text": "{first}’s money couldn’t be loaded.",
+    "args": { "first": "name" },
+    "note": "Under Money on a client's Overview when what they owe couldn't be loaded, beside Try again. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "money.missing": {
+    "text": "{first}’s money shows here after the next update of Voltrix Coach.",
+    "args": { "first": "name" },
+    "note": "Under Money on a client's Overview when the server can't say yet what the client owes (an older version). Voltrix Coach is the app's name. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "owes": {
+    "text": "{known, select, yes {Owes {amount}} other {Owes money}}",
+    "args": { "amount": "text", "known": {"code": ["yes", "no"]} },
+    "note": "A row under Money on a client's Overview. {known} is yes when the client owes money in the trainer's currency, {amount} being that amount as the app writes it (“R 300”); no when they owe only in another currency.",
+    "fit": "row"
+  },
+  "markPaid": {
+    "text": "Mark paid",
+    "note": "A small button beside what a client owes: records that the client paid.",
+    "fit": "button",
+    "max": 14
+  },
+  "paidUp": {
+    "text": "Paid up",
+    "note": "A row under Money on a client's Overview when the client owes nothing.",
+    "fit": "row"
+  },
+  "pack.title": {
+    "text": "Pack · {remaining, plural, one {# of {total, number} left} other {# of {total, number} left}}{hasBooked, select, yes { · {booked, plural, one {# booked} other {# booked}}} other {}}",
+    "args": { "hasBooked": {"code": ["yes", "no"]} },
+    "note": "A row under Money on a client's Overview: the client's pack of sessions paid up front, with how many of its {total} sessions are left ({remaining}) and, when {hasBooked} is yes, how many of those are already booked.",
+    "fit": "row"
+  },
+  "pack.ends": {
+    "text": "Ends {end, date, dayMonth} · {paid, select, yes {paid} other {not paid yet}}",
+    "args": { "paid": {"code": ["yes", "no"]} },
+    "note": "Under the pack row on a client's Overview: the last day the pack can be used, and whether the client paid for it ({paid} is yes or no).",
+    "fit": "row"
+  },
+  "pack.noEnd": {
+    "text": "No end date · {paid, select, yes {paid} other {not paid yet}}",
+    "args": { "paid": {"code": ["yes", "no"]} },
+    "note": "Under the pack row on a client's Overview, for a pack with no last day: whether the client paid for it ({paid} is yes or no).",
+    "fit": "row"
+  },
+  "pack.usedUp": {
+    "text": "Pack used up",
+    "note": "A row under Money on a client's Overview when every session of the client's pack is used.",
+    "fit": "row"
+  },
+  "pack.none": {
+    "text": "No pack",
+    "note": "A row under Money on a client's Overview when the client has no pack of sessions.",
+    "fit": "row"
+  },
+  "health.doctorOk": {
+    "text": "Doctor’s OK · {day, date, dayMonth}",
+    "note": "Under Health form on a client's Overview: the client's doctor said training is fine, on {day}.",
+    "fit": "row"
+  },
+  "health.clear": {
+    "text": "Filled in {day, date, dayMonth} · no flags",
+    "note": "Under Health form on a client's Overview: the client filled in their health form on {day} and answered no to every question.",
+    "fit": "row"
+  },
+  "health.missing": {
+    "text": "Not filled in yet",
+    "note": "Under Health form on a client's Overview when the client hasn't filled it in.",
+    "fit": "row"
+  },
+  "health.notOnApp": {
+    "text": "Not on Voltrix",
+    "note": "Under Health form on the Overview of a client who isn't in Voltrix, so can't fill it in.",
+    "fit": "row"
+  },
+  "health.checkDoctor": {
+    "text": "Check with a doctor",
+    "note": "A small label beside Health form when the client answered yes to a health question, so a doctor should say training is fine first.",
+    "fit": "chip"
+  },
+  "archived.title": {
+    "text": "{first} is archived",
+    "args": { "first": "name" },
+    "note": "A card at the top of an archived client's Overview. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "archived.body": {
+    "text": "Archived clients are off your lists, and you can’t book them or send an invite. Restore {first} to work together again.",
+    "args": { "first": "name" },
+    "note": "Under “… is archived”, above Restore client. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "toMark": {
+    "text": "{count, plural, one {# session to mark} other {# sessions to mark}}",
+    "note": "A row on a client's Overview: past sessions not yet marked as done or as a no-show.",
+    "fit": "row"
+  },
+  "next.title": {
+    "text": "Next session",
+    "note": "A heading on a client's Overview, over the client's next booked session.",
+    "fit": "header"
+  },
+  "next.spoken": {
+    "text": "{where, select, video {Next session: {start, date, long}, {times}, Video call} place {Next session: {start, date, long}, {times}, {place}} other {Next session: {start, date, long}, {times}}}",
+    "args": { "times": "text", "place": "text", "where": {"code": ["video", "place", "none"]} },
+    "note": "What screen readers say for the card of a client's next session. {times} is its start and end, as the app writes them (“09:00–10:00”). {where}: video for a video call in Voltrix, place for a session at {place}, an address the trainer wrote, none when no place was written.",
+    "fit": "row"
+  },
+  "next.videoCall": {
+    "text": "Video call",
+    "note": "Where a session is, on the card of a client's next session, when it is a video call in Voltrix.",
+    "fit": "row"
+  },
+  "next.repeat": {
+    "text": "Every {start, date, weekday} at {time}",
+    "args": { "time": "text" },
+    "note": "On the card of a client's next session when it repeats every week: the day of the week and {time}, the time it starts as the app writes it (“09:00”).",
+    "fit": "row"
+  },
+  "sessions.failed": {
+    "text": "{first}’s sessions couldn’t be loaded.",
+    "args": { "first": "name" },
+    "note": "Under Next session on a client's Overview when the sessions couldn't be loaded, beside Try again. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "nothingBooked": {
+    "text": "Nothing booked",
+    "note": "Under Next session on a client's Overview when the client has no session booked.",
+    "fit": "row"
+  },
+  "bookNext": {
+    "text": "Book {first}’s next session.",
+    "args": { "first": "name" },
+    "note": "Under “Nothing booked” on a client's Overview, above the Book and Book weekly buttons. {first} is the client's first name.",
+    "fit": "row"
+  },
+  "book": {
+    "text": "Book",
+    "note": "A small button on a client's Overview: books one session with the client. It shares a row with Book weekly.",
+    "fit": "button"
+  },
+  "bookWeekly": {
+    "text": "Book weekly",
+    "note": "A small button on a client's Overview: books a session with the client that repeats every week. It shares a row with Book.",
+    "fit": "button"
+  },
+  "archivedNoBooking": {
+    "text": "Archived clients can’t be booked.",
+    "note": "Under “Nothing booked” on an archived client's Overview.",
+    "fit": "body"
+  },
+  "pausedNoBooking": {
+    "text": "Paused clients can’t be booked.",
+    "note": "Under “Nothing booked” on a paused client's Overview.",
+    "fit": "body"
+  },
+  "planWeek.title": {
+    "text": "Plan this week",
+    "note": "A heading on a client's Overview, over the client's workouts of this week.",
+    "fit": "header"
+  },
+  "planWeek.plan": {
+    "text": "This week’s plan",
+    "note": "The row under “Plan this week” when the client has single workouts and no program.",
+    "fit": "row"
+  },
+  "planWeek.starts": {
+    "text": "{program} · Starts {day, date, long}",
+    "args": { "program": "text" },
+    "note": "The row under “Plan this week” when the client's program starts later. {program} is the program's name, as the trainer wrote it.",
+    "fit": "row"
+  },
+  "planWeek.week": {
+    "text": "{program} · Week {week, number} of {weeks, number}",
+    "args": { "program": "text" },
+    "note": "The row under “Plan this week”: the client's program and which of its weeks this is. {program} is the program's name, as the trainer wrote it.",
+    "fit": "row"
+  },
+  "planWeek.done": {
+    "text": "{done, number} of {planned, plural, one {# done} other {# done}}",
+    "note": "Under the row of “Plan this week”: how many of this week's {planned} workouts the client logged.",
+    "fit": "row"
+  },
+  "planWeek.workouts": {
+    "text": "{count, plural, one {# workout} other {# workouts}}",
+    "note": "Under the row of “Plan this week” for a client not in Voltrix: how many workouts are planned this week.",
+    "fit": "row"
+  },
+  "planWeek.nothing": {
+    "text": "Nothing due this week",
+    "note": "Under the row of “Plan this week” when no workout is planned this week.",
+    "fit": "row"
+  },
+  "waiting.title": {
+    "text": "Waiting for you",
+    "note": "A heading on a client's Overview, over the client's check-ins the trainer hasn't answered.",
+    "fit": "header"
+  },
+  "waiting.since": {
+    "text": "Check-in waiting since {since, date, dayMonth}",
+    "note": "The row under “Waiting for you”: the oldest check-in the trainer hasn't answered was sent on {since}.",
+    "fit": "row"
+  },
+  "waiting.count": {
+    "text": "{count, plural, one {Reply to it} other {# check-ins to answer}}",
+    "note": "Under “Check-in waiting since …”: with one check-in waiting, an invitation to reply to it; with more, how many.",
+    "fit": "row"
+  },
+  "sessions.title": {
+    "text": "Sessions",
+    "note": "A heading on a client's Overview, over the client's coming and recent sessions.",
+    "fit": "header"
+  },
+  "seeAll": {
+    "text": "See all",
+    "note": "A link beside the Sessions heading of a client's Overview: opens all the client's sessions.",
+    "fit": "button"
+  },
+  "seeAllLabel": {
+    "text": "See all sessions with {first}",
+    "args": { "first": "name" },
+    "note": "What screen readers say for See all beside Sessions on a client's Overview. {first} is the client's first name.",
+    "fit": "row"
+  },
+  "comingUp": {
+    "text": "Coming up",
+    "note": "A small heading under Sessions on a client's Overview, over the sessions still to come.",
+    "fit": "header"
+  },
+  "recent": {
+    "text": "Recent",
+    "note": "A small heading under Sessions on a client's Overview, over the latest sessions that took place.",
+    "fit": "header"
+  },
+  "about": {
+    "text": "About",
+    "note": "A heading on a client's Overview, over the client's phone, email, price and account.",
+    "fit": "header"
+  },
+  "phoneLabel": {
+    "text": "Phone {phone}. Call, WhatsApp or copy",
+    "args": { "phone": "ltr" },
+    "note": "What screen readers say for the client's phone number on their Overview: pressing it offers to call, to open WhatsApp or to copy the number. WhatsApp is the app's name.",
+    "fit": "row"
+  },
+  "emailLabel": {
+    "text": "Email {email}",
+    "args": { "email": "ltr" },
+    "note": "What screen readers say for the client's email address on their Overview.",
+    "fit": "row"
+  },
+  "voltrix": {
+    "text": "Voltrix",
+    "translate": false,
+    "note": "A row of a client's Overview: whether the client is in Voltrix, the app for clients. The app's name.",
+    "fit": "row"
+  },
+  "joined": {
+    "text": "Joined {day, date, dayMonth}",
+    "note": "Under Voltrix on a client's Overview: the day the client accepted the trainer's invite in Voltrix.",
+    "fit": "row"
+  },
+  "booking.title": {
+    "text": "Books in Voltrix",
+    "note": "A row of a client's Overview with a switch: whether the client can book the trainer's open times in Voltrix themselves.",
+    "fit": "row"
+  },
+  "booking.loading": {
+    "text": "Books in Voltrix: loading",
+    "note": "What screen readers say for the Books in Voltrix row while it loads.",
+    "fit": "row"
+  },
+  "booking.paused": {
+    "text": "Paused clients can’t book. Unpause {first} to let them book.",
+    "args": { "first": "name" },
+    "note": "Under Books in Voltrix for a paused client (the switch is off and can't be changed). {first} is the client's first name.",
+    "fit": "body"
+  },
+  "booking.on": {
+    "text": "{first} can book your open times in Voltrix.",
+    "args": { "first": "name" },
+    "note": "Under Books in Voltrix when the switch is on. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "booking.off": {
+    "text": "{first} can’t book in Voltrix. You book for them.",
+    "args": { "first": "name" },
+    "note": "Under Books in Voltrix when the switch is off. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "account.title": {
+    "text": "Voltrix account",
+    "note": "A row of a client's Overview: the name on the client's own Voltrix account, which can differ from the name the trainer wrote.",
+    "fit": "row"
+  },
+  "account.notExpected": {
+    "text": "Not who you expected? Ask {first}, and archive this client if it’s someone else.",
+    "args": { "first": "name" },
+    "note": "Under the name on the client's Voltrix account when it isn't the name the trainer wrote. {first} is the client's first name as the trainer wrote it.",
+    "fit": "body"
+  },
+  "since": {
+    "text": "Client since {since, date, monthYear}",
+    "note": "A row of a client's Overview: the month the trainer added the client. Your language may need the month in another form after “since” (monthYearGenitive).",
+    "fit": "row"
+  },
+  "notes.title": {
+    "text": "Notes",
+    "note": "A heading on a client's Overview, over the trainer's own notes about the client.",
+    "fit": "header"
+  },
+  "notes.edit": {
+    "text": "Edit",
+    "note": "A link beside the Notes heading of a client's Overview when there are notes: opens the client's details to change them.",
+    "fit": "button"
+  },
+  "notes.add": {
+    "text": "Add",
+    "note": "A link beside the Notes heading of a client's Overview when there are no notes yet.",
+    "fit": "button"
+  },
+  "notes.editLabel": {
+    "text": "Edit notes",
+    "note": "What screen readers say for Edit beside the Notes heading of a client's Overview.",
+    "fit": "row"
+  },
+  "notes.addLabel": {
+    "text": "Add notes",
+    "note": "What screen readers say for Add beside the Notes heading, and for the empty notes card, on a client's Overview.",
+    "fit": "row"
+  },
+  "notes.spoken": {
+    "text": "Notes: {notes}. Edit",
+    "args": { "notes": "text" },
+    "note": "What screen readers say for the notes card on a client's Overview: the trainer's notes, as they wrote them, then that pressing the card edits them.",
+    "fit": "body"
+  },
+  "notes.placeholder": {
+    "text": "Injuries, preferences, anything useful to remember.",
+    "note": "In the empty notes card of a client's Overview: what the notes are for.",
+    "fit": "body"
+  },
+  "phone.call": {
+    "text": "Call",
+    "note": "A row of the sheet that opens from the client's phone number: calls the number with the phone.",
+    "fit": "row"
+  },
+  "phone.whatsapp": {
+    "text": "WhatsApp",
+    "note": "A row of the sheet that opens from the client's phone number: opens a WhatsApp chat with it. WhatsApp is the app's name; keep it as your language writes it.",
+    "fit": "row"
+  },
+  "phone.copy": {
+    "text": "Copy number",
+    "note": "A row of the sheet that opens from the client's phone number: copies it.",
+    "fit": "row"
+  },
+  "phone.copied": {
+    "text": "Number copied",
+    "note": "A short message after the client's phone number was copied.",
+    "fit": "row"
+  },
+  "invite.sent": {
+    "text": "Invite sent",
+    "note": "The title of a card on the Overview of a client the trainer invited to Voltrix, who hasn't accepted yet.",
+    "fit": "header"
+  },
+  "invite.sentShared": {
+    "text": "You sent {first} an invite {when, relative}. They connect by entering the code from your message.",
+    "args": { "first": "name" },
+    "note": "Under “Invite sent”, when the trainer sent the invite on WhatsApp. {first} is the client's first name, {when} when the invite was sent, as a relative time (“3 days ago”).",
+    "fit": "body"
+  },
+  "invite.sentAccount": {
+    "text": "{first} has a Voltrix account with {email}. Your invite is on their {@site.invite.quote.home} screen.",
+    "args": { "first": "name", "email": "ltr" },
+    "note": "Under “Invite sent”, when the client already has a Voltrix account with the email the trainer wrote. {first} is the client's first name, {email} that email address. It quotes the first tab of the client app.",
+    "fit": "body"
+  },
+  "invite.sendAgain": {
+    "text": "Send again",
+    "note": "A button under “Invite sent”, with the WhatsApp icon: sends the invite again on WhatsApp.",
+    "fit": "button"
+  },
+  "invite.declined": {
+    "text": "{first} said no to your invite",
+    "args": { "first": "name" },
+    "note": "The title of a card on the Overview of a client who declined the trainer's invite in Voltrix. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "invite.declinedBody": {
+    "text": "You’re not linked. You can invite them again when they’re ready.",
+    "note": "Under “… said no to your invite”.",
+    "fit": "body"
+  },
+  "invite.again": {
+    "text": "Invite again",
+    "note": "A button, with the WhatsApp icon, on the Overview of a client who declined or left: sends a new invite on WhatsApp.",
+    "fit": "button"
+  },
+  "invite.leftOn": {
+    "text": "{first} left on {day, date, dayMonth}",
+    "args": { "first": "name" },
+    "note": "The title of a card on the Overview of a client who stopped working with the trainer in Voltrix, on {day}. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "invite.left": {
+    "text": "{first} left",
+    "args": { "first": "name" },
+    "note": "The title of a card on the Overview of a client who stopped working with the trainer in Voltrix, when the day isn't known. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "invite.leftBody": {
+    "text": "You no longer see their food diary, workouts, progress, check-ins, habits, chat or calls. Your notes, sessions and plans stay here. Only {first} can rejoin on this client.",
+    "args": { "first": "name" },
+    "note": "Under “… left”. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "invite.gone": {
+    "text": "{first} deleted their Voltrix account",
+    "args": { "first": "name" },
+    "note": "The title of a card on the Overview of a client who deleted their Voltrix account. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "invite.goneBody": {
+    "text": "Their chat and history stay with this client. To work with them again, add them as a new client.",
+    "note": "Under “… deleted their Voltrix account”.",
+    "fit": "body"
+  },
+  "invite.addNew": {
+    "text": "Add as a new client",
+    "note": "A button under “… deleted their Voltrix account”: opens the form for a new client with this client's name and phone.",
+    "fit": "button"
+  },
+  "invite.notYet": {
+    "text": "Not on Voltrix yet",
+    "note": "The title of a card on the Overview of a client who isn't in Voltrix and wasn't invited yet.",
+    "fit": "header"
+  },
+  "invite.notYetBody": {
+    "text": "Invite {first} on WhatsApp. They get the app and a code to connect with you.",
+    "args": { "first": "name" },
+    "note": "Under “Not on Voltrix yet”, for a client with no email. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "invite.notYetBodyEmail": {
+    "text": "Invite {first} on WhatsApp. They get the app and a code to connect with you. They can also sign up with {email}.",
+    "args": { "first": "name", "email": "ltr" },
+    "note": "Under “Not on Voltrix yet”, for a client with an email. {first} is the client's first name, {email} the email address the trainer wrote.",
+    "fit": "body"
+  },
+  "plan.weekTitle": {
+    "text": "{which, select, this {This week} other {{same, select, yes {{fromDay, number} – {to, date, dayMonthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}}}",
+    "args": { "which": {"code": ["this", "week"]}, "same": {"code": ["yes", "no"]} },
+    "note": "The heading of a week of a client's plan, between the arrows to the week before and after. {which} is this for the current week; else the week's first and last days, {from} to {to} (Monday to Sunday). When {same} is yes both are in the same month, so the first is written as its day of the month alone, {fromDay} (“12 – 18 Oct”).",
+    "fit": "header"
+  },
+  "plan.weekNote": {
+    "text": "{which, select, this {{same, select, yes {{fromDay, number} – {to, date, dayMonthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}{progress, select, yes { · {done, number} of {planned, plural, one {# done} other {# done}}} other {}}} past {A past week} other {A week ahead}}",
+    "args": { "which": {"code": ["this", "past", "ahead"]}, "same": {"code": ["yes", "no"]}, "progress": {"code": ["yes", "no"]} },
+    "note": "Under the heading of a week of a client's plan. {which}: this for the current week, which shows its first and last days, {from} to {to} (with {same} and {fromDay} as in the heading) and, when {progress} is yes, how many of the week's {planned} workouts the client logged; past for a week before; ahead for a week after.",
+    "fit": "row"
+  },
+  "plan.prevWeek": {
+    "text": "Previous week",
+    "note": "What screen readers say for the arrow before the week of a client's plan.",
+    "fit": "row"
+  },
+  "plan.nextWeek": {
+    "text": "Next week",
+    "note": "What screen readers say for the arrow after the week of a client's plan.",
+    "fit": "row"
+  },
+  "plan.anyDay": {
+    "text": "Any day",
+    "note": "A small heading in the week of a client's plan, over the workouts the client can do on any day of the week; and how a workout's days read when it has no set day.",
+    "fit": "header"
+  },
+  "plan.everyDay": {
+    "text": "Every day",
+    "note": "How a workout's days read when it is planned on all seven days of the week.",
+    "fit": "row"
+  },
+  "plan.nothingThisWeek": {
+    "text": "Nothing planned this week.",
+    "note": "In the week of a client's plan when no workout is planned that week.",
+    "fit": "body"
+  },
+  "plan.addToPlan": {
+    "text": "Add to plan",
+    "note": "A button on a client's plan: adds a program or workouts to it.",
+    "fit": "button"
+  },
+  "plan.empty.title": {
+    "text": "No plan yet",
+    "note": "The plan of a client with no program or workout on it.",
+    "fit": "header"
+  },
+  "plan.empty.message": {
+    "text": "Give {first} a program or a few workouts. They see them in Voltrix and tick them off.",
+    "args": { "first": "name" },
+    "note": "Under “No plan yet”. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "plan.notLinked": {
+    "text": "{first} sees this once they join.",
+    "args": { "first": "name" },
+    "note": "A note over the plan of a client who isn't in Voltrix yet, beside Invite. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "plan.invite": {
+    "text": "Invite",
+    "note": "A small button beside “… sees this once they join.”: sends the client an invite to Voltrix.",
+    "fit": "button"
+  },
+  "plan.failed": {
+    "text": "{shown, select, yes {Couldn’t refresh {first}’s plan.} other {{first}’s plan couldn’t be loaded.}}",
+    "args": { "first": "name", "shown": {"code": ["yes", "no"]} },
+    "note": "Beside Try again when a client's plan couldn't be loaded. {shown} is yes when an earlier copy of the plan is still shown under it (only the refresh failed), no when nothing could be loaded. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "plan.pastPrograms": {
+    "text": "{count, plural, one {Past programs (#)} other {Past programs (#)}}",
+    "note": "A row under a client's plan: opens the programs the client finished, with how many there are.",
+    "fit": "row"
+  },
+  "plan.pastTitle": {
+    "text": "Past programs",
+    "note": "The title of the sheet with the programs a client finished.",
+    "fit": "header"
+  },
+  "plan.pastDates": {
+    "text": "{from, date, medium} to {to, date, medium}",
+    "note": "Under a program a client finished: its first and last day (the year shows when it isn't this year).",
+    "fit": "row"
+  },
+  "plan.saveTemplate": {
+    "text": "Save as template",
+    "note": "A small button on a program on a client's plan: saves the client's version of it as a new program of the trainer's. Also the title of the sheet it opens.",
+    "fit": "button"
+  },
+  "plan.programLine": {
+    "text": "{where, select, starts {Starts {start, date, long}} last {Last week · ends {end, date, medium}} other {Week {week, number} of {weeks, number} · ends {end, date, medium}}}",
+    "args": { "where": {"code": ["starts", "last", "week"]} },
+    "note": "Under the name of a program on a client's plan. {where}: starts when it starts later, on {start}; last in its last week; else which of its weeks this is. {end} is its last day (the year shows when it isn't this year).",
+    "fit": "row"
+  },
+  "plan.programMore": {
+    "text": "More for {program}",
+    "args": { "program": "text" },
+    "note": "What screen readers say for the “…” button of a program on a client's plan, which opens a menu (rename, end, take off). {program} is the program's name, as the trainer wrote it.",
+    "fit": "row"
+  },
+  "plan.rename": {
+    "text": "Rename",
+    "note": "A row of the menu of a program on a client's plan, and the title of the sheet it opens.",
+    "fit": "row"
+  },
+  "plan.endProgram": {
+    "text": "End program",
+    "note": "A row of the menu of a program on a client's plan, and the button that confirms it: ends the program early.",
+    "fit": "row"
+  },
+  "plan.takeOffRow": {
+    "text": "Take off plan",
+    "note": "A row of the menu of a program on a client's plan, in red: removes the program and its workouts from the plan.",
+    "fit": "row"
+  },
+  "plan.endTitle": {
+    "text": "End {program}",
+    "args": { "program": "text" },
+    "note": "The title of the sheet that ends a program on a client's plan early. {program} is the program's name, as the trainer wrote it.",
+    "fit": "header"
+  },
+  "plan.endAfterWeek": {
+    "text": "End after this week ({day, date, medium})",
+    "note": "A row of the sheet that ends a program early: its last day becomes this week's Sunday, {day}.",
+    "fit": "row"
+  },
+  "plan.endToday": {
+    "text": "End today",
+    "note": "A row of the sheet that ends a program early: its last day becomes today.",
+    "fit": "row"
+  },
+  "plan.end.title": {
+    "text": "End {program} for {first}?",
+    "args": { "program": "text", "first": "name" },
+    "note": "Asked before a program on a client's plan ends early. {program} is the program's name, {first} the client's first name.",
+    "fit": "header"
+  },
+  "plan.end.message": {
+    "text": "Workouts after that come off {first}’s plan. What they’ve done stays.",
+    "args": { "first": "name" },
+    "note": "Under “End … for …?”. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "plan.end.failed": {
+    "text": "Couldn’t end the program. Try again.",
+    "note": "A short message when ending a program on a client's plan didn't save.",
+    "fit": "body"
+  },
+  "plan.end.done": {
+    "text": "{program} ends {day, date, medium}",
+    "args": { "program": "text" },
+    "note": "A short message after a program on a client's plan was ended early: its new last day (the year shows when it isn't this year). {program} is the program's name.",
+    "fit": "row"
+  },
+  "plan.takeOff.title": {
+    "text": "Take {program} off {first}’s plan?",
+    "args": { "program": "text", "first": "name" },
+    "note": "Asked before a program is removed from a client's plan. {program} is the program's name, {first} the client's first name.",
+    "fit": "header"
+  },
+  "plan.takeOff.message": {
+    "text": "Its workouts and the ticks on them go too. Workouts {first} logged stay in their history.",
+    "args": { "first": "name" },
+    "note": "Under “Take … off …’s plan?”. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "plan.takeOff.confirm": {
+    "text": "Take off",
+    "note": "The button that removes a program from a client's plan, under “Take … off …’s plan?”.",
+    "fit": "button"
+  },
+  "plan.takeOff.failed": {
+    "text": "Couldn’t take it off. Try again.",
+    "note": "A short message when removing a program from a client's plan didn't work.",
+    "fit": "body"
+  },
+  "plan.takeOff.done": {
+    "text": "{program} taken off",
+    "args": { "program": "text" },
+    "note": "A short message after a program was removed from a client's plan. {program} is the program's name.",
+    "fit": "row"
+  },
+  "plan.renameFailed": {
+    "text": "Couldn’t rename it. Try again.",
+    "note": "Under the name field when renaming a program on a client's plan didn't save.",
+    "fit": "body"
+  },
+  "plan.renamed": {
+    "text": "Renamed",
+    "note": "A short message after a program on a client's plan was renamed.",
+    "fit": "row"
+  },
+  "plan.savedTemplate": {
+    "text": "Saved to your programs",
+    "note": "A short message after a client's version of a program was saved as a new program of the trainer's, beside View.",
+    "fit": "row"
+  },
+  "plan.view": {
+    "text": "View",
+    "note": "A button in the short message “Saved to your programs”: opens the new program.",
+    "fit": "button",
+    "max": 10
+  },
+  "plan.name": {
+    "text": "Name",
+    "note": "The label of the field with the name of a program on a client's plan, when renaming it.",
+    "fit": "row"
+  },
+  "plan.programName": {
+    "text": "Program name",
+    "note": "The label of the field with the name of the new program, when saving a client's version of a program.",
+    "fit": "row"
+  },
+  "plan.templateName": {
+    "text": "{program} ({first})",
+    "args": { "program": "text", "first": "name" },
+    "note": "The name the new program starts with when a client's version of a program is saved as the trainer's own: the program's name, then the client's first name. The trainer can change it, and it is saved as typed.",
+    "fit": "row"
+  },
+  "plan.templateHint": {
+    "text": "A new program in your programs, with {first}’s version of the workouts, weeks and days.",
+    "args": { "first": "name" },
+    "note": "Under the name field when saving a client's version of a program as a new program. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "plan.save": {
+    "text": "Save",
+    "note": "The button of the sheets that rename a program, save it as a new program, or change a workout's days.",
+    "fit": "button"
+  },
+  "plan.giveName": {
+    "text": "Give it a name.",
+    "note": "Under the name field when it is empty.",
+    "fit": "body"
+  },
+  "plan.daysAndNote": {
+    "text": "Days and note",
+    "note": "A row of the menu of a single workout on a client's plan: changes the days it is planned on and its note.",
+    "fit": "row"
+  },
+  "plan.moveUp": {
+    "text": "Move up",
+    "note": "A row of the menu of a single workout on a client's plan: moves it before the one above.",
+    "fit": "row"
+  },
+  "plan.moveDown": {
+    "text": "Move down",
+    "note": "A row of the menu of a single workout on a client's plan: moves it after the one below.",
+    "fit": "row"
+  },
+  "plan.moveFailed": {
+    "text": "Couldn’t move it. Try again.",
+    "note": "A short message when moving a workout on a client's plan didn't save.",
+    "fit": "body"
+  },
+  "plan.removeRow": {
+    "text": "Remove from plan",
+    "note": "A row of the menu of a single workout on a client's plan, in red: removes it from the plan.",
+    "fit": "row"
+  },
+  "plan.remove.title": {
+    "text": "{named, select, yes {Remove {name} from {first}’s plan?} other {Remove this workout from {first}’s plan?}}",
+    "args": { "name": "text", "first": "name", "named": {"code": ["yes", "no"]} },
+    "note": "Asked before a workout is removed from a client's plan. {named} is yes when the workout has a name, {name}, as the trainer wrote it. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "plan.remove.message": {
+    "text": "Ticks on it go too.",
+    "note": "Under “Remove … from …’s plan?”: the days the client ticked it as done are removed too.",
+    "fit": "body"
+  },
+  "plan.remove.confirm": {
+    "text": "Remove",
+    "note": "The button that removes a workout from a client's plan.",
+    "fit": "button"
+  },
+  "plan.remove.failed": {
+    "text": "Couldn’t remove it. Try again.",
+    "note": "A short message when removing a workout from a client's plan didn't work.",
+    "fit": "body"
+  },
+  "plan.remove.done": {
+    "text": "{named, select, yes {{name} removed} other {Workout removed}}",
+    "args": { "name": "text", "named": {"code": ["yes", "no"]} },
+    "note": "A short message after a workout was removed from a client's plan. {named} is yes when the workout has a name, {name}.",
+    "fit": "row"
+  },
+  "plan.workout": {
+    "text": "Workout",
+    "note": "The name shown for a workout on a client's plan that has no name.",
+    "fit": "row"
+  },
+  "plan.sheetTitle": {
+    "text": "{first}’s plan",
+    "args": { "first": "name" },
+    "note": "The title of a sheet about a client's plan while it slides away. {first} is the client's first name.",
+    "fit": "header"
+  },
+  "plan.note": {
+    "text": "“{note}”",
+    "args": { "note": "text" },
+    "note": "Under a workout on a client's plan: the trainer's note for it, as they wrote it, in quotation marks. Use your language's quotation marks.",
+    "fit": "row"
+  },
+  "plan.done": {
+    "text": "Done",
+    "note": "A small label beside a workout on a client's plan that the client ticked as done.",
+    "fit": "chip",
+    "max": 10
+  },
+  "plan.rowSpoken": {
+    "text": "{named, select, yes {{name}} other {Workout}}{noted, select, yes {, note: {note}} other {}}{done, select, yes {, done} other {}}",
+    "args": { "name": "text", "note": "text", "named": {"code": ["yes", "no"]}, "noted": {"code": ["yes", "no"]}, "done": {"code": ["yes", "no"]} },
+    "note": "What screen readers say for a workout on a client's plan: its name ({named} is no when it has none), its note when {noted} is yes, and whether the client ticked it done.",
+    "fit": "row"
+  },
+  "plan.options": {
+    "text": "{named, select, yes {Options for {name}} other {Options for this workout}}",
+    "args": { "name": "text", "named": {"code": ["yes", "no"]} },
+    "note": "What screen readers say for the “…” button of a single workout on a client's plan, which opens its menu. {named} is yes when the workout has a name, {name}.",
+    "fit": "row"
+  },
+  "progress.title": {
+    "text": "Progress",
+    "note": "The heading of the part of a client's Progress tab with their body weight, measurements, photos and weekly check-ins.",
+    "fit": "header"
+  },
+  "progress.failed": {
+    "text": "Couldn’t load {first}’s progress. Check your connection and try again.",
+    "args": { "first": "name" },
+    "note": "In place of a client's body weight, measurements, photos and check-ins when they couldn't be loaded, beside Try again. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "progress.empty": {
+    "text": "Nothing logged yet. {first}’s weight, measurements, photos and check-ins show here.",
+    "args": { "first": "name" },
+    "note": "On a client's Progress tab before the client has logged anything in Voltrix. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "progress.bodyWeight": {
+    "text": "Body weight",
+    "note": "The heading of the card with a client's body weight and its chart.",
+    "fit": "header"
+  },
+  "progress.weightChange": {
+    "text": "{same, select, yes {No change in 30 days} other {{change} {unit, select, lb {lb} other {kg}} in 30 days}}",
+    "args": { "change": "text", "same": {"code": ["yes", "no"]}, "unit": {"code": ["kg", "lb"]} },
+    "note": "Under a client's latest body weight: how it changed in about 30 days. {same} is yes when it didn't change; else {change} is the change with its plus or minus sign, as the app writes it (“−2.6”, “+1.2”), in kilograms or pounds as {unit} says (the trainer's setting).",
+    "fit": "row"
+  },
+  "progress.weightSpoken": {
+    "text": "{many, select, yes {Body weight from {from} on {fromDay, date, dayMonthShort} to {to} on {toDay, date, dayMonthShort}} other {Body weight {to} on {toDay, date, dayMonthShort}}}",
+    "args": { "from": "text", "to": "text", "many": {"code": ["yes", "no"]} },
+    "note": "What screen readers say for the chart of a client's body weight. When {many} is yes the chart has more than one weight: the first ({from}, on {fromDay}) and the latest ({to}, on {toDay}); else only the latest. The weights are written with their unit (“62.5 kg”).",
+    "fit": "long"
+  },
+  "progress.measurements": {
+    "text": "Measurements",
+    "note": "The heading of the card with a client's body measurements (waist, hips and so on).",
+    "fit": "header"
+  },
+  "progress.measurementsLatest": {
+    "text": "Latest {day, date, dayMonthShort} · change since first logged",
+    "note": "Under “Measurements”: the day of the client's latest measurements, and what the last column of the table shows.",
+    "fit": "row"
+  },
+  "progress.measure.waist": {
+    "text": "Waist",
+    "note": "A body measurement a client logs, in centimetres or inches. A row of the measurements table and a chip over its chart.",
+    "fit": "chip"
+  },
+  "progress.measure.hips": {
+    "text": "Hips",
+    "note": "A body measurement a client logs, in centimetres or inches. A row of the measurements table and a chip over its chart.",
+    "fit": "chip"
+  },
+  "progress.measure.chest": {
+    "text": "Chest",
+    "note": "A body measurement a client logs, in centimetres or inches. A row of the measurements table and a chip over its chart.",
+    "fit": "chip"
+  },
+  "progress.measure.arm": {
+    "text": "Arm",
+    "note": "A body measurement a client logs (around the upper arm), in centimetres or inches. A row of the measurements table and a chip over its chart.",
+    "fit": "chip"
+  },
+  "progress.measure.thigh": {
+    "text": "Thigh",
+    "note": "A body measurement a client logs, in centimetres or inches. A row of the measurements table and a chip over its chart.",
+    "fit": "chip"
+  },
+  "progress.measureChange": {
+    "text": "{kind, select, none {–} same {No change} other {{change} {unit, select, in {in} other {cm}}}}",
+    "args": { "change": "text", "kind": {"code": ["none", "same", "changed"]}, "unit": {"code": ["cm", "in"]} },
+    "note": "The last column of a row of a client's measurements: the change since the first one logged. {kind} is none when there is only one (a dash), same when it didn't change; else {change} is the change with its plus or minus sign (“−1.5”), in centimetres or inches as {unit} says. Very little room.",
+    "fit": "chip",
+    "max": 12
+  },
+  "progress.measureSpoken": {
+    "text": "{measure, select, waist_cm {Waist} hips_cm {Hips} chest_cm {Chest} arm_cm {Arm} thigh_cm {Thigh} other {}} {value}{older, select, yes { on {lastDay, date, dayMonthShort}} other {}}{kind, select, none {} same {, No change since {firstDay, date, dayMonthShort}} other {, {change} {unit, select, in {in} other {cm}} since {firstDay, date, dayMonthShort}}}",
+    "args": { "value": "text", "change": "text", "measure": {"code": ["waist_cm", "hips_cm", "chest_cm", "arm_cm", "thigh_cm"]}, "older": {"code": ["yes", "no"]}, "kind": {"code": ["none", "same", "changed"]}, "unit": {"code": ["cm", "in"]} },
+    "note": "What screen readers say for a row of a client's measurements: the measurement ({measure}) and its latest value ({value}, with its unit). When {older} is yes it wasn't taken on the latest day, so its own day {lastDay} follows. Then by {kind}: none when it was logged once (nothing more), same when it didn't change, else {change}, the change with its sign (“−1.5”) in centimetres or inches as {unit} says, since the first one on {firstDay}.",
+    "fit": "long"
+  },
+  "progress.measureChart": {
+    "text": "{measure, select, waist_cm {Waist} hips_cm {Hips} chest_cm {Chest} arm_cm {Arm} thigh_cm {Thigh} other {}} {many, select, yes {from {from, number} {unit, select, in {in} other {cm}} to {to, number} {unit, select, in {in} other {cm}}} other {{to, number} {unit, select, in {in} other {cm}}}}",
+    "args": { "measure": {"code": ["waist_cm", "hips_cm", "chest_cm", "arm_cm", "thigh_cm"]}, "many": {"code": ["yes", "no"]}, "unit": {"code": ["cm", "in"]} },
+    "note": "What screen readers say for the chart of one measurement ({measure}). When {many} is yes there is more than one: from the first ({from}) to the latest ({to}); else only {to}. In centimetres or inches as {unit} says.",
+    "fit": "long"
+  },
+  "progress.photos": {
+    "text": "Photos",
+    "note": "The heading of the card with a client's progress photos (front, side and back, by day).",
+    "fit": "header"
+  },
+  "progress.pose.front": {
+    "text": "Front",
+    "note": "Under a client's progress photo taken from the front.",
+    "fit": "chip"
+  },
+  "progress.pose.side": {
+    "text": "Side",
+    "note": "Under a client's progress photo taken from the side.",
+    "fit": "chip"
+  },
+  "progress.pose.back": {
+    "text": "Back",
+    "note": "Under a client's progress photo taken from behind (the body's back, not “go back”).",
+    "fit": "chip"
+  },
+  "progress.noPose": {
+    "text": "{pose, select, front {No front} side {No side} back {No back} other {}}",
+    "args": { "pose": {"code": ["front", "side", "back"]} },
+    "note": "Under an empty frame where a client's progress photo of that day would be: there is no photo from the front, side or back ({pose}).",
+    "fit": "chip"
+  },
+  "progress.photoSpoken": {
+    "text": "{name}'s {pose, select, front {front} side {side} back {back} other {}} photo, {day, date, dayMonthShort}. Open it bigger",
+    "args": { "name": "name", "pose": {"code": ["front", "side", "back"]} },
+    "note": "What screen readers say for a client's progress photo, which opens it full screen. {name} is the client's first name, {pose} whether it shows them from the front, side or back, {day} the day it was taken.",
+    "fit": "row"
+  },
+  "progress.showFewer": {
+    "text": "Show fewer",
+    "note": "A button under a client's progress photos: show only the latest day's photos again.",
+    "fit": "button"
+  },
+  "progress.showAll": {
+    "text": "Show all",
+    "note": "A button under a client's progress photos: show the photos of every day, not only the latest.",
+    "fit": "button"
+  },
+  "progress.showLatestPhotos": {
+    "text": "Show only the latest photos",
+    "note": "What screen readers say for “Show fewer” under a client's progress photos.",
+    "fit": "row"
+  },
+  "progress.showAllPhotos": {
+    "text": "Show all of {name}’s photos",
+    "args": { "name": "name" },
+    "note": "What screen readers say for “Show all” under a client's progress photos. {name} is the client's first name.",
+    "fit": "row"
+  },
+  "checkIns.title": {
+    "text": "Check-ins",
+    "note": "The heading of a client's weekly check-ins (how their week went, with the trainer's replies).",
+    "fit": "header"
+  },
+  "checkIn.week": {
+    "text": "Week of {week, date, dayMonthShort}",
+    "note": "The title of one of a client's weekly check-ins. {week} is the Monday the week starts.",
+    "fit": "header"
+  },
+  "checkIn.rating.label": {
+    "text": "How was your week?",
+    "note": "The first question of a client's weekly check-in, as the client's form asks it.",
+    "fit": "row"
+  },
+  "checkIn.rating.short": {
+    "text": "Overall",
+    "note": "Short for “How was your week?”, the first question of a client's weekly check-in, before the client's answer (“Overall: Good”).",
+    "fit": "chip"
+  },
+  "checkIn.rating.rough": {
+    "text": "Rough",
+    "note": "An answer to “How was your week?” in a client's weekly check-in: the worst of five (Rough, Not great, Okay, Good, Great).",
+    "fit": "chip"
+  },
+  "checkIn.rating.notGreat": {
+    "text": "Not great",
+    "note": "An answer to “How was your week?” in a client's weekly check-in: the second of five (Rough, Not great, Okay, Good, Great).",
+    "fit": "chip"
+  },
+  "checkIn.rating.okay": {
+    "text": "Okay",
+    "note": "An answer to “How was your week?” in a client's weekly check-in: the middle of five (Rough, Not great, Okay, Good, Great).",
+    "fit": "chip"
+  },
+  "checkIn.rating.good": {
+    "text": "Good",
+    "note": "An answer to “How was your week?” in a client's weekly check-in: the fourth of five (Rough, Not great, Okay, Good, Great).",
+    "fit": "chip"
+  },
+  "checkIn.rating.great": {
+    "text": "Great",
+    "note": "An answer to “How was your week?” in a client's weekly check-in: the best of five (Rough, Not great, Okay, Good, Great).",
+    "fit": "chip"
+  },
+  "checkIn.energy.label": {
+    "text": "Energy",
+    "note": "A question of a client's weekly check-in, as the client's form asks it: how much energy they had this week.",
+    "fit": "row"
+  },
+  "checkIn.energy.short": {
+    "text": "Energy",
+    "note": "A question of a client's weekly check-in (how much energy they had), before the client's answer (“Energy: High”).",
+    "fit": "chip"
+  },
+  "checkIn.energy.veryLow": {
+    "text": "Very low",
+    "note": "An answer about energy in a client's weekly check-in: the lowest of five (Very low, Low, Okay, High, Very high).",
+    "fit": "chip"
+  },
+  "checkIn.energy.low": {
+    "text": "Low",
+    "note": "An answer about energy in a client's weekly check-in: the second of five (Very low, Low, Okay, High, Very high).",
+    "fit": "chip"
+  },
+  "checkIn.energy.okay": {
+    "text": "Okay",
+    "note": "An answer about energy in a client's weekly check-in: the middle of five (Very low, Low, Okay, High, Very high).",
+    "fit": "chip"
+  },
+  "checkIn.energy.high": {
+    "text": "High",
+    "note": "An answer about energy in a client's weekly check-in: the fourth of five (Very low, Low, Okay, High, Very high).",
+    "fit": "chip"
+  },
+  "checkIn.energy.veryHigh": {
+    "text": "Very high",
+    "note": "An answer about energy in a client's weekly check-in: the highest of five (Very low, Low, Okay, High, Very high).",
+    "fit": "chip"
+  },
+  "checkIn.sleep.label": {
+    "text": "Sleep",
+    "note": "A question of a client's weekly check-in, as the client's form asks it: how well they slept this week.",
+    "fit": "row"
+  },
+  "checkIn.sleep.short": {
+    "text": "Sleep",
+    "note": "A question of a client's weekly check-in (how well they slept), before the client's answer (“Sleep: Good”).",
+    "fit": "chip"
+  },
+  "checkIn.sleep.veryPoor": {
+    "text": "Very poor",
+    "note": "An answer about sleep in a client's weekly check-in: the worst of five (Very poor, Poor, Okay, Good, Great).",
+    "fit": "chip"
+  },
+  "checkIn.sleep.poor": {
+    "text": "Poor",
+    "note": "An answer about sleep in a client's weekly check-in: the second of five (Very poor, Poor, Okay, Good, Great).",
+    "fit": "chip"
+  },
+  "checkIn.sleep.okay": {
+    "text": "Okay",
+    "note": "An answer about sleep in a client's weekly check-in: the middle of five (Very poor, Poor, Okay, Good, Great).",
+    "fit": "chip"
+  },
+  "checkIn.sleep.good": {
+    "text": "Good",
+    "note": "An answer about sleep in a client's weekly check-in: the fourth of five (Very poor, Poor, Okay, Good, Great).",
+    "fit": "chip"
+  },
+  "checkIn.sleep.great": {
+    "text": "Great",
+    "note": "An answer about sleep in a client's weekly check-in: the best of five (Very poor, Poor, Okay, Good, Great).",
+    "fit": "chip"
+  },
+  "checkIn.stress.label": {
+    "text": "Stress",
+    "note": "A question of a client's weekly check-in, as the client's form asks it: how much stress they had this week.",
+    "fit": "row"
+  },
+  "checkIn.stress.short": {
+    "text": "Stress",
+    "note": "A question of a client's weekly check-in (how much stress they had), before the client's answer (“Stress: Low”).",
+    "fit": "chip"
+  },
+  "checkIn.stress.veryLow": {
+    "text": "Very low",
+    "note": "An answer about stress in a client's weekly check-in: the least of five (Very low, Low, Some, High, Very high).",
+    "fit": "chip"
+  },
+  "checkIn.stress.low": {
+    "text": "Low",
+    "note": "An answer about stress in a client's weekly check-in: the second of five (Very low, Low, Some, High, Very high).",
+    "fit": "chip"
+  },
+  "checkIn.stress.some": {
+    "text": "Some",
+    "note": "An answer about stress in a client's weekly check-in: the middle of five (Very low, Low, Some, High, Very high).",
+    "fit": "chip"
+  },
+  "checkIn.stress.high": {
+    "text": "High",
+    "note": "An answer about stress in a client's weekly check-in: the fourth of five (Very low, Low, Some, High, Very high).",
+    "fit": "chip"
+  },
+  "checkIn.stress.veryHigh": {
+    "text": "Very high",
+    "note": "An answer about stress in a client's weekly check-in: the most of five (Very low, Low, Some, High, Very high).",
+    "fit": "chip"
+  },
+  "checkIn.answers": {
+    "text": "<rating>{@coach.records.checkIn.rating.short}: {rating, plural, =1 {{@coach.records.checkIn.rating.rough}} =2 {{@coach.records.checkIn.rating.notGreat}} =3 {{@coach.records.checkIn.rating.okay}} =4 {{@coach.records.checkIn.rating.good}} =5 {{@coach.records.checkIn.rating.great}} one {#} other {#}}</rating> · <energy>{@coach.records.checkIn.energy.short}: {energy, plural, =1 {{@coach.records.checkIn.energy.veryLow}} =2 {{@coach.records.checkIn.energy.low}} =3 {{@coach.records.checkIn.energy.okay}} =4 {{@coach.records.checkIn.energy.high}} =5 {{@coach.records.checkIn.energy.veryHigh}} one {#} other {#}}</energy> · <sleep>{@coach.records.checkIn.sleep.short}: {sleep, plural, =1 {{@coach.records.checkIn.sleep.veryPoor}} =2 {{@coach.records.checkIn.sleep.poor}} =3 {{@coach.records.checkIn.sleep.okay}} =4 {{@coach.records.checkIn.sleep.good}} =5 {{@coach.records.checkIn.sleep.great}} one {#} other {#}}</sleep> · <stress>{@coach.records.checkIn.stress.short}: {stress, plural, =1 {{@coach.records.checkIn.stress.veryLow}} =2 {{@coach.records.checkIn.stress.low}} =3 {{@coach.records.checkIn.stress.some}} =4 {{@coach.records.checkIn.stress.high}} =5 {{@coach.records.checkIn.stress.veryHigh}} one {#} other {#}}</stress>",
+    "note": "A client's four answers in one weekly check-in, each question with the answer the client picked: {rating}, {energy}, {sleep} and {stress} are the answers from 1 to 5, shown as the client's own words. Each tag marks one question and its answer, which shows in a warning colour when it stands out (much stress, little energy or sleep). The line may wrap.",
+    "fit": "body"
+  },
+  "checkIn.answersSpoken": {
+    "text": "{@coach.records.checkIn.rating.short}: {rating, plural, =1 {{@coach.records.checkIn.rating.rough}} =2 {{@coach.records.checkIn.rating.notGreat}} =3 {{@coach.records.checkIn.rating.okay}} =4 {{@coach.records.checkIn.rating.good}} =5 {{@coach.records.checkIn.rating.great}} one {#} other {#}}, {@coach.records.checkIn.energy.short}: {energy, plural, =1 {{@coach.records.checkIn.energy.veryLow}} =2 {{@coach.records.checkIn.energy.low}} =3 {{@coach.records.checkIn.energy.okay}} =4 {{@coach.records.checkIn.energy.high}} =5 {{@coach.records.checkIn.energy.veryHigh}} one {#} other {#}}, {@coach.records.checkIn.sleep.short}: {sleep, plural, =1 {{@coach.records.checkIn.sleep.veryPoor}} =2 {{@coach.records.checkIn.sleep.poor}} =3 {{@coach.records.checkIn.sleep.okay}} =4 {{@coach.records.checkIn.sleep.good}} =5 {{@coach.records.checkIn.sleep.great}} one {#} other {#}}, {@coach.records.checkIn.stress.short}: {stress, plural, =1 {{@coach.records.checkIn.stress.veryLow}} =2 {{@coach.records.checkIn.stress.low}} =3 {{@coach.records.checkIn.stress.some}} =4 {{@coach.records.checkIn.stress.high}} =5 {{@coach.records.checkIn.stress.veryHigh}} one {#} other {#}}",
+    "note": "What screen readers say for a client's four answers in one weekly check-in: {rating}, {energy}, {sleep} and {stress} are the answers from 1 to 5, read as the client's own words.",
+    "fit": "long"
+  },
+  "checkIn.wins": {
+    "text": "Wins",
+    "note": "A label over what went well, as the client wrote it in their weekly check-in.",
+    "fit": "row"
+  },
+  "checkIn.struggles": {
+    "text": "Struggles",
+    "note": "A label over what was hard, as the client wrote it in their weekly check-in.",
+    "fit": "row"
+  },
+  "checkIn.weight": {
+    "text": "Weight",
+    "note": "A label over the body weight the client gave in their weekly check-in.",
+    "fit": "row"
+  },
+  "checkIn.yourReply": {
+    "text": "Your reply",
+    "note": "A label over the trainer's own reply to a client's weekly check-in.",
+    "fit": "row"
+  },
+  "checkIn.edit": {
+    "text": "Edit",
+    "note": "A small button under the trainer's reply to a client's check-in: change the reply.",
+    "fit": "button"
+  },
+  "checkIn.editLabel": {
+    "text": "Edit your reply for the week of {week, date, dayMonthShort}",
+    "note": "What screen readers say for Edit under the trainer's reply to a check-in. {week} is the Monday the check-in's week starts.",
+    "fit": "row"
+  },
+  "checkIn.replyTo": {
+    "text": "Your reply to {name}",
+    "args": { "name": "name" },
+    "note": "The label of the box where the trainer writes a reply to a client's weekly check-in. {name} is the client's first name.",
+    "fit": "row"
+  },
+  "checkIn.placeholder": {
+    "text": "For example: Great week, keep it up!",
+    "note": "Grey example text in the empty box for the trainer's reply to a client's weekly check-in.",
+    "fit": "row"
+  },
+  "checkIn.send": {
+    "text": "Send reply",
+    "note": "The button that sends the trainer's reply to a client's weekly check-in.",
+    "fit": "button"
+  },
+  "checkIn.cancel": {
+    "text": "Cancel",
+    "note": "A button beside Send reply while the trainer edits a reply already sent: keep the reply as it was.",
+    "fit": "button"
+  },
+  "checkIn.writeFirst": {
+    "text": "Write a reply first.",
+    "note": "Under the reply box when the trainer pressed Send reply with nothing written.",
+    "fit": "body"
+  },
+  "progress.replyFailed": {
+    "text": "That didn’t save. Check your connection and try again.",
+    "note": "Under the reply box when the trainer's reply to a check-in couldn't be saved and nothing more exact is known (most often the connection).",
+    "fit": "body"
+  },
+  "checkIns.showFewer": {
+    "text": "Show fewer",
+    "note": "A button under a client's weekly check-ins: show only the latest few again.",
+    "fit": "button"
+  },
+  "checkIns.showMore": {
+    "text": "Show more",
+    "note": "A button under a client's weekly check-ins: show the older ones too.",
+    "fit": "button"
+  },
+  "checkIns.showFewerLabel": {
+    "text": "Show fewer check-ins",
+    "note": "What screen readers say for “Show fewer” under a client's weekly check-ins.",
+    "fit": "row"
+  },
+  "checkIns.showMoreLabel": {
+    "text": "Show more check-ins",
+    "note": "What screen readers say for “Show more” under a client's weekly check-ins.",
+    "fit": "row"
+  },
+  "record.weight": {
+    "text": "Heaviest: {weight}{reps, plural, =0 {} one { × #} other { × #}} (was {previous})",
+    "args": { "weight": "text", "previous": "text" },
+    "note": "A client's new personal best on an exercise: the heaviest weight they lifted ({weight}, with its unit), with how many times they lifted it ({reps}; nothing when it isn't known), and their best before ({previous}).",
+    "fit": "row"
+  },
+  "record.e1rm": {
+    "text": "Best one-rep max (estimated): {estimate} (was {previous})",
+    "args": { "estimate": "text", "previous": "text" },
+    "note": "A client's new personal best on an exercise: the most they could likely lift once, worked out from their sets ({estimate}, with its unit), and their best before ({previous}).",
+    "fit": "row"
+  },
+  "record.reps": {
+    "text": "Most reps: {reps, number} (was {previous, number})",
+    "note": "A client's new personal best on an exercise done without weights: the most times in a row ({reps}), and their best before ({previous}).",
+    "fit": "row"
+  },
+  "log.title": {
+    "text": "Workout log",
+    "note": "The heading of the workouts a client logged in Voltrix, on the client's Progress tab.",
+    "fit": "header"
+  },
+  "log.failed": {
+    "text": "Couldn’t load {first}’s workouts. Check your connection and try again.",
+    "args": { "first": "name" },
+    "note": "In place of a client's workout log when it couldn't be loaded, beside Try again. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "log.moreFailed": {
+    "text": "Couldn’t load more workouts. Check your connection and try again.",
+    "note": "Under “Show more” in a client's workout log when the older workouts couldn't be loaded.",
+    "fit": "body"
+  },
+  "log.empty": {
+    "text": "No workouts logged yet. When {first} finishes a workout in Voltrix, it shows here.",
+    "args": { "first": "name" },
+    "note": "In place of a client's workout log before the client has finished a workout. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "log.showMore": {
+    "text": "Show more",
+    "note": "A button under a client's workout log: show older workouts.",
+    "fit": "button"
+  },
+  "log.showMoreLabel": {
+    "text": "Show more of {first}’s workouts",
+    "args": { "first": "name" },
+    "note": "What screen readers say for “Show more” under a client's workout log. {first} is the client's first name.",
+    "fit": "row"
+  },
+  "log.newBests": {
+    "text": "New bests",
+    "note": "The heading of a client's personal bests from the last two weeks (heaviest weight, most reps and so on).",
+    "fit": "header"
+  },
+  "log.recordLine": {
+    "text": "{exercise} · {record}",
+    "args": { "exercise": "text", "record": "text" },
+    "note": "A row under “New bests”: the exercise ({exercise}, as named in the client's log) and the new best ({record}, a phrase like “Heaviest: 65 kg × 6 (was 62.5 kg)”).",
+    "fit": "row"
+  },
+  "log.recordSpoken": {
+    "text": "{exercise}, {record}, {day, date, dayMonthShort}",
+    "args": { "exercise": "text", "record": "text" },
+    "note": "What screen readers say for a row under “New bests”: the exercise ({exercise}), the new best ({record}, a phrase like “Heaviest: 65 kg × 6 (was 62.5 kg)”) and the day of the workout ({day}).",
+    "fit": "row"
+  },
+  "log.personalBests": {
+    "text": "Personal bests",
+    "note": "The heading of a client's best ever results, by exercise.",
+    "fit": "header"
+  },
+  "log.showFewer": {
+    "text": "Show fewer",
+    "note": "A button under a client's personal bests: show only the first few again.",
+    "fit": "button"
+  },
+  "log.showAll": {
+    "text": "Show all",
+    "note": "A button under a client's personal bests: show the bests of every exercise.",
+    "fit": "button"
+  },
+  "log.showFewerLabel": {
+    "text": "Show fewer personal bests",
+    "note": "What screen readers say for “Show fewer” under a client's personal bests.",
+    "fit": "row"
+  },
+  "log.showAllLabel": {
+    "text": "Show all personal bests",
+    "note": "What screen readers say for “Show all” under a client's personal bests.",
+    "fit": "row"
+  },
+  "log.e1rmNote": {
+    "text": "Best one-rep max is what {first} could likely lift once, worked out from their sets.",
+    "args": { "first": "name" },
+    "note": "A note under a client's personal bests that explains “Best one-rep max (estimated)”. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "log.duration": {
+    "text": "{shape, select, minutes {{minutes, plural, one {# min} other {# min}}} hours {{hours, plural, one {# h} other {# h}}} other {{hours, plural, one {# h} other {# h}} {minutes, plural, one {# min} other {# min}}}}",
+    "args": { "shape": {"code": ["minutes", "hours", "both"]} },
+    "note": "How long a workout took: by {shape}, minutes alone under an hour (“48 min”), whole hours (“2 h”), or both (“1 h 5 min”); {hours} and {minutes} are the counts. Short unit words, as on a watch. It sits between the day and the number of sets.",
+    "fit": "chip"
+  },
+  "log.summary": {
+    "text": "{day, date, weekdayDayMonth} · {duration} · {sets, plural, one {# set} other {# sets}}",
+    "args": { "duration": "text" },
+    "note": "Under the name of a workout in a client's workout log: the day it was done, how long it took ({duration}, like “48 min”) and how many sets the client logged.",
+    "fit": "row"
+  },
+  "log.cardSpoken": {
+    "text": "{name}, {day, date, weekdayDayMonth} · {duration} · {sets, plural, one {# set} other {# sets}}{bests, plural, =0 {} one {, # new best} other {, # new bests}}. {open, select, yes {Hide the sets} other {Show the sets}}",
+    "args": { "name": "text", "duration": "text", "open": {"code": ["yes", "no"]} },
+    "note": "What screen readers say for a workout in a client's workout log, which opens to show its sets: the workout's name ({name}), the day, how long it took ({duration}), how many sets, how many new personal bests ({bests}; nothing when none), and what pressing does: hide the sets when they show ({open} is yes), else show them.",
+    "fit": "long"
+  },
+  "log.yourPlan": {
+    "text": "Your plan",
+    "note": "A small label beside a workout in a client's log: the client started it from the plan this trainer set.",
+    "fit": "chip"
+  },
+  "log.newBestsCount": {
+    "text": "{count, plural, one {# new best} other {# new bests}}",
+    "note": "A small label under a workout in a client's log: how many personal bests the client set in it.",
+    "fit": "chip"
+  },
+  "log.newBest": {
+    "text": "New best",
+    "note": "What screen readers say for the trophy beside an exercise in an opened workout: the client set a personal best on it.",
+    "fit": "row"
+  },
+  "log.setLine": {
+    "text": "<number>Set {set, number}</number>{kind, select, done { ✓} both {  {weight} × {reps, number}} weight {  {weight}} other {  {reps, plural, one {# rep} other {# reps}}}}",
+    "args": { "weight": "text", "kind": {"code": ["done", "both", "weight", "reps"]} },
+    "note": "One set of an exercise in an opened workout: its number ({set}, in the <number> tag), then by {kind}: done when it was just done (a tick: a plank, a stretch); both for the weight lifted ({weight}, with its unit) and how many times ({reps}); weight for a weight alone; reps for a count alone.",
+    "fit": "row"
+  },
+  "log.best.heaviest": {
+    "text": "Heaviest {weight}{reps, plural, =0 {} one { × #} other { × #}}{dated, select, yes { · {day, date, dayMonthShort}} other {}}",
+    "args": { "weight": "text", "dated": {"code": ["yes", "no"]} },
+    "note": "A line under an exercise in a client's personal bests: the heaviest weight the client lifted ({weight}, with its unit), how many times ({reps}; nothing when it isn't known) and, when {dated} is yes, the day ({day}).",
+    "fit": "row"
+  },
+  "log.best.e1rm": {
+    "text": "Best one-rep max (estimated) {estimate}",
+    "args": { "estimate": "text" },
+    "note": "A line under an exercise in a client's personal bests: the most the client could likely lift once, worked out from their sets ({estimate}, with its unit).",
+    "fit": "row"
+  },
+  "log.best.mostReps": {
+    "text": "Most reps {reps, number}",
+    "note": "A line under an exercise done without weights, in a client's personal bests: the most times in a row.",
+    "fit": "row"
+  },
+  "log.best.done": {
+    "text": "{times, plural, =1 {Done once} one {Done # times} other {Done # times}}{dated, select, yes { · last {day, date, dayMonthShort}} other {}}",
+    "args": { "dated": {"code": ["yes", "no"]} },
+    "note": "The last line under an exercise in a client's personal bests: how many workouts it was in ({times}) and, when {dated} is yes, the day it was last done ({day}).",
+    "fit": "row"
+  },
+  "log.bestSpoken": {
+    "text": "{exercise}. {heavy, select, yes {Heaviest {weight}{reps, plural, =0 {} one { × #} other { × #}}{heavyDated, select, yes { · {heavyDay, date, dayMonthShort}} other {}}. } other {}}{e1rm, select, yes {Best one-rep max (estimated) {estimate}. } other {}}{most, select, yes {Most reps {mostReps, number}. } other {}}{times, plural, =1 {Done once} one {Done # times} other {Done # times}}{dated, select, yes { · last {day, date, dayMonthShort}} other {}}",
+    "args": { "exercise": "text", "weight": "text", "estimate": "text", "heavy": {"code": ["yes", "no"]}, "heavyDated": {"code": ["yes", "no"]}, "e1rm": {"code": ["yes", "no"]}, "most": {"code": ["yes", "no"]}, "dated": {"code": ["yes", "no"]} },
+    "note": "What screen readers say for an exercise in a client's personal bests ({exercise}): the lines shown under it, each a sentence. When {heavy} is yes, the heaviest weight ({weight}, {reps} times, on {heavyDay} when {heavyDated} is yes); when {e1rm} is yes, the estimated one-rep max ({estimate}); when {most} is yes, the most reps ({mostReps}); then how many workouts it was in ({times}) and the day it was last done ({day}, when {dated} is yes).",
+    "fit": "long"
+  },
+  "habits.title": {
+    "text": "Habits",
+    "note": "The heading of a client's water, steps and sleep over the last week, on the client's Progress tab.",
+    "fit": "header"
+  },
+  "habits.failed": {
+    "text": "Couldn’t load {first}’s habits. Check your connection and try again.",
+    "args": { "first": "name" },
+    "note": "In place of a client's habits when they couldn't be loaded, beside Try again. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "habits.none": {
+    "text": "No habits logged in the last {days, plural, one {day} other {# days}}.",
+    "note": "In place of a client's habits when the client logged no water, steps or sleep in the last week ({days} is 7).",
+    "fit": "body"
+  },
+  "habits.water": {
+    "text": "Water",
+    "note": "A habit a client logs: how much water they drank in a day. The title of its row of bars.",
+    "fit": "row"
+  },
+  "habits.steps": {
+    "text": "Steps",
+    "note": "A habit a client logs: how many steps they walked in a day. The title of its row of bars.",
+    "fit": "row"
+  },
+  "habits.sleep": {
+    "text": "Sleep",
+    "note": "A habit a client logs: how long they slept. The title of its row of bars.",
+    "fit": "row"
+  },
+  "habits.waterSpoken": {
+    "text": "{unit, select, oz {{amount, plural, one {# ounce} other {# ounces}}} ml {{amount, plural, one {# millilitre} other {# millilitres}}} other {{amount, plural, one {# litre} other {# litres}}}}",
+    "args": { "unit": {"code": ["oz", "ml", "l"]} },
+    "note": "An amount of water as screen readers say it, in whole US fluid ounces, whole millilitres or litres as {unit} says (the trainer's units; litres from 1,000 ml, with one decimal).",
+    "fit": "row"
+  },
+  "habits.stepsSpoken": {
+    "text": "{steps, plural, one {# step} other {# steps}}",
+    "note": "A number of steps as screen readers say it (a client's average a day).",
+    "fit": "row"
+  },
+  "habits.sleepSpoken": {
+    "text": "{shape, select, minutes {{minutes, plural, one {# minute} other {# minutes}}} hours {{hours, plural, one {# hour} other {# hours}}} other {{hours, plural, one {# hour} other {# hours}} {minutes, plural, one {# minute} other {# minutes}}}}",
+    "args": { "shape": {"code": ["minutes", "hours", "both"]} },
+    "note": "How long a client slept, as screen readers say it: by {shape}, minutes alone under an hour, whole hours, or hours and minutes; {hours} and {minutes} are the counts.",
+    "fit": "row"
+  },
+  "habits.rowSpoken": {
+    "text": "{habit, select, water {Water} steps {Steps} other {Sleep}}, last {days, plural, one {day} other {# days}}: on target {hit, number} of {days, plural, one {# day} other {# days}}, {logged, select, yes {average {average}} other {nothing logged}}",
+    "args": { "average": "text", "habit": {"code": ["water", "steps", "sleep"]}, "logged": {"code": ["yes", "no"]} },
+    "note": "What screen readers say for a row of a client's habits ({habit}) over the last {days} days (7): on how many of them ({hit}) the client reached their own target, and, when {logged} is yes, their average a day ({average}, an amount said in words, like “2.1 litres”), else that nothing was logged.",
+    "fit": "long"
+  },
+  "habits.onTarget": {
+    "text": "On target {hit, number} of {days, plural, one {# day} other {# days}}",
+    "note": "Beside the title of a row of a client's habits: on how many of the last {days} days (7) the client reached their own target ({hit}).",
+    "fit": "chip"
+  },
+  "habits.meta": {
+    "text": "{logged, select, yes {Avg {average}} other {Nothing logged}} · target {target}",
+    "args": { "average": "text", "target": "text", "logged": {"code": ["yes", "no"]} },
+    "note": "Under a row of a client's habits: when {logged} is yes, the average a day ({average}, short, like “2.1 L”), else that nothing was logged; then the client's own target ({target}, written the same way). Avg is short for average.",
+    "fit": "row"
+  },
+  "photo.title": {
+    "text": "{pose, select, front {{@coach.records.progress.pose.front}} side {{@coach.records.progress.pose.side}} back {{@coach.records.progress.pose.back}} other {Photo}} · {day, date, dayMonthShort}",
+    "args": { "pose": {"code": ["front", "side", "back"]} },
+    "note": "The title over a client's progress photo shown full screen: whether it shows the client from the front, side or back ({pose}), and the day it was taken. One line.",
+    "fit": "header"
+  },
+  "photo.close": {
+    "text": "Close photo",
+    "note": "What screen readers say for the cross that closes a client's progress photo shown full screen.",
+    "fit": "row"
+  },
+  "photo.spoken": {
+    "text": "{name}'s {pose, select, front {front} side {side} back {back} other {photo}} photo, {day, date, dayMonthShort}",
+    "args": { "name": "name", "pose": {"code": ["front", "side", "back"]} },
+    "note": "What screen readers say for a client's progress photo shown full screen. {name} is the client's first name, {pose} whether it shows them from the front, side or back, {day} the day it was taken.",
+    "fit": "row"
+  },
+  "photo.failed": {
+    "text": "Could not load this photo. Check your internet connection and try again.",
+    "note": "In place of a client's progress photo shown full screen when it couldn't be loaded, over Try again.",
+    "fit": "body"
+  },
+  "photo.unreadable": {
+    "text": "Could not read the photo.",
+    "note": "Shown when the photo the trainer picked for their profile couldn't be read to upload it.",
+    "fit": "body"
+  },
+  "doctorOk.title": {
+    "text": "Doctor’s OK",
+    "note": "The title of the sheet where the trainer notes the day a client's doctor said training is fine (the client's health form asked them to check with a doctor), the label of its date field, and the heading over that day on the client's health form.",
+    "fit": "header"
+  },
+  "doctorOk.hint": {
+    "text": "The day {first}’s doctor said training is fine.",
+    "args": { "first": "name" },
+    "note": "Under “Doctor’s OK”, the sheet where the trainer notes the day a client's doctor said training is fine. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "doctorOk.save": {
+    "text": "Save",
+    "note": "The button that saves the day of the doctor's OK.",
+    "fit": "button"
+  },
+  "doctorOk.clear": {
+    "text": "Clear",
+    "note": "A button under Save: remove the day of the doctor's OK.",
+    "fit": "button"
+  },
+  "doctorOk.cleared": {
+    "text": "Doctor’s OK cleared",
+    "note": "A short message after the trainer removed the day of a client's doctor's OK.",
+    "fit": "row"
+  },
+  "healthForm.loadFailed": {
+    "text": "The health form couldn’t be loaded.",
+    "note": "On a client's health form (their answers to questions about their health before training) when it couldn't be loaded, beside Try again.",
+    "fit": "body"
+  },
+  "healthForm.refreshFailed": {
+    "text": "Couldn’t refresh the health form.",
+    "note": "At the top of a client's health form, still showing what was loaded before, when loading it again failed. Beside Try again.",
+    "fit": "body"
+  },
+  "healthForm.state": {
+    "text": "{state, select, doctor {{@coach.records.health.checkDoctor}} doctor_ok {{@coach.records.doctorOk.title}} other {No flags}}",
+    "args": { "state": {"code": ["doctor", "doctor_ok", "clear"]} },
+    "note": "A small label at the top of a client's health form. {state} is doctor when the client answered yes to a question and no doctor has said training is fine yet, doctor_ok when one has, else clear (every answer was no).",
+    "fit": "chip"
+  },
+  "healthForm.signed": {
+    "text": "{edited, select, yes {Signed by {name} on {signed, date, dayMonth} · changed {changed, date, dayMonth}} other {Signed by {name} on {signed, date, dayMonth}}}",
+    "args": { "edited": {"code": ["yes", "no"]}, "name": "name" },
+    "note": "Under the label at the top of a client's health form. {name} is the name the client signed the form with, {signed} the day they signed it. {edited} is yes when they changed the form on a later day, {changed}.",
+    "fit": "body"
+  },
+  "healthForm.signedAgain": {
+    "text": "Signed again on {day, date, dayMonth} after the doctor’s OK.",
+    "note": "Under “Signed by …” on a client's health form when the client signed it again on {day}, after the day their doctor said training is fine, so the trainer should check with them again.",
+    "fit": "body"
+  },
+  "healthForm.inEnglish": {
+    "text": "These questions are shown in English until a native speaker has checked the translation.",
+    "note": "On a client's health form, above the questions and the client's answers while the questions show in English in this language.",
+    "fit": "body"
+  },
+  "healthForm.answeredYes": {
+    "text": "Answered yes",
+    "note": "A heading on a client's health form, over the questions the client answered yes to.",
+    "fit": "header"
+  },
+  "healthForm.answeredNo": {
+    "text": "Answered no",
+    "note": "A heading on a client's health form, over the questions the client answered no to.",
+    "fit": "header"
+  },
+  "healthForm.yes": {
+    "text": "Yes",
+    "note": "A small label beside a question on a client's health form: the client's answer was yes.",
+    "fit": "chip"
+  },
+  "healthForm.no": {
+    "text": "No",
+    "note": "Beside a question on a client's health form: the client's answer was no.",
+    "fit": "chip"
+  },
+  "healthForm.details": {
+    "text": "Anything else",
+    "note": "A heading on a client's health form, over what the client wrote in their own words about their health.",
+    "fit": "header"
+  },
+  "healthForm.quote": {
+    "text": "“{details}”",
+    "args": { "details": "text" },
+    "note": "What the client wrote in their own words about their health, in quotation marks, under “Anything else”. Use your language's quotation marks.",
+    "fit": "long"
+  },
+  "healthForm.emergency": {
+    "text": "Emergency contact",
+    "note": "A heading on a client's health form, over the name and phone number of the person to call in an emergency.",
+    "fit": "header"
+  },
+  "healthForm.contact": {
+    "text": "{shape, select, both {{name} · {phone}} name {{name}} other {{phone}}}",
+    "args": { "shape": {"code": ["both", "name", "phone"]}, "name": "name", "phone": "ltr" },
+    "note": "The person to call in an emergency, under Emergency contact on a client's health form: their name ({name}) and phone number ({phone}). {shape} says which of the two the client gave.",
+    "fit": "row"
+  },
+  "healthForm.call": {
+    "text": "{shape, select, name {Call {name}} other {Call {phone}}}",
+    "args": { "shape": {"code": ["name", "phone"]}, "name": "name", "phone": "ltr" },
+    "note": "What screen readers say for the phone button beside the emergency contact on a client's health form: calls the person by their name ({name}), or by their number ({phone}) when the client gave no name.",
+    "fit": "row"
+  },
+  "healthForm.okRow": {
+    "text": "Doctor said it’s OK",
+    "note": "A row on a client's health form, under Doctor’s OK: opens where the trainer notes the day the client's doctor said training is fine. The day, or Add the date, shows beside it.",
+    "fit": "row"
+  },
+  "healthForm.addDate": {
+    "text": "Add the date",
+    "note": "Beside “Doctor said it’s OK” on a client's health form while no day is noted for it.",
+    "fit": "chip"
+  },
+  "healthForm.disclaimer": {
+    "text": "This is {first}’s own answer, not medical advice. Ask {first} what their doctor said before training hard.",
+    "args": { "first": "name" },
+    "note": "At the end of a client's health form. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "healthForm.emptyTitle": {
+    "text": "No health form yet",
+    "note": "On a client's health form when the client hasn't filled it in yet.",
+    "fit": "header"
+  },
+  "healthForm.emptyBody": {
+    "text": "{first} fills it in once in Voltrix, and you see it here.",
+    "args": { "first": "name" },
+    "note": "Under “No health form yet”. {first} is the client's first name; Voltrix is the clients' app.",
+    "fit": "body"
+  },
+  "healthForm.message": {
+    "text": "Message {first}",
+    "args": { "first": "name" },
+    "note": "A button under “No health form yet”: opens the chat with the client. {first} is the client's first name.",
+    "fit": "button"
+  },
+  "healthForm.notOnApp": {
+    "text": "Health forms come from the Voltrix app.",
+    "note": "At the end of the health form screen of a client who isn't in Voltrix (the clients' app), so has no health form.",
+    "fit": "body"
+  }
+}

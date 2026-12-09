@@ -1,0 +1,317 @@
+{
+  "plan.title": {
+    "text": "Nutrition plan",
+    "note": "A heading on a client's page, over the nutrition plan the trainer sets for the client (daily calories, protein, carbs, fat and meals), which the client sees in the Voltrix app.",
+    "fit": "header"
+  },
+  "plan.checkFood": {
+    "text": "Check a food",
+    "note": "A quiet link beside “Nutrition plan”: opens a screen where the trainer looks up a food's calories, protein, carbs and fat.",
+    "fit": "chip"
+  },
+  "plan.checkFoodSpoken": {
+    "text": "Check a food: look up calories and macros",
+    "note": "What screen readers say for “Check a food” beside “Nutrition plan”. Macros are protein, carbs and fat.",
+    "fit": "row"
+  },
+  "plan.loadFailed": {
+    "text": "{first}’s nutrition plan couldn’t be loaded.",
+    "args": { "first": "name" },
+    "note": "Under “Nutrition plan” when the client's plan couldn't be loaded, beside Try again. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "plan.kcalField": {
+    "text": "Daily calories (kcal)",
+    "note": "The label of the field where the trainer types how many calories a day the client should eat.",
+    "fit": "row"
+  },
+  "plan.kcalExample": {
+    "text": "For example {example}",
+    "args": { "example": "ltr" },
+    "note": "Grey example text in the empty field for the daily calories. {example} is a number of calories (2000), written as it is typed.",
+    "fit": "row"
+  },
+  "plan.macroField": {
+    "text": "{macro, select, protein {Protein (g)} carbs {Carbs (g)} other {Fat (g)}}",
+    "args": { "macro": {"code": ["protein", "carbs", "fat"]} },
+    "note": "The label of a field where the trainer types the grams of protein, carbs or fat a day ({macro}). Three fields share a row, so keep it short; g is the symbol for grams.",
+    "fit": "chip"
+  },
+  "plan.macroSum": {
+    "text": "{state, select, under {Protein, carbs and fat add up to {kcal, number}\u00a0kcal. That’s {diff, number}\u00a0kcal under the daily calories.} over {Protein, carbs and fat add up to {kcal, number}\u00a0kcal. That’s {diff, number}\u00a0kcal over the daily calories.} same {Protein, carbs and fat add up to {kcal, number}\u00a0kcal.} other {Protein and carbs have {carbs, number}\u00a0kcal a gram, fat has {fat, number}.}}",
+    "args": { "state": {"code": ["under", "over", "same", "none"]} },
+    "note": "Under the fields of a nutrition plan. Once grams are typed: the calories the grams of protein, carbs and fat add up to ({kcal}); {state} is under or over when that is {diff} calories under or over the daily calories typed above, same when it isn't. Before any grams are typed ({state} none): how many calories a gram of each holds, {carbs} (4) for protein and carbs, {fat} (9) for fat. A no-break space joins each number and kcal.",
+    "fit": "body"
+  },
+  "plan.meals": {
+    "text": "Meals",
+    "note": "A small heading in the nutrition plan editor, over the meals of the day and what to eat at each.",
+    "fit": "header"
+  },
+  "plan.mealField": {
+    "text": "Meal {n, number}",
+    "note": "The label of the field for a meal's name in the nutrition plan editor: {n} is its place in the plan (Meal 1, Meal 2). A meal left unnamed is saved with this name.",
+    "fit": "row"
+  },
+  "plan.mealExample": {
+    "text": "For example Breakfast",
+    "note": "Grey example text in the empty field for a meal's name in the nutrition plan editor.",
+    "fit": "row"
+  },
+  "plan.removeMeal": {
+    "text": "{named, select, yes {Remove {name}} other {Remove meal {n, number}}}",
+    "args": { "named": {"code": ["yes", "no"]}, "name": "text" },
+    "note": "What screen readers say for the bin beside a meal in the nutrition plan editor. {name} is the meal's name as the trainer typed it; {named} is no when it has none, and then {n} is its place in the plan.",
+    "fit": "row"
+  },
+  "plan.whatToEat": {
+    "text": "What to eat",
+    "note": "The label of the field where the trainer writes what the client should eat at a meal.",
+    "fit": "row"
+  },
+  "plan.whatToEatExample": {
+    "text": "For example: 3 eggs, 2 slices of brown toast, coffee",
+    "note": "Grey example text in the empty field for what to eat at a meal. Use a breakfast that is usual where your language is spoken.",
+    "fit": "row"
+  },
+  "plan.addMeal": {
+    "text": "Add a meal",
+    "note": "A button under the meals of the nutrition plan editor.",
+    "fit": "button"
+  },
+  "plan.notesField": {
+    "text": "Plan notes",
+    "note": "The label of the field for the trainer's notes on a nutrition plan.",
+    "fit": "row"
+  },
+  "plan.notesExample": {
+    "text": "For example: drink 2 litres of water a day",
+    "note": "Grey example text in the empty field for the notes of a nutrition plan.",
+    "fit": "row"
+  },
+  "plan.emptyMeals": {
+    "text": "{count, plural, one {The meal with nothing in “{@coach.nutrition.plan.whatToEat}” won’t be saved.} other {Meals with nothing in “{@coach.nutrition.plan.whatToEat}” won’t be saved.}}",
+    "note": "Under the nutrition plan editor when {count} meals have nothing written in “What to eat”: they are left out of the plan.",
+    "fit": "body"
+  },
+  "plan.wholeNumbers": {
+    "text": "Use whole numbers for calories, protein, carbs and fat.",
+    "note": "An error under the nutrition plan editor when a number typed isn't a whole number.",
+    "fit": "body"
+  },
+  "plan.kcalRange": {
+    "text": "Daily calories should be between {min, number} and {max, number}.",
+    "note": "An error under the nutrition plan editor when the daily calories typed are too few or too many. {min} is 500, {max} 10000.",
+    "fit": "body"
+  },
+  "plan.gramsHigh": {
+    "text": "Those grams look too high. Check them.",
+    "note": "An error under the nutrition plan editor when the grams of protein, carbs or fat typed are far more than anyone eats in a day.",
+    "fit": "body"
+  },
+  "plan.nothing": {
+    "text": "Add daily calories, a meal or a note first.",
+    "note": "An error under the nutrition plan editor when Save plan is pressed with nothing filled in.",
+    "fit": "body"
+  },
+  "plan.save": {
+    "text": "Save plan",
+    "note": "The button that saves the nutrition plan.",
+    "fit": "button"
+  },
+  "plan.cancel": {
+    "text": "Cancel",
+    "note": "A button under Save plan: leaves the nutrition plan editor without saving.",
+    "fit": "button"
+  },
+  "plan.remove": {
+    "text": "Remove plan",
+    "note": "A button under Save plan, in red: removes the client's nutrition plan.",
+    "fit": "button"
+  },
+  "plan.saveFailed": {
+    "text": "Could not save the plan. Try again.",
+    "note": "An error under the nutrition plan editor when the plan didn't save.",
+    "fit": "body"
+  },
+  "plan.saveOffline": {
+    "text": "Could not save the plan. Check your internet connection and try again.",
+    "note": "An error under the nutrition plan editor when the plan didn't save, most likely because the phone is offline.",
+    "fit": "body"
+  },
+  "plan.removeFailed": {
+    "text": "Could not remove the plan. Try again.",
+    "note": "An error under the nutrition plan editor when removing the plan failed.",
+    "fit": "body"
+  },
+  "plan.removeTitle": {
+    "text": "Remove nutrition plan?",
+    "note": "The title of the box that asks before the trainer removes a client's nutrition plan.",
+    "fit": "header"
+  },
+  "plan.removeBody": {
+    "text": "{first} will no longer see it in the Voltrix app.",
+    "args": { "first": "name" },
+    "note": "Under “Remove nutrition plan?”. {first} is the client's first name; Voltrix is the clients' app.",
+    "fit": "body"
+  },
+  "plan.removeConfirm": {
+    "text": "Remove",
+    "note": "The button that removes the client's nutrition plan, in the box that asks first.",
+    "fit": "button"
+  },
+  "plan.intro": {
+    "text": "{linked, select, yes {Set {first}’s daily calories, protein, carbs and fat, and what to eat at each meal. They see it in the Voltrix app.} other {Set {first}’s daily calories, protein, carbs and fat, and what to eat at each meal. They’ll see it once they accept your invite in the Voltrix app.}}",
+    "args": { "linked": {"code": ["yes", "no"]}, "first": "name" },
+    "note": "Under “Nutrition plan” while the client has none. {first} is the client's first name. {linked} is yes when the client is in Voltrix (the clients' app), no while they haven't accepted the trainer's invite yet.",
+    "fit": "body"
+  },
+  "plan.set": {
+    "text": "Set a nutrition plan",
+    "note": "A button under “Nutrition plan” while the client has none: opens the plan editor.",
+    "fit": "button"
+  },
+  "plan.dailyCalories": {
+    "text": "Daily calories",
+    "note": "A small label over the calories a day of a client's nutrition plan.",
+    "fit": "chip"
+  },
+  "plan.notSet": {
+    "text": "Not set",
+    "note": "In place of the daily calories of a nutrition plan that has none.",
+    "fit": "row"
+  },
+  "plan.notes": {
+    "text": "Notes",
+    "note": "A small heading over the trainer's notes in a client's nutrition plan.",
+    "fit": "row"
+  },
+  "plan.seen": {
+    "text": "{linked, select, yes {{first} sees this plan in the Voltrix app.} other {{first} will see this plan once they accept your invite in the Voltrix app.}}",
+    "args": { "linked": {"code": ["yes", "no"]}, "first": "name" },
+    "note": "Under a client's nutrition plan. {first} is the client's first name. {linked} is yes when the client is in Voltrix (the clients' app), no while they haven't accepted the trainer's invite yet.",
+    "fit": "body"
+  },
+  "plan.edit": {
+    "text": "Edit plan",
+    "note": "A button under a client's nutrition plan: opens the plan editor.",
+    "fit": "button"
+  },
+  "diary.title": {
+    "text": "Food diary",
+    "note": "A small heading on a client's page, over what the client logged eating in the Voltrix app, day by day.",
+    "fit": "header"
+  },
+  "diary.dayBefore": {
+    "text": "Day before",
+    "note": "What screen readers say for the arrow that shows the day before in a client's food diary.",
+    "fit": "row"
+  },
+  "diary.dayAfter": {
+    "text": "Day after",
+    "note": "What screen readers say for the arrow that shows the day after in a client's food diary.",
+    "fit": "row"
+  },
+  "diary.dayTitle": {
+    "text": "{today, select, yes {Today} other {{title}. Go to today}}",
+    "args": { "today": {"code": ["yes", "no"]}, "title": "text" },
+    "note": "What screen readers say for the day shown in a client's food diary, between the arrows. {today} is yes on today's date; else {title} is the day as it shows (Yesterday, or the day and month), and a tap goes back to today.",
+    "fit": "row"
+  },
+  "diary.loadFailed": {
+    "text": "Could not load the food diary. Check your internet connection and try again.",
+    "note": "In a client's food diary when the day couldn't be loaded.",
+    "fit": "body"
+  },
+  "diary.daySpoken": {
+    "text": "{logged, select, yes {{title}: {kcal, number}\u00a0kcal} other {{title}: nothing logged}}",
+    "args": { "logged": {"code": ["yes", "no"]}, "title": "text" },
+    "note": "What screen readers say for a day of the week strip in a client's food diary: {title} is the day (Today, Yesterday, or the day and month), then the calories the client logged that day ({kcal}), or nothing logged when {logged} is no.",
+    "fit": "row"
+  },
+  "diary.empty": {
+    "text": "{first} hasn’t logged any food on this day.",
+    "args": { "first": "name" },
+    "note": "In a client's food diary on a day with nothing logged. {first} is the client's first name.",
+    "fit": "body"
+  },
+  "diary.foodSpoken": {
+    "text": "{name}, {unit, select, g {{amount, number}\u00a0g} ml {{amount, number}\u00a0ml} other {{amount, plural, one {# serving} other {# servings}}}}, {kcal, number}\u00a0kcal",
+    "args": { "name": "text", "unit": {"code": ["g", "ml", "serving"]} },
+    "note": "What screen readers say for a food in a client's food diary: its {name} as logged, the amount eaten ({amount} grams, millilitres or servings, by {unit}; it can have decimals) and its calories ({kcal}).",
+    "fit": "row"
+  },
+  "diary.foodLine": {
+    "text": "{branded, select, yes {{brand} · {unit, select, g {{amount, number}\u00a0g} ml {{amount, number}\u00a0ml} other {{amount, plural, one {# serving} other {# servings}}}}} other {{unit, select, g {{amount, number}\u00a0g} ml {{amount, number}\u00a0ml} other {{amount, plural, one {# serving} other {# servings}}}}}}",
+    "args": { "branded": {"code": ["yes", "no"]}, "brand": "text", "unit": {"code": ["g", "ml", "serving"]} },
+    "note": "Under a food's name in a client's food diary: its {brand} as the pack gives it ({branded} is no when it has none), then the amount eaten ({amount} grams, millilitres or servings, by {unit}; it can have decimals). Up to two lines.",
+    "fit": "row"
+  },
+  "check.title": {
+    "text": "Check a food",
+    "note": "The title of the screen where the trainer looks up a food's calories, protein, carbs and fat, by barcode or by name.",
+    "fit": "header"
+  },
+  "check.scan": {
+    "text": "Scan a barcode",
+    "note": "A row on Check a food: opens the camera to scan the barcode on a food's pack.",
+    "fit": "row"
+  },
+  "check.scanHint": {
+    "text": "Point the camera at the pack",
+    "note": "Under “Scan a barcode” on Check a food.",
+    "fit": "row"
+  },
+  "check.or": {
+    "text": "or search by name",
+    "note": "Between “Scan a barcode” and the search field on Check a food: the other way to find a food. Lower case in English.",
+    "fit": "row"
+  },
+  "check.example": {
+    "text": "For example Weet-Bix",
+    "note": "Grey example text in the empty search field on Check a food. Weet-Bix is a breakfast cereal sold in South Africa; name a packaged food that is well known where your language is spoken.",
+    "fit": "row"
+  },
+  "check.searchSpoken": {
+    "text": "Search foods",
+    "note": "What screen readers say for the search field on Check a food.",
+    "fit": "row"
+  },
+  "check.search": {
+    "text": "Search",
+    "note": "The button beside the search field on Check a food.",
+    "fit": "button"
+  },
+  "check.searchFailed": {
+    "text": "Couldn’t search right now. Try again.",
+    "note": "On Check a food when a search failed for a reason the app doesn't know.",
+    "fit": "body"
+  },
+  "check.openFailed": {
+    "text": "Couldn’t open that one. Try again.",
+    "note": "On Check a food when a food found couldn't be opened, for a reason the app doesn't know.",
+    "fit": "body"
+  },
+  "check.credit": {
+    "text": "{@shared.food.credit}. Products from your region show first.",
+    "note": "Under the foods found on Check a food. The first sentence is shared.food.credit (Open Food Facts is a free food database that asks apps to say where its data came from); then: foods sold in the region chosen in the app's units and formats are listed first.",
+    "fit": "body"
+  },
+  "check.nothing": {
+    "text": "Nothing found for “{query}”. Try other words or scan the barcode.",
+    "args": { "query": "text" },
+    "note": "On Check a food when a search found nothing. {query} is what the trainer searched for.",
+    "fit": "body"
+  },
+  "scan.notFound": {
+    "text": "We couldn’t find {code}. Try searching for it by name.",
+    "args": { "code": "ltr" },
+    "note": "Over the camera on the barcode scanner of Check a food when no food has that barcode. {code} is the barcode's number.",
+    "fit": "body"
+  },
+  "scan.failed": {
+    "text": "Couldn’t look that up right now. Try again.",
+    "note": "Over the camera on the barcode scanner of Check a food when looking a barcode up failed for a reason the app doesn't know.",
+    "fit": "body"
+  }
+}

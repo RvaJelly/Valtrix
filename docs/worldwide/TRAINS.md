@@ -888,3 +888,14 @@ Notes from M1a's and M1b's reports and reviews:
   migration has. M1c merges into `worldwide-merge-1`, and the train gate runs again.
 - Meanwhile the gate's 46 other checks run on 9b2c90c (`--only`, every check but `i18n-tests`); their result is in the
   entry that publishes Train 1.
+
+### M1c
+
+- M1c (handover 727cd2d, report 2188cb7; review: merge on first review, no finding) merged as 2b658e5. Its test's
+  later migration now creates `public.later_package_check`, which no migration has. On the commit it started from,
+  the test failed at its first `pending` assertion (`raises-check.test.mjs:226`), not at the `problems` one PLAN
+  names: `checkMap` counts a function leaving a key's note as pending (`raises.mjs:1360-1368`). The cause and the fix
+  are as given. Its own gate (`--strict --workers 2`) passed in 18 min 49 s, and again in the review.
+- The train gate (`--train --strict --workers 2`) runs again on the commit that adds this entry. Before M1c, its other
+  checks on 9b2c90c had passed up to `coverage` (41 of 46); `english --train` and the four sweep shards had not
+  finished.

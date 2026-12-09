@@ -30,20 +30,19 @@ import {
   Toggle,
 } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { t } from '@/i18n';
 import { APP_STATUS_LABELS, fullName, type AppStatus, type Client } from '@/lib/clients';
 import { loadRules } from '@/lib/booking-rules';
-import { dayMonth, longDate, monthYear, time24, timeRange, weekdayLong } from '@/lib/format';
+import { longDate, time24, timeRange } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import { formatMoney, priceFor, spokenMoney } from '@/lib/money';
-import { waitedFor } from '@/lib/needs-you';
 import type { ClientOverview as OverviewRow } from '@/lib/overview';
 import { loadClientCheckIns } from '@/lib/progress';
 import { daysBetween, mondayOf, programWeek } from '@/lib/plan-dates';
-import { addDays, dayKey, endOf, fromDayKey, SESSION_COLUMNS, toMark, type Session } from '@/lib/sessions';
+import { addDays, dayKey, endOf, SESSION_COLUMNS, toMark, type Session } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 import { waChat, waNumber } from '@/lib/whatsapp';
 import { itemCount, owedWords } from '@/lib/paid';
-import { dayFromKey } from '@/lib/zones';
 
 type Sessions = { next: Session[]; past: Session[]; open: Session[] };
 
@@ -200,14 +199,13 @@ export function ClientOverview({
     const { error } = await supabase.from('clients').update({ self_booking: next }).eq('id', client.id);
     if (error) {
       setSelfBooking(!next);
-      return toast('Couldn’t save. Try again.');
+      return toast(t('coach.records.saveFailed'));
     }
-    toast('Saved');
+    toast(t('coach.records.saved'));
     onChanged();
   }
 
   const price = priceFor(client.session_price_cents, usual);
-  const priceText = price.cents == null ? 'Not set' : price.cents === 0 ? 'Free' : formatMoney(price.cents, currency);
   const number = waNumber(client.phone, country);
   const nextSession = sessions?.next[0];
   const toMarkCount = sessions?.open.length ?? row?.open_sessions ?? 0;
@@ -216,23 +214,23 @@ export function ClientOverview({
   // Until the overview row has come, each figure is a dash, read as loading (or as not loaded), never "None yet" or 0.
   const unknown = (label: string) => ({
     value: '–',
-    spoken:
-      rowLoad === 'loading'
-        ? `${label}: loading`
-        : rowLoad === 'failed'
-          ? `${label} couldn’t be loaded`
-          : `${label} not shown yet`,
+    spoken: t('coach.records.stat.unknown', { label, state: rowLoad }),
   });
   const done = {
-    ...(row ? { value: row.sessions_done, spoken: `${row.sessions_done} sessions done` } : unknown('Done')),
-    label: 'Done',
+    ...(row
+      ? { value: row.sessions_done, spoken: t('coach.records.stat.doneSpoken', { count: row.sessions_done }) }
+      : unknown(t('coach.records.stat.done'))),
+    label: t('coach.records.stat.done'),
     onPress: () => router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id } }),
   };
   const noShows = {
     ...(row
-      ? { value: row.no_shows, spoken: `${row.no_shows} no-shows, ${row.no_shows_30d} in the last 30 days` }
-      : unknown('No-shows')),
-    label: 'No-shows',
+      ? {
+          value: row.no_shows,
+          spoken: t('coach.records.stat.noShowsSpoken', { count: row.no_shows, recent: row.no_shows_30d, days: 30 }),
+        }
+      : unknown(t('coach.records.stat.noShows'))),
+    label: t('coach.records.stat.noShows'),
     onPress: () => router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id, show: 'no_show' } }),
   };
   const stats = linked
@@ -240,13 +238,13 @@ export function ClientOverview({
         done,
         noShows,
         {
-          ...(row ? lastWorkout(row.last_workout_on, today) : unknown('Last workout')),
-          label: 'Last workout',
+          ...(row ? lastWorkout(row.last_workout_on, today) : unknown(t('coach.records.stat.lastWorkout'))),
+          label: t('coach.records.stat.lastWorkout'),
           onPress: () => onTab('plan'),
         },
         {
-          ...(row ? lastCheckIn(checkInWeek, checkedInAt, today) : unknown('Last check-in')),
-          label: 'Last check-in',
+          ...(row ? lastCheckIn(checkInWeek, checkedInAt, today) : unknown(t('coach.records.stat.lastCheckIn'))),
+          label: t('coach.records.stat.lastCheckIn'),
           onPress: () => onTab('progress'),
         },
       ]
@@ -254,12 +252,18 @@ export function ClientOverview({
         done,
         noShows,
         {
-          value: price.cents == null ? '–' : price.cents === 0 ? 'Free' : formatMoney(price.cents, currency),
-          label: 'Price',
-          spoken:
+          value:
             price.cents == null
-              ? 'No price set'
-              : `${spokenMoney(price.cents, currency)} a session${price.own ? ', own price' : ''}`,
+              ? '–'
+              : t('coach.records.stat.priceValue', {
+                  free: price.cents === 0 ? 'yes' : 'no',
+                  price: formatMoney(price.cents, currency),
+                }),
+          label: t('coach.records.stat.price'),
+          spoken: t('coach.records.stat.priceSpoken', {
+            whose: price.cents == null ? 'none' : price.own ? 'own' : 'usual',
+            price: price.cents == null ? '' : spokenMoney(price.cents, currency),
+          }),
           onPress: onPrice,
         },
       ];
@@ -284,10 +288,9 @@ export function ClientOverview({
   }
   const owed = row?.owed_cents ?? 0;
   const owedLine = row ? owedWords(itemCount(row.owed_count), row.owed_since, row.owed_other) : '';
-  const packEnds = row?.pack_expires_on ? `Ends ${dayMonth(dayFromKey(row.pack_expires_on))}` : 'No end date';
   const sellButton = !archived ? (
     <Button
-      title="Sell a pack"
+      title={t('coach.records.sellPack')}
       variant="secondary"
       size="small"
       onPress={() => setSelling(true)}
@@ -295,7 +298,13 @@ export function ClientOverview({
     />
   ) : null;
   const moneySection = (
-    <Section title="Money" action={{ label: 'Money', onPress: toMoney, accessibilityLabel: `${first}’s money` }}>
+    <Section
+      title={t('coach.records.money')}
+      action={{
+        label: t('coach.records.money'),
+        onPress: toMoney,
+        accessibilityLabel: t('coach.records.moneyLabel', { first }),
+      }}>
       {moneyState === 'loading' ? (
         <View testID="overview-money-loading">
           <MoneyLoading />
@@ -304,26 +313,31 @@ export function ClientOverview({
         <View testID="overview-money-failed">
           <Notice
             tone="danger"
-            action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'overview-money-retry' }}>
-            {`${first}’s money couldn’t be loaded.`}
+            action={{
+              label: t('coach.records.tryAgain'),
+              onPress: retry,
+              loading: retrying,
+              testID: 'overview-money-retry',
+            }}>
+            {t('coach.records.money.failed', { first })}
           </Notice>
         </View>
       ) : moneyState === 'missing' ? (
         <View testID="overview-money-missing">
-          <Notice>{`${first}’s money shows here after the next update of Voltrix Coach.`}</Notice>
+          <Notice>{t('coach.records.money.missing', { first })}</Notice>
         </View>
       ) : (
         <View testID="overview-money">
           <Group>
             {owed > 0 || row?.owed_other ? (
               <ListRow
-                title={owed > 0 ? `Owes ${formatMoney(owed, currency)}` : 'Owes money'}
+                title={t('coach.records.owes', { known: owed > 0 ? 'yes' : 'no', amount: formatMoney(owed, currency) })}
                 subtitle={owedLine}
                 subtitleLines={2}
                 leading={<IconTile icon="wallet-outline" />}
                 trailing={
                   <Button
-                    title="Mark paid"
+                    title={t('coach.records.markPaid')}
                     variant="secondary"
                     size="small"
                     onPress={() => setPaying(true)}
@@ -334,7 +348,7 @@ export function ClientOverview({
               />
             ) : (
               <ListRow
-                title="Paid up"
+                title={t('coach.records.paidUp')}
                 leading={<IconTile icon="checkmark-circle-outline" />}
                 onPress={toMoney}
                 compact
@@ -342,12 +356,19 @@ export function ClientOverview({
             )}
             {row?.pack_id && row.pack_left > 0 ? (
               <ListRow
-                title={`Pack · ${row.pack_left} of ${row.pack_total} left${row.pack_booked ? ` · ${row.pack_booked} booked` : ''}`}
+                title={t('coach.records.pack.title', {
+                  remaining: row.pack_left,
+                  total: row.pack_total,
+                  hasBooked: row.pack_booked > 0 ? 'yes' : 'no',
+                  booked: row.pack_booked,
+                })}
                 titleLines={2}
                 subtitle={
                   <View style={{ gap: Spacing.two, marginTop: 2 }}>
                     <Text variant="footnote" tone="secondary">
-                      {`${packEnds} · ${row.pack_paid ? 'paid' : 'not paid yet'}`}
+                      {row.pack_expires_on
+                        ? t('coach.records.pack.ends', { end: row.pack_expires_on, paid: row.pack_paid ? 'yes' : 'no' })
+                        : t('coach.records.pack.noEnd', { paid: row.pack_paid ? 'yes' : 'no' })}
                     </Text>
                     <ProgressBar progress={(row.pack_used + row.pack_booked) / Math.max(1, row.pack_total)} />
                   </View>
@@ -359,7 +380,7 @@ export function ClientOverview({
               />
             ) : (
               <ListRow
-                title={row?.pack_id ? 'Pack used up' : 'No pack'}
+                title={row?.pack_id ? t('coach.records.pack.usedUp') : t('coach.records.pack.none')}
                 leading={<IconTile icon="albums-outline" />}
                 trailing={sellButton}
                 compact
@@ -377,19 +398,24 @@ export function ClientOverview({
   const healthRow =
     archived || (!health && linked) ? null : (
       <ListRow
-        title="Health form"
+        title={t('coach.records.health')}
         subtitle={
           health === 'doctor'
             ? undefined
             : health === 'doctor_ok' || (!health && row?.doctor_ok_on)
-              ? `Doctor’s OK · ${dayMonth(dayFromKey(row!.doctor_ok_on!))}`
+              ? t('coach.records.health.doctorOk', { day: row!.doctor_ok_on! })
               : health === 'clear'
-                ? `Filled in ${row?.health_signed_at ? dayMonth(new Date(row.health_signed_at)) : ''} · no flags`
+                ? // A clear form is a signed one: the day it was signed is always there.
+                  row?.health_signed_at
+                  ? t('coach.records.health.clear', { day: new Date(row.health_signed_at) })
+                  : undefined
                 : health === 'missing'
-                  ? 'Not filled in yet'
-                  : 'Not on Voltrix'
+                  ? t('coach.records.health.missing')
+                  : t('coach.records.health.notOnApp')
         }
-        status={health === 'doctor' ? <StatusPill tone="warning" label="Check with a doctor" /> : null}
+        status={
+          health === 'doctor' ? <StatusPill tone="warning" label={t('coach.records.health.checkDoctor')} /> : null
+        }
         leading={<IconTile icon="medkit-outline" />}
         onPress={() => router.push({ pathname: '/clients/[id]/health', params: { id: client.id } })}
         testID="overview-health"
@@ -401,13 +427,17 @@ export function ClientOverview({
     <View style={{ gap: Spacing.section }}>
       {archived ? (
         <Card testID="overview-archived">
-          <Text variant="headline">{first} is archived</Text>
+          <Text variant="headline">{t('coach.records.archived.title', { first })}</Text>
           <Text variant="callout" tone="secondary" style={{ marginTop: Spacing.one }}>
-            Archived clients are off your lists, and you can’t book them or send an invite. Restore {first} to work
-            together again.
+            {t('coach.records.archived.body', { first })}
           </Text>
           <View style={{ marginTop: Spacing.gutter }}>
-            <Button title="Restore client" variant="secondary" icon="arrow-undo-outline" onPress={onRestore} />
+            <Button
+              title={t('coach.records.restore')}
+              variant="secondary"
+              icon="arrow-undo-outline"
+              onPress={onRestore}
+            />
           </View>
         </Card>
       ) : status !== 'joined' ? (
@@ -429,7 +459,7 @@ export function ClientOverview({
       {toMarkCount > 0 && sessions ? (
         <Group>
           <ListRow
-            title={toMarkCount === 1 ? '1 session to mark' : `${toMarkCount} sessions to mark`}
+            title={t('coach.records.toMark', { count: toMarkCount })}
             leading={<IconTile icon="checkmark-done-outline" />}
             onPress={() => setMarking(true)}
             testID="overview-to-mark"
@@ -440,18 +470,18 @@ export function ClientOverview({
 
       {moneySection}
 
-      <Section title="Next session">
+      <Section title={t('coach.records.next.title')}>
         {!sessions && sessionsFailed ? (
           <View testID="overview-sessions-failed">
             <Notice
               tone="danger"
               action={{
-                label: 'Try again',
+                label: t('coach.records.tryAgain'),
                 onPress: retrySessions,
                 loading: retryingSessions,
                 testID: 'overview-sessions-retry',
               }}>
-              {`${first}’s sessions couldn’t be loaded.`}
+              {t('coach.records.sessions.failed', { first })}
             </Notice>
           </View>
         ) : !sessions ? (
@@ -464,16 +494,22 @@ export function ClientOverview({
           // Two ways to book, side by side under the words, so neither squeezes the line.
           <Group>
             <ListRow
-              title="Nothing booked"
-              subtitle={`Book ${first}’s next session.`}
+              title={t('coach.records.nothingBooked')}
+              subtitle={t('coach.records.bookNext', { first })}
               leading={<IconTile icon="calendar-clear-outline" />}
               compact
               last
             />
             <View style={{ flexDirection: 'row', gap: Spacing.two, padding: Spacing.gutter, paddingTop: 0 }}>
-              <Button title="Book" variant="secondary" size="small" onPress={book} style={{ flex: 1 }} />
               <Button
-                title="Book weekly"
+                title={t('coach.records.book')}
+                variant="secondary"
+                size="small"
+                onPress={book}
+                style={{ flex: 1 }}
+              />
+              <Button
+                title={t('coach.records.bookWeekly')}
                 variant="secondary"
                 size="small"
                 icon="repeat-outline"
@@ -487,23 +523,24 @@ export function ClientOverview({
           <EmptyState
             compact
             icon="calendar-clear-outline"
-            title="Nothing booked"
-            message={archived ? 'Archived clients can’t be booked.' : 'Paused clients can’t be booked.'}
+            title={t('coach.records.nothingBooked')}
+            message={archived ? t('coach.records.archivedNoBooking') : t('coach.records.pausedNoBooking')}
           />
         )}
       </Section>
 
       {row && (row.plan_planned_week > 0 || row.program_id) ? (
-        <Section title="Plan this week">
+        <Section title={t('coach.records.planWeek.title')}>
           <Group>
             <ListRow
               title={planTitle(row, today)}
+              titleLines={2}
               subtitle={
                 row.plan_planned_week
                   ? linked && row.plan_done_week != null
-                    ? `${row.plan_done_week} of ${row.plan_planned_week} done`
-                    : `${row.plan_planned_week} ${row.plan_planned_week === 1 ? 'workout' : 'workouts'}`
-                  : 'Nothing due this week'
+                    ? t('coach.records.planWeek.done', { done: row.plan_done_week, planned: row.plan_planned_week })
+                    : t('coach.records.planWeek.workouts', { count: row.plan_planned_week })
+                  : t('coach.records.planWeek.nothing')
               }
               leading={<IconTile icon="barbell-outline" />}
               onPress={() => onTab('plan')}
@@ -514,15 +551,12 @@ export function ClientOverview({
       ) : null}
 
       {row && row.unanswered_check_ins > 0 && row.unanswered_since ? (
-        <Section title="Waiting for you">
+        <Section title={t('coach.records.waiting.title')}>
           <Group>
             <ListRow
-              // The day and the month stay together on one line.
-              title={`Check-in waiting since ${dayMonth(new Date(row.unanswered_since)).replace(' ', '\u00a0')}`}
+              title={t('coach.records.waiting.since', { since: new Date(row.unanswered_since) })}
               titleLines={2}
-              subtitle={
-                row.unanswered_check_ins > 1 ? `${row.unanswered_check_ins} check-ins to answer` : 'Reply to it'
-              }
+              subtitle={t('coach.records.waiting.count', { count: row.unanswered_check_ins })}
               leading={<IconTile icon="chatbox-ellipses-outline" />}
               onPress={() => onTab('progress', row.unanswered_check_in_id ?? undefined)}
               last
@@ -533,11 +567,11 @@ export function ClientOverview({
 
       {(sessions && !listed.length) || (!sessions && sessionsFailed) ? null : (
         <Section
-          title="Sessions"
+          title={t('coach.records.sessions.title')}
           action={{
-            label: 'See all',
+            label: t('coach.records.seeAll'),
             onPress: () => router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id } }),
-            accessibilityLabel: `See all sessions with ${first}`,
+            accessibilityLabel: t('coach.records.seeAllLabel', { first }),
           }}>
           {!sessions ? (
             <Group>
@@ -551,7 +585,7 @@ export function ClientOverview({
                 <View key={p} style={{ gap: Spacing.two }}>
                   {all.length > 1 ? (
                     <Text variant="footnote" tone="secondary" accessibilityRole="header">
-                      {part === sessions.next ? 'Coming up' : 'Recent'}
+                      {part === sessions.next ? t('coach.records.comingUp') : t('coach.records.recent')}
                     </Text>
                   ) : null}
                   <Group>
@@ -565,14 +599,14 @@ export function ClientOverview({
         </Section>
       )}
 
-      <Section title="About">
+      <Section title={t('coach.records.about')}>
         <Group>
           {client.phone ? (
             <ListRow
               title={client.phone}
               leading={<IconTile icon="call-outline" />}
               onPress={() => setPhoneSheet(true)}
-              accessibilityLabel={`Phone ${client.phone}. Call, WhatsApp or copy`}
+              accessibilityLabel={t('coach.records.phoneLabel', { phone: client.phone })}
               compact
             />
           ) : null}
@@ -580,33 +614,39 @@ export function ClientOverview({
             <ListRow
               title={client.email}
               leading={<IconTile icon="mail-outline" />}
-              accessibilityLabel={`Email ${client.email}`}
+              accessibilityLabel={t('coach.records.emailLabel', { email: client.email })}
               compact
             />
           ) : null}
           <ListRow
-            title="Session price"
+            title={t('coach.records.price.title')}
             subtitle={
               <Text variant="footnote" tone="secondary" style={Tabular}>
                 {price.cents == null
-                  ? 'Not set'
-                  : `${priceText} · ${price.own ? `${first}’s own price` : 'your usual price'}`}
+                  ? t('coach.records.price.notSet')
+                  : t('coach.records.price.line', {
+                      free: price.cents === 0 ? 'yes' : 'no',
+                      price: formatMoney(price.cents, currency),
+                      first,
+                      whose: price.own ? 'own' : 'usual',
+                    })}
               </Text>
             }
             leading={<IconTile icon="cash-outline" />}
             onPress={onPrice}
-            accessibilityLabel={`Session price: ${
-              price.cents == null
-                ? 'not set'
-                : `${spokenMoney(price.cents, currency)}, ${price.own ? 'own price' : 'usual price'}`
-            }`}
+            accessibilityLabel={t('coach.records.price.spoken', {
+              whose: price.cents == null ? 'none' : price.own ? 'own' : 'usual',
+              price: price.cents == null ? '' : spokenMoney(price.cents, currency),
+            })}
             testID="overview-price"
             compact
           />
           <ListRow
-            title="Voltrix"
+            title={t('coach.records.voltrix')}
             subtitle={
-              linked && row?.joined_at ? `Joined ${dayMonth(new Date(row.joined_at))}` : APP_STATUS_LABELS[status]
+              linked && row?.joined_at
+                ? t('coach.records.joined', { day: new Date(row.joined_at) })
+                : APP_STATUS_LABELS[status]
             }
             leading={<IconTile icon="phone-portrait-outline" />}
             compact
@@ -616,7 +656,7 @@ export function ClientOverview({
             // Whether they book stays unsaid, and the switch away, until the overview row says. Two lines and the
             // switch's room stand in for them, so the row is already the height it will be.
             <ListRow
-              title="Books in Voltrix"
+              title={t('coach.records.booking.title')}
               subtitle={
                 <View>
                   {(['85%', '50%'] as const).map((width) => (
@@ -628,25 +668,25 @@ export function ClientOverview({
               }
               trailing={<Skeleton width={50} height={30} radius={15} />}
               leading={<IconTile icon="calendar-number-outline" />}
-              accessibilityLabel="Books in Voltrix: loading"
+              accessibilityLabel={t('coach.records.booking.loading')}
               testID="overview-self-booking-loading"
               compact
             />
           ) : linked && bookingOn && !archived && (paused || booksInApp != null) ? (
             <ListRow
-              title="Books in Voltrix"
+              title={t('coach.records.booking.title')}
               subtitle={
                 paused
-                  ? `Paused clients can’t book. Unpause ${first} to let them book.`
+                  ? t('coach.records.booking.paused', { first })
                   : booksInApp
-                    ? `${first} can book your open times in Voltrix.`
-                    : `${first} can’t book in Voltrix. You book for them.`
+                    ? t('coach.records.booking.on', { first })
+                    : t('coach.records.booking.off', { first })
               }
               subtitleLines={2}
               leading={<IconTile icon="calendar-number-outline" />}
               trailing={
                 <Toggle
-                  accessibilityLabel="Books in Voltrix"
+                  accessibilityLabel={t('coach.records.booking.title')}
                   value={!!booksInApp && !paused}
                   disabled={paused}
                   onValueChange={switchSelfBooking}
@@ -659,7 +699,7 @@ export function ClientOverview({
           {linked && row?.account_name ? (
             <View testID="overview-account">
               <ListRow
-                title="Voltrix account"
+                title={t('coach.records.account.title')}
                 leading={<IconTile icon="person-circle-outline" />}
                 subtitle={
                   <View style={{ gap: 2 }}>
@@ -668,7 +708,7 @@ export function ClientOverview({
                     </Text>
                     {sameName(row.account_name, fullName(client)) ? null : (
                       <Text variant="footnote" tone="tertiary">
-                        Not who you expected? Ask {first}, and archive this client if it’s someone else.
+                        {t('coach.records.account.notExpected', { first })}
                       </Text>
                     )}
                   </View>
@@ -678,7 +718,7 @@ export function ClientOverview({
             </View>
           ) : null}
           <ListRow
-            title={`Client since ${monthYear(new Date(client.created_at))}`}
+            title={t('coach.records.since', { since: new Date(client.created_at) })}
             leading={<IconTile icon="time-outline" />}
             compact
             last
@@ -687,15 +727,19 @@ export function ClientOverview({
       </Section>
 
       <Section
-        title="Notes"
+        title={t('coach.records.notes.title')}
         action={{
-          label: client.notes ? 'Edit' : 'Add',
+          label: client.notes ? t('coach.records.notes.edit') : t('coach.records.notes.add'),
           onPress: onEdit,
-          accessibilityLabel: client.notes ? 'Edit notes' : 'Add notes',
+          accessibilityLabel: client.notes ? t('coach.records.notes.editLabel') : t('coach.records.notes.addLabel'),
         }}>
-        <Card onPress={onEdit} accessibilityLabel={client.notes ? `Notes: ${client.notes}. Edit` : 'Add notes'}>
+        <Card
+          onPress={onEdit}
+          accessibilityLabel={
+            client.notes ? t('coach.records.notes.spoken', { notes: client.notes }) : t('coach.records.notes.addLabel')
+          }>
           <Text variant="callout" tone={client.notes ? 'primary' : 'secondary'} numberOfLines={6}>
-            {client.notes || 'Injuries, preferences, anything useful to remember.'}
+            {client.notes || t('coach.records.notes.placeholder')}
           </Text>
         </Card>
       </Section>
@@ -729,7 +773,7 @@ export function ClientOverview({
       <Sheet visible={phoneSheet} onClose={() => setPhoneSheet(false)} title={client.phone ?? undefined}>
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
-            title="Call"
+            title={t('coach.records.phone.call')}
             leading={<IconTile icon="call-outline" />}
             chevron={false}
             compact
@@ -740,7 +784,7 @@ export function ClientOverview({
           />
           {number ? (
             <ListRow
-              title="WhatsApp"
+              title={t('coach.records.phone.whatsapp')}
               leading={<IconTile icon="logo-whatsapp" />}
               chevron={false}
               compact
@@ -751,7 +795,7 @@ export function ClientOverview({
             />
           ) : null}
           <ListRow
-            title="Copy number"
+            title={t('coach.records.phone.copy')}
             leading={<IconTile icon="copy-outline" />}
             chevron={false}
             compact
@@ -759,7 +803,7 @@ export function ClientOverview({
             onPress={async () => {
               setPhoneSheet(false);
               await Clipboard.setStringAsync(client.phone ?? '');
-              toast('Number copied');
+              toast(t('coach.records.phone.copied'));
             }}
           />
         </Group>
@@ -776,50 +820,65 @@ function sameName(a: string, b: string) {
 }
 
 // When they last logged a workout, short enough for the strip ("Today", "Yesterday", "3 days"), and the
-// words a screen reader says.
+// words a screen reader says ("Last workout 3 days ago"). A day after today (another clock) reads as today.
 function lastWorkout(day: string | null, today: string) {
-  if (!day) return { value: 'None yet', spoken: 'No workout logged yet' };
+  if (!day) return { value: t('coach.records.stat.noneYet'), spoken: t('coach.records.stat.noWorkout') };
   const days = Math.max(0, daysBetween(day, today));
-  if (days === 0) return { value: 'Today', spoken: 'Last workout today' };
-  if (days === 1) return { value: 'Yesterday', spoken: 'Last workout yesterday' };
-  return { value: `${days}\u00a0days`, spoken: `Last workout ${days} days ago` };
+  return {
+    value: t('coach.records.stat.day', { which: days === 0 ? 'today' : days === 1 ? 'yesterday' : 'days', days }),
+    spoken: t('coach.records.stat.lastWorkoutSpoken', { when: days > 0 ? day : today }),
+  };
 }
 
 // When they last checked in: "Today", "Yesterday", "4 days", as Last workout. Until the check-in's own
 // time has loaded, the week it is for: "This week", "Last week", "3 weeks".
 function lastCheckIn(week: string | null, sentAt: string | null, today: string) {
-  if (!week) return { value: 'None yet', spoken: 'No check-in yet' };
+  if (!week) return { value: t('coach.records.stat.noneYet'), spoken: t('coach.records.stat.noCheckIn') };
   if (sentAt) {
-    const days = Math.max(0, daysBetween(dayKey(new Date(sentAt)), today));
-    if (days === 0) return { value: 'Today', spoken: 'Last check-in today' };
-    if (days === 1) return { value: 'Yesterday', spoken: 'Last check-in yesterday' };
-    return { value: `${days}\u00a0days`, spoken: `Last check-in ${days} days ago` };
+    const sent = dayKey(new Date(sentAt));
+    const days = Math.max(0, daysBetween(sent, today));
+    return {
+      value: t('coach.records.stat.day', { which: days === 0 ? 'today' : days === 1 ? 'yesterday' : 'days', days }),
+      spoken: t('coach.records.stat.lastCheckInSpoken', { when: days > 0 ? sent : today }),
+    };
   }
   const weeks = Math.max(0, Math.round(daysBetween(week, mondayOf(today)) / 7));
-  if (weeks === 0) return { value: 'This week', spoken: 'Checked in this week' };
-  if (weeks === 1) return { value: 'Last week', spoken: 'Last checked in last week' };
-  return { value: `${weeks}\u00a0weeks`, spoken: `Last check-in ${weeks} weeks ago` };
+  const which = weeks === 0 ? 'this' : weeks === 1 ? 'last' : 'weeks';
+  return {
+    value: t('coach.records.stat.week', { which, weeks }),
+    spoken: t('coach.records.stat.weekSpoken', { which, weeks }),
+  };
 }
 
 function planTitle(row: OverviewRow, today: string) {
-  if (!row.program_id || !row.program_name || !row.program_starts_on || !row.program_weeks) return 'This week’s plan';
+  if (!row.program_id || !row.program_name || !row.program_starts_on || !row.program_weeks) {
+    return t('coach.records.planWeek.plan');
+  }
   const where = programWeek(
     { starts_on: row.program_starts_on, weeks: row.program_weeks, ends_on: row.program_ends_on },
     today,
   );
-  if (!where.started) return `${row.program_name} · Starts ${longDate(fromDayKey(row.program_starts_on))}`;
-  return `${row.program_name} · Week ${where.week} of ${where.weeks}`;
+  if (!where.started) {
+    return t('coach.records.planWeek.starts', { program: row.program_name, day: row.program_starts_on });
+  }
+  return t('coach.records.planWeek.week', { program: row.program_name, week: where.week, weeks: where.weeks });
 }
 
 // The client's next booked session: when, where, and Join while the call is on.
 function NextSession({ session, name, onApp, now }: { session: Session; name: string; onApp: boolean; now: Date }) {
   const start = new Date(session.starts_at);
   const end = endOf(session);
-  const place = session.online ? 'Video call' : session.location;
+  const place = session.online ? t('coach.records.next.videoCall') : session.location;
+  const times = timeRange(start, end);
   return (
     <Card
       onPress={() => router.push({ pathname: '/sessions/[id]', params: { id: session.id } })}
-      accessibilityLabel={`Next session: ${longDate(start)}, ${timeRange(start, end)}${place ? `, ${place}` : ''}`}
+      accessibilityLabel={t('coach.records.next.spoken', {
+        start,
+        times,
+        where: session.online ? 'video' : session.location ? 'place' : 'none',
+        place: session.location ?? '',
+      })}
       footer={canJoin(session, now.getTime()) ? <JoinCall session={session} name={name} onApp={onApp} /> : null}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.two }}>
         <Text variant="headline" style={{ flex: 1 }}>
@@ -828,7 +887,7 @@ function NextSession({ session, name, onApp, now }: { session: Session; name: st
         <DirIcon name="chevron-forward" size={16} color={Colors.textTertiary} />
       </View>
       <Text variant="callout" style={[Tabular, { marginTop: Spacing.one }]}>
-        {timeRange(start, end)}
+        {times}
       </Text>
       {place ? (
         <Text variant="callout" tone="secondary" numberOfLines={2} style={{ marginTop: 2 }}>
@@ -839,7 +898,7 @@ function NextSession({ session, name, onApp, now }: { session: Session; name: st
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: Spacing.two }}>
           <Ionicons name="repeat-outline" size={14} color={Colors.textSecondary} />
           <Text variant="footnote" tone="secondary" style={Tabular}>
-            {`Every ${weekdayLong(start)} at ${time24(start)}`}
+            {t('coach.records.next.repeat', { start, time: time24(start) })}
           </Text>
         </View>
       ) : null}
@@ -865,30 +924,44 @@ function InviteCard({
   let button: ReactNode;
   switch (status) {
     case 'invited':
-      headline = 'Invite sent';
+      headline = t('coach.records.invite.sent');
       callout = client.invite_shared_at
-        ? `You sent ${first} an invite ${waitedFor(client.invite_shared_at, now.getTime())} ago. They connect by entering the code from your message.`
-        : `${first} has a Voltrix account with ${client.email}. Your invite is on their Home screen.`;
-      button = <Button title="Send again" variant="secondary" icon="logo-whatsapp" onPress={onInvite} />;
+        ? t('coach.records.invite.sentShared', {
+            first,
+            when: new Date(Math.min(Date.parse(client.invite_shared_at), now.getTime())),
+          })
+        : t('coach.records.invite.sentAccount', { first, email: client.email ?? '' });
+      button = (
+        <Button
+          title={t('coach.records.invite.sendAgain')}
+          variant="secondary"
+          icon="logo-whatsapp"
+          onPress={onInvite}
+        />
+      );
       break;
     case 'declined':
-      headline = `${first} said no to your invite`;
-      callout = 'You’re not linked. You can invite them again when they’re ready.';
-      button = <Button title="Invite again" variant="secondary" icon="logo-whatsapp" onPress={onInvite} />;
+      headline = t('coach.records.invite.declined', { first });
+      callout = t('coach.records.invite.declinedBody');
+      button = (
+        <Button title={t('coach.records.invite.again')} variant="secondary" icon="logo-whatsapp" onPress={onInvite} />
+      );
       break;
     case 'left':
       headline = client.invite_answered_at
-        ? `${first} left on ${dayMonth(new Date(client.invite_answered_at))}`
-        : `${first} left`;
-      callout = `You no longer see their food diary, workouts, progress, check-ins, habits, chat or calls. Your notes, sessions and plans stay here. Only ${first} can rejoin on this client.`;
-      button = <Button title="Invite again" variant="secondary" icon="logo-whatsapp" onPress={onInvite} />;
+        ? t('coach.records.invite.leftOn', { first, day: new Date(client.invite_answered_at) })
+        : t('coach.records.invite.left', { first });
+      callout = t('coach.records.invite.leftBody', { first });
+      button = (
+        <Button title={t('coach.records.invite.again')} variant="secondary" icon="logo-whatsapp" onPress={onInvite} />
+      );
       break;
     case 'gone':
-      headline = `${first} deleted their Voltrix account`;
-      callout = 'Their chat and history stay with this client. To work with them again, add them as a new client.';
+      headline = t('coach.records.invite.gone', { first });
+      callout = t('coach.records.invite.goneBody');
       button = (
         <Button
-          title="Add as a new client"
+          title={t('coach.records.invite.addNew')}
           variant="secondary"
           onPress={() =>
             router.push({
@@ -900,11 +973,11 @@ function InviteCard({
       );
       break;
     default:
-      headline = 'Not on Voltrix yet';
-      callout = `Invite ${first} on WhatsApp. They get the app and a code to connect with you.${
-        client.email ? ` They can also sign up with ${client.email}.` : ''
-      }`;
-      button = <Button title="Invite on WhatsApp" icon="logo-whatsapp" onPress={onInvite} />;
+      headline = t('coach.records.invite.notYet');
+      callout = client.email
+        ? t('coach.records.invite.notYetBodyEmail', { first, email: client.email })
+        : t('coach.records.invite.notYetBody', { first });
+      button = <Button title={t('coach.records.inviteOnWhatsApp')} icon="logo-whatsapp" onPress={onInvite} />;
   }
   return (
     <View testID="overview-invite">
@@ -921,11 +994,11 @@ function InviteCard({
 
 // Money's placeholder, shaped like its two rows when the client owes and has a pack (a line under the first
 // title; a line and the pack's bar under the second), so the page doesn't move when the money comes. It reads
-// as "Loading".
+// as "Loading", and its test id tells the harness the page is still loading in any language.
 function MoneyLoading() {
   return (
     <Group>
-      <View accessible accessibilityLabel="Loading">
+      <View accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading">
         {[false, true].map((pack) => (
           <View key={String(pack)} style={moneyLoading.row}>
             <View style={moneyLoading.leading}>

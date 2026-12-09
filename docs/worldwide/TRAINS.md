@@ -728,6 +728,12 @@ Each bullet names the packages it is for. Where one differs from a spec in PLAN.
   `health.tsx` ("Saved. Your trainers can see it.")). A package that moves such words into its catalogue changes that
   row's quoted words to the key the file now names (a `t('…')` call keeps the key in the file), and only that row; no
   package owns the rest of `store/claims.md`.
+- C2 (coach `src/lib/chat-live.tsx:229-235`) and K5 (the client's copy): `ring()` can push a second `/call` screen for a
+  call that is already on screen, when the first screen was opened by its address and `currentCall()` is not set yet
+  (M1a's report, For the conductor 3; seen in the coach's `rtl` call case in one run of three, which now waits for the
+  visible screen). One call has one screen: `ring()` recognises the call on screen by its id. Add a unit test, or a
+  harness state that opens a call by its address and then rings it. K5 checks the client's copy, which did not show the
+  race.
 
 ### Notes for the freeze and the release
 
@@ -813,3 +819,9 @@ Each bullet names the packages it is for. Where one differs from a spec in PLAN.
 - Not given to M1b: the diary rows that show a stored food name without `foodName()` (its For the conductor 2) stay with
   C3 and K4 (Follow-ups, the food rows bullet), and K4 also gives client `nutrition/scan.tsx:43`'s prefill the same
   treatment as `search.tsx:90`.
+- After its fix round (handover 357ee38, report b6157f9; second review: merge, with two minor findings), M1b is also
+  given: in both apps' `tests/content-seed.test.ts`, the lines of the 8 health questions' test that assert each
+  catalogue entry's English equals the question the database seeds (M1b's rule shows a translation only when the two
+  match, and since `:182-183` pass `q.question` nothing checks it); in both apps' `src/components/legal/terms-gate.tsx`,
+  `Lang`'s `View` (`:359`), which keeps the page's direction like `CheckRow`, so that `langProps('en')` cannot lay out
+  the accept button's wrapper left to right in a right-to-left language.

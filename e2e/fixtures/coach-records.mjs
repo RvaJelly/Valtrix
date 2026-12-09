@@ -331,7 +331,8 @@ const habit = (day, water_ml, steps, sleep_minutes = null) => ({ user_id: r.nale
 // ---------- Health forms ----------
 
 const QUESTIONS = ['heart', 'chest_pain', 'dizzy', 'condition', 'medicine', 'joints', 'supervised', 'pregnant'];
-const form = (user_id, yes, signed_at, fields = {}) => ({
+// signed_name: the name the client typed to sign (not null in the database, 2 to 200 characters).
+const form = (user_id, signed_name, yes, signed_at, fields = {}) => ({
   user_id,
   version: 1,
   answers: Object.fromEntries(QUESTIONS.map((q) => [q, yes.includes(q)])),
@@ -340,6 +341,7 @@ const form = (user_id, yes, signed_at, fields = {}) => ({
   emergency_phone: null,
   // A generated column in the database (health_needs_doctor): the fake reads it as stored.
   needs_doctor: yes.length > 0,
+  signed_name,
   signed_at,
   created_at: signed_at,
   updated_at: signed_at,
@@ -459,18 +461,18 @@ export const tables = {
   habit_days: [habit('2026-11-10', 3200, 12034), habit('2026-11-11', 2100, 8000), habit('2026-11-13', 3000, 10500), habit('2026-11-15', 1500, 4300), habit('2026-11-16', 500, 1200)],
   health_forms: [
     // Naledi: two yes answers, details and an emergency contact, changed after she signed; no doctor's OK yet.
-    form(r.naledi, ['condition', 'joints'], '2026-11-03T05:30:00.000Z', {
+    form(r.naledi, 'Naledi Khoza', ['condition', 'joints'], '2026-11-03T05:30:00.000Z', {
       details: 'I sprained my left ankle in August. It is fine now but stiff in the morning.',
       emergency_name: 'Thabo Khoza',
       emergency_phone: '+27 82 555 0123',
       updated_at: '2026-11-10T14:00:00.000Z',
     }),
     // Mpho: a yes, and the doctor's OK on 28 Oct, after he signed.
-    form(r.mpho, ['medicine'], '2026-10-20T06:00:00.000Z'),
+    form(r.mpho, 'Mpho Sithebe', ['medicine'], '2026-10-20T06:00:00.000Z'),
     // Bongani: signed again on 12 Nov, after the doctor's OK of 30 Oct; only an emergency number.
-    form(r.bongani, ['heart'], '2026-11-12T04:00:00.000Z', { emergency_phone: '+27 83 555 0199' }),
+    form(r.bongani, 'Bongani Dube', ['heart'], '2026-11-12T04:00:00.000Z', { emergency_phone: '+27 83 555 0199' }),
     // Sipho (base): every answer no.
-    form(ids.sipho, [], '2026-11-02T06:00:00.000Z', { emergency_name: 'Nandi Ndlovu', emergency_phone: '+27 82 555 0110' }),
+    form(ids.sipho, 'Sipho Ndlovu', [], '2026-11-02T06:00:00.000Z', { emergency_name: 'Nandi Ndlovu', emergency_phone: '+27 82 555 0110' }),
   ],
 };
 

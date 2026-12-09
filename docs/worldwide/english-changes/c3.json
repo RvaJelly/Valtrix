@@ -1,0 +1,497 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.nutrition.check.credit",
+    "before": "{FOOD_CREDIT}. South African products show first.",
+    "after": "{@shared.food.credit}. Products from your region show first.",
+    "why": "The food check (nutrition/check.tsx:97) said South African products show first, which holds only in South Africa: the search ranks the products of the trainer's own region first. One message quotes X5's credit line ({@shared.food.credit}) and names no country (Train 1 Follow-ups, the FOOD_CREDIT bullet). Shown under the results of a search; no screen state of the train base shows them with a result list that changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.nutrition.plan.kcalRange",
+    "before": "Daily calories should be between 500 and 10 000.",
+    "after": "Daily calories should be between 500 and 10 000.",
+    "why": "The nutrition plan form's refusal of daily calories out of range (components/client-nutrition.tsx:132) wrote \"10 000\" with a plain space; the limits are {min, number} and {max, number} arguments (PLAN C3), so English groups 10 000 with a no-break space as every other number of the app. The words are the same.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.log.summary",
+    "before": "1 h 05 min",
+    "after": "1 h 5 min",
+    "why": "durationLabel (lib/progress.ts) wrote how long a workout took by hand, padding the minutes of a workout over an hour to two digits (\"1 h 05 min\"), with plain spaces. It is fmt().duration in short units (DESIGN 4.3, PLAN C3: durationLabel as units): \"48 min\", \"1 h 5 min\", \"2 h\", a no-break space between number and unit as CLDR writes it, and no padding. It is a formatted value, so the line under a logged workout (log.summary) and its spoken label (log.cardSpoken) take it as an argument.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "errors.server.writeReplyUpCharacters",
+    "before": "Write a reply of up to 2000 characters.",
+    "after": "Write a reply of up to 2 000 characters.",
+    "why": "replyErrorMessage (lib/progress.ts) showed reply_to_check_in's refusal as the database wrote it. It shows the words of its key in the error map through plainError (PLAN C3, DESIGN 7.9), and the fixed number is a number argument grouped as English groups numbers: \"2 000\". Only a reply over 2000 characters meets it; the app's reply box holds 2000, so no screen state shows it (tests/records-reply.test.ts asserts it).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "errors.server.generic",
+    "before": "Not signed in",
+    "after": "Something went wrong. Try again.",
+    "why": "replyErrorMessage (lib/progress.ts) showed any 42501 refusal of reply_to_check_in as written, \"Not signed in\" among them, which is developer wording the error map gives the generic sentence (DESIGN 7.9). A signed-out trainer cannot reach the reply box, so no screen state shows it (tests/records-reply.test.ts asserts it).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.plan.options",
+    "before": "Options for Workout",
+    "after": "{named, select, yes {Options for {name}} other {Options for this workout}}",
+    "why": "The menu button of a plan workout with no workout row (components/client-plan.tsx:692,709) read \"Options for Workout\", the fallback name in the middle of the sentence. A select on whether the workout has a name gives a whole sentence for each case: \"Options for this workout\". A plan row always has its workout, so no screen shows it.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.plan.remove.title",
+    "before": "Remove This workout from {first}’s plan?",
+    "after": "{named, select, yes {Remove {name} from {first}’s plan?} other {Remove this workout from {first}’s plan?}}",
+    "why": "The confirm of removing a plan workout with no workout row (components/client-plan.tsx:255-256) put the fallback \"This workout\" with its capital into the sentence. A select on whether the workout has a name: \"Remove this workout from Naledi’s plan?\". Named workouts read as before; no screen shows a workout without its row.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.plan.remove.done",
+    "before": "This workout removed",
+    "after": "{named, select, yes {{name} removed} other {Workout removed}}",
+    "why": "The toast after removing a plan workout with no workout row (components/client-plan.tsx:270) read \"This workout removed\". A select on whether the workout has a name: \"Workout removed\". Named workouts read as before (\"Upper body removed\"); no screen shows a workout without its row.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.stat.doneSpoken",
+    "before": "1 sessions done",
+    "after": "{count, plural, one {# session done} other {# sessions done}}",
+    "why": "The spoken Done stat (components/client-overview.tsx:227) said \"sessions\" for every count. The count is a plural argument (DESIGN 4.4): one session reads \"1 session done\". Every other count reads as before. Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.stat.noShowsSpoken",
+    "before": "1 no-shows, 0 in the last 30 days",
+    "after": "{count, plural, one {# no-show} other {# no-shows}}, {recent, number} in the last {days, plural, one {# day} other {# days}}",
+    "why": "The spoken No-shows stat (components/client-overview.tsx:233) said \"no-shows\" for every count. The counts are plural and number arguments (DESIGN 4.4): one reads \"1 no-show, 0 in the last 30 days\". Every other count reads as before. Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.habits.stepsSpoken",
+    "before": "1 steps",
+    "after": "{steps, plural, one {# step} other {# steps}}",
+    "why": "A habit row's spoken average of steps (components/client-habits.tsx) said \"steps\" for every number. It is a plural argument: an average of one step reads \"1 step\". Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.habits.waterSpoken",
+    "before": "1 litres",
+    "after": "{unit, select, oz {{amount, plural, one {# ounce} other {# ounces}}} ml {{amount, plural, one {# millilitre} other {# millilitres}}} other {{amount, plural, one {# litre} other {# litres}}}}",
+    "why": "A habit row's spoken water average (components/client-habits.tsx:63-68) said \"ounces\", \"millilitres\" and \"litres\" for every amount. Each is a plural argument: \"1 litre\", \"1 ounce\". Other amounts read as before. Screen readers only.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.healthForm.inEnglish",
+    "before": "",
+    "after": "These questions are shown in English until a native speaker has checked the translation.",
+    "why": "New: on a client's health form, in a language whose health questions no native speaker has checked yet, the questions show in English (DESIGN 7.7, PLAN C3) under this line. In English the line never shows.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.nutrition.diary.daySpoken",
+    "before": "`${dayTitle(key, today)}: ${logged ? formatKcal(kcal) : 'nothing logged'}`",
+    "after": "{logged, select, yes {{title}: {kcal, number} kcal} other {{title}: nothing logged}}",
+    "why": "The same English. A day button of the food diary's week (components/client-nutrition.tsx:499) built its spoken label from the day's title, a colon and the calories or \"nothing logged\"; it is one message with {logged} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.nutrition.diary.foodSpoken",
+    "before": "`${isolate(e.name)}, ${formatAmount(e.amount, e.unit)}, ${formatKcal(e.kcal)}`",
+    "after": "{name}, {unit, select, g {{amount, number} g} ml {{amount, number} ml} other {{amount, plural, one {# serving} other {# servings}}}}, {kcal, number} kcal",
+    "why": "The same English. A food row of a client's diary (components/client-nutrition.tsx:543) built its spoken label from the food's name, its amount and its calories; it is one message (Train 1 Follow-ups, the food rows bullet). The name is foodName() of the stored name, a message argument, so it keeps its isolation (M1a) without isolate(), and the amount is {amount, number} with the unit's code (g, ml, serving). From the train base on, this entry describes the coach food rows in place of m1a.json's (Decisions for Train 2).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.nutrition.diary.foodLine",
+    "before": "[isolate(e.brand ?? ''), formatAmount(e.amount, e.unit)].filter(Boolean).join(' · ')",
+    "after": "{branded, select, yes {{brand} · {unit, select, g {{amount, number} g} ml {{amount, number} ml} other {{amount, plural, one {# serving} other {# servings}}}}} other {{unit, select, g {{amount, number} g} ml {{amount, number} ml} other {{amount, plural, one {# serving} other {# servings}}}}}}",
+    "why": "The same English. A food row's line under its name (components/client-nutrition.tsx:549) joined the brand and the amount with \" · \"; it is one message with {branded} as a select, the brand an argument (isolated as every argument), the amount {amount, number} with the unit's code. The line may take two lines where one cut it off.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.nutrition.plan.kcalExample",
+    "before": "For example 2000",
+    "after": "For example {example}",
+    "why": "The same English. The daily calories field's placeholder (components/client-nutrition.tsx:220) wrote its example number in the text; the number is an argument written with the language's digits and no grouping (trim()).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.nutrition.plan.macroSum",
+    "before": "`Protein, carbs and fat add up to ${formatKcal(macroKcal)}.${... ` That’s ${formatKcal(diff)} ${under|over} the daily calories.`}` / 'Protein and carbs have 4 kcal a gram, fat has 9.'",
+    "after": "{state, select, under {Protein, carbs and fat add up to {kcal, number} kcal. That’s {diff, number} kcal under the daily calories.} over {Protein, carbs and fat add up to {kcal, number} kcal. That’s {diff, number} kcal over the daily calories.} same {Protein, carbs and fat add up to {kcal, number} kcal.} other {Protein and carbs have {carbs, number} kcal a gram, fat has {fat, number}.}}",
+    "why": "The same English. The line under the plan's macros (components/client-nutrition.tsx:244-252) built its sentence from pieces, with \"under\" or \"over\" as a word between them, or showed the hint of 4 and 9 kcal a gram. One message with {state} as a select gives each sentence whole; the 4 and 9 are {carbs, number} and {fat, number}, so the provenance check finds neither literal (Train 1 Follow-ups, the provenance bullet).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.nutrition.plan.removeMeal",
+    "before": "`Remove ${meal.name || `meal ${i + 1}`}`",
+    "after": "{named, select, yes {Remove {name}} other {Remove meal {n, number}}}",
+    "why": "The same English. The remove button of a plan meal (components/client-nutrition.tsx:274) said \"Remove\" and the meal's name, or \"meal 2\" for a meal with none; one message with {named} as a select and the number as a number argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.archive.message",
+    "before": "lines.join('\\n\\n')",
+    "after": "{first} leaves your client list. Restore them any time from {@coach.records.quote.archived}, at the end of {@coach.records.quote.clients}.{owes, select, amounts {\n\n{first} still owes {amounts}. That stays on {@coach.records.quote.whoOwesYou}.} more {\n\n{first} still owes {amounts} and more in another currency. That stays on {@coach.records.quote.whoOwesYou}.} otherOnly {\n\n{first} still owes money in another currency. That stays on {@coach.records.quote.whoOwesYou}.} other {}}{booked, select, yes {\n\n{count, plural, one {{first} has # session booked. It stays in your calendar until you cancel it.} other {{first} has # sessions booked. They stay in your calendar until you cancel them.}}} other {}}",
+    "why": "The same English. The confirm of archiving a client (clients/[id]/index.tsx:242-267) joined up to three sentences with blank lines: what archiving does, what the client still owes, the sessions still booked. One message with {owes} and {booked} as selects and the count as a plural; \"Archived\", \"Clients\" and \"Who owes you\" are quoted by reference (coach.records.quote.*).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.checkIn.answers",
+    "before": "`Overall: ${…} · Energy: ${…} · Sleep: ${…} · Stress: ${…}`",
+    "after": "<rating>{@coach.records.checkIn.rating.short}: {rating, plural, =1 {{@coach.records.checkIn.rating.rough}} =2 {{@coach.records.checkIn.rating.notGreat}} =3 {{@coach.records.checkIn.rating.okay}} =4 {{@coach.records.checkIn.rating.good}} =5 {{@coach.records.checkIn.rating.great}} one {#} other {#}}</rating> · <energy>{@coach.records.checkIn.energy.short}: {energy, plural, =1 {{@coach.records.checkIn.energy.veryLow}} =2 {{@coach.records.checkIn.energy.low}} =3 {{@coach.records.checkIn.energy.okay}} =4 {{@coach.records.checkIn.energy.high}} =5 {{@coach.records.checkIn.energy.veryHigh}} one {#} other {#}}</energy> · <sleep>{@coach.records.checkIn.sleep.short}: {sleep, plural, =1 {{@coach.records.checkIn.sleep.veryPoor}} =2 {{@coach.records.checkIn.sleep.poor}} =3 {{@coach.records.checkIn.sleep.okay}} =4 {{@coach.records.checkIn.sleep.good}} =5 {{@coach.records.checkIn.sleep.great}} one {#} other {#}}</sleep> · <stress>{@coach.records.checkIn.stress.short}: {stress, plural, =1 {{@coach.records.checkIn.stress.veryLow}} =2 {{@coach.records.checkIn.stress.low}} =3 {{@coach.records.checkIn.stress.some}} =4 {{@coach.records.checkIn.stress.high}} =5 {{@coach.records.checkIn.stress.veryHigh}} one {#} other {#}}</stress>",
+    "why": "The same English. A check-in card's answers line (components/client-progress.tsx) joined each question's short name and the word the client picked; one message whose answers are plurals on the number picked, quoting each word by reference, with a tag around each answer for its style.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.checkIn.answersSpoken",
+    "before": "`Overall: ${…}, Energy: ${…}, Sleep: ${…}, Stress: ${…}`",
+    "after": "{@coach.records.checkIn.rating.short}: {rating, plural, =1 {{@coach.records.checkIn.rating.rough}} =2 {{@coach.records.checkIn.rating.notGreat}} =3 {{@coach.records.checkIn.rating.okay}} =4 {{@coach.records.checkIn.rating.good}} =5 {{@coach.records.checkIn.rating.great}} one {#} other {#}}, {@coach.records.checkIn.energy.short}: {energy, plural, =1 {{@coach.records.checkIn.energy.veryLow}} =2 {{@coach.records.checkIn.energy.low}} =3 {{@coach.records.checkIn.energy.okay}} =4 {{@coach.records.checkIn.energy.high}} =5 {{@coach.records.checkIn.energy.veryHigh}} one {#} other {#}}, {@coach.records.checkIn.sleep.short}: {sleep, plural, =1 {{@coach.records.checkIn.sleep.veryPoor}} =2 {{@coach.records.checkIn.sleep.poor}} =3 {{@coach.records.checkIn.sleep.okay}} =4 {{@coach.records.checkIn.sleep.good}} =5 {{@coach.records.checkIn.sleep.great}} one {#} other {#}}, {@coach.records.checkIn.stress.short}: {stress, plural, =1 {{@coach.records.checkIn.stress.veryLow}} =2 {{@coach.records.checkIn.stress.low}} =3 {{@coach.records.checkIn.stress.some}} =4 {{@coach.records.checkIn.stress.high}} =5 {{@coach.records.checkIn.stress.veryHigh}} one {#} other {#}}",
+    "why": "The same English. The spoken label of the check-in answers (components/client-progress.tsx), as checkIn.answers.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.counts",
+    "before": "`${row.sessions_done} done · ${row.no_shows} ${row.no_shows === 1 ? 'no-show' : 'no-shows'}`",
+    "after": "{done, plural, one {# done} other {# done}} · {noShows, plural, one {# no-show} other {# no-shows}}",
+    "why": "The same English. The sessions row of a client's page (clients/[id]/index.tsx:362) built its line with a hand-made plural; one message with two plural arguments.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.habits.none",
+    "before": "No habits logged in the last 7 days.",
+    "after": "No habits logged in the last {days, plural, one {day} other {# days}}.",
+    "why": "The same English. The empty habits card (components/client-habits.tsx:115) wrote its seven days in the sentence; the days are a plural argument (DESIGN 4.4), so the provenance check finds no \"7\".",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.habits.onTarget",
+    "before": "On target {onTarget} of 7 days",
+    "after": "On target {hit, number} of {days, plural, one {# day} other {# days}}",
+    "why": "The same English. A habit row's line (components/client-habits.tsx:162) wrote its seven days in the text; the days are a plural argument and the count a number argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.habits.rowSpoken",
+    "before": "`${row.title}, last 7 days: on target ${onTarget} of 7 days, ${average ? `average …` : 'nothing logged'}`",
+    "after": "{habit, select, water {Water} steps {Steps} other {Sleep}}, last {days, plural, one {day} other {# days}}: on target {hit, number} of {days, plural, one {# day} other {# days}}, {logged, select, yes {average {average}} other {nothing logged}}",
+    "why": "The same English. A habit row's spoken label (components/client-habits.tsx:150-152) was built from pieces; one message with {habit} and {logged} as selects and the days as plural arguments.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.healthForm.signed",
+    "before": "`Signed by ${form.signed_name} on ${dayMonth(…)}${edited ? ` · changed ${dayMonth(…)}` : ''}`",
+    "after": "{edited, select, yes {Signed by {name} on {signed, date, dayMonth} · changed {changed, date, dayMonth}} other {Signed by {name} on {signed, date, dayMonth}}}",
+    "why": "The same English. The signed line of a client's health form (clients/[id]/health.tsx:183) was built from pieces; one message with {edited} as a select and the days as date arguments.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.invite.notYetBody",
+    "before": "`Invite ${first} on WhatsApp. They get the app and a code to connect with you.${…}`",
+    "after": "Invite {first} on WhatsApp. They get the app and a code to connect with you.",
+    "why": "The same English. The callout of a client not yet in Voltrix (components/client-overview.tsx:904) added a sentence about the email in code; each case is its own message (invite.notYetBody, invite.notYetBodyEmail).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.invite.notYetBodyEmail",
+    "before": "`Invite ${first} on WhatsApp. They get the app and a code to connect with you. They can also sign up with ${email}.`",
+    "after": "Invite {first} on WhatsApp. They get the app and a code to connect with you. They can also sign up with {email}.",
+    "why": "The same English. As invite.notYetBody, with the client's email.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.invite.sentShared",
+    "before": "`You sent ${first} an invite ${waitedFor(…)} ago. They connect by entering the code from your message.`",
+    "after": "You sent {first} an invite {when, relative}. They connect by entering the code from your message.",
+    "why": "The same English. The callout after the trainer shared an invite (components/client-overview.tsx:870) wrote how long ago with a helper and \"ago\"; the time is a relative date argument ({when, relative}).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.log.best.done",
+    "before": "`${times} · last ${dayMonth(best.last_done_on)}`",
+    "after": "{times, plural, =1 {Done once} one {Done # times} other {Done # times}}{dated, select, yes { · last {day, date, dayMonthShort}} other {}}",
+    "why": "The same English. A personal best's last line (components/client-training-log.tsx:288-289) was built from pieces; one message with the times as a plural and the day as a date argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.log.bestSpoken",
+    "before": "`${best.exercise_name}. ${lines.join('. ')}`",
+    "after": "{exercise}. {heavy, select, yes {Heaviest {weight}{reps, plural, =0 {} one { × #} other { × #}}{heavyDated, select, yes { · {heavyDay, date, dayMonthShort}} other {}}. } other {}}{e1rm, select, yes {Best one-rep max (estimated) {estimate}. } other {}}{most, select, yes {Most reps {mostReps, number}. } other {}}{times, plural, =1 {Done once} one {Done # times} other {Done # times}}{dated, select, yes { · last {day, date, dayMonthShort}} other {}}",
+    "why": "The same English. A personal best's spoken label (components/client-training-log.tsx:280-291) joined its lines with \". \"; one message with a select for each line.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.log.cardSpoken",
+    "before": "`${log.workout_name}, ${summary}${bests ? `, ${bests} new best(s)` : ''}. ${open ? 'Hide the sets' : 'Show the sets'}`",
+    "after": "{name}, {day, date, weekdayDayMonth} · {duration} · {sets, plural, one {# set} other {# sets}}{bests, plural, =0 {} one {, # new best} other {, # new bests}}. {open, select, yes {Hide the sets} other {Show the sets}}",
+    "why": "The same English. A logged workout's spoken label (components/client-training-log.tsx:226) was built from pieces; one message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.log.setLine",
+    "before": "`Set ${n}` + `  ${weight} × ${reps}`",
+    "after": "<number>Set {set, number}</number>{kind, select, done { ✓} both {  {weight} × {reps, number}} weight {  {weight}} other {  {reps, plural, one {# rep} other {# reps}}}}",
+    "why": "The same English. A set's line in a logged workout (components/client-training-log.tsx) put the set's number and what was lifted side by side; one message with a tag around the number for its style.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.next.spoken",
+    "before": "`Next session: ${longDate(start)}, ${timeRange(start, end)}${place ? `, ${place}` : ''}`",
+    "after": "{where, select, video {Next session: {start, date, long}, {times}, Video call} place {Next session: {start, date, long}, {times}, {place}} other {Next session: {start, date, long}, {times}}}",
+    "why": "The same English. The next session row's spoken label (components/client-overview.tsx:822) was built from pieces; one message with {where} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.pack.ends",
+    "before": "`Ends ${dayMonth(…)}` + ` · ` + paid",
+    "after": "Ends {end, date, dayMonth} · {paid, select, yes {paid} other {not paid yet}}",
+    "why": "The same English. The pack row's line (components/client-overview.tsx:287) was built from pieces; one message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.pack.noEnd",
+    "before": "'No end date' + ' · ' + paid",
+    "after": "No end date · {paid, select, yes {paid} other {not paid yet}}",
+    "why": "The same English. As pack.ends, for a pack with no end date.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.pack.title",
+    "before": "`Pack · ${row.pack_left} of ${row.pack_total} left${row.pack_booked ? ` · ${row.pack_booked} booked` : ''}`",
+    "after": "Pack · {remaining, plural, one {# of {total, number} left} other {# of {total, number} left}}{hasBooked, select, yes { · {booked, plural, one {# booked} other {# booked}}} other {}}",
+    "why": "The same English. The pack row's title (components/client-overview.tsx:345) was built from pieces; one message with plural arguments.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.plan.weekNote",
+    "before": "`${…} – ${…}` · `${progress.done} of ${progress.planned} done` / 'A past week' / 'A week ahead'",
+    "after": "{which, select, this {{same, select, yes {{fromDay, number} – {to, date, dayMonthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}{progress, select, yes { · {done, number} of {planned, plural, one {# done} other {# done}}} other {}}} past {A past week} other {A week ahead}}",
+    "why": "The same English. The line under the plan's week (components/client-plan.tsx:366-386) was built from pieces; one message with {which} as a select and the counts as number and plural arguments.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.planWeek.workouts",
+    "before": "`${n} ${n === 1 ? 'workout' : 'workouts'}`",
+    "after": "{count, plural, one {# workout} other {# workouts}}",
+    "why": "The same English. The plan row of a client's overview (components/client-overview.tsx:505) had a hand-made plural; one plural message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.price.spoken",
+    "before": "`Session price: ${price.cents == null ? 'not set' : `${spokenMoney(…)}, ${own ? 'own price' : 'usual price'}`}`",
+    "after": "{whose, select, none {Session price: not set} own {Session price: {price}, own price} other {Session price: {price}, usual price}}",
+    "why": "The same English. The price row's spoken label (components/client-overview.tsx:598-602) was built from pieces; one message with {whose} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.progress.measureChange",
+    "before": "signed(diff, `${formatNumber(Math.abs(diff), 2)} ${unit}`)",
+    "after": "{kind, select, none {–} same {No change} other {{change} {unit, select, in {in} other {cm}}}}",
+    "why": "The same English. A measurement's change (components/client-progress.tsx:221) wrote the unit's symbol after the signed number; one message with the unit as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.progress.measureChart",
+    "before": "`${chosen.label} from ${…} ${unit} to ${…} ${unit}`",
+    "after": "{measure, select, waist_cm {Waist} hips_cm {Hips} chest_cm {Chest} arm_cm {Arm} thigh_cm {Thigh} other {}} {many, select, yes {from {from, number} {unit, select, in {in} other {cm}} to {to, number} {unit, select, in {in} other {cm}}} other {{to, number} {unit, select, in {in} other {cm}}}}",
+    "why": "The same English. The measurement chart's spoken label (components/client-progress.tsx:253) was built from pieces; one message with the measurement and the unit as selects and the values as number arguments.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.progress.measureSpoken",
+    "before": "`${m.label} ${…}${older ? ` on ${older}` : ''}, ${diffText} since ${…}`",
+    "after": "{measure, select, waist_cm {Waist} hips_cm {Hips} chest_cm {Chest} arm_cm {Arm} thigh_cm {Thigh} other {}} {value}{older, select, yes { on {lastDay, date, dayMonthShort}} other {}}{kind, select, none {} same {, No change since {firstDay, date, dayMonthShort}} other {, {change} {unit, select, in {in} other {cm}} since {firstDay, date, dayMonthShort}}}",
+    "why": "The same English. A measurement row's spoken label (components/client-progress.tsx) was built from pieces; one message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.progress.noPose",
+    "before": "`No ${pose.label.toLowerCase()}`",
+    "after": "{pose, select, front {No front} side {No side} back {No back} other {}}",
+    "why": "The same English. An empty pose of progress photos (components/client-progress.tsx:300) lower-cased the pose's label into \"No front\"; one message with {pose} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.progress.weightChange",
+    "before": "{change === 0 ? 'No change' : signed(change, `${…} ${unit}`)} in 30 days",
+    "after": "{same, select, yes {No change in 30 days} other {{change} {unit, select, lb {lb} other {kg}} in 30 days}}",
+    "why": "The same English. The body weight change line (components/client-progress.tsx:183) was built from pieces; one message with {same} as a select, the signed change an argument and the unit a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.quote.archived",
+    "before": "Archived",
+    "after": "Archived",
+    "why": "The same English. The archive confirm quotes the name of the client list's Archived section (C1's screen); the words are their own key, quoted by reference ({@coach.records.quote.archived}), until C1's key exists to refer to.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.quote.clients",
+    "before": "Clients",
+    "after": "Clients",
+    "why": "The same English. The archive confirm quotes the name of the Clients tab (C1's); its own key, quoted by reference, as quote.archived.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.quote.whoOwesYou",
+    "before": "Who owes you",
+    "after": "Who owes you",
+    "why": "The same English. The archive confirm quotes the name of the Who owes you page (C5's); its own key, quoted by reference, as quote.archived.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.stat.day",
+    "before": "`${days}\\u00a0days` / 'Today' / 'Yesterday'",
+    "after": "{which, select, today {Today} yesterday {Yesterday} other {{days, plural, one {# day} other {# days}}}}",
+    "why": "The same English. The Last workout and Last check-in stats (components/client-overview.tsx:781-796) wrote the days with a hand-made plural; one message with {which} as a select and the days as a plural.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.stat.lastCheckInSpoken",
+    "before": "`Last check-in ${days} days ago` / 'Last check-in today' / 'Last check-in yesterday'",
+    "after": "Last check-in {when, relative}",
+    "why": "The same English. The spoken Last check-in stat (components/client-overview.tsx:794-796) wrote today, yesterday and the days ago by hand; the day is a relative date argument ({when, relative}).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.stat.lastWorkoutSpoken",
+    "before": "`Last workout ${days} days ago` / 'Last workout today' / 'Last workout yesterday'",
+    "after": "Last workout {when, relative}",
+    "why": "The same English. As stat.lastCheckInSpoken, for the Last workout stat (components/client-overview.tsx:783-785).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.stat.priceSpoken",
+    "before": "`${spokenMoney(price.cents, currency)} a session${price.own ? ', own price' : ''}` / 'No price set'",
+    "after": "{whose, select, none {No price set} own {{price} a session, own price} other {{price} a session}}",
+    "why": "The same English. The spoken Price stat (components/client-overview.tsx:259-262) was built from pieces; one message with {whose} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.stat.week",
+    "before": "`${weeks}\\u00a0weeks` / 'This week' / 'Last week'",
+    "after": "{which, select, this {This week} last {Last week} other {{weeks, plural, one {# week} other {# weeks}}}}",
+    "why": "The same English. The Last check-in stat before the check-in's time has loaded (components/client-overview.tsx:799-801) wrote the weeks with a hand-made plural; one message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.stat.weekSpoken",
+    "before": "`Last check-in ${weeks} weeks ago` / 'Checked in this week' / 'Last checked in last week'",
+    "after": "{which, select, this {Checked in this week} last {Last checked in last week} other {Last check-in {weeks, plural, one {# week ago} other {# weeks ago}}}}",
+    "why": "The same English. The spoken form of stat.week; one message.",
+    "kind": "assembled"
+  }
+]

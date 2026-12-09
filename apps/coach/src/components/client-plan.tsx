@@ -24,10 +24,10 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
-import { dayMonthShort, longDate, shortDate } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { addDaysTo, daysBetween, mondayOf, programWeek, runsOn, timesThisWeek } from '@/lib/plan-dates';
 import { PLAN_COLUMNS, WEEKDAYS, weekProgress, type PlanItem } from '@/lib/plans';
@@ -52,13 +52,13 @@ type SheetState =
 const WEEKS_BACK = 8;
 const WEEKS_AHEAD = 52;
 
-// "12 – 18 Oct", "28 Sep – 4 Oct".
-function weekLabel(monday: string) {
+// The first and last days of the week starting `monday`, for plan.weekTitle and plan.weekNote: "12 – 18 Oct" in one
+// month, "28 Sep – 4 Oct" across two.
+function weekArgs(monday: string) {
   const from = fromDayKey(monday);
   const to = fromDayKey(addDaysTo(monday, 6));
-  return from.getMonth() === to.getMonth()
-    ? `${from.getDate()} – ${dayMonthShort(to)}`
-    : `${dayMonthShort(from)} – ${dayMonthShort(to)}`;
+  const same: 'yes' | 'no' = from.getMonth() === to.getMonth() ? 'yes' : 'no';
+  return { from, to, fromDay: from.getDate(), same };
 }
 
 // A client's plan on their page: the programs on it as cards, then the plan a week at a time
@@ -188,11 +188,11 @@ export function ClientPlan({
 
   async function rename(a: PlanAssignment, name: string) {
     const { error } = await supabase.from('plan_assignments').update({ name }).eq('id', a.id);
-    if (error) return plainError(error, 'Couldn’t rename it. Try again.');
+    if (error) return plainError(error, t('coach.records.plan.renameFailed'));
     haptic.success();
     setAssignments((list) => list.map((x) => (x.id === a.id ? { ...x, name } : x)));
     setSheet(null);
-    toast('Renamed');
+    toast(t('coach.records.plan.renamed'));
     return null;
   }
 
@@ -201,8 +201,11 @@ export function ClientPlan({
       const id = await saveAsProgram(a.id, name);
       haptic.success();
       setSheet(null);
-      toast('Saved to your programs', {
-        action: { label: 'View', onPress: () => router.push({ pathname: '/programs/[id]', params: { id } }) },
+      toast(t('coach.records.plan.savedTemplate'), {
+        action: {
+          label: t('coach.records.plan.view'),
+          onPress: () => router.push({ pathname: '/programs/[id]', params: { id } }),
+        },
       });
       return null;
     } catch (e) {
@@ -212,33 +215,33 @@ export function ClientPlan({
 
   async function endProgram(a: PlanAssignment, on: string) {
     const ok = await confirm(
-      `End ${a.name} for ${client.first_name}?`,
-      `Workouts after that come off ${client.first_name}’s plan. What they’ve done stays.`,
-      'End program',
+      t('coach.records.plan.end.title', { program: a.name, first: client.first_name }),
+      t('coach.records.plan.end.message', { first: client.first_name }),
+      t('coach.records.plan.endProgram'),
     );
     if (!ok) return;
     const { error } = await supabase.from('plan_assignments').update({ ends_on: on }).eq('id', a.id);
     if (error) {
       haptic.warning();
-      return toast(plainError(error, 'Couldn’t end the program. Try again.'));
+      return toast(plainError(error, t('coach.records.plan.end.failed')));
     }
-    toast(`${a.name} ends ${shortDate(fromDayKey(on))}`);
+    toast(t('coach.records.plan.end.done', { program: a.name, day: fromDayKey(on) }));
     load();
   }
 
   async function takeOff(a: PlanAssignment) {
     const ok = await confirm(
-      `Take ${a.name} off ${client.first_name}’s plan?`,
-      `Its workouts and the ticks on them go too. Workouts ${client.first_name} logged stay in their history.`,
-      'Take off',
+      t('coach.records.plan.takeOff.title', { program: a.name, first: client.first_name }),
+      t('coach.records.plan.takeOff.message', { first: client.first_name }),
+      t('coach.records.plan.takeOff.confirm'),
     );
     if (!ok) return;
     const { error } = await supabase.from('plan_assignments').delete().eq('id', a.id);
     if (error) {
       haptic.warning();
-      return toast(plainError(error, 'Couldn’t take it off. Try again.'));
+      return toast(plainError(error, t('coach.records.plan.takeOff.failed')));
     }
-    toast(`${a.name} taken off`);
+    toast(t('coach.records.plan.takeOff.done', { program: a.name }));
     load();
   }
 
@@ -252,13 +255,18 @@ export function ClientPlan({
   }
 
   async function remove(item: PlanItem) {
-    const name = item.workouts?.name ?? 'This workout';
-    const ok = await confirm(`Remove ${name} from ${client.first_name}’s plan?`, 'Ticks on it go too.', 'Remove');
+    const name = item.workouts?.name ?? '';
+    const named = item.workouts?.name ? 'yes' : 'no';
+    const ok = await confirm(
+      t('coach.records.plan.remove.title', { named, name, first: client.first_name }),
+      t('coach.records.plan.remove.message'),
+      t('coach.records.plan.remove.confirm'),
+    );
     if (!ok) return;
     const { error } = await supabase.from('plan_items').delete().eq('id', item.id);
     if (error) {
       haptic.warning();
-      return toast(plainError(error, 'Couldn’t remove it. Try again.'));
+      return toast(plainError(error, t('coach.records.plan.remove.failed')));
     }
     // The client's own copy goes too when nothing else on the plan uses it. Its video files stay:
     // a copy shares them with the workout it came from.
@@ -267,7 +275,7 @@ export function ClientPlan({
       await supabase.from('workouts').delete().eq('id', item.workout_id);
     }
     setItems((list) => list?.filter((i) => i.id !== item.id) ?? null);
-    toast(`${name} removed`);
+    toast(t('coach.records.plan.remove.done', { named, name }));
   }
 
   // Swaps two single workouts, then numbers the singles in their new order.
@@ -285,7 +293,7 @@ export function ClientPlan({
       ),
     );
     const failed = results.find((r) => r?.error);
-    if (failed?.error) toast(plainError(failed.error, 'Couldn’t move it. Try again.'));
+    if (failed?.error) toast(plainError(failed.error, t('coach.records.plan.moveFailed')));
     load();
   }
 
@@ -301,9 +309,9 @@ export function ClientPlan({
     <View testID="client-plan-failed">
       <Notice
         tone="danger"
-        action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'client-plan-retry' }}>
+        action={{ label: t('coach.records.tryAgain'), onPress: retry, loading: retrying, testID: 'client-plan-retry' }}>
         {/* With the plan still shown, a refresh failed: what is shown is the last plan that loaded. */}
-        {items ? `Couldn’t refresh ${client.first_name}’s plan.` : `${client.first_name}’s plan couldn’t be loaded.`}
+        {t('coach.records.plan.failed', { first: client.first_name, shown: items ? 'yes' : 'no' })}
       </Notice>
     </View>
   ) : null;
@@ -324,8 +332,8 @@ export function ClientPlan({
   return (
     <View style={{ gap: Spacing.section }}>
       {!linked ? (
-        <Notice action={onInvite ? { label: 'Invite', onPress: onInvite } : undefined}>
-          {client.first_name} sees this once they join.
+        <Notice action={onInvite ? { label: t('coach.records.plan.invite'), onPress: onInvite } : undefined}>
+          {t('coach.records.plan.notLinked', { first: client.first_name })}
         </Notice>
       ) : null}
       {failedNotice}
@@ -333,9 +341,11 @@ export function ClientPlan({
       {empty ? (
         <EmptyState
           icon="barbell-outline"
-          title="No plan yet"
-          message={`Give ${client.first_name} a program or a few workouts. They see them in Voltrix and tick them off.`}
-          action={<Button title="Add to plan" onPress={() => setAdding(true)} testID="plan-add" />}
+          title={t('coach.records.plan.empty.title')}
+          message={t('coach.records.plan.empty.message', { first: client.first_name })}
+          action={
+            <Button title={t('coach.records.plan.addToPlan')} onPress={() => setAdding(true)} testID="plan-add" />
+          }
         />
       ) : (
         <>
@@ -357,33 +367,30 @@ export function ClientPlan({
             <View style={styles.week}>
               <IconButton
                 icon="chevron-back"
-                label="Previous week"
+                label={t('coach.records.plan.prevWeek')}
                 onPress={() => move(-1)}
                 disabled={offset <= -WEEKS_BACK}
                 testID="plan-week-prev"
               />
               <Text variant="headline" style={[Tabular, styles.weekLabel]} accessibilityRole="header">
-                {offset === 0 ? 'This week' : weekLabel(monday)}
+                {t('coach.records.plan.weekTitle', { which: offset === 0 ? 'this' : 'week', ...weekArgs(monday) })}
               </Text>
               <IconButton
                 icon="chevron-forward"
-                label="Next week"
+                label={t('coach.records.plan.nextWeek')}
                 onPress={() => move(1)}
                 disabled={offset >= WEEKS_AHEAD}
                 testID="plan-week-next"
               />
             </View>
             <Text variant="footnote" tone="secondary" style={[Tabular, { textAlign: 'center' }]}>
-              {offset === 0
-                ? [
-                    weekLabel(monday),
-                    linked && progress?.planned ? `${progress.done} of ${progress.planned} done` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')
-                : offset < 0
-                  ? 'A past week'
-                  : 'A week ahead'}
+              {t('coach.records.plan.weekNote', {
+                which: offset === 0 ? 'this' : offset < 0 ? 'past' : 'ahead',
+                ...weekArgs(monday),
+                progress: linked && progress?.planned ? 'yes' : 'no',
+                done: progress?.done ?? 0,
+                planned: progress?.planned ?? 0,
+              })}
             </Text>
           </View>
 
@@ -410,7 +417,7 @@ export function ClientPlan({
               {anyDay.length ? (
                 <View style={{ gap: Spacing.two }}>
                   <Text variant="label" tone="secondary" accessibilityRole="header">
-                    Any day
+                    {t('coach.records.plan.anyDay')}
                   </Text>
                   <Group>
                     {anyDay.map((item, i) => (
@@ -428,18 +435,18 @@ export function ClientPlan({
             </View>
           ) : (
             <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-              Nothing planned this week.
+              {t('coach.records.plan.nothingThisWeek')}
             </Text>
           )}
 
-          <Button title="Add to plan" onPress={() => setAdding(true)} testID="plan-add" />
+          <Button title={t('coach.records.plan.addToPlan')} onPress={() => setAdding(true)} testID="plan-add" />
         </>
       )}
 
       {past.length ? (
         <Group>
           <ListRow
-            title={`Past programs (${past.length})`}
+            title={t('coach.records.plan.pastPrograms', { count: past.length })}
             leading={<IconTile icon="time-outline" />}
             onPress={() => setSheet({ kind: 'past' })}
             last
@@ -459,7 +466,7 @@ export function ClientPlan({
         {shown?.kind === 'more' ? (
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
-              title="Rename"
+              title={t('coach.records.plan.rename')}
               leading={<IconTile icon="create-outline" />}
               chevron={false}
               compact
@@ -467,7 +474,7 @@ export function ClientPlan({
             />
             {shown.a.starts_on <= today ? (
               <ListRow
-                title="End program"
+                title={t('coach.records.plan.endProgram')}
                 leading={<IconTile icon="stop-circle-outline" />}
                 chevron={false}
                 compact
@@ -475,7 +482,7 @@ export function ClientPlan({
               />
             ) : null}
             <ListRow
-              title="Take off plan"
+              title={t('coach.records.plan.takeOffRow')}
               titleTone="danger"
               leading={<IconTile icon="trash-outline" color={Colors.danger} />}
               chevron={false}
@@ -489,14 +496,14 @@ export function ClientPlan({
           <Group style={{ backgroundColor: Colors.tint }}>
             {addDaysTo(thisMonday, 6) < shown.a.ends_on ? (
               <ListRow
-                title={`End after this week (${shortDate(fromDayKey(addDaysTo(thisMonday, 6)))})`}
+                title={t('coach.records.plan.endAfterWeek', { day: fromDayKey(addDaysTo(thisMonday, 6)) })}
                 chevron={false}
                 compact
                 onPress={() => openAfter(() => endProgram(shown.a, addDaysTo(thisMonday, 6)))}
               />
             ) : null}
             <ListRow
-              title="End today"
+              title={t('coach.records.plan.endToday')}
               chevron={false}
               compact
               last
@@ -507,19 +514,19 @@ export function ClientPlan({
         {shown?.kind === 'rename' ? (
           <NameForm
             key={`rename-${shown.a.id}`}
-            label="Name"
+            label={t('coach.records.plan.name')}
             start={shown.a.name}
-            submitLabel="Save"
+            submitLabel={t('coach.records.plan.save')}
             onSubmit={(name) => rename(shown.a, name)}
           />
         ) : null}
         {shown?.kind === 'save' ? (
           <NameForm
             key={`save-${shown.a.id}`}
-            label="Program name"
-            start={`${shown.a.name} (${client.first_name})`}
-            hint={`A new program in your programs, with ${client.first_name}’s version of the workouts, weeks and days.`}
-            submitLabel="Save"
+            label={t('coach.records.plan.programName')}
+            start={t('coach.records.plan.templateName', { program: shown.a.name, first: client.first_name })}
+            hint={t('coach.records.plan.templateHint', { first: client.first_name })}
+            submitLabel={t('coach.records.plan.save')}
             onSubmit={(name) => saveTemplate(shown.a, name)}
           />
         ) : null}
@@ -529,10 +536,13 @@ export function ClientPlan({
               <ListRow
                 key={a.id}
                 title={a.name}
-                subtitle={`${shortDate(fromDayKey(a.starts_on))} to ${shortDate(fromDayKey(a.ends_on))}`}
+                subtitle={t('coach.records.plan.pastDates', {
+                  from: fromDayKey(a.starts_on),
+                  to: fromDayKey(a.ends_on),
+                })}
                 trailing={
                   <Button
-                    title="Save as template"
+                    title={t('coach.records.plan.saveTemplate')}
                     variant="secondary"
                     size="small"
                     onPress={() => setSheet({ kind: 'save', a })}
@@ -547,7 +557,7 @@ export function ClientPlan({
         {shown?.kind === 'row' ? (
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
-              title="Days and note"
+              title={t('coach.records.plan.daysAndNote')}
               leading={<IconTile icon="calendar-outline" />}
               chevron={false}
               compact
@@ -556,7 +566,7 @@ export function ClientPlan({
             {singles.length > 1 ? (
               <>
                 <ListRow
-                  title="Move up"
+                  title={t('coach.records.plan.moveUp')}
                   leading={<IconTile icon="arrow-up" />}
                   chevron={false}
                   compact
@@ -566,7 +576,7 @@ export function ClientPlan({
                   }}
                 />
                 <ListRow
-                  title="Move down"
+                  title={t('coach.records.plan.moveDown')}
                   leading={<IconTile icon="arrow-down" />}
                   chevron={false}
                   compact
@@ -578,7 +588,7 @@ export function ClientPlan({
               </>
             ) : null}
             <ListRow
-              title="Remove from plan"
+              title={t('coach.records.plan.removeRow')}
               titleTone="danger"
               leading={<IconTile icon="trash-outline" color={Colors.danger} />}
               chevron={false}
@@ -594,9 +604,9 @@ export function ClientPlan({
             days={shown.item.weekdays}
             note={shown.item.note}
             clientName={client.first_name}
-            submitLabel="Save"
+            submitLabel={t('coach.records.plan.save')}
             onSubmit={(weekdays, note) => saveDays(shown.item, weekdays, note)}
-            backLabel="Cancel"
+            backLabel={t('shared.blocks.cancel')}
             onBack={() => setSheet(null)}
           />
         ) : null}
@@ -617,18 +627,18 @@ function sheetTitle(sheet: SheetState | null, first: string) {
     case 'more':
       return sheet.a.name;
     case 'end':
-      return `End ${sheet.a.name}`;
+      return t('coach.records.plan.endTitle', { program: sheet.a.name });
     case 'rename':
-      return 'Rename';
+      return t('coach.records.plan.rename');
     case 'save':
-      return 'Save as template';
+      return t('coach.records.plan.saveTemplate');
     case 'past':
-      return 'Past programs';
+      return t('coach.records.plan.pastTitle');
     case 'row':
     case 'days':
-      return sheet.item.workouts?.name ?? 'Workout';
+      return sheet.item.workouts?.name ?? t('coach.records.plan.workout');
     default:
-      return `${first}’s plan`;
+      return t('coach.records.plan.sheetTitle', { first });
   }
 }
 
@@ -645,12 +655,13 @@ function ProgramCard({
   onMore: () => void;
 }) {
   const where = programWeek(a, today);
-  const ends = shortDate(fromDayKey(a.ends_on));
-  const line = !where.started
-    ? `Starts ${longDate(fromDayKey(a.starts_on))}`
-    : where.last
-      ? `Last week · ends ${ends}`
-      : `Week ${where.week} of ${where.weeks} · ends ${ends}`;
+  const line = t('coach.records.plan.programLine', {
+    where: !where.started ? 'starts' : where.last ? 'last' : 'week',
+    start: fromDayKey(a.starts_on),
+    end: fromDayKey(a.ends_on),
+    week: where.week,
+    weeks: where.weeks,
+  });
   const total = Math.max(1, daysBetween(a.starts_on, a.ends_on) + 1);
   const gone = where.started ? Math.min(1, (daysBetween(a.starts_on, today) + 1) / total) : 0;
   return (
@@ -666,7 +677,7 @@ function ProgramCard({
           <ProgressBar progress={gone} />
           <View style={styles.cardActions}>
             <Button
-              title="Save as template"
+              title={t('coach.records.plan.saveTemplate')}
               variant="secondary"
               size="small"
               onPress={onSave}
@@ -676,7 +687,7 @@ function ProgramCard({
             <IconButton
               icon="ellipsis-horizontal"
               tone="secondary"
-              label={`More for ${a.name}`}
+              label={t('coach.records.plan.programMore', { program: a.name })}
               onPress={onMore}
               testID="plan-program-more"
             />
@@ -689,24 +700,37 @@ function ProgramCard({
 
 // One workout in the week: its name, its note, Done once ticked, and a menu for single workouts.
 function PlanRow({ item, done, last, onMenu }: { item: PlanItem; done: boolean; last: boolean; onMenu?: () => void }) {
-  const name = item.workouts?.name ?? 'Workout';
+  const named = item.workouts?.name ? 'yes' : 'no';
+  const name = item.workouts?.name ?? '';
   return (
     <View>
       <ListRow
-        title={name}
+        title={item.workouts?.name ?? t('coach.records.plan.workout')}
         titleLines={2}
-        subtitle={item.note ? `“${item.note}”` : undefined}
-        status={done ? <StatusPill tone="success" label="Done" /> : null}
+        subtitle={item.note ? t('coach.records.plan.note', { note: item.note }) : undefined}
+        subtitleLines={2}
+        status={done ? <StatusPill tone="success" label={t('coach.records.plan.done')} /> : null}
         // The menu takes the chevron's place, as on the Programs tab's rows.
         trailing={onMenu ? <View style={styles.room} /> : null}
         chevron={onMenu ? false : undefined}
         onPress={() => router.push({ pathname: '/workouts/[id]', params: { id: item.workout_id } })}
-        accessibilityLabel={`${name}${item.note ? `, note: ${item.note}` : ''}${done ? ', done' : ''}`}
+        accessibilityLabel={t('coach.records.plan.rowSpoken', {
+          named,
+          name,
+          noted: item.note ? 'yes' : 'no',
+          note: item.note ?? '',
+          done: done ? 'yes' : 'no',
+        })}
         last={last}
       />
       {onMenu ? (
         <View style={styles.menu} pointerEvents="box-none">
-          <IconButton icon="ellipsis-horizontal" tone="secondary" label={`Options for ${name}`} onPress={onMenu} />
+          <IconButton
+            icon="ellipsis-horizontal"
+            tone="secondary"
+            label={t('coach.records.plan.options', { named, name })}
+            onPress={onMenu}
+          />
         </View>
       ) : null}
     </View>
@@ -733,7 +757,7 @@ function NameForm({
 
   async function submit() {
     const trimmed = name.trim();
-    if (!trimmed) return setError('Give it a name.');
+    if (!trimmed) return setError(t('coach.records.plan.giveName'));
     setBusy(true);
     setError(null);
     const problem = await onSubmit(trimmed);

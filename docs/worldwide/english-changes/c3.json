@@ -16556,7 +16556,7 @@
     "key": "coach.records.log.cardSpoken",
     "before": "- button \"Strength for runners, Mon 2 Nov · 1 h 05 min · 4 sets. Show the sets\": Strength for runners Mon 2 Nov · 1 h 05 min · 4 sets ",
     "after": "- button \"⁨Strength for runners⁩, Mon 2 Nov · ⁨1 h 5 min⁩ · 4 sets. Show the sets\": Strength for runners Mon 2 Nov · ⁨1 h 5 min⁩ · 4 sets ",
-    "why": "A workout row of the client's plan: what a screen reader says is the rowSpoken message, whose workout name is an argument isolated in FSI (U+2068) and PDI (U+2069) (DESIGN 1.7). The label now differs from the row's visible name by those invisible marks, so the accessibility tree prints the name after the label; a screen reader says the same words.",
+    "why": "What a screen reader says for a logged workout’s card (coach.records.log.cardSpoken): the workout’s name is an argument isolated in FSI and PDI (DESIGN 1.7), and how long it took (lib/progress.ts durationLabel) is fmt().duration in short units (DESIGN 4.3), isolated too: the minutes of a workout over an hour are no longer padded to two digits (“1 h 05 min” is “1 h 5 min”). The same words otherwise.",
     "kind": "change"
   },
   {

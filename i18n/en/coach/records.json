@@ -1711,6 +1711,12 @@
     "note": "A note under a client's personal bests that explains “Best one-rep max (estimated)”. {first} is the client's first name.",
     "fit": "body"
   },
+  "log.note": {
+    "text": "“{note}”",
+    "args": { "note": "text" },
+    "note": "A client's own note on a workout they logged, in quotation marks under its sets in the workout log. {note} is the note as the client typed it, in their own language. Use your language's quotation marks.",
+    "fit": "body"
+  },
   "log.summary": {
     "text": "{day, date, weekdayDayMonth} · {duration} · {sets, plural, one {# set} other {# sets}}",
     "args": { "duration": "text" },

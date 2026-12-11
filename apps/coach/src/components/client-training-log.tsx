@@ -286,7 +286,7 @@ function LogCard({
               ))}
             </View>
           ))}
-          {log.note ? <Text style={styles.note}>“{log.note}”</Text> : null}
+          {log.note ? <Text style={styles.note}>{t('coach.records.log.note', { note: log.note })}</Text> : null}
         </View>
       ) : null}
     </View>

@@ -20539,6 +20539,15 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-sets",
+    "key": "coach.records.log.note",
+    "before": "“Legs felt heavy after the long run.”",
+    "after": "“⁨Legs felt heavy after the long run.⁩”",
+    "why": "The text on screen: the same words. Only the invisible marks are added around the text argument of coach.records.log.note (FSI U+2068 and PDI U+2069, DESIGN 1.7): the client’s note under a logged workout was drawn between quotation marks written in the code (components/client-training-log.tsx) and is one message, so a language writes its own quotation marks, as the plan’s workout notes (coach.records.plan.note) already did.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-steady",
     "key": "coach.records.log.empty",
     "before": "No workouts logged yet. When Bongani finishes a workout in Voltrix, it shows here.",

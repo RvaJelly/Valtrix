@@ -1,6 +1,8 @@
+import type { UnitId } from '@/i18n/generated/core/types';
 import { fmt, t, type Key } from '@/i18n/runtime';
 import { TECHNICAL } from '@/lib/error-lookup';
 import { plainError } from '@/lib/errors';
+import { signedNumber, unitText } from '@/lib/format';
 import { supabase } from '@/lib/supabase';
 import { formatEstimate, formatWeight, type WeightUnit } from '@/lib/units';
 
@@ -255,6 +257,17 @@ export function durationLabel(startedAt: string, finishedAt: string): string {
   const minutes = Math.max(0, Math.round((Date.parse(finishedAt) - Date.parse(startedAt)) / 60_000));
   if (!Number.isFinite(minutes)) return '–';
   return fmt().duration(minutes * 60, 'short');
+}
+
+// A change with its sign and its unit, '−1.8 kg', '+0.5 cm', '−4 lb': the number as signedNumber writes it (DESIGN 4.4;
+// 'always', so a change too small to show keeps its sign, '+0 cm') inside CLDR's short unit pattern for the format
+// locale, which puts the unit where the language puts it. `decimals` rounds the size as the helpers round. Never
+// called for no change at all, which the messages say in words.
+export function signedUnit(value: number, unit: UnitId, decimals: number): string {
+  const factor = 10 ** decimals;
+  const size = Math.round(Math.abs(value) * factor) / factor;
+  // fmt().unit writes fmt().number(size) into the pattern, so that number is what the signed one replaces.
+  return unitText(size, unit).replace(fmt().number(size), signedNumber(value, decimals, 'always'));
 }
 
 // The words for one check-in answer: 'Very high'. Blank for a number out of range.

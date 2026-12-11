@@ -13,7 +13,6 @@ import type { Client } from '@/lib/clients';
 import { dayMonth } from '@/lib/days';
 import { plainError } from '@/lib/errors';
 import { fromDayKey } from '@/lib/food';
-import { signedNumber } from '@/lib/format';
 import {
   freshPhotoUrl,
   loadClientBodyWeights,
@@ -25,6 +24,7 @@ import {
   POSES,
   REPLY_MAX,
   replyToCheckIn,
+  signedUnit,
   type BodyWeight,
   type ClientCheckIn,
   type MeasurementKey,
@@ -73,11 +73,8 @@ async function load(clientId: string): Promise<Data> {
 
 const KINDS = ['weight', 'measurements', 'photo', 'check_in'] as const;
 
-// A change with its sign, '−2.6', '+1.2' (DESIGN 4.4: in English a real minus sign). Never called for no
-// change at all, which reads "No change"; a change too small to show keeps its sign ('+0').
-function signed(value: number, decimals: number) {
-  return signedNumber(value, decimals, 'always');
-}
+// How far back the body weight change looks: the weight closest to this many days before the latest one.
+const WINDOW_DAYS = 30;
 
 // What the last column of a measurement shows: nothing to compare, no change, or the change.
 function changeKind(diff: number | null): 'none' | 'same' | 'changed' {
@@ -162,13 +159,16 @@ function Loading() {
 
 function BodyWeightCard({ weights, unit }: { weights: BodyWeight[]; unit: WeightUnit }) {
   const latest = weights[weights.length - 1];
-  // The weight closest to 30 days before the latest one, when there is one 25 to 35 days back.
+  // The weight closest to WINDOW_DAYS before the latest one, when there is one within five days of that.
   const before = weights
     .filter((w) => {
       const gap = daysBetween(w.day, latest.day);
-      return gap >= 25 && gap <= 35;
+      return gap >= WINDOW_DAYS - 5 && gap <= WINDOW_DAYS + 5;
     })
-    .sort((a, b) => Math.abs(daysBetween(a.day, latest.day) - 30) - Math.abs(daysBetween(b.day, latest.day) - 30))[0];
+    .sort(
+      (a, b) =>
+        Math.abs(daysBetween(a.day, latest.day) - WINDOW_DAYS) - Math.abs(daysBetween(b.day, latest.day) - WINDOW_DAYS),
+    )[0];
   // Rounded as shown, so a change too small to show reads "No change", not "+0 kg".
   const change = before
     ? Math.round((fromKg(latest.weight_kg, unit) - fromKg(before.weight_kg, unit)) * 10) / 10
@@ -193,8 +193,8 @@ function BodyWeightCard({ weights, unit }: { weights: BodyWeight[]; unit: Weight
         <Text style={styles.change}>
           {t('coach.records.progress.weightChange', {
             same: change === 0 ? 'yes' : 'no',
-            change: signed(change, 1),
-            unit,
+            change: signedUnit(change, unit === 'lb' ? 'pound' : 'kilogram', 1),
+            days: WINDOW_DAYS,
           })}
         </Text>
       ) : null}
@@ -213,6 +213,7 @@ function MeasurementsCard({ measurements, unit }: { measurements: Measurements[]
   const [picked, setPicked] = useState<MeasurementKey | null>(null);
   const chosen = logged.find((m) => m.key === picked) ?? logged[0];
   if (!chosen) return null;
+  const charted = measurements.filter((row) => row[chosen.key] !== null).map((row) => row[chosen.key] as number);
   const points = measurements
     .filter((row) => row[chosen.key] !== null)
     .map((row) => ({ day: row.day, value: fromCm(row[chosen.key] as number, unit) }));
@@ -233,8 +234,8 @@ function MeasurementsCard({ measurements, unit }: { measurements: Measurements[]
           const older = lastDay !== latestDay ? dayMonth(lastDay) : null;
           const diff = values.length > 1 ? fromCm(last, unit) - fromCm(values[0], unit) : null;
           const kind = changeKind(diff);
-          const change = diff ? signed(diff, 2) : '';
-          const diffText = t('coach.records.progress.measureChange', { kind, change, unit });
+          const change = diff ? signedUnit(diff, unit === 'in' ? 'inch' : 'centimeter', 2) : '';
+          const diffText = t('coach.records.progress.measureChange', { kind, change });
           return (
             <View
               key={m.key}
@@ -247,7 +248,6 @@ function MeasurementsCard({ measurements, unit }: { measurements: Measurements[]
                 lastDay,
                 kind,
                 change,
-                unit,
                 firstDay: rows[0].day,
               })}>
               <View style={styles.tableNameBox}>
@@ -274,9 +274,8 @@ function MeasurementsCard({ measurements, unit }: { measurements: Measurements[]
         accessibilityLabel={t('coach.records.progress.measureChart', {
           measure: chosen.key,
           many: points.length > 1 ? 'yes' : 'no',
-          from: points[0]?.value ?? 0,
-          to: points[points.length - 1]?.value ?? 0,
-          unit,
+          from: formatLength(charted[0] ?? null, unit),
+          to: formatLength(charted[charted.length - 1] ?? null, unit),
         })}
       />
     </View>

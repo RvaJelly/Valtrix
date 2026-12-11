@@ -1254,9 +1254,9 @@
     "fit": "header"
   },
   "progress.weightChange": {
-    "text": "{same, select, yes {No change in 30 days} other {{change} {unit, select, lb {lb} other {kg}} in 30 days}}",
-    "args": { "change": "text", "same": {"code": ["yes", "no"]}, "unit": {"code": ["kg", "lb"]} },
-    "note": "Under a client's latest body weight: how it changed in about 30 days. {same} is yes when it didn't change; else {change} is the change with its plus or minus sign, as the app writes it (“−2.6”, “+1.2”), in kilograms or pounds as {unit} says (the trainer's setting).",
+    "text": "{same, select, yes {No change in {days, plural, one {# day} other {# days}}} other {{change} in {days, plural, one {# day} other {# days}}}}",
+    "args": { "change": "text", "same": {"code": ["yes", "no"]} },
+    "note": "Under a client's latest body weight: how it changed over about the last {days} days (the app compares with the weight closest to 30 days back, so {days} is 30). {same} is yes when it didn't change; else {change} is the change with its plus or minus sign and its unit, as the app writes it (“−2.6 kg”, “+1.2 kg”, “−4 lb”: kilograms or pounds, the trainer's setting).",
     "fit": "row"
   },
   "progress.weightSpoken": {
@@ -1301,22 +1301,22 @@
     "fit": "chip"
   },
   "progress.measureChange": {
-    "text": "{kind, select, none {–} same {No change} other {{change} {unit, select, in {in} other {cm}}}}",
-    "args": { "change": "text", "kind": {"code": ["none", "same", "changed"]}, "unit": {"code": ["cm", "in"]} },
-    "note": "The last column of a row of a client's measurements: the change since the first one logged. {kind} is none when there is only one (a dash), same when it didn't change; else {change} is the change with its plus or minus sign (“−1.5”), in centimetres or inches as {unit} says. Very little room.",
+    "text": "{kind, select, none {–} same {No change} other {{change}}}",
+    "args": { "change": "text", "kind": {"code": ["none", "same", "changed"]} },
+    "note": "The last column of a row of a client's measurements: the change since the first one logged. {kind} is none when there is only one (a dash), same when it didn't change; else {change} is the change with its plus or minus sign and its unit, as the app writes it (“−1.5 cm”, “+0.2 in”: centimetres or inches, the trainer's setting). Very little room.",
     "fit": "chip",
     "max": 12
   },
   "progress.measureSpoken": {
-    "text": "{measure, select, waist_cm {Waist} hips_cm {Hips} chest_cm {Chest} arm_cm {Arm} thigh_cm {Thigh} other {}} {value}{older, select, yes { on {lastDay, date, dayMonthShort}} other {}}{kind, select, none {} same {, No change since {firstDay, date, dayMonthShort}} other {, {change} {unit, select, in {in} other {cm}} since {firstDay, date, dayMonthShort}}}",
-    "args": { "value": "text", "change": "text", "measure": {"code": ["waist_cm", "hips_cm", "chest_cm", "arm_cm", "thigh_cm"]}, "older": {"code": ["yes", "no"]}, "kind": {"code": ["none", "same", "changed"]}, "unit": {"code": ["cm", "in"]} },
-    "note": "What screen readers say for a row of a client's measurements: the measurement ({measure}) and its latest value ({value}, with its unit). When {older} is yes it wasn't taken on the latest day, so its own day {lastDay} follows. Then by {kind}: none when it was logged once (nothing more), same when it didn't change, else {change}, the change with its sign (“−1.5”) in centimetres or inches as {unit} says, since the first one on {firstDay}.",
+    "text": "{measure, select, waist_cm {Waist} hips_cm {Hips} chest_cm {Chest} arm_cm {Arm} thigh_cm {Thigh} other {}} {value}{older, select, yes { on {lastDay, date, dayMonthShort}} other {}}{kind, select, none {} same {, No change since {firstDay, date, dayMonthShort}} other {, {change} since {firstDay, date, dayMonthShort}}}",
+    "args": { "value": "text", "change": "text", "measure": {"code": ["waist_cm", "hips_cm", "chest_cm", "arm_cm", "thigh_cm"]}, "older": {"code": ["yes", "no"]}, "kind": {"code": ["none", "same", "changed"]} },
+    "note": "What screen readers say for a row of a client's measurements: the measurement ({measure}) and its latest value ({value}, with its unit). When {older} is yes it wasn't taken on the latest day, so its own day {lastDay} follows. Then by {kind}: none when it was logged once (nothing more), same when it didn't change, else {change}, the change with its sign and its unit (“−1.5 cm”, “+0.2 in”), since the first one on {firstDay}.",
     "fit": "long"
   },
   "progress.measureChart": {
-    "text": "{measure, select, waist_cm {Waist} hips_cm {Hips} chest_cm {Chest} arm_cm {Arm} thigh_cm {Thigh} other {}} {many, select, yes {from {from, number} {unit, select, in {in} other {cm}} to {to, number} {unit, select, in {in} other {cm}}} other {{to, number} {unit, select, in {in} other {cm}}}}",
-    "args": { "measure": {"code": ["waist_cm", "hips_cm", "chest_cm", "arm_cm", "thigh_cm"]}, "many": {"code": ["yes", "no"]}, "unit": {"code": ["cm", "in"]} },
-    "note": "What screen readers say for the chart of one measurement ({measure}). When {many} is yes there is more than one: from the first ({from}) to the latest ({to}); else only {to}. In centimetres or inches as {unit} says.",
+    "text": "{measure, select, waist_cm {Waist} hips_cm {Hips} chest_cm {Chest} arm_cm {Arm} thigh_cm {Thigh} other {}} {many, select, yes {from {from} to {to}} other {{to}}}",
+    "args": { "from": "text", "to": "text", "measure": {"code": ["waist_cm", "hips_cm", "chest_cm", "arm_cm", "thigh_cm"]}, "many": {"code": ["yes", "no"]} },
+    "note": "What screen readers say for the chart of one measurement ({measure}). When {many} is yes there is more than one: from the first ({from}) to the latest ({to}); else only {to}. The values are written with their unit (“82.5 cm”, “32.5 in”).",
     "fit": "long"
   },
   "progress.photos": {

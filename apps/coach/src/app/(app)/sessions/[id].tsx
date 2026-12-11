@@ -72,6 +72,9 @@ const PILLS: Partial<Record<SessionStatus, StatusTone>> = {
 // The status control, one choice for each status: Booked / Done / No-show / Cancelled. No-show shows
 // once the session has started, and never for the trainer's own time (no client to miss it).
 const CHOICES: readonly SessionStatus[] = ['scheduled', 'completed', 'no_show', 'cancelled'];
+// The window of the no-show count the overview gives (`no_shows_30d`, public.clients_overview): a number in the
+// toast's sentence is an argument, never a digit in its text (design-worldwide 4.4).
+const NO_SHOW_WINDOW_DAYS = 30;
 
 // A price as a message's arguments: { cost: 'price', price: 'R400' }, or cost 'free' (0) or 'none'.
 function costArgs(cents: number | null, currency: string): { cost: 'price' | 'free' | 'none'; price: string } {
@@ -242,6 +245,7 @@ export default function SessionDetail() {
           person: first ? 'named' : 'unknown',
           first: first ?? '',
           count,
+          days: NO_SHOW_WINDOW_DAYS,
         });
     }
     toast(

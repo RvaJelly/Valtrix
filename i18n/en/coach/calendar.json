@@ -500,8 +500,8 @@
     "fit": "body"
   },
   "session.noShowAgain": {
-    "text": "{person, select, named {Marked as a no-show. {count, plural, one {{first} has # in the last 30 days.} other {{first} has # in the last 30 days.}}} other {Marked as a no-show. {count, plural, one {They have # in the last 30 days.} other {They have # in the last 30 days.}}}}",
-    "note": "Short note at the bottom of the screen after marking a client’s second (or later) no-show in 30 days. {count} is how many no-shows they have in the last 30 days, this one included (2 or more). {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “they”).",
+    "text": "{person, select, named {Marked as a no-show. {count, plural, one {{first} has # in the last {days, plural, one {# day} other {# days}}.} other {{first} has # in the last {days, plural, one {# day} other {# days}}.}}} other {Marked as a no-show. {count, plural, one {They have # in the last {days, plural, one {# day} other {# days}}.} other {They have # in the last {days, plural, one {# day} other {# days}}.}}}}",
+    "note": "Short note at the bottom of the screen after marking a client’s second (or later) no-show in 30 days. {count} is how many no-shows they have in the last {days} days, this one included (2 or more); {days} is the window the app counts in, 30 today. {first} is the client’s first name; {person} is unknown when it couldn’t be read (then “they”).",
     "args": {"person": {"code": ["named", "unknown"]}, "first": "name"},
     "fit": "body"
   },

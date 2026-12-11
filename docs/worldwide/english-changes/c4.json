@@ -391,7 +391,7 @@
     "screen": "",
     "key": "coach.calendar.session.noShowAgain",
     "before": "`Marked as a no-show. ${session.clients?.first_name ?? 'They'} has ${count} in the last 30 days.`",
-    "after": "{person, select, named {Marked as a no-show. {count, plural, one {{first} has # in the last 30 days.} other {{first} has # in the last 30 days.}}} other {Marked as a no-show. {count, plural, one {They have # in the last 30 days.} other {They have # in the last 30 days.}}}}",
+    "after": "{person, select, named {Marked as a no-show. {count, plural, one {{first} has # in the last {days, plural, one {# day} other {# days}}.} other {{first} has # in the last {days, plural, one {# day} other {# days}}.}}} other {Marked as a no-show. {count, plural, one {They have # in the last {days, plural, one {# day} other {# days}}.} other {They have # in the last {days, plural, one {# day} other {# days}}.}}}}",
     "why": "With no client name the code read “They has 2 in the last 30 days.”; that branch reads “They have 2 in the last 30 days.” now. With a name it reads as before.",
     "kind": "change"
   },

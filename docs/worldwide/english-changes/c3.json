@@ -3072,36 +3072,36 @@
     "app": "coach",
     "screen": "records-client-leave-both",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-client-leave-both",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-client-leave-both",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-client-leave-both",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -3318,6 +3318,24 @@
     "before": "- 'img \"Sleep, last 7 days: on target 0 of 7 days, nothing logged\"': Sleep On target 0 of 7 days Tue Wed Thu Fri Sat Sun Mon Nothing logged · target 7 h 30 min",
     "after": "- 'img \"Sleep, last 7 days: on target 0 of 7 days, nothing logged\"': Sleep On target 0 of 7 days Tue Wed Thu Fri Sat Sun Mon Nothing logged · target ⁨7 h 30 min⁩",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.habits.rowSpoken, coach.records.habits.meta, coach.records.habits.onTarget (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-leave-both",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-leave-both",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
     "kind": "change"
   },
   {
@@ -3675,36 +3693,36 @@
     "app": "coach",
     "screen": "records-client-leave-reply",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-client-leave-reply",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-client-leave-reply",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-client-leave-reply",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -3912,6 +3930,24 @@
     "before": "- 'img \"Sleep, last 7 days: on target 0 of 7 days, nothing logged\"': Sleep On target 0 of 7 days Tue Wed Thu Fri Sat Sun Mon Nothing logged · target 7 h 30 min",
     "after": "- 'img \"Sleep, last 7 days: on target 0 of 7 days, nothing logged\"': Sleep On target 0 of 7 days Tue Wed Thu Fri Sat Sun Mon Nothing logged · target ⁨7 h 30 min⁩",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.habits.rowSpoken, coach.records.habits.meta, coach.records.habits.onTarget (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-leave-reply",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-leave-reply",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
     "kind": "change"
   },
   {
@@ -10874,10 +10910,10 @@
   {
     "app": "coach",
     "screen": "records-plan-ended",
-    "key": "isolated arguments",
+    "key": "coach.records.plan.end.done",
     "before": "10K base ends Mon 16 Nov",
     "after": "⁨10K base⁩ ends Mon 16 Nov",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of the line (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "why": "The text on screen: the same words. Only the invisible marks are added around the {program} argument of coach.records.plan.end.done (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
   {
@@ -14655,36 +14691,36 @@
     "app": "coach",
     "screen": "records-progress",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -14896,6 +14932,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-bests",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -15042,36 +15096,36 @@
     "app": "coach",
     "screen": "records-progress-bests",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-bests",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-bests",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-bests",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -15283,6 +15337,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-bests",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-bests",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-check-ins",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -15393,36 +15465,36 @@
     "app": "coach",
     "screen": "records-progress-check-ins",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-check-ins",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-check-ins",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-check-ins",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -15630,6 +15702,24 @@
     "before": "- 'img \"Sleep, last 7 days: on target 0 of 7 days, nothing logged\"': Sleep On target 0 of 7 days Tue Wed Thu Fri Sat Sun Mon Nothing logged · target 7 h 30 min",
     "after": "- 'img \"Sleep, last 7 days: on target 0 of 7 days, nothing logged\"': Sleep On target 0 of 7 days Tue Wed Thu Fri Sat Sun Mon Nothing logged · target ⁨7 h 30 min⁩",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.habits.rowSpoken, coach.records.habits.meta, coach.records.habits.onTarget (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-check-ins",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-check-ins",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
     "kind": "change"
   },
   {
@@ -15897,36 +15987,36 @@
     "app": "coach",
     "screen": "records-progress-focus",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-focus",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-focus",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-focus",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -16138,6 +16228,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-focus",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-focus",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-more",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -16266,36 +16374,36 @@
     "app": "coach",
     "screen": "records-progress-more",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-more",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-more",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-more",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -16516,6 +16624,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-more",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-more",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-more-failed",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -16626,36 +16752,36 @@
     "app": "coach",
     "screen": "records-progress-more-failed",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-more-failed",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-more-failed",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-more-failed",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -16863,6 +16989,24 @@
     "before": "- 'img \"Sleep, last 7 days: on target 0 of 7 days, nothing logged\"': Sleep On target 0 of 7 days Tue Wed Thu Fri Sat Sun Mon Nothing logged · target 7 h 30 min",
     "after": "- 'img \"Sleep, last 7 days: on target 0 of 7 days, nothing logged\"': Sleep On target 0 of 7 days Tue Wed Thu Fri Sat Sun Mon Nothing logged · target ⁨7 h 30 min⁩",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.habits.rowSpoken, coach.records.habits.meta, coach.records.habits.onTarget (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-more-failed",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-more-failed",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
     "kind": "change"
   },
   {
@@ -17085,36 +17229,36 @@
     "app": "coach",
     "screen": "records-progress-photo",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-photo",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-photo",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-photo",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -17335,6 +17479,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-photo",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-photo",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-photo-failed",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -17445,36 +17607,36 @@
     "app": "coach",
     "screen": "records-progress-photo-failed",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-photo-failed",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-photo-failed",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-photo-failed",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -17686,6 +17848,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-photo-failed",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-photo-failed",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-photos",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -17796,36 +17976,36 @@
     "app": "coach",
     "screen": "records-progress-photos",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-photos",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-photos",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-photos",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -18028,6 +18208,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-photos",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-photos",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-pounds",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -18138,36 +18336,36 @@
     "app": "coach",
     "screen": "records-progress-pounds",
     "key": "coach.records.progress.weightChange",
-    "before": "−4 lb in 30 days",
-    "after": "⁨−4 lb⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−4 lb in 30 days",
+    "after": "16 Nov\n⁨−4 lb⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-pounds",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.18 in",
-    "after": "⁨−1.18 in⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "31.1 in\n−1.18 in",
+    "after": "31.1 in\n⁨−1.18 in⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-pounds",
     "key": "coach.records.progress.measureChange",
-    "before": "−0.59 in",
-    "after": "⁨−0.59 in⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "37.99 in\n−0.59 in",
+    "after": "37.99 in\n⁨−0.59 in⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-pounds",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.2 in",
-    "after": "⁨+0.2 in⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "12.01 in\n+0.2 in",
+    "after": "12.01 in\n⁨+0.2 in⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -18379,6 +18577,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-pounds",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 172.84 lb 16 Nov −4 lb in 30 days",
+    "after": "- text: Body weight 172.84 lb 16 Nov ⁨−4 lb⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-pounds",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 31.1 in −1.18 in Hips 37.99 in −0.59 in Chest 36.22 in No change Arm 2 Nov 12.01 in +0.2 in Thigh 12 Oct 22.05 in –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 31.1 in ⁨−1.18 in⁩ Hips 37.99 in ⁨−0.59 in⁩ Chest 36.22 in No change Arm 2 Nov 12.01 in ⁨+0.2 in⁩ Thigh 12 Oct 22.05 in –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-replied",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -18489,36 +18705,36 @@
     "app": "coach",
     "screen": "records-progress-replied",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-replied",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-replied",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-replied",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -18730,6 +18946,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-replied",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-replied",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-reply-edit",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -18840,36 +19074,36 @@
     "app": "coach",
     "screen": "records-progress-reply-edit",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-edit",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-edit",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-edit",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -19081,6 +19315,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-reply-edit",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-reply-edit",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-reply-empty",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -19191,36 +19443,36 @@
     "app": "coach",
     "screen": "records-progress-reply-empty",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-empty",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-empty",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-empty",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -19432,6 +19684,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-reply-empty",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-reply-empty",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-reply-offline",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -19542,36 +19812,36 @@
     "app": "coach",
     "screen": "records-progress-reply-offline",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-offline",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-offline",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-offline",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -19783,6 +20053,24 @@
   },
   {
     "app": "coach",
+    "screen": "records-progress-reply-offline",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-reply-offline",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "records-progress-reply-refused",
     "key": "coach.records.log.summary",
     "before": "Mon 16 Nov · 50 min · 7 sets",
@@ -19893,36 +20181,36 @@
     "app": "coach",
     "screen": "records-progress-reply-refused",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-refused",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-refused",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-reply-refused",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -20130,6 +20418,24 @@
     "before": "- 'img \"Sleep, last 7 days: on target 0 of 7 days, nothing logged\"': Sleep On target 0 of 7 days Tue Wed Thu Fri Sat Sun Mon Nothing logged · target 7 h 30 min",
     "after": "- 'img \"Sleep, last 7 days: on target 0 of 7 days, nothing logged\"': Sleep On target 0 of 7 days Tue Wed Thu Fri Sat Sun Mon Nothing logged · target ⁨7 h 30 min⁩",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.habits.rowSpoken, coach.records.habits.meta, coach.records.habits.onTarget (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-reply-refused",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-reply-refused",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
     "kind": "change"
   },
   {
@@ -20289,36 +20595,36 @@
     "app": "coach",
     "screen": "records-progress-sets",
     "key": "coach.records.progress.weightChange",
-    "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "16 Nov\n−1.8 kg in 30 days",
+    "after": "16 Nov\n⁨−1.8 kg⁩ in 30 days",
+    "why": "The text on screen: the same words. The body weight's change is one message, coach.records.progress.weightChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The date above it, the latest weight's, is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-sets",
     "key": "coach.records.progress.measureChange",
-    "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "79 cm\n−3 cm",
+    "after": "79 cm\n⁨−3 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-sets",
     "key": "coach.records.progress.measureChange",
-    "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "96.5 cm\n−1.5 cm",
+    "after": "96.5 cm\n⁨−1.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
     "app": "coach",
     "screen": "records-progress-sets",
     "key": "coach.records.progress.measureChange",
-    "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
-    "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "before": "30.5 cm\n+0.5 cm",
+    "after": "30.5 cm\n⁨+0.5 cm⁩",
+    "why": "The text on screen: the same words. A measurement's change since it was first logged is one message, coach.records.progress.measureChange, whose {change} argument is isolated in FSI and PDI (DESIGN 1.7) and keeps the no-break space of the app's unit format between number and unit (DESIGN 4.3). The latest value above it is unchanged: it is listed with the change because the change's words alone also occur in the spoken tree, whose line is listed on its own.",
     "kind": "change"
   },
   {
@@ -20544,6 +20850,24 @@
     "before": "“Legs felt heavy after the long run.”",
     "after": "“⁨Legs felt heavy after the long run.⁩”",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text argument of coach.records.log.note (FSI U+2068 and PDI U+2069, DESIGN 1.7): the client’s note under a logged workout was drawn between quotation marks written in the code (components/client-training-log.tsx) and is one message, so a language writes its own quotation marks, as the plan’s workout notes (coach.records.plan.note) already did.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-sets",
+    "key": "coach.records.progress.weightChange",
+    "before": "- text: Body weight 78.4 kg 16 Nov −1.8 kg in 30 days",
+    "after": "- text: Body weight 78.4 kg 16 Nov ⁨−1.8 kg⁩ in 30 days",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-sets",
+    "key": "coach.records.progress.measureChange",
+    "before": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm −3 cm Hips 96.5 cm −1.5 cm Chest 92 cm No change Arm 2 Nov 30.5 cm +0.5 cm Thigh 12 Oct 56 cm –",
+    "after": "- text: Measurements Latest 16 Nov · change since first logged Waist 79 cm ⁨−3 cm⁩ Hips 96.5 cm ⁨−1.5 cm⁩ Chest 92 cm No change Arm 2 Nov 30.5 cm ⁨+0.5 cm⁩ Thigh 12 Oct 56 cm –",
+    "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068 and PDI U+2069, DESIGN 1.7); the tree writes the no-break space between a number and its unit as a plain space, as it did before.",
     "kind": "change"
   },
   {

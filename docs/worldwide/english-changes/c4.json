@@ -4663,6 +4663,60 @@
   },
   {
     "app": "coach",
+    "screen": "calendar-tomorrow",
+    "key": "",
+    "before": "- button \"07:00 to 08:00, ليلى حسن, Thandi Fitness studio\": 07:00 08:00 ليلى حسن Thandi Fitness studio ",
+    "after": "- button \"07:00 to 08:00, ⁨ليلى حسن⁩, ⁨Thandi Fitness studio⁩\": 07:00 08:00 ليلى حسن ⁨Thandi Fitness studio⁩ ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added. On a 1280 px screen the day’s rows follow the week strip without the Today button of a phone, so this is the row’s own line.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-tomorrow",
+    "key": "",
+    "before": "- button \"13:00 to 13:30, Admin, 30 min\": 13:00 13:30 Admin 30 min ",
+    "after": "- button \"13:00 to 13:30, ⁨Admin⁩, ⁨30 min⁩\": 13:00 13:30 Admin ⁨30 min⁩ ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added. On a 1280 px screen the day’s rows follow the week strip without the Today button of a phone, so this is the row’s own line.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-wednesday",
+    "key": "",
+    "before": "- button \"07:00 to 08:00, Sipho Ndlovu, repeats every week, Zoo Lake park\": 07:00 08:00  Sipho Ndlovu Zoo Lake park ",
+    "after": "- button \"07:00 to 08:00, ⁨Sipho Ndlovu⁩, repeats every week, ⁨Zoo Lake park⁩\": 07:00 08:00  Sipho Ndlovu ⁨Zoo Lake park⁩ ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added. On a 1280 px screen the day’s rows follow the week strip without the Today button of a phone, so this is the row’s own line.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-wednesday",
+    "key": "",
+    "before": "- button \"17:00 to 17:45, Lerato Dlamini, Zoo Lake park\": 17:00 17:45 Lerato Dlamini Zoo Lake park ",
+    "after": "- button \"17:00 to 17:45, ⁨Lerato Dlamini⁩, ⁨Zoo Lake park⁩\": 17:00 17:45 Lerato Dlamini ⁨Zoo Lake park⁩ ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added. On a 1280 px screen the day’s rows follow the week strip without the Today button of a phone, so this is the row’s own line.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-12-hour",
+    "key": "",
+    "before": "- button \"7:00 am to 8:00 am, ليلى حسن, Thandi Fitness studio\": 7:00 am 8:00 am ليلى حسن Thandi Fitness studio ",
+    "after": "- button \"7:00 am to 8:00 am, ⁨ليلى حسن⁩, ⁨Thandi Fitness studio⁩\": 7:00 am 8:00 am ليلى حسن ⁨Thandi Fitness studio⁩ ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added. On a 1280 px screen the day’s rows follow the week strip without the Today button of a phone, so this is the row’s own line.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-12-hour",
+    "key": "",
+    "before": "- button \"1:00 pm to 1:30 pm, Admin, 30 min\": 1:00 pm 1:30 pm Admin 30 min ",
+    "after": "- button \"1:00 pm to 1:30 pm, ⁨Admin⁩, ⁨30 min⁩\": 1:00 pm 1:30 pm Admin ⁨30 min⁩ ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added. On a 1280 px screen the day’s rows follow the week strip without the Today button of a phone, so this is the row’s own line.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
     "screen": "calendar-to-mark",
     "key": "",
     "before": "the day and time cut short at 360 px",

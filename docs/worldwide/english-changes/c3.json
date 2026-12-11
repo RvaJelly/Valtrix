@@ -3073,7 +3073,7 @@
     "screen": "records-client-leave-both",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -3082,7 +3082,7 @@
     "screen": "records-client-leave-both",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -3091,7 +3091,7 @@
     "screen": "records-client-leave-both",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -3100,7 +3100,7 @@
     "screen": "records-client-leave-both",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -3676,7 +3676,7 @@
     "screen": "records-client-leave-reply",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -3685,7 +3685,7 @@
     "screen": "records-client-leave-reply",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -3694,7 +3694,7 @@
     "screen": "records-client-leave-reply",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -3703,7 +3703,7 @@
     "screen": "records-client-leave-reply",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -14656,7 +14656,7 @@
     "screen": "records-progress",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -14665,7 +14665,7 @@
     "screen": "records-progress",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -14674,7 +14674,7 @@
     "screen": "records-progress",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -14683,7 +14683,7 @@
     "screen": "records-progress",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15043,7 +15043,7 @@
     "screen": "records-progress-bests",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15052,7 +15052,7 @@
     "screen": "records-progress-bests",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15061,7 +15061,7 @@
     "screen": "records-progress-bests",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15070,7 +15070,7 @@
     "screen": "records-progress-bests",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15394,7 +15394,7 @@
     "screen": "records-progress-check-ins",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15403,7 +15403,7 @@
     "screen": "records-progress-check-ins",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15412,7 +15412,7 @@
     "screen": "records-progress-check-ins",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15421,7 +15421,7 @@
     "screen": "records-progress-check-ins",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15898,7 +15898,7 @@
     "screen": "records-progress-focus",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15907,7 +15907,7 @@
     "screen": "records-progress-focus",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15916,7 +15916,7 @@
     "screen": "records-progress-focus",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -15925,7 +15925,7 @@
     "screen": "records-progress-focus",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -16267,7 +16267,7 @@
     "screen": "records-progress-more",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -16276,7 +16276,7 @@
     "screen": "records-progress-more",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -16285,7 +16285,7 @@
     "screen": "records-progress-more",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -16294,7 +16294,7 @@
     "screen": "records-progress-more",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -16627,7 +16627,7 @@
     "screen": "records-progress-more-failed",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -16636,7 +16636,7 @@
     "screen": "records-progress-more-failed",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -16645,7 +16645,7 @@
     "screen": "records-progress-more-failed",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -16654,7 +16654,7 @@
     "screen": "records-progress-more-failed",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17086,7 +17086,7 @@
     "screen": "records-progress-photo",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17095,7 +17095,7 @@
     "screen": "records-progress-photo",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17104,7 +17104,7 @@
     "screen": "records-progress-photo",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17113,7 +17113,7 @@
     "screen": "records-progress-photo",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17446,7 +17446,7 @@
     "screen": "records-progress-photo-failed",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17455,7 +17455,7 @@
     "screen": "records-progress-photo-failed",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17464,7 +17464,7 @@
     "screen": "records-progress-photo-failed",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17473,7 +17473,7 @@
     "screen": "records-progress-photo-failed",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17797,7 +17797,7 @@
     "screen": "records-progress-photos",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17806,7 +17806,7 @@
     "screen": "records-progress-photos",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17815,7 +17815,7 @@
     "screen": "records-progress-photos",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -17824,7 +17824,7 @@
     "screen": "records-progress-photos",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18139,7 +18139,7 @@
     "screen": "records-progress-pounds",
     "key": "coach.records.progress.weightChange",
     "before": "−4 lb in 30 days",
-    "after": "⁨−4 lb⁩ in 30 days",
+    "after": "⁨−4 lb⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18148,7 +18148,7 @@
     "screen": "records-progress-pounds",
     "key": "coach.records.progress.measureChange",
     "before": "−1.18 in",
-    "after": "⁨−1.18 in⁩",
+    "after": "⁨−1.18 in⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18157,7 +18157,7 @@
     "screen": "records-progress-pounds",
     "key": "coach.records.progress.measureChange",
     "before": "−0.59 in",
-    "after": "⁨−0.59 in⁩",
+    "after": "⁨−0.59 in⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18166,7 +18166,7 @@
     "screen": "records-progress-pounds",
     "key": "coach.records.progress.measureChange",
     "before": "+0.2 in",
-    "after": "⁨+0.2 in⁩",
+    "after": "⁨+0.2 in⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18490,7 +18490,7 @@
     "screen": "records-progress-replied",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18499,7 +18499,7 @@
     "screen": "records-progress-replied",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18508,7 +18508,7 @@
     "screen": "records-progress-replied",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18517,7 +18517,7 @@
     "screen": "records-progress-replied",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18841,7 +18841,7 @@
     "screen": "records-progress-reply-edit",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18850,7 +18850,7 @@
     "screen": "records-progress-reply-edit",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18859,7 +18859,7 @@
     "screen": "records-progress-reply-edit",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -18868,7 +18868,7 @@
     "screen": "records-progress-reply-edit",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19192,7 +19192,7 @@
     "screen": "records-progress-reply-empty",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19201,7 +19201,7 @@
     "screen": "records-progress-reply-empty",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19210,7 +19210,7 @@
     "screen": "records-progress-reply-empty",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19219,7 +19219,7 @@
     "screen": "records-progress-reply-empty",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19543,7 +19543,7 @@
     "screen": "records-progress-reply-offline",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19552,7 +19552,7 @@
     "screen": "records-progress-reply-offline",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19561,7 +19561,7 @@
     "screen": "records-progress-reply-offline",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19570,7 +19570,7 @@
     "screen": "records-progress-reply-offline",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19894,7 +19894,7 @@
     "screen": "records-progress-reply-refused",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19903,7 +19903,7 @@
     "screen": "records-progress-reply-refused",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19912,7 +19912,7 @@
     "screen": "records-progress-reply-refused",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -19921,7 +19921,7 @@
     "screen": "records-progress-reply-refused",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -20290,7 +20290,7 @@
     "screen": "records-progress-sets",
     "key": "coach.records.progress.weightChange",
     "before": "−1.8 kg in 30 days",
-    "after": "⁨−1.8 kg⁩ in 30 days",
+    "after": "⁨−1.8 kg⁩ in 30 days",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -20299,7 +20299,7 @@
     "screen": "records-progress-sets",
     "key": "coach.records.progress.measureChange",
     "before": "−3 cm",
-    "after": "⁨−3 cm⁩",
+    "after": "⁨−3 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -20308,7 +20308,7 @@
     "screen": "records-progress-sets",
     "key": "coach.records.progress.measureChange",
     "before": "−1.5 cm",
-    "after": "⁨−1.5 cm⁩",
+    "after": "⁨−1.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
@@ -20317,7 +20317,7 @@
     "screen": "records-progress-sets",
     "key": "coach.records.progress.measureChange",
     "before": "+0.5 cm",
-    "after": "⁨+0.5 cm⁩",
+    "after": "⁨+0.5 cm⁩",
     "why": "The text on screen: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.measureChange (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },

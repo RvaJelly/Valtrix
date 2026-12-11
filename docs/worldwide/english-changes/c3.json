@@ -3278,6 +3278,15 @@
   {
     "app": "coach",
     "screen": "records-client-leave-both",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-leave-both",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -3858,6 +3867,15 @@
     "before": "\"Body weight from 81 kg on 12 Oct to 78.4 kg on 16 Nov\"",
     "after": "\"Body weight from ⁨81 kg⁩ on 12 Oct to ⁨78.4 kg⁩ on 16 Nov\"",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightSpoken (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-leave-reply",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
   {
@@ -14834,6 +14852,15 @@
   {
     "app": "coach",
     "screen": "records-progress",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -15212,6 +15239,15 @@
   {
     "app": "coach",
     "screen": "records-progress-bests",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-bests",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -15549,6 +15585,15 @@
     "before": "\"Body weight from 81 kg on 12 Oct to 78.4 kg on 16 Nov\"",
     "after": "\"Body weight from ⁨81 kg⁩ on 12 Oct to ⁨78.4 kg⁩ on 16 Nov\"",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightSpoken (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-check-ins",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
   {
@@ -16049,6 +16094,15 @@
   {
     "app": "coach",
     "screen": "records-progress-focus",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-focus",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -16418,6 +16472,15 @@
   {
     "app": "coach",
     "screen": "records-progress-more",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-more",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -16755,6 +16818,15 @@
     "before": "\"Body weight from 81 kg on 12 Oct to 78.4 kg on 16 Nov\"",
     "after": "\"Body weight from ⁨81 kg⁩ on 12 Oct to ⁨78.4 kg⁩ on 16 Nov\"",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightSpoken (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-more-failed",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
   {
@@ -17210,6 +17282,15 @@
   {
     "app": "coach",
     "screen": "records-progress-photo",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-photo",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -17561,6 +17642,15 @@
   {
     "app": "coach",
     "screen": "records-progress-photo-failed",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-photo-failed",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -17903,6 +17993,15 @@
   {
     "app": "coach",
     "screen": "records-progress-photos",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-photos",
     "key": "coach.records.habits.rowSpoken, coach.records.habits.onTarget",
     "before": "- 'img \"Water, last 7 days: on target 2 of 7 days, average 2.1 litres\"': Water On target 2 of 7 days  Tue Wed Thu  Fri Sat Sun Mon Avg 2.1 L · target 3 L",
     "after": "- 'img \"Water, last 7 days: on target 2 of 7 days, average ⁨2.1 litres⁩\"': Water On target 2 of 7 days  Tue Wed Thu  Fri Sat Sun Mon Avg ⁨2.1 L⁩ · target ⁨3 L⁩",
@@ -18231,6 +18330,15 @@
     "before": "\"Body weight from 178.57 lb on 12 Oct to 172.84 lb on 16 Nov\"",
     "after": "\"Body weight from ⁨178.57 lb⁩ on 12 Oct to ⁨172.84 lb⁩ on 16 Nov\"",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightSpoken (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-pounds",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 32.28 in to 31.1 in\"",
+    "after": "\"Waist from ⁨32.28 in⁩ to ⁨31.1 in⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
   {
@@ -18578,6 +18686,15 @@
   {
     "app": "coach",
     "screen": "records-progress-replied",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-replied",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -18920,6 +19037,15 @@
   {
     "app": "coach",
     "screen": "records-progress-reply-edit",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-reply-edit",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -19262,6 +19388,15 @@
   {
     "app": "coach",
     "screen": "records-progress-reply-empty",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-reply-empty",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -19604,6 +19739,15 @@
   {
     "app": "coach",
     "screen": "records-progress-reply-offline",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-reply-offline",
     "key": "coach.records.progress.showAllPhotos",
     "before": "\"Show all of Naledi’s photos\"",
     "after": "\"Show all of ⁨Naledi⁩’s photos\"",
@@ -19941,6 +20085,15 @@
     "before": "\"Body weight from 81 kg on 12 Oct to 78.4 kg on 16 Nov\"",
     "after": "\"Body weight from ⁨81 kg⁩ on 12 Oct to ⁨78.4 kg⁩ on 16 Nov\"",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightSpoken (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-reply-refused",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
   {
@@ -20337,6 +20490,15 @@
     "before": "\"Body weight from 81 kg on 12 Oct to 78.4 kg on 16 Nov\"",
     "after": "\"Body weight from ⁨81 kg⁩ on 12 Oct to ⁨78.4 kg⁩ on 16 Nov\"",
     "why": "What a screen reader says: the same words. Only the invisible marks are added around the text arguments of coach.records.progress.weightSpoken (FSI U+2068, or LRI U+2066 for a phone number, and PDI U+2069, DESIGN 1.7).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-progress-sets",
+    "key": "coach.records.progress.measureChart",
+    "before": "\"Waist from 82 cm to 79 cm\"",
+    "after": "\"Waist from ⁨82 cm⁩ to ⁨79 cm⁩\"",
+    "why": "What a screen reader says for the measurements chart: the same words. The first and the latest value carry their unit from CLDR’s unit pattern for the format locale (DESIGN 4.4) as text arguments of coach.records.progress.measureChart, so the invisible marks are added around each (FSI U+2068 and PDI U+2069, DESIGN 1.7).",
     "kind": "change"
   },
   {

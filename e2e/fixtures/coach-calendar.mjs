@@ -254,7 +254,8 @@ export async function expectShown(page, testId, english = null) {
 
 // The n-th day of the Calendar's week strip (0 is the strip's first day).
 export async function pressDay(page, n) {
-  const tab = page.locator('[role="tablist"] [role="tab"]').nth(n);
+  // The week strip's own tabs: on a wide screen the tab bar, a tablist too, comes before it in the page.
+  const tab = page.locator('[data-testid="calendar-week"] [role="tab"]').nth(n);
   if (await shows(tab)) await tab.click();
   else await complain(page, `calendar: no day ${n} in the week strip`);
 }

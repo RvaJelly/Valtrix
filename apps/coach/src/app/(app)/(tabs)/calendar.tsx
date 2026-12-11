@@ -254,7 +254,7 @@ export default function CalendarScreen() {
             />
           </View>
 
-          <View style={styles.week} accessibilityRole="tablist">
+          <View style={styles.week} accessibilityRole="tablist" testID="calendar-week">
             {days.map((d) => {
               const on = sameDay(d, selected);
               const dayIsToday = sameDay(d, today);

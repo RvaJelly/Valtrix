@@ -252,12 +252,20 @@ export async function expectShown(page, testId, english = null) {
   if (!(await shows(target(page, testId, english)))) await complain(page, `calendar: ${testId} never showed`);
 }
 
-// The n-th day of the Calendar's week strip (0 is the strip's first day).
+// The n-th day of the Calendar's week strip (0 is the strip's first day). The strip is the tablist of seven tabs: on a
+// wide screen the tab bar, a tablist too, comes before it in the page, and the English diff's base build has no test
+// id on the strip (calendar-week), so the count tells them apart on both builds.
 export async function pressDay(page, n) {
-  // The week strip's own tabs: on a wide screen the tab bar, a tablist too, comes before it in the page.
-  const tab = page.locator('[data-testid="calendar-week"] [role="tab"]').nth(n);
-  if (await shows(tab)) await tab.click();
-  else await complain(page, `calendar: no day ${n} in the week strip`);
+  const lists = page.locator('[role="tablist"]');
+  for (let i = 0, count = await lists.count(); i < count; i += 1) {
+    const tabs = lists.nth(i).locator('[role="tab"]');
+    if ((await tabs.count()) !== 7) continue;
+    const tab = tabs.nth(n);
+    if (await shows(tab)) await tab.click();
+    else await complain(page, `calendar: no day ${n} in the week strip`);
+    return;
+  }
+  await complain(page, 'calendar: no week strip of seven days');
 }
 
 // A start time in the booking form, by its label: the time as the person reads it, which is the stored time in the

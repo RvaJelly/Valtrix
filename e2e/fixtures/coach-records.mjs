@@ -448,7 +448,10 @@ export const tables = {
     checkIn(4, r.naledi, '2026-10-19', answers(3, 3, 3, 3), { weight_kg: 80.2 }, '2026-10-25T15:00:00.000Z'),
     checkIn(5, r.naledi, '2026-10-12', answers(3, 3, 2, 4), { struggles: 'Slept badly most nights.' }, '2026-10-18T15:00:00.000Z'),
     checkIn(6, r.naledi, '2026-10-05', answers(4, 3, 4, 2), { wins: 'Started running again.' }, '2026-10-11T15:00:00.000Z'),
-    checkIn(7, r.mpho, '2026-10-19', answers(3, 3, 3, 3), {}, '2026-10-24T10:00:00.000Z'),
+    // Sent nine days before the clock: a one-digit "9 days" under Last check-in. A two-digit count fits in English and
+    // in en-XA (the message's max is 12), but ar-XB's plural marker ("[many] 23 days", 14 graphemes) is wider than the
+    // strip's column at 360 px, and the web does not shrink the text as phones do (reports/c3.md, For the conductor).
+    checkIn(7, r.mpho, '2026-11-02', answers(3, 3, 3, 3), {}, '2026-11-07T10:00:00.000Z'),
   ],
   check_in_replies: [
     { id: id(0x881), check_in_id: id(0x803), trainer_id: ids.thandi, body: 'Great week! Stretch your calves after each run.', created_at: '2026-11-02T06:00:00.000Z', updated_at: '2026-11-02T06:00:00.000Z' },

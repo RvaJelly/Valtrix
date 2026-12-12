@@ -416,18 +416,18 @@
   },
   "repeat.until.none": {
     "text": "No end date",
-    "note": "A choice for when a repeat booking ends, and what shows beside “Until” when it has none: it goes on, booked 12 weeks ahead.",
-    "fit": "chip"
+    "note": "A row of the choices for when a repeat booking ends, and what shows beside “Until” when it has none: it goes on, booked 12 weeks ahead.",
+    "fit": "row"
   },
   "repeat.until.weeks": {
     "text": "{count, plural, one {# week} other {# weeks}}",
-    "note": "A choice for when a repeat booking ends: after this many weeks, counted from its first session.",
-    "fit": "chip"
+    "note": "A row of the choices for when a repeat booking ends: after this many weeks, counted from its first session.",
+    "fit": "row"
   },
   "repeat.until.pick": {
     "text": "Pick a day",
-    "note": "A choice for when a repeat booking ends: opens a calendar to pick its last day.",
-    "fit": "chip"
+    "note": "A row of the choices for when a repeat booking ends: opens a calendar to pick its last day.",
+    "fit": "row"
   },
   "repeat.until.explain": {
     "text": "Weeks count from the first session. With no end date, Voltrix keeps booking {weeks, plural, one {# week} other {# weeks}} ahead.",

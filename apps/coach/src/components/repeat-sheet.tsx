@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { Chips } from '@/components/chips';
 import { DayPickSheet } from '@/components/day-pick-sheet';
 import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
@@ -12,6 +11,7 @@ import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { dayMonth } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
+import { Ionicons } from '@/lib/ionicons';
 import { refreshReminders } from '@/lib/reminders';
 import { clockTime, untilDay, untilOptions, weekdayCode } from '@/lib/repeat-rules';
 import { removeSessions, setRepeatEnd, type Repeat } from '@/lib/repeats';
@@ -21,6 +21,48 @@ import { addDaysKey, dayFromKey, zonedParts } from '@/lib/zones';
 // A repeat's last day as a message's arguments: { end: 'until', last } or { end: 'none' } (no end date).
 export function repeatEndArgs(r: Pick<Repeat, 'ends_on'>): { end: 'until' | 'none'; last: Date } {
   return r.ends_on ? { end: 'until', last: dayFromKey(r.ends_on) } : { end: 'none', last: new Date(0) };
+}
+
+// The choices for when a repeat ends (untilOptions, lib/repeat-rules.ts), one row each, a mark on the chosen one. Rows
+// rather than chips in a wrapping row: a row's place does not depend on how long the other labels are, so the sheet
+// is laid out the same in every language, and its mirror image right to left (design-worldwide 5, 12.1).
+export function UntilRows({
+  options,
+  value,
+  onChange,
+  testIDPrefix,
+}: {
+  options: Record<string, string>;
+  value: string | null;
+  onChange: (value: string) => void;
+  // Each row's test id is this followed by its key.
+  testIDPrefix: string;
+}) {
+  const keys = Object.keys(options);
+  return (
+    <Group style={{ backgroundColor: Colors.tint }}>
+      {keys.map((key, i) => {
+        const chosen = key === value;
+        return (
+          <ListRow
+            key={key}
+            title={options[key]}
+            titleLines={0}
+            trailing={chosen ? <Ionicons name="checkmark" size={20} color={Colors.text} /> : null}
+            chevron={false}
+            compact
+            onPress={() => {
+              if (!chosen) haptic.select();
+              onChange(key);
+            }}
+            accessibilityState={{ selected: chosen }}
+            testID={`${testIDPrefix}${key}`}
+            last={i === keys.length - 1}
+          />
+        );
+      })}
+    </Group>
+  );
 }
 
 // A repeat booking from one of its sessions: change this and later ones, when it ends, or stop it.
@@ -170,13 +212,7 @@ export function RepeatSheet({
           <Text variant="label" tone="secondary">
             {t('coach.calendar.repeat.until.title')}
           </Text>
-          <Chips
-            options={untilOptions(r.ends_on)}
-            value={untilKey}
-            onChange={chooseUntil}
-            wrap
-            testIDPrefix="repeat-until-"
-          />
+          <UntilRows options={untilOptions(r.ends_on)} value={untilKey} onChange={chooseUntil} testIDPrefix="repeat-until-" />
           <Text variant="footnote" tone="secondary">
             {t('coach.calendar.repeat.until.explain', { weeks: 12 })}
           </Text>

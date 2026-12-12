@@ -16,6 +16,7 @@ import { Chips } from '@/components/chips';
 import { DayPickSheet } from '@/components/day-pick-sheet';
 import { logicalScroll, logicalStart, scrollToStart, useRTL } from '@/components/dir';
 import { PriceField } from '@/components/price-field';
+import { UntilRows } from '@/components/repeat-sheet';
 import { Sheet } from '@/components/sheet';
 import { StickyFooter } from '@/components/sticky-footer';
 import {
@@ -829,16 +830,14 @@ export function SessionForm({
   const untilSheets = repeatable ? (
     <>
       <Sheet visible={untilOpen} onClose={() => setUntilOpen(false)} title={t('coach.calendar.repeat.until.title')}>
-        <Chips
+        <UntilRows
           options={untilOptions()}
           value={untilChoice}
           onChange={(v) => {
-            if (!v) return;
             setUntilChoice(v);
             setUntilOpen(false);
             if (v === 'pick') setPickingUntil(true);
           }}
-          wrap
           testIDPrefix="until-"
         />
         <Text variant="footnote" tone="secondary">

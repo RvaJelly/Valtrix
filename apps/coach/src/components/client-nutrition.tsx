@@ -66,9 +66,10 @@ function draftFrom(plan: NutritionPlan | null): Draft {
     protein: text(plan?.protein_g ?? null),
     carbs: text(plan?.carbs_g ?? null),
     fat: text(plan?.fat_g ?? null),
-    // A new plan starts with the usual meals to fill in, named in the language on screen and saved as they read.
+    // A new plan starts with the usual meals to fill in, named in the language on screen and saved as they read. A
+    // meal saved unnamed ("Meal 2") reads in the language on screen too (storedMealName saves it back as it was).
     meals: plan
-      ? plan.meals.map((m) => ({ name: m.name, food: m.food ?? '' }))
+      ? plan.meals.map((m) => ({ name: mealName(m.name), food: m.food ?? '' }))
       : MEALS.map((m) => ({ name: m.label, food: '' })),
     notes: plan?.notes ?? '',
   };
@@ -146,7 +147,7 @@ export function ClientNutrition({
     }
     const meals = draft.meals
       .map((m, i) => ({
-        name: (m.name.trim() || unnamedMeal(i + 1)).slice(0, 100),
+        name: storedMealName(m.name, i + 1).slice(0, 100),
         food: m.food.trim().slice(0, 1000),
       }))
       .filter((m) => m.food);
@@ -615,6 +616,16 @@ const KCAL = { min: 500, max: 10000 };
 // language (lib/food.ts mealName, design-worldwide 7.7).
 function unnamedMeal(n: number): string {
   return `Meal ${n}`; // i18n-ignore: stored in English, shown by mealName()
+}
+
+// What a meal's name field saves: the words as typed; "Meal N" for a field left empty, or one the trainer left reading
+// as an unnamed meal does in their language (the field shows a stored "Meal N" through mealName, so the trainer never
+// reads English in another language, and saving it unchanged keeps the English the client's app translates).
+function storedMealName(typed: string, position: number): string {
+  const name = typed.trim();
+  if (!name) return unnamedMeal(position);
+  for (let n = 1; n <= MAX_MEALS; n += 1) if (name === mealName(unnamedMeal(n))) return unnamedMeal(n);
+  return name;
 }
 
 // Grams of a plan's protein, carbs or fat; a dash when not set.

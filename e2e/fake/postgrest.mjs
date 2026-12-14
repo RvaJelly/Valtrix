@@ -690,7 +690,11 @@ export function createRest({ db, rpc, hooks = {} }) {
       return answerRows(req, result);
     }
     const body = wantsObject(req.headers) && Array.isArray(result) ? result[0] : result;
-    return { status: 200, headers: {}, body: method === 'HEAD' ? undefined : stripNulls(req.headers, body) };
+    if (method === 'HEAD') return { status: 200, headers: {}, body: undefined };
+    // A function that answers one value of text or uuid (answer_booking's session id): PostgREST writes it as JSON
+    // ("..."), where the server would send a string body as it is.
+    if (typeof body === 'string') return { status: 200, headers: { 'content-type': 'application/json; charset=utf-8' }, body: JSON.stringify(body) };
+    return { status: 200, headers: {}, body: stripNulls(req.headers, body) };
   }
 
   return { handle, engine };

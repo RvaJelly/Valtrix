@@ -1,0 +1,807 @@
+{
+  "greeting": {
+    "text": "{time, select, morning {{who, select, named {Good morning, {name}} other {Good morning}}} afternoon {{who, select, named {Good afternoon, {name}} other {Good afternoon}}} other {{who, select, named {Good evening, {name}} other {Good evening}}}}",
+    "args": { "time": { "code": ["morning", "afternoon", "evening"] }, "who": { "code": ["named", "unknown"] }, "name": "name" },
+    "note": "The big title at the top of Home, by the time of day: {time} is morning before noon, afternoon before 18:00, evening after. {who} is named when the trainer's first name is known ({name}), as in “Good morning, Sam”. Drawn in capitals.",
+    "fit": "header"
+  },
+  "settings": {
+    "text": "{@shared.notify.label.settings}",
+    "note": "What screen readers say for the gear button at the top of Home, which opens Settings: the same word as the page's title.",
+    "fit": "button"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "Button on a red notice on Home, Needs you, Updates and Requests when the page could not load: loads it again.",
+    "fit": "button"
+  },
+  "loading": {
+    "text": "Loading",
+    "note": "What screen readers say for the grey placeholder rows on Home while it loads.",
+    "fit": "chip"
+  },
+  "shortcut.client": {
+    "text": "Client",
+    "note": "One word under a round icon in the row of five shortcuts on Home: adds a client. Screen readers say the page's name instead (coach.frame.title.newClient).",
+    "fit": "chip"
+  },
+  "shortcut.session": {
+    "text": "Session",
+    "note": "One word under a round icon in the row of five shortcuts on Home: books a session. Screen readers say the page's name instead (coach.frame.title.bookSession).",
+    "fit": "chip"
+  },
+  "shortcut.workout": {
+    "text": "Workout",
+    "note": "One word under a round icon in the row of five shortcuts on Home: makes a workout. Screen readers say the page's name instead (coach.frame.title.newWorkout).",
+    "fit": "chip"
+  },
+  "shortcut.library": {
+    "text": "Library",
+    "note": "One word under a round icon in the row of five shortcuts on Home: opens the exercise library. Screen readers say the page's name instead (coach.frame.title.exercises).",
+    "fit": "chip"
+  },
+  "shortcut.reels": {
+    "text": "{@coach.frame.tab.reels}",
+    "note": "One word under a round icon in the row of five shortcuts on Home: opens the Reels tab, whose name it repeats.",
+    "fit": "chip"
+  },
+  "shortcut.clientSpoken": {
+    "text": "{@coach.frame.title.newClient}",
+    "note": "What screen readers say for the “Client” shortcut on Home: the name of the page it opens.",
+    "fit": "button"
+  },
+  "shortcut.sessionSpoken": {
+    "text": "{@coach.frame.title.bookSession}",
+    "note": "What screen readers say for the “Session” shortcut on Home: the name of the page it opens.",
+    "fit": "button"
+  },
+  "shortcut.workoutSpoken": {
+    "text": "{@coach.frame.title.newWorkout}",
+    "note": "What screen readers say for the “Workout” shortcut on Home: the name of the page it opens.",
+    "fit": "button"
+  },
+  "shortcut.librarySpoken": {
+    "text": "{@coach.frame.title.exercises}",
+    "note": "What screen readers say for the “Library” shortcut on Home: the name of the page it opens.",
+    "fit": "button"
+  },
+  "requests.title": {
+    "text": "{@coach.frame.title.requests}",
+    "note": "Heading of the Requests section on Home (times clients asked for, people asking to train): the same word as the Requests page's title.",
+    "fit": "row"
+  },
+  "requests.seeAll": {
+    "text": "See all",
+    "note": "Button beside the Requests heading on Home when more requests wait than Home shows: opens the Requests page.",
+    "fit": "button"
+  },
+  "requests.seeAllSpoken": {
+    "text": "See all {count, plural, one {# request} other {# requests}}",
+    "note": "What screen readers say for the “See all” button beside the Requests heading on Home: how many requests wait in all.",
+    "fit": "button"
+  },
+  "today.title": {
+    "text": "Today",
+    "note": "Heading of the section on Home with today's sessions.",
+    "fit": "row"
+  },
+  "today.calendar": {
+    "text": "{@coach.frame.tab.calendar}",
+    "note": "Button beside the “Today” heading on Home: opens the Calendar tab, whose name it repeats.",
+    "fit": "button"
+  },
+  "today.refreshFailed": {
+    "text": "Couldn’t refresh your day.",
+    "note": "Red notice on Home when today's sessions and numbers could not be loaded again; what was shown stays.",
+    "fit": "body"
+  },
+  "today.loadFailed": {
+    "text": "Your day couldn’t be loaded.",
+    "note": "Red notice on Home when today's sessions and numbers could not be loaded the first time.",
+    "fit": "body"
+  },
+  "today.empty.title": {
+    "text": "Nothing booked today",
+    "note": "A row in the Today section of Home when no session is booked today.",
+    "fit": "row"
+  },
+  "today.empty.message": {
+    "text": "Today’s sessions show here.",
+    "note": "Under “Nothing booked today” on Home.",
+    "fit": "body"
+  },
+  "today.empty.book": {
+    "text": "Book",
+    "note": "Small button beside “Nothing booked today” on Home: opens the booking form for today.",
+    "fit": "button"
+  },
+  "today.toMark": {
+    "text": "{count, plural, one {# session to mark} other {# sessions to mark}}",
+    "note": "A row in the Today section of Home: sessions that have ended and are still marked as booked; whose they are is written under it. Opens the sheet where the trainer marks what happened.",
+    "fit": "row"
+  },
+  "updates.title": {
+    "text": "{@coach.frame.title.updates}",
+    "note": "Heading of the Updates section on Home (what clients did in the Voltrix app): the same word as the Updates page's title.",
+    "fit": "row"
+  },
+  "updates.clear": {
+    "text": "Clear",
+    "note": "Button beside the Updates heading on Home: marks every update as seen, so the section goes.",
+    "fit": "button"
+  },
+  "updates.clearSpoken": {
+    "text": "Clear the updates",
+    "note": "What screen readers say for the “Clear” button beside the Updates heading on Home.",
+    "fit": "button"
+  },
+  "updates.more": {
+    "text": "{count, plural, one {# more update} other {# more updates}}",
+    "note": "The last row of the Updates section on Home, when there are more unseen updates than the three it shows: opens the Updates page.",
+    "fit": "row"
+  },
+  "updates.clearFailed": {
+    "text": "Couldn’t clear the updates. Try again.",
+    "note": "A short message at the bottom of the screen when “Clear” on Home's Updates section failed; the updates come back.",
+    "fit": "body"
+  },
+  "needs.title": {
+    "text": "{@coach.frame.title.needsYou}",
+    "note": "Heading of the Needs you section on Home (clients with something for the trainer to do): the same words as the Needs you page's title.",
+    "fit": "row"
+  },
+  "needs.seeAll": {
+    "text": "See all",
+    "note": "Button beside the Needs you heading on Home when more clients need the trainer than Home shows: opens the Needs you page.",
+    "fit": "button"
+  },
+  "needs.seeAllSpoken": {
+    "text": "See all {count, plural, one {# client who needs you} other {# clients who need you}}",
+    "note": "What screen readers say for the “See all” button beside the Needs you heading on Home: how many clients need the trainer in all.",
+    "fit": "button"
+  },
+  "needs.empty.title": {
+    "text": "Everyone’s on track",
+    "note": "Shown in the Needs you section of Home, and on the Needs you page, when no client needs anything from the trainer.",
+    "fit": "row"
+  },
+  "needs.empty.message": {
+    "text": "Check-ins to answer, health forms, packs running out, money owed and open invites show here.",
+    "note": "Under “Everyone’s on track” on Home and on the Needs you page: what the list is for.",
+    "fit": "body"
+  },
+  "start.title": {
+    "text": "Get started",
+    "note": "Heading of the checklist a new trainer with no clients sees on Home.",
+    "fit": "row"
+  },
+  "start.addClient": {
+    "text": "Add your first client",
+    "note": "A step of the “Get started” checklist on Home.",
+    "fit": "row"
+  },
+  "start.buildWorkout": {
+    "text": "Build a workout",
+    "note": "A step of the “Get started” checklist on Home.",
+    "fit": "row"
+  },
+  "start.finishProfile": {
+    "text": "Finish your profile",
+    "note": "A step of the “Get started” checklist on Home: add a photo and specialties.",
+    "fit": "row"
+  },
+  "start.setPrice": {
+    "text": "Set your session price",
+    "note": "A step of the “Get started” checklist on Home.",
+    "fit": "row"
+  },
+  "start.bookSession": {
+    "text": "{@coach.frame.title.bookSession}",
+    "note": "A step of the “Get started” checklist on Home: the same words as the booking form's title.",
+    "fit": "row"
+  },
+  "start.spoken": {
+    "text": "{step, select, addClient {{@coach.home.start.addClient}} buildWorkout {{@coach.home.start.buildWorkout}} finishProfile {{@coach.home.start.finishProfile}} setPrice {{@coach.home.start.setPrice}} other {{@coach.home.start.bookSession}}}{done, select, yes {, done} other {}}",
+    "args": { "step": { "code": ["addClient", "buildWorkout", "finishProfile", "setPrice", "bookSession"] }, "done": { "code": ["yes", "no"] } },
+    "note": "What screen readers say for a step of the “Get started” checklist on Home: the step's words, then “, done” once it is ticked ({done} is yes or no).",
+    "fit": "row"
+  },
+  "stats.activeClients": {
+    "text": "Active clients",
+    "note": "Label under a number in the row of numbers on Home: how many clients the trainer coaches now.",
+    "fit": "chip"
+  },
+  "stats.thisWeek": {
+    "text": "This week",
+    "note": "Label under a number in the row of numbers on Home: sessions booked from Monday to Sunday.",
+    "fit": "chip"
+  },
+  "stats.thisWeekSpoken": {
+    "text": "{count, plural, one {# session this week} other {# sessions this week}}",
+    "note": "What screen readers say for the “This week” number on Home.",
+    "fit": "row"
+  },
+  "stats.earned": {
+    "text": "Earned this week",
+    "note": "Label under an amount in the row of numbers on Home: what the week's done sessions earned.",
+    "fit": "chip"
+  },
+  "stats.earnedSpoken": {
+    "text": "{money} earned this week",
+    "args": { "money": "text" },
+    "note": "What screen readers say for the “Earned this week” amount on Home. {money} is the amount with its currency's name, as a screen reader says it (“1 250 South African rand”), put into words elsewhere.",
+    "fit": "row"
+  },
+  "stats.earnedUnknown": {
+    "text": "Earned this week couldn’t be loaded",
+    "note": "What screen readers say for the “Earned this week” number on Home while it shows a dash because the week's money could not be loaded.",
+    "fit": "row"
+  },
+  "stats.workouts": {
+    "text": "Workouts",
+    "note": "Label under a number in the row of numbers on Home: how many workouts the trainer has built.",
+    "fit": "chip"
+  },
+  "money.refreshFailed": {
+    "text": "Couldn’t refresh this week’s money.",
+    "note": "Red notice under the row of numbers on Home when the week's earnings could not be loaded again; the amount shown stays.",
+    "fit": "body"
+  },
+  "money.loadFailed": {
+    "text": "Couldn’t load this week’s money.",
+    "note": "Red notice under the row of numbers on Home when the week's earnings could not be loaded the first time; a dash shows in their place.",
+    "fit": "body"
+  },
+  "account.title": {
+    "text": "Account",
+    "note": "Heading of the section at the bottom of Home with things to finish on the trainer's account: a price, a profile photo, the free trial.",
+    "fit": "row"
+  },
+  "account.price.title": {
+    "text": "Set your session price",
+    "note": "A row in the Account section of Home, shown until the trainer sets a usual price. Opens Settings, Sessions and prices.",
+    "fit": "row"
+  },
+  "account.price.subtitle": {
+    "text": "See what you earn each week",
+    "note": "Under “Set your session price” on Home: why to set one.",
+    "fit": "row"
+  },
+  "account.profile.title": {
+    "text": "Finish your profile",
+    "note": "A row in the Account section of Home, shown until the trainer has a photo and specialties. Opens their profile.",
+    "fit": "row"
+  },
+  "account.profile.subtitle": {
+    "text": "Photo and specialties for your clients",
+    "note": "Under “Finish your profile” on Home: what is missing.",
+    "fit": "row"
+  },
+  "account.trial.title": {
+    "text": "{build, select, store {{days, plural, =0 {Last free day} one {# free day left} other {# free days left}}} other {{days, plural, =0 {Last day of your free trial} one {# day left in your free trial} other {# days left in your free trial}}}}",
+    "args": { "build": { "code": ["store", "direct"] } },
+    "note": "A row in the Account section of Home while the trainer's free time is running: how many days are left, {days}, with a special line for the last day. {build} is store in the builds from the app stores, which name no trial and say free days instead; direct in the others. Opens Settings.",
+    "fit": "row"
+  },
+  "account.trial.subtitle": {
+    "text": "Free until {date, date, dayMonth}",
+    "note": "Under the free trial row on Home: the day the free time ends, as “Free until 18 October”.",
+    "fit": "row"
+  },
+  "upNext.now": {
+    "text": "Now",
+    "note": "Small label over the big card at the top of Today on Home while that session is on.",
+    "fit": "chip"
+  },
+  "upNext.upNext": {
+    "text": "Up next",
+    "note": "Small label over the big card at the top of Today on Home: the next session today.",
+    "fit": "chip"
+  },
+  "upNext.videoCall": {
+    "text": "Video call",
+    "note": "Where the next session is, under its time on the big card on Home, when it is a video call in the apps rather than a place.",
+    "fit": "row"
+  },
+  "upNext.spoken": {
+    "text": "{state, select, now {Now} other {Up next}}: {name}, {range}{where, select, online {, Video call} place {, {place}} other {}}",
+    "args": { "state": { "code": ["now", "upNext"] }, "name": "text", "range": "text", "where": { "code": ["online", "place", "none"] }, "place": "text" },
+    "note": "What screen readers say for the big card at the top of Today on Home: whether the session is on now or next ({state}), who it is with ({name}: the client's name, or the title the trainer gave the session), its time ({range}, “10:00–11:00”), and where it is ({where}: online for a video call in the apps, place for a place the trainer typed, {place}, none when there is neither).",
+    "fit": "long"
+  },
+  "upNext.hint": {
+    "text": "Opens the session",
+    "note": "What screen readers say the big card at the top of Today on Home does when tapped.",
+    "fit": "row"
+  },
+  "toast.booked": {
+    "text": "{time, select, known {{who, select, named {{first}} other {A client}} booked {at, date, medium} at {at, time, short}} other {{who, select, named {{first}} other {A client}} booked}}",
+    "args": { "time": { "code": ["known", "unknown"] }, "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "note": "A short message at the bottom of Home the moment a client books a session in the Voltrix app, as “Cara booked Mon 12 Oct at 07:00”. {who} is named when the client's first name is known ({first}); {time} is known when the session's time is ({at}), which it always should be.",
+    "fit": "body"
+  },
+  "toast.requested": {
+    "text": "{time, select, known {{who, select, named {{first}} other {A client}} asks for {at, date, medium} at {at, time, short}} other {{who, select, named {{first}} other {A client}} asks for a time}}",
+    "args": { "time": { "code": ["known", "unknown"] }, "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "note": "A short message at the bottom of Home the moment a client asks for a session time in the Voltrix app, as “Cara asks for Mon 12 Oct at 07:00”. {who} is named when the client's first name is known ({first}); {time} is known when the time asked for is ({at}), which it always should be.",
+    "fit": "body"
+  },
+  "toast.cancelled": {
+    "text": "{time, select, known {{who, select, named {{first}} other {A client}} cancelled {at, date, medium} at {at, time, short}} other {{who, select, named {{first}} other {A client}} cancelled a session}}",
+    "args": { "time": { "code": ["known", "unknown"] }, "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "note": "A short message at the bottom of Home the moment a client cancels a session in the Voltrix app, as “Cara cancelled Mon 12 Oct at 07:00”. {who} is named when the client's first name is known ({first}); {time} is known when the session's time is ({at}), which it always should be.",
+    "fit": "body"
+  },
+  "toast.training": {
+    "text": "{who, select, named {{first}} other {A client}} asks to train with you",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "note": "A short message at the bottom of Home the moment someone asks to train with the trainer in the Voltrix app. {who} is named when their first name is known ({first}).",
+    "fit": "body"
+  },
+  "update.booked": {
+    "text": "{time, select, known {{who, select, named {{first}} other {A client}} booked {at, date, medium}, {at, time, short}} other {{who, select, named {{first}} other {A client}} booked a session}}",
+    "args": { "time": { "code": ["known", "unknown"] }, "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "note": "One update on Home and the Updates page: a client booked a session in the Voltrix app, as “Cara booked Mon 12 Oct, 07:00”. {who} is named when the client's first name is known ({first}); {time} is known when the session's time is ({at}), which it always should be. Up to three lines.",
+    "fit": "row"
+  },
+  "update.cancelled": {
+    "text": "{time, select, known {{who, select, named {{first}} other {A client}} cancelled {at, date, medium}, {at, time, short}} other {{who, select, named {{first}} other {A client}} cancelled a session}}",
+    "args": { "time": { "code": ["known", "unknown"] }, "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "note": "One update on Home and the Updates page: a client cancelled a session in the Voltrix app, as “Cara cancelled Mon 12 Oct, 07:00”. {who} is named when the client's first name is known ({first}); {time} is known when the session's time is ({at}), which it always should be. Up to three lines.",
+    "fit": "row"
+  },
+  "update.requested": {
+    "text": "{time, select, known {{who, select, named {{first}} other {A client}} asked for {at, date, medium}, {at, time, short}} other {{who, select, named {{first}} other {A client}} asked for a time}}",
+    "args": { "time": { "code": ["known", "unknown"] }, "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "note": "One update on the Updates page: a client asked for a session time in the Voltrix app, as “Cara asked for Mon 12 Oct, 07:00”. {who} is named when the client's first name is known ({first}); {time} is known when the time asked for is ({at}), which it always should be. Up to three lines.",
+    "fit": "row"
+  },
+  "update.training": {
+    "text": "{who, select, named {{first}} other {A client}} asked to train with you",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "note": "One update on the Updates page: someone asked to train with the trainer in the Voltrix app. {who} is named when their first name is known ({first}).",
+    "fit": "row"
+  },
+  "update.health": {
+    "text": "{change, select, delete {{who, select, named {{first}} other {A client}} removed their health form} update {{who, select, named {{first}} other {A client}} changed their health form} other {{who, select, named {{first}} other {A client}} filled in their health form}}",
+    "args": { "change": { "code": ["delete", "update", "insert"] }, "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "note": "One update on Home and the Updates page: a client filled in their health form in the Voltrix app ({change} is insert), changed it (update) or removed it (delete). {who} is named when the client's first name is known ({first}).",
+    "fit": "row"
+  },
+  "update.other": {
+    "text": "{who, select, named {{first}} other {A client}} has news for you",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "note": "One update on Home and the Updates page of a kind this version of the app doesn't know. {who} is named when the client's first name is known ({first}).",
+    "fit": "row"
+  },
+  "update.pill.doctor": {
+    "text": "Check with a doctor",
+    "note": "A small orange label under a health form update: the client answered yes to a question that needs a doctor's OK before training.",
+    "fit": "chip"
+  },
+  "update.pill.paid": {
+    "text": "Paid already",
+    "note": "A small orange label under a cancelled session update: the session was paid for, so the trainer refunds it or keeps it as credit.",
+    "fit": "chip"
+  },
+  "update.new": {
+    "text": "New",
+    "note": "What screen readers say for the dot at the end of an update the trainer hasn't seen yet.",
+    "fit": "chip"
+  },
+  "update.spoken": {
+    "text": "{fresh, select, yes {New: {line}} other {{line}}}{pill, select, doctor {, check with a doctor} paid {, paid already} other {}}",
+    "args": { "fresh": { "code": ["yes", "no"] }, "line": "text", "pill": { "code": ["doctor", "paid", "none"] } },
+    "note": "What screen readers say for one update: “New: ” first when the trainer hasn't seen it ({fresh} is yes), then the update's line ({line}, put into words elsewhere), then the small label under it when there is one ({pill}: doctor for “Check with a doctor”, paid for “Paid already”, none).",
+    "fit": "long"
+  },
+  "news.refreshFailed": {
+    "text": "Couldn’t refresh your updates.",
+    "note": "Red notice at the top of the Updates page when it could not load again; what was shown stays.",
+    "fit": "body"
+  },
+  "news.loadFailed": {
+    "text": "Your updates couldn’t be loaded.",
+    "note": "Red notice at the top of the Updates page when it could not load the first time.",
+    "fit": "body"
+  },
+  "news.empty.title": {
+    "text": "No updates yet",
+    "note": "Shown on the Updates page when nothing has happened in the last thirty days.",
+    "fit": "row"
+  },
+  "news.empty.message": {
+    "text": "When clients book, cancel, ask for a time or fill in their health form in Voltrix, it shows here.",
+    "note": "Under “No updates yet” on the Updates page. Voltrix is the clients' app.",
+    "fit": "body"
+  },
+  "news.olderFailed": {
+    "text": "Couldn’t load older updates.",
+    "note": "Red notice at the bottom of the Updates page when the next page of older updates could not be loaded.",
+    "fit": "body"
+  },
+  "news.end": {
+    "text": "{days, plural, one {Updates from the last # day.} other {Updates from the last # days.}}",
+    "note": "A quiet line at the end of the Updates page once everything has been shown: how far back it goes (30 days).",
+    "fit": "body"
+  },
+  "requests.refreshFailed": {
+    "text": "Couldn’t refresh your requests.",
+    "note": "Red notice at the top of the Requests page when it could not load again; what was shown stays.",
+    "fit": "body"
+  },
+  "requests.loadFailed": {
+    "text": "Your requests couldn’t be loaded.",
+    "note": "Red notice at the top of the Requests page when it could not load the first time.",
+    "fit": "body"
+  },
+  "requests.empty.title": {
+    "text": "No requests",
+    "note": "Shown on the Requests page when nobody has asked the trainer for anything.",
+    "fit": "row"
+  },
+  "requests.empty.message": {
+    "text": "Clients asking for a time and people asking to train with you show here.",
+    "note": "Under “No requests” on the Requests page.",
+    "fit": "body"
+  },
+  "requests.times": {
+    "text": "Times asked for",
+    "note": "Heading on the Requests page over the session times clients asked for, waiting for an answer.",
+    "fit": "row"
+  },
+  "requests.people": {
+    "text": "People asking to train",
+    "note": "Heading on the Requests page over the people who asked to train with the trainer, waiting for an answer.",
+    "fit": "row"
+  },
+  "requests.answered": {
+    "text": "Answered",
+    "note": "Heading on the Requests page over the requests already answered or lapsed.",
+    "fit": "row"
+  },
+  "requests.status.approved": {
+    "text": "Approved",
+    "note": "A small green label on an answered request: the trainer approved the time, so it is booked.",
+    "fit": "chip"
+  },
+  "requests.status.accepted": {
+    "text": "Accepted",
+    "note": "A small green label on an answered request: the trainer accepted the person as a client.",
+    "fit": "chip"
+  },
+  "requests.status.declined": {
+    "text": "Declined",
+    "note": "A small grey label on an answered request: the trainer said no.",
+    "fit": "chip"
+  },
+  "requests.status.withdrawn": {
+    "text": "Withdrawn",
+    "note": "A small grey label on an answered request: the client took it back before the trainer answered.",
+    "fit": "chip"
+  },
+  "requests.status.expired": {
+    "text": "Expired",
+    "note": "A small grey label on an answered request: the time asked for passed before the trainer answered.",
+    "fit": "chip"
+  },
+  "requests.askedFor": {
+    "text": "Asked for {day, date, medium}, {range}",
+    "args": { "range": "text" },
+    "note": "Under a client's name in the Answered list of the Requests page: the session time they asked for, as “Asked for Thu 15 Oct, 17:30–18:30”. {range} is the time span.",
+    "fit": "row"
+  },
+  "requests.askedToTrainYou": {
+    "text": "Asked to train with you",
+    "note": "Under a person's name in the Answered list of the Requests page: they had asked to train with the trainer.",
+    "fit": "row"
+  },
+  "person.someone": {
+    "text": "Someone",
+    "note": "In place of the name of a person asking to train with the trainer, when they gave none.",
+    "fit": "row"
+  },
+  "person.askedToTrain": {
+    "text": "{age, select, now {Asked to train just now} recent {Asked to train {when, relative}} other {Asked to train on {when, date, dayMonthShort}}}",
+    "args": { "age": { "code": ["now", "recent", "older"] } },
+    "note": "Under a person's name on Home and the Requests page while their request to train waits: when they asked. {age} is now within the last minute, recent within the last week ({when} as “3 hours ago” or “yesterday”), older before that ({when} as a date, “on 2 Oct”).",
+    "fit": "row"
+  },
+  "person.wantsSpoken": {
+    "text": "{who, select, named {{age, select, now {{name} wants to train with you, asked just now} recent {{name} wants to train with you, asked {when, relative}} other {{name} wants to train with you, asked on {when, date, dayMonthShort}}}} other {{age, select, now {Someone wants to train with you, asked just now} recent {Someone wants to train with you, asked {when, relative}} other {Someone wants to train with you, asked on {when, date, dayMonthShort}}}}}",
+    "args": { "who": { "code": ["named", "unknown"] }, "name": "name", "age": { "code": ["now", "recent", "older"] } },
+    "note": "What screen readers say for a person asking to train, on Home and the Requests page. {who} is named when they gave a name ({name}). {age} is now within the last minute, recent within the last week ({when} as “3 hours ago” or “yesterday”), older before that ({when} as a date, “on 2 Oct”). Opens their request.",
+    "fit": "long"
+  },
+  "request.asks": {
+    "text": "{clashes, select, yes {Asks for {day, date, medium}, {range} · clashes} other {Asks for {day, date, medium}, {range}}}",
+    "args": { "range": "text", "clashes": { "code": ["yes", "no"] } },
+    "note": "Under a client's name on Home and the Requests page while the time they asked for waits for an answer, as “Asks for Thu 15 Oct, 17:30–18:30”. {range} is the time span. {clashes} is yes when it overlaps something already booked, which adds “· clashes”.",
+    "fit": "row"
+  },
+  "request.asksSpoken": {
+    "text": "{name} asks for {day, date, medium}, {range}{clashes, select, yes {, clashes with something else} other {}}",
+    "args": { "name": "name", "range": "text", "clashes": { "code": ["yes", "no"] } },
+    "note": "What screen readers say for a client asking for a time, on Home and the Requests page. {range} is the time span (“17:30–18:30”). {clashes} is yes when it overlaps something already booked.",
+    "fit": "long"
+  },
+  "request.hint": {
+    "text": "Opens the request",
+    "note": "What screen readers say a client's time request row does when tapped: it opens the sheet with the request.",
+    "fit": "row"
+  },
+  "request.approve": {
+    "text": "Approve",
+    "note": "Button that books the time a client asked for: at the end of their row on Home and the Requests page, and the main button on the request sheet.",
+    "fit": "button"
+  },
+  "request.approveSpoken": {
+    "text": "Approve {first} for {day, date, medium} at {day, time, short}",
+    "args": { "first": "name" },
+    "note": "What screen readers say for the “Approve” button at the end of a client's time request row, as “Approve Cara for Thu 15 Oct at 17:30”.",
+    "fit": "button"
+  },
+  "request.booked": {
+    "text": "Booked {first} for {day, date, medium} at {day, time, short}.",
+    "args": { "first": "name" },
+    "note": "A short message at the bottom of the screen after the trainer approved a time a client asked for, as “Booked Cara for Thu 15 Oct at 17:30.”",
+    "fit": "body"
+  },
+  "sheet.title": {
+    "text": "{first} asks for a time",
+    "args": { "first": "name" },
+    "note": "Title of the sheet with a client's request for a session time; the day and time are under it.",
+    "fit": "header"
+  },
+  "sheet.note": {
+    "text": "“{note}”",
+    "args": { "note": "text" },
+    "note": "The note a client wrote with their request for a time, in quotation marks, on the request sheet. Use your language's quotation marks.",
+    "fit": "body"
+  },
+  "sheet.asked": {
+    "text": "{age, select, now {Asked just now} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}",
+    "args": { "age": { "code": ["now", "recent", "older"] } },
+    "note": "On the request sheet: when the client asked. {age} is now within the last minute, recent within the last week ({when} as “3 hours ago” or “yesterday”), older before that ({when} as a date, “on 2 Oct”).",
+    "fit": "row"
+  },
+  "sheet.pack": {
+    "text": "Uses {first}’s pack · {left, plural, one {# left} other {# left}}",
+    "args": { "first": "name" },
+    "note": "On the request sheet when the client has a pack of sessions the time would come from: how many sessions the pack has left.",
+    "fit": "row"
+  },
+  "sheet.gone": {
+    "text": "This request is no longer waiting.",
+    "note": "Grey notice on the request sheet when the client withdrew the request, or it was answered elsewhere, while the sheet was open; the buttons are off.",
+    "fit": "body"
+  },
+  "sheet.busy": {
+    "text": "{@errors.server.somethingElseTime}",
+    "note": "Orange notice on the request sheet when the database would not book the time because the trainer now has something else then: the database's own sentence. “Book anyway” sits beside it.",
+    "fit": "body"
+  },
+  "sheet.bookAnyway": {
+    "text": "Book anyway",
+    "note": "Button on the request sheet's orange notice: books the time a client asked for even though the trainer has something else then.",
+    "fit": "button"
+  },
+  "sheet.clash": {
+    "text": "{what, select, named {You have {name} at {start, time, short} now.} other {You have something else at {start, time, short} now.}}",
+    "args": { "what": { "code": ["named", "unknown"] }, "name": "text" },
+    "note": "Orange notice on the request sheet when the time a client asked for overlaps something already booked: what it overlaps when Home knows ({what} is named: {name}, a client's name or a session's title), else “something else”. {start} is the time asked for.",
+    "fit": "body"
+  },
+  "sheet.decline": {
+    "text": "Decline",
+    "note": "Button on the request sheet: says no to the time the client asked for.",
+    "fit": "button"
+  },
+  "sheet.message": {
+    "text": "Message {first}",
+    "args": { "first": "name" },
+    "note": "Quiet button at the bottom of the request sheet: opens a chat with the client.",
+    "fit": "button"
+  },
+  "sheet.declined": {
+    "text": "Declined. {first} can pick another time.",
+    "args": { "first": "name" },
+    "note": "A short message at the bottom of the screen after the trainer declined a time a client asked for.",
+    "fit": "body"
+  },
+  "sheet.answerFailed": {
+    "text": "Couldn’t answer. Try again.",
+    "note": "Red text on the request sheet when declining failed for a reason the app has no words for (no connection, for example).",
+    "fit": "body"
+  },
+  "needs.kind.checkIn": {
+    "text": "Check-ins to answer",
+    "note": "Heading on the Needs you page over clients whose weekly check-in waits for the trainer's reply.",
+    "fit": "row"
+  },
+  "needs.kind.health": {
+    "text": "Health forms",
+    "note": "Heading on the Needs you page over clients who answered yes on their health form, which the trainer should look at.",
+    "fit": "row"
+  },
+  "needs.kind.quiet": {
+    "text": "Gone quiet",
+    "note": "Heading on the Needs you page over clients who haven't logged a workout for a week or more.",
+    "fit": "row"
+  },
+  "needs.kind.missedCheckIn": {
+    "text": "Missed check-ins",
+    "note": "Heading on the Needs you page over clients who skipped their weekly check-in.",
+    "fit": "row"
+  },
+  "needs.kind.noShows": {
+    "text": "No-shows",
+    "note": "Heading on the Needs you page over clients who didn't come to two or more sessions in the last thirty days.",
+    "fit": "row"
+  },
+  "needs.kind.pack": {
+    "text": "Packs",
+    "note": "Heading on the Needs you page over clients whose pack of sessions is used up or ends soon.",
+    "fit": "row"
+  },
+  "needs.kind.owes": {
+    "text": "Owes",
+    "note": "Heading on the Needs you page over clients who have owed money for two weeks or more.",
+    "fit": "row"
+  },
+  "needs.kind.invite": {
+    "text": "Invites",
+    "note": "Heading on the Needs you page over clients not yet invited to the Voltrix app, or invited and not yet in.",
+    "fit": "row"
+  },
+  "needsYou.refreshFailed": {
+    "text": "Couldn’t refresh the list.",
+    "note": "Red notice at the top of the Needs you page when it could not load again; what was shown stays.",
+    "fit": "body"
+  },
+  "needsYou.loadFailed": {
+    "text": "The list couldn’t be loaded.",
+    "note": "Red notice at the top of the Needs you page when it could not load the first time.",
+    "fit": "body"
+  },
+  "need.checkIns": {
+    "text": "{count, plural, one {# check-in waiting} other {# check-ins waiting}}",
+    "note": "Under a client's name in Needs you when more than one of their weekly check-ins waits for the trainer's reply.",
+    "fit": "row"
+  },
+  "need.checkInWaiting": {
+    "text": "{since, select, new {Check-in waiting · new} other {Check-in waiting · {waited}}}",
+    "args": { "since": { "code": ["new", "known"] }, "waited": "text" },
+    "note": "Under a client's name in Needs you when one weekly check-in waits for the trainer's reply: for how long ({waited}: “20 min”, “3 h”, “2 days”, put into words elsewhere), or “new” when that isn't known ({since} is new).",
+    "fit": "row"
+  },
+  "need.waitedDays": {
+    "text": "{count, plural, one {# day} other {# days}}",
+    "note": "How long a check-in has waited, once it is a day or more, under a client's name in Needs you (“Check-in waiting · 2 days”). Shorter waits are minutes (“20 min”) or hours (“3 h”).",
+    "fit": "chip"
+  },
+  "need.healthYes": {
+    "text": "{signed, select, yes {Answered yes on the health form · {day, date, dayMonthShort}} other {Answered yes on the health form}}",
+    "args": { "signed": { "code": ["yes", "no"] } },
+    "note": "Under a client's name in Needs you: they answered yes to a health question that needs a doctor's OK, and when they signed the form ({day}, as “3 Oct”) when that is known ({signed} is yes).",
+    "fit": "row"
+  },
+  "need.quietDays": {
+    "text": "{days, plural, one {No workout logged in # day} other {No workout logged in # days}}",
+    "note": "Under a client's name in Needs you: how many days since they last logged a workout (seven or more).",
+    "fit": "row"
+  },
+  "need.quietJoined": {
+    "text": "No workout logged since joining",
+    "note": "Under a client's name in Needs you: they joined the Voltrix app a week or more ago and have never logged a workout.",
+    "fit": "row"
+  },
+  "need.missedCheckIn": {
+    "text": "No check-in for the week of {day, date, dayMonthShort}",
+    "note": "Under a client's name in Needs you: they skipped the weekly check-in for the week starting on {day} (a Monday, as “6 Oct”).",
+    "fit": "row"
+  },
+  "need.noShows": {
+    "text": "{count, plural, one {# no-show} other {# no-shows}} in the last {days, plural, one {# day} other {# days}}",
+    "note": "Under a client's name in Needs you: how many sessions they didn't come to ({count}, two or more) in the last {days} days (30).",
+    "fit": "row"
+  },
+  "need.packUsedUp": {
+    "text": "Pack used up",
+    "note": "Under a client's name in Needs you: their pack of sessions has no sessions left. “Sell” is at the end of the row.",
+    "fit": "row"
+  },
+  "need.packEnds": {
+    "text": "Pack ends {day, date, dayMonthShort}, {left, plural, one {# left} other {# left}}",
+    "note": "Under a client's name in Needs you: their pack of sessions ends within a week, on {day} (as “3 Oct”), with {left} sessions still in it. “Sell” is at the end of the row.",
+    "fit": "row"
+  },
+  "need.owes": {
+    "text": "{other, select, yes {Owes {money} since {day, date, dayMonthShort} and more in another currency} other {Owes {money} since {day, date, dayMonthShort}}}",
+    "args": { "money": "text", "other": { "code": ["yes", "no"] } },
+    "note": "Under a client's name in Needs you: the money they have owed ({money}, as “R1 200”, put into words elsewhere) since {day} (as “3 Oct”), two weeks or more. {other} is yes when they also owe an amount in a second currency. “Mark paid” is at the end of the row.",
+    "fit": "row"
+  },
+  "need.notInvited": {
+    "text": "Not invited yet",
+    "note": "Under a client's name in Needs you: the trainer added them without an email and hasn't sent them the invite to the Voltrix app. The WhatsApp button is at the end of the row.",
+    "fit": "row"
+  },
+  "need.inviteSent": {
+    "text": "{days, plural, one {Invite sent # day ago} other {Invite sent # days ago}}",
+    "note": "Under a client's name in Needs you: the invite to the Voltrix app went out {days} days ago (three or more) and they haven't joined. The WhatsApp button is at the end of the row.",
+    "fit": "row"
+  },
+  "needRow.sell": {
+    "text": "Sell",
+    "note": "Small button at the end of a client's row in Needs you whose pack of sessions is used up or ending: opens the sheet that sells them a new pack. Very little room.",
+    "fit": "button"
+  },
+  "needRow.markPaid": {
+    "text": "Mark paid",
+    "note": "Small button at the end of a client's row in Needs you who owes money: opens the sheet that records their payment. Very little room.",
+    "fit": "button"
+  },
+  "needRow.sellSpoken": {
+    "text": "Sell {first} a pack",
+    "args": { "first": "name" },
+    "note": "What screen readers say for the “Sell” button at the end of a client's row in Needs you.",
+    "fit": "button"
+  },
+  "needRow.markPaidSpoken": {
+    "text": "Mark {first} paid",
+    "args": { "first": "name" },
+    "note": "What screen readers say for the “Mark paid” button at the end of a client's row in Needs you.",
+    "fit": "button"
+  },
+  "needRow.spoken": {
+    "text": "{name}, {reason}",
+    "args": { "name": "name", "reason": "text" },
+    "note": "What screen readers say for a client's row in Needs you: their name, then why they need the trainer ({reason}, the line under their name, put into words elsewhere).",
+    "fit": "long"
+  },
+  "needRow.message": {
+    "text": "Message {first}",
+    "args": { "first": "name" },
+    "note": "What screen readers say for the chat button at the end of a client's row in Needs you.",
+    "fit": "button"
+  },
+  "needRow.whatsapp": {
+    "text": "Invite {first} on WhatsApp",
+    "args": { "first": "name" },
+    "note": "What screen readers say for the WhatsApp button at the end of a client's row in Needs you: sends them the invite to the Voltrix app over WhatsApp.",
+    "fit": "button"
+  },
+  "chats.empty.title": {
+    "text": "No chats yet",
+    "note": "Shown on the Chat tab when the trainer has no chats.",
+    "fit": "row"
+  },
+  "chats.empty.message": {
+    "text": "You can message and call clients once they accept your invite in the Voltrix app. Add a client’s email to invite them.",
+    "note": "Under “No chats yet” on the Chat tab. Voltrix is the clients' app.",
+    "fit": "body"
+  },
+  "chats.empty.clients": {
+    "text": "Go to clients",
+    "note": "Button under “No chats yet” on the Chat tab: opens the Clients tab.",
+    "fit": "button"
+  },
+  "join.notOnApp": {
+    "text": "You can call {name} here once they accept your invite in the Voltrix app.",
+    "args": { "name": "name" },
+    "note": "Grey text in place of the “Join video call” button, on Home and a session's page, while an online session is on with a client who hasn't joined the Voltrix app yet.",
+    "fit": "body"
+  },
+  "join.button": {
+    "text": "Join video call",
+    "note": "The orange button on Home and a session's page while an online session is on: joins the video call with the client.",
+    "fit": "button"
+  },
+  "join.spoken": {
+    "text": "Join video call with {name}",
+    "args": { "name": "name" },
+    "note": "What screen readers say for the “Join video call” button.",
+    "fit": "button"
+  }
+}

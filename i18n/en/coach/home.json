@@ -566,7 +566,7 @@
     "fit": "row"
   },
   "sheet.pack": {
-    "text": "Uses {first}’s pack · {left, plural, one {# left} other {# left}}",
+    "text": "Uses {first}’s pack · {sessions, plural, one {# left} other {# left}}",
     "args": { "first": "name" },
     "note": "On the request sheet when the client has a pack of sessions the time would come from: how many sessions the pack has left.",
     "fit": "row"
@@ -664,15 +664,10 @@
     "note": "Red notice at the top of the Needs you page when it could not load the first time.",
     "fit": "body"
   },
-  "need.checkIns": {
-    "text": "{count, plural, one {# check-in waiting} other {# check-ins waiting}}",
-    "note": "Under a client's name in Needs you when more than one of their weekly check-ins waits for the trainer's reply.",
-    "fit": "row"
-  },
-  "need.checkInWaiting": {
-    "text": "{since, select, new {Check-in waiting · new} other {Check-in waiting · {waited}}}",
+  "need.checkIn": {
+    "text": "{count, plural, =1 {{since, select, new {Check-in waiting · new} other {Check-in waiting · {waited}}}} one {# check-ins waiting} other {# check-ins waiting}}",
     "args": { "since": { "code": ["new", "known"] }, "waited": "text" },
-    "note": "Under a client's name in Needs you when one weekly check-in waits for the trainer's reply: for how long ({waited}: “20 min”, “3 h”, “2 days”, put into words elsewhere), or “new” when that isn't known ({since} is new).",
+    "note": "Under a client's name in Needs you: their weekly check-ins wait for the trainer's reply. One check-in says for how long ({waited}: “20 min”, “3 h”, “2 days”, put into words elsewhere), or “new” when that isn't known ({since} is new); more than one says how many.",
     "fit": "row"
   },
   "need.waitedDays": {
@@ -706,14 +701,9 @@
     "note": "Under a client's name in Needs you: how many sessions they didn't come to ({count}, two or more) in the last {days} days (30).",
     "fit": "row"
   },
-  "need.packUsedUp": {
-    "text": "Pack used up",
-    "note": "Under a client's name in Needs you: their pack of sessions has no sessions left. “Sell” is at the end of the row.",
-    "fit": "row"
-  },
-  "need.packEnds": {
-    "text": "Pack ends {day, date, dayMonthShort}, {left, plural, one {# left} other {# left}}",
-    "note": "Under a client's name in Needs you: their pack of sessions ends within a week, on {day} (as “3 Oct”), with {left} sessions still in it. “Sell” is at the end of the row.",
+  "need.pack": {
+    "text": "{sessions, plural, =0 {Pack used up} one {Pack ends {day, date, dayMonthShort}, # left} other {Pack ends {day, date, dayMonthShort}, # left}}",
+    "note": "Under a client's name in Needs you: their pack of sessions has no sessions left ({sessions} is 0), or ends within a week, on {day} (as “3 Oct”), with {sessions} still in it. “Sell” is at the end of the row.",
     "fit": "row"
   },
   "need.owes": {

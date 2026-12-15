@@ -11,7 +11,9 @@ type Box = { x: number; y: number; width: number; height: number; outer: number 
 // A row with its own small button at the end ("Approve", "Mark paid", "Sell"), beside the row's
 // rather than inside it, so a screen reader reaches both and a tap on one never opens the other. The
 // row keeps a gap the button's size, and the button sits over the gap. `before` shows in front of
-// the gap, above it with `stacked` (an amount over its button).
+// the gap, above it with `stacked` (an amount over its button). The button takes at most half the row
+// (design-worldwide 6.4): a long translated label on a `oneLine` button shrinks or ends in an ellipsis
+// instead of pushing the row's words out.
 export function RowWithAction({
   action,
   before,
@@ -90,13 +92,14 @@ const styles = themed(() => ({
     alignItems: 'flex-end',
     gap: Spacing.one,
   },
-  // Until the button has been measured.
+  // Until the button has been measured: the usual size of a small button with a short word.
   guess: {
     width: 88,
     height: 36,
   },
   action: {
     position: 'absolute',
+    maxWidth: '50%',
   },
   // Hidden until placed, so it never shows in the wrong spot.
   unplaced: {

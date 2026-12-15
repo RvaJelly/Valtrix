@@ -7,8 +7,9 @@ import { RequestSheet } from '@/components/request-sheet';
 import { doctorUpdates, newsFirst, newsTarget, UpdateRow } from '@/components/update-row';
 import { EmptyState, Group, Notice, Section, Skeleton, SkeletonRows, Text, useDelayed } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useChatEvents } from '@/lib/chat-live';
-import { longDate } from '@/lib/format';
+import { longDate, relativeDay } from '@/lib/format';
 import { loadNews, markAllSeen, type News } from '@/lib/news';
 import { loadOverview } from '@/lib/overview';
 import { loadRequests, type PersonRequest, type TimeRequest } from '@/lib/requests';
@@ -17,6 +18,8 @@ import { dayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 
 const PAGE = 50;
+// How far back the page goes.
+const DAYS = 30;
 
 type Data = {
   items: News[];
@@ -30,10 +33,8 @@ type Data = {
 };
 
 // "Today", "Yesterday" or "Monday 12 October" for a day's heading.
-function dayTitle(day: string, today: string, yesterday: string, at: Date) {
-  if (day === today) return 'Today';
-  if (day === yesterday) return 'Yesterday';
-  return longDate(at);
+function dayTitle(day: string, at: Date, now: Date) {
+  return relativeDay(day, now) ?? longDate(at, now);
 }
 
 // Everything clients did in Voltrix that the trainer should know about, from the last 30 days,
@@ -54,7 +55,7 @@ export default function Updates() {
   const loadPage = useCallback(() => {
     const n = ++loads.current;
     return Promise.all([
-      loadNews({ days: 30, limit: PAGE }),
+      loadNews({ days: DAYS, limit: PAGE }),
       supabase.from('clients').select('id, first_name'),
       loadRequests().catch(() => null),
       // Without it a health update would lose its "Check with a doctor" pill, so a failure fails the load (as on Home).
@@ -113,7 +114,7 @@ export default function Updates() {
     setMore(true);
     setMoreFailed(false);
     try {
-      const next = await loadNews({ days: 30, limit: PAGE, offset: data.items.length });
+      const next = await loadNews({ days: DAYS, limit: PAGE, offset: data.items.length });
       setData((d) =>
         d
           ? {
@@ -163,8 +164,6 @@ export default function Updates() {
 
   const doctor = data ? doctorUpdates(data.items, data.health) : new Set<string>();
   const now = new Date();
-  const today = dayKey(now);
-  const yesterday = dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
   const days: { day: string; at: Date; items: News[] }[] = [];
   for (const item of data?.items ?? []) {
     // Kept with the client's name; never shown for a kind the trainer doesn't get.
@@ -178,13 +177,13 @@ export default function Updates() {
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ title: 'Updates' }} />
+      <Stack.Screen options={{ title: t('coach.frame.title.updates') }} />
       <ScrollView contentContainerStyle={styles.content} onScroll={onScroll} scrollEventThrottle={200}>
         {failed ? (
           <Notice
             tone="danger"
-            action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'news-retry' }}>
-            {data ? 'Couldn’t refresh your updates.' : 'Your updates couldn’t be loaded.'}
+            action={{ label: t('coach.home.tryAgain'), onPress: retry, loading: retrying, testID: 'news-retry' }}>
+            {data ? t('coach.home.news.refreshFailed') : t('coach.home.news.loadFailed')}
           </Notice>
         ) : null}
         {!data ? (
@@ -197,13 +196,13 @@ export default function Updates() {
         ) : days.length === 0 ? (
           <EmptyState
             icon="notifications-outline"
-            title="No updates yet"
-            message="When clients book, cancel, ask for a time or fill in their health form in Voltrix, it shows here."
+            title={t('coach.home.news.empty.title')}
+            message={t('coach.home.news.empty.message')}
           />
         ) : (
           <View testID="news-list" style={{ gap: Spacing.section }}>
             {days.map((group) => (
-              <Section key={group.day} title={dayTitle(group.day, today, yesterday, group.at)}>
+              <Section key={group.day} title={dayTitle(group.day, group.at, now)}>
                 <Group>
                   {group.items.map((n, i) => (
                     <UpdateRow
@@ -222,13 +221,13 @@ export default function Updates() {
             ))}
             {more ? <SkeletonRows count={2} /> : null}
             {moreFailed ? (
-              <Notice tone="danger" action={{ label: 'Try again', onPress: loadMore }}>
-                Couldn’t load older updates.
+              <Notice tone="danger" action={{ label: t('coach.home.tryAgain'), onPress: loadMore }}>
+                {t('coach.home.news.olderFailed')}
               </Notice>
             ) : null}
             {data.done && data.items.length >= PAGE ? (
               <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-                Updates from the last 30 days.
+                {t('coach.home.news.end', { days: DAYS })}
               </Text>
             ) : null}
           </View>

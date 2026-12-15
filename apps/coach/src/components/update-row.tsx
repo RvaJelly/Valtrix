@@ -3,23 +3,17 @@ import { View } from 'react-native';
 
 import { IconTile, ListRow, StatusDot, StatusPill } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
-import { shortDate, time24 } from '@/lib/format';
+import { t } from '@/i18n';
 import type { News } from '@/lib/news';
 import { updateIcon, updateLine } from '@/lib/update-words';
 
 // The client's first name for a piece of news: from the trainer's clients when known, else the name
-// the news was kept with.
-export function newsFirst(n: News, names: Map<string, string>): string {
+// the news was kept with; null when neither has one (the sentences then say "A client").
+export function newsFirst(n: News, names: Map<string, string>): string | null {
   const known = n.client_id ? names.get(n.client_id) : undefined;
   if (known) return known;
   const kept = typeof n.payload.name === 'string' ? n.payload.name.trim() : '';
-  return kept.split(/\s+/)[0] || 'A client';
-}
-
-// "Mon 12 Oct, 07:00" for news about a time, else ''. The day never breaks across lines.
-export function newsWhen(n: News, joiner = ', '): string {
-  const at = typeof n.payload.starts_at === 'string' ? new Date(n.payload.starts_at) : null;
-  return at && !Number.isNaN(at.getTime()) ? `${shortDate(at).replace(/ /g, '\u00a0')}${joiner}${time24(at)}` : '';
+  return kept.split(/\s+/)[0] || null;
 }
 
 // Where a piece of news leads: the session booked or cancelled, or the client's health form. Requests
@@ -57,17 +51,20 @@ export function UpdateRow({
   testID,
 }: {
   news: News;
-  first: string;
+  // The client's first name, or null when none is known (newsFirst).
+  first: string | null;
   fresh?: boolean;
   doctor?: boolean;
   onPress?: () => void;
   last?: boolean;
   testID?: string;
 }) {
-  const title = updateLine(news.kind, news.payload, first, newsWhen(news));
+  const title = updateLine(news.kind, news.payload, first);
   // A cancelled session that was paid for: the trainer refunds it or keeps it as credit.
   const paid = news.kind === 'cancelled' && news.payload.paid === true;
-  const pill = news.kind === 'health' && doctor ? 'Check with a doctor' : paid ? 'Paid already' : null;
+  const pill = news.kind === 'health' && doctor ? 'doctor' : paid ? 'paid' : 'none';
+  const pillLabel =
+    pill === 'doctor' ? t('coach.home.update.pill.doctor') : pill === 'paid' ? t('coach.home.update.pill.paid') : null;
   return (
     <ListRow
       title={title}
@@ -76,17 +73,17 @@ export function UpdateRow({
       leading={<IconTile icon={updateIcon(news.kind)} />}
       // The pill sits under the words, so the line itself never has to shorten for it.
       subtitle={
-        pill ? (
+        pillLabel ? (
           <View style={{ alignItems: 'flex-start', marginTop: Spacing.one }}>
-            <StatusPill tone="warning" label={pill} />
+            <StatusPill tone="warning" label={pillLabel} />
           </View>
         ) : undefined
       }
       // Unseen shows as the shared status dot with its word.
-      trailing={fresh ? <StatusDot tone="neutral" label="New" /> : null}
+      trailing={fresh ? <StatusDot tone="neutral" label={t('coach.home.update.new')} /> : null}
       onPress={onPress}
       chevron={!!onPress}
-      accessibilityLabel={`${fresh ? 'New: ' : ''}${title}${pill ? `, ${pill.toLowerCase()}` : ''}`}
+      accessibilityLabel={t('coach.home.update.spoken', { fresh: fresh ? 'yes' : 'no', line: title, pill })}
       testID={testID}
       last={last}
       compact

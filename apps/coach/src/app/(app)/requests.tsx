@@ -5,7 +5,7 @@ import { RefreshControl, ScrollView, View } from 'react-native';
 import { Avatar } from '@/components/avatar';
 import { HeaderTextButton } from '@/components/header-button';
 import { PersonSheet } from '@/components/person-sheet';
-import { askedFor, PersonRequestRow, TimeRequestRow } from '@/components/request-rows';
+import { askedRange, PersonRequestRow, TimeRequestRow } from '@/components/request-rows';
 import { RequestSheet, type RequestOpening } from '@/components/request-sheet';
 import {
   EmptyState,
@@ -19,6 +19,7 @@ import {
   type StatusTone,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
 import { useChatEvents } from '@/lib/chat-live';
 import { fullName } from '@/lib/clients';
 import { loadRequests, type PersonRequest, type TimeRequest } from '@/lib/requests';
@@ -31,12 +32,12 @@ type Answered =
   | { kind: 'time'; at: number; request: TimeRequest; status: TimeRequest['status'] }
   | { kind: 'person'; at: number; request: PersonRequest; status: PersonRequest['status'] };
 
-const PILLS: Record<string, { label: string; tone: StatusTone }> = {
-  approved: { label: 'Approved', tone: 'success' },
-  accepted: { label: 'Accepted', tone: 'success' },
-  declined: { label: 'Declined', tone: 'muted' },
-  withdrawn: { label: 'Withdrawn', tone: 'muted' },
-  expired: { label: 'Expired', tone: 'muted' },
+const PILLS: Record<string, { label: Key; tone: StatusTone }> = {
+  approved: { label: 'coach.home.requests.status.approved', tone: 'success' },
+  accepted: { label: 'coach.home.requests.status.accepted', tone: 'success' },
+  declined: { label: 'coach.home.requests.status.declined', tone: 'muted' },
+  withdrawn: { label: 'coach.home.requests.status.withdrawn', tone: 'muted' },
+  expired: { label: 'coach.home.requests.status.expired', tone: 'muted' },
 };
 
 // Everything clients and people have asked the trainer: times asked for and people asking to train
@@ -154,9 +155,13 @@ export default function Requests() {
     <View style={styles.screen}>
       <Stack.Screen
         options={{
-          title: 'Requests',
+          title: t('coach.frame.title.requests'),
           headerRight: () => (
-            <HeaderTextButton title="Updates" onPress={() => router.push('/news')} testID="requests-updates" />
+            <HeaderTextButton
+              title={t('coach.frame.title.updates')}
+              onPress={() => router.push('/news')}
+              testID="requests-updates"
+            />
           ),
         }}
       />
@@ -166,8 +171,8 @@ export default function Requests() {
           <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={Colors.textSecondary} />
         }>
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            {lists ? 'Couldn’t refresh your requests.' : 'Your requests couldn’t be loaded.'}
+          <Notice tone="danger" action={{ label: t('coach.home.tryAgain'), onPress: retry, loading: retrying }}>
+            {lists ? t('coach.home.requests.refreshFailed') : t('coach.home.requests.loadFailed')}
           </Notice>
         ) : null}
         {!lists ? (
@@ -177,14 +182,14 @@ export default function Requests() {
         ) : empty ? (
           <EmptyState
             icon="mail-open-outline"
-            title="No requests"
-            message="Clients asking for a time and people asking to train with you show here."
+            title={t('coach.home.requests.empty.title')}
+            message={t('coach.home.requests.empty.message')}
           />
         ) : (
           <>
             {times.length ? (
               <View testID="requests-times">
-                <Section title="Times asked for">
+                <Section title={t('coach.home.requests.times')}>
                   <Group>
                     {times.map((t, i) => (
                       <TimeRequestRow
@@ -201,7 +206,7 @@ export default function Requests() {
             ) : null}
             {people.length ? (
               <View testID="requests-people">
-                <Section title="People asking to train">
+                <Section title={t('coach.home.requests.people')}>
                   <Group>
                     {people.map((p, i) => (
                       <PersonRequestRow
@@ -217,7 +222,7 @@ export default function Requests() {
               </View>
             ) : null}
             {answered.length ? (
-              <Section title="Answered">
+              <Section title={t('coach.home.requests.answered')}>
                 <Group>
                   {answered.map((a, i) => {
                     const pill = PILLS[a.status] ?? PILLS.expired;
@@ -230,10 +235,10 @@ export default function Requests() {
                         <ListRow
                           key={r.id}
                           title={name}
-                          subtitle={`Asked for ${askedFor(r)}`}
+                          subtitle={t('coach.home.requests.askedFor', { day: r.starts_at, range: askedRange(r) })}
                           subtitleLines={2}
                           leading={<Avatar name={name} size={40} />}
-                          status={<StatusPill tone={pill.tone} label={pill.label} />}
+                          status={<StatusPill tone={pill.tone} label={t(pill.label)} />}
                           onPress={
                             session
                               ? () => router.push({ pathname: '/sessions/[id]', params: { id: session } })
@@ -245,15 +250,15 @@ export default function Requests() {
                       );
                     }
                     const p = a.request;
-                    const name = p.full_name?.trim() || 'Someone';
+                    const name = p.full_name?.trim() || t('coach.home.person.someone');
                     const client = a.status === 'accepted' ? p.client_id : null;
                     return (
                       <ListRow
                         key={p.id}
                         title={name}
-                        subtitle="Asked to train with you"
+                        subtitle={t('coach.home.requests.askedToTrainYou')}
                         leading={<Avatar url={p.avatar_url} name={name} size={40} />}
-                        status={<StatusPill tone={pill.tone} label={pill.label} />}
+                        status={<StatusPill tone={pill.tone} label={t(pill.label)} />}
                         onPress={
                           client ? () => router.push({ pathname: '/clients/[id]', params: { id: client } }) : undefined
                         }

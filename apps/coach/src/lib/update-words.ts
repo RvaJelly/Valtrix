@@ -1,25 +1,41 @@
-// One update's line for Home and Updates: what a client did in Voltrix, in a few words. `when` is
-// "{shortDate}, {time24}" from the caller. Pure: no runtime imports, so the unit checks can load it.
+// One update's line for Home and Updates: what a client did in Voltrix, in a few words (the coach.home.update
+// messages). `first` is the client's first name, or null when none is known: the message then says "A client".
+import { t } from '@/i18n/runtime';
 
-export function updateLine(kind: string, payload: Record<string, unknown>, first: string, when: string): string {
+// When the news is about a time (a session booked or cancelled, a time asked for): that time, else null.
+export function updateAt(payload: Record<string, unknown>): Date | null {
+  const at = typeof payload.starts_at === 'string' ? new Date(payload.starts_at) : null;
+  return at && !Number.isNaN(at.getTime()) ? at : null;
+}
+
+// Whether a sentence about someone has their name: the branch of the sentence's `who` select.
+export function whoOf(name: string | null | undefined): 'named' | 'unknown' {
+  return name ? 'named' : 'unknown';
+}
+
+export function updateLine(kind: string, payload: Record<string, unknown>, first: string | null): string {
+  const who = { who: whoOf(first), first: first ?? '' };
+  const at = updateAt(payload);
+  const timed = { ...who, time: at ? ('known' as const) : ('unknown' as const), at: at ?? '' };
   switch (kind) {
     case 'booked':
-      return `${first} booked ${when}`;
+      return t('coach.home.update.booked', timed);
     case 'cancelled':
       // Whether it was paid shows as a pill under the line (update-row.tsx).
-      return `${first} cancelled ${when}`;
+      return t('coach.home.update.cancelled', timed);
     case 'requested':
-      return `${first} asked for ${when}`;
+      return t('coach.home.update.requested', timed);
     case 'training_request':
-      return `${first} asked to train with you`;
+      return t('coach.home.update.training', who);
     case 'health': {
       const change = payload.change;
-      if (change === 'delete') return `${first} removed their health form`;
-      if (change === 'update') return `${first} changed their health form`;
-      return `${first} filled in their health form`;
+      return t('coach.home.update.health', {
+        ...who,
+        change: change === 'delete' ? 'delete' : change === 'update' ? 'update' : 'insert',
+      });
     }
     default:
-      return `${first} has news for you`;
+      return t('coach.home.update.other', who);
   }
 }
 

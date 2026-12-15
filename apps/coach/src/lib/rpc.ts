@@ -1,3 +1,4 @@
+import { t } from '@/i18n/runtime';
 import { supabase } from '@/lib/supabase';
 
 // A database function's answer, or `missing` when the database doesn't have that function yet (an
@@ -15,7 +16,14 @@ export async function callRpc<T>(name: string, args?: Record<string, unknown>): 
   return { data: data as T, missing: false };
 }
 
+// The English of this stays as it is (subscribe-view.tsx throws it; rule 6): notYet() is the same sentence in the
+// person's language, which rpcOrThrow throws.
+// i18n-ignore: English kept for the file that throws it (rule 6); notYet() and rpcOrThrow throw the translation
 export const NOT_YET = 'That isn’t ready yet. Try again later.';
+
+export function notYet(): string {
+  return t('coach.frame.notYet');
+}
 
 // A table the database doesn't have yet (an older database): PGRST205, or 42P01 from an older PostgREST. That part
 // of the screen is just empty, as it was before the table came.
@@ -28,9 +36,9 @@ export function readFailed(error: { code?: string } | null | undefined): boolean
   return !!error && !missingTable(error);
 }
 
-// The same for a function the screen can't do without: missing reads as an error too.
+// The same for a function the screen can't do without: missing reads as an error too, in the person's language.
 export async function rpcOrThrow<T>(name: string, args?: Record<string, unknown>): Promise<T> {
   const answer = await callRpc<T>(name, args);
-  if (answer.missing) throw new Error(NOT_YET);
+  if (answer.missing) throw new Error(notYet());
   return answer.data;
 }

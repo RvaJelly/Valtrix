@@ -5,6 +5,7 @@ import { Avatar } from '@/components/avatar';
 import { RowWithAction } from '@/components/row-action';
 import { Button, IconButton, ListRow } from '@/components/ui';
 import { Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { fullName } from '@/lib/clients';
 import type { Need } from '@/lib/needs-you';
 
@@ -26,7 +27,9 @@ export function NeedsYouRow({
 }) {
   const c = need.client;
   const name = fullName(c);
+  const first = c.first_name;
   const id = c.client_id;
+  const spoken = t('coach.home.needRow.spoken', { name, reason: need.subtitle });
   if (need.trailing === 'sell' || need.trailing === 'paid') {
     const sell = need.trailing === 'sell';
     return (
@@ -36,16 +39,19 @@ export function NeedsYouRow({
         subtitleLines={2}
         leading={<Avatar name={name} size={40} />}
         onPress={() => router.push(need.href)}
-        accessibilityLabel={`${name}, ${need.subtitle}`}
+        accessibilityLabel={spoken}
         testID={`needs-you-${id}`}
         last={last}
         action={
           <Button
-            title={sell ? 'Sell' : 'Mark paid'}
+            title={sell ? t('coach.home.needRow.sell') : t('coach.home.needRow.markPaid')}
             variant="secondary"
             size="small"
+            oneLine
             onPress={() => (sell ? onSell(need) : onPaid(need))}
-            accessibilityLabel={sell ? `Sell ${c.first_name} a pack` : `Mark ${c.first_name} paid`}
+            accessibilityLabel={
+              sell ? t('coach.home.needRow.sellSpoken', { first }) : t('coach.home.needRow.markPaidSpoken', { first })
+            }
             testID={sell ? `needs-sell-${id}` : `needs-paid-${id}`}
           />
         }
@@ -63,7 +69,7 @@ export function NeedsYouRow({
         trailing={need.trailing ? <View style={styles.room} /> : null}
         chevron={!need.trailing}
         onPress={() => router.push(need.href)}
-        accessibilityLabel={`${name}, ${need.subtitle}`}
+        accessibilityLabel={spoken}
         testID={`needs-you-${id}`}
         last={last}
       />
@@ -73,7 +79,7 @@ export function NeedsYouRow({
             <IconButton
               icon="chatbubble-outline"
               tone="secondary"
-              label={`Message ${c.first_name}`}
+              label={t('coach.home.needRow.message', { first })}
               testID={`needs-you-action-${id}`}
               onPress={() => router.push({ pathname: '/chat/[id]', params: { id, name } })}
             />
@@ -81,7 +87,7 @@ export function NeedsYouRow({
             <IconButton
               icon="logo-whatsapp"
               tone="secondary"
-              label={`Invite ${c.first_name} on WhatsApp`}
+              label={t('coach.home.needRow.whatsapp', { first })}
               testID={`needs-you-action-${id}`}
               onPress={() => onInvite(need)}
             />

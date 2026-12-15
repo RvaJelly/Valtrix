@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Button, Text } from '@/components/ui';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { currentCall, ringingCalls } from '@/lib/calls';
 import type { Session } from '@/lib/sessions';
@@ -64,7 +65,7 @@ export function JoinCall({
     return (
       <View style={style}>
         <Text variant="callout" tone="secondary">
-          You can call {name} here once they accept your invite in the Voltrix app.
+          {t('coach.home.join.notOnApp', { name })}
         </Text>
       </View>
     );
@@ -72,10 +73,10 @@ export function JoinCall({
   const params = { chat: session.client_id, video: '1', name, avatar: avatar ?? '' };
   return (
     <Button
-      title="Join video call"
+      title={t('coach.home.join.button')}
       icon="videocam-outline"
       size={size}
-      accessibilityLabel={`Join video call with ${name}`}
+      accessibilityLabel={t('coach.home.join.spoken', { name })}
       loading={joining}
       onPress={async () => {
         setJoining(true);

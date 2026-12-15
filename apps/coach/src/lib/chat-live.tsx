@@ -1,5 +1,5 @@
 import type { RealtimeChannel } from '@supabase/supabase-js';
-import { router } from 'expo-router';
+import { router, useGlobalSearchParams, usePathname } from 'expo-router';
 import {
   createContext,
   use,
@@ -15,7 +15,7 @@ import { AppState } from 'react-native';
 
 import { useAppLocked } from '@/components/app-lock';
 import { useAuth } from '@/lib/auth';
-import { CHAT_ROLE } from '@/lib/chat-role';
+import { CHAT_ROLE, ringStep } from '@/lib/chat-role';
 import { loadChats, type ChatSummary, type Message } from '@/lib/chat';
 import { notifyGate } from '@/lib/gate-events';
 import type { NewsKind } from '@/lib/news';
@@ -132,6 +132,12 @@ export function ChatProvider({ children }: PropsWithChildren) {
   const rang = useRef(new Set<string>());
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const locked = useAppLocked();
+  // The call whose screen the route shows now: the call screen's address carries its id (/call?id=…). A screen opened
+  // by its address (a notification tapped, Join in the chat) tells lib/calls it is the current call only once it
+  // starts, so ring() reads the route too: one call has one screen.
+  const pathname = usePathname();
+  const { id: routeCall } = useGlobalSearchParams<{ id?: string | string[] }>();
+  const screenCall = pathname === '/call' && typeof routeCall === 'string' && routeCall ? routeCall : null;
   // Calls that came in while the Face ID or fingerprint lock showed, each with a timer for
   // when it would have rung out. They ring, and once the app is unlocked the call screen
   // opens for one that is still ringing.
@@ -212,11 +218,20 @@ export function ChatProvider({ children }: PropsWithChildren) {
     // The app rings now: the notification's ringtone stops (only in front: in the background the
     // notification is all the person sees).
     if (AppState.currentState === 'active') dismissPush('call:' + call.id);
+    // What to do, from what this phone knows (lib/chat-role.ts has the cases).
+    const step = ringStep(call.id, {
+      locked,
+      rang: rang.current.has(call.id),
+      waiting: waiting.current.has(call.id),
+      anyWaiting: waiting.current.size > 0,
+      current: currentCall(),
+      onScreen: screenCall,
+    });
     // On an iPhone the call screen would open on top of the lock screen, and the call
     // could be answered without unlocking. So only the ringtone plays until then.
     if (locked) {
-      if (rang.current.has(call.id) || currentCall() || waiting.current.has(call.id)) return;
-      if (!waiting.current.size) playTone('incoming');
+      if (step === 'nothing') return;
+      if (step === 'tone') playTone('incoming');
       waiting.current.set(
         call.id,
         setTimeout(() => stopWaiting(call.id), (RING_SECONDS + 10) * 1000),
@@ -225,13 +240,15 @@ export function ChatProvider({ children }: PropsWithChildren) {
     }
     // The call screen does the ringing from here.
     stopWaiting();
-    if (rang.current.has(call.id)) return;
-    if (currentCall()) {
+    if (step === 'nothing') return;
+    if (step === 'defer') {
       deferred.current.set(call.id, Date.now());
       return;
     }
     deferred.current.delete(call.id);
     rang.current.add(call.id);
+    // The call's own screen is open already (opened by its address): nothing to open.
+    if (step === 'onScreen') return;
     router.push({ pathname: '/call', params: { id: call.id, incoming: '1' } });
   });
 
@@ -488,7 +505,7 @@ export function ChatProvider({ children }: PropsWithChildren) {
 
 export function useChat() {
   const value = use(ChatContext);
-  if (!value) throw new Error('useChat must be used inside ChatProvider');
+  if (!value) throw new Error('useChat must be used inside ChatProvider'); // i18n-ignore: a mistake in the code, for developers
   return value;
 }
 

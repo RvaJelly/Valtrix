@@ -1,14 +1,22 @@
 # Builds the two Android apps, Voltrix Coach (trainers) and Voltrix (clients), as
-# APK files that install straight onto a phone, and puts them on a GitHub release.
+# APK files that install straight onto a phone, and puts them on Voltrix's download site
+# (a Cloudflare R2 bucket on downloads.getvoltrix.app) and on a GitHub release.
 # The newest ones are always at:
-#   https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix-coach.apk
-#   https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix.apk
+#   https://downloads.getvoltrix.app/voltrix-coach.apk
+#   https://downloads.getvoltrix.app/voltrix.apk
+# Each build is also kept for good in its own folder, android-<n>/, next to them. GitHub Releases
+# stay as a copy while the repository is public (they stop when it goes private: docs/private-repo.md).
 # These are test builds signed with the standard Expo test key. Google Play and the
 # App Store get their own signed builds (store-android.yml, store-ios.yml). Once the first
-# Google Play build is out, the links above serve that build, and these test-key builds
-# go to debug-<n> releases instead, never the "latest" download.
-# The repository is public, so these downloads are public too: anyone with the link can install
-# them. Share the links only with the named test group until the business details are filled in.
+# Google Play build is out, these test-key builds never replace the newest download: they go
+# to debug-<n> releases and their android-<n>/ folders only.
+# The download site is public: anyone with the link can install these builds. Share the links
+# only with the named test group until the business details are filled in.
+#
+# The download site needs the repository variable R2_DOWNLOADS_BUCKET (the bucket's name),
+# CLOUDFLARE_API_TOKEN as a repository secret (with the "Workers R2 Storage: Edit" permission) and
+# CLOUDFLARE_ACCOUNT_ID as a repository variable (or a secret). Until all three exist, a run on main
+# publishes the GitHub release only and says so.
 #
 # Phone notifications need apps/<app>/google-services.json (from Firebase; it is not a secret).
 # Without it the apps still build and work; Settings, Notifications then says notifications come
@@ -121,12 +129,21 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && (vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID) != '' }}
+      BUCKET: ${{ vars.R2_DOWNLOADS_BUCKET }}
     steps:
+      # Only for site/deploy, which pins the Cloudflare tool. It comes first because a checkout empties the folder.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: site/deploy
       - uses: actions/download-artifact@v4
         with:
           path: apks
           merge-multiple: true
       - name: Publish the release
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLIC: ${{ inputs.public }}
@@ -139,6 +156,8 @@ jobs:
             echo "::error title=Couldn't check for Google Play builds::Nothing was published. Run the workflow again."
             exit 1
           fi
+          # The download site follows the same rule (next steps).
+          echo "store=$store" >> "$GITHUB_OUTPUT"
           if [ "$store" != 0 ]; then
             notes="Signed with the test key, not the Google Play key: installing it over a Google Play install needs an uninstall first. $notes"
             gh release create "debug-${GITHUB_RUN_NUMBER}" apks/*.apk \
@@ -151,3 +170,49 @@ jobs:
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
             --title "Android apps, build ${GITHUB_RUN_NUMBER}" \
             --notes "$notes"
+      - uses: actions/setup-node@v4
+        if: env.HAS_CLOUDFLARE == 'true' && env.BUCKET != ''
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/deploy/package-lock.json
+      # Wrangler, Cloudflare's own tool, at the exact version and with the exact dependencies written in
+      # site/deploy/package-lock.json: nothing unpinned is downloaded on the run that holds the Cloudflare token.
+      - name: Install the Cloudflare tool
+        if: env.HAS_CLOUDFLARE == 'true' && env.BUCKET != ''
+        run: npm ci --prefix site/deploy --ignore-scripts --no-audit --no-fund
+      # Each APK goes up twice: into android-<n>/ (kept, one folder per build) and at the top of the bucket (the
+      # newest build, which the apps, the WhatsApp invite and the website link to). Once a Google Play build
+      # exists, a test-key build only gets its folder, as on GitHub. --remote is needed: without it Wrangler
+      # writes to a local copy on the runner and nothing reaches Cloudflare. "r2 object put" refuses files over
+      # 300 MiB (Wrangler 4.142.0's own limit); each APK is about 80 MB.
+      - name: Put the apps on downloads.getvoltrix.app
+        if: env.HAS_CLOUDFLARE == 'true' && env.BUCKET != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          STORE: ${{ steps.release.outputs.store }}
+        run: |
+          set -uo pipefail
+          put() {
+            if ! site/deploy/node_modules/.bin/wrangler r2 object put "$BUCKET/$2" --file "$1" --remote \
+              --content-type application/vnd.android.package-archive; then
+              echo "::error title=The apps didn't reach the download site::Uploading $2 to the $BUCKET bucket failed, so downloads.getvoltrix.app may still have the previous build. The GitHub release was published. Check the Cloudflare token can edit R2 (Workers R2 Storage: Edit), then run the workflow again."
+              exit 1
+            fi
+          }
+          for apk in apks/*.apk; do
+            file=$(basename "$apk")
+            put "$apk" "android-${GITHUB_RUN_NUMBER}/$file"
+            if [ "$STORE" = 0 ]; then put "$apk" "$file"; fi
+          done
+          if [ "$STORE" = 0 ]; then
+            echo "Build ${GITHUB_RUN_NUMBER} is the newest download on downloads.getvoltrix.app (and kept in android-${GITHUB_RUN_NUMBER}/)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "A Google Play build exists, so this test-key build is only in android-${GITHUB_RUN_NUMBER}/ on downloads.getvoltrix.app." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Not on the download site
+        if: env.HAS_CLOUDFLARE != 'true' || env.BUCKET == ''
+        run: |
+          echo "::notice title=Apps not on the download site::Published on GitHub only. The download site needs the R2_DOWNLOADS_BUCKET variable, the CLOUDFLARE_API_TOKEN secret and the CLOUDFLARE_ACCOUNT_ID variable (docs/private-repo.md)."

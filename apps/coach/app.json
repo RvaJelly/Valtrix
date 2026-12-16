@@ -13,6 +13,7 @@
     },
     "android": {
       "package": "com.voltrix.coach",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#0A1630",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

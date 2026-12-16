@@ -1,0 +1,48 @@
+{
+  "client": [
+    {
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlcK8tUbnlEARReAMb_Kq_gvmE5hwGk6M"
+        }
+      ],
+      "client_info": {
+        "android_client_info": {
+          "package_name": "com.voltrix.client"
+        },
+        "mobilesdk_app_id": "1:563149156668:android:648c069c0f0a871690ae39"
+      },
+      "oauth_client": [],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlcK8tUbnlEARReAMb_Kq_gvmE5hwGk6M"
+        }
+      ],
+      "client_info": {
+        "android_client_info": {
+          "package_name": "com.voltrix.coach"
+        },
+        "mobilesdk_app_id": "1:563149156668:android:e2c232bcee5cb53a90ae39"
+      },
+      "oauth_client": [],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1",
+  "project_info": {
+    "project_id": "voltrix-d4eec",
+    "project_number": "563149156668",
+    "storage_bucket": "voltrix-d4eec.firebasestorage.app"
+  }
+}

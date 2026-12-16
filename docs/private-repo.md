@@ -22,8 +22,10 @@ private repository those links stop working for everyone else. They are used by:
 - section 8 of the Terms ("Getting the apps, and early versions"), which said to install only from GitHub.
 
 The "downloads" branch moves all of these to Voltrix's own download site, downloads.getvoltrix.app (a
-Cloudflare R2 storage bucket). The Android workflow uploads every build there, and GitHub Releases stay as a
-spare copy while the repository is public.
+Cloudflare R2 storage bucket). Both Android workflows upload there: **Android apps**
+(`.github/workflows/android-apps.yml`, the test builds) and **Store builds (Android)**
+(`.github/workflows/store-android.yml`, Google Play's own copies, which take over the newest download once
+they exist). GitHub Releases stay as a spare copy while the repository is public.
 
 **Four Supabase functions:** send-push, owner-actions, turn-credentials and clean-expired-stories. Each was
 deployed as a one-line wrapper that imports its real code from
@@ -71,11 +73,17 @@ Do these one after another, and stop if a step doesn't work.
    `content-type: application/vnd.android.package-archive`.
 4. Apply `supabase/migrations/20261216200000_download_links.sql` on the live database (it changes the
    Controls page links only where they still point at GitHub).
-5. Redeploy the four Supabase functions inline from the repository files (section 2), and check each still
+5. Get the test group onto the new build. App builds already on phones still have the GitHub link built in
+   (the WhatsApp invite in Voltrix Coach and the Terms update screen in both apps), and those links fail
+   after the switch. Only the "Update Voltrix" hold screen reads the link from the database, which step 4
+   fixed. So on the Controls page, raise the minimum Android versions (Voltrix Coach, Android and Voltrix,
+   Android) to the build number from step 2: everyone on an older build is held and sent to the new link.
+   Then ask a trainer to send a test invite and check it carries the downloads.getvoltrix.app link.
+6. Redeploy the four Supabase functions inline from the repository files (section 2), and check each still
    answers.
-6. Ryan makes the repository private, or the build thread does it with his go-ahead: on GitHub,
+7. Ryan makes the repository private, or the build thread does it with his go-ahead: on GitHub,
    **Settings**, **General**, **Danger Zone**, **Change visibility**, **Private**.
-7. Check again: both download links, the website's download buttons, the web apps (app.getvoltrix.app and
+8. Check again: both download links, the website's download buttons, the web apps (app.getvoltrix.app and
    coach.getvoltrix.app), and the owner-folder sync log on Ryan's PC (it should say it updated with git).
 
 ## 5. What changes once it is private
@@ -88,8 +96,8 @@ Do these one after another, and stop if a step doesn't work.
 
 ## 6. What the download site costs
 
-Cloudflare R2 is free for the first 10 GB stored each month, and downloads are never charged. Each build
-adds about 160 MB (both apps), because every build is kept in its own folder (android-1/, android-2/ and so
-on) next to the newest copies. That is around 60 builds before reaching 10 GB, so delete old build folders
-in the bucket now and then (keep the newest two or three). The two files at the top of the bucket are the
-ones people install, so never delete those.
+Cloudflare R2 is free for the first 10 GB stored each month, and downloads are never charged. Each build adds
+about 160 MB (both apps), because every build is kept in its own folder (android-1/, android-2/ and so on, and
+store-<n>/ for Google Play builds) next to the newest copies. That is around 60 builds before reaching 10 GB,
+so delete old build folders in the bucket now and then (keep the newest two or three). The two files at the
+top of the bucket are the ones people install, so never delete those.

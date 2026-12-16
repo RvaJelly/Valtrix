@@ -220,13 +220,15 @@ jobs:
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$tools/zipalign" -c -P 16 -v 4 "$APK" > "$RUNNER_TEMP/zipalign.txt" || { tail -40 "$RUNNER_TEMP/zipalign.txt"; exit 1; }
           echo "zipalign: $(tail -1 "$RUNNER_TEMP/zipalign.txt")"
+      # Kept for 30 days only when the bundle has to go into Play Console by hand (the app's very first bundle);
+      # otherwise one day, because a private repository gets just 500 MB for run files on GitHub's Free plan.
       - name: Keep the bundle on this run
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.app }}-${{ needs.ready.outputs.version_code }}.aab
           path: ${{ env.AAB }}
           if-no-files-found: error
-          retention-days: 30
+          retention-days: ${{ contains(needs.ready.outputs.new, matrix.package) && 30 || 1 }}
       - name: Upload to Google Play (Internal testing)
         if: ${{ !contains(needs.ready.outputs.new, matrix.package) }}
         working-directory: .
@@ -304,11 +306,13 @@ jobs:
           node scripts/store-check.mjs permissions --app ${{ matrix.app }} --apk ${{ matrix.apk }}
           node scripts/store-check.mjs pages --apk ${{ matrix.apk }}
           echo "${{ matrix.app }}: Google Play signs with ${signers//$'\n'/ and } (for the App Links file, site/config.json)" >> "$GITHUB_STEP_SUMMARY"
+      # One day is enough: the release job below picks it up in this same run (500 MB for run files when private).
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.apk }}
           path: ${{ matrix.apk }}
           if-no-files-found: error
+          retention-days: 1
 
   release:
     name: Publish the tester download
@@ -336,11 +340,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # A re-run of this job (after a failed upload to the download site) finds the release already made.
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/store-$VERSION_CODE" > /dev/null 2>&1; then
+            echo "Release store-$VERSION_CODE already exists; left as it is."
+            exit 0
+          fi
           notes="Voltrix Coach (voltrix-coach.apk) is the trainer app and Voltrix (voltrix.apk) is the client app, version $VERSION. These are Google Play's own copies, so Google Play can update them. If you have a test build from before, uninstall it first: your data is kept on the server."
           gh release create "store-$VERSION_CODE" apks/*.apk \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
             --title "Android apps $VERSION (Google Play build $VERSION_CODE)" \
             --notes "$notes"
+      # The commit the stores got, as v<version>, once (a rebuild of the same version keeps the first tag). It comes
+      # before the download site, so a failed upload there never leaves the version untagged.
+      - name: Tag the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" > /dev/null 2>&1; then
+            echo "Tag v$VERSION already exists; left as it is."
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/v$VERSION" -f "sha=$GITHUB_SHA" > /dev/null
+            echo "Tagged v$VERSION."
+          fi
       - uses: actions/setup-node@v4
         if: env.HAS_CLOUDFLARE == 'true' && env.BUCKET != ''
         with:
@@ -370,7 +391,7 @@ jobs:
           put() {
             if ! site/deploy/node_modules/.bin/wrangler r2 object put "$BUCKET/$2" --file "$1" --remote \
               --content-type application/vnd.android.package-archive --cache-control "$3"; then
-              echo "::error title=The apps didn't reach the download site::Uploading $2 to the $BUCKET bucket failed, so downloads.getvoltrix.app may still have the previous build. The GitHub release was published. Check the Cloudflare token can edit R2 (Workers R2 Storage: Edit), then start a new run (Run workflow), not Re-run jobs."
+              echo "::error title=The apps didn't reach the download site::Uploading $2 to the $BUCKET bucket failed, so downloads.getvoltrix.app may still have the previous build. The GitHub release was published, the version was tagged and Google Play has the build. Check the Cloudflare token can edit R2 (Workers R2 Storage: Edit), then use Re-run failed jobs on this run within a day (while its APKs are kept): it repeats only this last part, with no new Google Play build."
               exit 1
             fi
           }
@@ -384,14 +405,3 @@ jobs:
         if: env.HAS_CLOUDFLARE != 'true' || env.BUCKET == ''
         run: |
           echo "::notice title=Apps not on the download site::Published on GitHub only. The download site needs the R2_DOWNLOADS_BUCKET variable, the CLOUDFLARE_API_TOKEN secret and the CLOUDFLARE_ACCOUNT_ID variable (docs/private-repo.md)."
-      # The commit the stores got, as v<version>, once (a rebuild of the same version keeps the first tag).
-      - name: Tag the version
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" > /dev/null 2>&1; then
-            echo "Tag v$VERSION already exists; left as it is."
-          else
-            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/v$VERSION" -f "sha=$GITHUB_SHA" > /dev/null
-            echo "Tagged v$VERSION."
-          fi

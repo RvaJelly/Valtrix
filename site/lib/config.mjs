@@ -185,6 +185,7 @@ export function launchWarnings(config, appBusiness) {
   const out = [];
   const { business, client, coach } = config;
   if (!business.email) out.push('Email: business.email is empty, so the pages say our email address is coming soon.');
+  if (!business.address) out.push('Address: business.address is empty (withheld until an address for service is filed), so the legal pages say the registered address will be shown before public launch.');
   if (!business.phone) out.push('Phone: business.phone is empty, so no phone number is shown.');
   for (const app of [coach, client]) {
     if (!app.playUrl) out.push(`${app.name}: no Google Play link yet, so Android visitors get the APK.`);

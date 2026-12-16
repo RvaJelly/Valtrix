@@ -65,6 +65,7 @@ describe('the default build (no store IDs yet)', () => {
   test('lists everything still missing before launch', () => {
     const all = site.warnings.join('\n');
     for (const words of [
+      'business.address is empty',
       'business.phone is empty',
       'Voltrix Coach: no Google Play link',
       'Voltrix Coach: no App Store ID',

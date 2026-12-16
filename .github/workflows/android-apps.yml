@@ -195,17 +195,22 @@ jobs:
           STORE: ${{ steps.release.outputs.store }}
         run: |
           set -uo pipefail
+          # $3 is the Cache-Control header. A build's own folder never changes, so Cloudflare may keep it for a
+          # year. The newest copy must be checked on every download: without that, Cloudflare's servers keep .apk
+          # files for about 2 hours, and someone held by the "Update Voltrix" screen would get the old build again.
+          # Re-running only this job reuses the run number, so the GitHub release step fails as it already exists:
+          # the message asks for a new run instead.
           put() {
             if ! site/deploy/node_modules/.bin/wrangler r2 object put "$BUCKET/$2" --file "$1" --remote \
-              --content-type application/vnd.android.package-archive; then
-              echo "::error title=The apps didn't reach the download site::Uploading $2 to the $BUCKET bucket failed, so downloads.getvoltrix.app may still have the previous build. The GitHub release was published. Check the Cloudflare token can edit R2 (Workers R2 Storage: Edit), then run the workflow again."
+              --content-type application/vnd.android.package-archive --cache-control "$3"; then
+              echo "::error title=The apps didn't reach the download site::Uploading $2 to the $BUCKET bucket failed, so downloads.getvoltrix.app may still have the previous build. The GitHub release was published. Check the Cloudflare token can edit R2 (Workers R2 Storage: Edit), then start a new run (Run workflow), not Re-run jobs."
               exit 1
             fi
           }
           for apk in apks/*.apk; do
             file=$(basename "$apk")
-            put "$apk" "android-${GITHUB_RUN_NUMBER}/$file"
-            if [ "$STORE" = 0 ]; then put "$apk" "$file"; fi
+            put "$apk" "android-${GITHUB_RUN_NUMBER}/$file" 'public, max-age=31536000, immutable'
+            if [ "$STORE" = 0 ]; then put "$apk" "$file" 'no-cache'; fi
           done
           if [ "$STORE" = 0 ]; then
             echo "Build ${GITHUB_RUN_NUMBER} is the newest download on downloads.getvoltrix.app (and kept in android-${GITHUB_RUN_NUMBER}/)." >> "$GITHUB_STEP_SUMMARY"

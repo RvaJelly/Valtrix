@@ -1,5 +1,5 @@
 import { router, useFocusEffect, type Href } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -25,7 +25,6 @@ import { doctorUpdates, newsFirst, newsTarget, UpdateRow } from '@/components/up
 import {
   Button,
   Card,
-  EmptyState,
   EnterUp,
   fitFont,
   Group,
@@ -616,6 +615,7 @@ export default function Home() {
     marking.length ? (
       <ListRow
         title={t('coach.home.today.toMark', { count: marking.length })}
+        titleLines={0}
         subtitle={namesOf(marking)}
         leading={<IconTile icon="checkmark-done-outline" />}
         onPress={() => setMarkOpen(true)}
@@ -714,8 +714,7 @@ export default function Home() {
             ) : null
           ) : stats.today.length === 0 ? (
             <View style={{ gap: Spacing.tight }}>
-              <EmptyState
-                compact
+              <RoomyEmpty
                 icon="calendar-clear-outline"
                 title={t('coach.home.today.empty.title')}
                 message={t('coach.home.today.empty.message')}
@@ -790,6 +789,7 @@ export default function Home() {
                   {moreUpdates > 0 ? (
                     <ListRow
                       title={t('coach.home.updates.more', { count: moreUpdates })}
+                      titleLines={0}
                       leading={<IconTile icon="notifications-outline" />}
                       onPress={() => router.push('/news')}
                       testID="home-more-updates"
@@ -836,8 +836,7 @@ export default function Home() {
                   ))}
                 </Group>
               ) : (
-                <EmptyState
-                  compact
+                <RoomyEmpty
                   icon="checkmark-done-outline"
                   title={t('coach.home.needs.empty.title')}
                   message={t(NEEDS_EMPTY)}
@@ -932,7 +931,12 @@ export default function Home() {
                 <ListRow
                   key={a.key}
                   title={a.title}
-                  subtitle={a.subtitle}
+                  titleLines={0}
+                  subtitle={
+                    <Text variant="footnote" tone="secondary">
+                      {a.subtitle}
+                    </Text>
+                  }
                   leading={<IconTile icon={a.icon} color={a.color} />}
                   onPress={() => router.push(a.href)}
                   testID={a.testID}
@@ -1044,7 +1048,8 @@ function UpNext({ session, now, avatar }: { session: Session; now: Date; avatar?
 }
 
 // One word under a tonal circle. The word stays whole on one line, a little smaller on a small phone with large
-// text, never broken in two ("Workou / t"); all five at the same size.
+// text, never broken in two ("Workou / t"); all five at the same size. A label of two words that still does not fit
+// in a longer language takes a second line.
 function Shortcut({ icon, label, name, href }: { icon: IconName; label: Key; name: Key; href: Href }) {
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState(0);
@@ -1063,7 +1068,7 @@ function Shortcut({ icon, label, name, href }: { icon: IconName; label: Key; nam
           </View>
           <Text
             variant="footnote"
-            numberOfLines={1}
+            numberOfLines={2}
             adjustsFontSizeToFit
             minimumFontScale={0.8}
             style={[styles.shortcutLabel, { fontSize: size, lineHeight: Math.round(size * 1.4) }]}>
@@ -1072,6 +1077,37 @@ function Shortcut({ icon, label, name, href }: { icon: IconName; label: Key; nam
         </>
       )}
     </Pressable>
+  );
+}
+
+// The compact empty state of components/ui, with no limit on its lines: a translation longer than the English wraps
+// instead of ending in "…" beside the button (design-worldwide 6.4).
+function RoomyEmpty({
+  icon,
+  title,
+  message,
+  action,
+}: {
+  icon: IconName;
+  title: string;
+  message: string;
+  action?: ReactNode;
+}) {
+  return (
+    <Group>
+      <ListRow
+        title={title}
+        titleLines={0}
+        subtitle={
+          <Text variant="footnote" tone="secondary">
+            {message}
+          </Text>
+        }
+        leading={<IconTile icon={icon} />}
+        trailing={action}
+        last
+      />
+    </Group>
   );
 }
 
@@ -1088,6 +1124,7 @@ function Step({ step, done, href, last }: { step: StepId; done: boolean; href: H
   return (
     <ListRow
       title={t(STEP_TITLES[step])}
+      titleLines={0}
       titleTone={done ? 'secondary' : 'primary'}
       leading={
         <Ionicons

@@ -68,8 +68,8 @@ export function UpdateRow({
   return (
     <ListRow
       title={title}
-      // A long name ("Annelië-Christabel asked for Thu 15 Oct, 17:30") still shows the time.
-      titleLines={3}
+      // A long name ("Annelië-Christabel asked for Thu 15 Oct, 17:30") still shows the time, in any language.
+      titleLines={0}
       leading={<IconTile icon={updateIcon(news.kind)} />}
       // The pill sits under the words, so the line itself never has to shorten for it.
       subtitle={

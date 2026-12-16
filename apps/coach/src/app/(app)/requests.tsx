@@ -15,6 +15,7 @@ import {
   Section,
   SkeletonRows,
   StatusPill,
+  Text,
   useDelayed,
   type StatusTone,
 } from '@/components/ui';
@@ -235,8 +236,12 @@ export default function Requests() {
                         <ListRow
                           key={r.id}
                           title={name}
-                          subtitle={t('coach.home.requests.askedFor', { day: r.starts_at, range: askedRange(r) })}
-                          subtitleLines={2}
+                          titleLines={2}
+                          subtitle={
+                            <Text variant="footnote" tone="secondary">
+                              {t('coach.home.requests.askedFor', { day: r.starts_at, range: askedRange(r) })}
+                            </Text>
+                          }
                           leading={<Avatar name={name} size={40} />}
                           status={<StatusPill tone={pill.tone} label={t(pill.label)} />}
                           onPress={
@@ -256,7 +261,12 @@ export default function Requests() {
                       <ListRow
                         key={p.id}
                         title={name}
-                        subtitle={t('coach.home.requests.askedToTrainYou')}
+                        titleLines={2}
+                        subtitle={
+                          <Text variant="footnote" tone="secondary">
+                            {t('coach.home.requests.askedToTrainYou')}
+                          </Text>
+                        }
                         leading={<Avatar url={p.avatar_url} name={name} size={40} />}
                         status={<StatusPill tone={pill.tone} label={t(pill.label)} />}
                         onPress={

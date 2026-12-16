@@ -208,13 +208,15 @@
   },
   "stats.activeClients": {
     "text": "Active clients",
-    "note": "Label under a number in the row of numbers on Home: how many clients the trainer coaches now.",
-    "fit": "chip"
+    "note": "Label under a number in the row of numbers on Home: how many clients the trainer coaches now. Two short lines at most on a small phone.",
+    "fit": "chip",
+    "max": 18
   },
   "stats.thisWeek": {
     "text": "This week",
-    "note": "Label under a number in the row of numbers on Home: sessions booked from Monday to Sunday.",
-    "fit": "chip"
+    "note": "Label under a number in the row of numbers on Home: sessions booked from Monday to Sunday. Two short lines at most on a small phone.",
+    "fit": "chip",
+    "max": 18
   },
   "stats.thisWeekSpoken": {
     "text": "{count, plural, one {# session this week} other {# sessions this week}}",
@@ -223,8 +225,9 @@
   },
   "stats.earned": {
     "text": "Earned this week",
-    "note": "Label under an amount in the row of numbers on Home: what the week's done sessions earned.",
-    "fit": "chip"
+    "note": "Label under an amount in the row of numbers on Home: what the week's done sessions earned. Two short lines at most on a small phone.",
+    "fit": "chip",
+    "max": 18
   },
   "stats.earnedSpoken": {
     "text": "{money} earned this week",
@@ -239,8 +242,9 @@
   },
   "stats.workouts": {
     "text": "Workouts",
-    "note": "Label under a number in the row of numbers on Home: how many workouts the trainer has built.",
-    "fit": "chip"
+    "note": "Label under a number in the row of numbers on Home: how many workouts the trainer has built. Two short lines at most on a small phone.",
+    "fit": "chip",
+    "max": 18
   },
   "money.refreshFailed": {
     "text": "Couldn’t refresh this week’s money.",

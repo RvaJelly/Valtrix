@@ -78,8 +78,9 @@ export function TimeRequestRow({
   return (
     <RowWithAction
       title={name}
+      titleLines={2}
       subtitle={
-        <Text variant="footnote" tone="secondary" numberOfLines={2}>
+        <Text variant="footnote" tone="secondary">
           {t('coach.home.request.asks', { day: start, range, clashes })}
         </Text>
       }
@@ -126,7 +127,12 @@ export function PersonRequestRow({
   return (
     <ListRow
       title={name}
-      subtitle={t('coach.home.person.askedToTrain', { age, when })}
+      titleLines={2}
+      subtitle={
+        <Text variant="footnote" tone="secondary">
+          {t('coach.home.person.askedToTrain', { age, when })}
+        </Text>
+      }
       leading={<Avatar url={request.avatar_url} name={name} size={40} />}
       onPress={() => onOpen(request)}
       accessibilityLabel={t('coach.home.person.wantsSpoken', { who: whoOf(given), name: given, age, when })}

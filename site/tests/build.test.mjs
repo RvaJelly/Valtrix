@@ -80,6 +80,13 @@ describe('the default build (no store IDs yet)', () => {
     // The business email is filled in (hello@getvoltrix.app, since 16 December 2026), so it is not on the list.
     assert.ok(!all.includes('business.email'), 'the email is no longer missing');
     assert.ok(!all.includes('Email:'));
+    // With the web app's address set, invite links send iPhone visitors there; the home page still says "on its way".
+    assert.ok(
+      all.includes(
+        'Voltrix: no App Store ID yet, so the home page says "on its way" on iPhone, and invite links send iPhone visitors to the web app.',
+      ),
+    );
+    assert.ok(all.includes('Voltrix Coach: no App Store ID yet, so the home page says "on its way" on iPhone.'));
   });
 
   test('shows the business email as a link on every page that gives it, and no "coming soon" note for it', () => {

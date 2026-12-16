@@ -189,7 +189,11 @@ export function launchWarnings(config, appBusiness) {
   if (!business.phone) out.push('Phone: business.phone is empty, so no phone number is shown.');
   for (const app of [coach, client]) {
     if (!app.playUrl) out.push(`${app.name}: no Google Play link yet, so Android visitors get the APK.`);
-    if (!app.appStoreId) out.push(`${app.name}: no App Store ID yet, so iPhone visitors read "on its way".`);
+    if (!app.appStoreId) {
+      out.push(
+        `${app.name}: no App Store ID yet, so the home page says "on its way" on iPhone${app === client && app.webUrl ? ', and invite links send iPhone visitors to the web app' : ''}.`,
+      );
+    }
   }
   if (!client.playSigningSha256.length) {
     out.push(

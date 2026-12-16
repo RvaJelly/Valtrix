@@ -47,13 +47,16 @@ Its backup way, an anonymous zip download from GitHub, stops working.
 ## 3. Ryan's clicks (Cloudflare and GitHub)
 
 1. **Make the storage bucket.** In the Cloudflare dashboard: **R2 Object Storage**, **Create bucket**. Name
-   it `voltrix-downloads` and leave the location on **Automatic**.
+   it `voltrix-downloads` and leave the location on **Automatic**. The first time, Cloudflare asks you to
+   turn on R2 and add a card (or PayPal). Nothing is charged within the free allowance in section 6.
 2. **Give it its web address.** Open the bucket, then **Settings**, **Custom Domains**, **Add**, and type
    `downloads.getvoltrix.app`. Cloudflare sets up the address itself, because getvoltrix.app is already on
    Cloudflare.
-3. **Let GitHub upload to it.** **Manage account**, **Account API tokens**, the token GitHub already uses
-   (the one for the website), **Edit**. Add the permission **Workers R2 Storage: Edit** and save. The token's
-   value does not change, so nothing needs copying into GitHub.
+3. **Let GitHub upload to it.** Click your picture (top right), **My Profile**, **API Tokens**, then the
+   token named **GitHub** (the one the website already uses), **Edit**. Under Permissions add a row:
+   **Account**, **Workers R2 Storage**, **Edit**, and save. The token's value stays the same, so nothing
+   needs copying into GitHub. (Only if no "GitHub" token is there, look under **Manage account**, **Account
+   API tokens**. Don't make a new token: that would mean replacing the secret in GitHub too.)
 4. **Tell GitHub the bucket's name.** On GitHub, in the repository: **Settings**, **Secrets and variables**,
    **Actions**, the **Variables** tab, **New repository variable**. Name `R2_DOWNLOADS_BUCKET`, value
    `voltrix-downloads`.
@@ -91,6 +94,10 @@ Do these one after another, and stop if a step doesn't work.
 - **GitHub Actions minutes are no longer unlimited.** The Free plan gives 2,000 minutes a month for private
   repositories. One Android build run uses about 25 minutes, a Website run about 1, and a Web apps run about
   2. That is plenty for normal work, but many Android builds in a month add up.
+- **GitHub keeps less of each run.** A private repository on the Free plan gets 500 MB for files kept on
+  runs (artifacts), and one Android run's two APKs are about 160 MB. So the Android workflows now keep a
+  run's APKs for one day only (they are uploaded to the download site in the same run), and a Google Play
+  bundle for 30 days only when it has to be uploaded by hand.
 - **The old GitHub links stop.** Anyone who saved a GitHub Releases link (an old invite, an old app build)
   gets an error instead of a download. Builds from this branch on link to downloads.getvoltrix.app.
 

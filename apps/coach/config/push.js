@@ -15,13 +15,27 @@
 // into the iPhone build only (send-push asks for it by name), so the Android app doesn't carry it.
 const fs = require('node:fs');
 const path = require('node:path');
-const { IOSConfig, withXcodeProject } = require('expo/config-plugins');
 
 const IOS_SOUNDS = ['./assets/sounds/ring_ios.wav'];
+
+// Expo's config plugins, loaded only when a build runs this file. Reading the app's settings elsewhere (the
+// website's tests read app.config.js for the invite links) needs no Expo install, so without one the iPhone
+// sounds step is left out: no build can run without Expo anyway.
+function configPlugins() {
+  try {
+    return require('expo/config-plugins');
+  } catch (e) {
+    if (e.code === 'MODULE_NOT_FOUND' && String(e.message).includes('expo/config-plugins')) return null;
+    throw e;
+  }
+}
 
 // Copies each sound into the iPhone project and adds it to the app's files, the way expo-notifications does for
 // the sounds in app.json.
 function withIosSounds(config) {
+  const plugins = configPlugins();
+  if (!plugins) return config;
+  const { IOSConfig, withXcodeProject } = plugins;
   return withXcodeProject(config, (config) => {
     const { projectRoot, projectName } = config.modRequest;
     if (!projectName) throw new Error('config/push.js: the iPhone project has no name.');

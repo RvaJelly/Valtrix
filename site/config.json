@@ -16,7 +16,7 @@
     "appStoreId": null,
     "msStoreUrl": null,
     "webUrl": "https://app.getvoltrix.app",
-    "apkUrl": "https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix.apk",
+    "apkUrl": "https://downloads.getvoltrix.app/voltrix.apk",
     "playSigningSha256": [],
     "opensInviteLinks": false
   },
@@ -28,7 +28,7 @@
     "appStoreId": null,
     "msStoreUrl": null,
     "webUrl": "https://coach.getvoltrix.app",
-    "apkUrl": "https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix-coach.apk",
+    "apkUrl": "https://downloads.getvoltrix.app/voltrix-coach.apk",
     "playSigningSha256": []
   },
   "appleTeamId": null

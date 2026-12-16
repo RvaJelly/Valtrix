@@ -6,7 +6,7 @@ import type { AppStatus } from '@/lib/clients';
 
 // The Voltrix app for Android, always the newest build, and roughly how big it is (78.6 MB in October 2026), so a
 // client on prepaid data can wait for Wi-Fi.
-export const ANDROID_APK = 'https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix.apk';
+export const ANDROID_APK = 'https://downloads.getvoltrix.app/voltrix.apk';
 export const ANDROID_APK_SIZE = 'about 80 MB';
 // Set when an iPhone build exists; the message then links it.
 export const IPHONE_LINK: string | null = null;

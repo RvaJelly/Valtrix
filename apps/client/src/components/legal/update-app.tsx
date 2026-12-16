@@ -8,10 +8,11 @@ import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 import { useTerms, versionDate } from '@/lib/terms';
 
-// The latest Android builds (the release workflows name them by app). The hold screen's Update uses them too.
+// The latest Android builds, on Voltrix's download site (android-apps.yml uploads them; the release workflows name
+// them by app). The hold screen's Update uses them too.
 export const DOWNLOADS = {
-  coach: 'https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix-coach.apk',
-  client: 'https://github.com/RvaJelly/valtrix/releases/latest/download/voltrix.apk',
+  coach: 'https://downloads.getvoltrix.app/voltrix-coach.apk',
+  client: 'https://downloads.getvoltrix.app/voltrix.apk',
 } as const;
 
 // A store build (extra.storeBuild, which config/stores.js sets only for the store workflows) is updated through

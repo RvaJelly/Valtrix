@@ -141,8 +141,8 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         title: '8. Getting the apps, and early versions',
         paragraphs: [
-          'Only install Voltrix from Google Play, Apple’s App Store or, while Voltrix is being tested, our releases on GitHub (github.com/RvaJelly/valtrix/releases). Your trainer’s Voltrix invite and the app’s update screen link there. Don’t install Voltrix from a file someone sends you, or from any other link.',
-          'Voltrix is new and in early testing. Until the apps are in the app stores, your phone may warn you that the app didn’t come from a store, and ask you to allow the install. Only continue if the download came from github.com/RvaJelly/valtrix. If you’re not sure where a download came from, don’t install it.',
+          'Only install Voltrix from Google Play, Apple’s App Store or, while Voltrix is being tested, the downloads on our website, getvoltrix.app (downloads.getvoltrix.app is part of it). Your trainer’s Voltrix invite and the app’s update screen link there. Don’t install Voltrix from a file someone sends you, or from any other link.',
+          'Voltrix is new and in early testing. Until the apps are in the app stores, your phone may warn you that the app didn’t come from a store, and ask you to allow the install. Only continue if the download came from getvoltrix.app. If you’re not sure where a download came from, don’t install it.',
           'Early versions may have more mistakes, and features may change or be removed while we build Voltrix. Section 21 explains how we handle changes.',
         ],
       },

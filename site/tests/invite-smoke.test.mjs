@@ -12,7 +12,7 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebK
 const IPAD = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15';
 const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/141.0 Safari/537.36';
 const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/141.0 Safari/537.36';
-const APK = 'https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix.apk';
+const APK = 'https://downloads.getvoltrix.app/voltrix.apk';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.voltrix.client';
 
 const WEB = 'https://app.getvoltrix.app';

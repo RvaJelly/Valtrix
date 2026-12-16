@@ -48,7 +48,7 @@ const PAGES = [
   '/delete-account',
   '/nothing-here',
 ];
-const APK = 'https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix.apk';
+const APK = 'https://downloads.getvoltrix.app/voltrix.apk';
 
 const site = buildTo();
 const en = JSON.parse(site.read('i/l/en.json'));

@@ -151,8 +151,8 @@ describe('the default build (no store IDs yet)', () => {
   });
 
   test('the Android download is the APK on the home page and the invite page', () => {
-    const apk = 'https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix.apk';
-    const coachApk = 'https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix-coach.apk';
+    const apk = 'https://downloads.getvoltrix.app/voltrix.apk';
+    const coachApk = 'https://downloads.getvoltrix.app/voltrix-coach.apk';
     const home = site.read('index.html');
     assert.ok(home.includes(`href="${apk}"`));
     assert.ok(home.includes(`href="${coachApk}"`));

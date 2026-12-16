@@ -80,8 +80,8 @@ describe('Voltrix claims exactly the invite links', () => {
     assert.equal(coach.android.intentFilters, undefined);
     for (const app of [client, coach]) {
       const base = app.extra.inviteBase;
-      // null until the site is live (RYAN: config/links.js), then the site's own /i/ address.
-      assert.ok(base === null || base === `https://${config.domain}/i/`, String(base));
+      // The site's own /i/ address (config/links.js), set since getvoltrix.app went live with the invite page.
+      assert.equal(base, `https://${config.domain}/i/`);
     }
   });
 

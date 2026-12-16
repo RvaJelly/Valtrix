@@ -17,8 +17,8 @@ import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
 import { countryOf, inviteBaseOf, inviteMessage, waLink, waNumber } from '@/lib/whatsapp';
 
-// Where invite links start once the invite page is live (config/links.js, INVITE_BASE); until then null, and the
-// message keeps the download links and the code.
+// Where invite links start, https://getvoltrix.app/i/ (config/links.js, INVITE_BASE). Without one (null, or not an
+// https /i/ address) the message keeps the download links and the code.
 const INVITE_BASE = inviteBaseOf(Constants.expoConfig?.extra?.inviteBase);
 
 export type InviteClient = {

@@ -7,10 +7,11 @@
 // open them (site/lib/well-known.mjs writes them from site/config.json); until then a tap opens the invite page
 // in the browser, which still works. Voltrix Coach opens no links in version 1.
 
-// Where invite links start. Voltrix Coach puts the link in its WhatsApp invite (lib/whatsapp.ts) once this is set,
-// and keeps today's message (the download links and the code) while it is null. RYAN: set it to
-// 'https://getvoltrix.app/i/' once getvoltrix.app is live with the invite page, then make new builds.
-const INVITE_BASE = null;
+// Where invite links start. Voltrix Coach puts the link in its WhatsApp invite (lib/whatsapp.ts) and says so in the
+// invite sheet. Set on 16 December 2026, when getvoltrix.app went live with the invite page; builds made from then
+// on carry it. Set it back to null only if the invite page goes away: the message then goes back to the download
+// links and the code.
+const INVITE_BASE = 'https://getvoltrix.app/i/';
 
 const HOST = 'getvoltrix.app';
 

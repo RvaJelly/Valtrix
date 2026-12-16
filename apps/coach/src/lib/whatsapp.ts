@@ -99,8 +99,8 @@ export type InviteMessage = {
   // The email on the client, if any.
   email: string | null;
   status: AppStatus;
-  // Where invite links start, "https://getvoltrix.app/i/" (config/links.js, INVITE_BASE), once the invite page is
-  // live; null until then, and the message keeps the download links and the code.
+  // Where invite links start, "https://getvoltrix.app/i/" (config/links.js, INVITE_BASE). Without one (null), the
+  // message keeps the download links and the code.
   inviteBase?: string | null;
 };
 

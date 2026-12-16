@@ -8,24 +8,27 @@
 </div>
 
 <h2>Done so far</h2>
-<p>Release B and B+1 went live on 2 December, and the new Terms on 7 December. On 9 December you accepted the Terms and updated both apps. On 16 December you switched on phone notifications (Firebase), installed build 12 on your phone, and this folder started updating itself. One thing is left: have a look at what is new.</p>
+<p>Release B and B+1 went live on 2 December, and the new Terms on 7 December. On 9 December you accepted the Terms and updated both apps. On 16 December you switched on phone notifications (Firebase), put the website and both web apps online at getvoltrix.app, had your home address taken out of the Terms and the website, requested the D-U-N-S number, and this folder started updating itself.</p>
 <ol>
 <li class="done">Answer the Terms card in the chat. Done: you tapped Yes, publish, and the new Terms went live on 7 December.</li>
 <li class="done">Accept the new Terms once in Voltrix Coach and once in Voltrix. Done 9 December.</li>
 <li class="done">Tap Allow on the card in the chat, so your PC can keep this folder up to date by itself. Done 16 December: your PC now refreshes this folder when you sign in and every 4 hours.</li>
 <li class="done">On your Android phone, install both new apps over the old ones: <a href="https://github.com/RvaJelly/valtrix/releases/download/android-11/voltrix-coach.apk">Voltrix Coach</a> and <a href="https://github.com/RvaJelly/valtrix/releases/download/android-11/voltrix.apk">Voltrix</a>. Done 9 December (build android-11) and again 16 December (build android-12, with notifications).</li>
 <li class="done">On your PC, close both Voltrix windows and open the desktop icons again. Done 9 December.</li>
+<li class="done">Cloudflare token and account ID into GitHub; getvoltrix.app, app.getvoltrix.app and coach.getvoltrix.app connected; the Supabase sign-in addresses for the web apps. Done 16 December: the website and both web apps are live and republish themselves whenever the code changes.</li>
+<li class="done">Your home address taken off the website, the Terms and the apps. Done 16 December at your request (Android build 13 and newer carry the change on the phone).</li>
+<li class="done">D-U-N-S number requested through Apple's lookup with the current registered address. Done 16 December; the number comes by email to hello@getvoltrix.app in about 5 working days.</li>
 <li>Look around: your Owner centre in Settings, ghost mode in Voltrix Coach Settings, and a trainer's free and booked times on their profile in Voltrix.</li>
 </ol>
 
 <h2>Your setup steps, in order</h2>
-<p>Each step switches on something that is already built. Do them top to bottom. The business email and Firebase are done. Next: the free Cloudflare website token (say "website" in the chat), or Supabase Pro when you are ready to pay for it.</p>
+<p>Each step switches on something that is already built. Do them top to bottom. The business email, Firebase and the website are done. Next for you: reply "Google" or "Paystack" in the chat for how trainers pay, then an address for legal papers that is not your home (see the company steps below), then Supabase Pro when you are ready to pay for it.</p>
 <ol>
-<li class="done"><b>Business email</b>: done 9 December. hello@getvoltrix.app on Zoho Mail (free plan), read at <a href="https://mail.zoho.com">mail.zoho.com</a>. Claude puts the address into the apps, the Terms and the website with the next release; blocking banned accounts switches on with it (they need an address to appeal to). Still to do on Zoho: two-step sign-in (accounts.zoho.com, Security).</li>
+<li class="done"><b>Business email</b>: done 9 December. hello@getvoltrix.app on Zoho Mail (free plan), read at <a href="https://mail.zoho.com">mail.zoho.com</a>. Since 16 December hello@getvoltrix.app is in the Terms, the Privacy Policy, the Help page and the website. Blocking banned accounts still waits on a server setting Claude adds with a later release (banned people need an address to appeal to). Still to do on Zoho: two-step sign-in (accounts.zoho.com, Security).</li>
 <li class="done"><b>Firebase</b>: done 16 December. A Google account on hello@getvoltrix.app, the Firebase project with both apps, the sending key saved in Supabase and the Firebase file in both apps (Android build 12). A test notification reached your phone the same evening, so notifications when the app is closed now work on phones with build 12 or newer. Console: <a href="https://console.firebase.google.com/">Firebase console</a>.</li>
 <li><b>Supabase Pro</b> (US$25, about R408 a month): <a href="https://supabase.com/dashboard/org/_/billing">Supabase billing</a>. Daily backups, the database never pauses, and leaked-password protection. Your account also holds an older project, "RvaJelly's Project": while it exists, Pro costs about US$35, so remove it first if you don't use it.</li>
 <li><b>How trainers pay:</b> reply "Google" (Claude's pick) or "Paystack" in the chat. Unlocks taking cards for the US$50 trainer plan.</li>
-<li><b>Cloudflare website token</b> (free): <a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Cloudflare dashboard, Workers and Pages</a>. Puts getvoltrix.app and the web apps online, so iPhone and PC users can use Voltrix in a browser and invite links open a real page.</li>
+<li class="done"><b>Cloudflare website token</b>: done 16 December. getvoltrix.app, app.getvoltrix.app (Voltrix in a browser) and coach.getvoltrix.app (Voltrix Coach in a browser) are live and republish themselves whenever the code changes. Invite links now open a real page, and the WhatsApp invite carries the link.</li>
 <li><b>Resend</b> (free while testing, US$20 a month from launch); the business email it needs is ready: <a href="https://resend.com/signup">Resend sign-up</a>. Sign-up codes then come from Voltrix's own address.</li>
 <li><b>One Supabase setting:</b> refresh token reuse interval to 30 seconds: <a href="https://supabase.com/dashboard/project/jmnmqxhkcpcdnwlcoiuq/settings/auth">Supabase auth settings</a>. Stops rare sign-outs on bad signal.</li>
 <li><b>Two-step sign-in on GitHub:</b> <a href="https://github.com/settings/security">GitHub security settings</a>. GitHub holds the code, and Supabase and Cloudflare sign in through it.</li>
@@ -34,15 +37,16 @@
 </ol>
 
 <h2>Company and app store steps</h2>
-<p>The stores want VOLTRIX (Pty) Ltd, not you personally, so the D-U-N-S number comes first. The iPhone app needs the Apple account in this list.</p>
+<p>The stores want VOLTRIX (Pty) Ltd, not you personally, so the D-U-N-S number comes first. The stores also show the company's address to the public (Google Play everywhere, Apple in Europe), so the address that is not your home comes before the store accounts. The iPhone app needs the Apple account in this list.</p>
 <ol>
-<li><b>D-U-N-S number</b> for VOLTRIX (Pty) Ltd (free, up to 5 business days, then 2 more before Apple sees it): <a href="https://developer.apple.com/enroll/duns-lookup/">D-U-N-S lookup and request</a>.</li>
+<li><b>An address for legal papers that is not your home</b>: ask your attorney or accountant to be the company's registered office and address for service; they file the change at CIPC (form CoR 21.1). Send Claude the new address and it goes into the Terms, the website, the D-U-N-S record and the store accounts. Until then the apps and the website say the registered address will be shown before public launch.</li>
+<li><b>D-U-N-S number</b> for VOLTRIX (Pty) Ltd: requested 16 December through <a href="https://developer.apple.com/enroll/duns-lookup/">Apple's D-U-N-S lookup</a> with the current registered address. Dun &amp; Bradstreet emails the number in about 5 working days (Apple sees it 2 days later). Say "duns arrived" in the chat when it comes.</li>
 <li><b>Information Officer</b> registration with the Information Regulator (free, about 20 minutes): <a href="https://www.justice.gov.za/inforeg/portal.html">Information Regulator portal</a>. POPIA requires it.</li>
 <li><b>Google Play</b> organisation account (US$25 once, about R408): <a href="https://play.google.com/console/signup">Play Console sign-up</a>.</li>
 <li><b>Apple Developer Program</b> organisation account (US$99 a year, about R1,614): <a href="https://developer.apple.com/programs/enroll/">Apple Developer enrolment</a>. Unlocks the iPhone app through TestFlight, then the App Store.</li>
 <li><b>Microsoft Store</b> company account (free), for the PC apps: <a href="https://partner.microsoft.com/dashboard/registration">Partner Center registration</a>.</li>
 <li><b>WhatsApp:</b> Meta business verification (free) and a SIM for the WhatsApp number (about R50): <a href="https://business.facebook.com/settings/security">Meta Business settings</a>. Needed for WhatsApp reminders.</li>
-<li><b>Attorney review</b> of the Terms and Privacy Policy. Get 2 or 3 quotes first; the memo for the attorney is ready when you need it.</li>
+<li><b>Attorney review</b> of the Terms and Privacy Policy. Get 2 or 3 quotes first; the memo for the attorney is ready when you need it. Also ask about the address: the law (ECT Act s43) expects a physical address on a website that sells, and the Terms still mention a physical address for legal documents while none is shown.</li>
 <li><b>CIPC annual return</b> (R100 a year), first one between 9 October and 19 November 2027: <a href="https://eservices.cipc.co.za/">CIPC eServices</a>.</li>
 </ol>
 <p class="small">Later, before you list outside South Africa: quotes for EU and UK representatives, and native speakers to check the translations (the South African languages first). Optional: a trade mark for Voltrix (about R590 per class).</p>

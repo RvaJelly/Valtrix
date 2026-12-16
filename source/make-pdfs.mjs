@@ -48,7 +48,7 @@ own.server.close();
 
 if (process.env.SKIP_LEGAL === '1') { await browser.close(); process.exit(0); }
 
-// 2. The legal pages as they are live (version 13 October 2026), from the site built at main a372cae.
+// 2. The legal pages as they are live (version 13 October 2026, text updated 16 December 2026), from the site built at main 6a805d8.
 const site = await serve(DIST);
 const legal = join(OWNER, '07 Terms and legal');
 mkdirSync(legal, { recursive: true });

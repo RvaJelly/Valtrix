@@ -174,8 +174,8 @@ export function ContactLine() {
   );
 }
 
-// A detail breaks only between its comma-separated parts, so a short part ("Northern Cape", "Voltrix (Pty)
-// Ltd") or a part in brackets stays on one line on any phone and at any text size.
+// A detail breaks only between its comma-separated parts, so a short part ("Voltrix (Pty) Ltd",
+// "2026/807973/07") or a part in brackets stays on one line on any phone and at any text size.
 const keep = (text: string) => text.replace(/ /g, ' ');
 const wrapsWell = (value: string) =>
   value

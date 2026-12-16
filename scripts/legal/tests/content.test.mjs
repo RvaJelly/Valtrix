@@ -91,20 +91,34 @@ test(`What's changed has ${MAX_WHATS_CHANGED} lines at most, and compares with a
   assert.throws(() => buildModel(five), /4 lines at most/);
 });
 
-test('BUSINESS: the company name and registration; no address, email or phone yet', () => {
+test('BUSINESS: the company name, registration, email and website; no address or phone yet', () => {
   const b = json.BUSINESS;
   assert.deepEqual(Object.keys(b), BUSINESS_KEYS);
   assert.equal(b.name, 'Voltrix (Pty) Ltd');
   assert.equal(b.registration, '2026/807973/07');
   // The registered office is Ryan's home and is never shown (his decision, 16 December 2026); the card says
-  // business and contact details follow before public launch until an address for service replaces it.
+  // the registered address follows before public launch until an address for service replaces it.
   assert.equal(b.address, null);
   assert.equal(b.informationOfficer, 'Ryan van Antwerp');
-  // Until each one is live, the apps say contact details will follow. When the business email, phone or
-  // website goes live, fill it in in content/business.mjs and change the line for it here.
-  assert.equal(b.email, null);
+  // The business email and the website were filled in on 16 December 2026, once each one worked. The phone
+  // stays empty until there is a business number: when it goes live, fill it in in content/business.mjs and
+  // change the line for it here.
+  assert.equal(b.email, 'hello@getvoltrix.app');
   assert.equal(b.phone, null);
-  assert.equal(b.website, null);
+  assert.equal(b.website, 'getvoltrix.app');
+  // The attorney's box says the same: what is filled in, what is still empty, and the card's line today.
+  const md = renderMarkdown(model)['terms-of-service.md'];
+  assert.match(md, /\| Email address \| yes \(`email`\) \| "hello@getvoltrix\.app" \|/);
+  assert.match(md, /\| Website \| yes \(`website`\) \| "getvoltrix\.app" \|/);
+  assert.match(md, /\| Phone number \| yes \(`phone`\) \| null \|/);
+  assert.match(md, /\| Physical address, also for legal documents \| yes \(`address`\) \| null \(withheld/);
+  assert.ok(md.includes('Still empty: the address (withheld, see its row) and the phone'));
+  assert.ok(md.includes('Today: hello@getvoltrix.app, then getvoltrix.app (no phone yet).'));
+  assert.ok(
+    md.includes(
+      'only the address is missing (as now, the address withheld): "Voltrix is in private testing. Our registered address will be shown here before public launch."',
+    ),
+  );
 });
 
 test('filling in a Voltrix email, phone and website builds; a personal-looking one is refused', () => {
@@ -116,6 +130,17 @@ test('filling in a Voltrix email, phone and website builds; a personal-looking o
     }),
   );
   assert.equal(filled.json.BUSINESS.email, 'hello@getvoltrix.app');
+  assert.ok(
+    renderMarkdown(filled)['terms-of-service.md'].includes(
+      'Today: hello@getvoltrix.app, then +27 53 123 4567, then getvoltrix.app.',
+    ),
+    'the phone joins the contact line in the attorney box',
+  );
+  assert.ok(
+    renderMarkdown(buildModel(change((x) => (x.BUSINESS.email = null))))['terms-of-service.md'].includes(
+      'Today: no email yet.',
+    ),
+  );
   assert.match(
     renderMarkdown(filled)['terms-of-service.md'],
     /\| Email address \| yes \(`email`\) \| "hello@getvoltrix\.app" \|/,

@@ -39,8 +39,13 @@ export function renderMarkdown(model) {
   }
 
   const shown = (v) => (v === null ? 'null' : `"${v}"`);
+  // What a contact line shows today, in words.
+  const contactToday = BUSINESS.email
+    ? [BUSINESS.email, BUSINESS.phone, BUSINESS.website].filter(Boolean).join(', then ') +
+      (BUSINESS.phone ? '' : ' (no phone yet)')
+    : 'no email yet';
   const businessBox = [
-    '> **Business details** (a card at the top of the Terms and in the Privacy Policy, rendered from `BUSINESS`). Filled in on 12 October 2026 from the CIPC registration details Ryan gave; email, phone and website stay empty until Voltrix has its own domain.',
+    '> **Business details** (a card at the top of the Terms and in the Privacy Policy, rendered from `BUSINESS`). Filled in on 12 October 2026 from the CIPC registration details Ryan gave; the email and the website were filled in on 16 December 2026, once the getvoltrix.app mailbox and website worked. Still empty: the address (withheld, see its row) and the phone, until Voltrix has a business number.',
     '>',
     '> | Field | In the agreed format? | Value today | Needed before anyone outside the test group sees the gate |',
     '> |---|---|---|---|',
@@ -53,9 +58,9 @@ export function renderMarkdown(model) {
     `> | Website | yes (\`website\`) | ${shown(BUSINESS.website)} | yes once one exists (ECTA s43(1)(c)) |`,
     '> | Directors and place of registration | **no: add before public launch** | n/a | yes, now that Voltrix is a company (ECTA s43(1)(f)) |',
     '>',
-    '> Until the name, address and email are all filled in, the card ends with one line (test builds only). While the name or the address is missing: "Voltrix is in private testing. Our business and contact details will be shown here before public launch." While only the email is missing (as now): "Voltrix is in private testing. Our contact details will be shown here before public launch." The details already filled in show above it.',
+    '> Until the name, address and email are all filled in, the card ends with one line (test builds only). While the name and the email are in and only the address is missing (as now, the address withheld): "Voltrix is in private testing. Our registered address will be shown here before public launch." While the name and the address are in and only the email is missing: "Voltrix is in private testing. Our contact details will be shown here before public launch." Otherwise (the name missing, or the address and the email both missing): "Voltrix is in private testing. Our business and contact details will be shown here before public launch." The details already filled in show above it.',
     '>',
-    `> **Contact lines.** Every section that sends people to us (marked *[Contact line]* below; also the Help page and the Privacy Policy) ends with a contact line built from \`BUSINESS\`: the email address as a link, then the phone number and website when they are set. While \`email\` is empty it says: "${CONTACT_NULL}" Nothing else needs to change when the details are filled in.`,
+    `> **Contact lines.** Every section that sends people to us (marked *[Contact line]* below; also the Help page and the Privacy Policy) ends with a contact line built from \`BUSINESS\`: the email address as a link, then the phone number and website when they are set. Today: ${contactToday}. While \`email\` is empty it says: "${CONTACT_NULL}" Nothing else needs to change when the phone is filled in.`,
     '>',
     '> The Android workflow writes a warning on a test-group build (so test builds still ship) and refuses a build marked `public` (for people outside the test group) while `name`, `address` or `email` is empty. The repository is public, so test downloads are public too: their links go only to the named test group.',
   ].join('\n');

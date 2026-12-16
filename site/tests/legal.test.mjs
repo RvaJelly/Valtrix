@@ -57,8 +57,27 @@ describe('Terms of Service, Health and Safety Notice, Community Rules', () => {
     const text = textOf(page);
     assert.ok(
       text.includes(
-        'Business details Name Voltrix (Pty) Ltd Registration number 2026/807973/07 Information Officer Ryan van Antwerp',
+        'Business details Name Voltrix (Pty) Ltd Registration number 2026/807973/07 Email hello@getvoltrix.app Information Officer Ryan van Antwerp Our registered address will be shown here before public launch.',
       ),
+    );
+    // The email is in the card as a link, the card's line names only the withheld address, and every contact
+    // line is the email as a link: nothing says the email is coming.
+    const card = page.slice(page.indexOf('<section class="card business"'), page.indexOf('</section>'));
+    assert.ok(card.includes('<a href="mailto:hello@getvoltrix.app">hello@getvoltrix.app</a>'));
+    assert.ok(!card.includes('Address'), 'the registered office is never shown');
+    assert.ok(!text.includes('email address will be shown here'));
+    assert.ok(!page.includes('contact-soon'));
+    const contacts = (page.match(/<p class="contact-line">/g) ?? []).length;
+    const termsDoc = legal.LEGAL_DOCS.find((d) => PAGE[d.id] === 'terms.html');
+    assert.equal(
+      contacts,
+      termsDoc.blocks.filter((b) => b.contact).length,
+      'one contact line per section that sends people to us',
+    );
+    assert.equal(
+      (page.match(/<a class="contact-way" href="mailto:hello@getvoltrix\.app">/g) ?? []).length,
+      contacts,
+      'each contact line is the email address as a link',
     );
     for (const letter of ['a', 'b', 'c']) {
       assert.ok(page.includes(`href="#part-${letter}"`));

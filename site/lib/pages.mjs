@@ -222,7 +222,11 @@ export function homePage(ctx) {
                 : null,
             ],
           ])}
-          ${business.email ? '' : html`<p class="small muted card-note">Our email address will be shown here soon.</p>`}
+          ${business.email
+            ? business.address
+              ? ''
+              : html`<p class="small muted card-note">Our registered address will be shown here before public launch.</p>`
+            : html`<p class="small muted card-note">Our email address will be shown here soon.</p>`}
         </div>
       </div>
     </section>`;

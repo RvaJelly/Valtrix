@@ -15,7 +15,12 @@ const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 
 const APK = 'https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix.apk';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.voltrix.client';
 
+const WEB = 'https://app.getvoltrix.app';
+
 const now = buildTo();
+// Before the web app had its address (webUrl null): iPhone visitors read "on its way". Kept so that the fallback
+// stays right if the web address is ever taken out of config.json.
+const noWeb = buildTo({ configFile: configWith((c) => (c.client.webUrl = null)) });
 const launched = buildTo({
   configFile: configWith((c) => {
     c.client.playUrl = PLAY;
@@ -227,7 +232,7 @@ const af = JSON.parse(now.read('i/l/af.json'));
 const ar = JSON.parse(now.read('i/l/ar.json'));
 const en = JSON.parse(now.read('i/l/en.json'));
 
-describe('today: the APK on Android, "on its way" on iPhone', () => {
+describe('today: the APK on Android, the web app on iPhone and computers', () => {
   test('Android in Afrikaans: the APK, the install note, and Open it', async () => {
     const v = await visit(now, { path: '/i/k7qm-2xj9', ua: ANDROID, langs: ['af-ZA', 'en'] });
     assert.equal(v.code, 'K7QM-2XJ9');
@@ -260,26 +265,38 @@ describe('today: the APK on Android, "on its way" on iPhone', () => {
     assert.equal(v.note, en.openNote);
   });
 
-  test('iPhone: on its way, the code still shown, nothing to download', async () => {
+  test('iPhone: the code, and Voltrix on the web with the invite in the link', async () => {
     const v = await visit(now, { path: '/i/K7QM2XJ9', ua: IPHONE, langs: ['en-GB'] });
     assert.equal(v.code, 'K7QM-2XJ9');
-    assert.equal(v.get, null);
-    assert.equal(v.open, null);
-    assert.equal(v.note, en.soon);
-    assert.equal(
-      v.note,
-      'Voltrix for iPhone is on its way. Your code lasts 30 days. After that, ask your trainer for a new one.',
-    );
+    assert.equal(v.get, `${WEB}/i/K7QM2XJ9`);
+    assert.equal(v.getText, en.getWeb);
+    assert.equal(v.getText, 'Open Voltrix on the web');
+    assert.equal(v.open, null, 'no app to open on iPhone yet');
+    assert.equal(v.direct, null);
+    assert.equal(v.note, null, 'no "on its way" note while the web app is there');
     assert.equal(v.qrSource, null);
+    assert.doesNotMatch(now.read('i/index.html'), /apple-itunes-app/, 'no App Store banner without an App Store ID');
+    assert.equal(await v.click('get'), false, 'the web app opens straight away');
+    assert.equal(v.copied, 'K7QM-2XJ9', 'the code is copied too, in case it is needed');
+  });
+
+  test('iPhone: a language the trainer asked for goes on to the web app', async () => {
+    const v = await visit(now, { path: '/i/K7QM2XJ9', ua: IPHONE, langs: ['en'], search: '?l=af' });
+    assert.equal(v.get, `${WEB}/i/K7QM2XJ9?l=af`);
+    assert.equal(v.getText, af.getWeb);
+    const phone = await visit(now, { path: '/i/K7QM2XJ9', ua: IPHONE, langs: ['af'] });
+    assert.equal(phone.get, `${WEB}/i/K7QM2XJ9`, 'a language from the phone is not passed on');
   });
 
   test('an iPad that says it is a Mac is still an iPhone-type device', async () => {
     const v = await visit(now, { path: '/i/K7QM2XJ9', ua: IPAD });
-    assert.equal(v.note, en.soon);
+    assert.equal(v.get, `${WEB}/i/K7QM2XJ9`);
+    assert.equal(v.getText, en.getWeb);
+    assert.equal(v.note, null);
     assert.equal(v.qrSource, null);
   });
 
-  test('a computer: the code large, and a QR code of this link (drawn by the vendored library)', async () => {
+  test('a computer: the code large, a QR code of this link (drawn by the vendored library), and the web app', async () => {
     const v = await visit(now, { path: '/i/KOQM-2XJl', ua: DESKTOP, langs: ['de-DE', 'fr'] });
     assert.equal(v.code, 'K0QM-2XJ1');
     assert.equal(v.root.lang, 'en');
@@ -294,7 +311,16 @@ describe('today: the APK on Android, "on its way" on iPhone', () => {
     assert.ok(w >= 21 + 8, `QR size ${w}`);
     const path = svg.children.find((c) => c.id === 'path').getAttribute('d');
     assert.ok(path.split('M').length > 100, 'the QR code has modules');
-    assert.equal(v.get, null, 'no store for computers yet');
+    assert.equal(v.get, `${WEB}/i/K0QM2XJ1`, 'no Windows app yet: the web app');
+    assert.equal(v.getText, en.getWeb);
+    assert.equal(v.open, null);
+    assert.equal(v.note, null);
+  });
+
+  test('a Mac: the web app too, and the QR code', async () => {
+    const v = await visit(now, { path: '/i/K7QM2XJ9', ua: MAC });
+    assert.equal(v.get, `${WEB}/i/K7QM2XJ9`);
+    assert.equal(v.els.qr.hidden, false);
   });
 
   test('a broken link: its own message, no code, no buttons', async () => {
@@ -317,6 +343,34 @@ describe('today: the APK on Android, "on its way" on iPhone', () => {
     v.els.copy.listeners.click();
     await new Promise((r) => setTimeout(r, 10));
     assert.equal(v.els.copy.textContent, en.copied);
+  });
+});
+
+describe('without a web address: "on its way" on iPhone, the QR code alone on computers', () => {
+  test('iPhone: on its way, the code still shown, nothing to download', async () => {
+    const v = await visit(noWeb, { path: '/i/K7QM2XJ9', ua: IPHONE, langs: ['en-GB'] });
+    assert.equal(v.code, 'K7QM-2XJ9');
+    assert.equal(v.get, null);
+    assert.equal(v.open, null);
+    assert.equal(v.note, en.soon);
+    assert.equal(
+      v.note,
+      'Voltrix for iPhone is on its way. Your code lasts 30 days. After that, ask your trainer for a new one.',
+    );
+    assert.equal(v.qrSource, null);
+  });
+
+  test('an iPad that says it is a Mac is still an iPhone-type device', async () => {
+    const v = await visit(noWeb, { path: '/i/K7QM2XJ9', ua: IPAD });
+    assert.equal(v.note, en.soon);
+    assert.equal(v.qrSource, null);
+  });
+
+  test('a computer: the code and the QR code, no button', async () => {
+    const v = await visit(noWeb, { path: '/i/K7QM2XJ9', ua: DESKTOP });
+    assert.equal(v.code, 'K7QM-2XJ9');
+    assert.equal(v.els.qr.hidden, false);
+    assert.equal(v.get, null);
   });
 });
 
@@ -464,7 +518,7 @@ test('the script has the store links baked in, and nothing else of the config', 
     playUrl: null,
     appStoreId: null,
     msStoreUrl: null,
-    webUrl: null,
+    webUrl: WEB,
     apkUrl: APK,
     opensInviteLinks: false,
   });

@@ -490,14 +490,18 @@ for (const [lang, strings, dir] of [
 }
 
 {
-  // A computer: the code large and a QR code of the same link for the phone.
+  // A computer: the code large, a QR code of the same link for the phone, and Voltrix on the web.
   const { context, page } = await open('desktop');
   await load(page, '/i/k7qm-2xj9');
   await page.waitForSelector('#qr-code svg');
   const v = await invite(page);
   expect(
-    v.code === 'K7QM-2XJ9' && v.qr && v.get === null && v.open === null,
-    'Computer: the code and a QR code',
+    v.code === 'K7QM-2XJ9' &&
+      v.qr &&
+      v.get === 'https://app.getvoltrix.app/i/K7QM2XJ9' &&
+      v.getText === en.getWeb &&
+      v.open === null,
+    'Computer: the code, a QR code and the web app',
     JSON.stringify(v),
   );
   if (jsQR) {
@@ -510,13 +514,17 @@ for (const [lang, strings, dir] of [
 }
 
 {
-  // iPhone: on its way, and the code still there.
+  // iPhone: the code, and Voltrix on the web with the invite in the link (no App Store yet).
   const { context, page, seen } = await open('iphone');
   await load(page, '/i/K7QM2XJ9');
   const v = await invite(page);
   expect(
-    v.code === 'K7QM-2XJ9' && v.get === null && v.open === null && v.note === en.soon,
-    'iPhone: on its way',
+    v.code === 'K7QM-2XJ9' &&
+      v.get === 'https://app.getvoltrix.app/i/K7QM2XJ9' &&
+      v.getText === en.getWeb &&
+      v.open === null &&
+      v.note === null,
+    'iPhone: the web app',
     JSON.stringify(v),
   );
   await pageChecks(page, seen, '/i/ iphone');

@@ -194,7 +194,11 @@ export function makeParts({ business, version }) {
             </div>`,
         )}
       </dl>
-      ${business.email ? '' : html`<p class="muted small card-note">Our email address will be shown here soon.</p>`}
+      ${business.email
+        ? business.address
+          ? ''
+          : html`<p class="muted small card-note">Our registered address will be shown here before public launch.</p>`
+        : html`<p class="muted small card-note">Our email address will be shown here soon.</p>`}
     </section>`;
   };
 

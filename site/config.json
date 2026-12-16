@@ -4,7 +4,7 @@
     "name": "Voltrix (Pty) Ltd",
     "registration": "2026/807973/07",
     "address": null,
-    "email": null,
+    "email": "hello@getvoltrix.app",
     "phone": null,
     "informationOfficer": "Ryan van Antwerp"
   },
@@ -15,7 +15,7 @@
     "playUrl": null,
     "appStoreId": null,
     "msStoreUrl": null,
-    "webUrl": null,
+    "webUrl": "https://app.getvoltrix.app",
     "apkUrl": "https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix.apk",
     "playSigningSha256": [],
     "opensInviteLinks": false
@@ -27,7 +27,7 @@
     "playUrl": null,
     "appStoreId": null,
     "msStoreUrl": null,
-    "webUrl": null,
+    "webUrl": "https://coach.getvoltrix.app",
     "apkUrl": "https://github.com/RvaJelly/Valtrix/releases/latest/download/voltrix-coach.apk",
     "playSigningSha256": []
   },

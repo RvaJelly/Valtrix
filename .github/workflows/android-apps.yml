@@ -56,9 +56,10 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: apps/${{ matrix.app }}/package-lock.json
-      # While Voltrix is in private testing the business details in the legal text have no email yet, and the
-      # apps say so. A test-group build only warns; a build for people outside the test group ("public") stops
-      # here until BUSINESS has a name, an address and an email (ECTA s43).
+      # While Voltrix is in private testing the business details in the legal text have no address yet (the
+      # registered office is withheld; the email is filled in since 16 December 2026), and the apps say so. A
+      # test-group build only warns; a build for people outside the test group ("public") stops here until
+      # BUSINESS has a name, an address and an email (ECTA s43).
       - name: Check the business details
         env:
           FILE: apps/${{ matrix.app }}/src/components/legal/legal-content.ts

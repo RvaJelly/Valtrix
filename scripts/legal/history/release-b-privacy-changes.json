@@ -143,5 +143,17 @@
     "before": "Name, registration number, address and Information Officer, then: Voltrix is in private testing. Our contact details will be shown here before public launch.",
     "after": "Name, registration number and Information Officer, then: Voltrix is in private testing. Our business and contact details will be shown here before public launch.",
     "why": "The address is withheld (see Who is responsible); the card's own rule shows the fuller line while the address is empty."
+  },
+  {
+    "section": "Business details card (top of the page)",
+    "before": "Name, Registration number and Information Officer rows, then: Voltrix is in private testing. Our business and contact details will be shown here before public launch.",
+    "after": "Name, Registration number, Email (hello@getvoltrix.app), Website (getvoltrix.app) and Information Officer rows, then: Voltrix is in private testing. Our registered address will be shown here before public launch.",
+    "why": "Filled in on 16 December 2026: the business mailbox hello@getvoltrix.app (Zoho Mail on the getvoltrix.app domain) and the website getvoltrix.app (Cloudflare Pages) work. Not material (scripts/legal/README.md, When a change is material): the apps were built to show them, TERMS_VERSION stays 2026-10-13 and nobody accepts again. The address stays withheld (Ryan's decision of 16 December 2026), so the card still ends with a line, now naming only what is still to come: the registered address. New third state of the card's rule (apps/*/src/components/legal/legal-document.tsx, BusinessDetails): name and email in, address missing. The same card as at the top of the Terms. The website's copy of the card (site/lib/legal.mjs) shows the same details and line."
+  },
+  {
+    "section": "Contact line at the end of: Your rights; Changing or removing things; Who is responsible (after “To ask what we keep about you, ... contact us the same way.”)",
+    "before": "Voltrix is in private testing. Contact details will be shown here before public launch.",
+    "after": "hello@getvoltrix.app (a link that opens an email to us), then getvoltrix.app (a link that opens the website)",
+    "why": "Filled in on 16 December 2026: the business mailbox hello@getvoltrix.app (Zoho Mail on the getvoltrix.app domain) and the website getvoltrix.app (Cloudflare Pages) work. Not material (scripts/legal/README.md, When a change is material): the apps were built to show them, TERMS_VERSION stays 2026-10-13 and nobody accepts again. The contact line fills itself in from BUSINESS (legal-document.tsx, ContactLine), so the requests and complaints this page invites (POPIA s23-25, PAIA) now reach a working address. The words of “Who is responsible” are unchanged: it names the company, registration number and Information Officer, not the email. The website shows this same page at getvoltrix.app/privacy."
   }
 ]

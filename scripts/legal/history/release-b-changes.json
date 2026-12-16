@@ -334,5 +334,33 @@
     "before": "Voltrix is in private testing. Our business and contact details will be shown here before public launch.",
     "after": "Voltrix is in private testing. Our contact details will be shown here before public launch.",
     "why": "Shown while the name and address are filled in but the email is still empty (as now): only the contact details are still to come. The old line stays while the name or address is missing. Hand-made in apps/*/src/components/legal/legal-document.tsx (BusinessDetails)."
+  },
+  {
+    "doc": "Business details card (Terms and Privacy Policy)",
+    "section": "The details, and the line under them",
+    "before": "Name, Registration number and Information Officer rows, then: Voltrix is in private testing. Our business and contact details will be shown here before public launch.",
+    "after": "Name, Registration number, Email (hello@getvoltrix.app), Website (getvoltrix.app) and Information Officer rows, then: Voltrix is in private testing. Our registered address will be shown here before public launch.",
+    "why": "Filled in on 16 December 2026: the business mailbox hello@getvoltrix.app (Zoho Mail on the getvoltrix.app domain) and the website getvoltrix.app (Cloudflare Pages) work. Not material (scripts/legal/README.md, When a change is material): the apps were built to show them, TERMS_VERSION stays 2026-10-13 and nobody accepts again. The address stays withheld (Ryan's decision of 16 December 2026), so the card still ends with a line, now naming only what is still to come: the registered address. New third state of the card's rule (apps/*/src/components/legal/legal-document.tsx, BusinessDetails): name and email in, address missing. The website's copy of the card (site/lib/legal.mjs) shows the same details and line."
+  },
+  {
+    "doc": "Terms of Service",
+    "section": "Contact line at the end of: 1. Who we are; 3. How you accept these Terms, and getting a copy; 7. Your account and keeping it safe; 10. Found a security problem?; 13. The Community Rules, and how we moderate; 15. If you think something on Voltrix is unlawful; 21. Keeping Voltrix running, and changing features; 26. Closing or suspending an account; 32. Complaints; 35. App stores; 43. Health information and confidentiality; 49. Cancelling; 54. If your access ends; 57. Your trainer is independent",
+    "before": "Voltrix is in private testing. Contact details will be shown here before public launch.",
+    "after": "hello@getvoltrix.app (a link that opens an email to us), then getvoltrix.app (a link that opens the website)",
+    "why": "Filled in on 16 December 2026: the business mailbox hello@getvoltrix.app (Zoho Mail on the getvoltrix.app domain) and the website getvoltrix.app (Cloudflare Pages) work. Not material (scripts/legal/README.md, When a change is material): the apps were built to show them, TERMS_VERSION stays 2026-10-13 and nobody accepts again. Every contact line fills itself in from BUSINESS (legal-document.tsx, ContactLine): the email as a link, then the website; the phone joins once it is set. The sentences that say “contact us” now point to a working address. The website's copy of these pages shows the email as a link (site/lib/legal.mjs)."
+  },
+  {
+    "doc": "Community Rules",
+    "section": "Contact line at the end of: Adults only, and children always protected; Respect blocks and our decisions; How to report and block; What happens when rules are broken",
+    "before": "Voltrix is in private testing. Contact details will be shown here before public launch.",
+    "after": "hello@getvoltrix.app (a link that opens an email to us), then getvoltrix.app (a link that opens the website)",
+    "why": "Filled in on 16 December 2026: the business mailbox hello@getvoltrix.app (Zoho Mail on the getvoltrix.app domain) and the website getvoltrix.app (Cloudflare Pages) work. Not material (scripts/legal/README.md, When a change is material): the apps were built to show them, TERMS_VERSION stays 2026-10-13 and nobody accepts again. The same contact line as in the Terms of Service."
+  },
+  {
+    "doc": "Help page (Settings, Help, both apps)",
+    "section": "Contact Voltrix",
+    "before": "Voltrix is in private testing. Contact details will be shown here before public launch. (not tappable)",
+    "after": "hello@getvoltrix.app (tapping it opens an email to us)",
+    "why": "Filled in on 16 December 2026: the business mailbox hello@getvoltrix.app (Zoho Mail on the getvoltrix.app domain) and the website getvoltrix.app (Cloudflare Pages) work. Not material (scripts/legal/README.md, When a change is material): the apps were built to show them, TERMS_VERSION stays 2026-10-13 and nobody accepts again. apps/*/src/app/(app)/settings/help.tsx reads BUSINESS.email."
   }
 ]

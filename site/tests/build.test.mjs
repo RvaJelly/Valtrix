@@ -65,7 +65,6 @@ describe('the default build (no store IDs yet)', () => {
   test('lists everything still missing before launch', () => {
     const all = site.warnings.join('\n');
     for (const words of [
-      'business.email is empty',
       'business.phone is empty',
       'Voltrix Coach: no Google Play link',
       'Voltrix Coach: no App Store ID',
@@ -77,6 +76,53 @@ describe('the default build (no store IDs yet)', () => {
     ]) {
       assert.ok(all.includes(words), `no warning about "${words}"`);
     }
+    // The business email is filled in (hello@getvoltrix.app, since 16 December 2026), so it is not on the list.
+    assert.ok(!all.includes('business.email'), 'the email is no longer missing');
+    assert.ok(!all.includes('Email:'));
+  });
+
+  test('shows the business email as a link on every page that gives it, and no "coming soon" note for it', () => {
+    for (const f of ['index.html', 'support.html', 'delete-account.html', 'terms.html', 'privacy.html']) {
+      const page = site.read(f);
+      assert.ok(page.includes('href="mailto:hello@getvoltrix.app'), f);
+      assert.ok(!textOf(page).includes('email address will be shown here'), f);
+      assert.ok(!textOf(page).includes('very soon'), f);
+      assert.ok(!page.includes('contact-soon'), f);
+      assert.ok(!page.includes('tel:'), `${f}: no phone number yet`);
+    }
+    const home = site.read('index.html');
+    assert.ok(home.includes('<a href="mailto:hello@getvoltrix.app">hello@getvoltrix.app</a>'), 'in the company card');
+    const support = site.read('support.html');
+    assert.ok(support.includes('href="mailto:hello@getvoltrix.app"'));
+    assert.ok(
+      site.read('delete-account.html').includes('mailto:hello@getvoltrix.app?subject=Delete%20my%20Voltrix%20account'),
+    );
+  });
+
+  test('the company card ends with the address line while the registered address is withheld', () => {
+    const line = 'Our registered address will be shown here before public launch.';
+    for (const f of ['index.html', 'terms.html', 'privacy.html', 'support.html', 'delete-account.html']) {
+      const text = textOf(site.read(f));
+      assert.equal(text.split(line).length - 1, 1, `${f}: the line once, in the card`);
+    }
+    assert.ok(
+      textOf(site.read('index.html')).includes(
+        'Information Officer Ryan van Antwerp Email hello@getvoltrix.app Our registered address will be shown here before public launch.',
+      ),
+    );
+    for (const f of ['health-and-safety.html', 'community-rules.html', '404.html']) {
+      assert.ok(!textOf(site.read(f)).includes(line), `${f} has no company card`);
+    }
+  });
+
+  test('both apps can be opened on the web from the home page', () => {
+    const home = site.read('index.html');
+    const web = [...home.matchAll(/<a class="btn btn-secondary" href="([^"]+)">Open on the web<\/a>/g)].map(
+      (m) => m[1],
+    );
+    assert.deepEqual(web.sort(), ['https://app.getvoltrix.app', 'https://coach.getvoltrix.app']);
+    // The web buttons sit beside the APK, which stays the Android download until Google Play.
+    assert.ok(textOf(home).includes('Voltrix for iPhone is on its way.'));
   });
 
   test('--strict refuses to build while anything is missing', () => {
@@ -360,6 +406,8 @@ describe('a build with every store ID (as at launch)', () => {
     configFile: configWith((c) => {
       c.business.email = 'hello@getvoltrix.app';
       c.business.phone = '+27 53 000 0000';
+      // An address for service that is not the owner's home will be filed before launch; any text stands in.
+      c.business.address = 'Address for service (test value)';
       c.client.playUrl = 'https://play.google.com/store/apps/details?id=com.voltrix.client';
       c.client.appStoreId = '6700000001';
       c.client.msStoreUrl = 'https://apps.microsoft.com/detail/9NVOLTRIX000';
@@ -452,8 +500,20 @@ describe('config.json is checked strictly', () => {
   test('the shipped config is valid', () => {
     const c = parseConfig(base);
     assert.equal(c.origin, 'https://getvoltrix.app');
-    assert.equal(c.business.email, null);
+    assert.equal(c.business.email, 'hello@getvoltrix.app');
     assert.equal(c.business.phone, null);
+    assert.equal(c.business.address, null, 'the registered office is never shown');
+    assert.equal(c.client.webUrl, 'https://app.getvoltrix.app');
+    assert.equal(c.coach.webUrl, 'https://coach.getvoltrix.app');
+    // Nothing else is filled in yet: no store links, no App Links IDs.
+    for (const app of [c.client, c.coach]) {
+      assert.equal(app.playUrl, null);
+      assert.equal(app.appStoreId, null);
+      assert.equal(app.msStoreUrl, null);
+      assert.deepEqual(app.playSigningSha256, []);
+    }
+    assert.equal(c.client.opensInviteLinks, false);
+    assert.equal(c.appleTeamId, null);
   });
 
   test('never the public test key, in any case', () => {

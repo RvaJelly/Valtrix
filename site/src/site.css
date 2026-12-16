@@ -626,6 +626,14 @@ ol {
 .app-card-coach a:not(.btn) {
   color: #ffffff;
 }
+/* "Open on the web" on the navy card, in light and dark alike. */
+.app-card-coach .btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+.app-card-coach .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
 .app-card-head {
   display: flex;
   align-items: center;
@@ -1077,9 +1085,14 @@ ol {
 .contact-way {
   display: inline-flex;
   gap: 8px;
-  align-items: flex-start;
+  align-items: center;
+  min-height: 44px;
   color: var(--text);
   font-weight: 500;
+}
+/* Each way to reach us is a full-height place to tap, so the icon sits in its middle. */
+.contact-way .icon {
+  margin-top: 0;
 }
 .important {
   display: flex;

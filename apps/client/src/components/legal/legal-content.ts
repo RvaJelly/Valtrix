@@ -1363,10 +1363,10 @@ export const SUBSCRIPTION_LINES: SubscriptionLine[] = [
 ];
 export const SUBSCRIPTION_SUMMARY: string[] = SUBSCRIPTION_LINES.map((line) => line.text);
 
-// Who runs Voltrix: the company, its registered office and its Information Officer. The email, phone and
-// website stay null while Voltrix is in private testing: the apps say so honestly, and show each one, and every
-// contact line, once it is filled in. While name, address or email is null, the Android workflow warns on a
-// test-group build and refuses a build for people outside the test group.
+// Who runs Voltrix: the company, its registration, its contact details and its Information Officer. Each detail
+// shows once it is filled in, and every contact line reads the email, phone and website; the address stays null
+// while it is withheld (never the owner's home) and the phone until there is one. While name, address or email
+// is null, the Android workflow warns on a test-group build and refuses a build for people outside the test group.
 export const BUSINESS: {
   name: string | null;
   registration: string | null;
@@ -1379,8 +1379,8 @@ export const BUSINESS: {
   name: 'Voltrix (Pty) Ltd',
   registration: '2026/807973/07',
   address: null,
-  email: null,
+  email: 'hello@getvoltrix.app',
   phone: null,
-  website: null,
+  website: 'getvoltrix.app',
   informationOfficer: 'Ryan van Antwerp',
 };

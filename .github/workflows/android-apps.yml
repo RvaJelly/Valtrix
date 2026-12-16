@@ -10,6 +10,9 @@
 # App Store get their own signed builds (store-android.yml, store-ios.yml). Once the first
 # Google Play build is out, these test-key builds never replace the newest download: they go
 # to debug-<n> releases and their android-<n>/ folders only.
+# Don't start this workflow while Store builds (Android) is running: they are separate workflows, so
+# nothing makes one wait for the other. The upload step checks for a Google Play build again just
+# before it replaces the newest download, which narrows the gap but can't close it.
 # The download site is public: anyone with the link can install these builds. Share the links
 # only with the named test group until the business details are filled in.
 #
@@ -196,8 +199,18 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: 'false'
           STORE: ${{ steps.release.outputs.store }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
+          # A Store builds run may have tagged a Google Play build since the check above (the two workflows
+          # can run at once), so look again just before replacing the newest download. If the check itself
+          # fails, keep the newest download as it is: a build's own folder is enough.
+          if [ "$STORE" = 0 ]; then
+            if ! STORE=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/store-" --jq 'length'); then
+              echo "::warning title=Newest download not replaced::Couldn't check for a Google Play build again, so this build only went into android-${GITHUB_RUN_NUMBER}/ on downloads.getvoltrix.app. Start a new run to make it the newest download."
+              STORE=unknown
+            fi
+          fi
           # $3 is the Cache-Control header. A build's own folder never changes, so Cloudflare may keep it for a
           # year. The newest copy must be checked on every download: without that, Cloudflare's servers keep .apk
           # files for about 2 hours, and someone held by the "Update Voltrix" screen would get the old build again.
@@ -217,6 +230,8 @@ jobs:
           done
           if [ "$STORE" = 0 ]; then
             echo "Build ${GITHUB_RUN_NUMBER} is the newest download on downloads.getvoltrix.app (and kept in android-${GITHUB_RUN_NUMBER}/)." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$STORE" = unknown ]; then
+            echo "Couldn't check for a Google Play build again, so build ${GITHUB_RUN_NUMBER} is only in android-${GITHUB_RUN_NUMBER}/ on downloads.getvoltrix.app." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "A Google Play build exists, so this test-key build is only in android-${GITHUB_RUN_NUMBER}/ on downloads.getvoltrix.app." >> "$GITHUB_STEP_SUMMARY"
           fi

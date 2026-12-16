@@ -69,7 +69,9 @@ Do these one after another, and stop if a step doesn't work.
 
 1. Merge the "downloads" branch into main.
 2. Run the Android workflow on main (Actions, **Android apps**, **Run workflow**). Its summary should say
-   the build is the newest download on downloads.getvoltrix.app.
+   the build is the newest download on downloads.getvoltrix.app. If a Google Play build already exists (a
+   store-<number> release), this run only fills its own android-<number>/ folder: run **Store builds
+   (Android)** instead, and its summary says the same. Don't run the two at the same time.
 3. Check that both links serve an APK:
    `curl -sI https://downloads.getvoltrix.app/voltrix-coach.apk` and
    `curl -sI https://downloads.getvoltrix.app/voltrix.apk` should both answer `200` with

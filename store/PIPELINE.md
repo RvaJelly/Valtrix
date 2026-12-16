@@ -99,12 +99,12 @@ After the Play developer account is open and both apps are created (`design-reac
    3. **Upload** → `app-release.aab` → wait until it shows the version → **Next** → **Save and publish**.
    4. Delete `app-release.aab` and the zip.
 
-   Then run **Store builds (Android)** again. From now on it uploads by itself, and puts Google Play's own copy on GitHub.
+   Then run **Store builds (Android)** again. From now on it uploads by itself, and puts Google Play's own copy of each app on Voltrix's download site (https://downloads.getvoltrix.app/voltrix.apk and https://downloads.getvoltrix.app/voltrix-coach.apk). A GitHub release gets a copy too, only while the code on GitHub is public. Don't start **Android apps** while this is running.
 
 4. **If a build is a draft.** Until an app has been published once, Google Play may take uploads only as drafts, and the summary says "in Internal testing as a draft". In Play Console, for that app: **Test and release** → **Testing** → **Internal testing** → the draft release → **Next** → **Save and publish**.
 5. **The fingerprints for app links.** Each app → **Test and release** → **App integrity** → **App signing** → copy every **SHA-256 certificate fingerprint** under "App signing key certificate" into chat (they're public; there may be more than one). We put them in the website's settings, and the invite links start opening the app.
 6. **Testers:** **Internal testing** → **Testers** → **Create email list** → your team's emails → **Save** → copy the **join link** to the team.
-7. **Testers on the old test build** uninstall it once and install from the join link or the GitHub download (their data is kept on the server). From now on `voltrix.apk` and `voltrix-coach.apk` on GitHub are Google Play's own copies, so Google Play can update them.
+7. **Testers on the old test build** uninstall it once and install from the join link or the download site, https://downloads.getvoltrix.app/voltrix.apk (Voltrix) or https://downloads.getvoltrix.app/voltrix-coach.apk (Voltrix Coach); their data is kept on the server. From now on those two downloads are Google Play's own copies, so Google Play can update them.
 8. **Going public,** when we agree it's ready: **Production** → **Countries / regions** → **Add countries / regions** (as decided in `countries.md`) → **Create new release** → **Add from library** → the build → **Next** → **Save** → **Send for review**. Google says reviews can take up to 7 days.
 
 Each later release: we change the version and the release notes, then you run **Store builds (Android)** again. The new version lands in Internal testing straight away (no draft), ready to promote.

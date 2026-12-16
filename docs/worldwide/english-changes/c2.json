@@ -8332,5 +8332,23 @@
     "after": "",
     "why": "The same words. An update line’s day comes from the format core’s medium date now (‘Thu 19 Nov’: a plain space after the weekday, a no-break space between the day and the month, as every date in the apps) where newsWhen() put no-break spaces between all three parts so the day never broke; at 360 px the update rows wrap after the weekday (‘Lerato cancelled Mon’ / ‘23 Nov, 17:30’) where they wrapped before it. 390 and 1280 px draw the same pixels.",
     "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "home-new-trainer",
+    "key": "coach.home.account.trial.title",
+    "before": "",
+    "after": "",
+    "why": "The same words. The account card’s title on Home wraps onto a second line at 360 px (‘11 days left in your free’ / ‘trial’) where it ended in ‘…’ (‘11 days left in your free tr…’): the account rows take as many lines as their words need, so a longer translation is never cut (the en-XA sweep). 390 and 1280 px draw the same pixels.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "home-last-day",
+    "key": "coach.home.account.profile.subtitle",
+    "before": "",
+    "after": "",
+    "why": "The same words. The ‘Finish your profile’ card’s second line on Home wraps at 360 px (‘Photo and specialties for your’ / ‘clients’) where it ended in ‘…’ (‘Photo and specialties for your …’): the account rows take as many lines as their words need, so a longer translation is never cut (the en-XA sweep). 390 and 1280 px draw the same pixels.",
+    "kind": "pixels"
   }
 ]

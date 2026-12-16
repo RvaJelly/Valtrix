@@ -136,7 +136,8 @@ export function parseConfig(raw) {
   const business = {
     name: text(b.name, 'business.name'),
     registration: text(b.registration, 'business.registration', { optional: true }),
-    address: text(b.address, 'business.address'),
+    // Null while the company has no address for service that is not the owner's home (never his home).
+    address: text(b.address, 'business.address', { optional: true }),
     email,
     phone,
     informationOfficer: text(b.informationOfficer, 'business.informationOfficer', { optional: true }),
@@ -202,7 +203,7 @@ export function launchWarnings(config, appBusiness) {
   }
   if (
     appBusiness &&
-    (!appBusiness.name || !appBusiness.address || appBusiness.registration !== business.registration)
+    (!appBusiness.name || appBusiness.registration !== business.registration)
   ) {
     out.push(
       "The apps' Business details (BUSINESS in legal-content.ts) don't match this config yet: the apps still show their private-testing line.",

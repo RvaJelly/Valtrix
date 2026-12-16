@@ -1378,7 +1378,7 @@ export const BUSINESS: {
 } = {
   name: 'Voltrix (Pty) Ltd',
   registration: '2026/807973/07',
-  address: '2 Topaas Street, Kathu, 8446, Northern Cape, South Africa',
+  address: null,
   email: null,
   phone: null,
   website: null,

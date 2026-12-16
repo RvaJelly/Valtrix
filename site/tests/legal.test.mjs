@@ -57,7 +57,7 @@ describe('Terms of Service, Health and Safety Notice, Community Rules', () => {
     const text = textOf(page);
     assert.ok(
       text.includes(
-        'Business details Name Voltrix (Pty) Ltd Registration number 2026/807973/07 Address 2 Topaas Street, Kathu, 8446, Northern Cape, South Africa Information Officer Ryan van Antwerp',
+        'Business details Name Voltrix (Pty) Ltd Registration number 2026/807973/07 Information Officer Ryan van Antwerp',
       ),
     );
     for (const letter of ['a', 'b', 'c']) {
@@ -129,7 +129,7 @@ describe('Privacy Policy', () => {
   test('who is responsible, and how to complain to the Information Regulator, in order', () => {
     const expected = [
       responsible.title,
-      'Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our address is 2 Topaas Street, Kathu, 8446, Northern Cape, South Africa. Our Information Officer is Ryan van Antwerp.',
+      'Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our Information Officer is Ryan van Antwerp.',
       responsible.ask,
       responsible.trainers,
       responsible.regulator,

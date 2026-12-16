@@ -91,12 +91,14 @@ test(`What's changed has ${MAX_WHATS_CHANGED} lines at most, and compares with a
   assert.throws(() => buildModel(five), /4 lines at most/);
 });
 
-test('BUSINESS: the company name, registration and address, and no email or phone yet', () => {
+test('BUSINESS: the company name and registration; no address, email or phone yet', () => {
   const b = json.BUSINESS;
   assert.deepEqual(Object.keys(b), BUSINESS_KEYS);
   assert.equal(b.name, 'Voltrix (Pty) Ltd');
   assert.equal(b.registration, '2026/807973/07');
-  assert.equal(b.address, '2 Topaas Street, Kathu, 8446, Northern Cape, South Africa');
+  // The registered office is Ryan's home and is never shown (his decision, 16 December 2026); the card says
+  // business and contact details follow before public launch until an address for service replaces it.
+  assert.equal(b.address, null);
   assert.equal(b.informationOfficer, 'Ryan van Antwerp');
   // Until each one is live, the apps say contact details will follow. When the business email, phone or
   // website goes live, fill it in in content/business.mjs and change the line for it here.
@@ -277,7 +279,7 @@ test('Business details blanks only in "Who is responsible", each sentence with i
   );
   const inSection = change((x) => x.privacy.sections[0].points.push('{name} keeps this.'));
   assert.throws(() => buildModel(inSection), /unknown placeholder \{name\}/);
-  const missing = change((x) => (x.privacy.responsible.address = 'Our address is in Kathu.'));
+  const missing = change((x) => (x.privacy.responsible.address = 'Our address is in town.'));
   assert.throws(() => buildModel(missing), /responsible\.address must have \{address\}/);
   const wrong = change((x) => (x.privacy.responsible.who = '{name} at {address} is responsible.'));
   assert.throws(() => buildModel(wrong), /responsible\.who must have \{name\}/);

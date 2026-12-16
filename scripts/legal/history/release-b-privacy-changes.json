@@ -122,7 +122,7 @@
   {
     "section": "Who is responsible",
     "before": "{name or \"Voltrix\"} (registration number {registration}) is responsible for your information in Voltrix and Voltrix Coach. Our address is {address}. Our Information Officer is {informationOfficer}.",
-    "after": "Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our address is 2 Topaas Street, Kathu, 8446, Northern Cape, South Africa. Our Information Officer is Ryan van Antwerp.",
+    "after": "Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our address is [the registered office address, withheld since 16 December 2026]. Our Information Officer is Ryan van Antwerp.",
     "why": "BUSINESS filled in from the CIPC registration details Ryan gave on 12 October 2026, with the name CIPC gave the company that evening (it was the number name K2026807973 (South Africa) (Pty) Ltd before; the registration number stays the same). The registration number sits between commas after the name, so the sentence reads naturally. The Information Officer is named (POPIA s55-56; the only director, so head of the private body). With every field empty it still reads \"Voltrix is responsible for your information in Voltrix and Voltrix Coach.\""
   },
   {
@@ -130,5 +130,18 @@
     "before": "Voltrix is in private testing. Our business and contact details will be shown here before public launch.",
     "after": "Name, Registration number, Address and Information Officer rows, then: Voltrix is in private testing. Our contact details will be shown here before public launch.",
     "why": "The card shows each filled-in detail; while only the email (and phone and website) is missing, the line under it says only the contact details are still to come."
+  },
+  {
+    "section": "Who is responsible",
+    "before": "Our address is [the registered office address, withheld since 16 December 2026].",
+    "after": "(removed)",
+    "restore": "When the company has an address for service that is not Ryan's home: 'Our address is {address}.' (set BUSINESS.address).",
+    "why": "Ryan asked on 16 December 2026 that the registered office address, which is his home, never be shown anywhere. ECTA s43(1)(b) still expects a physical address: an attorney's or accountant's address for service, filed at CIPC, replaces it before public launch (attorney to confirm). Same version: a contact detail, not a term."
+  },
+  {
+    "section": "Business details card (top of the page)",
+    "before": "Name, registration number, address and Information Officer, then: Voltrix is in private testing. Our contact details will be shown here before public launch.",
+    "after": "Name, registration number and Information Officer, then: Voltrix is in private testing. Our business and contact details will be shown here before public launch.",
+    "why": "The address is withheld (see Who is responsible); the card's own rule shows the fuller line while the address is empty."
   }
 ]

@@ -11,7 +11,7 @@
 > |---|---|---|---|
 > | Full legal name and status | yes (`name`) | "Voltrix (Pty) Ltd" (renamed from CIPC's number name, K2026807973 (South Africa) (Pty) Ltd, on 12 October 2026; the registration number stays the same) | yes (ECTA s43(1)(a)) |
 > | Registration number | yes (`registration`) | "2026/807973/07" | yes, now that Voltrix is a company (ECTA s43(1)(f)) |
-> | Physical address, also for legal documents | yes (`address`) | "2 Topaas Street, Kathu, 8446, Northern Cape, South Africa" (the registered office) | yes (ECTA s43(1)(b), (g)) |
+> | Physical address, also for legal documents | yes (`address`) | null (withheld since 16 December 2026: the registered office is the owner's home and is never shown; an address for service, filed at CIPC, replaces it before public launch) | yes (ECTA s43(1)(b), (g)) |
 > | Email address | yes (`email`) | null | yes (ECTA s43(1)(c); Apple 1.2) |
 > | Information Officer | yes (`informationOfficer`) | "Ryan van Antwerp" | yes (POPIA s55-56) |
 > | Phone number | yes (`phone`) | null | yes (ECTA s43(1)(b)) |

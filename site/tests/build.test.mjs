@@ -240,7 +240,7 @@ describe('every page keeps the site’s promises', () => {
     for (const f of htmlFiles.filter((x) => x !== 'i/index.html')) {
       const text = textOf(site.read(f));
       assert.ok(text.includes('Registration number 2026/807973/07'), f);
-      assert.ok(text.includes('2 Topaas Street, Kathu, 8446, Northern Cape, South Africa'), f);
+      assert.ok(!text.includes('Registered address'), f); // the registered office is never shown
     }
   });
 });

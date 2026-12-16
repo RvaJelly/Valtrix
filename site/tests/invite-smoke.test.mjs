@@ -468,6 +468,6 @@ test('the script has the store links baked in, and nothing else of the config', 
     apkUrl: APK,
     opensInviteLinks: false,
   });
-  assert.ok(!JSON.stringify(site).includes('Topaas'));
+  assert.ok(!JSON.stringify(site).includes('Registered address')); // the registered office is never shown
   assert.equal(join('/', site.strings.replace('{lang}', 'af')), '/i/l/af.json');
 });

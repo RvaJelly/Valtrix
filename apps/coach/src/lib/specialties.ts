@@ -1,4 +1,4 @@
-import { t, type Key } from '@/i18n';
+import { t, type Key } from '@/i18n/runtime';
 
 // Specialties a trainer can pick for their profile in the Voltrix app, saved in profiles.specialties as the English
 // words below, which never change: clients' apps and older builds read them (design-worldwide 7.7). Each is shown by

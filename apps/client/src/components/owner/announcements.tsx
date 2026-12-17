@@ -436,6 +436,7 @@ function EditorBody({
                     key={code}
                     title={languageWords(code)}
                     subtitle={curly(translations[code].title)}
+                    subtitleLines={2}
                     onPress={() => setTranslating({ code })}
                     last={i === codes.length - 1}
                     testID={`announcement-translation-${code}`}
@@ -553,7 +554,9 @@ function EditorBody({
 
 // ---------- A translation ----------
 
-// One language's title and message, added or changed. Done keeps it in the form; it is saved with the message.
+// One language's title and message, added or changed. Done keeps it in the form; it is saved with the message. No
+// preview: the Owner centre keeps every paragraph left to right (design-worldwide 5.4), so a right-to-left translation
+// would show there in an order Home never draws; the fields show it as typed.
 function TranslationSheet({
   editing,
   translations,
@@ -654,14 +657,6 @@ function TranslationBody({
           testID="translation-body"
         />
         {counter(body.length, 280)}
-      </View>
-      <View style={{ gap: Spacing.two }}>
-        <FieldLabel>How it looks on Home</FieldLabel>
-        <AnnouncementCard
-          title={title.trim() || 'Title'}
-          body={body.trim() || 'Your message'}
-          lang={code && title.trim() && body.trim() ? code : 'en'}
-        />
       </View>
       <Footnote>It’s saved when you save the message.</Footnote>
       <LanguageSheet

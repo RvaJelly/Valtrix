@@ -88,7 +88,7 @@ const client = (key, fields) => ({
 
 // The owner's own words. The English is what everyone sees unless their account's language has a translation.
 const MAINTENANCE = {
-  title: 'Planned maintenance on Sunday night',
+  title: 'Maintenance on Sunday night',
   body: 'Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.',
   translations: {
     zu: {

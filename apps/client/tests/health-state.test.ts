@@ -34,11 +34,16 @@ describe('the Steps card', () => {
     assert.equal(stepsCard({ status: 'available', connected: true, problem: 'read', day: typed }), 'typed');
   });
 
-  test('counting, and the last read failed or Health Connect went: failed', () => {
+  test('counting, and the last read failed: failed', () => {
     for (const problem of ['read', 'permission', 'missing', 'save'] as const) {
       assert.equal(stepsCard({ status: 'available', connected: true, problem, day: fromPhone }), 'failed');
     }
-    assert.equal(stepsCard({ status: 'update', connected: true, problem: null, day: fromPhone }), 'failed');
+  });
+
+  test('counting, and Health Connect is gone or too old: “Get Health Connect” in place of Try again', () => {
+    assert.equal(stepsCard({ status: 'update', connected: true, problem: null, day: fromPhone }), 'gone');
+    assert.equal(stepsCard({ status: 'update', connected: true, problem: 'missing', day: undefined }), 'gone');
+    assert.equal(stepsCard({ status: 'update', connected: true, problem: 'missing', day: typed }), 'typed');
   });
 
   test('“just now” for the first minute', () => {

@@ -253,8 +253,7 @@ export default function Habits() {
     problem: healthPrefs?.lastError ?? null,
     day: days?.[day],
   });
-  const stepsCaption = captionOf(card, healthPrefs?.lastSyncAt ?? null);
-  const stepsLabel = `Steps, ${formatSteps(current.steps)} of ${formatSteps(goals.steps)}`;
+  const steps = captionOf(card, healthPrefs?.lastSyncAt ?? null, current.steps, goals.steps);
 
   return (
     <ScrollView
@@ -312,12 +311,10 @@ export default function Habits() {
           <HabitCard
             icon="footsteps-outline"
             title="Steps"
-            subtitle={stepsCaption ?? undefined}
+            subtitle={steps?.caption}
             value={`${formatSteps(current.steps)} / ${formatSteps(goals.steps)}`}
             share={current.steps / goals.steps}
-            label={
-              stepsCaption ? t('client.health.card.label', { amount: stepsLabel, caption: stepsCaption }) : stepsLabel
-            }>
+            label={steps?.label ?? `Steps, ${formatSteps(current.steps)} of ${formatSteps(goals.steps)}`}>
             {card === 'offer' || card === 'install' ? (
               <View style={{ gap: Spacing.tight }}>
                 <Button
@@ -348,6 +345,16 @@ export default function Habits() {
               </View>
             ) : (
               <View style={styles.buttons}>
+                {card === 'gone' ? (
+                  <Button
+                    title={t('client.health.card.getHealthConnect')}
+                    variant="secondary"
+                    size="small"
+                    onPress={getHealthConnect}
+                    testID="steps-get-health-connect"
+                    style={styles.smallButton}
+                  />
+                ) : null}
                 {card === 'failed' ? (
                   <Button
                     title={t('client.health.card.tryAgain')}
@@ -479,18 +486,35 @@ export default function Habits() {
   );
 }
 
-// The line under the Steps card's title while the phone counts the steps (PLAN H1, decision 6); null otherwise.
-function captionOf(card: StepsCard, lastSyncAt: string | null): string | null {
-  if (card === 'typed') return t('client.health.card.setByYou');
+// The line under the Steps card's title while the phone counts the steps (PLAN H1, decision 6), and what a screen
+// reader says for the card then: one message each, the steps and the target as numbers. Null otherwise.
+function captionOf(
+  card: StepsCard,
+  lastSyncAt: string | null,
+  steps: number,
+  target: number,
+): { caption: string; label: string } | null {
+  if (card === 'typed') {
+    return { caption: t('client.health.card.setByYou'), label: t('client.health.card.labelSetByYou', { steps, target }) };
+  }
   if (card === 'phone') {
     return lastSyncAt
-      ? t('client.health.card.fromPhone', { age: ageOf(lastSyncAt), when: lastSyncAt })
-      : t('client.health.card.notSynced');
+      ? {
+          caption: t('client.health.card.fromPhone', { age: ageOf(lastSyncAt), when: lastSyncAt }),
+          label: t('client.health.card.labelPhone', { age: ageOf(lastSyncAt), when: lastSyncAt, steps, target }),
+        }
+      : { caption: t('client.health.card.notSynced'), label: t('client.health.card.labelNotSynced', { steps, target }) };
   }
-  if (card === 'failed') {
+  if (card === 'failed' || card === 'gone') {
     return lastSyncAt
-      ? t('client.health.card.failed', { age: ageOf(lastSyncAt), when: lastSyncAt })
-      : t('client.health.card.failedNever');
+      ? {
+          caption: t('client.health.card.failed', { age: ageOf(lastSyncAt), when: lastSyncAt }),
+          label: t('client.health.card.labelFailed', { age: ageOf(lastSyncAt), when: lastSyncAt, steps, target }),
+        }
+      : {
+          caption: t('client.health.card.failedNever'),
+          label: t('client.health.card.labelFailedNever', { steps, target }),
+        };
   }
   return null;
 }

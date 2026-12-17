@@ -23,7 +23,8 @@ const PROBLEMS: Record<SyncProblem, Key> = {
 // Settings › Health (PLAN H1, decision 7): whether Voltrix counts the person's steps from Health Connect, when it last
 // read them, Sync now, Health Connect's own settings, Stop counting automatically (after a question), what the
 // trainers see and the Privacy Policy. On an Android phone without Health Connect it says what is needed and offers
-// to get it. Health Connect's "why this app reads your data" link opens this page too (decision 8).
+// to get it. Decision 8 (Health Connect's "why this app reads your data" link opening this page) is not done yet: that
+// link starts the app with no address, so it opens on Home (docs/worldwide/reports/h1.md, For the conductor).
 export default function HealthSettings() {
   const [check, setCheck] = useState(0);
   const status = useHealthStatus(check);
@@ -31,6 +32,8 @@ export default function HealthSettings() {
   const connected = isConnected(prefs);
   const [consent, setConsent] = useState(false);
   const [stopping, setStopping] = useState(false);
+  // A no on Health Connect's own screen: where to allow it later.
+  const [refused, setRefused] = useState(false);
   const [busy, setBusy] = useState<'sync' | 'connect' | 'stop' | null>(null);
 
   // Coming back from Health Connect or Play: look again.
@@ -48,9 +51,10 @@ export default function HealthSettings() {
 
   async function agree() {
     setBusy('connect');
-    await connectSteps();
+    const allowed = await connectSteps().catch(() => false);
     setBusy(null);
     setConsent(false);
+    setRefused(!allowed);
   }
 
   async function stop() {
@@ -61,6 +65,9 @@ export default function HealthSettings() {
   }
 
   const missing = !healthPossible() || status === 'update' || status === 'unavailable';
+  // Counting, but Health Connect is gone from the phone or needs an update: Sync now could not succeed.
+  const gone = connected && status === 'update';
+  const problem = gone ? 'missing' : (prefs?.lastError ?? null);
   const last = prefs?.lastSyncAt ?? null;
 
   return (
@@ -104,15 +111,19 @@ export default function HealthSettings() {
               last
             />
           </Group>
-          {prefs.lastError ? <Notice tone="warning">{t(PROBLEMS[prefs.lastError])}</Notice> : null}
-          <Button
-            title={t('client.health.page.syncNow')}
-            variant="secondary"
-            icon="sync-outline"
-            onPress={syncNow}
-            loading={busy === 'sync'}
-            testID="health-sync-now"
-          />
+          {problem ? <Notice tone="warning">{t(PROBLEMS[problem])}</Notice> : null}
+          {gone ? (
+            <Button title={t('client.health.card.getHealthConnect')} onPress={getHealthConnect} testID="health-get" />
+          ) : (
+            <Button
+              title={t('client.health.page.syncNow')}
+              variant="secondary"
+              icon="sync-outline"
+              onPress={syncNow}
+              loading={busy === 'sync'}
+              testID="health-sync-now"
+            />
+          )}
           <Group>
             <ListRow
               title={t('client.health.page.open')}
@@ -148,10 +159,18 @@ export default function HealthSettings() {
           </Group>
           <Button
             title={t('client.health.card.connect')}
-            onPress={() => setConsent(true)}
+            onPress={() => {
+              setRefused(false);
+              setConsent(true);
+            }}
             loading={busy === 'connect'}
             testID="health-connect"
           />
+          {refused ? (
+            <Text variant="footnote" tone="secondary">
+              {t('client.health.card.refused')}
+            </Text>
+          ) : null}
         </>
       )}
       <Text variant="footnote" tone="secondary">
@@ -160,7 +179,7 @@ export default function HealthSettings() {
       <Group>
         <ListRow
           title={t('client.health.page.privacy')}
-              titleLines={0}
+          titleLines={0}
           leading={<IconTile icon="shield-checkmark-outline" />}
           onPress={() => router.push('/settings/privacy-policy')}
           testID="health-privacy"

@@ -44,13 +44,20 @@ export const MAX_STEPS = 200000;
 export type StepEntry = { day: string; steps: number };
 
 // The daily totals to save: the days of the range that Health Connect has steps for, whole and within the
-// database's limits, oldest first. A day with nothing counted is left out, so it never writes a 0 over a day.
-export function entriesOf(totals: Readonly<Record<string, number>>, range: SyncRange): StepEntry[] {
+// database's limits, oldest first. A day with nothing counted is left out, so it never writes a 0 over a day, except
+// a day the person asked to take from the phone again ("Use my phone's count"): the phone's count for it is 0, and
+// the card then says so instead of staying "Set by you" with no reason.
+export function entriesOf(
+  totals: Readonly<Record<string, number>>,
+  range: SyncRange,
+  force: readonly string[] = [],
+): StepEntry[] {
   const out: StepEntry[] = [];
   for (const day of range.days) {
     const n = totals[day];
-    if (typeof n !== 'number' || !Number.isFinite(n) || n <= 0) continue;
-    out.push({ day, steps: Math.min(MAX_STEPS, Math.round(n)) });
+    const counted = typeof n === 'number' && Number.isFinite(n) && n > 0;
+    if (counted) out.push({ day, steps: Math.min(MAX_STEPS, Math.round(n)) });
+    else if (force.includes(day)) out.push({ day, steps: 0 });
   }
   return out;
 }
@@ -61,7 +68,8 @@ export type SavedSteps = { steps: number; steps_source: 'manual' | 'health' };
 // Steps typed by the person (or added with the quick button) win over the phone's count: the database keeps them, so
 // the phone does not send them, unless the person asked to take that day from the phone again. A day with no steps
 // typed (a row made by water or sleep) takes the phone's count, as does a day the phone saved before. A day the phone
-// would save unchanged is not sent again.
+// would save unchanged is not sent again, except today: sending it each time keeps today's steps_synced_at the time of
+// the last sync, which the trainer's view (H4) shows.
 export function isTyped(saved: SavedSteps | null | undefined): boolean {
   return !!saved && saved.steps_source === 'manual' && saved.steps > 0;
 }
@@ -70,11 +78,13 @@ export function planSync(
   entries: readonly StepEntry[],
   saved: Readonly<Record<string, SavedSteps | undefined>>,
   force: readonly string[] = [],
+  today: string | null = null,
 ): StepEntry[] {
   return entries.filter((e) => {
     const row = saved[e.day];
     if (force.includes(e.day)) return true;
     if (isTyped(row)) return false;
+    if (e.day === today) return true;
     return !(row && row.steps_source === 'health' && row.steps === e.steps);
   });
 }

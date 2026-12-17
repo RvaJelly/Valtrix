@@ -17,7 +17,9 @@ export type SyncProblem = 'read' | 'permission' | 'missing' | 'save';
 //   phone      (c) the phone's count, with when it was last read
 //   typed      (c) the day corrected by hand: "Set by you", with "Use my phone's count"
 //   failed     (d) the last read failed: the last numbers stay, with "Try again"
-export type StepsCard = 'none' | 'offer' | 'install' | 'phone' | 'typed' | 'failed';
+//   gone       (d) as failed, but Health Connect is gone from the phone or needs an update: "Get Health Connect" in
+//              place of "Try again", which could not succeed
+export type StepsCard = 'none' | 'offer' | 'install' | 'phone' | 'typed' | 'failed' | 'gone';
 
 export function stepsCard({
   status,
@@ -33,7 +35,8 @@ export function stepsCard({
   if (status === null || status === 'unavailable') return 'none';
   if (!connected) return status === 'available' ? 'offer' : 'install';
   if (isTyped(day)) return 'typed';
-  if (problem || status !== 'available') return 'failed';
+  if (status !== 'available') return 'gone';
+  if (problem) return 'failed';
   return 'phone';
 }
 

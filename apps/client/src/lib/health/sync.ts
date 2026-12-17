@@ -5,7 +5,7 @@ import { dayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 import { syncHealthSteps, type HabitDay } from '@/lib/habits';
 
-import { entriesOf, planSync, syncRange, throttled, type SavedSteps } from './days';
+import { entriesOf, localDay, planSync, syncRange, throttled, type SavedSteps } from './days';
 import {
   askToReadSteps,
   canReadSteps,
@@ -65,7 +65,7 @@ export function syncSteps(
     } catch {
       return fail('read');
     }
-    const days = planSync(entriesOf(totals, range), saved, force);
+    const days = planSync(entriesOf(totals, range, force), saved, force, localDay(now));
     if (days.length) {
       try {
         const rows = await syncHealthSteps(days, force);

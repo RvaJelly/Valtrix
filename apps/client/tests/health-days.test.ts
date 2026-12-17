@@ -106,6 +106,17 @@ describe('Health Connect’s buckets', () => {
       { day: '2026-12-17', steps: 312 },
     ]);
   });
+
+  test('a day asked from the phone again is sent with 0 when the phone counted nothing', () => {
+    inZone('Africa/Johannesburg');
+    const range = syncRange(new Date('2026-12-17T07:00:00Z'), false, ['2026-12-12', '2026-12-14']);
+    const totals = { '2026-12-12': 0, '2026-12-15': 6420 };
+    assert.deepEqual(entriesOf(totals, range, ['2026-12-12', '2026-12-14']), [
+      { day: '2026-12-12', steps: 0 },
+      { day: '2026-12-14', steps: 0 },
+      { day: '2026-12-15', steps: 6420 },
+    ]);
+  });
 });
 
 describe('the 10-minute rule', () => {
@@ -158,6 +169,23 @@ describe('typed days against the phone’s count', () => {
     assert.deepEqual(
       planSync(entries, saved, ['2026-12-13']).map((e) => e.day),
       ['2026-12-13', '2026-12-14', '2026-12-16', '2026-12-17'],
+    );
+  });
+
+  test('today is sent unchanged, so its sync time stays the last sync’s; a typed today is not', () => {
+    const same = { ...saved, '2026-12-17': { steps: 312, steps_source: 'health' as const } };
+    assert.deepEqual(
+      planSync(entries, same).map((e) => e.day),
+      ['2026-12-14', '2026-12-16'],
+    );
+    assert.deepEqual(
+      planSync(entries, same, [], '2026-12-17').map((e) => e.day),
+      ['2026-12-14', '2026-12-16', '2026-12-17'],
+    );
+    const typedToday = { ...saved, '2026-12-17': { steps: 500, steps_source: 'manual' as const } };
+    assert.deepEqual(
+      planSync(entries, typedToday, [], '2026-12-17').map((e) => e.day),
+      ['2026-12-14', '2026-12-16'],
     );
   });
 });

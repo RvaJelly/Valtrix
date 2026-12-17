@@ -900,8 +900,9 @@
   },
   "template.minutesRange": {
     "text": "{from, number}–{to, number}",
-    "note": "The number over “Minutes” on a Voltrix template’s page when its workouts take different times: from {from} to {to} minutes (“35–55”). Keep it as short as a range of two numbers can be in your language.",
-    "fit": "chip"
+    "note": "The number over “Minutes” on a Voltrix template’s page when its workouts take different times: from {from} to {to} minutes (“35–55”). A third of a phone’s width, in large digits: at most 3 characters besides the two numbers.",
+    "fit": "chip",
+    "max": 3
   },
   "template.minutesSpoken": {
     "text": "About {minutes, plural, one {# minute} other {# minutes}} a workout",

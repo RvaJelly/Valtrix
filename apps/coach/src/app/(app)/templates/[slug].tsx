@@ -13,7 +13,6 @@ import {
   IconTile,
   ListRow,
   Notice,
-  PageHeader,
   Section,
   Skeleton,
   SkeletonRows,
@@ -276,10 +275,18 @@ export default function TemplatePreview() {
       <Stack.Screen options={{ title: texts?.name ?? tpl.name, headerTitle: '' }} />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={{ gap: Spacing.tight }}>
-          <PageHeader
-            eyebrow={t('coach.programs.template.eyebrow', { level: levelCode(tpl.level) })}
-            title={texts?.name ?? tpl.name}
-          />
+          {/* PageHeader's eyebrow and title, drawn here so that both wrap: the eyebrow carries the level, which some
+              languages make too long for one line, and a template's name is a translation too. */}
+          <View style={{ gap: Spacing.one }}>
+            <View style={styles.eyebrow}>
+              <Text variant="label" tone="secondary" style={{ flex: 1 }}>
+                {t('coach.programs.template.eyebrow', { level: levelCode(tpl.level) })}
+              </Text>
+            </View>
+            <Text variant="largeTitle" accessibilityRole="header">
+              {texts?.name ?? tpl.name}
+            </Text>
+          </View>
           <Text variant="callout" tone="secondary">
             {texts?.summary ?? tpl.summary}
           </Text>
@@ -469,6 +476,13 @@ const styles = themed(() => ({
     paddingTop: Spacing.three,
     paddingBottom: Spacing.hero,
     gap: Spacing.section,
+  },
+  // As PageHeader's eyebrow line (components/ui.tsx).
+  eyebrow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    minHeight: 32,
   },
   // Lined up with the row's title: the row's inset, the 36 tile and its gap.
   exercises: {

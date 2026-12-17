@@ -478,6 +478,60 @@
   },
   {
     "app": "coach",
+    "screen": "",
+    "key": "coach.money.pack.less",
+    "before": "`Less, ${label}` (components/stepper.tsx) with label “Sessions” (pack-sheet.tsx)",
+    "after": "Less, Sessions",
+    "why": "The same English as before. Stepper (components/stepper.tsx, the programs’ package) built these screen-reader labels from its label, and cut the label at two lines; the pack sheets now draw their own stepper (CountStepper in pack-sheet.tsx), whose label wraps, with one whole message for each label.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.pack.more",
+    "before": "`More, ${label}` (components/stepper.tsx) with label “Sessions” (pack-sheet.tsx)",
+    "after": "More, Sessions",
+    "why": "The same English as before. Stepper (components/stepper.tsx, the programs’ package) built these screen-reader labels from its label, and cut the label at two lines; the pack sheets now draw their own stepper (CountStepper in pack-sheet.tsx), whose label wraps, with one whole message for each label.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.pack.count",
+    "before": "`${label}: ${spoken ?? value}` (components/stepper.tsx) with label “Sessions” (pack-sheet.tsx)",
+    "after": "Sessions: {}",
+    "why": "The same English as before. Stepper (components/stepper.tsx, the programs’ package) built these screen-reader labels from its label, and cut the label at two lines; the pack sheets now draw their own stepper (CountStepper in pack-sheet.tsx), whose label wraps, with one whole message for each label.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.sell.less",
+    "before": "`Less, ${label}` (components/stepper.tsx) with label “Sessions in the pack” (sell-pack-sheet.tsx)",
+    "after": "Less, Sessions in the pack",
+    "why": "The same English as before. Stepper (components/stepper.tsx, the programs’ package) built these screen-reader labels from its label, and cut the label at two lines; the pack sheets now draw their own stepper (CountStepper in pack-sheet.tsx), whose label wraps, with one whole message for each label.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.sell.more",
+    "before": "`More, ${label}` (components/stepper.tsx) with label “Sessions in the pack” (sell-pack-sheet.tsx)",
+    "after": "More, Sessions in the pack",
+    "why": "The same English as before. Stepper (components/stepper.tsx, the programs’ package) built these screen-reader labels from its label, and cut the label at two lines; the pack sheets now draw their own stepper (CountStepper in pack-sheet.tsx), whose label wraps, with one whole message for each label.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.sell.count",
+    "before": "`${label}: ${spoken ?? value}` (components/stepper.tsx) with label “Sessions in the pack” (sell-pack-sheet.tsx)",
+    "after": "Sessions in the pack: {}",
+    "why": "The same English as before. Stepper (components/stepper.tsx, the programs’ package) built these screen-reader labels from its label, and cut the label at two lines; the pack sheets now draw their own stepper (CountStepper in pack-sheet.tsx), whose label wraps, with one whole message for each label.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
     "screen": "money-client",
     "key": "",
     "before": "Mark R2 300 paid",

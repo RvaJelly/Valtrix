@@ -300,6 +300,7 @@ export default function Programs() {
                       key={p.id}
                       title={p.name}
                       titleLines={0}
+                      subtitleLines={0}
                       subtitle={
                         <View style={{ gap: 2 }}>
                           <Text variant="footnote" tone="secondary">
@@ -341,6 +342,7 @@ export default function Programs() {
             <Group>
               <ListRow
                 title={t('coach.programs.tab.library.title')}
+                titleLines={0}
                 subtitle={t('coach.programs.tab.library.subtitle')}
                 subtitleLines={0}
                 leading={<IconTile icon="library-outline" />}
@@ -359,6 +361,7 @@ export default function Programs() {
                       <ListRow
                         title={w.name}
                         titleLines={0}
+                        subtitleLines={0}
                         subtitle={workoutSummary(w.workout_exercises ?? [])}
                         leading={<IconTile icon="barbell-outline" />}
                         trailing={<View style={styles.room} />}
@@ -404,7 +407,7 @@ export default function Programs() {
                     key={tpl.id}
                     title={templateName(tpl)}
                     subtitle={templateSubtitle(tpl)}
-                    subtitleLines={2}
+                    subtitleLines={0}
                     leading={<IconTile icon={tpl.kind === 'program' ? 'layers-outline' : 'barbell-outline'} />}
                     onPress={() => router.push({ pathname: '/templates/[slug]', params: { slug: tpl.slug } })}
                     testID={`template-row-${tpl.slug}`}
@@ -428,6 +431,7 @@ export default function Programs() {
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
             title={t('coach.programs.tab.addSheet.program')}
+            titleLines={0}
             subtitle={t('coach.programs.tab.addSheet.programSubtitle')}
             subtitleLines={0}
             leading={<IconTile icon="layers-outline" />}
@@ -438,6 +442,7 @@ export default function Programs() {
           />
           <ListRow
             title={t('coach.programs.tab.addSheet.workout')}
+            titleLines={0}
             subtitle={t('coach.programs.tab.addSheet.workoutSubtitle')}
             subtitleLines={0}
             leading={<IconTile icon="barbell-outline" />}
@@ -448,6 +453,7 @@ export default function Programs() {
           />
           <ListRow
             title={t('coach.programs.tab.addSheet.template')}
+            titleLines={0}
             subtitle={t('coach.programs.tab.addSheet.templateSubtitle')}
             subtitleLines={0}
             leading={<IconTile icon="albums-outline" />}
@@ -473,6 +479,7 @@ export default function Programs() {
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
               title={t('coach.programs.giveToClient')}
+              titleLines={0}
               subtitle={t('coach.programs.giveToClientSubtitle')}
               subtitleLines={0}
               leading={<IconTile icon="person-add-outline" />}
@@ -484,6 +491,7 @@ export default function Programs() {
             />
             <ListRow
               title={t('coach.programs.duplicate')}
+              titleLines={0}
               leading={<IconTile icon="copy-outline" />}
               chevron={false}
               testID="workout-menu-duplicate"
@@ -491,6 +499,7 @@ export default function Programs() {
             />
             <ListRow
               title={t('coach.programs.delete')}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="trash-outline" color={Colors.danger} />}
               chevron={false}

@@ -381,6 +381,7 @@ export default function WorkoutEditor() {
                   key={item.id}
                   title={exerciseName(item.exercises)}
                   titleLines={0}
+                  subtitleLines={0}
                   subtitle={
                     <Text variant="footnote" tone="secondary">
                       {t('coach.programs.workout.line', lineArgs(item))}
@@ -492,6 +493,7 @@ export default function WorkoutEditor() {
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
               title={t('coach.programs.workout.menu.change')}
+              titleLines={0}
               leading={<IconTile icon="create-outline" />}
               compact
               onPress={() => {
@@ -502,6 +504,7 @@ export default function WorkoutEditor() {
             {menuIndex > 0 ? (
               <ListRow
                 title={t('coach.programs.workout.menu.up')}
+                titleLines={0}
                 leading={<IconTile icon="arrow-up" />}
                 chevron={false}
                 compact
@@ -515,6 +518,7 @@ export default function WorkoutEditor() {
             {menuIndex < items.length - 1 ? (
               <ListRow
                 title={t('coach.programs.workout.menu.down')}
+                titleLines={0}
                 leading={<IconTile icon="arrow-down" />}
                 chevron={false}
                 compact
@@ -529,6 +533,7 @@ export default function WorkoutEditor() {
             ) : null}
             <ListRow
               title={t('coach.programs.workout.menu.remove')}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="trash-outline" color={Colors.danger} />}
               chevron={false}
@@ -549,6 +554,7 @@ export default function WorkoutEditor() {
           {workout.client_id || workout.program_id ? (
             <ListRow
               title={t('coach.programs.workout.saveToLibrary')}
+              titleLines={0}
               subtitle={t('coach.programs.workout.saveToLibrarySubtitle')}
               subtitleLines={0}
               leading={<IconTile icon="bookmark-outline" />}
@@ -562,6 +568,7 @@ export default function WorkoutEditor() {
             <>
               <ListRow
                 title={t('coach.programs.giveToClient')}
+                titleLines={0}
                 subtitle={t('coach.programs.giveToClientSubtitle')}
                 subtitleLines={0}
                 leading={<IconTile icon="person-add-outline" />}
@@ -574,6 +581,7 @@ export default function WorkoutEditor() {
               />
               <ListRow
                 title={t('coach.programs.duplicate')}
+                titleLines={0}
                 leading={<IconTile icon="copy-outline" />}
                 chevron={false}
                 compact

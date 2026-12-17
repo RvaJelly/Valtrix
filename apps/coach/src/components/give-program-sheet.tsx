@@ -198,6 +198,7 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
                   <ListRow
                     key={p.id}
                     title={p.name}
+                    subtitleLines={0}
                     subtitle={t('coach.programs.length', { weeks: p.weeks, days })}
                     leading={<IconTile icon="layers-outline" />}
                     onPress={() => onPick({ id: p.id, name: p.name, weeks: p.weeks, days })}
@@ -220,7 +221,7 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
                     key={tpl.id}
                     title={templateName(tpl)}
                     subtitle={using === tpl.id ? t('coach.programs.give.addingToPrograms') : templateSubtitle(tpl)}
-                    subtitleLines={2}
+                    subtitleLines={0}
                     leading={<IconTile icon="layers-outline" />}
                     onPress={() => {
                       if (!using) pickTemplate(tpl);
@@ -318,7 +319,11 @@ export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice)
           message={t('coach.programs.give.noClients.message')}
           action={
             <Button
-              title={t('coach.programs.give.noClients.add')} variant="secondary" size="small" onPress={() => router.push('/clients/new')} />
+              title={t('coach.programs.give.noClients.add')}
+              variant="secondary"
+              size="small"
+              onPress={() => router.push('/clients/new')}
+            />
           }
         />
       ) : (
@@ -329,6 +334,7 @@ export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice)
               <ListRow
                 key={c.id}
                 title={name}
+                titleLines={0}
                 leading={<Avatar name={name} size={40} />}
                 status={shownStatusOf(c) !== 'joined' ? <AppStatusLabel status={shownStatusOf(c)} short /> : null}
                 onPress={() => onPick(c)}
@@ -479,6 +485,7 @@ function StartForm({
       <Group style={{ backgroundColor: Colors.tint }}>
         <ListRow
           title={program.name}
+          subtitleLines={0}
           subtitle={t('coach.programs.length', { weeks: program.weeks, days: program.days })}
           leading={<IconTile icon="layers-outline" />}
           chevron={!!onChangeProgram}

@@ -134,6 +134,8 @@ function AddBody({
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
               title={t('coach.programs.addToPlan.program')}
+              titleLines={0}
+              subtitleLines={0}
               subtitle={t('coach.programs.addToPlan.programSubtitle')}
               leading={<IconTile icon="layers-outline" />}
               onPress={() => setStep('program')}
@@ -141,6 +143,8 @@ function AddBody({
             />
             <ListRow
               title={t('coach.programs.addToPlan.workout')}
+              titleLines={0}
+              subtitleLines={0}
               subtitle={t('coach.programs.addToPlan.workoutSubtitle')}
               leading={<IconTile icon="barbell-outline" />}
               onPress={() => setStep('workout')}
@@ -264,6 +268,8 @@ export function WorkoutPicker({
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
             title={t('coach.programs.pick.newWorkout')}
+            titleLines={0}
+            subtitleLines={0}
             subtitle={t('coach.programs.pick.newWorkoutSubtitle')}
             leading={<IconTile icon="add" />}
             onPress={build}
@@ -317,6 +323,7 @@ export function WorkoutPicker({
                   <ListRow
                     key={w.id}
                     title={w.name}
+                    subtitleLines={0}
                     subtitle={using === w.id ? t('coach.programs.pick.addingToProgram') : workoutSummary(w.workout_exercises ?? [])}
                     leading={<IconTile icon="barbell-outline" />}
                     onPress={() => {
@@ -343,7 +350,7 @@ export function WorkoutPicker({
                           : t('coach.programs.pick.addingToWorkouts')
                         : templateSubtitle(tpl)
                     }
-                    subtitleLines={2}
+                    subtitleLines={0}
                     leading={<IconTile icon="barbell-outline" />}
                     onPress={() => {
                       if (!using) pickTemplate(tpl);

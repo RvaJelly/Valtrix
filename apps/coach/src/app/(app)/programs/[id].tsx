@@ -356,6 +356,7 @@ export default function ProgramPage() {
         <ListRow
           title={name || t('coach.programs.program.slot.untitled')}
           titleLines={0}
+          subtitleLines={0}
           titleTone={ended ? 'tertiary' : undefined}
           subtitle={
             <View style={{ gap: 2 }}>
@@ -576,6 +577,8 @@ export default function ProgramPage() {
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
               title={t('coach.programs.duplicate')}
+              titleLines={0}
+              subtitleLines={0}
               subtitle={t('coach.programs.program.duplicateSubtitle')}
               leading={<IconTile icon="copy-outline" />}
               chevron={false}
@@ -584,6 +587,7 @@ export default function ProgramPage() {
             />
             <ListRow
               title={t('coach.programs.program.deleteProgram')}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="trash-outline" color={Colors.danger} />}
               chevron={false}

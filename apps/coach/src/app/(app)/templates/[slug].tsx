@@ -240,6 +240,7 @@ export default function TemplatePreview() {
             <ListRow
               title={row.texts?.name ?? row.workout.name}
               titleLines={0}
+              subtitleLines={0}
               subtitle={
                 <View style={{ gap: 2 }}>
                   <Text variant="footnote" tone="secondary" style={Tabular}>
@@ -437,6 +438,7 @@ function ExerciseRow({
     <ListRow
       title={templateExerciseName(exercise.name)}
       titleLines={0}
+      subtitleLines={0}
       subtitle={
         <View style={{ gap: 2 }}>
           <Text variant="footnote" tone="secondary" style={Tabular}>

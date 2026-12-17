@@ -146,11 +146,11 @@ const PLAIN_REPS = /^\s*(0|[1-9]\d{0,3})(?:\s*([-–])\s*(0|[1-9]\d{0,3}))?\s*(r
 export function repsArgs(reps: string) {
   const plain = PLAIN_REPS.exec(reps);
   if (!plain) {
-    return { reps: 'text', repsCount: 0, repsFrom: 0, repsTo: 0, repsText: reps, repsWord: 'none' } as const;
+    return { reps: 'text', repsCount: 0, repsFrom: 0, repsTo: 0, repsText: reps, repsUnit: 'none' } as const;
   }
-  const word = !plain[4] ? 'none' : plain[4].toLowerCase() === 'rep' ? 'rep' : 'reps';
+  const unit = !plain[4] ? 'none' : plain[4].toLowerCase() === 'rep' ? 'rep' : 'reps';
   if (!plain[2]) {
-    return { reps: 'number', repsCount: Number(plain[1]), repsFrom: 0, repsTo: 0, repsText: '', repsWord: word } as const;
+    return { reps: 'number', repsCount: Number(plain[1]), repsFrom: 0, repsTo: 0, repsText: '', repsUnit: unit } as const;
   }
   return {
     reps: plain[2] === '-' ? 'hyphen' : 'range',
@@ -158,7 +158,7 @@ export function repsArgs(reps: string) {
     repsFrom: Number(plain[1]),
     repsTo: Number(plain[3]),
     repsText: '',
-    repsWord: word,
+    repsUnit: unit,
   } as const;
 }
 

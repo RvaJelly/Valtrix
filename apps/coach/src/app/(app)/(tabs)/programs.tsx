@@ -294,7 +294,7 @@ export default function Programs() {
                   const days = daysPerWeek(p.program_slots ?? [], p.weeks);
                   const clients = data.onProgram.get(p.id) ?? 0;
                   const template = p.template_id ? 'yes' : 'no';
-                  const extra = clients || p.template_id ? t('coach.programs.tab.programExtra', { clients, template }) : null;
+                  const extra = t('coach.programs.tab.programExtra', { clients, template }) || null;
                   return (
                     <ListRow
                       key={p.id}

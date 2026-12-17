@@ -350,8 +350,8 @@
     "fit": "row"
   },
   "tab.programExtra": {
-    "text": "{template, select, yes {{clients, plural, =0 {From a Voltrix template} one {On # client · From a Voltrix template} other {On # clients · From a Voltrix template}}} other {{clients, plural, one {On # client} other {On # clients}}}}",
-    "note": "The second line under a program’s name on the Programs tab: how many clients are on the program now, and “From a Voltrix template” when the trainer made it from one ({template} is yes or no). It shows only when there is something to say.",
+    "text": "{template, select, yes {{clients, plural, =0 {From a Voltrix template} one {On # client · From a Voltrix template} other {On # clients · From a Voltrix template}}} other {{clients, plural, =0 {} one {On # client} other {On # clients}}}}",
+    "note": "The second line under a program’s name on the Programs tab: how many clients are on the program now, and “From a Voltrix template” when the trainer made it from one ({template} is yes or no). With no clients and no template it is empty, and the line is left out.",
     "args": {
       "template": {
         "code": [
@@ -506,8 +506,8 @@
     "fit": "row"
   },
   "program.facts": {
-    "text": "{days, plural, =0 {{clients, plural, one {On # client} other {On # clients}}} one {# day a week{clients, plural, =0 {} one { · on # client} other { · on # clients}}} other {# days a week{clients, plural, =0 {} one { · on # client} other { · on # clients}}}}",
-    "note": "Under a program’s name on its page: how many days a week it has workouts on (left out when none), and how many clients are on it now (left out when none). It shows only when there is something to say.",
+    "text": "{days, plural, =0 {{clients, plural, =0 {} one {On # client} other {On # clients}}} one {# day a week{clients, plural, =0 {} one { · on # client} other { · on # clients}}} other {# days a week{clients, plural, =0 {} one { · on # client} other { · on # clients}}}}",
+    "note": "Under a program’s name on its page: how many days a week it has workouts on (left out when none), and how many clients are on it now (left out when none). With neither it is empty, and the line is left out.",
     "fit": "row"
   },
   "program.loadFailed": {
@@ -634,8 +634,8 @@
     "fit": "row"
   },
   "program.slot.line": {
-    "text": "{days, select, any {Any day} every {Every day} other {{dayList}}}{summary, select, yes {{count, plural, =0 { · No exercises yet} one { · # exercise · {minutes, plural, one {# min} other {# min}}} other { · # exercises · {minutes, plural, one {# min} other {# min}}}}} other {}}",
-    "note": "Under a workout’s name on a program’s page: its days ({days} is any, every, or some: then {dayList} is the days’ short names, “Mon · Wed · Fri”), then how many exercises it has and about how long it takes ({summary} is no while that isn’t known, which leaves it out).",
+    "text": "{days, select, any {Any day} every {Every day} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · No exercises yet} one { · # exercise · {minutes, plural, one {# min} other {# min}}} other { · # exercises · {minutes, plural, one {# min} other {# min}}}}} other {}}",
+    "note": "Under a workout’s name on a program’s page: its days ({days} is any, every, or some: then {dayList} is the days’ short names, “Mon · Wed · Fri”), then how many exercises it has and about how long it takes ({loaded} is no while that isn’t known, which leaves it out).",
     "args": {
       "days": {
         "code": [
@@ -644,7 +644,7 @@
           "some"
         ]
       },
-      "summary": {
+      "loaded": {
         "code": [
           "yes",
           "no"
@@ -654,7 +654,7 @@
     "fit": "row"
   },
   "program.slot.spoken": {
-    "text": "{named, select, yes {{name}} other {Workout}}, {days, select, any {Any day} every {Every day} other {{dayList}}}{summary, select, yes {{count, plural, =0 { · No exercises yet} one { · # exercise · {minutes, plural, one {# min} other {# min}}} other { · # exercises · {minutes, plural, one {# min} other {# min}}}}} other {}}{noted, select, yes {, {note}} other {}}. {editing, select, yes {Change days and weeks} other {Open workout}}",
+    "text": "{named, select, yes {{name}} other {Workout}}, {days, select, any {Any day} every {Every day} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · No exercises yet} one { · # exercise · {minutes, plural, one {# min} other {# min}}} other { · # exercises · {minutes, plural, one {# min} other {# min}}}}} other {}}{noted, select, yes {, {note}} other {}}. {editing, select, yes {Change days and weeks} other {Open workout}}",
     "note": "What screen readers say for a workout on a program’s page: its name ({name}; “Workout” when it isn’t known), its days and exercises as the line under it says them, the trainer’s note for clients ({note}, when there is one), then what tapping it does: change its days and weeks while the program is being changed ({editing} is yes), else open the workout.",
     "args": {
       "named": {
@@ -670,7 +670,7 @@
           "some"
         ]
       },
-      "summary": {
+      "loaded": {
         "code": [
           "yes",
           "no"

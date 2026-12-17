@@ -276,8 +276,9 @@ export default function WorkoutEditor() {
   }
 
   const addExercise = () => router.push({ pathname: '/exercises', params: { workoutId: id } });
-  const withVideo = items.filter((it) => it.video_path || it.exercises.video_path).length;
-  const anyVideo = !!workout.video_path || withVideo > 0;
+  const hasVideo = (it: (typeof items)[number]) => !!(it.video_path || it.exercises.video_path);
+  const withVideo = items.filter(hasVideo).length;
+  const anyVideo = !!workout.video_path || items.some(hasVideo);
   const detailItem = items.find((it) => it.id === detail) ?? null;
   const menuIndex = items.findIndex((it) => it.id === menu);
   const menuItem = menuIndex >= 0 ? items[menuIndex] : null;

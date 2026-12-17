@@ -339,7 +339,7 @@ export default function ProgramPage() {
   const canGive = slots.some((s) => s.week_from <= weeks);
   const shown = panel ?? lastPanel;
   const panelSlot = shown?.kind === 'slot' ? (slots.find((s) => s.id === shown.id) ?? null) : null;
-  const facts = days || clients ? t('coach.programs.program.facts', { days, clients }) : null;
+  const facts = t('coach.programs.program.facts', { days, clients }) || null;
 
   const slotRow = (s: Slot, i: number, list: Slot[], ended?: boolean) => {
     const name = s.workouts?.name ?? '';
@@ -347,7 +347,7 @@ export default function ProgramPage() {
     const exercises = s.workouts?.workout_exercises;
     const lineArgs = {
       ...daysArgs(s.weekdays),
-      summary: exercises ? 'yes' : 'no',
+      loaded: exercises ? 'yes' : 'no',
       count: exercises?.length ?? 0,
       minutes: exercises ? workoutMinutes(exercises) : 0,
     } as const;
@@ -635,6 +635,9 @@ function SlotForm({
   const choices = toChoices(from, weeks, to);
   const at = choices.indexOf(to);
   const last = Math.min(to ?? weeks, weeks);
+  // The weeks picked, or that they start after the program ends (clients won't get them).
+  let weeksLine = t('coach.programs.program.slot.weeksOf', { from, to: last, weeks, same: from === last ? 'yes' : 'no' });
+  if (from > weeks) weeksLine = t('coach.programs.program.slot.afterEnd', { from, weeks });
 
   function stepFrom(by: number) {
     const next = Math.min(top, Math.max(1, from + by));
@@ -690,9 +693,7 @@ function SlotForm({
           testID="slot-to"
         />
         <Text variant="footnote" tone="secondary" style={Tabular}>
-          {from > weeks
-            ? t('coach.programs.program.slot.afterEnd', { from, weeks })
-            : t('coach.programs.program.slot.weeksOf', { from, to: last, weeks, same: from === last ? 'yes' : 'no' })}
+          {weeksLine}
         </Text>
       </View>
       <TextField

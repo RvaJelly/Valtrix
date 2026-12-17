@@ -1,13 +1,13 @@
 import * as Clipboard from 'expo-clipboard';
 import Constants from 'expo-constants';
 import { useEffect, useEffectEvent, useState } from 'react';
-import { Linking, Platform, Pressable, Share, View } from 'react-native';
+import { Linking, Platform, Share, View } from 'react-native';
 
 import { LanguageList } from '@/components/language-list';
 import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, Card, Group, ListRow, Notice, Skeleton, Text, TextField, TextLink } from '@/components/ui';
-import { Colors, fontOf, Spacing, themed } from '@/constants/theme';
+import { Colors, Spacing, themed } from '@/constants/theme';
 import { languageName, locale, peek, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { connectedRefusal, INVITE_DAYS, inviteAgain, type AppStatus } from '@/lib/clients';
@@ -108,7 +108,6 @@ function InviteBody({
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [typed, setTyped] = useState('');
-  const [all, setAll] = useState(false);
   const [asking, setAsking] = useState(false);
   // The message's language (design-worldwide 9.2): the app language at first, or another the trainer picks for this
   // client, and its words (its peek messages; English when that language has none).
@@ -289,23 +288,9 @@ function InviteBody({
       </Group>
       <Card style={styles.message}>
         {message ? (
-          <View testID="invite-message" style={{ gap: Spacing.two }}>
-            <Text variant="callout" selectable numberOfLines={all ? undefined : 8}>
-              {message}
-            </Text>
-            {all ? null : (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('coach.clients.invite.showAllSpoken')}
-                onPress={() => setAll(true)}
-                style={styles.more}
-                testID="invite-more">
-                <Text variant="footnote" style={{ ...fontOf('textSemi') }}>
-                  {t('coach.clients.invite.showAll')}
-                </Text>
-              </Pressable>
-            )}
-          </View>
+          <Text testID="invite-message" variant="callout" selectable>
+            {message}
+          </Text>
         ) : (
           <View accessible accessibilityLabel={t('coach.clients.invite.loading')} style={{ gap: Spacing.two }}>
             <Skeleton width="90%" height={12} radius={6} />
@@ -385,12 +370,5 @@ function InviteBody({
 const styles = themed(() => ({
   message: {
     backgroundColor: Colors.tint,
-  },
-  more: {
-    alignSelf: 'flex-start',
-    minHeight: 44,
-    justifyContent: 'center',
-    marginVertical: -Spacing.two,
-    ...(Platform.OS === 'web' ? { cursor: 'pointer' as const } : null),
   },
 }));

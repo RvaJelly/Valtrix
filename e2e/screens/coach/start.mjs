@@ -383,7 +383,6 @@ export default [
   // ---------- The WhatsApp invite ----------
   // Right after adding Pieter (an email, not on Voltrix yet, a number): the whole message.
   { name: 'start-invite-added', ...clientPage(ids.linkPieter, '?invite=1') },
-  { name: 'start-invite-all', ...clientPage(ids.linkPieter, '?invite=1'), act: (page) => press(page, 'invite-more', 'Show all') },
   // Ayanda: no number (typed, or WhatsApp asks), no email; then a number that can't be one.
   { name: 'start-invite-no-phone', ...clientPage(s.ayanda, '?invite=1') },
   {
@@ -392,7 +391,7 @@ export default [
     act: (page) => typeInto(page, '[data-testid="invite-number"]', '12345', 'number field'),
   },
   // Precious declined: invited again, or shown on her Voltrix Home.
-  { name: 'start-invite-declined', ...clientPage(s.precious, '?invite=1'), act: (page) => press(page, 'invite-more', 'Show all') },
+  { name: 'start-invite-declined', ...clientPage(s.precious, '?invite=1') },
   {
     name: 'start-invite-home',
     ...clientPage(s.precious, '?invite=1'),
@@ -403,7 +402,7 @@ export default [
     },
   },
   // Kagiso has Voltrix with this email: he only needs to open it.
-  { name: 'start-invite-invited', ...clientPage(s.kagisoInvited, '?invite=1'), act: (page) => press(page, 'invite-more', 'Show all') },
+  { name: 'start-invite-invited', ...clientPage(s.kagisoInvited, '?invite=1') },
   // The code couldn't be got; and the client turned out to be connected already (the sheet closes).
   { name: 'start-invite-failed', ...clientPage(ids.linkPieter, '?invite=1'), hooks: combine(failedCall('invite_code'), pageHooks) },
   { name: 'start-invite-connected', ...clientPage(ids.linkPieter, '?invite=1'), hooks: combine(refusedCall('invite_code', 'clientAlreadyConnected'), pageHooks) },

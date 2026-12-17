@@ -321,16 +321,6 @@
     "args": { "by": { "code": ["link", "code"] }, "first": "name" },
     "fit": "body"
   },
-  "invite.showAll": {
-    "text": "Show all",
-    "note": "A link under the start of the invite message in the invite sheet: shows the whole message.",
-    "fit": "button"
-  },
-  "invite.showAllSpoken": {
-    "text": "Show the whole message",
-    "note": "What screen readers say for “Show all” under the invite message.",
-    "fit": "row"
-  },
   "invite.loading": {
     "text": "Loading the message",
     "note": "What screen readers say while the invite message is being made in the invite sheet.",

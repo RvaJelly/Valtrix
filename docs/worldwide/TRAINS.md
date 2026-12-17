@@ -1009,6 +1009,16 @@ it (Train 1's "Follow-ups" above all).
 - If the English diff records a reel state with its spinner still on screen again, the conductor makes the settle
   wait of `e2e/lib/harness.mjs:114` retry while a reel spinner is in view (M1a and M1b notes).
 
+- From the first reviews (2026-12-17), the conductor's at the merge step, so a second review does not block on
+  them: for C6, `e2e/known.json` entries for `programs-workout-sets` and `programs-workout-row-menu` at 360 px in
+  en, en-XA and ar-XB (the Sheet title wraps; a DESIGN 6.4 follow-up on `components/sheet.tsx`, not C6's file) and
+  leaving `voltrix_templates` names out of `fixtureValues()` in `e2e/checks/bidi.mjs`, as M1a did in Train 1; for C4,
+  the two `settings-booking@360` entries to drop, a `day` unit in `UnitId` and `fmt().unit` (core) so `leadLabel`
+  can say "1 day", and `ProfileWait` taking a whole-sentence key (`components/settings-parts.tsx`, C7's file); for C2
+  and C1, `subscribe-view.tsx` throwing `notYet()` instead of `new Error(NOT_YET)`, after which `NOT_YET` and its
+  i18n-ignore go; for C1, the peek bundles' formatters (`apps/coach/src/i18n/runtime.ts`, the conductor's file).
+  Each package's own blocking findings stay its own to fix.
+
 ### Follow-ups for Train 3
 
 - K5 (client `src/lib/supabase.ts`) is also given coach `src/lib/supabase.ts:42,75`: the two `connectionError()`
@@ -1067,3 +1077,33 @@ still running on its eight branches; Train H runs beside it with one package, H1
   push after every finished piece.
 - Train 2's branches show how a package's catalogue, harness and fixture files look (`git fetch origin worldwide-c5`
   and `git show FETCH_HEAD --stat`); the English diff on a detached checkout needs `--id h1`.
+
+### After H1's first review (conductor decisions, 2026-12-17 19:40 UTC)
+
+- H1 may change `e2e/tests/run.test.mjs` lines 48 to 50 (the client route count 54 to 55 and the test's title), and
+  nothing else in that file: the 55th client route is H1's `settings/health.tsx`. With that, the `--strict` gate must
+  pass as committed on H1's handover.
+- Decision 8 is H1's to implement in this train, not a follow-up: the optional `plugins/` config plugin in H1's Owns
+  becomes `plugins/health-rationale.js`, registered in the client `app.json`. It changes `MainActivity.kt` (Expo's
+  `withMainActivity` mod) so that, before `super.onCreate`, an intent whose action is
+  `androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE` or `android.intent.action.VIEW_PERMISSION_USAGE` gets the data
+  `voltrix:///settings/health` (and the `VIEW` action), so Expo Router opens Settings > Health from Health Connect's
+  rationale link and Android 14's permission-usage link. Evidence the reviewer accepts, since the e2e harness cannot
+  start MainActivity: a unit test under `apps/client/tests/` that runs the mod on a copy of the SDK 57 `MainActivity.kt`
+  and checks the lines, and the prebuild check from H1's report extended to assert the lines are in the generated
+  `MainActivity.kt`. Check the library's own docs for the intent names before writing them.
+- The other "For the conductor" items of H1's report stay the conductor's at Train H's merge step (below).
+
+### For Train H's merge step
+
+- `e2e/fixtures/base/functions.mjs`: `client_habits` returns `steps_source` and `steps_synced_at`; then the wrapper
+  block in `e2e/fixtures/client-habits.mjs` goes.
+- `store/permissions-client.txt`: the `android.permission.health.READ_STEPS` line (the Android workflow stops on an
+  unlisted permission). `store/data-safety.md`: the Fitness info row gains daily step totals from Health Connect.
+- Privacy Policy: the Health Connect paragraph proposed in `reports/h1.md`, through `scripts/legal` (DESIGN 8); POPIA
+  special personal information wording for the attorney's review.
+- `(app)/_layout.tsx`: mount `startForegroundSync()` once and drop the two module-scope calls (`habits.tsx`,
+  `lib/health/settings-row.ts`), unless H1's fix round did so in its own files.
+- `errors/server.json`: nothing pending (`sync_health_steps` returns no rows without a person instead of raising).
+- The coach rtl suite's `call ar-XB 1280 mirror` failed once under load during H1's gate and passed on rerun: the
+  known ring() race, C2's fix.

@@ -5164,5 +5164,194 @@
     "after": "the row on two lines at 360 px",
     "why": "Pixels only: on a 360 px phone the Mark paid sheet cut the pack’s row short (“Pack of 5 · sold 10…”); the row wraps now (mark-paid-sheet.tsx: titles with no line limit, so longer sentences in other languages fit), so it is taller. No word changed (the marks around names and amounts are listed above).",
     "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-leave-guard",
+    "key": "",
+    "before": "South African rand (R)",
+    "after": "⁨South African rand⁩ (⁦R⁩)",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-leave-guard",
+    "key": "",
+    "before": "South Africa (+27)",
+    "after": "⁨South Africa⁩ (⁦+27⁩)",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-leave-guard",
+    "key": "",
+    "before": "- 'button \"Currency: South African rand\"': Currency ⁨South African rand⁩ (⁦R⁩) \n- 'button \"Country: South Africa, +27\"': Country ⁨South Africa⁩ (⁦+27⁩) ",
+    "after": "- 'button \"Currency: ⁨South African rand⁩\"': Currency ⁨South African rand⁩ (⁦R⁩) \n- 'button \"Country: ⁨South Africa⁩, ⁦+27⁩\"': Country ⁨South Africa⁩ (⁦+27⁩) ",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "client-money",
+    "key": "",
+    "before": "10 sessions · R3 200",
+    "after": "10 sessions · ⁨R3 200⁩",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "client-money",
+    "key": "",
+    "before": "Voltrix doesn’t take payments. This is your own record of what Lerato has paid.",
+    "after": "Voltrix doesn’t take payments. This is your own record of what ⁨Lerato⁩ has paid.",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "client-money",
+    "key": "",
+    "before": "- button \"10 sessions · R3 200 10 left · 0 booked · ends 31 January · paid by Card 1 November \"",
+    "after": "- button \"10 sessions · ⁨R3 200⁩ 10 left · 0 booked · ends 31 January · paid by Card 1 November \"",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "earnings",
+    "key": "",
+    "before": "R1 250 booked ahead",
+    "after": "⁨R1 250⁩ booked ahead",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "earnings",
+    "key": "",
+    "before": "- text: Earned R0 0 done R1 250 booked ahead  Received R0",
+    "after": "- text: Earned R0 0 done ⁨R1 250⁩ booked ahead  Received R0",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "owed",
+    "key": "",
+    "before": "- button \"ليلى حسن owes R450. Open their money page\": لح ليلى حسن 1 item · since 12 Nov R450\n- button \"Mark ليلى حسن paid\": Mark paid",
+    "after": "- button \"⁨ليلى حسن⁩ owes ⁨R450⁩. Open their money page\": لح ليلى حسن 1 item · since 12 Nov R450\n- button \"Mark ⁨ليلى حسن⁩ paid\": Mark paid",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-prices",
+    "key": "",
+    "before": "South African rand (R)",
+    "after": "⁨South African rand⁩ (⁦R⁩)",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-prices",
+    "key": "",
+    "before": "South Africa (+27)",
+    "after": "⁨South Africa⁩ (⁦+27⁩)",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-prices",
+    "key": "",
+    "before": "- 'button \"Currency: South African rand\"': Currency ⁨South African rand⁩ (⁦R⁩) \n- 'button \"Country: South Africa, +27\"': Country ⁨South Africa⁩ (⁦+27⁩) ",
+    "after": "- 'button \"Currency: ⁨South African rand⁩\"': Currency ⁨South African rand⁩ (⁦R⁩) \n- 'button \"Country: ⁨South Africa⁩, ⁦+27⁩\"': Country ⁨South Africa⁩ (⁦+27⁩) ",
+    "why": "The same words. A name, amount, date, count or other value is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "exercises",
+    "key": "",
+    "before": "“Full body · Bodyweight” cut short at 360 px",
+    "after": "the line on two lines at 360 px",
+    "why": "Pixels only: on a 360 px phone the library cut an exercise’s muscle group and equipment short (“Full body · Bodyweig…” beside the Yours label); the line wraps now (exercises/index.tsx: up to six lines, the name with no limit, so long words in other languages fit), so that row is taller. No word changed.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-sell",
+    "key": "",
+    "before": "the sell-pack sheet as the base build draws it",
+    "after": "the same sheet, at times a pixel apart at 390 px",
+    "why": "Not a change of C5’s: the sell-pack sheet rests at a fractional height (its top at 134.53 px on a 390 px phone, from the base build’s layout), so two openings of the same build can be drawn a pixel apart. Measured on the base build 780abc4 against itself, three pairs of openings at 390 px for each state: money-sell, money-sell-paid-now, money-sell-moves and money-sell-no-way differed by 894 pixels, money-sell-ends by 704, money-sell-no-price by 181 and money-sell-other-size by 69, in one to three pairs of three; the element boxes are the same to the thousandth of a pixel on both builds. The English diff compared this checkout with the base the same way. No word changed (the marks are listed above).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-sell-other-size",
+    "key": "",
+    "before": "the sell-pack sheet as the base build draws it",
+    "after": "the same sheet, at times a pixel apart at 390 px",
+    "why": "Not a change of C5’s: the sell-pack sheet rests at a fractional height (its top at 134.53 px on a 390 px phone, from the base build’s layout), so two openings of the same build can be drawn a pixel apart. Measured on the base build 780abc4 against itself, three pairs of openings at 390 px for each state: money-sell, money-sell-paid-now, money-sell-moves and money-sell-no-way differed by 894 pixels, money-sell-ends by 704, money-sell-no-price by 181 and money-sell-other-size by 69, in one to three pairs of three; the element boxes are the same to the thousandth of a pixel on both builds. The English diff compared this checkout with the base the same way. No word changed (the marks are listed above).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-sell-paid-now",
+    "key": "",
+    "before": "the sell-pack sheet as the base build draws it",
+    "after": "the same sheet, at times a pixel apart at 390 px",
+    "why": "Not a change of C5’s: the sell-pack sheet rests at a fractional height (its top at 134.53 px on a 390 px phone, from the base build’s layout), so two openings of the same build can be drawn a pixel apart. Measured on the base build 780abc4 against itself, three pairs of openings at 390 px for each state: money-sell, money-sell-paid-now, money-sell-moves and money-sell-no-way differed by 894 pixels, money-sell-ends by 704, money-sell-no-price by 181 and money-sell-other-size by 69, in one to three pairs of three; the element boxes are the same to the thousandth of a pixel on both builds. The English diff compared this checkout with the base the same way. No word changed (the marks are listed above).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-sell-moves",
+    "key": "",
+    "before": "the sell-pack sheet as the base build draws it",
+    "after": "the same sheet, at times a pixel apart at 390 px",
+    "why": "Not a change of C5’s: the sell-pack sheet rests at a fractional height (its top at 134.53 px on a 390 px phone, from the base build’s layout), so two openings of the same build can be drawn a pixel apart. Measured on the base build 780abc4 against itself, three pairs of openings at 390 px for each state: money-sell, money-sell-paid-now, money-sell-moves and money-sell-no-way differed by 894 pixels, money-sell-ends by 704, money-sell-no-price by 181 and money-sell-other-size by 69, in one to three pairs of three; the element boxes are the same to the thousandth of a pixel on both builds. The English diff compared this checkout with the base the same way. No word changed (the marks are listed above).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-sell-ends",
+    "key": "",
+    "before": "the sell-pack sheet as the base build draws it",
+    "after": "the same sheet, at times a pixel apart at 390 px",
+    "why": "Not a change of C5’s: the sell-pack sheet rests at a fractional height (its top at 134.53 px on a 390 px phone, from the base build’s layout), so two openings of the same build can be drawn a pixel apart. Measured on the base build 780abc4 against itself, three pairs of openings at 390 px for each state: money-sell, money-sell-paid-now, money-sell-moves and money-sell-no-way differed by 894 pixels, money-sell-ends by 704, money-sell-no-price by 181 and money-sell-other-size by 69, in one to three pairs of three; the element boxes are the same to the thousandth of a pixel on both builds. The English diff compared this checkout with the base the same way. No word changed (the marks are listed above).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-sell-no-way",
+    "key": "",
+    "before": "the sell-pack sheet as the base build draws it",
+    "after": "the same sheet, at times a pixel apart at 390 px",
+    "why": "Not a change of C5’s: the sell-pack sheet rests at a fractional height (its top at 134.53 px on a 390 px phone, from the base build’s layout), so two openings of the same build can be drawn a pixel apart. Measured on the base build 780abc4 against itself, three pairs of openings at 390 px for each state: money-sell, money-sell-paid-now, money-sell-moves and money-sell-no-way differed by 894 pixels, money-sell-ends by 704, money-sell-no-price by 181 and money-sell-other-size by 69, in one to three pairs of three; the element boxes are the same to the thousandth of a pixel on both builds. The English diff compared this checkout with the base the same way. No word changed (the marks are listed above).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-sell-no-price",
+    "key": "",
+    "before": "the sell-pack sheet as the base build draws it",
+    "after": "the same sheet, at times a pixel apart at 390 px",
+    "why": "Not a change of C5’s: the sell-pack sheet rests at a fractional height (its top at 134.53 px on a 390 px phone, from the base build’s layout), so two openings of the same build can be drawn a pixel apart. Measured on the base build 780abc4 against itself, three pairs of openings at 390 px for each state: money-sell, money-sell-paid-now, money-sell-moves and money-sell-no-way differed by 894 pixels, money-sell-ends by 704, money-sell-no-price by 181 and money-sell-other-size by 69, in one to three pairs of three; the element boxes are the same to the thousandth of a pixel on both builds. The English diff compared this checkout with the base the same way. No word changed (the marks are listed above).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-sell-counts-failed",
+    "key": "",
+    "before": "the sell-pack sheet as the base build draws it",
+    "after": "the same sheet, at times a pixel apart at 390 px",
+    "why": "Not a change of C5’s: the sell-pack sheet rests at a fractional height (its top at 134.53 px on a 390 px phone, from the base build’s layout), so two openings of the same build can be drawn a pixel apart. Measured on the base build 780abc4 against itself, three pairs of openings at 390 px for each state: money-sell, money-sell-paid-now, money-sell-moves and money-sell-no-way differed by 894 pixels, money-sell-ends by 704, money-sell-no-price by 181 and money-sell-other-size by 69, in one to three pairs of three; the element boxes are the same to the thousandth of a pixel on both builds. The English diff compared this checkout with the base the same way. No word changed (the marks are listed above).",
+    "kind": "pixels"
   }
 ]

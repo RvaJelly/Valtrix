@@ -131,6 +131,22 @@ if (baseRpc.client_habits && !baseRpc.client_habits.withStepSource) {
   baseRpc.client_habits = withStepSource;
 }
 
+// ---------- log_habit, typed steps are the person's ----------
+
+// The migration re-creates log_habit() so a typed or added steps value sets steps_source to 'manual' (the card then
+// reads "Set by you"). The base fixture's handler (e2e/fixtures/base/functions.mjs, not this package's file) predates
+// the column; this wraps it, once, as client_habits above. Remove it when base/functions.mjs sets the column itself.
+if (baseRpc.log_habit && !baseRpc.log_habit.withStepSource) {
+  const before = baseRpc.log_habit;
+  const withStepSource = (args, ctx) => {
+    const row = before(args, ctx);
+    if (args?.p_habit === 'steps' && row && typeof row === 'object') row.steps_source = 'manual';
+    return row;
+  };
+  withStepSource.withStepSource = true;
+  baseRpc.log_habit = withStepSource;
+}
+
 // ---------- sync_health_steps ----------
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;

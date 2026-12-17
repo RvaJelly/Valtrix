@@ -1,25 +1,66 @@
+import { t } from '@/i18n';
+import { textOps, type Text as TextTools, type TextTables } from '@/i18n/generated/core/index';
+import tables from '@/i18n/generated/data/text-tables.json';
+
+// The muscle groups and equipment of an exercise, by the code the database stores, to their names in the app's
+// language: read each time they are used, never once when the file loads (which would keep the language the app
+// started in).
 export const MUSCLE_GROUPS = {
-  chest: 'Chest',
-  back: 'Back',
-  shoulders: 'Shoulders',
-  arms: 'Arms',
-  legs: 'Legs',
-  glutes: 'Glutes',
-  core: 'Core',
-  full_body: 'Full body',
-  cardio: 'Cardio',
-} as const;
+  get chest() {
+    return t('coach.programs.muscle.chest');
+  },
+  get back() {
+    return t('coach.programs.muscle.back');
+  },
+  get shoulders() {
+    return t('coach.programs.muscle.shoulders');
+  },
+  get arms() {
+    return t('coach.programs.muscle.arms');
+  },
+  get legs() {
+    return t('coach.programs.muscle.legs');
+  },
+  get glutes() {
+    return t('coach.programs.muscle.glutes');
+  },
+  get core() {
+    return t('coach.programs.muscle.core');
+  },
+  get full_body() {
+    return t('coach.programs.muscle.fullBody');
+  },
+  get cardio() {
+    return t('coach.programs.muscle.cardio');
+  },
+};
 
 export const EQUIPMENT = {
-  none: 'Bodyweight',
-  barbell: 'Barbell',
-  dumbbell: 'Dumbbell',
-  kettlebell: 'Kettlebell',
-  machine: 'Machine',
-  cable: 'Cable',
-  band: 'Band',
-  other: 'Other',
-} as const;
+  get none() {
+    return t('coach.programs.equipment.none');
+  },
+  get barbell() {
+    return t('coach.programs.equipment.barbell');
+  },
+  get dumbbell() {
+    return t('coach.programs.equipment.dumbbell');
+  },
+  get kettlebell() {
+    return t('coach.programs.equipment.kettlebell');
+  },
+  get machine() {
+    return t('coach.programs.equipment.machine');
+  },
+  get cable() {
+    return t('coach.programs.equipment.cable');
+  },
+  get band() {
+    return t('coach.programs.equipment.band');
+  },
+  get other() {
+    return t('coach.programs.equipment.other');
+  },
+};
 
 export type MuscleGroup = keyof typeof MUSCLE_GROUPS;
 export type Equipment = keyof typeof EQUIPMENT;
@@ -29,6 +70,9 @@ export type Exercise = {
   // null for the built-in Voltrix library.
   trainer_id: string | null;
   name: string;
+  // The built-in library's key (content.exercises.<key>): exerciseName() shows its name in the app's language. Null
+  // for a trainer's own exercise, which shows as typed.
+  key: string | null;
   muscle_group: MuscleGroup;
   equipment: Equipment;
   instructions: string | null;
@@ -36,7 +80,7 @@ export type Exercise = {
   video_path: string | null;
 };
 
-export const EXERCISE_COLUMNS = 'id, trainer_id, name, muscle_group, equipment, instructions, video_path';
+export const EXERCISE_COLUMNS = 'id, trainer_id, name, key, muscle_group, equipment, instructions, video_path';
 
 export type Workout = {
   id: string;
@@ -73,11 +117,11 @@ export type WorkoutExercise = {
   notes: string | null;
   // A demo for this exercise in this workout. Without one, the exercise's own demo shows.
   video_path: string | null;
-  exercises: Pick<Exercise, 'name' | 'muscle_group' | 'equipment' | 'video_path'>;
+  exercises: Pick<Exercise, 'name' | 'key' | 'muscle_group' | 'equipment' | 'video_path'>;
 };
 
 export const WORKOUT_EXERCISE_COLUMNS =
-  'id, workout_id, exercise_id, position, sets, reps, weight, weight_unit, rest_seconds, notes, video_path, exercises(name, muscle_group, equipment, video_path)';
+  'id, workout_id, exercise_id, position, sets, reps, weight, weight_unit, rest_seconds, notes, video_path, exercises(name, key, muscle_group, equipment, video_path)';
 
 // About how long a workout takes: each set about 40 seconds of work plus its rest (90 seconds when
 // none is set), to the nearest 5 minutes and at least 5.
@@ -88,7 +132,26 @@ export function workoutMinutes(exercises: Pick<WorkoutExercise, 'sets' | 'rest_s
 
 // "4 exercises · 35 min", or "No exercises yet".
 export function workoutSummary(exercises: Pick<WorkoutExercise, 'sets' | 'rest_seconds'>[]) {
-  if (!exercises.length) return 'No exercises yet';
-  const count = exercises.length === 1 ? '1 exercise' : `${exercises.length} exercises`;
-  return `${count} · ${workoutMinutes(exercises)} min`;
+  return t('coach.programs.workoutLine', { count: exercises.length, minutes: workoutMinutes(exercises) });
 }
+
+// Reps as the messages take them: a number ("10") or a range ("6–8") as numbers, which each language writes in its
+// own digits; anything else ("30 s", "Max", "6-8") as written. Stored reps keep ASCII digits (saveableReps).
+export function repsArgs(reps: string) {
+  const range = /^(\d{1,4})–(\d{1,4})$/.exec(reps);
+  if (/^(0|[1-9]\d{0,3})$/.test(reps)) {
+    return { reps: 'number', repsCount: Number(reps), repsFrom: 0, repsTo: 0, repsText: '' } as const;
+  }
+  if (range && !/^0\d/.test(range[1]) && !/^0\d/.test(range[2])) {
+    return { reps: 'range', repsCount: 0, repsFrom: Number(range[1]), repsTo: Number(range[2]), repsText: '' } as const;
+  }
+  return { reps: 'text', repsCount: 0, repsFrom: 0, repsTo: 0, repsText: reps } as const;
+}
+
+// Reps as typed, with digits of any script (Arabic-Indic, full width) as 0 to 9: what the database keeps, so that
+// every language reads them as numbers.
+export function saveableReps(typed: string) {
+  text ??= textOps(tables as unknown as TextTables);
+  return text.digits(typed);
+}
+let text: TextTools | null = null;

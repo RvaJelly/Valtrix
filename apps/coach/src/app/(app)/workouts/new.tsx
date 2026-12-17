@@ -4,6 +4,7 @@ import { ScrollView } from 'react-native';
 
 import { Body, Button, ErrorText, TextField } from '@/components/ui';
 import { Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { addError } from '@/lib/save-error';
 import { supabase } from '@/lib/supabase';
 
@@ -18,7 +19,7 @@ export default function NewWorkout() {
   async function create() {
     setError(null);
     if (!name.trim()) {
-      setError('Give the workout a name.');
+      setError(t('coach.programs.workoutNameMissing'));
       return;
     }
     setBusy(true);
@@ -49,21 +50,19 @@ export default function NewWorkout() {
   return (
     <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <Body secondary>
-        {program
-          ? 'Name it, then add exercises. Pick its days and weeks on the program.'
-          : 'Name it, then add exercises from the library.'}
+        {program ? t('coach.programs.newWorkout.introProgram') : t('coach.programs.newWorkout.intro')}
       </Body>
       <TextField
-        label="Workout name"
+        label={t('coach.programs.workoutNameLabel')}
         value={name}
         onChangeText={setName}
-        placeholder="For example: Upper Body A"
+        placeholder={t('coach.programs.newWorkout.namePlaceholder')}
         autoCapitalize="words"
         autoFocus
         onSubmitEditing={create}
       />
       <ErrorText>{error}</ErrorText>
-      <Button title="Create workout" onPress={create} loading={busy} />
+      <Button title={t('coach.programs.newWorkout.create')} onPress={create} loading={busy} testID="workout-create" />
     </ScrollView>
   );
 }

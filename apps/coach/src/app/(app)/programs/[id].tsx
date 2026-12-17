@@ -28,13 +28,13 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
 import { confirm } from '@/lib/confirm';
 import { haptic } from '@/lib/haptics';
 import { useGoBack } from '@/lib/nav';
 import { daysPerWeek, slotWeeks, weekRanges } from '@/lib/plan-dates';
-import { daysLabel } from '@/lib/plans';
 import {
-  daysLabelShort,
+  daysArgs,
   DESCRIPTION_MAX,
   duplicateProgram,
   NAME_MAX,
@@ -42,7 +42,6 @@ import {
   PROGRAM_COLUMNS,
   rangeLabel,
   SLOT_COLUMNS,
-  weeksLabel,
   type Program,
   type ProgramSlot,
 } from '@/lib/programs';
@@ -51,7 +50,7 @@ import { addError, addFailure, saveError } from '@/lib/save-error';
 import { dayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 import { removeUnusedVideos } from '@/lib/workout-videos';
-import { workoutSummary } from '@/lib/workouts';
+import { workoutMinutes } from '@/lib/workouts';
 
 type Slot = ProgramSlot & {
   workouts: { name: string; workout_exercises: { sets: number; rest_seconds: number | null }[] | null } | null;
@@ -147,7 +146,7 @@ export default function ProgramPage() {
   async function saveName() {
     if (!program) return;
     const trimmed = name.trim();
-    if (!trimmed) return setNameError('Give the program a name.');
+    if (!trimmed) return setNameError(t('coach.programs.nameMissing'));
     if (trimmed === program.name) return;
     const { error } = await supabase.from('programs').update({ name: trimmed }).eq('id', id);
     if (error) return setError(saveError(error));
@@ -182,7 +181,7 @@ export default function ProgramPage() {
   function toggleEditing() {
     if (!program) return;
     if (editing) {
-      if (!name.trim()) return setNameError('Give the program a name.');
+      if (!name.trim()) return setNameError(t('coach.programs.nameMissing'));
       saveName();
       saveDescription();
     } else {
@@ -227,14 +226,12 @@ export default function ProgramPage() {
 
   // Takes a workout out: its slot, then the program's copy when nothing else uses it.
   async function removeSlot(slot: Slot) {
-    const title = slot.workouts?.name ?? 'this workout';
+    const name = slot.workouts?.name ?? '';
     const shared = (slots ?? []).some((s) => s.id !== slot.id && s.workout_id === slot.workout_id);
     const ok = await confirm(
-      `Remove ${title}?`,
-      shared
-        ? 'It comes off these weeks. Clients who have the program keep their own copy.'
-        : 'It comes out of this program. Clients who have the program keep their own copy.',
-      'Remove',
+      t('coach.programs.program.removeSlot.title', { named: name ? 'yes' : 'no', name }),
+      shared ? t('coach.programs.program.removeSlot.shared') : t('coach.programs.program.removeSlot.only'),
+      t('coach.programs.program.removeSlot.confirm'),
     );
     if (!ok) return;
     const videos = shared
@@ -265,9 +262,9 @@ export default function ProgramPage() {
   async function duplicate() {
     closePanel();
     try {
-      const copy = await duplicateProgram(id);
+      const copy = await duplicateProgram(id, program?.name);
       haptic.success();
-      toast('Copy made');
+      toast(t('coach.programs.copied'));
       router.push({ pathname: '/programs/[id]', params: { id: copy } });
     } catch (e) {
       haptic.warning();
@@ -277,7 +274,11 @@ export default function ProgramPage() {
 
   async function remove() {
     if (!program) return;
-    const ok = await confirm(`Delete ${program.name}?`, 'Clients who have it keep their own copy.', 'Delete');
+    const ok = await confirm(
+      t('coach.programs.program.delete.title', { name: program.name }),
+      t('coach.programs.program.delete.message'),
+      t('coach.programs.delete'),
+    );
     if (!ok) return;
     const { data: used } = await supabase
       .from('workouts')
@@ -292,7 +293,7 @@ export default function ProgramPage() {
     await removeUnusedVideos(
       rows.flatMap((w) => [w.video_path, ...(w.workout_exercises ?? []).map((e) => e.video_path)]),
     );
-    toast(`${program.name} deleted`);
+    toast(t('coach.programs.deleted', { name: program.name }));
     goBack({ pathname: '/programs', params: { tab: 'programs' } });
   }
 
@@ -300,9 +301,9 @@ export default function ProgramPage() {
     return (
       <EmptyState
         icon="layers-outline"
-        title="Program not found"
-        message="It may have been deleted."
-        action={<Button title="Back to programs" variant="secondary" onPress={() => goBack('/programs')} />}
+        title={t('coach.programs.program.missing.title')}
+        message={t('coach.programs.program.missing.message')}
+        action={<Button title={t('coach.programs.backToPrograms')} variant="secondary" onPress={() => goBack('/programs')} />}
       />
     );
   }
@@ -310,10 +311,10 @@ export default function ProgramPage() {
   if (!program || !slots) {
     return (
       <View style={styles.content}>
-        <Stack.Screen options={{ title: 'Program', headerTitle: '' }} />
+        <Stack.Screen options={{ title: t('coach.programs.program.headerTitle'), headerTitle: '' }} />
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            The program couldn’t be loaded.
+          <Notice tone="danger" action={{ label: t('coach.programs.tryAgain'), onPress: retry, loading: retrying }}>
+            {t('coach.programs.program.loadFailed')}
           </Notice>
         ) : showSkeleton ? (
           <>
@@ -338,26 +339,28 @@ export default function ProgramPage() {
   const canGive = slots.some((s) => s.week_from <= weeks);
   const shown = panel ?? lastPanel;
   const panelSlot = shown?.kind === 'slot' ? (slots.find((s) => s.id === shown.id) ?? null) : null;
-  const facts = [
-    days ? daysLabelShort(days) : null,
-    clients ? `on ${clients} ${clients === 1 ? 'client' : 'clients'}` : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const facts = days || clients ? t('coach.programs.program.facts', { days, clients }) : null;
 
   const slotRow = (s: Slot, i: number, list: Slot[], ended?: boolean) => {
-    const title = s.workouts?.name ?? 'Workout';
-    const summary = s.workouts?.workout_exercises ? workoutSummary(s.workouts.workout_exercises) : null;
-    const line = [daysLabel(s.weekdays), summary].filter(Boolean).join(' · ');
+    const name = s.workouts?.name ?? '';
+    const named = name ? 'yes' : 'no';
+    const exercises = s.workouts?.workout_exercises;
+    const lineArgs = {
+      ...daysArgs(s.weekdays),
+      summary: exercises ? 'yes' : 'no',
+      count: exercises?.length ?? 0,
+      minutes: exercises ? workoutMinutes(exercises) : 0,
+    } as const;
     return (
       <View key={s.id}>
         <ListRow
-          title={title}
+          title={name || t('coach.programs.program.slot.untitled')}
+          titleLines={0}
           titleTone={ended ? 'tertiary' : undefined}
           subtitle={
             <View style={{ gap: 2 }}>
               <Text variant="footnote" tone={ended ? 'tertiary' : 'secondary'} style={Tabular}>
-                {line}
+                {t('coach.programs.program.slot.line', lineArgs)}
               </Text>
               {s.note ? (
                 <Text variant="footnote" tone="tertiary" numberOfLines={2}>
@@ -374,15 +377,26 @@ export default function ProgramPage() {
               ? () => setPanel({ kind: 'slot', id: s.id })
               : () => router.push({ pathname: '/workouts/[id]', params: { id: s.workout_id } })
           }
-          accessibilityLabel={`${title}, ${line}${s.note ? `, ${s.note}` : ''}. ${
-            editing ? 'Change days and weeks' : 'Open workout'
-          }`}
+          accessibilityLabel={t('coach.programs.program.slot.spoken', {
+            ...lineArgs,
+            named,
+            name,
+            noted: s.note ? 'yes' : 'no',
+            note: s.note ?? '',
+            editing: editing ? 'yes' : 'no',
+          })}
           testID={`program-slot-${s.id}`}
           last={i === list.length - 1}
         />
         {editing ? (
           <View style={styles.rowAction} pointerEvents="box-none">
-            <IconButton icon="close" tone="secondary" label={`Remove ${title}`} onPress={() => removeSlot(s)} />
+            <IconButton
+              icon="close"
+              tone="secondary"
+              label={t('coach.programs.program.slot.remove', { named, name })}
+              onPress={() => removeSlot(s)}
+              testID={`program-remove-${s.id}`}
+            />
           </View>
         ) : null}
       </View>
@@ -398,15 +412,15 @@ export default function ProgramPage() {
           headerRight: () => (
             <View style={styles.headerActions}>
               <HeaderTextButton
-                title={editing ? 'Done' : 'Edit'}
-                accessibilityLabel={editing ? 'Done editing' : 'Edit program'}
+                title={editing ? t('coach.programs.done') : t('coach.programs.edit')}
+                accessibilityLabel={editing ? t('coach.programs.doneEditing') : t('coach.programs.program.editSpoken')}
                 onPress={toggleEditing}
                 testID="program-edit"
               />
               {editing ? null : (
                 <IconButton
                   icon="ellipsis-horizontal"
-                  label={`More for ${program.name}`}
+                  label={t('coach.programs.moreFor', { name: program.name })}
                   onPress={() => setPanel({ kind: 'more' })}
                   testID="program-more"
                   style={styles.headerMore}
@@ -420,7 +434,7 @@ export default function ProgramPage() {
         {editing ? (
           <View style={{ gap: Spacing.three }}>
             <TextField
-              label="Program name"
+              label={t('coach.programs.nameLabel')}
               value={name}
               onChangeText={(text) => {
                 setName(text);
@@ -433,9 +447,11 @@ export default function ProgramPage() {
               maxLength={NAME_MAX}
             />
             <Stepper
-              label="Weeks"
-              value={String(weeks)}
-              spoken={weeksLabel(weeks)}
+              label={t('coach.programs.weeksStepper.label')}
+              value={fmt().number(weeks)}
+              lessLabel={t('coach.programs.weeksStepper.less')}
+              moreLabel={t('coach.programs.weeksStepper.more')}
+              valueLabel={t('coach.programs.weeksStepper.spoken', { weeks })}
               onLess={() => changeWeeks(weeks - 1)}
               onMore={() => changeWeeks(weeks + 1)}
               lessDisabled={weeks <= 1}
@@ -443,7 +459,7 @@ export default function ProgramPage() {
               testID="program-weeks"
             />
             <TextField
-              label="Description"
+              label={t('coach.programs.program.description')}
               optional
               value={description}
               onChangeText={setDescription}
@@ -451,16 +467,16 @@ export default function ProgramPage() {
               multiline
               maxLength={DESCRIPTION_MAX}
               autoCapitalize="sentences"
-              placeholder="What it’s for and who it suits"
+              placeholder={t('coach.programs.program.descriptionPlaceholder')}
               style={styles.multiline}
             />
           </View>
         ) : (
           <View style={{ gap: Spacing.tight }}>
-            <PageHeader eyebrow={`Program · ${weeksLabel(weeks)}`} title={program.name} />
+            <PageHeader eyebrow={t('coach.programs.program.eyebrow', { weeks })} title={program.name} />
             {facts ? (
               <Text variant="footnote" tone="secondary" style={Tabular}>
-                {facts.charAt(0).toUpperCase() + facts.slice(1)}
+                {facts}
               </Text>
             ) : null}
             {program.description ? (
@@ -472,8 +488,8 @@ export default function ProgramPage() {
         )}
 
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            Couldn’t refresh the program.
+          <Notice tone="danger" action={{ label: t('coach.programs.tryAgain'), onPress: retry, loading: retrying }}>
+            {t('coach.programs.program.refreshFailed')}
           </Notice>
         ) : null}
         <ErrorText>{error}</ErrorText>
@@ -481,11 +497,11 @@ export default function ProgramPage() {
         {slots.length === 0 ? (
           <EmptyState
             icon="calendar-outline"
-            title="No workouts in this program yet"
-            message="Add a workout and pick its days and weeks."
+            title={t('coach.programs.program.empty.title')}
+            message={t('coach.programs.program.empty.message')}
             action={
               <Button
-                title="Add a workout"
+                title={t('coach.programs.program.addWorkout')}
                 variant="secondary"
                 onPress={() => setPanel({ kind: 'add' })}
                 testID="program-add-workout"
@@ -506,16 +522,16 @@ export default function ProgramPage() {
               );
             })}
             {later.length ? (
-              <Section title="After the program ends">
+              <Section title={t('coach.programs.program.later.title')}>
                 <Group>{later.map((s, i) => slotRow(s, i, later, true))}</Group>
                 <Text variant="footnote" tone="tertiary">
-                  These start after week {weeks}, so clients don’t get them. Add weeks or change their weeks.
+                  {t('coach.programs.program.later.message', { weeks })}
                 </Text>
               </Section>
             ) : null}
             {editing ? (
               <Button
-                title="Add a workout"
+                title={t('coach.programs.program.addWorkout')}
                 icon="add"
                 variant="secondary"
                 onPress={() => setPanel({ kind: 'add' })}
@@ -528,10 +544,10 @@ export default function ProgramPage() {
 
       {editing ? null : (
         <StickyFooter>
-          <Button title="Give to a client" onPress={() => setGiving(true)} disabled={!canGive} testID="program-give" />
+          <Button title={t('coach.programs.program.give')} onPress={() => setGiving(true)} disabled={!canGive} testID="program-give" />
           {canGive ? null : (
             <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-              Add a workout to give this program.
+              {t('coach.programs.program.giveNeedsWorkout')}
             </Text>
           )}
         </StickyFooter>
@@ -547,9 +563,9 @@ export default function ProgramPage() {
         }}
         title={
           shown?.kind === 'add'
-            ? 'Add a workout'
+            ? t('coach.programs.program.addWorkout')
             : shown?.kind === 'slot'
-              ? (panelSlot?.workouts?.name ?? 'Days and weeks')
+              ? (panelSlot?.workouts?.name ?? t('coach.programs.program.slot.sheetTitle'))
               : program.name
         }>
         {shown?.kind === 'add' ? (
@@ -559,18 +575,20 @@ export default function ProgramPage() {
         ) : shown?.kind === 'more' ? (
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
-              title="Duplicate"
-              subtitle="A copy to change"
+              title={t('coach.programs.duplicate')}
+              subtitle={t('coach.programs.program.duplicateSubtitle')}
               leading={<IconTile icon="copy-outline" />}
               chevron={false}
               onPress={duplicate}
+              testID="program-duplicate"
             />
             <ListRow
-              title="Delete program"
+              title={t('coach.programs.program.deleteProgram')}
               titleTone="danger"
               leading={<IconTile icon="trash-outline" color={Colors.danger} />}
               chevron={false}
               onPress={() => fromPanel(remove)}
+              testID="program-delete"
               last
             />
           </Group>
@@ -616,6 +634,7 @@ function SlotForm({
   const top = Math.max(weeks, slot.week_from);
   const choices = toChoices(from, weeks, to);
   const at = choices.indexOf(to);
+  const last = Math.min(to ?? weeks, weeks);
 
   function stepFrom(by: number) {
     const next = Math.min(top, Math.max(1, from + by));
@@ -639,17 +658,15 @@ function SlotForm({
       <DaysPicker
         value={days}
         onChange={setDays}
-        hint={
-          days.length
-            ? `Clients see it on ${days.length === 1 ? 'that day' : 'those days'} in the Voltrix app.`
-            : 'Clients can do it on any day, once a week.'
-        }
+        hint={t('coach.programs.program.slot.daysHint', { count: days.length })}
       />
       <View style={{ gap: Spacing.two }}>
         <Stepper
-          label="From week"
-          value={String(from)}
-          spoken={`Week ${from}`}
+          label={t('coach.programs.program.slot.from.label')}
+          value={fmt().number(from)}
+          lessLabel={t('coach.programs.program.slot.from.less')}
+          moreLabel={t('coach.programs.program.slot.from.more')}
+          valueLabel={t('coach.programs.program.slot.from.spoken', { week: from })}
           onLess={() => stepFrom(-1)}
           onMore={() => stepFrom(1)}
           lessDisabled={from <= 1}
@@ -657,9 +674,15 @@ function SlotForm({
           testID="slot-from"
         />
         <Stepper
-          label="To week"
-          value={to == null ? 'The end' : String(to)}
-          spoken={to == null ? `The end of the program, week ${weeks}` : `Week ${to}`}
+          label={t('coach.programs.program.slot.to.label')}
+          value={to == null ? t('coach.programs.program.slot.to.end') : fmt().number(to)}
+          lessLabel={t('coach.programs.program.slot.to.less')}
+          moreLabel={t('coach.programs.program.slot.to.more')}
+          valueLabel={
+            to == null
+              ? t('coach.programs.program.slot.to.spokenEnd', { weeks })
+              : t('coach.programs.program.slot.to.spoken', { week: to })
+          }
           onLess={() => setTo(choices[Math.max(0, at - 1)] ?? null)}
           onMore={() => setTo(choices[Math.min(choices.length - 1, at + 1)] ?? null)}
           lessDisabled={at <= 0}
@@ -668,21 +691,21 @@ function SlotForm({
         />
         <Text variant="footnote" tone="secondary" style={Tabular}>
           {from > weeks
-            ? `Week ${from} is after the program ends (week ${weeks}).`
-            : `${rangeLabel([from, Math.min(to ?? weeks, weeks)])} of ${weeks}.`}
+            ? t('coach.programs.program.slot.afterEnd', { from, weeks })
+            : t('coach.programs.program.slot.weeksOf', { from, to: last, weeks, same: from === last ? 'yes' : 'no' })}
         </Text>
       </View>
       <TextField
-        label="Note for clients"
+        label={t('coach.programs.program.slot.note')}
         optional
         value={note}
         onChangeText={setNote}
         maxLength={NOTE_MAX}
         autoCapitalize="sentences"
-        placeholder="For example: Rest two minutes between sets"
+        placeholder={t('coach.programs.program.slot.notePlaceholder')}
       />
       <ErrorText>{error}</ErrorText>
-      <Button title="Save" onPress={save} loading={busy} testID="slot-save" />
+      <Button title={t('coach.programs.save')} onPress={save} loading={busy} testID="slot-save" />
     </View>
   );
 }

@@ -4,22 +4,25 @@ import { ActivityIndicator, Alert, Platform, Pressable, View } from 'react-nativ
 import { Button, ErrorText, IconButton, Text } from '@/components/ui';
 import { VideoViewer } from '@/components/video-viewer';
 import { Colors, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { confirm } from '@/lib/confirm';
 import { Ionicons } from '@/lib/ionicons';
 import {
+  addVideoHint,
   pickWorkoutVideo,
   removeUnusedVideos,
   removeWorkoutVideos,
   uploadWorkoutVideo,
-  VIDEO_HINT,
-  VIDEO_TIP,
   VideoError,
+  videoTip,
 } from '@/lib/workout-videos';
 
 type Props = {
   // What the video is called here, like "Demo video" or "Workout video".
   label: string;
+  // What a screen reader says for playing it ("Play workout video"); "Play <label>" when left out.
+  spoken?: string;
   path: string | null;
   // Saves the new video (or null to remove it). Returns a message when that didn't work.
   onChange: (path: string | null) => Promise<string | null>;
@@ -35,17 +38,17 @@ type Props = {
 function askSource(): Promise<'camera' | 'library' | null> {
   if (Platform.OS === 'web') return Promise.resolve('library');
   return new Promise((resolve) =>
-    Alert.alert('Add a video', VIDEO_TIP, [
-      { text: 'Record a video', onPress: () => resolve('camera') },
-      { text: 'Choose from your phone', onPress: () => resolve('library') },
-      { text: 'Cancel', style: 'cancel', onPress: () => resolve(null) },
+    Alert.alert(t('coach.programs.video.add'), videoTip(), [
+      { text: t('coach.programs.video.record'), onPress: () => resolve('camera') },
+      { text: t('coach.programs.video.choose'), onPress: () => resolve('library') },
+      { text: t('shared.blocks.cancel'), style: 'cancel', onPress: () => resolve(null) },
     ]),
   );
 }
 
 // Add, play, replace or remove one workout video. Clients with the workout in their
 // plan can watch it in the Voltrix app and save it to their phone.
-export function WorkoutVideo({ label, path, onChange, fallback, title, hint = true }: Props) {
+export function WorkoutVideo({ label, spoken, path, onChange, fallback, title, hint = true }: Props) {
   const { session } = useAuth();
   const [busy, setBusy] = useState<'preparing' | 'uploading' | 'removing' | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -78,14 +81,19 @@ export function WorkoutVideo({ label, path, onChange, fallback, title, hint = tr
         await removeUnusedVideos([path]);
       }
     } catch (e) {
-      setError(e instanceof VideoError ? e.message : 'Could not add that video. Try another one.');
+      setError(e instanceof VideoError ? e.message : t('coach.programs.video.addFailed'));
     }
     setBusy(null);
   }
 
   async function remove() {
     if (!path || busy) return;
-    if (!(await confirm('Remove video?', 'Your clients won’t see it any more.', 'Remove'))) return;
+    const ok = await confirm(
+      t('coach.programs.video.remove.title'),
+      t('coach.programs.video.remove.message'),
+      t('coach.programs.video.remove.confirm'),
+    );
+    if (!ok) return;
     setError(null);
     setBusy('removing');
     const problem = await onChange(null);
@@ -102,9 +110,11 @@ export function WorkoutVideo({ label, path, onChange, fallback, title, hint = tr
             <ActivityIndicator color={Colors.textSecondary} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text variant="rowTitle">{busy === 'preparing' ? 'Getting the video ready…' : 'Uploading video…'}</Text>
+            <Text variant="rowTitle">
+              {busy === 'preparing' ? t('coach.programs.video.preparing') : t('coach.programs.video.uploading')}
+            </Text>
             <Text variant="footnote" tone="secondary">
-              Keep Voltrix Coach open until it&apos;s done.
+              {t('coach.programs.video.keepOpen')}
             </Text>
           </View>
         </View>
@@ -112,7 +122,7 @@ export function WorkoutVideo({ label, path, onChange, fallback, title, hint = tr
         <View style={styles.row}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Play ${label.toLowerCase()}`}
+            accessibilityLabel={spoken ?? t('coach.programs.video.play', { name: label })}
             onPress={() => setPlaying(shown)}
             style={[styles.play, pointer]}>
             {({ pressed }) => (
@@ -121,24 +131,28 @@ export function WorkoutVideo({ label, path, onChange, fallback, title, hint = tr
                   <Ionicons name="play" size={18} color={Colors.text} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text variant="rowTitle" numberOfLines={1}>
-                    {label}
-                  </Text>
-                  <Text variant="footnote" tone="secondary" numberOfLines={1}>
-                    {path ? 'Tap to play' : fallback?.note}
+                  <Text variant="rowTitle">{label}</Text>
+                  <Text variant="footnote" tone="secondary">
+                    {path ? t('coach.programs.video.tapToPlay') : fallback?.note}
                   </Text>
                 </View>
               </>
             )}
           </Pressable>
           {path ? (
-            <Button title="Replace" accessibilityLabel="Replace video" variant="secondary" size="small" onPress={add} />
+            <Button
+              title={t('coach.programs.video.replace')}
+              accessibilityLabel={t('coach.programs.video.replaceSpoken')}
+              variant="secondary"
+              size="small"
+              onPress={add}
+            />
           ) : (
             // Only the fallback (the exercise's own demo) shows: this adds one for here, and
             // leaves the exercise's video as it is.
             <Button
-              title="Use another"
-              accessibilityLabel="Add a video for this workout"
+              title={t('coach.programs.video.useAnother')}
+              accessibilityLabel={t('coach.programs.video.useAnotherSpoken')}
               variant="secondary"
               size="small"
               onPress={add}
@@ -148,7 +162,7 @@ export function WorkoutVideo({ label, path, onChange, fallback, title, hint = tr
             <IconButton
               icon="trash-outline"
               tone="secondary"
-              label="Remove video"
+              label={t('coach.programs.video.removeSpoken')}
               onPress={remove}
               disabled={busy === 'removing'}
             />
@@ -157,7 +171,7 @@ export function WorkoutVideo({ label, path, onChange, fallback, title, hint = tr
       ) : (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Add video"
+          accessibilityLabel={t('coach.programs.video.addSpoken')}
           onPress={add}
           style={[styles.row, pointer]}>
           {({ pressed }) => (
@@ -166,11 +180,9 @@ export function WorkoutVideo({ label, path, onChange, fallback, title, hint = tr
                 <Ionicons name="videocam-outline" size={20} color={Colors.text} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text variant="rowTitle" numberOfLines={1}>
-                  {label}
-                </Text>
+                <Text variant="rowTitle">{label}</Text>
                 <Text variant="footnote" tone="secondary">
-                  {hint ? `Add a video, ${VIDEO_HINT}` : 'Add a video'}
+                  {hint ? addVideoHint() : t('coach.programs.video.add')}
                 </Text>
               </View>
               <Ionicons name="add" size={20} color={Colors.textSecondary} />

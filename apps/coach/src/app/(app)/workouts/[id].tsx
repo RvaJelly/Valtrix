@@ -24,7 +24,9 @@ import {
 } from '@/components/ui';
 import { WorkoutVideo } from '@/components/workout-video';
 import { Colors, fontOf, Spacing, Tabular, themed } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
 import { confirm, notice } from '@/lib/confirm';
+import { exerciseName } from '@/lib/content';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { useGoBack } from '@/lib/nav';
@@ -32,9 +34,11 @@ import { duplicateWorkout } from '@/lib/programs';
 import { addFailure } from '@/lib/save-error';
 import { useSettings } from '@/lib/settings';
 import { supabase } from '@/lib/supabase';
-import { removeUnusedVideos, VIDEO_TIP } from '@/lib/workout-videos';
+import { removeUnusedVideos, videoTip } from '@/lib/workout-videos';
 import {
   MUSCLE_GROUPS,
+  repsArgs,
+  saveableReps,
   WORKOUT_COLUMNS,
   WORKOUT_EXERCISE_COLUMNS,
   workoutSummary,
@@ -44,13 +48,25 @@ import {
 
 type Editable = Pick<WorkoutExercise, 'sets' | 'reps' | 'weight' | 'weight_unit' | 'rest_seconds'>;
 
-// "2 min rest", "90 s rest", "No rest".
-function restLabel(seconds: number | null) {
-  if (seconds == null) return null;
-  if (seconds === 0) return 'No rest';
-  if (seconds % 60 === 0) return `${seconds / 60} min rest`;
-  return `${seconds} s rest`;
+// Rest as the line takes it: "2 min rest" for whole minutes, "90 s rest", "No rest", or none set.
+function restArgs(seconds: number | null) {
+  if (seconds == null) return { rest: 'none', restMinutes: 0, restSeconds: 0 } as const;
+  if (seconds === 0) return { rest: 'zero', restMinutes: 0, restSeconds: 0 } as const;
+  if (seconds % 60 === 0) return { rest: 'minutes', restMinutes: seconds / 60, restSeconds: 0 } as const;
+  return { rest: 'seconds', restMinutes: 0, restSeconds: seconds } as const;
 }
+
+// A weight as the line takes it: a plain number ("70", "22.5") as a number, which each language writes its own way;
+// anything else ("20–25", "Bodyweight") as written.
+function weightArgs(weight: string | null) {
+  if (!weight) return { weight: 'none', weightNumber: 0, weightText: '' } as const;
+  if (/^(0|[1-9]\d{0,2})(\.\d?[1-9])?$/.test(weight)) {
+    return { weight: 'number', weightNumber: Number(weight), weightText: '' } as const;
+  }
+  return { weight: 'text', weightNumber: 0, weightText: weight } as const;
+}
+
+type Owner = { kind: 'client' | 'program'; name: string; direct: 0 } | { kind: 'library'; name: ''; direct: number };
 
 export default function WorkoutEditor() {
   const goBack = useGoBack();
@@ -68,7 +84,7 @@ export default function WorkoutEditor() {
   const [nameError, setNameError] = useState<string | undefined>();
   // Whose copy it is, or which program it belongs to; and for a library workout, how many clients'
   // plans point at it directly (plans made before copies).
-  const [owner, setOwner] = useState<{ client?: string; program?: string; direct: number } | null>(null);
+  const [owner, setOwner] = useState<Owner | null>(null);
   const [more, setMore] = useState(false);
   const [giving, setGiving] = useState(false);
   const toast = useToast();
@@ -82,10 +98,13 @@ export default function WorkoutEditor() {
     item.weight ? (item.weight_unit ?? settings.units) : settings.units;
 
   // "4 × 6–8 · 70 kg · 2 min rest"
-  const line = (item: WorkoutExercise) =>
-    [`${item.sets} × ${item.reps}`, item.weight ? `${item.weight} ${unitOf(item)}` : null, restLabel(item.rest_seconds)]
-      .filter(Boolean)
-      .join(' · ');
+  const lineArgs = (item: WorkoutExercise) => ({
+    sets: item.sets,
+    ...repsArgs(item.reps),
+    ...weightArgs(item.weight),
+    unit: unitOf(item),
+    ...restArgs(item.rest_seconds),
+  });
 
   const load = useCallback(async () => {
     const [w, rows] = await Promise.all([
@@ -93,19 +112,19 @@ export default function WorkoutEditor() {
       supabase.from('workout_exercises').select(WORKOUT_EXERCISE_COLUMNS).eq('workout_id', id).order('position'),
     ]);
     if (w.error || rows.error) return setError(plainError(w.error ?? rows.error));
-    if (!w.data) return setError('This workout could not be found.');
+    if (!w.data) return setError(t('coach.programs.workout.notFoundMessage'));
     const found = w.data as Workout;
     setWorkout(found);
     if (found.client_id) {
       const { data } = await supabase.from('clients').select('first_name').eq('id', found.client_id).maybeSingle();
-      setOwner({ client: (data as { first_name: string } | null)?.first_name ?? 'this client', direct: 0 });
+      setOwner({ kind: 'client', name: (data as { first_name: string } | null)?.first_name ?? '', direct: 0 });
     } else if (found.program_id) {
       const { data } = await supabase.from('programs').select('name').eq('id', found.program_id).maybeSingle();
-      setOwner({ program: (data as { name: string } | null)?.name ?? 'a program', direct: 0 });
+      setOwner({ kind: 'program', name: (data as { name: string } | null)?.name ?? '', direct: 0 });
     } else {
       // A failed read leaves what was known (nothing on a first load): never "on no plans".
       const direct = await countDirect(id);
-      if (direct != null) setOwner({ direct });
+      if (direct != null) setOwner({ kind: 'library', name: '', direct });
     }
     setName((current) => current || w.data!.name);
     setItems(rows.data as unknown as WorkoutExercise[]);
@@ -121,7 +140,7 @@ export default function WorkoutEditor() {
   async function saveName() {
     const trimmed = name.trim();
     // An empty name is never saved, and says so, rather than quietly putting the old one back.
-    if (workout && !trimmed) return setNameError('Give the workout a name.');
+    if (workout && !trimmed) return setNameError(t('coach.programs.workoutNameMissing'));
     if (!workout || trimmed === workout.name) return;
     const { error } = await supabase.from('workouts').update({ name: trimmed }).eq('id', id);
     if (error) setError(plainError(error));
@@ -171,9 +190,18 @@ export default function WorkoutEditor() {
   async function remove(itemId: string) {
     const item = items?.find((it) => it.id === itemId);
     const video = item?.video_path;
-    const what = `${item?.exercises.name ?? 'It'} comes out of this workout`;
-    const message = video ? `${what}, and its demo video is deleted.` : `${what}.`;
-    if (!(await confirm('Remove exercise?', message, 'Remove'))) return;
+    const name = item ? exerciseName(item.exercises) : '';
+    const message = t('coach.programs.workout.removeItem.message', {
+      named: name ? 'yes' : 'no',
+      name,
+      video: video ? 'yes' : 'no',
+    });
+    const ok = await confirm(
+      t('coach.programs.workout.removeItem.title'),
+      message,
+      t('coach.programs.workout.removeItem.confirm'),
+    );
+    if (!ok) return;
     setItems((list) => list?.filter((it) => it.id !== itemId) ?? null);
     const { error } = await supabase.from('workout_exercises').delete().eq('id', itemId);
     if (error) setError(plainError(error));
@@ -186,20 +214,24 @@ export default function WorkoutEditor() {
       // Without the plans that use it, the warning could leave out that it comes off them.
       const counted = await countDirect(id);
       if (counted == null) {
-        notice('Couldn’t check the plans that use it', 'Check your connection and try again.');
+        notice(t('coach.programs.workout.checkFailed.title'), t('coach.programs.workout.checkFailed.message'));
         return;
       }
       direct = counted;
-      setOwner({ direct });
+      setOwner({ kind: 'library', name: '', direct });
     }
-    const message = owner?.client
-      ? `It comes off ${owner.client}’s plan. This can’t be undone.`
-      : owner?.program
-        ? `It comes out of ${owner.program}. This can’t be undone.`
-        : `Clients who have it keep their own copy.${
-            direct ? ' It also comes off the plans that use it directly.' : ''
-          } This can’t be undone.`;
-    if (!(await confirm(`Delete ${workout?.name ?? 'workout'}?`, message, 'Delete'))) return;
+    const named = owner?.name ? 'yes' : 'no';
+    const message =
+      owner?.kind === 'client'
+        ? t('coach.programs.workout.delete.client', { named, name: owner.name })
+        : owner?.kind === 'program'
+          ? t('coach.programs.workout.delete.program', { named, name: owner.name })
+          : t('coach.programs.workout.delete.library', { direct: direct ? 'yes' : 'no' });
+    const title = t('coach.programs.workout.delete.title', {
+      named: workout?.name ? 'yes' : 'no',
+      name: workout?.name ?? '',
+    });
+    if (!(await confirm(title, message, t('coach.programs.delete')))) return;
     const { error } = await supabase.from('workouts').delete().eq('id', id);
     if (error) return setError(plainError(error));
     await removeUnusedVideos([workout?.video_path, ...(items ?? []).map((it) => it.video_path)]);
@@ -213,8 +245,8 @@ export default function WorkoutEditor() {
     try {
       const copy = await duplicateWorkout(id);
       haptic.success();
-      toast(workout?.client_id || workout?.program_id ? 'Saved to your workouts' : 'Copy made', {
-        action: { label: 'View', onPress: () => router.push({ pathname: '/workouts/[id]', params: { id: copy } }) },
+      toast(workout?.client_id || workout?.program_id ? t('coach.programs.workout.saved') : t('coach.programs.copied'), {
+        action: { label: t('coach.programs.view'), onPress: () => router.push({ pathname: '/workouts/[id]', params: { id: copy } }) },
       });
     } catch (e) {
       haptic.warning();
@@ -226,9 +258,9 @@ export default function WorkoutEditor() {
     return error ? (
       <EmptyState
         icon="barbell-outline"
-        title="Workout not found"
+        title={t('coach.programs.workout.notFound')}
         message={error}
-        action={<Button title="Back to programs" variant="secondary" onPress={() => goBack('/programs')} />}
+        action={<Button title={t('coach.programs.backToPrograms')} variant="secondary" onPress={() => goBack('/programs')} />}
       />
     ) : (
       <View style={styles.content}>
@@ -266,10 +298,11 @@ export default function WorkoutEditor() {
           headerRight: () => (
             <View style={styles.headerActions}>
               <HeaderTextButton
-                title={editing ? 'Done' : 'Edit'}
-                accessibilityLabel={editing ? 'Done editing' : 'Edit workout'}
+                title={editing ? t('coach.programs.done') : t('coach.programs.edit')}
+                accessibilityLabel={editing ? t('coach.programs.doneEditing') : t('coach.programs.workout.editSpoken')}
+                testID="workout-edit"
                 onPress={() => {
-                  if (editing && !name.trim()) return setNameError('Give the workout a name.');
+                  if (editing && !name.trim()) return setNameError(t('coach.programs.workoutNameMissing'));
                   if (editing) saveName();
                   setEditing(!editing);
                 }}
@@ -277,8 +310,9 @@ export default function WorkoutEditor() {
               {editing ? null : (
                 <IconButton
                   icon="ellipsis-horizontal"
-                  label={`More for ${workout.name}`}
+                  label={t('coach.programs.moreFor', { name: workout.name })}
                   onPress={() => setMore(true)}
+                  testID="workout-more"
                   style={styles.headerMore}
                 />
               )}
@@ -289,7 +323,7 @@ export default function WorkoutEditor() {
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {editing ? (
           <TextField
-            label="Workout name"
+            label={t('coach.programs.workoutNameLabel')}
             value={name}
             onChangeText={(text) => {
               setName(text);
@@ -303,9 +337,11 @@ export default function WorkoutEditor() {
           />
         ) : (
           <View style={{ gap: Spacing.one }}>
-            {owner?.client || owner?.program ? (
+            {owner && owner.kind !== 'library' ? (
               <Text variant="label" tone="secondary">
-                {owner.client ? `For ${owner.client} only` : `Part of ${owner.program}`}
+                {owner.kind === 'client'
+                  ? t('coach.programs.workout.forClient', { named: owner.name ? 'yes' : 'no', name: owner.name })
+                  : t('coach.programs.workout.partOf', { named: owner.name ? 'yes' : 'no', name: owner.name })}
               </Text>
             ) : null}
             <Text variant="title" numberOfLines={3} accessibilityRole="header">
@@ -318,41 +354,40 @@ export default function WorkoutEditor() {
             ) : null}
           </View>
         )}
-        {owner?.client ? (
+        {owner?.kind === 'client' ? (
           <View testID="workout-home-note">
-            <Notice>Changes here are for {owner.client} only.</Notice>
+            <Notice>
+              {t('coach.programs.workout.clientNote', { named: owner.name ? 'yes' : 'no', name: owner.name })}
+            </Notice>
           </View>
         ) : owner?.direct ? (
-          <Notice>
-            {owner.direct === 1 ? 'On 1 client’s plan.' : `On ${owner.direct} clients’ plans.`} Changes show for them
-            too.
-          </Notice>
+          <Notice>{t('coach.programs.workout.directNote', { count: owner.direct })}</Notice>
         ) : null}
         <ErrorText>{error}</ErrorText>
 
         {items.length === 0 ? (
           <EmptyState
             icon="barbell-outline"
-            title="No exercises yet"
-            message="Add exercises from the library, then set the sets, reps and rest for each."
-            action={<Button title="Add exercise" onPress={addExercise} />}
+            title={t('coach.programs.workout.empty.title')}
+            message={t('coach.programs.workout.empty.message')}
+            action={<Button title={t('coach.programs.workout.addExercise')} onPress={addExercise} />}
           />
         ) : (
-          <Section title="Exercises">
+          <Section title={t('coach.programs.workout.exercises')}>
             <Group>
               {items.map((item, index) => (
                 <ListRow
                   key={item.id}
-                  title={item.exercises.name}
-                  titleLines={2}
+                  title={exerciseName(item.exercises)}
+                  titleLines={0}
                   subtitle={
-                    <Text variant="footnote" tone="secondary" numberOfLines={2}>
-                      {line(item)}
+                    <Text variant="footnote" tone="secondary">
+                      {t('coach.programs.workout.line', lineArgs(item))}
                     </Text>
                   }
                   leading={
                     <Text variant="headline" tone="tertiary" style={styles.number}>
-                      {String(index + 1).padStart(2, '0')}
+                      {fmt().digits(String(index + 1).padStart(2, '0'))}
                     </Text>
                   }
                   trailing={
@@ -361,13 +396,19 @@ export default function WorkoutEditor() {
                       <IconButton
                         icon="ellipsis-horizontal"
                         tone="secondary"
-                        label={`More for ${item.exercises.name}`}
+                        label={t('coach.programs.moreFor', { name: exerciseName(item.exercises) })}
                         onPress={() => setMenu(item.id)}
+                        testID={`workout-item-more-${item.id}`}
                       />
                     ) : null
                   }
                   onPress={editing ? undefined : () => setDetail(item.id)}
-                  accessibilityLabel={`${index + 1}. ${item.exercises.name}, ${line(item)}. Change sets and reps`}
+                  accessibilityLabel={t('coach.programs.workout.itemSpoken', {
+                    position: index + 1,
+                    name: exerciseName(item.exercises),
+                    ...lineArgs(item),
+                  })}
+                  testID={`workout-item-${item.id}`}
                   last={index === items.length - 1}
                 />
               ))}
@@ -376,22 +417,23 @@ export default function WorkoutEditor() {
         )}
 
         {items.length ? (
-          <Section title="Videos">
+          <Section title={t('coach.programs.workout.videos')}>
             <Group>
               <ListRow
-                title={anyVideo ? 'Videos' : 'Add videos'}
+                title={anyVideo ? t('coach.programs.workout.videos') : t('coach.programs.workout.addVideos')}
                 subtitle={
                   anyVideo
-                    ? [
-                        workout.video_path ? 'Workout video' : null,
-                        `${withVideo} of ${items.length} ${items.length === 1 ? 'demo' : 'demos'}`,
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')
-                    : 'Follow-along and demos'
+                    ? t('coach.programs.workout.videosLine', {
+                        workoutVideo: workout.video_path ? 'yes' : 'no',
+                        withVideo,
+                        count: items.length,
+                      })
+                    : t('coach.programs.workout.videosEmpty')
                 }
+                subtitleLines={0}
                 leading={<IconTile icon="videocam-outline" />}
                 onPress={() => setVideos(true)}
+                testID="workout-videos"
                 last
               />
             </Group>
@@ -400,15 +442,28 @@ export default function WorkoutEditor() {
 
         {items.length ? (
           <View style={{ gap: Spacing.tight }}>
-            <Button title="Add exercise" icon="add" variant="secondary" onPress={addExercise} />
-            <Button title="Delete workout" variant="destructive" onPress={deleteWorkout} />
+            <Button title={t('coach.programs.workout.addExercise')} icon="add" variant="secondary" onPress={addExercise} />
+            <Button
+              title={t('coach.programs.workout.deleteWorkout')}
+              variant="destructive"
+              onPress={deleteWorkout}
+              testID="workout-delete"
+            />
           </View>
         ) : (
-          <Button title="Delete workout" variant="destructive" onPress={deleteWorkout} />
+          <Button
+            title={t('coach.programs.workout.deleteWorkout')}
+            variant="destructive"
+            onPress={deleteWorkout}
+            testID="workout-delete"
+          />
         )}
       </ScrollView>
 
-      <Sheet visible={!!detailItem} onClose={() => setDetail(null)} title={detailItem?.exercises.name}>
+      <Sheet
+        visible={!!detailItem}
+        onClose={() => setDetail(null)}
+        title={detailItem ? exerciseName(detailItem.exercises) : undefined}>
         {detailItem ? (
           <ExerciseDetails
             key={detailItem.id}
@@ -431,11 +486,11 @@ export default function WorkoutEditor() {
           afterMenu.current = null;
           action?.();
         }}
-        title={menuItem?.exercises.name}>
+        title={menuItem ? exerciseName(menuItem.exercises) : undefined}>
         {menuItem ? (
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
-              title="Change sets and reps"
+              title={t('coach.programs.workout.menu.change')}
               leading={<IconTile icon="create-outline" />}
               compact
               onPress={() => {
@@ -445,11 +500,11 @@ export default function WorkoutEditor() {
             />
             {menuIndex > 0 ? (
               <ListRow
-                title="Move up"
+                title={t('coach.programs.workout.menu.up')}
                 leading={<IconTile icon="arrow-up" />}
                 chevron={false}
                 compact
-                accessibilityLabel={`Move ${menuItem.exercises.name} up`}
+                accessibilityLabel={t('coach.programs.workout.menu.upSpoken', { name: exerciseName(menuItem.exercises) })}
                 onPress={() => {
                   setMenu(null);
                   move(menuIndex, -1);
@@ -458,11 +513,13 @@ export default function WorkoutEditor() {
             ) : null}
             {menuIndex < items.length - 1 ? (
               <ListRow
-                title="Move down"
+                title={t('coach.programs.workout.menu.down')}
                 leading={<IconTile icon="arrow-down" />}
                 chevron={false}
                 compact
-                accessibilityLabel={`Move ${menuItem.exercises.name} down`}
+                accessibilityLabel={t('coach.programs.workout.menu.downSpoken', {
+                  name: exerciseName(menuItem.exercises),
+                })}
                 onPress={() => {
                   setMenu(null);
                   move(menuIndex, 1);
@@ -470,12 +527,13 @@ export default function WorkoutEditor() {
               />
             ) : null}
             <ListRow
-              title="Remove from workout"
+              title={t('coach.programs.workout.menu.remove')}
               titleTone="danger"
               leading={<IconTile icon="trash-outline" color={Colors.danger} />}
               chevron={false}
               compact
               last
+              testID="workout-item-remove"
               onPress={() => {
                 const itemId = menuItem.id;
                 fromMenu(() => remove(itemId));
@@ -489,8 +547,9 @@ export default function WorkoutEditor() {
         <Group style={{ backgroundColor: Colors.tint }}>
           {workout.client_id || workout.program_id ? (
             <ListRow
-              title="Save to your workouts"
-              subtitle="A copy in your workouts, to give to others"
+              title={t('coach.programs.workout.saveToLibrary')}
+              subtitle={t('coach.programs.workout.saveToLibrarySubtitle')}
+              subtitleLines={0}
               leading={<IconTile icon="bookmark-outline" />}
               chevron={false}
               compact
@@ -501,17 +560,19 @@ export default function WorkoutEditor() {
           ) : (
             <>
               <ListRow
-                title="Give to a client"
-                subtitle="They get their own copy to change"
+                title={t('coach.programs.giveToClient')}
+                subtitle={t('coach.programs.giveToClientSubtitle')}
+                subtitleLines={0}
                 leading={<IconTile icon="person-add-outline" />}
                 compact
+                testID="workout-give"
                 onPress={() => {
                   setMore(false);
                   setGiving(true);
                 }}
               />
               <ListRow
-                title="Duplicate"
+                title={t('coach.programs.duplicate')}
                 leading={<IconTile icon="copy-outline" />}
                 chevron={false}
                 compact
@@ -529,19 +590,20 @@ export default function WorkoutEditor() {
         workout={{ id: workout.id, name: workout.name }}
       />
 
-      <Sheet visible={videos} onClose={() => setVideos(false)} title="Videos">
+      <Sheet visible={videos} onClose={() => setVideos(false)} title={t('coach.programs.workout.videos')}>
         <View style={{ gap: Spacing.one }}>
           <Text variant="callout" tone="secondary">
-            Clients with this workout in their plan can watch these in the Voltrix app.
+            {t('coach.programs.workout.videosIntro')}
           </Text>
           {/* The size limit, said once for every video below. */}
           <Text variant="footnote" tone="secondary">
-            {VIDEO_TIP}
+            {videoTip()}
           </Text>
         </View>
         <Card style={styles.videoCard}>
           <WorkoutVideo
-            label="Workout video"
+            label={t('coach.programs.workout.workoutVideo')}
+            spoken={t('coach.programs.video.playWorkout')}
             path={workout.video_path}
             onChange={saveWorkoutVideo}
             title={workout.name}
@@ -549,19 +611,21 @@ export default function WorkoutEditor() {
           />
         </Card>
         <Text variant="label" tone="secondary" accessibilityRole="header" style={{ marginTop: Spacing.two }}>
-          Demos
+          {t('coach.programs.workout.demos')}
         </Text>
         <Card style={[styles.videoCard, { gap: Spacing.one }]}>
           {items.map((item, index) => (
             <View key={item.id} style={index > 0 ? styles.videoLine : undefined}>
               <WorkoutVideo
-                label={item.exercises.name}
+                label={exerciseName(item.exercises)}
                 path={item.video_path}
                 onChange={(path) => saveItemVideo(item.id, path)}
                 fallback={
-                  item.exercises.video_path ? { path: item.exercises.video_path, note: 'From the exercise' } : null
+                  item.exercises.video_path
+                    ? { path: item.exercises.video_path, note: t('coach.programs.workout.fromExercise') }
+                    : null
                 }
-                title={item.exercises.name}
+                title={exerciseName(item.exercises)}
                 hint={false}
               />
             </View>
@@ -582,24 +646,26 @@ function ExerciseDetails({
   unit: 'kg' | 'lb';
   onSave: (changes: Partial<Editable>) => Promise<string | null>;
 }) {
-  const [sets, setSets] = useState(String(item.sets));
-  const [reps, setReps] = useState(item.reps);
-  const [weight, setWeight] = useState(item.weight ?? '');
-  const [rest, setRest] = useState(item.rest_seconds == null ? '' : String(item.rest_seconds));
+  // Numbers show in the language's digits; what is saved keeps ASCII digits (parseNumber, saveableReps).
+  const [sets, setSets] = useState(fmt().digits(String(item.sets)));
+  const [reps, setReps] = useState(fmt().digits(item.reps));
+  const [weight, setWeight] = useState(fmt().digits(item.weight ?? ''));
+  const [rest, setRest] = useState(item.rest_seconds == null ? '' : fmt().digits(String(item.rest_seconds)));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function save() {
     setError(null);
     setBusy(true);
-    const parsedRest = parseInt(rest, 10);
-    const cleanWeight = weight.trim().slice(0, 30) || null;
+    const parsedSets = wholeNumber(sets);
+    const parsedRest = wholeNumber(rest);
+    const cleanWeight = saveableReps(weight.trim()).slice(0, 30) || null;
     const problem = await onSave({
-      sets: Math.min(20, Math.max(1, parseInt(sets, 10) || 1)),
-      reps: reps.trim().slice(0, 30) || '10',
+      sets: Math.min(20, Math.max(1, parsedSets || 1)),
+      reps: saveableReps(reps.trim()).slice(0, 30) || '10',
       weight: cleanWeight,
       weight_unit: cleanWeight ? unit : null,
-      rest_seconds: Number.isNaN(parsedRest) ? null : Math.min(900, Math.max(0, parsedRest)),
+      rest_seconds: parsedRest == null ? null : Math.min(900, Math.max(0, parsedRest)),
     });
     setBusy(false);
     if (problem) setError(problem);
@@ -608,20 +674,32 @@ function ExerciseDetails({
   return (
     <View style={{ gap: Spacing.three }}>
       <Text variant="footnote" tone="secondary">
-        {MUSCLE_GROUPS[item.exercises.muscle_group]}
+        {MUSCLE_GROUPS[item.exercises.muscle_group] ?? ''}
       </Text>
       <View style={styles.pair}>
         <View style={{ flex: 1 }}>
-          <TextField label="Sets" value={sets} onChangeText={setSets} keyboardType="number-pad" maxLength={2} />
+          <TextField
+            label={t('coach.programs.workout.details.sets')}
+            value={sets}
+            onChangeText={setSets}
+            keyboardType="number-pad"
+            maxLength={2}
+          />
         </View>
         <View style={{ flex: 1 }}>
-          <TextField label="Reps" value={reps} onChangeText={setReps} placeholder="For example 8–10" maxLength={30} />
+          <TextField
+            label={t('coach.programs.workout.details.reps')}
+            value={reps}
+            onChangeText={setReps}
+            placeholder={t('coach.programs.workout.details.repsPlaceholder', { from: 8, to: 10 })}
+            maxLength={30}
+          />
         </View>
       </View>
       <View style={styles.pair}>
         <View style={{ flex: 1 }}>
           <TextField
-            label={`Weight in ${unit}`}
+            label={t('coach.programs.workout.details.weight', { unit })}
             optional
             value={weight}
             onChangeText={setWeight}
@@ -631,20 +709,29 @@ function ExerciseDetails({
         </View>
         <View style={{ flex: 1 }}>
           <TextField
-            label="Rest in seconds"
+            label={t('coach.programs.workout.details.rest')}
             optional
             value={rest}
             onChangeText={setRest}
             keyboardType="number-pad"
-            placeholder="For example 90"
+            placeholder={t('coach.programs.workout.details.restPlaceholder', { seconds: 90 })}
             maxLength={3}
           />
         </View>
       </View>
       <ErrorText>{error}</ErrorText>
-      <Button title="Save" onPress={save} loading={busy} />
+      <Button title={t('coach.programs.save')} onPress={save} loading={busy} />
     </View>
   );
+}
+
+// A whole number typed in any digits the language reads, or null when there is none: parseInt's reading of "12",
+// "12 s" or "١٢" (the digits before anything else).
+function wholeNumber(typed: string): number | null {
+  const digits = /^\s*(\p{Nd}+)/u.exec(typed);
+  if (!digits) return null;
+  const value = fmt().parseNumber(digits[1]);
+  return value == null ? null : Math.trunc(value);
 }
 
 const styles = themed(() => ({

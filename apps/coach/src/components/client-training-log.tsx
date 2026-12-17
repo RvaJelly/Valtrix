@@ -14,7 +14,7 @@ import {
   loadClientPersonalBests,
   loadClientRecords,
   loadClientWorkoutLogs,
-  recordLabel,
+  recordArgs,
   topRecords,
   type LoggedSet,
   type PersonalBest,
@@ -145,13 +145,13 @@ export function ClientTrainingLog({ client }: { client: Pick<Client, 'id' | 'fir
               accessible
               accessibilityLabel={t('coach.records.log.recordSpoken', {
                 exercise: r.exercise_name,
-                record: recordLabel(r, unit),
+                ...recordArgs(r, unit),
                 day: r.day,
               })}>
               <Ionicons name="trophy-outline" size={18} color={Colors.text} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.recordText}>
-                  {t('coach.records.log.recordLine', { exercise: r.exercise_name, record: recordLabel(r, unit) })}
+                  {t('coach.records.log.recordLine', { exercise: r.exercise_name, ...recordArgs(r, unit) })}
                 </Text>
                 <Text style={styles.meta}>{dayMonth(r.day)}</Text>
               </View>

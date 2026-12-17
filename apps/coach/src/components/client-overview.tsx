@@ -212,14 +212,15 @@ export function ClientOverview({
   const listed = sessions ? [...sessions.next, ...sessions.past] : [];
 
   // Until the overview row has come, each figure is a dash, read as loading (or as not loaded), never "None yet" or 0.
-  const unknown = (label: string) => ({
+  // `which` names the figure; the message quotes its label.
+  const unknown = (which: 'done' | 'noShows' | 'lastWorkout' | 'lastCheckIn') => ({
     value: '–',
-    spoken: t('coach.records.stat.unknown', { label, state: rowLoad }),
+    spoken: t('coach.records.stat.unknown', { which, state: rowLoad }),
   });
   const done = {
     ...(row
       ? { value: row.sessions_done, spoken: t('coach.records.stat.doneSpoken', { count: row.sessions_done }) }
-      : unknown(t('coach.records.stat.done'))),
+      : unknown('done')),
     label: t('coach.records.stat.done'),
     onPress: () => router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id } }),
   };
@@ -229,7 +230,7 @@ export function ClientOverview({
           value: row.no_shows,
           spoken: t('coach.records.stat.noShowsSpoken', { count: row.no_shows, recent: row.no_shows_30d, days: 30 }),
         }
-      : unknown(t('coach.records.stat.noShows'))),
+      : unknown('noShows')),
     label: t('coach.records.stat.noShows'),
     onPress: () => router.push({ pathname: '/clients/[id]/sessions', params: { id: client.id, show: 'no_show' } }),
   };
@@ -238,12 +239,12 @@ export function ClientOverview({
         done,
         noShows,
         {
-          ...(row ? lastWorkout(row.last_workout_on, today) : unknown(t('coach.records.stat.lastWorkout'))),
+          ...(row ? lastWorkout(row.last_workout_on, today) : unknown('lastWorkout')),
           label: t('coach.records.stat.lastWorkout'),
           onPress: () => onTab('plan'),
         },
         {
-          ...(row ? lastCheckIn(checkInWeek, checkedInAt, today) : unknown(t('coach.records.stat.lastCheckIn'))),
+          ...(row ? lastCheckIn(checkInWeek, checkedInAt, today) : unknown('lastCheckIn')),
           label: t('coach.records.stat.lastCheckIn'),
           onPress: () => onTab('progress'),
         },

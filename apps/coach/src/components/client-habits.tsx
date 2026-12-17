@@ -33,6 +33,18 @@ function load(clientId: string): Promise<Data> {
 // shows, the app comes back or the connection is back.
 const KINDS = [] as const;
 
+// How habits.rowSpoken says an average: the amount as numbers with a code for its unit, so the message chooses the
+// words ('2.1 litres', '8 400 steps', '7 hours 30 minutes'). Every argument is given; the message reads the row's.
+type Amount = {
+  unit: 'oz' | 'ml' | 'l';
+  amount: number;
+  steps: number;
+  shape: 'minutes' | 'hours' | 'both';
+  hours: number;
+  minutes: number;
+};
+const NO_AMOUNT: Amount = { unit: 'l', amount: 0, steps: 0, shape: 'minutes', hours: 0, minutes: 0 };
+
 type Row = {
   key: 'water' | 'steps' | 'sleep';
   title: Key;
@@ -40,19 +52,20 @@ type Row = {
   value: (day: HabitDay | undefined) => number | null;
   target: number;
   short: (value: number) => string;
-  // For a screen reader: '2.1 litres'.
-  spoken: (value: number) => string;
+  // For a screen reader, through habits.rowSpoken.
+  spoken: (value: number) => Amount;
 };
 
-// '7 hours 30 minutes', for a screen reader.
-function spokenSleep(minutes: number) {
+// 7 hours 30 minutes: minutes alone under an hour, whole hours, or hours and minutes.
+function spokenSleep(minutes: number): Amount {
   const total = Math.max(0, Math.round(minutes));
   const rest = total % 60;
-  return t('coach.records.habits.sleepSpoken', {
+  return {
+    ...NO_AMOUNT,
     shape: total < 60 ? 'minutes' : rest ? 'both' : 'hours',
     hours: Math.floor(total / 60),
     minutes: total < 60 ? total : rest,
-  });
+  };
 }
 
 function rows(targets: HabitTargets, unit: WeightUnit): Row[] {
@@ -64,12 +77,11 @@ function rows(targets: HabitTargets, unit: WeightUnit): Row[] {
       target: targets.water_ml,
       short: (ml) => formatWater(ml, unit),
       // Whole ounces or millilitres; litres from 1 000 ml, with one decimal.
-      spoken: (ml) =>
-        t('coach.records.habits.waterSpoken', {
-          unit: unit === 'lb' ? 'oz' : ml < 1000 ? 'ml' : 'l',
-          amount:
-            unit === 'lb' ? Math.round(ml / ML_PER_FL_OZ) : ml < 1000 ? Math.round(ml) : Math.round(ml / 100) / 10,
-        }),
+      spoken: (ml) => ({
+        ...NO_AMOUNT,
+        unit: unit === 'lb' ? 'oz' : ml < 1000 ? 'ml' : 'l',
+        amount: unit === 'lb' ? Math.round(ml / ML_PER_FL_OZ) : ml < 1000 ? Math.round(ml) : Math.round(ml / 100) / 10,
+      }),
     },
     {
       key: 'steps',
@@ -77,7 +89,7 @@ function rows(targets: HabitTargets, unit: WeightUnit): Row[] {
       value: (d) => (d && d.steps > 0 ? d.steps : null),
       target: targets.steps,
       short: formatSteps,
-      spoken: (steps) => t('coach.records.habits.stepsSpoken', { steps: Math.round(steps) }),
+      spoken: (steps) => ({ ...NO_AMOUNT, steps: Math.round(steps) }),
     },
     {
       key: 'sleep',
@@ -156,7 +168,7 @@ function HabitRow({
     days: week.length,
     hit: onTarget,
     logged: average !== null ? 'yes' : 'no',
-    average: average !== null ? row.spoken(average) : '',
+    ...(average !== null ? row.spoken(average) : NO_AMOUNT),
   });
 
   return (

@@ -212,26 +212,23 @@ export function exerciseKey(name: string): string {
   return name.trim().toLowerCase();
 }
 
-// 'Heaviest: 65 kg × 6 (was 62.5 kg)', 'Best one-rep max (estimated): 80 kg (was 77.5 kg)',
-// 'Most reps: 22 (was 20)'.
-export function recordLabel(
-  record: Pick<RecordRow, 'exercise_name' | 'kind' | 'value' | 'reps' | 'previous'>,
+// The arguments of a new personal best in log.recordLine and log.recordSpoken, which choose the words by `kind`:
+// 'Heaviest: 65 kg × 6 (was 62.5 kg)', 'Best one-rep max (estimated): 80 kg (was 77.5 kg)', 'Most reps: 22 (was 20)'.
+// The weights are formatted values with their unit; the counts are numbers.
+export function recordArgs(
+  record: Pick<RecordRow, 'kind' | 'value' | 'reps' | 'previous'>,
   unit: WeightUnit,
-): string {
-  if (record.kind === 'weight') {
-    return t('coach.records.record.weight', {
-      weight: formatWeight(record.value, unit),
-      reps: record.reps ?? 0,
-      previous: formatWeight(record.previous, unit),
-    });
-  }
-  if (record.kind === 'e1rm') {
-    return t('coach.records.record.e1rm', {
-      estimate: formatEstimate(record.value, unit),
-      previous: formatEstimate(record.previous, unit),
-    });
-  }
-  return t('coach.records.record.reps', { reps: record.value, previous: record.previous });
+): { kind: RecordKind; weight: string; reps: number; previous: string; count: number; countBefore: number } {
+  const size = record.kind === 'e1rm' ? formatEstimate : formatWeight;
+  const weights = record.kind !== 'reps';
+  return {
+    kind: record.kind,
+    weight: weights ? size(record.value, unit) : '',
+    reps: record.kind === 'weight' ? (record.reps ?? 0) : 0,
+    previous: weights ? size(record.previous, unit) : '',
+    count: weights ? 0 : record.value,
+    countBefore: weights ? 0 : record.previous,
+  };
 }
 
 const RANK: Record<RecordKind, number> = { weight: 0, e1rm: 1, reps: 2 };

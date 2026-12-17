@@ -495,10 +495,7 @@ function FoodDiary({
         />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t('coach.nutrition.diary.dayTitle', {
-            today: day === today ? 'yes' : 'no',
-            title: dayTitle(day, fromDayKey(today)),
-          })}
+          accessibilityLabel={t('coach.nutrition.diary.dayTitle', { which: dayWhich(day, today), day })}
           onPress={() => setPicked(null)}
           style={styles.dayTitle}>
           <Text variant="headline">{dayTitle(day, fromDayKey(today))}</Text>
@@ -528,8 +525,9 @@ function FoodDiary({
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
                   accessibilityLabel={t('coach.nutrition.diary.daySpoken', {
+                    which: dayWhich(key, today),
+                    day: key,
                     logged: logged ? 'yes' : 'no',
-                    title: dayTitle(key, fromDayKey(today)),
                     kcal: Math.round(kcal),
                   })}
                   onPress={() => go(key)}
@@ -611,6 +609,15 @@ function FoodDiary({
 
 // The daily calories a plan may set.
 const KCAL = { min: 500, max: 10000 };
+
+// A diary day as the diary messages name it: today, yesterday and tomorrow in words (as dayTitle shows them), any
+// other day as its date. Both are day keys.
+function dayWhich(key: string, today: string): 'today' | 'yesterday' | 'tomorrow' | 'date' {
+  if (key === today) return 'today';
+  if (key === shiftDay(today, -1)) return 'yesterday';
+  if (key === shiftDay(today, 1)) return 'tomorrow';
+  return 'date';
+}
 
 // The name a meal left unnamed is saved with: the English "Meal 1", "Meal 2", which every app shows in the reader's
 // language (lib/food.ts mealName, design-worldwide 7.7).

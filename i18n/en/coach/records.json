@@ -345,9 +345,9 @@
     "fit": "button"
   },
   "stat.unknown": {
-    "text": "{state, select, loading {{label}: loading} failed {{label} couldn’t be loaded} other {{label} not shown yet}}",
-    "args": { "label": "text", "state": {"code": ["loading", "failed", "missing"]} },
-    "note": "What screen readers say for a number on a client's Overview that shows a dash because it isn't known. {label} is the words under the number (“Done”, “Last workout”). {state}: loading while it loads, failed when it couldn't be loaded, missing when this version of Voltrix can't show it yet.",
+    "text": "{state, select, loading {{which, select, done {{@coach.records.stat.done}} noShows {{@coach.records.stat.noShows}} lastWorkout {{@coach.records.stat.lastWorkout}} other {{@coach.records.stat.lastCheckIn}}}: loading} failed {{which, select, done {{@coach.records.stat.done}} noShows {{@coach.records.stat.noShows}} lastWorkout {{@coach.records.stat.lastWorkout}} other {{@coach.records.stat.lastCheckIn}}} couldn’t be loaded} other {{which, select, done {{@coach.records.stat.done}} noShows {{@coach.records.stat.noShows}} lastWorkout {{@coach.records.stat.lastWorkout}} other {{@coach.records.stat.lastCheckIn}}} not shown yet}}",
+    "args": { "which": {"code": ["done", "noShows", "lastWorkout", "lastCheckIn"]}, "state": {"code": ["loading", "failed", "missing"]} },
+    "note": "What screen readers say for a number on a client's Overview that shows a dash because it isn't known. {which} names the number by the words under it (“Done”, “No-shows”, “Last workout”, “Last check-in”). {state}: loading while it loads, failed when it couldn't be loaded, missing when this version of Voltrix can't show it yet.",
     "fit": "row"
   },
   "stat.done": {
@@ -559,7 +559,7 @@
     "fit": "header"
   },
   "next.spoken": {
-    "text": "{where, select, video {Next session: {start, date, long}, {times}, Video call} place {Next session: {start, date, long}, {times}, {place}} other {Next session: {start, date, long}, {times}}}",
+    "text": "{where, select, video {Next session: {start, date, long}, {times}, {@coach.records.next.videoCall}} place {Next session: {start, date, long}, {times}, {place}} other {Next session: {start, date, long}, {times}}}",
     "args": { "times": "text", "place": "text", "where": {"code": ["video", "place", "none"]} },
     "note": "What screen readers say for the card of a client's next session. {times} is its start and end, as the app writes them (“09:00–10:00”). {where}: video for a video call in Voltrix, place for a session at {place}, an address the trainer wrote, none when no place was written.",
     "fit": "row"
@@ -660,8 +660,8 @@
     "fit": "row"
   },
   "waiting.count": {
-    "text": "{count, plural, one {Reply to it} other {# check-ins to answer}}",
-    "note": "Under “Check-in waiting since …”: with one check-in waiting, an invitation to reply to it; with more, how many.",
+    "text": "{count, plural, =1 {Reply to it} one {# check-in to answer} other {# check-ins to answer}}",
+    "note": "Under “Check-in waiting since …”: with exactly one check-in waiting (=1), an invitation to reply to it; with more, how many ({count}).",
     "fit": "row"
   },
   "sessions.title": {
@@ -908,15 +908,15 @@
     "fit": "body"
   },
   "plan.weekTitle": {
-    "text": "{which, select, this {This week} other {{same, select, yes {{fromDay, number} – {to, date, dayMonthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}}}",
-    "args": { "which": {"code": ["this", "week"]}, "same": {"code": ["yes", "no"]} },
-    "note": "The heading of a week of a client's plan, between the arrows to the week before and after. {which} is this for the current week; else the week's first and last days, {from} to {to} (Monday to Sunday). When {same} is yes both are in the same month, so the first is written as its day of the month alone, {fromDay} (“12 – 18 Oct”).",
+    "text": "{which, select, this {This week} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "args": { "which": {"code": ["this", "week"]} },
+    "note": "The heading of a week of a client's plan, between the arrows to the week before and after. {which} is this for the current week; else the week's first and last days, {from} to {to} (Monday to Sunday), each with its month (“12 Oct – 18 Oct”).",
     "fit": "header"
   },
   "plan.weekNote": {
-    "text": "{which, select, this {{same, select, yes {{fromDay, number} – {to, date, dayMonthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}{progress, select, yes { · {done, number} of {planned, plural, one {# done} other {# done}}} other {}}} past {A past week} other {A week ahead}}",
-    "args": { "which": {"code": ["this", "past", "ahead"]}, "same": {"code": ["yes", "no"]}, "progress": {"code": ["yes", "no"]} },
-    "note": "Under the heading of a week of a client's plan. {which}: this for the current week, which shows its first and last days, {from} to {to} (with {same} and {fromDay} as in the heading) and, when {progress} is yes, how many of the week's {planned} workouts the client logged; past for a week before; ahead for a week after.",
+    "text": "{which, select, this {{from, date, dayMonthShort} – {to, date, dayMonthShort}{progress, select, yes { · {done, number} of {planned, plural, one {# done} other {# done}}} other {}}} past {A past week} other {A week ahead}}",
+    "args": { "which": {"code": ["this", "past", "ahead"]}, "progress": {"code": ["yes", "no"]} },
+    "note": "Under the heading of a week of a client's plan. {which}: this for the current week, which shows its first and last days, {from} to {to}, as in the heading, and, when {progress} is yes, how many of the week's {planned} workouts the client logged; past for a week before; ahead for a week after.",
     "fit": "row"
   },
   "plan.prevWeek": {
@@ -1308,13 +1308,13 @@
     "max": 12
   },
   "progress.measureSpoken": {
-    "text": "{measure, select, waist_cm {Waist} hips_cm {Hips} chest_cm {Chest} arm_cm {Arm} thigh_cm {Thigh} other {}} {value}{older, select, yes { on {lastDay, date, dayMonthShort}} other {}}{kind, select, none {} same {, No change since {firstDay, date, dayMonthShort}} other {, {change} since {firstDay, date, dayMonthShort}}}",
+    "text": "{measure, select, waist_cm {{@coach.records.progress.measure.waist}} hips_cm {{@coach.records.progress.measure.hips}} chest_cm {{@coach.records.progress.measure.chest}} arm_cm {{@coach.records.progress.measure.arm}} thigh_cm {{@coach.records.progress.measure.thigh}} other {}} {value}{older, select, yes { on {lastDay, date, dayMonthShort}} other {}}{kind, select, none {} same {, No change since {firstDay, date, dayMonthShort}} other {, {change} since {firstDay, date, dayMonthShort}}}",
     "args": { "value": "text", "change": "text", "measure": {"code": ["waist_cm", "hips_cm", "chest_cm", "arm_cm", "thigh_cm"]}, "older": {"code": ["yes", "no"]}, "kind": {"code": ["none", "same", "changed"]} },
     "note": "What screen readers say for a row of a client's measurements: the measurement ({measure}) and its latest value ({value}, with its unit). When {older} is yes it wasn't taken on the latest day, so its own day {lastDay} follows. Then by {kind}: none when it was logged once (nothing more), same when it didn't change, else {change}, the change with its sign and its unit (“−1.5 cm”, “+0.2 in”), since the first one on {firstDay}.",
     "fit": "long"
   },
   "progress.measureChart": {
-    "text": "{measure, select, waist_cm {Waist} hips_cm {Hips} chest_cm {Chest} arm_cm {Arm} thigh_cm {Thigh} other {}} {many, select, yes {from {from} to {to}} other {{to}}}",
+    "text": "{measure, select, waist_cm {{@coach.records.progress.measure.waist}} hips_cm {{@coach.records.progress.measure.hips}} chest_cm {{@coach.records.progress.measure.chest}} arm_cm {{@coach.records.progress.measure.arm}} thigh_cm {{@coach.records.progress.measure.thigh}} other {}} {many, select, yes {from {from} to {to}} other {{to}}}",
     "args": { "from": "text", "to": "text", "measure": {"code": ["waist_cm", "hips_cm", "chest_cm", "arm_cm", "thigh_cm"]}, "many": {"code": ["yes", "no"]} },
     "note": "What screen readers say for the chart of one measurement ({measure}). When {many} is yes there is more than one: from the first ({from}) to the latest ({to}); else only {to}. The values are written with their unit (“82.5 cm”, “32.5 in”).",
     "fit": "long"
@@ -1613,23 +1613,6 @@
     "note": "What screen readers say for “Show more” under a client's weekly check-ins.",
     "fit": "row"
   },
-  "record.weight": {
-    "text": "Heaviest: {weight}{reps, plural, =0 {} one { × #} other { × #}} (was {previous})",
-    "args": { "weight": "text", "previous": "text" },
-    "note": "A client's new personal best on an exercise: the heaviest weight they lifted ({weight}, with its unit), with how many times they lifted it ({reps}; nothing when it isn't known), and their best before ({previous}).",
-    "fit": "row"
-  },
-  "record.e1rm": {
-    "text": "Best one-rep max (estimated): {estimate} (was {previous})",
-    "args": { "estimate": "text", "previous": "text" },
-    "note": "A client's new personal best on an exercise: the most they could likely lift once, worked out from their sets ({estimate}, with its unit), and their best before ({previous}).",
-    "fit": "row"
-  },
-  "record.reps": {
-    "text": "Most reps: {reps, number} (was {previous, number})",
-    "note": "A client's new personal best on an exercise done without weights: the most times in a row ({reps}), and their best before ({previous}).",
-    "fit": "row"
-  },
   "log.title": {
     "text": "Workout log",
     "note": "The heading of the workouts a client logged in Voltrix, on the client's Progress tab.",
@@ -1669,15 +1652,15 @@
     "fit": "header"
   },
   "log.recordLine": {
-    "text": "{exercise} · {record}",
-    "args": { "exercise": "text", "record": "text" },
-    "note": "A row under “New bests”: the exercise ({exercise}, as named in the client's log) and the new best ({record}, a phrase like “Heaviest: 65 kg × 6 (was 62.5 kg)”).",
+    "text": "{exercise} · {kind, select, weight {Heaviest: {weight}{reps, plural, =0 {} one { × #} other { × #}} (was {previous})} e1rm {Best one-rep max (estimated): {weight} (was {previous})} other {Most reps: {count, number} (was {countBefore, number})}}",
+    "args": { "exercise": "text", "kind": {"code": ["weight", "e1rm", "reps"]}, "weight": "text", "previous": "text" },
+    "note": "A row under “New bests”: the exercise ({exercise}, as named in the client's log) and the new best, like “Heaviest: 65 kg × 6 (was 62.5 kg)”. {kind} is the kind of best: weight, the heaviest weight lifted ({weight}, with its unit), with how many times it was lifted ({reps}; nothing when it isn't known), and the best before ({previous}); e1rm, the most the client could likely lift once, worked out from their sets ({weight}, with its unit; {previous} the best before); reps, for an exercise done without weights, the most times in a row ({count}) and the best before ({countBefore}).",
     "fit": "row"
   },
   "log.recordSpoken": {
-    "text": "{exercise}, {record}, {day, date, dayMonthShort}",
-    "args": { "exercise": "text", "record": "text" },
-    "note": "What screen readers say for a row under “New bests”: the exercise ({exercise}), the new best ({record}, a phrase like “Heaviest: 65 kg × 6 (was 62.5 kg)”) and the day of the workout ({day}).",
+    "text": "{exercise}, {kind, select, weight {Heaviest: {weight}{reps, plural, =0 {} one { × #} other { × #}} (was {previous})} e1rm {Best one-rep max (estimated): {weight} (was {previous})} other {Most reps: {count, number} (was {countBefore, number})}}, {day, date, dayMonthShort}",
+    "args": { "exercise": "text", "kind": {"code": ["weight", "e1rm", "reps"]}, "weight": "text", "previous": "text" },
+    "note": "What screen readers say for a row under “New bests”: the exercise ({exercise}), the new best as in the row, and the day of the workout ({day}). {kind} is the kind of best: weight, the heaviest weight lifted ({weight}, with its unit), with how many times it was lifted ({reps}; nothing when it isn't known), and the best before ({previous}); e1rm, the most the client could likely lift once, worked out from their sets ({weight}, with its unit; {previous} the best before); reps, for an exercise done without weights, the most times in a row ({count}) and the best before ({countBefore}).",
     "fit": "row"
   },
   "log.personalBests": {
@@ -1810,28 +1793,11 @@
     "note": "A habit a client logs: how long they slept. The title of its row of bars.",
     "fit": "row"
   },
-  "habits.waterSpoken": {
-    "text": "{unit, select, oz {{amount, plural, one {# ounce} other {# ounces}}} ml {{amount, plural, one {# millilitre} other {# millilitres}}} other {{amount, plural, one {# litre} other {# litres}}}}",
-    "args": { "unit": {"code": ["oz", "ml", "l"]} },
-    "note": "An amount of water as screen readers say it, in whole US fluid ounces, whole millilitres or litres as {unit} says (the trainer's units; litres from 1,000 ml, with one decimal).",
-    "fit": "row"
-  },
-  "habits.stepsSpoken": {
-    "text": "{steps, plural, one {# step} other {# steps}}",
-    "note": "A number of steps as screen readers say it (a client's average a day).",
-    "fit": "row"
-  },
-  "habits.sleepSpoken": {
-    "text": "{shape, select, minutes {{minutes, plural, one {# minute} other {# minutes}}} hours {{hours, plural, one {# hour} other {# hours}}} other {{hours, plural, one {# hour} other {# hours}} {minutes, plural, one {# minute} other {# minutes}}}}",
-    "args": { "shape": {"code": ["minutes", "hours", "both"]} },
-    "note": "How long a client slept, as screen readers say it: by {shape}, minutes alone under an hour, whole hours, or hours and minutes; {hours} and {minutes} are the counts.",
-    "fit": "row"
-  },
   "habits.rowSpoken": {
-    "text": "{habit, select, water {Water} steps {Steps} other {Sleep}}, last {days, plural, one {day} other {# days}}: on target {hit, number} of {days, plural, one {# day} other {# days}}, {logged, select, yes {average {average}} other {nothing logged}}",
-    "args": { "average": "text", "habit": {"code": ["water", "steps", "sleep"]}, "logged": {"code": ["yes", "no"]} },
-    "note": "What screen readers say for a row of a client's habits ({habit}) over the last {days} days (7): on how many of them ({hit}) the client reached their own target, and, when {logged} is yes, their average a day ({average}, an amount said in words, like “2.1 litres”), else that nothing was logged.",
-    "fit": "long"
+    "text": "{habit, select, water {{@coach.records.habits.water}} steps {{@coach.records.habits.steps}} other {{@coach.records.habits.sleep}}}, last {days, plural, one {day} other {# days}}: on target {hit, number} of {days, plural, one {# day} other {# days}}, {logged, select, yes {average {habit, select, water {{unit, select, oz {{amount, plural, one {# ounce} other {# ounces}}} ml {{amount, plural, one {# millilitre} other {# millilitres}}} other {{amount, plural, one {# litre} other {# litres}}}}} steps {{steps, plural, one {# step} other {# steps}}} other {{shape, select, minutes {{minutes, plural, one {# minute} other {# minutes}}} hours {{hours, plural, one {# hour} other {# hours}}} other {{hours, plural, one {# hour} other {# hours}} {minutes, plural, one {# minute} other {# minutes}}}}}}} other {nothing logged}}",
+    "args": { "habit": {"code": ["water", "steps", "sleep"]}, "logged": {"code": ["yes", "no"]}, "unit": {"code": ["oz", "ml", "l"]}, "shape": {"code": ["minutes", "hours", "both"]} },
+    "note": "What screen readers say for a row of a client's habits ({habit}) over the last {days} days (7): on how many of them ({hit}) the client reached their own target, and, when {logged} is yes, their average a day, said in words; else that nothing was logged. The average: for water, {amount} in whole US fluid ounces, whole millilitres or litres as {unit} says (the trainer's units; litres from 1,000 ml, with one decimal); for steps, {steps}; for sleep, by {shape}, minutes alone under an hour, whole hours, or hours and minutes, with {hours} and {minutes} the counts.",
+    "fit": "row"
   },
   "habits.onTarget": {
     "text": "On target {hit, number} of {days, plural, one {# day} other {# days}}",

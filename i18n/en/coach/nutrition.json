@@ -90,8 +90,8 @@
     "fit": "row"
   },
   "plan.emptyMeals": {
-    "text": "{count, plural, one {The meal with nothing in “{@coach.nutrition.plan.whatToEat}” won’t be saved.} other {Meals with nothing in “{@coach.nutrition.plan.whatToEat}” won’t be saved.}}",
-    "note": "Under the nutrition plan editor when {count} meals have nothing written in “What to eat”: they are left out of the plan.",
+    "text": "{count, plural, =1 {The meal with nothing in “{@coach.nutrition.plan.whatToEat}” won’t be saved.} one {Meals with nothing in “{@coach.nutrition.plan.whatToEat}” won’t be saved.} other {Meals with nothing in “{@coach.nutrition.plan.whatToEat}” won’t be saved.}}",
+    "note": "Under the nutrition plan editor when {count} meals have nothing written in “What to eat”: they are left out of the plan. The =1 branch is for exactly one meal.",
     "fit": "body"
   },
   "plan.wholeNumbers": {
@@ -213,9 +213,9 @@
     "fit": "row"
   },
   "diary.dayTitle": {
-    "text": "{today, select, yes {Today} other {{title}. Go to today}}",
-    "args": { "today": {"code": ["yes", "no"]}, "title": "text" },
-    "note": "What screen readers say for the day shown in a client's food diary, between the arrows. {today} is yes on today's date; else {title} is the day as it shows (Yesterday, or the day and month), and a tap goes back to today.",
+    "text": "{which, select, today {{@format.app.day.today}} yesterday {{@format.app.day.yesterday}. Go to today} tomorrow {{@format.app.day.tomorrow}. Go to today} other {{day, date, long}. Go to today}}",
+    "args": { "which": {"code": ["today", "yesterday", "tomorrow", "date"]} },
+    "note": "What screen readers say for the day shown in a client's food diary, between the arrows. {which} is today on today's date; yesterday or tomorrow on those days; else date, and {day} is the date. On any day but today, a tap goes back to today.",
     "fit": "row"
   },
   "diary.loadFailed": {
@@ -224,9 +224,9 @@
     "fit": "body"
   },
   "diary.daySpoken": {
-    "text": "{logged, select, yes {{title}: {kcal, number}\u00a0kcal} other {{title}: nothing logged}}",
-    "args": { "logged": {"code": ["yes", "no"]}, "title": "text" },
-    "note": "What screen readers say for a day of the week strip in a client's food diary: {title} is the day (Today, Yesterday, or the day and month), then the calories the client logged that day ({kcal}), or nothing logged when {logged} is no.",
+    "text": "{which, select, today {{@format.app.day.today}} yesterday {{@format.app.day.yesterday}} tomorrow {{@format.app.day.tomorrow}} other {{day, date, long}}}: {logged, select, yes {{kcal, number}\u00a0kcal} other {nothing logged}}",
+    "args": { "which": {"code": ["today", "yesterday", "tomorrow", "date"]}, "logged": {"code": ["yes", "no"]} },
+    "note": "What screen readers say for a day of the week strip in a client's food diary: the day ({which}: today, yesterday or tomorrow, else date, and {day} is the date), then the calories the client logged that day ({kcal}), or nothing logged when {logged} is no.",
     "fit": "row"
   },
   "diary.empty": {

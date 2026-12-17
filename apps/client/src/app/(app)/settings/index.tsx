@@ -13,12 +13,14 @@ import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import type { CalendarLink } from '@/lib/calendar-link';
 import type { HealthForm } from '@/lib/health';
+import { withHealthRow } from '@/lib/health/settings-row';
 import { loadMyForm } from '@/lib/my-health';
 import { useNotices } from '@/lib/notices';
 import { usePushStatus } from '@/lib/push';
 import { callRpc } from '@/lib/rpc';
 import { useSettings } from '@/lib/settings';
 import {
+  SETTINGS_ROWS,
   settingsLayout,
   subtitleOf,
   useRowState,
@@ -160,7 +162,7 @@ export default function Settings() {
   // can share a name with a block or a part.
   return (
     <SettingsPage>
-      {settingsLayout(ctx).map((item) =>
+      {settingsLayout(ctx, withHealthRow(SETTINGS_ROWS)).map((item) =>
         item.kind === 'block' ? (
           <Fragment key={`block:${item.id}`}>{blocks[item.id]}</Fragment>
         ) : item.kind === 'part' ? (

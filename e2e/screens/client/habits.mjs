@@ -1,8 +1,8 @@
 // The Habits screen of Voltrix and its step counter (PLAN H1), beside routes.mjs's `habits`: the screen as it was
 // before the step counter (a day with values, an empty day, the targets, steps and sleep sheets), the Steps card in
 // each of its shapes with Health Connect (the offer, Health Connect to get, counting with a fresh or a three-hour-old
-// count, a day corrected by hand, a read that failed), the consent sheet, and Settings › Health connected, not
-// connected and on a phone without Health Connect. The rows and the phone's answers are
+// count, a day corrected by hand, a read that failed, Health Connect gone since), the consent sheet, and Settings ›
+// Health connected, not connected, refused, on a phone without Health Connect and with Health Connect gone since. The rows and the phone's answers are
 // e2e/fixtures/client-habits.mjs. The steps find what they press by the test id the app gives it, or, on a build
 // from before H1, by its English words (the English diff opens these states on that build too).
 import { people } from '../../fixtures/base.mjs';
@@ -78,6 +78,12 @@ export default [
     name: 'habits-steps-failed',
     storage: counting({ read: 'fail', lastError: 'read' }),
   }),
+  // (d) Counting, and Health Connect is gone from the phone (or needs an update): the numbers stay, with "Get Health
+  // Connect" in place of Try again, which could not succeed.
+  habits({
+    name: 'habits-steps-gone',
+    storage: counting({ status: 'update', lastError: 'missing' }),
+  }),
   // The consent sheet, before Health Connect's own screen.
   habits({
     name: 'habits-steps-consent',
@@ -98,6 +104,20 @@ export default [
   health({ name: 'habits-settings-health', storage: counting({ read: 'wait' }) }),
   health({ name: 'habits-settings-health-off', storage: healthPhone() }),
   health({ name: 'habits-settings-health-missing', storage: healthPhone({ status: 'update' }) }),
+  // Counting, and Health Connect is gone from the phone since: the problem, with "Get Health Connect".
+  health({
+    name: 'habits-settings-health-gone',
+    storage: counting({ status: 'update', lastError: 'missing', read: 'wait' }),
+  }),
+  // A refusal on Health Connect's screen, started from Settings › Health: where to allow it later.
+  health({
+    name: 'habits-settings-health-refused',
+    storage: healthPhone(),
+    act: async (page) => {
+      await press(page, 'health-connect', 'Count my steps automatically');
+      await press(page, 'health-consent-agree', 'Agree and continue');
+    },
+  }),
   // Settings, with its Health row under the Health form.
   {
     name: 'habits-settings-row',

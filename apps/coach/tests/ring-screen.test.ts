@@ -29,10 +29,17 @@ test('a call whose screen is open already is recognised by its id and never open
   assert.equal(ringStep(CALL, { ...free, rang: true, onScreen: CALL }), 'nothing');
 });
 
-test("another call's screen is open: this one waits for the phone to be free", () => {
+test("another call has started: this one waits for the phone to be free", () => {
   assert.equal(ringStep(CALL, { ...free, current: OTHER }), 'defer');
-  assert.equal(ringStep(CALL, { ...free, onScreen: OTHER }), 'defer');
   assert.equal(ringStep(CALL, { ...free, current: OTHER, onScreen: OTHER }), 'defer');
+});
+
+test("another call's screen only in the route does not hold a call back", () => {
+  // Opened by its address and not started: nothing would say the phone is free, so the call opens now.
+  assert.equal(ringStep(CALL, { ...free, onScreen: OTHER }), 'open');
+  // onFree: the other call ended (current is null) while its screen still closes. The deferred call opens.
+  assert.notEqual(ringStep(CALL, { ...free, current: null, onScreen: OTHER }), 'defer');
+  assert.equal(ringStep(CALL, { ...free, current: null, onScreen: OTHER }), 'open');
 });
 
 test('behind the Face ID or fingerprint lock only the ringtone plays, once', () => {

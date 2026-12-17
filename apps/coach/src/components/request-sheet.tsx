@@ -19,24 +19,13 @@ import { answeredOne, answerTime, askedAge, isBusy, isSettled, type TimeRequest 
 import { addFailure } from '@/lib/save-error';
 import { HOME_ZONE, zonedParts } from '@/lib/zones';
 
-// Refusals that mean the request isn't waiting any more: the buttons turn off. The sheet itself compares the
-// refusal's key (isSettled in lib/requests.ts, design-worldwide 7.9); this English list stays for the file that
-// still compares the sentence (components/person-sheet.tsx; rule 6) and for an opener that passes only the words.
-export const SETTLED = [
-  'The client withdrew this request.', // i18n-ignore: English kept for the file that compares it (rule 6); isSettled compares keys
-  'This request has expired: its time has passed.', // i18n-ignore: English kept for the file that compares it (rule 6); isSettled compares keys
-  'You’ve answered this request already.', // i18n-ignore: English kept for the file that compares it (rule 6); isSettled compares keys
-  'This request is no longer available.', // i18n-ignore: English kept for the file that compares it (rule 6); isSettled compares keys
-  'This client is archived. Restore them first.', // i18n-ignore: English kept for the file that compares it (rule 6); isSettled compares keys
-];
-
 // What an Approve tapped elsewhere (on a row) answered, for the sheet to open with: the time filled
-// since, or the refusal's sentence, and whether that refusal settled the request (isSettled).
+// since, or the refusal's sentence, and whether that refusal settled the request (isSettled in lib/requests.ts
+// compares the refusal's key, design-worldwide 7.9; the opener always says so with the sentence).
 export type RequestOpening = { busy?: boolean; error?: string | null; settled?: boolean };
 
 function settledOpening(opening: RequestOpening | null | undefined): boolean {
-  if (!opening?.error) return false;
-  return opening.settled ?? SETTLED.includes(opening.error);
+  return !!opening?.error && !!opening.settled;
 }
 
 // A client asking for a time: the day and time, their note, Approve or Decline, or message them.

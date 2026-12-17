@@ -41,7 +41,9 @@ export function ringStep(id: string, s: RingState): RingStep {
   }
   if (s.rang) return 'nothing';
   if (s.onScreen === id || s.current === id) return 'onScreen';
-  // Another call's screen is open (by its address, or started): this one opens once the phone is free.
-  if (s.current || s.onScreen) return 'defer';
+  // Another call has started: this one opens once the phone is free (lib/calls says so, and ring() runs again).
+  // Only a started call holds it back: a screen that is only in the route (opened by its address, or closing after
+  // its call ended) never says the phone is free, so a call deferred for it would never open.
+  if (s.current) return 'defer';
   return 'open';
 }

@@ -1,0 +1,353 @@
+[
+  {
+    "app": "client",
+    "screen": "habits-steps-offer",
+    "key": "client.health.card.connect",
+    "before": "4 210 / 8 000",
+    "after": "4 210 / 8 000\nCount my steps automatically\nReads your daily step total from Health Connect",
+    "why": "New (PLAN H1 decision 6a): on an Android phone with Health Connect, the Steps card offers to count the steps automatically, with a one-line note. The web and the iPhone keep the card as it was.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-offer",
+    "key": "client.health.card.connect",
+    "before": "- text:  Steps 4 210 / 8 000",
+    "after": "- text:  Steps 4 210 / 8 000\n- button \"Count my steps automatically\"\n- text: Reads your daily step total from Health Connect",
+    "why": "New (PLAN H1 decision 6a): on an Android phone with Health Connect, the Steps card offers to count the steps automatically, with a one-line note. The web and the iPhone keep the card as it was. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-offer",
+    "key": "client.health.card.connect",
+    "before": "",
+    "after": "",
+    "why": "New (PLAN H1 decision 6a): on an Android phone with Health Connect, the Steps card offers to count the steps automatically, with a one-line note. The web and the iPhone keep the card as it was. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-get-health-connect",
+    "key": "client.health.card.getHealthConnect",
+    "before": "4 210 / 8 000",
+    "after": "4 210 / 8 000\nGet Health Connect\nHealth Connect is Android’s app for your health data. Voltrix reads your steps from it.",
+    "why": "New (PLAN H1 decision 6b): when Health Connect needs installing or updating, the Steps card offers to get it, with a note that it is Android’s health app.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-get-health-connect",
+    "key": "client.health.card.getHealthConnect",
+    "before": "- text:  Steps 4 210 / 8 000",
+    "after": "- text:  Steps 4 210 / 8 000\n- button \"Get Health Connect\"\n- text: Health Connect is Android’s app for your health data. Voltrix reads your steps from it.",
+    "why": "New (PLAN H1 decision 6b): when Health Connect needs installing or updating, the Steps card offers to get it, with a note that it is Android’s health app. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-get-health-connect",
+    "key": "client.health.card.getHealthConnect",
+    "before": "",
+    "after": "",
+    "why": "New (PLAN H1 decision 6b): when Health Connect needs installing or updating, the Steps card offers to get it, with a note that it is Android’s health app. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-connected",
+    "key": "client.health.card.fromPhone",
+    "before": "Steps\n4 210 / 8 000\n+1 000\nSet steps\n\nSleep\nLast night\n7 h 5 min / 8 h\nSet sleep\nLAST 7 DAYS\nWater\nAvg 1.7 L\nT\nW\nT\n\nF\nS\nS\nM\nSteps\nAvg 8 000",
+    "after": "Steps\nFrom your phone, updated just now\n6 420 / 8 000\nCorrect today’s steps\n\nSleep\nLast night\n7 h 5 min / 8 h\nSet sleep\nLAST 7 DAYS\nWater\nAvg 1.7 L\nT\nW\nT\n\nF\nS\nS\nM\nSteps\nAvg 8 400",
+    "why": "New (PLAN H1 decision 6c): while the phone counts the steps, the card shows the phone’s count with when it was read; the quick-add button goes and “Set steps” becomes “Correct today’s steps”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-connected",
+    "key": "client.health.card.fromPhone",
+    "before": "- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps 4 210 / 8 000\n- button \"Add 1 000 steps\": +1 000\n- button \"Set steps\"\n- text:  Sleep Last night 7 h 5 min / 8 h\n- button \"Set sleep\"\n- heading \"Last 7 days\" [level=1]\n- text: Water Avg 1.7 L T W T  F S S M Steps Avg 8 000  T W T  F S  S M Sleep Avg 7 h 30 min T W T  F  S S M",
+    "after": "- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps From your phone, updated just now 6 420 / 8 000\n- button \"Correct today’s steps\"\n- text:  Sleep Last night 7 h 5 min / 8 h\n- button \"Set sleep\"\n- heading \"Last 7 days\" [level=1]\n- text: Water Avg 1.7 L T W T  F S S M Steps Avg 8 400  T W T  F S  S M Sleep Avg 7 h 30 min T W T  F  S S M",
+    "why": "New (PLAN H1 decision 6c): while the phone counts the steps, the card shows the phone’s count with when it was read; the quick-add button goes and “Set steps” becomes “Correct today’s steps”. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-connected",
+    "key": "client.health.card.fromPhone",
+    "before": "",
+    "after": "",
+    "why": "New (PLAN H1 decision 6c): while the phone counts the steps, the card shows the phone’s count with when it was read; the quick-add button goes and “Set steps” becomes “Correct today’s steps”. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-stale",
+    "key": "client.health.card.fromPhone",
+    "before": "Steps\n4 210 / 8 000\n+1 000\nSet steps",
+    "after": "Steps\nFrom your phone, updated 3 hours ago\n4 210 / 8 000\nCorrect today’s steps",
+    "why": "New (PLAN H1 decision 6c): the phone’s count three hours old, while the next read runs.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-stale",
+    "key": "client.health.card.fromPhone",
+    "before": "- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps 4 210 / 8 000\n- button \"Add 1 000 steps\": +1 000\n- button \"Set steps\"",
+    "after": "- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps From your phone, updated 3 hours ago 4 210 / 8 000\n- button \"Correct today’s steps\"",
+    "why": "New (PLAN H1 decision 6c): the phone’s count three hours old, while the next read runs. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-stale",
+    "key": "client.health.card.fromPhone",
+    "before": "",
+    "after": "",
+    "why": "New (PLAN H1 decision 6c): the phone’s count three hours old, while the next read runs. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-corrected",
+    "key": "client.health.card.setByYou",
+    "before": "Steps\n5 200 / 8 000\n+1 000\nSet steps",
+    "after": "Steps\nSet by you\n5 200 / 8 000\nUse my phone’s count\nCorrect today’s steps",
+    "why": "New (PLAN H1 decision 6c): a day corrected by hand says “Set by you” and offers “Use my phone’s count”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-corrected",
+    "key": "client.health.card.setByYou",
+    "before": "- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps 5 200 / 8 000\n- button \"Add 1 000 steps\": +1 000\n- button \"Set steps\"",
+    "after": "- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps Set by you 5 200 / 8 000\n- button \"Use my phone’s count\"\n- button \"Correct today’s steps\"",
+    "why": "New (PLAN H1 decision 6c): a day corrected by hand says “Set by you” and offers “Use my phone’s count”. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-corrected",
+    "key": "client.health.card.setByYou",
+    "before": "",
+    "after": "",
+    "why": "New (PLAN H1 decision 6c): a day corrected by hand says “Set by you” and offers “Use my phone’s count”. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-failed",
+    "key": "client.health.card.failed",
+    "before": "Steps\n4 210 / 8 000\n+1 000\nSet steps",
+    "after": "Steps\nCould not read your steps, last update 3 hours ago\n4 210 / 8 000\nTry again\nCorrect today’s steps",
+    "why": "New (PLAN H1 decision 6d): the last read failed; the last numbers stay, with when they were read and “Try again”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-failed",
+    "key": "client.health.card.failed",
+    "before": "- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps 4 210 / 8 000\n- button \"Add 1 000 steps\": +1 000\n- button \"Set steps\"",
+    "after": "- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps Could not read your steps, last update 3 hours ago 4 210 / 8 000\n- button \"Try again\"\n- button \"Correct today’s steps\"",
+    "why": "New (PLAN H1 decision 6d): the last read failed; the last numbers stay, with when they were read and “Try again”. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-failed",
+    "key": "client.health.card.failed",
+    "before": "",
+    "after": "",
+    "why": "New (PLAN H1 decision 6d): the last read failed; the last numbers stay, with when they were read and “Try again”. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-consent",
+    "key": "client.health.consent.title",
+    "before": "4 210 / 8 000\n+1 000\nSet steps\n\nSleep\nLast night\n7 h 5 min / 8 h\nSet sleep\nLAST 7 DAYS\nWater\nAvg 1.7 L\nT\nW\nT\n\nF\nS\nS\nM\nSteps\nAvg 8 000\n\nT\nW\nT\n\nF\nS\n\nS\nM\nSleep\nAvg 7 h 30 min\nT\nW\nT\n\nF\n\nS\nS\nM\n\nTargets\nYour trainers can see this.",
+    "after": "4 210 / 8 000\nCount my steps automatically\nReads your daily step total from Health Connect\n+1 000\nSet steps\n\nSleep\nLast night\n7 h 5 min / 8 h\nSet sleep\nLAST 7 DAYS\nWater\nAvg 1.7 L\nT\nW\nT\n\nF\nS\nS\nM\nSteps\nAvg 8 000\n\nT\nW\nT\n\nF\nS\n\nS\nM\nSleep\nAvg 7 h 30 min\nT\nW\nT\n\nF\n\nS\nS\nM\n\nTargets\nYour trainers can see this.\nCOUNT YOUR STEPS AUTOMATICALLY\n\nVoltrix reads your daily step total from Health Connect.\n\nYou and the trainers you are linked to see it with your other habits.\n\nIt is stored on Voltrix’s servers, and you can stop any time in Settings > Health.\nAgree and continue\nNot now",
+    "why": "New (PLAN H1 decision 6): the consent sheet before Health Connect’s permission screen: what is read, who sees it, where it is kept and how to stop.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-consent",
+    "key": "client.health.consent.title",
+    "before": "- text:  Steps 4 210 / 8 000\n- button \"Add 1 000 steps\": +1 000\n- button \"Set steps\"\n- text:  Sleep Last night 7 h 5 min / 8 h\n- button \"Set sleep\"\n- heading \"Last 7 days\" [level=1]\n- text: Water Avg 1.7 L T W T  F S S M Steps Avg 8 000  T W T  F S  S M Sleep Avg 7 h 30 min T W T  F  S S M\n- button \" Targets\"\n- text: Your trainers can see this.",
+    "after": "- text:  Steps 4 210 / 8 000\n- button \"Count my steps automatically\"\n- text: Reads your daily step total from Health Connect\n- button \"Add 1 000 steps\": +1 000\n- button \"Set steps\"\n- text:  Sleep Last night 7 h 5 min / 8 h\n- button \"Set sleep\"\n- heading \"Last 7 days\" [level=1]\n- text: Water Avg 1.7 L T W T  F S S M Steps Avg 8 000  T W T  F S  S M Sleep Avg 7 h 30 min T W T  F  S S M\n- button \" Targets\"\n- text: Your trainers can see this.\n- dialog:\n  - button \"Close\"\n  - heading \"Count your steps automatically\" [level=1]\n  - text:  Voltrix reads your daily step total from Health Connect.  You and the trainers you are linked to see it with your other habits.  It is stored on Voltrix’s servers, and you can stop any time in Settings > Health.\n  - button \"Agree and continue\"\n  - button \"Not now\"",
+    "why": "New (PLAN H1 decision 6): the consent sheet before Health Connect’s permission screen: what is read, who sees it, where it is kept and how to stop. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-consent",
+    "key": "client.health.consent.title",
+    "before": "",
+    "after": "",
+    "why": "New (PLAN H1 decision 6): the consent sheet before Health Connect’s permission screen: what is read, who sees it, where it is kept and how to stop. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-refused",
+    "key": "client.health.card.refused",
+    "before": "4 210 / 8 000",
+    "after": "4 210 / 8 000\nCount my steps automatically\nYou can allow it later in Settings > Health",
+    "why": "New (PLAN H1 decision 6): after a no on Health Connect’s screen, the offer says where to allow it later.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-refused",
+    "key": "client.health.card.refused",
+    "before": "- text:  Steps 4 210 / 8 000",
+    "after": "- text:  Steps 4 210 / 8 000\n- button \"Count my steps automatically\"\n- text: You can allow it later in Settings > Health",
+    "why": "New (PLAN H1 decision 6): after a no on Health Connect’s screen, the offer says where to allow it later. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-refused",
+    "key": "client.health.card.refused",
+    "before": "",
+    "after": "",
+    "why": "New (PLAN H1 decision 6): after a no on Health Connect’s screen, the offer says where to allow it later. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health",
+    "key": "client.health.page.title",
+    "before": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "after": "Health\n\nCounting your steps\n\nSource\nHealth Connect\n\nLast sync\n3 hours ago\n\nSync now\n\nOpen Health Connect\n\n\nStop counting automatically\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "why": "New page (PLAN H1 decision 7): Settings › Health while the phone counts the steps. The base build has no such route and shows its not-found page.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health",
+    "key": "client.health.page.title",
+    "before": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\"",
+    "after": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text:  Counting your steps  Source Health Connect  Last sync 3 hours ago\n- button \" Sync now\"\n- button \" Open Health Connect \"\n- button \" Stop counting automatically\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \"",
+    "why": "New page (PLAN H1 decision 7): Settings › Health while the phone counts the steps. The base build has no such route and shows its not-found page. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health",
+    "key": "client.health.page.title",
+    "before": "",
+    "after": "",
+    "why": "New page (PLAN H1 decision 7): Settings › Health while the phone counts the steps. The base build has no such route and shows its not-found page. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-off",
+    "key": "client.health.page.statusOff",
+    "before": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "after": "Health\n\nNot connected\nVoltrix can read your daily step total from Health Connect, so your steps fill in by themselves.\nCount my steps automatically\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "why": "New page (PLAN H1 decision 7): Settings › Health before the phone counts the steps. The base build shows its not-found page.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-off",
+    "key": "client.health.page.statusOff",
+    "before": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\"",
+    "after": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text:  Not connected Voltrix can read your daily step total from Health Connect, so your steps fill in by themselves.\n- button \"Count my steps automatically\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \"",
+    "why": "New page (PLAN H1 decision 7): Settings › Health before the phone counts the steps. The base build shows its not-found page. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-off",
+    "key": "client.health.page.statusOff",
+    "before": "",
+    "after": "",
+    "why": "New page (PLAN H1 decision 7): Settings › Health before the phone counts the steps. The base build shows its not-found page. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-missing",
+    "key": "client.health.page.missing",
+    "before": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "after": "Health\nCounting your steps needs Android 9 or later with the Health Connect app.\nGet Health Connect\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "why": "New page (PLAN H1 decision 7): Settings › Health on an Android phone without Health Connect. The base build shows its not-found page.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-missing",
+    "key": "client.health.page.missing",
+    "before": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\"",
+    "after": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text: Counting your steps needs Android 9 or later with the Health Connect app.\n- button \"Get Health Connect\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \"",
+    "why": "New page (PLAN H1 decision 7): Settings › Health on an Android phone without Health Connect. The base build shows its not-found page. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-missing",
+    "key": "client.health.page.missing",
+    "before": "",
+    "after": "",
+    "why": "New page (PLAN H1 decision 7): Settings › Health on an Android phone without Health Connect. The base build shows its not-found page. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-row",
+    "key": "client.health.row.title",
+    "before": "Settings\nSN\nSipho Ndlovu\nsipho@example.com\n\nMY TRAINERS\nTM\nThandi Mokoena\nThandi Fitness\n\nJV\nJohan van Wyk\nJohan Strength\n\n\nJoin a trainer with a code\nEnter the code from your trainer’s message\n\n\nHealth form\nNot filled in\n\n\nCalendar link\nOff\n\n\nNotifications\nReminders ⁨30 min⁩ before sessions\n\n\nMessages from Voltrix\nAbout your account, from Voltrix\n\n\nUnits and formats\nKilograms · Centimetres\n\n\nLanguage\nEnglish\n\n\nAppearance\nLight · Voltrix orange\n\n\nPrivacy\nBlocked people and who sees what you share\n\n\nAccount and password\nsipho@example.com\n\n\nHelp\nTerms, privacy and app version\n\n\nSign out\n\nDelete account",
+    "after": "Settings\nSN\nSipho Ndlovu\nsipho@example.com\n\nMY TRAINERS\nTM\nThandi Mokoena\nThandi Fitness\n\nJV\nJohan van Wyk\nJohan Strength\n\n\nJoin a trainer with a code\nEnter the code from your trainer’s message\n\n\nHealth form\nNot filled in\n\n\nHealth\nSteps from your phone\n\n\nCalendar link\nOff\n\n\nNotifications\nReminders ⁨30 min⁩ before sessions\n\n\nMessages from Voltrix\nAbout your account, from Voltrix\n\n\nUnits and formats\nKilograms · Centimetres\n\n\nLanguage\nEnglish\n\n\nAppearance\nLight · Voltrix orange\n\n\nPrivacy\nBlocked people and who sees what you share\n\n\nAccount and password\nsipho@example.com\n\n\nHelp\nTerms, privacy and app version\n\n\nSign out\n\nDelete account",
+    "why": "New row (PLAN H1 decision 7): Settings’ Health row under the Health form, on a phone where Health Connect can be.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-row",
+    "key": "client.health.row.title",
+    "before": "- button \" Health form Not filled in \"",
+    "after": "- button \" Health form Not filled in \"\n- button \" Health Steps from your phone \"",
+    "why": "New row (PLAN H1 decision 7): Settings’ Health row under the Health form, on a phone where Health Connect can be. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-row",
+    "key": "client.health.row.title",
+    "before": "",
+    "after": "",
+    "why": "New row (PLAN H1 decision 7): Settings’ Health row under the Health form, on a phone where Health Connect can be. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-stop",
+    "key": "client.health.stop.title",
+    "before": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "after": "Health\n\nCounting your steps\n\nSource\nHealth Connect\n\nLast sync\n3 hours ago\n\nSync now\n\nOpen Health Connect\n\n\nStop counting automatically\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n\nSTOP COUNTING YOUR STEPS?\nVoltrix stops reading your steps from Health Connect. The steps already saved stay, and you can type new ones yourself.\nStop counting\nKeep counting",
+    "why": "New page (PLAN H1 decision 7): the question before “Stop counting automatically”. The base build shows its not-found page.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-stop",
+    "key": "client.health.stop.title",
+    "before": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\"",
+    "after": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text:  Counting your steps  Source Health Connect  Last sync 3 hours ago\n- button \" Sync now\"\n- button \" Open Health Connect \"\n- button \" Stop counting automatically\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \"\n- dialog:\n  - button \"Close\"\n  - heading \"Stop counting your steps?\" [level=1]\n  - text: Voltrix stops reading your steps from Health Connect. The steps already saved stay, and you can type new ones yourself.\n  - button \"Stop counting\"\n  - button \"Keep counting\"",
+    "why": "New page (PLAN H1 decision 7): the question before “Stop counting automatically”. The base build shows its not-found page. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-stop",
+    "key": "client.health.stop.title",
+    "before": "",
+    "after": "",
+    "why": "New page (PLAN H1 decision 7): the question before “Stop counting automatically”. The base build shows its not-found page. The screen’s pixels change with it.",
+    "kind": "pixels"
+  }
+]

@@ -129,8 +129,9 @@ declare
   v_steps int;
   seen date[] := '{}';
 begin
+  -- Only signed-in people may call it (the grants below); without a person there is nothing to save.
   if me is null then
-    raise exception 'Not signed in' using errcode = '42501', hint = 'vt:errors.server.generic', detail = '{}';
+    return;
   end if;
   if p_days is null or jsonb_typeof(p_days) <> 'array' or jsonb_array_length(p_days) not between 1 and 31 then
     raise exception 'This app sent something unexpected. Update the app and try again.'

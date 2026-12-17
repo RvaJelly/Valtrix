@@ -314,6 +314,7 @@ export function ProfileEditor({ profile, onSaved }: Props) {
         <Group>
           <ListRow
             title={t('coach.settings.profile.newClients.taking')}
+            titleLines={0}
             trailing={
               <Toggle
                 accessibilityLabel={t('coach.settings.profile.newClients.taking')}
@@ -334,6 +335,8 @@ export function ProfileEditor({ profile, onSaved }: Props) {
         <Group>
           <ListRow
             title={location ? t('coach.settings.profile.location.set') : t('coach.settings.profile.location.notSet')}
+            titleLines={0}
+            subtitleLines={4}
             subtitle={
               location ? t('coach.settings.profile.location.private') : t('coach.settings.profile.location.why')
             }

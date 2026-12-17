@@ -197,8 +197,8 @@ test('the stories likes: the pill as today, the spoken count grouped', () => {
     t('coach.social.stories.spoken', { who: 'named', name: 'Musa Dube' }),
     `Story from ${isolated('Musa Dube')}`,
   );
-  assert.equal(t('coach.social.stories.header', { who: 'mine', name: 'Thandi' }), 'Your story');
-  assert.equal(t('coach.social.stories.header', { who: 'unnamed', name: '' }), 'Voltrix member');
+  assert.equal(t('coach.social.stories.header', { who: 'mine' }), 'Your story');
+  assert.equal(t('coach.social.stories.header', { who: 'unnamed' }), 'Voltrix member');
 });
 
 test('findMe’s time limit is a code, never words', () => {

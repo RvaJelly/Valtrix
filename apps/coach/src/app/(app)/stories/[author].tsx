@@ -214,7 +214,8 @@ export default function StoryViewer() {
   // A person with no name is never put inside a sentence: each sentence has its own no-name branch.
   const who = whoOf(group.author_name);
   const name = group.author_name ?? '';
-  const shown = t('coach.social.stories.header', { who, name });
+  // Whose story: the name as it is, or the app's words for a person with no name.
+  const shown = who === 'named' ? name : t('coach.social.stories.header', { who: 'unnamed' as HeaderWho });
   const liked = !!counts.get(story.id)?.liked_by_me;
   // Unknown until the counts come (or if they can't): never "No likes yet" then.
   const likes = counts.get(story.id)?.like_count;
@@ -279,8 +280,9 @@ export default function StoryViewer() {
         <View style={styles.header} pointerEvents="box-none">
           <View style={styles.author}>
             <Avatar url={group.author_avatar} name={shown} size={32} />
-            <Text variant="callout" style={styles.name} numberOfLines={1}>
-              {group.is_mine ? t('coach.social.stories.header', { who: 'mine' as HeaderWho, name }) : shown}
+            {/* Two lines at most: the app's own words can run longer in another language. */}
+            <Text variant="callout" style={styles.name} numberOfLines={2}>
+              {group.is_mine ? t('coach.social.stories.header', { who: 'mine' as HeaderWho }) : shown}
             </Text>
             {group.is_mine ? null : <VerifiedMark id={group.author_id} color={BRAND.white} standalone />}
           </View>
@@ -399,10 +401,10 @@ function CloseButton({ top }: { top: number }) {
   );
 }
 
-// Stories are always shown on black, whatever the app's theme.
-// Whose story the header names: the trainer's own, or another person's, with or without a name.
+// The header's words in place of a name: the trainer's own story, or a person with no name.
 type HeaderWho = Args['coach.social.stories.header']['who'];
 
+// Stories are always shown on black, whatever the app's theme.
 const FADE = `linear-gradient(to bottom, ${withAlpha(BRAND.iron, 0.55)}, ${withAlpha(BRAND.iron, 0)})`;
 const TOP_FADE = (
   Platform.OS === 'web' ? { backgroundImage: FADE } : { experimental_backgroundImage: FADE }

@@ -155,8 +155,9 @@ function Rows({ rows, ctx }: { rows: SettingsRow[]; ctx: SettingsContext }) {
             key={row.id}
             title={row.title}
             subtitle={subtitleOf(row, ctx)}
-            // Two lines when a phone is narrow or its text is large, so nothing is cut off.
-            subtitleLines={2}
+            // The lines the words take on a narrow phone, with large text or in a longer language, so nothing is cut off.
+            titleLines={0}
+            subtitleLines={4}
             leading={<IconTile icon={row.icon} />}
             trailing={badge ? <CountBadge count={badge} /> : undefined}
             chevron={row.chevron}

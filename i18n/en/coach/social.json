@@ -264,18 +264,16 @@
     "fit": "button"
   },
   "stories.header": {
-    "text": "{who, select, mine {Your story} named {{name}} other {Voltrix member}}",
-    "note": "At the top of the full-screen stories viewer, beside the person’s picture: whose story it is. “Your story” for the trainer’s own; {name} is the name of who posted it; “Voltrix member”, the app’s words for someone who gave no name.",
+    "text": "{who, select, mine {Your story} other {Voltrix member}}",
+    "note": "At the top of the full-screen stories viewer, beside the person’s picture, in place of a name: “Your story” on the trainer’s own stories, “Voltrix member” (the app’s words for someone who gave no name) on the stories of a person with no name. A person with a name shows their name as it is.",
     "fit": "row",
     "args": {
       "who": {
         "code": [
           "mine",
-          "named",
           "unnamed"
         ]
-      },
-      "name": "name"
+      }
     }
   },
   "stories.more": {

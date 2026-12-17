@@ -38,6 +38,7 @@ export function VisibilitySettings() {
       <Group>
         <ListRow
           title={t('coach.settings.visibility.ghost.title')}
+          titleLines={0}
           subtitle={
             <Text variant="footnote" tone="secondary">
               {t('coach.settings.visibility.ghost.subtitle')}

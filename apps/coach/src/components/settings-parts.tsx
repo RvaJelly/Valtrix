@@ -335,6 +335,7 @@ export function BlockedList() {
               <ListRow
                 key={person.blocked_id}
                 title={who === 'named' && person.name ? person.name : t('coach.settings.blocked.member')}
+                titleLines={0}
                 leading={<Avatar url={person.avatar_url} name={person.name} size={40} />}
                 trailing={
                   <Button

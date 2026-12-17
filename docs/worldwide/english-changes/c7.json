@@ -379,7 +379,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-trial",
+    "screen": "settings.trial",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -388,7 +388,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-trial",
+    "screen": "settings.trial",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -397,7 +397,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-trial",
+    "screen": "settings.trial",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Lindiwe Zulu",
     "after": "Profile: ⁨Lindiwe Zulu⁩",
@@ -406,7 +406,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-free",
+    "screen": "settings.free",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -415,7 +415,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-free",
+    "screen": "settings.free",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -424,7 +424,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-free",
+    "screen": "settings.free",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -433,7 +433,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-owner",
+    "screen": "settings.owner",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -442,7 +442,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-owner",
+    "screen": "settings.owner",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -451,7 +451,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-owner",
+    "screen": "settings.owner",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -460,7 +460,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-unseen",
+    "screen": "settings.unseen",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -469,7 +469,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-unseen",
+    "screen": "settings.unseen",
     "key": "coach.settings.plan.subscribed",
     "before": "Voltrix Coach, $50 a month",
     "after": "Voltrix Coach, ⁨$50⁩ a month",
@@ -478,7 +478,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-unseen",
+    "screen": "settings.unseen",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -487,7 +487,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-unseen",
+    "screen": "settings.unseen",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -496,7 +496,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost",
+    "screen": "settings.ghost",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -505,7 +505,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost",
+    "screen": "settings.ghost",
     "key": "coach.settings.plan.subscribed",
     "before": "Voltrix Coach, $50 a month",
     "after": "Voltrix Coach, ⁨$50⁩ a month",
@@ -514,7 +514,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost",
+    "screen": "settings.ghost",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -523,7 +523,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost",
+    "screen": "settings.ghost",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -532,7 +532,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost-on",
+    "screen": "settings.ghost-on",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -541,7 +541,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost-on",
+    "screen": "settings.ghost-on",
     "key": "coach.settings.plan.subscribed",
     "before": "Voltrix Coach, $50 a month",
     "after": "Voltrix Coach, ⁨$50⁩ a month",
@@ -550,7 +550,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost-on",
+    "screen": "settings.ghost-on",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -559,7 +559,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost-on",
+    "screen": "settings.ghost-on",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -568,7 +568,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost-off",
+    "screen": "settings.ghost-off",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -577,7 +577,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost-off",
+    "screen": "settings.ghost-off",
     "key": "coach.settings.plan.subscribed",
     "before": "Voltrix Coach, $50 a month",
     "after": "Voltrix Coach, ⁨$50⁩ a month",
@@ -586,7 +586,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost-off",
+    "screen": "settings.ghost-off",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -595,7 +595,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-ghost-off",
+    "screen": "settings.ghost-off",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -604,7 +604,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-week-off",
+    "screen": "settings.week-off",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -613,7 +613,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-week-off",
+    "screen": "settings.week-off",
     "key": "coach.settings.plan.subscribed",
     "before": "Voltrix Coach, $50 a month",
     "after": "Voltrix Coach, ⁨$50⁩ a month",
@@ -622,7 +622,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-week-off",
+    "screen": "settings.week-off",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -631,7 +631,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-week-off",
+    "screen": "settings.week-off",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -640,7 +640,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-week-on",
+    "screen": "settings.week-on",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -649,7 +649,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-week-on",
+    "screen": "settings.week-on",
     "key": "coach.settings.plan.subscribed",
     "before": "Voltrix Coach, $50 a month",
     "after": "Voltrix Coach, ⁨$50⁩ a month",
@@ -658,7 +658,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-week-on",
+    "screen": "settings.week-on",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -667,7 +667,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-week-on",
+    "screen": "settings.week-on",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -676,7 +676,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-visibility-failed",
+    "screen": "settings.visibility-failed",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -685,7 +685,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-visibility-failed",
+    "screen": "settings.visibility-failed",
     "key": "coach.settings.plan.subscribed",
     "before": "Voltrix Coach, $50 a month",
     "after": "Voltrix Coach, ⁨$50⁩ a month",
@@ -694,7 +694,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-visibility-failed",
+    "screen": "settings.visibility-failed",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -703,7 +703,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-visibility-failed",
+    "screen": "settings.visibility-failed",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -712,7 +712,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-look",
+    "screen": "settings.look",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -721,7 +721,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-look",
+    "screen": "settings.look",
     "key": "coach.settings.plan.subscribed",
     "before": "Voltrix Coach, $50 a month",
     "after": "Voltrix Coach, ⁨$50⁩ a month",
@@ -730,7 +730,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-look",
+    "screen": "settings.look",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -739,7 +739,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-look",
+    "screen": "settings.look",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -748,7 +748,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-delete",
+    "screen": "settings.delete",
     "key": "coach.settings.rows.prices.perSession",
     "before": "R450 a session",
     "after": "⁨R450⁩ a session",
@@ -757,7 +757,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-delete",
+    "screen": "settings.delete",
     "key": "coach.settings.plan.subscribed",
     "before": "Voltrix Coach, $50 a month",
     "after": "Voltrix Coach, ⁨$50⁩ a month",
@@ -766,7 +766,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-delete",
+    "screen": "settings.delete",
     "key": "coach.settings.version",
     "before": "Voltrix Coach 1.0.0",
     "after": "Voltrix Coach ⁦1.0.0⁩",
@@ -775,7 +775,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-delete",
+    "screen": "settings.delete",
     "key": "coach.settings.profile.spoken",
     "before": "Profile: Thandi Mokoena",
     "after": "Profile: ⁨Thandi Mokoena⁩",
@@ -784,7 +784,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-privacy-blocked",
+    "screen": "settings.privacy-blocked",
     "key": "coach.settings.blocked.unblockSpoken",
     "before": "Unblock Musa Dube",
     "after": "Unblock ⁨Musa Dube⁩",
@@ -793,7 +793,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-privacy-unblocked",
+    "screen": "settings.privacy-unblocked",
     "key": "coach.settings.blocked.unblocked",
     "before": "Musa Dube unblocked",
     "after": "⁨Musa Dube⁩ unblocked",
@@ -802,7 +802,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-privacy-unblock-failed",
+    "screen": "settings.privacy-unblock-failed",
     "key": "coach.settings.blocked.unblockSpoken",
     "before": "Unblock Musa Dube",
     "after": "Unblock ⁨Musa Dube⁩",
@@ -811,7 +811,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-story-theirs",
+    "screen": "settings.story-theirs",
     "key": "coach.social.stories.spoken",
     "before": "Story from Johan van Wyk",
     "after": "Story from ⁨Johan van Wyk⁩",
@@ -820,7 +820,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-story-liked",
+    "screen": "settings.story-liked",
     "key": "coach.social.stories.spoken",
     "before": "Story from Johan van Wyk",
     "after": "Story from ⁨Johan van Wyk⁩",
@@ -829,7 +829,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-story-one-like",
+    "screen": "settings.story-one-like",
     "key": "coach.social.stories.spoken",
     "before": "Story from Thandi Mokoena",
     "after": "Story from ⁨Thandi Mokoena⁩",
@@ -838,7 +838,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-story-many-likes",
+    "screen": "settings.story-many-likes",
     "key": "coach.social.stories.spoken",
     "before": "Story from Thandi Mokoena",
     "after": "Story from ⁨Thandi Mokoena⁩",
@@ -847,7 +847,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-story-likes-unknown",
+    "screen": "settings.story-likes-unknown",
     "key": "coach.social.stories.spoken",
     "before": "Story from Thandi Mokoena",
     "after": "Story from ⁨Thandi Mokoena⁩",
@@ -910,7 +910,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-story-many-likes",
+    "screen": "settings.story-many-likes",
     "key": "coach.social.stories.likesSpoken",
     "before": "See who liked your story, 1234 likes",
     "after": "See who liked your story, 1 234 likes",
@@ -1009,7 +1009,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-profile-photo",
+    "screen": "settings.profile-photo",
     "key": "",
     "before": "",
     "after": "",
@@ -1018,7 +1018,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-profile-too-many",
+    "screen": "settings.profile-too-many",
     "key": "",
     "before": "",
     "after": "",
@@ -1027,7 +1027,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-profile-wrong",
+    "screen": "settings.profile-wrong",
     "key": "",
     "before": "",
     "after": "",
@@ -1036,7 +1036,7 @@
   },
   {
     "app": "coach",
-    "screen": "settings-profile-saved",
+    "screen": "settings.profile-saved",
     "key": "",
     "before": "",
     "after": "",

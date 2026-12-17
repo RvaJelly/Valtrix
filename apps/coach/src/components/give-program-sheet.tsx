@@ -161,7 +161,12 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
   const theirs = (templates ?? []).filter((tpl) => !term || templateName(tpl).toLowerCase().includes(term));
   return (
     <View style={{ gap: Spacing.three }}>
-      <SearchField value={search} onChangeText={setSearch} placeholder={t('coach.programs.give.searchPrograms')} />
+      <SearchField
+        value={search}
+        onChangeText={setSearch}
+        placeholder={t('coach.programs.give.searchPrograms')}
+        testID="program-search"
+      />
       <ErrorText>{error}</ErrorText>
       {failed ? (
         <Notice
@@ -279,7 +284,12 @@ export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice)
           {title}
         </Text>
       ) : null}
-      <SearchField value={search} onChangeText={setSearch} placeholder={t('coach.programs.give.searchClients')} />
+      <SearchField
+        value={search}
+        onChangeText={setSearch}
+        placeholder={t('coach.programs.give.searchClients')}
+        testID="client-search"
+      />
       {failed ? (
         <Notice
           tone="danger"

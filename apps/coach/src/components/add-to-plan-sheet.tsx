@@ -272,7 +272,12 @@ export function WorkoutPicker({
           />
         </Group>
       ) : null}
-      <SearchField value={search} onChangeText={setSearch} placeholder={t('coach.programs.pick.searchWorkouts')} />
+      <SearchField
+        value={search}
+        onChangeText={setSearch}
+        placeholder={t('coach.programs.pick.searchWorkouts')}
+        testID="workout-search"
+      />
       <ErrorText>{error}</ErrorText>
       {failed ? (
         <Notice

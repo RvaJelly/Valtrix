@@ -242,11 +242,6 @@
     "note": "Label of the field for a program’s name, when a trainer makes or changes a program.",
     "fit": "row"
   },
-  "copyName": {
-    "text": "{name} (copy)",
-    "note": "The name of a copy of a program a trainer duplicates: {name} is the program’s name, as the trainer typed it. It is saved as the copy’s name, which the trainer can change.",
-    "fit": "row"
-  },
   "backToPrograms": {
     "text": "Back to programs",
     "note": "Button on a page that couldn’t be found (a program, a workout or a template that was deleted): goes back to the Programs tab.",

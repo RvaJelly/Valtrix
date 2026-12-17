@@ -71,13 +71,10 @@ export function saveAsProgram(assignment: string, name: string) {
   return rpcOrThrow<string>('save_assignment_as_program', { p_assignment: assignment, p_name: name });
 }
 
-// The copy is named "<name> (copy)" in the app's language (the database names it so in English when no name is
-// given). The name leaves the app, so it carries no isolation marks.
-export function duplicateProgram(program: string, name?: string) {
-  return rpcOrThrow<string>('copy_program', {
-    p_program: program,
-    ...(name ? { p_name: t.plain('coach.programs.copyName', { name }) } : {}),
-  });
+// The database names the copy "<name> (copy)" (copy_program). Written in the app's language, the name would carry the
+// trainer's own words inside translated ones into the data (left for the conductor, docs/worldwide/reports/c6.md).
+export function duplicateProgram(program: string) {
+  return rpcOrThrow<string>('copy_program', { p_program: program });
 }
 
 // A copy in the library, or in a program.

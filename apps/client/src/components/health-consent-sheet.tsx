@@ -27,7 +27,11 @@ export function HealthConsentSheet({
   onClose: () => void;
 }) {
   return (
-    <Sheet visible={visible} onClose={onClose} title={t('client.health.consent.title')}>
+    // The title is part of the sheet's words, not its one-line header, so a longer language wraps it.
+    <Sheet visible={visible} onClose={onClose}>
+      <Text variant="title" accessibilityRole="header">
+        {t('client.health.consent.title')}
+      </Text>
       <View style={styles.points}>
         {POINTS.map((p) => (
           <View key={p.key} style={styles.point}>

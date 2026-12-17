@@ -80,17 +80,20 @@ export default function HealthSettings() {
           <Group>
             <ListRow
               title={t('client.health.page.statusOn')}
+              titleLines={0}
               leading={<IconTile icon="footsteps-outline" />}
               chevron={false}
             />
             <ListRow
               title={t('client.health.page.source')}
+              titleLines={0}
               subtitle={t('client.health.page.healthConnect')}
               leading={<IconTile icon="heart-outline" />}
               chevron={false}
             />
             <ListRow
               title={t('client.health.page.lastSync')}
+              titleLines={0}
               subtitle={
                 last
                   ? t('client.health.page.lastSyncWhen', { age: ageOf(last), when: last })
@@ -113,12 +116,14 @@ export default function HealthSettings() {
           <Group>
             <ListRow
               title={t('client.health.page.open')}
+              titleLines={0}
               leading={<IconTile icon="open-outline" />}
               onPress={openHealthConnect}
               testID="health-open"
             />
             <ListRow
               title={t('client.health.page.stop')}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="stop-circle-outline" />}
               onPress={() => setStopping(true)}
@@ -133,8 +138,9 @@ export default function HealthSettings() {
           <Group>
             <ListRow
               title={t('client.health.page.statusOff')}
+              titleLines={0}
               subtitle={t('client.health.page.statusOffNote')}
-              subtitleLines={3}
+              subtitleLines={0}
               leading={<IconTile icon="footsteps-outline" />}
               chevron={false}
               last
@@ -154,6 +160,7 @@ export default function HealthSettings() {
       <Group>
         <ListRow
           title={t('client.health.page.privacy')}
+              titleLines={0}
           leading={<IconTile icon="shield-checkmark-outline" />}
           onPress={() => router.push('/settings/privacy-policy')}
           testID="health-privacy"

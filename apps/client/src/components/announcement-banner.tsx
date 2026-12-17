@@ -34,23 +34,24 @@ const curly = (text: string) => text.replace(/'/g, '’');
 // Whether the database could answer this account in another language: current_announcements_v2 gives a row in the
 // account's language (profiles.locale) when the owner translated it into exactly that language, and never in English
 // variants (the owner's English is the message itself). For an account in English, or with no language yet, it
-// answers what current_announcements does, so the banner keeps that call: no new round trip, and nothing to fall back
-// from on a database from before Release C. The account's language as this phone last read it, or the one chosen here
+// answers what current_announcements does. The account's language as this phone last read it, or the one chosen here
 // since (set_my_language changes the account at once).
 function translated(code: string | null | undefined): boolean {
   return !!code && code !== 'en' && !code.startsWith('en-');
 }
 
-// The messages for this app, newest first; null when they couldn't be read (an older database, or offline). A
-// database from before Release C has no current_announcements_v2 (PostgREST's PGRST202): the English, as before.
+// The messages for this app; null when they couldn't be read (offline). current_announcements first, as before: most
+// of the time there is no message, and then nothing needs a translation, so the usual read stays one call on every
+// database. When there are messages and the account is in another language, current_announcements_v2 gives them in
+// it where the owner translated them. A database from before Release C has no current_announcements_v2 (PostgREST's
+// PGRST202): the English stays, as it does when that second read fails.
 async function readAnnouncements(app: 'coach' | 'client', inLanguage: boolean): Promise<Announcement[] | null> {
-  if (inLanguage) {
-    const { data, error } = await supabase.rpc('current_announcements_v2', { p_app: app });
-    if (!error) return (data ?? []) as Announcement[];
-    if (error.code !== 'PGRST202') return null;
-  }
-  const { data, error } = await supabase.rpc('current_announcements', { p_app: app });
-  return error ? null : ((data ?? []) as Announcement[]);
+  const english = await supabase.rpc('current_announcements', { p_app: app });
+  if (english.error) return null;
+  const rows = (english.data ?? []) as Announcement[];
+  if (!rows.length || !inLanguage) return rows;
+  const own = await supabase.rpc('current_announcements_v2', { p_app: app });
+  return own.error ? rows : ((own.data ?? []) as Announcement[]);
 }
 
 export function AnnouncementBanner({ app }: { app: 'coach' | 'client' }) {

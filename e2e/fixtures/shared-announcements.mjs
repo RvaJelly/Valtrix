@@ -349,7 +349,7 @@ export const ownerHooks = {
 };
 
 // A database from before this release (no current_announcements_v2): PostgREST answers 404 with PGRST202, and the
-// banner asks current_announcements instead.
+// banner keeps the English of current_announcements, which it reads first.
 export const olderDatabase = {
   rpc(fn) {
     if (fn === 'current_announcements_v2') {
@@ -416,7 +416,7 @@ export function announcementStates(app) {
     { name: 'announcements-home-zulu', ...home, as: coach ? people.nandi : people.zodwa },
     // An account in Arabic: right-to-left words of the owner's in an app shown in English (or in a pseudo-locale).
     { name: 'announcements-home-arabic', ...home, as: coach ? people.karim : people.amira },
-    // A database from before Release C: the banner falls back to current_announcements and shows the English.
+    // A database from before Release C: no current_announcements_v2, so the banner shows current_announcements' English.
     { name: 'announcements-home-older', ...home, as: coach ? people.nandi : people.zodwa, hooks: olderDatabase },
 
     // The Owner centre's Announcements page (English only, decision 19): live, scheduled and ended messages.

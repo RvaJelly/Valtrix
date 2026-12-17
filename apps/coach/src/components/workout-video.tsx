@@ -41,7 +41,7 @@ function askSource(): Promise<'camera' | 'library' | null> {
     Alert.alert(t('coach.programs.video.add'), videoTip(), [
       { text: t('coach.programs.video.record'), onPress: () => resolve('camera') },
       { text: t('coach.programs.video.choose'), onPress: () => resolve('library') },
-      { text: t('shared.blocks.cancel'), style: 'cancel', onPress: () => resolve(null) },
+      { text: t('coach.programs.video.cancel'), style: 'cancel', onPress: () => resolve(null) },
     ]),
   );
 }

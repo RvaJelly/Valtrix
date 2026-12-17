@@ -1404,6 +1404,11 @@
     "note": "Choice in the “Add a video” question on phones: opens the phone’s videos.",
     "fit": "button"
   },
+  "video.cancel": {
+    "text": "Cancel",
+    "note": "The last choice when adding a workout or demo video on a phone, after “Record a video” and “Choose from your phone”: adds nothing.",
+    "fit": "button"
+  },
   "video.addFailed": {
     "text": "Could not add that video. Try another one.",
     "note": "Under a video row when adding a video failed for a reason not known.",

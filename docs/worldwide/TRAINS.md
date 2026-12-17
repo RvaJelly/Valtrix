@@ -1015,3 +1015,55 @@ it (Train 1's "Follow-ups" above all).
   messages ('Network request timed out', 'Network request failed') are never shown (`lib/error-lookup.ts` maps them
   to the offline words), so each gets `// i18n-ignore: <reason>` in both apps, and the literals baseline drops their
   counts at Train 3's merge step.
+
+
+## Train H. Health and the step counter
+
+Started 2026-12-17. Ryan asked that day: "We need to make the step counter work" (the client's Habits screen takes
+steps typed by hand), as part of closing every gap against Everfit ("Voltrix 10 out of 10: everything we will add").
+The train base is the `worldwide` commit that adds this section, right after 780abc4 (Train 2's base). Train 2 is
+still running on its eight branches; Train H runs beside it with one package, H1, on `worldwide-h1`, reading PLAN.md
+"## Train H", this section and "Notes for Train H".
+
+### Ownership check
+
+- H1's Owns list against PLAN.md's Train 2 lists (C1 to C7, O1): no path in common. Train 2's packages own coach
+  files and O1's six twin files (announcements); H1 owns client habits and settings files, new files under
+  `apps/client/src/lib/health/`, the client `app.json`, `package.json` and `package-lock.json` (no Train 2 package
+  changes the client's), and new catalogue, harness, migration, test and store files. None of H1's files is in
+  `i18n/twins.json`.
+- Against Train 3 (K1 to K5, not started): `habits.tsx`, `settings/index.tsx` and `lib/habits.ts` will have a K
+  owner. Trains merge in order (rule 3): Train H merges into `worldwide` before Train 3's base is cut, and that K
+  package starts from the result and extracts the rest of those screens' English.
+
+### Decisions for Train H
+
+- Legal text stays with the conductor (rule 5, DESIGN 8): H1 writes the privacy wording it needs (what is read from
+  Health Connect, who sees it, where it is stored, how to stop, POPIA special personal information) in its report
+  under "For the conductor"; the conductor adds it through `scripts/legal` before the merge.
+- H1 is the only package of this train now, so rule 7's one-package-per-wave for the client's `package.json` holds.
+  It adds exactly `react-native-health-connect@5.2.0` and `expo-build-properties`.
+- `android.minSdkVersion` becomes 26 for the client app (Health Connect's floor). Android 7 phones (2016) lose the
+  client app; the coach app is unchanged.
+- H1 creates the `client` catalogue namespace (`i18n/en/client/health.json`); Train 3's packages add their areas
+  beside it, as Train 2's added `coach/*`.
+- H1 creates `e2e/screens/client/habits.mjs` and `e2e/fixtures/client-habits.mjs` with the base's habits states and
+  its own; they pass to Train 3's owner of `habits.tsx` with the file.
+- No coach change, no `today-card.tsx` change, no background sync in H1 (H3 and H4 later).
+- Merge order: Train 2's merge step first (its merge branch is `worldwide-merge-2`), then Train H's single merge,
+  then Train 3's base.
+
+### Notes for Train H
+
+- The research behind the design, with sources, is at `/mnt/project-files/research/tenten-2026-12/health.md` and
+  `health-verify.md` (read-only; trust only what you verify in the library's own docs and code). The corrections in
+  `health-verify.md` matter: the 5.2.0 plugin adds the rationale intent filter and the usage alias but not the
+  `android.permission.health.*` permissions; `react-native-health-connect` 6.x needs React Native 0.89 and the apps
+  are on 0.86.3.
+- The main checkout `/home/claude/valtrix` has `node_modules` for `apps/client` at the base's lockfile; after `npx
+  expo install` changes the lockfile, run `npm ci` in your own `apps/client` instead of symlinking.
+- One other package (Train 2) runs on this machine at the same time: 2 workers at most. The machine is stopped by
+  usage limits after about two hours of work and a later attempt continues from `origin/worldwide-h1`: commit and
+  push after every finished piece.
+- Train 2's branches show how a package's catalogue, harness and fixture files look (`git fetch origin worldwide-c5`
+  and `git show FETCH_HEAD --stat`); the English diff on a detached checkout needs `--id h1`.

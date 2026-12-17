@@ -1830,3 +1830,132 @@ The same six items as DESIGN 17; nothing else in this plan waits on him.
 | Total engineering packages | | 63 |
 
 Plus P0 and the merges (conductor), NI packages as checkers answer, and Train 10's packages.
+
+
+## Train H. Health and the step counter (H1 now; H2 to H4 later)
+
+Ryan, 2026-12-17: "We need to make the step counter work", and the list of gaps against Everfit in "Voltrix 10 out of
+10: everything we will add". Train H is the first feature train built with the Release C rules, so its screens are
+born with keys, harness states and the strict gate. Base: the `worldwide` commit that adds this section (the TRAINS.md
+"## Train H" entry has the ownership check and the decisions). Packages: H1 now; H2 (iPhone, Apple Health, after the
+Apple Developer account), H3 (background sync; sleep, heart rate and weight) and H4 (the trainer's view in the coach
+app, after Train 2 has merged) are specified when their turn comes.
+
+#### H1. Steps counted by the phone (Android, Health Connect)
+
+- **Owns** (`apps/client/`): `src/app/(app)/habits.tsx`; `src/app/(app)/settings/index.tsx` (one new row and its
+  import only); new `src/app/(app)/settings/health.tsx`; `src/lib/habits.ts`; new `src/lib/health/**` (the Health
+  Connect reader `health-connect.ts` with `.web.ts` and `.ios.ts` stubs that answer "unavailable", `sync.ts`, the
+  connection preference, the harness override); new `src/components/health-consent-sheet.tsx`; `app.json`;
+  `package.json` and `package-lock.json` (rule 7: `npx expo install react-native-health-connect@5.2.0
+  expo-build-properties`, nothing else); a new config plugin under `plugins/` only if 5.2.0's own plugin leaves the
+  MainActivity permission delegate to the app (with its unit test); new `tests/health-*.test.ts`. Catalogue
+  `i18n/en/client/health.json` (H1 creates the `client` namespace folder; Train 3 adds its areas beside it). Harness
+  (rule 9): new `e2e/screens/client/habits.mjs` and `e2e/fixtures/client-habits.mjs`. Database: new migration
+  `supabase/migrations/20261217140000_health_steps.sql` and new `supabase/tests/health-steps.sql` with its golden
+  file. Store: new `store/health-connect.md`. Report `docs/worldwide/reports/h1.md`, English changes
+  `docs/worldwide/english-changes/h1.json`.
+- **Not.** No coach file (Train 2 owns them; the trainer's view is H4). No legal file (rule 5): the privacy wording
+  the feature needs is written out in the report under "For the conductor", and the conductor adds it through
+  `scripts/legal` (DESIGN 8). No `today-card.tsx` (Home keeps showing the steps number as it does today). No
+  background sync, no sleep, heart rate or weight (H3). No iPhone or web reading: the stubs answer "unavailable" and
+  those platforms keep the screen exactly as at the base.
+- **Read.** DECISIONS.md; DESIGN 1 (keys, typed arguments, `{when, relative}`), 4 (numbers and dates), 6 and 7 (text
+  that must fit, right to left), 9 (permission texts), 10 (no new English literals), 12 (harness, fixtures, contract
+  replay, the gate), 15 (database changes that old builds survive); the habits code at the base
+  (`apps/client/src/lib/habits.ts`, `src/app/(app)/habits.tsx`, `src/components/today-card.tsx` for how it reads
+  the same rows, and `supabase/migrations/20261009220000_training_progress_habits.sql` for `habit_days`,
+  `habit_targets`, `log_habit` and `client_habits`); the research notes with their sources at
+  `/mnt/project-files/research/tenten-2026-12/health.md` and `health-verify.md` (library versions, permissions, the
+  plugin's manifest entries, the Play declaration; trust only what you verify in the library's own docs and code);
+  and, as worked examples of a package's catalogue, harness and fixture files, a Train 2 branch:
+  `git fetch origin worldwide-c5 && git show FETCH_HEAD --stat`, its `i18n/en/coach/*.json`,
+  `e2e/screens/coach/money.mjs`, `e2e/fixtures/coach-money.mjs` and `docs/worldwide/reports/c5.md`.
+- **What it does.** On an Android phone the client's Habits screen offers "Count my steps automatically". After a
+  consent sheet (what is read, who sees it, how to stop) and Health Connect's own permission screen, the app reads
+  each day's step total from Health Connect and saves it, so the steps habit fills in by itself. Typing stays, as the
+  fallback where Health Connect is missing and as a correction.
+- **Settled decisions.**
+  1. Source: Health Connect only, through `react-native-health-connect` at exactly 5.2.0 (6.x needs React Native
+     0.89; Expo SDK 57 ships 0.86.3; the New Architecture is on by default in SDK 57, confirm with `npx expo config
+     --type introspect`). Data type `Steps` only. Permission `android.permission.health.READ_STEPS` goes in
+     `app.json` `android.permissions` (the plugin does not add it). `expo-build-properties` sets
+     `android.minSdkVersion` to 26, Health Connect's floor; the report names the base's value.
+  2. Availability, from `getSdkStatus()`: available, the offer; provider update required, a button that opens the
+     Health Connect installer or settings; unavailable (Android 8 and older, web, iPhone), nothing new on the screen.
+  3. Reading: aggregate `Steps` totals (`COUNT_TOTAL`) bucketed by the phone's local calendar day, never a sum of raw
+     records (a phone and a watch would count twice). The last 7 days on every sync; 30 days at the first connection
+     (Health Connect's default history window, so no `READ_HEALTH_DATA_HISTORY`).
+  4. Sync moments: the app starts or returns to the foreground (at most once every 10 minutes), the Habits screen
+     gets focus, pull to refresh on Habits, and right after permission is granted. No background sync in H1. A failed
+     read is quiet: the last saved numbers stay, the card says so (state d below) and Settings > Health shows the last
+     error in plain words.
+  5. Saving: new RPC `sync_health_steps(p_days jsonb, p_force_days date[] default '{}')` taking
+     `[{ "day": "2026-12-17", "steps": 6420 }, ...]` (1 to 31 entries; days from 31 days ago to tomorrow; steps 0 to
+     200000; anything else refused with a keyed error, DESIGN 7): it upserts `habit_days.steps` and sets
+     `steps_source = 'health'`, `steps_synced_at = now()`, and skips a day whose `steps_source` is `'manual'` unless
+     that day is in `p_force_days`. New columns on `habit_days`: `steps_source text not null default 'manual' check
+     (steps_source in ('manual', 'health'))` and `steps_synced_at timestamptz`. `log_habit` is redefined (a new
+     migration file; the old file stays) so a typed or added steps value sets `steps_source = 'manual'`.
+     `client_habits` and the client's own reads return the two new columns (additive: builds from before ignore
+     them, DESIGN 15). Whether the phone is connected lives on the phone (a preference with the consent time and the
+     last sync time and error), not in the database.
+  6. The Habits screen's Steps card (DESIGN 6 and 7 for fit and right to left; every new text a key): (a) offer: the
+     number and bar as today, then a small primary button "Count my steps automatically" with the one-line note
+     "Reads your daily step total from Health Connect"; the quick-add and "Set steps" buttons stay. (b) needs Health
+     Connect: the button reads "Get Health Connect" with a note that it is Android's health app. (c) connected: the
+     number is the phone's; caption "From your phone, updated {when, relative}" (or "Not synced yet"); the quick-add
+     button goes; "Set steps" becomes "Correct today's steps", which marks the day manual (caption "Set by you") and
+     offers "Use my phone's count" to go back. (d) connected, last read failed: caption "Could not read your steps,
+     last update {when, relative}" with "Try again". Accessibility labels say the same. The week bars are unchanged.
+     The consent sheet, before Health Connect's screen: title "Count your steps automatically"; three short points
+     (Voltrix reads your daily step total from Health Connect; you and the trainers you are linked to see it with
+     your other habits; it is stored on Voltrix's servers and you can stop any time in Settings > Health); buttons
+     "Agree and continue" and "Not now". Agreeing stores the consent time and asks Health Connect; a refusal returns
+     to the offer with the note "You can allow it later in Settings > Health".
+  7. Settings > Health, a new page behind a new Settings row "Health" (subtitle "Steps from your phone" when
+     connected, "Not connected" otherwise; the row is hidden where Health Connect can never exist): the status, the
+     source (Health Connect), the last sync as `{when, relative}`, "Sync now", "Open Health Connect" (its settings
+     screen), "Stop counting automatically" behind a confirm sheet (revokes the app's Health Connect permissions,
+     clears the preference, keeps the saved numbers), one paragraph on what the trainer sees, and a link to the
+     Privacy Policy. On an Android phone without Health Connect the page explains that it needs Android 9 or later
+     with the Health Connect app and offers "Get Health Connect".
+  8. Health Connect's rationale intent (`androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE`, plus the
+     `ViewPermissionUsageActivity` alias the plugin adds): the app answers it by opening Settings > Health, which links
+     to the Privacy Policy. Check the entries in the prebuilt manifest (decision 12).
+  9. Texts: every new text is a key in `i18n/en/client/health.json` with typed arguments; existing English stays as
+     it is; the Steps card's new rows and captions are listed in `english-changes/h1.json` (kind "pixels" for the
+     card, "change" for each new state, with why). The Android permission has no user-facing text of its own
+     (Health Connect shows its own screen); if DESIGN 9's permission-text mechanism covers Android permissions, add
+     the entry; otherwise say so in the report.
+  10. Harness first (rule 9, a first commit that changes no app code): `e2e/screens/client/habits.mjs` holds the
+      Habits screen's states as they are at the base (today with values, an empty day, the targets sheet, the steps
+      sheet, the sleep sheet) and H1's new states (offer, needs Health Connect, connected and fresh, connected and
+      stale (3 hours), connected with a manually corrected day, last read failed, the consent sheet, Settings > Health
+      connected, not connected, and without Health Connect); `e2e/fixtures/client-habits.mjs` holds the rows,
+      including `steps_source` and `steps_synced_at`, and the contract calls for `sync_health_steps`. The web stub of
+      the reader takes a harness override (connection, status, last sync, the day totals) so the web export can show
+      every state. The English diff then lists each new state's difference in `english-changes/h1.json`.
+  11. Database tests in `supabase/tests/health-steps.sql` (DESIGN 12.3, `node supabase/tests/run.mjs`): the upsert,
+      a manual day kept, a forced day reset, the bounds and the window refused with the right keys, a client cannot
+      write another person's rows, `client_habits` returns the new columns to a linked trainer and nothing to anyone
+      else, and `log_habit` still works for water and sleep.
+  12. Prebuild check, since no Android build runs here: `npm ci` in `apps/client`, `npx expo prebuild --platform
+      android --no-install`, then read `android/app/src/main/AndroidManifest.xml` and the gradle files for
+      `READ_STEPS`, the rationale intent filter, the alias, the Health Connect `queries` entry and `minSdkVersion 26`;
+      record those lines in the report and delete `android/` (never commit it). The conductor builds the APK with the
+      GitHub workflow afterwards.
+- **Checks.** `npm run i18n` and `npx tsc --noEmit` and `npx expo lint` and `npm test` in `apps/client` (new unit
+  tests: day bucketing across midnight and a time-zone change, the 7- and 30-day windows, the 10-minute throttle, the
+  manual-against-health merge, the card's state machine); `node supabase/tests/run.mjs`; `node
+  e2e/tools/contract.mjs` for the new fixture's calls; `node e2e/run.mjs sweep --app client --screens 'habits*'
+  --locale en,en-XA,ar-XB --workers 2`; `node e2e/run.mjs english --id h1 --base <train base> --workers 2`; `node
+  scripts/worldwide-gate.mjs --strict --workers 2`; the prebuild manifest check of decision 12.
+- **Needs Ryan** (the conductor sends the steps): install the test build on his Android phone, open Habits, tap
+  "Count my steps automatically", allow, and compare the number with his phone's health app; later, the Play Console
+  "Health apps" declaration and the Data safety rows that `store/health-connect.md` lists.
+- **For later trains.** Train 3's owner of `habits.tsx` and `settings/index.tsx` starts from Train H's merge and
+  extracts the rest of those screens' English; the conductor merges Train H into `worldwide` before Train 3's base
+  is cut. H4 adds the trainer's view (steps with "from phone" and the last sync, a quiet-client flag) once Train 2
+  has merged.
+- **Push.** `git push origin worldwide-h1`.

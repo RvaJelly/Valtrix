@@ -228,8 +228,9 @@ export default function ExerciseLibrary() {
           <View style={groupedItem(index, visible.length)}>
             <ListRow
               title={item.shown}
-              titleLines={2}
+              titleLines={0}
               subtitle={lineOf(item)}
+              subtitleLines={3}
               leading={<IconTile icon={item.video_path ? 'play-circle-outline' : ICONS[item.muscle_group]} />}
               // Built-in exercises open nothing outside the picker, so they don't look tappable.
               onPress={picking || item.trainer_id ? () => open(item) : undefined}

@@ -1,0 +1,479 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.muscle.chest",
+    "before": "MUSCLE_GROUPS.chest = 'Chest' (lib/workouts.ts)",
+    "after": "Chest",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise library and form showed; the programs’ package owns that file, so these screens have their own key for each muscle group.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.muscle.back",
+    "before": "MUSCLE_GROUPS.back = 'Back' (lib/workouts.ts)",
+    "after": "Back",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise library and form showed; the programs’ package owns that file, so these screens have their own key for each muscle group.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.muscle.shoulders",
+    "before": "MUSCLE_GROUPS.shoulders = 'Shoulders' (lib/workouts.ts)",
+    "after": "Shoulders",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise library and form showed; the programs’ package owns that file, so these screens have their own key for each muscle group.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.muscle.arms",
+    "before": "MUSCLE_GROUPS.arms = 'Arms' (lib/workouts.ts)",
+    "after": "Arms",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise library and form showed; the programs’ package owns that file, so these screens have their own key for each muscle group.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.muscle.legs",
+    "before": "MUSCLE_GROUPS.legs = 'Legs' (lib/workouts.ts)",
+    "after": "Legs",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise library and form showed; the programs’ package owns that file, so these screens have their own key for each muscle group.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.muscle.glutes",
+    "before": "MUSCLE_GROUPS.glutes = 'Glutes' (lib/workouts.ts)",
+    "after": "Glutes",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise library and form showed; the programs’ package owns that file, so these screens have their own key for each muscle group.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.muscle.core",
+    "before": "MUSCLE_GROUPS.core = 'Core' (lib/workouts.ts)",
+    "after": "Core",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise library and form showed; the programs’ package owns that file, so these screens have their own key for each muscle group.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.muscle.fullBody",
+    "before": "MUSCLE_GROUPS.full_body = 'Full body' (lib/workouts.ts)",
+    "after": "Full body",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise library and form showed; the programs’ package owns that file, so these screens have their own key for each muscle group.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.muscle.cardio",
+    "before": "MUSCLE_GROUPS.cardio = 'Cardio' (lib/workouts.ts)",
+    "after": "Cardio",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise library and form showed; the programs’ package owns that file, so these screens have their own key for each muscle group.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.equipment.none",
+    "before": "EQUIPMENT.none = 'Bodyweight' (lib/workouts.ts)",
+    "after": "Bodyweight",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise form and library showed; the programs’ package owns that file, so these screens have their own key for each kind of equipment.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.equipment.barbell",
+    "before": "EQUIPMENT.barbell = 'Barbell' (lib/workouts.ts)",
+    "after": "Barbell",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise form and library showed; the programs’ package owns that file, so these screens have their own key for each kind of equipment.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.equipment.dumbbell",
+    "before": "EQUIPMENT.dumbbell = 'Dumbbell' (lib/workouts.ts)",
+    "after": "Dumbbell",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise form and library showed; the programs’ package owns that file, so these screens have their own key for each kind of equipment.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.equipment.kettlebell",
+    "before": "EQUIPMENT.kettlebell = 'Kettlebell' (lib/workouts.ts)",
+    "after": "Kettlebell",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise form and library showed; the programs’ package owns that file, so these screens have their own key for each kind of equipment.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.equipment.machine",
+    "before": "EQUIPMENT.machine = 'Machine' (lib/workouts.ts)",
+    "after": "Machine",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise form and library showed; the programs’ package owns that file, so these screens have their own key for each kind of equipment.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.equipment.cable",
+    "before": "EQUIPMENT.cable = 'Cable' (lib/workouts.ts)",
+    "after": "Cable",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise form and library showed; the programs’ package owns that file, so these screens have their own key for each kind of equipment.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.equipment.band",
+    "before": "EQUIPMENT.band = 'Band' (lib/workouts.ts)",
+    "after": "Band",
+    "why": "The same English as before. The word came from lib/workouts.ts, which the exercise form and library showed; the programs’ package owns that file, so these screens have their own key for each kind of equipment.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.library.line",
+    "before": "[MUSCLE_GROUPS[item.muscle_group], EQUIPMENT[item.equipment]].filter(Boolean).join(' · ')",
+    "after": "{group, select, chest {{@coach.exercises.muscle.chest}} back {{@coach.exercises.muscle.back}} shoulders {{@coach.exercises.muscle.shoulders}} arms {{@coach.exercises.muscle.arms}} legs {{@coach.exercises.muscle.legs}} glutes {{@coach.exercises.muscle.glutes}} core {{@coach.exercises.muscle.core}} full_body {{@coach.exercises.muscle.fullBody}} other {{@coach.exercises.muscle.cardio}}} · {equipment, select, none {{@coach.exercises.equipment.none}} barbell {{@coach.exercises.equipment.barbell}} dumbbell {{@coach.exercises.equipment.dumbbell}} kettlebell {{@coach.exercises.equipment.kettlebell}} machine {{@coach.exercises.equipment.machine}} cable {{@coach.exercises.equipment.cable}} band {{@coach.exercises.equipment.band}} other {{@coach.exercises.equipment.other}}}",
+    "why": "The same English as before. The line joined two words from lib/workouts.ts; it is one message now that selects on the muscle group and equipment codes.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.usage.clientPlan",
+    "before": "`${w.clients?.first_name ?? 'A client'}’s plan`",
+    "after": "{person, select, named {{first}’s plan} other {A client’s plan}}",
+    "why": "A sentence with the client’s first name has its own whole branch for no name (DECISIONS.md:48-49), instead of a stand-in name inside it: a workout of a client whose name isn’t known reads “A client’s plan”, as before.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.client.footer",
+    "before": "`Voltrix doesn’t take payments. This is your own record of what ${first} has paid.` (first: row?.first_name ?? 'The client')",
+    "after": "{person, select, named {Voltrix doesn’t take payments. This is your own record of what {first} has paid.} other {Voltrix doesn’t take payments. This is your own record of what the client has paid.}}",
+    "why": "A sentence with the client’s first name has its own whole branch for no name (DECISIONS.md:48-49), instead of a stand-in name inside it: with no name it reads “…of what the client has paid.” where it said “…of what The client has paid.”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.client.noPacks",
+    "before": "`No packs yet. A pack is paid up front and ${first}’s sessions use it, whoever books them.` (first: row?.first_name ?? 'The client')",
+    "after": "{person, select, named {No packs yet. A pack is paid up front and {first}’s sessions use it, whoever books them.} other {No packs yet. A pack is paid up front and the client’s sessions use it, whoever books them.}}",
+    "why": "A sentence with the client’s first name has its own whole branch for no name (DECISIONS.md:48-49), instead of a stand-in name inside it: with no name it reads “…and the client’s sessions use it…” where it said “…and The client’s sessions use it…”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.client.owedWhat",
+    "before": "owedWords(itemsWords(mineOwed), since): `${s} sessions` / 'a pack' / `${p} packs` joined with ' and ', then ` · since ${dayMonthShort(since)}`",
+    "after": "{packs, plural, =0 {{sessions, plural, one {# session · since {since, date, dayMonthShort}} other {# sessions · since {since, date, dayMonthShort}}}} one {{sessions, plural, =0 {{packs, number} pack · since {since, date, dayMonthShort}} one {# session and a pack · since {since, date, dayMonthShort}} other {# sessions and a pack · since {since, date, dayMonthShort}}}} other {{sessions, plural, =0 {{packs, number} packs · since {since, date, dayMonthShort}} one {# session and {packs, number} packs · since {since, date, dayMonthShort}} other {# sessions and {packs, number} packs · since {since, date, dayMonthShort}}}}}",
+    "why": "The same English as before. The line was built from pieces (itemsWords and owedWords); it is one message now with a plural for the sessions and one for the packs, and the day as a date argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.client.packLine",
+    "before": "p.ended ? `${p.sessions_left ? `${p.sessions_left} not used` : 'All used'}${paid}` : `${p.sessions_left} left · ${p.booked} booked · ${ends}${paid}` (paid: ` · paid by ${paidWords(method, day)}` or ' · not paid')",
+    "after": "{state, select, ended {{remaining, plural, =0 {All used} one {# not used} other {# not used}}} other {{remaining, plural, one {# left} other {# left}} · {booked, plural, one {# booked} other {# booked}} · {ends, select, yes {ends {end, date, dayMonth}} other {no end date}}}}{paid, select, cash { · paid by {@coach.money.method.cash} {paidOn, date, dayMonth}} eft { · paid by {@coach.money.method.eft} {paidOn, date, dayMonth}} card { · paid by {@coach.money.method.card} {paidOn, date, dayMonth}} unknown { · paid {paidOn, date, dayMonth}} unpaid { · not paid} other { · paid by {@coach.money.method.other} {paidOn, date, dayMonth}}}",
+    "why": "One message now: the counts are plurals, the end and the payment are selects on codes and the days are date arguments. The English is the same, except a pack paid with no way noted, which read “ · paid by Paid 4 May” and reads “ · paid 4 May” now (no screen of the harness has one).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.client.packRow",
+    "before": "`${p.sessions_total} sessions · ${formatMoney(p.price_cents, p.currency)}`",
+    "after": "{count, plural, one {# session · {price}} other {# sessions · {price}}}",
+    "why": "The same English as before. The size is a plural now (a pack of one session would read “1 session”).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.client.paidLine",
+    "before": "paidWords(method, day): `${method ? `${PAY_METHODS[method]} ` : 'Paid '}${dayMonth(dayFromKey(day))}`",
+    "after": "{method, select, cash {{@coach.money.method.cash} {day, date, dayMonth}} eft {{@coach.money.method.eft} {day, date, dayMonth}} card {{@coach.money.method.card} {day, date, dayMonth}} unknown {Paid {day, date, dayMonth}} other {{@coach.money.method.other} {day, date, dayMonth}}}",
+    "why": "The same English as before. The way is a code and the day a date argument (DESIGN 1.9).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.client.paidRecently",
+    "before": "Paid in the last 90 days",
+    "after": "Paid in the last {days, plural, one {# day} other {# days}}",
+    "why": "The same English as before. A number written in the code is a number argument now, so a translation words it with its own plural.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.client.paidSession",
+    "before": "`${shortDate(new Date(r.s.starts_at))} · ${SESSION_STATUS[r.s.status]}`",
+    "after": "{year, select, thisYear {{start, date, weekdayDayMonth} · {status, select, noShow {No-show} cancelled {Cancelled} booked {Booked} other {Done}}} other {{start, date, medium} · {status, select, noShow {No-show} cancelled {Cancelled} booked {Booked} other {Done}}}}",
+    "why": "The same English as before. The status is a code the message selects on (Done, No-show, Cancelled, Booked: the words of SESSION_STATUS in lib/sessions.ts, which the sessions’ package owns), and the day a date argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.client.putOnDone",
+    "before": "`On ${first}’s pack. Nothing owed for it now.` (first: row?.first_name ?? 'The client')",
+    "after": "{person, select, named {On {first}’s pack. Nothing owed for it now.} other {On the client’s pack. Nothing owed for it now.}}",
+    "why": "A sentence with the client’s first name has its own whole branch for no name (DECISIONS.md:48-49), instead of a stand-in name inside it: with no name it reads “On the client’s pack.” where it said “On The client’s pack.”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.earnings.counts",
+    "before": "[`${summary.done} done`, summary.noShows ? `${summary.noShows} ${summary.noShows === 1 ? 'no-show' : 'no-shows'}` : null].filter(Boolean).join(' · ')",
+    "after": "{noShows, plural, =0 {{done, number} done} one {{done, number} done · # no-show} other {{done, number} done · # no-shows}}",
+    "why": "The same English as before. The line was joined from pieces; it is one message with a plural for the no-shows.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.earnings.emptyNow",
+    "before": "`Nothing earned this ${word} yet`",
+    "after": "{period, select, week {Nothing earned this week yet} other {Nothing earned this month yet}}",
+    "why": "The same English as before. The word week or month was put in the sentence; the period is a code the message selects on.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.earnings.emptyWeek",
+    "before": "`Nothing earned in ${label}` (label: rangeLabel())",
+    "after": "{month, select, same {Nothing earned in {fromDay, number} – {to, date, dayMonthShort}} other {Nothing earned in {from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "why": "The same English as before. The week was a label built in code (“5 – 11 Oct”); it is part of the message now, with its days as arguments.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.earnings.fill.body",
+    "before": "`Sessions with a client in this ${word} that have no price get the client’s own price, or your usual price. Sessions that have a price keep it.`",
+    "after": "{period, select, week {Sessions with a client in this week that have no price get the client’s own price, or your usual price. Sessions that have a price keep it.} other {Sessions with a client in this month that have no price get the client’s own price, or your usual price. Sessions that have a price keep it.}}",
+    "why": "The same English as before. The word week or month was put in the sentence; the period is a code the message selects on.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.earnings.rowSpoken",
+    "before": "`${name}, ${time}, ${s.price_cents == null ? 'no price' : spokenMoney(s.price_cents, s.currency ?? 'ZAR')}`",
+    "after": "{priced, select, yes {{name}, {start, time, short}, {amount}} other {{name}, {start, time, short}, no price}}",
+    "why": "The same English as before. What screen readers say for a session done was joined from pieces; it is one message with the time as an argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.earnings.untitled",
+    "before": "s.title ?? 'Session' (sessionName in lib/sessions.ts)",
+    "after": "Session",
+    "why": "The same English as before. The word came from sessionName() in lib/sessions.ts, which the sessions’ package owns; Earnings has its own key for a done session with no client and no title.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.ends.months",
+    "before": "ENDS = { '1': '1 month', '3': '3 months', '6': '6 months' }",
+    "after": "{count, plural, one {# month} other {# months}}",
+    "why": "The same English as before. The three choices are one plural message with the number of months as an argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.item.spoken",
+    "before": "`${owedLabel(i)}, ${formatMoney(i.cents, i.currency)}`",
+    "after": "{kind, select, pack {{count, plural, one {Pack of # · sold {sold, date, dayMonthShort}, {amount}} other {Pack of # · sold {sold, date, dayMonthShort}, {amount}}}} other {{year, select, thisYear {{start, date, weekdayDayMonth} · {status, select, noShow {No-show, {amount}} other {Done, {amount}}}} other {{start, date, medium} · {status, select, noShow {No-show, {amount}} other {Done, {amount}}}}}}}",
+    "why": "The same English as before. What screen readers say for the switch of a thing owed joined its label and amount; it is one message now.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.markPaid.done",
+    "before": "mine.length === on.length ? `Marked ${formatMoney(total, currency)} paid` : `Marked ${on.length} items paid`",
+    "after": "{state, select, items {{count, plural, one {Marked # item paid} other {Marked # items paid}}} other {Marked {amount} paid}}",
+    "why": "One message with a plural: one thing in another currency marked paid read “Marked 1 items paid” and reads “Marked 1 item paid” now.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.markPaid.loadFailed",
+    "before": "`What ${first} owes couldn’t be loaded.`",
+    "after": "{person, select, named {What {first} owes couldn’t be loaded.} other {What the client owes couldn’t be loaded.}}",
+    "why": "A sentence with the client’s first name has its own whole branch for no name (DECISIONS.md:48-49), instead of a stand-in name inside it: with no name (Who owes you passes none when it has none) it reads “What the client owes couldn’t be loaded.” where it said “What  owes couldn’t be loaded.”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.markPaid.nothing",
+    "before": "`${first} doesn’t owe anything right now.`",
+    "after": "{person, select, named {{first} doesn’t owe anything right now.} other {Nothing is owed right now.}}",
+    "why": "A sentence with the client’s first name has its own whole branch for no name (DECISIONS.md:48-49), instead of a stand-in name inside it: with no name it reads “Nothing is owed right now.” where it said “ doesn’t owe anything right now.”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.owed.line",
+    "before": "`${r.status === 'archived' ? 'Archived · ' : ''}${owedWords(itemCount(r.owed_count), r.owed_since, r.owed_other)}`",
+    "after": "{archived, select, yes {Archived · } other {}}{count, plural, =0 {{other, select, yes {Owed in another currency} other {Nothing owed}}} one {# item{dated, select, yes { · since {since, date, dayMonthShort}} other {}}{other, select, yes { and more in another currency} other {}}} other {# items{dated, select, yes { · since {since, date, dayMonthShort}} other {}}{other, select, yes { and more in another currency} other {}}}}",
+    "why": "One message with a plural for the count and selects for the archived client, the day and the other currency. The English is the same, except a client who owes only in another currency: “0 items and more in another currency” reads “Owed in another currency” now.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.pack.atLeast",
+    "before": "`This pack has ${atLeast} sessions booked or done.`",
+    "after": "{count, plural, one {This pack has # session booked or done.} other {This pack has # sessions booked or done.}}",
+    "why": "The same English as before. The count is a plural (the sentence shows only above one).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.pack.removeBooked",
+    "before": "`Its ${pack.booked === 1 ? '1 booked session goes' : `${pack.booked} booked sessions go`} back to ${first}’s own price.`",
+    "after": "{person, select, named {{count, plural, one {Its # booked session goes back to {first}’s own price.} other {Its # booked sessions go back to {first}’s own price.}}} other {{count, plural, one {Its # booked session goes back to the client’s own price.} other {Its # booked sessions go back to the client’s own price.}}}}",
+    "why": "The same English as before. One message with a plural, and its own branch for no name (DECISIONS.md:48-49): “…back to the client’s own price.”.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.pay.howTitle",
+    "before": "`How did ${first} pay?`",
+    "after": "{person, select, named {How did {first} pay?} other {How was it paid?}}",
+    "why": "A sentence with the client’s first name has its own whole branch for no name (DECISIONS.md:48-49), instead of a stand-in name inside it: with no name (Home and Needs you pass none when they have none) the title reads “How was it paid?” where it said “How did  pay?”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.pay.methodSpoken",
+    "before": "`Paid by ${PAY_METHODS[m]}`",
+    "after": "{method, select, cash {Paid by {@coach.money.method.cash}} eft {Paid by {@coach.money.method.eft}} card {Paid by {@coach.money.method.card}} other {Paid by {@coach.money.method.other}}}",
+    "why": "The same English as before. The way passes as a code, never as its English word (DESIGN 1.9).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.pay.paidLine",
+    "before": "`Paid${it.paid_method ? ` by ${PAY_METHODS[it.paid_method]}` : ''} on ${dayMonth(dayFromKey(it.paid_on!))}`",
+    "after": "{method, select, cash {Paid by {@coach.money.method.cash} on {day, date, dayMonth}} eft {Paid by {@coach.money.method.eft} on {day, date, dayMonth}} card {Paid by {@coach.money.method.card} on {day, date, dayMonth}} unknown {Paid on {day, date, dayMonth}} other {Paid by {@coach.money.method.other} on {day, date, dayMonth}}}",
+    "why": "The same English as before. The way passes as a code and the day as a date argument (DESIGN 1.9).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.pay.putOn",
+    "before": "`Put on ${first}’s pack`",
+    "after": "{person, select, named {Put on {first}’s pack} other {Put on the client’s pack}}",
+    "why": "A sentence with the client’s first name has its own whole branch for no name (DECISIONS.md:48-49), instead of a stand-in name inside it: with no name the button reads “Put on the client’s pack” where it said “Put on ’s pack”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.pay.toastPaid",
+    "before": "`Paid by ${PAY_METHODS[method]}`",
+    "after": "{method, select, cash {Paid by {@coach.money.method.cash}} eft {Paid by {@coach.money.method.eft}} card {Paid by {@coach.money.method.card}} other {Paid by {@coach.money.method.other}}}",
+    "why": "The same English as before. The way passes as a code, never as its English word (DESIGN 1.9).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.prices.countrySpoken",
+    "before": "`Country: ${place.name}, +${place.code}`",
+    "after": "Country: {country}, {code}",
+    "why": "The same English as before. The calling code is an argument kept left to right (“+27”), and the country’s name comes from CLDR (fmt().regionName), which gives the same English names.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.prices.fill.body",
+    "before": "`${count === 1 ? '1 session from the last 90 days or already booked has' : `${count} sessions from the last 90 days or already booked have`} no price. Give ${count === 1 ? 'it' : 'them'} your usual price, or a client’s own price where they have one?`",
+    "after": "{count, plural, one {# session from the last {days, number} days or already booked has no price. Give it your usual price, or a client’s own price where they have one?} other {# sessions from the last {days, number} days or already booked have no price. Give them your usual price, or a client’s own price where they have one?}}",
+    "why": "The same English as before. One message with a plural; the 90 days written in the code are a number argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.sell.bookedMove",
+    "before": "`${first}’s ${booked === 1 ? 'booked session moves' : `${booked} booked sessions move`} onto this pack.`",
+    "after": "{person, select, named {{count, plural, one {{first}’s booked session moves onto this pack.} other {{first}’s # booked sessions move onto this pack.}}} other {{count, plural, one {The client’s booked session moves onto this pack.} other {The client’s # booked sessions move onto this pack.}}}}",
+    "why": "The same English as before. One message with a plural, and its own branch for no name (DECISIONS.md:48-49): “The client’s booked session moves onto this pack.”.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.sell.countsFailed",
+    "before": "`${first}’s sessions couldn’t be checked.`",
+    "after": "{person, select, named {{first}’s sessions couldn’t be checked.} other {The client’s sessions couldn’t be checked.}}",
+    "why": "A sentence with the client’s first name has its own whole branch for no name (DECISIONS.md:48-49), instead of a stand-in name inside it: with no name it reads “The client’s sessions couldn’t be checked.” where it said “’s sessions couldn’t be checked.”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.sell.example",
+    "before": "'For example: 4000'",
+    "after": "For example: {amount}",
+    "why": "The amount in the example is written as the price field writes amounts (moneyInput: “4 000”, grouped as every other amount), so it reads “For example: 4 000” where it said “For example: 4000”.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.sell.sold",
+    "before": "sold.moved ? `Pack sold. ${sold.moved === 1 ? '1 session uses it.' : `${sold.moved} sessions use it.`}` : 'Pack sold.'",
+    "after": "{count, plural, =0 {Pack sold.} one {Pack sold. # session uses it.} other {Pack sold. # sessions use it.}}",
+    "why": "The same English as before. One message with a plural, no sessions moved being its =0 branch.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.sell.unpaidMove",
+    "before": "`${unpaid === 1 ? '1 done session not paid moves' : `${unpaid} done sessions not paid move`} onto it, so ${unpaid === 1 ? 'it’s' : 'they’re'} no longer owed.`",
+    "after": "{count, plural, one {# done session not paid moves onto it, so it’s no longer owed.} other {# done sessions not paid move onto it, so they’re no longer owed.}}",
+    "why": "The same English as before. One message with a plural.",
+    "kind": "assembled"
+  }
+]

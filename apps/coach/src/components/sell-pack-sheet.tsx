@@ -265,6 +265,7 @@ function SellForm({
       <Group style={{ backgroundColor: Colors.tint }}>
         <ListRow
           title={t('coach.money.sell.paidNow')}
+          titleLines={0}
           trailing={
             <Toggle accessibilityLabel={t('coach.money.sell.paidNow')} value={paidNow} onValueChange={setPaidNow} testID="sell-paid-now" />
           }
@@ -298,12 +299,13 @@ function SellForm({
         {booked ? (
           <ListRow
             title={t('coach.money.sell.useBooked')}
+            titleLines={0}
             subtitle={
               useBooked
                 ? t('coach.money.sell.bookedMove', { count: booked, person, first })
                 : t('coach.money.sell.bookedKeep')
             }
-            subtitleLines={2}
+            subtitleLines={4}
             trailing={
               <Toggle
                 accessibilityLabel={t('coach.money.sell.useBooked')}
@@ -319,9 +321,9 @@ function SellForm({
         {unpaid ? (
           <ListRow
             title={t('coach.money.sell.useUnpaid')}
-            titleLines={2}
+            titleLines={0}
             subtitle={useUnpaid ? t('coach.money.sell.unpaidMove', { count: unpaid }) : undefined}
-            subtitleLines={3}
+            subtitleLines={5}
             trailing={
               <Toggle
                 accessibilityLabel={t('coach.money.sell.useUnpaid')}

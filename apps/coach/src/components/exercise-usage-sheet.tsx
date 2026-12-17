@@ -113,7 +113,9 @@ export function ExerciseUsageSheet({
               <ListRow
                 key={u.workout_id}
                 title={u.workouts?.name ?? t('coach.exercises.usage.workout')}
+                titleLines={0}
                 subtitle={where(u)}
+                subtitleLines={2}
                 leading={<IconTile icon="barbell-outline" />}
                 onPress={() => {
                   onClose();

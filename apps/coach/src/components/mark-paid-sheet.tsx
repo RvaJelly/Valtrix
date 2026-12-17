@@ -153,7 +153,7 @@ export function MarkPaidSheet({
       key={i.id}
       title={owedLabel(i)}
       // A pack's line ("Pack of 10 · sold 1 Oct") wraps beside its amount and switch on a narrow phone.
-      titleLines={2}
+      titleLines={0}
       trailing={
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.tight }}>
           <Text variant="callout" style={Tabular}>

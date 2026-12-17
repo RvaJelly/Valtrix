@@ -107,7 +107,7 @@ export default function WhoOwes() {
                       title={name}
                       // Count first, as on the client's page; a count never breaks from its word.
                       subtitle={owedLine(r.owed_count, r.owed_since, r.owed_other, r.status === 'archived')}
-                      subtitleLines={2}
+                      subtitleLines={4}
                       leading={<Avatar name={name} size={40} />}
                       stacked
                       before={

@@ -340,6 +340,7 @@ export default function Earnings() {
               <Group>
                 <ListRow
                   title={t('coach.money.earnings.received')}
+                  titleLines={0}
                   leading={<IconTile icon="checkmark-circle-outline" />}
                   trailing={
                     <Text variant="callout" style={Tabular}>
@@ -351,6 +352,7 @@ export default function Earnings() {
                 />
                 <ListRow
                   title={t('coach.money.earnings.owedNow')}
+                  titleLines={0}
                   leading={<IconTile icon="wallet-outline" />}
                   trailing={
                     <Text variant="callout" style={Tabular}>
@@ -365,6 +367,7 @@ export default function Earnings() {
                 {mt.pack_cents || mt.pack_sessions ? (
                   <ListRow
                     title={t('coach.money.earnings.fromPacks')}
+                    titleLines={0}
                     subtitle={t('coach.money.earnings.sessions', { count: mt.pack_sessions })}
                     leading={<IconTile icon="albums-outline" />}
                     trailing={
@@ -380,6 +383,7 @@ export default function Earnings() {
                 {mt.packs_sold ? (
                   <ListRow
                     title={t('coach.money.earnings.packsSold')}
+                    titleLines={0}
                     subtitle={t('coach.money.earnings.packs', { count: mt.packs_sold })}
                     leading={<IconTile icon="pricetag-outline" />}
                     trailing={
@@ -396,7 +400,7 @@ export default function Earnings() {
                   <ListRow
                     title={t('coach.money.earnings.expired')}
                     titleTone="secondary"
-                    titleLines={2}
+                    titleLines={0}
                     subtitle={t('coach.money.earnings.sessions', { count: mt.expired_sessions })}
                     leading={<IconTile icon="hourglass-outline" />}
                     trailing={
@@ -492,6 +496,7 @@ function DoneList({ sessions, now }: { sessions: Done[]; now: Date }) {
                 <ListRow
                   key={s.id}
                   title={name}
+                  titleLines={0}
                   subtitle={time24(start)}
                   leading={<Avatar name={name} size={40} />}
                   trailing={

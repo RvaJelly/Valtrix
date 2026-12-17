@@ -285,6 +285,8 @@ export default function ClientMoney() {
                       <ListRow
                         key={i.id}
                         title={owedLabel(i)}
+                        // Rows wrap rather than cut a longer language's words.
+                        titleLines={0}
                         trailing={
                           <Text variant="callout" style={Tabular}>
                             {formatMoney(i.cents, i.currency)}
@@ -309,7 +311,7 @@ export default function ClientMoney() {
               title={t('coach.money.client.packs')}
               action={
                 owes || data.packs.length
-                  ? { label: t('coach.money.client.sellPack'), onPress: () => setSelling(true) }
+                  ? { label: t('coach.money.client.sellPack'), onPress: () => setSelling(true), testID: 'money-sell' }
                   : undefined
               }>
               {!owes && !data.packs.length ? (
@@ -325,8 +327,9 @@ export default function ClientMoney() {
                           count: p.sessions_total,
                           price: formatMoney(p.price_cents, p.currency),
                         })}
+                        titleLines={0}
                         subtitle={packLine(p)}
-                        subtitleLines={2}
+                        subtitleLines={4}
                         status={p.ended ? <StatusPill tone="muted" label={t('coach.money.client.ended')} /> : null}
                         onPress={() => setPack(p)}
                         testID={`money-pack-${p.id}`}
@@ -354,7 +357,9 @@ export default function ClientMoney() {
                           year: yearOf(new Date(r.s.starts_at)),
                           status: STATUS_CODES[r.s.status],
                         })}
+                        titleLines={0}
                         subtitle={paidLine(r.s.paid_method, r.s.paid_on)}
+                        subtitleLines={3}
                         trailing={
                           <Text variant="callout" tone="secondary" style={Tabular}>
                             {formatMoney(r.s.price_cents ?? 0, r.s.currency ?? currency)}
@@ -373,7 +378,9 @@ export default function ClientMoney() {
                       <ListRow
                         key={r.p.id}
                         title={t('coach.money.pack.title', { count: r.p.sessions_total })}
+                        titleLines={0}
                         subtitle={paidLine(r.p.paid_method, r.p.paid_on!)}
+                        subtitleLines={3}
                         trailing={
                           <Text variant="callout" tone="secondary" style={Tabular}>
                             {formatMoney(r.p.price_cents, r.p.currency)}

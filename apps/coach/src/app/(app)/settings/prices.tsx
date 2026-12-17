@@ -217,19 +217,21 @@ function PriceForm() {
           {/* The values sit under the titles, so a long one wraps rather than being cut to "South Afric…". */}
           <ListRow
             title={t('coach.money.prices.currency')}
+            titleLines={0}
             subtitle={t('coach.money.prices.currencyValue', {
               name: currencyName,
               symbol: currencyOf(currency).symbol.trim(),
             })}
-            subtitleLines={2}
+            subtitleLines={3}
             onPress={() => setPicking('currency')}
             accessibilityLabel={t('coach.money.prices.currencySpoken', { name: currencyName })}
             testID="prices-currency"
           />
           <ListRow
             title={t('coach.money.prices.country')}
+            titleLines={0}
             subtitle={t('coach.money.prices.countryValue', { country: placeName, code: `+${place.code}` })}
-            subtitleLines={2}
+            subtitleLines={3}
             onPress={() => setPicking('country')}
             accessibilityLabel={t('coach.money.prices.countrySpoken', { country: placeName, code: `+${place.code}` })}
             testID="prices-country"
@@ -245,6 +247,7 @@ function PriceForm() {
         <Group>
           <ListRow
             title={t('coach.money.prices.charge')}
+            titleLines={0}
             trailing={
               <Toggle
                 accessibilityLabel={t('coach.money.prices.charge')}

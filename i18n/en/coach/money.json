@@ -279,7 +279,7 @@
     "fit": "chip"
   },
   "client.owedWhat": {
-    "text": "{packs, plural, =0 {{sessions, plural, one {# session · since {since, date, dayMonthShort}} other {# sessions · since {since, date, dayMonthShort}}}} one {{sessions, plural, =0 {# pack · since {since, date, dayMonthShort}} one {# session and a pack · since {since, date, dayMonthShort}} other {# sessions and a pack · since {since, date, dayMonthShort}}}} other {{sessions, plural, =0 {# packs · since {since, date, dayMonthShort}} one {# session and {packs, number} packs · since {since, date, dayMonthShort}} other {# sessions and {packs, number} packs · since {since, date, dayMonthShort}}}}}",
+    "text": "{packs, plural, =0 {{sessions, plural, one {# session · since {since, date, dayMonthShort}} other {# sessions · since {since, date, dayMonthShort}}}} one {{sessions, plural, =0 {{packs, number} pack · since {since, date, dayMonthShort}} one {# session and a pack · since {since, date, dayMonthShort}} other {# sessions and a pack · since {since, date, dayMonthShort}}}} other {{sessions, plural, =0 {{packs, number} packs · since {since, date, dayMonthShort}} one {# session and {packs, number} packs · since {since, date, dayMonthShort}} other {# sessions and {packs, number} packs · since {since, date, dayMonthShort}}}}}",
     "note": "Under the amount a client owes, on their money page: how many sessions (done, or no-shows the trainer charges for) and packs of sessions they haven’t paid, and the day of the oldest (“2 sessions and a pack · since 3 Nov”). {sessions} and {packs} are the counts; at least one is above 0.",
     "fit": "body"
   },

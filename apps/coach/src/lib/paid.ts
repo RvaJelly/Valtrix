@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { t, type Key } from '@/i18n';
+import { t, type Key } from '@/i18n/runtime';
 import { callRpc, rpcOrThrow } from '@/lib/rpc';
 import { dayFromKey } from '@/lib/zones';
 

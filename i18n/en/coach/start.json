@@ -522,7 +522,7 @@
   },
   "plan.card.perMonth": {
     "text": "/ month",
-    "note": "After the price on the plan’s card ($50): the price is for each month.",
+    "note": "After the price on the plan’s card (“$50”, in large type above or beside it): the price is for each month.",
     "fit": "chip"
   },
   "plan.card.duringEarlyAccess": {

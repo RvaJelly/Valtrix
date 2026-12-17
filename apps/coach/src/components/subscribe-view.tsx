@@ -10,11 +10,20 @@ import { StickyFooter } from '@/components/sticky-footer';
 import { Button, Card, Divider, ErrorText, Notice, StatusPill, Text, TextLink, type IconName } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import { t, type Key } from '@/i18n';
-import { freeDaysLeft, noMoreFreeDays, PRICE_LABEL, startTrial, STORE_BUILD, TRIAL_DAYS } from '@/lib/access';
+import {
+  freeDaysLeft,
+  noMoreFreeDays,
+  PRICE_CENTS,
+  PRICE_CURRENCY,
+  startTrial,
+  STORE_BUILD,
+  TRIAL_DAYS,
+} from '@/lib/access';
 import { useAccountStatus, withContact } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { NO_MORE_FREE_DAYS, plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
+import { formatMoney } from '@/lib/money';
 import { NOT_YET } from '@/lib/rpc';
 
 const BENEFITS: { icon: IconName; text: Key }[] = [
@@ -155,7 +164,7 @@ export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, o
           </View>
           <View style={styles.price}>
             <Text variant="stat" style={Tabular}>
-              {STORE_BUILD ? t('coach.start.plan.card.free') : PRICE_LABEL}
+              {STORE_BUILD ? t('coach.start.plan.card.free') : formatMoney(PRICE_CENTS, PRICE_CURRENCY)}
             </Text>
             <Text variant="callout" tone="secondary">
               {STORE_BUILD ? t('coach.start.plan.card.duringEarlyAccess') : t('coach.start.plan.card.perMonth')}

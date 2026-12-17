@@ -25,7 +25,7 @@ import {
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
 import { t } from '@/i18n';
 import { useChatEvents } from '@/lib/chat-live';
-import { APP_STATUS_LABELS, CLIENT_COLUMNS, fullName, shownStatusOf, STATUS_LABELS, type Client } from '@/lib/clients';
+import { CLIENT_COLUMNS, fullName, shownStatusOf, STATUS_LABELS, type Client } from '@/lib/clients';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { useTabFresh } from '@/lib/screen-fresh';
@@ -195,7 +195,18 @@ export default function Clients() {
         renderItem={({ item, index }) => {
           const app = shownStatusOf(item);
           const paused = item.status !== 'active';
-          const status = paused ? STATUS_LABELS[item.status] : app !== 'joined' ? APP_STATUS_LABELS[app] : null;
+          // Where the client is, as a code: the spoken label says it in the words of its label.
+          const status = paused
+            ? item.status === 'archived'
+              ? 'archived'
+              : 'paused'
+            : app === 'joined'
+              ? 'none'
+              : app === 'not_on_app'
+                ? 'notOnApp'
+                : app === 'gone'
+                  ? 'left'
+                  : app;
           // The email belongs on the client's page; here a missing goal says so, as on Home.
           const goal = item.goal;
           return (
@@ -222,8 +233,7 @@ export default function Clients() {
                   name: fullName(item),
                   goal: goal ? 'set' : 'none',
                   goalText: goal ?? '',
-                  status: status ? 'shown' : 'none',
-                  statusText: status ?? '',
+                  status,
                 })}
                 last={index === rows.length - 1}
               />

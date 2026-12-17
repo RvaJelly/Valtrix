@@ -1,7 +1,7 @@
 // WhatsApp invites: turning a typed phone number into the digits wa.me wants (lib/phone.ts), and the message a
 // trainer sends a client so they get the app and connect, in the language the trainer picks for it (its peek
 // messages, design-worldwide 9.2).
-import type { Dir, Key, Peek } from '@/i18n/runtime';
+import type { Dir, Peek } from '@/i18n/runtime';
 import { fmt } from '@/i18n/runtime';
 import type { AppStatus } from '@/lib/clients';
 import { whatsappNumber } from '@/lib/phone';
@@ -129,16 +129,13 @@ export function invitePreview(
   words: InviteWords,
   { first, trainerFirst, business, code, email, status, inviteBase }: InviteMessage,
 ): string {
-  const say = words.t as unknown as (key: Key, args: Record<string, unknown>) => string;
   const trainer = trainerFirst?.trim() || null;
   const from =
     trainer && business && business.trim() && business.trim().toLowerCase() !== trainer.toLowerCase();
-  const greeting = say('coach.clients.invite.message.greeting', {
-    from: from ? 'business' : trainer ? 'named' : 'unknown',
-    first,
-    trainer: trainer ?? '',
-    business: from ? business!.trim() : '',
-  });
+  // The first sentence, in the trainer's voice, opens each of the three messages (one message each, never a piece):
+  // `from` picks it, with the trainer's name and business, the name alone, or "your trainer".
+  const named = trainer ?? '';
+  const company = from ? business!.trim() : '';
   const formatted = shown(code);
   // The invite page and the client app suggest the message's language; a pseudo-language is for testing only.
   const language = /-X[AB]$/.test(words.locale) ? null : words.locale;
@@ -148,16 +145,22 @@ export function invitePreview(
   const again = status === 'declined' || status === 'left';
   let text: string;
   if ((status === 'invited' && email) || again) {
-    text = say('coach.clients.invite.message.accept', {
-      greeting,
+    text = words.t('coach.clients.invite.message.accept', {
+      from: from ? 'business' : trainer ? 'named' : 'unknown',
+      first,
+      trainer: named,
+      business: company,
       again: again ? 'yes' : 'no',
       by: link ? 'link' : 'code',
       link: link ?? '',
       code: formatted,
     });
   } else if (link) {
-    text = say('coach.clients.invite.message.link', {
-      greeting,
+    text = words.t('coach.clients.invite.message.link', {
+      from: from ? 'business' : trainer ? 'named' : 'unknown',
+      first,
+      trainer: named,
+      business: company,
       link,
       code: formatted,
       days: CODE_DAYS,
@@ -165,8 +168,11 @@ export function invitePreview(
   } else {
     // An email with no Voltrix account yet can also take the invite by signing up with it. Without an email on the
     // client, the message says signing up takes one (a client known by phone may not expect it).
-    text = say('coach.clients.invite.message.download', {
-      greeting,
+    text = words.t('coach.clients.invite.message.download', {
+      from: from ? 'business' : trainer ? 'named' : 'unknown',
+      first,
+      trainer: named,
+      business: company,
       size: ANDROID_APK_MB,
       apk: ANDROID_APK,
       iphone: IPHONE_LINK ? 'link' : 'none',

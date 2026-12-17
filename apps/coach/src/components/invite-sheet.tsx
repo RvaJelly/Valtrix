@@ -8,7 +8,7 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, Card, Group, ListRow, Notice, Skeleton, Text, TextField, TextLink } from '@/components/ui';
 import { Colors, Spacing, themed } from '@/constants/theme';
-import { languageName, locale, peek, t } from '@/i18n';
+import { fmt, languageName, locale, peek, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { connectedRefusal, INVITE_DAYS, inviteAgain, type AppStatus } from '@/lib/clients';
 import { plainError } from '@/lib/errors';
@@ -17,13 +17,14 @@ import { formatCode } from '@/lib/invite-code';
 import { askForPush } from '@/lib/push';
 import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
-import { countryOf, inviteBaseOf, invitePreview, plainText, waLink, waNumber, type InviteWords } from '@/lib/whatsapp';
+import { inviteBaseOf, invitePreview, plainText, waLink, waNumber, type InviteWords } from '@/lib/whatsapp';
 
 // Where invite links start once the invite page is live (config/links.js, INVITE_BASE); until then null, and the
 // message keeps the download links and the code.
 const INVITE_BASE = inviteBaseOf(Constants.expoConfig?.extra?.inviteBase);
 
-// The example in the empty number field: a South African mobile number, written as it is there.
+// The example in the empty number field: a South African mobile number, written as it is there, in every country
+// (lib/phone.ts has no example numbers by country).
 const EXAMPLE_NUMBER = '082 555 0101';
 
 export type InviteClient = {
@@ -185,7 +186,8 @@ function InviteBody({
   }
 
   function openWhatsApp() {
-    if (!code || notWhatsApp) return;
+    // Only once the message is written (its language's words can arrive after the code).
+    if (!message || notWhatsApp) return;
     // Opened first, before anything else (a browser only allows it straight away).
     openOutside(waLink(digits, message));
     shared();
@@ -205,7 +207,7 @@ function InviteBody({
   }
 
   async function copy() {
-    if (!code) return;
+    if (!message) return;
     haptic.tap();
     await Clipboard.setStringAsync(message);
     shared();
@@ -213,7 +215,7 @@ function InviteBody({
   }
 
   async function share() {
-    if (!code) return;
+    if (!message) return;
     try {
       const result = await Share.share({ message });
       if (result.action === Share.sharedAction) shared();
@@ -314,7 +316,7 @@ function InviteBody({
           placeholder={t('coach.clients.invite.number.placeholder', { number: EXAMPLE_NUMBER })}
           maxLength={30}
           error={
-            notWhatsApp ? t('coach.clients.invite.number.bad', { country: countryOf(country).name }) : null
+            notWhatsApp ? t('coach.clients.invite.number.bad', { country: fmt().regionName(country) }) : null
           }
           testID="invite-number"
         />
@@ -329,7 +331,7 @@ function InviteBody({
           title={t('coach.clients.invite.open')}
           icon="logo-whatsapp"
           onPress={openWhatsApp}
-          disabled={!code || notWhatsApp}
+          disabled={!message || notWhatsApp}
           testID="invite-open"
         />
         <Button
@@ -345,7 +347,7 @@ function InviteBody({
             variant="ghost"
             icon="share-outline"
             onPress={share}
-            disabled={!code}
+            disabled={!message}
             testID="invite-share"
           />
         )}

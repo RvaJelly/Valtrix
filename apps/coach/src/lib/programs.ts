@@ -121,9 +121,15 @@ export function daysArgs(weekdays: number[]) {
   if (weekdays.length === 7) return { days: 'every', dayList: '' } as const;
   const dayList = [...weekdays]
     .sort((a, b) => a - b)
-    .map((d) => fmt().date(`2024-01-0${d}`, 'weekdayShort'))
+    .map((d) => weekdayLabel(d, 'weekdayShort'))
     .join(' · ');
   return { days: 'some', dayList } as const;
+}
+
+// A weekday (1 Monday to 7 Sunday, as plans store them) by its name in the app's language: 'weekdayShort' "Mon",
+// 'weekday' "Monday" (stand-alone forms). 1 January 2024 was a Monday.
+export function weekdayLabel(day: number, style: 'weekdayShort' | 'weekday') {
+  return fmt().date(`2024-01-0${day}`, style);
 }
 
 // "Weeks 1–4", "Week 5".

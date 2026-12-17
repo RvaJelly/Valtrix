@@ -1530,5 +1530,344 @@
     "text": "This video could not be loaded. Try again in a moment.",
     "note": "When a video can’t be played: a link to it couldn’t be made.",
     "fit": "body"
+  },
+  "days.which": {
+    "text": "Which days?",
+    "note": "Above the days of the week a trainer picks for a workout on a client’s plan or in a program.",
+    "fit": "row"
+  },
+  "days.any": {
+    "text": "Any day",
+    "note": "A choice beside the days of the week: the workout can be done on any one day of the week, once a week. Kept short: it sits in a pill with the days’ short names.",
+    "fit": "chip"
+  },
+  "days.hint": {
+    "text": "{count, plural, =0 {{name} can do it on any day, once a week.} one {{name} sees it on that day in the Voltrix app.} other {{name} sees it on those days in the Voltrix app.}}",
+    "note": "Under the days of the week when a trainer adds a workout to a client’s plan: what the client ({name}, their first name) sees. With no day picked ({count} is 0) the client can do it on any day, once a week; otherwise they see it on the {count} days picked.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "days.noteLabel": {
+    "text": "Note for {name}",
+    "note": "The label of an optional text box when a trainer adds a workout to a client’s plan: a note the client ({name}, their first name) reads with the workout.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "days.notePlaceholder": {
+    "text": "For example: Go light this week",
+    "note": "An example inside the empty text box for a trainer’s note to a client about a workout on their plan.",
+    "fit": "row"
+  },
+  "days.back": {
+    "text": "Back",
+    "note": "A button under the days form: back to the step before (choosing the workout).",
+    "fit": "button"
+  },
+  "days.remove": {
+    "text": "Remove from plan",
+    "note": "A button under the days form of a workout on a client’s plan: takes the workout off the plan.",
+    "fit": "button"
+  },
+  "addToPlan.added": {
+    "text": "{workout} added to {name}’s plan",
+    "note": "A short message after a trainer adds a workout ({workout}, its name as the trainer wrote it) to a client’s plan ({name}, the client’s first name), with a View button beside it.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "addToPlan.giveWorkout": {
+    "text": "Give {workout}",
+    "note": "The title of the sheet where a trainer chooses which client gets a workout ({workout}, its name as the trainer wrote it).",
+    "fit": "header"
+  },
+  "addToPlan.chooseClient": {
+    "text": "Choose a client",
+    "note": "The title of the sheet where a trainer chooses which client to add something to the plan of.",
+    "fit": "header"
+  },
+  "addToPlan.giveProgram": {
+    "text": "Give a program",
+    "note": "The title of the sheet where a trainer gives a program (weeks of workouts) to a client.",
+    "fit": "header"
+  },
+  "addToPlan.addWorkout": {
+    "text": "Add a workout",
+    "note": "The title of the sheet where a trainer picks a workout to add to a client’s plan or to a program.",
+    "fit": "header"
+  },
+  "addToPlan.title": {
+    "text": "{named, select, yes {Add to {name}’s plan} other {Add to their plan}}",
+    "note": "The title of the sheet where a trainer adds a program or a workout to a client’s plan. {named} is yes with the client’s first name ({name}); no while it isn’t known.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "header"
+  },
+  "addToPlan.whoGets": {
+    "text": "Who gets {workout}? They get their own copy to change.",
+    "note": "Above the list of clients when a trainer gives a workout ({workout}, its name as the trainer wrote it) to a client: the client gets a copy of it, which the trainer can change for them alone.",
+    "fit": "body"
+  },
+  "addToPlan.program": {
+    "text": "A program",
+    "note": "A choice when adding to a client’s plan: a program (weeks of workouts).",
+    "fit": "row"
+  },
+  "addToPlan.programSubtitle": {
+    "text": "Weeks of workouts on set days",
+    "note": "Under “A program” when adding to a client’s plan.",
+    "fit": "row"
+  },
+  "addToPlan.workout": {
+    "text": "A workout",
+    "note": "A choice when adding to a client’s plan: one workout.",
+    "fit": "row"
+  },
+  "addToPlan.workoutSubtitle": {
+    "text": "One workout on the days you pick",
+    "note": "Under “A workout” when adding to a client’s plan.",
+    "fit": "row"
+  },
+  "addToPlan.submit": {
+    "text": "Add to plan",
+    "note": "The button that adds a workout to a client’s plan on the days picked.",
+    "fit": "button"
+  },
+  "pick.newWorkout": {
+    "text": "New workout",
+    "note": "A choice above the list of workouts when adding a workout to a program: build a new one.",
+    "fit": "row"
+  },
+  "pick.newWorkoutSubtitle": {
+    "text": "Build one for this program",
+    "note": "Under “New workout” when adding a workout to a program.",
+    "fit": "row"
+  },
+  "pick.searchWorkouts": {
+    "text": "Search workouts",
+    "note": "The placeholder of the search box above a list of workouts to pick from.",
+    "fit": "row"
+  },
+  "pick.templatesFailed": {
+    "text": "Voltrix templates couldn’t be loaded.",
+    "note": "Shown with a Try again button when the list of Voltrix templates (ready-made programs and workouts) didn’t load, but the trainer’s own did.",
+    "fit": "body"
+  },
+  "pick.workoutsFailed": {
+    "text": "Your workouts couldn’t be loaded.",
+    "note": "Shown with a Try again button when the trainer’s own workouts didn’t load, in the list of workouts to pick from.",
+    "fit": "body"
+  },
+  "pick.noWorkouts.title": {
+    "text": "No workouts yet",
+    "note": "Shown in the list of workouts to pick from when the trainer has built none.",
+    "fit": "row"
+  },
+  "pick.noWorkouts.message": {
+    "text": "Build one first, then add it here.",
+    "note": "Under “No workouts yet” in the list of workouts to pick from.",
+    "fit": "body"
+  },
+  "pick.noWorkouts.build": {
+    "text": "Build a workout",
+    "note": "A button under “No workouts yet”: opens a new workout.",
+    "fit": "button"
+  },
+  "pick.yourWorkouts": {
+    "text": "Your workouts",
+    "note": "The heading of the trainer’s own workouts in the list of workouts to pick from.",
+    "fit": "row"
+  },
+  "pick.templates": {
+    "text": "Voltrix templates",
+    "note": "The heading of the Voltrix templates (ready-made programs or workouts) in a list to pick from.",
+    "fit": "row"
+  },
+  "pick.addingToProgram": {
+    "text": "Adding to the program…",
+    "note": "Under a workout in the list while it is being copied into the program.",
+    "fit": "row"
+  },
+  "pick.addingToWorkouts": {
+    "text": "Adding to your workouts…",
+    "note": "Under a Voltrix template workout in the list while it is being saved to the trainer’s workouts.",
+    "fit": "row"
+  },
+  "pick.noMatch": {
+    "text": "No workouts match.",
+    "note": "Shown when no workout in the list matches what the trainer typed in the search box.",
+    "fit": "body"
+  },
+  "give.searchPrograms": {
+    "text": "Search programs",
+    "note": "The placeholder of the search box above the list of programs to give to a client.",
+    "fit": "row"
+  },
+  "give.programsFailed": {
+    "text": "Your programs couldn’t be loaded.",
+    "note": "Shown with a Try again button when the trainer’s own programs didn’t load, in the list of programs to give.",
+    "fit": "body"
+  },
+  "give.noPrograms": {
+    "text": "{templates, select, yes {No programs yet. Start from a Voltrix template below.} other {No programs yet.}}",
+    "note": "Shown in the list of programs to give when the trainer has made none. {templates} is yes when Voltrix templates (ready-made programs) are listed below it.",
+    "args": {
+      "templates": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "give.addingToPrograms": {
+    "text": "Adding to your programs…",
+    "note": "Under a Voltrix template program in the list while it is being saved to the trainer’s programs.",
+    "fit": "row"
+  },
+  "give.searchClients": {
+    "text": "Search clients",
+    "note": "The placeholder of the search box above the list of clients.",
+    "fit": "row"
+  },
+  "give.clientsFailed": {
+    "text": "Your clients couldn’t be loaded.",
+    "note": "Shown with a Try again button when the list of clients didn’t load.",
+    "fit": "body"
+  },
+  "give.noClients.title": {
+    "text": "No active clients",
+    "note": "Shown in the list of clients to choose from when the trainer has no active clients.",
+    "fit": "row"
+  },
+  "give.noClients.message": {
+    "text": "Clients you add show here.",
+    "note": "Under “No active clients”.",
+    "fit": "body"
+  },
+  "give.noClients.add": {
+    "text": "Add a client",
+    "note": "A button under “No active clients”: opens the form for a new client.",
+    "fit": "button"
+  },
+  "give.otherProgram": {
+    "text": "{program}. Choose another program",
+    "note": "What screen readers say for the program row at the top of the Give a program form ({program}, its name as the trainer wrote it): tapping it goes back to choose another program.",
+    "fit": "row"
+  },
+  "give.otherClient": {
+    "text": "{name}. Choose another client",
+    "note": "What screen readers say for the client row at the top of the Give a program form ({name}, the client’s full name): tapping it goes back to choose another client.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "give.starts": {
+    "text": "Starts",
+    "note": "The heading above the choices of the week a program starts on.",
+    "fit": "row"
+  },
+  "give.thisWeek": {
+    "text": "This week ({monday, date, medium})",
+    "note": "A choice of the week a program starts on: this week, with the date of its Monday.",
+    "fit": "chip"
+  },
+  "give.weekChoice": {
+    "text": "{monday, date, medium}",
+    "note": "A choice of the week a program starts on: the date of that week’s Monday.",
+    "fit": "chip"
+  },
+  "give.pickWeek": {
+    "text": "Pick a week…",
+    "note": "A choice after the next few weeks: pick a later week to start the program, with buttons for a week earlier and later.",
+    "fit": "chip"
+  },
+  "give.weekEarlier": {
+    "text": "A week earlier",
+    "note": "What screen readers say for the − button beside the chosen week a program starts.",
+    "fit": "button"
+  },
+  "give.weekLater": {
+    "text": "A week later",
+    "note": "What screen readers say for the + button beside the chosen week a program starts.",
+    "fit": "button"
+  },
+  "give.weekOf": {
+    "text": "Week of {monday, date, medium}",
+    "note": "Between the − and + buttons: the week the program starts, by the date of its Monday.",
+    "fit": "row"
+  },
+  "give.planFailed": {
+    "text": "{name}’s plan couldn’t be loaded.",
+    "note": "Shown with a Try again button when what is on the client’s plan now ({name}, their first name) didn’t load, so the program can’t be given yet.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "give.loading": {
+    "text": "Loading",
+    "note": "What screen readers say while what is on the client’s plan now is loading.",
+    "fit": "row"
+  },
+  "give.endCurrent": {
+    "text": "End {name}’s current plan",
+    "note": "A switch, on at first, when the client ({name}, their first name) has workouts or programs running past the start: ends them when the new program starts.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "give.ending": {
+    "text": "{programs, plural, =0 {{workouts, plural, one {# workout ends {cut, date, medium}.} other {# workouts end {cut, date, medium}.}}} =1 {{workouts, plural, =0 {{program} ends {cut, date, medium}.} one {{program} and # workout end {cut, date, medium}.} other {{program} and # workouts end {cut, date, medium}.}}} one {{workouts, plural, =0 {{programs, number} programs end {cut, date, medium}.} one {{programs, number} programs and # workout end {cut, date, medium}.} other {{programs, number} programs and {workouts, number} workouts end {cut, date, medium}.}}} other {{workouts, plural, =0 {{programs, number} programs end {cut, date, medium}.} one {{programs, number} programs and # workout end {cut, date, medium}.} other {{programs, number} programs and {workouts, number} workouts end {cut, date, medium}.}}}} Ticks and history stay.",
+    "note": "Under “End … current plan” when it is on: what ends, and on which day ({cut}). {programs} is how many programs end; when exactly one ends, {program} is its name, which the sentence says instead of the number. {workouts} is how many single workouts end. What the client already ticked off and their history stay.",
+    "fit": "body"
+  },
+  "give.keepRunning": {
+    "text": "What’s on the plan now keeps running alongside this program.",
+    "note": "Under “End … current plan” when it is off.",
+    "fit": "body"
+  },
+  "give.summary": {
+    "text": "{weeks, plural, one {# week} other {# weeks}} · {start, date, medium} to {end, date, medium} · {days, plural, one {# day a week} other {# days a week}}",
+    "note": "Above the Give button: how long the program runs, its first and last day, and how many days a week it has workouts on.",
+    "fit": "body"
+  },
+  "give.alongside": {
+    "text": "{program} from {start, date, medium} stays on {name}’s plan and runs alongside this one. Take it off on their Plan tab if this replaces it.",
+    "note": "Above the Give button, for each program already on the client’s plan ({name}, their first name) that starts on or after the new one: it stays. {program} is its name, {start} the day it starts.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "give.confirm": {
+    "text": "Give to {name}",
+    "note": "The button that gives the program to the client ({name}, their first name).",
+    "args": {
+      "name": "name"
+    },
+    "fit": "button"
+  },
+  "give.started": {
+    "text": "{name} starts {program} on {start, date, dayMonth}",
+    "note": "A short message once a program is given: the client ({name}, their first name) starts it ({program}, its name) on that day. A View button sits beside it.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "row"
   }
 }

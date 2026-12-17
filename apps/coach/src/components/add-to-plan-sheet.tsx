@@ -21,12 +21,13 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { haptic } from '@/lib/haptics';
 import { duplicateWorkout, giveWorkout } from '@/lib/programs';
 import { readFailed } from '@/lib/rpc';
 import { addFailure } from '@/lib/save-error';
 import { supabase } from '@/lib/supabase';
-import { startFromTemplate, templateSubtitle, type Template } from '@/lib/templates';
+import { startFromTemplate, templateName, templateSubtitle, type Template } from '@/lib/templates';
 import { libraryOnly, workoutSummary } from '@/lib/workouts';
 
 export type WorkoutChoice = { id: string; name: string };
@@ -95,9 +96,9 @@ function AddBody({
     haptic.success();
     onClose();
     onAdded?.();
-    toast(`${workout.name} added to ${client.first_name}’s plan`, {
+    toast(t('coach.programs.addToPlan.added', { workout: workout.name, name: client.first_name }), {
       action: {
-        label: 'View',
+        label: t('coach.programs.view'),
         onPress: () => router.push({ pathname: '/clients/[id]', params: { id: client.id, tab: 'plan' } }),
       },
     });
@@ -107,21 +108,21 @@ function AddBody({
   const title =
     step === 'client'
       ? workout
-        ? `Give ${workout.name}`
-        : 'Choose a client'
+        ? t('coach.programs.addToPlan.giveWorkout', { workout: workout.name })
+        : t('coach.programs.addToPlan.chooseClient')
       : step === 'program'
-        ? 'Give a program'
+        ? t('coach.programs.addToPlan.giveProgram')
         : step === 'workout'
-          ? 'Add a workout'
+          ? t('coach.programs.addToPlan.addWorkout')
           : step === 'days' && workout
             ? workout.name
-            : `Add to ${client?.first_name ?? 'their'}’s plan`;
+            : t('coach.programs.addToPlan.title', { named: client ? 'yes' : 'no', name: client?.first_name ?? '' });
 
   return (
     <Sheet visible={visible} onClose={onClose} title={title}>
       {step === 'client' ? (
         <ClientPicker
-          title={workout ? `Who gets ${workout.name}? They get their own copy to change.` : undefined}
+          title={workout ? t('coach.programs.addToPlan.whoGets', { workout: workout.name }) : undefined}
           onPick={(c) => {
             setClient(c);
             setStep(workout ? 'days' : 'choose');
@@ -132,15 +133,15 @@ function AddBody({
         <View style={{ gap: Spacing.three }}>
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
-              title="A program"
-              subtitle="Weeks of workouts on set days"
+              title={t('coach.programs.addToPlan.program')}
+              subtitle={t('coach.programs.addToPlan.programSubtitle')}
               leading={<IconTile icon="layers-outline" />}
               onPress={() => setStep('program')}
               testID="add-plan-program"
             />
             <ListRow
-              title="A workout"
-              subtitle="One workout on the days you pick"
+              title={t('coach.programs.addToPlan.workout')}
+              subtitle={t('coach.programs.addToPlan.workoutSubtitle')}
               leading={<IconTile icon="barbell-outline" />}
               onPress={() => setStep('workout')}
               testID="add-plan-workout"
@@ -164,9 +165,9 @@ function AddBody({
       {step === 'days' && client && workout ? (
         <DaysForm
           clientName={client.first_name}
-          submitLabel="Add to plan"
+          submitLabel={t('coach.programs.addToPlan.submit')}
           onSubmit={add}
-          backLabel="Back"
+          backLabel={t('coach.programs.days.back')}
           onBack={knownWorkout ? undefined : () => setStep('workout')}
           testID="add-plan-confirm"
         />
@@ -222,13 +223,13 @@ export function WorkoutPicker({
     };
   }, [attempt]);
 
-  async function pickTemplate(t: Template) {
-    setUsing(t.id);
+  async function pickTemplate(tpl: Template) {
+    setUsing(tpl.id);
     setError(null);
     try {
-      const id = await startFromTemplate(t.id, program);
+      const id = await startFromTemplate(tpl, program);
       haptic.success();
-      onPick({ id, name: t.name });
+      onPick({ id, name: templateName(tpl) });
     } catch (e) {
       setError(await addFailure(e));
     }
@@ -256,14 +257,14 @@ export function WorkoutPicker({
 
   const term = search.trim().toLowerCase();
   const mine = (workouts ?? []).filter((w) => !term || w.name.toLowerCase().includes(term));
-  const theirs = (templates ?? []).filter((t) => !term || t.name.toLowerCase().includes(term));
+  const theirs = (templates ?? []).filter((tpl) => !term || templateName(tpl).toLowerCase().includes(term));
   return (
     <View style={{ gap: Spacing.three }}>
       {program ? (
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
-            title="New workout"
-            subtitle="Build one for this program"
+            title={t('coach.programs.pick.newWorkout')}
+            subtitle={t('coach.programs.pick.newWorkoutSubtitle')}
             leading={<IconTile icon="add" />}
             onPress={build}
             testID="add-workout-new"
@@ -271,14 +272,14 @@ export function WorkoutPicker({
           />
         </Group>
       ) : null}
-      <SearchField value={search} onChangeText={setSearch} placeholder="Search workouts" />
+      <SearchField value={search} onChangeText={setSearch} placeholder={t('coach.programs.pick.searchWorkouts')} />
       <ErrorText>{error}</ErrorText>
       {failed ? (
         <Notice
           tone="danger"
           onCard
           action={{
-            label: 'Try again',
+            label: t('coach.programs.tryAgain'),
             onPress: () => {
               setLoading(true);
               setAttempt((n) => n + 1);
@@ -286,7 +287,7 @@ export function WorkoutPicker({
             loading,
             testID: 'add-workouts-retry',
           }}>
-          {workouts ? 'Voltrix templates couldn’t be loaded.' : 'Your workouts couldn’t be loaded.'}
+          {workouts ? t('coach.programs.pick.templatesFailed') : t('coach.programs.pick.workoutsFailed')}
         </Notice>
       ) : null}
       {!workouts ? (
@@ -299,19 +300,19 @@ export function WorkoutPicker({
             <EmptyState
               compact
               icon="barbell-outline"
-              title="No workouts yet"
-              message="Build one first, then add it here."
-              action={<Button title="Build a workout" variant="secondary" size="small" onPress={build} />}
+              title={t('coach.programs.pick.noWorkouts.title')}
+              message={t('coach.programs.pick.noWorkouts.message')}
+              action={<Button title={t('coach.programs.pick.noWorkouts.build')} variant="secondary" size="small" onPress={build} />}
             />
           ) : null}
           {mine.length ? (
-            <Section title="Your workouts">
+            <Section title={t('coach.programs.pick.yourWorkouts')}>
               <Group style={{ backgroundColor: Colors.tint }}>
                 {mine.map((w, i) => (
                   <ListRow
                     key={w.id}
                     title={w.name}
-                    subtitle={using === w.id ? 'Adding to the program…' : workoutSummary(w.workout_exercises ?? [])}
+                    subtitle={using === w.id ? t('coach.programs.pick.addingToProgram') : workoutSummary(w.workout_exercises ?? [])}
                     leading={<IconTile icon="barbell-outline" />}
                     onPress={() => {
                       if (!using) pickOwn(w);
@@ -324,25 +325,25 @@ export function WorkoutPicker({
             </Section>
           ) : null}
           {theirs.length ? (
-            <Section title="Voltrix templates">
+            <Section title={t('coach.programs.pick.templates')}>
               <Group style={{ backgroundColor: Colors.tint }}>
-                {theirs.map((t, i) => (
+                {theirs.map((tpl, i) => (
                   <ListRow
-                    key={t.id}
-                    title={t.name}
+                    key={tpl.id}
+                    title={templateName(tpl)}
                     subtitle={
-                      using === t.id
+                      using === tpl.id
                         ? program
-                          ? 'Adding to the program…'
-                          : 'Adding to your workouts…'
-                        : templateSubtitle(t)
+                          ? t('coach.programs.pick.addingToProgram')
+                          : t('coach.programs.pick.addingToWorkouts')
+                        : templateSubtitle(tpl)
                     }
                     subtitleLines={2}
                     leading={<IconTile icon="barbell-outline" />}
                     onPress={() => {
-                      if (!using) pickTemplate(t);
+                      if (!using) pickTemplate(tpl);
                     }}
-                    testID={`add-plan-workout-${t.slug}`}
+                    testID={`add-plan-workout-${tpl.slug}`}
                     last={i === theirs.length - 1}
                   />
                 ))}
@@ -351,7 +352,7 @@ export function WorkoutPicker({
           ) : null}
           {workouts.length && !mine.length && !theirs.length ? (
             <Text variant="callout" tone="secondary">
-              No workouts match.
+              {t('coach.programs.pick.noMatch')}
             </Text>
           ) : null}
         </>

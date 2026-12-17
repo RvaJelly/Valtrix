@@ -2567,7 +2567,7 @@
  {
   "app": "coach",
   "screen": "programs-workout-give",
-  "key": "coach.programs.template.eyebrow",
+  "key": "coach.programs.addToPlan.giveWorkout",
   "before": "\n  - heading \"Give Upper body push\" [level=1]",
   "after": "\n  - heading \"Give ⁨Upper body push⁩\" [level=1]",
   "why": "The same words. Each name, typed text or app-built list that the sentence quotes is now an argument of the message, which the app holds in FSI (U+2068) and PDI (U+2069) isolation marks (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the invisible marks are added.",
@@ -2720,7 +2720,7 @@
  {
   "app": "coach",
   "screen": "programs-workout-give-library",
-  "key": "coach.programs.template.eyebrow",
+  "key": "coach.programs.addToPlan.giveWorkout",
   "before": "\n  - heading \"Give Upper body push\" [level=1]",
   "after": "\n  - heading \"Give ⁨Upper body push⁩\" [level=1]",
   "why": "The same words. Each name, typed text or app-built list that the sentence quotes is now an argument of the message, which the app holds in FSI (U+2068) and PDI (U+2069) isolation marks (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the invisible marks are added.",
@@ -4597,5 +4597,41 @@
   "after": "{count, plural, =0 {No exercises yet} one {# exercise · {minutes, plural, one {# min} other {# min}}} other {# exercises · {minutes, plural, one {# min} other {# min}}}}",
   "why": "The same English as before. The numbers are now number or plural arguments (design-worldwide 4.4), so they show in the reader’s digits and each language words its plurals; the base’s literal digits and English plural endings chosen in code no longer appear as such.",
   "kind": "assembled"
+ },
+ {
+  "app": "coach",
+  "screen": "programs-program-give",
+  "key": "",
+  "before": "the screen as drawn at the train base",
+  "after": "the same words, drawn as described",
+  "why": "The same words. The client list of the give sheet showed “Pieter Botha” cut to “Pieter Bo…” beside his “Not on Voltrix” label at 360 px; a client’s name now wraps to a second line instead (design-worldwide 6.4), as names are never cut.",
+  "kind": "pixels"
+ },
+ {
+  "app": "coach",
+  "screen": "programs-workout-give-library",
+  "key": "",
+  "before": "the screen as drawn at the train base",
+  "after": "the same words, drawn as described",
+  "why": "The same words. The client list of the give sheet showed “Pieter Botha” cut to “Pieter Bo…” beside his “Not on Voltrix” label at 360 px; a client’s name now wraps to a second line instead (design-worldwide 6.4), as names are never cut.",
+  "kind": "pixels"
+ },
+ {
+  "app": "coach",
+  "screen": "programs-template-give",
+  "key": "",
+  "before": "the screen as drawn at the train base",
+  "after": "the same words, drawn as described",
+  "why": "The same words. The client list of the give sheet showed “Pieter Botha” cut to “Pieter Bo…” beside his “Not on Voltrix” label at 360 px; a client’s name now wraps to a second line instead (design-worldwide 6.4), as names are never cut.",
+  "kind": "pixels"
+ },
+ {
+  "app": "coach",
+  "screen": "programs-plan-add",
+  "key": "coach.programs.addToPlan.workoutSubtitle",
+  "before": "the screen as drawn at the train base",
+  "after": "the same words, drawn as described",
+  "why": "The same words. In the add-to-plan sheet, “One workout on the days you pick” under “A workout” was cut with an ellipsis at 360 px; it now wraps to a second line (design-worldwide 6.4).",
+  "kind": "pixels"
  }
 ]

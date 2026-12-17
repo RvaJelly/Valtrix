@@ -11,11 +11,11 @@
 > |---|---|---|---|
 > | Full legal name and status | yes (`name`) | "Voltrix (Pty) Ltd" (renamed from CIPC's number name, K2026807973 (South Africa) (Pty) Ltd, on 12 October 2026; the registration number stays the same) | yes (ECTA s43(1)(a)) |
 > | Registration number | yes (`registration`) | "2026/807973/07" | yes, now that Voltrix is a company (ECTA s43(1)(f)) |
-> | Physical address, also for legal documents | yes (`address`) | "2 Topaas Street, Kathu, 8446, Northern Cape, South Africa" (the registered office) | yes (ECTA s43(1)(b), (g)) |
-> | Email address | yes (`email`) | null | yes (ECTA s43(1)(c); Apple 1.2) |
+> | Physical address, also for legal documents | yes (`address`) | null (the registered office) | yes (ECTA s43(1)(b), (g)) |
+> | Email address | yes (`email`) | "hello@getvoltrix.app" | yes (ECTA s43(1)(c); Apple 1.2) |
 > | Information Officer | yes (`informationOfficer`) | "Ryan van Antwerp" | yes (POPIA s55-56) |
 > | Phone number | yes (`phone`) | null | yes (ECTA s43(1)(b)) |
-> | Website | yes (`website`) | null | yes once one exists (ECTA s43(1)(c)) |
+> | Website | yes (`website`) | "getvoltrix.app" | yes once one exists (ECTA s43(1)(c)) |
 > | Directors and place of registration | **no: add before public launch** | n/a | yes, now that Voltrix is a company (ECTA s43(1)(f)) |
 >
 > Until the name, address and email are all filled in, the card ends with one line (test builds only). While the name or the address is missing: "Voltrix is in private testing. Our business and contact details will be shown here before public launch." While only the email is missing (as now): "Voltrix is in private testing. Our contact details will be shown here before public launch." The details already filled in show above it.

@@ -149,7 +149,7 @@ You can also complain to the Information Regulator (details below).
 
 ### Who is responsible
 
-Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our address is 2 Topaas Street, Kathu, 8446, Northern Cape, South Africa. Our Information Officer is Ryan van Antwerp.
+Voltrix (Pty) Ltd, registration number 2026/807973/07, is responsible for your information in Voltrix and Voltrix Coach. Our Information Officer is Ryan van Antwerp.
 
 To ask what we keep about you, to have something corrected or removed, to take back your permission or to complain, contact us. To ask for records under the Promotion of Access to Information Act, contact us the same way.
 

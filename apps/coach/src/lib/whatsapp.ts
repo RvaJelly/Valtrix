@@ -121,11 +121,11 @@ export function plainText(text: string, dir: Dir): string {
   return held.replace(/[\u2066-\u2069]/g, '');
 }
 
-// The message for the client, in plain words with curly apostrophes, no emoji and no exclamation marks, in the
-// language of `words`. Built from what is on screen when the trainer presses the button. With an invite link, one tap
-// gets the app and opens the invite (the invite page, getvoltrix.app/i/...); the code stays in it for anyone who has to
-// type it.
-export function inviteMessage(
+// The message for the client as the invite sheet shows it, in plain words with curly apostrophes, no emoji and no
+// exclamation marks, in the language of `words`, its names and values isolated as on any screen (design-worldwide
+// 1.7). Built from what is on screen when the trainer presses the button. With an invite link, one tap gets the app and
+// opens the invite (the invite page, getvoltrix.app/i/...); the code stays in it for anyone who has to type it.
+export function invitePreview(
   words: InviteWords,
   { first, trainerFirst, business, code, email, status, inviteBase }: InviteMessage,
 ): string {
@@ -149,7 +149,7 @@ export function inviteMessage(
   let text: string;
   if ((status === 'invited' && email) || again) {
     text = say('coach.clients.invite.message.accept', {
-      greeting: plainText(greeting, words.dir),
+      greeting,
       again: again ? 'yes' : 'no',
       by: link ? 'link' : 'code',
       link: link ?? '',
@@ -157,7 +157,7 @@ export function inviteMessage(
     });
   } else if (link) {
     text = say('coach.clients.invite.message.link', {
-      greeting: plainText(greeting, words.dir),
+      greeting,
       link,
       code: formatted,
       days: CODE_DAYS,
@@ -166,7 +166,7 @@ export function inviteMessage(
     // An email with no Voltrix account yet can also take the invite by signing up with it. Without an email on the
     // client, the message says signing up takes one (a client known by phone may not expect it).
     text = say('coach.clients.invite.message.download', {
-      greeting: plainText(greeting, words.dir),
+      greeting,
       size: ANDROID_APK_MB,
       apk: ANDROID_APK,
       iphone: IPHONE_LINK ? 'link' : 'none',
@@ -177,5 +177,10 @@ export function inviteMessage(
       days: CODE_DAYS,
     });
   }
-  return plainText(text, words.dir);
+  return text;
+}
+
+// The message as it leaves the app (WhatsApp, the clipboard, the share sheet): the preview as plain text.
+export function inviteMessage(words: InviteWords, input: InviteMessage): string {
+  return plainText(invitePreview(words, input), words.dir);
 }

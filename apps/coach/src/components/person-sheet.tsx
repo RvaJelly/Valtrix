@@ -167,7 +167,8 @@ export function PersonSheet({
           <ListRow
             title={t('coach.clients.person.block', who)}
             subtitle={block ? t('coach.clients.person.blockMeans') : undefined}
-            subtitleLines={3}
+            titleLines={0}
+            subtitleLines={0}
             trailing={
               <Toggle
                 accessibilityLabel={t('coach.clients.person.block', who)}

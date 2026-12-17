@@ -17,7 +17,7 @@ import { formatCode } from '@/lib/invite-code';
 import { askForPush } from '@/lib/push';
 import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
-import { countryOf, inviteBaseOf, inviteMessage, waLink, waNumber, type InviteWords } from '@/lib/whatsapp';
+import { countryOf, inviteBaseOf, invitePreview, plainText, waLink, waNumber, type InviteWords } from '@/lib/whatsapp';
 
 // Where invite links start once the invite page is live (config/links.js, INVITE_BASE); until then null, and the
 // message keeps the download links and the code.
@@ -154,9 +154,10 @@ function InviteBody({
 
   const trainerFirst = profile?.full_name?.trim().split(/\s+/)[0] || profile?.business_name?.trim() || null;
   const country = profile?.country ?? 'ZA';
-  const message =
+  // As shown, with its names isolated; what leaves the app is the same message as plain text.
+  const preview =
     code && words
-      ? inviteMessage(words, {
+      ? invitePreview(words, {
         first: client.first_name,
         trainerFirst,
         business: profile?.business_name ?? null,
@@ -166,6 +167,7 @@ function InviteBody({
         inviteBase: INVITE_BASE,
       })
     : '';
+  const message = preview && words ? plainText(preview, words.dir) : '';
   const savedPhone = client.phone?.trim() || null;
   const phone = savedPhone ?? (typed.trim() || null);
   const digits = waNumber(phone, country);
@@ -289,7 +291,7 @@ function InviteBody({
       <Card style={styles.message}>
         {message ? (
           <Text testID="invite-message" variant="callout" selectable>
-            {message}
+            {preview}
           </Text>
         ) : (
           <View accessible accessibilityLabel={t('coach.clients.invite.loading')} style={{ gap: Spacing.two }}>

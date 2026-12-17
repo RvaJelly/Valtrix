@@ -12,7 +12,7 @@ import { test } from 'node:test';
 import { applyFormats, peek, type Peek } from '@/i18n/runtime';
 import { KEPT } from '@/i18n/storage';
 import type { AppStatus } from '@/lib/clients';
-import { CALLING_CODES, countryOf, inviteLink, inviteMessage, plainText, waNumber, type InviteMessage } from '@/lib/whatsapp';
+import { CALLING_CODES, countryOf, inviteLink, inviteMessage, invitePreview, plainText, waNumber, type InviteMessage } from '@/lib/whatsapp';
 
 applyFormats({ ...KEPT });
 
@@ -125,6 +125,16 @@ test('the message has no isolation marks; right to left, its links and code are 
   assert.ok(message.includes('\u200ep@example.com\u200e'), message);
   assert.equal(plainText('a \u2068Thandi\u2069 b \u2066x\u2069', 'rtl'), 'a Thandi b \u200ex\u200e');
   assert.equal(plainText('a \u2068Thandi\u2069 b \u2066x\u2069', 'ltr'), 'a Thandi b x');
+});
+
+test('the sheet shows the message with its names isolated, and sends that message as plain text', () => {
+  const input = { first: 'Pieter', trainerFirst: 'Thandi', business: 'Thandi Fitness', code: 'K7QM2XJ9', email: null, status: 'declined' as const };
+  for (const words of [en, { locale: 'ar', dir: 'rtl', t: en.t } as Peek]) {
+    const preview = invitePreview(words, input);
+    // A right-to-left screen (or ar-XB's overrides) can't turn a name around inside an isolate.
+    for (const name of ['Pieter', 'Thandi', 'Thandi Fitness']) assert.ok(preview.includes(`\u2068${name}\u2069`), preview);
+    assert.equal(inviteMessage(words, input), plainText(preview, words.dir));
+  }
 });
 
 test('the invite link names the message’s language, never a pseudo-language', () => {

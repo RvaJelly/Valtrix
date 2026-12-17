@@ -1,0 +1,110 @@
+{
+  "weightLoss": {
+    "text": "Weight loss",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: helping clients lose weight. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Weight loss"
+  },
+  "strength": {
+    "text": "Strength",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: getting stronger. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Strength"
+  },
+  "muscleGain": {
+    "text": "Muscle gain",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: building muscle. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Muscle gain"
+  },
+  "bodybuilding": {
+    "text": "Bodybuilding",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: training for muscle size and shape, as in bodybuilding. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Bodybuilding"
+  },
+  "hiit": {
+    "text": "HIIT",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: high-intensity interval training; keep the short form if trainers in your language use it. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "HIIT"
+  },
+  "cardioAndEndurance": {
+    "text": "Cardio and endurance",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: fitness of heart and lungs, and lasting longer. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Cardio and endurance"
+  },
+  "running": {
+    "text": "Running",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: running training. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Running"
+  },
+  "mobility": {
+    "text": "Mobility",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: moving joints freely through their full range. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Mobility"
+  },
+  "injuryRehab": {
+    "text": "Injury rehab",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: training to recover from an injury. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Injury rehab"
+  },
+  "sportsPerformance": {
+    "text": "Sports performance",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: training athletes to do better in their sport. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Sports performance"
+  },
+  "nutrition": {
+    "text": "Nutrition",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: advice on food and eating. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Nutrition"
+  },
+  "preAndPostnatal": {
+    "text": "Pre and postnatal",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: training during pregnancy and after giving birth. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Pre and postnatal"
+  },
+  "seniors": {
+    "text": "Seniors",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: training older people. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Seniors"
+  },
+  "boxing": {
+    "text": "Boxing",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: boxing training. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Boxing"
+  },
+  "crossFit": {
+    "text": "CrossFit",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: the CrossFit style of training; CrossFit is a brand name, keep it as it is. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "CrossFit"
+  },
+  "yoga": {
+    "text": "Yoga",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: yoga. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Yoga"
+  },
+  "pilates": {
+    "text": "Pilates",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: Pilates; a proper name, usually kept. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Pilates"
+  },
+  "onlineCoaching": {
+    "text": "Online coaching",
+    "note": "One of the specialties a trainer can pick for their profile (at most six), shown to clients in Voltrix on the trainer’s profile and in the Trainers list, and to the trainer as a chip on Settings › Profile: coaching clients over the internet rather than in person. A label, not a sentence.",
+    "fit": "chip",
+    "stored": "Online coaching"
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "muscle.chest": {
+    "text": "Chest",
+    "note": "A muscle group an exercise works: chest. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Chest · Barbell”).",
+    "fit": "chip"
+  },
+  "muscle.back": {
+    "text": "Back",
+    "note": "A muscle group an exercise works: back. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Back · Barbell”).",
+    "fit": "chip"
+  },
+  "muscle.shoulders": {
+    "text": "Shoulders",
+    "note": "A muscle group an exercise works: shoulders. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Shoulders · Barbell”).",
+    "fit": "chip"
+  },
+  "muscle.arms": {
+    "text": "Arms",
+    "note": "A muscle group an exercise works: arms. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Arms · Barbell”).",
+    "fit": "chip"
+  },
+  "muscle.legs": {
+    "text": "Legs",
+    "note": "A muscle group an exercise works: legs. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Legs · Barbell”).",
+    "fit": "chip"
+  },
+  "muscle.glutes": {
+    "text": "Glutes",
+    "note": "A muscle group an exercise works: glutes. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Glutes · Barbell”).",
+    "fit": "chip"
+  },
+  "muscle.core": {
+    "text": "Core",
+    "note": "A muscle group an exercise works: core. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Core · Barbell”).",
+    "fit": "chip"
+  },
+  "muscle.fullBody": {
+    "text": "Full body",
+    "note": "A muscle group an exercise works: full body. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Full body · Barbell”).",
+    "fit": "chip"
+  },
+  "muscle.cardio": {
+    "text": "Cardio",
+    "note": "A muscle group an exercise works: cardio. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Cardio · Barbell”).",
+    "fit": "chip"
+  },
+  "equipment.none": {
+    "text": "Bodyweight",
+    "note": "Equipment an exercise needs: bodyweight (no equipment: the body’s own weight). A choice in the exercise form, and part of an exercise’s line (“Chest · Bodyweight”).",
+    "fit": "chip"
+  },
+  "equipment.barbell": {
+    "text": "Barbell",
+    "note": "Equipment an exercise needs: barbell. A choice in the exercise form, and part of an exercise’s line (“Chest · Barbell”).",
+    "fit": "chip"
+  },
+  "equipment.dumbbell": {
+    "text": "Dumbbell",
+    "note": "Equipment an exercise needs: dumbbell. A choice in the exercise form, and part of an exercise’s line (“Chest · Dumbbell”).",
+    "fit": "chip"
+  },
+  "equipment.kettlebell": {
+    "text": "Kettlebell",
+    "note": "Equipment an exercise needs: kettlebell. A choice in the exercise form, and part of an exercise’s line (“Chest · Kettlebell”).",
+    "fit": "chip"
+  },
+  "equipment.machine": {
+    "text": "Machine",
+    "note": "Equipment an exercise needs: machine. A choice in the exercise form, and part of an exercise’s line (“Chest · Machine”).",
+    "fit": "chip"
+  },
+  "equipment.cable": {
+    "text": "Cable",
+    "note": "Equipment an exercise needs: cable. A choice in the exercise form, and part of an exercise’s line (“Chest · Cable”).",
+    "fit": "chip"
+  },
+  "equipment.band": {
+    "text": "Band",
+    "note": "Equipment an exercise needs: band. A choice in the exercise form, and part of an exercise’s line (“Chest · Band”).",
+    "fit": "chip"
+  },
+  "equipment.other": {
+    "text": "Other",
+    "note": "Equipment an exercise needs: other (any other equipment). A choice in the exercise form, and part of an exercise’s line (“Chest · Other”).",
+    "fit": "chip"
+  },
+  "library.line": {
+    "text": "{group, select, chest {{@coach.exercises.muscle.chest}} back {{@coach.exercises.muscle.back}} shoulders {{@coach.exercises.muscle.shoulders}} arms {{@coach.exercises.muscle.arms}} legs {{@coach.exercises.muscle.legs}} glutes {{@coach.exercises.muscle.glutes}} core {{@coach.exercises.muscle.core}} full_body {{@coach.exercises.muscle.fullBody}} other {{@coach.exercises.muscle.cardio}}} · {equipment, select, none {{@coach.exercises.equipment.none}} barbell {{@coach.exercises.equipment.barbell}} dumbbell {{@coach.exercises.equipment.dumbbell}} kettlebell {{@coach.exercises.equipment.kettlebell}} machine {{@coach.exercises.equipment.machine}} cable {{@coach.exercises.equipment.cable}} band {{@coach.exercises.equipment.band}} other {{@coach.exercises.equipment.other}}}",
+    "note": "Under an exercise in the exercise library: the muscle group it works and the equipment it needs (“Chest · Barbell”). {group} and {equipment} are codes; cardio and otherKind (any other equipment) take the “other” case.",
+    "args": {
+      "group": {
+        "code": [
+          "chest",
+          "back",
+          "shoulders",
+          "arms",
+          "legs",
+          "glutes",
+          "core",
+          "full_body",
+          "cardio"
+        ]
+      },
+      "equipment": {
+        "code": [
+          "none",
+          "barbell",
+          "dumbbell",
+          "kettlebell",
+          "machine",
+          "cable",
+          "band",
+          "otherKind"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "library.title": {
+    "text": "Exercise library",
+    "note": "Header of the list of exercises: the built-in ones and the trainer’s own.",
+    "fit": "header"
+  },
+  "library.pickTitle": {
+    "text": "Add exercise",
+    "note": "Header of the exercise library when it adds the exercise tapped to a workout.",
+    "fit": "header"
+  },
+  "library.new": {
+    "text": "New exercise",
+    "note": "What screen readers say for the + button in the exercise library’s header, and for the New button: opens the form of a new exercise of the trainer’s own.",
+    "fit": "button"
+  },
+  "library.search": {
+    "text": "Search exercises",
+    "note": "Example text in the empty search field of the exercise library.",
+    "fit": "row"
+  },
+  "library.all": {
+    "text": "All",
+    "note": "The first filter over the exercise library: every muscle group.",
+    "fit": "chip"
+  },
+  "library.empty.title": {
+    "text": "No exercises match",
+    "note": "In the exercise library when no exercise matches the search or the muscle group.",
+    "fit": "row"
+  },
+  "library.empty.search": {
+    "text": "Nothing called “{query}” here.",
+    "note": "Under “No exercises match” after a search. {query} is what the trainer typed.",
+    "args": {
+      "query": "text"
+    },
+    "fit": "body"
+  },
+  "library.empty.group": {
+    "text": "Nothing in this group yet.",
+    "note": "Under “No exercises match” when a muscle group has no exercises.",
+    "fit": "body"
+  },
+  "library.newShort": {
+    "text": "New",
+    "note": "Button under “No exercises match”: opens the form of a new exercise.",
+    "fit": "button"
+  },
+  "library.yours": {
+    "text": "Yours",
+    "note": "Status beside an exercise the trainer made, in the exercise library (the others are built in).",
+    "fit": "chip"
+  },
+  "library.addSpoken": {
+    "text": "Add {name}",
+    "note": "What screen readers say for an exercise in the library when it adds the exercise to a workout. {name} is the exercise’s name.",
+    "args": {
+      "name": "text"
+    },
+    "fit": "row"
+  },
+  "library.tryAgain": {
+    "text": "Try again",
+    "note": "Button on the notice in the exercise library when the list couldn’t be loaded.",
+    "fit": "button"
+  },
+  "form.newTitle": {
+    "text": "New exercise",
+    "note": "Header of the form of a new exercise of the trainer’s own.",
+    "fit": "header"
+  },
+  "form.editTitle": {
+    "text": "Edit exercise",
+    "note": "Header of the form of one of the trainer’s own exercises.",
+    "fit": "header"
+  },
+  "form.notFound": {
+    "text": "This exercise could not be found.",
+    "note": "Under “Exercise not found” when the exercise opened was deleted or isn’t the trainer’s.",
+    "fit": "body"
+  },
+  "form.notFoundTitle": {
+    "text": "Exercise not found",
+    "note": "Title when the exercise opened couldn’t be found.",
+    "fit": "row"
+  },
+  "form.back": {
+    "text": "Back to the library",
+    "note": "Button under “Exercise not found”: back to the exercise library.",
+    "fit": "button"
+  },
+  "form.name": {
+    "text": "Name",
+    "note": "Label of the name field in the exercise form.",
+    "fit": "row"
+  },
+  "form.namePlaceholder": {
+    "text": "For example: Sled Push",
+    "note": "Example text in the empty name field of the exercise form. Use an exercise name natural in your language.",
+    "fit": "row"
+  },
+  "form.nameMissing": {
+    "text": "Give the exercise a name.",
+    "note": "Under the button of the exercise form when the name is empty.",
+    "fit": "body"
+  },
+  "form.muscle": {
+    "text": "Muscle group",
+    "note": "Label over the choice of the muscle group an exercise works, in the exercise form.",
+    "fit": "row"
+  },
+  "form.muscleMissing": {
+    "text": "Pick a muscle group.",
+    "note": "Under the button of the exercise form when no muscle group was picked.",
+    "fit": "body"
+  },
+  "form.equipment": {
+    "text": "Equipment",
+    "note": "Label over the choice of the equipment an exercise needs, in the exercise form.",
+    "fit": "row"
+  },
+  "form.how": {
+    "text": "How to do it",
+    "note": "Label of the optional field with the exercise’s instructions, in the exercise form.",
+    "fit": "row"
+  },
+  "form.howPlaceholder": {
+    "text": "Cues for your clients",
+    "note": "Example text in the empty instructions field of the exercise form.",
+    "fit": "row"
+  },
+  "form.video": {
+    "text": "Demo video",
+    "note": "What the video control of the exercise form is called, and the video’s title when the exercise has no name yet.",
+    "fit": "row"
+  },
+  "form.videoLabel": {
+    "text": "Demo video <optional>(optional)</optional>",
+    "note": "Label over the video of the exercise form; the part in the tags shows lighter.",
+    "fit": "row"
+  },
+  "form.saveChanges": {
+    "text": "Save changes",
+    "note": "The button of the form of one of the trainer’s own exercises.",
+    "fit": "button"
+  },
+  "form.add": {
+    "text": "Add exercise",
+    "note": "The button of the form of a new exercise: adds it to the library.",
+    "fit": "button"
+  },
+  "form.delete": {
+    "text": "Delete exercise",
+    "note": "Button in the form of one of the trainer’s own exercises.",
+    "fit": "button"
+  },
+  "form.deleteTitle": {
+    "text": "Delete exercise?",
+    "note": "Question before one of the trainer’s own exercises is deleted.",
+    "fit": "row"
+  },
+  "form.deleteBody": {
+    "text": "It will be removed from your library.",
+    "note": "Under “Delete exercise?”.",
+    "fit": "body"
+  },
+  "form.deleteConfirm": {
+    "text": "Delete",
+    "note": "The button that deletes the exercise, under “Delete exercise?”.",
+    "fit": "button"
+  },
+  "usage.title": {
+    "text": "Where it’s used",
+    "note": "Title of the sheet that lists the workouts an exercise is still in, after deleting it was refused.",
+    "fit": "header"
+  },
+  "usage.none": {
+    "text": "It isn’t in any of your workouts now. Try deleting it again.",
+    "note": "In the sheet of where an exercise is used, when it is no longer in any workout.",
+    "fit": "body"
+  },
+  "usage.lead": {
+    "text": "Remove it from these workouts first, then delete it.",
+    "note": "At the top of the sheet of where an exercise is used, over the workouts.",
+    "fit": "body"
+  },
+  "usage.failed": {
+    "text": "Couldn’t check where it’s used.",
+    "note": "In the sheet of where an exercise is used, when the workouts couldn’t be loaded. With a Try again button.",
+    "fit": "body"
+  },
+  "usage.tryAgain": {
+    "text": "Try again",
+    "note": "Button on the notice in the sheet of where an exercise is used.",
+    "fit": "button"
+  },
+  "usage.workout": {
+    "text": "Workout",
+    "note": "A workout with no name, in the sheet of where an exercise is used.",
+    "fit": "row"
+  },
+  "usage.clientPlan": {
+    "text": "{person, select, named {{first}’s plan} other {A client’s plan}}",
+    "note": "Under a workout in the sheet of where an exercise is used: the workout is in a client’s plan. {first} is the client’s first name.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "row"
+  },
+  "usage.program": {
+    "text": "A program",
+    "note": "Under a workout in the sheet of where an exercise is used: the workout is in a program with no name.",
+    "fit": "row"
+  },
+  "usage.yours": {
+    "text": "Your workouts",
+    "note": "Under a workout in the sheet of where an exercise is used: the workout is one of the trainer’s own, in no plan or program.",
+    "fit": "row"
+  }
+}

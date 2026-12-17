@@ -8350,5 +8350,113 @@
     "after": "",
     "why": "The same words. The ‘Finish your profile’ card’s second line on Home wraps at 360 px (‘Photo and specialties for your’ / ‘clients’) where it ended in ‘…’ (‘Photo and specialties for your …’): the account rows take as many lines as their words need, so a longer translation is never cut (the en-XA sweep). 390 and 1280 px draw the same pixels.",
     "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-link-switch",
+    "key": "coach.home.upNext.spoken",
+    "before": "- 'button \"Up next: Sipho Ndlovu, 10:00–11:00, Zoo Lake park\"': Up next in 1 h  Sipho Ndlovu 10:00–11:00  Zoo Lake park",
+    "after": "- 'button \"Up next: ⁨Sipho Ndlovu⁩, ⁨10:00–11:00⁩, ⁨Zoo Lake park⁩\"': Up next in 1 h  Sipho Ndlovu 10:00–11:00  Zoo Lake park",
+    "why": "In the accessibility tree. Only the invisible marks are added: the name, the time range and the place are message arguments now, each isolated by its message in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. The same letters, the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-link-switch",
+    "key": "coach.home.needRow.spoken",
+    "before": "- button \"Sipho Ndlovu, Check-in waiting · 12 h\": SN Sipho Ndlovu Check-in waiting · 12 h ",
+    "after": "- button \"⁨Sipho Ndlovu⁩, ⁨Check-in waiting · ⁨12 h⁩⁩\": SN Sipho Ndlovu Check-in waiting · ⁨12 h⁩ ",
+    "why": "In the accessibility tree. Only the invisible marks are added: the name and the reason are message arguments now, each isolated by its message in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. The same letters, the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-link-switch",
+    "key": "coach.home.needRow.spoken",
+    "before": "- button \"Pieter Botha, Invite sent 22 days ago\": PB Pieter Botha Invite sent 22 days ago",
+    "after": "- button \"⁨Pieter Botha⁩, ⁨Invite sent 22 days ago⁩\": PB Pieter Botha Invite sent 22 days ago",
+    "why": "In the accessibility tree. Only the invisible marks are added: the name and the reason are message arguments now, each isolated by its message in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. The same letters, the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-link-switch",
+    "key": "coach.home.stats.earnedSpoken",
+    "before": "- button \"0 South African rand earned this week\": R0 Earned this week",
+    "after": "- button \"⁨0 South African rand⁩ earned this week\": R0 Earned this week",
+    "why": "In the accessibility tree. Only the invisible marks are added: the amount is a message argument now, which the message isolates in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. The same letters, the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-link-switch",
+    "key": "coach.home.greeting",
+    "before": "- heading \"Good morning, Thandi\" [level=1]",
+    "after": "- heading \"Good morning, ⁨Thandi⁩\" [level=1]",
+    "why": "In the accessibility tree. Only the invisible marks are added: the first name is a message argument now, which the message isolates in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. The same letters, the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-link-switch",
+    "key": "coach.home.needRow.whatsapp",
+    "before": "- button \"Invite Pieter on WhatsApp\": ",
+    "after": "- button \"Invite ⁨Pieter⁩ on WhatsApp\": ",
+    "why": "In the accessibility tree. Only the invisible marks are added: the first name is a message argument now, which the message isolates in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. The same letters, the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-link-switch",
+    "key": "coach.home.need.checkIn",
+    "before": "Check-in waiting · 12 h",
+    "after": "Check-in waiting · ⁨12 h⁩",
+    "why": "In the visible text. Only the invisible marks are added: the waited time is a message argument now, which the message isolates in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. And the waited time comes from the format core’s unitText, which keeps the number and its unit together with a no-break space (‘12 h’, ‘20 min’); it was a plain space. The same letters.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "blocks-link-switch",
+    "key": "coach.home.greeting",
+    "before": "GOOD MORNING, THANDI",
+    "after": "GOOD MORNING, ⁨THANDI⁩",
+    "why": "In the visible text. Only the invisible marks are added: the first name is a message argument now, which the message isolates in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. The same letters, the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "needs-you",
+    "key": "coach.home.needRow.spoken",
+    "before": "- button \"Sipho Ndlovu, Check-in waiting · 12 h\": SN Sipho Ndlovu Check-in waiting · 12 h ",
+    "after": "- button \"⁨Sipho Ndlovu⁩, ⁨Check-in waiting · ⁨12 h⁩⁩\": SN Sipho Ndlovu Check-in waiting · ⁨12 h⁩ ",
+    "why": "In the accessibility tree. Only the invisible marks are added: the name and the reason are message arguments now, each isolated by its message in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. The same letters, the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "needs-you",
+    "key": "coach.home.needRow.spoken",
+    "before": "- button \"Pieter Botha, Invite sent 22 days ago\": PB Pieter Botha Invite sent 22 days ago",
+    "after": "- button \"⁨Pieter Botha⁩, ⁨Invite sent 22 days ago⁩\": PB Pieter Botha Invite sent 22 days ago",
+    "why": "In the accessibility tree. Only the invisible marks are added: the name and the reason are message arguments now, each isolated by its message in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. The same letters, the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "needs-you",
+    "key": "coach.home.needRow.whatsapp",
+    "before": "- button \"Invite Pieter on WhatsApp\": ",
+    "after": "- button \"Invite ⁨Pieter⁩ on WhatsApp\": ",
+    "why": "In the accessibility tree. Only the invisible marks are added: the first name is a message argument now, which the message isolates in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. The same letters, the same pixels.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "needs-you",
+    "key": "coach.home.need.checkIn",
+    "before": "Check-in waiting · 12 h",
+    "after": "Check-in waiting · ⁨12 h⁩",
+    "why": "In the visible text. Only the invisible marks are added: the waited time is a message argument now, which the message isolates in FSI (U+2068) and PDI (U+2069) as DESIGN 1.7 says. And the waited time comes from the format core’s unitText, which keeps the number and its unit together with a no-break space (‘12 h’, ‘20 min’); it was a plain space. The same letters.",
+    "kind": "change"
   }
 ]

@@ -52,13 +52,10 @@ type SheetState =
 const WEEKS_BACK = 8;
 const WEEKS_AHEAD = 52;
 
-// The first and last days of the week starting `monday`, for plan.weekTitle and plan.weekNote: "12 – 18 Oct" in one
-// month, "28 Sep – 4 Oct" across two.
+// The first and last days of the week starting `monday`, for plan.weekTitle and plan.weekNote: "12 Oct – 18 Oct". Two
+// whole dates, each with its month, so no language's order of day and month is assumed.
 function weekArgs(monday: string) {
-  const from = fromDayKey(monday);
-  const to = fromDayKey(addDaysTo(monday, 6));
-  const same: 'yes' | 'no' = from.getMonth() === to.getMonth() ? 'yes' : 'no';
-  return { from, to, fromDay: from.getDate(), same };
+  return { from: fromDayKey(monday), to: fromDayKey(addDaysTo(monday, 6)) };
 }
 
 // A client's plan on their page: the programs on it as cards, then the plan a week at a time
@@ -530,7 +527,7 @@ export function ClientPlan({
           <NameForm
             key={`save-${shown.a.id}`}
             label={t('coach.records.plan.programName')}
-            start={t('coach.records.plan.templateName', { program: shown.a.name, first: client.first_name })}
+            start={t.plain('coach.records.plan.templateName', { program: shown.a.name, first: client.first_name })}
             hint={t('coach.records.plan.templateHint', { first: client.first_name })}
             submitLabel={t('coach.records.plan.save')}
             onSubmit={(name) => saveTemplate(shown.a, name)}

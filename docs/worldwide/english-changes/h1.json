@@ -163,6 +163,33 @@
   },
   {
     "app": "client",
+    "screen": "habits-steps-gone",
+    "key": "client.health.card.getHealthConnect",
+    "before": "Steps\n4 210 / 8 000\n+1 000\nSet steps",
+    "after": "Steps\nCould not read your steps, last update 3 hours ago\n4 210 / 8 000\nGet Health Connect\nCorrect today’s steps",
+    "why": "New (PLAN H1 decision 6d, review fix): counting, and Health Connect is gone from the phone or needs an update; the last numbers stay, with “Get Health Connect” in place of “Try again”, which could not succeed.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-gone",
+    "key": "client.health.card.getHealthConnect",
+    "before": "- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps 4 210 / 8 000\n- button \"Add 1 000 steps\": +1 000\n- button \"Set steps\"",
+    "after": "- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps Could not read your steps, last update 3 hours ago 4 210 / 8 000\n- button \"Get Health Connect\"\n- button \"Correct today’s steps\"",
+    "why": "New (PLAN H1 decision 6d, review fix): counting, and Health Connect is gone from the phone or needs an update; the last numbers stay, with “Get Health Connect” in place of “Try again”, which could not succeed. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-steps-gone",
+    "key": "client.health.card.getHealthConnect",
+    "before": "",
+    "after": "",
+    "why": "New (PLAN H1 decision 6d, review fix): counting, and Health Connect is gone from the phone or needs an update; the last numbers stay, with “Get Health Connect” in place of “Try again”, which could not succeed. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
     "screen": "habits-steps-consent",
     "key": "client.health.consent.title",
     "before": "4 210 / 8 000\n+1 000\nSet steps\n\nSleep\nLast night\n7 h 5 min / 8 h\nSet sleep\nLAST 7 DAYS\nWater\nAvg 1.7 L\nT\nW\nT\n\nF\nS\nS\nM\nSteps\nAvg 8 000\n\nT\nW\nT\n\nF\nS\n\nS\nM\nSleep\nAvg 7 h 30 min\nT\nW\nT\n\nF\n\nS\nS\nM\n\nTargets\nYour trainers can see this.",
@@ -294,6 +321,60 @@
     "before": "",
     "after": "",
     "why": "New page (PLAN H1 decision 7): Settings › Health on an Android phone without Health Connect. The base build shows its not-found page. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-gone",
+    "key": "client.health.page.problem.missing",
+    "before": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "after": "Health\n\nCounting your steps\n\nSource\nHealth Connect\n\nLast sync\n3 hours ago\n\nThe last try could not read your steps: Health Connect is not on this phone any more.\nGet Health Connect\n\nOpen Health Connect\n\n\nStop counting automatically\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "why": "New page (PLAN H1 decision 7, review fix): Settings › Health while counting, with Health Connect gone from the phone since: the problem, and “Get Health Connect” in place of “Sync now”. The base build has no such route and shows its not-found page.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-gone",
+    "key": "client.health.page.problem.missing",
+    "before": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\"",
+    "after": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text: \" Counting your steps  Source Health Connect  Last sync 3 hours ago  The last try could not read your steps: Health Connect is not on this phone any more.\"\n- button \"Get Health Connect\"\n- button \" Open Health Connect \"\n- button \" Stop counting automatically\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \"",
+    "why": "New page (PLAN H1 decision 7, review fix): Settings › Health while counting, with Health Connect gone from the phone since: the problem, and “Get Health Connect” in place of “Sync now”. The base build has no such route and shows its not-found page. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-gone",
+    "key": "client.health.page.problem.missing",
+    "before": "",
+    "after": "",
+    "why": "New page (PLAN H1 decision 7, review fix): Settings › Health while counting, with Health Connect gone from the phone since: the problem, and “Get Health Connect” in place of “Sync now”. The base build has no such route and shows its not-found page. The screen’s pixels change with it.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-refused",
+    "key": "client.health.card.refused",
+    "before": "\nThis page doesn’t exist\nThe link may be old or mistyped.\nGo to the start",
+    "after": "Health\n\nNot connected\nVoltrix can read your daily step total from Health Connect, so your steps fill in by themselves.\nCount my steps automatically\nYou can allow it later in Settings > Health\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "why": "New (PLAN H1 decisions 6 and 7, review fix): a no on Health Connect's screen, started from Settings › Health, gives the same note as on Habits. The base build has no such route and shows its not-found page.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-refused",
+    "key": "client.health.card.refused",
+    "before": "- text:  This page doesn’t exist The link may be old or mistyped.\n- button \"Go to the start\"",
+    "after": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text:  Not connected Voltrix can read your daily step total from Health Connect, so your steps fill in by themselves.\n- button \"Count my steps automatically\"\n- text: You can allow it later in Settings > Health Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \"",
+    "why": "New (PLAN H1 decisions 6 and 7, review fix): a no on Health Connect's screen, started from Settings › Health, gives the same note as on Habits. The base build has no such route and shows its not-found page. (What a screen reader finds.)",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-health-refused",
+    "key": "client.health.card.refused",
+    "before": "",
+    "after": "",
+    "why": "New (PLAN H1 decisions 6 and 7, review fix): a no on Health Connect's screen, started from Settings › Health, gives the same note as on Habits. The base build has no such route and shows its not-found page. The screen’s pixels change with it.",
     "kind": "pixels"
   },
   {

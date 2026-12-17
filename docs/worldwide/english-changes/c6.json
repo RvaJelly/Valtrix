@@ -3880,6 +3880,24 @@
  },
  {
   "app": "coach",
+  "screen": "formats-zone-search",
+  "key": "",
+  "before": "the screen as drawn at the train base",
+  "after": "the same words, drawn as described",
+  "why": "The same words, on C4’s Booking settings page. The Stepper (components/stepper.tsx, C6’s) no longer cuts its label at two lines: “Sessions a client can hold” shows whole on three lines at 360 px instead of “Sessions a client ca…”, so the page is 22 px taller (design-worldwide 6.4: labels wrap, they are not cut). Its screen-reader labels gain isolation marks around the label (the change entries).",
+  "kind": "pixels"
+ },
+ {
+  "app": "coach",
+  "screen": "formats-zone-sheet",
+  "key": "",
+  "before": "the screen as drawn at the train base",
+  "after": "the same words, drawn as described",
+  "why": "The same words, on C4’s Booking settings page. The Stepper (components/stepper.tsx, C6’s) no longer cuts its label at two lines: “Sessions a client can hold” shows whole on three lines at 360 px instead of “Sessions a client ca…”, so the page is 22 px taller (design-worldwide 6.4: labels wrap, they are not cut). Its screen-reader labels gain isolation marks around the label (the change entries).",
+  "kind": "pixels"
+ },
+ {
+  "app": "coach",
   "screen": "programs-add",
   "key": "",
   "before": "the screen as drawn at the train base",
@@ -4128,6 +4146,15 @@
   "before": "the screen as drawn at the train base",
   "after": "the same words, drawn as described",
   "why": "The same words. On the Programs tab’s Workouts segment the Exercise library row’s subtitle (“Browse exercises and add your own”) was cut with an ellipsis at 360 px; it now wraps to a second line, as every row subtitle must for longer languages (design-worldwide 6.4), so the rows below move down. Behind a sheet the same tab shows through.",
+  "kind": "pixels"
+ },
+ {
+  "app": "coach",
+  "screen": "settings-booking",
+  "key": "",
+  "before": "the screen as drawn at the train base",
+  "after": "the same words, drawn as described",
+  "why": "The same words, on C4’s Booking settings page. The Stepper (components/stepper.tsx, C6’s) no longer cuts its label at two lines: “Sessions a client can hold” shows whole on three lines at 360 px instead of “Sessions a client ca…”, so the page is 22 px taller (design-worldwide 6.4: labels wrap, they are not cut). Its screen-reader labels gain isolation marks around the label (the change entries).",
   "kind": "pixels"
  },
  {

@@ -3,27 +3,36 @@ import { View } from 'react-native';
 
 import { Chips } from '@/components/chips';
 import { DayPickSheet } from '@/components/day-pick-sheet';
+import { endOptions } from '@/components/pack-sheet';
 import { PriceField } from '@/components/price-field';
 import { Sheet } from '@/components/sheet';
 import { Stepper } from '@/components/stepper';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Group, ListRow, Notice, SkeletonRows, Text, TextField, Toggle } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
-import { dayMonthShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { formatMoney, moneyInput, parseMoney, priceFor } from '@/lib/money';
 import { packEnd, perSession } from '@/lib/pack-rules';
 import { sellPack } from '@/lib/packs';
-import { lastMethod, loadOwed, methodsInOrder, PAY_METHODS, type PayMethod } from '@/lib/paid';
+import { lastMethod, loadOwed, methodOptions, methodsInOrder, personOf, type PayMethod } from '@/lib/paid';
 import { addFailure } from '@/lib/save-error';
 import { supabase } from '@/lib/supabase';
-import { addDaysKey, dayFromKey, HOME_ZONE, zonedParts } from '@/lib/zones';
+import { addDaysKey, HOME_ZONE, zonedParts } from '@/lib/zones';
 
-const SIZES = { '5': '5', '10': '10', '20': '20', other: 'Other' } as const;
-const ENDS = { none: 'No end date', '1': '1 month', '3': '3 months', '6': '6 months', pick: 'Pick a day' } as const;
-type SizeKey = keyof typeof SIZES;
-type EndKey = keyof typeof ENDS;
+type SizeKey = '5' | '10' | '20' | 'other';
+type EndKey = 'none' | '1' | '3' | '6' | 'pick';
+
+// The sizes a pack is sold in, as numbers in the app's language, and another size.
+function sizeOptions(): Record<SizeKey, string> {
+  return {
+    '5': fmt().number(5),
+    '10': fmt().number(10),
+    '20': fmt().number(20),
+    other: t('coach.money.sell.otherSize'),
+  };
+}
 
 // Selling a client a pack of sessions, from the Overview, the Money page, the More sheet and Needs you.
 export function SellPackSheet({
@@ -55,7 +64,7 @@ export function SellPackSheet({
   const id = clientId ?? shown.id;
   const name = clientId ? first : shown.first;
   return (
-    <Sheet visible={!!clientId} onClose={onClose} title={`Sell ${name} a pack`}>
+    <Sheet visible={!!clientId} onClose={onClose} title={t('coach.money.sell.title', { person: personOf(name), first: name })}>
       {id ? (
         <SellForm
           key={`${id}-${opens}`}
@@ -111,6 +120,7 @@ function SellForm({
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const person = personOf(first);
 
   useEffect(() => {
     let live = true;
@@ -131,7 +141,7 @@ function SellForm({
         .is('pack_id', null)
         .is('paid_on', null)
         .then(({ count, error }) => {
-          if (error || count == null) throw error ?? new Error('No count');
+          if (error || count == null) throw error ?? new Error();
           return count;
         }),
       loadOwed(clientId).then((items) => items.filter((i) => i.kind === 'session').length),
@@ -166,9 +176,9 @@ function SellForm({
   async function sell() {
     if (busy || counts !== 'known' || booked == null || unpaid == null) return;
     setError(null);
-    if (parsed.error || parsed.cents == null) return setError(parsed.error ?? 'Enter the price of the whole pack.');
-    if (paidNow && !method) return setError('Pick how it was paid.');
-    if (endKey === 'pick' && !picked) return setError('Pick the day the pack ends.');
+    if (parsed.error || parsed.cents == null) return setError(parsed.error ?? t('coach.money.pack.priceMissing'));
+    if (paidNow && !method) return setError(t('coach.money.pickMethod'));
+    if (endKey === 'pick' && !picked) return setError(t('coach.money.ends.missing'));
     setBusy(true);
     try {
       const sold = await sellPack({
@@ -183,11 +193,7 @@ function SellForm({
         useUnpaid: unpaid > 0 && useUnpaid,
       });
       haptic.success();
-      toast(
-        sold.moved
-          ? `Pack sold. ${sold.moved === 1 ? '1 session uses it.' : `${sold.moved} sessions use it.`}`
-          : 'Pack sold.',
-      );
+      toast(t('coach.money.sell.sold', { count: sold.moved }));
       setBusy(false);
       onSold();
       onClose();
@@ -202,12 +208,12 @@ function SellForm({
     <>
       <View style={{ gap: Spacing.two }}>
         <Text variant="label" tone="secondary">
-          Sessions
+          {t('coach.money.sell.sessions')}
         </Text>
-        <Chips options={SIZES} value={size} onChange={(v) => v && chooseSize(v)} wrap testIDPrefix="sell-size-" />
+        <Chips options={sizeOptions()} value={size} onChange={(v) => v && chooseSize(v)} wrap testIDPrefix="sell-size-" />
         {size === 'other' ? (
           <Stepper
-            label="Sessions in the pack"
+            label={t('coach.money.sell.otherLabel')}
             value={String(other)}
             onLess={() => changeOther(Math.max(1, other - 1))}
             onMore={() => changeOther(Math.min(200, other + 1))}
@@ -219,29 +225,33 @@ function SellForm({
       </View>
       <View style={{ gap: Spacing.two }}>
         <PriceField
-          label="Price of the whole pack"
+          label={t('coach.money.pack.priceLabel')}
           value={price}
-          onChangeText={(t) => {
+          onChangeText={(text) => {
             setTyped(true);
-            setPrice(t);
+            setPrice(text);
           }}
           currency={currency}
-          placeholder={rate == null ? 'For example: 4000' : moneyInput(rate * sessions)}
+          placeholder={
+            rate == null
+              ? t('coach.money.sell.example', { amount: moneyInput(400000) })
+              : moneyInput(rate * sessions)
+          }
           error={parsed.error}
           testID="sell-price"
         />
         {parsed.cents != null ? (
           <Text variant="footnote" tone="secondary">
-            {`${formatMoney(perSession(parsed.cents, sessions), currency)} a session`}
+            {t('coach.money.pack.perSession', { amount: formatMoney(perSession(parsed.cents, sessions), currency) })}
           </Text>
         ) : null}
       </View>
       <View style={{ gap: Spacing.two }}>
         <Text variant="label" tone="secondary">
-          Ends
+          {t('coach.money.ends.label')}
         </Text>
         <Chips
-          options={{ ...ENDS, pick: endKey === 'pick' && picked ? dayMonthShort(dayFromKey(picked)) : ENDS.pick }}
+          options={endOptions(endKey === 'pick' ? picked : null)}
           value={endKey}
           onChange={(v) => {
             if (!v) return;
@@ -254,9 +264,9 @@ function SellForm({
       </View>
       <Group style={{ backgroundColor: Colors.tint }}>
         <ListRow
-          title="Paid now"
+          title={t('coach.money.sell.paidNow')}
           trailing={
-            <Toggle accessibilityLabel="Paid now" value={paidNow} onValueChange={setPaidNow} testID="sell-paid-now" />
+            <Toggle accessibilityLabel={t('coach.money.sell.paidNow')} value={paidNow} onValueChange={setPaidNow} testID="sell-paid-now" />
           }
           compact
           last={!paidNow && !booked && !unpaid && counts !== 'loading'}
@@ -264,14 +274,14 @@ function SellForm({
         {paidNow ? (
           <View style={{ gap: Spacing.two, paddingHorizontal: Spacing.gutter, paddingBottom: Spacing.three }}>
             <Chips
-              options={Object.fromEntries(order.map((m) => [m, PAY_METHODS[m]])) as Record<PayMethod, string>}
+              options={methodOptions(order)}
               value={method}
               onChange={(m) => m && setMethod(m)}
               wrap
               testIDPrefix="sell-method-"
             />
             <Chips
-              options={{ today: 'Today', yesterday: 'Yesterday' }}
+              options={{ today: t('coach.money.paidOn.today'), yesterday: t('coach.money.paidOn.yesterday') }}
               value={paidDay}
               onChange={(d) => d && setPaidDay(d)}
               wrap
@@ -287,16 +297,16 @@ function SellForm({
         ) : null}
         {booked ? (
           <ListRow
-            title="Use for booked sessions"
+            title={t('coach.money.sell.useBooked')}
             subtitle={
               useBooked
-                ? `${first}’s ${booked === 1 ? 'booked session moves' : `${booked} booked sessions move`} onto this pack.`
-                : 'Booked sessions keep their own price.'
+                ? t('coach.money.sell.bookedMove', { count: booked, person, first })
+                : t('coach.money.sell.bookedKeep')
             }
             subtitleLines={2}
             trailing={
               <Toggle
-                accessibilityLabel="Use for booked sessions"
+                accessibilityLabel={t('coach.money.sell.useBooked')}
                 value={useBooked}
                 onValueChange={setUseBooked}
                 testID="sell-use-booked"
@@ -308,17 +318,13 @@ function SellForm({
         ) : null}
         {unpaid ? (
           <ListRow
-            title="Put done sessions not paid on it"
+            title={t('coach.money.sell.useUnpaid')}
             titleLines={2}
-            subtitle={
-              useUnpaid
-                ? `${unpaid === 1 ? '1 done session not paid moves' : `${unpaid} done sessions not paid move`} onto it, so ${unpaid === 1 ? 'it’s' : 'they’re'} no longer owed.`
-                : undefined
-            }
+            subtitle={useUnpaid ? t('coach.money.sell.unpaidMove', { count: unpaid }) : undefined}
             subtitleLines={3}
             trailing={
               <Toggle
-                accessibilityLabel="Put done sessions not paid on it"
+                accessibilityLabel={t('coach.money.sell.useUnpaid')}
                 value={useUnpaid}
                 onValueChange={setUseUnpaid}
                 testID="sell-use-unpaid"
@@ -334,32 +340,32 @@ function SellForm({
           tone="danger"
           onCard
           action={{
-            label: 'Try again',
+            label: t('coach.money.tryAgain'),
             onPress: () => {
               setCounts('loading');
               setAttempt((n) => n + 1);
             },
             testID: 'sell-booked-retry',
           }}>
-          {`${first}’s sessions couldn’t be checked.`}
+          {t('coach.money.sell.countsFailed', { person, first })}
         </Notice>
       ) : null}
       <TextField
-        label="Note"
+        label={t('coach.money.note.label')}
         optional
         value={note}
         onChangeText={setNote}
         maxLength={300}
         multiline
-        placeholder="Part-payments, what was agreed"
+        placeholder={t('coach.money.note.placeholder')}
         style={{ minHeight: 72, textAlignVertical: 'top', paddingTop: Spacing.tight }}
         testID="sell-note"
       />
       <ErrorText>{error}</ErrorText>
-      <Button title="Sell pack" onPress={sell} loading={busy} disabled={counts !== 'known'} testID="sell-save" />
+      <Button title={t('coach.money.sell.save')} onPress={sell} loading={busy} disabled={counts !== 'known'} testID="sell-save" />
       <DayPickSheet
         visible={picking}
-        title="Pack ends"
+        title={t('coach.money.ends.title')}
         from={today}
         to={addDaysKey(today, 3 * 365)}
         value={picked}

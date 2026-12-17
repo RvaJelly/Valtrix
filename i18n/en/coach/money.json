@@ -292,17 +292,18 @@
     },
     "fit": "body"
   },
-  "client.markAmount": {
-    "text": "Mark {amount} paid",
-    "note": "Button under what a client owes: opens the sheet that marks it all paid. {amount} is the amount of money (“R2 300”).",
+  "client.markAll": {
+    "text": "{state, select, amount {Mark {amount} paid} other {Mark paid}}",
+    "note": "Button under what a client owes: opens the sheet that marks it all paid. {amount} is the amount of money in the trainer’s currency (“Mark R2 300 paid”); {state} is other when all of it is in another currency.",
     "args": {
+      "state": {
+        "code": [
+          "amount",
+          "otherCurrency"
+        ]
+      },
       "amount": "text"
     },
-    "fit": "button"
-  },
-  "client.markPaid": {
-    "text": "Mark paid",
-    "note": "Button under what a client owes when it is only in another currency: opens the sheet that marks it paid.",
     "fit": "button"
   },
   "client.nothingOwed": {
@@ -334,7 +335,7 @@
     "fit": "row"
   },
   "client.packLine": {
-    "text": "{state, select, ended {{left, plural, =0 {All used} one {# not used} other {# not used}}} other {{left, plural, one {# left} other {# left}} · {booked, plural, one {# booked} other {# booked}} · {ends, select, yes {ends {end, date, dayMonth}} other {no end date}}}}{paid, select, cash { · paid by {@coach.money.method.cash} {paidOn, date, dayMonth}} eft { · paid by {@coach.money.method.eft} {paidOn, date, dayMonth}} card { · paid by {@coach.money.method.card} {paidOn, date, dayMonth}} unknown { · paid {paidOn, date, dayMonth}} unpaid { · not paid} other { · paid by {@coach.money.method.other} {paidOn, date, dayMonth}}}",
+    "text": "{state, select, ended {{remaining, plural, =0 {All used} one {# not used} other {# not used}}} other {{remaining, plural, one {# left} other {# left}} · {booked, plural, one {# booked} other {# booked}} · {ends, select, yes {ends {end, date, dayMonth}} other {no end date}}}}{paid, select, cash { · paid by {@coach.money.method.cash} {paidOn, date, dayMonth}} eft { · paid by {@coach.money.method.eft} {paidOn, date, dayMonth}} card { · paid by {@coach.money.method.card} {paidOn, date, dayMonth}} unknown { · paid {paidOn, date, dayMonth}} unpaid { · not paid} other { · paid by {@coach.money.method.other} {paidOn, date, dayMonth}}}",
     "note": "Under a pack of sessions in a client’s money page. For a pack still running: sessions left, sessions booked on it and the day it ends (“4 left · 1 booked · ends 31 January”); for one that ended: sessions not used (“5 not used”, or “All used”). Then whether it is paid, and how and when (“ · paid by Cash 4 May”, “ · not paid”). {state} is ended or open; {ends} is no for a pack with no end date; {paid} is the way it was paid (cash, eft for a bank transfer, card, otherWay for another way), unknown when the way wasn’t noted, or unpaid.",
     "args": {
       "state": {
@@ -382,8 +383,8 @@
     "fit": "body"
   },
   "client.paidSession": {
-    "text": "{year, select, thisYear {{start, date, weekdayDayMonth} · {status, select, noShow {No-show} other {Done}}} other {{start, date, medium} · {status, select, noShow {No-show} other {Done}}}}",
-    "note": "A session a client paid, in “Paid in the last 90 days” on their money page: its day and what happened (“Mon 2 Nov · Done”). {year} is otherYear when the session is in another year than now, which shows the year.",
+    "text": "{year, select, thisYear {{start, date, weekdayDayMonth} · {status, select, noShow {No-show} cancelled {Cancelled} booked {Booked} other {Done}}} other {{start, date, medium} · {status, select, noShow {No-show} cancelled {Cancelled} booked {Booked} other {Done}}}}",
+    "note": "A session a client paid, in “Paid in the last 90 days” on their money page: its day and what happened (“Mon 2 Nov · Done”: done, a no-show, cancelled, or still booked). {year} is otherYear when the session is in another year than now, which shows the year.",
     "args": {
       "year": {
         "code": [
@@ -394,7 +395,9 @@
       "status": {
         "code": [
           "done",
-          "noShow"
+          "noShow",
+          "cancelled",
+          "booked"
         ]
       }
     },

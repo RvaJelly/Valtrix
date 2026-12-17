@@ -10,19 +10,30 @@ import { Stepper } from '@/components/stepper';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Segmented, Text, TextField } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
-import { dayMonth, dayMonthShort } from '@/lib/format';
+import { dayMonthShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { formatMoney, moneyInput, parseMoney } from '@/lib/money';
 import { packEnd, perSession } from '@/lib/pack-rules';
 import { removePack, savePack, type Pack } from '@/lib/packs';
-import { lastMethod, methodsInOrder, PAY_METHODS, type PayMethod } from '@/lib/paid';
+import { lastMethod, methodOptions, methodsInOrder, personOf, type PayMethod } from '@/lib/paid';
 import { addDaysKey, dayFromKey, HOME_ZONE, zonedParts } from '@/lib/zones';
 
-const ENDS = { none: 'No end date', '1': '1 month', '3': '3 months', '6': '6 months', pick: 'Pick a day' } as const;
-type EndKey = keyof typeof ENDS;
+type EndKey = 'none' | '1' | '3' | '6' | 'pick';
+
+// When a pack ends: never, so many months after it was sold, or a day picked (shown once it is).
+export function endOptions(picked: string | null): Record<EndKey, string> {
+  return {
+    none: t('coach.money.ends.none'),
+    '1': t('coach.money.ends.months', { count: 1 }),
+    '3': t('coach.money.ends.months', { count: 3 }),
+    '6': t('coach.money.ends.months', { count: 6 }),
+    pick: picked ? dayMonthShort(dayFromKey(picked)) : t('coach.money.ends.pick'),
+  };
+}
 
 function endKeyOf(soldOn: string, expiresOn: string | null): EndKey {
   if (!expiresOn) return 'none';
@@ -56,7 +67,7 @@ export function PackSheet({
   }
   const p = pack ?? shown;
   return (
-    <Sheet visible={!!pack} onClose={onClose} title={p ? `Pack of ${p.sessions_total}` : undefined}>
+    <Sheet visible={!!pack} onClose={onClose} title={p ? t('coach.money.pack.title', { count: p.sessions_total }) : undefined}>
       {p ? <PackForm key={`${p.id}-${opens}`} pack={p} first={first} onClose={onClose} onSaved={onSaved} /> : null}
     </Sheet>
   );
@@ -120,9 +131,9 @@ function PackForm({
 
   async function save() {
     if (busy || !changed) return;
-    if (parsed.error || parsed.cents == null) return setError(parsed.error ?? 'Enter the price of the whole pack.');
-    if (paid && !method) return setError('Pick how it was paid.');
-    if (endKey === 'pick' && !picked) return setError('Pick the day the pack ends.');
+    if (parsed.error || parsed.cents == null) return setError(parsed.error ?? t('coach.money.pack.priceMissing'));
+    if (paid && !method) return setError(t('coach.money.pickMethod'));
+    if (endKey === 'pick' && !picked) return setError(t('coach.money.ends.missing'));
     setBusy('save');
     setError(null);
     try {
@@ -130,22 +141,22 @@ function PackForm({
     } catch (e) {
       setBusy(null);
       haptic.warning();
-      return setError(plainError(e, 'Couldn’t save. Try again.'));
+      return setError(plainError(e, t('coach.money.saveFailed')));
     }
     setBusy(null);
     haptic.success();
-    toast('Saved');
+    toast(t('coach.money.saved'));
     onSaved();
     onClose();
   }
 
   async function remove() {
     const ok = await confirm(
-      'Remove this pack?',
+      t('coach.money.pack.removeTitle'),
       pack.booked
-        ? `Its ${pack.booked === 1 ? '1 booked session goes' : `${pack.booked} booked sessions go`} back to ${first}’s own price.`
-        : 'It has no sessions on it yet.',
-      'Remove pack',
+        ? t('coach.money.pack.removeBooked', { count: pack.booked, person: personOf(first), first })
+        : t('coach.money.pack.removeEmpty'),
+      t('coach.money.pack.remove'),
     );
     if (!ok) return;
     setBusy('remove');
@@ -155,11 +166,11 @@ function PackForm({
     } catch (e) {
       setBusy(null);
       haptic.warning();
-      return setError(plainError(e, 'Couldn’t remove it. Try again.'));
+      return setError(plainError(e, t('coach.money.pack.removeFailed')));
     }
     setBusy(null);
     haptic.success();
-    toast('Pack removed.');
+    toast(t('coach.money.pack.removed'));
     onSaved();
     onClose();
   }
@@ -167,10 +178,10 @@ function PackForm({
   return (
     <>
       <Text variant="callout" tone="secondary" style={{ marginTop: -Spacing.two }}>
-        {`Sold ${dayMonth(dayFromKey(pack.sold_on))}`}
+        {t('coach.money.pack.sold', { day: dayFromKey(pack.sold_on) })}
       </Text>
       <Stepper
-        label="Sessions"
+        label={t('coach.money.pack.sessions')}
         value={String(sessions)}
         onLess={() => setSessions((n) => Math.max(atLeast, n - 1))}
         onMore={() => setSessions((n) => Math.min(200, n + 1))}
@@ -180,31 +191,31 @@ function PackForm({
       />
       {atLeast > 1 && sessions <= atLeast ? (
         <Text variant="footnote" tone="secondary" style={{ marginTop: -Spacing.two }}>
-          {`This pack has ${atLeast} sessions booked or done.`}
+          {t('coach.money.pack.atLeast', { count: atLeast })}
         </Text>
       ) : null}
       <View style={{ gap: Spacing.two }}>
         <PriceField
-          label="Price of the whole pack"
+          label={t('coach.money.pack.priceLabel')}
           value={price}
           onChangeText={setPrice}
           currency={pack.currency}
-          placeholder="0"
+          placeholder={moneyInput(0)}
           error={parsed.error}
           testID="pack-price"
         />
         {parsed.cents != null && sessions > 0 ? (
           <Text variant="footnote" tone="secondary">
-            {`${formatMoney(perSession(parsed.cents, sessions), pack.currency)} a session`}
+            {t('coach.money.pack.perSession', { amount: formatMoney(perSession(parsed.cents, sessions), pack.currency) })}
           </Text>
         ) : null}
       </View>
       <View style={{ gap: Spacing.two }}>
         <Text variant="label" tone="secondary">
-          Ends
+          {t('coach.money.ends.label')}
         </Text>
         <Chips
-          options={{ ...ENDS, pick: endKey === 'pick' && picked ? dayMonthShort(dayFromKey(picked)) : ENDS.pick }}
+          options={endOptions(endKey === 'pick' ? picked : null)}
           value={endKey}
           onChange={(v) => {
             if (!v) return;
@@ -218,8 +229,8 @@ function PackForm({
       <View style={{ gap: Spacing.two }}>
         <Segmented
           options={[
-            { value: 'no', label: 'Not paid' },
-            { value: 'yes', label: 'Paid' },
+            { value: 'no', label: t('coach.money.pack.notPaid') },
+            { value: 'yes', label: t('coach.money.pack.paid') },
           ]}
           value={paid ? 'yes' : 'no'}
           onChange={(v) => setPaid(v === 'yes')}
@@ -228,7 +239,7 @@ function PackForm({
         {paid ? (
           <>
             <Chips
-              options={Object.fromEntries(order.map((m) => [m, PAY_METHODS[m]])) as Record<PayMethod, string>}
+              options={methodOptions(order)}
               value={method}
               onChange={(m) => m && setMethod(m)}
               wrap
@@ -245,21 +256,21 @@ function PackForm({
         ) : null}
       </View>
       <TextField
-        label="Note"
+        label={t('coach.money.note.label')}
         optional
         value={note}
         onChangeText={setNote}
         maxLength={300}
         multiline
-        placeholder="Part-payments, what was agreed"
+        placeholder={t('coach.money.note.placeholder')}
         style={{ minHeight: 80, textAlignVertical: 'top', paddingTop: Spacing.tight }}
         testID="pack-note"
       />
       <ErrorText>{error}</ErrorText>
-      <Button title="Save" onPress={save} loading={busy === 'save'} disabled={!changed || !!busy} testID="pack-save" />
+      <Button title={t('coach.money.save')} onPress={save} loading={busy === 'save'} disabled={!changed || !!busy} testID="pack-save" />
       {pack.used === 0 ? (
         <Button
-          title="Remove pack"
+          title={t('coach.money.pack.remove')}
           variant="destructive"
           onPress={remove}
           loading={busy === 'remove'}
@@ -269,7 +280,7 @@ function PackForm({
       ) : null}
       <DayPickSheet
         visible={picking}
-        title="Pack ends"
+        title={t('coach.money.ends.title')}
         from={pack.sold_on}
         to={addDaysKey(pack.sold_on, 3 * 366)}
         value={picked}

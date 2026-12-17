@@ -7,11 +7,12 @@ import { MarkPaidSheet } from '@/components/mark-paid-sheet';
 import { RowWithAction } from '@/components/row-action';
 import { Button, Card, EmptyState, Group, Notice, Skeleton, SkeletonRows, Text, useDelayed } from '@/components/ui';
 import { Colors, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { fullName } from '@/lib/clients';
 import { formatMoney } from '@/lib/money';
 import { loadArchivedOwing, loadOverview, type ClientOverview } from '@/lib/overview';
-import { itemCount, owedWords } from '@/lib/paid';
+import { owedLine } from '@/lib/paid';
 import { HOME_ZONE, zonedParts } from '@/lib/zones';
 
 // Who owes you: every client with sessions done or packs not marked paid, the longest waiting first.
@@ -61,11 +62,13 @@ export default function WhoOwes() {
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ title: 'Who owes you' }} />
+      <Stack.Screen options={{ title: t('coach.money.owed.title') }} />
       <ScrollView contentContainerStyle={styles.content}>
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            {rows ? 'Couldn’t refresh who owes you.' : 'Who owes you couldn’t be loaded.'}
+          <Notice
+            tone="danger"
+            action={{ label: t('coach.money.tryAgain'), onPress: retry, loading: retrying, testID: 'owed-retry' }}>
+            {rows ? t('coach.money.owed.refreshFailed') : t('coach.money.owed.loadFailed')}
           </Notice>
         ) : null}
         {!rows ? (
@@ -78,20 +81,20 @@ export default function WhoOwes() {
         ) : rows.length === 0 ? (
           <EmptyState
             icon="checkmark-done-outline"
-            title="Everyone’s paid up"
-            message="Sessions done and packs that aren’t marked paid show here."
+            title={t('coach.money.owed.empty.title')}
+            message={t('coach.money.owed.empty.message')}
           />
         ) : (
           <>
             <Card hero style={{ gap: Spacing.two }}>
               <Text variant="label" tone="secondary">
-                Owed to you
+                {t('coach.money.owed.total')}
               </Text>
               <Text variant="stat" style={Tabular}>
                 {formatMoney(total, currency)}
               </Text>
               <Text variant="footnote" tone="secondary">
-                {rows.length === 1 ? '1 client' : `${rows.length} clients`}
+                {t('coach.money.owed.clients', { count: rows.length })}
               </Text>
             </Card>
             <View testID="owed-list">
@@ -103,7 +106,7 @@ export default function WhoOwes() {
                       key={r.client_id}
                       title={name}
                       // Count first, as on the client's page; a count never breaks from its word.
-                      subtitle={`${r.status === 'archived' ? 'Archived · ' : ''}${owedWords(itemCount(r.owed_count), r.owed_since, r.owed_other)}`}
+                      subtitle={owedLine(r.owed_count, r.owed_since, r.owed_other, r.status === 'archived')}
                       subtitleLines={2}
                       leading={<Avatar name={name} size={40} />}
                       stacked
@@ -114,16 +117,19 @@ export default function WhoOwes() {
                       }
                       action={
                         <Button
-                          title="Mark paid"
+                          title={t('coach.money.owed.markPaid')}
                           variant="secondary"
                           size="small"
                           onPress={() => setMarking(r)}
-                          accessibilityLabel={`Mark ${name} paid`}
+                          accessibilityLabel={t('coach.money.owed.markSpoken', { name })}
                           testID={`owed-paid-${r.client_id}`}
                         />
                       }
                       onPress={() => router.push({ pathname: '/clients/[id]/money', params: { id: r.client_id } })}
-                      accessibilityLabel={`${name} owes ${formatMoney(r.owed_cents, currency)}. Open their money page`}
+                      accessibilityLabel={t('coach.money.owed.rowSpoken', {
+                        name,
+                        amount: formatMoney(r.owed_cents, currency),
+                      })}
                       last={i === rows.length - 1}
                     />
                   );

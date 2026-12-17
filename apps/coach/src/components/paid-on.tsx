@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { Chips } from '@/components/chips';
 import { DayPickSheet } from '@/components/day-pick-sheet';
+import { t } from '@/i18n';
 import { dayMonthShort } from '@/lib/format';
 import { addDaysKey, dayFromKey } from '@/lib/zones';
 
@@ -12,7 +13,7 @@ export function PaidOn({
   today,
   onChange,
   from = '2020-01-01',
-  title = 'Paid on',
+  title,
   background,
   testIDPrefix,
 }: {
@@ -31,9 +32,9 @@ export function PaidOn({
     <>
       <Chips
         options={{
-          today: 'Today',
-          yesterday: 'Yesterday',
-          pick: choice === 'pick' ? dayMonthShort(dayFromKey(day)) : 'Pick a day',
+          today: t('coach.money.paidOn.today'),
+          yesterday: t('coach.money.paidOn.yesterday'),
+          pick: choice === 'pick' ? dayMonthShort(dayFromKey(day)) : t('coach.money.paidOn.pick'),
         }}
         value={choice}
         onChange={(v) => {
@@ -47,7 +48,7 @@ export function PaidOn({
       />
       <DayPickSheet
         visible={picking}
-        title={title}
+        title={title ?? t('coach.money.paidOn.label')}
         from={from}
         to={today}
         value={day}

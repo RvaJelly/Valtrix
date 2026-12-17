@@ -6,15 +6,17 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Group, IconTile, ListRow, Text } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
-import { dayMonth } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import {
   lastMethod,
   methodsInOrder,
   PAY_ICONS,
-  PAY_METHODS,
+  PAY_KEYS,
+  payCode,
+  personOf,
   rememberMethod,
   setPaid,
   type PayMethod,
@@ -83,7 +85,7 @@ export function PaySheet({
     } catch (e) {
       setBusy(null);
       haptic.warning();
-      return setError(plainError(e, 'Couldn’t save. Try again.'));
+      return setError(plainError(e, t('coach.money.saveFailed')));
     }
     setBusy(null);
     if (method) {
@@ -92,16 +94,16 @@ export function PaySheet({
     } else haptic.select();
     onChanged(paidOn, method);
     onClose();
-    toast(method ? `Paid by ${PAY_METHODS[method]}` : 'Marked not paid', {
+    toast(method ? t('coach.money.pay.toastPaid', { method: payCode(method) }) : t('coach.money.pay.toastUnpaid'), {
       action: {
-        label: 'Undo',
+        label: t('coach.money.undo'),
         onPress: async () => {
           haptic.select();
           try {
             await setPaid(sessions, packs, undo.on, undo.method);
             onChanged(undo.on, undo.method);
           } catch (e) {
-            toast(plainError(e, 'Couldn’t undo. Try again.'));
+            toast(plainError(e, t('coach.money.undoFailed')));
           }
         },
       },
@@ -124,17 +126,18 @@ export function PaySheet({
 
   if (!it) return <Sheet visible={false} onClose={onClose} />;
   const paid = !!it.paid_on;
+  const person = personOf(first);
 
   return (
-    <Sheet visible={!!item} onClose={onClose} title={paid ? 'Paid' : `How did ${first} pay?`}>
+    <Sheet visible={!!item} onClose={onClose} title={paid ? t('coach.money.pay.paidTitle') : t('coach.money.pay.howTitle', { person, first })}>
       {paid ? (
         <>
           <Text variant="body" testID="pay-paid-line">
-            {`Paid${it.paid_method ? ` by ${PAY_METHODS[it.paid_method]}` : ''} on ${dayMonth(dayFromKey(it.paid_on!))}`}
+            {t('coach.money.pay.paidLine', { method: payCode(it.paid_method), day: dayFromKey(it.paid_on!) })}
           </Text>
           <ErrorText>{error}</ErrorText>
           <Button
-            title="Mark as not paid"
+            title={t('coach.money.pay.unpaid')}
             variant="destructive"
             onPress={() => save(null, null, { on: it.paid_on, method: it.paid_method })}
             loading={busy === 'unpaid'}
@@ -145,7 +148,7 @@ export function PaySheet({
         <>
           <View style={{ gap: Spacing.two }}>
             <Text variant="label" tone="secondary">
-              Paid on
+              {t('coach.money.paidOn.label')}
             </Text>
             <PaidOn day={day} today={today} onChange={setDay} testIDPrefix="pay-day-" />
           </View>
@@ -153,11 +156,11 @@ export function PaySheet({
             {methodsInOrder(last).map((m, i, all) => (
               <ListRow
                 key={m}
-                title={PAY_METHODS[m]}
+                title={t(PAY_KEYS[m])}
                 leading={<IconTile icon={PAY_ICONS[m]} />}
                 chevron={false}
                 onPress={() => save(day, m, { on: null, method: null })}
-                accessibilityLabel={`Paid by ${PAY_METHODS[m]}`}
+                accessibilityLabel={t('coach.money.pay.methodSpoken', { method: payCode(m) })}
                 accessibilityState={{ busy: busy === m }}
                 testID={`pay-method-${m}`}
                 last={i === all.length - 1}
@@ -165,12 +168,12 @@ export function PaySheet({
             ))}
           </Group>
           <Text variant="footnote" tone="secondary">
-            Your own record of money paid to you. Voltrix doesn’t take payments.
+            {t('coach.money.pay.footnote')}
           </Text>
           <ErrorText>{error}</ErrorText>
           {putOn ? (
             <Button
-              title={`Put on ${first}’s pack`}
+              title={t('coach.money.pay.putOn', { person, first })}
               variant="ghost"
               onPress={usePack}
               loading={busy === 'pack'}

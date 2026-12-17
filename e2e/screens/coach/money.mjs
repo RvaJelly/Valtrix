@@ -159,6 +159,8 @@ export default [
 
   // Everything marked paid in one go: the items, a way picked, one switched off, saved.
   { name: 'money-mark-paid', ...layla, act: (page) => press(page, 'money-mark-all') },
+  // Lerato's: a pack not paid among her sessions, its line wrapping beside its amount on a narrow phone.
+  { name: 'money-mark-paid-pack', ...lerato, act: (page) => press(page, 'money-mark-all') },
   {
     name: 'money-mark-paid-way',
     ...layla,
@@ -571,6 +573,8 @@ export default [
 
   // ---------- Exercises ----------
   { name: 'money-exercises', ...library() },
+  // The library couldn't be loaded: the notice and its Try again, and no rows loading for ever.
+  { name: 'money-exercises-failed', ...library(), hooks: failedRead('exercises') },
   { name: 'money-exercises-search', ...library(), act: (page) => type(page, 'exercises-search', 'squat', SEARCH) },
   { name: 'money-exercises-search-none', ...library(), act: (page) => type(page, 'exercises-search', 'zercher', SEARCH) },
   { name: 'money-exercises-group', ...library(), act: (page) => press(page, 'exercises-group-legs', 'Legs') },

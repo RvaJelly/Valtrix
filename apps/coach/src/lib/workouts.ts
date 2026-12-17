@@ -135,17 +135,31 @@ export function workoutSummary(exercises: Pick<WorkoutExercise, 'sets' | 'rest_s
   return t('coach.programs.workoutLine', { count: exercises.length, minutes: workoutMinutes(exercises) });
 }
 
-// Reps as the messages take them: a number ("10") or a range ("6–8") as numbers, which each language writes in its
-// own digits; anything else ("30 s", "Max", "6-8") as written. Stored reps keep ASCII digits (saveableReps).
+// Plain reps, as the client's plannedReps() reads them (client lib/active-workout.ts): a number or a range with a
+// hyphen or an en dash, spaces or not, and "rep" or "reps" after it ("10", "8-12", "8 – 12", "10 reps").
+const PLAIN_REPS = /^\s*(0|[1-9]\d{0,3})(?:\s*([-–])\s*(0|[1-9]\d{0,3}))?\s*(reps?)?\s*$/i;
+
+// Reps as the messages take them: plain reps as numbers, which each language writes in its own digits, with the
+// trainer's separator (hyphen or en dash) and word ("rep", "reps") as codes; anything else ("30 s", "Max", "08") as
+// written. Spaces around the separator and the word's capitals are not kept. Stored reps keep ASCII digits
+// (saveableReps).
 export function repsArgs(reps: string) {
-  const range = /^(\d{1,4})–(\d{1,4})$/.exec(reps);
-  if (/^(0|[1-9]\d{0,3})$/.test(reps)) {
-    return { reps: 'number', repsCount: Number(reps), repsFrom: 0, repsTo: 0, repsText: '' } as const;
+  const plain = PLAIN_REPS.exec(reps);
+  if (!plain) {
+    return { reps: 'text', repsCount: 0, repsFrom: 0, repsTo: 0, repsText: reps, repsWord: 'none' } as const;
   }
-  if (range && !/^0\d/.test(range[1]) && !/^0\d/.test(range[2])) {
-    return { reps: 'range', repsCount: 0, repsFrom: Number(range[1]), repsTo: Number(range[2]), repsText: '' } as const;
+  const word = !plain[4] ? 'none' : plain[4].toLowerCase() === 'rep' ? 'rep' : 'reps';
+  if (!plain[2]) {
+    return { reps: 'number', repsCount: Number(plain[1]), repsFrom: 0, repsTo: 0, repsText: '', repsWord: word } as const;
   }
-  return { reps: 'text', repsCount: 0, repsFrom: 0, repsTo: 0, repsText: reps } as const;
+  return {
+    reps: plain[2] === '-' ? 'hyphen' : 'range',
+    repsCount: 0,
+    repsFrom: Number(plain[1]),
+    repsTo: Number(plain[3]),
+    repsText: '',
+    repsWord: word,
+  } as const;
 }
 
 // Reps as typed, with digits of any script (Arabic-Indic, full width) as 0 to 9: what the database keeps, so that

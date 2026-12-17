@@ -167,11 +167,11 @@ export const tables = {
     item(0x204, 'homeB', p.gluteBridge, 0, { reps: '15', rest_seconds: 45 }),
     item(0x205, 'homeC', ids.exerciseRow, 0, { sets: 4, reps: '10 each side', weight: '10', weight_unit: 'kg', rest_seconds: 90 }),
     // Upper body push: seconds of rest that are not whole minutes, none, and none set; a weight in pounds.
-    item(0x211, 'push', ids.exercisePushUp, 0, { sets: 4, reps: '8–10', rest_seconds: 0 }),
+    item(0x211, 'push', ids.exercisePushUp, 0, { sets: 4, reps: '8-10', rest_seconds: 0 }),
     item(0x212, 'push', p.landmine, 1, { reps: '6 each side', weight: '35', weight_unit: 'lb', rest_seconds: 150, video_path: `${ids.thandi}/landmine-push.mp4` }),
     item(0x213, 'push', p.latPulldown, 2, { sets: 1, reps: 'Max, good form', rest_seconds: null }),
     item(0x221, 'core', p.plank, 0, { reps: '45 s', rest_seconds: 120 }),
-    item(0x231, 'siphoCopy', ids.exerciseSquat, 0, { reps: '10', weight: '12', weight_unit: 'kg', rest_seconds: 90 }),
+    item(0x231, 'siphoCopy', ids.exerciseSquat, 0, { reps: '10 reps', weight: '12', weight_unit: 'kg', rest_seconds: 90 }),
   ],
   program_slots: [
     slot('slotA1', 'homeA', { week_from: 1, week_to: 3, weekdays: [1, 3], position: 0, note: 'Rest two minutes between sets.' }),
@@ -273,15 +273,27 @@ const FOUNDATIONS_TEXTS = {
 
 export const rpc = {
   // use_voltrix_template_v2 (20261203120000_release_c_content.sql): use_voltrix_template, then the texts the app sends
-  // in the trainer's language over the copy's English. Like the base fixtures' use_voltrix_template it makes the
-  // program row only (named as the template, or as p_texts names it when the trainer gave no name) and answers its id.
-  use_voltrix_template_v2({ p_template, p_name = null, p_texts = null } = {}, ctx) {
+  // in the trainer's language over the copy's English. Like the base fixtures' use_voltrix_template it makes rows
+  // without exercises or slots: for a program template the program (named as the template, or as p_texts names it when
+  // the trainer gave no name), answering its id; for a workout template its workout, in p_program when given (one of
+  // the trainer's) or the library, named as given, else as p_texts or the template names it, answering the workout's id.
+  use_voltrix_template_v2({ p_template, p_name = null, p_program = null, p_texts = null } = {}, ctx) {
     if (p_texts !== null && (typeof p_texts !== 'object' || Array.isArray(p_texts))) ctx.refuse('appSentSomethingUnexpected', { hint: true });
     const t = ctx.db.rows('voltrix_templates').find((x) => x.id === p_template);
     if (!t) ctx.refuse('templateNoLongerAvailable');
     const named = typeof p_name === 'string' && p_name.trim() !== '';
     const texts = p_texts && p_texts.slug === t.slug ? p_texts : null;
-    const given = !named && typeof texts?.name === 'string' && texts.name.trim() ? texts.name.trim().slice(0, 120) : null;
+    const clean = (v) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 120) : null);
+    if (t.kind === 'workout') {
+      if (p_program && !ctx.db.rows('programs').some((r) => r.id === p_program && r.trainer_id === ctx.uid)) {
+        ctx.refuse('programNoLongerAvailable');
+      }
+      const name = (named ? p_name.trim().slice(0, 120) : null) ?? clean(texts?.workouts?.[0]?.name) ?? clean(t.body?.workouts?.[0]?.name) ?? t.name;
+      const made = ctx.db.withDefaults('workouts', { trainer_id: ctx.uid, name, program_id: p_program ?? null }, ctx);
+      ctx.db.rows('workouts').push(made);
+      return made.id;
+    }
+    const given = !named ? clean(texts?.name) : null;
     const made = ctx.db.withDefaults(
       'programs',
       { trainer_id: ctx.uid, name: named ? p_name.trim().slice(0, 120) : (given ?? t.name), weeks: t.weeks, template_id: t.id },

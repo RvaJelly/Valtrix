@@ -70,14 +70,22 @@
     "fit": "row"
   },
   "templateLine.exercise": {
-    "text": "{sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} other {{repsText}}}{rest, select, zero { · No rest} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} both { · {restMinutes, plural, one {# min} other {# min}} {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}",
-    "note": "An exercise of a Voltrix template, under its name on the template’s page: how many sets, “×”, how many repetitions, then the rest between sets (“4 × 8 · 2 min 30 s rest”). {reps} says how the repetitions are written: number ({repsCount}), range ({repsFrom}–{repsTo}, “6–8”) or text ({repsText}, words such as “30 s” or “8 each side”, already in your language). {rest} is zero (no rest), seconds, minutes, both (minutes and seconds) or none (no rest given, which leaves it out).",
+    "text": "{sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} hyphen {{repsFrom, number}-{repsTo, number}} other {{repsText}}}{repsWord, select, rep { rep} reps { reps} other {}}{rest, select, zero { · No rest} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} both { · {restMinutes, plural, one {# min} other {# min}} {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}",
+    "note": "An exercise of a Voltrix template, under its name on the template’s page: how many sets, “×”, how many repetitions, then the rest between sets (“4 × 8 · 2 min 30 s rest”). {reps} says how the repetitions are written: number ({repsCount}), range ({repsFrom}–{repsTo}, “6–8”), hyphen (the same range as the trainer wrote it with a hyphen, “6-8”: use the separator your language writes between two numbers) or text ({repsText}, words such as “30 s” or “8 each side”, already in your language). {repsWord} is rep or reps when the word followed the number (“10 reps”), else none, which leaves it out: write it in your language, with the plural form for {repsCount} or {repsTo} where your language needs one. {rest} is zero (no rest), seconds, minutes, both (minutes and seconds) or none (no rest given, which leaves it out).",
     "args": {
       "reps": {
         "code": [
           "number",
           "range",
+          "hyphen",
           "text"
+        ]
+      },
+      "repsWord": {
+        "code": [
+          "rep",
+          "reps",
+          "none"
         ]
       },
       "rest": {
@@ -648,6 +656,11 @@
     },
     "fit": "row"
   },
+  "dayList.separator": {
+    "text": " · ",
+    "note": "Goes between the short names of the days a workout is on, in the lists of a program’s workouts (“Mon · Wed · Fri”), spaces included. Use the separator your language puts between items of a short list.",
+    "fit": "row"
+  },
   "program.slot.spoken": {
     "text": "{named, select, yes {{name}} other {Workout}}, {days, select, any {Any day} every {Every day} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · No exercises yet} one { · # exercise · {minutes, plural, one {# min} other {# min}}} other { · # exercises · {minutes, plural, one {# min} other {# min}}}}} other {}}{noted, select, yes {, {note}} other {}}. {editing, select, yes {Change days and weeks} other {Open workout}}",
     "note": "What screen readers say for a workout on a program’s page: its name ({name}; “Workout” when it isn’t known), its days and exercises as the line under it says them, the trainer’s note for clients ({note}, when there is one), then what tapping it does: change its days and weeks while the program is being changed ({editing} is yes), else open the workout.",
@@ -1060,14 +1073,22 @@
     "fit": "row"
   },
   "workout.line": {
-    "text": "{sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} other {{repsText}}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · No rest} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}",
-    "note": "Under an exercise’s name in a workout: sets “×” repetitions, the weight, and the rest between sets (“4 × 6–8 · 70 kg · 2 min rest”). {reps} says how the repetitions are written: number ({repsCount}), range ({repsFrom}–{repsTo}) or text ({repsText}, as the trainer typed it). {weight} is number ({weightNumber}), text ({weightText}, as typed) or none (left out); {unit} is kg or lb. {rest} is zero (no rest), minutes ({restMinutes}), seconds ({restSeconds}) or none (left out).",
+    "text": "{sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} hyphen {{repsFrom, number}-{repsTo, number}} other {{repsText}}}{repsWord, select, rep { rep} reps { reps} other {}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · No rest} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}",
+    "note": "Under an exercise’s name in a workout: sets “×” repetitions, the weight, and the rest between sets (“4 × 6–8 · 70 kg · 2 min rest”). {reps} says how the repetitions are written: number ({repsCount}), range ({repsFrom}–{repsTo}, “6–8”), hyphen (the same range as the trainer wrote it with a hyphen, “6-8”: use the separator your language writes between two numbers) or text ({repsText}, as the trainer typed it). {repsWord} is rep or reps when the trainer wrote the word after the number (“10 reps”), else none, which leaves it out: write it in your language, with the plural form for {repsCount} or {repsTo} where your language needs one. {weight} is number ({weightNumber}), text ({weightText}, as typed) or none (left out); {unit} is kg or lb. {rest} is zero (no rest), minutes ({restMinutes}), seconds ({restSeconds}) or none (left out).",
     "args": {
       "reps": {
         "code": [
           "number",
           "range",
+          "hyphen",
           "text"
+        ]
+      },
+      "repsWord": {
+        "code": [
+          "rep",
+          "reps",
+          "none"
         ]
       },
       "weight": {
@@ -1095,14 +1116,22 @@
     "fit": "row"
   },
   "workout.itemSpoken": {
-    "text": "{position, number}. {name}, {sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} other {{repsText}}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · No rest} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}. Change sets and reps",
-    "note": "What screen readers say for an exercise in a workout: its place in the workout ({position}), its name ({name}), the line under it (sets × repetitions, weight and rest, as that line says them), then what tapping it does.",
+    "text": "{position, number}. {name}, {sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} hyphen {{repsFrom, number}-{repsTo, number}} other {{repsText}}}{repsWord, select, rep { rep} reps { reps} other {}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · No rest} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}. Change sets and reps",
+    "note": "What screen readers say for an exercise in a workout: its place in the workout ({position}), its name ({name}), the line under it (sets × repetitions, weight and rest, as that line says them, “coach.programs.workout.line”), then what tapping it does.",
     "args": {
       "reps": {
         "code": [
           "number",
           "range",
+          "hyphen",
           "text"
+        ]
+      },
+      "repsWord": {
+        "code": [
+          "rep",
+          "reps",
+          "none"
         ]
       },
       "weight": {

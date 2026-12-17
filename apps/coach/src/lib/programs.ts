@@ -112,14 +112,14 @@ export function daysLabelShort(days: number) {
 }
 
 // A workout's days as the messages take them: any day (none chosen), every day, or the days' short names in order
-// ("Mon · Wed · Fri"), each the language's own (1 January 2024 was a Monday).
+// ("Mon · Wed · Fri"), each the language's own (1 January 2024 was a Monday), with the language's separator.
 export function daysArgs(weekdays: number[]) {
   if (!weekdays.length) return { days: 'any', dayList: '' } as const;
   if (weekdays.length === 7) return { days: 'every', dayList: '' } as const;
   const dayList = [...weekdays]
     .sort((a, b) => a - b)
     .map((d) => weekdayLabel(d, 'weekdayShort'))
-    .join(' · ');
+    .join(t('coach.programs.dayList.separator'));
   return { days: 'some', dayList } as const;
 }
 

@@ -4369,8 +4369,8 @@
   "screen": "",
   "key": "coach.programs.templateLine.exercise",
   "before": "`${e.sets} × ${e.reps}` and restWords() (“No rest”, `${s} s rest`, `${m} min ${s} s rest`) joined with ' · '",
-  "after": "{sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} other {{repsText}}}{rest, select, zero { · No rest} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} both { · {restMinutes, plural, one {# min} other {# min}} {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}",
-  "why": "The same English as before. The numbers are now number or plural arguments (design-worldwide 4.4), so they show in the reader’s digits and each language words its plurals; the base’s literal digits and English plural endings chosen in code no longer appear as such.",
+  "after": "{sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} hyphen {{repsFrom, number}-{repsTo, number}} other {{repsText}}}{repsWord, select, rep { rep} reps { reps} other {}}{rest, select, zero { · No rest} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} both { · {restMinutes, plural, one {# min} other {# min}} {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}",
+  "why": "The same English as before. The numbers are now number or plural arguments (design-worldwide 4.4), so they show in the reader’s digits and each language words its plurals; the base’s literal digits and English plural endings chosen in code no longer appear as such. Reps that are a plain number or range, in the client’s plannedReps() pattern (“10”, “8-12”, “8–12”, “8 - 12”, “10 reps”), are number arguments, with the separator (hyphen or en dash) and the word “rep” or “reps” as codes, so the English keeps them. Not kept: spaces around the separator or the whole (“8 - 12” shows “8-12”, “ 10 ” shows “10”) and capitals in the word (“10 Reps” shows “10 reps”). Other reps text shows as typed.",
   "kind": "assembled"
  },
  {
@@ -4549,8 +4549,8 @@
   "screen": "",
   "key": "coach.programs.workout.itemSpoken",
   "before": "the row’s number, the exercise’s name and its line joined by the list row, then “Change sets and reps”",
-  "after": "{position, number}. {name}, {sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} other {{repsText}}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · No rest} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}. Change sets and reps",
-  "why": "The same English as before. The numbers are now number or plural arguments (design-worldwide 4.4), so they show in the reader’s digits and each language words its plurals; the base’s literal digits and English plural endings chosen in code no longer appear as such.",
+  "after": "{position, number}. {name}, {sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} hyphen {{repsFrom, number}-{repsTo, number}} other {{repsText}}}{repsWord, select, rep { rep} reps { reps} other {}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · No rest} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}. Change sets and reps",
+  "why": "The same English as before. The numbers are now number or plural arguments (design-worldwide 4.4), so they show in the reader’s digits and each language words its plurals; the base’s literal digits and English plural endings chosen in code no longer appear as such. Reps that are a plain number or range, in the client’s plannedReps() pattern (“10”, “8-12”, “8–12”, “8 - 12”, “10 reps”), are number arguments, with the separator (hyphen or en dash) and the word “rep” or “reps” as codes, so the English keeps them. Not kept: spaces around the separator or the whole (“8 - 12” shows “8-12”, “ 10 ” shows “10”) and capitals in the word (“10 Reps” shows “10 reps”). Other reps text shows as typed.",
   "kind": "assembled"
  },
  {
@@ -4558,8 +4558,8 @@
   "screen": "",
   "key": "coach.programs.workout.line",
   "before": "[`${sets} × ${reps}`, weight, restLabel(rest)] joined with ' · ' (restLabel “No rest”, `${m} min rest`, `${s} s rest`)",
-  "after": "{sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} other {{repsText}}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · No rest} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}",
-  "why": "The same English as before. The numbers are now number or plural arguments (design-worldwide 4.4), so they show in the reader’s digits and each language words its plurals; the base’s literal digits and English plural endings chosen in code no longer appear as such.",
+  "after": "{sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} hyphen {{repsFrom, number}-{repsTo, number}} other {{repsText}}}{repsWord, select, rep { rep} reps { reps} other {}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · No rest} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}",
+  "why": "The same English as before. The numbers are now number or plural arguments (design-worldwide 4.4), so they show in the reader’s digits and each language words its plurals; the base’s literal digits and English plural endings chosen in code no longer appear as such. Reps that are a plain number or range, in the client’s plannedReps() pattern (“10”, “8-12”, “8–12”, “8 - 12”, “10 reps”), are number arguments, with the separator (hyphen or en dash) and the word “rep” or “reps” as codes, so the English keeps them. Not kept: spaces around the separator or the whole (“8 - 12” shows “8-12”, “ 10 ” shows “10”) and capitals in the word (“10 Reps” shows “10 reps”). Other reps text shows as typed.",
   "kind": "assembled"
  },
  {
@@ -4633,5 +4633,23 @@
   "after": "the same words, drawn as described",
   "why": "The same words. In the add-to-plan sheet, “One workout on the days you pick” under “A workout” was cut with an ellipsis at 360 px; it now wraps to a second line (design-worldwide 6.4).",
   "kind": "pixels"
+ },
+ {
+  "app": "coach",
+  "screen": "",
+  "key": "coach.programs.dayList.separator",
+  "before": "the weekdays joined with ' · ' in code (“Mon · Wed · Fri”)",
+  "after": " · ",
+  "why": "The same English as before. The separator between the short names of a workout’s days is now its own message, so each language can use its own.",
+  "kind": "assembled"
+ },
+ {
+  "app": "coach",
+  "screen": "",
+  "key": "coach.programs.video.play",
+  "before": "`Play ${label.toLowerCase()}` with label “Demo video” (C5’s exercises/new.tsx:171, no harness state): “Play demo video”",
+  "after": "Play ⁨Demo video⁩",
+  "why": "WorkoutVideo’s default play label no longer lowercases its label in code (see the programs-workout-videos entries of this key). C5’s new-exercise page passes label “Demo video” without the new `spoken` prop, so its screen reader now says “Play Demo video” until that page passes spoken={…} with its own message (report, For the conductor).",
+  "kind": "change"
  }
 ]

@@ -9,6 +9,7 @@ import { DeleteAccount } from '@/components/delete-account';
 import { planLabel, SettingsPage } from '@/components/settings-parts';
 import { Group, IconTile, ListRow, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { coachAccess, STORE_BUILD } from '@/lib/access';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
@@ -17,6 +18,7 @@ import { useNotices } from '@/lib/notices';
 import { usePushStatus } from '@/lib/push';
 import { callRpc } from '@/lib/rpc';
 import { useSettings } from '@/lib/settings';
+import { whoOf } from '@/lib/social';
 import {
   settingsLayout,
   subtitleOf,
@@ -36,7 +38,8 @@ export default function Settings() {
   const push = usePushStatus();
   const access = coachAccess(profile);
   const email = session?.user.email ?? '';
-  const name = profile?.full_name || profile?.business_name || 'Your profile';
+  const named = profile?.full_name || profile?.business_name || '';
+  const name = named || t('coach.settings.profile.yours');
   const business = profile?.full_name && profile.business_name ? profile.business_name : email;
   // Only a trainer on the free trial (or with no plan) has something to sign up for. A paying trainer
   // sees their plan; billing gets its own page once card payments are connected.
@@ -83,7 +86,7 @@ export default function Settings() {
           title={name}
           subtitle={business || undefined}
           leading={<Avatar url={profile?.avatar_url ?? null} name={name} size={56} />}
-          accessibilityLabel={`Profile: ${name}`}
+          accessibilityLabel={t('coach.settings.profile.spoken', { who: whoOf(named), name: named })}
           onPress={() => router.push('/settings/profile')}
           last
         />
@@ -93,7 +96,7 @@ export default function Settings() {
     subscription: (
       <Group>
         <ListRow
-          title={STORE_BUILD ? 'Early access' : 'Subscription'}
+          title={STORE_BUILD ? t('coach.settings.subscription.earlyAccess') : t('coach.settings.subscription.title')}
           // The plan may take two lines: the trial's end and the price both matter.
           subtitle={
             <Text variant="footnote" tone="secondary" numberOfLines={2}>
@@ -101,9 +104,7 @@ export default function Settings() {
             </Text>
           }
           leading={<IconTile icon={STORE_BUILD ? 'sparkles-outline' : 'card-outline'} />}
-          accessibilityLabel={
-            canSubscribe ? `${STORE_BUILD ? 'Early access' : 'Subscription'}: ${planLabel(profile)}` : undefined
-          }
+          accessibilityLabel={canSubscribe ? subscriptionSpoken(access) : undefined}
           onPress={canSubscribe ? () => router.push('/subscribe') : undefined}
           last
         />
@@ -113,7 +114,7 @@ export default function Settings() {
       <View style={{ gap: Spacing.three }}>
         <DeleteAccount />
         <Text variant="footnote" tone="tertiary" style={{ textAlign: 'center' }}>
-          Voltrix Coach {Constants.expoConfig?.version ?? ''}
+          {t('coach.settings.version', { version: Constants.expoConfig?.version ?? '' })}
         </Text>
       </View>
     ),
@@ -134,6 +135,14 @@ export default function Settings() {
       )}
     </SettingsPage>
   );
+}
+
+// The Subscription row's spoken name, one whole sentence for the plan a trainer can sign up for.
+function subscriptionSpoken(access: ReturnType<typeof coachAccess>) {
+  const build = STORE_BUILD ? 'store' : 'tester';
+  return access.kind === 'trial'
+    ? t('coach.settings.subscription.spokenTrial', { build, days: Math.max(0, access.daysLeft) })
+    : t('coach.settings.subscription.spokenNone', { build });
 }
 
 function Rows({ rows, ctx }: { rows: SettingsRow[]; ctx: SettingsContext }) {

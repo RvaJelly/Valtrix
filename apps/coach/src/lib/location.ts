@@ -11,6 +11,9 @@ export function roughly({ latitude, longitude }: Coords): Coords {
   return { latitude: Math.round(latitude * 100) / 100, longitude: Math.round(longitude * 100) / 100 };
 }
 
+// What findMe gives up with when no fix came in time: a code, never words, since nobody reads it.
+export const TIMEOUT = 'timeout';
+
 // Asks for the phone's location (the phone only asks the person once) and finds it roughly.
 export async function findMe(): Promise<Found> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -27,7 +30,7 @@ export async function findMe(): Promise<Found> {
     const position = await Promise.race([
       Location.getCurrentPositionAsync(options),
       new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error('Timed out')), 15_000);
+        timer = setTimeout(() => reject(Object.assign(new Error(), { code: TIMEOUT })), 15_000);
       }),
     ]);
     return { coords: roughly(position.coords) };

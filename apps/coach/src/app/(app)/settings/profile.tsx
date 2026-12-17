@@ -1,5 +1,6 @@
 import { ProfileEditor } from '@/components/profile-editor';
 import { ProfileWait, SettingsPage } from '@/components/settings-parts';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 
 // The trainer's profile, as clients see it in the Voltrix app.
@@ -9,7 +10,7 @@ export default function ProfileSettings() {
   if (!profile || profileStatus !== 'fresh') {
     return (
       <SettingsPage>
-        <ProfileWait what="Your profile" />
+        <ProfileWait message={t('coach.settings.profile.loadFailed')} />
       </SettingsPage>
     );
   }

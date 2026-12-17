@@ -7,7 +7,8 @@
 //   * a row: an icon, a title and a subtitle, opening a page (`href`) or doing something (`action`);
 //   * a part (`part`): a component that draws itself, in its own group;
 //   * a block (`block`): drawn by the Settings page itself, because it needs the page's own state.
-// `show` hides a line when it answers false. A row's subtitle is words, or worked out from the context.
+// `show` hides a line when it answers false. A row's subtitle is words, or worked out from the context. Titles and
+// subtitles are read when the page draws (getters), so they are in the language on screen.
 //
 // Lines that change later, each by its own package: R7 may add WhatsApp reminders (its placeholder). R4's email change
 // lives on the Account and password page, not here.
@@ -15,13 +16,11 @@ import type { ComponentType } from 'react';
 import type { Href } from 'expo-router';
 
 import { OwnerCentreRow } from '@/components/owner-entry';
-import { APPEARANCE, LENGTHS, UNITS } from '@/components/settings-parts';
 import type { IconName } from '@/components/ui';
 import { VisibilitySettings } from '@/components/visibility';
-import { ACCENTS } from '@/constants/theme';
 import { t, useI18n } from '@/i18n';
 import type { Profile } from '@/lib/auth';
-import { priceLabel } from '@/lib/money';
+import { formatMoney } from '@/lib/money';
 import { settingsLine, type PushStatus } from '@/lib/push-rules';
 import { leadLabel } from '@/lib/reminders';
 import type { Settings } from '@/lib/settings';
@@ -84,7 +83,9 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'notifications',
     section: 'preferences',
     icon: 'notifications-outline',
-    title: 'Notifications',
+    get title() {
+      return t('coach.settings.rows.notifications');
+    },
     subtitle: (c) => settingsLine(c.push, c.settings.reminder ? leadLabel(c.settings.reminder) : null),
     href: '/settings/notifications',
   },
@@ -93,8 +94,13 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'messages',
     section: 'preferences',
     icon: 'mail-outline',
-    title: 'Messages from Voltrix',
-    subtitle: (c) => (c.unseen ? `${c.unseen} new` : 'About your account, from Voltrix'),
+    get title() {
+      return t('coach.settings.rows.messages.title');
+    },
+    subtitle: (c) =>
+      c.unseen
+        ? t('coach.settings.rows.messages.unseen', { count: c.unseen })
+        : t('coach.settings.rows.messages.subtitle'),
     href: '/settings/messages',
     testID: 'settings-messages',
     badge: (c) => c.unseen,
@@ -104,8 +110,11 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'units',
     section: 'preferences',
     icon: 'barbell-outline',
-    title: 'Units and formats',
-    subtitle: (c) => `${UNITS[c.settings.units]} · ${LENGTHS[c.settings.lengths]}`,
+    get title() {
+      return t('coach.settings.rows.units.title');
+    },
+    subtitle: (c) =>
+      t('coach.settings.rows.units.subtitle', { weights: c.settings.units, lengths: c.settings.lengths }),
     href: '/settings/units',
   },
 
@@ -113,11 +122,16 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'prices',
     section: 'preferences',
     icon: 'cash-outline',
-    title: 'Sessions and prices',
-    subtitle: (c) =>
-      c.profile?.session_price_cents != null
-        ? `${priceLabel(c.profile.session_price_cents, c.profile.currency)} a session`
-        : 'No price set',
+    get title() {
+      return t('coach.settings.rows.prices.title');
+    },
+    subtitle: (c) => {
+      const cents = c.profile?.session_price_cents;
+      if (cents == null || !c.profile) return t('coach.settings.rows.prices.none');
+      // A price of 0 is free sessions, not a count.
+      if (cents === 0) return t('coach.settings.rows.prices.free');
+      return t('coach.settings.rows.prices.perSession', { price: formatMoney(cents, c.profile.currency) });
+    },
     href: '/settings/prices',
     testID: 'settings-prices',
   },
@@ -126,21 +140,31 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'booking',
     section: 'preferences',
     icon: 'calendar-number-outline',
-    title: 'Online booking',
+    get title() {
+      return t('coach.settings.rows.booking.title');
+    },
     // Until the rules are known it says what the page is for, never that clients can book.
-    subtitle: (c) => c.bookingMode ?? 'Let clients book your open times',
+    subtitle: (c) => c.bookingMode ?? t('coach.settings.rows.booking.subtitle'),
     href: '/settings/booking',
     testID: 'settings-booking',
   },
 
+  // i18n-ignore: a note for developers, never shown
   { id: 'whatsapp', planned: 'R7: WhatsApp reminders, if they get a row here (design-reach §1.9)' },
 
   {
     id: 'calendar',
     section: 'preferences',
     icon: 'link-outline',
-    title: 'Calendar link',
-    subtitle: (c) => (c.linkOn == null ? 'Your sessions in your calendar app' : c.linkOn ? 'On' : 'Off'),
+    get title() {
+      return t('coach.settings.rows.calendar.title');
+    },
+    subtitle: (c) =>
+      c.linkOn == null
+        ? t('coach.settings.rows.calendar.subtitle')
+        : c.linkOn
+          ? t('coach.settings.rows.calendar.on')
+          : t('coach.settings.rows.calendar.off'),
     href: '/settings/calendar',
     testID: 'settings-calendar',
   },
@@ -163,8 +187,11 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'appearance',
     section: 'preferences',
     icon: 'contrast-outline',
-    title: 'Appearance',
-    subtitle: (c) => `${APPEARANCE[c.settings.appearance]} · ${ACCENTS[c.settings.accent].label}`,
+    get title() {
+      return t('coach.settings.rows.appearance.title');
+    },
+    subtitle: (c) =>
+      t('coach.settings.rows.appearance.subtitle', { theme: c.settings.appearance, accent: c.settings.accent }),
     href: '/settings/appearance',
   },
 
@@ -172,8 +199,12 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'privacy',
     section: 'preferences',
     icon: 'hand-left-outline',
-    title: 'Privacy',
-    subtitle: 'Blocked people and what clients see',
+    get title() {
+      return t('coach.settings.rows.privacy.title');
+    },
+    get subtitle() {
+      return t('coach.settings.rows.privacy.subtitle');
+    },
     href: '/settings/privacy',
   },
 
@@ -185,8 +216,10 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'account',
     section: 'account',
     icon: 'key-outline',
-    title: 'Account and password',
-    subtitle: (c) => c.email || 'Email and password',
+    get title() {
+      return t('coach.settings.rows.account.title');
+    },
+    subtitle: (c) => c.email || t('coach.settings.rows.account.subtitle'),
     href: '/settings/account',
   },
 
@@ -194,8 +227,12 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'help',
     section: 'account',
     icon: 'help-circle-outline',
-    title: 'Help',
-    subtitle: 'Terms, privacy and app version',
+    get title() {
+      return t('coach.settings.rows.help.title');
+    },
+    get subtitle() {
+      return t('coach.settings.rows.help.subtitle');
+    },
     href: '/settings/help',
   },
 
@@ -203,7 +240,9 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'sign-out',
     section: 'sign-out',
     icon: 'log-out-outline',
-    title: 'Sign out',
+    get title() {
+      return t('coach.settings.rows.signOut');
+    },
     action: (c) => c.signOut(),
     chevron: false,
   },

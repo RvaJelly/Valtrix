@@ -7,20 +7,19 @@ import { StickyFooter } from '@/components/sticky-footer';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Group, IconTile, ListRow, Section, Text, TextField, Toggle } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import type { Profile } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { findMe, townAt, type Coords } from '@/lib/location';
 import { pickProfilePhoto, removeProfilePhoto } from '@/lib/photo';
-import { MAX_SPECIALTIES, SPECIALTIES } from '@/lib/specialties';
+import { MAX_SPECIALTIES, SPECIALTIES, specialtyCode, specialtyName } from '@/lib/specialties';
 import { supabase } from '@/lib/supabase';
 
 type Props = { profile: Profile; onSaved: () => Promise<void> };
 
-const LOCATION_DENIED =
-  Platform.OS === 'web'
-    ? 'Your browser didn’t share your location. Allow location for this site, then try again.'
-    : 'Voltrix Coach can’t see your location. Allow it in your phone’s settings, then try again.';
+// The years of experience a profile can say.
+const YEARS = { min: 0, max: 60 };
 
 // The trainer's profile, as clients see it in the Voltrix app: the photo and location save at once,
 // the rest with the Save button that stays at the bottom.
@@ -60,10 +59,10 @@ export function ProfileEditor({ profile, onSaved }: Props) {
         if (error) throw error;
         await removeProfilePhoto(profile.avatar_url);
         await onSaved();
-        toast('Photo saved');
+        toast(t('coach.settings.profile.photo.saved'));
       }
     } catch (e) {
-      setPhotoError(plainError(e, 'The photo could not be saved.'));
+      setPhotoError(plainError(e, t('coach.settings.profile.photo.failed')));
     }
     setPhotoBusy(null);
   }
@@ -89,7 +88,11 @@ export function ProfileEditor({ profile, onSaved }: Props) {
     if ('problem' in found) {
       setLocating(false);
       return setLocationError(
-        found.problem === 'denied' ? LOCATION_DENIED : 'We couldn’t find your location. Try again in a moment.',
+        found.problem !== 'denied'
+          ? t('coach.settings.profile.location.failed')
+          : Platform.OS === 'web'
+            ? t('coach.settings.profile.location.deniedWeb')
+            : t('coach.settings.profile.location.denied'),
       );
     }
     const town = city.trim() ? null : await townAt(found.coords);
@@ -101,7 +104,7 @@ export function ProfileEditor({ profile, onSaved }: Props) {
     if (error) return setLocationError(plainError(error));
     setLocation(found.coords);
     if (town) setCity(town);
-    toast('Location saved');
+    toast(t('coach.settings.profile.location.saved'));
     await onSaved();
   }
 
@@ -122,21 +125,24 @@ export function ProfileEditor({ profile, onSaved }: Props) {
       haptic.select();
       setSpecialties([...specialties, specialty]);
     } else {
-      setErrors((e) => ({ ...e, specialties: `You can pick up to ${MAX_SPECIALTIES}. Tap one to remove it first.` }));
+      setErrors((e) => ({
+        ...e,
+        specialties: t('coach.settings.profile.specialties.tooMany', { max: MAX_SPECIALTIES }),
+      }));
     }
   }
 
   async function save() {
     setError(null);
     const yearsNumber = years.trim() ? Number(years.trim()) : null;
+    let yearsError: string | undefined;
+    if (yearsNumber !== null && (!Number.isInteger(yearsNumber) || yearsNumber < YEARS.min || yearsNumber > YEARS.max))
+      yearsError = t('coach.settings.profile.years.wrong', YEARS);
     // Clients see the trainer's name everywhere, so it can't go empty (as at sign-up).
     const found = {
-      name: name.trim() ? undefined : 'Enter your name, as clients will see it.',
-      business: business.trim() ? undefined : 'Enter the name clients will know your business by.',
-      years:
-        yearsNumber !== null && (!Number.isInteger(yearsNumber) || yearsNumber < 0 || yearsNumber > 60)
-          ? 'Enter a whole number of years, from 0 to 60.'
-          : undefined,
+      name: name.trim() ? undefined : t('coach.settings.profile.name.missing'),
+      business: business.trim() ? undefined : t('coach.settings.profile.business.missing'),
+      years: yearsError,
     };
     setErrors(found);
     if (found.name || found.business || found.years) return;
@@ -155,7 +161,7 @@ export function ProfileEditor({ profile, onSaved }: Props) {
       .eq('id', profile.id);
     setBusy(false);
     if (error) return setError(plainError(error));
-    toast('Profile saved');
+    toast(t('coach.settings.profile.saved'));
     await onSaved();
   }
 
@@ -164,14 +170,16 @@ export function ProfileEditor({ profile, onSaved }: Props) {
       footer={
         <StickyFooter>
           <ErrorText>{error}</ErrorText>
-          <Button title="Save profile" onPress={save} loading={busy} />
+          <Button title={t('coach.settings.profile.save')} onPress={save} loading={busy} testID="profile-save" />
         </StickyFooter>
       }>
       <View style={styles.photo}>
         <Avatar url={profile.avatar_url} name={profile.full_name ?? profile.business_name} size={96} />
         <View style={styles.photoButtons}>
           <Button
-            title={profile.avatar_url ? 'Change photo' : 'Add a photo'}
+            title={
+              profile.avatar_url ? t('coach.settings.profile.photo.change') : t('coach.settings.profile.photo.add')
+            }
             variant="secondary"
             size="medium"
             onPress={changePhoto}
@@ -179,24 +187,25 @@ export function ProfileEditor({ profile, onSaved }: Props) {
           />
           {profile.avatar_url ? (
             <Button
-              title="Remove"
+              title={t('coach.settings.profile.photo.remove')}
               variant="ghost"
               size="medium"
-              accessibilityLabel="Remove photo"
+              accessibilityLabel={t('coach.settings.profile.photo.removeSpoken')}
               onPress={removePhoto}
               loading={photoBusy === 'remove'}
             />
           ) : null}
         </View>
         <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-          Clients see your profile in the Voltrix app.
+          {t('coach.settings.profile.note')}
         </Text>
         <ErrorText>{photoError}</ErrorText>
       </View>
 
       <View style={styles.fields}>
         <TextField
-          label="Your name"
+          label={t('coach.settings.profile.name.label')}
+          testID="profile-name"
           value={name}
           onChangeText={(text) => {
             setName(text);
@@ -211,7 +220,8 @@ export function ProfileEditor({ profile, onSaved }: Props) {
         />
         <TextField
           ref={businessRef}
-          label="Business name"
+          label={t('coach.settings.profile.business.label')}
+          testID="profile-business"
           value={business}
           onChangeText={(text) => {
             setBusiness(text);
@@ -227,13 +237,13 @@ export function ProfileEditor({ profile, onSaved }: Props) {
         {/* Locked while finding the location, which may fill it in, so nothing typed meanwhile is lost. */}
         <TextField
           ref={cityRef}
-          label="City"
+          label={t('coach.settings.profile.city.label')}
           optional
           value={city}
           onChangeText={setCity}
           editable={!locating}
           autoCapitalize="words"
-          placeholder="For example: Cape Town"
+          placeholder={t('coach.settings.profile.city.placeholder')}
           enterKeyHint="next"
           submitBehavior="submit"
           onSubmitEditing={() => yearsRef.current?.focus()}
@@ -241,7 +251,8 @@ export function ProfileEditor({ profile, onSaved }: Props) {
         />
         <TextField
           ref={yearsRef}
-          label="Years of experience"
+          label={t('coach.settings.profile.years.label')}
+          testID="profile-years"
           optional
           value={years}
           onChangeText={(text) => {
@@ -256,18 +267,19 @@ export function ProfileEditor({ profile, onSaved }: Props) {
         />
         <TextField
           ref={bioRef}
-          label="About you"
+          label={t('coach.settings.profile.bio.label')}
           optional
           value={bio}
           onChangeText={setBio}
           multiline
           maxLength={1000}
-          placeholder="Your story, qualifications and how you train"
+          placeholder={t('coach.settings.profile.bio.placeholder')}
           style={styles.bio}
         />
       </View>
 
-      <Section title={`Specialties · ${specialties.length} of ${MAX_SPECIALTIES}`}>
+      <Section
+        title={t('coach.settings.profile.specialties.title', { count: specialties.length, max: MAX_SPECIALTIES })}>
         <View style={styles.chips}>
           {SPECIALTIES.map((s) => {
             const selected = specialties.includes(s);
@@ -277,6 +289,7 @@ export function ProfileEditor({ profile, onSaved }: Props) {
                 accessibilityRole="button"
                 accessibilityState={{ selected }}
                 onPress={() => toggle(s)}
+                testID={`specialty-${specialtyCode(s)}`}
                 style={styles.chipTarget}>
                 {({ pressed }) => (
                   <View
@@ -286,7 +299,7 @@ export function ProfileEditor({ profile, onSaved }: Props) {
                       selected && styles.chipOn,
                     ]}>
                     <Text variant="callout" style={[styles.chipText, selected && { color: Colors.background }]}>
-                      {s}
+                      {specialtyName(s)}
                     </Text>
                   </View>
                 )}
@@ -297,13 +310,13 @@ export function ProfileEditor({ profile, onSaved }: Props) {
         <ErrorText>{errors.specialties ?? null}</ErrorText>
       </Section>
 
-      <Section title="New clients">
+      <Section title={t('coach.settings.profile.newClients.title')}>
         <Group>
           <ListRow
-            title="Taking new clients"
+            title={t('coach.settings.profile.newClients.taking')}
             trailing={
               <Toggle
-                accessibilityLabel="Taking new clients"
+                accessibilityLabel={t('coach.settings.profile.newClients.taking')}
                 value={accepting}
                 onValueChange={setAccepting}
                 testID="profile-accepting"
@@ -313,22 +326,24 @@ export function ProfileEditor({ profile, onSaved }: Props) {
           />
         </Group>
         <Text variant="footnote" tone="secondary">
-          Off: you stay in the Trainers list, but people can’t ask to train with you.
+          {t('coach.settings.profile.newClients.note')}
         </Text>
       </Section>
 
-      <Section title="Location">
+      <Section title={t('coach.settings.profile.location.title')}>
         <Group>
           <ListRow
-            title={location ? 'Location set' : 'Not set'}
-            subtitle={location ? 'Clients only see how far away you are' : 'Let clients near you find you'}
+            title={location ? t('coach.settings.profile.location.set') : t('coach.settings.profile.location.notSet')}
+            subtitle={
+              location ? t('coach.settings.profile.location.private') : t('coach.settings.profile.location.why')
+            }
             leading={<IconTile icon={location ? 'location' : 'location-outline'} />}
             last
           />
         </Group>
         <View style={styles.locationButtons}>
           <Button
-            title={location ? 'Update my location' : 'Use my location'}
+            title={location ? t('coach.settings.profile.location.update') : t('coach.settings.profile.location.use')}
             variant="secondary"
             size="medium"
             onPress={saveMyLocation}
@@ -337,7 +352,7 @@ export function ProfileEditor({ profile, onSaved }: Props) {
           {location ? (
             // Waits for an update in progress, which would otherwise save the location again.
             <Button
-              title="Remove location"
+              title={t('coach.settings.profile.location.remove')}
               variant="ghost"
               size="medium"
               onPress={removeLocation}

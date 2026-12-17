@@ -2,6 +2,8 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { Platform } from 'react-native';
 
+import { t } from '@/i18n';
+
 // Photos and videos for stories and reels.
 
 export type PickedMedia = {
@@ -17,18 +19,20 @@ export type PickedMedia = {
 };
 
 export const MAX_VIDEO_SECONDS = 60;
-// The largest file the storage accepts.
-const MAX_BYTES = 50 * 1024 * 1024;
+// The largest file the storage accepts, in megabytes.
+const MAX_MB = 50;
+const MAX_BYTES = MAX_MB * 1024 * 1024;
 
 // iPhones shrink a video to a medium size before it uploads, so a whole minute fits in
 // 50 MB. Android phones send the clip as it was filmed, and a full-quality phone clip
-// passes 50 MB after about half a minute.
-export const REEL_LENGTH_HINT =
-  Platform.OS === 'android'
-    ? 'Reels are short videos, about 30\u00a0seconds.'
-    : Platform.OS === 'ios'
-      ? `Reels are videos up to ${MAX_VIDEO_SECONDS}\u00a0seconds.`
-      : `Reels are videos up to ${MAX_VIDEO_SECONDS}\u00a0seconds and 50\u00a0MB.`;
+// passes 50 MB after about half a minute. The words for a reel's length name these
+// (coach.social.post.reelIntro), chosen by the kind of device.
+export const REEL_LIMITS = { seconds: 30, max: MAX_VIDEO_SECONDS, mb: MAX_MB };
+
+// The kind of device, for words that differ between them.
+export function deviceKind(): 'android' | 'ios' | 'web' {
+  return Platform.OS === 'android' ? 'android' : Platform.OS === 'ios' ? 'ios' : 'web';
+}
 // Photos are shrunk to this width, which is what Instagram uses too.
 const PHOTO_WIDTH = 1080;
 
@@ -65,9 +69,7 @@ export async function pickMedia(kind: 'story' | 'reel', from: 'camera' | 'librar
   if (from === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted) {
-      throw new MediaError(
-        'Voltrix Coach needs your camera for this. Allow it in your phone settings, then try again.',
-      );
+      throw new MediaError(t('coach.social.media.camera'));
     }
   }
   const result =
@@ -78,7 +80,7 @@ export async function pickMedia(kind: 'story' | 'reel', from: 'camera' | 'librar
   if (!asset) return null;
 
   const isVideo = asset.type === 'video' || asset.mimeType?.startsWith('video/');
-  if (kind === 'reel' && !isVideo) throw new MediaError('Reels are videos. Pick a video instead.');
+  if (kind === 'reel' && !isVideo) throw new MediaError(t('coach.social.media.reelIsVideo'));
   return isVideo ? prepareVideo(asset) : preparePhoto(asset);
 }
 
@@ -87,7 +89,7 @@ async function preparePhoto(asset: ImagePicker.ImagePickerAsset): Promise<Picked
   if (asset.width > PHOTO_WIDTH) context.resize({ width: PHOTO_WIDTH });
   const image = await context.renderAsync();
   const saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.8, base64: true });
-  if (!saved.base64) throw new MediaError('Could not read the photo. Try another one.');
+  if (!saved.base64) throw new MediaError(t('coach.social.media.photoUnreadable'));
   return {
     type: 'image',
     uri: saved.uri,
@@ -105,10 +107,10 @@ async function prepareVideo(asset: ImagePicker.ImagePickerAsset): Promise<Picked
   const length = asset.duration ? (Platform.OS === 'web' ? asset.duration : asset.duration / 1000) : null;
   const seconds = length ? Math.round(length * 100) / 100 : null;
   if (seconds && seconds > MAX_VIDEO_SECONDS + 0.5) {
-    throw new MediaError(`Videos can be up to ${MAX_VIDEO_SECONDS}\u00a0seconds. This one is ${Math.round(seconds)}.`);
+    throw new MediaError(t('coach.social.media.tooLong', { max: MAX_VIDEO_SECONDS, seconds: Math.round(seconds) }));
   }
   const mimeType = asset.mimeType && asset.mimeType in VIDEO_TYPES ? asset.mimeType : guessVideoType(asset);
-  if (!mimeType) throw new MediaError('Please use an MP4 or MOV video, so it plays on every phone.');
+  if (!mimeType) throw new MediaError(t('coach.social.media.format'));
   if (asset.fileSize && asset.fileSize > MAX_BYTES) throw tooBig();
 
   const bytes = await fetch(asset.uri).then((r) => r.arrayBuffer());
@@ -127,9 +129,7 @@ async function prepareVideo(asset: ImagePicker.ImagePickerAsset): Promise<Picked
 
 function tooBig() {
   return new MediaError(
-    Platform.OS === 'android'
-      ? 'This video is too big to share (over 50\u00a0MB). Try a shorter clip, about 30\u00a0seconds.'
-      : 'This video is too big to share (over 50\u00a0MB). Try a shorter clip.',
+    t('coach.social.media.tooBig', { device: deviceKind(), mb: MAX_MB, seconds: REEL_LIMITS.seconds }),
   );
 }
 

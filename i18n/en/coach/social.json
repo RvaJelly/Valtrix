@@ -289,12 +289,17 @@
     "fit": "button"
   },
   "stories.likes": {
-    "text": "{count, plural, =0 {No likes yet} one {{count, number, compact} like} other {{count, number, compact} likes}}",
-    "note": "On a small button at the bottom of the trainer’s own story: how many people liked it, short for large numbers (“1.2K likes”). Tapping it lists who liked it. With none, “No likes yet”.",
+    "text": "{count, plural, one {{count, number, compact} like} other {{count, number, compact} likes}}",
+    "note": "On a small button at the bottom of the trainer’s own story: how many people liked it, short for large numbers (“1.2K likes”). Tapping it lists who liked it.",
     "fit": "chip",
     "args": {
       "count": "compact"
     }
+  },
+  "stories.noLikes": {
+    "text": "No likes yet",
+    "note": "On the small button at the bottom of the trainer’s own story when nobody has liked it yet.",
+    "fit": "chip"
   },
   "stories.seeLikes": {
     "text": "See likes",

@@ -165,6 +165,11 @@
     "note": "Under “Sessions and prices” on Settings: the trainer’s price for one session. {price} is the price with its currency (R450).",
     "fit": "row"
   },
+  "rows.prices.free": {
+    "text": "Free a session",
+    "note": "Under “Sessions and prices” on Settings when the trainer’s price for a session is 0: their sessions are free.",
+    "fit": "row"
+  },
   "rows.prices.none": {
     "text": "No price set",
     "note": "Under “Sessions and prices” on Settings when the trainer has no price for a session yet.",

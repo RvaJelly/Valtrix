@@ -390,6 +390,35 @@ export default [
     ...clientPage(s.ayanda, '?invite=1'),
     act: (page) => typeInto(page, '[data-testid="invite-number"]', '12345', 'number field'),
   },
+  // The message's language (design-worldwide 9.2): the list of languages in place of the message, then the message
+  // written from another language's peek messages: en-XA (the harness build's languages are English and the two
+  // pseudo-languages), and ar-XB, a right-to-left message whatever the app language.
+  {
+    name: 'start-invite-language',
+    ...clientPage(ids.linkPieter, '?invite=1'),
+    act: async (page) => {
+      await press(page, 'invite-language');
+      await expectShown(page, 'invite-languages');
+    },
+  },
+  {
+    name: 'start-invite-language-accented',
+    ...clientPage(ids.linkPieter, '?invite=1'),
+    act: async (page) => {
+      await press(page, 'invite-language');
+      await press(page, 'language-en-XA');
+      await expectShown(page, 'invite-message');
+    },
+  },
+  {
+    name: 'start-invite-language-rtl',
+    ...clientPage(ids.linkPieter, '?invite=1'),
+    act: async (page) => {
+      await press(page, 'invite-language');
+      await press(page, 'language-ar-XB');
+      await expectShown(page, 'invite-message');
+    },
+  },
   // Precious declined: invited again, or shown on her Voltrix Home.
   { name: 'start-invite-declined', ...clientPage(s.precious, '?invite=1') },
   {

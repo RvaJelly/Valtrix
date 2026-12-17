@@ -7,11 +7,10 @@ import {
   openHealthConnectSettings,
   requestPermission,
   revokeAllPermissions,
-  SdkAvailabilityStatus,
 } from 'react-native-health-connect';
 
 import { bucketDay } from './days';
-import type { HealthStatus } from './state';
+import { statusFromSdk, type HealthStatus } from './state';
 
 // Health Connect on an Android phone (PLAN H1, decisions 1 to 3), through react-native-health-connect 5.2.0. Steps
 // only, read only. The iPhone and the web have their own files (health-connect.ios.ts, health-connect.web.ts), which
@@ -22,19 +21,26 @@ const PROVIDER = 'com.google.android.apps.healthdata';
 // Health Connect needs Android 9 (API 28); before that it can never be on the phone.
 const FIRST_API = 28;
 
-// Whether Health Connect could ever be on this phone: Android 9 or later. Settings shows its Health row only then.
+const androidNineOrLater = () => Platform.OS === 'android' && Number(Platform.Version) >= FIRST_API;
+// Health Connect's last answer on this phone, once asked.
+let known: HealthStatus | null = null;
+
+// Whether Health Connect could ever be on this phone: Android 9 or later, unless Health Connect has answered that it
+// cannot run here. Settings shows its Health row and the page its "Get Health Connect" only then.
 export function healthPossible(): boolean {
-  return Platform.OS === 'android' && Number(Platform.Version) >= FIRST_API;
+  return androidNineOrLater() && known !== 'unavailable';
 }
 
 export async function healthStatus(): Promise<HealthStatus> {
-  if (!healthPossible()) return 'unavailable';
+  if (!androidNineOrLater()) return 'unavailable';
+  let code: number | null = null;
   try {
-    const status = await getSdkStatus(PROVIDER);
-    return status === SdkAvailabilityStatus.SDK_AVAILABLE ? 'available' : 'update';
+    code = await getSdkStatus(PROVIDER);
   } catch {
-    return 'update';
+    code = null;
   }
+  known = statusFromSdk(code);
+  return known;
 }
 
 // Health Connect's name for the step records: a code, never shown.

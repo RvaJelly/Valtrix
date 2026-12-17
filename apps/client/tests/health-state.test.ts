@@ -1,10 +1,11 @@
 // The Steps card's shapes (src/lib/health/state.ts, PLAN H1 decision 6) and the preference read from the phone
 // (src/lib/health/prefs.ts).
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 
 import { isConnected, NO_PREFS, readPrefs } from '@/lib/health/prefs';
-import { ageOf, stepsCard } from '@/lib/health/state';
+import { ageOf, SDK_STATUS, statusFromSdk, stepsCard } from '@/lib/health/state';
 
 const typed = { steps: 5200, steps_source: 'manual' as const };
 const fromPhone = { steps: 6420, steps_source: 'health' as const };
@@ -74,5 +75,25 @@ describe('the preference on the phone', () => {
     assert.equal(p.consentAt, null);
     assert.equal(p.lastError, null);
     assert.equal(p.lastSyncAt, null);
+  });
+});
+
+describe('Health Connect’s answer', () => {
+  test('the codes are react-native-health-connect 5.2.0’s SdkAvailabilityStatus', () => {
+    const constants = readFileSync(
+      new URL('../node_modules/react-native-health-connect/src/constants.ts', import.meta.url),
+      'utf8',
+    );
+    assert.match(constants, new RegExp(`SDK_UNAVAILABLE: ${SDK_STATUS.unavailable},`));
+    assert.match(constants, new RegExp(`SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED: ${SDK_STATUS.updateRequired},`));
+    assert.match(constants, new RegExp(`SDK_AVAILABLE: ${SDK_STATUS.available},`));
+  });
+
+  test('only “update required” offers Get Health Connect; unsupported or no answer shows nothing new', () => {
+    assert.equal(statusFromSdk(SDK_STATUS.available), 'available');
+    assert.equal(statusFromSdk(SDK_STATUS.updateRequired), 'update');
+    assert.equal(statusFromSdk(SDK_STATUS.unavailable), 'unavailable');
+    assert.equal(statusFromSdk(null), 'unavailable');
+    assert.equal(statusFromSdk(7), 'unavailable');
   });
 });

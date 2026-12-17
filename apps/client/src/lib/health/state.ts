@@ -3,8 +3,20 @@
 import { isTyped, type SavedSteps } from './days';
 
 // What Health Connect is on this phone: there and usable; missing or too old (it can be installed or updated, on
-// Android 9 and later); or never possible here (Android 8, an iPhone, the web).
+// Android 9 and later); or never possible here (Android 8, a device or profile Health Connect does not support, an
+// iPhone, the web).
 export type HealthStatus = 'available' | 'update' | 'unavailable';
+
+// Health Connect's own answer (getSdkStatus, react-native-health-connect's SdkAvailabilityStatus) as a HealthStatus,
+// on Android 9 and later. Only "provider update required" is something the person can fix (install or update Health
+// Connect from Play); "unavailable" means it can never run here (an unsupported device or profile), so, as on Android
+// 8, nothing new shows. No answer (getSdkStatus threw) is the same: a Play link could not help.
+export const SDK_STATUS = { unavailable: 1, updateRequired: 2, available: 3 } as const;
+export function statusFromSdk(code: number | null): HealthStatus {
+  if (code === SDK_STATUS.available) return 'available';
+  if (code === SDK_STATUS.updateRequired) return 'update';
+  return 'unavailable';
+}
 
 // Why the last sync did not finish, for the card and Settings › Health: Health Connect did not answer; Voltrix may no
 // longer read steps there; Health Connect is gone from the phone; or the steps could not be saved.

@@ -3,10 +3,9 @@ import { View } from 'react-native';
 
 import { Chips } from '@/components/chips';
 import { DayPickSheet } from '@/components/day-pick-sheet';
-import { endOptions } from '@/components/pack-sheet';
+import { CountStepper, endOptions } from '@/components/pack-sheet';
 import { PriceField } from '@/components/price-field';
 import { Sheet } from '@/components/sheet';
-import { Stepper } from '@/components/stepper';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Group, ListRow, Notice, SkeletonRows, Text, TextField, Toggle } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
@@ -212,9 +211,12 @@ function SellForm({
         </Text>
         <Chips options={sizeOptions()} value={size} onChange={(v) => v && chooseSize(v)} wrap testIDPrefix="sell-size-" />
         {size === 'other' ? (
-          <Stepper
+          <CountStepper
             label={t('coach.money.sell.otherLabel')}
-            value={String(other)}
+            count={other}
+            lessLabel={t('coach.money.sell.less')}
+            moreLabel={t('coach.money.sell.more')}
+            spoken={t('coach.money.sell.count', { count: other })}
             onLess={() => changeOther(Math.max(1, other - 1))}
             onMore={() => changeOther(Math.min(200, other + 1))}
             lessDisabled={other <= 1}

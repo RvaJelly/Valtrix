@@ -731,6 +731,36 @@
     "note": "Label of the stepper that sets how many sessions a pack holds.",
     "fit": "row"
   },
+  "pack.less": {
+    "text": "Less, {@coach.money.pack.sessions}",
+    "note": "What screen readers say for the − button beside the number of sessions of a pack.",
+    "fit": "button"
+  },
+  "pack.more": {
+    "text": "More, {@coach.money.pack.sessions}",
+    "note": "What screen readers say for the + button beside the number of sessions of a pack.",
+    "fit": "button"
+  },
+  "pack.count": {
+    "text": "{@coach.money.pack.sessions}: {count, number}",
+    "note": "What screen readers say for the number of sessions of a pack (“Sessions: 10”).",
+    "fit": "row"
+  },
+  "sell.less": {
+    "text": "Less, {@coach.money.sell.otherLabel}",
+    "note": "What screen readers say for the − button beside the number of sessions of a new pack.",
+    "fit": "button"
+  },
+  "sell.more": {
+    "text": "More, {@coach.money.sell.otherLabel}",
+    "note": "What screen readers say for the + button beside the number of sessions of a new pack.",
+    "fit": "button"
+  },
+  "sell.count": {
+    "text": "{@coach.money.sell.otherLabel}: {count, number}",
+    "note": "What screen readers say for the number of sessions of a new pack (“Sessions in the pack: 8”).",
+    "fit": "row"
+  },
   "pack.atLeast": {
     "text": "{count, plural, one {This pack has # session booked or done.} other {This pack has # sessions booked or done.}}",
     "note": "Under the number of sessions of a pack, when it can’t go lower: so many of its sessions are booked or done.",

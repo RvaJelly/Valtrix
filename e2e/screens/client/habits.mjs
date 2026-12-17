@@ -98,6 +98,15 @@ export default [
   health({ name: 'habits-settings-health', storage: counting({ read: 'wait' }) }),
   health({ name: 'habits-settings-health-off', storage: healthPhone() }),
   health({ name: 'habits-settings-health-missing', storage: healthPhone({ status: 'update' }) }),
+  // Settings, with its Health row under the Health form.
+  {
+    name: 'habits-settings-row',
+    route: '(app)/settings/index.tsx',
+    path: '/settings',
+    as: sipho,
+    fixtures,
+    storage: counting({ read: 'wait' }),
+  },
   // The question before stopping.
   health({
     name: 'habits-settings-health-stop',

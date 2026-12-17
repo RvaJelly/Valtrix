@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { View } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { Button, Notice, TextLink } from '@/components/ui';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 
@@ -27,15 +29,19 @@ export default function Connecting() {
   return (
     <AuthPage
       icon="cloud-offline-outline"
-      title="Waiting for a connection"
-      intro="You’re still signed in, and nothing is lost. Your account opens as soon as Voltrix Coach can reach the internet."
+      title={t('coach.start.connecting.title')}
+      intro={t('coach.start.connecting.intro')}
       footer={
         <>
-          <Button title="Try again" onPress={tryAgain} loading={busy} testID="connecting-try-again" />
-          <TextLink label="Sign out" onPress={signOut} />
+          <Button title={t('coach.start.auth.tryAgain')} onPress={tryAgain} loading={busy} testID="connecting-try-again" />
+          <TextLink label={t('coach.start.auth.signOut')} onPress={signOut} />
         </>
       }>
-      {tried ? <Notice>Still no connection. Check your Wi-Fi or mobile data, then try again.</Notice> : null}
+      {tried ? (
+        <View testID="connecting-tried">
+          <Notice>{t('coach.start.connecting.still')}</Notice>
+        </View>
+      ) : null}
     </AuthPage>
   );
 }

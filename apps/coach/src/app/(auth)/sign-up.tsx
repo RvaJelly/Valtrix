@@ -7,8 +7,10 @@ import { TermsAcceptedLine } from '@/components/legal/terms-notes';
 import { AuthPage } from '@/components/auth-page';
 import { EmailCodePage, RESEND_SECONDS, sentTo, waitSeconds } from '@/components/email-code';
 import { Button, ErrorText, TextField, TextLink } from '@/components/ui';
-import { accountLocale } from '@/i18n';
+import { accountLocale, t } from '@/i18n';
+import { cantMakeAccount } from '@/lib/access';
 import { useAccountStatus, withContact } from '@/lib/account-status';
+import { MIN_PASSWORD } from '@/lib/auth';
 import { deviceHashes } from '@/lib/device';
 import { currentEmailMode, emailModeOf, sendsLink, type EmailMode } from '@/lib/email-mode';
 import { CANT_MAKE_ACCOUNT, plainError } from '@/lib/errors';
@@ -45,9 +47,11 @@ export default function SignUp() {
 
   async function signUp() {
     setProblem(null);
-    if (!fullName.trim()) return setProblem({ field: 'name', text: 'Enter your name, as clients will see it.' });
-    if (!email.trim()) return setProblem({ field: 'email', text: 'Enter your email.' });
-    if (password.length < 8) return setProblem({ field: 'password', text: 'Use at least 8 characters.' });
+    if (!fullName.trim()) return setProblem({ field: 'name', text: t('coach.start.signUp.name.enter') });
+    if (!email.trim()) return setProblem({ field: 'email', text: t('coach.start.signUp.email.enter') });
+    if (password.length < MIN_PASSWORD) {
+      return setProblem({ field: 'password', text: t('coach.start.auth.password.short', { min: MIN_PASSWORD }) });
+    }
     // The Terms ticked on this screen go with the sign-up, and the database records them as it makes the
     // account (handle_new_user). Ticks older than 15 minutes are asked for again.
     if (!ticks || Date.now() - ticks.at > SIGN_UP_TICKS_MS) {
@@ -88,8 +92,11 @@ export default function SignUp() {
       return;
     }
     if (error) {
-      const text = plainError(error);
-      setProblem({ field: 'form', text: text === CANT_MAKE_ACCOUNT ? withContact(text, status.contact) : text });
+      // Refused by the database as it made the account, by the refusal's key: how to reach Voltrix goes with it.
+      setProblem({
+        field: 'form',
+        text: cantMakeAccount(error) ? withContact(CANT_MAKE_ACCOUNT, status.contact) : plainError(error),
+      });
       return;
     }
     if (data.user && data.user.identities?.length === 0) {
@@ -134,7 +141,7 @@ export default function SignUp() {
             })
           ).error
         }
-        back={{ label: 'Use a different email', onPress: () => setCode(null) }}
+        back={{ label: t('coach.start.auth.differentEmail'), onPress: () => setCode(null) }}
       />
     );
   }
@@ -142,14 +149,18 @@ export default function SignUp() {
   if (existing) {
     return (
       <AuthPage
-        title="You already have an account"
+        title={t('coach.start.signUp.existing.title')}
         icon="key-outline"
-        intro={`${email.trim()} already has a Voltrix account. Sign in with it, or choose a new password if you’ve forgotten it.`}
+        intro={t('coach.start.signUp.existing.intro', { email: email.trim() })}
         footer={
           <>
-            <Button title="Sign in" onPress={() => router.replace('/sign-in')} />
-            <Button title="Forgot password?" variant="secondary" onPress={() => router.push('/forgot-password')} />
-            <TextLink label="Use another email" onPress={() => setExisting(false)} />
+            <Button title={t('shared.account.signIn')} onPress={() => router.replace('/sign-in')} />
+            <Button
+              title={t('coach.start.auth.forgot')}
+              variant="secondary"
+              onPress={() => router.push('/forgot-password')}
+            />
+            <TextLink label={t('coach.start.signUp.existing.another')} onPress={() => setExisting(false)} />
           </>
         }
       />
@@ -159,28 +170,32 @@ export default function SignUp() {
   if (checkEmail) {
     return (
       <AuthPage
-        title="Check your email"
+        title={t('coach.start.auth.checkEmail')}
         icon="mail-outline"
-        intro={`We sent a link to ${email.trim()}. Open it to confirm your account, then sign in.`}
+        intro={t('coach.start.signUp.checkEmail.intro', { email: email.trim() })}
         footer={
           <>
             <ErrorText>{resend.error}</ErrorText>
             {MAIL_INBOX ? (
               <Button
-                title="Open mail app"
+                title={t('coach.start.signUp.checkEmail.openMail')}
                 icon="mail-outline"
                 onPress={() => Linking.openURL(MAIL_INBOX).catch(() => {})}
               />
             ) : null}
             <Button
-              title={resend.done ? 'Sent again' : 'Send it again'}
+              title={t(resend.done ? 'coach.start.signUp.checkEmail.sentAgain' : 'coach.start.signUp.checkEmail.sendAgain')}
               icon={resend.done ? 'checkmark' : 'refresh-outline'}
               variant={MAIL_INBOX ? 'secondary' : 'primary'}
               onPress={sendAgain}
               loading={resend.busy}
               disabled={resend.done}
             />
-            <TextLink lead="Confirmed it?" label={'Sign\u00A0in'} onPress={() => router.replace('/sign-in')} />
+            <TextLink
+              lead={t('coach.start.signUp.checkEmail.confirmed.lead')}
+              label={t('coach.start.signUp.checkEmail.confirmed.link')}
+              onPress={() => router.replace('/sign-in')}
+            />
           </>
         }
       />
@@ -192,7 +207,7 @@ export default function SignUp() {
     return (
       <TermsGate
         underHeader
-        notice={tickAgain ? 'It’s been more than 15 minutes, so please tick the boxes again.' : undefined}
+        notice={tickAgain ? t('coach.start.signUp.tickAgain', { minutes: SIGN_UP_TICKS_MS / 60_000 }) : undefined}
         onAccept={() => {
           const at = new Date();
           setTicks({ at: at.getTime(), payload: termsPayload(terms.app, at) });
@@ -207,16 +222,20 @@ export default function SignUp() {
   };
   return (
     <AuthPage
-      title="Create your account"
-      intro="Set up Voltrix Coach for your training business."
+      title={t('coach.start.signUp.title')}
+      intro={t('coach.start.signUp.intro')}
       footer={
         <>
-          <Button title="Create account" onPress={signUp} loading={busy} />
-          <TextLink lead="Already have an account?" label={'Sign\u00A0in'} onPress={() => router.replace('/sign-in')} />
+          <Button title={t('coach.start.signUp.button')} onPress={signUp} loading={busy} />
+          <TextLink
+            lead={t('coach.start.signUp.haveAccount.lead')}
+            label={t('coach.start.signUp.haveAccount.link')}
+            onPress={() => router.replace('/sign-in')}
+          />
         </>
       }>
       <TextField
-        label="Your name"
+        label={t('coach.start.signUp.name.label')}
         value={fullName}
         onChangeText={(text) => {
           setFullName(text);
@@ -225,7 +244,7 @@ export default function SignUp() {
         autoCapitalize="words"
         autoComplete="name"
         textContentType="name"
-        placeholder="First and last name"
+        placeholder={t('coach.start.signUp.name.placeholder')}
         enterKeyHint="next"
         submitBehavior="submit"
         onSubmitEditing={() => emailRef.current?.focus()}
@@ -233,7 +252,7 @@ export default function SignUp() {
       />
       <TextField
         ref={emailRef}
-        label="Email"
+        label={t('coach.start.auth.email.label')}
         value={email}
         onChangeText={(text) => {
           setEmail(text);
@@ -243,7 +262,7 @@ export default function SignUp() {
         autoComplete="email"
         keyboardType="email-address"
         textContentType="emailAddress"
-        placeholder="you@example.com"
+        placeholder={t('coach.start.auth.email.placeholder')}
         enterKeyHint="next"
         submitBehavior="submit"
         onSubmitEditing={() => passwordRef.current?.focus()}
@@ -252,7 +271,7 @@ export default function SignUp() {
       <TextField
         password
         ref={passwordRef}
-        label="Password"
+        label={t('coach.start.auth.password.label')}
         value={password}
         onChangeText={(text) => {
           setPassword(text);
@@ -260,7 +279,7 @@ export default function SignUp() {
         }}
         autoComplete="new-password"
         textContentType="newPassword"
-        placeholder="At least 8 characters"
+        placeholder={t('coach.start.auth.password.placeholder', { min: MIN_PASSWORD })}
         enterKeyHint="go"
         onSubmitEditing={signUp}
         error={errorFor('password')}

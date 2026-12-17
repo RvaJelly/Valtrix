@@ -1,4 +1,6 @@
+import { t } from '@/i18n/runtime';
 import type { Profile } from '@/lib/auth';
+import { errorKey } from '@/lib/errors';
 import { callRpc } from '@/lib/rpc';
 import { HOME_ZONE, zonedParts } from '@/lib/zones';
 
@@ -8,13 +10,9 @@ export { STORE_BUILD } from '@/lib/store-build';
 export const PRICE_LABEL = '$50';
 export const TRIAL_DAYS = 14;
 
-// What a store build says where the price would be.
-export const EARLY_ACCESS = 'Voltrix Coach is free during early access.';
-
 // A store build's words for the free days left: 'Last free day', '1 free day left', '10 free days left'.
 export function freeDaysLeft(daysLeft: number): string {
-  if (daysLeft <= 0) return 'Last free day';
-  return daysLeft === 1 ? '1 free day left' : `${daysLeft} free days left`;
+  return t('coach.start.plan.freeDaysLeft', { days: Math.max(0, daysLeft) });
 }
 
 type Access =
@@ -60,8 +58,23 @@ export function coachAccess(
 
 // 'Last day', '1 day left', '10 days left': the same words on Home, in Settings and on the owner's list.
 export function trialLeft(daysLeft: number): string {
-  if (daysLeft <= 0) return 'Last day';
-  return daysLeft === 1 ? '1 day left' : `${daysLeft} days left`;
+  return t('coach.start.plan.trialLeft', { days: Math.max(0, daysLeft) });
+}
+
+// What a refusal from signing in, signing up or starting free days means for those screens, by its key (design-
+// worldwide 7.9), never by its words: a suspended account (Auth's user_banned, or the request gate); an account the
+// database wouldn't make; more free days a store build can't offer (the server's "subscribe again", which a store
+// build reads as plain words, lib/errors.ts).
+export function isSuspended(error: unknown): boolean {
+  return errorKey(error) === 'errors.app.suspended';
+}
+
+export function cantMakeAccount(error: unknown): boolean {
+  return errorKey(error) === 'errors.app.cantMakeAccount';
+}
+
+export function noMoreFreeDays(error: unknown): boolean {
+  return errorKey(error) === 'errors.app.store.noMoreFreeDays';
 }
 
 // Card payments aren't connected yet, so the trainer starts the free trial without a card, and once a trial

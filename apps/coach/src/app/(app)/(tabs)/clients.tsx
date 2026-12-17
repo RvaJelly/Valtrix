@@ -23,6 +23,7 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useChatEvents } from '@/lib/chat-live';
 import { APP_STATUS_LABELS, CLIENT_COLUMNS, fullName, shownStatusOf, STATUS_LABELS, type Client } from '@/lib/clients';
 import { plainError } from '@/lib/errors';
@@ -70,7 +71,7 @@ export default function Clients() {
     setRestoring(null);
     if (error) return toast(plainError(error));
     haptic.success();
-    toast(`${client.first_name} is back`);
+    toast(t('coach.clients.tab.restored', { name: client.first_name }));
     changed();
   }
 
@@ -90,19 +91,23 @@ export default function Clients() {
   const visible = useMemo(() => (!clients || !term ? clients : clients.filter(matches)), [clients, term, matches]);
   const archivedShown = term ? archived.filter(matches) : showArchived ? archived : [];
 
-  const add = <IconButton variant="tonal" icon="add" label="Add client" onPress={addClient} />;
+  // The count lives in the search box's hint once the list is here.
+  let searchHint = t('coach.clients.tab.searchLoading');
+  if (clients) searchHint = t('coach.clients.tab.search', { count: clients.length });
+
+  const add = <IconButton variant="tonal" icon="add" label={t('coach.clients.tab.add')} onPress={addClient} />;
 
   if (clients && clients.length === 0 && archived.length === 0) {
     return (
       <SafeAreaView style={styles.screen} edges={['top']}>
         <ScrollView contentContainerStyle={styles.list}>
           {/* The empty state's button is the one way to add a client here. */}
-          <PageHeader title="Clients" />
+          <PageHeader title={t('coach.clients.tab.title')} />
           <EmptyState
             icon="people-outline"
-            title="Your client list starts here"
-            message="Add a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app."
-            action={<Button title="Add client" onPress={addClient} />}
+            title={t('coach.clients.tab.empty.title')}
+            message={t('coach.clients.tab.empty.message')}
+            action={<Button title={t('coach.clients.tab.add')} onPress={addClient} />}
           />
         </ScrollView>
       </SafeAreaView>
@@ -119,14 +124,12 @@ export default function Clients() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={Colors.textSecondary} />}
         ListHeaderComponent={
           <View style={styles.header}>
-            <PageHeader title="Clients" actions={add} />
+            <PageHeader title={t('coach.clients.tab.title')} actions={add} />
             {/* The count lives in the search box, so the header doesn't move when the list arrives. */}
             <SearchField
               value={search}
               onChangeText={setSearch}
-              placeholder={
-                clients ? `Search ${clients.length} ${clients.length === 1 ? 'client' : 'clients'}` : 'Search clients'
-              }
+              placeholder={searchHint}
               style={styles.search}
             />
             {error ? <Notice tone="danger">{error}</Notice> : null}
@@ -136,25 +139,23 @@ export default function Clients() {
         ListEmptyComponent={
           clients && (term ? !archivedShown.length : !clients.length) ? (
             <Text variant="footnote" tone="secondary" style={{ textAlign: 'center', marginTop: Spacing.four }}>
-              {term
-                ? `No clients match “${search.trim()}”.`
-                : 'No clients on your list. Add one, or restore someone below.'}
+              {term ? t('coach.clients.tab.noMatch', { term: search.trim() }) : t('coach.clients.tab.noneActive')}
             </Text>
           ) : null
         }
         ListFooterComponent={
           archived.length ? (
             <Section
-              title={term ? 'Archived' : `Archived (${archived.length})`}
+              title={t('coach.clients.tab.archived.title', { shown: term ? 'search' : 'count', count: archived.length })}
               action={
                 term
                   ? undefined
                   : {
-                      label: showArchived ? 'Hide' : 'Show',
+                      label: showArchived ? t('coach.clients.tab.archived.hide') : t('coach.clients.tab.archived.show'),
                       onPress: () => setShowArchived((v) => !v),
                       accessibilityLabel: showArchived
-                        ? 'Hide archived clients'
-                        : `Show ${archived.length} archived ${archived.length === 1 ? 'client' : 'clients'}`,
+                        ? t('coach.clients.tab.archived.hideSpoken')
+                        : t('coach.clients.tab.archived.showSpoken', { count: archived.length }),
                       testID: 'clients-archived',
                     }
               }
@@ -165,21 +166,23 @@ export default function Clients() {
                     <View key={item.id} style={groupedItem(index, archivedShown.length)}>
                       <RowWithAction
                         title={fullName(item)}
-                        subtitle={item.goal || 'Archived'}
+                        titleLines={0}
+                        subtitle={item.goal || t('coach.clients.tab.archived.noGoal')}
+                        subtitleLines={0}
                         leading={<Avatar name={fullName(item)} size={44} />}
                         action={
                           <Button
-                            title="Restore"
+                            title={t('coach.clients.tab.restore')}
                             variant="secondary"
                             size="small"
                             loading={restoring === item.id}
                             onPress={() => restore(item)}
-                            accessibilityLabel={`Restore ${fullName(item)}`}
+                            accessibilityLabel={t('coach.clients.tab.restoreSpoken', { name: fullName(item) })}
                             testID={`restore-${item.id}`}
                           />
                         }
                         onPress={() => router.push({ pathname: '/clients/[id]', params: { id: item.id } })}
-                        accessibilityLabel={`${fullName(item)}, archived`}
+                        accessibilityLabel={t('coach.clients.tab.archived.spoken', { name: fullName(item) })}
                         last={index === archivedShown.length - 1}
                       />
                     </View>
@@ -197,11 +200,13 @@ export default function Clients() {
           const goal = item.goal;
           return (
             <View style={groupedItem(index, rows.length)}>
+              {/* The name and the goal wrap rather than being cut short, beside the status. */}
               <ListRow
                 title={fullName(item)}
+                titleLines={0}
                 subtitle={
-                  <Text variant="footnote" tone={goal ? 'secondary' : 'tertiary'} numberOfLines={1}>
-                    {goal || 'No goal yet'}
+                  <Text variant="footnote" tone={goal ? 'secondary' : 'tertiary'}>
+                    {goal || t('coach.clients.tab.noGoal')}
                   </Text>
                 }
                 leading={<Avatar name={fullName(item)} size={44} />}
@@ -213,7 +218,13 @@ export default function Clients() {
                   ) : null
                 }
                 onPress={() => router.push({ pathname: '/clients/[id]', params: { id: item.id } })}
-                accessibilityLabel={[fullName(item), goal, status].filter(Boolean).join(', ')}
+                accessibilityLabel={t('coach.clients.tab.rowSpoken', {
+                  name: fullName(item),
+                  goal: goal ? 'set' : 'none',
+                  goalText: goal ?? '',
+                  status: status ? 'shown' : 'none',
+                  statusText: status ?? '',
+                })}
                 last={index === rows.length - 1}
               />
             </View>

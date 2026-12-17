@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { View } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { Button, Notice, TextLink } from '@/components/ui';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { haptic } from '@/lib/haptics';
 
@@ -25,15 +27,19 @@ export default function UpdatePending() {
 
   return (
     <AuthPage
-      title="Almost ready"
-      intro="This version of Voltrix Coach is waiting for an update on our side. Your clients, sessions and plans are safe, and nothing is lost."
+      title={t('coach.start.updatePending.title')}
+      intro={t('coach.start.updatePending.intro')}
       footer={
         <>
-          <Button title="Try again" onPress={tryAgain} loading={busy} testID="update-try-again" />
-          <TextLink label="Sign out" onPress={signOut} />
+          <Button title={t('coach.start.auth.tryAgain')} onPress={tryAgain} loading={busy} testID="update-try-again" />
+          <TextLink label={t('coach.start.auth.signOut')} onPress={signOut} />
         </>
       }>
-      {tried ? <Notice>Not quite yet. Try again in a few minutes.</Notice> : null}
+      {tried ? (
+        <View testID="update-tried">
+          <Notice>{t('coach.start.updatePending.notYet')}</Notice>
+        </View>
+      ) : null}
     </AuthPage>
   );
 }

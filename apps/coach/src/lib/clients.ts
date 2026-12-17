@@ -1,4 +1,10 @@
+import { textOps, type TextTables } from '@/i18n/generated/core/index';
+import tables from '@/i18n/generated/data/text-tables.json';
+import { t, type Key } from '@/i18n/runtime';
+import { errorKey } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
+
+const text = textOps(tables as unknown as TextTables);
 
 export type ClientStatus = 'active' | 'paused' | 'archived';
 
@@ -35,24 +41,38 @@ export function fullName(client: Pick<Client, 'first_name' | 'last_name'>) {
   return [client.first_name, client.last_name].filter(Boolean).join(' ');
 }
 
+// The first grapheme of the first and last name (design-worldwide 4.11), so an emoji or a letter with its marks stays
+// whole, in capitals only where the capital is still one grapheme ("ß" stays "ß"), as components/avatar.tsx does.
 export function initials(client: Pick<Client, 'first_name' | 'last_name'>) {
-  return ((client.first_name[0] ?? '') + (client.last_name?.[0] ?? '')).toUpperCase();
+  const initial = (part: string | null) => {
+    const first = text.first((part ?? '').trim());
+    const upper = first.toUpperCase();
+    return text.count(upper) === 1 ? upper : first;
+  };
+  return initial(client.first_name) + initial(client.last_name);
 }
 
-export const STATUS_LABELS: Record<ClientStatus, string> = {
-  active: 'Active',
-  paused: 'Paused',
-  archived: 'Archived',
-};
+// The labels, read in the app language each time (a record of getters, so callers keep indexing it).
+function labels<T extends string>(keys: Record<T, Key>): Readonly<Record<T, string>> {
+  const out = {} as Record<T, string>;
+  for (const code of Object.keys(keys) as T[]) Object.defineProperty(out, code, { get: () => (t as (key: Key) => string)(keys[code]), enumerable: true });
+  return out;
+}
 
-export const APP_STATUS_LABELS: Record<AppStatus, string> = {
-  not_on_app: 'Not on Voltrix yet',
-  invited: 'Invite waiting',
-  declined: 'Declined',
-  joined: 'Joined',
-  left: 'Left',
-  gone: 'Left',
-};
+export const STATUS_LABELS = labels<ClientStatus>({
+  active: 'coach.clients.status.active',
+  paused: 'coach.clients.status.paused',
+  archived: 'coach.clients.status.archived',
+});
+
+export const APP_STATUS_LABELS = labels<AppStatus>({
+  not_on_app: 'coach.clients.appStatus.notOnApp',
+  invited: 'coach.clients.appStatus.invited',
+  declined: 'coach.clients.appStatus.declined',
+  joined: 'coach.clients.appStatus.joined',
+  left: 'coach.clients.appStatus.left',
+  gone: 'coach.clients.appStatus.left',
+});
 
 // The database works it out; user_id decides when it is missing.
 export function appStatusOf(client: Pick<Client, 'app_status' | 'user_id'>): AppStatus {
@@ -73,6 +93,26 @@ export function shownStatusOf(
   const status = appStatusOf(client);
   const shared = client.invite_shared_at ? Date.parse(client.invite_shared_at) : NaN;
   return status === 'not_on_app' && now - shared <= INVITE_DAYS * 86_400_000 ? 'invited' : status;
+}
+
+// The database's refusals of answer_request that mean the request isn't waiting any more, so the person sheet turns
+// its buttons off; and invite_code's for a client who is connected already, so the invite sheet closes. Compared by
+// key (design-worldwide 7.9), never by words.
+export const SETTLED_REFUSALS: readonly string[] = [
+  'errors.server.personJoinedAnotherTrainer',
+  'errors.server.requestWithdrawn',
+  'errors.server.personsVoltrixAccountNo',
+  'errors.server.answeredRequestAlready',
+  'errors.server.requestNoLongerAvailable',
+];
+
+export function settledRefusal(error: unknown): boolean {
+  const key = errorKey(error);
+  return key !== null && SETTLED_REFUSALS.includes(key);
+}
+
+export function connectedRefusal(error: unknown): boolean {
+  return errorKey(error) === 'errors.server.clientAlreadyConnected';
 }
 
 // Invites a client who declined or left again. They see the invite in the Voltrix app.

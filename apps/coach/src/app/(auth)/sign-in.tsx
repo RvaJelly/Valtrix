@@ -1,10 +1,12 @@
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import type { TextInput } from 'react-native';
+import { View, type TextInput } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { EmailCodePage, RESEND_SECONDS, resendProblem, sentTo, waitSeconds } from '@/components/email-code';
 import { Button, Notice, TextField, TextLink } from '@/components/ui';
+import { t } from '@/i18n';
+import { isSuspended } from '@/lib/access';
 import { useAccountStatus, withContact } from '@/lib/account-status';
 import { currentEmailMode, emailModeOf, sendsLink, type EmailMode } from '@/lib/email-mode';
 import { plainError, SUSPENDED } from '@/lib/errors';
@@ -23,8 +25,6 @@ type Problem = {
 
 const WRONG = /invalid login credentials|invalid_credentials/i;
 const UNCONFIRMED = /email not confirmed|email_not_confirmed/i;
-const CONFIRM_BY_CODE = 'Confirm your email first. We’ll send you a code to do it.';
-
 export default function SignIn() {
   const status = useAccountStatus();
   const [email, setEmail] = useState('');
@@ -38,8 +38,8 @@ export default function SignIn() {
   async function signIn() {
     setProblem(null);
     setResend({ busy: false, sentTo: null });
-    if (!email.trim()) return setProblem({ field: 'email', text: 'Enter the email you signed up with.' });
-    if (!password) return setProblem({ field: 'password', text: 'Enter your password.' });
+    if (!email.trim()) return setProblem({ field: 'email', text: t('coach.start.auth.email.enter') });
+    if (!password) return setProblem({ field: 'password', text: t('coach.start.signIn.enterPassword') });
     setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     // Not confirmed yet: whether a link or a code confirms it.
@@ -48,12 +48,16 @@ export default function SignIn() {
     setBusy(false);
     // On success the root layout moves to the app on its own.
     if (!error) return;
-    const text = plainError(error);
-    // A suspended account: the hold screen explains it and how to ask Voltrix to look again.
-    if (text === SUSPENDED) status.showSuspended();
+    // A suspended account, by the refusal's key: the hold screen explains it and how to ask Voltrix to look again.
+    const suspended = isSuspended(error);
+    if (suspended) status.showSuspended();
     setProblem({
       field: WRONG.test(`${error.message} ${error.code ?? ''}`) ? 'password' : 'form',
-      text: text === SUSPENDED ? withContact(text, status.contact) : mode === 'link' ? text : CONFIRM_BY_CODE,
+      text: suspended
+        ? withContact(SUSPENDED, status.contact)
+        : mode === 'link'
+          ? plainError(error)
+          : t('coach.start.signIn.confirmByCode'),
       unconfirmed,
       byCode: mode === 'link' ? undefined : mode,
     });
@@ -102,7 +106,7 @@ export default function SignIn() {
           ).error
         }
         back={{
-          label: 'Back to sign in',
+          label: t('coach.start.auth.backToSignIn'),
           onPress: () => {
             setCode(null);
             setProblem(null);
@@ -114,21 +118,21 @@ export default function SignIn() {
 
   return (
     <AuthPage
-      title="Welcome back"
-      intro="Sign in to your Voltrix Coach account."
+      title={t('coach.start.signIn.title')}
+      intro={t('coach.start.signIn.intro')}
       footer={
         <>
           {resend.sentTo ? (
-            <Notice tone="success">
-              {`We sent a new link to ${resend.sentTo}. Open it to confirm your account, then sign in.`}
-            </Notice>
+            <View testID="sign-in-link-sent">
+              <Notice tone="success">{t('coach.start.signIn.linkSent', { email: resend.sentTo })}</Notice>
+            </View>
           ) : problem?.field === 'form' ? (
             <Notice
               tone="danger"
               action={
                 problem.unconfirmed
                   ? {
-                      label: problem.byCode ? 'Send a code' : 'Send it again',
+                      label: problem.byCode ? t('coach.start.signIn.sendCode') : t('coach.start.signIn.sendLink'),
                       onPress: sendLinkAgain,
                       loading: resend.busy,
                       testID: 'resend-link',
@@ -138,12 +142,16 @@ export default function SignIn() {
               {problem.text}
             </Notice>
           ) : null}
-          <Button title="Sign in" onPress={signIn} loading={busy} />
-          <TextLink lead="New here?" label={'Create an\u00A0account'} onPress={() => router.replace('/sign-up')} />
+          <Button title={t('shared.account.signIn')} onPress={signIn} loading={busy} />
+          <TextLink
+            lead={t('coach.start.signIn.newHere.lead')}
+            label={t('coach.start.signIn.newHere.link')}
+            onPress={() => router.replace('/sign-up')}
+          />
         </>
       }>
       <TextField
-        label="Email"
+        label={t('coach.start.auth.email.label')}
         value={email}
         onChangeText={(text) => {
           setEmail(text);
@@ -154,7 +162,7 @@ export default function SignIn() {
         autoComplete="email"
         keyboardType="email-address"
         textContentType="emailAddress"
-        placeholder="you@example.com"
+        placeholder={t('coach.start.auth.email.placeholder')}
         enterKeyHint="next"
         submitBehavior="submit"
         onSubmitEditing={() => passwordRef.current?.focus()}
@@ -163,7 +171,7 @@ export default function SignIn() {
       <TextField
         password
         ref={passwordRef}
-        label="Password"
+        label={t('coach.start.auth.password.label')}
         value={password}
         onChangeText={(text) => {
           setPassword(text);
@@ -175,7 +183,7 @@ export default function SignIn() {
         onSubmitEditing={signIn}
         error={problem?.field === 'password' ? problem.text : undefined}
       />
-      <TextLink end label="Forgot password?" onPress={() => router.push('/forgot-password')} />
+      <TextLink end label={t('coach.start.auth.forgot')} onPress={() => router.push('/forgot-password')} />
     </AuthPage>
   );
 }

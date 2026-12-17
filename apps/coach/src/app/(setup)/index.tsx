@@ -5,10 +5,15 @@ import { AuthPage } from '@/components/auth-page';
 import { DeleteAccountLink } from '@/components/delete-account';
 import { Button, Text, TextField, TextLink } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { coachAccess, STORE_BUILD, TRIAL_DAYS } from '@/lib/access';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
+
+// Whether the trainer has a name, for the title (the no-name case is its own branch).
+type Who = 'named' | 'unknown';
+const whoOf = (name: string | null | undefined): Who => (name ? 'named' : 'unknown');
 
 // The first step after signing up: the business name. A trainer without a plan goes on to start the
 // free trial, so the page says it is step 1 of 2 and what comes next.
@@ -23,7 +28,7 @@ export default function BusinessSetup() {
   async function createBusiness() {
     setError(null);
     const trimmed = name.trim();
-    if (!trimmed) return setError('Enter the name clients will know your business by.');
+    if (!trimmed) return setError(t('coach.start.setup.enter'));
     if (!session) return;
     setBusy(true);
     const { error } = await supabase.from('profiles').update({ business_name: trimmed }).eq('id', session.user.id);
@@ -39,23 +44,21 @@ export default function BusinessSetup() {
 
   return (
     <AuthPage
-      step={twoSteps ? 'Step 1 of 2' : undefined}
-      title={firstName ? `Welcome, ${firstName}` : 'Welcome'}
-      intro="What is your training business called? Clients will see this name."
+      step={twoSteps ? t('coach.start.auth.step', { step: 1, steps: 2 }) : undefined}
+      title={t('coach.start.setup.title', { who: whoOf(firstName), name: firstName ?? '' })}
+      intro={t('coach.start.setup.intro')}
       footer={
         <>
           {twoSteps ? (
             <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-              {STORE_BUILD
-                ? 'Next: start using Voltrix Coach, free.'
-                : `Next: start your ${TRIAL_DAYS}-day free trial.`}
+              {t('coach.start.setup.next', { build: STORE_BUILD ? 'store' : 'web', days: TRIAL_DAYS })}
             </Text>
           ) : null}
-          <Button title="Continue" onPress={createBusiness} loading={busy} />
+          <Button title={t('coach.start.setup.continue')} onPress={createBusiness} loading={busy} />
         </>
       }>
       <TextField
-        label="Business name"
+        label={t('coach.start.setup.label')}
         value={name}
         onChangeText={(text) => {
           setName(text);
@@ -63,7 +66,7 @@ export default function BusinessSetup() {
         }}
         autoCapitalize="words"
         autoComplete="organization"
-        placeholder="For example: Strong Start Training"
+        placeholder={t('coach.start.setup.placeholder')}
         enterKeyHint="done"
         onSubmitEditing={createBusiness}
         error={error ?? undefined}
@@ -71,7 +74,7 @@ export default function BusinessSetup() {
       {/* Under the field, not in the footer: the footer stays short, so a message under the field is never
           hidden behind it (a small phone with large text). Two quiet links, as on every screen before the app. */}
       <View style={{ gap: Spacing.one, marginTop: Spacing.three }}>
-        <TextLink label="Sign out" onPress={signOut} />
+        <TextLink label={t('coach.start.auth.signOut')} onPress={signOut} />
         <DeleteAccountLink />
       </View>
     </AuthPage>

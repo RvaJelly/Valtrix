@@ -39,9 +39,10 @@ test('whatsappNumber gives waNumber’s digits for South African numbers', () =>
   assert.ok(compared > 3000);
 });
 
-test('the national prefix after the country code is dropped now', () => {
+test('the national prefix after the country code is dropped now, by waNumber too (it reads with lib/phone.ts)', () => {
   for (const typed of ['+27 (0)82 555 0101', '+27 0825550101', '+27 (0)21 555 0101']) {
-    assert.equal(waNumber(typed, 'ZA'), null);
-    assert.equal(whatsappNumber(typed, 'ZA'), `27${typed.replace(/\D/g, '').slice(3)}`);
+    const digits = `27${typed.replace(/\D/g, '').slice(3)}`;
+    assert.equal(whatsappNumber(typed, 'ZA'), digits);
+    assert.equal(waNumber(typed, 'ZA'), digits);
   }
 });

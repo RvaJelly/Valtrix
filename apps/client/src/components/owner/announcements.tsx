@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { AnnouncementCard } from '@/components/announcement-banner';
@@ -27,14 +27,17 @@ import {
   Group,
   ListRow,
   Section,
+  SearchField,
   Segmented,
   SkeletonRows,
   StatusPill,
   Text,
   TextField,
+  TextLink,
 } from '@/components/ui';
 import { Colors, Spacing, Tabular } from '@/constants/theme';
 import { align } from '@/i18n/direction';
+import { en } from '@/i18n/generated/en';
 import { confirm } from '@/lib/confirm';
 import { inEnglish, shortDate } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
@@ -42,7 +45,9 @@ import {
   curly,
   ownerAnnouncements,
   ownerSaveAnnouncement,
+  ownerSaveAnnouncementTranslations,
   ownerStopAnnouncement,
+  OwnerError,
   type Announcement,
   type Audience,
 } from '@/lib/owner';
@@ -172,6 +177,27 @@ type Ends = '1d' | '7d' | '30d' | 'date' | 'keep';
 const TIMES = ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00'];
 const sa = (day: string, time: string) => new Date(`${day}T${time}:00+02:00`);
 
+const counter = (n: number, max: number) => (
+  <Text variant="footnote" tone={n >= max ? 'warning' : 'tertiary'} style={[Tabular, { textAlign: align('end') }]}>
+    {`${n}/${max}`}
+  </Text>
+);
+
+// ---------- Translations (design-worldwide 7.6, decision 20) ----------
+
+// A message in another language: the owner's own words, with the English message's limits (60 and 280 characters).
+// People whose account is in that language see it in place of the English.
+type Words = { title: string; body: string };
+type Translations = Record<string, Words>;
+
+// Every language of the apps (i18n/locales.json) by its English name, from the English format pack (CLDR), which
+// names each of them whether or not this build shows it yet; English itself is the message.
+const NAMES = (en.format?.languageNames ?? {}) as Record<string, string>;
+const languageWords = (code: string) => NAMES[code] ?? code;
+const LANGUAGES = Object.keys(NAMES)
+  .filter((code) => code !== 'en' && !code.startsWith('en-'))
+  .sort((a, b) => languageWords(a).localeCompare(languageWords(b), 'en'));
+
 function EditorSheet({
   editing,
   onClose,
@@ -238,6 +264,36 @@ function EditorBody({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Its translations: read from the database for a message that exists, saved with the message. 'missing': a database
+  // from before Release C, which has none.
+  const [translations, setTranslations] = useState<Translations>({});
+  const [loaded, setLoaded] = useState<'loading' | 'ready' | 'failed' | 'missing'>(item ? 'loading' : 'ready');
+  const [translationsChanged, setTranslationsChanged] = useState(false);
+  const [translating, setTranslating] = useState<{ code: string | null } | null>(null);
+  // A new message that was saved when its translations weren't: saving again changes it instead of making another.
+  const [savedId, setSavedId] = useState<string | null>(null);
+  // Read again (Try again) by counting the tries.
+  const [tries, setTries] = useState(0);
+  const itemId = item?.id ?? null;
+  useEffect(() => {
+    if (!itemId) return undefined;
+    let live = true;
+    ownerSaveAnnouncementTranslations(itemId, null).then(
+      (r) => {
+        if (!live) return;
+        setTranslations(r.translations ?? {});
+        setLoaded('ready');
+      },
+      (e: unknown) => {
+        if (live) setLoaded(e instanceof OwnerError && e.code === 'missing' ? 'missing' : 'failed');
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [itemId, tries]);
+  const codes = Object.keys(translations).sort((a, b) => languageWords(a).localeCompare(languageWords(b), 'en'));
+
   const endOptions: Partial<Record<Ends, string>> = {
     ...(item ? { keep: `Until ${inEnglish(() => shortDate(new Date(item.ends_at)))}` } : {}),
     '1d': '1 day',
@@ -263,14 +319,27 @@ function EditorBody({
     setBusy(true);
     setError(null);
     try {
-      await ownerSaveAnnouncement({
-        id: item?.id ?? null,
+      const { id } = await ownerSaveAnnouncement({
+        id: item?.id ?? savedId,
         audience,
         title,
         body,
         starts_at: start.toISOString(),
         ends_at: end.toISOString(),
       });
+      setSavedId(id);
+      if (translationsChanged) {
+        try {
+          await ownerSaveAnnouncementTranslations(id, translations);
+          setTranslationsChanged(false);
+        } catch (e) {
+          haptic.error();
+          setError(`The message is saved, but not its translations. ${ownerProblem(e)}`);
+          setBusy(false);
+          onDone();
+          return;
+        }
+      }
       haptic.success();
       onClose();
       onDone();
@@ -281,12 +350,6 @@ function EditorBody({
     }
     setBusy(false);
   }
-
-  const counter = (n: number, max: number) => (
-    <Text variant="footnote" tone={n >= max ? 'warning' : 'tertiary'} style={[Tabular, { textAlign: align('end') }]}>
-      {`${n}/${max}`}
-    </Text>
-  );
 
   return (
     <Sheet
@@ -344,6 +407,54 @@ function EditorBody({
           testID="announcement-body"
         />
         {counter(body.length, 280)}
+      </View>
+
+      <View style={{ gap: Spacing.two }}>
+        <FieldLabel>Translations</FieldLabel>
+        {loaded === 'loading' ? (
+          <SkeletonRows count={1} />
+        ) : loaded === 'failed' ? (
+          <View style={{ gap: Spacing.one }}>
+            <Footnote>Couldn’t load the translations. Check your connection.</Footnote>
+            <TextLink
+              label="Try again"
+              onPress={() => {
+                setLoaded('loading');
+                setTries((n) => n + 1);
+              }}
+              testID="announcement-translations-retry"
+            />
+          </View>
+        ) : loaded === 'missing' ? (
+          <Footnote>Translations need the latest database. Until then everyone sees the English.</Footnote>
+        ) : (
+          <>
+            {codes.length ? (
+              <Group>
+                {codes.map((code, i) => (
+                  <ListRow
+                    key={code}
+                    title={languageWords(code)}
+                    subtitle={curly(translations[code].title)}
+                    onPress={() => setTranslating({ code })}
+                    last={i === codes.length - 1}
+                    testID={`announcement-translation-${code}`}
+                  />
+                ))}
+              </Group>
+            ) : null}
+            <Button
+              title="Add a translation"
+              variant="secondary"
+              icon="add"
+              onPress={() => setTranslating({ code: null })}
+              testID="announcement-translation-add"
+            />
+            <Footnote>
+              People who use Voltrix in one of these languages see their translation. Everyone else sees the English.
+            </Footnote>
+          </>
+        )}
       </View>
 
       <View style={{ gap: Spacing.two }}>
@@ -426,6 +537,192 @@ function EditorBody({
         }}
         onClose={() => setPicking(null)}
       />
+      <TranslationSheet
+        editing={translating}
+        translations={translations}
+        onClose={() => setTranslating(null)}
+        onDone={(next) => {
+          setTranslations(next);
+          setTranslationsChanged(true);
+          setTranslating(null);
+        }}
+      />
+    </Sheet>
+  );
+}
+
+// ---------- A translation ----------
+
+// One language's title and message, added or changed. Done keeps it in the form; it is saved with the message.
+function TranslationSheet({
+  editing,
+  translations,
+  onClose,
+  onDone,
+}: {
+  editing: { code: string | null } | null;
+  translations: Translations;
+  onClose: () => void;
+  onDone: (next: Translations) => void;
+}) {
+  const { shown, key } = useShown(editing);
+  if (!shown) return null;
+  return (
+    <TranslationBody
+      key={key}
+      visible={!!editing}
+      was={shown.code}
+      translations={translations}
+      onClose={onClose}
+      onDone={onDone}
+    />
+  );
+}
+
+function TranslationBody({
+  visible,
+  was,
+  translations,
+  onClose,
+  onDone,
+}: {
+  visible: boolean;
+  was: string | null;
+  translations: Translations;
+  onClose: () => void;
+  onDone: (next: Translations) => void;
+}) {
+  const [code, setCode] = useState<string | null>(was);
+  const [title, setTitle] = useState(was ? curly(translations[was]?.title ?? '') : '');
+  const [body, setBody] = useState(was ? curly(translations[was]?.body ?? '') : '');
+  const [picking, setPicking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  function done() {
+    if (!code || !title.trim() || !body.trim()) {
+      haptic.error();
+      setError(!code ? 'Choose a language.' : !title.trim() ? 'Give it a title.' : 'Write the message.');
+      return;
+    }
+    const next = { ...translations };
+    if (was) delete next[was];
+    next[code] = { title: title.trim(), body: body.trim() };
+    haptic.success();
+    onDone(next);
+  }
+
+  function remove() {
+    if (!was) return;
+    const next = { ...translations };
+    delete next[was];
+    onDone(next);
+  }
+
+  return (
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      title={was ? 'Change the translation' : 'Add a translation'}
+      footer={
+        <>
+          <ErrorText testID="translation-error">{error}</ErrorText>
+          <Button title="Done" size="large" onPress={done} testID="translation-done" />
+          {was ? (
+            <Button title="Remove this translation" variant="ghost" onPress={remove} testID="translation-remove" />
+          ) : null}
+        </>
+      }>
+      <DayRow
+        label="Language"
+        day={null}
+        value={code ? languageWords(code) : 'Choose'}
+        onPress={() => setPicking(true)}
+        testID="translation-language"
+      />
+      <View style={{ gap: Spacing.one }}>
+        <TextField label="Title" value={title} onChangeText={setTitle} maxLength={60} testID="translation-title" />
+        {counter(title.length, 60)}
+      </View>
+      <View style={{ gap: Spacing.one }}>
+        <TextField
+          label="Message"
+          value={body}
+          onChangeText={setBody}
+          multiline
+          style={MULTILINE}
+          maxLength={280}
+          testID="translation-body"
+        />
+        {counter(body.length, 280)}
+      </View>
+      <View style={{ gap: Spacing.two }}>
+        <FieldLabel>How it looks on Home</FieldLabel>
+        <AnnouncementCard
+          title={title.trim() || 'Title'}
+          body={body.trim() || 'Your message'}
+          lang={code && title.trim() && body.trim() ? code : 'en'}
+        />
+      </View>
+      <Footnote>It’s saved when you save the message.</Footnote>
+      <LanguageSheet
+        visible={picking}
+        taken={Object.keys(translations).filter((c) => c !== was)}
+        value={code}
+        onPick={(picked) => {
+          setCode(picked);
+          setError(null);
+        }}
+        onClose={() => setPicking(false)}
+      />
+    </Sheet>
+  );
+}
+
+// The languages to choose from, by English name, without those that have a translation already.
+function LanguageSheet({
+  visible,
+  taken,
+  value,
+  onPick,
+  onClose,
+}: {
+  visible: boolean;
+  taken: string[];
+  value: string | null;
+  onPick: (code: string) => void;
+  onClose: () => void;
+}) {
+  const [query, setQuery] = useState('');
+  const words = query.trim().toLowerCase();
+  const list = LANGUAGES.filter(
+    (code) => !taken.includes(code) && (!words || `${languageWords(code)} ${code}`.toLowerCase().includes(words)),
+  );
+  return (
+    <Sheet visible={visible} onClose={onClose} title="Choose a language">
+      <SearchField value={query} onChangeText={setQuery} placeholder="Search" testID="translation-language-search" />
+      {list.length ? (
+        <Group>
+          {list.map((code, i) => (
+            <ListRow
+              key={code}
+              title={languageWords(code)}
+              subtitle={code}
+              compact
+              chevron={false}
+              accessibilityState={{ selected: code === value }}
+              onPress={() => {
+                haptic.select();
+                onPick(code);
+                onClose();
+              }}
+              last={i === list.length - 1}
+              testID={`translation-language-${code}`}
+            />
+          ))}
+        </Group>
+      ) : (
+        <Footnote>No language matches that.</Footnote>
+      )}
     </Sheet>
   );
 }

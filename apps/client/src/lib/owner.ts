@@ -450,6 +450,18 @@ export const ownerSaveAnnouncement = (a: {
 export const ownerStopAnnouncement = (id: string) =>
   call<{ id: string; stopped: boolean }>('owner_stop_announcement', { p_id: id });
 
+// A message's translations (design-worldwide 7.6, decision 20): { '<language>': { title, body } }, which the people
+// whose account is in that language see instead of the English. An object replaces them all (a language left out is
+// removed, {} removes every one); null changes nothing and only reads them. Answers what is stored.
+export const ownerSaveAnnouncementTranslations = (
+  id: string,
+  translations: Record<string, { title: string; body: string }> | null,
+) =>
+  call<{ id: string; translations: Record<string, { title: string; body: string }> }>(
+    'owner_save_announcement_translations',
+    { p_id: id, p_translations: translations },
+  );
+
 export const ownerSetAppControls = (changes: Partial<AppControls>) =>
   call<AppControls>('owner_set_app_controls', { p_changes: changes });
 

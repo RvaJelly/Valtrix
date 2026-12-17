@@ -17,7 +17,7 @@ and Google Play's Health apps policy (support.google.com/googleplay/android-deve
 | History | The last 30 days at the first connection, then the last 7 days each time; no `READ_HEALTH_DATA_HISTORY` | `apps/client/src/lib/health/days.ts` |
 | Background | None: reads only while the app is open (no `READ_HEALTH_DATA_IN_BACKGROUND`) | `apps/client/src/lib/health/sync.ts` |
 | Writes | None: Voltrix never writes to Health Connect | |
-| Rationale screen | The main activity answers `androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE`, and the `ViewPermissionUsageActivity` alias answers `VIEW_PERMISSION_USAGE` with `HEALTH_PERMISSIONS` (Android 14 and later): added by `react-native-health-connect`'s config plugin. **Not handled yet**: both start the app with no address, so it opens on Home, not Settings › Health with its Privacy Policy link; see "Before submitting". | `react-native-health-connect` 5.2.0 `app.plugin.js` |
+| Rationale screen | The main activity answers `androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE`, and the `ViewPermissionUsageActivity` alias answers `VIEW_PERMISSION_USAGE` with `HEALTH_PERMISSIONS` (Android 14 and later): added by `react-native-health-connect`'s config plugin. Both open Settings › Health, which links to the Privacy Policy: the app's own plugin turns either intent into the link `voltrix:///settings/health` in `MainActivity` (`onCreate` for a cold start, `onNewIntent` when the app is already open). | `react-native-health-connect` 5.2.0 `app.plugin.js`; `apps/client/plugins/health-rationale.js` |
 | Minimum Android | Android 8 (API 26) for the app, Health Connect's floor; Health Connect itself needs Android 9 (API 28) | `apps/client/app.json` `expo-build-properties` |
 
 ## Play Console: App content › Health apps
@@ -58,6 +58,7 @@ read, as Google's Health apps policy requires for health data shown to others.
 - `store/permissions-client.txt` needs the line `android.permission.health.READ_STEPS` (the store workflow stops on a
   permission it does not list). Not H1's file: the conductor adds it.
 - The Privacy Policy needs the Health Connect paragraph (the conductor adds it through `scripts/legal`).
-- **Blocking for the Health apps declaration:** Health Connect's privacy link opens the app's main screen, not
-  Settings › Health and its Privacy Policy link, which Play's review expects. Routing it needs a small config plugin
-  in MainActivity, outside H1's files (see `docs/worldwide/reports/h1.md`, For the conductor).
+- On the test build, check Health Connect's privacy link once: the link in Health Connect's permission screen for
+  Voltrix (and, on Android 14 and later, the one in the system's Health Connect permissions for Voltrix) should open
+  Voltrix on Settings › Health. No Android build runs in this repository's checks; the plugin's lines are checked by
+  a unit test and in the prebuilt `MainActivity.kt` (`docs/worldwide/reports/h1.md`).

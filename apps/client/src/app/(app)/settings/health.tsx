@@ -23,8 +23,9 @@ const PROBLEMS: Record<SyncProblem, Key> = {
 // Settings › Health (PLAN H1, decision 7): whether Voltrix counts the person's steps from Health Connect, when it last
 // read them, Sync now, Health Connect's own settings, Stop counting automatically (after a question), what the
 // trainers see and the Privacy Policy. On an Android phone without Health Connect it says what is needed and offers
-// to get it. Decision 8 (Health Connect's "why this app reads your data" link opening this page) is not done yet: that
-// link starts the app with no address, so it opens on Home (docs/worldwide/reports/h1.md, For the conductor).
+// to get it. Decision 8: Health Connect's "why this app reads your data" link (and Android 14's permission-usage link)
+// opens this page, because plugins/health-rationale.js turns those intents into voltrix:///settings/health in
+// MainActivity, and this page links to the Privacy Policy.
 export default function HealthSettings() {
   const [check, setCheck] = useState(0);
   const status = useHealthStatus(check);

@@ -38,10 +38,15 @@ const TYPED = new Set([
   'author_name',
 ]);
 
+// Tables of seeded content that the apps show by key, not as typed: voltrix_templates.name is the key of a Voltrix
+// template (DESIGN 7.7), and its translated workout names (content.templates.*) contain it as their own words.
+const SEEDED = new Set(['voltrix_templates', 'public.voltrix_templates']);
+
 // The values a sweep looks for, from the fixtures' tables: typed text of two or more characters with a letter.
 export function fixtureValues(tables) {
   const values = new Set();
-  for (const rows of Object.values(tables ?? {})) {
+  for (const [table, rows] of Object.entries(tables ?? {})) {
+    if (SEEDED.has(table)) continue;
     for (const row of rows) {
       for (const [col, value] of Object.entries(row)) {
         if (col === 'raw_user_meta_data' && value && typeof value === 'object') {

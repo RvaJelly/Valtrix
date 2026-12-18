@@ -21,6 +21,16 @@ test('the values are the typed text of the fixtures, longest first', () => {
   assert.deepEqual(values, ['Thandi Fitness', 'Sipho Ndlovu', 'Ndlovu', 'Sipho']);
 });
 
+test("seeded content shown by key is not a typed value: voltrix_templates' names are left out", () => {
+  assert.deepEqual(
+    fixtureValues({
+      voltrix_templates: [{ id: 't1', name: 'Home Strength', description: 'Three days a week' }],
+      programs: [{ name: 'Strong in 4 weeks' }],
+    }),
+    ['Strong in 4 weeks'],
+  );
+});
+
 test('a value between FSI or LRI and PDI passes', () => {
   assert.deepEqual(unisolated(`${RLM}${RLO}htiw noisses${PDF} ${FSI}Sipho Ndlovu${PDI}`, values), []);
   assert.deepEqual(unisolated(`${RLM}${RLO}yb tnes${PDF} ${LRI}Thandi Fitness${PDI}`, values), []);

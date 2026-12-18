@@ -18,17 +18,24 @@ import {
   callFails,
   chooseFile,
   combine,
+  BROKEN_PNG,
   dialogShown,
   expectShown,
   failing,
+  expectFailed,
   failingCall,
+  geolocation,
   linkOn,
+  LOCATION_GLYPH,
   manyLikes,
   MEDIA,
   oneLike,
   PHOTO,
+  photoUploadFails,
   press,
+  pressAfter,
   pressIcon,
+  profileUnreadable,
   settingsIds as s,
   tableFails,
   thandiWith,
@@ -197,6 +204,47 @@ export default [
     },
   },
 
+  // The profile can't be read from the server after the app opened on the phone's copy: the page's wait fails, with
+  // Try again (ProfileWait).
+  {
+    name: 'settings.profile-wait-failed',
+    ...profile(),
+    act: async (page) => {
+      await profileUnreadable(page);
+      await expectShown(page, 'profile-wait-failed');
+    },
+    expectConsole: expectFailed,
+  },
+  // Use my location, with the browser saying no, and with no position coming.
+  {
+    name: 'settings.profile-location-denied',
+    ...profile({ hooks: thandiWith({ latitude: null, longitude: null }) }),
+    act: async (page) => {
+      await geolocation(page, 'denied');
+      await pressAfter(page, LOCATION_GLYPH, 'Use my location');
+      await page.waitForTimeout(500);
+    },
+  },
+  {
+    name: 'settings.profile-location-failed',
+    ...profile({ hooks: thandiWith({ latitude: null, longitude: null }) }),
+    act: async (page) => {
+      await geolocation(page, 'unavailable');
+      await pressAfter(page, LOCATION_GLYPH, 'Use my location');
+      await page.waitForTimeout(500);
+    },
+  },
+  // A new photo chosen, whose upload fails: the photo isn't saved.
+  {
+    name: 'settings.profile-photo-failed',
+    ...profile(),
+    act: async (page) => {
+      await photoUploadFails(page);
+      await page.waitForTimeout(1000);
+    },
+    expectConsole: [/status of 500/],
+  },
+
   // ---------- Reels ----------
   { name: 'settings.reels-empty', ...reels({ hooks: answers({ feed_reels_v2: [] }) }) },
   { name: 'settings.reels-failed', ...reels({ hooks: callFails('feed_reels_v2', 'feed_reels') }) },
@@ -224,6 +272,15 @@ export default [
     ...newPost('reel', { storage: rulesAgreed }),
     masks: ['video'],
     act: (page) => chooseFile(page, MEDIA.mp4),
+  },
+  // A file that isn't a picture chosen for a story: the app can't open it.
+  {
+    name: 'settings.post-story-unreadable',
+    ...newPost('story', { storage: rulesAgreed }),
+    act: async (page) => {
+      await chooseFile(page, BROKEN_PNG);
+      await page.waitForTimeout(500);
+    },
   },
   // A story that couldn't be shared (the server refused the post after its photo was uploaded).
   {

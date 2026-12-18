@@ -1,0 +1,218 @@
+[
+  {
+    "app": "coach",
+    "screen": "announcements-home-zulu",
+    "key": "",
+    "before": "GOOD MORNING, NANDI\nMaintenance on Sunday night\nVoltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n",
+    "after": "GOOD MORNING, NANDI\nUkulungiswa okuhleliwe ngeSonto ebusuku\nI-Voltrix ngeke itholakale cishe ihora elilodwa kusukela ngo-23:00 ngeSonto, sisathuthela kusizindalwazi esishesha kakhulu.\n",
+    "why": "Home's banner shows an announcement in the account's language when the owner translated it (current_announcements_v2, DESIGN 7.6, decision 20): the account is in isiZulu, so the owner's own isiZulu words take the place of the English. The other message has no translation and stays English. No English of the app changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-home-zulu",
+    "key": "",
+    "before": "- heading \"Good morning, Nandi\" [level=1]\n- text: Maintenance on Sunday night Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n- button \"Close this message\": ",
+    "after": "- heading \"Good morning, Nandi\" [level=1]\n- text: Ukulungiswa okuhleliwe ngeSonto ebusuku I-Voltrix ngeke itholakale cishe ihora elilodwa kusukela ngo-23:00 ngeSonto, sisathuthela kusizindalwazi esishesha kakhulu.\n- button \"Close this message\": ",
+    "why": "Home's banner shows an announcement in the account's language when the owner translated it (current_announcements_v2, DESIGN 7.6, decision 20): the account is in isiZulu, so the owner's own isiZulu words take the place of the English. The other message has no translation and stays English. No English of the app changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-home-arabic",
+    "key": "",
+    "before": "GOOD MORNING, كريم\nMaintenance on Sunday night\nVoltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n",
+    "after": "GOOD MORNING, كريم\nصيانة مجدولة ليلة الأحد\nلن يكون Voltrix متاحًا لمدة ساعة تقريبًا ابتداءً من الساعة 23:00 يوم الأحد، بينما ننتقل إلى قاعدة بيانات أسرع.\n",
+    "why": "Home's banner shows an announcement in the account's language when the owner translated it (current_announcements_v2, DESIGN 7.6, decision 20): the account is in Arabic, so the owner's own Arabic words take the place of the English. The other message has no translation and stays English. No English of the app changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-home-arabic",
+    "key": "",
+    "before": "- heading \"Good morning, كريم\" [level=1]\n- text: Maintenance on Sunday night Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n- button \"Close this message\": ",
+    "after": "- heading \"Good morning, كريم\" [level=1]\n- text: صيانة مجدولة ليلة الأحد لن يكون Voltrix متاحًا لمدة ساعة تقريبًا ابتداءً من الساعة 23:00 يوم الأحد، بينما ننتقل إلى قاعدة بيانات أسرع.\n- button \"Close this message\": ",
+    "why": "Home's banner shows an announcement in the account's language when the owner translated it (current_announcements_v2, DESIGN 7.6, decision 20): the account is in Arabic, so the owner's own Arabic words take the place of the English. The other message has no translation and stays English. No English of the app changes.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-zulu",
+    "key": "",
+    "before": "GOOD MORNING, ZODWA\nMaintenance on Sunday night\nVoltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n",
+    "after": "GOOD MORNING, ZODWA\nUkulungiswa okuhleliwe ngeSonto ebusuku\nI-Voltrix ngeke itholakale cishe ihora elilodwa kusukela ngo-23:00 ngeSonto, sisathuthela kusizindalwazi esishesha kakhulu.\n",
+    "why": "Home's banner shows an announcement in the account's language when the owner translated it (current_announcements_v2, DESIGN 7.6, decision 20): the account is in isiZulu, so the owner's own isiZulu words take the place of the English. The other message has no translation and stays English. No English of the app changes.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-zulu",
+    "key": "",
+    "before": "- heading \"Good morning, Zodwa\" [level=1]\n- text: Maintenance on Sunday night Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n- button \"Close this message\": ",
+    "after": "- heading \"Good morning, Zodwa\" [level=1]\n- text: Ukulungiswa okuhleliwe ngeSonto ebusuku I-Voltrix ngeke itholakale cishe ihora elilodwa kusukela ngo-23:00 ngeSonto, sisathuthela kusizindalwazi esishesha kakhulu.\n- button \"Close this message\": ",
+    "why": "Home's banner shows an announcement in the account's language when the owner translated it (current_announcements_v2, DESIGN 7.6, decision 20): the account is in isiZulu, so the owner's own isiZulu words take the place of the English. The other message has no translation and stays English. No English of the app changes.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "",
+    "before": "GOOD MORNING, أميرة\nMaintenance on Sunday night\nVoltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n",
+    "after": "GOOD MORNING, أميرة\nصيانة مجدولة ليلة الأحد\nلن يكون Voltrix متاحًا لمدة ساعة تقريبًا ابتداءً من الساعة 23:00 يوم الأحد، بينما ننتقل إلى قاعدة بيانات أسرع.\n",
+    "why": "Home's banner shows an announcement in the account's language when the owner translated it (current_announcements_v2, DESIGN 7.6, decision 20): the account is in Arabic, so the owner's own Arabic words take the place of the English. The other message has no translation and stays English. No English of the app changes.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "",
+    "before": "- heading \"Good morning, أميرة\" [level=1]\n- text: Maintenance on Sunday night Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n- button \"Close this message\": ",
+    "after": "- heading \"Good morning, أميرة\" [level=1]\n- text: صيانة مجدولة ليلة الأحد لن يكون Voltrix متاحًا لمدة ساعة تقريبًا ابتداءً من الساعة 23:00 يوم الأحد، بينما ننتقل إلى قاعدة بيانات أسرع.\n- button \"Close this message\": ",
+    "why": "Home's banner shows an announcement in the account's language when the owner translated it (current_announcements_v2, DESIGN 7.6, decision 20): the account is in Arabic, so the owner's own Arabic words take the place of the English. The other message has no translation and stays English. No English of the app changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-edit",
+    "key": "",
+    "before": "102/280\nStarts",
+    "after": "102/280\nTranslations\nArabic\nصيانة مجدولة ليلة الأحد\n\nBrazilian Portuguese\nManutenção planejada no domingo à noite\n\nZulu\nUkulungiswa okuhleliwe ngeSonto ebusuku\n\n\nAdd a translation\nPeople who use Voltrix in one of these languages see their translation. Everyone else sees the English.\nStarts",
+    "why": "The Owner centre's announcement form (English only, decision 19) gains Translations (DESIGN 7.6): the message's translations by language, Add a translation and a line on who sees them.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-edit",
+    "key": "",
+    "before": "  - textbox \"Message\": Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n  - text: 102/280 Starts Showing since Thu 12 Nov, 10:00 Ends\n  - button \"Until Mon 23 Nov\"",
+    "after": "  - textbox \"Message\": Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n  - text: 102/280 Translations\n  - button \"Arabic صيانة مجدولة ليلة الأحد \"\n  - button \"Brazilian Portuguese Manutenção planejada no domingo à noite \"\n  - button \"Zulu Ukulungiswa okuhleliwe ngeSonto ebusuku \"\n  - button \" Add a translation\"\n  - text: People who use Voltrix in one of these languages see their translation. Everyone else sees the English. Starts Showing since Thu 12 Nov, 10:00 Ends\n  - button \"Until Mon 23 Nov\"",
+    "why": "The Owner centre's announcement form (English only, decision 19) gains Translations (DESIGN 7.6): the message's translations by language, Add a translation and a line on who sees them.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-translation",
+    "key": "",
+    "before": "102/280\nStarts\nShowing since Thu 12 Nov, 10:00\nEnds\nUntil Mon 23 Nov\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nMaintenance on Sunday night\nVoltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n\nSave",
+    "after": "102/280\nTranslations\nArabic\nصيانة مجدولة ليلة الأحد\n\nBrazilian Portuguese\nManutenção planejada no domingo à noite\n\nZulu\nUkulungiswa okuhleliwe ngeSonto ebusuku\n\n\nAdd a translation\nPeople who use Voltrix in one of these languages see their translation. Everyone else sees the English.\nStarts\nShowing since Thu 12 Nov, 10:00\nEnds\nUntil Mon 23 Nov\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nMaintenance on Sunday night\nVoltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n\nSave\nCHANGE THE TRANSLATION\nLanguage\nArabic\n\nTitle\n23/60\nMessage\n110/280\nIt’s saved when you save the message.\nDone\nRemove this translation",
+    "why": "The Owner centre's new translation sheet (DESIGN 7.6), opened from a translation in the form's new Translations list; the base has neither, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-translation",
+    "key": "",
+    "before": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- dialog:\n  - button \"Close\"\n  - heading \"Change this message\" [level=1]\n  - text: Who sees it\n  - tablist:\n    - tab \"Both apps\"\n    - tab \"Voltrix Coach\" [selected]\n    - tab \"Voltrix\"\n  - text: Title\n  - textbox \"Title\": Maintenance on Sunday night\n  - text: 27/60 Message\n  - textbox \"Message\": Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n  - text: 102/280 Starts Showing since Thu 12 Nov, 10:00 Ends\n  - button \"Until Mon 23 Nov\"\n  - button \"1 day\"\n  - button \"7 days\"\n  - button \"30 days\"\n  - button \"Pick a day\"\n  - text: How it looks on Home Maintenance on Sunday night Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n  - button \"Close this message\": \n  - button \"Save\"",
+    "after": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- button \"Close\"\n- heading \"Change this message\" [level=1]\n- text: Who sees it\n- tablist:\n  - tab \"Both apps\"\n  - tab \"Voltrix Coach\" [selected]\n  - tab \"Voltrix\"\n- text: Title\n- textbox \"Title\": Maintenance on Sunday night\n- text: 27/60 Message\n- textbox \"Message\": Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n- text: 102/280 Translations\n- button \"Arabic صيانة مجدولة ليلة الأحد \"\n- button \"Brazilian Portuguese Manutenção planejada no domingo à noite \"\n- button \"Zulu Ukulungiswa okuhleliwe ngeSonto ebusuku \"\n- button \" Add a translation\"\n- text: People who use Voltrix in one of these languages see their translation. Everyone else sees the English. Starts Showing since Thu 12 Nov, 10:00 Ends\n- button \"Until Mon 23 Nov\"\n- button \"1 day\"\n- button \"7 days\"\n- button \"30 days\"\n- button \"Pick a day\"\n- text: How it looks on Home Maintenance on Sunday night Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n- button \"Close this message\": \n- button \"Save\"\n- dialog:\n  - button \"Close\"\n  - heading \"Change the translation\" [level=1]\n  - 'button \"Language: Arabic\"': Language Arabic \n  - text: Title\n  - textbox \"Title\": صيانة مجدولة ليلة الأحد\n  - text: 23/60 Message\n  - textbox \"Message\": لن يكون Voltrix متاحًا لمدة ساعة تقريبًا ابتداءً من الساعة 23:00 يوم الأحد، بينما ننتقل إلى قاعدة بيانات أسرع.\n  - text: 110/280 It’s saved when you save the message.\n  - button \"Done\"\n  - button \"Remove this translation\"",
+    "why": "The Owner centre's new translation sheet (DESIGN 7.6), opened from a translation in the form's new Translations list; the base has neither, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-add",
+    "key": "",
+    "before": "0/280\nStarts\nNow\nLater\nEnds\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nTitle\nYour message\n\nShow it",
+    "after": "0/280\nTranslations\n\nAdd a translation\nPeople who use Voltrix in one of these languages see their translation. Everyone else sees the English.\nStarts\nNow\nLater\nEnds\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nTitle\nYour message\n\nShow it\nADD A TRANSLATION\nLanguage\nChoose\n\nTitle\n0/60\nMessage\n0/280\nIt’s saved when you save the message.\nDone",
+    "why": "The Owner centre's new translation sheet (DESIGN 7.6), opened with Add a translation, which the base form does not have, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-add",
+    "key": "",
+    "before": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- dialog:\n  - button \"Close\"\n  - heading \"New message\" [level=1]\n  - text: Who sees it\n  - tablist:\n    - tab \"Both apps\" [selected]\n    - tab \"Voltrix Coach\"\n    - tab \"Voltrix\"\n  - text: Title\n  - textbox \"Title\"\n  - text: 0/60 Message\n  - textbox \"Message\"\n  - text: 0/280 Starts\n  - tablist:\n    - tab \"Now\" [selected]\n    - tab \"Later\"\n  - text: Ends\n  - button \"1 day\"\n  - button \"7 days\"\n  - button \"30 days\"\n  - button \"Pick a day\"\n  - text: How it looks on Home Title Your message\n  - button \"Close this message\": \n  - button \"Show it\"",
+    "after": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- button \"Close\"\n- heading \"New message\" [level=1]\n- text: Who sees it\n- tablist:\n  - tab \"Both apps\" [selected]\n  - tab \"Voltrix Coach\"\n  - tab \"Voltrix\"\n- text: Title\n- textbox \"Title\"\n- text: 0/60 Message\n- textbox \"Message\"\n- text: 0/280 Translations\n- button \" Add a translation\"\n- text: People who use Voltrix in one of these languages see their translation. Everyone else sees the English. Starts\n- tablist:\n  - tab \"Now\" [selected]\n  - tab \"Later\"\n- text: Ends\n- button \"1 day\"\n- button \"7 days\"\n- button \"30 days\"\n- button \"Pick a day\"\n- text: How it looks on Home Title Your message\n- button \"Close this message\": \n- button \"Show it\"\n- dialog:\n  - button \"Close\"\n  - heading \"Add a translation\" [level=1]\n  - 'button \"Language: Choose\"': Language Choose \n  - text: Title\n  - textbox \"Title\"\n  - text: 0/60 Message\n  - textbox \"Message\"\n  - text: 0/280 It’s saved when you save the message.\n  - button \"Done\"",
+    "why": "The Owner centre's new translation sheet (DESIGN 7.6), opened with Add a translation, which the base form does not have, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-languages",
+    "key": "",
+    "before": "0/280\nStarts\nNow\nLater\nEnds\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nTitle\nYour message\n\nShow it",
+    "after": "0/280\nTranslations\n\nAdd a translation\nPeople who use Voltrix in one of these languages see their translation. Everyone else sees the English.\nStarts\nNow\nLater\nEnds\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nTitle\nYour message\n\nShow it\nADD A TRANSLATION\nLanguage\nChoose\n\nTitle\n0/60\nMessage\n0/280\nIt’s saved when you save the message.\nDone\nCHOOSE A LANGUAGE\n\nAfrikaans\naf\nAkan\nak\nAlbanian\nsq\nAmharic\nam\nArabic\nar\nArmenian\nhy\nAzerbaijani\naz\nBangla\nbn\nBasque\neu\nBrazilian Portuguese\npt-BR\nBulgarian\nbg\nBurmese\nmy\nCatalan\nca\nCentral Kurdish\nckb\nCroatian\nhr\nCzech\ncs\nDanish\nda\nDutch\nnl\nEstonian\net\nEuropean Portuguese\npt-PT\nFilipino\nfil\nFinnish\nfi\nFrench\nfr\nGalician\ngl\nGanda\nlg\nGeorgian\nka\nGerman\nde\nGreek\nel\nGujarati\ngu\nHausa\nha\nHebrew\nhe\nHindi\nhi\nHungarian\nhu\nIcelandic\nis\nIgbo\nig\nIndonesian\nid\nIrish\nga\nItalian\nit\nJapanese\nja\nKannada\nkn\nKazakh\nkk\nKhmer\nkm\nKinyarwanda\nrw\nKorean\nko\nLatin American Spanish\nes-419\nLatvian\nlv\nLingala\nln\nLithuanian\nlt\nMacedonian\nmk\nMalagasy\nmg\nMalay\nms\nMalayalam\nml\nMaltese\nmt\nMarathi\nmr\nMongolian\nmn\nNepali\nne\nNorthern Sotho\nnso\nNorwegian Bokmål\nnb\nNyanja\nny\nOdia\nor\nOromo\nom\nPashto\nps\nPersian\nfa\nPolish\npl\nPunjabi\npa\nRomanian\nro\nRussian\nru\nSerbian\nsr\nShona\nsn\nSimplified Chinese\nzh-Hans\nSinhala\nsi\nSlovak\nsk\nSlovenian\nsl\nSomali\nso\nSouth Ndebele\nnr\nSouthern Sotho\nst\nSpanish\nes\nSwahili\nsw\nSwati\nss\nSwedish\nsv\nTamil\nta\nTelugu\nte\nThai\nth\nTigrinya\nti\nTraditional Chinese\nzh-Hant\nTsonga\nts\nTswana\ntn\nTurkish\ntr\nUkrainian\nuk\nUrdu\nur\nUzbek\nuz\nVenda\nve\nVietnamese\nvi\nWelsh\ncy\nWolof\nwo\nXhosa\nxh\nYoruba\nyo\nZulu\nzu",
+    "why": "The Owner centre's new list of languages for a translation (DESIGN 7.6), opened from the new translation sheet, which the base form does not have, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-languages",
+    "key": "",
+    "before": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- dialog:\n  - button \"Close\"\n  - heading \"New message\" [level=1]\n  - text: Who sees it\n  - tablist:\n    - tab \"Both apps\" [selected]\n    - tab \"Voltrix Coach\"\n    - tab \"Voltrix\"\n  - text: Title\n  - textbox \"Title\"\n  - text: 0/60 Message\n  - textbox \"Message\"\n  - text: 0/280 Starts\n  - tablist:\n    - tab \"Now\" [selected]\n    - tab \"Later\"\n  - text: Ends\n  - button \"1 day\"\n  - button \"7 days\"\n  - button \"30 days\"\n  - button \"Pick a day\"\n  - text: How it looks on Home Title Your message\n  - button \"Close this message\": \n  - button \"Show it\"",
+    "after": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- button \"Close\"\n- heading \"New message\" [level=1]\n- text: Who sees it\n- tablist:\n  - tab \"Both apps\" [selected]\n  - tab \"Voltrix Coach\"\n  - tab \"Voltrix\"\n- text: Title\n- textbox \"Title\"\n- text: 0/60 Message\n- textbox \"Message\"\n- text: 0/280 Translations\n- button \" Add a translation\"\n- text: People who use Voltrix in one of these languages see their translation. Everyone else sees the English. Starts\n- tablist:\n  - tab \"Now\" [selected]\n  - tab \"Later\"\n- text: Ends\n- button \"1 day\"\n- button \"7 days\"\n- button \"30 days\"\n- button \"Pick a day\"\n- text: How it looks on Home Title Your message\n- button \"Close this message\": \n- button \"Show it\"\n- button \"Close\"\n- heading \"Add a translation\" [level=1]\n- 'button \"Language: Choose\"': Language Choose \n- text: Title\n- textbox \"Title\"\n- text: 0/60 Message\n- textbox \"Message\"\n- text: 0/280 It’s saved when you save the message.\n- button \"Done\"\n- dialog:\n  - button \"Close\"\n  - heading \"Choose a language\" [level=1]\n  - text: \n  - textbox \"Search\"\n  - button \"Afrikaans af\"\n  - button \"Akan ak\"\n  - button \"Albanian sq\"\n  - button \"Amharic am\"\n  - button \"Arabic ar\"\n  - button \"Armenian hy\"\n  - button \"Azerbaijani az\"\n  - button \"Bangla bn\"\n  - button \"Basque eu\"\n  - button \"Brazilian Portuguese pt-BR\"\n  - button \"Bulgarian bg\"\n  - button \"Burmese my\"\n  - button \"Catalan ca\"\n  - button \"Central Kurdish ckb\"\n  - button \"Croatian hr\"\n  - button \"Czech cs\"\n  - button \"Danish da\"\n  - button \"Dutch nl\"\n  - button \"Estonian et\"\n  - button \"European Portuguese pt-PT\"\n  - button \"Filipino fil\"\n  - button \"Finnish fi\"\n  - button \"French fr\"\n  - button \"Galician gl\"\n  - button \"Ganda lg\"\n  - button \"Georgian ka\"\n  - button \"German de\"\n  - button \"Greek el\"\n  - button \"Gujarati gu\"\n  - button \"Hausa ha\"\n  - button \"Hebrew he\"\n  - button \"Hindi hi\"\n  - button \"Hungarian hu\"\n  - button \"Icelandic is\"\n  - button \"Igbo ig\"\n  - button \"Indonesian id\"\n  - button \"Irish ga\"\n  - button \"Italian it\"\n  - button \"Japanese ja\"\n  - button \"Kannada kn\"\n  - button \"Kazakh kk\"\n  - button \"Khmer km\"\n  - button \"Kinyarwanda rw\"\n  - button \"Korean ko\"\n  - button \"Latin American Spanish es-419\"\n  - button \"Latvian lv\"\n  - button \"Lingala ln\"\n  - button \"Lithuanian lt\"\n  - button \"Macedonian mk\"\n  - button \"Malagasy mg\"\n  - button \"Malay ms\"\n  - button \"Malayalam ml\"\n  - button \"Maltese mt\"\n  - button \"Marathi mr\"\n  - button \"Mongolian mn\"\n  - button \"Nepali ne\"\n  - button \"Northern Sotho nso\"\n  - button \"Norwegian Bokmål nb\"\n  - button \"Nyanja ny\"\n  - button \"Odia or\"\n  - button \"Oromo om\"\n  - button \"Pashto ps\"\n  - button \"Persian fa\"\n  - button \"Polish pl\"\n  - button \"Punjabi pa\"\n  - button \"Romanian ro\"\n  - button \"Russian ru\"\n  - button \"Serbian sr\"\n  - button \"Shona sn\"\n  - button \"Simplified Chinese zh-Hans\"\n  - button \"Sinhala si\"\n  - button \"Slovak sk\"\n  - button \"Slovenian sl\"\n  - button \"Somali so\"\n  - button \"South Ndebele nr\"\n  - button \"Southern Sotho st\"\n  - button \"Spanish es\"\n  - button \"Swahili sw\"\n  - button \"Swati ss\"\n  - button \"Swedish sv\"\n  - button \"Tamil ta\"\n  - button \"Telugu te\"\n  - button \"Thai th\"\n  - button \"Tigrinya ti\"\n  - button \"Traditional Chinese zh-Hant\"\n  - button \"Tsonga ts\"\n  - button \"Tswana tn\"\n  - button \"Turkish tr\"\n  - button \"Ukrainian uk\"\n  - button \"Urdu ur\"\n  - button \"Uzbek uz\"\n  - button \"Venda ve\"\n  - button \"Vietnamese vi\"\n  - button \"Welsh cy\"\n  - button \"Wolof wo\"\n  - button \"Xhosa xh\"\n  - button \"Yoruba yo\"\n  - button \"Zulu zu\"",
+    "why": "The Owner centre's new list of languages for a translation (DESIGN 7.6), opened from the new translation sheet, which the base form does not have, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-edit",
+    "key": "",
+    "before": "102/280\nStarts",
+    "after": "102/280\nTranslations\nArabic\nصيانة مجدولة ليلة الأحد\n\nZulu\nUkulungiswa okuhleliwe ngeSonto ebusuku\n\n\nAdd a translation\nPeople who use Voltrix in one of these languages see their translation. Everyone else sees the English.\nStarts",
+    "why": "The Owner centre's announcement form (English only, decision 19) gains Translations (DESIGN 7.6): the message's translations by language, Add a translation and a line on who sees them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-edit",
+    "key": "",
+    "before": "  - textbox \"Message\": Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n  - text: 102/280 Starts Showing since Thu 12 Nov, 10:00 Ends\n  - button \"Until Mon 23 Nov\"",
+    "after": "  - textbox \"Message\": Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n  - text: 102/280 Translations\n  - button \"Arabic صيانة مجدولة ليلة الأحد \"\n  - button \"Zulu Ukulungiswa okuhleliwe ngeSonto ebusuku \"\n  - button \" Add a translation\"\n  - text: People who use Voltrix in one of these languages see their translation. Everyone else sees the English. Starts Showing since Thu 12 Nov, 10:00 Ends\n  - button \"Until Mon 23 Nov\"",
+    "why": "The Owner centre's announcement form (English only, decision 19) gains Translations (DESIGN 7.6): the message's translations by language, Add a translation and a line on who sees them.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-translation",
+    "key": "",
+    "before": "102/280\nStarts\nShowing since Thu 12 Nov, 10:00\nEnds\nUntil Mon 23 Nov\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nMaintenance on Sunday night\nVoltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n\nSave",
+    "after": "102/280\nTranslations\nArabic\nصيانة مجدولة ليلة الأحد\n\nZulu\nUkulungiswa okuhleliwe ngeSonto ebusuku\n\n\nAdd a translation\nPeople who use Voltrix in one of these languages see their translation. Everyone else sees the English.\nStarts\nShowing since Thu 12 Nov, 10:00\nEnds\nUntil Mon 23 Nov\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nMaintenance on Sunday night\nVoltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n\nSave\nCHANGE THE TRANSLATION\nLanguage\nArabic\n\nTitle\n23/60\nMessage\n110/280\nIt’s saved when you save the message.\nDone\nRemove this translation",
+    "why": "The Owner centre's new translation sheet (DESIGN 7.6), opened from a translation in the form's new Translations list; the base has neither, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-translation",
+    "key": "",
+    "before": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- dialog:\n  - button \"Close\"\n  - heading \"Change this message\" [level=1]\n  - text: Who sees it\n  - tablist:\n    - tab \"Both apps\"\n    - tab \"Voltrix Coach\"\n    - tab \"Voltrix\" [selected]\n  - text: Title\n  - textbox \"Title\": Maintenance on Sunday night\n  - text: 27/60 Message\n  - textbox \"Message\": Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n  - text: 102/280 Starts Showing since Thu 12 Nov, 10:00 Ends\n  - button \"Until Mon 23 Nov\"\n  - button \"1 day\"\n  - button \"7 days\"\n  - button \"30 days\"\n  - button \"Pick a day\"\n  - text: How it looks on Home Maintenance on Sunday night Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n  - button \"Close this message\": \n  - button \"Save\"",
+    "after": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- button \"Close\"\n- heading \"Change this message\" [level=1]\n- text: Who sees it\n- tablist:\n  - tab \"Both apps\"\n  - tab \"Voltrix Coach\"\n  - tab \"Voltrix\" [selected]\n- text: Title\n- textbox \"Title\": Maintenance on Sunday night\n- text: 27/60 Message\n- textbox \"Message\": Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n- text: 102/280 Translations\n- button \"Arabic صيانة مجدولة ليلة الأحد \"\n- button \"Zulu Ukulungiswa okuhleliwe ngeSonto ebusuku \"\n- button \" Add a translation\"\n- text: People who use Voltrix in one of these languages see their translation. Everyone else sees the English. Starts Showing since Thu 12 Nov, 10:00 Ends\n- button \"Until Mon 23 Nov\"\n- button \"1 day\"\n- button \"7 days\"\n- button \"30 days\"\n- button \"Pick a day\"\n- text: How it looks on Home Maintenance on Sunday night Voltrix will be unavailable for about an hour from 23:00 on Sunday while we move to a faster database.\n- button \"Close this message\": \n- button \"Save\"\n- dialog:\n  - button \"Close\"\n  - heading \"Change the translation\" [level=1]\n  - 'button \"Language: Arabic\"': Language Arabic \n  - text: Title\n  - textbox \"Title\": صيانة مجدولة ليلة الأحد\n  - text: 23/60 Message\n  - textbox \"Message\": لن يكون Voltrix متاحًا لمدة ساعة تقريبًا ابتداءً من الساعة 23:00 يوم الأحد، بينما ننتقل إلى قاعدة بيانات أسرع.\n  - text: 110/280 It’s saved when you save the message.\n  - button \"Done\"\n  - button \"Remove this translation\"",
+    "why": "The Owner centre's new translation sheet (DESIGN 7.6), opened from a translation in the form's new Translations list; the base has neither, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-add",
+    "key": "",
+    "before": "0/280\nStarts\nNow\nLater\nEnds\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nTitle\nYour message\n\nShow it",
+    "after": "0/280\nTranslations\n\nAdd a translation\nPeople who use Voltrix in one of these languages see their translation. Everyone else sees the English.\nStarts\nNow\nLater\nEnds\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nTitle\nYour message\n\nShow it\nADD A TRANSLATION\nLanguage\nChoose\n\nTitle\n0/60\nMessage\n0/280\nIt’s saved when you save the message.\nDone",
+    "why": "The Owner centre's new translation sheet (DESIGN 7.6), opened with Add a translation, which the base form does not have, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-add",
+    "key": "",
+    "before": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- dialog:\n  - button \"Close\"\n  - heading \"New message\" [level=1]\n  - text: Who sees it\n  - tablist:\n    - tab \"Both apps\" [selected]\n    - tab \"Voltrix Coach\"\n    - tab \"Voltrix\"\n  - text: Title\n  - textbox \"Title\"\n  - text: 0/60 Message\n  - textbox \"Message\"\n  - text: 0/280 Starts\n  - tablist:\n    - tab \"Now\" [selected]\n    - tab \"Later\"\n  - text: Ends\n  - button \"1 day\"\n  - button \"7 days\"\n  - button \"30 days\"\n  - button \"Pick a day\"\n  - text: How it looks on Home Title Your message\n  - button \"Close this message\": \n  - button \"Show it\"",
+    "after": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- button \"Close\"\n- heading \"New message\" [level=1]\n- text: Who sees it\n- tablist:\n  - tab \"Both apps\" [selected]\n  - tab \"Voltrix Coach\"\n  - tab \"Voltrix\"\n- text: Title\n- textbox \"Title\"\n- text: 0/60 Message\n- textbox \"Message\"\n- text: 0/280 Translations\n- button \" Add a translation\"\n- text: People who use Voltrix in one of these languages see their translation. Everyone else sees the English. Starts\n- tablist:\n  - tab \"Now\" [selected]\n  - tab \"Later\"\n- text: Ends\n- button \"1 day\"\n- button \"7 days\"\n- button \"30 days\"\n- button \"Pick a day\"\n- text: How it looks on Home Title Your message\n- button \"Close this message\": \n- button \"Show it\"\n- dialog:\n  - button \"Close\"\n  - heading \"Add a translation\" [level=1]\n  - 'button \"Language: Choose\"': Language Choose \n  - text: Title\n  - textbox \"Title\"\n  - text: 0/60 Message\n  - textbox \"Message\"\n  - text: 0/280 It’s saved when you save the message.\n  - button \"Done\"",
+    "why": "The Owner centre's new translation sheet (DESIGN 7.6), opened with Add a translation, which the base form does not have, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-languages",
+    "key": "",
+    "before": "0/280\nStarts\nNow\nLater\nEnds\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nTitle\nYour message\n\nShow it",
+    "after": "0/280\nTranslations\n\nAdd a translation\nPeople who use Voltrix in one of these languages see their translation. Everyone else sees the English.\nStarts\nNow\nLater\nEnds\n1 day\n7 days\n30 days\nPick a day\nHow it looks on Home\nTitle\nYour message\n\nShow it\nADD A TRANSLATION\nLanguage\nChoose\n\nTitle\n0/60\nMessage\n0/280\nIt’s saved when you save the message.\nDone\nCHOOSE A LANGUAGE\n\nAfrikaans\naf\nAkan\nak\nAlbanian\nsq\nAmharic\nam\nArabic\nar\nArmenian\nhy\nAzerbaijani\naz\nBangla\nbn\nBasque\neu\nBrazilian Portuguese\npt-BR\nBulgarian\nbg\nBurmese\nmy\nCatalan\nca\nCentral Kurdish\nckb\nCroatian\nhr\nCzech\ncs\nDanish\nda\nDutch\nnl\nEstonian\net\nEuropean Portuguese\npt-PT\nFilipino\nfil\nFinnish\nfi\nFrench\nfr\nGalician\ngl\nGanda\nlg\nGeorgian\nka\nGerman\nde\nGreek\nel\nGujarati\ngu\nHausa\nha\nHebrew\nhe\nHindi\nhi\nHungarian\nhu\nIcelandic\nis\nIgbo\nig\nIndonesian\nid\nIrish\nga\nItalian\nit\nJapanese\nja\nKannada\nkn\nKazakh\nkk\nKhmer\nkm\nKinyarwanda\nrw\nKorean\nko\nLatin American Spanish\nes-419\nLatvian\nlv\nLingala\nln\nLithuanian\nlt\nMacedonian\nmk\nMalagasy\nmg\nMalay\nms\nMalayalam\nml\nMaltese\nmt\nMarathi\nmr\nMongolian\nmn\nNepali\nne\nNorthern Sotho\nnso\nNorwegian Bokmål\nnb\nNyanja\nny\nOdia\nor\nOromo\nom\nPashto\nps\nPersian\nfa\nPolish\npl\nPunjabi\npa\nRomanian\nro\nRussian\nru\nSerbian\nsr\nShona\nsn\nSimplified Chinese\nzh-Hans\nSinhala\nsi\nSlovak\nsk\nSlovenian\nsl\nSomali\nso\nSouth Ndebele\nnr\nSouthern Sotho\nst\nSpanish\nes\nSwahili\nsw\nSwati\nss\nSwedish\nsv\nTamil\nta\nTelugu\nte\nThai\nth\nTigrinya\nti\nTraditional Chinese\nzh-Hant\nTsonga\nts\nTswana\ntn\nTurkish\ntr\nUkrainian\nuk\nUrdu\nur\nUzbek\nuz\nVenda\nve\nVietnamese\nvi\nWelsh\ncy\nWolof\nwo\nXhosa\nxh\nYoruba\nyo\nZulu\nzu",
+    "why": "The Owner centre's new list of languages for a translation (DESIGN 7.6), opened from the new translation sheet, which the base form does not have, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-languages",
+    "key": "",
+    "before": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- dialog:\n  - button \"Close\"\n  - heading \"New message\" [level=1]\n  - text: Who sees it\n  - tablist:\n    - tab \"Both apps\" [selected]\n    - tab \"Voltrix Coach\"\n    - tab \"Voltrix\"\n  - text: Title\n  - textbox \"Title\"\n  - text: 0/60 Message\n  - textbox \"Message\"\n  - text: 0/280 Starts\n  - tablist:\n    - tab \"Now\" [selected]\n    - tab \"Later\"\n  - text: Ends\n  - button \"1 day\"\n  - button \"7 days\"\n  - button \"30 days\"\n  - button \"Pick a day\"\n  - text: How it looks on Home Title Your message\n  - button \"Close this message\": \n  - button \"Show it\"",
+    "after": "- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended\n- button \"Close\"\n- heading \"New message\" [level=1]\n- text: Who sees it\n- tablist:\n  - tab \"Both apps\" [selected]\n  - tab \"Voltrix Coach\"\n  - tab \"Voltrix\"\n- text: Title\n- textbox \"Title\"\n- text: 0/60 Message\n- textbox \"Message\"\n- text: 0/280 Translations\n- button \" Add a translation\"\n- text: People who use Voltrix in one of these languages see their translation. Everyone else sees the English. Starts\n- tablist:\n  - tab \"Now\" [selected]\n  - tab \"Later\"\n- text: Ends\n- button \"1 day\"\n- button \"7 days\"\n- button \"30 days\"\n- button \"Pick a day\"\n- text: How it looks on Home Title Your message\n- button \"Close this message\": \n- button \"Show it\"\n- button \"Close\"\n- heading \"Add a translation\" [level=1]\n- 'button \"Language: Choose\"': Language Choose \n- text: Title\n- textbox \"Title\"\n- text: 0/60 Message\n- textbox \"Message\"\n- text: 0/280 It’s saved when you save the message.\n- button \"Done\"\n- dialog:\n  - button \"Close\"\n  - heading \"Choose a language\" [level=1]\n  - text: \n  - textbox \"Search\"\n  - button \"Afrikaans af\"\n  - button \"Akan ak\"\n  - button \"Albanian sq\"\n  - button \"Amharic am\"\n  - button \"Arabic ar\"\n  - button \"Armenian hy\"\n  - button \"Azerbaijani az\"\n  - button \"Bangla bn\"\n  - button \"Basque eu\"\n  - button \"Brazilian Portuguese pt-BR\"\n  - button \"Bulgarian bg\"\n  - button \"Burmese my\"\n  - button \"Catalan ca\"\n  - button \"Central Kurdish ckb\"\n  - button \"Croatian hr\"\n  - button \"Czech cs\"\n  - button \"Danish da\"\n  - button \"Dutch nl\"\n  - button \"Estonian et\"\n  - button \"European Portuguese pt-PT\"\n  - button \"Filipino fil\"\n  - button \"Finnish fi\"\n  - button \"French fr\"\n  - button \"Galician gl\"\n  - button \"Ganda lg\"\n  - button \"Georgian ka\"\n  - button \"German de\"\n  - button \"Greek el\"\n  - button \"Gujarati gu\"\n  - button \"Hausa ha\"\n  - button \"Hebrew he\"\n  - button \"Hindi hi\"\n  - button \"Hungarian hu\"\n  - button \"Icelandic is\"\n  - button \"Igbo ig\"\n  - button \"Indonesian id\"\n  - button \"Irish ga\"\n  - button \"Italian it\"\n  - button \"Japanese ja\"\n  - button \"Kannada kn\"\n  - button \"Kazakh kk\"\n  - button \"Khmer km\"\n  - button \"Kinyarwanda rw\"\n  - button \"Korean ko\"\n  - button \"Latin American Spanish es-419\"\n  - button \"Latvian lv\"\n  - button \"Lingala ln\"\n  - button \"Lithuanian lt\"\n  - button \"Macedonian mk\"\n  - button \"Malagasy mg\"\n  - button \"Malay ms\"\n  - button \"Malayalam ml\"\n  - button \"Maltese mt\"\n  - button \"Marathi mr\"\n  - button \"Mongolian mn\"\n  - button \"Nepali ne\"\n  - button \"Northern Sotho nso\"\n  - button \"Norwegian Bokmål nb\"\n  - button \"Nyanja ny\"\n  - button \"Odia or\"\n  - button \"Oromo om\"\n  - button \"Pashto ps\"\n  - button \"Persian fa\"\n  - button \"Polish pl\"\n  - button \"Punjabi pa\"\n  - button \"Romanian ro\"\n  - button \"Russian ru\"\n  - button \"Serbian sr\"\n  - button \"Shona sn\"\n  - button \"Simplified Chinese zh-Hans\"\n  - button \"Sinhala si\"\n  - button \"Slovak sk\"\n  - button \"Slovenian sl\"\n  - button \"Somali so\"\n  - button \"South Ndebele nr\"\n  - button \"Southern Sotho st\"\n  - button \"Spanish es\"\n  - button \"Swahili sw\"\n  - button \"Swati ss\"\n  - button \"Swedish sv\"\n  - button \"Tamil ta\"\n  - button \"Telugu te\"\n  - button \"Thai th\"\n  - button \"Tigrinya ti\"\n  - button \"Traditional Chinese zh-Hant\"\n  - button \"Tsonga ts\"\n  - button \"Tswana tn\"\n  - button \"Turkish tr\"\n  - button \"Ukrainian uk\"\n  - button \"Urdu ur\"\n  - button \"Uzbek uz\"\n  - button \"Venda ve\"\n  - button \"Vietnamese vi\"\n  - button \"Welsh cy\"\n  - button \"Wolof wo\"\n  - button \"Xhosa xh\"\n  - button \"Yoruba yo\"\n  - button \"Zulu zu\"",
+    "why": "The Owner centre's new list of languages for a translation (DESIGN 7.6), opened from the new translation sheet, which the base form does not have, so it stays on the form. The form gains Translations too.",
+    "kind": "change"
+  }
+]

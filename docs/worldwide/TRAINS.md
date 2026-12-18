@@ -1334,6 +1334,9 @@ for Train 2 allowed. The minor findings are below: kept, sent to M2a, M2b or M2c
   (`lib/clients.ts`, `app-status.tsx`, `client-form.tsx`), C2 (the header's back link), C4 (`session-row.tsx`,
   `lib/sessions.ts`), C5 (`lib/paid.ts`, `paid-on.tsx`) and C6 (`days-form.tsx`). Each package lists its own change on
   the `records-*` screens in its own english-changes file, as the bullet above does for C2's screens.
+- `i18n/tools/check.mjs` could warn on an English `fit: "header"` text over 23 graphemes whose key is a stack header
+  title (`(app)/_layout.tsx`): at the 1.5x budget a longer title clips in a 360-px phone's header, as "Privacy and
+  blocked people" did (merge-step pass 1). Train 4's checks, or the freeze.
 
 ### Notes on the procedure (Train 2)
 
@@ -1421,9 +1424,29 @@ after M2a, M2b and M2c are merged, and ends with the train gate and the publish.
   no-break space as a plain space. A package whose change puts a no-break space where the base had a plain one (a
   formatted value in a message) must make sure its english-changes entry never matches a tree line, and list the tree
   line whole (C3).
+- Pass 1: `e2e/known.json`: add one entry for the Privacy page's header title in `en-XA` at 360 and 390 px (`h1`
+  "[Þŕîṽáçý áñð ƀļöçķéð þéöþļé one two th]", 330 px of text in 292 px and in 322 px) on `settings-privacy` and the six
+  `settings.privacy-*` states: 14 findings, `en` and `ar-XB` pass. The title is "Privacy and blocked people"
+  (`coach.frame.title.privacy`, `fit: "header"`, a literal at the base, so the base's `en-XA` sweep showed English and
+  passed); at the 1.5x header budget a 26-character title does not fit a phone's one-line header. M2b makes the title
+  "Privacy", the Settings row's own title, by reference; the entry goes at pass 2 (C2's extraction; the writes agent's
+  `settings*` sweep at 360 found it, and the conductor's sweep of `settings*privacy*` in three locales at every width
+  confirmed the set).
+- Pass 1 done (m2-writes 3e437fc, merged as 1bd2683): the workout-sheet title needs one entry, as `isKnown` matches app,
+  check and element and the file keeps one entry per element (screens `programs-workout-sets@360` and
+  `programs-workout-row-menu@360`; the sweep at 360 in `en`, `en-XA` and `ar-XB` then passes with the 6 findings known);
+  the four `settings-booking@360` and `clients@360` entries are gone (sweeps of `*clients*` and `settings-booking` at
+  360 in `en` and `en-XA` pass without them); `bidi.mjs` skips the whole `voltrix_templates` table (`programs-template*`
+  in `ar-XB` passes, 33 states); `literals.mjs --write` took `no-literal-text` from 4168 to 1551, `no-plural-ternary`
+  200 to 67, `no-concat-text` 107 to 63 and `i18n-ignore` 59 to 67 (`request-sheet.tsx` is gone from the baseline);
+  `m1a.json` minus its 4 coach entries, the `c6.json` whys, the two `c7.json` assembled entries (the base's
+  `settings-rows.ts:167` expression and the GhostNote JSX as before), `reports/c5.md:41-44` and `tooling.md` appendix B
+  as listed. `check.mjs` 0 errors, `contract.mjs` 34 known differences and no new one, the e2e tests 107 pass.
 - Pass 2: `node i18n/tools/literals.mjs --write` again, for the entries of `apps/coach/src/lib/rpc.ts`
   (`no-literal-text` 1, after M2b removes `NOT_YET`) and `apps/coach/src/constants/theme.ts` (after M2b's `i18n-ignore`
   on `:243`) (C2, C7).
+- Pass 2: `e2e/known.json`: drop the Privacy header entry once M2b is merged (its element text no longer appears), and
+  rerun `sweep --screens 'settings*privacy*'` in `en`, `en-XA` and `ar-XB` (M2b).
 - Pass 2: `docs/worldwide/english-changes/c6.json`'s 'Play Demo video' change entry (no screen) and `m2b.json`'s change
   back to "Play demo video" both go, once both are merged: the English equals the train base's again (C6).
 - Pass 2: `docs/worldwide/english-changes/c4.json`'s 22 "24 hours" screen entries and its no-key entry go, together with

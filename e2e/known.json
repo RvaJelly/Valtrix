@@ -89,6 +89,28 @@
     },
     {
       "app": "coach",
+      "check": "clipped",
+      "element": "h1[role=\"heading\"] \"[Þŕîṽáçý áñð ƀļöçķéð þéöþļé one two th]\"",
+      "screens": [
+        "settings-privacy@360",
+        "settings-privacy@390",
+        "settings.privacy-week-hidden@360",
+        "settings.privacy-week-hidden@390",
+        "settings.privacy-failed@360",
+        "settings.privacy-failed@390",
+        "settings.privacy-blocked@360",
+        "settings.privacy-blocked@390",
+        "settings.privacy-blocked-failed@360",
+        "settings.privacy-blocked-failed@390",
+        "settings.privacy-unblocked@360",
+        "settings.privacy-unblocked@390",
+        "settings.privacy-unblock-failed@360",
+        "settings.privacy-unblock-failed@390"
+      ],
+      "detail": "330 px of text in 292 px at 360 and in 322 px at 390 (en-XA only; goes with M2b's shorter title, merge-step pass 2)"
+    },
+    {
+      "app": "coach",
       "check": "console",
       "element": "warning: expo-audio: Programmatic volume control is not supported in browsers on iOS. Apple requires volume to be controlled exclusively by the device physical ",
       "screens": [

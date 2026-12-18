@@ -1830,12 +1830,20 @@ M2a and M2c, and is merged with them before pass 2 of the merge step. Line numbe
   - **`rangeText`.** Export `rangeText` from coach `lib/hours.ts` (private at `hours.ts:39`), and have
     `settings/booking.tsx` draw one stretch of hours with it instead of `dayHours([range], day)`. `lib/hours.ts` is the
     conductor's, lent for the export line only (C4).
-  - `docs/worldwide/english-changes/m2b.json`: "Play Demo video" → "Play demo video", and any change the repeat line,
-    the price, the pack sheet's Stepper, the `PLAIN_REPS` cap or the reps plural makes. `docs/worldwide/reports/m2b.md`.
+  - **The Privacy page's header title.** `coach.frame.title.privacy` "Privacy and blocked people" (`frame.json`,
+    `fit: "header"`) is a one-line stack header title (`(app)/_layout.tsx:112`). At 1.5x, the header budget `en-XA`
+    fills (DESIGN 11), it is 330 px wide and clips in the 292 px a 360-px phone's header leaves it (322 px at 390) on
+    `settings-privacy` and the six `settings.privacy-*` states; `en` and `ar-XB` pass, and the Settings row that opens
+    the page is already titled "Privacy" (`coach.settings.rows.privacy.title`, subtitle "Blocked people and what
+    clients see"). Make the text `{@coach.settings.rows.privacy.title}` and keep the note, so the header says
+    "Privacy" like the row, with a `change` entry in `m2b.json` for each of the seven states. The conductor's pass-1
+    `e2e/known.json` entry for this heading goes at pass 2 (merge-step pass 1, 1bd2683).
+  - `docs/worldwide/english-changes/m2b.json`: "Play Demo video" → "Play demo video", the Privacy header title, and any
+    change the repeat line, the price, the pack sheet's Stepper, the `PLAIN_REPS` cap or the reps plural makes. `docs/worldwide/reports/m2b.md`.
 - **Not.** Anything else: no `e2e/` file, no `src/i18n/**`, no other line of `lib/hours.ts`, `theme.ts`,
   `lib/programs.ts` or `tests/phone-whatsapp.test.ts`, `components/ui.tsx` and `sheet.tsx` (Train 4), none of M2a's or
   M2c's lines.
-- **Size.** 33 items in 34 files; most are a few lines. The clash and Up next sentences (three files and `home.json`),
+- **Size.** 34 items in 34 files; most are a few lines. The clash and Up next sentences (three files and `home.json`),
   `money-words.test.ts` and the reps plural are the largest.
 - **Checks.** In both apps `npm run i18n`, `npx tsc --noEmit`, `npx expo lint` (0 errors), `npm test`; `node
   i18n/tools/check.mjs` (and `--twins`); `node i18n/tools/literals.mjs --check` (the `rpc.ts` and `theme.ts` counts

@@ -1,0 +1,101 @@
+[
+  {
+    "app": "coach",
+    "screen": "announcements-owner-translations-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, O1’s review): the owner opens the live message and owner_announcement_translations fails with a network error, so the Translations block shows “Couldn’t load the translations. Check your connection.” with Try again (components/owner/announcements.tsx:418; owner centre texts are English, decision 19, so no key). The app is the same as the base, so the base build shows the same words for this state; nothing in the English changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-translations-older",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, O1’s review): owner_announcement_translations answers 404 PGRST202 (a database before the translations migration), so the Translations block shows “Translations need the latest database. Until then everyone sees the English.” (components/owner/announcements.tsx:429; English by decision 19, no key). The app is the same as the base, so nothing in the English changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "announcements-owner-translations-unsaved",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, O1’s review): the owner removes a translation and saves; owner_save_announcement saves the message and owner_save_announcement_translations fails with a network error, so the form shows “The message is saved, but not its translations.” with the connection words (components/owner/announcements.tsx:337; English by decision 19, no key). The app is the same as the base, so nothing in the English changes.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-translations-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, O1’s review): the owner opens the live message and owner_announcement_translations fails with a network error, so the Translations block shows “Couldn’t load the translations. Check your connection.” with Try again (components/owner/announcements.tsx:418; owner centre texts are English, decision 19, so no key). The app is the same as the base, so the base build shows the same words for this state; nothing in the English changes.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-translations-older",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, O1’s review): owner_announcement_translations answers 404 PGRST202 (a database before the translations migration), so the Translations block shows “Translations need the latest database. Until then everyone sees the English.” (components/owner/announcements.tsx:429; English by decision 19, no key). The app is the same as the base, so nothing in the English changes.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-owner-translations-unsaved",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, O1’s review): the owner removes a translation and saves; owner_save_announcement saves the message and owner_save_announcement_translations fails with a network error, so the form shows “The message is saved, but not its translations.” with the connection words (components/owner/announcements.tsx:337; English by decision 19, no key). The app is the same as the base, so nothing in the English changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.profile-wait-failed",
+    "key": "coach.settings.profile.loadFailed",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, C7): the profile select fails after the profile was cached, so recheckProfile fails and the profile page shows ProfileWait’s failure with Try again (settings/profile.tsx:13). The app is the same as the base; nothing in the English changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.profile-location-denied",
+    "key": "coach.settings.profile.location.deniedWeb",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, C7): the browser denies geolocation when the trainer asks to use their location, so the profile editor shows the web wording of the denied error (profile-editor.tsx:90-96). The app is the same as the base; nothing in the English changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.profile-location-failed",
+    "key": "coach.settings.profile.location.failed",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, C7): geolocation is allowed but finding the position fails, so the profile editor shows the failed error (profile-editor.tsx:90-96). The app is the same as the base; nothing in the English changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.profile-photo-failed",
+    "key": "coach.settings.profile.photo.failed",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, C7): the avatar upload answers 500, so the profile editor shows “The photo could not be saved.” The app is the same as the base; nothing in the English changes.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.post-story-unreadable",
+    "key": "coach.social.post.openFailed",
+    "before": "",
+    "after": "",
+    "why": "New state (rule 9, C7): the picked file is not an image the browser can open, so the new story/post page shows “Could not open that. Try another one.” The app is the same as the base; nothing in the English changes.",
+    "kind": "change"
+  }
+]

@@ -13,7 +13,9 @@
 # Phone notifications need apps/<app>/google-services.json (from Firebase; it is not a secret).
 # Without it the apps still build and work; Settings, Notifications then says notifications come
 # in a later version. Only a run on main publishes a release: a run started on any other branch
-# builds and keeps the APKs as files on that run, and never touches the "latest" download.
+# builds and keeps the APKs as files on that run, and never touches the "latest" download. The one exception is the
+# throwaway branch test-h1: a run on it publishes a pre-release test-h1-<n> with the client APK only, for the
+# step-counter phone test; a pre-release never becomes the "latest" download.
 #
 # "tester" makes test builds for the phone checks of Release C (docs/worldwide/DESIGN.md Appendix B): every
 # language with any translation and the two pseudo-locales (EXPO_PUBLIC_I18N_ALL=1, EXPO_PUBLIC_I18N_PSEUDO=1, set
@@ -145,7 +147,7 @@ jobs:
   release:
     needs: build
     # Only main becomes the "latest" download people install from, and never a tester build.
-    if: github.ref == 'refs/heads/main' && !inputs.tester
+    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/test-h1') && !inputs.tester
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -159,6 +161,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PUBLIC: ${{ inputs.public }}
         run: |
+          if [ "$GITHUB_REF" = "refs/heads/test-h1" ]; then
+            gh release create "test-h1-${GITHUB_RUN_NUMBER}" apks/voltrix.apk \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "Voltrix step-counter test, build ${GITHUB_RUN_NUMBER}" \
+              --notes "Test build of the Voltrix client app with the automatic step counter (Health Connect), for the Voltrix test group only. Open the file on an Android phone to install it over the Voltrix app you have; your data stays. Voltrix Coach is not part of this test."
+            exit 0
+          fi
           notes="Voltrix Coach (voltrix-coach.apk) is the trainer app and Voltrix (voltrix.apk) is the client app. Open the file on an Android phone to install it."
           if [ "$PUBLIC" != true ]; then notes="Test build for the Voltrix test group only. $notes"; fi
           # Once the store workflow has published a Google Play build (a store-<n> release), that build is the

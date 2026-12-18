@@ -1334,6 +1334,16 @@ function compactCoverage(coverage, fields) {
 
 // ---------- Main ----------
 
+// The English pack's language names are the list O1's translation form offers (en.format.languageNames, the owner
+// centre's announcements): a pack without them, or without a name for an app language, would leave that list empty or
+// short with no error. What is wrong with them, or null.
+export function englishNamesProblem(pack, codes) {
+  const names = pack?.languageNames;
+  if (!names || typeof names !== 'object' || Array.isArray(names)) return 'the English pack has no languageNames (the owner centre lists languages by them).';
+  const missing = codes.filter((code) => typeof names[code] !== 'string' || !names[code].trim());
+  return missing.length ? `the English pack's languageNames has no name for ${missing.join(', ')}.` : null;
+}
+
 async function build() {
   checkVersions();
   loadIndexes();
@@ -1366,6 +1376,10 @@ async function build() {
   const allGaps = new Set();
   for (const lang of locales.languages) {
     const { pack, coverage: cov, gaps, fields } = makePack(lang, english, root);
+    if (lang.code === 'en') {
+      const problem = englishNamesProblem(pack, APP_CODES);
+      if (problem) fail(problem);
+    }
     const text = `${JSON.stringify(pack)}\n`;
     const size = Buffer.byteLength(text);
     if (size > PACK_BUDGET) fail(`data/cldr/${lang.code}.json would be ${size} bytes, over the 40 KB budget.`);
@@ -1387,34 +1401,37 @@ async function build() {
   return { files, locales };
 }
 
-const { files, locales } = await build();
-const stale = [];
-for (const [rel, text] of files) {
-  const file = path.join(OUT, rel);
-  const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
-  if (current === text) continue;
-  if (CHECK) stale.push(rel);
-  else {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, text);
-  }
-}
-const packDir = path.join(OUT, 'data', 'cldr');
-if (fs.existsSync(packDir)) {
-  for (const name of fs.readdirSync(packDir)) {
-    if (!files.has(`data/cldr/${name}`)) {
-      if (CHECK) stale.push(`data/cldr/${name} (not a language of ${locales.file})`);
-      else fs.rmSync(path.join(packDir, name));
+// Run as a tool; imported (tests), it only exports.
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  const { files, locales } = await build();
+  const stale = [];
+  for (const [rel, text] of files) {
+    const file = path.join(OUT, rel);
+    const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+    if (current === text) continue;
+    if (CHECK) stale.push(rel);
+    else {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, text);
     }
   }
-}
-if (CHECK) {
-  if (stale.length) {
-    console.error(`cldr: ${stale.length} generated file(s) differ from CLDR 48 regenerated in memory:\n  ${stale.join('\n  ')}`);
-    console.error('Run `node i18n/tools/cldr.mjs` and commit, or find who edited them by hand.');
-    process.exit(1);
+  const packDir = path.join(OUT, 'data', 'cldr');
+  if (fs.existsSync(packDir)) {
+    for (const name of fs.readdirSync(packDir)) {
+      if (!files.has(`data/cldr/${name}`)) {
+        if (CHECK) stale.push(`data/cldr/${name} (not a language of ${locales.file})`);
+        else fs.rmSync(path.join(packDir, name));
+      }
+    }
   }
-  console.log(`cldr: ${files.size} files match CLDR 48 (${locales.languages.length} languages from ${locales.file}).`);
-} else {
-  console.log(`cldr: wrote ${files.size} files for ${locales.languages.length} languages (from ${locales.file}).`);
+  if (CHECK) {
+    if (stale.length) {
+      console.error(`cldr: ${stale.length} generated file(s) differ from CLDR 48 regenerated in memory:\n  ${stale.join('\n  ')}`);
+      console.error('Run `node i18n/tools/cldr.mjs` and commit, or find who edited them by hand.');
+      process.exit(1);
+    }
+    console.log(`cldr: ${files.size} files match CLDR 48 (${locales.languages.length} languages from ${locales.file}).`);
+  } else {
+    console.log(`cldr: wrote ${files.size} files for ${locales.languages.length} languages (from ${locales.file}).`);
+  }
 }

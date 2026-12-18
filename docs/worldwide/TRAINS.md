@@ -1026,6 +1026,420 @@ it (Train 1's "Follow-ups" above all).
   to the offline words), so each gets `// i18n-ignore: <reason>` in both apps, and the literals baseline drops their
   counts at Train 3's merge step.
 
+### Train 2 packages and reviews
+
+| Package | Handover | Report | Review |
+|---|---|---|---|
+| C3 client records | 60c2fde | 9ecb683 | three blocking findings (the Save as template field stored isolation marks; the same-month week range built a date from a bare day number; messages taking another t() result as a text argument), fixed; second review: merge, with two minor findings (`daysLabel`'s ' · ', `signedUnit`'s text surgery; below) |
+| C4 calendar, sessions, booking and reminders | 363deff | e4e13d9 | merge on first review, with five minor findings (below) |
+| C2 Home, messages, needs-you, news, requests, the app frame | d25fe53 | 0cc15c6 | one blocking finding (`ring()` deferring a call whose screen was only in the route, so a second call could be missed), fixed in 462bed3; second review: one blocking finding (the web back arrow's spoken label kept an English "back"), fixed in 37afdc9 and d25fe53; third review: merge, with three minor findings (below) |
+| C6 programs, workouts and templates | 8ed7b06 | b5903cc | three blocking findings (`repsArgs()` missed "8-12" and "10 reps"; the two sheet-title known entries and the template names in `fixtureValues()`, both decided as the conductor's in f3e13a7), the first fixed; second review: merge, with two minor findings (below) |
+| C1 start, sign-in, set-up, subscription and clients | 6b75b9f | 796399f | three blocking findings (the WhatsApp greeting passed as a text argument; the client row's status words passed as an argument; no harness state for the "Message language" view), fixed (c6f1420, 40029d6, 6b75b9f); second review: merge, with two minor findings (below) |
+| C5 money and exercises | c59063a | ba8638b | merge on first review, with six minor findings (below) |
+| C7 reels, posts, stories, profile and Settings | 1c6f2cb | 83db85c | merge on first review, with four minor findings (below) |
+| O1 announcement translations | 9a236c0 | 5a27943 | merge on first review, with two minor findings (below) |
+
+Every review found the changed files inside the package's Owns list (with "Decisions for Train 2"). No file is changed
+by two packages, except both apps' `src/lib/biometrics.web.ts`, which C1 and C7 changed to the same bytes, as Decisions
+for Train 2 allowed. The minor findings are below: kept, sent to M2a, M2b or M2c, or the merge step's.
+
+### Merge
+
+- `worldwide-merge-2` from the train base 780abc4: C3 (9ecb683), C4 (e4e13d9), C2 (0cc15c6), C6 (b5903cc), C1 (796399f),
+  C5 (ba8638b), C7 (83db85c) and O1 (5a27943), each at its report commit, merged with `--no-ff` in that order (f13333a,
+  4f818d6, cd4aa28, aa0d6ab, 360f56a, 1bfa8e8, 075744e, c924dff), with no conflict.
+- - On c924dff both apps' `npm run i18n` pass (coach 3,033 keys, client 1,136) and `npx tsc --noEmit` passes in both.
+  `check.mjs` reads 3,324 English messages with no error or warning; `check.mjs --twins` lists 153 files with none
+  differing; `literals.mjs --check` passes. Both apps' `npm test` pass (coach 401, client 280), and so do the i18n tests
+  (457), the e2e tests (101, 6 skipped) and the legal tests. Coach `npx expo lint` has 0 errors and 6 warnings, all
+  `voltrix/no-literal-text`: `constants/theme.ts:243` (M2b's `i18n-ignore`), `lib/start-rules.ts:53` (M2b's
+  `i18n-ignore`, a storage key prefix), and `lib/supabase.ts:32,42,74,75` (Follow-ups).
+- `origin/worldwide` at f3e13a7 ("Release C log: conductor decisions after the first reviews", not an ancestor of
+  c924dff: Train H's spec and log, the third bullet of "For Train 2's merge step", "After H1's first review" and "For
+  Train H's merge step") merged with `--no-ff` as 5de7a4e, with no conflict. It changes only `PLAN.md` and `TRAINS.md`,
+  so the checks above hold on 5de7a4e. "Sent to M2a, M2b and M2c" says where each item of "For Train 2's merge step"
+  went.
+- Decisions for Train 2, the two hand edits: none was needed. C1's and C7's `biometricKind()` lines met as one copy in
+  both apps' `src/lib/biometrics.web.ts` (`:1-4`: the comment, `export async function biometricKind(): Promise<null> {`,
+  `return null;`, `}`), and the two files are identical (`cmp`). `e2e/tools/contract.mjs` had no conflict (no conflict
+  marker), so there were no two removals to keep.
+- Checked on the merged tree, nothing left to do: C2's `ring()` fix (one call, one screen) is in
+  `lib/chat-live.tsx:135-140` (the rtl flake check is M2a's); `clients/[id]/money.tsx` no longer reads `SESSION_STATUS`
+  (`lib/sessions.ts:67` keeps the getters); `pay-sheet.tsx` gives an empty first name its own branch (`:129`,
+  `personOf(first)`, `:132`, `:176`); C6's Stepper (`components/stepper.tsx`, which C4's Booking page used at the train
+  base; C4 now draws its own HoldStepper there) takes whole messages for its spoken labels (`stepper.tsx:46,56,64`) and
+  has no `numberOfLines` (replacing C5's CountStepper with it is M2b's); the header titles are messages
+  (`(app)/_layout.tsx:102,104,110,116,122,147`); the tab bar, "New program", "New workout" and "Go back" are messages,
+  and `app-status.tsx:32` reads `APP_STATUS_LABELS` (`lib/clients.ts:68`); C3's client page literals under the
+  add-to-plan sheet are gone ("No plan yet" only in `coach/records.json:953`); `person-sheet.tsx` compares refusal keys
+  (`:91`, `settledRefusal(e)`; `lib/clients.ts:111`); `request-sheet.tsx` has no English `SETTLED` left (`:27-28`,
+  `settledOpening()` reads the opener's `settled`; the baseline write is below); session rows and `namesOf()` use C4's
+  messages (`session-row.tsx:85,115`, `lib/sessions.ts:120`); `workout-video.tsx`'s label has no line limit (`:183`) and
+  its own words are messages (`:41`); `sessions/[id].tsx` no longer reads `PAY_METHODS` (`:44`, type only); the
+  save-error words are a message (`lib/save-error.ts:19`, `coach/start.json:597`); `modeLabel` and `leadLabel` pass no
+  English into C7's Settings rows (`lib/booking-rules.ts:106-107`, `lib/reminders.ts:44`; leadLabel's "24 hours" is
+  M2c's); `literals.mjs --file` gives 0 for client-overview.tsx, clients/[id]/index.tsx, requests.tsx,
+  (tabs)/_layout.tsx, (tabs)/index.tsx, (tabs)/calendar.tsx, (tabs)/reels.tsx, (app)/_layout.tsx,
+  clients/[id]/money.tsx, settings/index.tsx, lib/sessions.ts and (setup)/index.tsx, the other packages' files C1 and C7
+  saw in English in `en-XA`.
+- C2, C3 and C6 change no KNOWN entry and no row of `store/claims.md`. C2 keeps `NEED_KINDS` (`lib/needs-you.ts:27`,
+  claims row `:57`). `coach-records.mjs` has no RPC handler. The `use_voltrix_template` KNOWN entry
+  (`contract.mjs:1575`, the base template row ...0501, which the database refuses) stays, and contract passes with
+  `use_voltrix_template_v2`. The claims rows naming C3's and C6's files quote none of their words.
+- Exercise keys against an old database (C6's report, For the conductor 9): `EXERCISE_COLUMNS` (`lib/workouts.ts:83`)
+  and `WORKOUT_EXERCISE_COLUMNS`' embedded `exercises(...)` (`:123`) select `exercises.key`, so against a database
+  without `20261203120000_release_c_content.sql` they fail with 42703. No fallback: Release C's migrations are applied
+  before any Release C build is published (REL-4's order), so no Release C app meets a database without the column.
+  DESIGN 15.4's table gets a row for it, in the commit that adds this section.
+
+### Differences from DESIGN.md, kept
+
+- C3: `signedUnit()` takes formatted text apart (review minor 5). Kept as the review allowed, guarded by
+  `tests/records-change.test.ts` in en-US, de-DE, fr-FR, ar-EG (Arabic digits), hi-IN (Devanagari digits) and ja-JP. The
+  lasting fix is M2c's `sign` option.
+- C3: the pose words of `progress.photoSpoken` and `photo.spoken` are not `{@…}` references. They are lowercase inside a
+  sentence ("Naledi's front photo"), a reference would bring the label's capital ("Front"), and DESIGN 1.3's references
+  are for quoting a label, which these are not. The rest of first-review finding 6 is fixed.
+- C3: `daysLabel` has no count (`plan.anyDay`, `plan.everyDay`, otherwise CLDR short weekday names joined with ' · ';
+  the separator is M2b's). `durationLabel` is `fmt().duration(…, 'short')`, a CLDR duration rather than a catalogue
+  plural (as settled for `leadLabel`), passed as a `{duration}` text argument. It writes "1 h 5 min" where the base
+  padded "1 h 05 min".
+- C3: "the signed progress change with the sign option" is `signedUnit()` writing `signedNumber(…, 'always')` into
+  CLDR's unit pattern, not a `{change, number, sign}` argument with the unit as a select. The message keeps one
+  `{change}` argument, and "No change" and a lone dash stay message branches.
+- C3: the stat strip's "3 days" and "2 weeks" are catalogue plurals (`stat.day`, `stat.week`, max 12), not CLDR
+  durations, because `UnitId` has no day or week. Today, Yesterday, This week and Last week are branches on a `which`
+  code. (M2c adds a day unit; these stay catalogue messages, as there is no week unit.)
+- C3: `healthQuestion(q.key, q.question)` is the shipped signature (the Train 1 Follow-ups bullet wins over PLAN C3's
+  `healthQuestion(key)`). The "shown in English" line (`healthForm.inEnglish`) stands once above the answers, not on
+  every row (DESIGN 7.7).
+- C3: a new plan's prefilled meal names are the translated MEALS labels, saved as typed. Only a blank meal is stored as
+  "Meal N", shown through `mealName()` and saved back by `storedMealName()`. The food rows' amount is `{amount, number}`
+  with the unit as a code (g, ml, serving) in one message, not `unitText()`. The food credit's "Products from your
+  region show first." names no region. KCAL 500 and 10000 are arguments, and English writes "10 000" with a no-break
+  space.
+- C3: a lone "–" for an unknown value stays a literal in code where it stands alone (stat strip loading value, price not
+  set, grams not set, a day with nothing logged, a length with no dates), as StatStrip writes it. Where it is a branch
+  of a sentence, it is in the message (`measureChange`'s none). The `ar-XB` clip was worked around in the fixture
+  (fffd440), not by shortening English or changing StatStrip or `pseudo.mjs` (M2c's `arParts` change now covers it).
+- C3, shared keys used directly (C3's report, For the conductor 9): `shared.blocks.loading` (`client-overview.tsx:1021`,
+  `client-progress.tsx:153`), `shared.blocks.cancel` (the days sheet's back label, `client-plan.tsx:617`) and
+  `shared.food.macro.protein`, `.carbs` and `.fat` (the plan's stat strip labels, `client-nutrition.tsx:393-395`). Kept
+  under rule 4, as Train 1's Follow-ups allowed C2 the shared titles X5 quotes: the shared key is the owner's own words
+  for the same thing, and a copy would split the translation. No M2b item. C5's own key for its loading label (M2b, the
+  earnings placeholder) stands too; from now on either way is allowed.
+- C4: `leadLabel` is `unitText()` (the TRAINS follow-up, not PLAN C4's "as a plural"), and so are session lengths.
+  English changes "1 day" → "24 hours" (22 entries; M2c brings "1 day" back) and "1½ hours" → "1.5 hours" (44 entries),
+  and 99 lengths are written with a no-break space ("30 min").
+- C4: the harness state `calendar-book-12-hour` opens the booking form on a 12-hour clock and presses 08:00 rather than
+  giving the time in the link. The base crashes there (`timeKey()` read the formatted time), and a screen blank on the
+  base cannot be compared in English (M2a's English diff item).
+- C4: the choices for when a repeat ends are rows (`UntilRows` in `repeat-sheet.tsx`, a Group of ListRows with a check
+  mark) instead of Chips, so the sheet mirrors in `ar-XB` (rtl-coach day-sheet failed on 4554ea6). The check mark glyph
+  U+F21D is the only text added, with `pixels` entries for `calendar-book-until` and `calendar-session-repeat-until`.
+- C4: Busy is written only into the calendar link's events (`calendar_feed`, `round3.sql:3098`, V1's), and no coach
+  screen shows it. Reminders on a change of language were already handled at the base (`lib/notify.ts:27-33` calls
+  `refreshReminders()` from `onLanguageChange()`, with `t.plain`). C4 adds nothing for either.
+- C4, English change kept: `namesOf()` no longer names untitled sessions "Session" ("Sam Jones and 1 more" via
+  `names.oneAndMore`, "2 sessions" via `names.untitled`). No harness screen shows it; `tests/session-keys.test.ts`
+  covers it. Also the no-name fixes in `c4.json`: `hold.spoken`, `client.empty.title`, `repeatBookedOwn`,
+  `form.pack.split`/`uses`, `price.fromPack`, `repeat.removeAsk.body`, `session.noShowAgain`, `session.bookAgainSpoken`.
+- C2: label form with a translated argument (DESIGN 1.9, 10.2), like V2's `server.email.link.line`.
+  `coach.home.need.checkIn` "Check-in waiting · {waited}" takes `{waited}` = `waitedFor()` (`unitText()` for minutes and
+  hours, `coach.home.need.waitedDays` for days) as text. The argument stands alone after "·" and nothing agrees with it.
+  Folding it in would mean a `{unit, select…}` with the core's short units written in the catalogue.
+- C2: label form with a translated argument. `coach.home.update.spoken` "New: {line}, check with a doctor" takes
+  `{line}` = `updateLine()` (`components/update-row.tsx`), the row's visible title. It is a screen-reader list of what
+  the row shows, as X3's are, and folding it in would repeat every update sentence in a spoken copy.
+- C2: label form with a translated argument. `coach.home.needRow.spoken` "{name}, {reason}" takes `{reason}` = the row's
+  visible `need.*` message (`components/needs-you-row.tsx`). It is a screen-reader list, and folding it in would repeat
+  every reason sentence.
+- C2 (C2's report, For the conductor 4): `coach.home.account.trial.title` (`home.json:284`) keeps its own plurals beside
+  C1's `coach.start.plan.trialLeft` and `freeDaysLeft` (`start.json:423-432`). A `{@key}` reference quotes a label and
+  cannot carry the count argument; two catalogues wording the same count is translation memory's job.
+- C2 and C4 (C2's report, For the conductor 5): `coach.home.today.toMark` (`home.json:118`) and
+  `coach.calendar.tab.toMark` (`calendar.json:44`) have the same English, and both stay, for the same reason: each is a
+  count plural.
+- C5: PLAN C5 says `rangeLabel` uses `fmt().timeRange` or a date interval, but `fmt().timeRange` formats times of day,
+  not days. The week range is a message with date arguments (`earnings.weekRange`: "5 – 11 Oct", "28 Sep – 4 Oct"). (A
+  date interval style is a follow-up below.)
+- C7: PLAN C7 asks `timeAgo` (`lib/posts.ts:69`) on `fmt()`. Minutes and hours use `fmt().unit(…, 'narrow')`, but days
+  use the catalogue message `coach.social.ago.days`, because `fmt()`'s units have no day. (It stays a message after
+  M2c's day unit.)
+- C7: `ACCENTS[name].label` holds a key but keeps the name `label` (`store/check.mjs` counts `label: '` lines).
+  ProfileWait keeps `what` beside the new `message` for C4's and C5's pages (M2b removes it). `authorName()` is
+  unchanged and English, with an `i18n-ignore` (decision 19). `REPORT_REASONS` in `lib/posts.ts` (read by nothing) is
+  removed and the `ReportReason` type kept. The "Clients see" placeholder's testID changed from
+  `privacy-clients-see-loading` to `loading`. `findMe`'s timeout error code is `timeout` (`TIMEOUT`).
+- C7, app lock: the biometric `kind` code argument cannot name `other` (`check.mjs` refuses it). The code list names the
+  four kinds (faceId, touchId, face, fingerprint), and the row passes the phone's `other` to the messages' `other`
+  branch.
+- O1: English variants (en, en-*) are refused as translation keys, because the English is the message itself. A
+  translation shows only on an exact `profiles.locale` match with no near-language fallback (DESIGN 1.11), so pt-PT gets
+  English. Owner function refusals are English with no `vt:` hint (decision 19).
+- O1: the banner reads `current_announcements` (v1) first and asks for v2 only when it has rows and the account is not
+  English, keeping v1's rows on any error. With v2 first, the language suite (base and shared-language fixtures had no
+  v2 handler) failed on the first gate run (4fd5063): Home in Afrikaans got a 404. M2a moves v2 into the base fixture
+  and switches the order.
+- O1: the sheet has no preview of the translation. Inside `LtrOnly` the app's Text forces `dir=ltr`, so an Arabic
+  preview read in the wrong order, and DESIGN 7.6 asks only for a language and two fields.
+- C1 and C5 have no "Differences from DESIGN.md, kept" section; their kept items are the ones above and in their
+  reports' bodies.
+
+### Sent to M2a, M2b and M2c
+
+- M2a (the gate, the fake and the harness): the fake sends a function's single text or uuid answer as a bare string
+  (C2's `answer_booking`, C1's `invite_code`, `invite_shared`, `answer_request`, `start_my_trial`), then C2's
+  `approveAnswersJson` and C1's `textAnswers` hooks go; the fake computes `clients.app_status`, then C1's `appStatuses`
+  hook goes (C1); a per-screen time limit in the sweep (C3); the English diff keeps the base's screenshot and a
+  difference image on a DIFF (C3), and can list a screen blank on the base (C4); `pauseAt` loses a race with the page's
+  clock (C4, C5's review); the reel spinner settle (For Train 2's merge step, C5); `testID="loading"` on the chat and
+  comments loading views in both apps (For Train 2's merge step); `sessions.booked_by` written as a profile id in the
+  base rows, the base handlers and three area fixtures, and contract's KNOWN rows 201 to 207 (C4); base specialties as
+  stored English (C7); `current_announcements_v2` in the base fixture, the banner calling v2 first, and the `'everyone'`
+  audience (O1); the base `use_voltrix_template` v1 making the workout (C6); owner states for the translation failures
+  (O1's review); the `en-XA` sweep of `announcements*` (O1); settings states for ProfileWait's failure, the location
+  errors and the photo-save failure (C7's review); `money-exercises-failed` settling on the base and the
+  `money-sell-sold` flake (C5); the `rtl` call case three times under load (C1, C7, the conductor's first chain).
+- - M2b (coach app fixes): C3's archive question quoting the owners' keys, `daysLabel`'s separator and the repeat line
+  on `repeatLabel()` (C3, C4); `client-overview.tsx` on `owedLine()` (C5); the clash sentence and Up next label with an
+  untitled branch, in the request sheet, the calendar and Home (C4 on C2's files, C2); `{@…}` references in
+  `upNext.spoken` and `tab.homeWaiting` (C2's review); `subscribe-view.tsx` throwing `notYet()` and `NOT_YET` removed
+  (C2, C1, f3e13a7); ProfileWait taking whole-sentence keys from C4's and C5's pages, then `what` and
+  `coach.settings.wait.failed` removed (C4, C5, C7, f3e13a7); `PRICE_LABEL` on `formatMoney()` (C1); `PAY_METHODS`
+  removed and `money-words.test.ts` testing the real functions (C5); the exercise form's spoken "Play demo video" (C6);
+  `LIBRARY_COLUMNS` removed (C5); the earnings placeholder's own key and two plurals in `money.json` (C5's review);
+  `PLAIN_REPS` capped at 3 digits in both groups and the reps word as a plural (C6's review); `name` arguments in
+  `calendar.json` (C4's review); the invite preview's language and direction (C1's review); the `theme.ts:243` font
+  stack's `i18n-ignore` (C7); `rangeText` exported from `lib/hours.ts` for the Booking page (C4); a program's copy named
+  in the trainer's language by the app (`coach.programs.copyName`; a workout copy keeps the workout's name, so it needs
+  nothing; C6's report, For the conductor 3); one set of muscle group and equipment names, `exercises.json` quoting
+  `programs.json` (C5's report, For the conductor 3); the test at `tests/phone-whatsapp.test.ts:33-40` that compares a
+  function with itself removed (C1's report, For the conductor 6); the exercise library's search matching the muscle
+  group's word and a keyed row's stored English name (C5's review); C5's CountStepper (`components/pack-sheet.tsx:45`,
+  drawn there and in `sell-pack-sheet.tsx`) replaced by C6's Stepper (C5's report, For the conductor 2); the
+  `start-rules.ts:53` storage prefix's `i18n-ignore` (the merged tree's lint).
+- M2c (format core, peek runtime and pseudo tool): a `day` unit (C3, C4, C7, f3e13a7), with `leadLabel` saying "1 day"
+  again (C4); a `sign` option on `fmt().unit`, with `signedUnit()` on it (C3); `Peek.plain()`, with `whatsapp.ts`'s
+  `plainText()` replaced (C1); peek bundles with their own formatters (C1, f3e13a7); `arParts` holding a plural branch
+  to the message's max (C3); `cldr.mjs` failing when `languageNames` is missing from the English pack (O1).
+- "For Train 2's merge step", item by item: the loading views' `testID="loading"` (M2a); the reel spinner settle (M2a);
+  from f3e13a7's bullet, C6's six known entries and `voltrix_templates` left out of `fixtureValues()` (both the
+  conductor's, pass 1 of the merge step below, so not M2a's), C4's `settings-booking@360` drop (pass 1), the day unit
+  (M2c) and ProfileWait's whole-sentence key (M2b); C2's and C1's `notYet()` (M2b); C1's peek formatters (M2c; C1's
+  report took them as already logged, and they were only in f3e13a7).
+
+### Follow-ups
+
+- Train 4 (FX-a), only if M2c's `arParts` change is refused: StatStrip (`components/ui.tsx`, X1's identical file)
+  shrinks below 18 px on the web, where `adjustsFontSizeToFit` does nothing (DESIGN 6.4; `minimumFontScale` 0.7 at
+  `ui.tsx:1341-1342`). Only one of the two is needed, and M2c takes `pseudo.mjs`.
+- Train 3 (K4; the conductor at Train 3's merge step): `m1a.json`'s 32 client entries (`food-row.spoken` /
+  `food-row.subtitle` on `notify-food-day`, `notify-food-edit`, `notify-food-no-target`, `notify-food-over`,
+  `notify-food-target-failed` and `nutrition`) are replaced by K4's entries in Train 3, then removed.
+- Train 4 (FX-a, identical files in both apps via defects.md): StatStrip draws a label in at most two lines
+  (`numberOfLines={2}`) in `components/ui.tsx` (identical in both apps, X1's, no Train 2 or 3 owner). That is why C2's
+  four stat labels (`coach.home.stats.activeClients`, `thisWeek`, `earned`, `workouts`) carry `"max": 18`. Lift the cap;
+  then the max can go from `home.json`.
+- Train 4 (FX-a): the compact EmptyState caps its title at two lines and its message at three (`ui.tsx:1597-1606`:
+  `titleLines={2}`, `numberOfLines={3}`), which cuts longer languages. Home therefore draws its two compact empty states
+  ("Nothing booked today", "Everyone's on track") as RoomyEmpty, and C5 draws its one compact empty row itself. Lift the
+  caps.
+- Train 4 (FX-a): ListRow raises `subtitleLines` to `Math.max(subtitleLines, 2)` at large text (`ui.tsx:1046`), so 0
+  cannot mean unlimited as `titleLines={0}` does. C2 passes the second line of the account, needs-you, person, request
+  and answered-request rows as a Text with no limit, and C7 uses 4. Let `subtitleLines={0}` mean unlimited.
+- Train 4 (FX-a): if `ui.tsx` lifts its caps, revert the workarounds in the same package: RoomyEmpty in
+  `(tabs)/index.tsx` back to EmptyState compact, `"max": 18` off the four stat labels in `home.json`, C2's unlimited
+  Text for second lines, C5's own compact empty row in `exercises/index.tsx`, and C7's `subtitleLines` 4.
+- Train 4 (FZ-s or FX-a): ListRow (`ui.tsx:1055` wraps `trailing` in a plain View): a trailing icon becomes part of the
+  row's accessible name. The check mark on a chosen row reads as the Ionicons letter (U+F21D) after the words: on C4's
+  until rows (`UntilRows` in `repeat-sheet.tsx`), F5's time-zone rows and the other check-mark rows of both apps. The
+  state is already in `accessibilityState.selected`. Hide a decorative trailing icon from the tree (`aria-hidden`,
+  `importantForAccessibility="no"`). This changes English tree lines (`c4.json`'s U+F21D entries on
+  `calendar-book-until` and `calendar-session-repeat-until`).
+- Train 4 (FX-a): Notice (`ui.tsx:807-819`) takes no testID, so C1's screens wrap a Notice in a View that carries one.
+  Give Notice a `testID` prop.
+- Train 4 (FX-a, with the Notice change): after Notice takes a testID, remove C1's wrapping Views in `connecting.tsx`,
+  `update-pending.tsx` and `(auth)/sign-in.tsx` (testIDs `connecting-tried`, `update-tried`, `sign-in-link-sent`).
+- Train 4 (FX-a): PageHeader's eyebrow is one line (the eyebrow Text at `ui.tsx:1181`, `numberOfLines={1}`). C6's
+  template page (`templates/[slug].tsx:278-283`) draws its own copy of the eyebrow and title so that "Voltrix template ·
+  Beginner" can wrap. Let the eyebrow wrap, then the page goes back to PageHeader.
+- Train 4 (FX-a): `components/sheet.tsx:94` (identical in both apps, X1's) cuts a sheet's title at two lines
+  (`numberOfLines={2}`). Let it wrap in full (DESIGN 6.4), then remove the six `known.json` entries for
+  `programs-workout-sets`/`-row-menu` (added in pass 1 of the merge step).
+- Train 4 (FX-a): the sell-pack sheet rests at a fractional height (134.53 px from the top at 390 px), so the base build
+  differs from itself by up to 894 pixels between openings, and `c5.json` lists eight `money-sell*` states as `pixels`
+  entries. Round the sheet's position to whole pixels in `sheet.tsx` (identical in both apps) or `sell-pack-sheet.tsx`,
+  then remove those pixels entries.
+- Train 3 (the conductor at Train 3's merge step, after K5): Train 3's removal of `biometricName()`
+  (`src/lib/biometrics.ts:24-41` and `biometrics.web.ts:6`, both apps, plus the keys
+  `shared.account.biometrics.faceUnlock`, `.fingerprint`, `.other`) can include the coach copies. The coach lock screen
+  (`app-lock.tsx:33`) and C7's BiometricRow (`settings-parts.tsx:381`) now call `biometricKind()`. The client's
+  `app-lock.tsx:31` and `settings-parts.tsx:327` still call `biometricName`.
+- Train 3 (K5): K5 does in the client what C7 did in the coach: `ACCENTS[name].label` holds a key
+  (`client.settings.accent.<name>`) and keeps the property name `label`, because `store/check.mjs:515-516` counts
+  `label: '` lines in both apps. Client `theme.ts:10` still reads `label: 'Voltrix orange'`.
+- Train 3 (K5): K5's client `timeAgo` (`apps/client/src/lib/posts.ts:68-75`, still the literals `'now'`, ``
+  `${minutes}m` ``, `` `${hours}h` ``, `` `${days}d` ``) does what the coach's does: `fmt().unit(n, 'minute'|'hour',
+  'narrow')`, a catalogue key for days, and one for now. X4's identical files call it, so both apps must give the same
+  output.
+- Train 3 (K5), already in "Follow-ups for Train 3": K5 also gets coach `src/lib/supabase.ts:42,75`. The two
+  `connectionError()` messages ('Network request timed out', 'Network request failed') are never shown, so each gets `//
+  i18n-ignore: <reason>` in both apps.
+- Train 3 (K5), beside that bullet: the merged tree's coach `npx expo lint` also warns on `src/lib/supabase.ts:32`
+  (`'AbortError'`, the name `connectionError()` gives its error) and `:74` (`'Authorization'`, the header `gateFetch`
+  reads). Neither is ever shown, so K5 gives each the same `// i18n-ignore: <reason>`, in both apps (the client's file
+  has the same lines).
+- Train 3 (merge step), already in "Follow-ups for Train 3": the literals baseline drops the counts of coach and client
+  `src/lib/supabase.ts` (after K5's `i18n-ignore` lines).
+- Trains 5 to 8: the peek bundle grows by about 250 bytes of English: the three invite messages each carry the
+  greeting's three branches. Watch the 8 KB `PEEK_MAX` (`i18n/tools/lib/app.mjs:13`) when
+  `coach.clients.invite.message.*` is translated.
+- Train 4 (English freeze wording review, FZ): "Free a session" (`coach.settings.rows.prices.free`, `settings.json:169`)
+  keeps today's English but reads oddly. It is worth a writer's look.
+- An M package after M2, before Train 4's English freeze: a date interval style in the format core (CLDR interval
+  formats, e.g. "16–22 Nov", "Nov 16 – 22"). C3's plan week (`plan.weekTitle`, `plan.weekNote`: two whole
+  `dayMonthShort` dates, which changed English '16 – 22 Nov' to '16 Nov – 22 Nov'), C4's week strips and C5's
+  `earnings.weekRange` would then use it. It changes English, so it must land before the freeze. It is left out of M2
+  because its callers (`plans.ts`, `client-plan.tsx`, `records.json`, `money.json`, calendar files) collide with M2b and
+  it is a large core addition.
+- Follow-up list: example numbers by country in coach `lib/phone.ts` (the conductor's). The invite sheet's bad-number
+  placeholder (`EXAMPLE_NUMBER = '082 555 0101'`, `invite-sheet.tsx:28`) stays South African for every trainer until
+  then, after which the sheet uses the trainer's country. It needs a data source, and `invite-sheet.tsx` is M2b's in
+  this round.
+- Follow-up list (harness): the harness build lists only en and the pseudo-languages, so no real other message language
+  can be picked. A pseudo-language never puts `?l=` in the link, and the harness has no `INVITE_BASE`. The `?l=` invite
+  link is covered only by `tests/whatsapp-invite.test.ts`, and a screen state would need a real language in the harness
+  build.
+- Follow-up list (at the next Expo SDK upgrade): the web back arrow (`app/(app)/_layout.tsx`, `webBack()` headerLeft
+  with `t('coach.frame.backSpoken')`) draws `HeaderBackButton` from `'expo-router/react-navigation'`, which is marked
+  deprecated ('copy the component into your codebase', to go in a future SDK). If an SDK upgrade drops it, a copy goes
+  in that headerLeft.
+- Follow-up list (owner centre): `apps/coach/src/app/(app)/owner/_layout.tsx` keeps `headerBackTitle: 'Back'` (`:59`)
+  and `IconButton label="Back"` (`:75`) in English, which is correct under decision 19. If the owner centre is ever
+  translated, check whether its web back arrow has the same ', back' problem.
+- Follow-up list (owner centre): the owner announcements list's `titleLines={2}` (`:129`, with `subtitleLines={2}` at
+  `:130` in `src/components/owner/announcements.tsx`, both apps) clips long announcement titles at 360 px. This is
+  pre-existing and outside O1's part of the file. It is the owner centre (conductor, English only).
+- Train 3, settings states: `e2e/tests/run.test.mjs` (F2a's, `:37`) pins `loadStates('coach', {screens: 'settings-*'})`
+  to `routes.mjs`'s 13 states, so settings states are named `settings.<what>` (C7 renamed its states in 1c6f2cb). This
+  clashes with "Notes for Train 2"'s `<area>-<what>` advice. Later packages adding settings states (e.g. K5's client
+  harness) follow `settings.<what>`. The test is not changed: Train H's H1 owns its lines 48-50, and no package owns the
+  rest.
+- States of other harnesses on C2's screens: `needs-you`, `blocks-link-switch`, `notify-home` and `social-stories`
+  belong to other harnesses but land on C2's screens. Their 28 English entries (isolating marks, the waited time's
+  no-break space) sit in `docs/worldwide/english-changes/c2.json` under those screen names, and their text is C2's. A
+  package that changes those states' fixtures may need to move them.
+- Other packages' texts on C3's screens (C3's report, For the conductor 3): the 115 `records*` states show texts of C1
+  (`lib/clients.ts`, `app-status.tsx`, `client-form.tsx`), C2 (the header's back link), C4 (`session-row.tsx`,
+  `lib/sessions.ts`), C5 (`lib/paid.ts`, `paid-on.tsx`) and C6 (`days-form.tsx`). Each package lists its own change on
+  the `records-*` screens in its own english-changes file, as the bullet above does for C2's screens.
+
+### Notes on the procedure (Train 2)
+
+- On a detached checkout, `node e2e/run.mjs english --base <base>` reads the package id from the branch name and stops
+  with exit 2 (`e2e/lib/english.mjs:43`, `packageId`). The conductor's first chain on 0ac53ad passed no `--id`, so its
+  english step compared nothing. A run on a detached checkout takes `--id <package>`.
+- The gate runs `npm test --prefix site`, so a fresh worktree needs `npm ci` in `site/` first. Each web export tries
+  `cdp.expo.dev`, which this machine's network refuses; the exports finish anyway.
+- The commits of `worldwide-c3` up to d1f91f3 end with earlier sessions' attribution lines, which name another model.
+  Pushed history is not rewritten (rule 11).
+- An earlier C3 session's `pkill -f "e2e/run.mjs english"` ended C4's English run once, at 00:19:09 UTC on 12 December.
+  C4's session started it again, and C4's report says what ran when.
+- C1's change to the second test of coach `tests/phone-whatsapp.test.ts` spans `:42-48`, not the decision's `:33-45`,
+  because it adds one line. The change stays within that test.
+- C1's step-1 sweep (`sweep --screens 'start*' --locale en` on base app code) could not pass whole. Base layout clipped
+  the Clients rows' names and goals at 360/390 px, the person sheet's WhatsApp row at 360 px, and the invite message's
+  eight-line clamp at every width. The harness was not the cause, and C1's code steps fixed all three.
+- O1's harness: `owner_badge` and `owner_numbers` are answered by hooks in O1's fixture
+  (`e2e/fixtures/shared-announcements.mjs`; no fixture had them before), and `owner_announcements` gets a handler there,
+  outside `base/functions.mjs`.
+
+### English shown in en-XA by decision, and English changes (Train 2)
+
+- English shown in `en-XA` by decision, with no change: `components/legal/legal-content.ts` (the conductor's, out of
+  literals scope per `i18n/eslint/scope.cjs`) shows the terms gate, Subscribe's short legal lines and "Agree and
+  continue" in their English fallback on `start*` states, and the Community rules lines on C7's screens, until a
+  language has the legal texts. The Owner centre row on Settings (`owner-entry.tsx:20,24`) stays English by decision 19.
+- C5's English changes: "Nothing earned in September" → "Nothing earned in September 2026"
+  (`money-earnings-quiet-month`); "0 items and more in another currency" → "Owed in another currency" (`money-owed*`);
+  "For example: 4000" → "For example: 4 000" (`money-sell-example`, `moneyInput`); a Try again button on the exercise
+  library's load error (`money-exercises-failed`).
+- C1's English changes: a request with no name no longer says "Someone": "Accept Someone" → "Accept", "Decline Someone?"
+  → "Decline this request?", "Report Someone" → "Report this person". The wrong-app screen with no email says "This
+  account is set up as a client." "5 kg" is kept together with a no-break space. The invite sheet has a new "Message
+  language" row and "Back to the message". The invite message shows whole: the "Show all" link is removed and the
+  `start-invite-all` state is gone.
+
+### For the merge step
+
+The conductor writes in two passes on `worldwide-merge-2`. Pass 1 comes before M2a, M2b and M2c start: its writes are
+made on a branch `m2-writes` and merged into `worldwide-merge-2`, so the three packages start with them. Pass 2 comes
+after M2a, M2b and M2c are merged, and ends with the train gate and the publish.
+
+- Pass 1: `e2e/known.json`: add entries for `programs-workout-sets` and `programs-workout-row-menu` at 360 px in `en`,
+  `en-XA` and `ar-XB`: 6 layout findings, where `components/sheet.tsx:94` (`numberOfLines={2}`) cuts the long exercise
+  name "Single-arm landmine press with a pause at the bottom" in the sheet's title, as it does on the base. They go when
+  `sheet.tsx` lets the title wrap (Train 4 FX-a) (C6, f3e13a7).
+- Pass 1: `e2e/known.json`: drop the two `settings-booking@360` entries (`booking-cancel` "Cancel in the app", 131 px of
+  text in 116 px; `booking-hold` "Sessions a client can hold", 66 px of lines in 44 px; `known.json:33-48`, element
+  lines 36 and 45, screens lines 38 and 47), if the sweeps on the merged tree pass without them. C4's row title now
+  wraps (`titleLines={0}`) and the page draws HoldStepper itself, and C4's `sweep --screens 'settings-booking' --locale
+  en --locale en-XA --width 360` records no failure. Rule 5: only the conductor removes entries. C7's report says its
+  sweeps passed only with these entries, but C7 ran without C4's change: before dropping them, rerun `sweep --screens
+  'settings*' --width 360` in `en` and `en-XA` on the merged tree. C7's Home `ghost-mode@360` entry stays (C4, C7,
+  f3e13a7).
+- Pass 1: `e2e/known.json`: drop the coach `clients@360` entries div "Get stronger after my knee healed" (`:63`) and div
+  "Pieter Botha" (`:81`), if the sweeps on the merged tree pass without them. They no longer fail because the Clients
+  rows wrap (`titleLines={0}`) (C1).
+- Pass 1: `e2e/checks/bidi.mjs` `fixtureValues()` (`:42`) leaves out `voltrix_templates` (seeded content shown by key,
+  DESIGN 7.7), with a case in `e2e/tests/bidi.test.mjs`. Today it takes the template names for typed values, which gives
+  45 `ar-XB` findings on `programs-template`, `-template-open`, `-template-heavy` and `-template-give` at every width.
+  This is the conductor's and done before M2 starts (not an M2a item), so M2b's and M2c's `programs*` sweeps pass in
+  `ar-XB` (C6, f3e13a7).
+- Pass 1: `node i18n/tools/literals.mjs --write`. `i18n/literals-baseline.json` still counts
+  `apps/coach/src/components/request-sheet.tsx` at `no-literal-text` 19 (baseline `:689-690`, last written at Train 1's
+  merge step, 9b2c90c). C2 removed the English `SETTLED` list and its five `i18n-ignore` lines, so the count drops,
+  along with Train 2's other files (C2).
+- Pass 1: `docs/worldwide/english-changes/m1a.json`: remove the 4 coach entries (`food-row.spoken` on
+  `notify-client-food` (1) and `notify-client-food-over` (3)). `c3.json` now lists those rows as
+  `coach.nutrition.diary.foodSpoken` on those screens and on `notify-client-chart`. C3 did not touch `m1a.json`
+  (Decisions for Train 2) (C3).
+- Pass 1: `docs/worldwide/english-changes/c6.json`: add to the 'why' of the three assembled entries (`workout.line`,
+  `workout.itemSpoken`, `templateLine.exercise`) that a space now goes between the number and "rep"/"reps" ("10reps" →
+  "10 reps"), and the grouping change ("3 × 1000" → "3 × 1,000"), which holds until M2b caps `PLAIN_REPS` (C6's review).
+- Pass 1: `docs/worldwide/english-changes/c7.json`: add the two `assembled` entries that rule 8 asks for, each with
+  screen "", the base expression as before and the message as after. (1) `coach.settings.rows.appearance.subtitle`,
+  built at the base as `` `${APPEARANCE[...]} · ${ACCENTS[...].label}` `` in `lib/settings-rows.ts`. (2)
+  `coach.settings.visibility.ghost.note`, at the base a bold `Ghost mode on.` Text + `{' '}` + `You’re out of the
+  Trainers list.` (`components/visibility.tsx` GhostNote), now one `<T>` message with `<b>` (C7's review).
+- Pass 1: `docs/worldwide/reports/c5.md:42`: correct the claim that the library search uses `searchMatches` 'on the
+  shown name and muscle group', so that it describes what C5 shipped: `exercises/index.tsx:108` matches only the shown
+  name, and a built-in exercise is no longer found by its stored English name in another language. M2b widens the
+  search, and its report records the new behaviour (C5's review).
+- Pass 1: one line in `docs/worldwide/inventory/tooling.md` appendix B: Playwright's accessibility tree writes a
+  no-break space as a plain space. A package whose change puts a no-break space where the base had a plain one (a
+  formatted value in a message) must make sure its english-changes entry never matches a tree line, and list the tree
+  line whole (C3).
+- Pass 2: `node i18n/tools/literals.mjs --write` again, for the entries of `apps/coach/src/lib/rpc.ts`
+  (`no-literal-text` 1, after M2b removes `NOT_YET`) and `apps/coach/src/constants/theme.ts` (after M2b's `i18n-ignore`
+  on `:243`) (C2, C7).
+- Pass 2: `docs/worldwide/english-changes/c6.json`'s 'Play Demo video' change entry (no screen) and `m2b.json`'s change
+  back to "Play demo video" both go, once both are merged: the English equals the train base's again (C6).
+- Pass 2: `docs/worldwide/english-changes/c4.json`'s 22 "24 hours" screen entries and its no-key entry go, together with
+  `m2c.json`'s "1 day" counterparts: the English equals the train base's again (C4, M2c).
+- Pass 2, the usual regenerations on `worldwide-merge-2`, as at Train 1's merge step (9b2c90c): `node
+  i18n/tools/check.mjs --twins` (and `--write` if needed: O1's twin files; `biometrics.web.ts` is identical in both
+  apps). `node e2e/run.mjs english --train`, which reads every english-changes file: c1 to c7, o1.json and m2a to m2c,
+  including entries that stand on other packages' screens (C3's on F2a's `client` and `client-health` and on X5's
+  `notify-client-*`; C6's `pixels` entries on C4's Booking settings page; O1's 24 change entries on Home in Zulu and
+  Arabic in both apps and on the `announcements-owner*` states). Then write the English snapshots of new and changed
+  screens. `node i18n/tools/raises.mjs --write` for the new server functions' 'Raised by' notes in
+  `i18n/en/errors/server.json` (O1's `owner_save_announcement_translations` and `current_announcements_v2`, if they
+  raise), then `raises.mjs --check-map`, then `build.mjs --site --store --native` (C3, C6, O1).
+- Pass 2: the train gate (`node scripts/worldwide-gate.mjs --train --strict --workers 2`) in two parts, then the
+  publish: `worldwide` fast-forwards to `worldwide-merge-2`.
+
 
 ## Train H. Health and the step counter
 

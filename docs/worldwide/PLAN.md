@@ -1519,6 +1519,402 @@ Each package owns the coach catalogues named, `i18n/en/coach/<area>.json`, and t
   --strict`.
 - **Push.** `git push origin worldwide-o1`.
 
+#### M2a. Train 2 merge follow-ups: the gate, the fake and the harness
+
+Added at the Train 2 merge (`TRAINS.md`, Train 2, "Sent to M2a, M2b and M2c"). It starts from `worldwide-merge-2` at
+<the commit that adds this section>, with every Train 2 package merged and the conductor's pass 1 in (`TRAINS.md`, Train
+2, "For the merge step"), and runs beside M2b and M2c; the conductor merges all three into `worldwide-merge-2` before
+pass 2. Line numbers are those of that commit.
+
+- **Goal.** The fake answers as PostgREST and the database do (a single text answer as JSON, `clients.app_status`
+  computed, the `'everyone'` audience, `use_voltrix_template` v1 making a workout, `booked_by` a profile id), so C1's
+  and C2's hooks and contract's KNOWN rows 201 to 207 go. The sweep and the English diff fail a hung screen by name,
+  keep what a DIFF needs, can list a screen blank on the base, and do not lose the clock race or record a reel's
+  spinner. The loading views of chat and comments count for the readiness wait. `current_announcements_v2` is in the
+  base fixture and the banner calls it first. The harness reaches the owner announcement failures and the Settings
+  profile failures, and `money-exercises-failed` settles on the base.
+- **Read.** `TRAINS.md` (Train 2); `docs/worldwide/reports/{c1,c2,c3,c4,c5,c6,c7,o1}.md` ("For the conductor"); DESIGN
+  6.4, 7.6, 7.7, 11, 12.1; rules 5, 8 and 9; `e2e/fake/*.mjs`, `e2e/fixtures/base.mjs`,
+  `e2e/fixtures/base/functions.mjs`, `e2e/lib/{english,harness,browser}.mjs`, `e2e/suites/sweep.mjs`,
+  `e2e/tools/contract.mjs`.
+- **Owns.** Only the lines each item needs: `e2e/fake/server.mjs`, `e2e/fake/postgrest.mjs`, `e2e/fake/strict.mjs`;
+  `e2e/fixtures/base.mjs`, `e2e/fixtures/base/functions.mjs`, `e2e/fixtures/coach-home.mjs`,
+  `e2e/fixtures/coach-start.mjs`, `e2e/fixtures/coach-money.mjs`, `e2e/fixtures/coach-records.mjs` (the `booked_by` line
+  at `:155` only), `e2e/fixtures/coach-settings.mjs`, `e2e/fixtures/shared-announcements.mjs`;
+  `e2e/screens/coach/home.mjs`, `e2e/screens/coach/start.mjs`, `e2e/screens/coach/money.mjs`,
+  `e2e/screens/coach/settings.mjs`, `e2e/screens/coach/announcements.mjs`, `e2e/screens/client/announcements.mjs`;
+  `e2e/lib/english.mjs`, `e2e/lib/harness.mjs`, `e2e/lib/browser.mjs` (lent by the conductor: e2e/lib is the
+  conductor's); `e2e/suites/sweep.mjs`, `e2e/suites/rtl.mjs` (the call case only, if the flake comes back);
+  `e2e/tools/contract.mjs`; `e2e/tests/fake.test.mjs`, `e2e/tests/strict-fake.test.mjs`, `e2e/tests/ready.test.mjs`,
+  `e2e/tests/run.test.mjs` (new cases only; not lines 48-50, which are H1's); both apps'
+  `src/components/announcement-banner.tsx` (twins); coach `src/app/(app)/chat/[id].tsx` (the testID line at `:680` only)
+  and client `src/app/(app)/chat/[id].tsx` (the testID line of the loading view only); coach
+  `src/components/comments-sheet.tsx` (the testID line at `:390` only) and client `src/components/comments-sheet.tsx`
+  (the testID line of the loading view only); `docs/worldwide/english-changes/m2a.json`,
+  `docs/worldwide/reports/m2a.md`.
+- **Does.**
+  - **Fake: single values as JSON.** The fake sends a function's single text or uuid answer as a bare string, where
+    PostgREST writes JSON (`"..."`). postgrest-js/supabase-js then fail to parse it and the app takes it for an error:
+    `answer_booking`'s session id (C2), and `invite_code`, `invite_shared`, `answer_request` and `start_my_trial`, e.g.
+    "K7QM2XJ9" (C1). `e2e/fake/server.mjs:329-337` `finish()` JSON-encodes only non-string bodies, and `createRest()`
+    (`e2e/fake/postgrest.mjs:447`, about `:692` at C2's base) passes the string through. Fix it in the fake: a string
+    RPC answer goes out as `JSON.stringify(body)` with a JSON content type (the four lines an earlier C2 session wrote
+    and 4ba8bf4 reverted). Check every other function that answers a bare string. A case in `e2e/tests/fake.test.mjs`.
+  - **C2's hook goes.** After the fake quotes single values, remove the `approveAnswersJson` hook in
+    `e2e/fixtures/coach-home.mjs` (`:429`; it runs the base `answer_booking` and throws a RestError subclass with status
+    200 and the id as JSON) and its use by the `home-request-approved` state in `e2e/screens/coach/home.mjs` (`:10`,
+    `:77`).
+  - **C1's hook goes.** Likewise remove C1's `textAnswers` hook in `e2e/fixtures/coach-start.mjs` (`:220`;
+    `invite_code`, `invite_shared`, `answer_request`, `start_my_trial`) and its uses in `e2e/screens/coach/start.mjs`
+    (`:33`, `:53`, `:61`, `:228`, `:236`, `:475`).
+  - **`clients.app_status`.** The fake answers the computed column with null: `e2e/fake/strict.mjs` answers a computed
+    field "with nothing" (header `:7-8`). Make the fake compute `app_status` as the database does (a case in
+    `e2e/tests/strict-fake.test.mjs`), then remove the `appStatuses` hook in `e2e/fixtures/coach-start.mjs` (`:232`) and
+    its uses in `e2e/screens/coach/start.mjs` (`:13`, `:49`, `:53`, `:308`) (C1).
+  - **A time limit per screen.** `sweepOne` (`e2e/suites/sweep.mjs:18`) has none; add one, so a hung screen fails by
+    name and the run goes on (and the same for the English diff's recording in `e2e/lib/english.mjs`). Once, with
+    `--workers 2`, `english --base` sat 17 minutes on `social-comments-reported` 360 and `social-menu-block` 1280 at the
+    same time. Both were idle and no timeout fired (`waitReady` is bounded at 20 s and 5 s, `shows()` at 10 s,
+    `dialogShown` at 10 s, `growToContent` at 6 rounds); the wait was in `record()`'s `page.evaluate`, `ariaSnapshot()`,
+    `screenshot()` or a `press()`. A full english run also hung for over 20 min in C5's review (C3).
+  - **A DIFF keeps its evidence.** `e2e/lib/english.mjs`: on a DIFF, keep the base's screenshot and a difference image
+    beside `now.png` (`:239` writes only this checkout's `now.png`), so the next package can tell a flake from a change
+    without a second run. Seen once: `social-comments-report` at 1280 px (X3's reel page with the report sheet open,
+    `e2e/fixtures/shared-social.mjs:519`) differed from the base's recording by 4,029 pixels, with words, dialogs and
+    tree the same (C3).
+  - **A screen blank on the base.** `e2e/lib/english.mjs`: `applied()` skips an entry whose before is empty (`:79`,
+    `!c.before`), so no entry can turn "" into the screen. Give a way to list it (an entry kind for a screen blank on
+    the base) and add a case in `e2e/tests/run.test.mjs`. C4 met this in `calendar-book-12-hour` (C4).
+  - **The clock race.** `e2e/lib/harness.mjs:110-113`: `pauseAt(new Date(Math.max(at, now + 1)))` can lose a race with
+    the page's clock and throw 'clock.pauseAt: Error: Cannot fast-forward to the past' (seen in C4's runs, and on a C5
+    review rerun with rc=2). Pause with a margin, or catch the error and retry. Otherwise `english --train` is flaky at
+    the merge (C4, C5's review).
+  - **Reel spinner settle** ("For Train 2's merge step", M1a and M1b notes): the English diff recorded a reel state
+    while its video was still loading. C5's second `english --base` had `social-comments-options` at 1280 px showing a
+    progress bar where the base showed "Turn sound on", and it passed when rerun alone. Make the settle wait after
+    `pauseAt` (`e2e/lib/harness.mjs:114`, 5 s) retry while a reel spinner (`[data-testid="reel-view"]
+    [role="progressbar"]`) is in view, instead of recording (`e2e/lib/browser.mjs` if the selector lives there). A case
+    in `e2e/tests/ready.test.mjs`.
+  - **Loading views of chat and comments** ("For Train 2's merge step"): `testID="loading"` on the loading views at
+    `src/app/(app)/chat/[id].tsx:680` (`shared.chat.chat.loading`) and `src/components/comments-sheet.tsx:390`
+    (`shared.social.comments.loading`), in both apps (identical files; M1a and M1b notes). Their labels never matched
+    the readiness wait's `[aria-label="Loading"]`, and no Train 2 or 3 package owns them. English does not change.
+  - **`sessions.booked_by`.** It is a uuid referencing profiles (`20261011120000_round3.sql:305`), but the harness
+    writes the words `'trainer'` and `'client'`: the seven base rows (`e2e/fixtures/base.mjs:277`, `:289`, `:301`,
+    `:316`, `:328`, `:340`, `:352`), the base handlers at `e2e/fixtures/base/functions.mjs:1240`, `:1365` and `:1667`,
+    and `e2e/fixtures/coach-home.mjs:148`, `coach-money.mjs:94,185` and `coach-records.mjs:155`; and
+    `base/functions.mjs:1847` reads `booked_by_me` as `s.booked_by === 'client'`. The fake accepts the words and the
+    database would not. Write a profile id (the person who booked) in each, with `:1847` reading it to match, and remove
+    `contract.mjs`'s KNOWN rows 201 to 207 that come from this (`:1555-1562`, `WHY.bookedBy` at `:1547` if nothing else
+    uses it; Decisions for Train 1: a package whose fixture makes a KNOWN entry go away removes that entry, and only
+    that) (C4).
+  - **Base specialties.** Base fixture specialties are codes (`'strength'`, `'weight_loss'`;
+    `e2e/fixtures/base.mjs:163,173`), not the stored English names of DESIGN 7.7, and `specialtyName()` shows unknown
+    values as saved. Store the English the app stores (the `stored` values of `i18n/en/content/specialties.json`), and
+    list any English screen change in `m2a.json` (C7).
+  - **`current_announcements_v2` in the base.** Add it and its contract calls to `e2e/fixtures/base/functions.mjs`,
+    beside v1 at `:685`, moving O1's handler (`e2e/fixtures/shared-announcements.mjs:235`, contract at `:313`) into the
+    base (`e2e/tools/contract.mjs` if its list changes). Once Home states in a real language have announcement rows, the
+    banner calls v2, and a fixture without it answers 404 (O1, O1's review).
+  - **The banner calls v2 first.** Then switch the banner (`src/components/announcement-banner.tsx`, both apps, twin;
+    lines 48-55 and 61, with v1 at `:49` and v2 at `:53`) to call `current_announcements_v2` first and fall back to
+    `current_announcements` only on PGRST202 (PLAN O1, DESIGN 7.6). Today it reads v1 first, asks v2 only when v1
+    returned rows and the account is not English, and keeps v1's rows on any v2 error. That makes two calls for
+    another-language accounts, and a cached profile saying English/null never asks v2. The same change in both copies;
+    the language suite (base and shared-language fixtures) passes (O1, O1's review).
+  - **The `'everyone'` audience** (a fake bug from before Release C): `base/functions.mjs` `current_announcements`
+    filters on audience `'both'` (`:689`, `a.audience === 'both' || a.audience === p_app`), but the database uses
+    `'everyone'` (`20261015090000_owner_centre.sql:1531`, check audience in ('coach','client','everyone')). Contract
+    does not see it because base has no rows. Fix it to `'everyone'`, in v2 too (O1).
+  - **`use_voltrix_template` v1.** The base handler (`e2e/fixtures/base/functions.mjs:1312-1316`) always pushes a
+    programs row, even for a workout template. C6's `use_voltrix_template_v2` makes the workout, as the database does;
+    make v1 do the same. The KNOWN entry for `use_voltrix_template` (`contract.mjs:1575`, the template row ...0501 that
+    the database refuses) stays unless this removes it (C6).
+  - **Owner announcement failures.** `e2e/fixtures/shared-announcements.mjs` (`announcementStates`: owner, owner-edit,
+    owner-translation, owner-add, owner-languages) has no state for 'Couldn't load the translations' / Try again
+    (`owner/announcements.tsx:416`), 'Translations need the latest database' (`:428`), or 'The message is saved, but not
+    its translations.' Add owner states with hooks that make `owner_save_announcement_translations` fail with a network
+    error, with PGRST202, and on a save after the message itself was saved, in both apps'
+    `e2e/screens/<app>/announcements.mjs`. New states are listed in `m2a.json` (O1's review).
+  - **The `en-XA` sweep of `announcements*`**, which O1 did not run (its checks asked `en` and `ar-XB`): `node
+    e2e/run.mjs sweep --screens 'announcements*' --locale en-XA`. Owner centre texts are English by decision 19 (O1).
+  - **Settings failure states.** `e2e/screens/coach/settings.mjs` (with `e2e/fixtures/coach-settings.mjs`) has no state
+    that reaches the profile page's ProfileWait failure (`coach.settings.profile.loadFailed` with
+    `coach.settings.wait.tryAgain`, `settings/profile.tsx:13`), the location errors
+    (`coach.settings.profile.location.deniedWeb` and `.failed`, `profile-editor.tsx:90-96`), the photo-save failure
+    (`coach.settings.profile.photo.failed`) or `coach.social.post.openFailed`. Add `settings.profile-wait-failed` (the
+    profile select fails so `recheckProfile` fails), `settings.profile-location-denied` (the browser denies geolocation,
+    or `findMe` stubbed to denied), `settings.profile-location-failed` and a photo-upload failure state, named
+    `settings.<what>` (C7's review).
+  - **`money-exercises-failed`.** The state (`e2e/screens/coach/money.mjs:577`) never gets ready on the base build: the
+    failed library keeps its 'Loading' skeleton forever, `waitReady` times out after 20 s, and the screen is always
+    'late'. Make the state reach the failure in a way the base also settles on (`e2e/fixtures/coach-money.mjs` if
+    needed) (C5's review).
+  - **`money-sell-sold` flake.** C5's first `ar-XB` sweep stopped at `money-sell-sold` at one width: Sell pack stayed
+    disabled for 30 s because the sheet's two counts never arrived, and it passed alone and in the second sweep. The
+    sheet's loading code is the base's. Run `money-sell*` three times, and make the state wait for the counts if it
+    fails again (C5).
+  - **The `rtl` call case.** "coach call ar-XB 360/390 mirror body: 21 of 29 elements of en have no counterpart in the
+    right-to-left page" failed once each in C1's first gate run, C7's gate run 2 (on 1c6f2cb, 12:16:52-12:26:07) and the
+    conductor's first chain on 0ac53ad, under shared CPU load. Each passed when rerun. C2's `ring()` fix (one call, one
+    screen; `chat-live.tsx:135-140`) is now merged. Run `node e2e/run.mjs suite rtl` three times in a row with
+    `--workers 2` load. If the case still fails, give it a retry or a stronger wait in `e2e/suites/rtl.mjs` (C1, C7).
+  - `docs/worldwide/english-changes/m2a.json`: the new states, the specialties' English and any contract change an
+    English screen shows. `docs/worldwide/reports/m2a.md`.
+- **Not.** Anything else: no catalogue, no `e2e/known.json` entry, no `e2e/checks/bidi.mjs` or `e2e/tests/bidi.test.mjs`
+  (the conductor left `voltrix_templates` out of `fixtureValues()` in pass 1), no other app line, no
+  `i18n/en/errors/server.json`, `run.test.mjs` lines 48-50, none of M2b's or M2c's lines.
+- **Size.** 22 items, about 35 files, most of them a few lines; the fake's JSON answers, the v2 move and the new owner
+  and Settings states are the largest.
+- **Checks.** In both apps `npm run i18n`, `npx tsc --noEmit`, `npx expo lint` (0 errors), `npm test`; `node --test
+  'e2e/tests/**/*.test.mjs'`; `node i18n/tools/check.mjs --twins`; `node i18n/tools/literals.mjs --check`; `node
+  e2e/tools/contract.mjs` (KNOWN entries 201-207 fewer; any new difference listed with its reason); `node e2e/run.mjs
+  sweep --screens 'programs-template*'`, then `'start*'`, `'home*'`, `'money*'`, `'settings*'`, `'announcements*'`,
+  `'notify*'` and `'social*'`, each in `en`, `en-XA` and `ar-XB` (nothing added to `e2e/known.json`); `node e2e/run.mjs
+  suite rtl` three times in a row; `node e2e/run.mjs suite language`; `node e2e/run.mjs english --id m2a --base <the
+  commit M2a starts from>`; `node scripts/worldwide-gate.mjs --strict --workers 2`.
+- **Push.** `git push origin worldwide-m2a`.
+
+#### M2b. Train 2 merge follow-ups: coach app fixes
+
+Added at the Train 2 merge, like M2a. It starts from the same commit (<the commit that adds this section>), runs beside
+M2a and M2c, and is merged with them before pass 2 of the merge step. Line numbers are those of that commit.
+
+- **Goal.** No coach sentence quotes a label by its own copy when the owner's key exists, or types a separator, an
+  English price or a 24-hour time a language cannot change. An untitled session is never named "Session" in a sentence.
+  `notYet()`, ProfileWait's whole-sentence keys and `owedLine()` replace the last English constants and pieced sentences
+  the Train 2 reviews found. A copy of a program or workout is named in the trainer's language, each muscle group and
+  equipment name is translated once, the pack sheet uses the one Stepper, and the exercise library finds an exercise by
+  its muscle group and by its stored English name. Dead exports and a test that compares a function with itself go, and
+  `money-words.test.ts` tests the real functions. English stays the same except where a bullet lists a change in
+  `m2b.json`.
+- **Read.** `TRAINS.md` (Train 2); `docs/worldwide/reports/{c1,c2,c3,c4,c5,c6,c7}.md` ("For the conductor"); DESIGN 1.2,
+  1.3, 1.9, 2.2, 7.7; rules 4 and 8.
+- **Owns.** Only the lines each item needs: coach `src/components/client-overview.tsx`, `src/lib/plans.ts`,
+  `src/components/request-sheet.tsx`, `src/app/(app)/(tabs)/calendar.tsx`, `src/app/(app)/(tabs)/index.tsx`,
+  `src/components/subscribe-view.tsx`, `src/lib/rpc.ts`, `src/app/(app)/settings/booking.tsx`,
+  `src/app/(app)/settings/prices.tsx`, `src/components/settings-parts.tsx`, `src/lib/access.ts`, `src/lib/paid.ts`,
+  `tests/money-words.test.ts`, `src/app/(app)/exercises/new.tsx`, `src/app/(app)/exercises/index.tsx`,
+  `src/app/(app)/earnings.tsx`, `src/lib/workouts.ts`, `src/components/invite-sheet.tsx`, `src/constants/theme.ts` (line
+  243 only), `src/lib/hours.ts` (the `rangeText` export only, lent by the conductor), `src/lib/programs.ts`
+  (`duplicateProgram` and its comment, `:74-78`, only), `src/app/(app)/programs/[id].tsx` (line 265 only),
+  `src/components/pack-sheet.tsx`, `src/components/sell-pack-sheet.tsx` (the CountStepper lines `:6` and `:214` only),
+  `src/lib/start-rules.ts` (line 53 only), `tests/phone-whatsapp.test.ts` (the test at `:33-40` only); catalogues
+  `i18n/en/coach/records.json`, `home.json`, `frame.json`, `booking.json`, `money.json`, `settings.json`,
+  `exercises.json`, `programs.json`, `calendar.json`; `docs/worldwide/english-changes/m2b.json`,
+  `docs/worldwide/reports/m2b.md`.
+- **Does.**
+  - **C3's archive question quotes the owners' keys.** `coach.records.archive.message` quotes the Clients tab, its
+    Archived section and the Who owes you page through C3's own keys `coach.records.quote.clients`, `.archived` and
+    `.whoOwesYou`, because those labels were literals at the train base. The owners' keys now exist
+    (`coach.clients.tab.title` "Clients"; the Archived heading in `coach/clients.json` at `:44,70`;
+    `coach.money.owed.title` / `coach.frame.title.owed` "Who owes you"). Make each a `{@…}` reference to the owner's
+    key, with no English change, and remove the three `quote.*` keys (C3).
+  - **`daysLabel`'s separator.** `lib/plans.ts` `daysLabel` (`:47-54`, `.join(' · ')`) joins the short weekday names
+    with a hand-written ' · ', which a language cannot change. Join with the language's list formatter (`listText`, or
+    an `Intl.ListFormat` 'narrow' unit list), or add a separator key in `coach/records.json`, as C6 did with
+    `coach.programs.dayList.separator` (rule 4: C3's own key). English stays the same (C3's review).
+  - **The repeat line.** `client-overview.tsx:921` uses `coach.records.next.repeat` "Every {start, date, weekday} at
+    {time}" with `time: time24(start)`. The weekday is not a code, and the time is a 24-hour string rather than the
+    person's hour cycle. Use `repeatLabel(isoWeekday, 'HH:MM')` from `lib/repeat-rules.ts` (or `hoursTime` and a weekday
+    code), and list any English change in `m2b.json` (C4).
+  - **`owedLine()`.** `client-overview.tsx` (`:45`, `:285`) still calls `owedWords(itemCount(row.owed_count),
+    row.owed_since, row.owed_other)`. Switch it to `owedLine()` from `lib/paid.ts` (C5).
+  - **The clash sentence, C2's side.** The request sheet (`components/request-sheet.tsx:164`) renders
+    `t('coach.home.sheet.clash', { what: named|unknown, name: clashName ?? '', start })` with a name string from the
+    opener. It has no untitled branch and does not use `sessionWho`/`ownName`, so "You have Session at …" can still
+    show. Make the message take `person: sessionWho(clash)` and `name: ownName(clash)` (both exported by
+    `lib/sessions.ts`) and select on `person`, with an untitled branch (DESIGN 1.9), in `home.json` (C4, C4's review).
+  - **The clash sentence, the calendar.** The calendar's opener (`(tabs)/calendar.tsx:381`) passes `clashName={clashWith
+    ? sessionName(clashWith) : null}`, which is the word "Session" for time with no client and no title. Pass the
+    clash's `sessionWho` / `ownName` to the new request-sheet prop instead (C4, C4's review).
+  - **Home's two "Session"s.** In `(tabs)/index.tsx`, `clashName()` at `:556-564` and `:959` passes `sessionName()` to
+    the request sheet; pass `sessionWho`/`ownName` instead. The Up next label (`:995-1008`, `coach.home.upNext.spoken`)
+    takes `name` from `sessionName(session)`; give it the person select with an untitled branch (C4).
+  - **`upNext.spoken`'s references.** `i18n/en/coach/home.json:310` `upNext.spoken` types "Now", "Up next" and "Video
+    call" again. Use `{@coach.home.upNext.now}`, `{@coach.home.upNext.upNext}` and `{@coach.home.upNext.videoCall}`
+    inside the selects (DESIGN 1.3); English stays the same (C2's review).
+  - **`tab.homeWaiting`'s reference.** `i18n/en/coach/frame.json:213` `tab.homeWaiting` types the Home tab label again.
+    Change it to "{@coach.frame.tab.home}, {count, plural, one {# request} other {# requests}} waiting" (DESIGN 1.3)
+    (C2's review).
+  - **`notYet()`.** `components/subscribe-view.tsx:118` throws `new Error(NOT_YET)` (import at `:27`), so that message
+    stays English in every language. Throw `new Error(notYet())` from `'@/lib/rpc'` (C2, C1, f3e13a7).
+  - **`NOT_YET` goes.** Then remove the `NOT_YET` export, its English and its `i18n-ignore` comment from
+    `lib/rpc.ts:19-22`. The literals baseline entry for `rpc.ts` (`no-literal-text` 1) drops in pass 2 of the merge step
+    (C2, f3e13a7).
+  - **ProfileWait, C4's caller.** `settings/booking.tsx:90` passes `what={t('coach.booking.waitWhat')}` ("Your booking
+    settings") into `coach.settings.wait.failed` '{what} couldn’t be loaded.', a sentence assembled from pieces (DESIGN
+    1.2/1.9). Pass `message={t('coach.booking.loadFailed')}`, which already holds the whole sentence, and delete
+    `coach.booking.waitWhat` (`booking.json:45`) (C4, C7, C5, f3e13a7).
+  - **ProfileWait, C5's caller.** `settings/prices.tsx:50` passes `what={t('coach.money.prices.waitWhat')}`. Pass
+    `message={t(<a new whole-sentence key in money.json>)}` and delete `coach.money.prices.waitWhat` (`money.json:1197`)
+    (C7, C5).
+  - **ProfileWait's `what` goes.** After both callers pass `message`, remove ProfileWait's `what` prop
+    (`settings-parts.tsx:110-138`) and the key `coach.settings.wait.failed` (`i18n/en/coach/settings.json:364`) (C7).
+  - **`PRICE_LABEL`.** `PRICE_LABEL` ('$50', `lib/access.ts:14`) is exported only for C7's `settings-parts.tsx` (`:24`,
+    `:85`, passed into `coach.settings.plan.subscribed`). Write the price as `formatMoney(PRICE_CENTS, PRICE_CURRENCY)`,
+    as C1's plan card does, remove `PRICE_LABEL`, and list any English change in `m2b.json` (C1's review).
+  - **`PAY_METHODS` goes.** Remove it from `lib/paid.ts` (`:23`). It was kept only for C4's `sessions/[id].tsx`, and
+    nothing reads it now (C5).
+  - **`money-words.test.ts` tests the real functions.** `apps/coach/tests/money-words.test.ts` re-implements `payCode`,
+    `personOf`, `yearOf` and `owedLine` locally (`:12-24`) instead of calling `lib/paid.ts`, so the real `owedLine` and
+    the `owedWords`/`itemCount` path (which relies on the module-level `counted` Map in `paid.ts:149-158`) go untested.
+    Test the real functions (mock `lib/rpc`/supabase, or move the pure helpers into an importable file). Add a case
+    `owedWords(itemCount(n), since, other) === owedLine(n, since, other)`, including n=0 with other=true (C5's review).
+  - **"Play demo video".** C5's `exercises/new.tsx` (`:209-214`) passes `label={t('coach.exercises.form.video')}` to
+    WorkoutVideo without `spoken`, so the screen reader says "Play Demo video" (base: "Play demo video"). Pass
+    `spoken={t(<a new key in coach/exercises.json saying "Play demo video">)}`, and list in `m2b.json` the change back
+    to the base's English (C6).
+  - **`LIBRARY_COLUMNS` goes.** `exercises/index.tsx:31`'s fallback is redundant now that `EXERCISE_COLUMNS`
+    (`lib/workouts.ts:83`) has `key`. Remove it (C5).
+  - **The library search.** `exercises/index.tsx:108` matches with `searchMatches` on the shown name only, so a built-in
+    exercise is no longer found by its stored English name in another language. Match the shown name, the muscle group's
+    word and, for keyed rows, the stored English name, each with `searchMatches`. `docs/worldwide/reports/c5.md:42`
+    (corrected in pass 1) describes what C5 shipped; the report records the new behaviour (C5's review).
+  - **One set of muscle and equipment names.** C5's `coach.exercises.muscle.*` and `coach.exercises.equipment.*` (from
+    `exercises.json:2`) have the same English as C6's `coach.programs.muscle.*` and `coach.programs.equipment.*` (from
+    `programs.json:103`). C6's keys are the source, because `MUSCLE_GROUPS` and `EQUIPMENT` (`lib/workouts.ts:8,38`)
+    already read them: make each of C5's keys a `{@coach.programs.muscle.*}` or `{@coach.programs.equipment.*}`
+    reference, so each name is translated once. No English change (C5's report, For the conductor 3).
+  - **CountStepper goes.** C5's `CountStepper` (`components/pack-sheet.tsx:45`, drawn at `:245` and by
+    `components/sell-pack-sheet.tsx:214`, imported at `:6`) does what C6's `Stepper` (`components/stepper.tsx`) does.
+    Draw C6's Stepper in both places, with each sheet's own whole messages for its labels, remove the `CountStepper`
+    export, and list any English change in `m2b.json` (C5's report, For the conductor 2).
+  - **A program copy's name.** `lib/programs.ts:76-78` `duplicateProgram()` calls `copy_program` with no `p_name`, so
+    the database names the copy in English ("<name> (copy)", `20261010120000_round2.sql:1110`; `copy_program(p_program
+    uuid, p_name text default null)`, `:1084`). Give `duplicateProgram(program, name)` the name, and have its one
+    caller, `programs/[id].tsx:265`, pass `t.plain('coach.programs.copyName', { name: <the program's name as shown> })`,
+    with a new key `coach.programs.copyName` "{name} (copy)" in `programs.json` and a note, so the app never uses the
+    database's English fallback. A trainer's copy is the trainer's own content, saved as typed (DESIGN 7.7). A workout
+    copy needs nothing: `copy_workout` keeps the workout's own name when `p_name` is empty (`round2.sql:837`). English
+    stays the same; the comment at `:74-75` follows (C6's report, For the conductor 3).
+  - **The self-comparing test goes.** `tests/phone-whatsapp.test.ts:33-40` ('whatsappNumber gives waNumber’s digits for
+    South African numbers') compares `waNumber` with `whatsappNumber`, and `waNumber` (`lib/whatsapp.ts:57-59`) now only
+    returns `whatsappNumber`'s answer. Remove that test, and only that (C1's report, For the conductor 6).
+  - **The earnings placeholder's own key.** `earnings.tsx:286`: the loading placeholder's `accessibilityLabel` uses
+    `t('shared.blocks.loading')`, another owner's key (rule 4). Add `coach.money.earnings.loading` ("Loading", with a
+    note and fit) to `money.json` and use it. Keep `testID="loading"` (C5's review).
+  - **`earnings.counts`' done count.** `money.json` `earnings.counts` (`:949`): "{noShows, plural, =0 {{done, number}
+    done} ...}". The done count has no plural of its own; make it one (one/other for '# done'). English stays the same
+    (C5's review).
+  - **`prices.fill.body`'s days.** `money.json` `prices.fill.body` (`:1229`) has "from the last {days, number} days".
+    Make `days` a plural, as `client.paidRecently` (`:324`) words the same kind of count (C5's review).
+  - **`PLAIN_REPS`.** `lib/workouts.ts` `PLAIN_REPS` (`:140`) takes plain reps up to 4 digits in both groups
+    (`(0|[1-9]\d{0,3})` before and after the dash), so 1000-9999 go into `{repsCount, number}` or `{repsTo, number}` and
+    show grouped ("3 × 1000" becomes "3 × 1,000"). Cap both groups at 3 digits, `\d{0,3}` → `\d{0,2}`, to match
+    `plannedReps`, which returns null above 1000 (C6's review).
+  - **The reps word as a plural.** `i18n/en/coach/programs.json` `workout.line` (`:73`), `workout.itemSpoken` and
+    `templateLine.exercise` (~`:1076`, ~`:1119`): the word after the reps is `{repsUnit, select, rep { rep} reps { reps}
+    other {}}`, a select on the typed word rather than a plural on the reps number, so ru/pl/ar cannot word "5 reps"/"2
+    reps". Put the plural in the English on `repsCount`/`repsTo` (e.g. `{reps, select, number {{repsCount, plural, one
+    {rep} other {reps}}} other {{repsTo, plural, ...}}}`), keeping 'rep' as typed only where English must stay byte for
+    byte, and list any English change. At the least, the note must say that translators may nest a plural on `repsCount`
+    or `repsTo` (C6's review).
+  - **`name` arguments in `calendar.json`.** Arguments that take a session's own name (`ownName()`) are declared "text",
+    so they miss DESIGN 1.9's gender-free translator note for "name": `row.spoken` {name} (~`:110`),
+    `toMark.doneSpoken`/`noShowSpoken`/`openSpoken` {name} (`:147,153,159`), `reminder.title` {name} (~`:241`),
+    `names.andMore` {first}/{second} (`:219`) and `names.oneAndMore` {first} (`:225`). Declare them "name", as
+    `form.overlap` and `form.clash.row` do. Rendered English is unchanged (C4's review).
+  - **The invite preview's language.** `components/invite-sheet.tsx:295`: the preview `<Text
+    testID="invite-message">{preview}</Text>` shows text in the message language (`words.locale`) with no language mark
+    and no direction (DESIGN 2.2). Give the preview Text `{...langProps(words.locale)}` and the message's direction from
+    `words.dir`. Only the preview takes the mark's direction, not the sheet (keepDir note) (C1's review).
+  - **The font stack.** `constants/theme.ts:243` `const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif'` gives one `voltrix/no-literal-text` eslint warning, and `literals --file` gives 1. It is outside
+    C7's lines 10-59 and the rest of the file has no Train 2 or 3 owner. Add `// i18n-ignore: a font stack, not
+    language` above `:243`, and only that line (C7, C7's review).
+  - **The profile copy's storage prefix.** `lib/start-rules.ts:53` `export const PROFILE_COPY_PREFIX =
+    'voltrix.profile.'` is a storage key prefix, not language, and gives one `voltrix/no-literal-text` warning; the file
+    has no Train 2 or 3 owner. Add `// i18n-ignore: a storage key prefix, not language` above `:53`, and only that line
+    (the merged tree's lint).
+  - **`rangeText`.** Export `rangeText` from coach `lib/hours.ts` (private at `hours.ts:39`), and have
+    `settings/booking.tsx` draw one stretch of hours with it instead of `dayHours([range], day)`. `lib/hours.ts` is the
+    conductor's, lent for the export line only (C4).
+  - `docs/worldwide/english-changes/m2b.json`: "Play Demo video" → "Play demo video", and any change the repeat line,
+    the price, the pack sheet's Stepper, the `PLAIN_REPS` cap or the reps plural makes. `docs/worldwide/reports/m2b.md`.
+- **Not.** Anything else: no `e2e/` file, no `src/i18n/**`, no other line of `lib/hours.ts`, `theme.ts`,
+  `lib/programs.ts` or `tests/phone-whatsapp.test.ts`, `components/ui.tsx` and `sheet.tsx` (Train 4), none of M2a's or
+  M2c's lines.
+- **Size.** 33 items in 34 files; most are a few lines. The clash and Up next sentences (three files and `home.json`),
+  `money-words.test.ts` and the reps plural are the largest.
+- **Checks.** In both apps `npm run i18n`, `npx tsc --noEmit`, `npx expo lint` (0 errors), `npm test`; `node
+  i18n/tools/check.mjs` (and `--twins`); `node i18n/tools/literals.mjs --check` (the `rpc.ts` and `theme.ts` counts
+  lower); `node e2e/run.mjs sweep --screens 'records*'`, then `'home*'`, `'calendar*'`, `'settings*'`, `'money*'`,
+  `'programs*'` and `'start*'`, each in `en`, `en-XA` and `ar-XB`; `node e2e/run.mjs english --id m2b --base <the commit
+  M2b starts from>` (only the changes listed in `m2b.json`); `node scripts/worldwide-gate.mjs --strict --workers 2`.
+- **Push.** `git push origin worldwide-m2b`.
+
+#### M2c. Train 2 merge follow-ups: format core, peek runtime and pseudo tool, with their callers
+
+Added at the Train 2 merge, like M2a. It starts from the same commit (<the commit that adds this section>), runs beside
+M2a and M2b, and is merged with them before pass 2 of the merge step. Line numbers are those of that commit. The core,
+the runtime and the pseudo tool are the conductor's, lent for these items.
+
+- **Goal.** The format core has a `day` unit and a `sign` option on units, so "1 day" and signed changes are formatted
+  without catalogue plurals or text surgery. A peek bundle has `plain()` and formats its values in its own language.
+  `ar-XB` holds a plural branch to the message's max. `cldr.mjs` refuses an English pack without `languageNames`.
+- **Read.** `TRAINS.md` (Train 2); `docs/worldwide/reports/{c1,c3,c4,c7,o1}.md` ("For the conductor"); DESIGN 1.7, 6.4;
+  `formats.md` 3.7; `i18n/core/types.ts`, `i18n/core/format/`, `i18n/tools/cldr.mjs`, `i18n/tools/pseudo.mjs`,
+  `apps/*/src/i18n/runtime.ts`.
+- **Owns.** Only the lines each item needs: `i18n/core/types.ts`, `i18n/core/format/**`, `i18n/core/index.ts`;
+  `i18n/tools/cldr.mjs`, `i18n/tools/pseudo.mjs`; `i18n/data/cldr/*.json` and `i18n/data/coverage.json` (only the unit
+  keys `cldr.mjs` regenerates); `i18n/tests/**` (new cases only); both apps' `src/i18n/runtime.ts` and
+  `src/lib/format.ts` (twins); coach `src/lib/reminders.ts`, `src/lib/progress.ts`, `tests/records-change.test.ts`,
+  `src/lib/whatsapp.ts`, `tests/whatsapp-*.test.ts` (new or changed cases for `peek.plain`);
+  `docs/worldwide/english-changes/m2c.json`, `docs/worldwide/reports/m2c.md`.
+- **Does.**
+  - **A `day` unit.** Add `'day'` to `UnitId` (`i18n/core/types.ts:11-13`, which lists hour, minute and second but no
+    day; the generated copies are `apps/*/src/i18n/generated/core/types.ts`) and to `fmt().unit`, with CLDR's
+    duration-day patterns from `i18n/tools/cldr.mjs`. Then `unitText(n, 'day')` gives "1 day"/"23 days" instead of "23
+    day" with no plural. C3's `stat.day`/`stat.week` and C7's `coach.social.ago.days` stay catalogue messages (kept
+    differences; there is no week unit) (C3, C4, C7, f3e13a7).
+  - **`leadLabel` says "1 day".** With the day unit, `leadLabel` (`lib/reminders.ts:43-46`) returns
+    `unitText(minutes/1440, 'day', 'long')` for whole days, so a lead of 1,440 minutes says "1 day" again instead of "24
+    hours". It shows on Settings › Notifications' reminder chips (`REMINDER_OPTIONS`/`leadLabel` in
+    `settings-parts.tsx`) and in reminder text. List the change back ("24 hours" → "1 day") in `m2c.json`. In pass 2 of
+    the merge step the conductor drops `c4.json`'s 22 screen entries and its no-key entry together with `m2c.json`'s
+    counterparts, as the English then equals the train base's (C4, C7).
+  - **A `sign` option on units.** Add `sign` to `fmt().unit` in the format core. `types.ts:48` declares `unit(n, unit,
+    width?)` with no opts, while `number()` and `money()` already take `sign?: Sign`. A signed change with its unit
+    ('−1.8 kg', '+0 cm') can then be formatted without text surgery (`formats.md` 3.7) (C3, C3's review).
+  - **`signedUnit()` on it.** `signedUnit()` in `lib/progress.ts` (`:263-268`) builds the signed change by replacing
+    `fmt().number(size)` inside `unitText(size)` with `signedNumber(value, decimals, 'always')`. Call `unit` with the
+    sign option and drop the `.replace()`. Adjust `tests/records-change.test.ts` and keep its en-US, de-DE, fr-FR,
+    ar-EG, hi-IN and ja-JP cases (C3, C3's review).
+  - **`Peek.plain()`.** Add `plain()` to Peek in `src/i18n/runtime.ts`, both apps (the type at `:323`, `peekOf` at
+    `:331`, which hold only `locale`, `dir` and `t`), doing what `t.plain` does: no isolation marks, and LRM around
+    left-to-right values in a right-to-left language (C1, C1's review).
+  - **`whatsapp.ts` on it.** Then `lib/whatsapp.ts` `plainText()` (`:117`, used at `:191`), which copies `t.plain` by
+    hand, is replaced by `words.plain(...)` and deleted; cases in `tests/whatsapp-*.test.ts` (C1, C1's review).
+  - **Peek bundles' own formatters.** `peek()` (`runtime.ts:339-365`, both apps) builds each peek I18n with
+    `active.formatters`, the app language's formatters (and reuses them for 'en', `:344`), not the peek language's. Give
+    each peek bundle its own formatters. C1's WhatsApp invite in another language then formats its values in that
+    language (C1, f3e13a7).
+  - **`ar-XB` plural prefix and max.** `arParts` in `i18n/tools/pseudo.mjs` (`:107-135`) prefixes every plural branch
+    with its Arabic category ("[many] ", 7 graphemes) and does not hold the result to the message's max, while `en-XA`
+    fills to exactly max. A message at its max in a fixed-width place fails the `ar-XB` layout check for the prefix
+    alone at two digits or more. The case seen is the stat strip's `coach.records.stat.day` / `stat.week` (max 12):
+    "[many] 23 days" is 130 px in 128 px at 360 px, on `records-client-paused`, `records-client-more-paused` and
+    `records-client-unpause`. Make `arParts` honour max as `en-XA` does (clip the branch, or a one-letter marker when
+    max is set). C3's fixture workaround (fffd440, Mpho's check-in nine days back) can stay (C3).
+  - **`languageNames` guarded.** O1's translation form takes its language list from `en.format.languageNames` (CLDR
+    English names, made by `i18n/tools/cldr.mjs:767`). If pruning ever drops it from the English pack, the list is
+    empty. Make `cldr.mjs` fail if `languageNames` is missing from the English pack, and add a test under `i18n/tests/`
+    (O1).
+  - `docs/worldwide/english-changes/m2c.json`: "24 hours" → "1 day", and any change the peek formatters make.
+    `docs/worldwide/reports/m2c.md`.
+- **Not.** Anything else: no catalogue, no other app file (`settings-parts.tsx` is M2b's), `components/ui.tsx` (Train
+  4), no `e2e/` file, none of M2a's or M2b's lines.
+- **Size.** 9 items in about 17 files, besides the regenerated CLDR data; the day unit and the sign option touch the
+  core, its CLDR data and both apps' `lib/format.ts`.
+- **Checks.** In both apps `npm run i18n`, `npx tsc --noEmit`, `npx expo lint` (0 errors), `npm test`; `node --test
+  i18n/tests` and the core's own tests; `node i18n/tools/check.mjs` (and `--twins`: `runtime.ts` and `format.ts` stay
+  identical in both apps); `node i18n/tools/literals.mjs --check`; `node e2e/run.mjs sweep --screens 'records*'`, then
+  `'settings*'`, `'notify*'` and `'start*'`, each in `en`, `en-XA` and `ar-XB`, and the train sweep in `ar-XB` (the
+  pseudo change touches every `ar-XB` screen); `node e2e/run.mjs english --id m2c --base <the commit M2c starts from>`
+  (only "24 hours" → "1 day" and any listed change); `node scripts/worldwide-gate.mjs --strict --workers 2`.
+- **Push.** `git push origin worldwide-m2c`.
+
 ## Train 3. Client screens (parallel: K1 to K5)
 
 Client-only files and client copies of files that differ between the apps. Area numbers are those of

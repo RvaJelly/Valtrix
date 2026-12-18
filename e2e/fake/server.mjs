@@ -410,7 +410,14 @@ export async function attach(context, fake, { origin = FAKE_ORIGIN } = {}) {
     (u) => u.host === host && u.protocol === 'http:',
     async (route) => {
       const req = route.request();
-      if (fake.hooks.abort?.(req.method(), new URL(req.url()).pathname)) {
+      // abort(method, path, body): body is the request's JSON (an RPC's arguments), or null.
+      let sent = null;
+      try {
+        sent = req.postDataJSON();
+      } catch {
+        sent = null;
+      }
+      if (fake.hooks.abort?.(req.method(), new URL(req.url()).pathname, sent)) {
         fake.requests.push({ method: req.method(), path: new URL(req.url()).pathname, status: 'aborted' });
         await route.abort('failed').catch(() => {});
         return;

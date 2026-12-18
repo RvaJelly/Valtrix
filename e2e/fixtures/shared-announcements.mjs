@@ -340,6 +340,55 @@ export const olderDatabase = {
   expectConsole: [/status of 404/],
 };
 
+// The translations of a message, which the editor reads (p_translations null) and saves with the message
+// (owner_save_announcement_translations, 20261203130000_release_c_announcements.sql).
+const TRANSLATIONS = '/rest/v1/rpc/owner_save_announcement_translations';
+
+// No connection when the editor reads a message's translations: "Couldn't load the translations" and Try again.
+export const translationsUnreachable = {
+  abort: (method, path) => method === 'POST' && path === TRANSLATIONS,
+  expectConsole: [/Failed to load resource: net::ERR_FAILED/],
+};
+
+// A database from before this release has no owner_save_announcement_translations: PostgREST answers 404 with
+// PGRST202, and the editor says translations need the latest database.
+export const translationsMissing = {
+  rpc(fn) {
+    if (fn === 'owner_save_announcement_translations') {
+      throw new Refusal(404, {
+        code: 'PGRST202',
+        message: 'Could not find the function public.owner_save_announcement_translations(p_id, p_translations) in the schema cache',
+        details: null,
+        hint: null,
+      });
+    }
+  },
+  expectConsole: [/status of 404/],
+};
+
+// The message itself is saved (owner_save_announcement answers its id, 20261015090000_owner_centre.sql), then the
+// connection drops before its translations are: "The message is saved, but not its translations." The reading of
+// the translations (p_translations null) goes through.
+export const translationsNotSaved = {
+  rpc(fn, args) {
+    if (fn === 'owner_save_announcement') throw new Refusal(200, { id: args.p_id ?? ids.groups });
+  },
+  abort: (method, path, body) => method === 'POST' && path === TRANSLATIONS && body?.p_translations != null,
+  expectConsole: [/Failed to load resource: net::ERR_FAILED/],
+};
+
+// Two hooks for one state: each answers what it answers (an rpc hook that throws answers the call).
+function both(a, b) {
+  return {
+    rpc: (...args) => {
+      a.rpc?.(...args);
+      b.rpc?.(...args);
+    },
+    abort: (...args) => Boolean(a.abort?.(...args) || b.abort?.(...args)),
+    expectConsole: [...(a.expectConsole ?? []), ...(b.expectConsole ?? [])],
+  };
+}
+
 async function complain(page, message) {
   await page.evaluate((m) => console.error(m), message);
 }
@@ -425,6 +474,37 @@ export function announcementStates(app) {
         await click(p, 'announcement-new');
         await click(p, 'announcement-translation-add');
         await click(p, 'translation-language');
+      }),
+    },
+    // A live message opened with no connection for its translations: "Couldn't load the translations" and Try again.
+    {
+      name: 'announcements-owner-translations-failed',
+      ...owner,
+      hooks: both(ownerHooks, translationsUnreachable),
+      act: open(async (p) => {
+        await click(p, `announcement-${live}`);
+        await expect(p, 'announcement-translations-retry');
+      }),
+    },
+    // A live message opened on a database from before this release: translations need the latest database.
+    {
+      name: 'announcements-owner-translations-older',
+      ...owner,
+      hooks: both(ownerHooks, translationsMissing),
+      act: open((p) => click(p, `announcement-${live}`)),
+    },
+    // A translation removed and the message saved: the message is, but the connection drops before its translations
+    // are, so the sheet stays open and says so.
+    {
+      name: 'announcements-owner-translations-unsaved',
+      ...owner,
+      hooks: both(ownerHooks, translationsNotSaved),
+      act: open(async (p) => {
+        await click(p, `announcement-${live}`);
+        await click(p, 'announcement-translation-ar');
+        await click(p, 'translation-remove');
+        await click(p, 'announcement-save');
+        await expect(p, 'announcement-error');
       }),
     },
   ];

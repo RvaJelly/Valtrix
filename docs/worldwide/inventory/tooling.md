@@ -671,3 +671,7 @@ Chevron and arrow icon names (`chevron-forward`, `chevron-back`, `arrow-forward`
 Horizontal lists: both apps `components/chips.tsx:111` and `components/stories-row.tsx:35`; coach
 `components/session-form.tsx:969`; client `app/(app)/(tabs)/index.tsx:894` and `components/day-strip.tsx:108`.
 Vertical paging: `app/(app)/(tabs)/reels.tsx:213` (coach), `:226` (client).
+
+No-break spaces in the accessibility tree: Playwright's accessibility tree writes a no-break space (U+00A0) as a plain
+space, so a package whose change puts a no-break space where the base had a plain one must make sure its
+english-changes entry never matches a tree line, and list the tree line whole.

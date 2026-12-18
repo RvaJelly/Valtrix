@@ -24,7 +24,7 @@ import { useAuth } from '@/lib/auth';
 import { NO_MORE_FREE_DAYS, plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
 import { formatMoney } from '@/lib/money';
-import { NOT_YET } from '@/lib/rpc';
+import { notYet } from '@/lib/rpc';
 
 const BENEFITS: { icon: IconName; text: Key }[] = [
   { icon: 'people-outline', text: 'coach.start.plan.benefits.clients' },
@@ -115,7 +115,7 @@ export function SubscribeView({ mode, daysLeft, name, trialEndsAt, standalone, o
     setError(null);
     setBusy(true);
     try {
-      if (!(await startTrial())) throw new Error(NOT_YET);
+      if (!(await startTrial())) throw new Error(notYet());
       await refreshProfile();
     } catch (e) {
       // More free days a store build can't offer, by the refusal's key: how to reach Voltrix goes with it.

@@ -1194,10 +1194,10 @@
     },
     "fit": "row"
   },
-  "prices.waitWhat": {
-    "text": "Your prices",
-    "note": "Start of the sentence “Your prices couldn’t be loaded.”, which the settings page puts together while it can’t check the account.",
-    "fit": "row"
+  "prices.loadFailed": {
+    "text": "Your prices couldn’t be loaded.",
+    "note": "On Settings › Prices when the trainer’s account, which the page waits for, couldn’t be loaded. With a Try again button.",
+    "fit": "body"
   },
   "prices.change.title": {
     "text": "Change to {currency}?",

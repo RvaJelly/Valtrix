@@ -16,11 +16,8 @@ export async function callRpc<T>(name: string, args?: Record<string, unknown>): 
   return { data: data as T, missing: false };
 }
 
-// The English of this stays as it is (subscribe-view.tsx throws it; rule 6): notYet() is the same sentence in the
-// person's language, which rpcOrThrow throws.
-// i18n-ignore: English kept for the file that throws it (rule 6); notYet() and rpcOrThrow throw the translation
-export const NOT_YET = 'That isn’t ready yet. Try again later.';
-
+// "That isn’t ready yet. Try again later." in the person's language: what a screen says when the database doesn't
+// have a function it can't do without (rpcOrThrow, and the trial's start in subscribe-view.tsx).
 export function notYet(): string {
   return t('coach.frame.notYet');
 }

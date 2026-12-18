@@ -87,7 +87,7 @@ export default function OnlineBooking() {
   if (profileStatus !== 'fresh')
     return (
       <SettingsPage>
-        <ProfileWait what={t('coach.booking.waitWhat')} />
+        <ProfileWait message={t('coach.booking.loadFailed')} />
       </SettingsPage>
     );
   return <BookingForm />;

@@ -677,7 +677,7 @@ export default function ChatScreen() {
 // While the first messages load: a few quiet bubble shapes on both sides, no spinner.
 function LoadingBubbles() {
   return (
-    <View style={styles.loading} accessible accessibilityLabel={t('shared.chat.chat.loading')}>
+    <View style={styles.loading} accessible accessibilityLabel={t('shared.chat.chat.loading')} testID="loading">
       <Skeleton width="55%" height={40} radius={18} style={{ alignSelf: 'flex-start' }} />
       <Skeleton width="40%" height={40} radius={18} style={{ alignSelf: 'flex-end' }} />
       <Skeleton width="62%" height={60} radius={18} style={{ alignSelf: 'flex-start' }} />

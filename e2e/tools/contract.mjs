@@ -1388,6 +1388,8 @@ export const RPC_CALLS = {
   copy_program: [call('thandi', (f) => ({ p_program: f.ids.program, p_name: 'Strong in 4 weeks (copy)' }))],
   copy_workout: [call('thandi', (f) => ({ p_workout: f.ids.workoutA, p_name: 'Full body A (copy)' }))],
   current_announcements: [call('thandi', { p_app: 'coach' }), call('sipho', { p_app: 'client' })],
+  // shared-announcements.mjs's contract adds its people in isiZulu and Arabic, with its rows.
+  current_announcements_v2: [call('thandi', { p_app: 'coach' }), call('sipho', { p_app: 'client' })],
   current_terms_version: [call(null), call('thandi')],
   decline_trainer_invite: [call('kagiso', client('linkPieter'))],
   delete_my_account: [call('nomsa')],
@@ -1508,7 +1510,13 @@ export const RPC_CALLS = {
     call('thandi', (f) => ({ p_call: f.fixtures['call-ringing'].call, p_action: 'decline' }), { with: 'call-ringing' }),
     call('sipho', (f) => ({ p_call: f.fixtures['call-ringing'].call, p_action: 'cancel' }), { with: 'call-ringing' }),
   ],
-  use_voltrix_template: [call('thandi', (f) => ({ p_template: f.ids.template, p_name: 'Beginner full body' }))],
+  use_voltrix_template: [
+    call('thandi', (f) => ({ p_template: f.ids.template, p_name: 'Beginner full body' })),
+    // A workout template (coach-programs.mjs's First session, a row the database accepts): its workout, in one of the
+    // trainer's programs or in the library.
+    call('thandi', { p_template: 'c0a70000-0000-4000-8000-000000000504', p_program: 'c0a70000-0000-4000-8000-000000000102' }, { with: 'coach-programs' }),
+    call('thandi', { p_template: 'c0a70000-0000-4000-8000-000000000504', p_name: 'Core finisher' }, { with: 'coach-programs' }),
+  ],
   verified_trainers: [call('kagiso')],
   withdraw_booking: [call('sipho', { p_request: NONE })],
   withdraw_request: [call('kagiso', { p_request: NONE })],
@@ -1544,7 +1552,6 @@ const answer = (fn, as, difference, why, more = {}) => ({ fn, as, ...more, diffe
 const NO_EXERCISES = 'the database refuses with 23503 (insert or update on table "workout_exercises" violates foreign key constraint "workout_exercises_exercise_id_fkey")';
 
 const WHY = {
-  bookedBy: 'sessions.booked_by is the uuid of the person who booked in Voltrix (20261011120000_round3.sql:305); base.mjs and the booking handlers write "trainer" or "client"',
   cancelledBy: 'sessions.cancelled_by is the uuid of the person who cancelled; base.mjs writes "client"',
   exercises: "exercises.video_path is null or a path in the trainer's own folder (exercises_video_path_check); base.mjs writes '' for every exercise",
   templates: "voltrix_templates.equipment is 'gym' or 'home'; base.mjs writes 'dumbbells' and 'none'",
@@ -1552,14 +1559,7 @@ const WHY = {
 };
 
 export const KNOWN = [
-  seedValue('sessions', 201, NOT_A_UUID('booked_by', 'trainer'), WHY.bookedBy),
-  seedValue('sessions', 202, NOT_A_UUID('booked_by', 'client'), WHY.bookedBy),
-  seedValue('sessions', 203, NOT_A_UUID('booked_by', 'trainer'), WHY.bookedBy),
-  seedValue('sessions', 204, NOT_A_UUID('booked_by', 'trainer'), WHY.bookedBy),
-  seedValue('sessions', 205, NOT_A_UUID('booked_by', 'client'), WHY.bookedBy),
   seedValue('sessions', 205, NOT_A_UUID('cancelled_by', 'client'), WHY.cancelledBy),
-  seedValue('sessions', 206, NOT_A_UUID('booked_by', 'trainer'), WHY.bookedBy),
-  seedValue('sessions', 207, NOT_A_UUID('booked_by', 'trainer'), WHY.bookedBy),
   seedValue('exercises', 401, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),
   seedValue('exercises', 402, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),
   seedValue('exercises', 403, refusedBy('exercises', 'exercises_video_path_check'), WHY.exercises),

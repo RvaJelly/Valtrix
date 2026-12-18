@@ -224,6 +224,21 @@ function appStatus(ctx, c) {
   return 'not_on_app';
 }
 
+// ---------- Announcements ----------
+
+// The owner's announcements live now for an app (audience the app's or 'everyone', owner_centre.sql:1531), not
+// stopped, newest start first, three at most; none for someone signed out.
+function liveAnnouncements(ctx, app) {
+  if (!ctx.uid) return [];
+  const now = ms(ctx.now);
+  return sortBy(
+    rows(ctx, 'private.announcements').filter(
+      (a) => (a.audience === app || a.audience === 'everyone') && !a.stopped_at && ms(a.starts_at) <= now && ms(a.ends_at) > now,
+    ),
+    desc((a) => ms(a.starts_at)),
+  ).slice(0, 3);
+}
+
 // Computed fields, which PostgREST serves as columns of a table's rows (fake/server.mjs `computed`).
 // public.app_status(public.clients) (round2.sql:485): the client's state on Voltrix, for the client's own trainer only
 // (`c.trainer_id = auth.uid()`; anyone else gets null).
@@ -691,16 +706,26 @@ export const rpc = {
     }
     return n;
   },
+  // owner_centre.sql:1548-1563: what this app shows now, newest first, three at most.
   current_announcements: ({ p_app }, ctx) =>
-    rows(ctx, 'private.announcements')
-      .filter(
-        (a) =>
-          (a.audience === 'both' || a.audience === p_app) &&
-          !a.stopped_at &&
-          (!a.starts_at || ms(a.starts_at) <= ms(ctx.now)) &&
-          (!a.ends_at || ms(a.ends_at) > ms(ctx.now)),
-      )
-      .map((a) => ({ id: a.id, title: a.title, body: a.body, starts_at: a.starts_at ?? null, ends_at: a.ends_at ?? null })),
+    liveAnnouncements(ctx, p_app).map((a) => ({ id: a.id, title: a.title, body: a.body, starts_at: ts(a.starts_at), ends_at: ts(a.ends_at) })),
+  // 20261203130000_release_c_announcements.sql:153-180: the same rows, each in the caller's language
+  // (profiles.locale) when the owner wrote a translation for exactly that language, else the English; locale is the
+  // language of the words ('en' for the English).
+  current_announcements_v2: ({ p_app }, ctx) => {
+    const locale = profileOf(ctx, ctx.uid)?.locale ?? null;
+    return liveAnnouncements(ctx, p_app).map((a) => {
+      const words = locale ? a.translations?.[locale] : undefined;
+      return {
+        id: a.id,
+        title: words?.title ?? a.title,
+        body: words?.body ?? a.body,
+        starts_at: ts(a.starts_at),
+        ends_at: ts(a.ends_at),
+        locale: words ? locale : 'en',
+      };
+    });
+  },
   my_chats: ({ p_as }, ctx) => {
     if (!ctx.uid) return [];
     const list = rows(ctx, 'clients').filter(
@@ -1246,7 +1271,7 @@ export const rpc = {
     if (!p_approve) return null;
     const s = ctx.db.withDefaults(
       'sessions',
-      { trainer_id: ctx.uid, client_id: q.client_id, starts_at: q.starts_at, duration_minutes: q.duration_minutes, booked_by: 'client' },
+      { trainer_id: ctx.uid, client_id: q.client_id, starts_at: q.starts_at, duration_minutes: q.duration_minutes, booked_by: q.user_id },
       ctx,
     );
     rows(ctx, 'sessions').push(s);
@@ -1318,9 +1343,22 @@ export const rpc = {
     }
     return copy.id;
   },
-  use_voltrix_template: ({ p_template, p_name }, ctx) => {
+  // round2.sql:1134-1198, without the exercises and slots: a program template makes the program (named as given, else
+  // as the template), answering its id; a workout template makes its workout, in p_program when given (one of the
+  // trainer's) or the library, named as given, else as the template's workout, answering the workout's id.
+  use_voltrix_template: ({ p_template, p_name = null, p_program = null }, ctx) => {
     const t = rows(ctx, 'voltrix_templates').find((x) => x.id === p_template);
-    const prog = ctx.db.withDefaults('programs', { trainer_id: ctx.uid, name: p_name ?? t?.name ?? 'Program', weeks: t?.weeks ?? 1 }, ctx);
+    if (!t) ctx.refuse('templateNoLongerAvailable');
+    const given = typeof p_name === 'string' && p_name.trim() !== '' ? p_name.trim().slice(0, 120) : null;
+    if (t.kind === 'workout') {
+      if (p_program && !rows(ctx, 'programs').some((r) => r.id === p_program && r.trainer_id === ctx.uid)) ctx.refuse('programNoLongerAvailable');
+      const first = t.body?.workouts?.[0]?.name;
+      const name = given ?? (typeof first === 'string' && first ? first.slice(0, 120) : t.name);
+      const made = ctx.db.withDefaults('workouts', { trainer_id: ctx.uid, name, program_id: p_program ?? null }, ctx);
+      rows(ctx, 'workouts').push(made);
+      return made.id;
+    }
+    const prog = ctx.db.withDefaults('programs', { trainer_id: ctx.uid, name: given ?? t.name, weeks: t.weeks, template_id: t.id }, ctx);
     rows(ctx, 'programs').push(prog);
     return prog.id;
   },
@@ -1371,7 +1409,7 @@ export const rpc = {
             price_cents: p_price_cents ?? null,
             currency: profileOf(ctx, ctx.uid)?.currency ?? null,
             series_id: series.id,
-            booked_by: 'trainer',
+            booked_by: null,
           },
           ctx,
         ),
@@ -1673,7 +1711,7 @@ export const rpc = {
     if (info.mode === 'instant') {
       const s = ctx.db.withDefaults(
         'sessions',
-        { trainer_id: p_trainer, client_id: info.client_id, starts_at: p_starts_at, duration_minutes: p_minutes, client_note: p_note ?? null, booked_by: 'client', location: info.location },
+        { trainer_id: p_trainer, client_id: info.client_id, starts_at: p_starts_at, duration_minutes: p_minutes, client_note: p_note ?? null, booked_by: ctx.uid, location: info.location },
         ctx,
       );
       rows(ctx, 'sessions').push(s);
@@ -1853,7 +1891,7 @@ function mySessions(ctx, { range_start, range_end }) {
       trainer_avatar: t?.avatar_url ?? null,
       trainer_id: s.trainer_id,
       repeats: Boolean(s.series_id),
-      booked_by_me: s.booked_by === 'client',
+      booked_by_me: s.booked_by === ctx.uid,
       cancelled_by_me: s.status === 'cancelled' && s.cancelled_by === 'client',
       on_pack: Boolean(s.pack_id),
       cancel_until: ts(ms(s.starts_at) - (rules?.cancel_minutes ?? 1440) * 60000),

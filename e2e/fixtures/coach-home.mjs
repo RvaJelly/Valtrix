@@ -145,7 +145,7 @@ const session = (sid, fields) => ({
   duration_minutes: 60,
   price_cents: 45000,
   currency: 'ZAR',
-  booked_by: 'trainer',
+  booked_by: null,
   ...fields,
 });
 

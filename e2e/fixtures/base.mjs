@@ -160,7 +160,8 @@ export const tables = {
       bio: 'Strength and conditioning for busy people. Small groups and one-on-one.',
       city: 'Johannesburg',
       years_experience: 6,
-      specialties: ['strength', 'weight_loss'],
+      // Stored as the app stores a picked one: its English name (`stored`, i18n/en/content/specialties.json; DESIGN 7.7).
+      specialties: ['Strength', 'Weight loss'],
       latitude: -26.15,
       longitude: 28.03,
     }),
@@ -170,7 +171,7 @@ export const tables = {
       bio: 'Powerlifting coach in Cape Town.',
       city: 'Cape Town',
       years_experience: 12,
-      specialties: ['strength'],
+      specialties: ['Strength'],
       latitude: -33.93,
       longitude: 18.42,
       session_price_cents: 52000,
@@ -263,6 +264,8 @@ export const tables = {
       last_user_id: ids.sipho,
     }),
   ],
+  // booked_by: the person who booked the session in Voltrix (a profile id), or null when the trainer booked it
+  // (20261011120000_round3.sql:296-305), as answer_booking and book_slot write it.
   sessions: [
     {
       id: ids.sessionToday,
@@ -274,7 +277,7 @@ export const tables = {
       status: 'scheduled',
       price_cents: 45000,
       currency: 'ZAR',
-      booked_by: 'trainer',
+      booked_by: null,
     },
     {
       id: ids.sessionTodayOnline,
@@ -286,7 +289,7 @@ export const tables = {
       status: 'scheduled',
       price_cents: 35000,
       currency: 'ZAR',
-      booked_by: 'client',
+      booked_by: ids.lerato,
     },
     {
       id: ids.sessionTomorrow,
@@ -298,7 +301,7 @@ export const tables = {
       status: 'scheduled',
       price_cents: 45000,
       currency: 'ZAR',
-      booked_by: 'trainer',
+      booked_by: null,
     },
     {
       id: ids.sessionLastWeek,
@@ -313,7 +316,7 @@ export const tables = {
       marked_at: at(9, '11:05'),
       paid_on: '2026-11-09',
       paid_method: 'eft',
-      booked_by: 'trainer',
+      booked_by: null,
     },
     {
       id: ids.sessionCancelled,
@@ -325,7 +328,7 @@ export const tables = {
       price_cents: 35000,
       currency: 'ZAR',
       cancelled_by: 'client',
-      booked_by: 'client',
+      booked_by: ids.lerato,
     },
     {
       id: ids.sessionNoShow,
@@ -337,7 +340,7 @@ export const tables = {
       price_cents: 45000,
       currency: 'ZAR',
       marked_at: at(12, '08:10'),
-      booked_by: 'trainer',
+      booked_by: null,
     },
     {
       id: ids.sessionJohan,
@@ -349,7 +352,7 @@ export const tables = {
       status: 'scheduled',
       price_cents: 52000,
       currency: 'ZAR',
-      booked_by: 'trainer',
+      booked_by: null,
     },
   ],
   exercises: [

@@ -208,6 +208,7 @@ export default function ExerciseForm() {
           <Card style={styles.video}>
             <WorkoutVideo
               label={t('coach.exercises.form.video')}
+              spoken={t('coach.exercises.form.videoPlay')}
               path={video}
               onChange={changeVideo}
               title={name.trim() || t('coach.exercises.form.video')}

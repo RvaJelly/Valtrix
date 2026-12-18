@@ -21,8 +21,12 @@ export const WIDTHS = [360, 390, 1280];
 // goes on.
 export const SCREEN_TIMEOUT_MS = 180000;
 
-// The result of a screen that ran out of time: no recording, one failure naming the step it was on.
-function timedOut(state, { locale, width }, s, step, ms) {
+// The result of a screen that ran out of time (or, with `error`, threw: an act step that could not be done): no
+// recording, one failure naming the step it was on.
+function timedOut(state, { locale, width }, s, step, ms, error = null) {
+  const detail = error
+    ? `${String(error?.message ?? error).split('\n')[0].slice(0, 300)}, while ${step}`
+    : `no result after ${Math.round(ms / 1000)} s, while ${step}`;
   return {
     app: state.app,
     name: state.name,
@@ -32,19 +36,21 @@ function timedOut(state, { locale, width }, s, step, ms) {
     width,
     url: null,
     ready: { ready: false, ms },
-    failures: [{ check: 'timeout', element: 'page', detail: `no result after ${Math.round(ms / 1000)} s, while ${step}` }],
+    failures: [{ check: error ? 'error' : 'timeout', element: 'page', detail }],
     notes: s ? [...new Set(s.fake.notes.map((n) => `${n.kind}: ${n.detail.split('\n')[0]}`))] : [],
     text: '',
     dialogs: [],
     aria: '',
     height: 0,
     png: null,
-    timedOut: true,
+    timedOut: !error,
+    error: Boolean(error),
   };
 }
 
 // Opens, checks and records one screen, within `timeout` ms. Returns its result (the PNG stays in memory for
-// comparisons); a screen past its time gives a result with `timedOut` and no PNG.
+// comparisons); a screen past its time gives a result with `timedOut` and no PNG, and one that throws (an act step
+// that could not be done) a result with `error` and no PNG, so the run goes on either way.
 export async function sweepOne(browser, origin, state, { locale, width, timeout = state.timeout ?? SCREEN_TIMEOUT_MS }) {
   let s = null;
   let step = 'opening the screen and waiting for it to be ready';
@@ -61,11 +67,12 @@ export async function sweepOne(browser, origin, state, { locale, width, timeout 
     },
   });
   try {
-    const first = await Promise.race([work, expired]);
-    if (first !== 'expired') return first;
+    const first = await Promise.race([work.then((r) => ({ r }), (error) => ({ error })), expired]);
+    if (first !== 'expired' && !first.error) return first.r;
     // The page calls still waiting fail once the context is closed; nothing waits for them.
     work.catch(() => {});
-    const result = timedOut(state, { locale, width }, s, step, timeout);
+    const result = timedOut(state, { locale, width }, s, step, timeout, first === 'expired' ? null : first.error);
+    // A state that threw inside openState (its act) left its context open, as one that ran out of time does.
     if (s) await Promise.race([s.context.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
     return result;
   } finally {
@@ -120,12 +127,13 @@ export async function run(h) {
       try {
         const done = await pool(mine, h.workers ?? 2, async ({ state, locale, width }) => {
           const r = await sweepOne(browser, served.origin, state, { locale, width });
-          if (h.twice && !r.timedOut) {
+          if (h.twice && !r.timedOut && !r.error) {
             const again = await sweepOne(browser, served.origin, state, { locale, width });
-            if (again.timedOut) r.failures.push(...again.failures);
-            const cmp = again.timedOut ? { same: true } : comparePng(r.png, again.png);
+            const lost = again.timedOut || again.error;
+            if (lost) r.failures.push(...again.failures);
+            const cmp = lost ? { same: true } : comparePng(r.png, again.png);
             if (!cmp.same) r.failures.push({ check: 'same-twice', element: 'screenshot', detail: cmp.detail });
-            if (!again.timedOut && again.text !== r.text) r.failures.push({ check: 'same-twice', element: 'text', detail: 'the visible text changed between two runs' });
+            if (!lost && again.text !== r.text) r.failures.push({ check: 'same-twice', element: 'text', detail: 'the visible text changed between two runs' });
           }
           const dir = join(out, app, locale, String(width));
           mkdirSync(dir, { recursive: true });

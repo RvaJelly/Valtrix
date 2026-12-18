@@ -256,6 +256,10 @@ test('english: a screen past its time limit fails as english-timeout; a DIFF kee
   assert.deepEqual(timeoutFailures('social-menu-block', [['this checkout', ok], ['the base', hung]]), [
     { check: 'english-timeout', element: 'social-menu-block', detail: 'the base: no result after 180 s, while recording it' },
   ]);
+  const threw = { timedOut: false, error: true, failures: [{ check: 'error', detail: 'locator.click: Timeout 30000ms exceeded., while opening the screen and waiting for it to be ready' }] };
+  assert.deepEqual(timeoutFailures('programs-program-given', [['this checkout', threw], ['the base', ok]]), [
+    { check: 'english-error', element: 'programs-program-given', detail: 'this checkout: locator.click: Timeout 30000ms exceeded., while opening the screen and waiting for it to be ready' },
+  ]);
   const evidence = diffEvidence({ png: png() }, { png: png(2, 5) });
   assert.ok(evidence.base?.length);
   const diff = PNG.sync.read(evidence.diff);

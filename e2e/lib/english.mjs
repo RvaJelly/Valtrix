@@ -7,7 +7,7 @@
 // a change entry cannot turn "" into a screen). Once the base shows the screen, the entry explains nothing.
 //
 // Every screen has a time limit (suites/sweep.mjs SCREEN_TIMEOUT_MS): one that runs out on either build fails as
-// english-timeout and the run goes on. On a DIFF (--base), the base's screenshot and an image of the differing pixels
+// english-timeout, one that throws there (an act step that could not be done) as english-error, and the run goes on. On a DIFF (--base), the base's screenshot and an image of the differing pixels
 // are kept beside this checkout's: out/english-base/<app>/en/<width>/<screen>.png, .base.png and .diff.png.
 //
 //   --base <commit>   exports the base commit (a git worktree in e2e/.cache/base; node_modules hard-linked from this
@@ -147,11 +147,16 @@ export function isBlank(rec) {
   return !(rec.text ?? '').trim() && !(rec.dialogs ?? []).length;
 }
 
-// The failure of a screen that ran out of time on either build (sweep.mjs `timedOut`), or none.
+// The failure of a screen that ran out of time on either build (sweep.mjs `timedOut`), or threw there (`error`, an
+// act step that could not be done), or none.
 export function timeoutFailures(name, recordings) {
   return recordings
-    .filter(([, r]) => r?.timedOut)
-    .map(([which, r]) => ({ check: 'english-timeout', element: name, detail: `${which}: ${r.failures.map((f) => f.detail).join('; ')}` }));
+    .filter(([, r]) => r?.timedOut || r?.error)
+    .map(([which, r]) => ({
+      check: r.timedOut ? 'english-timeout' : 'english-error',
+      element: name,
+      detail: `${which}: ${r.failures.map((f) => f.detail).join('; ')}`,
+    }));
 }
 
 // What a DIFF keeps beside this checkout's screenshot: the base's, and an image of the pixels that differ (none
@@ -256,7 +261,7 @@ export async function english(h) {
             bad = timeoutFailures(state.name, [['this checkout', now], ['the base', before]]);
             if (!bad.length) bad = compareEnglish(before, now, changes);
             if (bad.length) evidence = diffEvidence(before, now);
-          } else if (now.timedOut) {
+          } else if (now.timedOut || now.error) {
             bad = timeoutFailures(state.name, [['this checkout', now]]);
           } else if (mode === 'train') {
             const file = snapshotFile(app, state.name);

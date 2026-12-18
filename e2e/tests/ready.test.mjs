@@ -122,7 +122,7 @@ test("the clock's pause: at the recording moment, ahead of a late page's time, a
   await assert.rejects(pauseClock({ page: p.page }, at, { tries: 3 }), /fast-forward to the past/);
 });
 
-test('a screen that never finishes fails by name within its time limit, and the next one is swept as usual', async () => {
+test('a screen that never finishes, or throws, fails by name, and the next one is swept as usual', async () => {
   const state = { app: 'coach', name: 'hangs', route: 'x.tsx', path: '/blank.html', fixtures: [] };
   const start = Date.now();
   const hung = await sweepOne(site.browser, site.origin, { ...state, act: () => new Promise(() => {}) }, { locale: 'en', width: 360, timeout: 4000 });
@@ -131,6 +131,19 @@ test('a screen that never finishes fails by name within its time limit, and the 
   assert.equal(hung.png, null);
   assert.deepEqual(hung.failures.map((f) => f.check), ['timeout']);
   assert.match(hung.failures[0].detail, /^no result after 4 s, while opening the screen/);
+  // An act that throws (a button that never got enabled) fails by name too, and closes its page.
+  const thrown = await sweepOne(
+    site.browser,
+    site.origin,
+    { ...state, name: 'throws', act: async () => { throw new Error('locator.click: Timeout 30000ms exceeded.\nCall log: …'); } },
+    { locale: 'en', width: 360, timeout: 60000 },
+  );
+  assert.equal(thrown.error, true);
+  assert.equal(thrown.timedOut, false);
+  assert.equal(thrown.png, null);
+  assert.deepEqual(thrown.failures, [
+    { check: 'error', element: 'page', detail: 'locator.click: Timeout 30000ms exceeded., while opening the screen and waiting for it to be ready' },
+  ]);
   const fine = await sweepOne(site.browser, site.origin, { ...state, name: 'fine' }, { locale: 'en', width: 360, timeout: 60000 });
   assert.equal(fine.timedOut, undefined);
   assert.ok(fine.png?.length);

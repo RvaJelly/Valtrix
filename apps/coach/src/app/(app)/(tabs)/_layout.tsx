@@ -7,6 +7,7 @@ import { LtrOnly } from '@/components/dir';
 import { Logo } from '@/components/logo';
 import { fitFont, Text } from '@/components/ui';
 import { Colors, fontOf, Layout, themed, Type } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useFresh } from '@/lib/app-active';
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { steadyNow } from '@/lib/fresh-rule';
@@ -64,6 +65,12 @@ function tabLabel(sidebar: boolean, size: number) {
   };
 }
 
+// The small round count on a tab: the number, "99+" past 99 (coach.frame.tab.badge).
+const BADGE_MAX = 99;
+function badge(count: number) {
+  return t('coach.frame.tab.badge', { shown: count > BADGE_MAX ? 'more' : 'all', count: Math.min(count, BADGE_MAX) });
+}
+
 // The bar's content: 4 above the item, then the item (5 + icon 28 + label 15 + 5).
 const BAR_CONTENT = 57;
 
@@ -110,8 +117,20 @@ export default function TabLayout() {
   const icon = (name: IconName) => tabIcon(name, sidebar);
   // Labels grow up to 130 % with the phone's text size (not on iPhone), and the bar grows with them.
   const labelGrow = Platform.OS === 'ios' ? 0 : Math.ceil(15 * (Math.min(fontScale, 1.3) - 1));
-  // Five tabs share the bar's width; each label keeps a little room either side.
-  const labelSize = fitFont('Calendar', width / 5 - 10, Type.tab.fontSize ?? 11, Platform.OS === 'ios' ? 1 : fontScale);
+  // The five tabs of the phone's bar (Reels is in the sidebar only) share the bar's width; each label keeps a little
+  // room either side, and every label is drawn at the size that fits the longest translated one (design-worldwide 6.4).
+  const labels = {
+    home: t('coach.frame.tab.home'),
+    clients: t('coach.frame.tab.clients'),
+    programs: t('coach.frame.tab.programs'),
+    calendar: t('coach.frame.tab.calendar'),
+    chat: t('coach.frame.tab.chat'),
+  };
+  const labelSize = Math.min(
+    ...Object.values(labels).map((label) =>
+      fitFont(label, width / 5 - 10, Type.tab.fontSize ?? 11, Platform.OS === 'ios' ? 1 : fontScale),
+    ),
+  );
   // The web and phones without a home indicator get a little room under the labels.
   const bottom = insets.bottom > 0 ? insets.bottom : 7;
   // The sidebar's line is on its end side, against the screens: on the right in English, on the left in a
@@ -178,23 +197,21 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: labels.home,
           tabBarIcon: icon('home'),
-          tabBarBadge: waiting ? (waiting > 99 ? '99+' : waiting) : undefined,
-          tabBarAccessibilityLabel: waiting
-            ? `Home, ${waiting} ${waiting === 1 ? 'request' : 'requests'} waiting`
-            : undefined,
+          tabBarBadge: waiting ? badge(waiting) : undefined,
+          tabBarAccessibilityLabel: waiting ? t('coach.frame.tab.homeWaiting', { count: waiting }) : undefined,
         }}
       />
-      <Tabs.Screen name="clients" options={{ title: 'Clients', tabBarIcon: icon('people') }} />
-      <Tabs.Screen name="programs" options={{ title: 'Programs', tabBarIcon: icon('barbell') }} />
-      <Tabs.Screen name="calendar" options={{ title: 'Calendar', tabBarIcon: icon('calendar-clear') }} />
+      <Tabs.Screen name="clients" options={{ title: labels.clients, tabBarIcon: icon('people') }} />
+      <Tabs.Screen name="programs" options={{ title: labels.programs, tabBarIcon: icon('barbell') }} />
+      <Tabs.Screen name="calendar" options={{ title: labels.calendar, tabBarIcon: icon('calendar-clear') }} />
       <Tabs.Screen
         name="messages"
         options={{
-          title: 'Chat',
+          title: labels.chat,
           tabBarIcon: icon('chatbubbles'),
-          tabBarBadge: unread ? (unread > 99 ? '99+' : unread) : undefined,
+          tabBarBadge: unread ? badge(unread) : undefined,
         }}
       />
       {/* On a phone Reels opens from the Home shortcuts, so the bar keeps five tabs; the sidebar
@@ -203,7 +220,7 @@ export default function TabLayout() {
         name="reels"
         options={{
           href: sidebar ? undefined : null,
-          title: 'Reels',
+          title: t('coach.frame.tab.reels'),
           tabBarIcon: icon('play-circle'),
           sceneStyle: { backgroundColor: '#000000' },
           ...darkBar,

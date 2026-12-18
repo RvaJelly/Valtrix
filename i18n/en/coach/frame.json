@@ -1,0 +1,230 @@
+{
+  "back": {
+    "text": "Back",
+    "note": "What screen readers on phones say for the back arrow at the top of every page opened from a tab, and the name of the tabs behind it.",
+    "fit": "button"
+  },
+  "backSpoken": {
+    "text": "Go back",
+    "note": "What screen readers say for the back arrow at the top of every page on the web, which goes back to the page before.",
+    "fit": "button"
+  },
+  "title.newClient": {
+    "text": "New client",
+    "note": "Title at the top of the form that adds a client.",
+    "fit": "header"
+  },
+  "title.client": {
+    "text": "Client",
+    "note": "What screen readers call a client's page, whose header shows no title (the client's name is on the page itself).",
+    "fit": "header"
+  },
+  "title.sessions": {
+    "text": "Sessions",
+    "note": "Title at the top of a client's list of sessions.",
+    "fit": "header"
+  },
+  "title.money": {
+    "text": "Money",
+    "note": "Title at the top of a client's money page: what they paid and owe.",
+    "fit": "header"
+  },
+  "title.healthForm": {
+    "text": "Health form",
+    "note": "Title at the top of a client's health form.",
+    "fit": "header"
+  },
+  "title.bookSession": {
+    "text": "Book a session",
+    "note": "Title at the top of the booking form, and the name of the Home shortcut that opens it.",
+    "fit": "header"
+  },
+  "title.session": {
+    "text": "Session",
+    "note": "Title at the top of one session's page.",
+    "fit": "header"
+  },
+  "title.settings": {
+    "text": "{@shared.notify.label.settings}",
+    "note": "Title at the top of the Settings page: the same word as the shared label it refers to, so sentences that quote it always match.",
+    "fit": "header"
+  },
+  "title.profile": {
+    "text": "Profile",
+    "note": "Title at the top of the trainer's own profile in Settings.",
+    "fit": "header"
+  },
+  "title.notifications": {
+    "text": "{@shared.notify.label.notifications}",
+    "note": "Title at the top of the Notifications page in Settings: the same word as the shared label it refers to, so sentences that quote it always match.",
+    "fit": "header"
+  },
+  "title.units": {
+    "text": "Workouts and units",
+    "note": "Title at the top of the Settings page for workout defaults and units of weight and length.",
+    "fit": "header"
+  },
+  "title.prices": {
+    "text": "Sessions and prices",
+    "note": "Title at the top of the Settings page for session lengths, prices and currency.",
+    "fit": "header"
+  },
+  "title.appearance": {
+    "text": "Appearance",
+    "note": "Title at the top of the Settings page for light or dark mode and the accent colour.",
+    "fit": "header"
+  },
+  "title.privacy": {
+    "text": "Privacy and blocked people",
+    "note": "Title at the top of the Settings page for privacy choices and the people the trainer has blocked.",
+    "fit": "header"
+  },
+  "title.account": {
+    "text": "Account and password",
+    "note": "Title at the top of the Settings page for the trainer's email, password and signing out.",
+    "fit": "header"
+  },
+  "title.messages": {
+    "text": "Messages from Voltrix",
+    "note": "Title at the top of the page that lists the notices Voltrix itself sent the trainer. Voltrix is the app's name.",
+    "fit": "header"
+  },
+  "title.help": {
+    "text": "Help",
+    "note": "Title at the top of the Help page in Settings.",
+    "fit": "header"
+  },
+  "title.booking": {
+    "text": "Online booking",
+    "note": "Title at the top of the Settings page where clients' booking in the Voltrix app is set up.",
+    "fit": "header"
+  },
+  "title.calendarLink": {
+    "text": "Calendar link",
+    "note": "Title at the top of the Settings page with the link that shows the trainer's sessions in a calendar app.",
+    "fit": "header"
+  },
+  "title.allTrainers": {
+    "text": "All trainers",
+    "note": "Title at the top of the page where the Voltrix owner sees every trainer.",
+    "fit": "header"
+  },
+  "title.needsYou": {
+    "text": "Needs you",
+    "note": "Title at the top of the page that lists every client with something for the trainer to do: a check-in to answer, a pack running out, money owed. Also the title of that section on Home.",
+    "fit": "header"
+  },
+  "title.earnings": {
+    "text": "Earnings",
+    "note": "Title at the top of the page that shows what the trainer earned, by week or month.",
+    "fit": "header"
+  },
+  "title.owed": {
+    "text": "Who owes you",
+    "note": "Title at the top of the page that lists clients who owe the trainer money.",
+    "fit": "header"
+  },
+  "title.requests": {
+    "text": "Requests",
+    "note": "Title at the top of the page that lists times clients asked for and people asking to train with the trainer. Also the title of that section on Home.",
+    "fit": "header"
+  },
+  "title.updates": {
+    "text": "Updates",
+    "note": "Title at the top of the page that lists what clients did in the Voltrix app: booked, cancelled, filled in their health form. Also the title of that section on Home, and the header button that opens the page from Requests.",
+    "fit": "header"
+  },
+  "title.subscription": {
+    "text": "{build, select, store {Early access} other {Subscription}}",
+    "args": { "build": { "code": ["store", "direct"] } },
+    "note": "Title at the top of the page about paying for Voltrix Coach. {build} is store in the builds from the app stores, which name no subscription and call it early access; direct in the others.",
+    "fit": "header"
+  },
+  "title.newWorkout": {
+    "text": "New workout",
+    "note": "Title at the top of the form that makes a workout, and the name of the Home shortcut that opens it.",
+    "fit": "header"
+  },
+  "title.workout": {
+    "text": "Workout",
+    "note": "What screen readers call a workout's page, whose header shows no title (the workout's name is on the page itself).",
+    "fit": "header"
+  },
+  "title.newProgram": {
+    "text": "New program",
+    "note": "Title at the top of the form that makes a training program (weeks of workouts).",
+    "fit": "header"
+  },
+  "title.program": {
+    "text": "Program",
+    "note": "What screen readers call a program's page, whose header shows no title (the program's name is on the page itself).",
+    "fit": "header"
+  },
+  "title.template": {
+    "text": "Voltrix template",
+    "note": "What screen readers call the page of a ready-made program from Voltrix, whose header shows no title. Voltrix is the app's name.",
+    "fit": "header"
+  },
+  "title.exercises": {
+    "text": "Exercise library",
+    "note": "Title at the top of the list of exercises, and the name of the Home shortcut that opens it.",
+    "fit": "header"
+  },
+  "title.newExercise": {
+    "text": "New exercise",
+    "note": "Title at the top of the form that adds an exercise to the library.",
+    "fit": "header"
+  },
+  "title.newPost": {
+    "text": "New post",
+    "note": "Title at the top of the form that shares a post or a reel.",
+    "fit": "header"
+  },
+  "tab.home": {
+    "text": "Home",
+    "note": "The first tab at the bottom of the screen: today's sessions, requests and updates. One short word.",
+    "fit": "tab"
+  },
+  "tab.clients": {
+    "text": "Clients",
+    "note": "The tab at the bottom of the screen that lists the trainer's clients. One short word.",
+    "fit": "tab"
+  },
+  "tab.programs": {
+    "text": "Programs",
+    "note": "The tab at the bottom of the screen with training programs and workouts. One short word.",
+    "fit": "tab"
+  },
+  "tab.calendar": {
+    "text": "Calendar",
+    "note": "The tab at the bottom of the screen with the week's sessions; also the button beside “Today” on Home that opens it. One short word.",
+    "fit": "tab"
+  },
+  "tab.chat": {
+    "text": "Chat",
+    "note": "The tab at the bottom of the screen with the trainer's chats, and the title at the top of that tab. One short word.",
+    "fit": "tab"
+  },
+  "tab.reels": {
+    "text": "Reels",
+    "note": "The tab with short videos from trainers and clients (in the sidebar on a wide window), and the name of the Home shortcut that opens it. One short word.",
+    "fit": "tab"
+  },
+  "tab.homeWaiting": {
+    "text": "Home, {count, plural, one {# request} other {# requests}} waiting",
+    "note": "What screen readers say for the Home tab while requests wait for the trainer's answer; the count is also drawn as a badge on the tab.",
+    "fit": "row"
+  },
+  "tab.badge": {
+    "text": "{shown, select, more {{count, number}+} other {{count, number}}}",
+    "args": { "shown": { "code": ["more", "all"] } },
+    "note": "The small round count on the Home tab (requests waiting) and the Chat tab (unread messages). {shown} is more when there are more than {count} (99), as in “99+”, else all, as in “5”. Very little room.",
+    "fit": "chip",
+    "max": 4
+  },
+  "notYet": {
+    "text": "That isn’t ready yet. Try again later.",
+    "note": "Shown when the app asks the database for something this version of the database doesn't have yet.",
+    "fit": "body"
+  }
+}

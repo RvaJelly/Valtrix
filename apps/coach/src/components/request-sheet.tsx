@@ -6,30 +6,27 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, Card, ErrorText, Notice, Text } from '@/components/ui';
 import { Colors, Spacing, Tabular } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
-import { ago, longDate, shortDate, time24, timeRange } from '@/lib/format';
+import { longDate, timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { packFor } from '@/lib/pack-rules';
 import { loadPacks, type Pack } from '@/lib/packs';
 import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
-import { answeredOne, answerTime, isBusy, type TimeRequest } from '@/lib/requests';
+import { answeredOne, answerTime, askedAge, isBusy, isSettled, type TimeRequest } from '@/lib/requests';
 import { addFailure } from '@/lib/save-error';
 import { HOME_ZONE, zonedParts } from '@/lib/zones';
 
-// Refusals that mean the request isn't waiting any more: the buttons turn off.
-export const SETTLED = [
-  'The client withdrew this request.',
-  'This request has expired: its time has passed.',
-  'You’ve answered this request already.',
-  'This request is no longer available.',
-  'This client is archived. Restore them first.',
-];
-
 // What an Approve tapped elsewhere (on a row) answered, for the sheet to open with: the time filled
-// since, or the refusal's sentence.
-export type RequestOpening = { busy?: boolean; error?: string | null };
+// since, or the refusal's sentence, and whether that refusal settled the request (isSettled in lib/requests.ts
+// compares the refusal's key, design-worldwide 7.9; the opener always says so with the sentence).
+export type RequestOpening = { busy?: boolean; error?: string | null; settled?: boolean };
+
+function settledOpening(opening: RequestOpening | null | undefined): boolean {
+  return !!opening?.error && !!opening.settled;
+}
 
 // A client asking for a time: the day and time, their note, Approve or Decline, or message them.
 // `gone` turns it off when the request was withdrawn or settled while open. `clashName` names what
@@ -56,7 +53,7 @@ export function RequestSheet({
   const [busy, setBusy] = useState<'approve' | 'decline' | 'anyway' | null>(null);
   const [busyNow, setBusyNow] = useState(!!opening?.busy);
   const [error, setError] = useState<string | null>(opening?.error ?? null);
-  const [settled, setSettled] = useState(!!opening?.error && SETTLED.includes(opening.error));
+  const [settled, setSettled] = useState(settledOpening(opening));
   const [packs, setPacks] = useState<{ client: string; list: Pack[] } | null>(null);
   // Fresh each time it opens, or opens on another request.
   const [wasOpen, setWasOpen] = useState(!!request);
@@ -66,7 +63,7 @@ export function RequestSheet({
     setBusy(null);
     setBusyNow(!!opening?.busy);
     setError(opening?.error ?? null);
-    setSettled(!!opening?.error && SETTLED.includes(opening.error));
+    setSettled(settledOpening(opening));
   }
   const r = request ?? shown;
   const clientId = request?.client_id ?? null;
@@ -100,11 +97,11 @@ export function RequestSheet({
       askForPush('answered');
       if (approve) {
         haptic.success();
-        toast(`Booked ${first} for ${shortDate(start)} at ${time24(start)}.`);
+        toast(t('coach.home.request.booked', { first, day: start }));
         refreshReminders();
       } else {
         haptic.select();
-        toast(`Declined. ${first} can pick another time.`);
+        toast(t('coach.home.sheet.declined', { first }));
       }
       setBusy(null);
       onAnswered();
@@ -113,8 +110,8 @@ export function RequestSheet({
       setBusy(null);
       haptic.warning();
       if (isBusy(e)) return setBusyNow(true);
-      const words = approve ? await addFailure(e) : plainError(e, 'Couldn’t answer. Try again.');
-      if (SETTLED.includes(words)) {
+      const words = approve ? await addFailure(e) : plainError(e, t('coach.home.sheet.answerFailed'));
+      if (isSettled(e)) {
         setSettled(true);
         onAnswered();
       }
@@ -123,7 +120,7 @@ export function RequestSheet({
   }
 
   return (
-    <Sheet visible={!!request} onClose={onClose} title={`${first} asks for a time`}>
+    <Sheet visible={!!request} onClose={onClose} title={t('coach.home.sheet.title', { first })}>
       <View style={{ gap: Spacing.one }}>
         <Text variant="headline">{longDate(start)}</Text>
         <Text variant="title" style={Tabular}>
@@ -133,50 +130,50 @@ export function RequestSheet({
       {r.note ? (
         // A tinted card, so the note stands apart on the sheet in both themes.
         <Card style={{ backgroundColor: Colors.tint }}>
-          <Text variant="callout">{`“${r.note}”`}</Text>
+          <Text variant="callout">{t('coach.home.sheet.note', { note: r.note })}</Text>
         </Card>
       ) : null}
       <View style={{ gap: Spacing.one }}>
         <Text variant="footnote" tone="secondary">
-          {`Asked ${ago(new Date(r.created_at))}`}
+          {t('coach.home.sheet.asked', { age: askedAge(r.created_at), when: r.created_at })}
         </Text>
         {pack ? (
           <Text variant="footnote" tone="secondary" testID="request-pack">
-            {`Uses ${first}’s pack · ${pack.sessions_left} left`}
+            {t('coach.home.sheet.pack', { first, sessions: pack.sessions_left })}
           </Text>
         ) : null}
       </View>
       {gone ? (
         <Notice tone="neutral" onCard>
-          This request is no longer waiting.
+          {t('coach.home.sheet.gone')}
         </Notice>
       ) : busyNow ? (
         <Notice
           tone="warning"
           onCard
           action={{
-            label: 'Book anyway',
+            label: t('coach.home.sheet.bookAnyway'),
             onPress: () => answer(true, true),
             loading: busy === 'anyway',
             testID: 'request-anyway',
           }}>
-          You have something else at that time now.
+          {t('coach.home.sheet.busy')}
         </Notice>
       ) : r.clashes && !off ? (
         <Notice tone="warning" onCard>
-          {`You have ${clashName || 'something else'} at ${time24(start)} now.`}
+          {t('coach.home.sheet.clash', { what: clashName ? 'named' : 'unknown', name: clashName ?? '', start })}
         </Notice>
       ) : null}
       <View style={{ gap: Spacing.tight }}>
         <Button
-          title="Approve"
+          title={t('coach.home.request.approve')}
           onPress={() => answer(true)}
           loading={busy === 'approve'}
           disabled={off || busyNow || (!!busy && busy !== 'approve')}
           testID="request-approve"
         />
         <Button
-          title="Decline"
+          title={t('coach.home.sheet.decline')}
           variant="secondary"
           onPress={() => answer(false)}
           loading={busy === 'decline'}
@@ -185,7 +182,7 @@ export function RequestSheet({
         />
         <ErrorText testID="request-error">{error}</ErrorText>
         <Button
-          title={`Message ${first}`}
+          title={t('coach.home.sheet.message', { first })}
           variant="ghost"
           onPress={() => {
             onClose();

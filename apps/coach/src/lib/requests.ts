@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
+import { errorKey } from '@/lib/errors';
+import { dayOffset } from '@/lib/format';
 import { steadyNow } from '@/lib/fresh-rule';
 import { callRpc, rpcOrThrow } from '@/lib/rpc';
 
@@ -167,6 +169,34 @@ export async function answerPerson(id: string, accept: boolean, block = false): 
 // The trainer has something else at that time now.
 export function isBusy(e: unknown): boolean {
   return !!e && typeof e === 'object' && (e as { hint?: unknown }).hint === 'busy';
+}
+
+// Refusals from answer_booking and answer_request that mean the request isn't waiting any more (the client withdrew
+// it, its time passed, it was answered already or is gone, the client is archived): the request sheets turn their
+// buttons off. Compared by key (design-worldwide 7.9), never by the English sentence; tests/request-keys.test.ts
+// reads the sentences from the migrations and checks that each lands on one of these keys, or not.
+export const SETTLED_KEYS: readonly string[] = [
+  'errors.server.clientWithdrewRequest',
+  'errors.server.requestExpiredTimePassed',
+  'errors.server.answeredRequestAlready',
+  'errors.server.requestNoLongerAvailable',
+  'errors.server.clientArchivedRestoreFirst',
+];
+
+// Whether a refusal settled the request.
+export function isSettled(e: unknown): boolean {
+  const key = errorKey(e);
+  return !!key && SETTLED_KEYS.includes(key);
+}
+
+// How long ago a request was made, for the sentences that say so (coach.home.sheet.asked, person.askedToTrain):
+// now within the last minute, recent within the last week (the sentence writes a relative time), older before that
+// (the sentence writes the date). The same rule as ago() in lib/format.ts.
+export type AskedAge = 'now' | 'recent' | 'older';
+export function askedAge(iso: string, now = Date.now()): AskedAge {
+  const minutes = Math.floor((now - Date.parse(iso)) / 60_000);
+  if (!(minutes >= 1)) return 'now';
+  return dayOffset(new Date(iso), new Date(now)) <= -7 ? 'older' : 'recent';
 }
 
 // Removes one request from the count straight away (it was answered here). Answers already on their way don't

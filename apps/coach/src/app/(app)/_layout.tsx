@@ -1,7 +1,9 @@
 import { Stack } from 'expo-router';
+import { HeaderBackButton, type HeaderBackButtonProps } from 'expo-router/react-navigation';
 import { useEffect } from 'react';
 import { AppState, Platform, useWindowDimensions } from 'react-native';
 
+import { readerTitle } from '@/components/legal/legal-reader';
 import { PushAskHost, PushNotes } from '@/components/push-ask';
 import { Colors, fontOf, Layout } from '@/constants/theme';
 import { t } from '@/i18n';
@@ -17,6 +19,15 @@ import { useSettings } from '@/lib/settings';
 // A screen opened straight from a link, a notification or a page reload on the web still
 // has the tabs under it, so it gets a back arrow and the tab bar is one tap away.
 export const unstable_settings = { anchor: '(tabs)' };
+
+// The web header's back arrow. React Navigation's own button says "Go back" only when its label is the
+// English "Back" and "<label>, back" otherwise, so in every other language a screen reader would hear
+// an English "back". This is the same button with its spoken label translated; the phones' native
+// headers keep their own.
+function webBack(props: HeaderBackButtonProps & { canGoBack?: boolean }) {
+  if (!props.canGoBack) return null;
+  return <HeaderBackButton {...props} accessibilityLabel={t('coach.frame.backSpoken')} />;
+}
 
 export default function AppLayout() {
   // On a wide window the header's back button and actions line up with the centred column below
@@ -47,7 +58,8 @@ export default function AppLayout() {
               headerBackButtonDisplayMode: 'minimal',
               // Screen readers say "Back", not "(tabs), back" (the tabs group's name). The (tabs)
               // screen's title below is set to 'Back' for the same reason.
-              headerBackTitle: 'Back',
+              headerBackTitle: t('coach.frame.back'),
+              ...(Platform.OS === 'web' ? { headerLeft: webBack } : {}),
               ...columnHeader(Layout.maxCoach),
               // On a wide window every pushed screen is a centred column, so nothing stretches across a PC
               // screen. The tabs keep the full width for their sidebar.
@@ -60,14 +72,18 @@ export default function AppLayout() {
             }}>
             <Stack.Screen
               name="(tabs)"
-              options={{ headerShown: false, title: 'Back', contentStyle: { backgroundColor: Colors.background } }}
+              options={{
+                headerShown: false,
+                title: t('coach.frame.back'),
+                contentStyle: { backgroundColor: Colors.background },
+              }}
             />
-            <Stack.Screen name="clients/new" options={{ title: 'New client', presentation: 'modal' }} />
+            <Stack.Screen name="clients/new" options={{ title: t('coach.frame.title.newClient'), presentation: 'modal' }} />
             {/* A client's page has two columns on a wide window, so its column is wider. */}
             <Stack.Screen
               name="clients/[id]/index"
               options={{
-                title: 'Client',
+                title: t('coach.frame.title.client'),
                 headerTitle: '',
                 ...columnHeader(Layout.maxCoachWide),
                 contentStyle: {
@@ -78,42 +94,61 @@ export default function AppLayout() {
                 },
               }}
             />
-            <Stack.Screen name="clients/[id]/sessions" options={{ title: 'Sessions' }} />
-            <Stack.Screen name="clients/[id]/money" options={{ title: 'Money' }} />
-            <Stack.Screen name="clients/[id]/health" options={{ title: 'Health form' }} />
-            <Stack.Screen name="sessions/new" options={{ title: 'Book a session', presentation: 'modal' }} />
-            <Stack.Screen name="sessions/[id]" options={{ title: 'Session' }} />
-            <Stack.Screen name="settings/index" options={{ title: 'Settings' }} />
-            <Stack.Screen name="settings/profile" options={{ title: 'Profile' }} />
-            <Stack.Screen name="settings/notifications" options={{ title: 'Notifications' }} />
-            <Stack.Screen name="settings/units" options={{ title: 'Workouts and units' }} />
+            <Stack.Screen name="clients/[id]/sessions" options={{ title: t('coach.frame.title.sessions') }} />
+            <Stack.Screen name="clients/[id]/money" options={{ title: t('coach.frame.title.money') }} />
+            <Stack.Screen name="clients/[id]/health" options={{ title: t('coach.frame.title.healthForm') }} />
+            <Stack.Screen
+              name="sessions/new"
+              options={{ title: t('coach.frame.title.bookSession'), presentation: 'modal' }}
+            />
+            <Stack.Screen name="sessions/[id]" options={{ title: t('coach.frame.title.session') }} />
+            <Stack.Screen name="settings/index" options={{ title: t('coach.frame.title.settings') }} />
+            <Stack.Screen name="settings/profile" options={{ title: t('coach.frame.title.profile') }} />
+            <Stack.Screen name="settings/notifications" options={{ title: t('coach.frame.title.notifications') }} />
+            <Stack.Screen name="settings/units" options={{ title: t('coach.frame.title.units') }} />
             <Stack.Screen name="settings/language" options={{ title: t('language.settings.title') }} />
-            <Stack.Screen name="settings/prices" options={{ title: 'Sessions and prices' }} />
-            <Stack.Screen name="settings/appearance" options={{ title: 'Appearance' }} />
-            <Stack.Screen name="settings/privacy" options={{ title: 'Privacy and blocked people' }} />
-            <Stack.Screen name="settings/account" options={{ title: 'Account and password' }} />
-            <Stack.Screen name="settings/messages" options={{ title: 'Messages from Voltrix' }} />
-            <Stack.Screen name="settings/help" options={{ title: 'Help' }} />
-            <Stack.Screen name="settings/booking" options={{ title: 'Online booking' }} />
-            <Stack.Screen name="settings/calendar" options={{ title: 'Calendar link' }} />
-            <Stack.Screen name="settings/privacy-policy" options={{ title: 'Privacy Policy' }} />
-            <Stack.Screen name="admin" options={{ title: 'All trainers' }} />
-            <Stack.Screen name="needs-you" options={{ title: 'Needs you' }} />
-            <Stack.Screen name="earnings" options={{ title: 'Earnings' }} />
-            <Stack.Screen name="owed" options={{ title: 'Who owes you' }} />
-            <Stack.Screen name="requests" options={{ title: 'Requests' }} />
-            <Stack.Screen name="news" options={{ title: 'Updates' }} />
+            <Stack.Screen name="settings/prices" options={{ title: t('coach.frame.title.prices') }} />
+            <Stack.Screen name="settings/appearance" options={{ title: t('coach.frame.title.appearance') }} />
+            <Stack.Screen name="settings/privacy" options={{ title: t('coach.frame.title.privacy') }} />
+            <Stack.Screen name="settings/account" options={{ title: t('coach.frame.title.account') }} />
+            <Stack.Screen name="settings/messages" options={{ title: t('coach.frame.title.messages') }} />
+            <Stack.Screen name="settings/help" options={{ title: t('coach.frame.title.help') }} />
+            <Stack.Screen name="settings/booking" options={{ title: t('coach.frame.title.booking') }} />
+            <Stack.Screen name="settings/calendar" options={{ title: t('coach.frame.title.calendarLink') }} />
+            {/* The legal pages name themselves (legal-reader.tsx), so their titles always match the documents'. */}
+            <Stack.Screen name="settings/privacy-policy" options={{ title: readerTitle('privacy') }} />
+            <Stack.Screen name="admin" options={{ title: t('coach.frame.title.allTrainers') }} />
+            <Stack.Screen name="needs-you" options={{ title: t('coach.frame.title.needsYou') }} />
+            <Stack.Screen name="earnings" options={{ title: t('coach.frame.title.earnings') }} />
+            <Stack.Screen name="owed" options={{ title: t('coach.frame.title.owed') }} />
+            <Stack.Screen name="requests" options={{ title: t('coach.frame.title.requests') }} />
+            <Stack.Screen name="news" options={{ title: t('coach.frame.title.updates') }} />
             <Stack.Screen
               name="subscribe"
-              options={{ title: STORE_BUILD ? 'Early access' : 'Subscription', presentation: 'modal' }}
+              options={{
+                title: t('coach.frame.title.subscription', { build: STORE_BUILD ? 'store' : 'direct' }),
+                presentation: 'modal',
+              }}
             />
-            <Stack.Screen name="workouts/new" options={{ title: 'New workout', presentation: 'modal' }} />
-            <Stack.Screen name="workouts/[id]" options={{ title: 'Workout', headerTitle: '' }} />
-            <Stack.Screen name="programs/new" options={{ title: 'New program', presentation: 'modal' }} />
-            <Stack.Screen name="programs/[id]" options={{ title: 'Program', headerTitle: '' }} />
-            <Stack.Screen name="templates/[slug]" options={{ title: 'Voltrix template', headerTitle: '' }} />
-            <Stack.Screen name="exercises/index" options={{ title: 'Exercise library' }} />
-            <Stack.Screen name="exercises/new" options={{ title: 'New exercise', presentation: 'modal' }} />
+            <Stack.Screen
+              name="workouts/new"
+              options={{ title: t('coach.frame.title.newWorkout'), presentation: 'modal' }}
+            />
+            <Stack.Screen name="workouts/[id]" options={{ title: t('coach.frame.title.workout'), headerTitle: '' }} />
+            <Stack.Screen
+              name="programs/new"
+              options={{ title: t('coach.frame.title.newProgram'), presentation: 'modal' }}
+            />
+            <Stack.Screen name="programs/[id]" options={{ title: t('coach.frame.title.program'), headerTitle: '' }} />
+            <Stack.Screen
+              name="templates/[slug]"
+              options={{ title: t('coach.frame.title.template'), headerTitle: '' }}
+            />
+            <Stack.Screen name="exercises/index" options={{ title: t('coach.frame.title.exercises') }} />
+            <Stack.Screen
+              name="exercises/new"
+              options={{ title: t('coach.frame.title.newExercise'), presentation: 'modal' }}
+            />
             <Stack.Screen
               name="stories/[author]"
               options={{
@@ -127,8 +162,8 @@ export default function AppLayout() {
               name="reel/[id]"
               options={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor: '#000000' } }}
             />
-            <Stack.Screen name="posts/new" options={{ title: 'New post', presentation: 'modal' }} />
-            <Stack.Screen name="rules" options={{ title: 'Community Rules' }} />
+            <Stack.Screen name="posts/new" options={{ title: t('coach.frame.title.newPost'), presentation: 'modal' }} />
+            <Stack.Screen name="rules" options={{ title: readerTitle('community') }} />
             {/* The Owner centre has its own stack, only for the Voltrix owner (owner/_layout.tsx). */}
             <Stack.Screen name="owner" options={{ headerShown: false }} />
             <Stack.Screen name="chat/[id]" options={{ headerShown: false }} />

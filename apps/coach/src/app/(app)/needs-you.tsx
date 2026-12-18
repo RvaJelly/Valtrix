@@ -8,6 +8,7 @@ import { NeedsYouRow } from '@/components/needs-you-row';
 import { SellPackSheet } from '@/components/sell-pack-sheet';
 import { EmptyState, Group, Notice, Section, SkeletonRows, useDelayed } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { formatMoney } from '@/lib/money';
 import { NEED_KINDS, NEED_TITLES, NEEDS_EMPTY, needsYouAll, type Need, type NeedKind } from '@/lib/needs-you';
@@ -69,8 +70,8 @@ export default function NeedsYou() {
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            {all ? 'Couldn’t refresh the list.' : 'The list couldn’t be loaded.'}
+          <Notice tone="danger" action={{ label: t('coach.home.tryAgain'), onPress: retry, loading: retrying }}>
+            {all ? t('coach.home.needsYou.refreshFailed') : t('coach.home.needsYou.loadFailed')}
           </Notice>
         ) : null}
         {!all ? (
@@ -80,7 +81,7 @@ export default function NeedsYou() {
         ) : kinds.length ? (
           <View testID="needs-you-all" style={{ gap: Spacing.section }}>
             {kinds.map((kind) => (
-              <Section key={kind} title={NEED_TITLES[kind]}>
+              <Section key={kind} title={t(NEED_TITLES[kind])}>
                 <Group>
                   {all[kind].map((need, i) => (
                     <NeedsYouRow
@@ -97,7 +98,7 @@ export default function NeedsYou() {
             ))}
           </View>
         ) : (
-          <EmptyState icon="checkmark-done-outline" title="Everyone’s on track" message={NEEDS_EMPTY} />
+          <EmptyState icon="checkmark-done-outline" title={t('coach.home.needs.empty.title')} message={t(NEEDS_EMPTY)} />
         )}
       </ScrollView>
       <InviteSheet client={inviting} onClose={() => setInviting(null)} onShared={load} onConnected={load} />

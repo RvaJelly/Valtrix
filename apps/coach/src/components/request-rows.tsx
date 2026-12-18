@@ -5,19 +5,30 @@ import type { RequestOpening } from '@/components/request-sheet';
 import { RowWithAction } from '@/components/row-action';
 import { useToast } from '@/components/toast';
 import { Button, ListRow, Text } from '@/components/ui';
+import { t } from '@/i18n';
 import { fullName } from '@/lib/clients';
-import { ago, shortDate, time24, timeRange } from '@/lib/format';
+import { timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
-import { answeredOne, answerTime, isBusy, type PersonRequest, type TimeRequest } from '@/lib/requests';
+import {
+  answeredOne,
+  answerTime,
+  askedAge,
+  isBusy,
+  isSettled,
+  type PersonRequest,
+  type TimeRequest,
+} from '@/lib/requests';
 import { addFailure } from '@/lib/save-error';
+import { whoOf } from '@/lib/update-words';
 
-// "Thu 15 Oct, 17:30–18:30". The times never break apart over two lines (word joiners round the dash).
-export function askedFor(r: TimeRequest) {
+// "17:30–18:30": the span of time a client asked for, for the sentences that write it after its day. The times
+// never break apart over two lines (word joiners round the dash).
+export function askedRange(r: TimeRequest) {
   const start = new Date(r.starts_at);
   const end = new Date(start.getTime() + r.duration_minutes * 60_000);
-  return `${shortDate(start)}, ${timeRange(start, end).replace('–', '\u2060–\u2060')}`;
+  return timeRange(start, end).replace('–', '⁠–⁠');
 }
 
 // A client asking for a time, with Approve at the end as its own button. The row opens the request
@@ -39,7 +50,8 @@ export function TimeRequestRow({
   const name = fullName(request);
   const first = request.first_name;
   const start = new Date(request.starts_at);
-  const when = askedFor(request);
+  const range = askedRange(request);
+  const clashes = request.clashes ? 'yes' : 'no';
 
   async function approve() {
     if (busy) return;
@@ -49,13 +61,15 @@ export function TimeRequestRow({
       answeredOne();
       askForPush('answered');
       haptic.success();
-      toast(`Booked ${first} for ${shortDate(start)} at ${time24(start)}.`);
+      toast(t('coach.home.request.booked', { first, day: start }));
       refreshReminders();
       setBusy(false);
       onApproved(request.id);
     } catch (e) {
       haptic.warning();
-      const opening: RequestOpening = isBusy(e) ? { busy: true } : { error: await addFailure(e) };
+      const opening: RequestOpening = isBusy(e)
+        ? { busy: true }
+        : { error: await addFailure(e), settled: isSettled(e) };
       setBusy(false);
       onOpen(request, opening);
     }
@@ -64,26 +78,27 @@ export function TimeRequestRow({
   return (
     <RowWithAction
       title={name}
+      titleLines={2}
       subtitle={
-        <Text variant="footnote" tone="secondary" numberOfLines={2}>
-          {`Asks for ${when}`}
-          {request.clashes ? ' · clashes' : ''}
+        <Text variant="footnote" tone="secondary">
+          {t('coach.home.request.asks', { day: start, range, clashes })}
         </Text>
       }
       leading={<Avatar name={name} size={40} />}
       onPress={() => onOpen(request)}
-      accessibilityLabel={`${name} asks for ${when}${request.clashes ? ', clashes with something else' : ''}`}
-      accessibilityHint="Opens the request"
+      accessibilityLabel={t('coach.home.request.asksSpoken', { name, day: start, range, clashes })}
+      accessibilityHint={t('coach.home.request.hint')}
       testID={`request-row-${request.id}`}
       last={last}
       action={
         <Button
-          title="Approve"
+          title={t('coach.home.request.approve')}
           variant="secondary"
           size="small"
+          oneLine
           onPress={approve}
           loading={busy}
-          accessibilityLabel={`Approve ${first} for ${shortDate(start)} at ${time24(start)}`}
+          accessibilityLabel={t('coach.home.request.approveSpoken', { first, day: start })}
           testID={`home-approve-${request.id}`}
         />
       }
@@ -104,16 +119,23 @@ export function PersonRequestRow({
   now: number;
   onOpen: (request: PersonRequest) => void;
 }) {
-  const name = request.full_name?.trim() || 'Someone';
+  const given = request.full_name?.trim() || '';
+  const name = given || t('coach.home.person.someone');
   // "Asked to train 13 hours ago", in the same words as the person sheet's "Asked 13 hours ago".
-  const asked = ago(new Date(request.created_at), new Date(now));
+  const when = new Date(request.created_at);
+  const age = askedAge(request.created_at, now);
   return (
     <ListRow
       title={name}
-      subtitle={`Asked to train ${asked}`}
+      titleLines={2}
+      subtitle={
+        <Text variant="footnote" tone="secondary">
+          {t('coach.home.person.askedToTrain', { age, when })}
+        </Text>
+      }
       leading={<Avatar url={request.avatar_url} name={name} size={40} />}
       onPress={() => onOpen(request)}
-      accessibilityLabel={`${name} wants to train with you, asked ${asked}`}
+      accessibilityLabel={t('coach.home.person.wantsSpoken', { who: whoOf(given), name: given, age, when })}
       testID={`person-row-${request.id}`}
       last={last}
     />

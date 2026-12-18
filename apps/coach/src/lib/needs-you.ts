@@ -1,9 +1,12 @@
 // "Needs you" on Home: the clients with something for the trainer to do today, one reason each,
 // the most important first. The rules are narrow so a row always means something to do, and
-// doing it clears the row. Pure: only type imports, so the unit checks can load it as it is.
+// doing it clears the row. The words are the coach.home.need messages; the dates in them are days
+// ('YYYY-MM-DD'), which the messages write for the person's language.
 
 import type { Href } from 'expo-router';
 
+import { t, type Key } from '@/i18n/runtime';
+import { unitText } from '@/lib/format';
 import type { ClientOverview } from '@/lib/overview';
 
 export type NeedKind = 'check_in' | 'health' | 'quiet' | 'missed_check_in' | 'no_shows' | 'pack' | 'owes' | 'invite';
@@ -32,19 +35,21 @@ export const NEED_KINDS: NeedKind[] = [
   'invite',
 ];
 
-export const NEED_TITLES: Record<NeedKind, string> = {
-  check_in: 'Check-ins to answer',
-  health: 'Health forms',
-  quiet: 'Gone quiet',
-  missed_check_in: 'Missed check-ins',
-  no_shows: 'No-shows',
-  pack: 'Packs',
-  owes: 'Owes',
-  invite: 'Invites',
+// The heading over each reason on the Needs you page.
+export const NEED_TITLES: Record<NeedKind, Key> = {
+  check_in: 'coach.home.needs.kind.checkIn',
+  health: 'coach.home.needs.kind.health',
+  quiet: 'coach.home.needs.kind.quiet',
+  missed_check_in: 'coach.home.needs.kind.missedCheckIn',
+  no_shows: 'coach.home.needs.kind.noShows',
+  pack: 'coach.home.needs.kind.pack',
+  owes: 'coach.home.needs.kind.owes',
+  invite: 'coach.home.needs.kind.invite',
 };
 
 const DAY_MS = 86_400_000;
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// No-shows count over this many days (clients_overview's no_shows_30d).
+const NO_SHOW_DAYS = 30;
 
 function utc(day: string) {
   const [y, m, d] = day.split('-').map(Number);
@@ -66,32 +71,13 @@ function daysFrom(from: string, to: string) {
   return Math.round((utc(to) - utc(from)) / DAY_MS);
 }
 
-// "3 Oct" for a day ('YYYY-MM-DD').
-function shortDay(day: string) {
-  const d = new Date(utc(day));
-  // A non-breaking space, so "3 Oct" never breaks across two lines.
-  return `${d.getUTCDate()}\u00a0${MONTHS[d.getUTCMonth()]}`;
-}
-
-// Rand the way formatMoney writes it ("R1 200", "R1 250.50"), for callers that don't pass their own.
-function rand(cents: number) {
-  const value = Math.round(Math.abs(cents));
-  const whole = String(Math.floor(value / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
-  const rest = value % 100;
-  return `R${whole}${rest ? `.${String(rest).padStart(2, '0')}` : ''}`;
-}
-
-function plural(n: number, one: string, many = `${one}s`) {
-  return `${n} ${n === 1 ? one : many}`;
-}
-
-// How long ago, in a few words: "20 min", "3 h", "2 days".
+// How long ago, in a few words: "20 min", "3 h", "2 days" (CLDR's short units, the days a catalogue plural).
 export function waitedFor(iso: string, now: number) {
   const minutes = Math.max(0, Math.floor((now - Date.parse(iso)) / 60_000));
-  if (minutes < 60) return `${Math.max(1, minutes)} min`;
+  if (minutes < 60) return unitText(Math.max(1, minutes), 'minute');
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours} h`;
-  return plural(Math.floor(hours / 24), 'day');
+  if (hours < 24) return unitText(hours, 'hour');
+  return t('coach.home.need.waitedDays', { count: Math.floor(hours / 24) });
 }
 
 // The newest weekly check-in that has closed: the week before last until Thursday, last week from
@@ -107,13 +93,8 @@ function clientHref(id: string, params?: Record<string, string>): Href {
 }
 
 // Every reason a client needs the trainer, in the order of NEED_KINDS. `money` writes an amount in
-// the trainer's currency.
-export function needsOf(
-  row: ClientOverview,
-  today: string,
-  now: number,
-  money: (cents: number) => string = rand,
-): Need[] {
+// the trainer's currency (lib/money.ts formatMoney).
+export function needsOf(row: ClientOverview, today: string, now: number, money: (cents: number) => string): Need[] {
   if (row.status !== 'active') return [];
   // Someone who said no to Voltrix, left it or deleted their account only needs the trainer for money:
   // a pack running out or money owed still count.
@@ -126,10 +107,11 @@ export function needsOf(
     needs.push({
       kind: 'check_in',
       client: row,
-      subtitle:
-        row.unanswered_check_ins > 1
-          ? `${row.unanswered_check_ins} check-ins waiting`
-          : `Check-in waiting · ${row.unanswered_since ? waitedFor(row.unanswered_since, now) : 'new'}`,
+      subtitle: t('coach.home.need.checkIn', {
+        count: row.unanswered_check_ins,
+        since: row.unanswered_since ? 'known' : 'new',
+        waited: row.unanswered_since ? waitedFor(row.unanswered_since, now) : '',
+      }),
       since,
       href: clientHref(id, {
         tab: 'progress',
@@ -144,7 +126,7 @@ export function needsOf(
     needs.push({
       kind: 'health',
       client: row,
-      subtitle: `Answered yes on the health form${signed ? ` · ${shortDay(signed)}` : ''}`,
+      subtitle: t('coach.home.need.healthYes', { signed: signed ? 'yes' : 'no', day: signed ?? '' }),
       since: row.health_signed_at ? Date.parse(row.health_signed_at) : now,
       href: { pathname: '/clients/[id]/health', params: { id } },
       trailing: null,
@@ -163,7 +145,7 @@ export function needsOf(
         needs.push({
           kind: 'quiet',
           client: row,
-          subtitle: `No workout logged in ${days} days`,
+          subtitle: t('coach.home.need.quietDays', { days }),
           since: utc(last),
           href: clientHref(id, { tab: 'plan' }),
           trailing: 'message',
@@ -173,7 +155,7 @@ export function needsOf(
       needs.push({
         kind: 'quiet',
         client: row,
-        subtitle: 'No workout logged since joining',
+        subtitle: t('coach.home.need.quietJoined'),
         since: Date.parse(row.joined_at),
         href: clientHref(id, { tab: 'plan' }),
         trailing: 'message',
@@ -188,7 +170,7 @@ export function needsOf(
       needs.push({
         kind: 'missed_check_in',
         client: row,
-        subtitle: `No check-in for the week of ${shortDay(closed)}`,
+        subtitle: t('coach.home.need.missedCheckIn', { day: closed }),
         since: utc(row.last_check_in_week),
         href: clientHref(id, { tab: 'progress' }),
         trailing: 'message',
@@ -200,7 +182,7 @@ export function needsOf(
     needs.push({
       kind: 'no_shows',
       client: row,
-      subtitle: `${row.no_shows_30d} no-shows in the last 30 days`,
+      subtitle: t('coach.home.need.noShows', { count: row.no_shows_30d, days: NO_SHOW_DAYS }),
       // More no-shows first.
       since: now - row.no_shows_30d * DAY_MS,
       href: { pathname: '/clients/[id]/sessions', params: { id, show: 'no_show' } },
@@ -214,8 +196,7 @@ export function needsOf(
       needs.push({
         kind: 'pack',
         client: row,
-        subtitle:
-          row.pack_left === 0 ? 'Pack used up' : `Pack ends ${shortDay(row.pack_expires_on!)}, ${row.pack_left} left`,
+        subtitle: t('coach.home.need.pack', { sessions: row.pack_left, day: row.pack_expires_on ?? '' }),
         // Used up first, then the soonest end.
         since: row.pack_left === 0 ? 0 : utc(row.pack_expires_on!),
         href: { pathname: '/clients/[id]/money', params: { id } },
@@ -228,9 +209,11 @@ export function needsOf(
     needs.push({
       kind: 'owes',
       client: row,
-      subtitle: `Owes ${money(row.owed_cents)} since ${shortDay(row.owed_since)}${
-        row.owed_other ? ' and more in another currency' : ''
-      }`,
+      subtitle: t('coach.home.need.owes', {
+        money: money(row.owed_cents),
+        day: row.owed_since,
+        other: row.owed_other ? 'yes' : 'no',
+      }),
       since: utc(row.owed_since),
       href: { pathname: '/clients/[id]/money', params: { id } },
       trailing: 'paid',
@@ -244,7 +227,7 @@ export function needsOf(
         needs.push({
           kind: 'invite',
           client: row,
-          subtitle: 'Not invited yet',
+          subtitle: t('coach.home.need.notInvited'),
           since: Date.parse(row.created_at),
           href: clientHref(id),
           trailing: 'whatsapp',
@@ -256,7 +239,7 @@ export function needsOf(
         needs.push({
           kind: 'invite',
           client: row,
-          subtitle: `Invite sent ${days} days ago`,
+          subtitle: t('coach.home.need.inviteSent', { days }),
           since: Date.parse(ask),
           href: clientHref(id),
           trailing: 'whatsapp',
@@ -277,8 +260,8 @@ export function needsYou(
   rows: ClientOverview[],
   today: string,
   now: number,
-  limit = 5,
-  money?: (cents: number) => string,
+  limit: number,
+  money: (cents: number) => string,
 ): { rows: Need[]; more: boolean; total: number } {
   const first = rows
     .map((row) => needsOf(row, today, now, money)[0])
@@ -292,7 +275,7 @@ export function needsYouAll(
   rows: ClientOverview[],
   today: string,
   now: number,
-  money?: (cents: number) => string,
+  money: (cents: number) => string,
 ): Record<NeedKind, Need[]> {
   const all = Object.fromEntries(NEED_KINDS.map((k) => [k, [] as Need[]])) as Record<NeedKind, Need[]>;
   for (const row of rows) for (const need of needsOf(row, today, now, money)) all[need.kind].push(need);
@@ -301,5 +284,4 @@ export function needsYouAll(
 }
 
 // What the empty Needs you says.
-export const NEEDS_EMPTY =
-  'Check-ins to answer, health forms, packs running out, money owed and open invites show here.';
+export const NEEDS_EMPTY: Key = 'coach.home.needs.empty.message';

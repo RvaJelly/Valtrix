@@ -1,5 +1,5 @@
 import { router, useFocusEffect, type Href } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -21,11 +21,10 @@ import { SessionRow } from '@/components/session-row';
 import { StoriesRow } from '@/components/stories-row';
 import { useToast } from '@/components/toast';
 import { ToMarkSheet } from '@/components/to-mark-sheet';
-import { doctorUpdates, newsFirst, newsTarget, newsWhen, UpdateRow } from '@/components/update-row';
+import { doctorUpdates, newsFirst, newsTarget, UpdateRow } from '@/components/update-row';
 import {
   Button,
   Card,
-  EmptyState,
   EnterUp,
   fitFont,
   Group,
@@ -44,12 +43,13 @@ import {
 } from '@/components/ui';
 import { GhostNote } from '@/components/visibility';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
-import { coachAccess, freeDaysLeft, STORE_BUILD, trialLeft } from '@/lib/access';
+import { t, type Key } from '@/i18n';
+import { coachAccess, STORE_BUILD } from '@/lib/access';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { earnedFrom, loadMoneyTotals, loadTotals, totalsIn, type MoneyTotals, type Totals } from '@/lib/earnings';
-import { dayMonth, longDate, relative, timeRange } from '@/lib/format';
+import { longDate, relative, timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { formatMoney, spokenMoney } from '@/lib/money';
@@ -73,6 +73,7 @@ import {
   type Session,
 } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
+import { updateAt, whoOf } from '@/lib/update-words';
 import { libraryOnly } from '@/lib/workouts';
 
 const NONE_SEEN = new Set<string>();
@@ -87,11 +88,12 @@ const REQUEST_KINDS: string[] = ['requested', 'training_request', 'withdrawn'];
 const HOME_KINDS = ['news', 'progress', 'link'];
 const NEWS_COLUMNS = 'id, kind, client_id, payload, created_at, seen_at';
 
-function greeting() {
+// The time of day the greeting at the top of Home is for: morning before noon, afternoon before 18:00, evening after.
+function timeOfDay(): 'morning' | 'afternoon' | 'evening' {
   const hour = new Date().getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 18) return 'Good afternoon';
-  return 'Good evening';
+  if (hour < 12) return 'morning';
+  if (hour < 18) return 'afternoon';
+  return 'evening';
 }
 
 type Stats = {
@@ -116,16 +118,41 @@ type Requests = { times: TimeRequest[]; people: PersonRequest[] };
 // What news makes Home load again.
 type Wanted = 'requests' | 'overview' | 'all';
 
-// One word each, so the five labels never run into each other; screen readers hear the full name.
-const SHORTCUTS: { icon: IconName; label: string; name: string; href: Href }[] = [
-  { icon: 'person-add-outline', label: 'Client', name: 'New client', href: '/clients/new' },
-  { icon: 'calendar-clear-outline', label: 'Session', name: 'Book a session', href: '/sessions/new' },
-  { icon: 'barbell-outline', label: 'Workout', name: 'New workout', href: '/workouts/new' },
-  { icon: 'list-outline', label: 'Library', name: 'Exercise library', href: '/exercises' },
-  { icon: 'play-circle-outline', label: 'Reels', name: 'Reels', href: '/reels' },
+// One word each, so the five labels never run into each other; screen readers hear the full name of the page.
+const SHORTCUTS: { icon: IconName; label: Key; name: Key; href: Href }[] = [
+  {
+    icon: 'person-add-outline',
+    label: 'coach.home.shortcut.client',
+    name: 'coach.home.shortcut.clientSpoken',
+    href: '/clients/new',
+  },
+  {
+    icon: 'calendar-clear-outline',
+    label: 'coach.home.shortcut.session',
+    name: 'coach.home.shortcut.sessionSpoken',
+    href: '/sessions/new',
+  },
+  {
+    icon: 'barbell-outline',
+    label: 'coach.home.shortcut.workout',
+    name: 'coach.home.shortcut.workoutSpoken',
+    href: '/workouts/new',
+  },
+  {
+    icon: 'list-outline',
+    label: 'coach.home.shortcut.library',
+    name: 'coach.home.shortcut.librarySpoken',
+    href: '/exercises',
+  },
+  { icon: 'play-circle-outline', label: 'coach.home.shortcut.reels', name: 'coach.frame.tab.reels', href: '/reels' },
 ];
-// Every label is drawn at the size that fits the longest one, so the row reads as one.
-const LONGEST_SHORTCUT = SHORTCUTS.reduce((a, s) => (s.label.length > a.length ? s.label : a), '');
+// Every label is drawn at the size that fits the longest translated one, so the row reads as one (design-worldwide
+// 6.4).
+function shortcutSize(width: number, fontScale: number) {
+  return Math.min(
+    ...SHORTCUTS.map((s) => fitFont(t(s.label), width, Type.footnote.fontSize ?? 13, fontScale)),
+  );
+}
 
 export default function Home() {
   const { profile } = useAuth();
@@ -400,11 +427,13 @@ export default function Home() {
     if (!data) return;
     const n = { ...(data as News), payload: (data as News).payload ?? {} };
     const first = newsFirst(n, new Map((stats?.overview ?? []).map((c) => [c.client_id, c.first_name])));
-    const when = newsWhen(n, ' at ');
-    if (n.kind === 'booked') toast(`${first} booked ${when}`);
-    else if (n.kind === 'requested') toast(`${first} asks for ${when}`);
-    else if (n.kind === 'cancelled') toast(`${first} cancelled ${when}`);
-    else if (n.kind === 'training_request') toast(`${first} asks to train with you`);
+    const who = { who: whoOf(first), first: first ?? '' };
+    const at = updateAt(n.payload);
+    const timed = { ...who, time: at ? ('known' as const) : ('unknown' as const), at: at ?? '' };
+    if (n.kind === 'booked') toast(t('coach.home.toast.booked', timed));
+    else if (n.kind === 'requested') toast(t('coach.home.toast.requested', timed));
+    else if (n.kind === 'cancelled') toast(t('coach.home.toast.cancelled', timed));
+    else if (n.kind === 'training_request') toast(t('coach.home.toast.training', who));
   }
 
   useChatEvents((event) => {
@@ -519,7 +548,7 @@ export default function Home() {
       await markAllSeen(UPDATE_KINDS);
     } catch {
       setUpdates(before);
-      toast('Couldn’t clear the updates. Try again.');
+      toast(t('coach.home.updates.clearFailed'));
     }
   }
 
@@ -550,8 +579,8 @@ export default function Home() {
   if (profile && profile.session_price_cents == null && !newTrainer) {
     account.push({
       key: 'price',
-      title: 'Set your session price',
-      subtitle: 'See what you earn each week',
+      title: t('coach.home.account.price.title'),
+      subtitle: t('coach.home.account.price.subtitle'),
       icon: 'cash-outline',
       href: '/settings/prices',
       testID: 'account-set-price',
@@ -560,8 +589,8 @@ export default function Home() {
   if (profileMissing && !newTrainer) {
     account.push({
       key: 'profile',
-      title: 'Finish your profile',
-      subtitle: 'Photo and specialties for your clients',
+      title: t('coach.home.account.profile.title'),
+      subtitle: t('coach.home.account.profile.subtitle'),
       icon: 'person-circle-outline',
       href: '/settings/profile',
     });
@@ -570,12 +599,11 @@ export default function Home() {
     account.push({
       key: 'trial',
       // A store build names no trial (lib/access.ts).
-      title: STORE_BUILD
-        ? freeDaysLeft(access.daysLeft)
-        : access.daysLeft === 0
-          ? 'Last day of your free trial'
-          : `${trialLeft(access.daysLeft)} in your free trial`,
-      subtitle: `Free until ${dayMonth(access.endsAt)}`,
+      title: t('coach.home.account.trial.title', {
+        build: STORE_BUILD ? 'store' : 'direct',
+        days: Math.max(0, access.daysLeft),
+      }),
+      subtitle: t('coach.home.account.trial.subtitle', { date: access.endsAt }),
       icon: 'time-outline',
       color: access.daysLeft <= 3 ? Colors.warning : undefined,
       href: '/settings',
@@ -586,7 +614,8 @@ export default function Home() {
   const markRow = (last: boolean) =>
     marking.length ? (
       <ListRow
-        title={marking.length === 1 ? '1 session to mark' : `${marking.length} sessions to mark`}
+        title={t('coach.home.today.toMark', { count: marking.length })}
+        titleLines={0}
         subtitle={namesOf(marking)}
         leading={<IconTile icon="checkmark-done-outline" />}
         onPress={() => setMarkOpen(true)}
@@ -602,8 +631,18 @@ export default function Home() {
           <PageHeader
             brand
             eyebrow={longDate(now)}
-            title={`${greeting()}${firstName ? `, ${firstName}` : ''}`}
-            actions={<IconButton icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />}
+            title={t('coach.home.greeting', {
+              time: timeOfDay(),
+              who: whoOf(firstName),
+              name: firstName ?? '',
+            })}
+            actions={
+              <IconButton
+                icon="settings-outline"
+                label={t('coach.home.settings')}
+                onPress={() => router.push('/settings')}
+              />
+            }
           />
           {/* Shown straight away so Home doesn't jump when the stories arrive. */}
           <AnnouncementBanner app="coach" />
@@ -621,13 +660,15 @@ export default function Home() {
           <EnterUp>
             <View testID="home-requests">
               <Section
-                title="Requests"
+                title={t('coach.home.requests.title')}
                 action={
                   moreRequests
                     ? {
-                        label: 'See all',
+                        label: t('coach.home.requests.seeAll'),
                         onPress: () => router.push('/requests'),
-                        accessibilityLabel: `See all ${waitingTimes.length + waitingPeople.length} requests`,
+                        accessibilityLabel: t('coach.home.requests.seeAllSpoken', {
+                          count: waitingTimes.length + waitingPeople.length,
+                        }),
                       }
                     : undefined
                 }>
@@ -656,10 +697,12 @@ export default function Home() {
           </EnterUp>
         ) : null}
 
-        <Section title="Today" action={{ label: 'Calendar', onPress: () => router.navigate('/calendar') }}>
+        <Section
+          title={t('coach.home.today.title')}
+          action={{ label: t('coach.home.today.calendar'), onPress: () => router.navigate('/calendar') }}>
           {failed ? (
-            <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-              {stats ? 'Couldn’t refresh your day.' : 'Your day couldn’t be loaded.'}
+            <Notice tone="danger" action={{ label: t('coach.home.tryAgain'), onPress: retry, loading: retrying }}>
+              {stats ? t('coach.home.today.refreshFailed') : t('coach.home.today.loadFailed')}
             </Notice>
           ) : null}
           {!stats ? (
@@ -671,14 +714,13 @@ export default function Home() {
             ) : null
           ) : stats.today.length === 0 ? (
             <View style={{ gap: Spacing.tight }}>
-              <EmptyState
-                compact
+              <RoomyEmpty
                 icon="calendar-clear-outline"
-                title="Nothing booked today"
-                message="Today’s sessions show here."
+                title={t('coach.home.today.empty.title')}
+                message={t('coach.home.today.empty.message')}
                 action={
                   <Button
-                    title="Book"
+                    title={t('coach.home.today.empty.book')}
                     variant="ghost"
                     size="small"
                     onPress={() => router.push({ pathname: '/sessions/new', params: { date: dayKey(new Date()) } })}
@@ -724,11 +766,11 @@ export default function Home() {
           <EnterUp>
             <View testID="home-updates">
               <Section
-                title="Updates"
+                title={t('coach.home.updates.title')}
                 action={{
-                  label: 'Clear',
+                  label: t('coach.home.updates.clear'),
                   onPress: clearUpdates,
-                  accessibilityLabel: 'Clear the updates',
+                  accessibilityLabel: t('coach.home.updates.clearSpoken'),
                   testID: 'home-updates-clear',
                   chevron: false,
                 }}>
@@ -746,7 +788,8 @@ export default function Home() {
                   ))}
                   {moreUpdates > 0 ? (
                     <ListRow
-                      title={moreUpdates === 1 ? '1 more update' : `${moreUpdates} more updates`}
+                      title={t('coach.home.updates.more', { count: moreUpdates })}
+                      titleLines={0}
                       leading={<IconTile icon="notifications-outline" />}
                       onPress={() => router.push('/news')}
                       testID="home-more-updates"
@@ -761,7 +804,7 @@ export default function Home() {
         ) : null}
 
         {!stats && showSkeleton && !failed ? (
-          <View style={{ gap: Spacing.tight }} accessible accessibilityLabel="Loading">
+          <View style={{ gap: Spacing.tight }} accessible accessibilityLabel={t('coach.home.loading')} testID="loading">
             <Skeleton width={96} height={12} radius={6} />
             <SkeletonRows count={3} avatar />
           </View>
@@ -769,13 +812,13 @@ export default function Home() {
         {needs && stats && !newTrainer ? (
           <View testID="home-needs-you">
             <Section
-              title="Needs you"
+              title={t('coach.home.needs.title')}
               action={
                 needs.more
                   ? {
-                      label: 'See all',
+                      label: t('coach.home.needs.seeAll'),
                       onPress: () => router.push('/needs-you'),
-                      accessibilityLabel: `See all ${needs.total} clients who need you`,
+                      accessibilityLabel: t('coach.home.needs.seeAllSpoken', { count: needs.total }),
                     }
                   : undefined
               }>
@@ -793,7 +836,11 @@ export default function Home() {
                   ))}
                 </Group>
               ) : (
-                <EmptyState compact icon="checkmark-done-outline" title="Everyone’s on track" message={NEEDS_EMPTY} />
+                <RoomyEmpty
+                  icon="checkmark-done-outline"
+                  title={t('coach.home.needs.empty.title')}
+                  message={t(NEEDS_EMPTY)}
+                />
               )}
             </Section>
           </View>
@@ -807,17 +854,13 @@ export default function Home() {
 
         {stats ? (
           newTrainer ? (
-            <Section title="Get started">
+            <Section title={t('coach.home.start.title')}>
               <Group>
-                <Step title="Add your first client" done={false} href="/clients/new" />
-                <Step title="Build a workout" done={stats.workouts > 0} href="/workouts/new" />
-                <Step title="Finish your profile" done={!profileMissing} href="/settings/profile" />
-                <Step
-                  title="Set your session price"
-                  done={profile?.session_price_cents != null}
-                  href="/settings/prices"
-                />
-                <Step title="Book a session" done={stats.today.length > 0} href="/sessions/new" last />
+                <Step step="addClient" done={false} href="/clients/new" />
+                <Step step="buildWorkout" done={stats.workouts > 0} href="/workouts/new" />
+                <Step step="finishProfile" done={!profileMissing} href="/settings/profile" />
+                <Step step="setPrice" done={profile?.session_price_cents != null} href="/settings/prices" />
+                <Step step="bookSession" done={stats.today.length > 0} href="/sessions/new" last />
               </Group>
             </Section>
           ) : (
@@ -826,14 +869,14 @@ export default function Home() {
                 items={[
                   {
                     value: stats.activeClients,
-                    label: 'Active clients',
+                    label: t('coach.home.stats.activeClients'),
                     onPress: () => router.navigate('/clients'),
                     testID: 'stat-active',
                   },
                   {
                     value: stats.thisWeek,
-                    label: 'This week',
-                    spoken: `${stats.thisWeek} ${stats.thisWeek === 1 ? 'session' : 'sessions'} this week`,
+                    label: t('coach.home.stats.thisWeek'),
+                    spoken: t('coach.home.stats.thisWeekSpoken', { count: stats.thisWeek }),
                     onPress: () => router.navigate('/calendar'),
                     testID: 'stat-week',
                   },
@@ -841,22 +884,23 @@ export default function Home() {
                     ? {
                         value: formatMoney(earned.cents, currency),
                         plain: earned.cents === 0,
-                        label: 'Earned this week',
-                        spoken: `${spokenMoney(earned.cents, currency)} earned this week`,
+                        label: t('coach.home.stats.earned'),
+                        spoken: t('coach.home.stats.earnedSpoken', { money: spokenMoney(earned.cents, currency) }),
                         onPress: () => router.push('/earnings'),
                         testID: 'stat-earned',
                       }
                     : moneyUnknown
                       ? {
+                          // A dash in place of the amount: not words.
                           value: '–',
-                          label: 'Earned this week',
-                          spoken: 'Earned this week couldn’t be loaded',
+                          label: t('coach.home.stats.earned'),
+                          spoken: t('coach.home.stats.earnedUnknown'),
                           onPress: () => router.push('/earnings'),
                           testID: 'stat-earned',
                         }
                       : {
                           value: stats.workouts,
-                          label: 'Workouts',
+                          label: t('coach.home.stats.workouts'),
                           onPress: () => router.navigate('/programs'),
                           testID: 'stat-workouts',
                         },
@@ -866,12 +910,12 @@ export default function Home() {
                 <Notice
                   tone="danger"
                   action={{
-                    label: 'Try again',
+                    label: t('coach.home.tryAgain'),
                     onPress: retryMoney,
                     loading: retryingMoney,
                     testID: 'home-money-retry',
                   }}>
-                  {earned ? 'Couldn’t refresh this week’s money.' : 'Couldn’t load this week’s money.'}
+                  {earned ? t('coach.home.money.refreshFailed') : t('coach.home.money.loadFailed')}
                 </Notice>
               ) : null}
             </View>
@@ -881,13 +925,18 @@ export default function Home() {
         ) : null}
 
         {account.length || owner ? (
-          <Section title="Account">
+          <Section title={t('coach.home.account.title')}>
             <Group>
               {account.map((a, i) => (
                 <ListRow
                   key={a.key}
                   title={a.title}
-                  subtitle={a.subtitle}
+                  titleLines={0}
+                  subtitle={
+                    <Text variant="footnote" tone="secondary">
+                      {a.subtitle}
+                    </Text>
+                  }
                   leading={<IconTile icon={a.icon} color={a.color} />}
                   onPress={() => router.push(a.href)}
                   testID={a.testID}
@@ -944,14 +993,20 @@ function UpNext({ session, now, avatar }: { session: Session; now: Date; avatar?
   // Only a start within two hours is worth saying; the time is printed right below.
   const soon = !live && start.getTime() - now.getTime() < 2 * 3_600_000;
   const name = sessionName(session);
-  const place = session.online ? 'Video call' : session.location;
+  const place = session.online ? t('coach.home.upNext.videoCall') : session.location;
   const joinable = canJoin(session, now.getTime());
   return (
     <Card
       hero
       onPress={() => router.push({ pathname: '/sessions/[id]', params: { id: session.id } })}
-      accessibilityLabel={`${live ? 'Now' : 'Up next'}: ${name}, ${timeRange(start, end)}${place ? `, ${place}` : ''}`}
-      accessibilityHint="Opens the session"
+      accessibilityLabel={t('coach.home.upNext.spoken', {
+        state: live ? 'now' : 'upNext',
+        name,
+        range: timeRange(start, end),
+        where: session.online ? 'online' : session.location ? 'place' : 'none',
+        place: session.location ?? '',
+      })}
+      accessibilityHint={t('coach.home.upNext.hint')}
       footer={
         joinable ? <JoinCall session={session} name={name} avatar={avatar} onApp={!!session.clients?.user_id} /> : null
       }>
@@ -961,7 +1016,7 @@ function UpNext({ session, now, avatar }: { session: Session; now: Date; avatar?
           variant="label"
           tone={live ? undefined : 'secondary'}
           style={[{ flex: 1 }, live && { color: Colors.accentText }]}>
-          {live ? 'Now' : 'Up next'}
+          {live ? t('coach.home.upNext.now') : t('coach.home.upNext.upNext')}
         </Text>
         {soon ? (
           <Text variant="footnote" tone="secondary">
@@ -993,15 +1048,16 @@ function UpNext({ session, now, avatar }: { session: Session; now: Date; avatar?
 }
 
 // One word under a tonal circle. The word stays whole on one line, a little smaller on a small phone with large
-// text, never broken in two ("Workou / t"); all five at the same size.
-function Shortcut({ icon, label, name, href }: { icon: IconName; label: string; name: string; href: Href }) {
+// text, never broken in two ("Workou / t"); all five at the same size. A label of two words that still does not fit
+// in a longer language takes a second line.
+function Shortcut({ icon, label, name, href }: { icon: IconName; label: Key; name: Key; href: Href }) {
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState(0);
-  const size = fitFont(LONGEST_SHORTCUT, width, Type.footnote.fontSize ?? 13, fontScale);
+  const size = shortcutSize(width, fontScale);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={name}
+      accessibilityLabel={t(name)}
       onPress={() => router.push(href)}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       style={[styles.shortcut, Platform.OS === 'web' && { cursor: 'pointer' }]}>
@@ -1012,11 +1068,11 @@ function Shortcut({ icon, label, name, href }: { icon: IconName; label: string; 
           </View>
           <Text
             variant="footnote"
-            numberOfLines={1}
+            numberOfLines={2}
             adjustsFontSizeToFit
             minimumFontScale={0.8}
             style={[styles.shortcutLabel, { fontSize: size, lineHeight: Math.round(size * 1.4) }]}>
-            {label}
+            {t(label)}
           </Text>
         </>
       )}
@@ -1024,11 +1080,51 @@ function Shortcut({ icon, label, name, href }: { icon: IconName; label: string; 
   );
 }
 
+// The compact empty state of components/ui, with no limit on its lines: a translation longer than the English wraps
+// instead of ending in "…" beside the button (design-worldwide 6.4).
+function RoomyEmpty({
+  icon,
+  title,
+  message,
+  action,
+}: {
+  icon: IconName;
+  title: string;
+  message: string;
+  action?: ReactNode;
+}) {
+  return (
+    <Group>
+      <ListRow
+        title={title}
+        titleLines={0}
+        subtitle={
+          <Text variant="footnote" tone="secondary">
+            {message}
+          </Text>
+        }
+        leading={<IconTile icon={icon} />}
+        trailing={action}
+        last
+      />
+    </Group>
+  );
+}
+
 // One step of the new-trainer checklist.
-function Step({ title, done, href, last }: { title: string; done: boolean; href: Href; last?: boolean }) {
+type StepId = 'addClient' | 'buildWorkout' | 'finishProfile' | 'setPrice' | 'bookSession';
+const STEP_TITLES: Record<StepId, Key> = {
+  addClient: 'coach.home.start.addClient',
+  buildWorkout: 'coach.home.start.buildWorkout',
+  finishProfile: 'coach.home.start.finishProfile',
+  setPrice: 'coach.home.start.setPrice',
+  bookSession: 'coach.home.start.bookSession',
+};
+function Step({ step, done, href, last }: { step: StepId; done: boolean; href: Href; last?: boolean }) {
   return (
     <ListRow
-      title={title}
+      title={t(STEP_TITLES[step])}
+      titleLines={0}
       titleTone={done ? 'secondary' : 'primary'}
       leading={
         <Ionicons
@@ -1039,7 +1135,7 @@ function Step({ title, done, href, last }: { title: string; done: boolean; href:
       }
       compact
       onPress={() => router.push(href)}
-      accessibilityLabel={`${title}${done ? ', done' : ''}`}
+      accessibilityLabel={t('coach.home.start.spoken', { step, done: done ? 'yes' : 'no' })}
       last={last}
     />
   );

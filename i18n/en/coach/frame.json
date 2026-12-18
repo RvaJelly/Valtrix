@@ -1,7 +1,12 @@
 {
   "back": {
     "text": "Back",
-    "note": "What screen readers say for the back arrow at the top of every page opened from a tab, and the name of the tabs behind it.",
+    "note": "What screen readers on phones say for the back arrow at the top of every page opened from a tab, and the name of the tabs behind it.",
+    "fit": "button"
+  },
+  "backSpoken": {
+    "text": "Go back",
+    "note": "What screen readers say for the back arrow at the top of every page on the web, which goes back to the page before.",
     "fit": "button"
   },
   "title.newClient": {

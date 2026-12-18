@@ -309,8 +309,8 @@
   },
   "upNext.spoken": {
     "text": "{state, select, now {Now} other {Up next}}: {name}, {range}{where, select, online {, Video call} place {, {place}} other {}}",
-    "args": { "state": { "code": ["now", "upNext"] }, "name": "text", "range": "text", "where": { "code": ["online", "place", "none"] }, "place": "text" },
-    "note": "What screen readers say for the big card at the top of Today on Home: whether the session is on now or next ({state}), who it is with ({name}: the client's name, or the title the trainer gave the session), its time ({range}, “10:00–11:00”), and where it is ({where}: online for a video call in the apps, place for a place the trainer typed, {place}, none when there is neither).",
+    "args": { "state": { "code": ["now", "upNext"] }, "name": "name", "range": "text", "where": { "code": ["online", "place", "none"] }, "place": "text" },
+    "note": "What screen readers say for the big card at the top of Today on Home: whether the session is on now or next ({state}), who it is with ({name}: usually the client's full name; when the session has no client, the title the trainer gave it), its time ({range}, “10:00–11:00”), and where it is ({where}: online for a video call in the apps, place for a place the trainer typed, {place}, none when there is neither).",
     "fit": "long"
   },
   "upNext.hint": {
@@ -592,8 +592,8 @@
   },
   "sheet.clash": {
     "text": "{what, select, named {You have {name} at {start, time, short} now.} other {You have something else at {start, time, short} now.}}",
-    "args": { "what": { "code": ["named", "unknown"] }, "name": "text" },
-    "note": "Orange notice on the request sheet when the time a client asked for overlaps something already booked: what it overlaps when Home knows ({what} is named: {name}, a client's name or a session's title), else “something else”. {start} is the time asked for.",
+    "args": { "what": { "code": ["named", "unknown"] }, "name": "name" },
+    "note": "Orange notice on the request sheet when the time a client asked for overlaps something already booked: what it overlaps when Home knows ({what} is named: {name}, usually the client's full name; when that session has no client, the title the trainer gave it), else “something else”. {start} is the time asked for.",
     "fit": "body"
   },
   "sheet.decline": {

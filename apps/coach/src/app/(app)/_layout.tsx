@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import { HeaderBackButton, type HeaderBackButtonProps } from 'expo-router/react-navigation';
 import { useEffect } from 'react';
 import { AppState, Platform, useWindowDimensions } from 'react-native';
 
@@ -18,6 +19,15 @@ import { useSettings } from '@/lib/settings';
 // A screen opened straight from a link, a notification or a page reload on the web still
 // has the tabs under it, so it gets a back arrow and the tab bar is one tap away.
 export const unstable_settings = { anchor: '(tabs)' };
+
+// The web header's back arrow. React Navigation's own button says "Go back" only when its label is the
+// English "Back" and "<label>, back" otherwise, so in every other language a screen reader would hear
+// an English "back". This is the same button with its spoken label translated; the phones' native
+// headers keep their own.
+function webBack(props: HeaderBackButtonProps & { canGoBack?: boolean }) {
+  if (!props.canGoBack) return null;
+  return <HeaderBackButton {...props} accessibilityLabel={t('coach.frame.backSpoken')} />;
+}
 
 export default function AppLayout() {
   // On a wide window the header's back button and actions line up with the centred column below
@@ -49,6 +59,7 @@ export default function AppLayout() {
               // Screen readers say "Back", not "(tabs), back" (the tabs group's name). The (tabs)
               // screen's title below is set to 'Back' for the same reason.
               headerBackTitle: t('coach.frame.back'),
+              ...(Platform.OS === 'web' ? { headerLeft: webBack } : {}),
               ...columnHeader(Layout.maxCoach),
               // On a wide window every pushed screen is a centred column, so nothing stretches across a PC
               // screen. The tabs keep the full width for their sidebar.

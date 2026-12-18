@@ -2,6 +2,15 @@
   {
     "app": "coach",
     "screen": "",
+    "key": "coach.frame.backSpoken",
+    "before": "accessibilityLabel = label && label !== 'Back' ? `${label}, back` : 'Go back' (expo-router's bundled React Navigation HeaderBackButton, with headerBackTitle: 'Back')",
+    "after": "Go back",
+    "why": "The same English as before. On the web the back arrow's spoken label came from React Navigation's HeaderBackButton, which says ‘Go back’ when its label is the English ‘Back’ (app/(app)/_layout.tsx sets headerBackTitle: 'Back'); with a translated label it would say ‘<label>, back’, an English ‘back’ in every language. The web header now draws the same button with this message as its spoken label. The words are the library's, so they are not in the base copies of C2's files.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
     "key": "coach.frame.tab.homeWaiting",
     "before": "`Home, ${waiting} ${waiting === 1 ? 'request' : 'requests'} waiting`",
     "after": "Home, {count, plural, one {# request} other {# requests}} waiting",

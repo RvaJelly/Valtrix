@@ -308,9 +308,9 @@
     "fit": "row"
   },
   "upNext.spoken": {
-    "text": "{state, select, now {Now} other {Up next}}: {name}, {range}{where, select, online {, Video call} place {, {place}} other {}}",
-    "args": { "state": { "code": ["now", "upNext"] }, "name": "name", "range": "text", "where": { "code": ["online", "place", "none"] }, "place": "text" },
-    "note": "What screen readers say for the big card at the top of Today on Home: whether the session is on now or next ({state}), who it is with ({name}: usually the client's full name; when the session has no client, the title the trainer gave it), its time ({range}, “10:00–11:00”), and where it is ({where}: online for a video call in the apps, place for a place the trainer typed, {place}, none when there is neither).",
+    "text": "{state, select, now {{@coach.home.upNext.now}} other {{@coach.home.upNext.upNext}}}: {person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}, {range}{where, select, online {, {@coach.home.upNext.videoCall}} place {, {place}} other {}}",
+    "args": { "state": { "code": ["now", "upNext"] }, "person": { "code": ["named", "untitled"] }, "name": "name", "range": "text", "where": { "code": ["online", "place", "none"] }, "place": "text" },
+    "note": "What screen readers say for the big card at the top of Today on Home: whether the session is on now or next ({state}, quoting the card's small label), who it is with ({name}: usually the client's full name; when the session has no client, the title the trainer gave it; {person} is untitled when it has neither, and the session is then called by the calendar's word for a session), its time ({range}, “10:00–11:00”), and where it is ({where}: online for a video call in the apps, place for a place the trainer typed, {place}, none when there is neither).",
     "fit": "long"
   },
   "upNext.hint": {
@@ -591,9 +591,9 @@
     "fit": "button"
   },
   "sheet.clash": {
-    "text": "{what, select, named {You have {name} at {start, time, short} now.} other {You have something else at {start, time, short} now.}}",
-    "args": { "what": { "code": ["named", "unknown"] }, "name": "name" },
-    "note": "Orange notice on the request sheet when the time a client asked for overlaps something already booked: what it overlaps when Home knows ({what} is named: {name}, usually the client's full name; when that session has no client, the title the trainer gave it), else “something else”. {start} is the time asked for.",
+    "text": "{person, select, named {You have {name} at {start, time, short} now.} untitled {You have {@coach.calendar.session.untitled} at {start, time, short} now.} other {You have something else at {start, time, short} now.}}",
+    "args": { "person": { "code": ["named", "untitled", "unknown"] }, "name": "name" },
+    "note": "Orange notice on the request sheet when the time a client asked for overlaps something already booked. {person} says what it overlaps: named when Home or the calendar knows a booking with a name ({name}, usually the client's full name; when that booking has no client, the title the trainer gave it); untitled when that booking is the trainer's own time with no title (called by the calendar's word for a session); unknown when the app doesn't know what it is (“something else”). {start} is the time asked for.",
     "fit": "body"
   },
   "sheet.decline": {

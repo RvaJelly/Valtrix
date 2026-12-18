@@ -211,8 +211,8 @@
     "fit": "tab"
   },
   "tab.homeWaiting": {
-    "text": "Home, {count, plural, one {# request} other {# requests}} waiting",
-    "note": "What screen readers say for the Home tab while requests wait for the trainer's answer; the count is also drawn as a badge on the tab.",
+    "text": "{@coach.frame.tab.home}, {count, plural, one {# request} other {# requests}} waiting",
+    "note": "What screen readers say for the Home tab while requests wait for the trainer's answer: the tab's name, then how many requests wait ({count}, also drawn as a badge on the tab).",
     "fit": "row"
   },
   "tab.badge": {

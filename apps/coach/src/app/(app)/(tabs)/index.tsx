@@ -66,7 +66,9 @@ import {
   endOf,
   SESSION_COLUMNS,
   namesOf,
+  ownName,
   sessionName,
+  sessionWho,
   startOfDay,
   startOfWeek,
   toMark,
@@ -553,14 +555,14 @@ export default function Home() {
   }
 
   // What else is on at a requested time, when it's today.
-  const clashName = (r: TimeRequest | undefined) => {
+  const clashWith = (r: TimeRequest | undefined) => {
     if (!r?.clashes || !stats) return null;
     const start = Date.parse(r.starts_at);
     const end = start + r.duration_minutes * 60_000;
     const other = stats.today.find(
       (s) => s.status !== 'cancelled' && Date.parse(s.starts_at) < end && endOf(s).getTime() > start,
     );
-    return other ? sessionName(other) : null;
+    return other ?? null;
   };
   // Earned shows once the trainer has a usual price or a session this week has one.
   const showEarned = !!earned && (profile?.session_price_cents != null || earned.priced);
@@ -956,7 +958,7 @@ export default function Home() {
         request={openTime?.request ?? null}
         opening={openTime?.opening}
         gone={!!openTime && goneId === openTime.request.id}
-        clashName={clashName(openTime?.request)}
+        clash={clashWith(openTime?.request)}
         onClose={() => setOpenTime(null)}
         onAnswered={changed}
       />
@@ -1001,7 +1003,8 @@ function UpNext({ session, now, avatar }: { session: Session; now: Date; avatar?
       onPress={() => router.push({ pathname: '/sessions/[id]', params: { id: session.id } })}
       accessibilityLabel={t('coach.home.upNext.spoken', {
         state: live ? 'now' : 'upNext',
-        name,
+        person: sessionWho(session),
+        name: ownName(session),
         range: timeRange(start, end),
         where: session.online ? 'online' : session.location ? 'place' : 'none',
         place: session.location ?? '',

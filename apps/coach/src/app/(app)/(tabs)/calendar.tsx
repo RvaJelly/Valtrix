@@ -38,7 +38,6 @@ import {
   namesOf,
   overlaps,
   SESSION_COLUMNS,
-  sessionName,
   sameDay,
   startOfDay,
   startOfWeek,
@@ -378,7 +377,7 @@ export default function CalendarScreen() {
         onClose={() => setRequest(null)}
         onAnswered={changed}
         gone={!!request && goneId === request.id}
-        clashName={clashWith ? sessionName(clashWith) : null}
+        clash={clashWith ?? null}
       />
     </SafeAreaView>
   );

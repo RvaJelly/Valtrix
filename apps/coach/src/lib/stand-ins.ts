@@ -9,6 +9,12 @@
 // sentence for the no-name case is its own branch of the message, whole, and no English stand-in ever lands inside a
 // translated sentence (DECISIONS.md:48-49).
 //
+// Sessions: where a session has no client and no title, series_clashes writes `Session` as a clash's name
+// (20261011120000_round3.sql:1020; lib/repeats.ts in the coach app). isSessionStandIn() recognises it there, and the
+// sentence about that clash is the no-name branch of its message. `Busy`, the other stand-in for such a session, is
+// written only into the calendar link's events (calendar_feed, round3.sql:3098), which the calendar-feed function
+// words itself (server/calendar.json event.busy); no screen of either app shows it.
+//
 // Refusals: the call screen compares the key of start_call's refusal, never its English (startFailedKey below).
 //
 // No `@/` imports, so Node's tests load it (tests/stand-ins.test.ts, tests/call-keys.test.ts). The same file in both
@@ -40,6 +46,12 @@ export function noNameKey(who: Who): 'shared.chat.person.yourTrainer' | 'shared.
 // (20261008190000_comments_shares_story_likes.sql:376). A message someone types that reads the same shows the same.
 export function isReelPreview(kind: string | null | undefined, body: string | null | undefined): boolean {
   return kind === 'text' && body === '🎬 Reel';
+}
+
+// Whether a clash's name, as series_clashes gives it, is the database's stand-in for a session with no client and no
+// title. A title someone typed that reads the same shows the same.
+export function isSessionStandIn(name: string | null | undefined): boolean {
+  return typeof name === 'string' && name.trim() === 'Session';
 }
 
 // ---------- Refusals ----------

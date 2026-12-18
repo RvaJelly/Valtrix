@@ -1,7 +1,9 @@
 import { Sheet } from '@/components/sheet';
 import { Button, Group, ListRow, Text, Toggle } from '@/components/ui';
 import { Colors } from '@/constants/theme';
+import { t } from '@/i18n';
 import { LENGTH_CHOICES } from '@/lib/booking-rules';
+import { unitText } from '@/lib/format';
 
 // The session lengths clients can book: a Toggle each, at least one on. Kept shortest first, so the
 // first one on is what clients see first.
@@ -26,17 +28,17 @@ export function LengthsSheet({
   }
 
   return (
-    <Sheet visible={visible} onClose={onClose} title="Session lengths">
+    <Sheet visible={visible} onClose={onClose} title={t('coach.booking.lengths.title')}>
       <Group style={{ backgroundColor: Colors.tint }}>
         {choices.map((minutes, i) => {
           const on = lengths.includes(minutes);
           return (
             <ListRow
               key={minutes}
-              title={`${minutes} min`}
+              title={unitText(minutes, 'minute')}
               trailing={
                 <Toggle
-                  accessibilityLabel={`${minutes} minutes`}
+                  accessibilityLabel={unitText(minutes, 'minute', 'long')}
                   value={on}
                   onValueChange={(v) => flip(minutes, v)}
                   disabled={on && onlyOne}
@@ -49,9 +51,9 @@ export function LengthsSheet({
         })}
       </Group>
       <Text variant="footnote" tone="secondary">
-        {onlyOne ? 'Keep at least one length.' : 'Clients pick one of these when they book.'}
+        {t(onlyOne ? 'coach.booking.lengths.keepOne' : 'coach.booking.lengths.note')}
       </Text>
-      <Button title="Done" variant="secondary" onPress={onClose} testID="lengths-done" />
+      <Button title={t('coach.booking.done')} variant="secondary" onPress={onClose} testID="lengths-done" />
     </Sheet>
   );
 }

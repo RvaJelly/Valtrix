@@ -4,11 +4,10 @@ import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { RequestSheet } from '@/components/request-sheet';
-import { SessionRow } from '@/components/session-row';
+import { SessionRow, timeColumnWidth } from '@/components/session-row';
 import { ToMarkSheet } from '@/components/to-mark-sheet';
 import {
   Button,
-  EmptyState,
   Group,
   IconButton,
   IconTile,
@@ -22,10 +21,11 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
 import { useChatEvents } from '@/lib/chat-live';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
-import { dayMonth, dayMonthShort, longDate, time24, timeRange, weekdayShort } from '@/lib/format';
+import { time24, timeRange, weekdayShort } from '@/lib/format';
 import { topUpRepeats } from '@/lib/repeats';
 import { loadRequests, type TimeRequest } from '@/lib/requests';
 import { useTabFresh } from '@/lib/screen-fresh';
@@ -46,6 +46,7 @@ import {
   type Session,
 } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
+import { zoneWorks } from '@/lib/zones';
 
 export default function CalendarScreen() {
   // `date` opens a day ('YYYY-MM-DD'), as after booking every week.
@@ -66,11 +67,16 @@ export default function CalendarScreen() {
   const [now, setNow] = useState(() => Date.now());
   const [marking, setMarking] = useState(false);
   const showSkeleton = useDelayed(300);
-  const weekStart = startOfWeek(selected);
+  // Weeks start on the person's first day of the week (design-worldwide 4.8).
+  const firstDay = fmt().firstDay();
+  const weekStart = startOfWeek(selected, firstDay);
   const weekKey = dayKey(weekStart);
   // Another week's sessions never stand in for this one while it loads.
   const sessions = loaded?.week === weekKey ? loaded.list : null;
-  const days = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(startOfWeek(selected), i)), [selected]);
+  const days = useMemo(
+    () => Array.from({ length: 7 }, (_, i) => addDays(startOfWeek(selected, firstDay), i)),
+    [selected, firstDay],
+  );
   const today = startOfDay(new Date(now));
   const book = () => router.push({ pathname: '/sessions/new', params: { date: dayKey(selected) } });
 
@@ -181,46 +187,74 @@ export default function CalendarScreen() {
   const noShows = (sessions ?? []).filter((s) => s.status === 'no_show').length;
   // This week's sessions that have ended and are still Booked.
   const unmarked = (sessions ?? []).filter((s) => toMark(s, now));
-  // The week shown, so the count under it reads as the week's: "12–18 October", "26 Oct – 1 Nov".
+  // The week shown, so the count under it reads as the week's: "12–18 October", "26 Oct – 1 Nov", with the year
+  // when it isn't this year's.
   const [first, last] = [days[0], days[6]];
-  const weekLabel =
-    (first.getMonth() === last.getMonth()
-      ? `${first.getDate()}–${dayMonth(last)}`
-      : `${dayMonthShort(first)} – ${dayMonthShort(last)}`) +
-    (last.getFullYear() === today.getFullYear() ? '' : ` ${last.getFullYear()}`);
+  const oneMonth = first.getMonth() === last.getMonth();
+  const otherYear = last.getFullYear() !== today.getFullYear();
+  const weekLabel = t('coach.calendar.tab.week', {
+    shape: oneMonth ? (otherYear ? 'monthYear' : 'month') : otherYear ? 'monthsYear' : 'months',
+    firstDay: first.getDate(),
+    first,
+    last,
+    year: fmt().digits(String(last.getFullYear())),
+  });
   const isToday = sameDay(selected, today);
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <PageHeader
-          title="Calendar"
-          actions={<IconButton variant="tonal" icon="add" label="Book a session" onPress={book} />}
-        />
+        <View>
+          <PageHeader
+            title={t('coach.calendar.tab.title')}
+            actions={
+              <IconButton
+                variant="tonal"
+                icon="add"
+                label={t('coach.calendar.tab.book')}
+                onPress={book}
+                testID="calendar-book"
+              />
+            }
+          />
+          {/* Sessions show on this phone's clock; say so when it can't work out other zones' clocks (4.7). */}
+          {zoneWorks() ? null : (
+            <Text variant="footnote" tone="secondary" testID="calendar-phone-clock">
+              {t('format.app.zone.phoneClock')}
+            </Text>
+          )}
+        </View>
 
         <View style={{ gap: Spacing.tight }}>
           <View style={styles.monthRow}>
-            <IconButton icon="chevron-back" label="Previous week" onPress={() => setSelected(addDays(selected, -7))} />
+            <IconButton
+              icon="chevron-back"
+              label={t('coach.calendar.tab.previousWeek')}
+              onPress={() => setSelected(addDays(selected, -7))}
+              testID="calendar-previous-week"
+            />
             <View style={{ flex: 1, alignItems: 'center' }}>
-              <Text variant="headline" numberOfLines={1} accessibilityLabel={`Week of ${longDate(first)}`}>
+              <Text
+                variant="headline"
+                style={{ textAlign: 'center' }}
+                accessibilityLabel={t('coach.calendar.tab.weekSpoken', { first })}>
                 {weekLabel}
               </Text>
               <Text variant="footnote" tone="secondary" numberOfLines={1}>
-                {sessions
-                  ? [
-                      counted.length === 1 ? '1 session' : `${counted.length} sessions`,
-                      `${done} done`,
-                      noShows ? `${noShows} ${noShows === 1 ? 'no-show' : 'no-shows'}` : null,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')
+                {Array.isArray(sessions)
+                  ? t('coach.calendar.tab.summary', { sessions: counted.length, done, noShows })
                   : ' '}
               </Text>
             </View>
-            <IconButton icon="chevron-forward" label="Next week" onPress={() => setSelected(addDays(selected, 7))} />
+            <IconButton
+              icon="chevron-forward"
+              label={t('coach.calendar.tab.nextWeek')}
+              onPress={() => setSelected(addDays(selected, 7))}
+              testID="calendar-next-week"
+            />
           </View>
 
-          <View style={styles.week} accessibilityRole="tablist">
+          <View style={styles.week} accessibilityRole="tablist" testID="calendar-week">
             {days.map((d) => {
               const on = sameDay(d, selected);
               const dayIsToday = sameDay(d, today);
@@ -229,9 +263,11 @@ export default function CalendarScreen() {
                 <Pressable
                   key={d.toISOString()}
                   accessibilityRole="tab"
-                  accessibilityLabel={`${dayIsToday ? 'Today, ' : ''}${longDate(d)}${
-                    count ? `, ${count === 1 ? '1 session' : `${count} sessions`}` : ''
-                  }`}
+                  accessibilityLabel={t('coach.calendar.tab.daySpoken', {
+                    today: dayIsToday ? 'yes' : 'no',
+                    day: d,
+                    sessions: count,
+                  })}
                   accessibilityState={{ selected: on }}
                   onPress={() => {
                     if (!on) haptic.select();
@@ -250,7 +286,7 @@ export default function CalendarScreen() {
                           on && { backgroundColor: Colors.text },
                         ]}>
                         <Text variant="title" style={[Tabular, { color: on ? Colors.background : Colors.text }]}>
-                          {d.getDate()}
+                          {fmt().number(d.getDate())}
                         </Text>
                       </View>
                       {/* Today gets the one orange dot; other days with sessions a quiet one. */}
@@ -274,8 +310,10 @@ export default function CalendarScreen() {
         {unmarked.length ? (
           <Group>
             <ListRow
-              title={unmarked.length === 1 ? '1 session to mark' : `${unmarked.length} sessions to mark`}
+              title={t('coach.calendar.tab.toMark', { count: unmarked.length })}
+              titleLines={0}
               subtitle={namesOf(unmarked)}
+              subtitleLines={0}
               leading={<IconTile icon="checkmark-done-outline" />}
               onPress={() => setMarking(true)}
               testID="calendar-to-mark"
@@ -286,7 +324,7 @@ export default function CalendarScreen() {
 
         <Section
           title={formatDay(selected, today)}
-          action={isToday ? undefined : { label: 'Today', onPress: () => setSelected(today) }}>
+          action={isToday ? undefined : { label: t('coach.calendar.tab.today'), onPress: () => setSelected(today) }}>
           {error ? <Notice tone="danger">{error}</Notice> : null}
           {!sessions && !error && showSkeleton ? (
             <Group>
@@ -294,13 +332,21 @@ export default function CalendarScreen() {
             </Group>
           ) : null}
           {sessions && dayItems.length === 0 ? (
-            <EmptyState
-              compact
-              icon="calendar-clear-outline"
-              title="Nothing booked"
-              message="A free day."
-              action={<Button title="Book" variant="ghost" size="small" onPress={book} />}
-            />
+            // EmptyState's compact row, with a title that wraps: beside Book it has little room in a longer language.
+            <Group>
+              <ListRow
+                title={t('coach.calendar.tab.empty.title')}
+                titleLines={0}
+                subtitle={
+                  <Text variant="footnote" tone="secondary" numberOfLines={3}>
+                    {t('coach.calendar.tab.empty.message')}
+                  </Text>
+                }
+                leading={<IconTile icon="calendar-clear-outline" />}
+                trailing={<Button title={t('coach.calendar.tab.empty.book')} variant="ghost" size="small" onPress={book} />}
+                last
+              />
+            </Group>
           ) : null}
           {dayItems.length > 0 ? (
             <Group>
@@ -346,10 +392,12 @@ function AskedRow({ request, onPress, last }: { request: TimeRequest; onPress: (
   return (
     <ListRow
       title={name}
+      titleLines={0}
       // The time is on the left already; the line says what it is.
-      subtitle={request.clashes ? 'Asked in Voltrix · clashes' : 'Asked in Voltrix'}
+      subtitle={request.clashes ? t('coach.calendar.tab.asked.lineClash') : t('coach.calendar.tab.asked.line')}
+      subtitleLines={0}
       leading={
-        <View style={styles.time}>
+        <View style={{ minWidth: timeColumnWidth() }}>
           <Text variant="rowTitle" tone="secondary" style={Tabular}>
             {time24(start)}
           </Text>
@@ -358,9 +406,13 @@ function AskedRow({ request, onPress, last }: { request: TimeRequest; onPress: (
           </Text>
         </View>
       }
-      status={<StatusPill tone="neutral" label="Asked" />}
+      status={<StatusPill tone="neutral" label={t('coach.calendar.tab.asked.pill')} />}
       onPress={onPress}
-      accessibilityLabel={`${name} asks for ${timeRange(start, end)}${request.clashes ? ', clashes with something else' : ''}. Answer`}
+      accessibilityLabel={t('coach.calendar.tab.asked.spoken', {
+        name,
+        range: timeRange(start, end),
+        clashes: request.clashes ? 'yes' : 'no',
+      })}
       testID={`calendar-asked-${request.id}`}
       last={last}
     />
@@ -409,8 +461,5 @@ const styles = themed(() => ({
     width: 5,
     height: 5,
     borderRadius: 2.5,
-  },
-  time: {
-    minWidth: 54,
   },
 }));

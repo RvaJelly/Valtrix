@@ -11,7 +11,7 @@ import { test } from 'node:test';
 import errorMap from '@/i18n/generated/data/error-map.json';
 import { en } from '@/i18n/generated/en';
 import { t } from '@/i18n/runtime';
-import { isReelPreview, noNameKey, whoIs, type Who } from '@/lib/stand-ins';
+import { isReelPreview, isSessionStandIn, noNameKey, whoIs, type Who } from '@/lib/stand-ins';
 
 const ROOT = new URL('../../../', import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, ROOT), 'utf8');
@@ -103,6 +103,20 @@ test('isReelPreview: the text the database writes for a shared reel', () => {
   for (const other of ['Reel', '🎬 Reel!', '', null, undefined]) assert.equal(isReelPreview('text', other), false);
   // The Chats list words it itself, in English as the database wrote it.
   assert.equal(say('shared.chat.preview.reel'), body);
+});
+
+test('isSessionStandIn: the name series_clashes writes for a session with no client and no title', () => {
+  // The inner coalesce(c.last_name, '') of the client's name gives '', which is no stand-in.
+  const written = coalesceDefaults(
+    functionBody(read('supabase/migrations/20261011120000_round3.sql'), 'series_clashes'),
+  ).filter((word) => word !== '');
+  assert.deepEqual(written, ['Session'], 'the clash name is the client, else the title, else the stand-in');
+  assert.ok(errorMap.standIns.includes(written[0]), 'the error map knows it as a stand-in');
+  assert.equal(isSessionStandIn(written[0]), true);
+  assert.equal(isSessionStandIn(' Session '), true);
+  for (const name of ['Sipho Ndlovu', 'Session with Sam', 'session plan', 'Busy', '', null, undefined]) {
+    assert.equal(isSessionStandIn(name), false, String(name));
+  }
 });
 
 // Every message of shared/chat.json that selects on who the other person is.

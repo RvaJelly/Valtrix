@@ -5,7 +5,6 @@ import { ActivityIndicator, FlatList, Platform, View } from 'react-native';
 import { Chips } from '@/components/chips';
 import {
   Button,
-  EmptyState,
   Group,
   groupedItem,
   IconButton,
@@ -15,12 +14,49 @@ import {
   SearchField,
   SkeletonRows,
   StatusPill,
+  Text,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
+import { collator, type TextTables } from '@/i18n/generated/core/index';
+import tables from '@/i18n/generated/data/text-tables.json';
+import { locale, searchMatches } from '@/i18n/runtime';
+import { exerciseName } from '@/lib/content';
 import { plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
 import { supabase } from '@/lib/supabase';
-import { EQUIPMENT, EXERCISE_COLUMNS, MUSCLE_GROUPS, type Exercise, type MuscleGroup } from '@/lib/workouts';
+import { EXERCISE_COLUMNS, type Exercise, type MuscleGroup } from '@/lib/workouts';
+
+// The library's rows with their key, so built-in exercises show in the reader's language (exerciseName).
+const LIBRARY_COLUMNS = /\bkey\b/.test(EXERCISE_COLUMNS) ? EXERCISE_COLUMNS : `${EXERCISE_COLUMNS}, key`;
+
+type Row = Exercise & { key?: string | null };
+
+// The catalogue's word for each muscle group, in the library's order.
+const MUSCLE_KEYS: Record<MuscleGroup, Key> = {
+  chest: 'coach.exercises.muscle.chest',
+  back: 'coach.exercises.muscle.back',
+  shoulders: 'coach.exercises.muscle.shoulders',
+  arms: 'coach.exercises.muscle.arms',
+  legs: 'coach.exercises.muscle.legs',
+  glutes: 'coach.exercises.muscle.glutes',
+  core: 'coach.exercises.muscle.core',
+  full_body: 'coach.exercises.muscle.fullBody',
+  cardio: 'coach.exercises.muscle.cardio',
+};
+
+// Chip options from codes to their words in the app's language.
+function wordsOf<C extends string>(keys: Record<C, Key>): Record<C, string> {
+  return Object.fromEntries(Object.entries(keys).map(([code, key]) => [code, t(key as Key)])) as Record<C, string>;
+}
+
+// "Chest · Barbell": the equipment `other` is `otherKind` in the message, whose `other` is its fallback.
+function lineOf(e: Exercise) {
+  return t('coach.exercises.library.line', {
+    group: e.muscle_group,
+    equipment: e.equipment === 'other' ? 'otherKind' : e.equipment,
+  });
+}
 
 // A quiet icon per muscle group; an exercise with a demo video shows a play icon instead.
 const ICONS: Record<MuscleGroup, ComponentProps<typeof IconTile>['icon']> = {
@@ -40,33 +76,40 @@ const ICONS: Record<MuscleGroup, ComponentProps<typeof IconTile>['icon']> = {
 export default function ExerciseLibrary() {
   const { workoutId } = useLocalSearchParams<{ workoutId?: string }>();
   const picking = !!workoutId;
-  const [exercises, setExercises] = useState<Exercise[] | null>(null);
+  const [exercises, setExercises] = useState<Row[] | null>(null);
   const [search, setSearch] = useState('');
   const [group, setGroup] = useState<MuscleGroup | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [adding, setAdding] = useState<string | null>(null);
 
-  useFocusEffect(
-    useCallback(() => {
-      supabase
-        .from('exercises')
-        .select(EXERCISE_COLUMNS)
-        .order('name')
-        .then(({ data, error }) => {
-          if (error) setError(plainError(error));
-          else setExercises(data as Exercise[]);
-        });
-    }, []),
-  );
+  const load = useCallback(() => {
+    let live = true;
+    supabase
+      .from('exercises')
+      .select(LIBRARY_COLUMNS)
+      .then(({ data, error }) => {
+        if (!live) return;
+        if (error) return setError(plainError(error));
+        setError(null);
+        setExercises(data as unknown as Row[]);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  useFocusEffect(load);
 
+  // Sorted and searched by the name shown, with the app language's order and folding (DESIGN 4.9, 7.7).
   const visible = useMemo(() => {
-    const term = search.trim().toLowerCase();
-    return (exercises ?? []).filter(
-      (e) => (!group || e.muscle_group === group) && (!term || e.name.toLowerCase().includes(term)),
-    );
+    const term = search.trim();
+    const sorter = collator(locale(), undefined, tables as unknown as TextTables);
+    return (exercises ?? [])
+      .map((e) => ({ ...e, shown: exerciseName(e) }))
+      .filter((e) => (!group || e.muscle_group === group) && (!term || searchMatches(term, e.shown)))
+      .sort((a, b) => sorter.compare(a.shown, b.shown));
   }, [exercises, search, group]);
 
-  async function pick(exercise: Exercise) {
+  async function pick(exercise: Row) {
     if (!workoutId || adding) return;
     setAdding(exercise.id);
     // Put it at the end of the workout.
@@ -87,7 +130,7 @@ export default function ExerciseLibrary() {
     router.back();
   }
 
-  function open(exercise: Exercise) {
+  function open(exercise: Row) {
     if (picking) return pick(exercise);
     // Only a trainer's own exercises can be edited.
     if (exercise.trainer_id) router.push({ pathname: '/exercises/new', params: { id: exercise.id } });
@@ -97,14 +140,14 @@ export default function ExerciseLibrary() {
     <>
       <Stack.Screen
         options={{
-          title: picking ? 'Add exercise' : 'Exercise library',
+          title: picking ? t('coach.exercises.library.pickTitle') : t('coach.exercises.library.title'),
           headerRight: () => (
             // The web header has no inset of its own at its end; the phones' headers do.
             // The circle's edge lines up with the page's 20 gutter (the 44 target is 2 wider each side).
             <IconButton
               variant="tonal"
               icon="add"
-              label="New exercise"
+              label={t('coach.exercises.library.new')}
               onPress={() => router.push('/exercises/new')}
               style={Platform.OS === 'web' ? { marginEnd: Spacing.gutter - 2 } : undefined}
             />
@@ -118,30 +161,70 @@ export default function ExerciseLibrary() {
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <View style={styles.header}>
-            <SearchField value={search} onChangeText={setSearch} placeholder="Search exercises" />
-            <Chips options={MUSCLE_GROUPS} value={group} onChange={setGroup} all="All" allowClear />
-            {error ? <Notice tone="danger">{error}</Notice> : null}
+            <SearchField
+              value={search}
+              onChangeText={setSearch}
+              placeholder={t('coach.exercises.library.search')}
+              testID="exercises-search"
+            />
+            <Chips
+              options={wordsOf(MUSCLE_KEYS)}
+              value={group}
+              onChange={setGroup}
+              all={t('coach.exercises.library.all')}
+              allowClear
+              testIDPrefix="exercises-group-"
+            />
+            {error ? (
+              <Notice
+                tone="danger"
+                action={
+                  exercises
+                    ? undefined
+                    : {
+                        label: t('coach.exercises.library.tryAgain'),
+                        onPress: () => {
+                          setError(null);
+                          load();
+                        },
+                        testID: 'exercises-retry',
+                      }
+                }>
+                {error}
+              </Notice>
+            ) : null}
           </View>
         }
         ListEmptyComponent={
           exercises ? (
-            <EmptyState
-              compact
-              icon="search-outline"
-              title="No exercises match"
-              message={search.trim() ? `Nothing called “${search.trim()}” here.` : 'Nothing in this group yet.'}
-              action={
-                <Button
-                  title="New"
-                  icon="add"
-                  variant="secondary"
-                  size="small"
-                  accessibilityLabel="New exercise"
-                  onPress={() => router.push('/exercises/new')}
-                />
-              }
-            />
-          ) : (
+            // EmptyState's compact row, with a title that wraps however long it is in the reader's language.
+            <Group>
+              <ListRow
+                title={t('coach.exercises.library.empty.title')}
+                titleLines={0}
+                subtitle={
+                  <Text variant="footnote" tone="secondary">
+                    {search.trim()
+                      ? t('coach.exercises.library.empty.search', { query: search.trim() })
+                      : t('coach.exercises.library.empty.group')}
+                  </Text>
+                }
+                leading={<IconTile icon="search-outline" />}
+                trailing={
+                  <Button
+                    title={t('coach.exercises.library.newShort')}
+                    icon="add"
+                    variant="secondary"
+                    size="small"
+                    accessibilityLabel={t('coach.exercises.library.new')}
+                    onPress={() => router.push('/exercises/new')}
+                  />
+                }
+                last
+              />
+            </Group>
+          ) : error ? null : (
+            // While the list loads; after it failed, the notice above says so instead.
             <Group>
               <SkeletonRows count={6} />
             </Group>
@@ -150,14 +233,19 @@ export default function ExerciseLibrary() {
         renderItem={({ item, index }) => (
           <View style={groupedItem(index, visible.length)}>
             <ListRow
-              title={item.name}
-              titleLines={2}
-              subtitle={[MUSCLE_GROUPS[item.muscle_group], EQUIPMENT[item.equipment]].filter(Boolean).join(' · ')}
+              title={item.shown}
+              titleLines={0}
+              subtitle={lineOf(item)}
+              subtitleLines={6}
               leading={<IconTile icon={item.video_path ? 'play-circle-outline' : ICONS[item.muscle_group]} />}
               // Built-in exercises open nothing outside the picker, so they don't look tappable.
               onPress={picking || item.trainer_id ? () => open(item) : undefined}
               // Most of the library is built in, so only the trainer's own exercises are marked.
-              status={item.trainer_id && !picking ? <StatusPill tone="muted" label="Yours" /> : null}
+              status={
+                item.trainer_id && !picking ? (
+                  <StatusPill tone="muted" label={t('coach.exercises.library.yours')} />
+                ) : null
+              }
               trailing={
                 adding === item.id ? (
                   <ActivityIndicator color={Colors.textSecondary} />
@@ -166,7 +254,7 @@ export default function ExerciseLibrary() {
                 ) : null
               }
               chevron={!picking && !!item.trainer_id}
-              accessibilityLabel={picking ? `Add ${item.name}` : undefined}
+              accessibilityLabel={picking ? t('coach.exercises.library.addSpoken', { name: item.shown }) : undefined}
               last={index === visible.length - 1}
             />
           </View>

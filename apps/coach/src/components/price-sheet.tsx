@@ -6,6 +6,7 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Segmented, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
@@ -27,7 +28,7 @@ export function PriceSheet({
   onSaved: (cents: number | null) => void;
 }) {
   return (
-    <Sheet visible={visible} onClose={onClose} title={`${client.first_name}’s session price`}>
+    <Sheet visible={visible} onClose={onClose} title={t('coach.money.priceSheet.title', { first: client.first_name })}>
       <PriceForm key={visible ? 'open' : 'closed'} client={client} onClose={onClose} onSaved={onSaved} />
     </Sheet>
   );
@@ -66,39 +67,45 @@ function PriceForm({
     setSaving(false);
     if (failure) {
       haptic.warning();
-      return setError(plainError(failure, 'Couldn’t save. Try again.'));
+      return setError(plainError(failure, t('coach.money.saveFailed')));
     }
     haptic.success();
     onSaved(cents);
     onClose();
-    toast('Saved');
+    toast(t('coach.money.saved'));
   }
 
   return (
     <View style={{ gap: Spacing.three }}>
       <Segmented
         options={[
-          { value: 'usual', label: usual == null ? 'No usual price' : `Usual (${formatMoney(usual, currency)})` },
-          { value: 'own', label: 'Own price' },
+          {
+            value: 'usual',
+            label:
+              usual == null
+                ? t('coach.money.priceSheet.none')
+                : t('coach.money.priceSheet.usual', { amount: formatMoney(usual, currency) }),
+          },
+          { value: 'own', label: t('coach.money.priceSheet.own') },
         ]}
         value={which}
         onChange={setWhich}
       />
       {which === 'own' ? (
         <PriceField
-          label={`${client.first_name}’s price per session`}
+          label={t('coach.money.priceSheet.field', { first: client.first_name })}
           value={text}
           onChangeText={setText}
           currency={currency}
-          placeholder={usual == null ? '400' : moneyInput(usual)}
+          placeholder={moneyInput(usual ?? 40000)}
           error={parsed.error}
         />
       ) : null}
       <Text variant="footnote" tone="secondary">
-        Used for new bookings. Sessions already booked keep their price.
+        {t('coach.money.priceSheet.note')}
       </Text>
       <ErrorText>{error}</ErrorText>
-      <Button title="Save" onPress={save} loading={saving} disabled={blocked} testID="price-sheet-save" />
+      <Button title={t('coach.money.save')} onPress={save} loading={saving} disabled={blocked} testID="price-sheet-save" />
     </View>
   );
 }

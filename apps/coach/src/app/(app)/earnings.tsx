@@ -21,7 +21,9 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
+import { fullName } from '@/lib/clients';
 import { confirm } from '@/lib/confirm';
 import {
   fillPrices,
@@ -33,10 +35,10 @@ import {
   type Summary,
 } from '@/lib/earnings';
 import { plainError } from '@/lib/errors';
-import { dayMonthShort, monthYear, shortDate, time24 } from '@/lib/format';
+import { monthYear, shortDate, time24 } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { formatMoney, priceLabel, spokenMoney } from '@/lib/money';
-import { addDays, dayKey, sessionName, startOfDay, startOfWeek, type Session } from '@/lib/sessions';
+import { addDays, dayKey, startOfDay, startOfWeek, type Session } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 
 type Period = 'week' | 'month';
@@ -63,13 +65,34 @@ function rangeOf(period: Period, offset: number, now: Date): [Date, Date] {
   ];
 }
 
-// "5 – 11 Oct", "28 Sep – 4 Oct", "October 2026".
-function rangeLabel(period: Period, [from, to]: [Date, Date]) {
-  if (period === 'month') return monthYear(from);
+// What a week's messages take: its first and last days, and whether they are in one month.
+function weekArgs([from, to]: [Date, Date]) {
   const last = addDays(to, -1);
-  return from.getMonth() === last.getMonth()
-    ? `${from.getDate()} – ${dayMonthShort(last)}`
-    : `${dayMonthShort(from)} – ${dayMonthShort(last)}`;
+  return {
+    month: from.getMonth() === last.getMonth() ? ('same' as const) : ('different' as const),
+    fromDay: from.getDate(),
+    from,
+    to: last,
+  };
+}
+
+// "5 – 11 Oct", "28 Sep – 4 Oct", "October 2026".
+function rangeLabel(period: Period, range: [Date, Date]) {
+  if (period === 'month') return monthYear(range[0]);
+  return t('coach.money.earnings.weekRange', weekArgs(range));
+}
+
+// "Nothing earned this week yet", "Nothing earned in October 2026", "Nothing earned in 5 – 11 Oct".
+function emptyTitle(period: Period, offset: number, range: [Date, Date]) {
+  if (offset === 0) return t('coach.money.earnings.emptyNow', { period });
+  if (period === 'month') return t('coach.money.earnings.emptyMonth', { month: range[0] });
+  return t('coach.money.earnings.emptyWeek', weekArgs(range));
+}
+
+// A done session's name: its client's, its title, or the word for a session with neither.
+function doneName(s: Done) {
+  if (s.clients) return fullName(s.clients);
+  return s.title ?? t('coach.money.earnings.untitled');
 }
 
 // What the trainer earned in a week or a month: sessions marked done at the price they were
@@ -172,34 +195,27 @@ export default function Earnings() {
       .order('starts_at', { ascending: false })
       .range(done.length, done.length + PAGE - 1);
     setLoadingMore(false);
-    if (error) return toast(plainError(error, 'Couldn’t load more. Try again.'));
+    if (error) return toast(plainError(error, t('coach.money.earnings.moreFailed')));
     const rows = (data ?? []) as unknown as Done[];
     setDone([...done, ...rows]);
     setMore(rows.length === PAGE);
   }
 
   async function fill() {
-    const word = period === 'week' ? 'week' : 'month';
     const ok = await confirm(
-      'Price sessions without one?',
-      `Sessions with a client in this ${word} that have no price get the client’s own price, or your usual price. Sessions that have a price keep it.`,
-      'Use prices',
+      t('coach.money.earnings.fill.title'),
+      t('coach.money.earnings.fill.body', { period }),
+      t('coach.money.earnings.fill.confirm'),
     );
     if (!ok) return;
     setFilling(true);
     try {
       const count = await fillPrices(range[0], range[1]);
       haptic.success();
-      toast(
-        count === 0
-          ? 'No sessions could be priced. Set your usual price first.'
-          : count === 1
-            ? '1 session priced'
-            : `${count} sessions priced`,
-      );
+      toast(t('coach.money.earnings.priced', { count }));
       await load();
     } catch (e) {
-      toast(plainError(e, 'Couldn’t price the sessions. Try again.'));
+      toast(plainError(e, t('coach.money.earnings.fillFailed')));
     }
     setFilling(false);
   }
@@ -219,11 +235,7 @@ export default function Earnings() {
   // on an older database, done ones only.
   const unpriced = mt ? mt.unpriced : (summary?.unpriced ?? 0);
   const canFill = usual != null || clientPrices;
-  const word = period === 'week' ? 'week' : 'month';
-  const empty =
-    offset === 0
-      ? `Nothing earned this ${word} yet`
-      : `Nothing earned in ${period === 'month' ? monthYear(range[0]).split(' ')[0] : label}`;
+  const empty = emptyTitle(period, offset, range);
 
   return (
     <View style={styles.screen}>
@@ -231,16 +243,17 @@ export default function Earnings() {
         <View style={{ gap: Spacing.tight }}>
           <Segmented
             options={[
-              { value: 'week', label: 'Week' },
-              { value: 'month', label: 'Month' },
+              { value: 'week', label: t('coach.money.earnings.week') },
+              { value: 'month', label: t('coach.money.earnings.month') },
             ]}
             value={period}
             onChange={choose}
+            testID="earnings-range"
           />
           <View style={styles.period}>
             <IconButton
               icon="chevron-back"
-              label={period === 'week' ? 'Previous week' : 'Previous month'}
+              label={t('coach.money.earnings.previous', { period })}
               onPress={() => move(-1)}
               testID="earnings-prev"
             />
@@ -249,7 +262,7 @@ export default function Earnings() {
             </Text>
             <IconButton
               icon="chevron-forward"
-              label={period === 'week' ? 'Next week' : 'Next month'}
+              label={t('coach.money.earnings.next', { period })}
               onPress={() => move(1)}
               disabled={offset >= 1}
               testID="earnings-next"
@@ -260,14 +273,18 @@ export default function Earnings() {
         {failed ? (
           <Notice
             tone="danger"
-            action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'earnings-retry' }}>
-            {done ? 'Couldn’t refresh your earnings.' : 'Your earnings couldn’t be loaded.'}
+            action={{ label: t('coach.money.tryAgain'), onPress: retry, loading: retrying, testID: 'earnings-retry' }}>
+            {done ? t('coach.money.earnings.refreshFailed') : t('coach.money.earnings.loadFailed')}
           </Notice>
         ) : null}
 
         {!ready ? (
           showSkeleton && !failed ? (
-            <View style={{ gap: Spacing.section }} accessible accessibilityLabel="Loading">
+            <View
+              style={{ gap: Spacing.section }}
+              accessible
+              accessibilityLabel={t('shared.blocks.loading')}
+              testID="loading">
               <Skeleton height={132} radius={Radius.large} />
               <SkeletonRows count={3} avatar />
             </View>
@@ -275,15 +292,15 @@ export default function Earnings() {
         ) : (
           <>
             {!summary ? (
-              <Notice>Earnings aren’t ready yet. Your done sessions are below.</Notice>
+              <Notice>{t('coach.money.earnings.notReady')}</Notice>
             ) : askForPrice ? (
               <Card hero>
-                <Text variant="headline">Set your session price</Text>
+                <Text variant="headline">{t('coach.money.earnings.setPrice.title')}</Text>
                 <Text variant="callout" tone="secondary" style={{ marginTop: Spacing.one }}>
-                  Then Home and this page show what you earn.
+                  {t('coach.money.earnings.setPrice.body')}
                 </Text>
                 <Button
-                  title="Set price"
+                  title={t('coach.money.earnings.setPrice.button')}
                   onPress={() => router.push('/settings/prices')}
                   style={{ marginTop: Spacing.gutter }}
                 />
@@ -292,33 +309,28 @@ export default function Earnings() {
               <View style={{ gap: Spacing.tight }}>
                 <Card hero>
                   <Text variant="label" tone="secondary">
-                    Earned
+                    {t('coach.money.earnings.earned')}
                   </Text>
                   <Text
                     variant="stat"
                     // An amount of zero in the text face: the display face's square 0 reads as "RO".
                     style={[Tabular, styles.total, earned === 0 && { ...fontOf('textSemi') }]}
                     testID="earnings-total"
-                    accessibilityLabel={`${spokenMoney(earned, currency)} earned`}>
+                    accessibilityLabel={t('coach.money.earnings.earnedSpoken', { amount: spokenMoney(earned, currency) })}>
                     {formatMoney(earned, currency)}
                   </Text>
                   <Text variant="footnote" tone="secondary">
-                    {[
-                      `${summary.done} done`,
-                      summary.noShows ? `${summary.noShows} ${summary.noShows === 1 ? 'no-show' : 'no-shows'}` : null,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
+                    {t('coach.money.earnings.counts', { done: summary.done, noShows: summary.noShows })}
                   </Text>
                 </Card>
                 {ahead > 0 ? (
                   <Text variant="callout" tone="secondary" style={Tabular}>
-                    {formatMoney(ahead, currency)} booked ahead
+                    {t('coach.money.earnings.ahead', { amount: formatMoney(ahead, currency) })}
                   </Text>
                 ) : null}
                 {others.map((o) => (
                   <Text key={o.currency} variant="footnote" tone="secondary" style={Tabular}>
-                    Plus {formatMoney(o.cents, o.currency)} in {o.currency}.
+                    {t('coach.money.earnings.plus', { amount: formatMoney(o.cents, o.currency), currency: o.currency })}
                   </Text>
                 ))}
               </View>
@@ -327,7 +339,8 @@ export default function Earnings() {
             {mt && !askForPrice ? (
               <Group>
                 <ListRow
-                  title="Received"
+                  title={t('coach.money.earnings.received')}
+                  titleLines={0}
                   leading={<IconTile icon="checkmark-circle-outline" />}
                   trailing={
                     <Text variant="callout" style={Tabular}>
@@ -338,7 +351,8 @@ export default function Earnings() {
                   compact
                 />
                 <ListRow
-                  title="Owed to you now"
+                  title={t('coach.money.earnings.owedNow')}
+                  titleLines={0}
                   leading={<IconTile icon="wallet-outline" />}
                   trailing={
                     <Text variant="callout" style={Tabular}>
@@ -352,8 +366,9 @@ export default function Earnings() {
                 />
                 {mt.pack_cents || mt.pack_sessions ? (
                   <ListRow
-                    title="From packs"
-                    subtitle={mt.pack_sessions === 1 ? '1 session' : `${mt.pack_sessions} sessions`}
+                    title={t('coach.money.earnings.fromPacks')}
+                    titleLines={0}
+                    subtitle={t('coach.money.earnings.sessions', { count: mt.pack_sessions })}
                     leading={<IconTile icon="albums-outline" />}
                     trailing={
                       <Text variant="callout" style={Tabular}>
@@ -367,8 +382,9 @@ export default function Earnings() {
                 ) : null}
                 {mt.packs_sold ? (
                   <ListRow
-                    title="Packs sold"
-                    subtitle={mt.packs_sold === 1 ? '1 pack' : `${mt.packs_sold} packs`}
+                    title={t('coach.money.earnings.packsSold')}
+                    titleLines={0}
+                    subtitle={t('coach.money.earnings.packs', { count: mt.packs_sold })}
                     leading={<IconTile icon="pricetag-outline" />}
                     trailing={
                       <Text variant="callout" style={Tabular}>
@@ -382,10 +398,10 @@ export default function Earnings() {
                 ) : null}
                 {mt.expired_sessions ? (
                   <ListRow
-                    title="Not used before packs ended"
+                    title={t('coach.money.earnings.expired')}
                     titleTone="secondary"
-                    titleLines={2}
-                    subtitle={mt.expired_sessions === 1 ? '1 session' : `${mt.expired_sessions} sessions`}
+                    titleLines={0}
+                    subtitle={t('coach.money.earnings.sessions', { count: mt.expired_sessions })}
                     leading={<IconTile icon="hourglass-outline" />}
                     trailing={
                       <Text variant="callout" tone="secondary" style={Tabular}>
@@ -404,27 +420,33 @@ export default function Earnings() {
                 <Notice
                   action={
                     canFill
-                      ? { label: 'Use your prices', onPress: fill, loading: filling, testID: 'earnings-fill' }
+                      ? {
+                          label: t('coach.money.earnings.usePrices'),
+                          onPress: fill,
+                          loading: filling,
+                          testID: 'earnings-fill',
+                        }
                       : {
-                          label: 'Set your price',
+                          label: t('coach.money.earnings.setYourPrice'),
                           onPress: () => router.push('/settings/prices'),
                           testID: 'earnings-fill',
                         }
                   }>
-                  {unpriced === 1 ? '1 done session has no price.' : `${unpriced} done sessions have no price.`}
+                  {t('coach.money.earnings.unpriced', { count: unpriced })}
                 </Notice>
               </View>
             ) : null}
 
             {done.length ? (
-              <Section title="Done">
+              <Section title={t('coach.money.earnings.done')}>
                 <DoneList sessions={done} now={now} />
                 {more ? (
                   <Button
-                    title="Show more"
+                    title={t('coach.money.earnings.more')}
                     variant="ghost"
                     onPress={showMore}
                     loading={loadingMore}
+                    testID="earnings-more"
                     style={{ alignSelf: 'center' }}
                   />
                 ) : null}
@@ -434,14 +456,12 @@ export default function Earnings() {
                 compact
                 icon="cash-outline"
                 title={empty}
-                message="Sessions you mark done show here with their price."
+                message={t('coach.money.earnings.emptyMessage')}
               />
             )}
 
             <Text variant="footnote" tone="secondary">
-              {mt
-                ? 'Earned counts sessions done at their price and pack sessions at their share of the pack, paid or not. Received counts what you marked paid on those days.'
-                : 'Earned counts sessions marked done, at the price they were booked for. No-shows aren’t counted.'}
+              {mt ? t('coach.money.earnings.footMoney') : t('coach.money.earnings.footOld')}
             </Text>
           </>
         )}
@@ -469,24 +489,28 @@ function DoneList({ sessions, now }: { sessions: Done[]; now: Date }) {
           </Text>
           <Group>
             {day.rows.map((s, i) => {
-              const name = sessionName(s);
+              const name = doneName(s);
               const price = priceLabel(s.price_cents, s.currency ?? 'ZAR');
-              const time = time24(new Date(s.starts_at));
+              const start = new Date(s.starts_at);
               return (
                 <ListRow
                   key={s.id}
                   title={name}
-                  subtitle={time}
+                  titleLines={0}
+                  subtitle={time24(start)}
                   leading={<Avatar name={name} size={40} />}
                   trailing={
                     <Text variant="callout" tone={price ? 'primary' : 'tertiary'} style={Tabular}>
-                      {price ?? 'No price'}
+                      {price ?? t('coach.money.earnings.noPrice')}
                     </Text>
                   }
                   onPress={() => router.push({ pathname: '/sessions/[id]', params: { id: s.id } })}
-                  accessibilityLabel={`${name}, ${time}, ${
-                    s.price_cents == null ? 'no price' : spokenMoney(s.price_cents, s.currency ?? 'ZAR')
-                  }`}
+                  accessibilityLabel={t('coach.money.earnings.rowSpoken', {
+                    priced: s.price_cents == null ? 'no' : 'yes',
+                    name,
+                    start,
+                    amount: s.price_cents == null ? '' : spokenMoney(s.price_cents, s.currency ?? 'ZAR'),
+                  })}
                   testID={`earnings-row-${s.id}`}
                   last={i === day.rows.length - 1}
                 />

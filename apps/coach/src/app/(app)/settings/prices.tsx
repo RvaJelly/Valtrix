@@ -21,6 +21,7 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Tabular } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { fullName } from '@/lib/clients';
 import { confirm } from '@/lib/confirm';
@@ -34,6 +35,9 @@ import { addDays } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 import { CALLING_CODES, countryOf } from '@/lib/whatsapp';
 
+// The days back the first usual price offers to price sessions from.
+const FILL_DAYS = 90;
+
 type OwnPrice = { id: string; first_name: string; last_name: string | null; session_price_cents: number };
 
 // The trainer's usual price per session, its currency, and the country that sets the code for
@@ -43,7 +47,7 @@ export default function PriceSettings() {
   if (profileStatus !== 'fresh')
     return (
       <SettingsPage>
-        <ProfileWait what="Your prices" />
+        <ProfileWait what={t('coach.money.prices.waitWhat')} />
       </SettingsPage>
     );
   return <PriceForm />;
@@ -108,9 +112,9 @@ function PriceForm() {
     if (anyPriced) {
       const next = currencyOf(code).name;
       const ok = await confirm(
-        `Change to ${next}?`,
-        `Sessions already booked keep their price in ${currencyOf(savedCurrency).name}. New bookings use ${next}.`,
-        'Change currency',
+        t('coach.money.prices.change.title', { currency: next }),
+        t('coach.money.prices.change.body', { saved: currencyOf(savedCurrency).name, next }),
+        t('coach.money.prices.change.confirm'),
       );
       if (!ok) return;
     }
@@ -137,12 +141,12 @@ function PriceForm() {
     if (failure) {
       setSaving(false);
       haptic.warning();
-      return setError(plainError(failure, 'Couldn’t save. Try again.'));
+      return setError(plainError(failure, t('coach.money.saveFailed')));
     }
     haptic.success();
     await refreshProfile();
     setSaving(false);
-    toast('Saved');
+    toast(t('coach.money.saved'));
     if (first) await offerToFill();
   }
 
@@ -153,43 +157,45 @@ function PriceForm() {
     if (failure) {
       setNoShows(!next);
       haptic.warning();
-      return toast(plainError(failure, 'Couldn’t save. Try again.'));
+      return toast(plainError(failure, t('coach.money.saveFailed')));
     }
     await refreshProfile();
     setNoShows(null);
-    toast('Saved');
+    toast(t('coach.money.saved'));
   }
 
   // The first usual price: sessions from the last 90 days and the ones already booked can take it.
   async function offerToFill() {
     const now = new Date();
-    const from = addDays(now, -90);
+    const from = addDays(now, -FILL_DAYS);
     const to = addDays(now, 300);
     try {
       const totals = await loadTotals(from, to);
       const count = totals ? unpricedOf(totals) : 0;
       if (!count) return;
       const ok = await confirm(
-        'Price your sessions?',
-        `${count === 1 ? '1 session from the last 90 days or already booked has' : `${count} sessions from the last 90 days or already booked have`} no price. Give ${count === 1 ? 'it' : 'them'} your usual price, or a client’s own price where they have one?`,
-        'Use prices',
+        t('coach.money.prices.fill.title'),
+        t('coach.money.prices.fill.body', { count, days: FILL_DAYS }),
+        t('coach.money.prices.fill.confirm'),
       );
       if (!ok) return;
       const priced = await fillPrices(from, to);
-      toast(priced === 1 ? '1 session priced' : `${priced} sessions priced`);
+      toast(t('coach.money.prices.priced', { count: priced }));
     } catch (e) {
-      toast(plainError(e, 'Couldn’t price your sessions. Try again from Earnings.'));
+      toast(plainError(e, t('coach.money.prices.fillFailed')));
     }
   }
 
   const place = countryOf(country);
+  const placeName = fmt().regionName(place.country);
+  const currencyName = currencyOf(currency).name;
   return (
     <SettingsPage
       footer={
         <StickyFooter>
           <ErrorText>{error}</ErrorText>
           <Button
-            title="Save"
+            title={t('coach.money.save')}
             onPress={save}
             loading={saving}
             disabled={!changed || !!parsed.error}
@@ -197,49 +203,54 @@ function PriceForm() {
           />
         </StickyFooter>
       }>
-      <Section title="Usual price">
+      <Section title={t('coach.money.prices.usual')}>
         <PriceField
-          label="Price per session"
+          label={t('coach.money.prices.perSession')}
           value={price}
           onChangeText={setPrice}
           currency={currency}
-          placeholder="400"
+          placeholder={moneyInput(40000)}
           error={parsed.error}
           testID="prices-price"
         />
         <Group>
           {/* The values sit under the titles, so a long one wraps rather than being cut to "South Afric…". */}
           <ListRow
-            title="Currency"
-            subtitle={`${currencyOf(currency).name} (${currencyOf(currency).symbol.trim()})`}
-            subtitleLines={2}
+            title={t('coach.money.prices.currency')}
+            titleLines={0}
+            subtitle={t('coach.money.prices.currencyValue', {
+              name: currencyName,
+              symbol: currencyOf(currency).symbol.trim(),
+            })}
+            subtitleLines={3}
             onPress={() => setPicking('currency')}
-            accessibilityLabel={`Currency: ${currencyOf(currency).name}`}
+            accessibilityLabel={t('coach.money.prices.currencySpoken', { name: currencyName })}
             testID="prices-currency"
           />
           <ListRow
-            title="Country"
-            subtitle={`${place.name} (+${place.code})`}
-            subtitleLines={2}
+            title={t('coach.money.prices.country')}
+            titleLines={0}
+            subtitle={t('coach.money.prices.countryValue', { country: placeName, code: `+${place.code}` })}
+            subtitleLines={3}
             onPress={() => setPicking('country')}
-            accessibilityLabel={`Country: ${place.name}, +${place.code}`}
+            accessibilityLabel={t('coach.money.prices.countrySpoken', { country: placeName, code: `+${place.code}` })}
             testID="prices-country"
             last
           />
         </Group>
         <Text variant="footnote" tone="secondary">
-          New bookings use this price. Sessions already booked keep theirs. The country sets the code for WhatsApp
-          numbers.
+          {t('coach.money.prices.footnote')}
         </Text>
       </Section>
 
-      <Section title="No-shows">
+      <Section title={t('coach.money.prices.noShows')}>
         <Group>
           <ListRow
-            title="Charge for no-shows"
+            title={t('coach.money.prices.charge')}
+            titleLines={0}
             trailing={
               <Toggle
-                accessibilityLabel="Charge for no-shows"
+                accessibilityLabel={t('coach.money.prices.charge')}
                 value={chargeNoShows}
                 onValueChange={switchNoShows}
                 testID="prices-no-shows"
@@ -249,20 +260,22 @@ function PriceForm() {
           />
         </Group>
         <Text variant="footnote" tone="secondary">
-          On: a no-show uses a session from a pack, or is owed like a session done. Off: no-shows cost nothing.
+          {t('coach.money.prices.chargeNote')}
         </Text>
       </Section>
 
       {failed ? (
-        <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-          Clients with their own price couldn’t be loaded.
+        <Notice
+          tone="danger"
+          action={{ label: t('coach.money.tryAgain'), onPress: retry, loading: retrying, testID: 'prices-retry' }}>
+          {t('coach.money.prices.ownFailed')}
         </Notice>
       ) : !own ? (
         showSkeleton ? (
           <SkeletonRows count={3} avatar />
         ) : null
       ) : own.length ? (
-        <Section title="Clients with their own price">
+        <Section title={t('coach.money.prices.own')}>
           <Group>
             {own.map((c, i) => {
               const name = fullName(c);
@@ -277,7 +290,10 @@ function PriceForm() {
                     </Text>
                   }
                   onPress={() => router.push({ pathname: '/clients/[id]', params: { id: c.id, sheet: 'price' } })}
-                  accessibilityLabel={`${name}, ${priceLabel(c.session_price_cents, savedCurrency)} a session`}
+                  accessibilityLabel={t('coach.money.prices.ownSpoken', {
+                    name,
+                    price: priceLabel(c.session_price_cents, savedCurrency) ?? '',
+                  })}
                   last={i === own.length - 1}
                 />
               );
@@ -286,17 +302,17 @@ function PriceForm() {
         </Section>
       ) : (
         <Text variant="footnote" tone="secondary">
-          Give a client their own price on their page, under More.
+          {t('coach.money.prices.ownHint')}
         </Text>
       )}
 
-      <Sheet visible={picking === 'currency'} onClose={() => setPicking(null)} title="Currency">
+      <Sheet visible={picking === 'currency'} onClose={() => setPicking(null)} title={t('coach.money.prices.currency')}>
         <Group style={{ backgroundColor: Colors.tint }}>
           {CURRENCIES.map((c, i) => (
             <ListRow
               key={c.code}
               title={c.name}
-              subtitle={`${c.code} · ${formatMoney(40000, c.code)}`}
+              subtitle={t('coach.money.prices.currencyExample', { code: c.code, example: formatMoney(40000, c.code) })}
               trailing={c.code === currency ? <Ionicons name="checkmark" size={20} color={Colors.text} /> : null}
               chevron={false}
               accessibilityState={{ selected: c.code === currency }}
@@ -307,13 +323,13 @@ function PriceForm() {
           ))}
         </Group>
       </Sheet>
-      <Sheet visible={picking === 'country'} onClose={() => setPicking(null)} title="Country">
+      <Sheet visible={picking === 'country'} onClose={() => setPicking(null)} title={t('coach.money.prices.country')}>
         <View>
           <Group style={{ backgroundColor: Colors.tint }}>
             {CALLING_CODES.map((c, i) => (
               <ListRow
                 key={c.country}
-                title={c.name}
+                title={fmt().regionName(c.country)}
                 subtitle={`+${c.code}`}
                 trailing={c.country === country ? <Ionicons name="checkmark" size={20} color={Colors.text} /> : null}
                 chevron={false}

@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { Sheet } from '@/components/sheet';
 import { Group, IconTile, ListRow, Notice, SkeletonRows, Text } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { supabase } from '@/lib/supabase';
 
 type Use = {
@@ -68,23 +69,26 @@ export function ExerciseUsageSheet({
 
   function where(u: Use) {
     const w = u.workouts;
-    if (w?.client_id) return `${w.clients?.first_name ?? 'A client'}’s plan`;
-    if (w?.program_id) return w.programs?.name ?? 'A program';
-    return 'Your workouts';
+    if (w?.client_id) {
+      const first = w.clients?.first_name ?? '';
+      return t('coach.exercises.usage.clientPlan', { person: first.trim() ? 'named' : 'unknown', first });
+    }
+    if (w?.program_id) return w.programs?.name ?? t('coach.exercises.usage.program');
+    return t('coach.exercises.usage.yours');
   }
 
   return (
-    <Sheet visible={visible} onClose={onClose} title="Where it’s used">
+    <Sheet visible={visible} onClose={onClose} title={t('coach.exercises.usage.title')}>
       <View testID="exercise-usage" style={{ gap: Spacing.three }}>
         {/* Only above a list it can point at: kept while the rows load (it was refused for being in use), gone
             when the list couldn't be loaded or came back empty. */}
         {failed ? null : uses && !uses.length ? (
           <Text variant="callout" tone="secondary" testID="exercise-usage-none">
-            It isn’t in any of your workouts now. Try deleting it again.
+            {t('coach.exercises.usage.none')}
           </Text>
         ) : (
           <Text variant="callout" tone="secondary" testID="exercise-usage-lead">
-            Remove it from these workouts first, then delete it.
+            {t('coach.exercises.usage.lead')}
           </Text>
         )}
         {failed ? (
@@ -92,14 +96,14 @@ export function ExerciseUsageSheet({
             tone="danger"
             onCard
             action={{
-              label: 'Try again',
+              label: t('coach.exercises.usage.tryAgain'),
               onPress: () => {
                 setFailed(false);
                 setAttempt((n) => n + 1);
               },
               testID: 'exercise-usage-retry',
             }}>
-            Couldn’t check where it’s used.
+            {t('coach.exercises.usage.failed')}
           </Notice>
         ) : !uses ? (
           <SkeletonRows count={3} icon onCard />
@@ -108,8 +112,10 @@ export function ExerciseUsageSheet({
             {uses.map((u, i) => (
               <ListRow
                 key={u.workout_id}
-                title={u.workouts?.name ?? 'Workout'}
+                title={u.workouts?.name ?? t('coach.exercises.usage.workout')}
+                titleLines={0}
                 subtitle={where(u)}
+                subtitleLines={2}
                 leading={<IconTile icon="barbell-outline" />}
                 onPress={() => {
                   onClose();

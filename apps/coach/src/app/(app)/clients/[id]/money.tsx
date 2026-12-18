@@ -22,17 +22,17 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
 import { fullName } from '@/lib/clients';
 import { plainError } from '@/lib/errors';
-import { dayMonth, shortDate } from '@/lib/format';
 import { currencyOf, formatMoney } from '@/lib/money';
 import { loadOverview, type ClientOverview } from '@/lib/overview';
 import { packToPutOn } from '@/lib/pack-rules';
 import { loadPacks, type Pack } from '@/lib/packs';
-import { loadOwed, owedWords, PAY_METHODS, type OwedItem, type PayMethod } from '@/lib/paid';
-import { SESSION_STATUS, type SessionStatus } from '@/lib/sessions';
+import { loadOwed, payCode, personOf, yearOf, type OwedItem, type PayMethod } from '@/lib/paid';
+import { type SessionStatus } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 import { addDaysKey, dayFromKey, HOME_ZONE, zonedParts } from '@/lib/zones';
 
@@ -48,19 +48,51 @@ type PaidSession = {
 
 type Data = { row: ClientOverview | null; owed: OwedItem[]; packs: Pack[]; paid: PaidSession[] };
 
-// "2 sessions and a pack", "1 session", "3 packs".
-function itemsWords(items: OwedItem[]) {
-  const s = items.filter((i) => i.kind === 'session').length;
-  const p = items.length - s;
-  const parts = [
-    s ? (s === 1 ? '1 session' : `${s} sessions`) : null,
-    p ? (p === 1 ? (s ? 'a pack' : '1 pack') : `${p} packs`) : null,
-  ].filter(Boolean);
-  return parts.join(' and ');
+// A session's status as the catalogue's messages take it.
+const STATUS_CODES = { completed: 'done', no_show: 'noShow', cancelled: 'cancelled', scheduled: 'booked' } as const;
+
+// The days a client's payments are listed for.
+const PAID_DAYS = 90;
+
+// "2 sessions and a pack · since 3 Nov", "1 session · since 3 Nov", "3 packs · since 1 Oct".
+function owedWhat(items: OwedItem[]) {
+  if (!items.length) return '';
+  const sessions = items.filter((i) => i.kind === 'session').length;
+  return t('coach.money.client.owedWhat', {
+    sessions,
+    packs: items.length - sessions,
+    since: dayFromKey(items[0].day),
+  });
 }
 
-function paidWords(method: PayMethod | null, day: string) {
-  return `${method ? `${PAY_METHODS[method]} ` : 'Paid '}${dayMonth(dayFromKey(day))}`;
+// Whether anything is owed, in any currency.
+function owesAny(items: OwedItem[]) {
+  return items.length > 0;
+}
+
+// "Mark R2 300 paid", or "Mark paid" when all of it is owed in another currency.
+function markAll(cents: number, currency: string) {
+  const amount = formatMoney(cents, currency);
+  if (cents > 0) return t('coach.money.client.markAll', { state: 'amount', amount });
+  return t('coach.money.client.markAll', { state: 'otherCurrency', amount });
+}
+
+// "Cash 2 November", "Paid 2 November".
+function paidLine(method: PayMethod | null, day: string) {
+  return t('coach.money.client.paidLine', { method: payCode(method), day: dayFromKey(day) });
+}
+
+// "4 left · 1 booked · ends 31 January · not paid", "5 not used · paid by Cash 4 May".
+function packLine(p: Pack) {
+  return t('coach.money.client.packLine', {
+    state: p.ended ? 'ended' : 'open',
+    remaining: p.sessions_left,
+    booked: p.booked,
+    ends: p.expires_on ? 'yes' : 'no',
+    end: p.expires_on ? dayFromKey(p.expires_on) : new Date(0),
+    paid: p.paid_on ? payCode(p.paid_method) : 'unpaid',
+    paidOn: p.paid_on ? dayFromKey(p.paid_on) : new Date(0),
+  });
 }
 
 // One client's money: what they owe now, their packs, and what they paid in the last 90 days. The
@@ -83,7 +115,7 @@ export default function ClientMoney() {
 
   const load = useCallback(() => {
     const n = ++loads.current;
-    const since = addDaysKey(today, -90);
+    const since = addDaysKey(today, -PAID_DAYS);
     return Promise.all([
       loadOverview(today, id),
       loadOwed(id),
@@ -133,17 +165,21 @@ export default function ClientMoney() {
   }
 
   const row = data?.row ?? null;
-  const first = row?.first_name ?? 'The client';
+  // No name (the client's row couldn't be read): each sentence has its own words for that.
+  const first = row?.first_name ?? '';
+  const person = personOf(first);
   const name = row ? fullName(row) : ' ';
 
   if (!data) {
     return (
       <View style={styles.screen}>
-        <Stack.Screen options={{ title: 'Money' }} />
+        <Stack.Screen options={{ title: t('coach.money.client.title') }} />
         <ScrollView contentContainerStyle={styles.content}>
           {failed ? (
-            <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-              The money page couldn’t be loaded.
+            <Notice
+              tone="danger"
+              action={{ label: t('coach.money.tryAgain'), onPress: retry, loading: retrying, testID: 'money-retry' }}>
+              {t('coach.money.client.loadFailed')}
             </Notice>
           ) : showSkeleton ? (
             <>
@@ -161,50 +197,53 @@ export default function ClientMoney() {
   const otherOwed = new Map<string, number>();
   for (const i of data.owed)
     if (i.currency !== currency) otherOwed.set(i.currency, (otherOwed.get(i.currency) ?? 0) + i.cents);
-  const since = mineOwed[0]?.day ?? null;
-  const paidPacks = data.packs.filter((p) => p.paid_on && p.paid_on >= addDaysKey(today, -90));
+  const paidPacks = data.packs.filter((p) => p.paid_on && p.paid_on >= addDaysKey(today, -PAID_DAYS));
   const paidRows = [
     ...data.paid.map((s) => ({ kind: 'session' as const, day: s.paid_on, s })),
     ...paidPacks.map((p) => ({ kind: 'pack' as const, day: p.paid_on!, p })),
   ].sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
   const empty = !data.owed.length && !data.packs.length && !paidRows.length;
-  const owes = owedCents > 0 || data.owed.length > 0;
+  const owes = owesAny(data.owed);
 
   async function putOnPack(item: OwedItem, onto: Pack): Promise<string | null> {
     const { error } = await supabase.from('sessions').update({ pack_id: onto.id }).eq('id', item.id);
-    if (error) return plainError(error, 'Couldn’t put it on the pack. Try again.');
-    toast(`On ${first}’s pack. Nothing owed for it now.`);
+    if (error) return plainError(error, t('coach.money.client.putOnFailed'));
+    toast(t('coach.money.client.putOnDone', { person, first }));
     load();
     return null;
   }
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ title: 'Money' }} />
+      <Stack.Screen options={{ title: t('coach.money.client.title') }} />
       <ScrollView contentContainerStyle={styles.content}>
         <Text variant="label" tone="secondary" numberOfLines={2}>
           {name}
         </Text>
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            Couldn’t refresh the money page.
+          <Notice
+            tone="danger"
+            action={{ label: t('coach.money.tryAgain'), onPress: retry, loading: retrying, testID: 'money-retry' }}>
+            {t('coach.money.client.refreshFailed')}
           </Notice>
         ) : null}
 
         {empty ? (
           <EmptyState
             icon="wallet-outline"
-            title="Nothing to track yet"
-            message="Sessions marked done and packs you sell show here."
+            title={t('coach.money.client.empty.title')}
+            message={t('coach.money.client.empty.message')}
             action={
-              <Button title="Sell a pack" size="medium" onPress={() => setSelling(true)} testID="money-sell-empty" />
+              <Button
+                title={t('coach.money.client.sellPack')}
+                size="medium" onPress={() => setSelling(true)} testID="money-sell-empty" />
             }
           />
         ) : (
           <>
             <Card hero style={{ gap: Spacing.two }} testID="money-hero">
               <Text variant="label" tone="secondary">
-                {owes ? 'Owes' : 'Paid up'}
+                {owes ? t('coach.money.client.owes') : t('coach.money.client.paidUp')}
               </Text>
               {owes ? (
                 <>
@@ -212,15 +251,18 @@ export default function ClientMoney() {
                     {formatMoney(owedCents, currency)}
                   </Text>
                   <Text variant="footnote" tone="secondary">
-                    {owedWords(itemsWords(mineOwed), since)}
+                    {owedWhat(mineOwed)}
                   </Text>
                   {[...otherOwed].map(([code, cents]) => (
                     <Text key={code} variant="footnote" tone="secondary">
-                      {`Also owed in ${currencyOf(code).name}: ${formatMoney(cents, code)}`}
+                      {t('coach.money.client.alsoOwed', {
+                        currency: currencyOf(code).name,
+                        amount: formatMoney(cents, code),
+                      })}
                     </Text>
                   ))}
                   <Button
-                    title={owedCents > 0 ? `Mark ${formatMoney(owedCents, currency)} paid` : 'Mark paid'}
+                    title={markAll(owedCents, currency)}
                     onPress={() => setMarking(true)}
                     testID="money-mark-all"
                     style={{ marginTop: Spacing.two }}
@@ -228,13 +270,13 @@ export default function ClientMoney() {
                 </>
               ) : (
                 <Text variant="footnote" tone="secondary">
-                  Nothing owed right now.
+                  {t('coach.money.client.nothingOwed')}
                 </Text>
               )}
             </Card>
 
             {data.owed.length ? (
-              <Section title="Not paid">
+              <Section title={t('coach.money.client.notPaid')}>
                 <Group>
                   {data.owed.map((i, n) => {
                     const onto =
@@ -243,6 +285,8 @@ export default function ClientMoney() {
                       <ListRow
                         key={i.id}
                         title={owedLabel(i)}
+                        // Rows wrap rather than cut a longer language's words.
+                        titleLines={0}
                         trailing={
                           <Text variant="callout" style={Tabular}>
                             {formatMoney(i.cents, i.currency)}
@@ -264,29 +308,29 @@ export default function ClientMoney() {
             ) : null}
 
             <Section
-              title="Packs"
+              title={t('coach.money.client.packs')}
               action={
-                owes || data.packs.length ? { label: 'Sell a pack', onPress: () => setSelling(true) } : undefined
+                owes || data.packs.length
+                  ? { label: t('coach.money.client.sellPack'), onPress: () => setSelling(true), testID: 'money-sell' }
+                  : undefined
               }>
               {!owes && !data.packs.length ? (
-                <Button title="Sell a pack" onPress={() => setSelling(true)} testID="money-sell" />
+                <Button title={t('coach.money.client.sellPack')} onPress={() => setSelling(true)} testID="money-sell" />
               ) : null}
               {data.packs.length ? (
                 <Group>
                   {data.packs.map((p, n) => {
-                    const ends = p.expires_on ? `ends ${dayMonth(dayFromKey(p.expires_on))}` : 'no end date';
-                    const paid = p.paid_on ? ` · paid by ${paidWords(p.paid_method, p.paid_on)}` : ' · not paid';
                     return (
                       <ListRow
                         key={p.id}
-                        title={`${p.sessions_total} sessions · ${formatMoney(p.price_cents, p.currency)}`}
-                        subtitle={
-                          p.ended
-                            ? `${p.sessions_left ? `${p.sessions_left} not used` : 'All used'}${paid}`
-                            : `${p.sessions_left} left · ${p.booked} booked · ${ends}${paid}`
-                        }
-                        subtitleLines={2}
-                        status={p.ended ? <StatusPill tone="muted" label="Ended" /> : null}
+                        title={t('coach.money.client.packRow', {
+                          count: p.sessions_total,
+                          price: formatMoney(p.price_cents, p.currency),
+                        })}
+                        titleLines={0}
+                        subtitle={packLine(p)}
+                        subtitleLines={4}
+                        status={p.ended ? <StatusPill tone="muted" label={t('coach.money.client.ended')} /> : null}
                         onPress={() => setPack(p)}
                         testID={`money-pack-${p.id}`}
                         last={n === data.packs.length - 1}
@@ -296,20 +340,26 @@ export default function ClientMoney() {
                 </Group>
               ) : (
                 <Text variant="footnote" tone="secondary">
-                  {`No packs yet. A pack is paid up front and ${first}’s sessions use it, whoever books them.`}
+                  {t('coach.money.client.noPacks', { person, first })}
                 </Text>
               )}
             </Section>
 
             {paidRows.length ? (
-              <Section title="Paid in the last 90 days">
+              <Section title={t('coach.money.client.paidRecently', { days: PAID_DAYS })}>
                 <Group>
                   {paidRows.map((r, n) =>
                     r.kind === 'session' ? (
                       <ListRow
                         key={r.s.id}
-                        title={`${shortDate(new Date(r.s.starts_at))} · ${SESSION_STATUS[r.s.status]}`}
-                        subtitle={paidWords(r.s.paid_method, r.s.paid_on)}
+                        title={t('coach.money.client.paidSession', {
+                          start: new Date(r.s.starts_at),
+                          year: yearOf(new Date(r.s.starts_at)),
+                          status: STATUS_CODES[r.s.status],
+                        })}
+                        titleLines={0}
+                        subtitle={paidLine(r.s.paid_method, r.s.paid_on)}
+                        subtitleLines={3}
                         trailing={
                           <Text variant="callout" tone="secondary" style={Tabular}>
                             {formatMoney(r.s.price_cents ?? 0, r.s.currency ?? currency)}
@@ -321,13 +371,16 @@ export default function ClientMoney() {
                             putOn: null,
                           })
                         }
+                        testID={`money-paid-${r.s.id}`}
                         last={n === paidRows.length - 1}
                       />
                     ) : (
                       <ListRow
                         key={r.p.id}
-                        title={`Pack of ${r.p.sessions_total}`}
-                        subtitle={paidWords(r.p.paid_method, r.p.paid_on!)}
+                        title={t('coach.money.pack.title', { count: r.p.sessions_total })}
+                        titleLines={0}
+                        subtitle={paidLine(r.p.paid_method, r.p.paid_on!)}
+                        subtitleLines={3}
                         trailing={
                           <Text variant="callout" tone="secondary" style={Tabular}>
                             {formatMoney(r.p.price_cents, r.p.currency)}
@@ -339,6 +392,7 @@ export default function ClientMoney() {
                             putOn: null,
                           })
                         }
+                        testID={`money-paid-${r.p.id}`}
                         last={n === paidRows.length - 1}
                       />
                     ),
@@ -350,7 +404,7 @@ export default function ClientMoney() {
         )}
 
         <Text variant="footnote" tone="secondary">
-          {`Voltrix doesn’t take payments. This is your own record of what ${first} has paid.`}
+          {t('coach.money.client.footer', { person, first })}
         </Text>
       </ScrollView>
 

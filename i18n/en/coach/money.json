@@ -1,0 +1,1357 @@
+{
+  "method.cash": {
+    "text": "Cash",
+    "note": "A way a client paid the trainer: in cash. A choice in the sheets that mark sessions and packs paid, and in a payment’s line (“Cash 2 November”). Voltrix moves no money: it is the trainer’s own record.",
+    "fit": "chip"
+  },
+  "method.eft": {
+    "text": "EFT",
+    "note": "A way a client paid the trainer: by bank transfer (electronic funds transfer, the usual South African word). Use your language’s usual short word for a bank transfer. A choice in the sheets that mark sessions and packs paid.",
+    "fit": "chip"
+  },
+  "method.card": {
+    "text": "Card",
+    "note": "A way a client paid the trainer: by card (on the trainer’s own card machine). A choice in the sheets that mark sessions and packs paid.",
+    "fit": "chip"
+  },
+  "method.other": {
+    "text": "Other",
+    "note": "A way a client paid the trainer that is none of cash, bank transfer or card. A choice in the sheets that mark sessions and packs paid.",
+    "fit": "chip"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "Button on a notice on the money pages (a client’s money, Earnings, Who owes you, Prices) when something couldn’t be loaded.",
+    "fit": "button"
+  },
+  "undo": {
+    "text": "Undo",
+    "note": "Button on the short note at the bottom of the screen after something was marked paid or not paid: takes it back.",
+    "fit": "button"
+  },
+  "saved": {
+    "text": "Saved",
+    "note": "Short note at the bottom of the screen after a price, a pack or a setting was saved.",
+    "fit": "chip"
+  },
+  "saveFailed": {
+    "text": "Couldn’t save. Try again.",
+    "note": "Under the Save button of a money sheet or page when saving failed.",
+    "fit": "body"
+  },
+  "undoFailed": {
+    "text": "Couldn’t undo. Try again.",
+    "note": "Short note at the bottom of the screen when taking back a payment failed.",
+    "fit": "body"
+  },
+  "save": {
+    "text": "Save",
+    "note": "The button that saves a pack, a client’s price, or the trainer’s prices.",
+    "fit": "button"
+  },
+  "pickMethod": {
+    "text": "Pick how it was paid.",
+    "note": "Under the button that marks something paid, until a way (cash, bank transfer, card, other) is picked.",
+    "fit": "body"
+  },
+  "paidOn.label": {
+    "text": "Paid on",
+    "note": "Label over the choice of the day something was paid (Today, Yesterday, Pick a day), and the title of the sheet that picks that day.",
+    "fit": "row"
+  },
+  "paidOn.today": {
+    "text": "Today",
+    "note": "A choice of the day something was paid: today.",
+    "fit": "chip"
+  },
+  "paidOn.yesterday": {
+    "text": "Yesterday",
+    "note": "A choice of the day something was paid: yesterday.",
+    "fit": "chip"
+  },
+  "paidOn.pick": {
+    "text": "Pick a day",
+    "note": "A choice of the day something was paid: opens a month to pick another day. Once one is picked, the day shows in its place.",
+    "fit": "chip"
+  },
+  "note.label": {
+    "text": "Note",
+    "note": "Label of the optional note on a pack.",
+    "fit": "row"
+  },
+  "note.placeholder": {
+    "text": "Part-payments, what was agreed",
+    "note": "Example text in the empty note field of a pack.",
+    "fit": "row"
+  },
+  "ends.label": {
+    "text": "Ends",
+    "note": "Label over the choice of when a pack of sessions ends (No end date, 1 month, 3 months, 6 months, Pick a day).",
+    "fit": "row"
+  },
+  "ends.none": {
+    "text": "No end date",
+    "note": "A choice of when a pack of sessions ends: never.",
+    "fit": "chip"
+  },
+  "ends.months": {
+    "text": "{count, plural, one {# month} other {# months}}",
+    "note": "A choice of when a pack of sessions ends: this many months after it was sold (1, 3 or 6).",
+    "fit": "chip"
+  },
+  "ends.pick": {
+    "text": "Pick a day",
+    "note": "A choice of when a pack of sessions ends: opens a month to pick the day. Once one is picked, the day shows in its place.",
+    "fit": "chip"
+  },
+  "ends.title": {
+    "text": "Pack ends",
+    "note": "Title of the sheet that picks the day a pack of sessions ends.",
+    "fit": "header"
+  },
+  "ends.missing": {
+    "text": "Pick the day the pack ends.",
+    "note": "Under the button of a pack sheet when “Pick a day” was chosen for its end but no day was picked.",
+    "fit": "body"
+  },
+  "pack.priceLabel": {
+    "text": "Price of the whole pack",
+    "note": "Label of the price field when selling or changing a pack of sessions: the price of all its sessions together.",
+    "fit": "row"
+  },
+  "pack.priceMissing": {
+    "text": "Enter the price of the whole pack.",
+    "note": "Under the button of a pack sheet when no price was typed.",
+    "fit": "body"
+  },
+  "pack.perSession": {
+    "text": "{amount} a session",
+    "note": "Under the price of a pack: what one session of it costs. {amount} is an amount of money (“R320”).",
+    "args": {
+      "amount": "text"
+    },
+    "fit": "row"
+  },
+  "pack.title": {
+    "text": "{count, plural, one {Pack of #} other {Pack of #}}",
+    "note": "A pack of sessions by its size: the title of its sheet, and a pack paid in a client’s money page. {count} is how many sessions it holds.",
+    "fit": "header"
+  },
+  "item.label": {
+    "text": "{kind, select, pack {{count, plural, one {Pack of # · sold {sold, date, dayMonthShort}} other {Pack of # · sold {sold, date, dayMonthShort}}}} other {{year, select, thisYear {{start, date, weekdayDayMonth} · {status, select, noShow {No-show} other {Done}}} other {{start, date, medium} · {status, select, noShow {No-show} other {Done}}}}}}",
+    "note": "Something a client owes, in a list on their money page and in the sheet that marks it paid: a pack sold on a day (“Pack of 10 · sold 1 Oct”), or a session by its day and what happened (“Tue 6 Oct · Done”, “Thu 5 Nov · No-show”: a no-show the trainer charges for). {kind} is pack or session; {count} is the pack’s size; {year} is otherYear when the session is in another year than now, which shows the year.",
+    "args": {
+      "kind": {
+        "code": [
+          "pack",
+          "session"
+        ]
+      },
+      "status": {
+        "code": [
+          "done",
+          "noShow"
+        ]
+      },
+      "year": {
+        "code": [
+          "thisYear",
+          "otherYear"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "item.spoken": {
+    "text": "{kind, select, pack {{count, plural, one {Pack of # · sold {sold, date, dayMonthShort}, {amount}} other {Pack of # · sold {sold, date, dayMonthShort}, {amount}}}} other {{year, select, thisYear {{start, date, weekdayDayMonth} · {status, select, noShow {No-show, {amount}} other {Done, {amount}}}} other {{start, date, medium} · {status, select, noShow {No-show, {amount}} other {Done, {amount}}}}}}}",
+    "note": "What screen readers say for the switch beside something a client owes, in the sheet that marks it paid: the item (as in “Pack of 10 · sold 1 Oct”, “Tue 6 Oct · Done”) and its amount of money {amount} (“R350”).",
+    "args": {
+      "kind": {
+        "code": [
+          "pack",
+          "session"
+        ]
+      },
+      "status": {
+        "code": [
+          "done",
+          "noShow"
+        ]
+      },
+      "year": {
+        "code": [
+          "thisYear",
+          "otherYear"
+        ]
+      },
+      "amount": "text"
+    },
+    "fit": "row"
+  },
+  "owed.line": {
+    "text": "{archived, select, yes {Archived · } other {}}{count, plural, =0 {{other, select, yes {Owed in another currency} other {Nothing owed}}} one {# item{dated, select, yes { · since {since, date, dayMonthShort}} other {}}{other, select, yes { and more in another currency} other {}}} other {# items{dated, select, yes { · since {since, date, dayMonthShort}} other {}}{other, select, yes { and more in another currency} other {}}}}",
+    "note": "What a client owes, under their name on Who owes you and on their page: how many things (sessions done and packs) aren’t paid, since the day of the oldest (“4 items · since 25 Sep”), and whether they also owe money in another currency than the trainer’s. {archived} is yes for a client the trainer archived. With {count} 0 they owe only in another currency. A count never breaks from its word.",
+    "args": {
+      "archived": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "dated": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "other": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "owed.items": {
+    "text": "{count, plural, one {# item} other {# items}}",
+    "note": "How many things (sessions done and packs) a client hasn’t paid for (“4 items”). Shown before “· since 25 Sep” on a client’s page.",
+    "fit": "row"
+  },
+  "owed.since": {
+    "text": "{what}{dated, select, yes { · since {since, date, dayMonthShort}} other {}}{other, select, yes { and more in another currency} other {}}",
+    "note": "What a client owes, on their page: {what} is how many things aren’t paid (“4 items”), then the day of the oldest (“· since 25 Sep”), and whether they also owe money in another currency.",
+    "args": {
+      "what": "text",
+      "dated": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "other": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "client.title": {
+    "text": "Money",
+    "note": "Header of a client’s money page: what they owe, their packs of sessions and what they paid.",
+    "fit": "header"
+  },
+  "client.loadFailed": {
+    "text": "The money page couldn’t be loaded.",
+    "note": "On a client’s money page when nothing could be loaded. With a Try again button.",
+    "fit": "body"
+  },
+  "client.refreshFailed": {
+    "text": "Couldn’t refresh the money page.",
+    "note": "On a client’s money page when it couldn’t be loaded again (what showed before stays). With a Try again button.",
+    "fit": "body"
+  },
+  "client.empty.title": {
+    "text": "Nothing to track yet",
+    "note": "Title on a client’s money page when they have nothing owed, no packs and no payments.",
+    "fit": "row"
+  },
+  "client.empty.message": {
+    "text": "Sessions marked done and packs you sell show here.",
+    "note": "Under “Nothing to track yet” on a client’s money page.",
+    "fit": "body"
+  },
+  "client.sellPack": {
+    "text": "Sell a pack",
+    "note": "Button on a client’s money page: opens the sheet that sells them a pack of sessions paid up front.",
+    "fit": "button"
+  },
+  "client.owes": {
+    "text": "Owes",
+    "note": "Label over the amount a client owes the trainer, at the top of their money page.",
+    "fit": "chip"
+  },
+  "client.paidUp": {
+    "text": "Paid up",
+    "note": "Label at the top of a client’s money page when they owe nothing.",
+    "fit": "chip"
+  },
+  "client.owedWhat": {
+    "text": "{packs, plural, =0 {{sessions, plural, one {# session · since {since, date, dayMonthShort}} other {# sessions · since {since, date, dayMonthShort}}}} one {{sessions, plural, =0 {{packs, number} pack · since {since, date, dayMonthShort}} one {# session and a pack · since {since, date, dayMonthShort}} other {# sessions and a pack · since {since, date, dayMonthShort}}}} other {{sessions, plural, =0 {{packs, number} packs · since {since, date, dayMonthShort}} one {# session and {packs, number} packs · since {since, date, dayMonthShort}} other {# sessions and {packs, number} packs · since {since, date, dayMonthShort}}}}}",
+    "note": "Under the amount a client owes, on their money page: how many sessions (done, or no-shows the trainer charges for) and packs of sessions they haven’t paid, and the day of the oldest (“2 sessions and a pack · since 3 Nov”). {sessions} and {packs} are the counts; at least one is above 0.",
+    "fit": "body"
+  },
+  "client.alsoOwed": {
+    "text": "Also owed in {currency}: {amount}",
+    "note": "Under what a client owes on their money page, for money owed in another currency than the trainer’s. {currency} is the currency’s name (“US Dollar”), {amount} the amount (“$60.00”).",
+    "args": {
+      "currency": "text",
+      "amount": "text"
+    },
+    "fit": "body"
+  },
+  "client.markAll": {
+    "text": "{state, select, amount {Mark {amount} paid} other {Mark paid}}",
+    "note": "Button under what a client owes: opens the sheet that marks it all paid. {amount} is the amount of money in the trainer’s currency (“Mark R2 300 paid”); {state} is other when all of it is in another currency.",
+    "args": {
+      "state": {
+        "code": [
+          "amount",
+          "otherCurrency"
+        ]
+      },
+      "amount": "text"
+    },
+    "fit": "button"
+  },
+  "client.nothingOwed": {
+    "text": "Nothing owed right now.",
+    "note": "Under “Paid up” at the top of a client’s money page.",
+    "fit": "body"
+  },
+  "client.notPaid": {
+    "text": "Not paid",
+    "note": "Heading over the sessions and packs a client hasn’t paid, on their money page.",
+    "fit": "header"
+  },
+  "client.packs": {
+    "text": "Packs",
+    "note": "Heading over a client’s packs of sessions (paid up front, used by their sessions), on their money page.",
+    "fit": "header"
+  },
+  "client.paidRecently": {
+    "text": "Paid in the last {days, plural, one {# day} other {# days}}",
+    "note": "Heading over what a client paid recently, on their money page. {days} is 90.",
+    "fit": "header"
+  },
+  "client.packRow": {
+    "text": "{count, plural, one {# session · {price}} other {# sessions · {price}}}",
+    "note": "A pack of sessions in a client’s money page: its size and its price (“10 sessions · R3 200”).",
+    "args": {
+      "price": "text"
+    },
+    "fit": "row"
+  },
+  "client.packLine": {
+    "text": "{state, select, ended {{remaining, plural, =0 {All used} one {# not used} other {# not used}}} other {{remaining, plural, one {# left} other {# left}} · {booked, plural, one {# booked} other {# booked}} · {ends, select, yes {ends {end, date, dayMonth}} other {no end date}}}}{paid, select, cash { · paid by {@coach.money.method.cash} {paidOn, date, dayMonth}} eft { · paid by {@coach.money.method.eft} {paidOn, date, dayMonth}} card { · paid by {@coach.money.method.card} {paidOn, date, dayMonth}} unknown { · paid {paidOn, date, dayMonth}} unpaid { · not paid} other { · paid by {@coach.money.method.other} {paidOn, date, dayMonth}}}",
+    "note": "Under a pack of sessions in a client’s money page. For a pack still running: sessions left, sessions booked on it and the day it ends (“4 left · 1 booked · ends 31 January”); for one that ended: sessions not used (“5 not used”, or “All used”). Then whether it is paid, and how and when (“ · paid by Cash 4 May”, “ · not paid”). {state} is ended or open; {ends} is no for a pack with no end date; {paid} is the way it was paid (cash, eft for a bank transfer, card, otherWay for another way), unknown when the way wasn’t noted, or unpaid.",
+    "args": {
+      "state": {
+        "code": [
+          "open",
+          "ended"
+        ]
+      },
+      "ends": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "paid": {
+        "code": [
+          "cash",
+          "eft",
+          "card",
+          "otherWay",
+          "unknown",
+          "unpaid"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "client.ended": {
+    "text": "Ended",
+    "note": "Status beside a pack of sessions that ended (its end day passed, or every session was used).",
+    "fit": "chip"
+  },
+  "client.noPacks": {
+    "text": "{person, select, named {No packs yet. A pack is paid up front and {first}’s sessions use it, whoever books them.} other {No packs yet. A pack is paid up front and the client’s sessions use it, whoever books them.}}",
+    "note": "On a client’s money page when they have no packs of sessions. {first} is the client’s first name; {person} is unknown when it couldn’t be loaded.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "body"
+  },
+  "client.paidSession": {
+    "text": "{year, select, thisYear {{start, date, weekdayDayMonth} · {status, select, noShow {No-show} cancelled {Cancelled} booked {Booked} other {Done}}} other {{start, date, medium} · {status, select, noShow {No-show} cancelled {Cancelled} booked {Booked} other {Done}}}}",
+    "note": "A session a client paid, in “Paid in the last 90 days” on their money page: its day and what happened (“Mon 2 Nov · Done”: done, a no-show, cancelled, or still booked). {year} is otherYear when the session is in another year than now, which shows the year.",
+    "args": {
+      "year": {
+        "code": [
+          "thisYear",
+          "otherYear"
+        ]
+      },
+      "status": {
+        "code": [
+          "done",
+          "noShow",
+          "cancelled",
+          "booked"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "client.paidLine": {
+    "text": "{method, select, cash {{@coach.money.method.cash} {day, date, dayMonth}} eft {{@coach.money.method.eft} {day, date, dayMonth}} card {{@coach.money.method.card} {day, date, dayMonth}} unknown {Paid {day, date, dayMonth}} other {{@coach.money.method.other} {day, date, dayMonth}}}",
+    "note": "Under something a client paid, on their money page: how and on which day (“Cash 2 November”), or only the day when the way wasn’t noted (“Paid 2 November”). {method} is cash, eft (a bank transfer), card, otherWay (another way) or unknown.",
+    "args": {
+      "method": {
+        "code": [
+          "cash",
+          "eft",
+          "card",
+          "otherWay",
+          "unknown"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "client.putOnFailed": {
+    "text": "Couldn’t put it on the pack. Try again.",
+    "note": "In the payment sheet of a done session when moving it onto the client’s pack of sessions failed.",
+    "fit": "body"
+  },
+  "client.putOnDone": {
+    "text": "{person, select, named {On {first}’s pack. Nothing owed for it now.} other {On the client’s pack. Nothing owed for it now.}}",
+    "note": "Short note at the bottom of the screen after a done session was moved onto the client’s pack of sessions, so it is no longer owed. {first} is the client’s first name.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "body"
+  },
+  "client.footer": {
+    "text": "{person, select, named {Voltrix doesn’t take payments. This is your own record of what {first} has paid.} other {Voltrix doesn’t take payments. This is your own record of what the client has paid.}}",
+    "note": "At the bottom of a client’s money page. Voltrix is the app’s name. {first} is the client’s first name.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "body"
+  },
+  "pay.paidTitle": {
+    "text": "Paid",
+    "note": "Title of the sheet of a session or pack already marked paid.",
+    "fit": "header"
+  },
+  "pay.howTitle": {
+    "text": "{person, select, named {How did {first} pay?} other {How was it paid?}}",
+    "note": "Title of the sheet that marks a session or a pack paid: the ways come under it. {first} is the client’s first name.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "header"
+  },
+  "pay.paidLine": {
+    "text": "{method, select, cash {Paid by {@coach.money.method.cash} on {day, date, dayMonth}} eft {Paid by {@coach.money.method.eft} on {day, date, dayMonth}} card {Paid by {@coach.money.method.card} on {day, date, dayMonth}} unknown {Paid on {day, date, dayMonth}} other {Paid by {@coach.money.method.other} on {day, date, dayMonth}}}",
+    "note": "In the sheet of a session or pack already paid: how and on which day (“Paid by Cash on 2 November”), or only the day when the way wasn’t noted. {method} is cash, eft (a bank transfer), card, otherWay (another way) or unknown.",
+    "args": {
+      "method": {
+        "code": [
+          "cash",
+          "eft",
+          "card",
+          "otherWay",
+          "unknown"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "pay.unpaid": {
+    "text": "Mark as not paid",
+    "note": "Button in the sheet of a session or pack already paid: takes the payment back.",
+    "fit": "button"
+  },
+  "pay.methodSpoken": {
+    "text": "{method, select, cash {Paid by {@coach.money.method.cash}} eft {Paid by {@coach.money.method.eft}} card {Paid by {@coach.money.method.card}} other {Paid by {@coach.money.method.other}}}",
+    "note": "What screen readers say for a way in the sheet that marks a session or pack paid: tapping it saves it as paid that way. {method} is cash, eft (a bank transfer), card or otherWay (another way).",
+    "args": {
+      "method": {
+        "code": [
+          "cash",
+          "eft",
+          "card",
+          "otherWay"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "pay.toastPaid": {
+    "text": "{method, select, cash {Paid by {@coach.money.method.cash}} eft {Paid by {@coach.money.method.eft}} card {Paid by {@coach.money.method.card}} other {Paid by {@coach.money.method.other}}}",
+    "note": "Short note at the bottom of the screen after a session or pack was marked paid, with Undo. {method} is cash, eft (a bank transfer), card or otherWay (another way).",
+    "args": {
+      "method": {
+        "code": [
+          "cash",
+          "eft",
+          "card",
+          "otherWay"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "pay.toastUnpaid": {
+    "text": "Marked not paid",
+    "note": "Short note at the bottom of the screen after a payment was taken back, with Undo.",
+    "fit": "row"
+  },
+  "pay.footnote": {
+    "text": "Your own record of money paid to you. Voltrix doesn’t take payments.",
+    "note": "Under the ways in the sheet that marks a session or pack paid. Voltrix is the app’s name.",
+    "fit": "body"
+  },
+  "pay.putOn": {
+    "text": "{person, select, named {Put on {first}’s pack} other {Put on the client’s pack}}",
+    "note": "Button in the sheet of a done session not paid: moves it onto the client’s pack of sessions instead, so it is no longer owed. {first} is the client’s first name.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "button"
+  },
+  "markPaid.title": {
+    "text": "Mark paid",
+    "note": "Title of the sheet that marks what a client owes paid in one go.",
+    "fit": "header"
+  },
+  "markPaid.how": {
+    "text": "How",
+    "note": "Label over the ways a client paid (cash, bank transfer, card, other) in the sheet that marks what they owe paid.",
+    "fit": "chip"
+  },
+  "markPaid.button": {
+    "text": "{state, select, nothing {Mark paid} items {{count, plural, one {Mark # item paid} other {Mark # items paid}}} other {Mark {amount} paid}}",
+    "note": "The button of the sheet that marks what a client owes paid. {state} is amount when everything chosen is in the trainer’s currency ({amount}: “Mark R2 300 paid”), items when some is in another currency ({count} things chosen), nothing while nothing is chosen.",
+    "args": {
+      "state": {
+        "code": [
+          "nothing",
+          "items",
+          "amount"
+        ]
+      },
+      "amount": "text"
+    },
+    "fit": "button"
+  },
+  "markPaid.done": {
+    "text": "{state, select, items {{count, plural, one {Marked # item paid} other {Marked # items paid}}} other {Marked {amount} paid}}",
+    "note": "Short note at the bottom of the screen after what a client owes was marked paid, with Undo: the amount (“Marked R2 300 paid”), or how many things when some was in another currency.",
+    "args": {
+      "state": {
+        "code": [
+          "items",
+          "amount"
+        ]
+      },
+      "amount": "text"
+    },
+    "fit": "row"
+  },
+  "markPaid.loadFailed": {
+    "text": "{person, select, named {What {first} owes couldn’t be loaded.} other {What the client owes couldn’t be loaded.}}",
+    "note": "In the sheet that marks what a client owes paid, when the list couldn’t be loaded. With a Try again button. {first} is the client’s first name.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "body"
+  },
+  "markPaid.owedIn": {
+    "text": "Owed in {currency}",
+    "note": "Over the things a client owes in another currency than the trainer’s, in the sheet that marks them paid. {currency} is the currency’s name (“US Dollar”).",
+    "args": {
+      "currency": "text"
+    },
+    "fit": "row"
+  },
+  "markPaid.nothing": {
+    "text": "{person, select, named {{first} doesn’t owe anything right now.} other {Nothing is owed right now.}}",
+    "note": "In the sheet that marks what a client owes paid, when they owe nothing. {first} is the client’s first name.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "body"
+  },
+  "sell.title": {
+    "text": "{person, select, named {Sell {first} a pack} other {Sell a pack}}",
+    "note": "Title of the sheet that sells a client a pack of sessions, paid up front. {first} is the client’s first name.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "header"
+  },
+  "sell.sessions": {
+    "text": "Sessions",
+    "note": "Label over the choice of how many sessions a new pack holds (5, 10, 20, Other).",
+    "fit": "row"
+  },
+  "sell.otherSize": {
+    "text": "Other",
+    "note": "The choice of another number of sessions for a new pack: a stepper to set it comes under it.",
+    "fit": "chip"
+  },
+  "sell.otherLabel": {
+    "text": "Sessions in the pack",
+    "note": "Label of the stepper that sets how many sessions a new pack holds.",
+    "fit": "row"
+  },
+  "sell.example": {
+    "text": "For example: {amount}",
+    "note": "Example text in the empty price field of a new pack, when the trainer has no usual price. {amount} is a number (“4 000”).",
+    "args": {
+      "amount": "text"
+    },
+    "fit": "row"
+  },
+  "sell.paidNow": {
+    "text": "Paid now",
+    "note": "A switch in the sheet that sells a pack: the client paid for it now.",
+    "fit": "row"
+  },
+  "sell.useBooked": {
+    "text": "Use for booked sessions",
+    "note": "A switch in the sheet that sells a pack: the client’s booked sessions move onto the new pack.",
+    "fit": "row"
+  },
+  "sell.bookedMove": {
+    "text": "{person, select, named {{count, plural, one {{first}’s booked session moves onto this pack.} other {{first}’s # booked sessions move onto this pack.}}} other {{count, plural, one {The client’s booked session moves onto this pack.} other {The client’s # booked sessions move onto this pack.}}}}",
+    "note": "Under “Use for booked sessions” when it is on. {first} is the client’s first name; {count} how many booked sessions move.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "body"
+  },
+  "sell.bookedKeep": {
+    "text": "Booked sessions keep their own price.",
+    "note": "Under “Use for booked sessions” when it is off.",
+    "fit": "body"
+  },
+  "sell.useUnpaid": {
+    "text": "Put done sessions not paid on it",
+    "note": "A switch in the sheet that sells a pack: done sessions the client hasn’t paid move onto the new pack.",
+    "fit": "row"
+  },
+  "sell.unpaidMove": {
+    "text": "{count, plural, one {# done session not paid moves onto it, so it’s no longer owed.} other {# done sessions not paid move onto it, so they’re no longer owed.}}",
+    "note": "Under “Put done sessions not paid on it” when it is on. {count} is how many sessions move.",
+    "fit": "body"
+  },
+  "sell.countsFailed": {
+    "text": "{person, select, named {{first}’s sessions couldn’t be checked.} other {The client’s sessions couldn’t be checked.}}",
+    "note": "In the sheet that sells a pack when the client’s booked and unpaid sessions couldn’t be counted. With a Try again button. {first} is the client’s first name.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "body"
+  },
+  "sell.save": {
+    "text": "Sell pack",
+    "note": "The button of the sheet that sells a client a pack of sessions.",
+    "fit": "button"
+  },
+  "sell.sold": {
+    "text": "{count, plural, =0 {Pack sold.} one {Pack sold. # session uses it.} other {Pack sold. # sessions use it.}}",
+    "note": "Short note at the bottom of the screen after a pack was sold. {count} is how many of the client’s sessions moved onto it.",
+    "fit": "body"
+  },
+  "pack.sold": {
+    "text": "Sold {day, date, dayMonth}",
+    "note": "Under the title of a pack’s sheet: the day it was sold.",
+    "fit": "row"
+  },
+  "pack.sessions": {
+    "text": "Sessions",
+    "note": "Label of the stepper that sets how many sessions a pack holds.",
+    "fit": "row"
+  },
+  "pack.less": {
+    "text": "Less, {@coach.money.pack.sessions}",
+    "note": "What screen readers say for the − button beside the number of sessions of a pack.",
+    "fit": "button"
+  },
+  "pack.more": {
+    "text": "More, {@coach.money.pack.sessions}",
+    "note": "What screen readers say for the + button beside the number of sessions of a pack.",
+    "fit": "button"
+  },
+  "pack.count": {
+    "text": "{@coach.money.pack.sessions}: {count, number}",
+    "note": "What screen readers say for the number of sessions of a pack (“Sessions: 10”).",
+    "fit": "row"
+  },
+  "sell.less": {
+    "text": "Less, {@coach.money.sell.otherLabel}",
+    "note": "What screen readers say for the − button beside the number of sessions of a new pack.",
+    "fit": "button"
+  },
+  "sell.more": {
+    "text": "More, {@coach.money.sell.otherLabel}",
+    "note": "What screen readers say for the + button beside the number of sessions of a new pack.",
+    "fit": "button"
+  },
+  "sell.count": {
+    "text": "{@coach.money.sell.otherLabel}: {count, number}",
+    "note": "What screen readers say for the number of sessions of a new pack (“Sessions in the pack: 8”).",
+    "fit": "row"
+  },
+  "pack.atLeast": {
+    "text": "{count, plural, one {This pack has # session booked or done.} other {This pack has # sessions booked or done.}}",
+    "note": "Under the number of sessions of a pack, when it can’t go lower: so many of its sessions are booked or done.",
+    "fit": "body"
+  },
+  "pack.notPaid": {
+    "text": "Not paid",
+    "note": "A choice in a pack’s sheet: the pack isn’t paid yet.",
+    "fit": "chip"
+  },
+  "pack.paid": {
+    "text": "Paid",
+    "note": "A choice in a pack’s sheet: the pack is paid. The way and the day come under it.",
+    "fit": "chip"
+  },
+  "pack.remove": {
+    "text": "Remove pack",
+    "note": "Button in a pack’s sheet, while none of its sessions is done: removes the pack.",
+    "fit": "button"
+  },
+  "pack.removeTitle": {
+    "text": "Remove this pack?",
+    "note": "Question before a pack of sessions is removed.",
+    "fit": "row"
+  },
+  "pack.removeBooked": {
+    "text": "{person, select, named {{count, plural, one {Its # booked session goes back to {first}’s own price.} other {Its # booked sessions go back to {first}’s own price.}}} other {{count, plural, one {Its # booked session goes back to the client’s own price.} other {Its # booked sessions go back to the client’s own price.}}}}",
+    "note": "Under “Remove this pack?” when sessions are booked on it. {first} is the client’s first name.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "first": "name"
+    },
+    "fit": "body"
+  },
+  "pack.removeEmpty": {
+    "text": "It has no sessions on it yet.",
+    "note": "Under “Remove this pack?” when no session is booked on it.",
+    "fit": "body"
+  },
+  "pack.removed": {
+    "text": "Pack removed.",
+    "note": "Short note at the bottom of the screen after a pack was removed.",
+    "fit": "row"
+  },
+  "pack.removeFailed": {
+    "text": "Couldn’t remove it. Try again.",
+    "note": "In a pack’s sheet when removing the pack failed.",
+    "fit": "body"
+  },
+  "priceSheet.title": {
+    "text": "{first}’s session price",
+    "note": "Title of the sheet that sets a client’s price per session. {first} is the client’s first name.",
+    "args": {
+      "first": "name"
+    },
+    "fit": "header"
+  },
+  "priceSheet.none": {
+    "text": "No usual price",
+    "note": "A choice in a client’s price sheet: the trainer’s usual price, when the trainer hasn’t set one.",
+    "fit": "chip"
+  },
+  "priceSheet.usual": {
+    "text": "Usual ({amount})",
+    "note": "A choice in a client’s price sheet: the trainer’s usual price, {amount} (“R400”).",
+    "args": {
+      "amount": "text"
+    },
+    "fit": "chip"
+  },
+  "priceSheet.own": {
+    "text": "Own price",
+    "note": "A choice in a client’s price sheet: a price of their own. A field for it comes under it.",
+    "fit": "chip"
+  },
+  "priceSheet.field": {
+    "text": "{first}’s price per session",
+    "note": "Label of the field of a client’s own price per session. {first} is the client’s first name.",
+    "args": {
+      "first": "name"
+    },
+    "fit": "row"
+  },
+  "priceSheet.note": {
+    "text": "Used for new bookings. Sessions already booked keep their price.",
+    "note": "In a client’s price sheet, under the price.",
+    "fit": "body"
+  },
+  "earnings.week": {
+    "text": "Week",
+    "note": "A choice at the top of Earnings: what was earned in a week.",
+    "fit": "chip"
+  },
+  "earnings.month": {
+    "text": "Month",
+    "note": "A choice at the top of Earnings: what was earned in a month.",
+    "fit": "chip"
+  },
+  "earnings.previous": {
+    "text": "{period, select, week {Previous week} other {Previous month}}",
+    "note": "What screen readers say for the back arrow beside the week or month on Earnings.",
+    "args": {
+      "period": {
+        "code": [
+          "week",
+          "month"
+        ]
+      }
+    },
+    "fit": "button"
+  },
+  "earnings.next": {
+    "text": "{period, select, week {Next week} other {Next month}}",
+    "note": "What screen readers say for the forward arrow beside the week or month on Earnings.",
+    "args": {
+      "period": {
+        "code": [
+          "week",
+          "month"
+        ]
+      }
+    },
+    "fit": "button"
+  },
+  "earnings.weekRange": {
+    "text": "{month, select, same {{fromDay, number} – {to, date, dayMonthShort}} other {{from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "note": "The week shown on Earnings, Monday to Sunday: “5 – 11 Oct”, or “28 Sep – 4 Oct” across two months. {month} is same when both days are in one month: {fromDay} is then the first day’s number alone.",
+    "args": {
+      "month": {
+        "code": [
+          "same",
+          "different"
+        ]
+      }
+    },
+    "fit": "header"
+  },
+  "earnings.refreshFailed": {
+    "text": "Couldn’t refresh your earnings.",
+    "note": "On Earnings when they couldn’t be loaded again (what showed before stays). With a Try again button.",
+    "fit": "body"
+  },
+  "earnings.loadFailed": {
+    "text": "Your earnings couldn’t be loaded.",
+    "note": "On Earnings when nothing could be loaded. With a Try again button.",
+    "fit": "body"
+  },
+  "earnings.notReady": {
+    "text": "Earnings aren’t ready yet. Your done sessions are below.",
+    "note": "On Earnings when the totals couldn’t be counted (an older database), over the list of sessions done.",
+    "fit": "body"
+  },
+  "earnings.setPrice.title": {
+    "text": "Set your session price",
+    "note": "Title of a card on Earnings when the trainer has no usual price and no session has a price.",
+    "fit": "row"
+  },
+  "earnings.setPrice.body": {
+    "text": "Then Home and this page show what you earn.",
+    "note": "Under “Set your session price” on Earnings. Home is the name of the app’s first tab.",
+    "fit": "body"
+  },
+  "earnings.setPrice.button": {
+    "text": "Set price",
+    "note": "Button under “Set your session price” on Earnings: opens Settings › Prices.",
+    "fit": "button"
+  },
+  "earnings.earned": {
+    "text": "Earned",
+    "note": "Label over the amount the trainer earned in the week or month, on Earnings.",
+    "fit": "chip"
+  },
+  "earnings.earnedSpoken": {
+    "text": "{amount} earned",
+    "note": "What screen readers say for the amount earned on Earnings. {amount} is the amount as it is said (“400 rand”).",
+    "args": {
+      "amount": "text"
+    },
+    "fit": "row"
+  },
+  "earnings.counts": {
+    "text": "{noShows, plural, =0 {{done, number} done} one {{done, number} done · # no-show} other {{done, number} done · # no-shows}}",
+    "note": "Under the amount earned on Earnings: how many sessions were done in the week or month, and how many were no-shows (“6 done · 1 no-show”).",
+    "fit": "row"
+  },
+  "earnings.ahead": {
+    "text": "{amount} booked ahead",
+    "note": "Under the amount earned on Earnings: the price of the sessions still booked in the week or month. {amount} is an amount of money (“R1 400”).",
+    "args": {
+      "amount": "text"
+    },
+    "fit": "row"
+  },
+  "earnings.plus": {
+    "text": "Plus {amount} in {currency}.",
+    "note": "Under the amount earned on Earnings, for sessions priced in another currency than the trainer’s. {amount} is the amount (“$60.00”), {currency} its three-letter code (“USD”).",
+    "args": {
+      "amount": "text",
+      "currency": "ltr"
+    },
+    "fit": "body"
+  },
+  "earnings.received": {
+    "text": "Received",
+    "note": "A row on Earnings: the money the trainer marked paid in the week or month.",
+    "fit": "row"
+  },
+  "earnings.owedNow": {
+    "text": "Owed to you now",
+    "note": "A row on Earnings: what clients owe the trainer today. Opens Who owes you.",
+    "fit": "row"
+  },
+  "earnings.fromPacks": {
+    "text": "From packs",
+    "note": "A row on Earnings: what sessions on packs (paid up front) earned in the week or month, at their share of the pack.",
+    "fit": "row"
+  },
+  "earnings.sessions": {
+    "text": "{count, plural, one {# session} other {# sessions}}",
+    "note": "Under “From packs” and “Not used before packs ended” on Earnings: how many sessions.",
+    "fit": "row"
+  },
+  "earnings.packsSold": {
+    "text": "Packs sold",
+    "note": "A row on Earnings: the packs of sessions sold in the week or month.",
+    "fit": "row"
+  },
+  "earnings.packs": {
+    "text": "{count, plural, one {# pack} other {# packs}}",
+    "note": "Under “Packs sold” on Earnings: how many packs.",
+    "fit": "row"
+  },
+  "earnings.expired": {
+    "text": "Not used before packs ended",
+    "note": "A row on Earnings: sessions of packs that ended in the week or month without being used.",
+    "fit": "row"
+  },
+  "earnings.unpriced": {
+    "text": "{count, plural, one {# done session has no price.} other {# done sessions have no price.}}",
+    "note": "A notice on Earnings: sessions done in the week or month that earn nothing because they have no price.",
+    "fit": "body"
+  },
+  "earnings.usePrices": {
+    "text": "Use your prices",
+    "note": "Button on the notice about sessions with no price, on Earnings: gives them a price.",
+    "fit": "button"
+  },
+  "earnings.setYourPrice": {
+    "text": "Set your price",
+    "note": "Button on the notice about sessions with no price, on Earnings, when the trainer has no price to give them: opens Settings › Prices.",
+    "fit": "button"
+  },
+  "earnings.fill.title": {
+    "text": "Price sessions without one?",
+    "note": "Question on Earnings before sessions with no price are given one.",
+    "fit": "row"
+  },
+  "earnings.fill.body": {
+    "text": "{period, select, week {Sessions with a client in this week that have no price get the client’s own price, or your usual price. Sessions that have a price keep it.} other {Sessions with a client in this month that have no price get the client’s own price, or your usual price. Sessions that have a price keep it.}}",
+    "note": "Under “Price sessions without one?” on Earnings. {period} is the week or the month shown.",
+    "args": {
+      "period": {
+        "code": [
+          "week",
+          "month"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "earnings.fill.confirm": {
+    "text": "Use prices",
+    "note": "The button that gives sessions with no price a price, under “Price sessions without one?”.",
+    "fit": "button"
+  },
+  "earnings.priced": {
+    "text": "{count, plural, =0 {No sessions could be priced. Set your usual price first.} one {# session priced} other {# sessions priced}}",
+    "note": "Short note at the bottom of the screen after sessions with no price were given one, on Earnings.",
+    "fit": "body"
+  },
+  "earnings.fillFailed": {
+    "text": "Couldn’t price the sessions. Try again.",
+    "note": "Short note at the bottom of the screen when giving sessions a price failed, on Earnings.",
+    "fit": "body"
+  },
+  "earnings.moreFailed": {
+    "text": "Couldn’t load more. Try again.",
+    "note": "Short note at the bottom of the screen when more sessions done couldn’t be loaded, on Earnings.",
+    "fit": "body"
+  },
+  "earnings.done": {
+    "text": "Done",
+    "note": "Heading over the sessions done in the week or month, on Earnings.",
+    "fit": "header"
+  },
+  "earnings.more": {
+    "text": "Show more",
+    "note": "Button under the sessions done on Earnings: loads more of them.",
+    "fit": "button"
+  },
+  "earnings.emptyNow": {
+    "text": "{period, select, week {Nothing earned this week yet} other {Nothing earned this month yet}}",
+    "note": "On Earnings when no session was done in this week or month.",
+    "args": {
+      "period": {
+        "code": [
+          "week",
+          "month"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "earnings.emptyMonth": {
+    "text": "Nothing earned in {month, date, monthYear}",
+    "note": "On Earnings when no session was done in an earlier or later month (“Nothing earned in October 2026”).",
+    "fit": "row"
+  },
+  "earnings.emptyWeek": {
+    "text": "{month, select, same {Nothing earned in {fromDay, number} – {to, date, dayMonthShort}} other {Nothing earned in {from, date, dayMonthShort} – {to, date, dayMonthShort}}}",
+    "note": "On Earnings when no session was done in an earlier or later week, Monday to Sunday (“Nothing earned in 5 – 11 Oct”). {month} is same when both days are in one month: {fromDay} is then the first day’s number alone.",
+    "args": {
+      "month": {
+        "code": [
+          "same",
+          "different"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "earnings.emptyMessage": {
+    "text": "Sessions you mark done show here with their price.",
+    "note": "Under “Nothing earned…” on Earnings.",
+    "fit": "body"
+  },
+  "earnings.footMoney": {
+    "text": "Earned counts sessions done at their price and pack sessions at their share of the pack, paid or not. Received counts what you marked paid on those days.",
+    "note": "At the bottom of Earnings: how “Earned” and “Received” are counted.",
+    "fit": "long"
+  },
+  "earnings.footOld": {
+    "text": "Earned counts sessions marked done, at the price they were booked for. No-shows aren’t counted.",
+    "note": "At the bottom of Earnings on an older database: how “Earned” is counted.",
+    "fit": "long"
+  },
+  "earnings.untitled": {
+    "text": "Session",
+    "note": "A session done with no client and no title, in the list of sessions done on Earnings.",
+    "fit": "row"
+  },
+  "earnings.noPrice": {
+    "text": "No price",
+    "note": "Beside a session done that has no price, on Earnings.",
+    "fit": "chip"
+  },
+  "earnings.rowSpoken": {
+    "text": "{priced, select, yes {{name}, {start, time, short}, {amount}} other {{name}, {start, time, short}, no price}}",
+    "note": "What screen readers say for a session done on Earnings: who or what it was ({name}: a client’s name or the session’s title), its start time, and its price as it is said ({amount}: “350 rand”), or that it has none.",
+    "args": {
+      "priced": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "name": "text",
+      "amount": "text"
+    },
+    "fit": "row"
+  },
+  "owed.title": {
+    "text": "Who owes you",
+    "note": "Header of the page that lists every client who owes the trainer money.",
+    "fit": "header"
+  },
+  "owed.refreshFailed": {
+    "text": "Couldn’t refresh who owes you.",
+    "note": "On Who owes you when it couldn’t be loaded again (what showed before stays). With a Try again button.",
+    "fit": "body"
+  },
+  "owed.loadFailed": {
+    "text": "Who owes you couldn’t be loaded.",
+    "note": "On Who owes you when nothing could be loaded. With a Try again button. “Who owes you” is the page’s name.",
+    "fit": "body"
+  },
+  "owed.empty.title": {
+    "text": "Everyone’s paid up",
+    "note": "On Who owes you when no client owes anything.",
+    "fit": "row"
+  },
+  "owed.empty.message": {
+    "text": "Sessions done and packs that aren’t marked paid show here.",
+    "note": "Under “Everyone’s paid up” on Who owes you.",
+    "fit": "body"
+  },
+  "owed.total": {
+    "text": "Owed to you",
+    "note": "Label over the total clients owe the trainer, at the top of Who owes you.",
+    "fit": "chip"
+  },
+  "owed.clients": {
+    "text": "{count, plural, one {# client} other {# clients}}",
+    "note": "Under the total owed, on Who owes you: how many clients owe it.",
+    "fit": "row"
+  },
+  "owed.markPaid": {
+    "text": "Mark paid",
+    "note": "Button beside a client on Who owes you: opens the sheet that marks what they owe paid.",
+    "fit": "button"
+  },
+  "owed.markSpoken": {
+    "text": "Mark {name} paid",
+    "note": "What screen readers say for the “Mark paid” button beside a client on Who owes you. {name} is the client’s full name.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "button"
+  },
+  "owed.rowSpoken": {
+    "text": "{name} owes {amount}. Open their money page",
+    "note": "What screen readers say for a client on Who owes you. {name} is the client’s full name, {amount} what they owe (“R2 300”).",
+    "args": {
+      "name": "name",
+      "amount": "text"
+    },
+    "fit": "row"
+  },
+  "prices.waitWhat": {
+    "text": "Your prices",
+    "note": "Start of the sentence “Your prices couldn’t be loaded.”, which the settings page puts together while it can’t check the account.",
+    "fit": "row"
+  },
+  "prices.change.title": {
+    "text": "Change to {currency}?",
+    "note": "Question on Settings › Prices before the currency changes when sessions already have prices. {currency} is the new currency’s name (“US Dollar”).",
+    "args": {
+      "currency": "text"
+    },
+    "fit": "row"
+  },
+  "prices.change.body": {
+    "text": "Sessions already booked keep their price in {saved}. New bookings use {next}.",
+    "note": "Under “Change to …?”. {saved} is the currency’s name now, {next} the new one’s (“South African Rand”, “US Dollar”).",
+    "args": {
+      "saved": "text",
+      "next": "text"
+    },
+    "fit": "body"
+  },
+  "prices.change.confirm": {
+    "text": "Change currency",
+    "note": "The button that changes the currency, under “Change to …?”.",
+    "fit": "button"
+  },
+  "prices.fill.title": {
+    "text": "Price your sessions?",
+    "note": "Question after the trainer saved a usual price for the first time, when sessions have no price.",
+    "fit": "row"
+  },
+  "prices.fill.body": {
+    "text": "{count, plural, one {# session from the last {days, number} days or already booked has no price. Give it your usual price, or a client’s own price where they have one?} other {# sessions from the last {days, number} days or already booked have no price. Give them your usual price, or a client’s own price where they have one?}}",
+    "note": "Under “Price your sessions?”. {count} is how many sessions have no price; {days} is 90.",
+    "fit": "body"
+  },
+  "prices.fill.confirm": {
+    "text": "Use prices",
+    "note": "The button that gives sessions with no price a price, under “Price your sessions?”.",
+    "fit": "button"
+  },
+  "prices.priced": {
+    "text": "{count, plural, one {# session priced} other {# sessions priced}}",
+    "note": "Short note at the bottom of the screen after sessions with no price were given one.",
+    "fit": "row"
+  },
+  "prices.fillFailed": {
+    "text": "Couldn’t price your sessions. Try again from Earnings.",
+    "note": "Short note at the bottom of the screen when giving sessions a price failed. Earnings is the name of a page.",
+    "fit": "body"
+  },
+  "prices.usual": {
+    "text": "Usual price",
+    "note": "Heading on Settings › Prices over the trainer’s usual price per session, its currency and the country.",
+    "fit": "header"
+  },
+  "prices.perSession": {
+    "text": "Price per session",
+    "note": "Label of the field of the trainer’s usual price per session.",
+    "fit": "row"
+  },
+  "prices.currency": {
+    "text": "Currency",
+    "note": "A row on Settings › Prices, and the title of its sheet: the currency of the trainer’s prices.",
+    "fit": "row"
+  },
+  "prices.currencyValue": {
+    "text": "{name} ({symbol})",
+    "note": "The currency under “Currency” on Settings › Prices: its name and symbol (“South African Rand (R)”).",
+    "args": {
+      "name": "text",
+      "symbol": "ltr"
+    },
+    "fit": "row"
+  },
+  "prices.currencySpoken": {
+    "text": "Currency: {name}",
+    "note": "What screen readers say for the Currency row. {name} is the currency’s name.",
+    "args": {
+      "name": "text"
+    },
+    "fit": "row"
+  },
+  "prices.country": {
+    "text": "Country",
+    "note": "A row on Settings › Prices, and the title of its sheet: the trainer’s country, which sets the calling code for WhatsApp numbers.",
+    "fit": "row"
+  },
+  "prices.countryValue": {
+    "text": "{country} ({code})",
+    "note": "The country under “Country” on Settings › Prices: its name and calling code (“South Africa (+27)”).",
+    "args": {
+      "country": "text",
+      "code": "ltr"
+    },
+    "fit": "row"
+  },
+  "prices.countrySpoken": {
+    "text": "Country: {country}, {code}",
+    "note": "What screen readers say for the Country row: the country’s name and calling code (“+27”).",
+    "args": {
+      "country": "text",
+      "code": "ltr"
+    },
+    "fit": "row"
+  },
+  "prices.footnote": {
+    "text": "New bookings use this price. Sessions already booked keep theirs. The country sets the code for WhatsApp numbers.",
+    "note": "Under the usual price on Settings › Prices. WhatsApp is a brand.",
+    "fit": "body"
+  },
+  "prices.noShows": {
+    "text": "No-shows",
+    "note": "Heading on Settings › Prices over whether no-shows are charged. A no-show is a session the client didn’t come to.",
+    "fit": "header"
+  },
+  "prices.charge": {
+    "text": "Charge for no-shows",
+    "note": "A switch on Settings › Prices.",
+    "fit": "row"
+  },
+  "prices.chargeNote": {
+    "text": "On: a no-show uses a session from a pack, or is owed like a session done. Off: no-shows cost nothing.",
+    "note": "Under “Charge for no-shows”.",
+    "fit": "body"
+  },
+  "prices.ownFailed": {
+    "text": "Clients with their own price couldn’t be loaded.",
+    "note": "On Settings › Prices when the list of clients with their own price couldn’t be loaded. With a Try again button.",
+    "fit": "body"
+  },
+  "prices.own": {
+    "text": "Clients with their own price",
+    "note": "Heading on Settings › Prices over the clients who have a price per session of their own.",
+    "fit": "header"
+  },
+  "prices.ownSpoken": {
+    "text": "{name}, {price} a session",
+    "note": "What screen readers say for a client with their own price. {name} is the client’s full name, {price} the price (“R500”, or “Free”).",
+    "args": {
+      "name": "name",
+      "price": "text"
+    },
+    "fit": "row"
+  },
+  "prices.ownHint": {
+    "text": "Give a client their own price on their page, under More.",
+    "note": "On Settings › Prices when no client has their own price. More is a button on a client’s page.",
+    "fit": "body"
+  },
+  "prices.currencyExample": {
+    "text": "{code} · {example}",
+    "note": "Under a currency in the Currency sheet: its three-letter code and an amount in it (“ZAR · R400”).",
+    "args": {
+      "code": "ltr",
+      "example": "text"
+    },
+    "fit": "row"
+  }
+}

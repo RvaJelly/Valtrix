@@ -195,6 +195,12 @@
     "note": "Short message after a trainer duplicates a workout: the copy is in their workouts. Beside it, a View button opens the copy.",
     "fit": "row"
   },
+  "copyName": {
+    "text": "{name} (copy)",
+    "args": { "name": "text" },
+    "note": "The name a copy of a program is saved with when the trainer duplicates it: {name} is the program’s own name, as the trainer typed it. The copy keeps this name in the trainer’s list until they rename it.",
+    "fit": "row"
+  },
   "view": {
     "text": "View",
     "note": "Button on the short message that says a copy of a workout was made or saved: opens the copy.",

@@ -2,6 +2,7 @@
 // program_id), its schedule is program_slots, and giving it to a client copies it onto their plan
 // (plan_assignments, with the client's own copies). Changing one never changes another.
 
+import { fmt, t } from '@/i18n';
 import { rpcOrThrow } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
 
@@ -70,6 +71,8 @@ export function saveAsProgram(assignment: string, name: string) {
   return rpcOrThrow<string>('save_assignment_as_program', { p_assignment: assignment, p_name: name });
 }
 
+// The database names the copy "<name> (copy)" (copy_program). Written in the app's language, the name would carry the
+// trainer's own words inside translated ones into the data (left for the conductor, docs/worldwide/reports/c6.md).
 export function duplicateProgram(program: string) {
   return rpcOrThrow<string>('copy_program', { p_program: program });
 }
@@ -98,15 +101,35 @@ export async function unusedVideos(paths: (string | null | undefined)[]) {
   return real.filter((p) => !used.has(p));
 }
 
+// "1 week", "6 weeks".
 export function weeksLabel(weeks: number) {
-  return weeks === 1 ? '1 week' : `${weeks} weeks`;
+  return t('coach.programs.weeks', { weeks });
 }
 
+// "1 day a week", "3 days a week".
 export function daysLabelShort(days: number) {
-  return days === 1 ? '1 day a week' : `${days} days a week`;
+  return t('coach.programs.daysPerWeek', { days });
+}
+
+// A workout's days as the messages take them: any day (none chosen), every day, or the days' short names in order
+// ("Mon · Wed · Fri"), each the language's own (1 January 2024 was a Monday), with the language's separator.
+export function daysArgs(weekdays: number[]) {
+  if (!weekdays.length) return { days: 'any', dayList: '' } as const;
+  if (weekdays.length === 7) return { days: 'every', dayList: '' } as const;
+  const dayList = [...weekdays]
+    .sort((a, b) => a - b)
+    .map((d) => weekdayLabel(d, 'weekdayShort'))
+    .join(t('coach.programs.dayList.separator'));
+  return { days: 'some', dayList } as const;
+}
+
+// A weekday (1 Monday to 7 Sunday, as plans store them) by its name in the app's language: 'weekdayShort' "Mon",
+// 'weekday' "Monday" (stand-alone forms). 1 January 2024 was a Monday.
+export function weekdayLabel(day: number, style: 'weekdayShort' | 'weekday') {
+  return fmt().date(`2024-01-0${day}`, style);
 }
 
 // "Weeks 1–4", "Week 5".
 export function rangeLabel([from, to]: [number, number]) {
-  return from === to ? `Week ${from}` : `Weeks ${from}–${to}`;
+  return from === to ? t('coach.programs.week', { week: from }) : t('coach.programs.weekRange', { from, to });
 }

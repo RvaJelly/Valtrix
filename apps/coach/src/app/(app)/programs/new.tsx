@@ -5,8 +5,9 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { Stepper } from '@/components/stepper';
 import { Body, Button, ErrorText, TextField } from '@/components/ui';
 import { Layout, Spacing, themed } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
 import { haptic } from '@/lib/haptics';
-import { NAME_MAX, weeksLabel } from '@/lib/programs';
+import { NAME_MAX } from '@/lib/programs';
 import { addError } from '@/lib/save-error';
 import { supabase } from '@/lib/supabase';
 
@@ -20,7 +21,7 @@ export default function NewProgram() {
 
   async function create() {
     setError(null);
-    if (!name.trim()) return setNameError('Give the program a name.');
+    if (!name.trim()) return setNameError(t('coach.programs.nameMissing'));
     setBusy(true);
     const { data, error } = await supabase.from('programs').insert({ name: name.trim(), weeks }).select('id').single();
     if (error) {
@@ -35,16 +36,16 @@ export default function NewProgram() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Body secondary>Name it and set its length. Then add workouts and pick their days and weeks.</Body>
+        <Body secondary>{t('coach.programs.newProgram.intro')}</Body>
         <TextField
-          label="Program name"
+          label={t('coach.programs.nameLabel')}
           value={name}
           onChangeText={(text) => {
             setName(text);
             if (text.trim()) setNameError(undefined);
           }}
           error={nameError}
-          placeholder="For example: Strength Base"
+          placeholder={t('coach.programs.newProgram.namePlaceholder')}
           autoCapitalize="words"
           autoFocus
           maxLength={NAME_MAX}
@@ -53,9 +54,11 @@ export default function NewProgram() {
         />
         <View style={{ gap: Spacing.one }}>
           <Stepper
-            label="Weeks"
-            value={String(weeks)}
-            spoken={weeksLabel(weeks)}
+            label={t('coach.programs.weeksStepper.label')}
+            value={fmt().number(weeks)}
+            lessLabel={t('coach.programs.weeksStepper.less')}
+            moreLabel={t('coach.programs.weeksStepper.more')}
+            valueLabel={t('coach.programs.weeksStepper.spoken', { weeks })}
             onLess={() => setWeeks((w) => Math.max(1, w - 1))}
             onMore={() => setWeeks((w) => Math.min(52, w + 1))}
             lessDisabled={weeks <= 1}
@@ -64,7 +67,7 @@ export default function NewProgram() {
           />
         </View>
         <ErrorText>{error}</ErrorText>
-        <Button title="Create" onPress={create} loading={busy} testID="program-create" />
+        <Button title={t('coach.programs.newProgram.create')} onPress={create} loading={busy} testID="program-create" />
       </ScrollView>
     </KeyboardAvoidingView>
   );

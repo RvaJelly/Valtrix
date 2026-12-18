@@ -1,6 +1,8 @@
 import * as ImagePicker from 'expo-image-picker';
 import { Platform } from 'react-native';
 
+import { t } from '@/i18n';
+import { minutesSeconds } from '@/lib/format';
 import { unusedVideos } from '@/lib/programs';
 import { accessRefused } from '@/lib/save-error';
 import { supabase } from '@/lib/supabase';
@@ -14,7 +16,10 @@ const BUCKET = 'workout-videos';
 export const MAX_VIDEO_MINUTES = 3;
 const MAX_SECONDS = MAX_VIDEO_MINUTES * 60;
 // The biggest file the Supabase free plan takes.
-const MAX_BYTES = 50 * 1024 * 1024;
+const MAX_MB = 50;
+const MAX_BYTES = MAX_MB * 1024 * 1024;
+// About how long an Android clip can be and still fit.
+const ANDROID_SECONDS = 30;
 
 // MP4 and MOV play and save on every phone. iPhones can't play WebM (what Chrome
 // records on a computer), so those are turned away.
@@ -26,14 +31,23 @@ const VIDEO_TYPES: Record<string, string> = {
 // iPhones shrink a video to a medium size before it uploads, so 3 minutes fits in
 // 50 MB. Android phones send the clip as it was filmed, and a full-quality phone
 // clip passes 50 MB after about half a minute.
-export const VIDEO_HINT =
-  Platform.OS === 'android'
-    ? 'short clips work best, about 30\u00a0seconds'
-    : Platform.OS === 'ios'
-      ? `up to ${MAX_VIDEO_MINUTES}\u00a0minutes`
-      : `up to ${MAX_VIDEO_MINUTES}\u00a0minutes and 50\u00a0MB`;
-// The same, as a sentence for the "Add a video" question on phones.
-export const VIDEO_TIP = `${VIDEO_HINT[0].toUpperCase()}${VIDEO_HINT.slice(1)}.`;
+function platform() {
+  return Platform.OS === 'android' || Platform.OS === 'ios' ? Platform.OS : 'web';
+}
+
+function limits() {
+  return { platform: platform(), seconds: ANDROID_SECONDS, minutes: MAX_VIDEO_MINUTES, mb: MAX_MB } as const;
+}
+
+// The limit as a sentence, for the "Add a video" question on phones and the Videos sheet.
+export function videoTip() {
+  return t('coach.programs.video.tip', limits());
+}
+
+// "Add a video", with the limit after it, for an empty video row.
+export function addVideoHint() {
+  return t('coach.programs.video.addHint', limits());
+}
 
 export class VideoError extends Error {}
 
@@ -44,16 +58,7 @@ export type PickedVideo = {
 };
 
 function tooBig() {
-  return new VideoError(
-    Platform.OS === 'android'
-      ? 'This video is a bit too big to upload (over 50\u00a0MB). Try a shorter clip, about 30\u00a0seconds.'
-      : 'This video is a bit too big to upload (over 50\u00a0MB). Try a shorter clip, or record it again at a lower quality.',
-  );
-}
-
-function minutesAndSeconds(seconds: number) {
-  const s = Math.round(seconds);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  return new VideoError(t('coach.programs.video.error.tooBig', limits()));
 }
 
 function guessType(asset: ImagePicker.ImagePickerAsset) {
@@ -80,9 +85,7 @@ export async function pickWorkoutVideo(from: 'camera' | 'library'): Promise<Pick
   if (from === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted) {
-      throw new VideoError(
-        'Voltrix Coach needs your camera for this. Allow it in your phone settings, then try again.',
-      );
+      throw new VideoError(t('coach.programs.video.error.camera'));
     }
   }
   const result =
@@ -91,7 +94,7 @@ export async function pickWorkoutVideo(from: 'camera' | 'library'): Promise<Pick
       : await ImagePicker.launchImageLibraryAsync(options);
   const asset = result.canceled ? null : result.assets[0];
   if (!asset) return null;
-  if (asset.type && asset.type !== 'video') throw new VideoError('That is a photo. Pick a video instead.');
+  if (asset.type && asset.type !== 'video') throw new VideoError(t('coach.programs.video.error.photo'));
 
   // The picker gives the length in milliseconds on phones and in seconds on the web, when it knows it.
   // Some web videos report an endless length, so only trust a real number.
@@ -99,11 +102,11 @@ export async function pickWorkoutVideo(from: 'camera' | 'library'): Promise<Pick
   const seconds = known ? (Platform.OS === 'web' ? known : known / 1000) : null;
   if (seconds && seconds > MAX_SECONDS + 0.5) {
     throw new VideoError(
-      `This video is ${minutesAndSeconds(seconds)} long. Videos can be up to ${MAX_VIDEO_MINUTES}\u00a0minutes, so try a shorter clip.`,
+      t('coach.programs.video.error.tooLong', { length: minutesSeconds(Math.round(seconds)), minutes: MAX_VIDEO_MINUTES }),
     );
   }
   const mimeType = asset.mimeType && asset.mimeType in VIDEO_TYPES ? asset.mimeType : guessType(asset);
-  if (!mimeType) throw new VideoError('Please use an MP4 or MOV video, so it plays on every phone.');
+  if (!mimeType) throw new VideoError(t('coach.programs.video.error.type'));
   if (asset.fileSize && asset.fileSize > MAX_BYTES) throw tooBig();
 
   const bytes = await fetch(asset.uri).then((r) => r.arrayBuffer());
@@ -126,7 +129,7 @@ export async function uploadWorkoutVideo(userId: string, video: PickedVideo) {
     if (status === 403 || statusCode === '403' || /row-level security/i.test(error.message)) {
       throw new VideoError(await accessRefused());
     }
-    throw new VideoError('The video could not be uploaded. Check your connection and try again.');
+    throw new VideoError(t('coach.programs.video.error.upload'));
   }
   return path;
 }
@@ -154,7 +157,7 @@ export async function videoLink(path: string) {
   const known = links.get(path);
   if (known && known.until > Date.now()) return known.url;
   const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, 3600);
-  if (error || !data) throw new VideoError('This video could not be loaded. Try again in a moment.');
+  if (error || !data) throw new VideoError(t('coach.programs.video.error.load'));
   links.set(path, { url: data.signedUrl, until: Date.now() + 50 * 60_000 });
   return data.signedUrl;
 }

@@ -3,8 +3,10 @@ import { Platform, Pressable, View } from 'react-native';
 
 import { Button, ErrorText, Text, TextField } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { haptic } from '@/lib/haptics';
 import { WEEKDAYS } from '@/lib/plans';
+import { weekdayLabel } from '@/lib/programs';
 
 const NOTE_MAX = 500;
 
@@ -25,11 +27,11 @@ export function DaysPicker({
   return (
     <View style={{ gap: Spacing.two }}>
       <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
-        Which days?
+        {t('coach.programs.days.which')}
       </Text>
       <View style={styles.days}>
         <DayChip
-          label="Any day"
+          label={t('coach.programs.days.any')}
           selected={value.length === 0}
           onPress={() => {
             if (value.length) haptic.select();
@@ -39,8 +41,8 @@ export function DaysPicker({
         {WEEKDAYS.map((d) => (
           <DayChip
             key={d.day}
-            label={d.short}
-            accessibilityLabel={d.long}
+            label={weekdayLabel(d.day, 'weekdayShort')}
+            accessibilityLabel={weekdayLabel(d.day, 'weekday')}
             selected={value.includes(d.day)}
             onPress={() => toggle(d.day)}
           />
@@ -57,9 +59,7 @@ export function DaysPicker({
 
 // "Cara can do it on any day, once a week." / "Cara sees it on those days in the Voltrix app."
 export function daysHint(days: number[], name: string) {
-  return days.length === 0
-    ? `${name} can do it on any day, once a week.`
-    : `${name} sees it on ${days.length === 1 ? 'that day' : 'those days'} in the Voltrix app.`;
+  return t('coach.programs.days.hint', { count: days.length, name });
 }
 
 // Which days, and a note for the client. `children` sits between the days and the note (the
@@ -73,7 +73,7 @@ export function DaysForm({
   backLabel,
   onBack,
   onRemove,
-  removeLabel = 'Remove from plan',
+  removeLabel,
   children,
   testID,
 }: {
@@ -110,18 +110,18 @@ export function DaysForm({
       <DaysPicker value={days} onChange={setDays} hint={daysHint(days, clientName)} />
       {children}
       <TextField
-        label={`Note for ${clientName}`}
+        label={t('coach.programs.days.noteLabel', { name: clientName })}
         optional
         value={note}
         onChangeText={setNote}
         maxLength={NOTE_MAX}
         autoCapitalize="sentences"
-        placeholder="For example: Go light this week"
+        placeholder={t('coach.programs.days.notePlaceholder')}
       />
       <ErrorText>{error}</ErrorText>
       <Button title={submitLabel} onPress={submit} loading={busy} testID={testID} />
-      {onBack ? <Button title={backLabel ?? 'Back'} variant="secondary" onPress={onBack} disabled={busy} /> : null}
-      {onRemove ? <Button title={removeLabel} variant="destructive" onPress={onRemove} disabled={busy} /> : null}
+      {onBack ? <Button title={backLabel ?? t('coach.programs.days.back')} variant="secondary" onPress={onBack} disabled={busy} /> : null}
+      {onRemove ? <Button title={removeLabel ?? t('coach.programs.days.remove')} variant="destructive" onPress={onRemove} disabled={busy} /> : null}
     </View>
   );
 }

@@ -1,0 +1,1903 @@
+{
+  "weeks": {
+    "text": "{weeks, plural, one {# week} other {# weeks}}",
+    "note": "How long a program runs, in weeks: on a program’s page above its name (“Program · 6 weeks”), and what screen readers say for the number of weeks beside the − and + buttons when a trainer sets a program’s length.",
+    "fit": "row"
+  },
+  "daysPerWeek": {
+    "text": "{days, plural, one {# day a week} other {# days a week}}",
+    "note": "How many days a week a program has workouts on, on a program’s page under its name.",
+    "fit": "row"
+  },
+  "week": {
+    "text": "Week {week, number}",
+    "note": "The title of a part of a program’s schedule that is one week long: the workouts of that week. Also on a Voltrix template’s page.",
+    "fit": "row"
+  },
+  "weekRange": {
+    "text": "Weeks {from, number}–{to, number}",
+    "note": "The title of a part of a program’s schedule that runs several weeks, from week {from} to week {to} (“Weeks 1–4”): the workouts of those weeks. Also on a Voltrix template’s page.",
+    "fit": "row"
+  },
+  "length": {
+    "text": "{weeks, plural, one {# week} other {# weeks}} · {days, plural, one {# day a week} other {# days a week}}",
+    "note": "How long a program runs and how many days a week it has workouts on, under the program’s name in lists of programs (the Programs tab, giving a program to a client, adding one to a client’s plan).",
+    "fit": "row"
+  },
+  "level.beginner": {
+    "text": "Beginner",
+    "note": "The level of a Voltrix template (a ready-made program or workout): for people new to training.",
+    "fit": "chip"
+  },
+  "level.intermediate": {
+    "text": "Intermediate",
+    "note": "The level of a Voltrix template (a ready-made program or workout): for people who have trained for a while.",
+    "fit": "chip"
+  },
+  "level.advanced": {
+    "text": "Advanced",
+    "note": "The level of a Voltrix template (a ready-made program or workout): for experienced people.",
+    "fit": "chip"
+  },
+  "templateLine.workout": {
+    "text": "Workout · {minutes, plural, one {# min} other {# min}}{level, select, beginner { · {@coach.programs.level.beginner}} intermediate { · {@coach.programs.level.intermediate}} advanced { · {@coach.programs.level.advanced}} other {}}",
+    "note": "Under the name of a Voltrix template that is one workout, in the list of templates: about how long it takes, in minutes, and its level ({level} is beginner, intermediate, advanced, or none for a template with no level, which leaves the level out).",
+    "args": {
+      "level": {
+        "code": [
+          "beginner",
+          "intermediate",
+          "advanced",
+          "none"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "templateLine.program": {
+    "text": "{weeks, plural, one {# week} other {# weeks}} · {days, plural, one {# day a week} other {# days a week}}{level, select, beginner { · {@coach.programs.level.beginner}} intermediate { · {@coach.programs.level.intermediate}} advanced { · {@coach.programs.level.advanced}} other {}}",
+    "note": "Under the name of a Voltrix template that is a program, in the list of templates: how many weeks it runs, how many days a week it has workouts on, and its level ({level} is beginner, intermediate, advanced, or none for a template with no level, which leaves the level out).",
+    "args": {
+      "level": {
+        "code": [
+          "beginner",
+          "intermediate",
+          "advanced",
+          "none"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "templateLine.exercise": {
+    "text": "{sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} hyphen {{repsFrom, number}-{repsTo, number}} other {{repsText}}}{repsUnit, select, rep { rep} reps { reps} other {}}{rest, select, zero { · No rest} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} both { · {restMinutes, plural, one {# min} other {# min}} {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}",
+    "note": "An exercise of a Voltrix template, under its name on the template’s page: how many sets, “×”, how many repetitions, then the rest between sets (“4 × 8 · 2 min 30 s rest”). {reps} says how the repetitions are written: number ({repsCount}), range ({repsFrom}–{repsTo}, “6–8”), hyphen (the same range as the trainer wrote it with a hyphen, “6-8”: use the separator your language writes between two numbers) or text ({repsText}, words such as “30 s” or “8 each side”, already in your language). {repsUnit} is rep or reps when the word followed the number (“10 reps”), else none, which leaves it out: write it in your language, with the plural form for {repsCount} or {repsTo} where your language needs one. {rest} is zero (no rest), seconds, minutes, both (minutes and seconds) or none (no rest given, which leaves it out).",
+    "args": {
+      "reps": {
+        "code": [
+          "number",
+          "range",
+          "hyphen",
+          "text"
+        ]
+      },
+      "repsUnit": {
+        "code": [
+          "rep",
+          "reps",
+          "none"
+        ]
+      },
+      "rest": {
+        "code": [
+          "none",
+          "zero",
+          "seconds",
+          "minutes",
+          "both"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "muscle.chest": {
+    "text": "Chest",
+    "note": "A muscle group an exercise trains: in the exercise library’s filter, under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "muscle.back": {
+    "text": "Back",
+    "note": "A muscle group an exercise trains: in the exercise library’s filter, under an exercise’s name and when a trainer adds their own exercise. The back of the body, not “go back”.",
+    "fit": "chip"
+  },
+  "muscle.shoulders": {
+    "text": "Shoulders",
+    "note": "A muscle group an exercise trains: in the exercise library’s filter, under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "muscle.arms": {
+    "text": "Arms",
+    "note": "A muscle group an exercise trains: in the exercise library’s filter, under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "muscle.legs": {
+    "text": "Legs",
+    "note": "A muscle group an exercise trains: in the exercise library’s filter, under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "muscle.glutes": {
+    "text": "Glutes",
+    "note": "A muscle group an exercise trains (the buttocks), in the words trainers use: in the exercise library’s filter, under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "muscle.core": {
+    "text": "Core",
+    "note": "A muscle group an exercise trains (the belly and lower back), in the words trainers use: in the exercise library’s filter, under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "muscle.fullBody": {
+    "text": "Full body",
+    "note": "What an exercise trains when it works the whole body: in the exercise library’s filter, under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "muscle.cardio": {
+    "text": "Cardio",
+    "note": "What an exercise trains when it is for the heart and lungs (running, rowing, cycling): in the exercise library’s filter, under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "equipment.none": {
+    "text": "Bodyweight",
+    "note": "The equipment an exercise needs: none, only the body’s own weight. Under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "equipment.barbell": {
+    "text": "Barbell",
+    "note": "The equipment an exercise needs: a long bar with weights at both ends. Under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "equipment.dumbbell": {
+    "text": "Dumbbell",
+    "note": "The equipment an exercise needs: a short weight held in one hand. Under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "equipment.kettlebell": {
+    "text": "Kettlebell",
+    "note": "The equipment an exercise needs: a round weight with a handle. Under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "equipment.machine": {
+    "text": "Machine",
+    "note": "The equipment an exercise needs: a gym machine. Under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "equipment.cable": {
+    "text": "Cable",
+    "note": "The equipment an exercise needs: a cable machine, a weight pulled with a cable over a pulley. Under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "equipment.band": {
+    "text": "Band",
+    "note": "The equipment an exercise needs: a resistance band, a stretchy elastic band. Under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "equipment.other": {
+    "text": "Other",
+    "note": "The equipment an exercise needs: something else, not in this list. Under an exercise’s name and when a trainer adds their own exercise.",
+    "fit": "chip"
+  },
+  "workoutLine": {
+    "text": "{count, plural, =0 {No exercises yet} one {# exercise · {minutes, plural, one {# min} other {# min}}} other {# exercises · {minutes, plural, one {# min} other {# min}}}}",
+    "note": "Under a workout’s name: how many exercises it has and about how long it takes, in minutes (“4 exercises · 35 min”), or that it has none yet.",
+    "fit": "row"
+  },
+  "copied": {
+    "text": "Copy made",
+    "note": "Short message after a trainer duplicates a workout: the copy is in their workouts. Beside it, a View button opens the copy.",
+    "fit": "row"
+  },
+  "view": {
+    "text": "View",
+    "note": "Button on the short message that says a copy of a workout was made or saved: opens the copy.",
+    "fit": "button"
+  },
+  "delete": {
+    "text": "Delete",
+    "note": "Deletes a workout or a program: a menu row and the button that confirms it.",
+    "fit": "button"
+  },
+  "deleted": {
+    "text": "{name} deleted",
+    "note": "Short message after a trainer deletes a workout or a program. {name} is its name, as the trainer typed it.",
+    "fit": "row"
+  },
+  "deleteFailed": {
+    "text": "Couldn’t delete it. Try again.",
+    "note": "Short message when deleting a workout or a program failed and the reason isn’t known.",
+    "fit": "body"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "Button beside a message that something couldn’t be loaded: loads it again.",
+    "fit": "button"
+  },
+  "moreFor": {
+    "text": "More for {name}",
+    "note": "What screen readers say for the … button beside a workout, a program or an exercise in a workout, which opens its menu (give, duplicate, move, delete). {name} is its name.",
+    "fit": "button"
+  },
+  "giveToClient": {
+    "text": "Give to a client",
+    "note": "Menu row for a workout or a program: puts it on a client’s plan.",
+    "fit": "row"
+  },
+  "giveToClientSubtitle": {
+    "text": "They get their own copy to change",
+    "note": "Under “Give to a client” in a workout’s or a program’s menu: the client gets a copy, which the trainer can change for them alone.",
+    "fit": "row"
+  },
+  "duplicate": {
+    "text": "Duplicate",
+    "note": "Menu row for a workout or a program: makes a copy of it in the trainer’s own workouts or programs.",
+    "fit": "row"
+  },
+  "nameMissing": {
+    "text": "Give the program a name.",
+    "note": "Under the program name field when a trainer tries to save a program with no name.",
+    "fit": "body"
+  },
+  "nameLabel": {
+    "text": "Program name",
+    "note": "Label of the field for a program’s name, when a trainer makes or changes a program.",
+    "fit": "row"
+  },
+  "backToPrograms": {
+    "text": "Back to programs",
+    "note": "Button on a page that couldn’t be found (a program, a workout or a template that was deleted): goes back to the Programs tab.",
+    "fit": "button"
+  },
+  "done": {
+    "text": "Done",
+    "note": "Button at the top of a program’s or a workout’s page while it is being changed: ends changing it.",
+    "fit": "button",
+    "max": 12
+  },
+  "edit": {
+    "text": "Edit",
+    "note": "Button at the top of a program’s or a workout’s page: lets the trainer change its name, its workouts or its exercises.",
+    "fit": "button",
+    "max": 12
+  },
+  "doneEditing": {
+    "text": "Done editing",
+    "note": "What screen readers say for the Done button at the top of a program’s or a workout’s page while it is being changed.",
+    "fit": "button"
+  },
+  "save": {
+    "text": "Save",
+    "note": "Button that saves the days, weeks and note of a workout in a program, or the sets and reps of an exercise in a workout.",
+    "fit": "button"
+  },
+  "weeksStepper.label": {
+    "text": "Weeks",
+    "note": "Label beside the − and + buttons that set how many weeks a program runs.",
+    "fit": "row"
+  },
+  "weeksStepper.less": {
+    "text": "Less, Weeks",
+    "note": "What screen readers say for the − button beside “Weeks”: one week fewer for the program.",
+    "fit": "button"
+  },
+  "weeksStepper.more": {
+    "text": "More, Weeks",
+    "note": "What screen readers say for the + button beside “Weeks”: one week more for the program.",
+    "fit": "button"
+  },
+  "weeksStepper.spoken": {
+    "text": "Weeks: {weeks, plural, one {# week} other {# weeks}}",
+    "note": "What screen readers say for the number of weeks between the − and + buttons, when a trainer sets how long a program runs.",
+    "fit": "row"
+  },
+  "stepper.less": {
+    "text": "Less, {label}",
+    "note": "What screen readers say for a − button: one less of what {label} names (“Less, Sessions”). {label} is the label beside the buttons, in your language.",
+    "fit": "button"
+  },
+  "stepper.more": {
+    "text": "More, {label}",
+    "note": "What screen readers say for a + button: one more of what {label} names (“More, Sessions”). {label} is the label beside the buttons, in your language.",
+    "fit": "button"
+  },
+  "stepper.value": {
+    "text": "{label}: {value}",
+    "note": "What screen readers say for the number between a − and a + button: the label beside them ({label}, in your language), then the number ({value}, “Sessions: 5”).",
+    "fit": "row"
+  },
+  "tab.title": {
+    "text": "Programs",
+    "note": "Title of the Programs tab, where a trainer keeps their programs (weeks of workouts), their own workouts and Voltrix’s ready-made templates.",
+    "fit": "header"
+  },
+  "tab.add": {
+    "text": "Add a program or workout",
+    "note": "What screen readers say for the + button at the top of the Programs tab, which opens a menu: new program, new workout, or from a Voltrix template.",
+    "fit": "button"
+  },
+  "tab.segment.programs": {
+    "text": "Programs",
+    "note": "One of three choices at the top of the Programs tab: shows the trainer’s programs (weeks of workouts on set days).",
+    "fit": "tab"
+  },
+  "tab.segment.workouts": {
+    "text": "Workouts",
+    "note": "One of three choices at the top of the Programs tab: shows the trainer’s own workouts and the exercise library.",
+    "fit": "tab"
+  },
+  "tab.segment.templates": {
+    "text": "Templates",
+    "note": "One of three choices at the top of the Programs tab: shows Voltrix’s ready-made programs and workouts to start from.",
+    "fit": "tab"
+  },
+  "tab.refreshFailed": {
+    "text": "Couldn’t refresh your programs.",
+    "note": "On the Programs tab when loading it again failed: what shows may be out of date. A Try again button is beside it.",
+    "fit": "body"
+  },
+  "tab.loadFailed": {
+    "text": "Your programs couldn’t be loaded.",
+    "note": "On the Programs tab when it couldn’t load at all. A Try again button is beside it.",
+    "fit": "body"
+  },
+  "tab.yourPrograms": {
+    "text": "Your programs",
+    "note": "Heading over the list of the trainer’s programs on the Programs tab.",
+    "fit": "row"
+  },
+  "tab.programExtra": {
+    "text": "{template, select, yes {{clients, plural, =0 {From a Voltrix template} one {On # client · From a Voltrix template} other {On # clients · From a Voltrix template}}} other {{clients, plural, =0 {} one {On # client} other {On # clients}}}}",
+    "note": "The second line under a program’s name on the Programs tab: how many clients are on the program now, and “From a Voltrix template” when the trainer made it from one ({template} is yes or no). With no clients and no template it is empty, and the line is left out.",
+    "args": {
+      "template": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "tab.programSpoken": {
+    "text": "{name}, {weeks, plural, one {# week} other {# weeks}}, {days, plural, one {# day a week} other {# days a week}}{template, select, yes {{clients, plural, =0 {, From a Voltrix template} one {, On # client · From a Voltrix template} other {, On # clients · From a Voltrix template}}} other {{clients, plural, =0 {} one {, On # client} other {, On # clients}}}}",
+    "note": "What screen readers say for a program on the Programs tab: its name ({name}, as the trainer typed it), how long it runs, its days a week, how many clients are on it now (left out when none), and “From a Voltrix template” when it was made from one ({template} is yes or no).",
+    "args": {
+      "template": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "tab.noPrograms.title": {
+    "text": "No programs yet",
+    "note": "On the Programs tab before the trainer has made a program.",
+    "fit": "row"
+  },
+  "tab.noPrograms.message": {
+    "text": "Put weeks of workouts together once and give them to any client.",
+    "note": "Under “No programs yet” on the Programs tab: what a program is for.",
+    "fit": "body"
+  },
+  "tab.noPrograms.browse": {
+    "text": "Browse Voltrix templates",
+    "note": "Button under “No programs yet” on the Programs tab: shows Voltrix’s ready-made programs and workouts.",
+    "fit": "button"
+  },
+  "tab.library.title": {
+    "text": "Exercise library",
+    "note": "Row at the top of the Workouts part of the Programs tab: opens the list of exercises to build workouts from.",
+    "fit": "row"
+  },
+  "tab.library.subtitle": {
+    "text": "Browse exercises and add your own",
+    "note": "Under “Exercise library” on the Programs tab.",
+    "fit": "row"
+  },
+  "tab.yourWorkouts": {
+    "text": "Your workouts",
+    "note": "Heading over the list of the trainer’s own workouts on the Programs tab.",
+    "fit": "row"
+  },
+  "tab.noWorkouts.title": {
+    "text": "No workouts yet",
+    "note": "On the Workouts part of the Programs tab before the trainer has made a workout.",
+    "fit": "row"
+  },
+  "tab.noWorkouts.message": {
+    "text": "Build a workout from the exercise library, or start from a Voltrix template.",
+    "note": "Under “No workouts yet” on the Programs tab.",
+    "fit": "body"
+  },
+  "tab.noWorkouts.build": {
+    "text": "Build a workout",
+    "note": "Button under “No workouts yet” on the Programs tab: starts a new workout.",
+    "fit": "button"
+  },
+  "tab.deleteWorkout.title": {
+    "text": "Delete {name}?",
+    "note": "Title of the question before a trainer deletes one of their workouts from the Programs tab. {name} is the workout’s name, as the trainer typed it.",
+    "fit": "row"
+  },
+  "tab.deleteWorkout.message": {
+    "text": "Clients who have it keep their own copy. This can’t be undone.",
+    "note": "Under “Delete …?” before a trainer deletes one of their workouts: clients who were given it have their own copy, which stays.",
+    "fit": "body"
+  },
+  "tab.filter.all": {
+    "text": "All",
+    "note": "Filter chip over the Voltrix templates on the Programs tab: shows every template.",
+    "fit": "chip"
+  },
+  "tab.filter.programs": {
+    "text": "Programs",
+    "note": "Filter chip over the Voltrix templates on the Programs tab: shows only the templates that are programs (weeks of workouts).",
+    "fit": "chip"
+  },
+  "tab.filter.workouts": {
+    "text": "Workouts",
+    "note": "Filter chip over the Voltrix templates on the Programs tab: shows only the templates that are one workout.",
+    "fit": "chip"
+  },
+  "tab.filter.home": {
+    "text": "At home",
+    "note": "Filter chip over the Voltrix templates on the Programs tab: shows only the templates that need no gym.",
+    "fit": "chip"
+  },
+  "tab.noTemplates.title": {
+    "text": "No templates here",
+    "note": "On the Templates part of the Programs tab when no template matches the filter, or none has been made yet.",
+    "fit": "row"
+  },
+  "tab.noTemplates.message": {
+    "text": "Voltrix templates show here once they’re ready.",
+    "note": "Under “No templates here” on the Programs tab.",
+    "fit": "body"
+  },
+  "tab.addSheet.title": {
+    "text": "Add",
+    "note": "Title of the menu the + button opens on the Programs tab: new program, new workout, or from a Voltrix template.",
+    "fit": "header"
+  },
+  "tab.addSheet.program": {
+    "text": "New program",
+    "note": "Row in the Add menu of the Programs tab: starts a new program.",
+    "fit": "row"
+  },
+  "tab.addSheet.programSubtitle": {
+    "text": "Weeks of workouts on set days",
+    "note": "Under “New program” in the Add menu: what a program is.",
+    "fit": "row"
+  },
+  "tab.addSheet.workout": {
+    "text": "New workout",
+    "note": "Row in the Add menu of the Programs tab: starts a new workout.",
+    "fit": "row"
+  },
+  "tab.addSheet.workoutSubtitle": {
+    "text": "Exercises from the library",
+    "note": "Under “New workout” in the Add menu: a workout is made of exercises from the exercise library.",
+    "fit": "row"
+  },
+  "tab.addSheet.template": {
+    "text": "From a Voltrix template",
+    "note": "Row in the Add menu of the Programs tab: shows Voltrix’s ready-made programs and workouts to start from.",
+    "fit": "row"
+  },
+  "tab.addSheet.templateSubtitle": {
+    "text": "Ready-made programs and workouts",
+    "note": "Under “From a Voltrix template” in the Add menu.",
+    "fit": "row"
+  },
+  "program.headerTitle": {
+    "text": "Program",
+    "note": "The name of a program’s page while it loads (the back button and the browser tab show it).",
+    "fit": "header"
+  },
+  "program.eyebrow": {
+    "text": "Program · {weeks, plural, one {# week} other {# weeks}}",
+    "note": "Small line above a program’s name on its page: that it is a program, and how many weeks it runs.",
+    "fit": "row"
+  },
+  "program.facts": {
+    "text": "{days, plural, =0 {{clients, plural, =0 {} one {On # client} other {On # clients}}} one {# day a week{clients, plural, =0 {} one { · on # client} other { · on # clients}}} other {# days a week{clients, plural, =0 {} one { · on # client} other { · on # clients}}}}",
+    "note": "Under a program’s name on its page: how many days a week it has workouts on (left out when none), and how many clients are on it now (left out when none). With neither it is empty, and the line is left out.",
+    "fit": "row"
+  },
+  "program.loadFailed": {
+    "text": "The program couldn’t be loaded.",
+    "note": "On a program’s page when it couldn’t load. A Try again button is beside it.",
+    "fit": "body"
+  },
+  "program.refreshFailed": {
+    "text": "Couldn’t refresh the program.",
+    "note": "On a program’s page when loading it again failed: what shows may be out of date. A Try again button is beside it.",
+    "fit": "body"
+  },
+  "program.missing.title": {
+    "text": "Program not found",
+    "note": "On a program’s page when the program no longer exists.",
+    "fit": "row"
+  },
+  "program.missing.message": {
+    "text": "It may have been deleted.",
+    "note": "Under “Program not found”.",
+    "fit": "body"
+  },
+  "program.editSpoken": {
+    "text": "Edit program",
+    "note": "What screen readers say for the Edit button at the top of a program’s page.",
+    "fit": "button"
+  },
+  "program.description": {
+    "text": "Description",
+    "note": "Label of the field for what a program is for, on its page while it is being changed.",
+    "fit": "row"
+  },
+  "program.descriptionPlaceholder": {
+    "text": "What it’s for and who it suits",
+    "note": "Example text in the empty Description field of a program.",
+    "fit": "row"
+  },
+  "program.empty.title": {
+    "text": "No workouts in this program yet",
+    "note": "On a program’s page before any workout is in it.",
+    "fit": "row"
+  },
+  "program.empty.message": {
+    "text": "Add a workout and pick its days and weeks.",
+    "note": "Under “No workouts in this program yet”.",
+    "fit": "body"
+  },
+  "program.addWorkout": {
+    "text": "Add a workout",
+    "note": "Button on a program’s page, and the title of the panel it opens: puts a workout in the program.",
+    "fit": "button"
+  },
+  "program.later.title": {
+    "text": "After the program ends",
+    "note": "Heading over the workouts of a program that start after its last week, on the program’s page.",
+    "fit": "row"
+  },
+  "program.later.message": {
+    "text": "These start after week {weeks, number}, so clients don’t get them. Add weeks or change their weeks.",
+    "note": "Under the workouts that start after a program ends: {weeks} is the program’s last week.",
+    "fit": "body"
+  },
+  "program.give": {
+    "text": "Give to a client",
+    "note": "The main button at the bottom of a program’s page: puts the program on a client’s plan.",
+    "fit": "button"
+  },
+  "program.giveNeedsWorkout": {
+    "text": "Add a workout to give this program.",
+    "note": "Under the Give to a client button of a program with no workouts in its weeks, which can’t be given yet.",
+    "fit": "body"
+  },
+  "program.duplicateSubtitle": {
+    "text": "A copy to change",
+    "note": "Under “Duplicate” in a program’s menu.",
+    "fit": "row"
+  },
+  "program.deleteProgram": {
+    "text": "Delete program",
+    "note": "Row in a program’s menu: deletes the program.",
+    "fit": "row"
+  },
+  "program.delete.title": {
+    "text": "Delete {name}?",
+    "note": "Title of the question before a trainer deletes a program. {name} is the program’s name, as the trainer typed it.",
+    "fit": "row"
+  },
+  "program.delete.message": {
+    "text": "Clients who have it keep their own copy.",
+    "note": "Under “Delete …?” before a trainer deletes a program: clients who were given it keep their copy.",
+    "fit": "body"
+  },
+  "program.removeSlot.title": {
+    "text": "{named, select, yes {Remove {name}?} other {Remove this workout?}}",
+    "note": "Title of the question before a trainer takes a workout out of a program. {name} is the workout’s name, as the trainer typed it; when it isn’t known ({named} is no), “this workout”.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "program.removeSlot.shared": {
+    "text": "It comes off these weeks. Clients who have the program keep their own copy.",
+    "note": "Under “Remove …?” when the same workout is also on other weeks of the program, where it stays.",
+    "fit": "body"
+  },
+  "program.removeSlot.only": {
+    "text": "It comes out of this program. Clients who have the program keep their own copy.",
+    "note": "Under “Remove …?” when the workout is nowhere else in the program.",
+    "fit": "body"
+  },
+  "program.removeSlot.confirm": {
+    "text": "Remove",
+    "note": "Button that confirms taking a workout out of a program.",
+    "fit": "button"
+  },
+  "program.slot.untitled": {
+    "text": "Workout",
+    "note": "Stands in for the name of a workout in a program when its name isn’t known.",
+    "fit": "row"
+  },
+  "program.slot.line": {
+    "text": "{days, select, any {Any day} every {Every day} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · No exercises yet} one { · # exercise · {minutes, plural, one {# min} other {# min}}} other { · # exercises · {minutes, plural, one {# min} other {# min}}}}} other {}}",
+    "note": "Under a workout’s name on a program’s page: its days ({days} is any, every, or some: then {dayList} is the days’ short names, “Mon · Wed · Fri”), then how many exercises it has and about how long it takes ({loaded} is no while that isn’t known, which leaves it out).",
+    "args": {
+      "days": {
+        "code": [
+          "any",
+          "every",
+          "some"
+        ]
+      },
+      "loaded": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "dayList.separator": {
+    "text": " · ",
+    "note": "Goes between the short names of the days a workout is on, in the lists of a program’s workouts (“Mon · Wed · Fri”), spaces included. Use the separator your language puts between items of a short list.",
+    "fit": "row"
+  },
+  "program.slot.spoken": {
+    "text": "{named, select, yes {{name}} other {Workout}}, {days, select, any {Any day} every {Every day} other {{dayList}}}{loaded, select, yes {{count, plural, =0 { · No exercises yet} one { · # exercise · {minutes, plural, one {# min} other {# min}}} other { · # exercises · {minutes, plural, one {# min} other {# min}}}}} other {}}{noted, select, yes {, {note}} other {}}. {editing, select, yes {Change days and weeks} other {Open workout}}",
+    "note": "What screen readers say for a workout on a program’s page: its name ({name}; “Workout” when it isn’t known), its days and exercises as the line under it says them, the trainer’s note for clients ({note}, when there is one), then what tapping it does: change its days and weeks while the program is being changed ({editing} is yes), else open the workout.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "days": {
+        "code": [
+          "any",
+          "every",
+          "some"
+        ]
+      },
+      "loaded": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "noted": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "editing": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "program.slot.remove": {
+    "text": "{named, select, yes {Remove {name}} other {Remove Workout}}",
+    "note": "What screen readers say for the × button beside a workout while a program is being changed: takes it out of the program. {name} is the workout’s name; when it isn’t known ({named} is no), the word for a workout.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "button"
+  },
+  "program.slot.sheetTitle": {
+    "text": "Days and weeks",
+    "note": "Title of the panel where a trainer picks the days and weeks of a workout in a program, when the workout’s name isn’t known.",
+    "fit": "header"
+  },
+  "program.slot.daysHint": {
+    "text": "{count, plural, =0 {Clients can do it on any day, once a week.} one {Clients see it on that day in the Voltrix app.} other {Clients see it on those days in the Voltrix app.}}",
+    "note": "Under the days of the week a trainer picks for a workout in a program: what clients see. {count} is how many days are picked (none means any day).",
+    "fit": "body"
+  },
+  "program.slot.from.label": {
+    "text": "From week",
+    "note": "Label beside the − and + buttons that set the first week a workout is in a program.",
+    "fit": "row"
+  },
+  "program.slot.from.less": {
+    "text": "Less, From week",
+    "note": "What screen readers say for the − button beside “From week”: one week earlier.",
+    "fit": "button"
+  },
+  "program.slot.from.more": {
+    "text": "More, From week",
+    "note": "What screen readers say for the + button beside “From week”: one week later.",
+    "fit": "button"
+  },
+  "program.slot.from.spoken": {
+    "text": "From week: Week {week, number}",
+    "note": "What screen readers say for the week between the − and + buttons beside “From week”.",
+    "fit": "row"
+  },
+  "program.slot.to.label": {
+    "text": "To week",
+    "note": "Label beside the − and + buttons that set the last week a workout is in a program.",
+    "fit": "row"
+  },
+  "program.slot.to.less": {
+    "text": "Less, To week",
+    "note": "What screen readers say for the − button beside “To week”: one week earlier.",
+    "fit": "button"
+  },
+  "program.slot.to.more": {
+    "text": "More, To week",
+    "note": "What screen readers say for the + button beside “To week”: one week later, or to the end of the program.",
+    "fit": "button"
+  },
+  "program.slot.to.end": {
+    "text": "The end",
+    "note": "Shown between the − and + buttons beside “To week” when the workout runs to the end of the program. Short: the space fits about 10 letters.",
+    "fit": "chip",
+    "max": 12
+  },
+  "program.slot.to.spokenEnd": {
+    "text": "To week: The end of the program, week {weeks, number}",
+    "note": "What screen readers say beside “To week” when the workout runs to the end of the program: {weeks} is the program’s last week.",
+    "fit": "row"
+  },
+  "program.slot.to.spoken": {
+    "text": "To week: Week {week, number}",
+    "note": "What screen readers say for the week between the − and + buttons beside “To week”.",
+    "fit": "row"
+  },
+  "program.slot.afterEnd": {
+    "text": "Week {from, number} is after the program ends (week {weeks, number}).",
+    "note": "Under the From week and To week buttons when the first week picked is after the program’s last week ({weeks}): clients won’t get it.",
+    "fit": "body"
+  },
+  "program.slot.weeksOf": {
+    "text": "{same, select, yes {Week {from, number} of {weeks, number}.} other {Weeks {from, number}–{to, number} of {weeks, number}.}}",
+    "note": "Under the From week and To week buttons: the weeks picked out of the program’s weeks ({weeks}), one week ({same} is yes) or from {from} to {to}.",
+    "args": {
+      "same": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "program.slot.note": {
+    "text": "Note for clients",
+    "note": "Label of the field for a note clients see with a workout in a program.",
+    "fit": "row"
+  },
+  "program.slot.notePlaceholder": {
+    "text": "For example: Rest two minutes between sets",
+    "note": "Example text in the empty “Note for clients” field.",
+    "fit": "row"
+  },
+  "newProgram.intro": {
+    "text": "Name it and set its length. Then add workouts and pick their days and weeks.",
+    "note": "At the top of the New program page.",
+    "fit": "body"
+  },
+  "newProgram.namePlaceholder": {
+    "text": "For example: Strength Base",
+    "note": "Example text in the empty “Program name” field. “Strength Base” is an example program name: use one a trainer in your language might give.",
+    "fit": "row"
+  },
+  "newProgram.create": {
+    "text": "Create",
+    "note": "Button on the New program page: makes the program, then opens it to add workouts.",
+    "fit": "button"
+  },
+  "workoutNameMissing": {
+    "text": "Give the workout a name.",
+    "note": "Under the workout name field when a trainer tries to save a workout with no name.",
+    "fit": "body"
+  },
+  "workoutNameLabel": {
+    "text": "Workout name",
+    "note": "Label of the field for a workout’s name, when a trainer makes or changes a workout.",
+    "fit": "row"
+  },
+  "newWorkout.intro": {
+    "text": "Name it, then add exercises from the library.",
+    "note": "At the top of the New workout page, for a workout in the trainer’s own workouts.",
+    "fit": "body"
+  },
+  "newWorkout.introProgram": {
+    "text": "Name it, then add exercises. Pick its days and weeks on the program.",
+    "note": "At the top of the New workout page, for a workout made inside a program.",
+    "fit": "body"
+  },
+  "newWorkout.namePlaceholder": {
+    "text": "For example: Upper Body A",
+    "note": "Example text in the empty “Workout name” field. “Upper Body A” is an example workout name: use one a trainer in your language might give.",
+    "fit": "row"
+  },
+  "newWorkout.create": {
+    "text": "Create workout",
+    "note": "Button on the New workout page: makes the workout, then opens it to add exercises.",
+    "fit": "button"
+  },
+  "template.headerTitle": {
+    "text": "Voltrix template",
+    "note": "The name of a Voltrix template’s page while it loads (the back button and the browser tab show it). A Voltrix template is a ready-made program or workout made by Voltrix.",
+    "fit": "header"
+  },
+  "template.loadFailed": {
+    "text": "The template couldn’t be loaded.",
+    "note": "On a Voltrix template’s page when it couldn’t load. A Try again button is beside it.",
+    "fit": "body"
+  },
+  "template.missing.title": {
+    "text": "Template not found",
+    "note": "On a Voltrix template’s page when the template no longer exists.",
+    "fit": "row"
+  },
+  "template.missing.message": {
+    "text": "It may no longer be offered.",
+    "note": "Under “Template not found”: Voltrix may have stopped offering it.",
+    "fit": "body"
+  },
+  "template.missing.back": {
+    "text": "Back to templates",
+    "note": "Button under “Template not found”: goes back to the list of Voltrix templates on the Programs tab.",
+    "fit": "button"
+  },
+  "template.eyebrow": {
+    "text": "Voltrix template{level, select, beginner { · {@coach.programs.level.beginner}} intermediate { · {@coach.programs.level.intermediate}} advanced { · {@coach.programs.level.advanced}} other {}}",
+    "note": "Small line above a Voltrix template’s name on its page: that it is a Voltrix template, and its level ({level} is beginner, intermediate, advanced, or none for a template with no level, which leaves the level out).",
+    "args": {
+      "level": {
+        "code": [
+          "beginner",
+          "intermediate",
+          "advanced",
+          "none"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "template.stat.weeks": {
+    "text": "Weeks",
+    "note": "Label under a number on a Voltrix template’s page: how many weeks the program runs. Short: three numbers share a phone’s width.",
+    "fit": "chip"
+  },
+  "template.stat.days": {
+    "text": "Days a week",
+    "note": "Label under a number on a Voltrix template’s page: how many days a week the program has workouts on. Short: three numbers share a phone’s width.",
+    "fit": "chip"
+  },
+  "template.stat.minutes": {
+    "text": "Minutes",
+    "note": "Label under a number on a Voltrix template’s page: about how many minutes a workout takes. Short: three numbers share a phone’s width.",
+    "fit": "chip"
+  },
+  "template.stat.exercises": {
+    "text": "Exercises",
+    "note": "Label under a number on a Voltrix template’s page: how many exercises the workout has. Short: three numbers share a phone’s width.",
+    "fit": "chip"
+  },
+  "template.stat.sets": {
+    "text": "Sets",
+    "note": "Label under a number on a Voltrix template’s page: how many sets the workout has in all. Short: three numbers share a phone’s width.",
+    "fit": "chip"
+  },
+  "template.minutesRange": {
+    "text": "{from, number}–{to, number}",
+    "note": "The number over “Minutes” on a Voltrix template’s page when its workouts take different times: from {from} to {to} minutes (“35–55”). A third of a phone’s width, in large digits: at most 3 characters besides the two numbers.",
+    "fit": "chip",
+    "max": 3
+  },
+  "template.minutesSpoken": {
+    "text": "About {minutes, plural, one {# minute} other {# minutes}} a workout",
+    "note": "What screen readers say for the number over “Minutes” on a Voltrix template’s page: about how long each workout takes.",
+    "fit": "row"
+  },
+  "template.minutesRangeSpoken": {
+    "text": "About {from, number} to {to, plural, one {# minute} other {# minutes}} a workout",
+    "note": "What screen readers say for the number over “Minutes” on a Voltrix template’s page when its workouts take different times: from {from} to {to} minutes each.",
+    "fit": "row"
+  },
+  "template.workoutLine": {
+    "text": "{days, select, any {Any day} every {Every day} other {{dayList}}} · {count, plural, one {# exercise} other {# exercises}}",
+    "note": "Under a workout’s name on a Voltrix template’s page: its days ({days} is any, every, or some: then {dayList} is the days’ short names, “Mon · Wed · Fri”), and how many exercises it has.",
+    "args": {
+      "days": {
+        "code": [
+          "any",
+          "every",
+          "some"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "template.showExercises": {
+    "text": "Shows the exercises",
+    "note": "What screen readers say a workout on a Voltrix template’s page does when tapped, while its exercises are hidden.",
+    "fit": "row"
+  },
+  "template.hideExercises": {
+    "text": "Hides the exercises",
+    "note": "What screen readers say a workout on a Voltrix template’s page does when tapped, while its exercises show.",
+    "fit": "row"
+  },
+  "template.exercises": {
+    "text": "Exercises",
+    "note": "Heading over the exercises of a Voltrix template that is one workout, on its page.",
+    "fit": "row"
+  },
+  "template.ownCopy": {
+    "text": "Using a template makes your own copy. Change anything, and nothing changes for anyone else.",
+    "note": "At the end of a Voltrix template’s page.",
+    "fit": "body"
+  },
+  "template.use": {
+    "text": "Use this template",
+    "note": "The main button on the page of a Voltrix template that is a program: makes the trainer’s own copy in their programs.",
+    "fit": "button"
+  },
+  "template.addWorkout": {
+    "text": "Add to your workouts",
+    "note": "The main button on the page of a Voltrix template that is one workout: makes the trainer’s own copy in their workouts.",
+    "fit": "button"
+  },
+  "template.give": {
+    "text": "Give to a client",
+    "note": "Button on the page of a Voltrix template that is a program: makes the trainer’s own copy, then puts it on a client’s plan.",
+    "fit": "button"
+  },
+  "template.addedWorkout": {
+    "text": "Added to your workouts",
+    "note": "Short message after a trainer uses a Voltrix template that is one workout: their own copy is in their workouts, and opens.",
+    "fit": "row"
+  },
+  "template.addedProgram": {
+    "text": "Added to your programs. Make it your own.",
+    "note": "Short message after a trainer uses a Voltrix template that is a program: their own copy is in their programs, and opens to change.",
+    "fit": "body"
+  },
+  "template.addedProgramShort": {
+    "text": "Added to your programs",
+    "note": "Short message when a trainer closes “Give to a client” on a Voltrix template without giving it: the copy made for it stays in their programs. Beside it, a View button opens it.",
+    "fit": "row"
+  },
+  "workout.notFound": {
+    "text": "Workout not found",
+    "note": "On a workout’s page when the workout couldn’t be loaded or no longer exists. Under it, why.",
+    "fit": "row"
+  },
+  "workout.notFoundMessage": {
+    "text": "This workout could not be found.",
+    "note": "Under “Workout not found” when the workout no longer exists.",
+    "fit": "body"
+  },
+  "workout.editSpoken": {
+    "text": "Edit workout",
+    "note": "What screen readers say for the Edit button at the top of a workout’s page.",
+    "fit": "button"
+  },
+  "workout.forClient": {
+    "text": "{named, select, yes {For {name} only} other {For this client only}}",
+    "note": "Small line above the name of a workout that is one client’s own copy, on the plan of that client. {name} is the client’s first name; when it isn’t known ({named} is no), “this client”.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "workout.partOf": {
+    "text": "{named, select, yes {Part of {name}} other {Part of a program}}",
+    "note": "Small line above the name of a workout that belongs to one of the trainer’s programs. {name} is the program’s name; when it isn’t known ({named} is no), “a program”.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "workout.clientNote": {
+    "text": "{named, select, yes {Changes here are for {name} only.} other {Changes here are for this client only.}}",
+    "note": "Note on a workout that is one client’s own copy: changing it changes nothing for anyone else. {name} is the client’s first name; when it isn’t known ({named} is no), “this client”.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "workout.directNote": {
+    "text": "{count, plural, one {On # client’s plan. Changes show for them too.} other {On # clients’ plans. Changes show for them too.}}",
+    "note": "Note on one of the trainer’s own workouts that clients have on their plans as it is (not as their own copy, from before copies were made): changing it changes it for them.",
+    "fit": "body"
+  },
+  "workout.empty.title": {
+    "text": "No exercises yet",
+    "note": "On a workout’s page before any exercise is in it.",
+    "fit": "row"
+  },
+  "workout.empty.message": {
+    "text": "Add exercises from the library, then set the sets, reps and rest for each.",
+    "note": "Under “No exercises yet” on a workout’s page.",
+    "fit": "body"
+  },
+  "workout.addExercise": {
+    "text": "Add exercise",
+    "note": "Button on a workout’s page: opens the exercise library to add an exercise.",
+    "fit": "button"
+  },
+  "workout.exercises": {
+    "text": "Exercises",
+    "note": "Heading over the exercises of a workout on its page.",
+    "fit": "row"
+  },
+  "workout.line": {
+    "text": "{sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} hyphen {{repsFrom, number}-{repsTo, number}} other {{repsText}}}{repsUnit, select, rep { rep} reps { reps} other {}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · No rest} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}",
+    "note": "Under an exercise’s name in a workout: sets “×” repetitions, the weight, and the rest between sets (“4 × 6–8 · 70 kg · 2 min rest”). {reps} says how the repetitions are written: number ({repsCount}), range ({repsFrom}–{repsTo}, “6–8”), hyphen (the same range as the trainer wrote it with a hyphen, “6-8”: use the separator your language writes between two numbers) or text ({repsText}, as the trainer typed it). {repsUnit} is rep or reps when the trainer wrote the word after the number (“10 reps”), else none, which leaves it out: write it in your language, with the plural form for {repsCount} or {repsTo} where your language needs one. {weight} is number ({weightNumber}), text ({weightText}, as typed) or none (left out); {unit} is kg or lb. {rest} is zero (no rest), minutes ({restMinutes}), seconds ({restSeconds}) or none (left out).",
+    "args": {
+      "reps": {
+        "code": [
+          "number",
+          "range",
+          "hyphen",
+          "text"
+        ]
+      },
+      "repsUnit": {
+        "code": [
+          "rep",
+          "reps",
+          "none"
+        ]
+      },
+      "weight": {
+        "code": [
+          "number",
+          "text",
+          "none"
+        ]
+      },
+      "unit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      },
+      "rest": {
+        "code": [
+          "none",
+          "zero",
+          "minutes",
+          "seconds"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "workout.itemSpoken": {
+    "text": "{position, number}. {name}, {sets, number} × {reps, select, number {{repsCount, number}} range {{repsFrom, number}–{repsTo, number}} hyphen {{repsFrom, number}-{repsTo, number}} other {{repsText}}}{repsUnit, select, rep { rep} reps { reps} other {}}{weight, select, number { · {weightNumber, number} {unit, select, kg {kg} other {lb}}} text { · {weightText} {unit, select, kg {kg} other {lb}}} other {}}{rest, select, zero { · No rest} minutes { · {restMinutes, plural, one {# min rest} other {# min rest}}} seconds { · {restSeconds, plural, one {# s rest} other {# s rest}}} other {}}. Change sets and reps",
+    "note": "What screen readers say for an exercise in a workout: its place in the workout ({position}), its name ({name}), the line under it (sets × repetitions, weight and rest, as that line says them, “coach.programs.workout.line”), then what tapping it does.",
+    "args": {
+      "reps": {
+        "code": [
+          "number",
+          "range",
+          "hyphen",
+          "text"
+        ]
+      },
+      "repsUnit": {
+        "code": [
+          "rep",
+          "reps",
+          "none"
+        ]
+      },
+      "weight": {
+        "code": [
+          "number",
+          "text",
+          "none"
+        ]
+      },
+      "unit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      },
+      "rest": {
+        "code": [
+          "none",
+          "zero",
+          "minutes",
+          "seconds"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "workout.videos": {
+    "text": "Videos",
+    "note": "Heading of a workout’s videos, the row under it once there are videos, and the title of the panel it opens: a video for the whole workout and a demo for each exercise.",
+    "fit": "row"
+  },
+  "workout.addVideos": {
+    "text": "Add videos",
+    "note": "Row on a workout’s page with no videos yet: opens the Videos panel.",
+    "fit": "row"
+  },
+  "workout.videosLine": {
+    "text": "{workoutVideo, select, yes {Workout video · } other {}}{withVideo, number} of {count, plural, one {# demo} other {# demos}}",
+    "note": "Under “Videos” on a workout’s page: “Workout video” when the whole workout has one ({workoutVideo} is yes), then how many of its {count} exercises have a demo video ({withVideo}).",
+    "args": {
+      "workoutVideo": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "workout.videosEmpty": {
+    "text": "Follow-along and demos",
+    "note": "Under “Add videos” on a workout’s page: a video to follow along with, and a demo for each exercise.",
+    "fit": "row"
+  },
+  "workout.deleteWorkout": {
+    "text": "Delete workout",
+    "note": "Button at the end of a workout’s page: deletes the workout.",
+    "fit": "button"
+  },
+  "workout.removeItem.title": {
+    "text": "Remove exercise?",
+    "note": "Title of the question before a trainer takes an exercise out of a workout.",
+    "fit": "row"
+  },
+  "workout.removeItem.message": {
+    "text": "{named, select, yes {{video, select, yes {{name} comes out of this workout, and its demo video is deleted.} other {{name} comes out of this workout.}}} other {{video, select, yes {It comes out of this workout, and its demo video is deleted.} other {It comes out of this workout.}}}}",
+    "note": "Under “Remove exercise?”. {name} is the exercise’s name (“It” when it isn’t known: {named} is no). When the exercise has its own demo video in this workout ({video} is yes), that video is deleted too.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "video": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "workout.removeItem.confirm": {
+    "text": "Remove",
+    "note": "Button that confirms taking an exercise out of a workout.",
+    "fit": "button"
+  },
+  "workout.checkFailed.title": {
+    "text": "Couldn’t check the plans that use it",
+    "note": "Title of a message when a trainer tries to delete a workout but the app couldn’t find out which clients’ plans use it, so it doesn’t delete it.",
+    "fit": "row"
+  },
+  "workout.checkFailed.message": {
+    "text": "Check your connection and try again.",
+    "note": "Under “Couldn’t check the plans that use it”.",
+    "fit": "body"
+  },
+  "workout.delete.title": {
+    "text": "{named, select, yes {Delete {name}?} other {Delete workout?}}",
+    "note": "Title of the question before a trainer deletes a workout from its page. {name} is the workout’s name, as the trainer typed it.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "workout.delete.client": {
+    "text": "{named, select, yes {It comes off {name}’s plan. This can’t be undone.} other {It comes off this client’s plan. This can’t be undone.}}",
+    "note": "Under “Delete …?” for a workout that is one client’s own copy. {name} is the client’s first name; when it isn’t known ({named} is no), “this client”.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "workout.delete.program": {
+    "text": "{named, select, yes {It comes out of {name}. This can’t be undone.} other {It comes out of a program. This can’t be undone.}}",
+    "note": "Under “Delete …?” for a workout that belongs to a program. {name} is the program’s name; when it isn’t known ({named} is no), “a program”.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "workout.delete.library": {
+    "text": "{direct, select, yes {Clients who have it keep their own copy. It also comes off the plans that use it directly. This can’t be undone.} other {Clients who have it keep their own copy. This can’t be undone.}}",
+    "note": "Under “Delete …?” for one of the trainer’s own workouts. Clients given it have their own copy, which stays; when some clients’ plans use the workout itself, from before copies were made ({direct} is yes), it comes off those plans.",
+    "args": {
+      "direct": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "workout.saved": {
+    "text": "Saved to your workouts",
+    "note": "Short message after a trainer saves a client’s or a program’s workout to their own workouts. Beside it, a View button opens the copy.",
+    "fit": "row"
+  },
+  "workout.menu.change": {
+    "text": "Change sets and reps",
+    "note": "Row in the menu of an exercise in a workout: opens its sets, repetitions, weight and rest.",
+    "fit": "row"
+  },
+  "workout.menu.up": {
+    "text": "Move up",
+    "note": "Row in the menu of an exercise in a workout: moves it one place earlier.",
+    "fit": "row"
+  },
+  "workout.menu.upSpoken": {
+    "text": "Move {name} up",
+    "note": "What screen readers say for “Move up” in an exercise’s menu. {name} is the exercise’s name.",
+    "fit": "row"
+  },
+  "workout.menu.down": {
+    "text": "Move down",
+    "note": "Row in the menu of an exercise in a workout: moves it one place later.",
+    "fit": "row"
+  },
+  "workout.menu.downSpoken": {
+    "text": "Move {name} down",
+    "note": "What screen readers say for “Move down” in an exercise’s menu. {name} is the exercise’s name.",
+    "fit": "row"
+  },
+  "workout.menu.remove": {
+    "text": "Remove from workout",
+    "note": "Row in the menu of an exercise in a workout: takes it out.",
+    "fit": "row"
+  },
+  "workout.saveToLibrary": {
+    "text": "Save to your workouts",
+    "note": "Row in the menu of a client’s or a program’s workout: copies it to the trainer’s own workouts.",
+    "fit": "row"
+  },
+  "workout.saveToLibrarySubtitle": {
+    "text": "A copy in your workouts, to give to others",
+    "note": "Under “Save to your workouts”.",
+    "fit": "row"
+  },
+  "workout.videosIntro": {
+    "text": "Clients with this workout in their plan can watch these in the Voltrix app.",
+    "note": "At the top of a workout’s Videos panel. The Voltrix app is the clients’ app.",
+    "fit": "body"
+  },
+  "workout.workoutVideo": {
+    "text": "Workout video",
+    "note": "The row of a workout’s own video, on its Videos panel: one video for the whole workout, like a follow-along.",
+    "fit": "row"
+  },
+  "workout.demos": {
+    "text": "Demos",
+    "note": "Heading over the exercises’ demo videos on a workout’s Videos panel.",
+    "fit": "row"
+  },
+  "workout.fromExercise": {
+    "text": "From the exercise",
+    "note": "Under an exercise’s name on a workout’s Videos panel when the video shown is the exercise’s own demo, not one added for this workout.",
+    "fit": "row"
+  },
+  "workout.details.sets": {
+    "text": "Sets",
+    "note": "Label of the field for how many sets of an exercise, in a workout.",
+    "fit": "row"
+  },
+  "workout.details.reps": {
+    "text": "Reps",
+    "note": "Label of the field for how many repetitions of an exercise, in a workout, in the word trainers use.",
+    "fit": "row"
+  },
+  "workout.details.repsPlaceholder": {
+    "text": "For example {from, number}–{to, number}",
+    "note": "Example in the empty Reps field: a range of repetitions, from {from} to {to}.",
+    "fit": "row"
+  },
+  "workout.details.weight": {
+    "text": "Weight in {unit, select, kg {kg} other {lb}}",
+    "note": "Label of the field for the weight of an exercise, in a workout: in kilograms or pounds ({unit} is kg or lb), as the trainer set in Settings.",
+    "args": {
+      "unit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "workout.details.rest": {
+    "text": "Rest in seconds",
+    "note": "Label of the field for the rest between sets of an exercise, in seconds.",
+    "fit": "row"
+  },
+  "workout.details.restPlaceholder": {
+    "text": "For example {seconds, number}",
+    "note": "Example in the empty “Rest in seconds” field: a number of seconds.",
+    "fit": "row"
+  },
+  "video.tip": {
+    "text": "{platform, select, android {Short clips work best, about {seconds, plural, one {# second} other {# seconds}}.} ios {Up to {minutes, plural, one {# minute} other {# minutes}}.} other {Up to {minutes, plural, one {# minute} other {# minutes}} and {mb, number} MB.}}",
+    "note": "How long a workout video can be, when a trainer adds one: in the question “Add a video” on phones and on the Videos panel of a workout. {platform} is android (Android phones send full-size clips, so only about {seconds} seconds fit), ios (iPhones shrink videos, so {minutes} minutes fit) or web (a browser: {minutes} minutes and {mb} megabytes). Keep the number and its unit together (a no-break space).",
+    "args": {
+      "platform": {
+        "code": [
+          "android",
+          "ios",
+          "web"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "video.addHint": {
+    "text": "{platform, select, android {Add a video, short clips work best, about {seconds, plural, one {# second} other {# seconds}}} ios {Add a video, up to {minutes, plural, one {# minute} other {# minutes}}} other {Add a video, up to {minutes, plural, one {# minute} other {# minutes}} and {mb, number} MB}}",
+    "note": "Under the name of an empty video row (“Demo video”): tapping it adds a video, and how long one can be. {platform} is android (about {seconds} seconds fit), ios ({minutes} minutes fit) or web (a browser: {minutes} minutes and {mb} megabytes). Keep the number and its unit together (a no-break space).",
+    "args": {
+      "platform": {
+        "code": [
+          "android",
+          "ios",
+          "web"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "video.add": {
+    "text": "Add a video",
+    "note": "Under the name of an empty video row where the limit is said once for every video on the panel; also the title of the question on phones: record a video or choose one.",
+    "fit": "row"
+  },
+  "video.record": {
+    "text": "Record a video",
+    "note": "Choice in the “Add a video” question on phones: opens the camera.",
+    "fit": "button"
+  },
+  "video.choose": {
+    "text": "Choose from your phone",
+    "note": "Choice in the “Add a video” question on phones: opens the phone’s videos.",
+    "fit": "button"
+  },
+  "video.cancel": {
+    "text": "Cancel",
+    "note": "The last choice when adding a workout or demo video on a phone, after “Record a video” and “Choose from your phone”: adds nothing.",
+    "fit": "button"
+  },
+  "video.addFailed": {
+    "text": "Could not add that video. Try another one.",
+    "note": "Under a video row when adding a video failed for a reason not known.",
+    "fit": "body"
+  },
+  "video.remove.title": {
+    "text": "Remove video?",
+    "note": "Title of the question before a trainer removes a workout or demo video.",
+    "fit": "row"
+  },
+  "video.remove.message": {
+    "text": "Your clients won’t see it any more.",
+    "note": "Under “Remove video?”.",
+    "fit": "body"
+  },
+  "video.remove.confirm": {
+    "text": "Remove",
+    "note": "Button that confirms removing a video.",
+    "fit": "button"
+  },
+  "video.preparing": {
+    "text": "Getting the video ready…",
+    "note": "In a video row while the phone gets a chosen video ready to upload.",
+    "fit": "row"
+  },
+  "video.uploading": {
+    "text": "Uploading video…",
+    "note": "In a video row while the video uploads.",
+    "fit": "row"
+  },
+  "video.keepOpen": {
+    "text": "Keep Voltrix Coach open until it's done.",
+    "note": "Under “Uploading video…”: closing the app stops the upload. Voltrix Coach is the app’s name.",
+    "fit": "body"
+  },
+  "video.play": {
+    "text": "Play {name}",
+    "note": "What screen readers say for a video row: plays the video. {name} is what the row is called: an exercise’s name, or a word for the video in your language (“Demo video”).",
+    "fit": "button"
+  },
+  "video.playWorkout": {
+    "text": "Play workout video",
+    "note": "What screen readers say for the row of a workout’s own video (a follow-along for the whole workout): plays it.",
+    "fit": "button"
+  },
+  "video.tapToPlay": {
+    "text": "Tap to play",
+    "note": "Under the name of a video row that has a video.",
+    "fit": "row"
+  },
+  "video.replace": {
+    "text": "Replace",
+    "note": "Small button beside a video: picks another video in its place.",
+    "fit": "button"
+  },
+  "video.replaceSpoken": {
+    "text": "Replace video",
+    "note": "What screen readers say for the Replace button beside a video.",
+    "fit": "button"
+  },
+  "video.useAnother": {
+    "text": "Use another",
+    "note": "Small button beside an exercise’s own demo video, shown in a workout: adds another video for this workout only.",
+    "fit": "button"
+  },
+  "video.useAnotherSpoken": {
+    "text": "Add a video for this workout",
+    "note": "What screen readers say for the Use another button beside an exercise’s own demo video.",
+    "fit": "button"
+  },
+  "video.removeSpoken": {
+    "text": "Remove video",
+    "note": "What screen readers say for the bin button beside a video.",
+    "fit": "button"
+  },
+  "video.addSpoken": {
+    "text": "Add video",
+    "note": "What screen readers say for an empty video row: adds a video.",
+    "fit": "button"
+  },
+  "video.error.tooBig": {
+    "text": "{platform, select, android {This video is a bit too big to upload (over {mb, number} MB). Try a shorter clip, about {seconds, plural, one {# second} other {# seconds}}.} other {This video is a bit too big to upload (over {mb, number} MB). Try a shorter clip, or record it again at a lower quality.}}",
+    "note": "Under a video row when the video is over {mb} megabytes. {platform} is android (Android phones send full-size clips: about {seconds} seconds fit), ios or web. Keep each number and its unit together (a no-break space).",
+    "args": {
+      "platform": {
+        "code": [
+          "android",
+          "ios",
+          "web"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "video.error.camera": {
+    "text": "Voltrix Coach needs your camera for this. Allow it in your phone settings, then try again.",
+    "note": "Under a video row when the trainer chose to record a video but the app may not use the camera. Voltrix Coach is the app’s name.",
+    "fit": "body"
+  },
+  "video.error.photo": {
+    "text": "That is a photo. Pick a video instead.",
+    "note": "Under a video row when the trainer picked a photo.",
+    "fit": "body"
+  },
+  "video.error.tooLong": {
+    "text": "This video is {length} long. Videos can be up to {minutes, plural, one {# minute} other {# minutes}}, so try a shorter clip.",
+    "note": "Under a video row when the video is too long. {length} is how long it is, in minutes and seconds (“3:42”). Keep the number and its unit together (a no-break space).",
+    "args": {
+      "length": "ltr"
+    },
+    "fit": "body"
+  },
+  "video.error.type": {
+    "text": "Please use an MP4 or MOV video, so it plays on every phone.",
+    "note": "Under a video row when the video’s file type won’t play on every phone. MP4 and MOV are file types: keep them as they are.",
+    "fit": "body"
+  },
+  "video.error.upload": {
+    "text": "The video could not be uploaded. Check your connection and try again.",
+    "note": "Under a video row when the upload failed.",
+    "fit": "body"
+  },
+  "video.error.load": {
+    "text": "This video could not be loaded. Try again in a moment.",
+    "note": "When a video can’t be played: a link to it couldn’t be made.",
+    "fit": "body"
+  },
+  "days.which": {
+    "text": "Which days?",
+    "note": "Above the days of the week a trainer picks for a workout on a client’s plan or in a program.",
+    "fit": "row"
+  },
+  "days.any": {
+    "text": "Any day",
+    "note": "A choice beside the days of the week: the workout can be done on any one day of the week, once a week. Kept short: it sits in a pill with the days’ short names.",
+    "fit": "chip"
+  },
+  "days.hint": {
+    "text": "{count, plural, =0 {{name} can do it on any day, once a week.} one {{name} sees it on that day in the Voltrix app.} other {{name} sees it on those days in the Voltrix app.}}",
+    "note": "Under the days of the week when a trainer adds a workout to a client’s plan: what the client ({name}, their first name) sees. With no day picked ({count} is 0) the client can do it on any day, once a week; otherwise they see it on the {count} days picked.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "days.noteLabel": {
+    "text": "Note for {name}",
+    "note": "The label of an optional text box when a trainer adds a workout to a client’s plan: a note the client ({name}, their first name) reads with the workout.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "days.notePlaceholder": {
+    "text": "For example: Go light this week",
+    "note": "An example inside the empty text box for a trainer’s note to a client about a workout on their plan.",
+    "fit": "row"
+  },
+  "days.back": {
+    "text": "Back",
+    "note": "A button under the days form: back to the step before (choosing the workout).",
+    "fit": "button"
+  },
+  "days.remove": {
+    "text": "Remove from plan",
+    "note": "A button under the days form of a workout on a client’s plan: takes the workout off the plan.",
+    "fit": "button"
+  },
+  "addToPlan.added": {
+    "text": "{workout} added to {name}’s plan",
+    "note": "A short message after a trainer adds a workout ({workout}, its name as the trainer wrote it) to a client’s plan ({name}, the client’s first name), with a View button beside it.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "addToPlan.giveWorkout": {
+    "text": "Give {workout}",
+    "note": "The title of the sheet where a trainer chooses which client gets a workout ({workout}, its name as the trainer wrote it).",
+    "fit": "header"
+  },
+  "addToPlan.chooseClient": {
+    "text": "Choose a client",
+    "note": "The title of the sheet where a trainer chooses which client to add something to the plan of.",
+    "fit": "header"
+  },
+  "addToPlan.giveProgram": {
+    "text": "Give a program",
+    "note": "The title of the sheet where a trainer gives a program (weeks of workouts) to a client.",
+    "fit": "header"
+  },
+  "addToPlan.addWorkout": {
+    "text": "Add a workout",
+    "note": "The title of the sheet where a trainer picks a workout to add to a client’s plan or to a program.",
+    "fit": "header"
+  },
+  "addToPlan.title": {
+    "text": "{named, select, yes {Add to {name}’s plan} other {Add to their plan}}",
+    "note": "The title of the sheet where a trainer adds a program or a workout to a client’s plan. {named} is yes with the client’s first name ({name}); no while it isn’t known.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "header"
+  },
+  "addToPlan.whoGets": {
+    "text": "Who gets {workout}? They get their own copy to change.",
+    "note": "Above the list of clients when a trainer gives a workout ({workout}, its name as the trainer wrote it) to a client: the client gets a copy of it, which the trainer can change for them alone.",
+    "fit": "body"
+  },
+  "addToPlan.program": {
+    "text": "A program",
+    "note": "A choice when adding to a client’s plan: a program (weeks of workouts).",
+    "fit": "row"
+  },
+  "addToPlan.programSubtitle": {
+    "text": "Weeks of workouts on set days",
+    "note": "Under “A program” when adding to a client’s plan.",
+    "fit": "row"
+  },
+  "addToPlan.workout": {
+    "text": "A workout",
+    "note": "A choice when adding to a client’s plan: one workout.",
+    "fit": "row"
+  },
+  "addToPlan.workoutSubtitle": {
+    "text": "One workout on the days you pick",
+    "note": "Under “A workout” when adding to a client’s plan.",
+    "fit": "row"
+  },
+  "addToPlan.submit": {
+    "text": "Add to plan",
+    "note": "The button that adds a workout to a client’s plan on the days picked.",
+    "fit": "button"
+  },
+  "pick.newWorkout": {
+    "text": "New workout",
+    "note": "A choice above the list of workouts when adding a workout to a program: build a new one.",
+    "fit": "row"
+  },
+  "pick.newWorkoutSubtitle": {
+    "text": "Build one for this program",
+    "note": "Under “New workout” when adding a workout to a program.",
+    "fit": "row"
+  },
+  "pick.searchWorkouts": {
+    "text": "Search workouts",
+    "note": "The placeholder of the search box above a list of workouts to pick from.",
+    "fit": "row"
+  },
+  "pick.templatesFailed": {
+    "text": "Voltrix templates couldn’t be loaded.",
+    "note": "Shown with a Try again button when the list of Voltrix templates (ready-made programs and workouts) didn’t load, but the trainer’s own did.",
+    "fit": "body"
+  },
+  "pick.workoutsFailed": {
+    "text": "Your workouts couldn’t be loaded.",
+    "note": "Shown with a Try again button when the trainer’s own workouts didn’t load, in the list of workouts to pick from.",
+    "fit": "body"
+  },
+  "pick.noWorkouts.title": {
+    "text": "No workouts yet",
+    "note": "Shown in the list of workouts to pick from when the trainer has built none.",
+    "fit": "row"
+  },
+  "pick.noWorkouts.message": {
+    "text": "Build one first, then add it here.",
+    "note": "Under “No workouts yet” in the list of workouts to pick from.",
+    "fit": "body"
+  },
+  "pick.noWorkouts.build": {
+    "text": "Build a workout",
+    "note": "A button under “No workouts yet”: opens a new workout.",
+    "fit": "button"
+  },
+  "pick.yourWorkouts": {
+    "text": "Your workouts",
+    "note": "The heading of the trainer’s own workouts in the list of workouts to pick from.",
+    "fit": "row"
+  },
+  "pick.templates": {
+    "text": "Voltrix templates",
+    "note": "The heading of the Voltrix templates (ready-made programs or workouts) in a list to pick from.",
+    "fit": "row"
+  },
+  "pick.addingToProgram": {
+    "text": "Adding to the program…",
+    "note": "Under a workout in the list while it is being copied into the program.",
+    "fit": "row"
+  },
+  "pick.addingToWorkouts": {
+    "text": "Adding to your workouts…",
+    "note": "Under a Voltrix template workout in the list while it is being saved to the trainer’s workouts.",
+    "fit": "row"
+  },
+  "pick.noMatch": {
+    "text": "No workouts match.",
+    "note": "Shown when no workout in the list matches what the trainer typed in the search box.",
+    "fit": "body"
+  },
+  "give.searchPrograms": {
+    "text": "Search programs",
+    "note": "The placeholder of the search box above the list of programs to give to a client.",
+    "fit": "row"
+  },
+  "give.programsFailed": {
+    "text": "Your programs couldn’t be loaded.",
+    "note": "Shown with a Try again button when the trainer’s own programs didn’t load, in the list of programs to give.",
+    "fit": "body"
+  },
+  "give.noPrograms": {
+    "text": "{templates, select, yes {No programs yet. Start from a Voltrix template below.} other {No programs yet.}}",
+    "note": "Shown in the list of programs to give when the trainer has made none. {templates} is yes when Voltrix templates (ready-made programs) are listed below it.",
+    "args": {
+      "templates": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "give.addingToPrograms": {
+    "text": "Adding to your programs…",
+    "note": "Under a Voltrix template program in the list while it is being saved to the trainer’s programs.",
+    "fit": "row"
+  },
+  "give.searchClients": {
+    "text": "Search clients",
+    "note": "The placeholder of the search box above the list of clients.",
+    "fit": "row"
+  },
+  "give.clientsFailed": {
+    "text": "Your clients couldn’t be loaded.",
+    "note": "Shown with a Try again button when the list of clients didn’t load.",
+    "fit": "body"
+  },
+  "give.noClients.title": {
+    "text": "No active clients",
+    "note": "Shown in the list of clients to choose from when the trainer has no active clients.",
+    "fit": "row"
+  },
+  "give.noClients.message": {
+    "text": "Clients you add show here.",
+    "note": "Under “No active clients”.",
+    "fit": "body"
+  },
+  "give.noClients.add": {
+    "text": "Add a client",
+    "note": "A button under “No active clients”: opens the form for a new client.",
+    "fit": "button"
+  },
+  "give.otherProgram": {
+    "text": "{program}. Choose another program",
+    "note": "What screen readers say for the program row at the top of the Give a program form ({program}, its name as the trainer wrote it): tapping it goes back to choose another program.",
+    "fit": "row"
+  },
+  "give.otherClient": {
+    "text": "{name}. Choose another client",
+    "note": "What screen readers say for the client row at the top of the Give a program form ({name}, the client’s full name): tapping it goes back to choose another client.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "give.starts": {
+    "text": "Starts",
+    "note": "The heading above the choices of the week a program starts on.",
+    "fit": "row"
+  },
+  "give.thisWeek": {
+    "text": "This week ({monday, date, medium})",
+    "note": "A choice of the week a program starts on: this week, with the date of its Monday.",
+    "fit": "chip"
+  },
+  "give.weekChoice": {
+    "text": "{monday, date, medium}",
+    "note": "A choice of the week a program starts on: the date of that week’s Monday.",
+    "fit": "chip"
+  },
+  "give.pickWeek": {
+    "text": "Pick a week…",
+    "note": "A choice after the next few weeks: pick a later week to start the program, with buttons for a week earlier and later.",
+    "fit": "chip"
+  },
+  "give.weekEarlier": {
+    "text": "A week earlier",
+    "note": "What screen readers say for the − button beside the chosen week a program starts.",
+    "fit": "button"
+  },
+  "give.weekLater": {
+    "text": "A week later",
+    "note": "What screen readers say for the + button beside the chosen week a program starts.",
+    "fit": "button"
+  },
+  "give.weekOf": {
+    "text": "Week of {monday, date, medium}",
+    "note": "Between the − and + buttons: the week the program starts, by the date of its Monday.",
+    "fit": "row"
+  },
+  "give.planFailed": {
+    "text": "{name}’s plan couldn’t be loaded.",
+    "note": "Shown with a Try again button when what is on the client’s plan now ({name}, their first name) didn’t load, so the program can’t be given yet.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "give.loading": {
+    "text": "Loading",
+    "note": "What screen readers say while what is on the client’s plan now is loading.",
+    "fit": "row"
+  },
+  "give.endCurrent": {
+    "text": "End {name}’s current plan",
+    "note": "A switch, on at first, when the client ({name}, their first name) has workouts or programs running past the start: ends them when the new program starts.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "give.ending": {
+    "text": "{programs, plural, =0 {{workouts, plural, one {# workout ends {cut, date, medium}.} other {# workouts end {cut, date, medium}.}}} =1 {{workouts, plural, =0 {{program} ends {cut, date, medium}.} one {{program} and # workout end {cut, date, medium}.} other {{program} and # workouts end {cut, date, medium}.}}} one {{workouts, plural, =0 {{programs, number} programs end {cut, date, medium}.} one {{programs, number} programs and # workout end {cut, date, medium}.} other {{programs, number} programs and {workouts, number} workouts end {cut, date, medium}.}}} other {{workouts, plural, =0 {{programs, number} programs end {cut, date, medium}.} one {{programs, number} programs and # workout end {cut, date, medium}.} other {{programs, number} programs and {workouts, number} workouts end {cut, date, medium}.}}}} Ticks and history stay.",
+    "note": "Under “End … current plan” when it is on: what ends, and on which day ({cut}). {programs} is how many programs end; when exactly one ends, {program} is its name, which the sentence says instead of the number. {workouts} is how many single workouts end. What the client already ticked off and their history stay.",
+    "fit": "body"
+  },
+  "give.keepRunning": {
+    "text": "What’s on the plan now keeps running alongside this program.",
+    "note": "Under “End … current plan” when it is off.",
+    "fit": "body"
+  },
+  "give.summary": {
+    "text": "{weeks, plural, one {# week} other {# weeks}} · {start, date, medium} to {end, date, medium} · {days, plural, one {# day a week} other {# days a week}}",
+    "note": "Above the Give button: how long the program runs, its first and last day, and how many days a week it has workouts on.",
+    "fit": "body"
+  },
+  "give.alongside": {
+    "text": "{program} from {start, date, medium} stays on {name}’s plan and runs alongside this one. Take it off on their Plan tab if this replaces it.",
+    "note": "Above the Give button, for each program already on the client’s plan ({name}, their first name) that starts on or after the new one: it stays. {program} is its name, {start} the day it starts.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "give.confirm": {
+    "text": "Give to {name}",
+    "note": "The button that gives the program to the client ({name}, their first name).",
+    "args": {
+      "name": "name"
+    },
+    "fit": "button"
+  },
+  "give.started": {
+    "text": "{name} starts {program} on {start, date, dayMonth}",
+    "note": "A short message once a program is given: the client ({name}, their first name) starts it ({program}, its name) on that day. A View button sits beside it.",
+    "args": {
+      "name": "name"
+    },
+    "fit": "row"
+  }
+}

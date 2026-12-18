@@ -25,16 +25,16 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Spacing, Tabular } from '@/constants/theme';
+import { t } from '@/i18n';
 import { fullName, shownStatusOf, type AppStatus } from '@/lib/clients';
-import { dayMonth, shortDate } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { addDaysTo, cutDate, daysPerWeek, mondayOf, startChoices } from '@/lib/plan-dates';
-import { daysLabelShort, giveProgram, weeksLabel } from '@/lib/programs';
+import { giveProgram } from '@/lib/programs';
 import { readFailed } from '@/lib/rpc';
 import { addFailure } from '@/lib/save-error';
 import { dayKey, fromDayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
-import { startFromTemplate, templateSubtitle, type Template } from '@/lib/templates';
+import { startFromTemplate, templateName, templateSubtitle, type Template } from '@/lib/templates';
 
 export type ProgramChoice = { id: string; name: string; weeks: number; days: number };
 export type ClientChoice = { id: string; first_name: string; last_name: string | null; app_status?: AppStatus | null };
@@ -62,7 +62,7 @@ export function GiveProgramSheet({
     if (visible) setOpened((n) => n + 1);
   }
   return (
-    <Sheet visible={visible} onClose={onClose} title="Give a program">
+    <Sheet visible={visible} onClose={onClose} title={t('coach.programs.addToPlan.giveProgram')}>
       <GiveProgramFlow
         key={opened}
         program={program ?? null}
@@ -143,13 +143,13 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
     };
   }, [attempt]);
 
-  async function pickTemplate(t: Template) {
-    setUsing(t.id);
+  async function pickTemplate(tpl: Template) {
+    setUsing(tpl.id);
     setError(null);
     try {
-      const id = await startFromTemplate(t.id);
+      const id = await startFromTemplate(tpl);
       haptic.success();
-      onPick({ id, name: t.name, weeks: t.weeks, days: t.days_per_week });
+      onPick({ id, name: templateName(tpl), weeks: tpl.weeks, days: tpl.days_per_week });
     } catch (e) {
       setError(await addFailure(e));
     }
@@ -158,17 +158,22 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
 
   const term = search.trim().toLowerCase();
   const mine = (programs ?? []).filter((p) => !term || p.name.toLowerCase().includes(term));
-  const theirs = (templates ?? []).filter((t) => !term || t.name.toLowerCase().includes(term));
+  const theirs = (templates ?? []).filter((tpl) => !term || templateName(tpl).toLowerCase().includes(term));
   return (
     <View style={{ gap: Spacing.three }}>
-      <SearchField value={search} onChangeText={setSearch} placeholder="Search programs" />
+      <SearchField
+        value={search}
+        onChangeText={setSearch}
+        placeholder={t('coach.programs.give.searchPrograms')}
+        testID="program-search"
+      />
       <ErrorText>{error}</ErrorText>
       {failed ? (
         <Notice
           tone="danger"
           onCard
           action={{
-            label: 'Try again',
+            label: t('coach.programs.tryAgain'),
             onPress: () => {
               setLoading(true);
               setAttempt((n) => n + 1);
@@ -176,7 +181,7 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
             loading,
             testID: 'give-programs-retry',
           }}>
-          {programs ? 'Voltrix templates couldn’t be loaded.' : 'Your programs couldn’t be loaded.'}
+          {programs ? t('coach.programs.pick.templatesFailed') : t('coach.programs.give.programsFailed')}
         </Notice>
       ) : null}
       {!programs ? (
@@ -193,7 +198,8 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
                   <ListRow
                     key={p.id}
                     title={p.name}
-                    subtitle={`${weeksLabel(p.weeks)} · ${daysLabelShort(days)}`}
+                    subtitleLines={0}
+                    subtitle={t('coach.programs.length', { weeks: p.weeks, days })}
                     leading={<IconTile icon="layers-outline" />}
                     onPress={() => onPick({ id: p.id, name: p.name, weeks: p.weeks, days })}
                     testID={`give-program-${p.id}`}
@@ -204,23 +210,23 @@ export function ProgramPicker({ onPick }: { onPick: (program: ProgramChoice) => 
             </Group>
           ) : programs.length ? null : (
             <Text variant="callout" tone="secondary">
-              {templates?.length ? 'No programs yet. Start from a Voltrix template below.' : 'No programs yet.'}
+              {t('coach.programs.give.noPrograms', { templates: templates?.length ? 'yes' : 'no' })}
             </Text>
           )}
           {theirs.length ? (
-            <Section title="Voltrix templates">
+            <Section title={t('coach.programs.pick.templates')}>
               <Group style={{ backgroundColor: Colors.tint }}>
-                {theirs.map((t, i) => (
+                {theirs.map((tpl, i) => (
                   <ListRow
-                    key={t.id}
-                    title={t.name}
-                    subtitle={using === t.id ? 'Adding to your programs…' : templateSubtitle(t)}
-                    subtitleLines={2}
+                    key={tpl.id}
+                    title={templateName(tpl)}
+                    subtitle={using === tpl.id ? t('coach.programs.give.addingToPrograms') : templateSubtitle(tpl)}
+                    subtitleLines={0}
                     leading={<IconTile icon="layers-outline" />}
                     onPress={() => {
-                      if (!using) pickTemplate(t);
+                      if (!using) pickTemplate(tpl);
                     }}
-                    testID={`give-program-${t.slug}`}
+                    testID={`give-program-${tpl.slug}`}
                     last={i === theirs.length - 1}
                   />
                 ))}
@@ -279,13 +285,18 @@ export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice)
           {title}
         </Text>
       ) : null}
-      <SearchField value={search} onChangeText={setSearch} placeholder="Search clients" />
+      <SearchField
+        value={search}
+        onChangeText={setSearch}
+        placeholder={t('coach.programs.give.searchClients')}
+        testID="client-search"
+      />
       {failed ? (
         <Notice
           tone="danger"
           onCard
           action={{
-            label: 'Try again',
+            label: t('coach.programs.tryAgain'),
             onPress: () => {
               setLoading(true);
               setAttempt((n) => n + 1);
@@ -293,7 +304,7 @@ export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice)
             loading,
             testID: 'give-clients-retry',
           }}>
-          Your clients couldn’t be loaded.
+          {t('coach.programs.give.clientsFailed')}
         </Notice>
       ) : null}
       {!clients ? (
@@ -304,10 +315,15 @@ export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice)
         <EmptyState
           compact
           icon="people-outline"
-          title="No active clients"
-          message="Clients you add show here."
+          title={t('coach.programs.give.noClients.title')}
+          message={t('coach.programs.give.noClients.message')}
           action={
-            <Button title="Add a client" variant="secondary" size="small" onPress={() => router.push('/clients/new')} />
+            <Button
+              title={t('coach.programs.give.noClients.add')}
+              variant="secondary"
+              size="small"
+              onPress={() => router.push('/clients/new')}
+            />
           }
         />
       ) : (
@@ -318,6 +334,7 @@ export function ClientPicker({ onPick, title }: { onPick: (client: ClientChoice)
               <ListRow
                 key={c.id}
                 title={name}
+                titleLines={0}
                 leading={<Avatar name={name} size={40} />}
                 status={shownStatusOf(c) !== 'joined' ? <AppStatusLabel status={shownStatusOf(c)} short /> : null}
                 onPress={() => onPick(c)}
@@ -405,9 +422,11 @@ function StartForm({
   const thisMonday = mondayOf(today);
   const chipOptions: Record<string, string> = {};
   for (const day of choices) {
-    chipOptions[day] = day === thisMonday ? `This week (${shortDate(fromDayKey(day))})` : shortDate(fromDayKey(day));
+    const monday = fromDayKey(day);
+    chipOptions[day] =
+      day === thisMonday ? t('coach.programs.give.thisWeek', { monday }) : t('coach.programs.give.weekChoice', { monday });
   }
-  chipOptions.pick = 'Pick a week…';
+  chipOptions.pick = t('coach.programs.give.pickWeek');
   const chipValue = picking || !choices.includes(start) ? 'pick' : start;
 
   function choose(value: string | null) {
@@ -431,14 +450,12 @@ function StartForm({
 
   function endingWords() {
     if (!ending) return '';
-    const parts: string[] = [];
-    if (ending.programs.length === 1) parts.push(ending.programs[0].name);
-    else if (ending.programs.length > 1) parts.push(`${ending.programs.length} programs`);
-    if (ending.singles.length === 1) parts.push('1 workout');
-    else if (ending.singles.length > 1) parts.push(`${ending.singles.length} workouts`);
-    const what = parts.join(' and ');
-    const one = ending.programs.length + ending.singles.length === 1;
-    return `${what} ${one ? 'ends' : 'end'} ${shortDate(fromDayKey(cut))}. Ticks and history stay.`;
+    return t('coach.programs.give.ending', {
+      programs: ending.programs.length,
+      program: ending.programs[0]?.name ?? '',
+      workouts: ending.singles.length,
+      cut: fromDayKey(cut),
+    });
   }
 
   async function give() {
@@ -450,9 +467,9 @@ function StartForm({
       haptic.success();
       onClose();
       onGiven?.();
-      toast(`${client.first_name} starts ${program.name} on ${dayMonth(fromDayKey(start))}`, {
+      toast(t('coach.programs.give.started', { name: client.first_name, program: program.name, start: fromDayKey(start) }), {
         action: {
-          label: 'View',
+          label: t('coach.programs.view'),
           onPress: () => router.push({ pathname: '/clients/[id]', params: { id: client.id, tab: 'plan' } }),
         },
       });
@@ -468,11 +485,12 @@ function StartForm({
       <Group style={{ backgroundColor: Colors.tint }}>
         <ListRow
           title={program.name}
-          subtitle={`${weeksLabel(program.weeks)} · ${daysLabelShort(program.days)}`}
+          subtitleLines={0}
+          subtitle={t('coach.programs.length', { weeks: program.weeks, days: program.days })}
           leading={<IconTile icon="layers-outline" />}
           chevron={!!onChangeProgram}
           onPress={onChangeProgram}
-          accessibilityLabel={onChangeProgram ? `${program.name}. Choose another program` : undefined}
+          accessibilityLabel={onChangeProgram ? t('coach.programs.give.otherProgram', { program: program.name }) : undefined}
           compact
         />
         <ListRow
@@ -480,7 +498,7 @@ function StartForm({
           leading={<Avatar name={fullName(client)} size={40} />}
           chevron={!!onChangeClient}
           onPress={onChangeClient}
-          accessibilityLabel={onChangeClient ? `${fullName(client)}. Choose another client` : undefined}
+          accessibilityLabel={onChangeClient ? t('coach.programs.give.otherClient', { name: fullName(client) }) : undefined}
           compact
           last
         />
@@ -488,16 +506,16 @@ function StartForm({
 
       <View style={{ gap: Spacing.tight }}>
         <Text variant="label" tone="secondary" accessibilityRole="header">
-          Starts
+          {t('coach.programs.give.starts')}
         </Text>
         <Chips options={chipOptions} value={chipValue} onChange={choose} wrap testIDPrefix="give-start-" />
         {chipValue === 'pick' ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.two }}>
-            <IconButton icon="remove" label="A week earlier" onPress={() => step(-1)} disabled={start <= choices[0]} />
+            <IconButton icon="remove" label={t('coach.programs.give.weekEarlier')} onPress={() => step(-1)} disabled={start <= choices[0]} />
             <Text variant="callout" style={[Tabular, { flex: 1, textAlign: 'center' }]}>
-              Week of {shortDate(fromDayKey(start))}
+              {t('coach.programs.give.weekOf', { monday: fromDayKey(start) })}
             </Text>
-            <IconButton icon="add" label="A week later" onPress={() => step(1)} disabled={start >= last} />
+            <IconButton icon="add" label={t('coach.programs.give.weekLater')} onPress={() => step(1)} disabled={start >= last} />
           </View>
         ) : null}
       </View>
@@ -508,7 +526,7 @@ function StartForm({
             tone="danger"
             onCard
             action={{
-              label: 'Try again',
+              label: t('coach.programs.tryAgain'),
               onPress: () => {
                 setLoading(true);
                 setAttempt((n) => n + 1);
@@ -516,14 +534,14 @@ function StartForm({
               loading,
               testID: 'give-current-retry',
             }}>
-            {`${client.first_name}’s plan couldn’t be loaded.`}
+            {t('coach.programs.give.planFailed', { name: client.first_name })}
           </Notice>
         ) : (
           // What ends shows as a line of text with its switch: one line stands in for it.
           <View
-            testID="give-current-loading"
+            testID="loading"
             accessible
-            accessibilityLabel="Loading"
+            accessibilityLabel={t('coach.programs.give.loading')}
             style={{ minHeight: 30, justifyContent: 'center' }}>
             <Skeleton width="60%" height={14} radius={7} />
           </View>
@@ -535,30 +553,37 @@ function StartForm({
             accessible={false}
             style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.tight }}>
             <Text variant="rowTitle" style={{ flex: 1 }}>
-              End {client.first_name}’s current plan
+              {t('coach.programs.give.endCurrent', { name: client.first_name })}
             </Text>
             <Toggle
               value={endCurrent}
               onValueChange={setEndCurrent}
-              accessibilityLabel={`End ${client.first_name}’s current plan`}
+              accessibilityLabel={t('coach.programs.give.endCurrent', { name: client.first_name })}
               testID="give-end-current"
             />
           </Pressable>
           <Text variant="footnote" tone="secondary">
-            {endCurrent ? endingWords() : 'What’s on the plan now keeps running alongside this program.'}
+            {endCurrent ? endingWords() : t('coach.programs.give.keepRunning')}
           </Text>
         </View>
       ) : null}
 
       <View style={{ gap: Spacing.two }}>
         <Text variant="callout" style={Tabular}>
-          {weeksLabel(program.weeks)} · {shortDate(fromDayKey(start))} to {shortDate(fromDayKey(end))} ·{' '}
-          {daysLabelShort(program.days)}
+          {t('coach.programs.give.summary', {
+            weeks: program.weeks,
+            start: fromDayKey(start),
+            end: fromDayKey(end),
+            days: program.days,
+          })}
         </Text>
         {alongside.map((a) => (
           <Text key={a.id} variant="footnote" tone="secondary">
-            {a.name} from {shortDate(fromDayKey(a.starts_on))} stays on {client.first_name}’s plan and runs alongside
-            this one. Take it off on their Plan tab if this replaces it.
+            {t('coach.programs.give.alongside', {
+              program: a.name,
+              start: fromDayKey(a.starts_on),
+              name: client.first_name,
+            })}
           </Text>
         ))}
       </View>
@@ -566,7 +591,7 @@ function StartForm({
       <View style={{ gap: Spacing.tight }}>
         <ErrorText>{error}</ErrorText>
         <Button
-          title={`Give to ${client.first_name}`}
+          title={t('coach.programs.give.confirm', { name: client.first_name })}
           onPress={give}
           loading={busy}
           disabled={!running}

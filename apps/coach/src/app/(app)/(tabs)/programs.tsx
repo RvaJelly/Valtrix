@@ -23,30 +23,56 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { daysPerWeek } from '@/lib/plan-dates';
-import { daysLabelShort, duplicateWorkout, weeksLabel } from '@/lib/programs';
+import { duplicateWorkout } from '@/lib/programs';
 import { readFailed } from '@/lib/rpc';
 import { addFailure } from '@/lib/save-error';
 import { useTabFresh } from '@/lib/screen-fresh';
 import { dayKey } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
-import { templateSubtitle, type Template } from '@/lib/templates';
+import { templateName, templateSubtitle, type Template } from '@/lib/templates';
 import { removeUnusedVideos } from '@/lib/workout-videos';
 import { libraryOnly, workoutSummary, type WorkoutExercise } from '@/lib/workouts';
 
 type Tab = 'programs' | 'workouts' | 'templates';
 const TABS: { value: Tab; label: string }[] = [
-  { value: 'programs', label: 'Programs' },
-  { value: 'workouts', label: 'Workouts' },
-  { value: 'templates', label: 'Templates' },
+  {
+    value: 'programs',
+    get label() {
+      return t('coach.programs.tab.segment.programs');
+    },
+  },
+  {
+    value: 'workouts',
+    get label() {
+      return t('coach.programs.tab.segment.workouts');
+    },
+  },
+  {
+    value: 'templates',
+    get label() {
+      return t('coach.programs.tab.segment.templates');
+    },
+  },
 ];
 const TAB_KEY = 'voltrix-coach:programs-tab';
 
 type Filter = 'program' | 'workout' | 'home';
-const FILTERS: Record<Filter, string> = { program: 'Programs', workout: 'Workouts', home: 'At home' };
+const FILTERS: Record<Filter, string> = {
+  get program() {
+    return t('coach.programs.tab.filter.programs');
+  },
+  get workout() {
+    return t('coach.programs.tab.filter.workouts');
+  },
+  get home() {
+    return t('coach.programs.tab.filter.home');
+  },
+};
 
 type ProgramRow = {
   id: string;
@@ -188,8 +214,8 @@ export default function Programs() {
     try {
       const id = await duplicateWorkout(w.id);
       haptic.success();
-      toast('Copy made', {
-        action: { label: 'View', onPress: () => router.push({ pathname: '/workouts/[id]', params: { id } }) },
+      toast(t('coach.programs.copied'), {
+        action: { label: t('coach.programs.view'), onPress: () => router.push({ pathname: '/workouts/[id]', params: { id } }) },
       });
       changed();
     } catch (e) {
@@ -200,18 +226,18 @@ export default function Programs() {
 
   async function remove(w: WorkoutRow) {
     const ok = await confirm(
-      `Delete ${w.name}?`,
-      'Clients who have it keep their own copy. This can’t be undone.',
-      'Delete',
+      t('coach.programs.tab.deleteWorkout.title', { name: w.name }),
+      t('coach.programs.tab.deleteWorkout.message'),
+      t('coach.programs.delete'),
     );
     if (!ok) return;
     const { error } = await supabase.from('workouts').delete().eq('id', w.id);
     if (error) {
       haptic.warning();
-      return toast(plainError(error, 'Couldn’t delete it. Try again.'));
+      return toast(plainError(error, t('coach.programs.deleteFailed')));
     }
     await removeUnusedVideos([w.video_path, ...(w.workout_exercises ?? []).map((e) => e.video_path)]);
-    toast(`${w.name} deleted`);
+    toast(t('coach.programs.deleted', { name: w.name }));
     changed();
   }
 
@@ -229,12 +255,12 @@ export default function Programs() {
         }>
         <View style={{ gap: Spacing.gutter }}>
           <PageHeader
-            title="Programs"
+            title={t('coach.programs.tab.title')}
             actions={
               <IconButton
                 variant="tonal"
                 icon="add"
-                label="Add a program or workout"
+                label={t('coach.programs.tab.add')}
                 onPress={() => setAdding(true)}
                 testID="programs-add"
               />
@@ -246,8 +272,8 @@ export default function Programs() {
         {failed ? (
           <Notice
             tone="danger"
-            action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'programs-retry' }}>
-            {data ? 'Couldn’t refresh your programs.' : 'Your programs couldn’t be loaded.'}
+            action={{ label: t('coach.programs.tryAgain'), onPress: retry, loading: retrying, testID: 'programs-retry' }}>
+            {data ? t('coach.programs.tab.refreshFailed') : t('coach.programs.tab.loadFailed')}
           </Notice>
         ) : null}
 
@@ -261,26 +287,24 @@ export default function Programs() {
           data.programs.length ? (
             <View style={{ gap: Spacing.tight }}>
               <Text variant="label" tone="secondary" accessibilityRole="header">
-                Your programs
+                {t('coach.programs.tab.yourPrograms')}
               </Text>
               <Group>
                 {data.programs.map((p, i) => {
                   const days = daysPerWeek(p.program_slots ?? [], p.weeks);
                   const clients = data.onProgram.get(p.id) ?? 0;
-                  const extra = [
-                    clients ? `On ${clients} ${clients === 1 ? 'client' : 'clients'}` : null,
-                    p.template_id ? 'From a Voltrix template' : null,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ');
+                  const template = p.template_id ? 'yes' : 'no';
+                  const extra = t('coach.programs.tab.programExtra', { clients, template }) || null;
                   return (
                     <ListRow
                       key={p.id}
                       title={p.name}
+                      titleLines={0}
+                      subtitleLines={0}
                       subtitle={
                         <View style={{ gap: 2 }}>
                           <Text variant="footnote" tone="secondary">
-                            {weeksLabel(p.weeks)} · {daysLabelShort(days)}
+                            {t('coach.programs.length', { weeks: p.weeks, days })}
                           </Text>
                           {extra ? (
                             <Text variant="footnote" tone="tertiary">
@@ -291,7 +315,13 @@ export default function Programs() {
                       }
                       leading={<IconTile icon="layers-outline" />}
                       onPress={() => router.push({ pathname: '/programs/[id]', params: { id: p.id } })}
-                      accessibilityLabel={`${p.name}, ${weeksLabel(p.weeks)}, ${daysLabelShort(days)}${extra ? `, ${extra}` : ''}`}
+                      accessibilityLabel={t('coach.programs.tab.programSpoken', {
+                        name: p.name,
+                        weeks: p.weeks,
+                        days,
+                        clients,
+                        template,
+                      })}
                       testID={`program-row-${p.id}`}
                       last={i === data.programs.length - 1}
                     />
@@ -302,17 +332,19 @@ export default function Programs() {
           ) : (
             <EmptyState
               icon="layers-outline"
-              title="No programs yet"
-              message="Put weeks of workouts together once and give them to any client."
-              action={<Button title="Browse Voltrix templates" onPress={() => choose('templates')} />}
+              title={t('coach.programs.tab.noPrograms.title')}
+              message={t('coach.programs.tab.noPrograms.message')}
+              action={<Button title={t('coach.programs.tab.noPrograms.browse')} onPress={() => choose('templates')} />}
             />
           )
         ) : tab === 'workouts' ? (
           <View style={{ gap: Spacing.section }}>
             <Group>
               <ListRow
-                title="Exercise library"
-                subtitle="Browse exercises and add your own"
+                title={t('coach.programs.tab.library.title')}
+                titleLines={0}
+                subtitle={t('coach.programs.tab.library.subtitle')}
+                subtitleLines={0}
                 leading={<IconTile icon="library-outline" />}
                 onPress={() => router.push('/exercises')}
                 last
@@ -321,13 +353,15 @@ export default function Programs() {
             {data.workouts.length ? (
               <View style={{ gap: Spacing.tight }}>
                 <Text variant="label" tone="secondary" accessibilityRole="header">
-                  Your workouts
+                  {t('coach.programs.tab.yourWorkouts')}
                 </Text>
                 <Group>
                   {data.workouts.map((w, i) => (
                     <View key={w.id}>
                       <ListRow
                         title={w.name}
+                        titleLines={0}
+                        subtitleLines={0}
                         subtitle={workoutSummary(w.workout_exercises ?? [])}
                         leading={<IconTile icon="barbell-outline" />}
                         trailing={<View style={styles.room} />}
@@ -339,8 +373,9 @@ export default function Programs() {
                         <IconButton
                           icon="ellipsis-horizontal"
                           tone="secondary"
-                          label={`More for ${w.name}`}
+                          label={t('coach.programs.moreFor', { name: w.name })}
                           onPress={() => setMenu(w)}
+                          testID={`workout-more-${w.id}`}
                         />
                       </View>
                     </View>
@@ -350,26 +385,32 @@ export default function Programs() {
             ) : (
               <EmptyState
                 icon="barbell-outline"
-                title="No workouts yet"
-                message="Build a workout from the exercise library, or start from a Voltrix template."
-                action={<Button title="Build a workout" onPress={() => router.push('/workouts/new')} />}
+                title={t('coach.programs.tab.noWorkouts.title')}
+                message={t('coach.programs.tab.noWorkouts.message')}
+                action={<Button title={t('coach.programs.tab.noWorkouts.build')} onPress={() => router.push('/workouts/new')} />}
               />
             )}
           </View>
         ) : (
           <View style={{ gap: Spacing.tight }}>
-            <Chips options={FILTERS} value={filter} onChange={setFilter} all="All" />
+            <Chips
+              options={FILTERS}
+              value={filter}
+              onChange={setFilter}
+              all={t('coach.programs.tab.filter.all')}
+              testIDPrefix="templates-filter-"
+            />
             {templates.length ? (
               <Group>
-                {templates.map((t, i) => (
+                {templates.map((tpl, i) => (
                   <ListRow
-                    key={t.id}
-                    title={t.name}
-                    subtitle={templateSubtitle(t)}
-                    subtitleLines={2}
-                    leading={<IconTile icon={t.kind === 'program' ? 'layers-outline' : 'barbell-outline'} />}
-                    onPress={() => router.push({ pathname: '/templates/[slug]', params: { slug: t.slug } })}
-                    testID={`template-row-${t.slug}`}
+                    key={tpl.id}
+                    title={templateName(tpl)}
+                    subtitle={templateSubtitle(tpl)}
+                    subtitleLines={0}
+                    leading={<IconTile icon={tpl.kind === 'program' ? 'layers-outline' : 'barbell-outline'} />}
+                    onPress={() => router.push({ pathname: '/templates/[slug]', params: { slug: tpl.slug } })}
+                    testID={`template-row-${tpl.slug}`}
                     last={i === templates.length - 1}
                   />
                 ))}
@@ -378,19 +419,21 @@ export default function Programs() {
               <EmptyState
                 compact
                 icon="albums-outline"
-                title="No templates here"
-                message="Voltrix templates show here once they’re ready."
+                title={t('coach.programs.tab.noTemplates.title')}
+                message={t('coach.programs.tab.noTemplates.message')}
               />
             )}
           </View>
         )}
       </ScrollView>
 
-      <Sheet visible={adding} onClose={() => setAdding(false)} title="Add">
+      <Sheet visible={adding} onClose={() => setAdding(false)} title={t('coach.programs.tab.addSheet.title')}>
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
-            title="New program"
-            subtitle="Weeks of workouts on set days"
+            title={t('coach.programs.tab.addSheet.program')}
+            titleLines={0}
+            subtitle={t('coach.programs.tab.addSheet.programSubtitle')}
+            subtitleLines={0}
             leading={<IconTile icon="layers-outline" />}
             onPress={() => {
               setAdding(false);
@@ -398,8 +441,10 @@ export default function Programs() {
             }}
           />
           <ListRow
-            title="New workout"
-            subtitle="Exercises from the library"
+            title={t('coach.programs.tab.addSheet.workout')}
+            titleLines={0}
+            subtitle={t('coach.programs.tab.addSheet.workoutSubtitle')}
+            subtitleLines={0}
             leading={<IconTile icon="barbell-outline" />}
             onPress={() => {
               setAdding(false);
@@ -407,8 +452,10 @@ export default function Programs() {
             }}
           />
           <ListRow
-            title="From a Voltrix template"
-            subtitle="Ready-made programs and workouts"
+            title={t('coach.programs.tab.addSheet.template')}
+            titleLines={0}
+            subtitle={t('coach.programs.tab.addSheet.templateSubtitle')}
+            subtitleLines={0}
             leading={<IconTile icon="albums-outline" />}
             onPress={() => {
               setAdding(false);
@@ -431,25 +478,32 @@ export default function Programs() {
         {shownMenu ? (
           <Group style={{ backgroundColor: Colors.tint }}>
             <ListRow
-              title="Give to a client"
-              subtitle="They get their own copy to change"
+              title={t('coach.programs.giveToClient')}
+              titleLines={0}
+              subtitle={t('coach.programs.giveToClientSubtitle')}
+              subtitleLines={0}
               leading={<IconTile icon="person-add-outline" />}
+              testID="workout-menu-give"
               onPress={() => {
                 const w = shownMenu;
                 fromMenu(() => setGiving({ id: w.id, name: w.name }));
               }}
             />
             <ListRow
-              title="Duplicate"
+              title={t('coach.programs.duplicate')}
+              titleLines={0}
               leading={<IconTile icon="copy-outline" />}
               chevron={false}
+              testID="workout-menu-duplicate"
               onPress={() => duplicate(shownMenu)}
             />
             <ListRow
-              title="Delete"
+              title={t('coach.programs.delete')}
+              titleLines={0}
               titleTone="danger"
               leading={<IconTile icon="trash-outline" color={Colors.danger} />}
               chevron={false}
+              testID="workout-menu-delete"
               onPress={() => {
                 const w = shownMenu;
                 fromMenu(() => remove(w));

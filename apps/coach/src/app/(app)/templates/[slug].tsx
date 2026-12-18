@@ -13,7 +13,6 @@ import {
   IconTile,
   ListRow,
   Notice,
-  PageHeader,
   Section,
   Skeleton,
   SkeletonRows,
@@ -22,17 +21,19 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, fontOf, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
+import { templateExerciseName, type TemplateWorkoutTexts } from '@/lib/content';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { useGoBack } from '@/lib/nav';
 import { weekRanges } from '@/lib/plan-dates';
-import { daysLabel } from '@/lib/plans';
-import { rangeLabel } from '@/lib/programs';
+import { daysArgs, rangeLabel } from '@/lib/programs';
 import { addFailure } from '@/lib/save-error';
 import {
   exerciseLine,
-  LEVELS,
+  levelCode,
   loadTemplate,
+  shownTexts,
   startFromTemplate,
   type Template,
   type TemplateSlot,
@@ -68,9 +69,9 @@ export default function TemplatePreview() {
   const load = useCallback(
     () =>
       loadTemplate(slug).then(
-        (t) => {
+        (tpl) => {
           setFailed(false);
-          if (t) setTemplate(t);
+          if (tpl) setTemplate(tpl);
           else setMissing(true);
         },
         () => setFailed(true),
@@ -88,31 +89,32 @@ export default function TemplatePreview() {
     setRetrying(false);
   }
 
-  async function makeProgram(t: Template): Promise<ProgramChoice | null> {
+  async function makeProgram(tpl: Template): Promise<ProgramChoice | null> {
     if (made) return made;
-    const id = await startFromTemplate(t.id);
-    const program = { id, name: t.name, weeks: t.weeks, days: t.days_per_week };
+    const id = await startFromTemplate(tpl);
+    // use_voltrix_template_v2 names the program as the template is named in the app's language.
+    const program = { id, name: shownTexts(tpl)?.name ?? tpl.name, weeks: tpl.weeks, days: tpl.days_per_week };
     setMade(program);
     return program;
   }
 
-  async function use(t: Template) {
+  async function use(tpl: Template) {
     setBusy('use');
     setError(null);
     try {
-      if (t.kind === 'workout') {
-        const id = await startFromTemplate(t.id);
+      if (tpl.kind === 'workout') {
+        const id = await startFromTemplate(tpl);
         haptic.success();
         router.replace({ pathname: '/workouts/[id]', params: { id } });
-        toast('Added to your workouts');
+        toast(t('coach.programs.template.addedWorkout'));
         return;
       }
       const fresh = !made;
-      const program = await makeProgram(t);
+      const program = await makeProgram(tpl);
       if (!program) return;
       if (fresh) haptic.success();
       router.replace({ pathname: '/programs/[id]', params: { id: program.id } });
-      toast('Added to your programs. Make it your own.');
+      toast(t('coach.programs.template.addedProgram'));
     } catch (e) {
       haptic.warning();
       setError(await addFailure(e));
@@ -121,12 +123,12 @@ export default function TemplatePreview() {
     }
   }
 
-  async function give(t: Template) {
+  async function give(tpl: Template) {
     setBusy('give');
     setError(null);
     try {
       const fresh = !made;
-      await makeProgram(t);
+      await makeProgram(tpl);
       if (fresh) haptic.success();
       given.current = false;
       setGiving(true);
@@ -142,8 +144,8 @@ export default function TemplatePreview() {
     // Closed without giving: the program is still the trainer's now.
     if (!given.current && made) {
       const id = made.id;
-      toast('Added to your programs', {
-        action: { label: 'View', onPress: () => router.push({ pathname: '/programs/[id]', params: { id } }) },
+      toast(t('coach.programs.template.addedProgramShort'), {
+        action: { label: t('coach.programs.view'), onPress: () => router.push({ pathname: '/programs/[id]', params: { id } }) },
       });
     }
   }
@@ -156,11 +158,11 @@ export default function TemplatePreview() {
     return (
       <EmptyState
         icon="albums-outline"
-        title="Template not found"
-        message="It may no longer be offered."
+        title={t('coach.programs.template.missing.title')}
+        message={t('coach.programs.template.missing.message')}
         action={
           <Button
-            title="Back to templates"
+            title={t('coach.programs.template.missing.back')}
             variant="secondary"
             onPress={() => goBack({ pathname: '/programs', params: { tab: 'templates' } })}
           />
@@ -172,10 +174,10 @@ export default function TemplatePreview() {
   if (!template) {
     return (
       <View style={styles.content}>
-        <Stack.Screen options={{ title: 'Voltrix template', headerTitle: '' }} />
+        <Stack.Screen options={{ title: t('coach.programs.template.headerTitle'), headerTitle: '' }} />
         {failed ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            The template couldn’t be loaded.
+          <Notice tone="danger" action={{ label: t('coach.programs.tryAgain'), onPress: retry, loading: retrying }}>
+            {t('coach.programs.template.loadFailed')}
           </Notice>
         ) : showSkeleton ? (
           <>
@@ -194,33 +196,50 @@ export default function TemplatePreview() {
     );
   }
 
-  const t = template;
-  const schedule = t.body.schedule ?? [];
-  const workouts = new Map((t.body.workouts ?? []).map((w) => [w.key, w]));
-  const program = t.kind === 'program';
-  const exercises = t.body.workouts?.[0]?.exercises ?? [];
+  const tpl = template;
+  // The template's words in the app's language (content.templates.<slug>.*), the workouts and their exercises by
+  // position; a template this build does not know shows the English the database sent.
+  const texts = shownTexts(tpl);
+  const schedule = tpl.body.schedule ?? [];
+  const workouts = new Map((tpl.body.workouts ?? []).map((w, i) => [w.key, { workout: w, texts: texts?.workouts[i] }]));
+  const program = tpl.kind === 'program';
+  const exercises = tpl.body.workouts?.[0]?.exercises ?? [];
+  const firstTexts = texts?.workouts[0];
   // How long its workouts take, worked out the way the program page and workout editor do, so the
   // numbers agree once the trainer has their copy: "45", or "35–55" when they differ.
-  const minutes = (t.body.workouts ?? []).map((w) =>
+  const minutes = (tpl.body.workouts ?? []).map((w) =>
     workoutMinutes(w.exercises.map((e) => ({ sets: e.sets, rest_seconds: e.rest ?? null }))),
   );
-  const fewest = minutes.length ? Math.min(...minutes) : t.minutes;
-  const most = minutes.length ? Math.max(...minutes) : t.minutes;
+  const fewest = minutes.length ? Math.min(...minutes) : tpl.minutes;
+  const most = minutes.length ? Math.max(...minutes) : tpl.minutes;
   const length = {
-    value: fewest === most ? `${fewest}` : `${fewest}–${most}`,
-    label: 'Minutes',
-    spoken: fewest === most ? `About ${fewest} minutes a workout` : `About ${fewest} to ${most} minutes a workout`,
+    value: fewest === most ? fewest : t('coach.programs.template.minutesRange', { from: fewest, to: most }),
+    label: t('coach.programs.template.stat.minutes'),
+    spoken:
+      fewest === most
+        ? t('coach.programs.template.minutesSpoken', { minutes: fewest })
+        : t('coach.programs.template.minutesRangeSpoken', { from: fewest, to: most }),
   };
-  const ranges = weekRanges(schedule.map(spanOf), t.weeks);
+  const ranges = weekRanges(schedule.map(spanOf), tpl.weeks);
 
-  const workoutRows = (list: { key: string; workout: TemplateWorkout; line: string; note?: string | null }[]) => (
+  const workoutRows = (
+    list: {
+      key: string;
+      workout: TemplateWorkout;
+      texts?: TemplateWorkoutTexts;
+      line: string;
+      note?: string | null;
+    }[],
+  ) => (
     <Group>
       {list.map((row, i) => {
         const shown = open.includes(row.key);
         return (
           <View key={row.key}>
             <ListRow
-              title={row.workout.name}
+              title={row.texts?.name ?? row.workout.name}
+              titleLines={0}
+              subtitleLines={0}
               subtitle={
                 <View style={{ gap: 2 }}>
                   <Text variant="footnote" tone="secondary" style={Tabular}>
@@ -238,10 +257,13 @@ export default function TemplatePreview() {
               trailing={<Ionicons name={shown ? 'chevron-up' : 'chevron-down'} size={16} color={Colors.textTertiary} />}
               onPress={() => toggle(row.key)}
               accessibilityState={{ expanded: shown }}
-              accessibilityHint={shown ? 'Hides the exercises' : 'Shows the exercises'}
+              accessibilityHint={
+                shown ? t('coach.programs.template.hideExercises') : t('coach.programs.template.showExercises')
+              }
               last={shown || i === list.length - 1}
+              testID={`template-workout-${row.key}`}
             />
-            {shown ? <ExerciseList workout={row.workout} last={i === list.length - 1} /> : null}
+            {shown ? <ExerciseList workout={row.workout} texts={row.texts} last={i === list.length - 1} /> : null}
           </View>
         );
       })}
@@ -250,23 +272,38 @@ export default function TemplatePreview() {
 
   return (
     <View style={styles.screen}>
-      <Stack.Screen options={{ title: t.name, headerTitle: '' }} />
+      <Stack.Screen options={{ title: texts?.name ?? tpl.name, headerTitle: '' }} />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={{ gap: Spacing.tight }}>
-          <PageHeader eyebrow={`Voltrix template · ${LEVELS[t.level]}`} title={t.name} />
+          {/* PageHeader's eyebrow and title, drawn here so that both wrap: the eyebrow carries the level, which some
+              languages make too long for one line, and a template's name is a translation too. */}
+          <View style={{ gap: Spacing.one }}>
+            <View style={styles.eyebrow}>
+              <Text variant="label" tone="secondary" style={{ flex: 1 }}>
+                {t('coach.programs.template.eyebrow', { level: levelCode(tpl.level) })}
+              </Text>
+            </View>
+            <Text variant="largeTitle" accessibilityRole="header">
+              {texts?.name ?? tpl.name}
+            </Text>
+          </View>
           <Text variant="callout" tone="secondary">
-            {t.summary}
+            {texts?.summary ?? tpl.summary}
           </Text>
         </View>
         <StatStrip
           items={
             program
-              ? [{ value: t.weeks, label: 'Weeks' }, { value: t.days_per_week, label: 'Days a week' }, length]
+              ? [
+                  { value: tpl.weeks, label: t('coach.programs.template.stat.weeks') },
+                  { value: tpl.days_per_week, label: t('coach.programs.template.stat.days') },
+                  length,
+                ]
               : [
-                  { value: exercises.length, label: 'Exercises' },
+                  { value: exercises.length, label: t('coach.programs.template.stat.exercises') },
                   length,
                   // The level is in the eyebrow; a word this size doesn't fit a third of a phone.
-                  { value: exercises.reduce((n, e) => n + e.sets, 0), label: 'Sets' },
+                  { value: exercises.reduce((n, e) => n + e.sets, 0), label: t('coach.programs.template.stat.sets') },
                 ]
           }
         />
@@ -277,14 +314,17 @@ export default function TemplatePreview() {
               .map((s, i) => ({ s, i }))
               .filter(({ s }) => {
                 const span = spanOf(s);
-                return span.week_from === range[0] && Math.min(span.week_to ?? t.weeks, t.weeks) === range[1];
+                return span.week_from === range[0] && Math.min(span.week_to ?? tpl.weeks, tpl.weeks) === range[1];
               })
               .flatMap(({ s, i }) => {
-                const workout = workouts.get(s.workout);
-                if (!workout) return [];
-                const count = workout.exercises.length;
-                const line = `${daysLabel(s.weekdays)} · ${count === 1 ? '1 exercise' : `${count} exercises`}`;
-                return [{ key: `${range.join('-')}-${i}`, workout, line, note: s.note }];
+                const found = workouts.get(s.workout);
+                if (!found) return [];
+                const { workout } = found;
+                const line = t('coach.programs.template.workoutLine', {
+                  ...daysArgs(s.weekdays),
+                  count: workout.exercises.length,
+                });
+                return [{ key: `${range.join('-')}-${i}`, workout, texts: found.texts, line, note: s.note }];
               });
             return (
               <Section key={range.join('-')} title={rangeLabel(range)}>
@@ -293,33 +333,39 @@ export default function TemplatePreview() {
             );
           })
         ) : (
-          <Section title="Exercises">
+          <Section title={t('coach.programs.template.exercises')}>
             <Group>
               {exercises.map((e, i) => (
-                <ExerciseRow key={`${e.name}-${i}`} exercise={e} last={i === exercises.length - 1} />
+                <ExerciseRow
+                  key={`${e.name}-${i}`}
+                  exercise={e}
+                  reps={firstTexts?.exercises?.[i]?.reps}
+                  notes={firstTexts?.exercises?.[i]?.notes ?? e.notes}
+                  last={i === exercises.length - 1}
+                />
               ))}
             </Group>
           </Section>
         )}
         <Text variant="footnote" tone="tertiary">
-          Using a template makes your own copy. Change anything, and nothing changes for anyone else.
+          {t('coach.programs.template.ownCopy')}
         </Text>
       </ScrollView>
 
       <StickyFooter>
         <ErrorText>{error}</ErrorText>
         <Button
-          title={program ? 'Use this template' : 'Add to your workouts'}
-          onPress={() => use(t)}
+          title={program ? t('coach.programs.template.use') : t('coach.programs.template.addWorkout')}
+          onPress={() => use(tpl)}
           loading={busy === 'use'}
           disabled={busy === 'give'}
           testID="template-use"
         />
         {program ? (
           <Button
-            title="Give to a client"
+            title={t('coach.programs.template.give')}
             variant="secondary"
-            onPress={() => give(t)}
+            onPress={() => give(tpl)}
             loading={busy === 'give'}
             disabled={busy === 'use'}
             testID="template-give"
@@ -339,55 +385,75 @@ export default function TemplatePreview() {
   );
 }
 
-function ExerciseList({ workout, last }: { workout: TemplateWorkout; last: boolean }) {
+// A template workout's exercises: names from the library in the app's language (templateExerciseName), and the
+// notes and worded reps from the template's texts, by position.
+function ExerciseList({
+  workout,
+  texts,
+  last,
+}: {
+  workout: TemplateWorkout;
+  texts?: TemplateWorkoutTexts;
+  last: boolean;
+}) {
+  const notes = texts?.notes ?? workout.notes;
   return (
     <View style={[styles.exercises, !last && styles.exercisesLine]}>
-      {workout.notes ? (
+      {notes ? (
         <Text variant="footnote" tone="secondary">
-          {workout.notes}
+          {notes}
         </Text>
       ) : null}
-      {workout.exercises.map((e, i) => (
-        <View key={`${e.name}-${i}`} style={styles.exercise}>
-          <Text variant="footnote" tone="tertiary" style={[Tabular, styles.number]}>
-            {String(i + 1).padStart(2, '0')}
-          </Text>
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text variant="callout">{e.name}</Text>
-            <Text variant="footnote" tone="secondary" style={Tabular}>
-              {exerciseLine(e)}
+      {workout.exercises.map((e, i) => {
+        const words = texts?.exercises?.[i];
+        const note = words?.notes ?? e.notes;
+        return (
+          <View key={`${e.name}-${i}`} style={styles.exercise}>
+            <Text variant="footnote" tone="tertiary" style={[Tabular, styles.number]}>
+              {fmt().digits(String(i + 1).padStart(2, '0'))}
             </Text>
-            {e.notes ? (
-              <Text variant="footnote" tone="tertiary">
-                {e.notes}
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text variant="callout">{templateExerciseName(e.name)}</Text>
+              <Text variant="footnote" tone="secondary" style={Tabular}>
+                {exerciseLine(e, words?.reps)}
               </Text>
-            ) : null}
+              {note ? (
+                <Text variant="footnote" tone="tertiary">
+                  {note}
+                </Text>
+              ) : null}
+            </View>
           </View>
-        </View>
-      ))}
+        );
+      })}
     </View>
   );
 }
 
 function ExerciseRow({
   exercise,
+  reps,
+  notes,
   last,
 }: {
   exercise: Template['body']['workouts'][number]['exercises'][number];
+  reps?: string;
+  notes?: string | null;
   last: boolean;
 }) {
   return (
     <ListRow
-      title={exercise.name}
-      titleLines={2}
+      title={templateExerciseName(exercise.name)}
+      titleLines={0}
+      subtitleLines={0}
       subtitle={
         <View style={{ gap: 2 }}>
           <Text variant="footnote" tone="secondary" style={Tabular}>
-            {exerciseLine(exercise)}
+            {exerciseLine(exercise, reps)}
           </Text>
-          {exercise.notes ? (
+          {notes ? (
             <Text variant="footnote" tone="tertiary">
-              {exercise.notes}
+              {notes}
             </Text>
           ) : null}
         </View>
@@ -410,6 +476,13 @@ const styles = themed(() => ({
     paddingTop: Spacing.three,
     paddingBottom: Spacing.hero,
     gap: Spacing.section,
+  },
+  // As PageHeader's eyebrow line (components/ui.tsx).
+  eyebrow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    minHeight: 32,
   },
   // Lined up with the row's title: the row's inset, the 36 tile and its gap.
   exercises: {

@@ -520,5 +520,95 @@
     "after": "",
     "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the Mark paid sheet sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 811 at 1280 px pixels and was the same when rerun alone (at every width). The words, dialogs and tree are the same.",
     "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-owed-mark",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the Mark paid sheet sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 811 at 1280 px pixels and was the same when rerun alone (at every width). The words, dialogs and tree are the same. Listed with the states that open the same sheet, which can do the same (the second english --base run, 12:09, had money-owed-mark-failed differ by 811 pixels at 1280 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-owed-mark-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the Mark paid sheet sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 811 at 1280 px pixels and was the same when rerun alone (at every width). The words, dialogs and tree are the same. Listed with the states that open the same sheet, which can do the same (the second english --base run, 12:09, had money-owed-mark-failed differ by 811 pixels at 1280 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the Mark paid sheet sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 811 at 1280 px pixels and was the same when rerun alone (at every width). The words, dialogs and tree are the same. Listed with the states that open the same sheet, which can do the same (the second english --base run, 12:09, had money-owed-mark-failed differ by 811 pixels at 1280 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid-dollars",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the Mark paid sheet sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 811 at 1280 px pixels and was the same when rerun alone (at every width). The words, dialogs and tree are the same. Listed with the states that open the same sheet, which can do the same (the second english --base run, 12:09, had money-owed-mark-failed differ by 811 pixels at 1280 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid-done",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the Mark paid sheet sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 811 at 1280 px pixels and was the same when rerun alone (at every width). The words, dialogs and tree are the same. Listed with the states that open the same sheet, which can do the same (the second english --base run, 12:09, had money-owed-mark-failed differ by 811 pixels at 1280 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid-items-done",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the Mark paid sheet sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 811 at 1280 px pixels and was the same when rerun alone (at every width). The words, dialogs and tree are the same. Listed with the states that open the same sheet, which can do the same (the second english --base run, 12:09, had money-owed-mark-failed differ by 811 pixels at 1280 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid-mine",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the Mark paid sheet sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 811 at 1280 px pixels and was the same when rerun alone (at every width). The words, dialogs and tree are the same. Listed with the states that open the same sheet, which can do the same (the second english --base run, 12:09, had money-owed-mark-failed differ by 811 pixels at 1280 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid-pack",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the Mark paid sheet sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 811 at 1280 px pixels and was the same when rerun alone (at every width). The words, dialogs and tree are the same. Listed with the states that open the same sheet, which can do the same (the second english --base run, 12:09, had money-owed-mark-failed differ by 811 pixels at 1280 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "money-mark-paid-way",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the Mark paid sheet sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 811 at 1280 px pixels and was the same when rerun alone (at every width). The words, dialogs and tree are the same. Listed with the states that open the same sheet, which can do the same (the second english --base run, 12:09, had money-owed-mark-failed differ by 811 pixels at 1280 px).",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-booking-preview",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2a’s (the app’s code for this screen is the same on both builds): the preview sheet of Online booking (What clients see) sits at a fractional position, so two openings of the same build can draw its chips’ letters a fraction of a pixel apart, as the sell-pack sheet does (TRAINS Train 2, “Train 4 (FX-a)”). In M2a’s english --base run it differed by 174 at 390 and 1280 px pixels and was the same when rerun alone (at 360 and 1280 px; at 390 px it differed again by 174 pixels). The words, dialogs and tree are the same. Listed with the other state that opens the same sheet.",
+    "kind": "pixels"
   }
 ]

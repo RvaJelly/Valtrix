@@ -582,7 +582,7 @@ const CURRENCIES = ['ZAR', 'NAD', 'BWP', 'USD', 'GBP', 'EUR', 'AUD', 'NZD', 'CAD
 const UNITS = {
   kilogram: 'mass-kilogram', pound: 'mass-pound', centimeter: 'length-centimeter', inch: 'length-inch',
   milliliter: 'volume-milliliter', 'fluid-ounce': 'volume-fluid-ounce', gram: 'mass-gram',
-  kilocalorie: 'energy-kilocalorie', kilometer: 'length-kilometer', mile: 'length-mile', hour: 'duration-hour',
+  kilocalorie: 'energy-kilocalorie', kilometer: 'length-kilometer', mile: 'length-mile', day: 'duration-day', hour: 'duration-hour',
   minute: 'duration-minute', second: 'duration-second', liter: 'volume-liter',
 };
 const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -994,8 +994,11 @@ function layerFor(full, layers) {
   };
   const paths = [...new Set([...Object.keys(full), ...layers.flatMap((l) => Object.keys(l))])];
   paths.sort((a, b) => depthOf(a) - depthOf(b) || (a < b ? -1 : a > b ? 1 : 0));
+  // A field the full record leaves out reads as its fallback there ("one" as "other"): the layer must read the same,
+  // not the nearer layer's own form of it.
+  const own = (q) => (q in full ? full[q] : undefined);
   for (const p of paths) {
-    const want = full[p] ?? null;
+    const want = p in full ? full[p] ?? null : readThrough(own, p);
     if (readThrough(get, p) !== want) out[p] = want;
   }
   return out;

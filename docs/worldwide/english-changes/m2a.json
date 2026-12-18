@@ -97,5 +97,329 @@
     "after": "",
     "why": "New state (rule 9, C7): the picked file is not an image the browser can open, so the new story/post page shows “Could not open that. Try another one.” The app is the same as the base; nothing in the English changes.",
     "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-12-hour",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "Mark paid\n\nBooked by\n⁨Sipho⁩, in Voltrix · just now\n",
+    "after": "Mark paid\n",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-12-hour",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "- button \"Mark paid\"\n- text:  Booked by ⁨Sipho⁩, in Voltrix · just now\n- button \" Delete session\"",
+    "after": "- button \"Mark paid\"\n- button \" Delete session\"",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-delete",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "Mark paid\n\nBooked by\n⁨Sipho⁩, in Voltrix · just now\n",
+    "after": "Mark paid\n",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-delete",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "- button \"Mark paid\"\n- text:  Booked by ⁨Sipho⁩, in Voltrix · just now\n- button \" Delete session\"",
+    "after": "- button \"Mark paid\"\n- button \" Delete session\"",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-done",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "\n\nBooked by\n⁨Sipho⁩, in Voltrix · just now\n",
+    "after": "\n",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-done",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "- button \" Payment EFT · 9 November Paid \"\n- text:  Booked by ⁨Sipho⁩, in Voltrix · just now\n- button \" Delete session\"",
+    "after": "- button \" Payment EFT · 9 November Paid \"\n- button \" Delete session\"",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-edit",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "Mark paid\n\nBooked by\n⁨Sipho⁩, in Voltrix · just now\n",
+    "after": "Mark paid\n",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-edit",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "- button \"Mark paid\"\n- text:  Booked by ⁨Sipho⁩, in Voltrix · just now\n- button \" Delete session\"",
+    "after": "- button \"Mark paid\"\n- button \" Delete session\"",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-no-show",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "Mark paid\n\nBooked by\n⁨ليلى⁩, in Voltrix · just now\n",
+    "after": "Mark paid\n",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-no-show",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "- button \"Mark paid\"\n- text:  Booked by ⁨ليلى⁩, in Voltrix · just now\n- button \" Delete session\"",
+    "after": "- button \"Mark paid\"\n- button \" Delete session\"",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-price",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "Mark paid\n\nBooked by\n⁨Sipho⁩, in Voltrix · just now\n",
+    "after": "Mark paid\n",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "calendar-session-price",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "- button \"Mark paid\"\n- text:  Booked by ⁨Sipho⁩, in Voltrix · just now\n- button \" Delete session\"",
+    "after": "- button \"Mark paid\"\n- button \" Delete session\"",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-declined",
+    "key": "",
+    "before": "ZODWA NKOSI\nNot on Voltrix yet\n\nBook\n\nInvite\nOverview\nPlan\nProgress\nNot on Voltrix yet\nInvite ⁨Zodwa⁩ on WhatsApp. They get the app and a code to connect with you. They can also sign up with ⁦zodwa@example.com⁩.\n\nInvite on WhatsApp\n0\nDone\n0\nNo-shows\nR450\nPrice\nMONEY\nMoney\n\n\nPaid up\n\n\nNo pack\nSell a pack\nNEXT SESSION\n\nNothing booked\nBook ⁨Zodwa⁩’s next session.\nBook\n\nBook weekly\nABOUT\n\nzodwa@example.com\n\nSession price\n⁨R450⁩ · your usual price\n\n\nVoltrix\nNot on Voltrix yet\n",
+    "after": "ZODWA NKOSI\nDeclined\n\nBook\n\nInvite\nOverview\nPlan\nProgress\n⁨Zodwa⁩ said no to your invite\nYou’re not linked. You can invite them again when they’re ready.\n\nInvite again\n0\nDone\n0\nNo-shows\nR450\nPrice\nMONEY\nMoney\n\n\nPaid up\n\n\nNo pack\nSell a pack\nNEXT SESSION\n\nNothing booked\nBook ⁨Zodwa⁩’s next session.\nBook\n\nBook weekly\nABOUT\n\nzodwa@example.com\n\nSession price\n⁨R450⁩ · your usual price\n\n\nVoltrix\nDeclined\n",
+    "why": "Fixture data, not the app: clients.app_status is a computed field the fake did not answer, so every unlinked client showed as “Not on Voltrix yet”. The fake works it out now as the database does (base/functions.mjs `computed`), so these clients show their real status: declined, left, deleted their account (gone) or invited with an account. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-declined",
+    "key": "",
+    "before": "- heading \"Zodwa Nkosi\" [level=1]\n- text: Not on Voltrix yet\n- button \"Book a session with ⁨Zodwa Nkosi⁩\":  Book\n- button \"Invite ⁨Zodwa Nkosi⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\" [selected]\n  - tab \"Plan\"\n  - tab \"Progress\"\n- text: Not on Voltrix yet Invite ⁨Zodwa⁩ on WhatsApp. They get the app and a code to connect with you. They can also sign up with ⁦zodwa@example.com⁩.\n- button \" Invite on WhatsApp\"\n- button \"0 sessions done\": 0 Done\n- button \"0 no-shows, 0 in the last 30 days\": 0 No-shows\n- button \"⁨450 South African rand⁩ a session\": R450 Price\n- heading \"Money\" [level=1]\n- button \"⁨Zodwa⁩’s money\": Money \n- button \" Paid up \"\n- text:  No pack\n- button \"Sell a pack\"\n- heading \"Next session\" [level=1]\n- text:  Nothing booked Book ⁨Zodwa⁩’s next session.\n- button \"Book\"\n- button \" Book weekly\"\n- heading \"About\" [level=1]\n- text:  zodwa@example.com\n- 'button \"Session price: ⁨450 South African rand⁩, usual price\"':  Session price ⁨R450⁩ · your usual price \n- text:  Voltrix Not on Voltrix yet\n- button \" Health form Not on Voltrix \"",
+    "after": "- heading \"Zodwa Nkosi\" [level=1]\n- text: Declined\n- button \"Book a session with ⁨Zodwa Nkosi⁩\":  Book\n- button \"Invite ⁨Zodwa Nkosi⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\" [selected]\n  - tab \"Plan\"\n  - tab \"Progress\"\n- text: ⁨Zodwa⁩ said no to your invite You’re not linked. You can invite them again when they’re ready.\n- button \" Invite again\"\n- button \"0 sessions done\": 0 Done\n- button \"0 no-shows, 0 in the last 30 days\": 0 No-shows\n- button \"⁨450 South African rand⁩ a session\": R450 Price\n- heading \"Money\" [level=1]\n- button \"⁨Zodwa⁩’s money\": Money \n- button \" Paid up \"\n- text:  No pack\n- button \"Sell a pack\"\n- heading \"Next session\" [level=1]\n- text:  Nothing booked Book ⁨Zodwa⁩’s next session.\n- button \"Book\"\n- button \" Book weekly\"\n- heading \"About\" [level=1]\n- text:  zodwa@example.com\n- 'button \"Session price: ⁨450 South African rand⁩, usual price\"':  Session price ⁨R450⁩ · your usual price \n- text:  Voltrix Declined\n- button \" Health form Not on Voltrix \"",
+    "why": "Fixture data, not the app: clients.app_status is a computed field the fake did not answer, so every unlinked client showed as “Not on Voltrix yet”. The fake works it out now as the database does (base/functions.mjs `computed`), so these clients show their real status: declined, left, deleted their account (gone) or invited with an account. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-gone",
+    "key": "",
+    "before": "SIZWE MAHLANGU\nNot on Voltrix yet\n\nBook\n\nInvite\nOverview\nPlan\nProgress\nNot on Voltrix yet\nInvite ⁨Sizwe⁩ on WhatsApp. They get the app and a code to connect with you.\n\nInvite on WhatsApp\n1\nDone\n0\nNo-shows\nR450\nPrice\nMONEY\nMoney\n\n\nPaid up\n\n\nNo pack\nSell a pack\nNEXT SESSION\n\nNothing booked\nBook ⁨Sizwe⁩’s next session.\nBook\n\nBook weekly\nSESSIONS\nSee all\n\n18:00\n19:00\nTue 15 Sep\n⁨Emmarentia Dam⁩ · ⁨R500⁩\nDone\n\nABOUT\n\n+27 71 555 0177\n\n\nSession price\n⁨R450⁩ · your usual price\n\n\nVoltrix\nNot on Voltrix yet\n",
+    "after": "SIZWE MAHLANGU\nLeft\n\nBook\nOverview\nPlan\nProgress\n⁨Sizwe⁩ deleted their Voltrix account\nTheir chat and history stay with this client. To work with them again, add them as a new client.\nAdd as a new client\n1\nDone\n0\nNo-shows\nR450\nPrice\nMONEY\nMoney\n\n\nPaid up\n\n\nNo pack\nSell a pack\nNEXT SESSION\n\nNothing booked\nBook ⁨Sizwe⁩’s next session.\nBook\n\nBook weekly\nSESSIONS\nSee all\n\n18:00\n19:00\nTue 15 Sep\n⁨Emmarentia Dam⁩ · ⁨R500⁩\nDone\n\nABOUT\n\n+27 71 555 0177\n\n\nSession price\n⁨R450⁩ · your usual price\n\n\nVoltrix\nLeft\n",
+    "why": "Fixture data, not the app: clients.app_status is a computed field the fake did not answer, so every unlinked client showed as “Not on Voltrix yet”. The fake works it out now as the database does (base/functions.mjs `computed`), so these clients show their real status: declined, left, deleted their account (gone) or invited with an account. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-gone",
+    "key": "",
+    "before": "- heading \"Sizwe Mahlangu\" [level=1]\n- text: Not on Voltrix yet\n- button \"Book a session with ⁨Sizwe Mahlangu⁩\":  Book\n- button \"Invite ⁨Sizwe Mahlangu⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\" [selected]\n  - tab \"Plan\"\n  - tab \"Progress\"\n- text: Not on Voltrix yet Invite ⁨Sizwe⁩ on WhatsApp. They get the app and a code to connect with you.\n- button \" Invite on WhatsApp\"\n- button \"1 session done\": 1 Done\n- button \"0 no-shows, 0 in the last 30 days\": 0 No-shows\n- button \"⁨450 South African rand⁩ a session\": R450 Price\n- heading \"Money\" [level=1]\n- button \"⁨Sizwe⁩’s money\": Money \n- button \" Paid up \"\n- text:  No pack\n- button \"Sell a pack\"\n- heading \"Next session\" [level=1]\n- text:  Nothing booked Book ⁨Sizwe⁩’s next session.\n- button \"Book\"\n- button \" Book weekly\"\n- heading \"Sessions\" [level=1]\n- button \"See all sessions with ⁨Sizwe⁩\": See all \n- button \"Tuesday 15 September, 18:00 to 19:00, ⁨Sizwe Mahlangu⁩, ⁨Emmarentia Dam⁩, Done, ⁨R500⁩\": 18:00 19:00 Tue 15 Sep ⁨Emmarentia Dam⁩ · ⁨R500⁩ Done \n- heading \"About\" [level=1]\n- button \"Phone ⁦+27 71 555 0177⁩. Call, WhatsApp or copy\":  +27 71 555 0177 \n- 'button \"Session price: ⁨450 South African rand⁩, usual price\"':  Session price ⁨R450⁩ · your usual price \n- text:  Voltrix Not on Voltrix yet\n- button \" Health form Not on Voltrix \"",
+    "after": "- heading \"Sizwe Mahlangu\" [level=1]\n- text: Left\n- button \"Book a session with ⁨Sizwe Mahlangu⁩\":  Book\n- tablist:\n  - tab \"Overview\" [selected]\n  - tab \"Plan\"\n  - tab \"Progress\"\n- text: ⁨Sizwe⁩ deleted their Voltrix account Their chat and history stay with this client. To work with them again, add them as a new client.\n- button \"Add as a new client\"\n- button \"1 session done\": 1 Done\n- button \"0 no-shows, 0 in the last 30 days\": 0 No-shows\n- button \"⁨450 South African rand⁩ a session\": R450 Price\n- heading \"Money\" [level=1]\n- button \"⁨Sizwe⁩’s money\": Money \n- button \" Paid up \"\n- text:  No pack\n- button \"Sell a pack\"\n- heading \"Next session\" [level=1]\n- text:  Nothing booked Book ⁨Sizwe⁩’s next session.\n- button \"Book\"\n- button \" Book weekly\"\n- heading \"Sessions\" [level=1]\n- button \"See all sessions with ⁨Sizwe⁩\": See all \n- button \"Tuesday 15 September, 18:00 to 19:00, ⁨Sizwe Mahlangu⁩, ⁨Emmarentia Dam⁩, Done, ⁨R500⁩\": 18:00 19:00 Tue 15 Sep ⁨Emmarentia Dam⁩ · ⁨R500⁩ Done \n- heading \"About\" [level=1]\n- button \"Phone ⁦+27 71 555 0177⁩. Call, WhatsApp or copy\":  +27 71 555 0177 \n- 'button \"Session price: ⁨450 South African rand⁩, usual price\"':  Session price ⁨R450⁩ · your usual price \n- text:  Voltrix Left\n- button \" Health form Not on Voltrix \"",
+    "why": "Fixture data, not the app: clients.app_status is a computed field the fake did not answer, so every unlinked client showed as “Not on Voltrix yet”. The fake works it out now as the database does (base/functions.mjs `computed`), so these clients show their real status: declined, left, deleted their account (gone) or invited with an account. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-invited-account",
+    "key": "",
+    "before": "KAGISO MOLEFE\nNot on Voltrix yet\n\nBook\n\nInvite\nOverview\nPlan\nProgress\nNot on Voltrix yet\nInvite ⁨Kagiso⁩ on WhatsApp. They get the app and a code to connect with you. They can also sign up with ⁦kagiso@example.com⁩.\n\nInvite on WhatsApp\n0\nDone\n0\nNo-shows\nR450\nPrice\nMONEY\nMoney\n\n\nPaid up\n\n\nNo pack\nSell a pack\nNEXT SESSION\n\nNothing booked\nBook ⁨Kagiso⁩’s next session.\nBook\n\nBook weekly\nABOUT\n\nkagiso@example.com\n\nSession price\n⁨R450⁩ · your usual price\n\n\nVoltrix\nNot on Voltrix yet\n",
+    "after": "KAGISO MOLEFE\nInvite waiting\n\nBook\n\nInvite\nOverview\nPlan\nProgress\nInvite sent\n⁨Kagiso⁩ has a Voltrix account with ⁦kagiso@example.com⁩. Your invite is on their Home screen.\n\nSend again\n0\nDone\n0\nNo-shows\nR450\nPrice\nMONEY\nMoney\n\n\nPaid up\n\n\nNo pack\nSell a pack\nNEXT SESSION\n\nNothing booked\nBook ⁨Kagiso⁩’s next session.\nBook\n\nBook weekly\nABOUT\n\nkagiso@example.com\n\nSession price\n⁨R450⁩ · your usual price\n\n\nVoltrix\nInvite waiting\n",
+    "why": "Fixture data, not the app: clients.app_status is a computed field the fake did not answer, so every unlinked client showed as “Not on Voltrix yet”. The fake works it out now as the database does (base/functions.mjs `computed`), so these clients show their real status: declined, left, deleted their account (gone) or invited with an account. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-invited-account",
+    "key": "",
+    "before": "- heading \"Kagiso Molefe\" [level=1]\n- text: Not on Voltrix yet\n- button \"Book a session with ⁨Kagiso Molefe⁩\":  Book\n- button \"Invite ⁨Kagiso Molefe⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\" [selected]\n  - tab \"Plan\"\n  - tab \"Progress\"\n- text: Not on Voltrix yet Invite ⁨Kagiso⁩ on WhatsApp. They get the app and a code to connect with you. They can also sign up with ⁦kagiso@example.com⁩.\n- button \" Invite on WhatsApp\"\n- button \"0 sessions done\": 0 Done\n- button \"0 no-shows, 0 in the last 30 days\": 0 No-shows\n- button \"⁨450 South African rand⁩ a session\": R450 Price\n- heading \"Money\" [level=1]\n- button \"⁨Kagiso⁩’s money\": Money \n- button \" Paid up \"\n- text:  No pack\n- button \"Sell a pack\"\n- heading \"Next session\" [level=1]\n- text:  Nothing booked Book ⁨Kagiso⁩’s next session.\n- button \"Book\"\n- button \" Book weekly\"\n- heading \"About\" [level=1]\n- text:  kagiso@example.com\n- 'button \"Session price: ⁨450 South African rand⁩, usual price\"':  Session price ⁨R450⁩ · your usual price \n- text:  Voltrix Not on Voltrix yet\n- button \" Health form Not on Voltrix \"",
+    "after": "- heading \"Kagiso Molefe\" [level=1]\n- text: Invite waiting\n- button \"Book a session with ⁨Kagiso Molefe⁩\":  Book\n- button \"Invite ⁨Kagiso Molefe⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\" [selected]\n  - tab \"Plan\"\n  - tab \"Progress\"\n- text: Invite sent ⁨Kagiso⁩ has a Voltrix account with ⁦kagiso@example.com⁩. Your invite is on their Home screen.\n- button \" Send again\"\n- button \"0 sessions done\": 0 Done\n- button \"0 no-shows, 0 in the last 30 days\": 0 No-shows\n- button \"⁨450 South African rand⁩ a session\": R450 Price\n- heading \"Money\" [level=1]\n- button \"⁨Kagiso⁩’s money\": Money \n- button \" Paid up \"\n- text:  No pack\n- button \"Sell a pack\"\n- heading \"Next session\" [level=1]\n- text:  Nothing booked Book ⁨Kagiso⁩’s next session.\n- button \"Book\"\n- button \" Book weekly\"\n- heading \"About\" [level=1]\n- text:  kagiso@example.com\n- 'button \"Session price: ⁨450 South African rand⁩, usual price\"':  Session price ⁨R450⁩ · your usual price \n- text:  Voltrix Invite waiting\n- button \" Health form Not on Voltrix \"",
+    "why": "Fixture data, not the app: clients.app_status is a computed field the fake did not answer, so every unlinked client showed as “Not on Voltrix yet”. The fake works it out now as the database does (base/functions.mjs `computed`), so these clients show their real status: declined, left, deleted their account (gone) or invited with an account. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-left",
+    "key": "",
+    "before": "LWAZI NGCOBO\nNot on Voltrix yet\n\nBook\n\nInvite\nOverview\nPlan\nProgress\nNot on Voltrix yet\nInvite ⁨Lwazi⁩ on WhatsApp. They get the app and a code to connect with you.\n\nInvite on WhatsApp\n1\nDone\n0\nNo-shows\nR450\nPrice\nMONEY\nMoney\n\n\nPaid up\n\n\nNo pack\nSell a pack\nNEXT SESSION\n\nNothing booked\nBook ⁨Lwazi⁩’s next session.\nBook\n\nBook weekly\nSESSIONS\nSee all\n\n18:00\n19:00\nTue 20 Oct\n⁨Emmarentia Dam⁩ · ⁨R500⁩\nDone\n\nABOUT\n\n+27 74 555 0166\n\n\nSession price\n⁨R450⁩ · your usual price\n\n\nVoltrix\nNot on Voltrix yet\n",
+    "after": "LWAZI NGCOBO\nLeft\n\nBook\n\nInvite\nOverview\nPlan\nProgress\n⁨Lwazi⁩ left on 5 November\nYou no longer see their food diary, workouts, progress, check-ins, habits, chat or calls. Your notes, sessions and plans stay here. Only ⁨Lwazi⁩ can rejoin on this client.\n\nInvite again\n1\nDone\n0\nNo-shows\nR450\nPrice\nMONEY\nMoney\n\n\nPaid up\n\n\nNo pack\nSell a pack\nNEXT SESSION\n\nNothing booked\nBook ⁨Lwazi⁩’s next session.\nBook\n\nBook weekly\nSESSIONS\nSee all\n\n18:00\n19:00\nTue 20 Oct\n⁨Emmarentia Dam⁩ · ⁨R500⁩\nDone\n\nABOUT\n\n+27 74 555 0166\n\n\nSession price\n⁨R450⁩ · your usual price\n\n\nVoltrix\nLeft\n",
+    "why": "Fixture data, not the app: clients.app_status is a computed field the fake did not answer, so every unlinked client showed as “Not on Voltrix yet”. The fake works it out now as the database does (base/functions.mjs `computed`), so these clients show their real status: declined, left, deleted their account (gone) or invited with an account. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-left",
+    "key": "",
+    "before": "- heading \"Lwazi Ngcobo\" [level=1]\n- text: Not on Voltrix yet\n- button \"Book a session with ⁨Lwazi Ngcobo⁩\":  Book\n- button \"Invite ⁨Lwazi Ngcobo⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\" [selected]\n  - tab \"Plan\"\n  - tab \"Progress\"\n- text: Not on Voltrix yet Invite ⁨Lwazi⁩ on WhatsApp. They get the app and a code to connect with you.\n- button \" Invite on WhatsApp\"\n- button \"1 session done\": 1 Done\n- button \"0 no-shows, 0 in the last 30 days\": 0 No-shows\n- button \"⁨450 South African rand⁩ a session\": R450 Price\n- heading \"Money\" [level=1]\n- button \"⁨Lwazi⁩’s money\": Money \n- button \" Paid up \"\n- text:  No pack\n- button \"Sell a pack\"\n- heading \"Next session\" [level=1]\n- text:  Nothing booked Book ⁨Lwazi⁩’s next session.\n- button \"Book\"\n- button \" Book weekly\"\n- heading \"Sessions\" [level=1]\n- button \"See all sessions with ⁨Lwazi⁩\": See all \n- button \"Tuesday 20 October, 18:00 to 19:00, ⁨Lwazi Ngcobo⁩, ⁨Emmarentia Dam⁩, Done, ⁨R500⁩\": 18:00 19:00 Tue 20 Oct ⁨Emmarentia Dam⁩ · ⁨R500⁩ Done \n- heading \"About\" [level=1]\n- button \"Phone ⁦+27 74 555 0166⁩. Call, WhatsApp or copy\":  +27 74 555 0166 \n- 'button \"Session price: ⁨450 South African rand⁩, usual price\"':  Session price ⁨R450⁩ · your usual price \n- text:  Voltrix Not on Voltrix yet\n- button \" Health form Doctor’s OK · 1 October \"",
+    "after": "- heading \"Lwazi Ngcobo\" [level=1]\n- text: Left\n- button \"Book a session with ⁨Lwazi Ngcobo⁩\":  Book\n- button \"Invite ⁨Lwazi Ngcobo⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\" [selected]\n  - tab \"Plan\"\n  - tab \"Progress\"\n- text: ⁨Lwazi⁩ left on 5 November You no longer see their food diary, workouts, progress, check-ins, habits, chat or calls. Your notes, sessions and plans stay here. Only ⁨Lwazi⁩ can rejoin on this client.\n- button \" Invite again\"\n- button \"1 session done\": 1 Done\n- button \"0 no-shows, 0 in the last 30 days\": 0 No-shows\n- button \"⁨450 South African rand⁩ a session\": R450 Price\n- heading \"Money\" [level=1]\n- button \"⁨Lwazi⁩’s money\": Money \n- button \" Paid up \"\n- text:  No pack\n- button \"Sell a pack\"\n- heading \"Next session\" [level=1]\n- text:  Nothing booked Book ⁨Lwazi⁩’s next session.\n- button \"Book\"\n- button \" Book weekly\"\n- heading \"Sessions\" [level=1]\n- button \"See all sessions with ⁨Lwazi⁩\": See all \n- button \"Tuesday 20 October, 18:00 to 19:00, ⁨Lwazi Ngcobo⁩, ⁨Emmarentia Dam⁩, Done, ⁨R500⁩\": 18:00 19:00 Tue 20 Oct ⁨Emmarentia Dam⁩ · ⁨R500⁩ Done \n- heading \"About\" [level=1]\n- button \"Phone ⁦+27 74 555 0166⁩. Call, WhatsApp or copy\":  +27 74 555 0166 \n- 'button \"Session price: ⁨450 South African rand⁩, usual price\"':  Session price ⁨R450⁩ · your usual price \n- text:  Voltrix Left\n- button \" Health form Doctor’s OK · 1 October \"",
+    "why": "Fixture data, not the app: clients.app_status is a computed field the fake did not answer, so every unlinked client showed as “Not on Voltrix yet”. The fake works it out now as the database does (base/functions.mjs `computed`), so these clients show their real status: declined, left, deleted their account (gone) or invited with an account. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "session",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "Mark paid\n\nBooked by\n⁨Sipho⁩, in Voltrix · just now\n",
+    "after": "Mark paid\n",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "session",
+    "key": "coach.calendar.session.bookedBy.line",
+    "before": "- button \"Mark paid\"\n- text:  Booked by ⁨Sipho⁩, in Voltrix · just now\n- button \" Delete session\"",
+    "after": "- button \"Mark paid\"\n- button \" Delete session\"",
+    "why": "Fixture data, not the app (C4): sessions the trainer booked had booked_by 'trainer' in the base fixtures, a word the database would refuse (booked_by is the profile id of the person who booked in Voltrix, null when the trainer did, round3.sql:296), so the session page showed a “Booked by …, in Voltrix” row for a session the trainer made. With null the row goes, as on a real database; calendar-session-booked-by-client and calendar-session-price-pack still show it. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "start-invite-home",
+    "key": "coach.clients.appStatus.notOnApp",
+    "before": "Tone up for the wedding\nDeclined\n\nBook\n\nInvite\nOverview\nPlan\nProgress\n⁨Precious⁩ said no to your invite\nYou’re not linked. You can invite them again when they’re ready.\n\nInvite again\n0\nDone\n0\nNo-shows\nR450\nPrice\nMONEY\nMoney\n\n\nPaid up\n\n\nNo pack\nSell a pack\nNEXT SESSION\n\nNothing booked\nBook ⁨Precious⁩’s next session.\nBook\n\nBook weekly\nABOUT\n\n+27 72 555 0188\n\n\nprecious@example.com\n\nSession price\n⁨R450⁩ · your usual price\n\n\nVoltrix\nDeclined\n",
+    "after": "Tone up for the wedding\nNot on Voltrix yet\n\nBook\n\nInvite\nOverview\nPlan\nProgress\nNot on Voltrix yet\nInvite ⁨Precious⁩ on WhatsApp. They get the app and a code to connect with you. They can also sign up with ⁦precious@example.com⁩.\n\nInvite on WhatsApp\n0\nDone\n0\nNo-shows\nR450\nPrice\nMONEY\nMoney\n\n\nPaid up\n\n\nNo pack\nSell a pack\nNEXT SESSION\n\nNothing booked\nBook ⁨Precious⁩’s next session.\nBook\n\nBook weekly\nABOUT\n\n+27 72 555 0188\n\n\nprecious@example.com\n\nSession price\n⁨R450⁩ · your usual price\n\n\nVoltrix\nNot on Voltrix yet\n",
+    "why": "Fixture data, not the app: the state pressed “Show on their Home again” for Precious (declined), and a start hook pinned her app_status to declined whatever happened. invite_client_again sets invite_status back to waiting (client_accepts_trainer.sql:452-467), so with app_status worked out as the database does (base/functions.mjs `computed`, the hook removed) the page behind the toast shows her as not on Voltrix yet, with the invite button. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "start-invite-home",
+    "key": "coach.clients.appStatus.notOnApp",
+    "before": "- heading \"Precious Mabuza\" [level=1]\n- text: Tone up for the wedding Declined\n- button \"Book a session with ⁨Precious Mabuza⁩\":  Book\n- button \"Invite ⁨Precious Mabuza⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\" [selected]\n  - tab \"Plan\"\n  - tab \"Progress\"\n- text: ⁨Precious⁩ said no to your invite You’re not linked. You can invite them again when they’re ready.\n- button \" Invite again\"\n- button \"0 sessions done\": 0 Done\n- button \"0 no-shows, 0 in the last 30 days\": 0 No-shows\n- button \"⁨450 South African rand⁩ a session\": R450 Price\n- heading \"Money\" [level=1]\n- button \"⁨Precious⁩’s money\": Money \n- button \" Paid up \"\n- text:  No pack\n- button \"Sell a pack\"\n- heading \"Next session\" [level=1]\n- text:  Nothing booked Book ⁨Precious⁩’s next session.\n- button \"Book\"\n- button \" Book weekly\"\n- heading \"About\" [level=1]\n- button \"Phone ⁦+27 72 555 0188⁩. Call, WhatsApp or copy\":  +27 72 555 0188 \n- text:  precious@example.com\n- 'button \"Session price: ⁨450 South African rand⁩, usual price\"':  Session price ⁨R450⁩ · your usual price \n- text:  Voltrix Declined\n- button \" Health form Not on Voltrix \"",
+    "after": "- heading \"Precious Mabuza\" [level=1]\n- text: Tone up for the wedding Not on Voltrix yet\n- button \"Book a session with ⁨Precious Mabuza⁩\":  Book\n- button \"Invite ⁨Precious Mabuza⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\" [selected]\n  - tab \"Plan\"\n  - tab \"Progress\"\n- text: Not on Voltrix yet Invite ⁨Precious⁩ on WhatsApp. They get the app and a code to connect with you. They can also sign up with ⁦precious@example.com⁩.\n- button \" Invite on WhatsApp\"\n- button \"0 sessions done\": 0 Done\n- button \"0 no-shows, 0 in the last 30 days\": 0 No-shows\n- button \"⁨450 South African rand⁩ a session\": R450 Price\n- heading \"Money\" [level=1]\n- button \"⁨Precious⁩’s money\": Money \n- button \" Paid up \"\n- text:  No pack\n- button \"Sell a pack\"\n- heading \"Next session\" [level=1]\n- text:  Nothing booked Book ⁨Precious⁩’s next session.\n- button \"Book\"\n- button \" Book weekly\"\n- heading \"About\" [level=1]\n- button \"Phone ⁦+27 72 555 0188⁩. Call, WhatsApp or copy\":  +27 72 555 0188 \n- text:  precious@example.com\n- 'button \"Session price: ⁨450 South African rand⁩, usual price\"':  Session price ⁨R450⁩ · your usual price \n- text:  Voltrix Not on Voltrix yet\n- button \" Health form Not on Voltrix \"",
+    "why": "Fixture data, not the app: the state pressed “Show on their Home again” for Precious (declined), and a start hook pinned her app_status to declined whatever happened. invite_client_again sets invite_status back to waiting (client_accepts_trainer.sql:452-467), so with app_status worked out as the database does (base/functions.mjs `computed`, the hook removed) the page behind the toast shows her as not on Voltrix yet, with the invite button. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "",
+    "before": "Johan van Wyk\nstrength\nLZ\nLindiwe Zulu\nLindiwe Active\nNM\nNaledi Mokoena\nVoltrix\nNZ\nNandi Zungu\nNandi Moves\nTM\nThandi Mokoena\nstrength\nZM",
+    "after": "Johan van Wyk\nStrength\nLZ\nLindiwe Zulu\nLindiwe Active\nNM\nNaledi Mokoena\nVoltrix\nNZ\nNandi Zungu\nNandi Moves\nTM\nThandi Mokoena\nStrength\nZM",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-arabic",
+    "key": "",
+    "before": "- button \"See all \"\n- button \"Johan van Wyk\": JV Johan van Wyk strength\n- button \"Lindiwe Zulu\": LZ Lindiwe Zulu Lindiwe Active\n- button \"Naledi Mokoena\": NM Naledi Mokoena Voltrix\n- button \"Nandi Zungu\": NZ Nandi Zungu Nandi Moves\n- button \"Thandi Mokoena\": TM Thandi Mokoena strength\n- button \"Zanele Mthembu\": ZM Zanele Mthembu Zanele Moves",
+    "after": "- button \"See all \"\n- button \"Johan van Wyk\": JV Johan van Wyk Strength\n- button \"Lindiwe Zulu\": LZ Lindiwe Zulu Lindiwe Active\n- button \"Naledi Mokoena\": NM Naledi Mokoena Voltrix\n- button \"Nandi Zungu\": NZ Nandi Zungu Nandi Moves\n- button \"Thandi Mokoena\": TM Thandi Mokoena Strength\n- button \"Zanele Mthembu\": ZM Zanele Mthembu Zanele Moves",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-older",
+    "key": "",
+    "before": "Johan van Wyk\nstrength\nLZ\nLindiwe Zulu\nLindiwe Active\nNM\nNaledi Mokoena\nVoltrix\nNZ\nNandi Zungu\nNandi Moves\nTM\nThandi Mokoena\nstrength\nZM",
+    "after": "Johan van Wyk\nStrength\nLZ\nLindiwe Zulu\nLindiwe Active\nNM\nNaledi Mokoena\nVoltrix\nNZ\nNandi Zungu\nNandi Moves\nTM\nThandi Mokoena\nStrength\nZM",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-older",
+    "key": "",
+    "before": "- button \"See all \"\n- button \"Johan van Wyk\": JV Johan van Wyk strength\n- button \"Lindiwe Zulu\": LZ Lindiwe Zulu Lindiwe Active\n- button \"Naledi Mokoena\": NM Naledi Mokoena Voltrix\n- button \"Nandi Zungu\": NZ Nandi Zungu Nandi Moves\n- button \"Thandi Mokoena\": TM Thandi Mokoena strength\n- button \"Zanele Mthembu\": ZM Zanele Mthembu Zanele Moves",
+    "after": "- button \"See all \"\n- button \"Johan van Wyk\": JV Johan van Wyk Strength\n- button \"Lindiwe Zulu\": LZ Lindiwe Zulu Lindiwe Active\n- button \"Naledi Mokoena\": NM Naledi Mokoena Voltrix\n- button \"Nandi Zungu\": NZ Nandi Zungu Nandi Moves\n- button \"Thandi Mokoena\": TM Thandi Mokoena Strength\n- button \"Zanele Mthembu\": ZM Zanele Mthembu Zanele Moves",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-zulu",
+    "key": "",
+    "before": "Johan van Wyk\nstrength\nLZ\nLindiwe Zulu\nLindiwe Active\nNM\nNaledi Mokoena\nVoltrix\nNZ\nNandi Zungu\nNandi Moves\nTM\nThandi Mokoena\nstrength\nZM",
+    "after": "Johan van Wyk\nStrength\nLZ\nLindiwe Zulu\nLindiwe Active\nNM\nNaledi Mokoena\nVoltrix\nNZ\nNandi Zungu\nNandi Moves\nTM\nThandi Mokoena\nStrength\nZM",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "announcements-home-zulu",
+    "key": "",
+    "before": "- button \"See all \"\n- button \"Johan van Wyk\": JV Johan van Wyk strength\n- button \"Lindiwe Zulu\": LZ Lindiwe Zulu Lindiwe Active\n- button \"Naledi Mokoena\": NM Naledi Mokoena Voltrix\n- button \"Nandi Zungu\": NZ Nandi Zungu Nandi Moves\n- button \"Thandi Mokoena\": TM Thandi Mokoena strength\n- button \"Zanele Mthembu\": ZM Zanele Mthembu Zanele Moves",
+    "after": "- button \"See all \"\n- button \"Johan van Wyk\": JV Johan van Wyk Strength\n- button \"Lindiwe Zulu\": LZ Lindiwe Zulu Lindiwe Active\n- button \"Naledi Mokoena\": NM Naledi Mokoena Voltrix\n- button \"Nandi Zungu\": NZ Nandi Zungu Nandi Moves\n- button \"Thandi Mokoena\": TM Thandi Mokoena Strength\n- button \"Zanele Mthembu\": ZM Zanele Mthembu Zanele Moves",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-verified",
+    "key": "",
+    "before": "SPECIALISES IN\nstrength\nweight_loss\nABOUT THANDI",
+    "after": "SPECIALISES IN\nStrength\nWeight loss\nABOUT THANDI",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-verified",
+    "key": "",
+    "before": "- heading \"Specialises in\" [level=1]\n- text: strength weight_loss\n- heading \"About Thandi\" [level=1]",
+    "after": "- heading \"Specialises in\" [level=1]\n- text: Strength Weight loss\n- heading \"About Thandi\" [level=1]",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "trainer",
+    "key": "",
+    "before": "SPECIALISES IN\nstrength\nweight_loss\nABOUT THANDI",
+    "after": "SPECIALISES IN\nStrength\nWeight loss\nABOUT THANDI",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "trainer",
+    "key": "",
+    "before": "- heading \"Specialises in\" [level=1]\n- text: strength weight_loss\n- heading \"About Thandi\" [level=1]",
+    "after": "- heading \"Specialises in\" [level=1]\n- text: Strength Weight loss\n- heading \"About Thandi\" [level=1]",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "trainers",
+    "key": "",
+    "before": "All\nstrength\nweight_loss\nJV",
+    "after": "All\nStrength\nWeight loss\nJV",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "trainers",
+    "key": "",
+    "before": "- button \"All\"\n- button \"strength\"\n- button \"weight_loss\"\n- button \"Johan van Wyk, Cape Town, 12 years\": JV Johan van Wyk Cape Town · 12 years",
+    "after": "- button \"All\"\n- button \"Strength\"\n- button \"Weight loss\"\n- button \"Johan van Wyk, Cape Town, 12 years\": JV Johan van Wyk Cape Town · 12 years",
+    "why": "Fixture data, not the app (C7, DESIGN 7.7): the base trainers’ specialties were codes ('strength', 'weight_loss') that specialtyName() shows as saved; they hold the English the app stores now (the `stored` values of i18n/en/content/specialties.json), so the trainer cards and pages show “Strength” and “Weight loss”. The app is the same on both builds, so `english --base` does not see it; this entry is for the snapshots (english --train).",
+    "kind": "change"
   }
 ]

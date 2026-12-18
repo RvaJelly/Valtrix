@@ -5,6 +5,7 @@ import { Platform, Pressable, View } from 'react-native';
 import { useToast } from '@/components/toast';
 import { ErrorText, Group, IconTile, ListRow, Text, Toggle } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, themed } from '@/constants/theme';
+import { t, T } from '@/i18n';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
@@ -28,7 +29,7 @@ export function VisibilitySettings() {
       toast(done);
     } catch (e) {
       haptic.warning();
-      setError(plainError(e, 'That didn’t save. Check your connection and try again.'));
+      setError(plainError(e, t('coach.settings.visibility.saveFailed')));
     }
   }
 
@@ -36,42 +37,45 @@ export function VisibilitySettings() {
     <View style={{ gap: Spacing.two }} testID="visibility-settings">
       <Group>
         <ListRow
-          title="Ghost mode"
+          title={t('coach.settings.visibility.ghost.title')}
+          titleLines={0}
           subtitle={
             <Text variant="footnote" tone="secondary">
-              You leave the Trainers list and only your clients can open your profile. Your stories and reels still
-              show.
+              {t('coach.settings.visibility.ghost.subtitle')}
             </Text>
           }
           leading={<IconTile icon="eye-off-outline" />}
           trailing={
             <Toggle
-              accessibilityLabel="Ghost mode: leave the Trainers list"
+              accessibilityLabel={t('coach.settings.visibility.ghost.spoken')}
               value={value.ghost}
               onValueChange={(on) =>
-                save({ ghost: on }, on ? 'Ghost mode on. You’re out of the Trainers list.' : 'Ghost mode off.')
+                save(
+                  { ghost: on },
+                  on ? t('coach.settings.visibility.ghost.on') : t('coach.settings.visibility.ghost.off'),
+                )
               }
               testID="visibility-ghost"
             />
           }
         />
         <ListRow
-          title="Show my free and booked times"
+          title={t('coach.settings.visibility.week.title')}
           titleLines={0}
           subtitle={
             <Text variant="footnote" tone="secondary">
-              Anyone who can open your profile sees when you’re free, never who you’re with.
+              {t('coach.settings.visibility.week.subtitle')}
             </Text>
           }
           leading={<IconTile icon="calendar-clear-outline" />}
           trailing={
             <Toggle
-              accessibilityLabel="Show my free and booked times"
+              accessibilityLabel={t('coach.settings.visibility.week.title')}
               value={value.showWeek}
               onValueChange={(on) =>
                 save(
                   { showWeek: on },
-                  on ? 'Your free and booked times show.' : 'Your free and booked times are hidden.',
+                  on ? t('coach.settings.visibility.week.on') : t('coach.settings.visibility.week.off'),
                 )
               }
               testID="visibility-week"
@@ -95,8 +99,8 @@ export function GhostNote() {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Ghost mode on. You’re out of the Trainers list."
-      accessibilityHint="Opens Settings"
+      accessibilityLabel={t('coach.settings.visibility.ghost.on')}
+      accessibilityHint={t('coach.settings.visibility.ghost.noteHint')}
       onPress={() => router.push('/settings')}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
@@ -108,10 +112,16 @@ export function GhostNote() {
       ]}>
       <Ionicons name="eye-off-outline" size={16} color={Colors.textSecondary} />
       <Text variant="footnote" tone="secondary" style={styles.words}>
-        <Text variant="footnote" style={{ ...fontOf('textMedium') }}>
-          Ghost mode on.
-        </Text>{' '}
-        You’re out of the Trainers list.
+        <T
+          k="coach.settings.visibility.ghost.note"
+          tags={{
+            b: (words) => (
+              <Text variant="footnote" style={{ ...fontOf('textMedium') }}>
+                {words}
+              </Text>
+            ),
+          }}
+        />
       </Text>
     </Pressable>
   );

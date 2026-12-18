@@ -231,6 +231,6 @@ function ThemeKeyed({ children }: PropsWithChildren) {
 
 export function useSettings() {
   const value = use(SettingsContext);
-  if (!value) throw new Error('useSettings must be used inside SettingsProvider');
+  if (!value) throw new Error('useSettings must be used inside SettingsProvider'); // i18n-ignore: a mistake in the code, for developers
   return value;
 }

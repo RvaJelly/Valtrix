@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { ErrorText, Group, IconTile, ListRow, Text, TextLink } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import { removeMyChatPhotos } from '@/lib/chat';
@@ -24,9 +25,9 @@ function useDeleteAccount() {
   async function remove() {
     if (busy) return;
     const sure = await confirm(
-      'Delete your account?',
-      'This permanently deletes your account, your clients, calendar, workouts and exercises, your chats and the photos you sent, your stories and reels, and your profile and progress photos. It cannot be undone.',
-      'Delete account',
+      t('coach.settings.delete.ask.title'),
+      t('coach.settings.delete.ask.message'),
+      t('coach.settings.delete.ask.confirm'),
     );
     if (!sure) return;
     setError(null);
@@ -50,7 +51,7 @@ export function DeleteAccount() {
   if (owner) {
     return (
       <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} testID="owner-no-delete">
-        Owner accounts are removed only in the database.
+        {t('coach.settings.delete.owner')}
       </Text>
     );
   }
@@ -59,11 +60,12 @@ export function DeleteAccount() {
       <ErrorText>{error}</ErrorText>
       <Group>
         <ListRow
-          title={busy ? 'Deleting…' : 'Delete account'}
+          title={busy ? t('coach.settings.delete.deleting') : t('coach.settings.delete.row')}
           titleTone="danger"
           leading={<IconTile icon="trash-outline" color={Colors.danger} />}
           chevron={false}
           onPress={busy ? undefined : remove}
+          testID="settings-delete-account"
           last
         />
       </Group>
@@ -77,7 +79,12 @@ export function DeleteAccountLink() {
   const { remove, busy, error } = useDeleteAccount();
   return (
     <View style={{ gap: Spacing.two }}>
-      <TextLink label={busy ? 'Deleting…' : 'Delete account'} tone="danger" onPress={remove} testID="delete-account" />
+      <TextLink
+        label={busy ? t('coach.settings.delete.deleting') : t('coach.settings.delete.row')}
+        tone="danger"
+        onPress={remove}
+        testID="delete-account"
+      />
       <ErrorText>{error}</ErrorText>
     </View>
   );

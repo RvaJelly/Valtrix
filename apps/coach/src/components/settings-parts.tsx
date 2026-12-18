@@ -20,10 +20,10 @@ import {
   Toggle,
 } from '@/components/ui';
 import { ACCENTS, Colors, Layout, Spacing, themed, type AccentName } from '@/constants/theme';
-import { t } from '@/i18n';
-import { coachAccess, PRICE_LABEL, STORE_BUILD, trialLeft } from '@/lib/access';
+import { t, type Args } from '@/i18n';
+import { coachAccess, PRICE_LABEL, STORE_BUILD } from '@/lib/access';
 import { useAuth, type Profile } from '@/lib/auth';
-import { biometricName, confirmIdentity } from '@/lib/biometrics';
+import { biometricKind, confirmIdentity, type BiometricKind } from '@/lib/biometrics';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
@@ -31,12 +31,20 @@ import { askPermission } from '@/lib/notify';
 import { loadBlocked, unblockPerson, type Blocked } from '@/lib/posts';
 import { closeReminderOffer, leadLabel, refreshReminders, REMINDER_OPTIONS } from '@/lib/reminders';
 import { useSettings, type Settings as SettingsValues } from '@/lib/settings';
+import { whoOf } from '@/lib/social';
 import { supabase } from '@/lib/supabase';
 
+// Each is read when shown, so it is in the language on screen.
 export const APPEARANCE: Record<SettingsValues['appearance'], string> = {
-  dark: 'Navy',
-  light: 'Light',
-  system: 'Auto',
+  get dark() {
+    return t('coach.settings.theme.dark');
+  },
+  get light() {
+    return t('coach.settings.theme.light');
+  },
+  get system() {
+    return t('coach.settings.theme.system');
+  },
 };
 
 // Whole words, so the choice fits at large text sizes; the numbers themselves show the short units. Each is read when
@@ -67,17 +75,19 @@ function options<T extends string>(record: Record<T, string>) {
 // plan or trial: its row is Early access.
 export function planLabel(profile: Profile | null) {
   const access = coachAccess(profile);
+  const build = STORE_BUILD ? 'store' : 'tester';
   switch (access.kind) {
     case 'owner':
-      return 'Owner, full access';
+      return t('coach.settings.plan.owner');
     case 'free':
-      return 'Free access';
+      return t('coach.settings.plan.free');
     case 'subscribed':
-      return STORE_BUILD ? 'Voltrix Coach, active' : `Voltrix Coach, ${PRICE_LABEL} a month`;
+      return t('coach.settings.plan.subscribed', { build, price: PRICE_LABEL });
     case 'trial':
-      return `${STORE_BUILD ? 'Free' : 'Free trial'}, ${trialLeft(access.daysLeft).toLowerCase()}`;
+      // One sentence with its own plural: the days left are never a phrase put inside it.
+      return t('coach.settings.plan.trial', { build, days: Math.max(0, access.daysLeft) });
     default:
-      return STORE_BUILD ? 'Free days ended' : 'No active plan';
+      return t('coach.settings.plan.none', { build });
   }
 }
 
@@ -96,8 +106,9 @@ export function SettingsPage({ children, footer }: PropsWithChildren<{ footer?: 
 
 // In place of a form copied from the trainer's profile until the server's profile has come. On a weak connection the
 // app opens with the phone's copy, which can be older (changed on another phone), and saving that form would write
-// the old values back. `what` names it: "Your prices couldn't be loaded."
-export function ProfileWait({ what }: { what: string }) {
+// the old values back. `message` is the whole sentence when it fails ("Your profile couldn't be loaded."); an older
+// caller names the thing with `what` instead.
+export function ProfileWait({ what, message }: { what?: string; message?: string }) {
   const { recheckProfile } = useAuth();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -117,14 +128,14 @@ export function ProfileWait({ what }: { what: string }) {
         <Notice
           tone="danger"
           action={{
-            label: 'Try again',
+            label: t('coach.settings.wait.tryAgain'),
             onPress: () => {
               setFailed(false);
               setAttempt((n) => n + 1);
             },
             testID: 'profile-wait-retry',
           }}>
-          {`${what} couldn’t be loaded.`}
+          {message ?? t('coach.settings.wait.failed', { what: what ?? '' })}
         </Notice>
       </View>
     );
@@ -142,7 +153,7 @@ export function useSaved() {
   return useCallback(
     (patch: Partial<SettingsValues>) => {
       update(patch);
-      toast('Saved');
+      toast(t('coach.settings.saved'));
     },
     [toast, update],
   );
@@ -165,19 +176,18 @@ export function ReminderPicker() {
   }
 
   return (
-    <Section title="Before each session">
+    <Section title={t('coach.settings.reminder.title')}>
       <Chips options={REMINDER_OPTIONS} value={String(settings.reminder)} onChange={choose} wrap />
       <Text variant="footnote" tone="secondary">
-        {settings.reminder
-          ? `A notification ${leadLabel(settings.reminder)} before every booked session.`
-          : 'Session reminders are off.'}
-        {Platform.OS === 'web' && settings.reminder ? ' On a computer, only while Voltrix Coach is open.' : ''}
+        {!settings.reminder
+          ? t('coach.settings.reminder.off')
+          : Platform.OS === 'web'
+            ? t('coach.settings.reminder.onWeb', { lead: leadLabel(settings.reminder) })
+            : t('coach.settings.reminder.on', { lead: leadLabel(settings.reminder) })}
       </Text>
       {blocked ? (
         <ErrorText>
-          {Platform.OS === 'web'
-            ? 'Notifications are blocked in this browser. Allow them for this site, then pick a time again.'
-            : 'Notifications are off for Voltrix Coach. Turn them on in your phone settings, then pick a time again.'}
+          {Platform.OS === 'web' ? t('coach.settings.reminder.blockedWeb') : t('coach.settings.reminder.blocked')}
         </ErrorText>
       ) : null}
     </Section>
@@ -220,17 +230,17 @@ export function AppearancePickers() {
   const save = useSaved();
   return (
     <>
-      <Section title="Theme">
+      <Section title={t('coach.settings.theme.title')}>
         <Segmented
           options={options(APPEARANCE)}
           value={settings.appearance}
           onChange={(appearance) => save({ appearance })}
         />
         <Text variant="footnote" tone="secondary">
-          Auto follows your phone.
+          {t('coach.settings.theme.note')}
         </Text>
       </Section>
-      <Section title="Colour">
+      <Section title={t('coach.settings.accent.title')}>
         <View style={styles.swatches}>
           {(Object.keys(ACCENTS) as AccentName[]).map((name) => {
             const selected = settings.accent === name;
@@ -238,13 +248,14 @@ export function AppearancePickers() {
               <Pressable
                 key={name}
                 accessibilityRole="button"
-                accessibilityLabel={ACCENTS[name].label}
+                accessibilityLabel={t(ACCENTS[name].label)}
                 accessibilityState={{ selected }}
                 onPress={() => {
                   if (selected) return;
                   haptic.select();
                   save({ accent: name });
                 }}
+                testID={`accent-${name}`}
                 style={[styles.swatchRing, selected && { borderColor: Colors.text }]}>
                 <View style={[styles.swatch, { backgroundColor: ACCENTS[name].color }]}>
                   {selected ? <Ionicons name="checkmark" size={20} color={ACCENTS[name].on} /> : null}
@@ -254,7 +265,7 @@ export function AppearancePickers() {
           })}
         </View>
         <Text variant="footnote" tone="secondary">
-          {ACCENTS[settings.accent].label}, for the main button on each screen.
+          {t('coach.settings.accent.note', { accent: settings.accent })}
         </Text>
       </Section>
     </>
@@ -291,9 +302,9 @@ export function BlockedList() {
     try {
       await unblockPerson(person.blocked_id);
       setBlocked((current) => current?.filter((b) => b.blocked_id !== person.blocked_id) ?? null);
-      toast(`${person.name || 'Voltrix member'} unblocked`);
+      toast(t('coach.settings.blocked.unblocked', { who: whoOf(person.name), name: person.name ?? '' }));
     } catch (e) {
-      setError(plainError(e, 'Could not unblock. Try again.'));
+      setError(plainError(e, t('coach.settings.blocked.unblockFailed')));
     }
     setBusy(null);
   }
@@ -303,14 +314,14 @@ export function BlockedList() {
       <Notice
         tone="danger"
         action={{
-          label: 'Try again',
+          label: t('coach.settings.blocked.tryAgain'),
           onPress: () => {
             setFailed(false);
             setAttempt((n) => n + 1);
           },
           testID: 'blocked-retry',
         }}>
-        Your blocked list couldn’t be loaded.
+        {t('coach.settings.blocked.loadFailed')}
       </Notice>
     );
   if (!blocked) return <SkeletonRows count={1} avatar />;
@@ -319,18 +330,20 @@ export function BlockedList() {
       {blocked.length ? (
         <Group>
           {blocked.map((person, i) => {
-            const name = person.name || 'Voltrix member';
+            const who = whoOf(person.name);
             return (
               <ListRow
                 key={person.blocked_id}
-                title={name}
+                title={who === 'named' && person.name ? person.name : t('coach.settings.blocked.member')}
+                titleLines={0}
                 leading={<Avatar url={person.avatar_url} name={person.name} size={40} />}
                 trailing={
                   <Button
-                    title="Unblock"
+                    title={t('coach.settings.blocked.unblock')}
                     variant="secondary"
                     size="small"
-                    accessibilityLabel={`Unblock ${name}`}
+                    accessibilityLabel={t('coach.settings.blocked.unblockSpoken', { who, name: person.name ?? '' })}
+                    testID={`unblock-${person.blocked_id}`}
                     loading={busy === person.blocked_id}
                     onPress={() => unblock(person)}
                   />
@@ -344,8 +357,8 @@ export function BlockedList() {
         <EmptyState
           compact
           icon="hand-left-outline"
-          title="No one blocked"
-          message="They can’t see your stories or reels."
+          title={t('coach.settings.blocked.empty.title')}
+          message={t('coach.settings.blocked.empty.message')}
         />
       )}
       <ErrorText>{error}</ErrorText>
@@ -353,24 +366,28 @@ export function BlockedList() {
   );
 }
 
+// The messages' `other` branch is the phone's other kinds of unlock, which have no code of their own.
+type KindArg = Args['coach.settings.biometric.title']['kind'];
+
 // "Unlock with Face ID": a row with a switch, when the phone has one.
 export function BiometricRow() {
   const { settings } = useSettings();
   const save = useSaved();
   const { setLocked } = useAuth();
-  const [name, setName] = useState<string | null>(null);
+  const [found, setFound] = useState<BiometricKind | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    biometricName().then(setName);
+    biometricKind().then(setFound);
   }, []);
 
-  if (!name) return null;
+  if (!found) return null;
+  const kind = found as KindArg;
 
   async function toggle(on: boolean) {
     setError(null);
-    if (on && !(await confirmIdentity(`Turn on ${name} for Voltrix Coach`))) {
-      return setError(`${name} didn’t work, so it is still off.`);
+    if (on && !(await confirmIdentity(t('coach.settings.biometric.reason', { kind })))) {
+      return setError(t('coach.settings.biometric.failed', { kind }));
     }
     setLocked(false);
     save({ biometric: on });
@@ -380,11 +397,15 @@ export function BiometricRow() {
     <View style={{ gap: Spacing.two }}>
       <Group>
         <ListRow
-          title={`Unlock with ${name}`}
-          subtitle="Asked each time the app opens"
+          title={t('coach.settings.biometric.title', { kind })}
+          subtitle={t('coach.settings.biometric.subtitle')}
           leading={<IconTile icon="lock-closed-outline" />}
           trailing={
-            <Toggle accessibilityLabel={`Unlock with ${name}`} value={settings.biometric} onValueChange={toggle} />
+            <Toggle
+              accessibilityLabel={t('coach.settings.biometric.title', { kind })}
+              value={settings.biometric}
+              onValueChange={toggle}
+            />
           }
           last
         />
@@ -394,6 +415,9 @@ export function BiometricRow() {
   );
 }
 
+// The shortest password the app takes.
+const MIN_PASSWORD = 8;
+
 export function PasswordForm() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -402,20 +426,21 @@ export function PasswordForm() {
 
   async function save() {
     setError(null);
-    if (password.length < 8) return setError('Use at least 8 characters.');
+    if (password.length < MIN_PASSWORD) return setError(t('coach.settings.password.short', { min: MIN_PASSWORD }));
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password });
     setBusy(false);
     if (error) return setError(plainError(error));
     setPassword('');
-    toast('Password changed');
+    toast(t('coach.settings.password.changed'));
   }
 
   return (
     <View style={{ gap: Spacing.three }}>
       <TextField
         password
-        label="New password"
+        label={t('coach.settings.password.label')}
+        testID="password-new"
         value={password}
         onChangeText={(text) => {
           setPassword(text);
@@ -426,7 +451,14 @@ export function PasswordForm() {
         onSubmitEditing={save}
         error={error ?? undefined}
       />
-      <Button title="Change password" variant="secondary" onPress={save} loading={busy} disabled={!password} />
+      <Button
+        title={t('coach.settings.password.change')}
+        variant="secondary"
+        onPress={save}
+        loading={busy}
+        disabled={!password}
+        testID="password-change"
+      />
     </View>
   );
 }

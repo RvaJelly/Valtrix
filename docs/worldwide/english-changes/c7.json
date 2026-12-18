@@ -1,0 +1,1046 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.accent.note",
+    "before": "{ACCENTS[settings.accent].label}, for the main button on each screen.",
+    "after": "{accent, select, orange {{@coach.settings.accent.orange}, for the main button on each screen.} blue {{@coach.settings.accent.blue}, for the main button on each screen.} green {{@coach.settings.accent.green}, for the main button on each screen.} teal {{@coach.settings.accent.teal}, for the main button on each screen.} purple {{@coach.settings.accent.purple}, for the main button on each screen.} pink {{@coach.settings.accent.pink}, for the main button on each screen.} red {{@coach.settings.accent.red}, for the main button on each screen.} other {{@coach.settings.accent.yellow}, for the main button on each screen.}}",
+    "why": "The same English as before. The colour note on Settings › Appearance (components/settings-parts.tsx) put the colour’s name before the sentence in JSX; it is one message with {accent} as a select, each branch quoting the colour’s own key.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.biometric.failed",
+    "before": "{name} didn’t work, so it is still off.",
+    "after": "{kind, select, faceId {Face ID didn’t work, so it is still off.} touchId {Touch ID didn’t work, so it is still off.} face {face unlock didn’t work, so it is still off.} fingerprint {fingerprint didn’t work, so it is still off.} other {biometrics didn’t work, so it is still off.}}",
+    "why": "The same English as before. The app lock’s failure line (components/settings-parts.tsx, BiometricRow) put biometricName()’s words at the start of the sentence; it is one message with {kind} as a select (TRAINS, Sent to the extraction packages), each branch with today’s words, so a language can write each name in its own grammatical form.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.biometric.reason",
+    "before": "Turn on {name} for Voltrix Coach",
+    "after": "{kind, select, faceId {Turn on Face ID for Voltrix Coach} touchId {Turn on Touch ID for Voltrix Coach} face {Turn on face unlock for Voltrix Coach} fingerprint {Turn on fingerprint for Voltrix Coach} other {Turn on biometrics for Voltrix Coach}}",
+    "why": "The same English as before. The words the phone’s own face or fingerprint prompt shows (BiometricRow) put biometricName()’s words inside the sentence; it is one message with {kind} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.biometric.title",
+    "before": "Unlock with {name}",
+    "after": "{kind, select, faceId {Unlock with Face ID} touchId {Unlock with Touch ID} face {Unlock with face unlock} fingerprint {Unlock with fingerprint} other {Unlock with biometrics}}",
+    "why": "The same English as before. The app lock row’s title and its switch’s spoken name (BiometricRow) put biometricName()’s words inside the sentence; it is one message with {kind} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.blocked.unblockSpoken",
+    "before": "Unblock {person.name || 'Voltrix member'}",
+    "after": "{who, select, named {Unblock {name}} other {Unblock Voltrix member}}",
+    "why": "The same English as before. The Unblock button’s spoken name on Settings › Privacy put the name, or 'Voltrix member', inside the sentence; it is one message with {who} as a select and a whole sentence for a person with no name (design-worldwide 7.8).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.blocked.unblocked",
+    "before": "{person.name || 'Voltrix member'} unblocked",
+    "after": "{who, select, named {{name} unblocked} other {Voltrix member unblocked}}",
+    "why": "The same English as before. The toast after unblocking put the name, or 'Voltrix member', inside the sentence; it is one message with {who} as a select and a whole sentence for a person with no name.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.password.short",
+    "before": "Use at least 8 characters.",
+    "after": "Use at least {min, number} characters.",
+    "why": "The same English as before. The digits became a number argument (design-worldwide 4.4), so the minimum is written in the reader’s digits.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.plan.trial",
+    "before": "{STORE_BUILD ? 'Free' : 'Free trial'}, {trialLeft(daysLeft).toLowerCase()}",
+    "after": "{build, select, store {Free, {days, plural, =0 {last day} one {# day left} other {# days left}}} other {Free trial, {days, plural, =0 {last day} one {# day left} other {# days left}}}}",
+    "why": "The same English as before. The trial’s plan line on Settings put lib/access.ts’s trialLeft() words, lowercased, after a comma; it is one sentence with its own plural (=0 is “last day”) and {build} as a select (PLAN C7).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.profile.loadFailed",
+    "before": "{what} couldn’t be loaded. (what: 'Your profile')",
+    "after": "Your profile couldn’t be loaded.",
+    "why": "The same English as before. ProfileWait put the page’s name before “couldn’t be loaded.”; the profile page now passes its whole sentence (the optional message prop), so no translated words are put inside another sentence.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: {profile.full_name || profile.business_name || 'Your profile'}",
+    "after": "{who, select, named {Profile: {name}} other {Profile: {@coach.settings.profile.yours}}}",
+    "why": "The same English as before. The profile row’s spoken name on Settings; it is one message with {who} as a select, whose no-name branch quotes “Your profile”.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.profile.years.wrong",
+    "before": "Enter a whole number of years, from 0 to 60.",
+    "after": "Enter a whole number of years, from {min, number} to {max, number}.",
+    "why": "The same English as before. The digits became number arguments (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification {leadLabel(settings.reminder)} before every booked session.{Platform.OS === 'web' && settings.reminder ? ' On a computer, only while Voltrix Coach is open.' : ''}",
+    "after": "A notification {lead} before every booked session. On a computer, only while Voltrix Coach is open.",
+    "why": "The same English as before. The reminder line on Settings › Notifications added a second sentence on a computer in JSX; on a computer it is one message of its own.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.rows.prices.free",
+    "before": "{priceLabel(0, currency)} a session",
+    "after": "Free a session",
+    "why": "The same English as before. The prices row put priceLabel()’s “Free” before “a session” for a price of 0; it is a message of its own, so no translated word is put inside another sentence (design-worldwide 1.9).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.rows.units.subtitle",
+    "before": "{UNITS[settings.units]} · {LENGTHS[settings.lengths]}",
+    "after": "{weights, select, kg {{@format.app.units.kg}} other {{@format.app.units.lb}}} · {lengths, select, cm {{@format.app.lengths.cm}} other {{@format.app.lengths.in}}}",
+    "why": "The same English as before. The Units and formats row joined the two choices’ words with ' · '; it is one message with {weights} and {lengths} as selects quoting F5’s keys.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.subscription.spokenNone",
+    "before": "{STORE_BUILD ? 'Early access' : 'Subscription'}: {planLabel(profile)}",
+    "after": "{build, select, store {Early access: Free days ended} other {Subscription: No active plan}}",
+    "why": "The same English as before. The Subscription row’s spoken name joined the row’s title and the plan line with a colon; it is one message with {build} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.subscription.spokenTrial",
+    "before": "{STORE_BUILD ? 'Early access' : 'Subscription'}: {planLabel(profile)}",
+    "after": "{build, select, store {Early access: Free, {days, plural, =0 {last day} one {# day left} other {# days left}}} other {Subscription: Free trial, {days, plural, =0 {last day} one {# day left} other {# days left}}}}",
+    "why": "The same English as before. The Subscription row’s spoken name during the trial joined the row’s title and the plan line; it is one sentence with its own plural and {build} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.social.media.tooBig",
+    "before": "This video is too big to share (over 50 MB). Try a shorter clip{Platform.OS === 'android' ? ', about 30 seconds' : ''}.",
+    "after": "{device, select, android {This video is too big to share (over {mb, number} MB). Try a shorter clip, about {seconds, number} seconds.} other {This video is too big to share (over {mb, number} MB). Try a shorter clip.}}",
+    "why": "The same English as before. The digits became number arguments (design-worldwide 4.4), each kept with its unit by a no-break space as before, and the Android sentence is a branch of {device}.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.social.post.reelIntro",
+    "before": "{REEL_LENGTH_HINT} Everyone on Voltrix, clients and trainers, can watch them.",
+    "after": "{device, select, android {Reels are short videos, about {seconds, number} seconds.} ios {Reels are videos up to {max, number} seconds.} other {Reels are videos up to {max, number} seconds and {mb, number} MB.}} Everyone on Voltrix, clients and trainers, can watch them.",
+    "why": "The same English as before. lib/media.ts’s REEL_LENGTH_HINT (one sentence per kind of device, with its digits) was put before the second sentence; it is one message with {device} as a select and the limits as number arguments.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.social.post.storyIntro",
+    "before": "Your story shows on Home for everyone on Voltrix for 24 hours, then disappears.",
+    "after": "Your story shows on Home for everyone on Voltrix for {hours, plural, one {# hour} other {# hours}}, then disappears.",
+    "why": "The same English as before. The story’s 24 hours became a plural with a number argument (design-worldwide 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.social.stories.likes",
+    "before": "{compactCount(likes)} {likes === 1 ? 'like' : 'likes'}",
+    "after": "{count, plural, one {{count, number, compact} like} other {{count, number, compact} likes}}",
+    "why": "The same English as before. The likes pill on the trainer’s own story chose “like” or “likes” in code; it is one plural with the count as a compact number (TRAINS, C7 and K5), giving today’s “1 like”, “12 likes” and “1.2K likes”.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.social.stories.likesSpoken",
+    "before": "See who liked your story, {likes} {likes === 1 ? 'like' : 'likes'}",
+    "after": "{count, plural, one {See who liked your story, {count, number} like} other {See who liked your story, {count, number} likes}}",
+    "why": "The same words. The likes pill’s spoken name chose “like” or “likes” in code; it is one plural with the count as a number argument, so a count of 1,000 or more is now grouped as the region writes it (“1 234” in South Africa, where it was “1234”). No harness state reaches 1,000 likes.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from {authorName(group)}",
+    "after": "{who, select, named {Story from {name}} other {Story from Voltrix member}}",
+    "why": "The same English as before. A story photo’s spoken name put authorName()’s words, or 'Voltrix member', inside the sentence; it is one message with {who} as a select and a whole sentence for a person with no name (TRAINS, C7 and K5; design-worldwide 7.8).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "settings",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings",
+    "key": "coach.settings.plan.subscribed",
+    "before": "Voltrix Coach, $50 a month",
+    "after": "Voltrix Coach, ⁨$50⁩ a month",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-help",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-notifications",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "stories",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-help",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-help-early",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "legal-help-offline",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-on",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-ask",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-blocked",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-unavailable",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-later",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-from",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-to",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-failed",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.trial",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.trial",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.trial",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Lindiwe Zulu",
+    "after": "Profile: ⁨Lindiwe Zulu⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.free",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.free",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.free",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.owner",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.owner",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.owner",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.unseen",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.unseen",
+    "key": "coach.settings.plan.subscribed",
+    "before": "Voltrix Coach, $50 a month",
+    "after": "Voltrix Coach, ⁨$50⁩ a month",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.unseen",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.unseen",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost",
+    "key": "coach.settings.plan.subscribed",
+    "before": "Voltrix Coach, $50 a month",
+    "after": "Voltrix Coach, ⁨$50⁩ a month",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost-on",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost-on",
+    "key": "coach.settings.plan.subscribed",
+    "before": "Voltrix Coach, $50 a month",
+    "after": "Voltrix Coach, ⁨$50⁩ a month",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost-on",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost-on",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost-off",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost-off",
+    "key": "coach.settings.plan.subscribed",
+    "before": "Voltrix Coach, $50 a month",
+    "after": "Voltrix Coach, ⁨$50⁩ a month",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost-off",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.ghost-off",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.week-off",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.week-off",
+    "key": "coach.settings.plan.subscribed",
+    "before": "Voltrix Coach, $50 a month",
+    "after": "Voltrix Coach, ⁨$50⁩ a month",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.week-off",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.week-off",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.week-on",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.week-on",
+    "key": "coach.settings.plan.subscribed",
+    "before": "Voltrix Coach, $50 a month",
+    "after": "Voltrix Coach, ⁨$50⁩ a month",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.week-on",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.week-on",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.visibility-failed",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.visibility-failed",
+    "key": "coach.settings.plan.subscribed",
+    "before": "Voltrix Coach, $50 a month",
+    "after": "Voltrix Coach, ⁨$50⁩ a month",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.visibility-failed",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.visibility-failed",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.look",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.look",
+    "key": "coach.settings.plan.subscribed",
+    "before": "Voltrix Coach, $50 a month",
+    "after": "Voltrix Coach, ⁨$50⁩ a month",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.look",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.look",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.delete",
+    "key": "coach.settings.rows.prices.perSession",
+    "before": "R450 a session",
+    "after": "⁨R450⁩ a session",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.delete",
+    "key": "coach.settings.plan.subscribed",
+    "before": "Voltrix Coach, $50 a month",
+    "after": "Voltrix Coach, ⁨$50⁩ a month",
+    "why": "The same words. The price is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.delete",
+    "key": "coach.settings.version",
+    "before": "Voltrix Coach 1.0.0",
+    "after": "Voltrix Coach ⁦1.0.0⁩",
+    "why": "The same words. The app’s version is now an `ltr` argument of the message, which the app isolates in LRI (U+2066) and PDI (U+2069) (design-worldwide 1.7), so its dots and digits keep their order in a right-to-left language: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.delete",
+    "key": "coach.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.privacy-blocked",
+    "key": "coach.settings.blocked.unblockSpoken",
+    "before": "Unblock Musa Dube",
+    "after": "Unblock ⁨Musa Dube⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.privacy-unblocked",
+    "key": "coach.settings.blocked.unblocked",
+    "before": "Musa Dube unblocked",
+    "after": "⁨Musa Dube⁩ unblocked",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.privacy-unblock-failed",
+    "key": "coach.settings.blocked.unblockSpoken",
+    "before": "Unblock Musa Dube",
+    "after": "Unblock ⁨Musa Dube⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.story-theirs",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Johan van Wyk",
+    "after": "Story from ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.story-liked",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Johan van Wyk",
+    "after": "Story from ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.story-one-like",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.story-many-likes",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.story-likes-unknown",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-story-block",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Johan van Wyk",
+    "after": "Story from ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-story-delete",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-report-story",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Johan van Wyk",
+    "after": "Story from ⁨Johan van Wyk⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-likers",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-likers-empty",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "social-likers-failed",
+    "key": "coach.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same words. The name is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.story-many-likes",
+    "key": "coach.social.stories.likesSpoken",
+    "before": "See who liked your story, 1234 likes",
+    "after": "See who liked your story, 1 234 likes",
+    "why": "The likes pill’s spoken name now writes the count with {count, number}, grouped as the region writes it (South Africa: a no-break space every three digits), where it wrote the bare digits.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-notifications",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The reminder line now holds isolation marks around the lead time, which moves a few anti-aliased pixels of the line (9 pixels at 1280 px); the words are the same.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-profile",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The location row’s line under “Location set” (“Clients only see how far away you are”) was cut to one line with an ellipsis at 360 px; it now takes the lines it needs (subtitleLines 4), so the words show whole and the page is 16 px taller. The same for each profile state at 360 px.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The reminder line now holds isolation marks around the lead time, which moves a few anti-aliased pixels of the line (9 pixels at 1280 px); the words are the same.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-on",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The reminder line now holds isolation marks around the lead time, which moves a few anti-aliased pixels of the line (9 pixels at 1280 px); the words are the same.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-ask",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The reminder line now holds isolation marks around the lead time, which moves a few anti-aliased pixels of the line (9 pixels at 1280 px); the words are the same.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-blocked",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The reminder line now holds isolation marks around the lead time, which moves a few anti-aliased pixels of the line (9 pixels at 1280 px); the words are the same.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-unavailable",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The reminder line now holds isolation marks around the lead time, which moves a few anti-aliased pixels of the line (9 pixels at 1280 px); the words are the same.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-later",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The reminder line now holds isolation marks around the lead time, which moves a few anti-aliased pixels of the line (9 pixels at 1280 px); the words are the same.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The reminder line now holds isolation marks around the lead time, which moves a few anti-aliased pixels of the line (9 pixels at 1280 px); the words are the same.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-failed",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The reminder line now holds isolation marks around the lead time, which moves a few anti-aliased pixels of the line (9 pixels at 1280 px); the words are the same.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.profile-photo",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The location row’s line under “Location set” (“Clients only see how far away you are”) was cut to one line with an ellipsis at 360 px; it now takes the lines it needs (subtitleLines 4), so the words show whole and the page is 16 px taller. The same for each profile state at 360 px.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.profile-too-many",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The location row’s line under “Location set” (“Clients only see how far away you are”) was cut to one line with an ellipsis at 360 px; it now takes the lines it needs (subtitleLines 4), so the words show whole and the page is 16 px taller. The same for each profile state at 360 px.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.profile-wrong",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The location row’s line under “Location set” (“Clients only see how far away you are”) was cut to one line with an ellipsis at 360 px; it now takes the lines it needs (subtitleLines 4), so the words show whole and the page is 16 px taller. The same for each profile state at 360 px.",
+    "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.profile-saved",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "The location row’s line under “Location set” (“Clients only see how far away you are”) was cut to one line with an ellipsis at 360 px; it now takes the lines it needs (subtitleLines 4), so the words show whole and the page is 16 px taller. The same for each profile state at 360 px.",
+    "kind": "pixels"
+  }
+]

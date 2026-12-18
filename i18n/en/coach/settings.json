@@ -1,0 +1,900 @@
+{
+  "profile.yours": {
+    "text": "Your profile",
+    "note": "The trainer’s row at the top of Settings when they have no name or business name yet: opens their profile.",
+    "fit": "row"
+  },
+  "profile.spoken": {
+    "text": "{who, select, named {Profile: {name}} other {Profile: {@coach.settings.profile.yours}}}",
+    "note": "Spoken name of the trainer’s row at the top of Settings: opens their profile, as clients see it. {name} is the trainer’s name or business name.",
+    "fit": "row",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "unnamed"
+        ]
+      },
+      "name": "name"
+    }
+  },
+  "subscription.title": {
+    "text": "Subscription",
+    "note": "Row on Settings with the trainer’s plan under it. Opens the plan when the trainer can subscribe.",
+    "fit": "row"
+  },
+  "subscription.earlyAccess": {
+    "text": "Early access",
+    "note": "Row on Settings in a build from an app store, in place of Subscription: early access is the time before Voltrix Coach can be paid for in the app.",
+    "fit": "row"
+  },
+  "subscription.spokenTrial": {
+    "text": "{build, select, store {Early access: Free, {days, plural, =0 {last day} one {# day left} other {# days left}}} other {Subscription: Free trial, {days, plural, =0 {last day} one {# day left} other {# days left}}}}",
+    "note": "Spoken name of the Subscription row on Settings while the trainer is in the free days of Voltrix Coach: the row’s title, then the plan under it. {days} is how many whole days are left after today. {build} is store in a build from an app store, which calls the row Early access and names no trial.",
+    "fit": "row",
+    "args": {
+      "build": {
+        "code": [
+          "store",
+          "tester"
+        ]
+      }
+    }
+  },
+  "subscription.spokenNone": {
+    "text": "{build, select, store {Early access: Free days ended} other {Subscription: No active plan}}",
+    "note": "Spoken name of the Subscription row on Settings when the trainer has no plan: the row’s title, then the plan under it. {build} is store in a build from an app store, which calls the row Early access.",
+    "fit": "row",
+    "args": {
+      "build": {
+        "code": [
+          "store",
+          "tester"
+        ]
+      }
+    }
+  },
+  "plan.owner": {
+    "text": "Owner, full access",
+    "note": "Under the Subscription row on Settings for the Voltrix owner’s own account, which has everything.",
+    "fit": "row"
+  },
+  "plan.free": {
+    "text": "Free access",
+    "note": "Under the Subscription row on Settings for a trainer Voltrix gave free access.",
+    "fit": "row"
+  },
+  "plan.subscribed": {
+    "text": "{build, select, store {Voltrix Coach, active} other {Voltrix Coach, {price} a month}}",
+    "note": "Under the Subscription row on Settings for a trainer who pays: the plan’s name (Voltrix Coach, the app’s name) and its price each month. {price} is the price with its currency ($50). {build} is store in a build from an app store, which names no price.",
+    "fit": "row",
+    "args": {
+      "build": {
+        "code": [
+          "store",
+          "tester"
+        ]
+      }
+    }
+  },
+  "plan.trial": {
+    "text": "{build, select, store {Free, {days, plural, =0 {last day} one {# day left} other {# days left}}} other {Free trial, {days, plural, =0 {last day} one {# day left} other {# days left}}}}",
+    "note": "Under the Subscription row on Settings while the trainer is in the free days of Voltrix Coach. {days} is how many whole days are left after today (none: the last day). {build} is store in a build from an app store, which names no trial.",
+    "fit": "row",
+    "args": {
+      "build": {
+        "code": [
+          "store",
+          "tester"
+        ]
+      }
+    }
+  },
+  "plan.none": {
+    "text": "{build, select, store {Free days ended} other {No active plan}}",
+    "note": "Under the Subscription row on Settings when the trainer has no plan. {build} is store in a build from an app store.",
+    "fit": "row",
+    "args": {
+      "build": {
+        "code": [
+          "store",
+          "tester"
+        ]
+      }
+    }
+  },
+  "version": {
+    "text": "Voltrix Coach {version}",
+    "note": "At the bottom of Settings and of Help: the app’s name (Voltrix Coach, a brand name) and its version number (1.0.0).",
+    "fit": "row",
+    "args": {
+      "version": "ltr"
+    }
+  },
+  "rows.notifications": {
+    "text": "{@shared.notify.label.notifications}",
+    "note": "Row on Settings that opens the notification choices. The same words as that page’s title.",
+    "fit": "row"
+  },
+  "rows.messages.title": {
+    "text": "Messages from Voltrix",
+    "note": "Row on Settings that opens Voltrix’s messages to the trainer about their account (warnings, answers to reports).",
+    "fit": "row"
+  },
+  "rows.messages.unseen": {
+    "text": "{count, plural, one {# new} other {# new}}",
+    "note": "Under “Messages from Voltrix” on Settings: how many of those messages the trainer hasn’t read yet.",
+    "fit": "row"
+  },
+  "rows.messages.subtitle": {
+    "text": "About your account, from Voltrix",
+    "note": "Under “Messages from Voltrix” on Settings when every message has been read.",
+    "fit": "row"
+  },
+  "rows.units.title": {
+    "text": "{@format.app.page.title}",
+    "note": "Row on Settings that opens the units and formats page. The same words as that page’s title.",
+    "fit": "row"
+  },
+  "rows.units.subtitle": {
+    "text": "{weights, select, kg {{@format.app.units.kg}} other {{@format.app.units.lb}}} · {lengths, select, cm {{@format.app.lengths.cm}} other {{@format.app.lengths.in}}}",
+    "note": "Under “Units and formats” on Settings: the unit of weights, then the unit of body measurements, as chosen on that page.",
+    "fit": "row",
+    "args": {
+      "weights": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      },
+      "lengths": {
+        "code": [
+          "cm",
+          "in"
+        ]
+      }
+    }
+  },
+  "rows.prices.title": {
+    "text": "Sessions and prices",
+    "note": "Row on Settings that opens the trainer’s session lengths and prices.",
+    "fit": "row"
+  },
+  "rows.prices.perSession": {
+    "text": "{price} a session",
+    "note": "Under “Sessions and prices” on Settings: the trainer’s price for one session. {price} is the price with its currency (R450).",
+    "fit": "row"
+  },
+  "rows.prices.free": {
+    "text": "Free a session",
+    "note": "Under “Sessions and prices” on Settings when the trainer’s price for a session is 0: their sessions are free.",
+    "fit": "row"
+  },
+  "rows.prices.none": {
+    "text": "No price set",
+    "note": "Under “Sessions and prices” on Settings when the trainer has no price for a session yet.",
+    "fit": "row"
+  },
+  "rows.booking.title": {
+    "text": "Online booking",
+    "note": "Row on Settings that opens online booking: whether clients can book the trainer’s open times in Voltrix.",
+    "fit": "row"
+  },
+  "rows.booking.subtitle": {
+    "text": "Let clients book your open times",
+    "note": "Under “Online booking” on Settings until its choice is known: what the page is for.",
+    "fit": "row"
+  },
+  "rows.calendar.title": {
+    "text": "Calendar link",
+    "note": "Row on Settings that opens the calendar link: a web address that puts the trainer’s sessions in their calendar app.",
+    "fit": "row"
+  },
+  "rows.calendar.subtitle": {
+    "text": "Your sessions in your calendar app",
+    "note": "Under “Calendar link” on Settings until it is known whether the link is on: what the page is for.",
+    "fit": "row"
+  },
+  "rows.calendar.on": {
+    "text": "On",
+    "note": "Under “Calendar link” on Settings: the link is on.",
+    "fit": "row"
+  },
+  "rows.calendar.off": {
+    "text": "Off",
+    "note": "Under “Calendar link” on Settings: the link is off.",
+    "fit": "row"
+  },
+  "rows.appearance.title": {
+    "text": "Appearance",
+    "note": "Row on Settings that opens the choice of theme (navy, light or automatic) and of the main button’s colour.",
+    "fit": "row"
+  },
+  "rows.appearance.subtitle": {
+    "text": "{theme, select, dark {{@coach.settings.theme.dark}} light {{@coach.settings.theme.light}} other {{@coach.settings.theme.system}}} · {accent, select, orange {{@coach.settings.accent.orange}} blue {{@coach.settings.accent.blue}} green {{@coach.settings.accent.green}} teal {{@coach.settings.accent.teal}} purple {{@coach.settings.accent.purple}} pink {{@coach.settings.accent.pink}} red {{@coach.settings.accent.red}} other {{@coach.settings.accent.yellow}}}",
+    "note": "Under “Appearance” on Settings: the theme, then the colour of the main button, as chosen on that page.",
+    "fit": "row",
+    "args": {
+      "theme": {
+        "code": [
+          "dark",
+          "light",
+          "system"
+        ]
+      },
+      "accent": {
+        "code": [
+          "orange",
+          "blue",
+          "green",
+          "teal",
+          "purple",
+          "pink",
+          "red",
+          "yellow"
+        ]
+      }
+    }
+  },
+  "rows.privacy.title": {
+    "text": "Privacy",
+    "note": "Row on Settings that opens what clients see of the trainer and the people they blocked.",
+    "fit": "row"
+  },
+  "rows.privacy.subtitle": {
+    "text": "Blocked people and what clients see",
+    "note": "Under “Privacy” on Settings.",
+    "fit": "row"
+  },
+  "rows.account.title": {
+    "text": "Account and password",
+    "note": "Row on Settings that opens the trainer’s sign-in email, app lock and password.",
+    "fit": "row"
+  },
+  "rows.account.subtitle": {
+    "text": "Email and password",
+    "note": "Under “Account and password” on Settings when the email isn’t known (the email shows there otherwise).",
+    "fit": "row"
+  },
+  "rows.help.title": {
+    "text": "Help",
+    "note": "Row on Settings that opens the legal documents, how to contact Voltrix and the app’s version.",
+    "fit": "row"
+  },
+  "rows.help.subtitle": {
+    "text": "Terms, privacy and app version",
+    "note": "Under “Help” on Settings.",
+    "fit": "row"
+  },
+  "rows.signOut": {
+    "text": "Sign out",
+    "note": "Row on Settings that signs the trainer out on this phone.",
+    "fit": "row"
+  },
+  "visibility.ghost.title": {
+    "text": "Ghost mode",
+    "note": "A switch on Settings: the trainer leaves the Trainers list in Voltrix, where clients look for a trainer, and only their own clients can open their profile.",
+    "fit": "row"
+  },
+  "visibility.ghost.subtitle": {
+    "text": "You leave the Trainers list and only your clients can open your profile. Your stories and reels still show.",
+    "note": "Under the Ghost mode switch on Settings. The Trainers list is where people find trainers in Voltrix.",
+    "fit": "body"
+  },
+  "visibility.ghost.spoken": {
+    "text": "Ghost mode: leave the Trainers list",
+    "note": "Spoken name of the Ghost mode switch on Settings.",
+    "fit": "row"
+  },
+  "visibility.ghost.on": {
+    "text": "Ghost mode on. You’re out of the Trainers list.",
+    "note": "Shown briefly when the trainer turns Ghost mode on, and the spoken name of the note on Home while it is on (which opens Settings).",
+    "fit": "body"
+  },
+  "visibility.ghost.off": {
+    "text": "Ghost mode off.",
+    "note": "Shown briefly when the trainer turns Ghost mode off.",
+    "fit": "body"
+  },
+  "visibility.ghost.note": {
+    "text": "<b>Ghost mode on.</b> You’re out of the Trainers list.",
+    "note": "A small note on Home while Ghost mode is on; tapping it opens Settings, where it turns off. The words in <b> are drawn heavier: keep the tags around the same words.",
+    "fit": "body"
+  },
+  "visibility.ghost.noteHint": {
+    "text": "Opens Settings",
+    "note": "Spoken hint of the Ghost mode note on Home: what tapping it does.",
+    "fit": "row"
+  },
+  "visibility.week.title": {
+    "text": "Show my free and booked times",
+    "note": "A switch on Settings: shows when the trainer is free or booked to anyone who can open their profile in Voltrix (never who they’re with).",
+    "fit": "row"
+  },
+  "visibility.week.subtitle": {
+    "text": "Anyone who can open your profile sees when you’re free, never who you’re with.",
+    "note": "Under the switch “Show my free and booked times” on Settings.",
+    "fit": "body"
+  },
+  "visibility.week.on": {
+    "text": "Your free and booked times show.",
+    "note": "Shown briefly when the trainer turns on “Show my free and booked times”.",
+    "fit": "body"
+  },
+  "visibility.week.off": {
+    "text": "Your free and booked times are hidden.",
+    "note": "Shown briefly when the trainer turns off “Show my free and booked times”.",
+    "fit": "body"
+  },
+  "visibility.saveFailed": {
+    "text": "That didn’t save. Check your connection and try again.",
+    "note": "Under the switches on Settings when a change couldn’t be saved and the server gave no reason.",
+    "fit": "body"
+  },
+  "delete.row": {
+    "text": "Delete account",
+    "note": "Row at the bottom of Settings, in red, and a red link on the screens before the app: deletes the trainer’s account after asking.",
+    "fit": "row"
+  },
+  "delete.deleting": {
+    "text": "Deleting…",
+    "note": "In place of “Delete account” while the account is being deleted.",
+    "fit": "row"
+  },
+  "delete.ask.title": {
+    "text": "Delete your account?",
+    "note": "Title of the question asked before the trainer’s account is deleted.",
+    "fit": "header"
+  },
+  "delete.ask.message": {
+    "text": "This permanently deletes your account, your clients, calendar, workouts and exercises, your chats and the photos you sent, your stories and reels, and your profile and progress photos. It cannot be undone.",
+    "note": "The question asked before the trainer’s account is deleted: everything that goes with it.",
+    "fit": "long"
+  },
+  "delete.ask.confirm": {
+    "text": "Delete account",
+    "note": "Button of the question asked before the trainer’s account is deleted: deletes it.",
+    "fit": "button"
+  },
+  "delete.owner": {
+    "text": "Owner accounts are removed only in the database.",
+    "note": "At the bottom of Settings for the Voltrix owner’s own account, in place of Delete account: it can’t be deleted in the app.",
+    "fit": "body"
+  },
+  "wait.failed": {
+    "text": "{what} couldn’t be loaded.",
+    "note": "On a settings page whose form waits for the trainer’s account and couldn’t load it. {what} names what the page holds, such as “Your prices”, written by that page.",
+    "fit": "body"
+  },
+  "wait.tryAgain": {
+    "text": "Try again",
+    "note": "Button under “… couldn’t be loaded.” on a settings page.",
+    "fit": "button"
+  },
+  "saved": {
+    "text": "Saved",
+    "note": "Shown briefly when a choice on a settings page saves by itself.",
+    "fit": "chip"
+  },
+  "reminder.title": {
+    "text": "Before each session",
+    "note": "Heading of the choice of how long before each booked session the trainer gets a reminder, on the notification choices.",
+    "fit": "header"
+  },
+  "reminder.on": {
+    "text": "A notification {lead} before every booked session.",
+    "note": "Under the reminder choices. {lead} is how long before the session, as chosen (“30 min”, “1 hour”).",
+    "fit": "body"
+  },
+  "reminder.onWeb": {
+    "text": "A notification {lead} before every booked session. On a computer, only while Voltrix Coach is open.",
+    "note": "Under the reminder choices on a computer. {lead} is how long before the session, as chosen (“30 min”, “1 hour”). A browser can only remind while the app is open.",
+    "fit": "body"
+  },
+  "reminder.off": {
+    "text": "Session reminders are off.",
+    "note": "Under the reminder choices when the trainer chose no reminder.",
+    "fit": "body"
+  },
+  "reminder.blockedWeb": {
+    "text": "Notifications are blocked in this browser. Allow them for this site, then pick a time again.",
+    "note": "Under the reminder choices on a computer when the browser doesn’t allow Voltrix Coach’s notifications.",
+    "fit": "body"
+  },
+  "reminder.blocked": {
+    "text": "Notifications are off for Voltrix Coach. Turn them on in your phone settings, then pick a time again.",
+    "note": "Under the reminder choices on a phone when its settings don’t allow Voltrix Coach’s notifications.",
+    "fit": "body"
+  },
+  "theme.title": {
+    "text": "Theme",
+    "note": "Heading on Settings › Appearance, above the choice of Navy, Light or Auto.",
+    "fit": "header"
+  },
+  "theme.dark": {
+    "text": "Navy",
+    "note": "A theme on Settings › Appearance: dark navy blue backgrounds, Voltrix’s own look. Three of these share one row.",
+    "fit": "chip",
+    "max": 16
+  },
+  "theme.light": {
+    "text": "Light",
+    "note": "A theme on Settings › Appearance: light backgrounds. Three of these share one row.",
+    "fit": "chip",
+    "max": 16
+  },
+  "theme.system": {
+    "text": "Auto",
+    "note": "A theme on Settings › Appearance: follows the phone’s light or dark mode. Three of these share one row.",
+    "fit": "chip",
+    "max": 16
+  },
+  "theme.note": {
+    "text": "Auto follows your phone.",
+    "note": "Under the choice of theme on Settings › Appearance: what Auto does.",
+    "fit": "body"
+  },
+  "accent.title": {
+    "text": "Colour",
+    "note": "Heading on Settings › Appearance, above the round colour swatches for the main button.",
+    "fit": "header"
+  },
+  "accent.orange": {
+    "text": "Voltrix orange",
+    "note": "A colour for the main button on each screen, chosen on Settings › Appearance: Voltrix’s own orange, the app’s first colour: “Voltrix” is the brand name. Spoken name of its round swatch, and shown under Appearance on Settings.",
+    "fit": "row"
+  },
+  "accent.blue": {
+    "text": "Blue",
+    "note": "A colour for the main button on each screen, chosen on Settings › Appearance: blue. Spoken name of its round swatch, and shown under Appearance on Settings.",
+    "fit": "row"
+  },
+  "accent.green": {
+    "text": "Green",
+    "note": "A colour for the main button on each screen, chosen on Settings › Appearance: green. Spoken name of its round swatch, and shown under Appearance on Settings.",
+    "fit": "row"
+  },
+  "accent.teal": {
+    "text": "Teal",
+    "note": "A colour for the main button on each screen, chosen on Settings › Appearance: teal, a blue-green. Spoken name of its round swatch, and shown under Appearance on Settings.",
+    "fit": "row"
+  },
+  "accent.purple": {
+    "text": "Purple",
+    "note": "A colour for the main button on each screen, chosen on Settings › Appearance: purple. Spoken name of its round swatch, and shown under Appearance on Settings.",
+    "fit": "row"
+  },
+  "accent.pink": {
+    "text": "Pink",
+    "note": "A colour for the main button on each screen, chosen on Settings › Appearance: pink. Spoken name of its round swatch, and shown under Appearance on Settings.",
+    "fit": "row"
+  },
+  "accent.red": {
+    "text": "Red",
+    "note": "A colour for the main button on each screen, chosen on Settings › Appearance: red. Spoken name of its round swatch, and shown under Appearance on Settings.",
+    "fit": "row"
+  },
+  "accent.yellow": {
+    "text": "Yellow",
+    "note": "A colour for the main button on each screen, chosen on Settings › Appearance: yellow. Spoken name of its round swatch, and shown under Appearance on Settings.",
+    "fit": "row"
+  },
+  "accent.note": {
+    "text": "{accent, select, orange {{@coach.settings.accent.orange}, for the main button on each screen.} blue {{@coach.settings.accent.blue}, for the main button on each screen.} green {{@coach.settings.accent.green}, for the main button on each screen.} teal {{@coach.settings.accent.teal}, for the main button on each screen.} purple {{@coach.settings.accent.purple}, for the main button on each screen.} pink {{@coach.settings.accent.pink}, for the main button on each screen.} red {{@coach.settings.accent.red}, for the main button on each screen.} other {{@coach.settings.accent.yellow}, for the main button on each screen.}}",
+    "note": "Under the colour swatches on Settings › Appearance: the colour chosen, and what it is for.",
+    "fit": "body",
+    "args": {
+      "accent": {
+        "code": [
+          "orange",
+          "blue",
+          "green",
+          "teal",
+          "purple",
+          "pink",
+          "red",
+          "yellow"
+        ]
+      }
+    }
+  },
+  "blocked.title": {
+    "text": "Blocked people",
+    "note": "Heading on Settings › Privacy, above the people the trainer blocked.",
+    "fit": "header"
+  },
+  "blocked.member": {
+    "text": "Voltrix member",
+    "note": "A blocked person in the list on Settings › Privacy when they gave no name: the app’s words for someone with no name.",
+    "fit": "row"
+  },
+  "blocked.unblock": {
+    "text": "Unblock",
+    "note": "Button beside a blocked person on Settings › Privacy.",
+    "fit": "button"
+  },
+  "blocked.unblockSpoken": {
+    "text": "{who, select, named {Unblock {name}} other {Unblock Voltrix member}}",
+    "note": "Spoken name of the Unblock button beside a blocked person on Settings › Privacy. {name} is their name; “Voltrix member” when they gave none.",
+    "fit": "button",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "unnamed"
+        ]
+      },
+      "name": "name"
+    }
+  },
+  "blocked.unblocked": {
+    "text": "{who, select, named {{name} unblocked} other {Voltrix member unblocked}}",
+    "note": "Shown briefly when the trainer unblocks someone on Settings › Privacy. {name} is their name; “Voltrix member” when they gave none.",
+    "fit": "body",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "unnamed"
+        ]
+      },
+      "name": "name"
+    }
+  },
+  "blocked.unblockFailed": {
+    "text": "Could not unblock. Try again.",
+    "note": "On Settings › Privacy when unblocking someone failed and the server gave no reason.",
+    "fit": "body"
+  },
+  "blocked.loadFailed": {
+    "text": "Your blocked list couldn’t be loaded.",
+    "note": "On Settings › Privacy when the list of blocked people couldn’t be loaded. With a Try again button.",
+    "fit": "body"
+  },
+  "blocked.tryAgain": {
+    "text": "Try again",
+    "note": "Button under “Your blocked list couldn’t be loaded.”",
+    "fit": "button"
+  },
+  "blocked.empty.title": {
+    "text": "No one blocked",
+    "note": "On Settings › Privacy when the trainer hasn’t blocked anyone.",
+    "fit": "row"
+  },
+  "blocked.empty.message": {
+    "text": "They can’t see your stories or reels.",
+    "note": "Under “No one blocked” on Settings › Privacy: what blocking someone does.",
+    "fit": "body"
+  },
+  "biometric.title": {
+    "text": "{kind, select, faceId {Unlock with Face ID} touchId {Unlock with Touch ID} face {Unlock with face unlock} fingerprint {Unlock with fingerprint} other {Unlock with biometrics}}",
+    "note": "A switch on Settings › Account and password, on a phone with face or fingerprint unlock: asks for it each time the app opens, and the switch’s spoken name. {kind} is the phone’s unlock: faceId and touchId are Apple’s (keep the names Face ID and Touch ID as they are), face an Android phone’s face unlock, fingerprint a fingerprint sensor, other another kind (“biometrics”).",
+    "fit": "row",
+    "args": {
+      "kind": {
+        "code": [
+          "faceId",
+          "touchId",
+          "face",
+          "fingerprint"
+        ]
+      }
+    }
+  },
+  "biometric.subtitle": {
+    "text": "Asked each time the app opens",
+    "note": "Under the face or fingerprint unlock switch on Settings › Account and password.",
+    "fit": "row"
+  },
+  "biometric.reason": {
+    "text": "{kind, select, faceId {Turn on Face ID for Voltrix Coach} touchId {Turn on Touch ID for Voltrix Coach} face {Turn on face unlock for Voltrix Coach} fingerprint {Turn on fingerprint for Voltrix Coach} other {Turn on biometrics for Voltrix Coach}}",
+    "note": "Shown by the phone in its own face or fingerprint prompt when the trainer turns the app lock on. {kind} is the phone’s unlock: faceId and touchId are Apple’s (keep the names Face ID and Touch ID as they are), face an Android phone’s face unlock, fingerprint a fingerprint sensor, other another kind (“biometrics”).",
+    "fit": "row",
+    "args": {
+      "kind": {
+        "code": [
+          "faceId",
+          "touchId",
+          "face",
+          "fingerprint"
+        ]
+      }
+    }
+  },
+  "biometric.failed": {
+    "text": "{kind, select, faceId {Face ID didn’t work, so it is still off.} touchId {Touch ID didn’t work, so it is still off.} face {face unlock didn’t work, so it is still off.} fingerprint {fingerprint didn’t work, so it is still off.} other {biometrics didn’t work, so it is still off.}}",
+    "note": "Under the app lock switch on Settings › Account and password when the phone’s check failed, so the lock stays off. {kind} is the phone’s unlock: faceId and touchId are Apple’s (keep the names Face ID and Touch ID as they are), face an Android phone’s face unlock, fingerprint a fingerprint sensor, other another kind (“biometrics”).",
+    "fit": "body",
+    "args": {
+      "kind": {
+        "code": [
+          "faceId",
+          "touchId",
+          "face",
+          "fingerprint"
+        ]
+      }
+    }
+  },
+  "password.label": {
+    "text": "New password",
+    "note": "Label of the field for a new password on Settings › Account and password.",
+    "fit": "row"
+  },
+  "password.short": {
+    "text": "Use at least {min, number} characters.",
+    "note": "Under the new password field when it is too short. {min} is the fewest characters a password can have (8).",
+    "fit": "body"
+  },
+  "password.change": {
+    "text": "Change password",
+    "note": "Button under the new password field on Settings › Account and password.",
+    "fit": "button"
+  },
+  "password.changed": {
+    "text": "Password changed",
+    "note": "Shown briefly when the trainer’s password changed.",
+    "fit": "chip"
+  },
+  "account.signIn": {
+    "text": "Sign-in",
+    "note": "Heading on Settings › Account and password, above the sign-in email, the app lock and signing out elsewhere.",
+    "fit": "header"
+  },
+  "account.note": {
+    "text": "Your clients, programs and settings are saved to your account, so a new phone brings everything back.",
+    "note": "On Settings › Account and password, under the sign-in rows.",
+    "fit": "body"
+  },
+  "account.password": {
+    "text": "Password",
+    "note": "Heading on Settings › Account and password, above the new password field.",
+    "fit": "header"
+  },
+  "help.terms": {
+    "text": "What you and Voltrix agree to",
+    "note": "Under the Terms of Service row on Settings › Help.",
+    "fit": "row"
+  },
+  "help.health": {
+    "text": "When to stop and see a doctor",
+    "note": "Under the Health and Safety Notice row on Settings › Help.",
+    "fit": "row"
+  },
+  "help.community": {
+    "text": "What’s allowed in your posts",
+    "note": "Under the Community Rules row on Settings › Help.",
+    "fit": "row"
+  },
+  "help.privacy": {
+    "text": "What we keep and who sees it",
+    "note": "Under the Privacy Policy row on Settings › Help.",
+    "fit": "row"
+  },
+  "help.contact": {
+    "text": "Contact Voltrix",
+    "note": "Row on Settings › Help with Voltrix’s email address under it: opens an email to Voltrix.",
+    "fit": "row"
+  },
+  "help.contactSoon": {
+    "text": "Voltrix is in private testing. Contact details will be shown here before public launch.",
+    "note": "Under “Contact Voltrix” on Settings › Help while Voltrix has no public email address yet.",
+    "fit": "body"
+  },
+  "privacy.clientsSee": {
+    "text": "Clients see",
+    "note": "Heading on Settings › Privacy, above what clients see of the trainer in Voltrix.",
+    "fit": "header"
+  },
+  "privacy.all": {
+    "text": "Your profile, how far away you are, and when you’re free or booked (never who you’re with).",
+    "note": "On Settings › Privacy under “Clients see”, when the trainer shows their free and booked times.",
+    "fit": "body"
+  },
+  "privacy.noWeek": {
+    "text": "Your profile, and how far away you are.",
+    "note": "On Settings › Privacy under “Clients see”, when the trainer hides their free and booked times.",
+    "fit": "body"
+  },
+  "privacy.loadFailed": {
+    "text": "What clients see couldn’t be loaded.",
+    "note": "On Settings › Privacy when what clients see couldn’t be loaded. With a Try again button.",
+    "fit": "body"
+  },
+  "privacy.tryAgain": {
+    "text": "Try again",
+    "note": "Button under “What clients see couldn’t be loaded.”",
+    "fit": "button"
+  },
+  "privacy.policy": {
+    "text": "How Voltrix uses your information",
+    "note": "Under the Privacy Policy row on Settings › Privacy.",
+    "fit": "row"
+  },
+  "profile.loadFailed": {
+    "text": "Your profile couldn’t be loaded.",
+    "note": "On Settings › Profile when the trainer’s profile couldn’t be loaded. With a Try again button.",
+    "fit": "body"
+  },
+  "profile.note": {
+    "text": "Clients see your profile in the Voltrix app.",
+    "note": "Under the photo on Settings › Profile. Voltrix is the clients’ app.",
+    "fit": "body"
+  },
+  "profile.photo.add": {
+    "text": "Add a photo",
+    "note": "Button under the empty photo on Settings › Profile.",
+    "fit": "button"
+  },
+  "profile.photo.change": {
+    "text": "Change photo",
+    "note": "Button under the trainer’s photo on Settings › Profile.",
+    "fit": "button"
+  },
+  "profile.photo.remove": {
+    "text": "Remove",
+    "note": "Button beside “Change photo” on Settings › Profile: removes the photo.",
+    "fit": "button"
+  },
+  "profile.photo.removeSpoken": {
+    "text": "Remove photo",
+    "note": "Spoken name of the Remove button beside “Change photo” on Settings › Profile.",
+    "fit": "button"
+  },
+  "profile.photo.saved": {
+    "text": "Photo saved",
+    "note": "Shown briefly when the trainer’s new profile photo saved.",
+    "fit": "chip"
+  },
+  "profile.photo.failed": {
+    "text": "The photo could not be saved.",
+    "note": "On Settings › Profile when the new photo couldn’t be saved and the server gave no reason.",
+    "fit": "body"
+  },
+  "profile.name.label": {
+    "text": "Your name",
+    "note": "Label of the field for the trainer’s name on Settings › Profile.",
+    "fit": "row"
+  },
+  "profile.name.missing": {
+    "text": "Enter your name, as clients will see it.",
+    "note": "Under the name field on Settings › Profile when it is empty.",
+    "fit": "body"
+  },
+  "profile.business.label": {
+    "text": "Business name",
+    "note": "Label of the field for the trainer’s business name on Settings › Profile.",
+    "fit": "row"
+  },
+  "profile.business.missing": {
+    "text": "Enter the name clients will know your business by.",
+    "note": "Under the business name field on Settings › Profile when it is empty.",
+    "fit": "body"
+  },
+  "profile.city.label": {
+    "text": "City",
+    "note": "Label of the field for the trainer’s town or city on Settings › Profile. Optional.",
+    "fit": "row"
+  },
+  "profile.city.placeholder": {
+    "text": "For example: Cape Town",
+    "note": "Example text in the empty city field on Settings › Profile. Cape Town is a city in South Africa: use a big city where your language is spoken if that reads better.",
+    "fit": "row"
+  },
+  "profile.years.label": {
+    "text": "Years of experience",
+    "note": "Label of the field for how many years the trainer has trained people, on Settings › Profile. Optional.",
+    "fit": "row"
+  },
+  "profile.years.wrong": {
+    "text": "Enter a whole number of years, from {min, number} to {max, number}.",
+    "note": "Under the years of experience field on Settings › Profile when it isn’t a whole number from {min} (0) to {max} (60).",
+    "fit": "body"
+  },
+  "profile.bio.label": {
+    "text": "About you",
+    "note": "Label of the field for the trainer’s own words about themselves on Settings › Profile. Optional.",
+    "fit": "row"
+  },
+  "profile.bio.placeholder": {
+    "text": "Your story, qualifications and how you train",
+    "note": "Example text in the empty “About you” field on Settings › Profile.",
+    "fit": "row"
+  },
+  "profile.specialties.title": {
+    "text": "Specialties · {count, number} of {max, number}",
+    "note": "Heading above the specialties a trainer can pick on Settings › Profile: {count} is how many are picked, {max} how many can be (6). Shown in capitals.",
+    "fit": "header"
+  },
+  "profile.specialties.tooMany": {
+    "text": "You can pick up to {max, number}. Tap one to remove it first.",
+    "note": "Under the specialties on Settings › Profile when the trainer taps another while {max} (6) are already picked.",
+    "fit": "body"
+  },
+  "profile.newClients.title": {
+    "text": "New clients",
+    "note": "Heading on Settings › Profile, above the switch “Taking new clients”.",
+    "fit": "header"
+  },
+  "profile.newClients.taking": {
+    "text": "Taking new clients",
+    "note": "A switch on Settings › Profile, and its spoken name: whether people can ask to train with the trainer in Voltrix.",
+    "fit": "row"
+  },
+  "profile.newClients.note": {
+    "text": "Off: you stay in the Trainers list, but people can’t ask to train with you.",
+    "note": "Under the switch “Taking new clients” on Settings › Profile: what turning it off does. The Trainers list is where people find trainers in Voltrix.",
+    "fit": "body"
+  },
+  "profile.location.title": {
+    "text": "Location",
+    "note": "Heading on Settings › Profile, above the trainer’s location.",
+    "fit": "header"
+  },
+  "profile.location.set": {
+    "text": "Location set",
+    "note": "On Settings › Profile when the trainer saved a rough location.",
+    "fit": "row"
+  },
+  "profile.location.notSet": {
+    "text": "Not set",
+    "note": "On Settings › Profile when the trainer has no location saved.",
+    "fit": "row"
+  },
+  "profile.location.private": {
+    "text": "Clients only see how far away you are",
+    "note": "Under “Location set” on Settings › Profile.",
+    "fit": "row"
+  },
+  "profile.location.why": {
+    "text": "Let clients near you find you",
+    "note": "Under “Not set” on Settings › Profile: why to save a location.",
+    "fit": "row"
+  },
+  "profile.location.use": {
+    "text": "Use my location",
+    "note": "Button on Settings › Profile: saves the phone’s rough location.",
+    "fit": "button"
+  },
+  "profile.location.update": {
+    "text": "Update my location",
+    "note": "Button on Settings › Profile when a location is saved: saves the phone’s rough location again.",
+    "fit": "button"
+  },
+  "profile.location.remove": {
+    "text": "Remove location",
+    "note": "Button on Settings › Profile: removes the saved location.",
+    "fit": "button"
+  },
+  "profile.location.saved": {
+    "text": "Location saved",
+    "note": "Shown briefly when the trainer’s location saved.",
+    "fit": "chip"
+  },
+  "profile.location.deniedWeb": {
+    "text": "Your browser didn’t share your location. Allow location for this site, then try again.",
+    "note": "On Settings › Profile on a computer when the browser didn’t share the location.",
+    "fit": "body"
+  },
+  "profile.location.denied": {
+    "text": "Voltrix Coach can’t see your location. Allow it in your phone’s settings, then try again.",
+    "note": "On Settings › Profile on a phone when Voltrix Coach isn’t allowed the location.",
+    "fit": "body"
+  },
+  "profile.location.failed": {
+    "text": "We couldn’t find your location. Try again in a moment.",
+    "note": "On Settings › Profile when the phone or browser couldn’t find its location.",
+    "fit": "body"
+  },
+  "profile.save": {
+    "text": "Save profile",
+    "note": "Main button at the bottom of Settings › Profile.",
+    "fit": "button"
+  },
+  "profile.saved": {
+    "text": "Profile saved",
+    "note": "Shown briefly when the trainer’s profile saved.",
+    "fit": "chip"
+  }
+}
+

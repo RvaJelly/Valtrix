@@ -8,14 +8,17 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CommunityRules } from '@/components/community-rules';
 import { Button, ErrorText, Text, TextField } from '@/components/ui';
 import { BRAND, Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
-import { MediaError, pickMedia, REEL_LENGTH_HINT, type PickedMedia } from '@/lib/media';
+import { deviceKind, MediaError, pickMedia, REEL_LIMITS, type PickedMedia } from '@/lib/media';
 import { useGoBack } from '@/lib/nav';
 import { acceptRules, createPost, hasAcceptedRules } from '@/lib/posts';
 
 const CAPTION_MAX = 2200;
+// How long a story shows.
+const STORY_HOURS = 24;
 
 // Share a story (a photo or video that lasts 24 hours) or a reel (a short video).
 export default function NewPost() {
@@ -46,7 +49,7 @@ export default function NewPost() {
       const picked = await pickMedia(kind, from);
       if (picked) setMedia(picked);
     } catch (e) {
-      setError(e instanceof MediaError ? e.message : 'Could not open that. Try another one.');
+      setError(e instanceof MediaError ? e.message : t('coach.social.post.openFailed'));
     }
     setBusy(null);
   }
@@ -59,26 +62,32 @@ export default function NewPost() {
       await createPost(session.user.id, kind, media, kind === 'reel' ? caption : null);
       goBack(kind === 'reel' ? '/reels' : '/');
     } catch (e) {
-      setError(plainError(e, 'Could not share it. Try again.'));
+      setError(plainError(e, t('coach.social.post.shareFailed')));
       setBusy(null);
     }
   }
 
-  const title = kind === 'reel' ? 'New reel' : 'New story';
+  const title = t('coach.social.post.title', { kind });
 
   // The one main button, held at the bottom of the screen.
   const footer =
     rules === 'ask' ? (
-      <Button title="I agree" onPress={agree} />
+      <Button title={t('coach.social.post.agree')} onPress={agree} />
     ) : rules === 'agreed' && media ? (
       <>
         <ErrorText>{error}</ErrorText>
         <Button
-          title={kind === 'reel' ? 'Share reel' : 'Share to your story'}
+          title={t('coach.social.post.share', { kind })}
           onPress={share}
           loading={busy === 'sharing'}
+          testID="post-share"
         />
-        <Button title="Choose another" variant="ghost" onPress={() => setMedia(null)} disabled={!!busy} />
+        <Button
+          title={t('coach.social.post.chooseAnother')}
+          variant="ghost"
+          onPress={() => setMedia(null)}
+          disabled={!!busy}
+        />
       </>
     ) : null;
 
@@ -89,11 +98,10 @@ export default function NewPost() {
         {rules === 'ask' ? (
           <View style={{ gap: Spacing.tight }}>
             <Text variant="title" accessibilityRole="header">
-              Community rules
+              {t('coach.social.post.rules.title')}
             </Text>
             <Text variant="callout" tone="secondary">
-              Everyone on Voltrix, clients and trainers, can see what you share. Before your first post, please agree to
-              keep it:
+              {t('coach.social.post.rules.intro')}
             </Text>
             <View style={{ marginTop: Spacing.two }}>
               <CommunityRules />
@@ -113,24 +121,25 @@ export default function NewPost() {
               </View>
               <Text variant="callout" tone="secondary" style={{ textAlign: 'center', maxWidth: 320 }}>
                 {kind === 'reel'
-                  ? `${REEL_LENGTH_HINT} Everyone on Voltrix, clients and trainers, can watch them.`
-                  : 'Your story shows on Home for everyone on Voltrix for 24 hours, then disappears.'}
+                  ? t('coach.social.post.reelIntro', { device: deviceKind(), ...REEL_LIMITS })
+                  : t('coach.social.post.storyIntro', { hours: STORY_HOURS })}
               </Text>
             </View>
             {Platform.OS !== 'web' ? (
               <Button
-                title={kind === 'reel' ? 'Record a video' : 'Take a photo or video'}
+                title={t('coach.social.post.camera', { kind })}
                 icon="camera-outline"
                 onPress={() => pick('camera')}
                 disabled={!!busy}
               />
             ) : null}
             <Button
-              title={Platform.OS === 'web' ? 'Choose a file' : 'Choose from your phone'}
+              title={t('coach.social.post.library', { on: Platform.OS === 'web' ? 'web' : 'phone' })}
               icon="images-outline"
               variant={Platform.OS === 'web' ? 'primary' : 'secondary'}
               onPress={() => pick('library')}
               loading={busy === 'picking'}
+              testID="post-choose"
             />
             <ErrorText>{error}</ErrorText>
           </View>
@@ -144,7 +153,7 @@ export default function NewPost() {
                   source={{ uri: media.uri }}
                   style={styles.fill}
                   contentFit="cover"
-                  accessibilityLabel="Your photo"
+                  accessibilityLabel={t('coach.social.post.photoLabel')}
                 />
               ) : (
                 <PreviewVideo uri={media.uri} />
@@ -152,9 +161,9 @@ export default function NewPost() {
             </View>
             {kind === 'reel' ? (
               <TextField
-                label="Caption"
+                label={t('coach.social.post.caption')}
                 optional
-                placeholder="Say something about your video"
+                placeholder={t('coach.social.post.captionPlaceholder')}
                 value={caption}
                 onChangeText={setCaption}
                 maxLength={CAPTION_MAX}
@@ -164,7 +173,7 @@ export default function NewPost() {
             ) : null}
             {busy === 'sharing' && media.type === 'video' ? (
               <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-                Uploading your video. Keep Voltrix Coach open until it&apos;s done.
+                {t('coach.social.post.uploading')}
               </Text>
             ) : null}
           </View>

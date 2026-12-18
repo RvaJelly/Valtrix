@@ -21,6 +21,7 @@ import { ReelView } from '@/components/reel-view';
 import { ShareSheet } from '@/components/share-sheet';
 import { Button, Text, useDelayed } from '@/components/ui';
 import { BRAND, Spacing, withAlpha } from '@/constants/theme';
+import { t } from '@/i18n';
 import { plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
 import { loadReels, setLiked, sharedCount, type Reel } from '@/lib/posts';
@@ -67,7 +68,7 @@ export default function Reels() {
       toTop.current = true;
       setError(null);
     } catch (e) {
-      setError(plainError(e, 'Could not load reels.'));
+      setError(plainError(e, t('coach.social.reels.loadFailed')));
     }
   }, []);
 
@@ -234,12 +235,12 @@ export default function Reels() {
             <Ionicons name="film-outline" size={28} color={BRAND.white} />
           </View>
           <Text variant="headline" style={styles.onVideo}>
-            No reels yet
+            {t('coach.social.reels.empty.title')}
           </Text>
           <Text variant="callout" style={styles.emptyText}>
-            Share a short training video. Everyone on Voltrix, clients and trainers, can watch it.
+            {t('coach.social.reels.empty.message')}
           </Text>
-          <Button title="Post a reel" icon="camera-outline" onPress={newReel} />
+          <Button title={t('coach.social.reels.post')} icon="camera-outline" onPress={newReel} />
         </View>
       ) : null}
       {!reels && !error && slow ? (
@@ -250,7 +251,7 @@ export default function Reels() {
           <Text variant="callout" style={styles.emptyText}>
             {error}
           </Text>
-          <OnVideoButton title="Try again" onPress={refresh} loading={refreshing} />
+          <OnVideoButton title={t('coach.social.reels.tryAgain')} onPress={refresh} loading={refreshing} />
         </View>
       ) : null}
 
@@ -258,21 +259,26 @@ export default function Reels() {
       <View style={[styles.topScrim, { height: insets.top + 96 }, TOP_FADE]} pointerEvents="none" />
       <View style={[styles.header, { paddingTop: insets.top + Spacing.two }]} pointerEvents="box-none">
         <Text variant="title" style={styles.onVideo} accessibilityRole="header">
-          Reels
+          {t('coach.social.reels.title')}
         </Text>
         <View style={styles.headerButtons}>
           {/* Phones pull down to refresh; a mouse can't, so a computer gets a button. */}
           {Platform.OS === 'web' && reels ? (
-            <TopButton icon="refresh-outline" label="Refresh reels" onPress={refresh} loading={refreshing} />
+            <TopButton
+              icon="refresh-outline"
+              label={t('coach.social.reels.refresh')}
+              onPress={refresh}
+              loading={refreshing}
+            />
           ) : null}
           {reels?.length ? (
             <TopButton
               icon={muted ? 'volume-mute-outline' : 'volume-high-outline'}
-              label={muted ? 'Turn sound on' : 'Turn sound off'}
+              label={muted ? t('coach.social.reels.soundOn') : t('coach.social.reels.soundOff')}
               onPress={() => setMuted((m) => !m)}
             />
           ) : null}
-          <TopButton icon="camera-outline" label="Post a reel" onPress={newReel} />
+          <TopButton icon="camera-outline" label={t('coach.social.reels.post')} onPress={newReel} />
         </View>
       </View>
 

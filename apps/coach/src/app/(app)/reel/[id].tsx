@@ -12,6 +12,7 @@ import { ReelView } from '@/components/reel-view';
 import { ShareSheet } from '@/components/share-sheet';
 import { Text, useDelayed } from '@/components/ui';
 import { BRAND, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { Ionicons } from '@/lib/ionicons';
 import { useGoBack } from '@/lib/nav';
 import { setLiked, type Reel } from '@/lib/posts';
@@ -95,15 +96,15 @@ export default function ReelScreen() {
             <Ionicons name="film-outline" size={28} color={BRAND.white} />
           </View>
           <Text variant="headline" style={styles.goneTitle}>
-            {failed ? 'Could not load this reel' : 'This reel is no longer available'}
+            {failed ? t('coach.social.reel.loadFailed') : t('coach.social.reel.gone')}
           </Text>
           {failed ? (
             <>
               <Text variant="callout" style={styles.goneText}>
-                Check your internet and try again.
+                {t('coach.social.reel.checkInternet')}
               </Text>
               <OnVideoButton
-                title="Try again"
+                title={t('coach.social.reel.tryAgain')}
                 onPress={() => {
                   setFailed(false);
                   setAttempt((a) => a + 1);
@@ -117,14 +118,14 @@ export default function ReelScreen() {
       <View style={[styles.header, { paddingTop: insets.top + Spacing.two }]} pointerEvents="box-none">
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Close"
+          accessibilityLabel={t('coach.social.reel.close')}
           hitSlop={10}
           onPress={close}
           style={({ pressed }) => [styles.back, pressed && { opacity: 0.7 }]}>
           <DirIcon name="chevron-back" size={24} color={BRAND.white} />
         </Pressable>
         <Text variant="title" style={styles.title}>
-          Reel
+          {t('coach.social.reel.title')}
         </Text>
       </View>
 

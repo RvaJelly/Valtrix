@@ -115,6 +115,16 @@
     },
     {
       "app": "coach",
+      "check": "clipped",
+      "element": "h1[role=\"heading\"] \"Single-arm landmine press with a pause a\"",
+      "screens": [
+        "programs-workout-sets@360",
+        "programs-workout-row-menu@360"
+      ],
+      "detail": "83 px of lines in 68 px"
+    },
+    {
+      "app": "coach",
       "check": "console",
       "element": "warning: expo-audio: Programmatic volume control is not supported in browsers on iOS. Apple requires volume to be controlled exclusively by the device physical ",
       "screens": [

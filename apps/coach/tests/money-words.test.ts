@@ -143,6 +143,16 @@ test('earnings', () => {
   eq(t('coach.money.earnings.counts', { done: 6, noShows: 0 }), '6 done');
   eq(t('coach.money.earnings.counts', { done: 6, noShows: 1 }), '6 done · 1 no-show');
   eq(t('coach.money.earnings.counts', { done: 0, noShows: 2 }), '0 done · 2 no-shows');
+  eq(t('coach.money.earnings.counts', { done: 1, noShows: 1 }), '1 done · 1 no-show');
+  eq(t('coach.money.earnings.counts', { done: 1000, noShows: 0 }), '1 000 done');
+  eq(
+    t('coach.money.prices.fill.body', { count: 3, days: 90 }),
+    '3 sessions from the last 90 days or already booked have no price. Give them your usual price, or a client’s own price where they have one?',
+  );
+  eq(
+    t('coach.money.prices.fill.body', { count: 1, days: 1 }),
+    '1 session from the last 1 day or already booked has no price. Give it your usual price, or a client’s own price where they have one?',
+  );
   eq(t('coach.money.earnings.priced', { count: 0 }), 'No sessions could be priced. Set your usual price first.');
   eq(t('coach.money.earnings.priced', { count: 1 }), '1 session priced');
   eq(t('coach.money.earnings.emptyMonth', { month: new Date(2026, 9, 1) }), 'Nothing earned in October 2026');

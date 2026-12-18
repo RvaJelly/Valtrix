@@ -283,7 +283,7 @@ export default function Earnings() {
             <View
               style={{ gap: Spacing.section }}
               accessible
-              accessibilityLabel={t('shared.blocks.loading')}
+              accessibilityLabel={t('coach.money.earnings.loading')}
               testID="loading">
               <Skeleton height={132} radius={Radius.large} />
               <SkeletonRows count={3} avatar />

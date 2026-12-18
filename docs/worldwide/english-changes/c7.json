@@ -110,6 +110,15 @@
   {
     "app": "coach",
     "screen": "",
+    "key": "coach.settings.rows.appearance.subtitle",
+    "before": "`${APPEARANCE[c.settings.appearance]} · ${ACCENTS[c.settings.accent].label}`",
+    "after": "{theme, select, dark {{@coach.settings.theme.dark}} light {{@coach.settings.theme.light}} other {{@coach.settings.theme.system}}} · {accent, select, orange {{@coach.settings.accent.orange}} blue {{@coach.settings.accent.blue}} green {{@coach.settings.accent.green}} teal {{@coach.settings.accent.teal}} purple {{@coach.settings.accent.purple}} pink {{@coach.settings.accent.pink}} red {{@coach.settings.accent.red}} other {{@coach.settings.accent.yellow}}}",
+    "why": "The same English as before. The Appearance row (lib/settings-rows.ts) joined the theme’s word and the accent’s label with ' · '; it is one message with {theme} and {accent} as selects quoting the theme and accent keys.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
     "key": "coach.settings.rows.prices.free",
     "before": "{priceLabel(0, currency)} a session",
     "after": "Free a session",
@@ -141,6 +150,15 @@
     "before": "{STORE_BUILD ? 'Early access' : 'Subscription'}: {planLabel(profile)}",
     "after": "{build, select, store {Early access: Free, {days, plural, =0 {last day} one {# day left} other {# days left}}} other {Subscription: Free trial, {days, plural, =0 {last day} one {# day left} other {# days left}}}}",
     "why": "The same English as before. The Subscription row’s spoken name during the trial joined the row’s title and the plan line; it is one sentence with its own plural and {build} as a select.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.settings.visibility.ghost.note",
+    "before": "<Text variant=\"footnote\" style={{ ...fontOf('textMedium') }}>Ghost mode on.</Text>{' '}You’re out of the Trainers list.",
+    "after": "<b>Ghost mode on.</b> You’re out of the Trainers list.",
+    "why": "The same English as before. Home’s Ghost mode note (components/visibility.tsx, GhostNote) was a bold “Ghost mode on.” Text, a space and “You’re out of the Trainers list.”; it is one message with the bold words in <b>, so each language words the note whole and keeps the heavier words in the tags.",
     "kind": "assembled"
   },
   {

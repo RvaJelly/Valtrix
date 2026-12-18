@@ -41,7 +41,7 @@ import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
 import { listText, unitText } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
-import { dayHours, durationWords, hoursProblem, normaliseHours } from '@/lib/hours';
+import { dayHours, durationWords, hoursProblem, normaliseHours, rangeText } from '@/lib/hours';
 import { useLeaveGuard } from '@/lib/leave-guard';
 import { weekdayCode, weekdayName } from '@/lib/repeat-rules';
 import { supabase } from '@/lib/supabase';
@@ -253,7 +253,7 @@ function BookingForm() {
   // One day's hours, one stretch a line: each range on its own, never the joined list taken apart (formats.md 3.7).
   const dayLines = (day: Day) => {
     const mine = normaliseHours(draft.hours).filter((r) => r.day === day);
-    return mine.length ? mine.map((r) => dayHours([r], day)).join('\n') : dayHours(draft.hours, day);
+    return mine.length ? mine.map((r) => rangeText(r.from, r.to)).join('\n') : dayHours(draft.hours, day);
   };
   const dayHoursOpen = (day: Day) => draft.hours.some((r) => r.day === day);
   const trailing = (text: string, lines = 2) => (

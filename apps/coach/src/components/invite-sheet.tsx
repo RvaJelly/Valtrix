@@ -8,7 +8,7 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, Card, Group, ListRow, Notice, Skeleton, Text, TextField, TextLink } from '@/components/ui';
 import { Colors, Spacing, themed } from '@/constants/theme';
-import { fmt, languageName, locale, peek, t } from '@/i18n';
+import { fmt, langProps, languageName, locale, peek, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { connectedRefusal, INVITE_DAYS, inviteAgain, type AppStatus } from '@/lib/clients';
 import { plainError } from '@/lib/errors';
@@ -291,8 +291,16 @@ function InviteBody({
         />
       </Group>
       <Card style={styles.message}>
-        {message ? (
-          <Text testID="invite-message" variant="callout" selectable>
+        {message && words ? (
+          // In the message's language and its direction (design-worldwide 2.2), which may differ from the app's: only
+          // the preview takes them, not the sheet around it.
+          <Text
+            testID="invite-message"
+            variant="callout"
+            selectable
+            {...langProps(words.locale)}
+            {...(Platform.OS === 'web' ? ({ dir: words.dir } as object) : null)}
+            style={Platform.OS === 'web' ? null : { writingDirection: words.dir }}>
             {preview}
           </Text>
         ) : (

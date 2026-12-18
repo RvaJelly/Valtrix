@@ -240,6 +240,7 @@ export function mix(hex: string, toward: string, amount: number): string {
 
 // The fonts in assets/fonts (see constants/fonts.ts). The weight lives in the family name, so
 // never set fontWeight together with these. On the web each one falls back to the system font.
+// i18n-ignore: a font stack, not language
 const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 const family = (name: string) => (Platform.OS === 'web' ? `${name}, ${SANS}` : name);
 

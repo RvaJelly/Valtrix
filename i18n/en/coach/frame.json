@@ -75,7 +75,7 @@
     "fit": "header"
   },
   "title.privacy": {
-    "text": "Privacy and blocked people",
+    "text": "{@coach.settings.rows.privacy.title}",
     "note": "Title at the top of the Settings page for privacy choices and the people the trainer has blocked.",
     "fit": "header"
   },

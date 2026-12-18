@@ -224,6 +224,15 @@ function appStatus(ctx, c) {
   return 'not_on_app';
 }
 
+// Computed fields, which PostgREST serves as columns of a table's rows (fake/server.mjs `computed`).
+// public.app_status(public.clients) (round2.sql:485): the client's state on Voltrix, for the client's own trainer only
+// (`c.trainer_id = auth.uid()`; anyone else gets null).
+export const computed = {
+  clients: {
+    app_status: (row, ctx) => (ctx.uid && row.trainer_id === ctx.uid ? appStatus(ctx, row) : null),
+  },
+};
+
 // public.plan_item_runs: an item runs on any day of [from, to] between its start and end.
 const runs = (startsOn, endsOn, from, to) => (!startsOn || startsOn <= to) && (!endsOn || endsOn >= from);
 

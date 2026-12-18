@@ -10,7 +10,6 @@
 import { ids, people } from '../../fixtures/base.mjs';
 import {
   addRefused,
-  appStatuses,
   CLIENT_PHONE,
   dialogShown,
   EMAIL,
@@ -30,13 +29,12 @@ import {
   startPeople,
   submitClient,
   submitFrom,
-  textAnswers,
   tickTerms,
   typeInto,
 } from '../../fixtures/coach-start.mjs';
 import { answers, authAnswers, justBeforeRecording, service, toastShown } from '../../fixtures/shared-blocks.mjs';
 import { languageSaved } from '../../fixtures/shared-language.mjs';
-import { combine, olderDatabase, profileUnreachable } from '../../lib/hooks.mjs';
+import { olderDatabase, profileUnreachable } from '../../lib/hooks.mjs';
 import { termsKnown, termsPending } from '../../lib/phone.mjs';
 
 const thandi = people.thandi;
@@ -46,19 +44,15 @@ const welcome = { route: '(auth)/index.tsx', path: '/', ...signedOut };
 const signInPage = { route: '(auth)/sign-in.tsx', path: '/sign-in', ...signedOut };
 const signUpPage = { route: '(auth)/sign-up.tsx', path: '/sign-up', ...signedOut };
 const forgot = { route: '(auth)/forgot-password.tsx', path: '/forgot-password', ...signedOut };
-const clientsTab = { route: '(app)/(tabs)/clients.tsx', path: '/clients', as: thandi, fixtures, hooks: appStatuses };
+const clientsTab = { route: '(app)/(tabs)/clients.tsx', path: '/clients', as: thandi, fixtures };
 const newClient = { route: '(app)/clients/new.tsx', path: '/clients/new', as: thandi, fixtures };
-// The client's page and the Requests page answer their functions' texts as JSON, and the client's page gives the
-// clients' statuses (the fixtures' textAnswers and appStatuses).
-const pageHooks = combine(appStatuses, textAnswers);
 const clientPage = (link, query = '') => ({
   route: '(app)/clients/[id]/index.tsx',
   path: `/clients/${link}${query}`,
   as: thandi,
   fixtures,
-  hooks: pageHooks,
 });
-const requests = { route: '(app)/requests.tsx', path: '/requests', as: thandi, fixtures, hooks: textAnswers };
+const requests = { route: '(app)/requests.tsx', path: '/requests', as: thandi, fixtures };
 
 // service_status() with email confirmations and resets by link (email mode 'link'), not by code.
 const byLink = answers({ service_status: service({ email_mode: 'link' }) });
@@ -225,7 +219,7 @@ export default [
 
   // ---------- The plan ----------
   // Before the free trial (step 2 of 2), after it, and when more free days are refused.
-  { name: 'start-paywall-start', route: '(paywall)/index.tsx', path: '/', as: startPeople.bongani, fixtures, hooks: textAnswers },
+  { name: 'start-paywall-start', route: '(paywall)/index.tsx', path: '/', as: startPeople.bongani, fixtures },
   { name: 'start-paywall-ended', route: '(paywall)/index.tsx', path: '/', as: people.david, fixtures },
   {
     name: 'start-paywall-refused',
@@ -233,7 +227,7 @@ export default [
     path: '/',
     as: people.david,
     fixtures,
-    hooks: combine(refusedCall('start_my_trial', 'planEndedSubscribeAgain'), textAnswers),
+    hooks: refusedCall('start_my_trial', 'planEndedSubscribeAgain'),
     act: async (page) => {
       await press(page, 'start-trial');
       await expectShown(page, 'start-trial-error', 'Your plan has ended. Subscribe again to carry on.');
@@ -305,7 +299,7 @@ export default [
   // No clients at all (Lindiwe), only an archived one (Grace), and a list that couldn't load.
   { name: 'start-clients-empty', ...clientsTab, as: people.lindiwe },
   { name: 'start-clients-only-archived', ...clientsTab, as: startPeople.grace },
-  { name: 'start-clients-failed', ...clientsTab, hooks: combine(failedGet('clients'), appStatuses) },
+  { name: 'start-clients-failed', ...clientsTab, hooks: failedGet('clients') },
 
   // ---------- Adding and editing a client ----------
   { name: 'start-client-new', ...newClient },
@@ -433,8 +427,8 @@ export default [
   // Kagiso has Voltrix with this email: he only needs to open it.
   { name: 'start-invite-invited', ...clientPage(s.kagisoInvited, '?invite=1') },
   // The code couldn't be got; and the client turned out to be connected already (the sheet closes).
-  { name: 'start-invite-failed', ...clientPage(ids.linkPieter, '?invite=1'), hooks: combine(failedCall('invite_code'), pageHooks) },
-  { name: 'start-invite-connected', ...clientPage(ids.linkPieter, '?invite=1'), hooks: combine(refusedCall('invite_code', 'clientAlreadyConnected'), pageHooks) },
+  { name: 'start-invite-failed', ...clientPage(ids.linkPieter, '?invite=1'), hooks: failedCall('invite_code') },
+  { name: 'start-invite-connected', ...clientPage(ids.linkPieter, '?invite=1'), hooks: refusedCall('invite_code', 'clientAlreadyConnected') },
 
   // ---------- Someone asking to train ----------
   { name: 'start-person', ...requests, act: openRequest(s.askKagiso) },
@@ -472,7 +466,7 @@ export default [
   {
     name: 'start-person-withdrawn',
     ...requests,
-    hooks: combine(refusedCall('answer_request', 'requestWithdrawn'), textAnswers),
+    hooks: refusedCall('answer_request', 'requestWithdrawn'),
     act: async (page) => {
       await openRequest(s.askKagiso)(page);
       await press(page, 'person-accept');

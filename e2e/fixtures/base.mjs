@@ -6,7 +6,7 @@
 // A screen state loads this file and its own area's fixture only (PLAN rule 9). Ids start with `ba5e`
 // (fixtures/ids.mjs). RPC handlers answer what the real function answers for these rows, with the same keys and
 // types (F2c's contract test compares them with the real functions on the database harness).
-import { rpc as databaseFunctions, TERMS } from './base/functions.mjs';
+import { computed as computedFields, rpc as databaseFunctions, TERMS } from './base/functions.mjs';
 import { fixtureId } from './ids.mjs';
 
 export const name = 'base';
@@ -564,6 +564,9 @@ export const rpc = {
   signup_check: () => 'ok',
   has_coach_access: (_args, ctx) => ctx.profile?.role === 'trainer',
 };
+
+// Computed fields of the tables (public.app_status for clients), worked out as the database does.
+export const computed = computedFields;
 
 // ---------- Edge Functions ----------
 

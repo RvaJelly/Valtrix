@@ -1,7 +1,8 @@
 // A fake Supabase (DESIGN 12.1): Auth, a PostgREST subset, RPC, Storage, Functions and Realtime, answering from
 // fixture modules. A fixture module exports { tables, rpc, storage, functions } (and, when it needs live messages,
-// `realtime`): rows per table, a handler per RPC `(args, ctx) => result` (ctx.user, ctx.uid, ctx.now, ctx.db,
-// ctx.refuse), stored files, and Edge Function handlers `(body, ctx) => result`.
+// `realtime`; for a computed field a select names, `computed`): rows per table, a handler per RPC `(args, ctx) =>
+// result` (ctx.user, ctx.uid, ctx.now, ctx.db, ctx.refuse), stored files, Edge Function handlers `(body, ctx) =>
+// result`, and `computed[table][field](row, ctx)` working out a computed field's value as the database does.
 //
 // One fake answers one screen state: `createFake({ fixtures })` copies the rows, so whatever a screen writes is gone
 // for the next. The harness plugs a fake into a browser context with `attach()` (Playwright answers the requests to
@@ -34,7 +35,7 @@ export const CLOCK = '2026-11-16T07:00:00.000Z';
 
 // Merges fixture modules; a primary key, RPC, stored file or function defined twice is an error.
 export function mergeFixtures(modules, { schema } = {}) {
-  const out = { tables: {}, rpc: {}, storage: [], functions: {}, realtime: [], names: [] };
+  const out = { tables: {}, rpc: {}, computed: {}, storage: [], functions: {}, realtime: [], names: [] };
   const seenKeys = new Map();
   const seenStore = new Map();
   for (const mod of modules) {
@@ -57,6 +58,13 @@ export function mergeFixtures(modules, { schema } = {}) {
     for (const [fn, handler] of Object.entries(mod.rpc ?? {})) {
       if (out.rpc[fn]) throw new Error(`Fixture ${name}: RPC ${fn} is already defined by ${out.rpc[fn].__fixture}`);
       out.rpc[fn] = Object.assign((args, ctx) => handler(args, ctx), { __fixture: name });
+    }
+    for (const [table, fields] of Object.entries(mod.computed ?? {})) {
+      for (const [field, fn] of Object.entries(fields)) {
+        const list = (out.computed[table] ??= {});
+        if (list[field]) throw new Error(`Fixture ${name}: computed field ${table}.${field} is already defined by ${list[field].__fixture}`);
+        list[field] = Object.assign((row, ctx) => fn(row, ctx), { __fixture: name });
+      }
     }
     for (const [fn, handler] of Object.entries(mod.functions ?? {})) {
       if (out.functions[fn]) throw new Error(`Fixture ${name}: function ${fn} is already defined by ${out.functions[fn].__fixture}`);
@@ -269,7 +277,7 @@ export function createFake({ fixtures = [], now = CLOCK, hooks = {}, strict = ho
     }, { uid: u.id }));
   };
   if (strict) strict(fake);
-  const rest = createRest({ db: fake.db, rpc: merged.rpc, hooks: fake.hooks });
+  const rest = createRest({ db: fake.db, rpc: merged.rpc, hooks: fake.hooks, computed: merged.computed });
 
   function context(token) {
     const user = fake.auth.userForToken(token);

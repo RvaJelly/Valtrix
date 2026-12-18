@@ -12,7 +12,7 @@ import { RestError } from '../fake/postgrest.mjs';
 import { serverSentence } from '../fake/server.mjs';
 import { unreachable } from '../lib/hooks.mjs';
 import { ids as base, people } from './base.mjs';
-import { rpc as baseRpc, TERMS } from './base/functions.mjs';
+import { TERMS } from './base/functions.mjs';
 import { fixtureId } from './ids.mjs';
 
 export const name = 'coach-home';
@@ -415,22 +415,6 @@ export const requestWithdrawn = {
     if (fn === 'answer_booking') req.ctx.refuse('clientWithdrewRequest');
   },
   expectConsole: [/status of 400/],
-};
-
-// Approve answers with the new session's id. The fake sends a function's single text answer as it is, where PostgREST
-// writes it as JSON ("…"), so the app could not read it (For the conductor in docs/worldwide/reports/c2.md). Until the
-// fake does, this answers an approval itself: the base function does the work and the id goes out as JSON.
-class JsonAnswer extends RestError {
-  constructor(value) {
-    super(200, { message: 'answer' });
-    this.body = JSON.stringify(value);
-  }
-}
-export const approveAnswersJson = {
-  rpc(fn, args, req) {
-    if (fn !== 'answer_booking' || !args.p_approve) return;
-    throw new JsonAnswer(baseRpc.answer_booking(args, req.ctx));
-  },
 };
 
 // answer_booking fails with an error the app has no words of its own for (a 500).

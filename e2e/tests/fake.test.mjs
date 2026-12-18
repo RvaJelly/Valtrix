@@ -147,6 +147,25 @@ test('RPC: a fixture function answers with the function’s keys; an unknown fun
   assert.equal(missing.error?.code, 'PGRST202');
 });
 
+test('RPC: a single text or uuid answer goes out as JSON, as PostgREST writes it, and supabase-js reads it', async () => {
+  const code = await thandi.rpc('invite_code', { p_client: ids.linkPieter });
+  assert.equal(code.error, null);
+  assert.equal(code.data, 'K7QM2XJ9');
+  const raw = await fetch(`${url}/rest/v1/rpc/invite_code`, {
+    method: 'POST',
+    headers: { apikey: FAKE_KEY, authorization: `Bearer ${(await thandi.auth.getSession()).data.session.access_token}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ p_client: ids.linkPieter }),
+  });
+  assert.match(raw.headers.get('content-type') ?? '', /^application\/json/);
+  assert.equal(await raw.text(), '"K7QM2XJ9"');
+  // Every base function that answers one text (the terms version) or a computed state (signup_check) does the same.
+  for (const [fn, args] of [['current_terms_version', {}], ['signup_check', { p_install: 'e2e', p_hardware: 'e2e' }]]) {
+    const { data, error } = await thandi.rpc(fn, args);
+    assert.equal(error, null, fn);
+    assert.equal(typeof data, 'string', fn);
+  }
+});
+
 test('storage: public and signed addresses, upload, download, list and remove', async () => {
   const pub = thandi.storage.from('posts').getPublicUrl(`${ids.thandi}/story.png`);
   const res = await fetch(pub.data.publicUrl);

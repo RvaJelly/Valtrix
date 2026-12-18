@@ -50,6 +50,7 @@ export function couldNotReach(error: unknown): boolean {
 
 // Each person's copy of their own profile, kept on the phone so the app can open without waiting for it. Only
 // one person's copy is kept at a time, and signing out removes it (lib/auth.tsx).
+// i18n-ignore: a storage key prefix, not language
 export const PROFILE_COPY_PREFIX = 'voltrix.profile.';
 
 export function profileCopyKey(userId: string): string {

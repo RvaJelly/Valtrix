@@ -9,12 +9,27 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { applyFormats, peek, type Peek } from '@/i18n/runtime';
+import { en as english } from '@/i18n/generated/en';
+import { PEEK_HASH, PEEK_KEYS } from '@/i18n/generated/keys';
+import { applyFormats, configure, peek, type Peek } from '@/i18n/runtime';
 import { KEPT } from '@/i18n/storage';
 import type { AppStatus } from '@/lib/clients';
 import { CALLING_CODES, countryOf, inviteLink, inviteMessage, invitePreview, plainText, waNumber, type InviteMessage } from '@/lib/whatsapp';
 
 applyFormats({ ...KEPT });
+
+// A right-to-left test language with English's messages and formats ('ar' here), so the message's left-to-right
+// values are held with LRM by its plain().
+const rtlKeys = english.keys as readonly string[];
+const rtlPeek = { v: 1, locale: 'ar', dir: 'rtl', hash: PEEK_HASH, keys: PEEK_KEYS, messages: PEEK_KEYS.map((k) => english.messages[rtlKeys.indexOf(k)]) };
+const rtlFiles: Record<string, string> = {
+  'bundle:ar': JSON.stringify({ ...english, locale: 'ar', dir: 'rtl' }),
+  'peek:ar': JSON.stringify(rtlPeek),
+};
+configure({
+  read: async (asset) => rtlFiles[String(asset)] ?? Promise.reject(new Error('no such asset')),
+  assets: { bundles: { ar: 'bundle:ar' }, peeks: { ar: 'peek:ar' } },
+});
 
 // lib/whatsapp.ts's message at the train base (780abc4), as it was, to compare with.
 type Before = Omit<InviteMessage, 'trainerFirst'> & { trainerFirst: string };
@@ -115,10 +130,10 @@ test('a trainer with no name: the greeting has its own words, not a stand-in ins
   assert.ok(message.startsWith('Hi Pieter, it’s your trainer. I’ll be planning'), message);
 });
 
-test('the message has no isolation marks; right to left, its links and code are held with LRM', () => {
+test('the message has no isolation marks; right to left, its links and code are held with LRM', async () => {
   const input = { first: 'Pieter', trainerFirst: 'Thandi', business: 'Thandi Fitness', code: 'K7QM2XJ9', email: 'p@example.com', status: 'not_on_app' as const };
   assert.doesNotMatch(inviteMessage(en, input), /[\u2066-\u2069\u200e\u200f]/);
-  const rtl: Peek = { locale: 'ar', dir: 'rtl', t: en.t };
+  const rtl = (await peek('ar')) as Peek;
   const message = inviteMessage(rtl, input);
   assert.doesNotMatch(message, /[\u2066-\u2069]/);
   assert.ok(message.includes('\u200eK7QM-2XJ9\u200e'), message);
@@ -127,9 +142,9 @@ test('the message has no isolation marks; right to left, its links and code are 
   assert.equal(plainText('a \u2068Thandi\u2069 b \u2066x\u2069', 'ltr'), 'a Thandi b x');
 });
 
-test('the sheet shows the message with its names isolated, and sends that message as plain text', () => {
+test('the sheet shows the message with its names isolated, and sends that message as plain text', async () => {
   const input = { first: 'Pieter', trainerFirst: 'Thandi', business: 'Thandi Fitness', code: 'K7QM2XJ9', email: null, status: 'declined' as const };
-  for (const words of [en, { locale: 'ar', dir: 'rtl', t: en.t } as Peek]) {
+  for (const words of [en, (await peek('ar')) as Peek]) {
     const preview = invitePreview(words, input);
     // A right-to-left screen (or ar-XB's overrides) can't turn a name around inside an isolate.
     for (const name of ['Pieter', 'Thandi', 'Thandi Fitness']) assert.ok(preview.includes(`\u2068${name}\u2069`), preview);

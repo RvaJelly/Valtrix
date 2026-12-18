@@ -112,8 +112,10 @@ export function inviteLink(base: unknown, code: string, language?: string | null
   return language ? `${start}${clean}?l=${encodeURIComponent(language)}` : `${start}${clean}`;
 }
 
-// Text that leaves the app, as t.plain gives it (design-worldwide 1.7): no isolation marks, and in a right-to-left
-// language each left-to-right value (a link, the code, an email) held in place with LRM on both sides.
+// Text already rendered with its isolation marks, as it leaves the app: kept only for the invite sheet
+// (components/invite-sheet.tsx), which turns the preview into the message with it; the message itself is
+// inviteMessage(), written with the words' plain (t.plain's rule, design-worldwide 1.7). It goes once the sheet calls
+// inviteMessage().
 export function plainText(text: string, dir: Dir): string {
   const held = text.replace(/\u2066([^\u2066-\u2069]*)\u2069/g, (_, inner: string) =>
     dir === 'rtl' && inner ? `\u200e${inner}\u200e` : inner,
@@ -125,10 +127,24 @@ export function plainText(text: string, dir: Dir): string {
 // exclamation marks, in the language of `words`, its names and values isolated as on any screen (design-worldwide
 // 1.7). Built from what is on screen when the trainer presses the button. With an invite link, one tap gets the app and
 // opens the invite (the invite page, getvoltrix.app/i/...); the code stays in it for anyone who has to type it.
-export function invitePreview(
+export function invitePreview(words: InviteWords, input: InviteMessage): string {
+  return written(words, input, 'shown');
+}
+
+// The message as it leaves the app (WhatsApp, the clipboard, the share sheet): the preview's words with the words'
+// plain (design-worldwide 1.7), so no isolation marks, and in a right-to-left language each left-to-right value (a link,
+// the code, an email) held in place with LRM on both sides.
+export function inviteMessage(words: InviteWords, input: InviteMessage): string {
+  return written(words, input, 'plain');
+}
+
+function written(
   words: InviteWords,
   { first, trainerFirst, business, code, email, status, inviteBase }: InviteMessage,
+  as: 'shown' | 'plain',
 ): string {
+  // The words' t as the sheet shows the message, or their plain as it leaves the app.
+  const t = as === 'plain' ? words.plain : words.t;
   const trainer = trainerFirst?.trim() || null;
   const from =
     trainer && business && business.trim() && business.trim().toLowerCase() !== trainer.toLowerCase();
@@ -145,7 +161,7 @@ export function invitePreview(
   const again = status === 'declined' || status === 'left';
   let text: string;
   if ((status === 'invited' && email) || again) {
-    text = words.t('coach.clients.invite.message.accept', {
+    text = t('coach.clients.invite.message.accept', {
       from: from ? 'business' : trainer ? 'named' : 'unknown',
       first,
       trainer: named,
@@ -156,7 +172,7 @@ export function invitePreview(
       code: formatted,
     });
   } else if (link) {
-    text = words.t('coach.clients.invite.message.link', {
+    text = t('coach.clients.invite.message.link', {
       from: from ? 'business' : trainer ? 'named' : 'unknown',
       first,
       trainer: named,
@@ -168,7 +184,7 @@ export function invitePreview(
   } else {
     // An email with no Voltrix account yet can also take the invite by signing up with it. Without an email on the
     // client, the message says signing up takes one (a client known by phone may not expect it).
-    text = words.t('coach.clients.invite.message.download', {
+    text = t('coach.clients.invite.message.download', {
       from: from ? 'business' : trainer ? 'named' : 'unknown',
       first,
       trainer: named,
@@ -184,9 +200,4 @@ export function invitePreview(
     });
   }
   return text;
-}
-
-// The message as it leaves the app (WhatsApp, the clipboard, the share sheet): the preview as plain text.
-export function inviteMessage(words: InviteWords, input: InviteMessage): string {
-  return plainText(invitePreview(words, input), words.dir);
 }

@@ -1,0 +1,155 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.exercises.form.videoPlay",
+    "before": "Play ⁨Demo video⁩",
+    "after": "Play demo video",
+    "why": "Back to the base's English. The exercise form (exercises/new.tsx) passes WorkoutVideo its own whole message for the play button's spoken label, so a screen reader says “Play demo video” again instead of C6's default “Play Demo video” (c6.json's entry for coach.programs.video.play; both entries go at pass 2 of the merge step). No harness state opens the form's video control.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-privacy",
+    "key": "coach.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "The Privacy page's one-line header title is now the Settings row's own title by reference ({@coach.settings.rows.privacy.title}). At the 1.5x header budget that en-XA fills, “Privacy and blocked people” clipped in a 360- and 390-px phone's header (e2e/known.json entry of merge-step pass 1, dropped at pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.privacy-week-hidden",
+    "key": "coach.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "The Privacy page's one-line header title is now the Settings row's own title by reference ({@coach.settings.rows.privacy.title}). At the 1.5x header budget that en-XA fills, “Privacy and blocked people” clipped in a 360- and 390-px phone's header (e2e/known.json entry of merge-step pass 1, dropped at pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.privacy-failed",
+    "key": "coach.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "The Privacy page's one-line header title is now the Settings row's own title by reference ({@coach.settings.rows.privacy.title}). At the 1.5x header budget that en-XA fills, “Privacy and blocked people” clipped in a 360- and 390-px phone's header (e2e/known.json entry of merge-step pass 1, dropped at pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.privacy-blocked",
+    "key": "coach.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "The Privacy page's one-line header title is now the Settings row's own title by reference ({@coach.settings.rows.privacy.title}). At the 1.5x header budget that en-XA fills, “Privacy and blocked people” clipped in a 360- and 390-px phone's header (e2e/known.json entry of merge-step pass 1, dropped at pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.privacy-blocked-failed",
+    "key": "coach.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "The Privacy page's one-line header title is now the Settings row's own title by reference ({@coach.settings.rows.privacy.title}). At the 1.5x header budget that en-XA fills, “Privacy and blocked people” clipped in a 360- and 390-px phone's header (e2e/known.json entry of merge-step pass 1, dropped at pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.privacy-unblocked",
+    "key": "coach.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "The Privacy page's one-line header title is now the Settings row's own title by reference ({@coach.settings.rows.privacy.title}). At the 1.5x header budget that en-XA fills, “Privacy and blocked people” clipped in a 360- and 390-px phone's header (e2e/known.json entry of merge-step pass 1, dropped at pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings.privacy-unblock-failed",
+    "key": "coach.frame.title.privacy",
+    "before": "Privacy and blocked people",
+    "after": "Privacy",
+    "why": "The Privacy page's one-line header title is now the Settings row's own title by reference ({@coach.settings.rows.privacy.title}). At the 1.5x header budget that en-XA fills, “Privacy and blocked people” clipped in a 360- and 390-px phone's header (e2e/known.json entry of merge-step pass 1, dropped at pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.booking.loadFailed",
+    "before": "{what} couldn’t be loaded. (coach.settings.wait.failed) with what = “Your booking settings” (coach.booking.waitWhat)",
+    "after": "Your booking settings couldn’t be loaded.",
+    "why": "The same English as before, without the isolating marks around “Your booking settings”. Settings › Online booking, while it waits for the trainer's account (ProfileWait), put a noun phrase into a sentence; it now passes the page's own whole sentence. No harness state shows ProfileWait's failure (M2a adds them).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.money.prices.loadFailed",
+    "before": "{what} couldn’t be loaded. (coach.settings.wait.failed) with what = “Your prices” (coach.money.prices.waitWhat)",
+    "after": "Your prices couldn’t be loaded.",
+    "why": "The same English as before, without the isolating marks around “Your prices”. Settings › Prices, while it waits for the trainer's account (ProfileWait), put a noun phrase into a sentence; it now passes a new whole sentence. No harness state shows ProfileWait's failure (M2a adds them).",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.records.plan.dayList.separator",
+    "before": "the weekdays joined with ' · ' in code (lib/plans.ts daysLabel: “Mon · Wed · Fri”)",
+    "after": " · ",
+    "why": "The same English as before. The separator between the short names of a plan workout's days is now C3's own message, so each language can use its own, as C6 did with coach.programs.dayList.separator.",
+    "kind": "assembled"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.programs.workout.line",
+    "before": "{repsUnit, select, rep { rep} reps { reps} other {}} after the reps, the word as the trainer typed it: “3 × 1 reps”, “3 × 10 rep”",
+    "after": "the word as a plural on {repsCount} (or {repsTo} for a range) when a word was typed: “3 × 1 rep”, “3 × 10 reps”",
+    "why": "The reps word is a plural on the count, so languages with more plural forms (ru, pl, ar) can word “2 reps” and “5 reps”. English changes only where the typed word disagreed with the count (“1 reps”, “10 rep”); “10 reps”, “8–12 reps” and reps with no word read as before. No harness state shows a disagreeing word.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.programs.workout.line",
+    "before": "plain reps of 1000 to 9999 as numbers: “3 × 1,000” (grouped)",
+    "after": "as typed, like any other reps text: “3 × 1000”",
+    "why": "PLAIN_REPS (lib/workouts.ts) takes at most three digits before and after the dash, as the client's plannedReps() does, so 1000 to 9999 are no longer grouped (C6's review). No harness state has four-digit reps.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.programs.workout.itemSpoken",
+    "before": "{repsUnit, select, rep { rep} reps { reps} other {}} after the reps, the word as the trainer typed it: “3 × 1 reps”, “3 × 10 rep”",
+    "after": "the word as a plural on {repsCount} (or {repsTo} for a range) when a word was typed: “3 × 1 rep”, “3 × 10 reps”",
+    "why": "The reps word is a plural on the count, so languages with more plural forms (ru, pl, ar) can word “2 reps” and “5 reps”. English changes only where the typed word disagreed with the count (“1 reps”, “10 rep”); “10 reps”, “8–12 reps” and reps with no word read as before. No harness state shows a disagreeing word.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.programs.workout.itemSpoken",
+    "before": "plain reps of 1000 to 9999 as numbers: “3 × 1,000” (grouped)",
+    "after": "as typed, like any other reps text: “3 × 1000”",
+    "why": "PLAIN_REPS (lib/workouts.ts) takes at most three digits before and after the dash, as the client's plannedReps() does, so 1000 to 9999 are no longer grouped (C6's review). No harness state has four-digit reps.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.programs.templateLine.exercise",
+    "before": "{repsUnit, select, rep { rep} reps { reps} other {}} after the reps, the word as the trainer typed it: “3 × 1 reps”, “3 × 10 rep”",
+    "after": "the word as a plural on {repsCount} (or {repsTo} for a range) when a word was typed: “3 × 1 rep”, “3 × 10 reps”",
+    "why": "The reps word is a plural on the count, so languages with more plural forms (ru, pl, ar) can word “2 reps” and “5 reps”. English changes only where the typed word disagreed with the count (“1 reps”, “10 rep”); “10 reps”, “8–12 reps” and reps with no word read as before. No harness state shows a disagreeing word.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.programs.templateLine.exercise",
+    "before": "plain reps of 1000 to 9999 as numbers: “3 × 1,000” (grouped)",
+    "after": "as typed, like any other reps text: “3 × 1000”",
+    "why": "PLAIN_REPS (lib/workouts.ts) takes at most three digits before and after the dash, as the client's plannedReps() does, so 1000 to 9999 are no longer grouped (C6's review). No harness state has four-digit reps.",
+    "kind": "change"
+  }
+]

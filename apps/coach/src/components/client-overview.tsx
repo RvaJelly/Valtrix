@@ -33,16 +33,17 @@ import { Colors, Spacing, Tabular, themed, Type } from '@/constants/theme';
 import { t } from '@/i18n';
 import { APP_STATUS_LABELS, fullName, type AppStatus, type Client } from '@/lib/clients';
 import { loadRules } from '@/lib/booking-rules';
-import { longDate, time24, timeRange } from '@/lib/format';
+import { longDate, timeRange } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import { formatMoney, priceFor, spokenMoney } from '@/lib/money';
 import type { ClientOverview as OverviewRow } from '@/lib/overview';
 import { loadClientCheckIns } from '@/lib/progress';
+import { repeatLabel } from '@/lib/repeat-rules';
 import { daysBetween, mondayOf, programWeek } from '@/lib/plan-dates';
 import { addDays, dayKey, endOf, SESSION_COLUMNS, toMark, type Session } from '@/lib/sessions';
 import { supabase } from '@/lib/supabase';
 import { waChat, waNumber } from '@/lib/whatsapp';
-import { itemCount, owedWords } from '@/lib/paid';
+import { owedLine as owedText } from '@/lib/paid';
 
 type Sessions = { next: Session[]; past: Session[]; open: Session[] };
 
@@ -282,7 +283,7 @@ export function ClientOverview({
     setRetryingSessions(false);
   }
   const owed = row?.owed_cents ?? 0;
-  const owedLine = row ? owedWords(itemCount(row.owed_count), row.owed_since, row.owed_other) : '';
+  const owedLine = row ? owedText(row.owed_count, row.owed_since, row.owed_other) : '';
   const sellButton = !archived ? (
     <Button
       title={t('coach.records.sellPack')}
@@ -918,7 +919,7 @@ function NextSession({ session, name, onApp, now }: { session: Session; name: st
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: Spacing.two }}>
           <Ionicons name="repeat-outline" size={14} color={Colors.textSecondary} />
           <Text variant="footnote" tone="secondary" style={Tabular}>
-            {t('coach.records.next.repeat', { start, time: time24(start) })}
+            {repeatLabel(start.getDay() || 7, `${String(start.getHours()).padStart(2, '0')}:${String(start.getMinutes()).padStart(2, '0')}`)}
           </Text>
         </View>
       ) : null}

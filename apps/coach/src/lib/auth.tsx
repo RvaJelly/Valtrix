@@ -9,6 +9,10 @@ import { stopPush } from '@/lib/push';
 import { onAccessRefused } from '@/lib/save-error';
 import { couldNotReach, START_WAIT_MS } from '@/lib/start-rules';
 import { forgetSavedLogin, savedLogin, supabase } from '@/lib/supabase';
+import { HOME_ZONE } from '@/lib/zones';
+
+// The shortest password an account takes (Supabase Auth's setting for the project).
+export const MIN_PASSWORD = 8;
 
 export type Profile = {
   id: string;
@@ -120,7 +124,7 @@ async function fetchProfile(userId: string): Promise<Profile | null> {
           country: 'ZA',
           currency: 'ZAR',
           session_price_cents: null,
-          time_zone: 'Africa/Johannesburg',
+          time_zone: HOME_ZONE,
           accepting_clients: true,
           charge_no_shows: true,
           older_database: true,
@@ -389,6 +393,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
 export function useAuth() {
   const value = use(AuthContext);
+  // i18n-ignore: a developer's mistake, never shown to anyone
   if (!value) throw new Error('useAuth must be used inside AuthProvider');
   return value;
 }

@@ -1,19 +1,22 @@
-import { COACH_NOT_ACTIVE, plainError } from '@/lib/errors';
+import { t } from '@/i18n/runtime';
+import { plainError } from '@/lib/errors';
 import { STORE_BUILD } from '@/lib/store-build';
 import { supabase } from '@/lib/supabase';
 
 type DbError = { code?: string; message: string };
 
 // It leads to the plan screen, where (until card payments open) Keep going free starts it again. A store build names
-// no plan (lib/store-build.ts).
-export const PLAN_NOT_ACTIVE = `${STORE_BUILD ? COACH_NOT_ACTIVE : 'Your Voltrix Coach plan isn’t active.'} Keep going free to add clients, workouts and sessions again.`;
+// no plan (lib/store-build.ts): its first sentence is the store build's words for the database's (lib/errors.ts).
+export function planNotActive(): string {
+  return t('coach.start.save.notActive', { build: STORE_BUILD ? 'store' : 'web' });
+}
 
 // A plain message for a refused save. A broken check (23514) means something is too long
 // or not allowed, which the form should normally stop before it gets that far.
 // With `inUse`, a 23503 (still used elsewhere) means an exercise that a workout still has.
 export function saveError(error: DbError, options?: { inUse?: boolean }) {
-  if (error.code === '23514') return 'Some of that is too long. Shorten it and try again.';
-  if (error.code === '23503' && options?.inUse) return 'Remove it from your workouts and clients’ plans first.';
+  if (error.code === '23514') return t('coach.start.save.tooLong');
+  if (error.code === '23503' && options?.inUse) return t('coach.start.save.inUse');
   return plainError(error);
 }
 
@@ -36,15 +39,19 @@ export function onAccessRefused(listener: () => void) {
   };
 }
 
-// Something new was turned away. Asks the database whether the trainer can still add
-// things: if not, their account is checked again, which moves them to the plan
-// screen. Returns the message to show.
-export async function accessRefused() {
+// Something new was turned away. Asks the database whether the trainer can still add things: if not, their
+// account is checked again, which moves them to the plan screen. Answers whether they still can.
+async function stillHasAccess(): Promise<boolean> {
   const { data, error } = await supabase.rpc('has_coach_access');
-  // They still have access, so something else was wrong, like a client removed meanwhile.
-  if (!error && data === true) return 'That couldn’t be saved. Go back and try again.';
+  if (!error && data === true) return true;
   for (const listener of listeners) listener();
-  return PLAN_NOT_ACTIVE;
+  return false;
+}
+
+// The same, as the message to show. Still having access means something else was wrong, like a client removed
+// meanwhile.
+export async function accessRefused() {
+  return (await stillHasAccess()) ? t('coach.start.save.refused') : planNotActive();
 }
 
 // addError for a thrown failure (an RPC through rpcOrThrow): a refusal the database explains itself
@@ -52,8 +59,7 @@ export async function accessRefused() {
 export async function addFailure(e: unknown): Promise<string> {
   const error = (e && typeof e === 'object' ? e : { message: String(e) }) as DbError;
   if (error.code === '42501') {
-    const words = await accessRefused();
-    return words === PLAN_NOT_ACTIVE ? words : plainError(error, words);
+    return (await stillHasAccess()) ? plainError(error, t('coach.start.save.refused')) : planNotActive();
   }
   return saveError(error);
 }

@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { ClientForm } from '@/components/client-form';
+import { t } from '@/i18n';
 import { clientWithEmail, fullName } from '@/lib/clients';
 import { confirm } from '@/lib/confirm';
 import { haptic } from '@/lib/haptics';
@@ -14,7 +15,7 @@ export default function NewClient() {
   return (
     <ClientForm
       adding
-      submitLabel="Add client"
+      submitLabel={t('coach.clients.form.add')}
       initial={{
         first_name: params.first ?? '',
         last_name: params.last ?? null,
@@ -25,9 +26,9 @@ export default function NewClient() {
         if (
           same &&
           !(await confirm(
-            `You already have ${fullName(same)}`,
-            `${fullName(same)} has the email ${same.email} too. If this is the same person, there’s no need to add them again. Add anyway?`,
-            'Add anyway',
+            t('coach.clients.add.same.title', { name: fullName(same) }),
+            t('coach.clients.add.same.message', { name: fullName(same), email: same.email ?? '' }),
+            t('coach.clients.add.same.confirm'),
           ))
         ) {
           return null;
@@ -38,9 +39,9 @@ export default function NewClient() {
           const name = fullName(archived);
           if (
             !(await confirm(
-              `Restore ${name}?`,
-              `${name} is archived with the email ${archived.email}, with their sessions, money and history. Restore them to your client list? To add someone new, use another email.`,
-              `Restore ${archived.first_name}`,
+              t('coach.clients.add.archived.title', { name }),
+              t('coach.clients.add.archived.message', { name, email: archived.email ?? '' }),
+              t('coach.clients.add.archived.confirm', { first: archived.first_name }),
               false,
             ))
           ) {

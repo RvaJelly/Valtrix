@@ -7,12 +7,13 @@ import { Logo } from '@/components/logo';
 import { Button, Text } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
 import { Colors, fontOf, Layout, Spacing, themed } from '@/constants/theme';
+import { fmt, t, type Key } from '@/i18n';
 import { STORE_BUILD, TRIAL_DAYS } from '@/lib/access';
 
-const HIGHLIGHTS = [
-  { title: 'All your clients', text: 'Goals, notes and progress together.' },
-  { title: 'Programs in minutes', text: 'Build from a ready-made library.' },
-  { title: 'Bookings and chat', text: 'Bookings without the WhatsApp chaos.' },
+const HIGHLIGHTS: { title: Key; text: Key }[] = [
+  { title: 'coach.start.welcome.clients.title', text: 'coach.start.welcome.clients.text' },
+  { title: 'coach.start.welcome.programs.title', text: 'coach.start.welcome.programs.text' },
+  { title: 'coach.start.welcome.bookings.title', text: 'coach.start.welcome.bookings.text' },
 ];
 
 export default function Welcome() {
@@ -28,24 +29,24 @@ export default function Welcome() {
         </LtrOnly>
         <View style={styles.hero}>
           <Text variant="label" tone="secondary">
-            For personal trainers
+            {t('coach.start.welcome.kicker')}
           </Text>
           <Text variant="display" accessibilityRole="header" style={{ marginTop: Spacing.tight }}>
-            Coach more.{'\n'}Admin less.
+            {t('coach.start.welcome.headline')}
           </Text>
           <Text tone="secondary" style={styles.tagline}>
-            Clients, programs, bookings and chat in one calm place, so you can focus on coaching.
+            {t('coach.start.welcome.tagline')}
           </Text>
         </View>
 
         <View style={[styles.list, !wide && styles.listLow]}>
           {HIGHLIGHTS.map((h, i) => (
             <View key={h.title} style={styles.item}>
-              <Text style={styles.number}>{String(i + 1).padStart(2, '0')}</Text>
+              <Text style={styles.number}>{fmt().digits(String(i + 1).padStart(2, '0'))}</Text>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text variant="rowTitle">{h.title}</Text>
+                <Text variant="rowTitle">{t(h.title)}</Text>
                 <Text variant="callout" tone="secondary">
-                  {h.text}
+                  {t(h.text)}
                 </Text>
               </View>
             </View>
@@ -57,10 +58,10 @@ export default function Welcome() {
       <View style={styles.footer}>
         {/* A store build names no trial (lib/access.ts). */}
         <Button
-          title={STORE_BUILD ? 'Create your free account' : `Start your ${TRIAL_DAYS}-day free trial`}
+          title={STORE_BUILD ? t('coach.start.welcome.createFree') : t('coach.start.welcome.startTrial', { days: TRIAL_DAYS })}
           onPress={() => router.push('/sign-up')}
         />
-        <Button title="I already have an account" variant="secondary" onPress={() => router.push('/sign-in')} />
+        <Button title={t('coach.start.welcome.haveAccount')} variant="secondary" onPress={() => router.push('/sign-in')} />
       </View>
     </SafeAreaView>
   );

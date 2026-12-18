@@ -1,0 +1,613 @@
+{
+  "auth.email.label": {
+    "text": "Email",
+    "note": "Label of the email field on Sign in, Create your account and Reset your password.",
+    "fit": "row"
+  },
+  "auth.email.placeholder": {
+    "text": "you@example.com",
+    "note": "A grey example in the empty email field on Sign in, Create your account and Reset your password. Use the example address usual in your language, if there is one.",
+    "fit": "row"
+  },
+  "auth.email.enter": {
+    "text": "Enter the email you signed up with.",
+    "note": "Under the email field on Sign in and Reset your password, when the button is pressed with the field empty.",
+    "fit": "body"
+  },
+  "auth.password.label": {
+    "text": "Password",
+    "note": "Label of the password field on Sign in and Create your account.",
+    "fit": "row"
+  },
+  "auth.password.placeholder": {
+    "text": "At least {min, plural, one {# character} other {# characters}}",
+    "note": "A grey hint in the empty password field on Create your account and Choose a new password. {min} is the shortest password Voltrix takes (8).",
+    "fit": "row"
+  },
+  "auth.password.short": {
+    "text": "Use at least {min, plural, one {# character} other {# characters}}.",
+    "note": "Under the password field on Create your account and Choose a new password, when the password is too short. {min} is the shortest password Voltrix takes (8).",
+    "fit": "body"
+  },
+  "auth.step": {
+    "text": "Step {step, number} of {steps, number}",
+    "note": "Small label above the title of Set up and the plan’s first page, for a trainer who has these two steps before the app opens: “Step 1 of 2”.",
+    "fit": "chip"
+  },
+  "auth.checkEmail": {
+    "text": "Check your email",
+    "note": "Title of the page after signing up or asking for a new password, when Voltrix has sent a link by email.",
+    "fit": "header"
+  },
+  "auth.backToSignIn": {
+    "text": "Back to sign in",
+    "note": "Button or link that goes back to the Sign in page (from Reset your password, and from the page for the code from an email).",
+    "fit": "button"
+  },
+  "auth.differentEmail": {
+    "text": "Use a different email",
+    "note": "A link under the page for the code from an email, after signing up or asking for a new password: goes back to type another address.",
+    "fit": "button"
+  },
+  "auth.forgot": {
+    "text": "Forgot password?",
+    "note": "A link on Sign in, and a button on the page that says an email already has an account: opens Reset your password.",
+    "fit": "button"
+  },
+  "auth.signOut": {
+    "text": "Sign out",
+    "note": "A link or button on the screens before the app (Set up, the plan, waiting for a connection, a client account): signs out of Voltrix Coach.",
+    "fit": "button"
+  },
+  "auth.tryAgain": {
+    "text": "Try again",
+    "note": "Button on the screens shown while Voltrix Coach can’t open yet (no connection, an update on Voltrix’s side): asks again.",
+    "fit": "button"
+  },
+  "welcome.kicker": {
+    "text": "For personal trainers",
+    "note": "Small label above the big headline on the first screen of Voltrix Coach, the trainer app.",
+    "fit": "row"
+  },
+  "welcome.headline": {
+    "text": "Coach more.\nAdmin less.",
+    "note": "The big headline on the first screen of Voltrix Coach, on two lines (the line break stays): less time on paperwork, more time coaching. A short slogan, two short phrases.",
+    "fit": "header"
+  },
+  "welcome.tagline": {
+    "text": "Clients, programs, bookings and chat in one calm place, so you can focus on coaching.",
+    "note": "Under the headline on the first screen of Voltrix Coach.",
+    "fit": "body"
+  },
+  "welcome.clients.title": {
+    "text": "All your clients",
+    "note": "First of three numbered highlights on the first screen of Voltrix Coach: what the app does for a trainer.",
+    "fit": "row"
+  },
+  "welcome.clients.text": {
+    "text": "Goals, notes and progress together.",
+    "note": "Under “All your clients”, the first highlight on the first screen of Voltrix Coach.",
+    "fit": "row"
+  },
+  "welcome.programs.title": {
+    "text": "Programs in minutes",
+    "note": "Second of three numbered highlights on the first screen of Voltrix Coach: training programs are quick to make.",
+    "fit": "row"
+  },
+  "welcome.programs.text": {
+    "text": "Build from a ready-made library.",
+    "note": "Under “Programs in minutes” on the first screen of Voltrix Coach: a library of exercises and workouts to start from.",
+    "fit": "row"
+  },
+  "welcome.bookings.title": {
+    "text": "Bookings and chat",
+    "note": "Third of three numbered highlights on the first screen of Voltrix Coach.",
+    "fit": "row"
+  },
+  "welcome.bookings.text": {
+    "text": "Bookings without the WhatsApp chaos.",
+    "note": "Under “Bookings and chat” on the first screen of Voltrix Coach: no more arranging sessions in long WhatsApp chats. WhatsApp is the messaging app’s name.",
+    "fit": "row"
+  },
+  "welcome.createFree": {
+    "text": "Create your free account",
+    "note": "Main button on the first screen of Voltrix Coach, in a build from an app store (which names no trial): opens Create your account.",
+    "fit": "button"
+  },
+  "welcome.startTrial": {
+    "text": "Start your {days, plural, one {#-day} other {#-day}} free trial",
+    "note": "Main button on the first screen of Voltrix Coach: opens Create your account. {days} is how long the free trial lasts (14).",
+    "fit": "button"
+  },
+  "welcome.haveAccount": {
+    "text": "I already have an account",
+    "note": "Second button on the first screen of Voltrix Coach: opens Sign in.",
+    "fit": "button"
+  },
+  "signIn.title": {
+    "text": "Welcome back",
+    "note": "Title of the Sign in page of Voltrix Coach.",
+    "fit": "header"
+  },
+  "signIn.intro": {
+    "text": "Sign in to your Voltrix Coach account.",
+    "note": "Under the title of the Sign in page.",
+    "fit": "body"
+  },
+  "signIn.enterPassword": {
+    "text": "Enter your password.",
+    "note": "Under the password field on Sign in, when it is empty.",
+    "fit": "body"
+  },
+  "signIn.confirmByCode": {
+    "text": "Confirm your email first. We’ll send you a code to do it.",
+    "note": "On Sign in, for an account whose email isn’t confirmed yet, when Voltrix confirms emails with a code. The button beside it is “Send a code”.",
+    "fit": "body"
+  },
+  "signIn.sendCode": {
+    "text": "Send a code",
+    "note": "Button in the message on Sign in for an account whose email isn’t confirmed yet: emails a code to confirm it.",
+    "fit": "button"
+  },
+  "signIn.sendLink": {
+    "text": "Send it again",
+    "note": "Button in the message on Sign in for an account whose email isn’t confirmed yet: emails the confirmation link again.",
+    "fit": "button"
+  },
+  "signIn.linkSent": {
+    "text": "We sent a new link to {email}. Open it to confirm your account, then sign in.",
+    "note": "On Sign in, after “Send it again”: a new confirmation link went to {email}, the address typed.",
+    "args": { "email": "ltr" },
+    "fit": "body"
+  },
+  "signIn.newHere.lead": {
+    "text": "New here?",
+    "note": "Words before the link “Create an account” at the bottom of Sign in.",
+    "fit": "row"
+  },
+  "signIn.newHere.link": {
+    "text": "Create an account",
+    "note": "A link at the bottom of Sign in, after “New here?”: opens Create your account. The space between the last two words is a no-break space, so they stay on one line; keep the last words of your translation together the same way if they can break badly.",
+    "fit": "button"
+  },
+  "signUp.title": {
+    "text": "Create your account",
+    "note": "Title of the sign-up form of Voltrix Coach, after the Terms.",
+    "fit": "header"
+  },
+  "signUp.intro": {
+    "text": "Set up Voltrix Coach for your training business.",
+    "note": "Under the title of Create your account.",
+    "fit": "body"
+  },
+  "signUp.button": {
+    "text": "Create account",
+    "note": "Main button of Create your account: makes the account.",
+    "fit": "button"
+  },
+  "signUp.name.label": {
+    "text": "Your name",
+    "note": "Label of the name field on Create your account. Clients see this name.",
+    "fit": "row"
+  },
+  "signUp.name.placeholder": {
+    "text": "First and last name",
+    "note": "A grey hint in the empty name field on Create your account.",
+    "fit": "row"
+  },
+  "signUp.name.enter": {
+    "text": "Enter your name, as clients will see it.",
+    "note": "Under the name field on Create your account, when it is empty.",
+    "fit": "body"
+  },
+  "signUp.email.enter": {
+    "text": "Enter your email.",
+    "note": "Under the email field on Create your account, when it is empty.",
+    "fit": "body"
+  },
+  "signUp.haveAccount.lead": {
+    "text": "Already have an account?",
+    "note": "Words before the link “Sign in” at the bottom of Create your account.",
+    "fit": "row"
+  },
+  "signUp.haveAccount.link": {
+    "text": "Sign in",
+    "note": "A link at the bottom of Create your account, after “Already have an account?”: opens Sign in. The space is a no-break space, so the two words stay on one line.",
+    "fit": "button"
+  },
+  "signUp.tickAgain": {
+    "text": "It’s been more than {minutes, plural, one {# minute} other {# minutes}}, so please tick the boxes again.",
+    "note": "At the top of the Terms before Create your account, when the boxes were ticked too long ago (15 minutes) for the sign-up to use them.",
+    "fit": "body"
+  },
+  "signUp.existing.title": {
+    "text": "You already have an account",
+    "note": "Title of the page after signing up with an email that already has a Voltrix account.",
+    "fit": "header"
+  },
+  "signUp.existing.intro": {
+    "text": "{email} already has a Voltrix account. Sign in with it, or choose a new password if you’ve forgotten it.",
+    "note": "Under “You already have an account”. {email} is the address typed. Voltrix is the name of both apps; a client account counts too.",
+    "args": { "email": "ltr" },
+    "fit": "body"
+  },
+  "signUp.existing.another": {
+    "text": "Use another email",
+    "note": "A link under “You already have an account”: goes back to the form to type another address.",
+    "fit": "button"
+  },
+  "signUp.checkEmail.intro": {
+    "text": "We sent a link to {email}. Open it to confirm your account, then sign in.",
+    "note": "Under “Check your email” after signing up: {email} is the address typed.",
+    "args": { "email": "ltr" },
+    "fit": "body"
+  },
+  "signUp.checkEmail.openMail": {
+    "text": "Open mail app",
+    "note": "Button under “Check your email” after signing up, on an iPhone: opens the Mail app.",
+    "fit": "button"
+  },
+  "signUp.checkEmail.sendAgain": {
+    "text": "Send it again",
+    "note": "Button under “Check your email” after signing up: emails the confirmation link again.",
+    "fit": "button"
+  },
+  "signUp.checkEmail.sentAgain": {
+    "text": "Sent again",
+    "note": "The “Send it again” button after it worked, with a tick: the link went out again.",
+    "fit": "button"
+  },
+  "signUp.checkEmail.confirmed.lead": {
+    "text": "Confirmed it?",
+    "note": "Words before the link “Sign in” at the bottom of “Check your email” after signing up: for someone who has opened the link.",
+    "fit": "row"
+  },
+  "signUp.checkEmail.confirmed.link": {
+    "text": "Sign in",
+    "note": "A link at the bottom of “Check your email” after signing up, after “Confirmed it?”: opens Sign in. The space is a no-break space, so the two words stay on one line.",
+    "fit": "button"
+  },
+  "forgot.title": {
+    "text": "Reset your password",
+    "note": "Title of the page for a forgotten password.",
+    "fit": "header"
+  },
+  "forgot.intro": {
+    "text": "{by, select, link {Enter your email and we’ll send you a link to choose a new password.} other {Enter your email and we’ll send you a code to choose a new password.}}",
+    "note": "Under “Reset your password”. {by} is link when Voltrix sends a link by email, code when it sends a code to type in the app.",
+    "args": { "by": { "code": ["link", "code"] } },
+    "fit": "body"
+  },
+  "forgot.send": {
+    "text": "{by, select, link {Send reset link} other {Send code}}",
+    "note": "Main button of Reset your password: emails a link ({by} is link) or a code ({by} is code) to choose a new password.",
+    "args": { "by": { "code": ["link", "code"] } },
+    "fit": "button"
+  },
+  "forgot.linkSent": {
+    "text": "If {email} has a Voltrix Coach account, we’ve sent it a link to choose a new password.",
+    "note": "Under “Check your email” after asking for a new password by link. {email} is the address typed; the page never says whether it has an account.",
+    "args": { "email": "ltr" },
+    "fit": "body"
+  },
+  "forgot.codeSent": {
+    "text": "If {email} has a Voltrix Coach account, we sent it {digits, plural, =8 {an #-digit code} one {a #-digit code} other {a #-digit code}}. It works for {minutes, plural, one {# minute} other {# minutes}}.",
+    "note": "At the top of the page for the code, after asking for a new password. {email} is the address typed (the page never says whether it has an account), {digits} how many digits the code has (8), {minutes} how long it works (10).",
+    "args": { "email": "ltr" },
+    "fit": "body"
+  },
+  "newPassword.title": {
+    "text": "Choose a new password",
+    "note": "Title of the page opened from the email for a forgotten password.",
+    "fit": "header"
+  },
+  "newPassword.intro": {
+    "text": "You’ll use it the next time you sign in.",
+    "note": "Under “Choose a new password”.",
+    "fit": "body"
+  },
+  "newPassword.label": {
+    "text": "New password",
+    "note": "Label of the field on “Choose a new password”.",
+    "fit": "row"
+  },
+  "newPassword.save": {
+    "text": "Save password",
+    "note": "Main button of “Choose a new password”.",
+    "fit": "button"
+  },
+  "newPassword.cancel": {
+    "text": "Cancel",
+    "note": "A link under “Save password”: leaves without a new password (signs out of the reset).",
+    "fit": "button"
+  },
+  "setup.title": {
+    "text": "{who, select, named {Welcome, {name}} other {Welcome}}",
+    "note": "Title of Set up, the first step after signing up. {name} is the trainer’s first name; {who} is named, or unknown when the account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "name": "name" },
+    "fit": "header"
+  },
+  "setup.intro": {
+    "text": "What is your training business called? Clients will see this name.",
+    "note": "Under the title of Set up.",
+    "fit": "body"
+  },
+  "setup.label": {
+    "text": "Business name",
+    "note": "Label of the field on Set up.",
+    "fit": "row"
+  },
+  "setup.placeholder": {
+    "text": "For example: Strong Start Training",
+    "note": "A grey example in the empty business name field on Set up. Make up a business name that sounds natural in your language.",
+    "fit": "row"
+  },
+  "setup.enter": {
+    "text": "Enter the name clients will know your business by.",
+    "note": "Under the business name field on Set up, when it is empty.",
+    "fit": "body"
+  },
+  "setup.next": {
+    "text": "{build, select, store {Next: start using Voltrix Coach, free.} other {Next: start your {days, plural, one {#-day} other {#-day}} free trial.}}",
+    "note": "Above the Continue button on Set up, for a trainer with no plan: what the second step is. {build} is store in a build from an app store, which names no trial, else web; {days} is how long the free trial lasts (14).",
+    "args": { "build": { "code": ["store", "web"] } },
+    "fit": "body"
+  },
+  "setup.continue": {
+    "text": "Continue",
+    "note": "Main button of Set up: saves the business name.",
+    "fit": "button"
+  },
+  "connecting.title": {
+    "text": "Waiting for a connection",
+    "note": "Title of the screen shown when Voltrix Coach opens with weak or no signal and can’t yet tell where to go.",
+    "fit": "header"
+  },
+  "connecting.intro": {
+    "text": "You’re still signed in, and nothing is lost. Your account opens as soon as Voltrix Coach can reach the internet.",
+    "note": "Under “Waiting for a connection”.",
+    "fit": "body"
+  },
+  "connecting.still": {
+    "text": "Still no connection. Check your Wi-Fi or mobile data, then try again.",
+    "note": "Shown on “Waiting for a connection” after Try again, when there is still no connection.",
+    "fit": "body"
+  },
+  "updatePending.title": {
+    "text": "Almost ready",
+    "note": "Title of the screen shown when this version of Voltrix Coach is waiting for Voltrix to update its servers.",
+    "fit": "header"
+  },
+  "updatePending.intro": {
+    "text": "This version of Voltrix Coach is waiting for an update on our side. Your clients, sessions and plans are safe, and nothing is lost.",
+    "note": "Under “Almost ready”. “Our side” is Voltrix, the people who run the app.",
+    "fit": "body"
+  },
+  "updatePending.notYet": {
+    "text": "Not quite yet. Try again in a few minutes.",
+    "note": "Shown on “Almost ready” after Try again, when the update isn’t in yet.",
+    "fit": "body"
+  },
+  "wrongApp.title": {
+    "text": "This is a client account",
+    "note": "Title of the screen shown when someone signs in to Voltrix Coach, the trainer app, with a client’s account.",
+    "fit": "header"
+  },
+  "wrongApp.body": {
+    "text": "{known, select, yes {{email} is set up as a client.} other {This account is set up as a client.}} Clients use the Voltrix app to see their sessions. To coach clients, sign up here with a different email.",
+    "note": "Under “This is a client account”. {email} is the address signed in with; {known} is no when there is none. Voltrix is the clients’ app, Voltrix Coach this one.",
+    "args": { "known": { "code": ["yes", "no"] }, "email": "ltr" },
+    "fit": "body"
+  },
+  "lock.locked": {
+    "text": "Voltrix Coach is locked.",
+    "note": "On the screen that covers Voltrix Coach until the trainer unlocks it with the phone’s face or fingerprint unlock (turned on in Settings).",
+    "fit": "body"
+  },
+  "lock.unlock": {
+    "text": "{kind, select, faceId {Unlock with Face ID} touchId {Unlock with Touch ID} face {Unlock with face unlock} fingerprint {Unlock with fingerprint} none {Unlock with Face ID or fingerprint} other {Unlock with biometrics}}",
+    "note": "Main button of the lock screen of Voltrix Coach. {kind} is the phone’s unlock: faceId and touchId are Apple’s (keep the names Face ID and Touch ID as they are), face an Android phone’s face unlock, fingerprint a fingerprint sensor, biometrics another kind, none when the phone hasn’t said yet.",
+    "args": { "kind": { "code": ["faceId", "touchId", "face", "fingerprint", "biometrics", "none"] } },
+    "fit": "button"
+  },
+  "lock.reason": {
+    "text": "Unlock Voltrix Coach",
+    "note": "Shown by the phone in its own face or fingerprint prompt, when Voltrix Coach asks to be unlocked.",
+    "fit": "row"
+  },
+  "lock.password": {
+    "text": "Sign in with password instead",
+    "note": "A link under the unlock button on the lock screen: signs out, so the trainer can sign in with their password.",
+    "fit": "button"
+  },
+  "plan.trialLeft": {
+    "text": "{days, plural, =0 {Last day} one {# day left} other {# days left}}",
+    "note": "How long a trainer’s free trial still runs, on Home, in Settings and on the owner’s list: {days} is the whole days after today (0 on its last day).",
+    "fit": "chip"
+  },
+  "plan.freeDaysLeft": {
+    "text": "{days, plural, =0 {Last free day} one {# free day left} other {# free days left}}",
+    "note": "The same as “days left” in a build from an app store, which names no trial: how many free days a trainer still has. {days} is the whole days after today (0 on the last one). Also the headline of the plan page there.",
+    "fit": "chip"
+  },
+  "plan.earlyAccess": {
+    "text": "Voltrix Coach is free during early access.",
+    "note": "In a build from an app store, where the plan page would name a price: early access is the time before Voltrix Coach can be paid for in the app.",
+    "fit": "body"
+  },
+  "plan.benefits.clients": {
+    "text": "Unlimited clients, goals and notes",
+    "note": "First line of the plan’s card on the plan page of Voltrix Coach: what a trainer gets.",
+    "fit": "row"
+  },
+  "plan.benefits.programs": {
+    "text": "Workouts, programs and a ready-made exercise library",
+    "note": "Second line of the plan’s card on the plan page.",
+    "fit": "row"
+  },
+  "plan.benefits.bookings": {
+    "text": "Bookings and a calendar that fills itself",
+    "note": "Third line of the plan’s card on the plan page: clients book sessions themselves, so the calendar fills on its own.",
+    "fit": "row"
+  },
+  "plan.benefits.chat": {
+    "text": "Chat and video calls with your clients",
+    "note": "Fourth line of the plan’s card on the plan page.",
+    "fit": "row"
+  },
+  "plan.headline.start": {
+    "text": "{who, select, named {Build your business, {name}} other {Build your business}}",
+    "note": "Headline of the plan page before the free trial starts. {name} is the trainer’s first name; {who} is unknown when the account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "name": "name" },
+    "fit": "header"
+  },
+  "plan.headline.trial": {
+    "text": "{days, plural, =0 {Last day of your trial} one {# day left in your trial} other {# days left in your trial}}",
+    "note": "Headline of the plan page while the free trial runs: {days} is the whole days after today (0 on its last day).",
+    "fit": "header"
+  },
+  "plan.headline.back": {
+    "text": "{who, select, named {Welcome back, {name}} other {Welcome back, coach}}",
+    "note": "Headline of the plan page after the free trial or free days have ended. {name} is the trainer’s first name; {who} is unknown when the account has no name, and then the trainer is called “coach”.",
+    "args": { "who": { "code": ["named", "unknown"] }, "name": "name" },
+    "fit": "header"
+  },
+  "plan.intro.start": {
+    "text": "Win clients, keep them and grow your business.",
+    "note": "Under the headline of the plan page before the free trial starts.",
+    "fit": "body"
+  },
+  "plan.intro.trial": {
+    "text": "{build, select, store {Your free days run until {date, date, dayMonth}.} other {Your free trial runs until {date, date, dayMonth}.}}",
+    "note": "Under the headline of the plan page while the free trial runs. {date} is its last day. {build} is store in a build from an app store, which names no trial, else web.",
+    "args": { "build": { "code": ["store", "web"] } },
+    "fit": "body"
+  },
+  "plan.intro.ended": {
+    "text": "{build, select, store {Your free days have ended. Everything is saved.} other {Your trial has ended. Everything is saved.}}",
+    "note": "Under the headline of the plan page after the free trial or free days have ended. {build} is store in a build from an app store, which names no trial, else web.",
+    "args": { "build": { "code": ["store", "web"] } },
+    "fit": "body"
+  },
+  "plan.pill.earlyAccess": {
+    "text": "Early access",
+    "note": "A small green label above the headline of the plan page in a build from an app store, before the free days start.",
+    "fit": "chip"
+  },
+  "plan.pill.daysFree": {
+    "text": "{days, plural, one {# day free} other {# days free}}",
+    "note": "A small green label above the headline of the plan page before the free trial starts. {days} is how long it lasts (14).",
+    "fit": "chip"
+  },
+  "plan.pill.freeUntil": {
+    "text": "Free until {date, date, dayMonth}",
+    "note": "A small green label above the headline of the plan page while the free trial runs. {date} is its last day.",
+    "fit": "chip"
+  },
+  "plan.card.name": {
+    "text": "Voltrix Coach",
+    "translate": false,
+    "note": "The plan’s name at the top of the card on the plan page: the app’s name, the same in every language.",
+    "fit": "header"
+  },
+  "plan.card.trial": {
+    "text": "{days, plural, one {#-day free trial} other {#-day free trial}}",
+    "note": "Beside “Voltrix Coach” on the plan’s card, before the free trial starts. {days} is how long it lasts (14).",
+    "fit": "chip"
+  },
+  "plan.card.free": {
+    "text": "Free",
+    "note": "The price on the plan’s card in a build from an app store, in large type. “during early access” follows it.",
+    "fit": "chip"
+  },
+  "plan.card.perMonth": {
+    "text": "/ month",
+    "note": "After the price on the plan’s card (“$50”, in large type above or beside it): the price is for each month.",
+    "fit": "chip"
+  },
+  "plan.card.duringEarlyAccess": {
+    "text": "during early access",
+    "note": "After “Free” on the plan’s card in a build from an app store: free until Voltrix Coach can be paid for in the app.",
+    "fit": "chip"
+  },
+  "plan.today.title": {
+    "text": "Today",
+    "note": "First step of the timeline on the plan page before the free trial starts: what happens today. The second step’s title is the trial’s last day.",
+    "fit": "row"
+  },
+  "plan.today.text": {
+    "text": "{build, select, store {Full access to everything.} other {Full access to everything. No card needed.}}",
+    "note": "Under “Today” on the plan page’s timeline. {build} is store in a build from an app store, which names no payment, else web.",
+    "args": { "build": { "code": ["store", "web"] } },
+    "fit": "body"
+  },
+  "plan.ends.title": {
+    "text": "{date, date, dayMonth}",
+    "note": "Title of the second step of the plan page’s timeline: the free trial’s last day, as a date (“30 November”).",
+    "fit": "row"
+  },
+  "plan.ends.text": {
+    "text": "{build, select, store {{days, plural, one {Your # free day ends. You can start # more here.} other {Your # free days end. You can start # more here.}}} other {Your free trial ends. Until card payments open, you can start {days, plural, one {# more day} other {# more days}} free.}}",
+    "note": "Under the trial’s last day on the plan page’s timeline: what happens then. Nothing is charged; the trainer can start more free days themselves. {days} is how many (14). {build} is store in a build from an app store, which names no trial or payment, else web.",
+    "args": { "build": { "code": ["store", "web"] } },
+    "fit": "body"
+  },
+  "plan.notice.earlyAccessTrial": {
+    "text": "{@coach.start.plan.earlyAccess} When these days end, you can start {days, plural, one {# more} other {# more}} here.",
+    "note": "A note on the plan page while the free days run, in a build from an app store. {days} is how many more free days the trainer can start (14).",
+    "fit": "body"
+  },
+  "plan.notice.trial": {
+    "text": "Card payments open soon. Until then there’s nothing to pay, and you can keep going free when your trial ends.",
+    "note": "A note on the plan page while the free trial runs.",
+    "fit": "body"
+  },
+  "plan.notice.ended": {
+    "text": "Card payments open soon. Until then, keep using Voltrix Coach free.",
+    "note": "A note on the plan page after the free trial has ended.",
+    "fit": "body"
+  },
+  "plan.brief": {
+    "text": "The subscription in brief",
+    "note": "Heading above the short list of what the subscription terms say, on the plan page. The list is a summary of the Terms of Service.",
+    "fit": "row"
+  },
+  "plan.subscriptionTerms": {
+    "text": "Subscription terms",
+    "note": "A link under “The subscription in brief” on the plan page: opens the Terms of Service at the section on the subscription.",
+    "fit": "button"
+  },
+  "plan.button": {
+    "text": "{mode, select, startStore {Start free} start {Start my free trial} other {Keep going free}}",
+    "note": "Main button at the bottom of the plan page: starts the free trial ({mode} is start), the free days in a build from an app store (startStore), or more free days after they ended (again).",
+    "args": { "mode": { "code": ["start", "startStore", "again"] } },
+    "fit": "button"
+  },
+  "plan.footnote": {
+    "text": "{mode, select, startStore {Free until {date, date, dayMonth}.} againStore {{days, plural, one {# more day, free.} other {# more days, free.}}} start {No card needed. Free until {date, date, dayMonth}.} other {{days, plural, one {# more day, free. No card needed.} other {# more days, free. No card needed.}}}}",
+    "note": "Under the main button of the plan page. Before the free trial ({mode} start, or startStore in a build from an app store, which names no payment): free until {date}, its last day. After it ended (again, or againStore): {days} more free days (14).",
+    "args": { "mode": { "code": ["start", "startStore", "again", "againStore"] } },
+    "fit": "body"
+  },
+  "save.tooLong": {
+    "text": "Some of that is too long. Shorten it and try again.",
+    "note": "When Voltrix Coach couldn’t save something because a text in it is too long or not allowed.",
+    "fit": "body"
+  },
+  "save.inUse": {
+    "text": "Remove it from your workouts and clients’ plans first.",
+    "note": "When an exercise can’t be deleted because workouts or clients’ plans still use it.",
+    "fit": "body"
+  },
+  "save.notActive": {
+    "text": "{build, select, store {{@errors.app.store.coachNotActive}} other {{@errors.server.voltrixCoachPlanIsnt}}} Keep going free to add clients, workouts and sessions again.",
+    "note": "When something new (a client, a workout, a session) couldn’t be added because the trainer’s trial or plan has ended; the app then opens the plan page, whose button is “Keep going free”. {build} is store in a build from an app store, which names no plan, else web.",
+    "args": { "build": { "code": ["store", "web"] } },
+    "fit": "body"
+  },
+  "save.refused": {
+    "text": "That couldn’t be saved. Go back and try again.",
+    "note": "When something new couldn’t be added although the trainer’s plan is active: something else changed meanwhile (a client removed, for example).",
+    "fit": "body"
+  }
+}

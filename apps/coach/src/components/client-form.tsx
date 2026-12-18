@@ -4,8 +4,10 @@ import { KeyboardAvoidingView, Platform, ScrollView, View, type TextInput } from
 import { StickyFooter } from '@/components/sticky-footer';
 import { Button, ErrorText, Section, Text, TextField } from '@/components/ui';
 import { Layout, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import type { Client } from '@/lib/clients';
+import { unitText } from '@/lib/format';
 import { waNumber } from '@/lib/whatsapp';
 
 export type ClientInput = Pick<Client, 'first_name' | 'last_name' | 'email' | 'phone' | 'goal' | 'notes'>;
@@ -40,7 +42,7 @@ export function ClientForm({
   submitLabel,
   onSubmit,
   header,
-  titles = ['Client', 'Contact and goal (optional)'],
+  titles,
   adding,
   inSheet,
   children,
@@ -70,8 +72,8 @@ export function ClientForm({
     setError(null);
     const noName = !firstName.trim();
     const badEmail = !!email.trim() && !EMAIL.test(email.trim());
-    setNameError(noName ? 'Enter the client’s first name.' : undefined);
-    setEmailError(badEmail ? 'That email address doesn’t look right. Check it for typos.' : undefined);
+    setNameError(noName ? t('coach.clients.form.noName') : undefined);
+    setEmailError(badEmail ? t('coach.clients.form.badEmail') : undefined);
     if (noName || badEmail) return;
     setBusy(true);
     const problem = await onSubmit({
@@ -86,16 +88,16 @@ export function ClientForm({
     if (problem) setError(problem);
   }
 
-  const button = <Button title={submitLabel} onPress={submit} loading={busy} />;
+  const button = <Button title={submitLabel} onPress={submit} loading={busy} testID="client-form-submit" />;
   const newEmail = !!email.trim() && email.trim().toLowerCase() !== (initial?.email ?? '').trim().toLowerCase();
 
   // maxLength matches the limits the database checks.
   const fields = (
     <>
-      <Section title={titles[0]}>
+      <Section title={titles?.[0] ?? t('coach.clients.form.client')}>
         <View style={styles.fields}>
           <TextField
-            label="First name"
+            label={t('coach.clients.form.firstName')}
             value={firstName}
             onChangeText={(text) => {
               setFirstName(text);
@@ -112,7 +114,7 @@ export function ClientForm({
           />
           <TextField
             ref={lastRef}
-            label="Last name"
+            label={t('coach.clients.form.lastName')}
             optional
             value={lastName}
             onChangeText={setLastName}
@@ -126,12 +128,12 @@ export function ClientForm({
           />
         </View>
       </Section>
-      <Section title={titles[1]}>
+      <Section title={titles?.[1] ?? t('coach.clients.form.contact')}>
         <View style={styles.fields}>
           <View style={{ gap: Spacing.two }}>
             <TextField
               ref={emailRef}
-              label="Email"
+              label={t('coach.clients.form.email')}
               value={email}
               onChangeText={(text) => {
                 setEmail(text);
@@ -143,7 +145,7 @@ export function ClientForm({
               autoComplete="email"
               textContentType="emailAddress"
               keyboardType="email-address"
-              placeholder="name@email.com"
+              placeholder={t('coach.clients.form.emailPlaceholder')}
               enterKeyHint="next"
               submitBehavior="submit"
               onSubmitEditing={() => phoneRef.current?.focus()}
@@ -151,16 +153,14 @@ export function ClientForm({
             />
             {emailError ? null : (
               <Text variant="footnote" tone="secondary">
-                {!adding && !linked && newEmail
-                  ? 'Saving sends a new invite to this email.'
-                  : 'With an email they can also accept your invite by signing up with it.'}
+                {!adding && !linked && newEmail ? t('coach.clients.form.emailNewInvite') : t('coach.clients.form.emailInvite')}
               </Text>
             )}
           </View>
           <View style={{ gap: Spacing.two }}>
             <TextField
               ref={phoneRef}
-              label="Phone"
+              label={t('coach.clients.form.phone')}
               value={phone}
               onChangeText={(text) => {
                 setPhone(text);
@@ -176,18 +176,16 @@ export function ClientForm({
               maxLength={30}
             />
             <Text variant="footnote" tone={phoneOff ? 'warning' : 'secondary'} testID="client-phone-hint">
-              {phoneOff
-                ? 'This doesn’t look like a full number. Check it, or WhatsApp will ask who to send your invite to.'
-                : 'Their WhatsApp number, to invite them.'}
+              {phoneOff ? t('coach.clients.form.phoneOff') : t('coach.clients.form.phoneHint')}
             </Text>
           </View>
           <TextField
             ref={goalRef}
-            label="Goal"
+            label={t('coach.clients.form.goal')}
             value={goal}
             onChangeText={setGoal}
             autoCapitalize="sentences"
-            placeholder="For example: lose 5 kg by summer"
+            placeholder={t('coach.clients.form.goalPlaceholder', { amount: unitText(5, 'kilogram') })}
             enterKeyHint="next"
             submitBehavior="submit"
             onSubmitEditing={() => notesRef.current?.focus()}
@@ -195,18 +193,18 @@ export function ClientForm({
           />
           <TextField
             ref={notesRef}
-            label="Notes"
+            label={t('coach.clients.form.notes')}
             value={notes}
             onChangeText={setNotes}
             autoCapitalize="sentences"
             maxLength={10000}
             multiline
-            placeholder="Injuries, preferences, anything useful"
+            placeholder={t('coach.clients.form.notesPlaceholder')}
             style={styles.notes}
           />
         </View>
       </Section>
-      <ErrorText>{error}</ErrorText>
+      <ErrorText testID="client-form-error">{error}</ErrorText>
     </>
   );
 

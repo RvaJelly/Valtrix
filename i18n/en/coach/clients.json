@@ -1,0 +1,558 @@
+{
+  "tab.title": {
+    "text": "Clients",
+    "note": "Title at the top of the Clients tab of Voltrix Coach, the trainer’s list of clients.",
+    "fit": "header"
+  },
+  "tab.add": {
+    "text": "Add client",
+    "note": "The + button at the top of the Clients tab (what screen readers say for it), and the button under the empty list: opens the form for a new client.",
+    "fit": "button"
+  },
+  "tab.empty.title": {
+    "text": "Your client list starts here",
+    "note": "Shown on the Clients tab before the trainer has any client.",
+    "fit": "row"
+  },
+  "tab.empty.message": {
+    "text": "Add a client to plan their training and book sessions. Add their email and they get an invite to the Voltrix app.",
+    "note": "Under “Your client list starts here” on the empty Clients tab. Voltrix is the clients’ app.",
+    "fit": "body"
+  },
+  "tab.search": {
+    "text": "{count, plural, one {Search # client} other {Search # clients}}",
+    "note": "A grey hint in the empty search field at the top of the Clients tab: {count} is how many clients the list has (archived ones left out).",
+    "fit": "row"
+  },
+  "tab.searchLoading": {
+    "text": "Search clients",
+    "note": "A grey hint in the empty search field at the top of the Clients tab, while the list loads.",
+    "fit": "row"
+  },
+  "tab.noMatch": {
+    "text": "No clients match “{term}”.",
+    "note": "Under the search field on the Clients tab when no client’s name or email has what was typed: {term} is what was typed.",
+    "args": { "term": "text" },
+    "fit": "body"
+  },
+  "tab.noneActive": {
+    "text": "No clients on your list. Add one, or restore someone below.",
+    "note": "On the Clients tab when every client is archived: the archived ones are listed below and can be restored.",
+    "fit": "body"
+  },
+  "tab.archived.title": {
+    "text": "{shown, select, count {Archived ({count, number})} other {Archived}}",
+    "note": "Heading of the archived clients at the end of the Clients tab: with how many there are ({shown} is count), or without the number while a search shows the ones it found (search).",
+    "args": { "shown": { "code": ["count", "search"] } },
+    "fit": "row"
+  },
+  "tab.archived.show": {
+    "text": "Show",
+    "note": "Button beside the heading “Archived” on the Clients tab: shows the archived clients.",
+    "fit": "button"
+  },
+  "tab.archived.hide": {
+    "text": "Hide",
+    "note": "Button beside the heading “Archived” on the Clients tab, while the archived clients show: hides them.",
+    "fit": "button"
+  },
+  "tab.archived.showSpoken": {
+    "text": "{count, plural, one {Show # archived client} other {Show # archived clients}}",
+    "note": "What screen readers say for the Show button beside “Archived” on the Clients tab. {count} is how many there are.",
+    "fit": "row"
+  },
+  "tab.archived.hideSpoken": {
+    "text": "Hide archived clients",
+    "note": "What screen readers say for the Hide button beside “Archived” on the Clients tab.",
+    "fit": "row"
+  },
+  "tab.archived.noGoal": {
+    "text": "Archived",
+    "note": "Under an archived client’s name on the Clients tab when the client has no goal (otherwise the goal shows there).",
+    "fit": "row"
+  },
+  "tab.archived.spoken": {
+    "text": "{name}, archived",
+    "note": "What screen readers say for an archived client’s row on the Clients tab: {name} is the client’s name.",
+    "args": { "name": "name" },
+    "fit": "row"
+  },
+  "tab.restore": {
+    "text": "Restore",
+    "note": "Button on an archived client’s row on the Clients tab: puts the client back on the list.",
+    "fit": "button"
+  },
+  "tab.restoreSpoken": {
+    "text": "Restore {name}",
+    "note": "What screen readers say for the Restore button on an archived client’s row: {name} is the client’s name.",
+    "args": { "name": "name" },
+    "fit": "row"
+  },
+  "tab.restored": {
+    "text": "{name} is back",
+    "note": "Short message at the bottom of the screen after restoring an archived client: {name} is the client’s first name.",
+    "args": { "name": "name" },
+    "fit": "row"
+  },
+  "tab.noGoal": {
+    "text": "No goal yet",
+    "note": "Under a client’s name on the Clients tab when the trainer hasn’t written their goal.",
+    "fit": "row"
+  },
+  "tab.rowSpoken": {
+    "text": "{goal, select, set {{name}, {goalText}} other {{name}}}{status, select, paused {, {@coach.clients.status.paused}} archived {, {@coach.clients.status.archived}} notOnApp {, {@coach.clients.appStatus.notOnApp}} invited {, {@coach.clients.appStatus.invited}} declined {, {@coach.clients.appStatus.declined}} left {, {@coach.clients.appStatus.left}} other {}}",
+    "note": "What screen readers say for a client’s row on the Clients tab: {name} is the client’s name, {goalText} their goal as the trainer wrote it ({goal} is none when there is none), then where the client is, in the words of its label ({status} is paused or archived for a client the trainer doesn’t train now, notOnApp, invited, declined or left for where they are with Voltrix, none for an active client who has joined).",
+    "args": { "goal": { "code": ["set", "none"] }, "status": { "code": ["paused", "archived", "notOnApp", "invited", "declined", "left", "none"] }, "name": "name", "goalText": "text" },
+    "fit": "row"
+  },
+  "status.active": {
+    "text": "Active",
+    "note": "A client the trainer trains now, as a label on the client’s page.",
+    "fit": "chip"
+  },
+  "status.paused": {
+    "text": "Paused",
+    "note": "A client whose training is on hold, as a label on the Clients tab and the client’s page.",
+    "fit": "chip"
+  },
+  "status.archived": {
+    "text": "Archived",
+    "note": "A client the trainer no longer trains, kept with their history, as a label on the client’s page.",
+    "fit": "chip"
+  },
+  "appStatus.notOnApp": {
+    "text": "Not on Voltrix yet",
+    "note": "Where a client is with Voltrix, the clients’ app, as a label on the client’s page: they don’t use it yet.",
+    "fit": "chip"
+  },
+  "appStatus.invited": {
+    "text": "Invite waiting",
+    "note": "Where a client is with Voltrix, the clients’ app, as a label on the client’s page: the trainer’s invite is waiting for their answer.",
+    "fit": "chip"
+  },
+  "appStatus.declined": {
+    "text": "Declined",
+    "note": "Where a client is with Voltrix, the clients’ app, as a label: they declined the trainer’s invite.",
+    "fit": "chip"
+  },
+  "appStatus.joined": {
+    "text": "Joined",
+    "note": "Where a client is with Voltrix, the clients’ app, as a label: they accepted the invite and are connected.",
+    "fit": "chip"
+  },
+  "appStatus.left": {
+    "text": "Left",
+    "note": "Where a client is with Voltrix, the clients’ app, as a label: they were connected and left the trainer, or their account is gone.",
+    "fit": "chip"
+  },
+  "appStatus.short.notOnApp": {
+    "text": "Not on Voltrix",
+    "note": "The short form of “Not on Voltrix yet”, beside a client’s name in lists where the long one doesn’t fit.",
+    "fit": "chip",
+    "max": 16
+  },
+  "appStatus.short.invited": {
+    "text": "Invited",
+    "note": "The short form of “Invite waiting”, beside a client’s name in lists: the trainer has invited them to Voltrix.",
+    "fit": "chip",
+    "max": 16
+  },
+  "form.add": {
+    "text": "Add client",
+    "note": "Main button at the bottom of the form for a new client: adds the client.",
+    "fit": "button"
+  },
+  "form.client": {
+    "text": "Client",
+    "note": "Heading of the name fields on the form for a new client.",
+    "fit": "row"
+  },
+  "form.contact": {
+    "text": "Contact and goal (optional)",
+    "note": "Heading of the email, phone, goal and notes fields on the form for a new client; none of them is needed.",
+    "fit": "row"
+  },
+  "form.firstName": {
+    "text": "First name",
+    "note": "Label of the client’s first name field on the client form.",
+    "fit": "row"
+  },
+  "form.lastName": {
+    "text": "Last name",
+    "note": "Label of the client’s last name field on the client form (optional).",
+    "fit": "row"
+  },
+  "form.email": {
+    "text": "Email",
+    "note": "Label of the client’s email field on the client form.",
+    "fit": "row"
+  },
+  "form.emailPlaceholder": {
+    "text": "name@email.com",
+    "note": "A grey example in the empty email field on the client form. Use the example address usual in your language, if there is one.",
+    "fit": "row"
+  },
+  "form.phone": {
+    "text": "Phone",
+    "note": "Label of the client’s phone number field on the client form.",
+    "fit": "row"
+  },
+  "form.goal": {
+    "text": "Goal",
+    "note": "Label of the field for what the client wants to achieve, on the client form.",
+    "fit": "row"
+  },
+  "form.goalPlaceholder": {
+    "text": "For example: lose {amount} by summer",
+    "note": "A grey example in the empty goal field on the client form. {amount} is a weight with its unit, written as in your language (“5 kg”). Use a season or time of year that makes sense where your language is spoken.",
+    "args": { "amount": "text" },
+    "fit": "row"
+  },
+  "form.notes": {
+    "text": "Notes",
+    "note": "Label of the notes field on the client form: anything the trainer wants to remember.",
+    "fit": "row"
+  },
+  "form.notesPlaceholder": {
+    "text": "Injuries, preferences, anything useful",
+    "note": "A grey hint in the empty notes field on the client form.",
+    "fit": "row"
+  },
+  "form.noName": {
+    "text": "Enter the client’s first name.",
+    "note": "Under the first name field on the client form, when it is empty.",
+    "fit": "body"
+  },
+  "form.badEmail": {
+    "text": "That email address doesn’t look right. Check it for typos.",
+    "note": "Under the email field on the client form, when what was typed can’t be an email address.",
+    "fit": "body"
+  },
+  "form.emailNewInvite": {
+    "text": "Saving sends a new invite to this email.",
+    "note": "Under the email field when editing a client who isn’t connected yet, after the email was changed: saving invites the new address to Voltrix.",
+    "fit": "body"
+  },
+  "form.emailInvite": {
+    "text": "With an email they can also accept your invite by signing up with it.",
+    "note": "Under the email field on the client form: a client who signs up to Voltrix with this email sees the trainer’s invite.",
+    "fit": "body"
+  },
+  "form.phoneHint": {
+    "text": "Their WhatsApp number, to invite them.",
+    "note": "Under the phone field on the client form: the invite goes out on WhatsApp, the messaging app.",
+    "fit": "body"
+  },
+  "form.phoneOff": {
+    "text": "This doesn’t look like a full number. Check it, or WhatsApp will ask who to send your invite to.",
+    "note": "Under the phone field on the client form, when the number typed can’t be one WhatsApp can open. Saving still works.",
+    "fit": "body"
+  },
+  "add.same.title": {
+    "text": "You already have {name}",
+    "note": "Title of the question when the trainer adds a client with the email of a client they already have: {name} is that client’s name.",
+    "args": { "name": "name" },
+    "fit": "row"
+  },
+  "add.same.message": {
+    "text": "{name} has the email {email} too. If this is the same person, there’s no need to add them again. Add anyway?",
+    "note": "Under “You already have …”: {name} is the client already on the list and {email} the email both have.",
+    "args": { "name": "name", "email": "ltr" },
+    "fit": "body"
+  },
+  "add.same.confirm": {
+    "text": "Add anyway",
+    "note": "Button of the question “You already have …”: adds the new client all the same.",
+    "fit": "button"
+  },
+  "add.archived.title": {
+    "text": "Restore {name}?",
+    "note": "Title of the question when the trainer adds a client with the email of an archived client: {name} is the archived client’s name.",
+    "args": { "name": "name" },
+    "fit": "row"
+  },
+  "add.archived.message": {
+    "text": "{name} is archived with the email {email}, with their sessions, money and history. Restore them to your client list? To add someone new, use another email.",
+    "note": "Under “Restore …?”: {name} is the archived client and {email} their email. Restoring brings back the client with everything recorded before.",
+    "args": { "name": "name", "email": "ltr" },
+    "fit": "body"
+  },
+  "add.archived.confirm": {
+    "text": "Restore {first}",
+    "note": "Button of the question “Restore …?”: {first} is the archived client’s first name.",
+    "args": { "first": "name" },
+    "fit": "button"
+  },
+  "invite.title": {
+    "text": "Invite {first}",
+    "note": "Title of the sheet with the WhatsApp invite: {first} is the client’s first name.",
+    "args": { "first": "name" },
+    "fit": "header"
+  },
+  "invite.added": {
+    "text": "{first} is added",
+    "note": "Title of the sheet with the WhatsApp invite right after the trainer added the client: {first} is the client’s first name.",
+    "args": { "first": "name" },
+    "fit": "header"
+  },
+  "invite.notReady": {
+    "text": "Invites on WhatsApp aren’t ready yet. Try again later.",
+    "note": "In the invite sheet when the server can’t make invite codes yet (it hasn’t been updated).",
+    "fit": "body"
+  },
+  "invite.failed": {
+    "text": "Couldn’t get the invite ready. Check your connection and try again.",
+    "note": "In the invite sheet when the invite code couldn’t be fetched.",
+    "fit": "body"
+  },
+  "invite.tryAgain": {
+    "text": "Try again",
+    "note": "Button in the message of the invite sheet when the invite couldn’t be got ready.",
+    "fit": "button"
+  },
+  "invite.notNow": {
+    "text": "Not now",
+    "note": "A button at the bottom of the invite sheet shown right after adding a client: closes it without inviting.",
+    "fit": "button"
+  },
+  "invite.intro": {
+    "text": "{by, select, link {{first} gets your message on WhatsApp, with a link that gets the app and connects you.} other {{first} gets your message on WhatsApp, with the app and a code to connect with you.}}",
+    "note": "At the top of the invite sheet: what the client gets. {first} is the client’s first name. {by} is link when the message has a link that gets the app and the invite in one tap, else code (download links and a code).",
+    "args": { "by": { "code": ["link", "code"] }, "first": "name" },
+    "fit": "body"
+  },
+  "invite.loading": {
+    "text": "Loading the message",
+    "note": "What screen readers say while the invite message is being made in the invite sheet.",
+    "fit": "row"
+  },
+  "invite.language.label": {
+    "text": "Message language",
+    "note": "A row in the invite sheet: the language the WhatsApp message is written in, which the trainer can change for each client. The language’s name shows beside it.",
+    "fit": "row"
+  },
+  "invite.language.done": {
+    "text": "Back to the message",
+    "note": "Button under the list of languages in the invite sheet: goes back to the message without changing its language.",
+    "fit": "button"
+  },
+  "invite.number.label": {
+    "text": "Their WhatsApp number",
+    "note": "Label of the field in the invite sheet for a client with no number saved: the number to send the invite to (optional).",
+    "fit": "row"
+  },
+  "invite.number.placeholder": {
+    "text": "For example: {number}",
+    "note": "A grey example in the empty number field of the invite sheet: {number} is a phone number written as in the trainer’s country.",
+    "args": { "number": "ltr" },
+    "fit": "row"
+  },
+  "invite.number.bad": {
+    "text": "Check the number. Include the country code if it isn’t from {country}.",
+    "note": "Under the number field of the invite sheet, when the number typed can’t be one WhatsApp can open: {country} is the trainer’s country, translated elsewhere (“South Africa”).",
+    "args": { "country": "text" },
+    "fit": "body"
+  },
+  "invite.askWho": {
+    "text": "WhatsApp will ask who to send it to.",
+    "note": "In the invite sheet when there is no number: WhatsApp, the messaging app, asks the trainer to pick the chat.",
+    "fit": "body"
+  },
+  "invite.open": {
+    "text": "Open WhatsApp",
+    "note": "Main button of the invite sheet: opens WhatsApp with the message ready to send.",
+    "fit": "button"
+  },
+  "invite.copy": {
+    "text": "Copy message",
+    "note": "Button in the invite sheet: copies the invite message.",
+    "fit": "button"
+  },
+  "invite.share": {
+    "text": "Share another way",
+    "note": "Button in the invite sheet on a phone: shares the invite message with another app.",
+    "fit": "button"
+  },
+  "invite.home": {
+    "text": "Or just show it on their Voltrix Home",
+    "note": "A link at the bottom of the invite sheet for a client who declined or left before but has Voltrix: shows the invite on Home, the first screen of their app, instead of sending a message.",
+    "fit": "button"
+  },
+  "invite.sending": {
+    "text": "Sending…",
+    "note": "The link “Or just show it on their Voltrix Home” while the invite is being sent.",
+    "fit": "button"
+  },
+  "invite.code": {
+    "text": "Code {code} · works for {days, plural, one {# day} other {# days}} from when you share it.",
+    "note": "At the bottom of the invite sheet: the invite code in the message ({code}, “K7QM-2XJ9”) and how long it works once shared (30 days).",
+    "args": { "code": "ltr" },
+    "fit": "body"
+  },
+  "invite.numberNotSaved": {
+    "text": "Couldn’t save {first}’s number. {sentence}",
+    "note": "Short message at the bottom of the screen when the number typed in the invite sheet couldn’t be saved on the client: {first} is the client’s first name, {sentence} why, a whole sentence translated elsewhere.",
+    "args": { "first": "name", "sentence": "text" },
+    "fit": "body"
+  },
+  "invite.opened": {
+    "text": "Opened WhatsApp. Press send there.",
+    "note": "Short message at the bottom of the screen after “Open WhatsApp”: the message is ready in WhatsApp and the trainer still has to send it.",
+    "fit": "row"
+  },
+  "invite.copied": {
+    "text": "Message copied",
+    "note": "Short message at the bottom of the screen after “Copy message”.",
+    "fit": "row"
+  },
+  "invite.sentHome": {
+    "text": "Invite sent to {first}’s Voltrix Home",
+    "note": "Short message at the bottom of the screen after “Or just show it on their Voltrix Home”: {first} is the client’s first name.",
+    "args": { "first": "name" },
+    "fit": "row"
+  },
+  "invite.sendFailed": {
+    "text": "Couldn’t send the invite. Try again.",
+    "note": "Short message at the bottom of the screen when showing the invite on the client’s Voltrix Home failed.",
+    "fit": "body"
+  },
+  "invite.message.accept": {
+    "text": "{from, select, business {Hi {first}, it’s {trainer} from {business}.} named {Hi {first}, it’s {trainer}.} other {Hi {first}, it’s your trainer.}} {again, select, yes {I’ve invited you again to connect in Voltrix.} other {I’ve invited you to connect in Voltrix.}}\n\n{by, select, link {Open Voltrix and accept my invite on {@site.invite.quote.home}, or tap {link}} other {Open Voltrix and accept my invite on {@site.invite.quote.home}. If it isn’t there, tap “{@site.invite.quote.inviteCode}” and enter {code}.}}",
+    "note": "The WhatsApp invite for a client who has Voltrix already (with the email the trainer has, or after declining or leaving before; then {again} is yes): two paragraphs, kept apart by the blank line. It opens in the trainer’s voice: {first} is the client’s first name, {trainer} the trainer’s first name, {business} their business; {from} is business when the business isn’t just the trainer’s name, named without it, unknown when the account has no name. Friendly and plain: no emoji, no exclamation marks. {by} is link when the message has the trainer’s invite link ({link}), else code: the invite code to type ({code}, “K7QM-2XJ9”). Home and “I have an invite code” quote the client app’s own labels.",
+    "args": { "from": { "code": ["business", "named", "unknown"] }, "first": "name", "trainer": "name", "business": "name", "again": { "code": ["yes", "no"] }, "by": { "code": ["link", "code"] }, "link": "ltr", "code": "ltr" },
+    "peek": true,
+    "fit": "long"
+  },
+  "invite.message.link": {
+    "text": "{from, select, business {Hi {first}, it’s {trainer} from {business}.} named {Hi {first}, it’s {trainer}.} other {Hi {first}, it’s your trainer.}} I’ll be planning your training in Voltrix, the app I use with my clients.\n\nTap to get the app and connect with me: {link}\n\nIf it asks for a code, enter {code} under “{@site.invite.quote.inviteCode}” on {@site.invite.quote.home}. It works for {days, plural, one {# day} other {# days}}.",
+    "note": "The WhatsApp invite for a new client when the trainer has an invite link ({link}), which gets the app and opens the invite in one tap: three paragraphs, kept apart by blank lines. It opens in the trainer’s voice: {first} is the client’s first name, {trainer} the trainer’s first name, {business} their business; {from} is business when the business isn’t just the trainer’s name, named without it, unknown when the account has no name. Friendly and plain: no emoji, no exclamation marks. {code} is the invite code (“K7QM-2XJ9”), for anyone who has to type it, and {days} how long it works (30). Home and “I have an invite code” quote the client app’s own labels.",
+    "args": { "from": { "code": ["business", "named", "unknown"] }, "first": "name", "trainer": "name", "business": "name", "link": "ltr", "code": "ltr" },
+    "peek": true,
+    "fit": "long"
+  },
+  "invite.message.download": {
+    "text": "{from, select, business {Hi {first}, it’s {trainer} from {business}.} named {Hi {first}, it’s {trainer}.} other {Hi {first}, it’s your trainer.}} I’ll be planning your training in Voltrix, the app I use with my clients.\n\nOn an Android phone, get the app here (about {size, number} MB, best on Wi-Fi): {apk}\nVoltrix isn’t on the Play Store yet, so your phone may ask you to allow the install. If it warns you about the app, tap More details, then Install anyway.\n\n{iphone, select, link {On an iPhone, get the app here: {iphoneLink}} other {On an iPhone? The app isn’t on the App Store yet. I’ll let you know as soon as it is.}}\n\n{connect, select, signUp {Sign up with {email} and you’ll see my invite on {@site.invite.quote.home}. Or tap “{@site.invite.quote.inviteCode}” and enter {code}. It works for {days, plural, one {# day} other {# days}}.} confirm {Once you’ve signed up and confirmed your email, tap “{@site.invite.quote.inviteCode}” on {@site.invite.quote.home} and enter {code}. It works for {days, plural, one {# day} other {# days}}.} other {Sign up with your email address and confirm it, then tap “{@site.invite.quote.inviteCode}” on {@site.invite.quote.home} and enter {code}. It works for {days, plural, one {# day} other {# days}}.}}",
+    "note": "The WhatsApp invite for a new client while there is no invite link: four paragraphs, kept apart by blank lines. It opens in the trainer’s voice: {first} is the client’s first name, {trainer} the trainer’s first name, {business} their business; {from} is business when the business isn’t just the trainer’s name, named without it, unknown when the account has no name. Friendly and plain: no emoji, no exclamation marks. {apk} is the link to the Android app and {size} roughly how big it is in megabytes (80), so a client on prepaid data can wait for Wi-Fi. “More details” and “Install anyway” are the words of Android’s warning when installing an app from outside the Play Store: use the words Android shows in your language. {iphone} is link when there is an iPhone app ({iphoneLink}), else none. The last paragraph says how to connect: {connect} is signUp when the trainer has the client’s email ({email}) and the client has no account yet, confirm when the client may have one, none without an email. {code} is the invite code (“K7QM-2XJ9”) and {days} how long it works (30). Home and “I have an invite code” quote the client app’s own labels.",
+    "args": { "from": { "code": ["business", "named", "unknown"] }, "first": "name", "trainer": "name", "business": "name", "apk": "ltr", "iphone": { "code": ["link", "none"] }, "iphoneLink": "ltr", "connect": { "code": ["signUp", "confirm", "none"] }, "email": "ltr", "code": "ltr" },
+    "peek": true,
+    "fit": "long"
+  },
+  "person.someone": {
+    "text": "Someone",
+    "note": "Title of the sheet of someone asking to train with the trainer, when their account has no name.",
+    "fit": "header"
+  },
+  "person.wants": {
+    "text": "Wants to train with you",
+    "note": "Beside the photo in the sheet of someone asking to train with the trainer.",
+    "fit": "row"
+  },
+  "person.asked": {
+    "text": "{age, select, now {Asked just now} day {Asked on {when, date, dayMonthShort}} other {Asked {when, relative}}}",
+    "note": "Under “Wants to train with you”: when they asked. {age} is now (less than a minute ago), day (more than a week ago: “Asked on 2 Oct”) or recent (“Asked 5 min ago”, “Asked yesterday”); {when} is when.",
+    "args": { "age": { "code": ["now", "day", "recent"] } },
+    "fit": "row"
+  },
+  "person.note": {
+    "text": "“{note}”",
+    "note": "The note the person wrote when they asked to train, in quotation marks, in the sheet of someone asking to train. Use your language’s quotation marks.",
+    "args": { "note": "text" },
+    "fit": "body"
+  },
+  "person.whatsApp": {
+    "text": "WhatsApp {phone}",
+    "note": "A row in the sheet of someone asking to train: opens a WhatsApp chat with their number ({phone}). WhatsApp is the messaging app’s name.",
+    "args": { "phone": "ltr" },
+    "fit": "row"
+  },
+  "person.call": {
+    "text": "Call {phone}",
+    "note": "A row in the sheet of someone asking to train, when their number can’t be a WhatsApp one: calls {phone}.",
+    "args": { "phone": "ltr" },
+    "fit": "row"
+  },
+  "person.accepting": {
+    "text": "{who, select, named {If you accept, {first} becomes your client and is connected in Voltrix: you see what they log there (food diary, workouts, progress, check-ins, habits and their health form if they filled it in) and you can message and call each other.} other {If you accept, they become your client and are connected in Voltrix: you see what they log there (food diary, workouts, progress, check-ins, habits and their health form if they filled it in) and you can message and call each other.}}",
+    "note": "In the sheet of someone asking to train: what accepting means. {first} is their first name; {who} is unknown when their account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "fit": "long"
+  },
+  "person.agreed": {
+    "text": "{who, select, named {{first} agreed to this when they asked. You’ll see their email once you accept.} other {They agreed to this when they asked. You’ll see their email once you accept.}}",
+    "note": "Under what accepting means, in the sheet of someone asking to train. {first} is their first name; {who} is unknown when their account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "fit": "body"
+  },
+  "person.gone": {
+    "text": "This request is no longer waiting.",
+    "note": "In the sheet of someone asking to train, when the request was answered, withdrawn or settled while the sheet was open.",
+    "fit": "body"
+  },
+  "person.accept": {
+    "text": "{who, select, named {Accept {first}} other {Accept}}",
+    "note": "Main button in the sheet of someone asking to train: makes them a client. {first} is their first name; {who} is unknown when their account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "fit": "button"
+  },
+  "person.decline": {
+    "text": "Decline",
+    "note": "Button in the sheet of someone asking to train, and the button that confirms it: says no to the request.",
+    "fit": "button"
+  },
+  "person.report": {
+    "text": "{who, select, named {Report {first}} other {Report this person}}",
+    "note": "A link at the bottom of the sheet of someone asking to train: reports them to Voltrix. {first} is their first name; {who} is unknown when their account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "fit": "button"
+  },
+  "person.declineTitle": {
+    "text": "{who, select, named {Decline {first}?} other {Decline this request?}}",
+    "note": "Title of the step that confirms declining someone who asked to train. {first} is their first name; {who} is unknown when their account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "fit": "header"
+  },
+  "person.askAgain": {
+    "text": "{who, select, named {{first} can ask you again in {days, plural, one {# day} other {# days}}.} other {They can ask you again in {days, plural, one {# day} other {# days}}.}}",
+    "note": "Under “Decline …?”: someone declined can ask again after {days} days (30). {first} is their first name; {who} is unknown when their account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "fit": "body"
+  },
+  "person.block": {
+    "text": "{who, select, named {Also block {first}} other {Also block them}}",
+    "note": "A switch under “Decline …?”, and what screen readers say for it: blocks the person too. {first} is their first name; {who} is unknown when their account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "fit": "row"
+  },
+  "person.blockMeans": {
+    "text": "They won’t see you in the Trainers list and can’t ask again.",
+    "note": "Under the switch “Also block …” when it is on. The Trainers list is where clients in Voltrix find trainers.",
+    "fit": "body"
+  },
+  "person.back": {
+    "text": "Back",
+    "note": "Button under Decline in the step that confirms declining: goes back to the request.",
+    "fit": "button"
+  },
+  "person.answerFailed": {
+    "text": "Couldn’t answer. Try again.",
+    "note": "In the sheet of someone asking to train, when declining failed for a reason the server didn’t explain.",
+    "fit": "body"
+  },
+  "person.declined": {
+    "text": "Declined.",
+    "note": "Short message at the bottom of the screen after declining someone who asked to train.",
+    "fit": "row"
+  },
+  "person.accepted": {
+    "text": "{who, select, named {{first} is your client now.} other {They’re your client now.}}",
+    "note": "Short message at the bottom of the screen after accepting someone who asked to train. {first} is their first name; {who} is unknown when their account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "fit": "row"
+  },
+  "person.acceptedBack": {
+    "text": "{who, select, named {{first} is back as your client.} other {They’re back as your client.}}",
+    "note": "Short message after accepting someone who trained with the trainer before: their client, with its history, is back. {first} is their first name; {who} is unknown when their account has no name.",
+    "args": { "who": { "code": ["named", "unknown"] }, "first": "name" },
+    "fit": "row"
+  }
+}

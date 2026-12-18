@@ -9,23 +9,35 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, Card, ErrorText, Group, IconTile, ListRow, Text, TextLink, Toggle } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
+import { settledRefusal } from '@/lib/clients';
 import { plainError } from '@/lib/errors';
-import { ago } from '@/lib/format';
+import { dayOffset } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { answeredOne, answerPerson, type PersonRequest } from '@/lib/requests';
 import { addFailure } from '@/lib/save-error';
 import { supabase } from '@/lib/supabase';
 import { waChat, waNumber } from '@/lib/whatsapp';
 
-// Refusals that mean the request isn't waiting any more: the buttons turn off.
-const SETTLED = [
-  'This person has joined another trainer.',
-  'This request was withdrawn.',
-  'This person’s Voltrix account is no longer available.',
-  'You’ve answered this request already.',
-  'This request is no longer available.',
-];
+// Whether the person has a name, for the sentences about them (the no-name case is its own branch, design-worldwide
+// 7.8).
+type Who = 'named' | 'unknown';
+const whoOf = (name: string | null): Who => (name ? 'named' : 'unknown');
+
+// A client row made more than a minute ago: one the database brought back rather than made.
+function madeBeforeThisMinute(createdAt: string): boolean {
+  return Date.now() - Date.parse(createdAt) > 60_000;
+}
+
+// Someone declined can ask again after this many days (the database's rule).
+const ASK_AGAIN_DAYS = 30;
+
+// How long ago they asked, for "Asked …": less than a minute, more than a week (a date), or in between (relative).
+function askedAge(at: Date, now = new Date()): 'now' | 'day' | 'recent' {
+  if (!(now.getTime() - at.getTime() >= 60_000)) return 'now';
+  return dayOffset(at, now) <= -7 ? 'day' : 'recent';
+}
 
 // Someone asking to train with the trainer: who, their note, what accepting means, then Accept or
 // Decline (with the choice to block them). `gone` turns it off when the request was settled while
@@ -64,14 +76,19 @@ export function PersonSheet({
   const r = request ?? shown;
   if (!r) return <Sheet visible={false} onClose={onClose} />;
 
-  const name = r.full_name?.trim() || 'Someone';
-  const first = name.split(/\s+/)[0];
+  // Their name, or none: a sentence about someone with no name has its own words (design-worldwide 7.8).
+  const fullName = r.full_name?.trim() || null;
+  const name = fullName ?? t('coach.clients.person.someone');
+  const first = fullName ? fullName.split(/\s+/)[0] : '';
+  const who = { who: whoOf(fullName), first };
   const off = settled || !!gone || r.status !== 'pending';
   const number = waNumber(r.phone, profile?.country ?? 'ZA');
 
-  function refused(words: string) {
+  // A refusal: its sentence shows, and one that means the request isn't waiting any more (by its key) turns the
+  // buttons off.
+  function refused(e: unknown, words: string) {
     haptic.warning();
-    if (SETTLED.includes(words)) {
+    if (settledRefusal(e)) {
       setSettled(true);
       onAnswered();
     }
@@ -87,7 +104,7 @@ export function PersonSheet({
       clientId = await answerPerson(r.id, true);
     } catch (e) {
       setBusy(null);
-      return refused(await addFailure(e));
+      return refused(e, await addFailure(e));
     }
     answeredOne();
     // A row older than this minute means the person trained with this trainer before (or had an
@@ -95,10 +112,10 @@ export function PersonSheet({
     let back = false;
     if (clientId) {
       const { data } = await supabase.from('clients').select('created_at').eq('id', clientId).maybeSingle();
-      back = !!data && Date.now() - Date.parse((data as { created_at: string }).created_at) > 60_000;
+      back = !!data && madeBeforeThisMinute((data as { created_at: string }).created_at);
     }
     haptic.success();
-    toast(back ? `${first} is back as your client.` : `${first} is your client now.`);
+    toast(t(back ? 'coach.clients.person.acceptedBack' : 'coach.clients.person.accepted', who));
     setBusy(null);
     onAnswered();
     onClose();
@@ -113,11 +130,11 @@ export function PersonSheet({
       await answerPerson(r.id, false, block);
     } catch (e) {
       setBusy(null);
-      return refused(plainError(e, 'Couldn’t answer. Try again.'));
+      return refused(e, plainError(e, t('coach.clients.person.answerFailed')));
     }
     answeredOne();
     haptic.select();
-    toast('Declined.');
+    toast(t('coach.clients.person.declined'));
     setBusy(null);
     onAnswered();
     onClose();
@@ -142,18 +159,19 @@ export function PersonSheet({
 
   if (step === 'decline') {
     return (
-      <Sheet visible={!!request} onClose={onClose} title={`Decline ${first}?`}>
+      <Sheet visible={!!request} onClose={onClose} title={t('coach.clients.person.declineTitle', who)}>
         <Text variant="callout" tone="secondary">
-          {`${first} can ask you again in 30 days.`}
+          {t('coach.clients.person.askAgain', { ...who, days: ASK_AGAIN_DAYS })}
         </Text>
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
-            title={`Also block ${first}`}
-            subtitle={block ? 'They won’t see you in the Trainers list and can’t ask again.' : undefined}
-            subtitleLines={3}
+            title={t('coach.clients.person.block', who)}
+            subtitle={block ? t('coach.clients.person.blockMeans') : undefined}
+            titleLines={0}
+            subtitleLines={0}
             trailing={
               <Toggle
-                accessibilityLabel={`Also block ${first}`}
+                accessibilityLabel={t('coach.clients.person.block', who)}
                 value={block}
                 onValueChange={setBlock}
                 disabled={!!busy}
@@ -167,14 +185,14 @@ export function PersonSheet({
         <ErrorText testID="person-error">{error}</ErrorText>
         <View style={{ gap: Spacing.tight }}>
           <Button
-            title="Decline"
+            title={t('coach.clients.person.decline')}
             variant="destructive"
             onPress={decline}
             loading={busy === 'decline'}
             disabled={off}
             testID="person-decline-confirm"
           />
-          <Button title="Back" variant="ghost" onPress={() => setStep('look')} disabled={!!busy} />
+          <Button title={t('coach.clients.person.back')} variant="ghost" onPress={() => setStep('look')} disabled={!!busy} />
         </View>
       </Sheet>
     );
@@ -185,23 +203,24 @@ export function PersonSheet({
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.three }}>
         <Avatar url={r.avatar_url} name={name} size={64} />
         <View style={{ flex: 1, gap: Spacing.one }}>
-          <Text variant="headline">Wants to train with you</Text>
+          <Text variant="headline">{t('coach.clients.person.wants')}</Text>
           <Text variant="footnote" tone="secondary">
-            {`Asked ${ago(new Date(r.created_at))}`}
+            {t('coach.clients.person.asked', { age: askedAge(new Date(r.created_at)), when: new Date(r.created_at) })}
           </Text>
         </View>
       </View>
       {r.note ? (
         // A tinted card, so the note stands apart on the sheet in both themes.
         <Card style={{ backgroundColor: Colors.tint }}>
-          <Text variant="callout">{`“${r.note}”`}</Text>
+          <Text variant="callout">{t('coach.clients.person.note', { note: r.note })}</Text>
         </Card>
       ) : null}
       {/* Their number only while the request waits: once it is withdrawn or declined it's gone. */}
       {r.phone && !off ? (
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
-            title={number ? `WhatsApp ${r.phone}` : `Call ${r.phone}`}
+            title={t(number ? 'coach.clients.person.whatsApp' : 'coach.clients.person.call', { phone: r.phone })}
+            titleLines={0}
             leading={<IconTile icon={number ? 'logo-whatsapp' : 'call-outline'} />}
             onPress={() => openOutside(number ? waChat(number) : `tel:${r.phone!.replace(/[^\d+]/g, '')}`)}
             compact
@@ -211,28 +230,28 @@ export function PersonSheet({
       ) : null}
       <View style={{ gap: Spacing.two }}>
         <Text variant="callout">
-          {`If you accept, ${first} becomes your client and is connected in Voltrix: you see what they log there (food diary, workouts, progress, check-ins, habits and their health form if they filled it in) and you can message and call each other.`}
+          {t('coach.clients.person.accepting', who)}
         </Text>
         <Text variant="footnote" tone="secondary">
-          {`${first} agreed to this when they asked. You’ll see their email once you accept.`}
+          {t('coach.clients.person.agreed', who)}
         </Text>
       </View>
       {gone ? (
         <Text variant="footnote" tone="secondary">
-          This request is no longer waiting.
+          {t('coach.clients.person.gone')}
         </Text>
       ) : null}
       <ErrorText testID="person-error">{error}</ErrorText>
       <View style={{ gap: Spacing.tight }}>
         <Button
-          title={`Accept ${first}`}
+          title={t('coach.clients.person.accept', who)}
           onPress={accept}
           loading={busy === 'accept'}
           disabled={off || (!!busy && busy !== 'accept')}
           testID="person-accept"
         />
         <Button
-          title="Decline"
+          title={t('coach.clients.person.decline')}
           variant="secondary"
           onPress={() => {
             setError(null);
@@ -242,7 +261,7 @@ export function PersonSheet({
           testID="person-decline"
         />
       </View>
-      <TextLink label={`Report ${first}`} onPress={() => setStep('report')} testID="person-report" />
+      <TextLink label={t('coach.clients.person.report', who)} onPress={() => setStep('report')} testID="person-report" />
     </Sheet>
   );
 }

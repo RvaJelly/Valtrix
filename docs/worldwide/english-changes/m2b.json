@@ -151,5 +151,131 @@
     "after": "as typed, like any other reps text: “3 × 1000”",
     "why": "PLAIN_REPS (lib/workouts.ts) takes at most three digits before and after the dash, as the client's plannedReps() does, so 1000 to 9999 are no longer grouped (C6's review). No harness state has four-digit reps.",
     "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-archive",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-archive-failed",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-edit",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-edit-same-email",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-money-failed",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-money-missing",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-more",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-pause",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-phone",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-row-missing",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-self-booking",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "records-client-self-booking-failed",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at ⁨07:00⁩",
+    "after": "Every Wednesday at 07:00",
+    "why": "The same words. The client page's next-session card says its repeat with repeatLabel() (lib/repeat-rules.ts, C4's coach.calendar.repeat.every: the weekday as a code and the time as {start, time, short} in the person's hour cycle) instead of coach.records.next.repeat, which took the time as a text argument from time24(). A formatted time is not isolated, so the marks around “07:00” (U+2068, U+2069) are gone, in the text and in the card's line of the accessibility tree.",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "money-sell-ends",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "Not a change of M2b's: the sell-pack sheet rests at a fractional height, so two openings of the same build differ by a few hundred pixels at 390 px (c5.json's pixels entries for the eight money-sell states; TRAINS Follow-ups, Train 4 FX-a). The English diff of 536b916 found 704 pixels at 390 px on this state and no text, dialog or accessibility-tree difference; the sheet's size stepper (now C6's Stepper) is not on this state.",
+    "kind": "pixels"
   }
 ]

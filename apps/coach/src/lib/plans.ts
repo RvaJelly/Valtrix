@@ -2,6 +2,7 @@
 // to a last one (none: every week). A program given to the client adds its workouts dated to their
 // weeks. The client ticks each one off in the Voltrix app.
 
+import { fmt, t } from '@/i18n/runtime';
 import { timesThisWeek } from '@/lib/plan-dates';
 
 export { runsOn, timesThisWeek } from '@/lib/plan-dates';
@@ -25,20 +26,27 @@ export type PlanItem = {
 export const PLAN_COLUMNS =
   'id, client_id, workout_id, position, weekdays, note, starts_on, ends_on, assignment_id, workouts(name, client_id)';
 
-// Monday first, like the calendar.
-export const WEEKDAYS = [
-  { day: 1, short: 'Mon', long: 'Monday' },
-  { day: 2, short: 'Tue', long: 'Tuesday' },
-  { day: 3, short: 'Wed', long: 'Wednesday' },
-  { day: 4, short: 'Thu', long: 'Thursday' },
-  { day: 5, short: 'Fri', long: 'Friday' },
-  { day: 6, short: 'Sat', long: 'Saturday' },
-  { day: 7, short: 'Sun', long: 'Sunday' },
-] as const;
+// A day of the week of 1 = Monday to 7 = Sunday: 1 January 2024 was a Monday.
+function dayOfWeek(day: number): string {
+  return `2024-01-0${day}`;
+}
 
+// Monday first, like the calendar. The names are the language's ('Mon', 'Monday' in English), read each time they
+// are used, never once when the file loads (which would keep the language the app started in).
+export const WEEKDAYS = ([1, 2, 3, 4, 5, 6, 7] as const).map((day) => ({
+  day,
+  get short(): string {
+    return fmt().date(dayOfWeek(day), 'weekdayShort');
+  },
+  get long(): string {
+    return fmt().date(dayOfWeek(day), 'weekday');
+  },
+}));
+
+// 'Any day', 'Every day', or the days' short names in order: 'Mon · Wed · Fri'.
 export function daysLabel(weekdays: number[]) {
-  if (!weekdays.length) return 'Any day';
-  if (weekdays.length === 7) return 'Every day';
+  if (!weekdays.length) return t('coach.records.plan.anyDay');
+  if (weekdays.length === 7) return t('coach.records.plan.everyDay');
   return [...weekdays]
     .sort((a, b) => a - b)
     .map((d) => WEEKDAYS[d - 1]?.short)

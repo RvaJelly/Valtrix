@@ -1,5 +1,10 @@
+import type { UnitId } from '@/i18n/generated/core/types';
+import { fmt, t, type Key } from '@/i18n/runtime';
+import { TECHNICAL } from '@/lib/error-lookup';
+import { plainError } from '@/lib/errors';
+import { signedNumber, unitText } from '@/lib/format';
 import { supabase } from '@/lib/supabase';
-import { formatEstimate, formatNumber, formatWeight, type WeightUnit } from '@/lib/units';
+import { formatEstimate, formatWeight, type WeightUnit } from '@/lib/units';
 
 // What a client logs in Voltrix, read here for their trainer: workouts and personal bests,
 // body weight, measurements, progress photos, weekly check-ins (with the trainer's reply) and
@@ -69,20 +74,20 @@ export type BodyWeight = { day: string; weight_kg: number };
 export type MeasurementKey = 'waist_cm' | 'hips_cm' | 'chest_cm' | 'arm_cm' | 'thigh_cm';
 export type Measurements = { day: string } & Record<MeasurementKey, number | null>;
 
-// The limits in cm are the database's.
-export const MEASUREMENTS: readonly { key: MeasurementKey; label: string; min: number; max: number }[] = [
-  { key: 'waist_cm', label: 'Waist', min: 20, max: 300 },
-  { key: 'hips_cm', label: 'Hips', min: 20, max: 300 },
-  { key: 'chest_cm', label: 'Chest', min: 20, max: 300 },
-  { key: 'arm_cm', label: 'Arm', min: 10, max: 150 },
-  { key: 'thigh_cm', label: 'Thigh', min: 10, max: 200 },
+// The limits in cm are the database's. Labels are keys (t() them where they show).
+export const MEASUREMENTS: readonly { key: MeasurementKey; label: Key; min: number; max: number }[] = [
+  { key: 'waist_cm', label: 'coach.records.progress.measure.waist', min: 20, max: 300 },
+  { key: 'hips_cm', label: 'coach.records.progress.measure.hips', min: 20, max: 300 },
+  { key: 'chest_cm', label: 'coach.records.progress.measure.chest', min: 20, max: 300 },
+  { key: 'arm_cm', label: 'coach.records.progress.measure.arm', min: 10, max: 150 },
+  { key: 'thigh_cm', label: 'coach.records.progress.measure.thigh', min: 10, max: 200 },
 ];
 
 export type Pose = 'front' | 'side' | 'back';
-export const POSES: readonly { key: Pose; label: string }[] = [
-  { key: 'front', label: 'Front' },
-  { key: 'side', label: 'Side' },
-  { key: 'back', label: 'Back' },
+export const POSES: readonly { key: Pose; label: Key }[] = [
+  { key: 'front', label: 'coach.records.progress.pose.front' },
+  { key: 'side', label: 'coach.records.progress.pose.side' },
+  { key: 'back', label: 'coach.records.progress.pose.back' },
 ];
 
 export type ProgressPhoto = {
@@ -97,24 +102,64 @@ export type ProgressPhoto = {
 export type CheckInQuestion = 'rating' | 'energy' | 'sleep' | 'stress';
 
 // The words the client picked from, so the trainer reads exactly what they chose. The answers
-// are 1 to 5; for stress, 5 is a lot of stress.
+// are 1 to 5; for stress, 5 is a lot of stress. Keys (t() them where they show); the check-in
+// cards show all four at once with coach.records.checkIn.answers, which quotes these words.
 export const CHECK_IN_QUESTIONS: readonly {
   key: CheckInQuestion;
   // On the client's form.
-  label: string;
+  label: Key;
   // In lists, and here.
-  short: string;
-  words: readonly [string, string, string, string, string];
+  short: Key;
+  words: readonly [Key, Key, Key, Key, Key];
 }[] = [
   {
     key: 'rating',
-    label: 'How was your week?',
-    short: 'Overall',
-    words: ['Rough', 'Not great', 'Okay', 'Good', 'Great'],
+    label: 'coach.records.checkIn.rating.label',
+    short: 'coach.records.checkIn.rating.short',
+    words: [
+      'coach.records.checkIn.rating.rough',
+      'coach.records.checkIn.rating.notGreat',
+      'coach.records.checkIn.rating.okay',
+      'coach.records.checkIn.rating.good',
+      'coach.records.checkIn.rating.great',
+    ],
   },
-  { key: 'energy', label: 'Energy', short: 'Energy', words: ['Very low', 'Low', 'Okay', 'High', 'Very high'] },
-  { key: 'sleep', label: 'Sleep', short: 'Sleep', words: ['Very poor', 'Poor', 'Okay', 'Good', 'Great'] },
-  { key: 'stress', label: 'Stress', short: 'Stress', words: ['Very low', 'Low', 'Some', 'High', 'Very high'] },
+  {
+    key: 'energy',
+    label: 'coach.records.checkIn.energy.label',
+    short: 'coach.records.checkIn.energy.short',
+    words: [
+      'coach.records.checkIn.energy.veryLow',
+      'coach.records.checkIn.energy.low',
+      'coach.records.checkIn.energy.okay',
+      'coach.records.checkIn.energy.high',
+      'coach.records.checkIn.energy.veryHigh',
+    ],
+  },
+  {
+    key: 'sleep',
+    label: 'coach.records.checkIn.sleep.label',
+    short: 'coach.records.checkIn.sleep.short',
+    words: [
+      'coach.records.checkIn.sleep.veryPoor',
+      'coach.records.checkIn.sleep.poor',
+      'coach.records.checkIn.sleep.okay',
+      'coach.records.checkIn.sleep.good',
+      'coach.records.checkIn.sleep.great',
+    ],
+  },
+  {
+    key: 'stress',
+    label: 'coach.records.checkIn.stress.label',
+    short: 'coach.records.checkIn.stress.short',
+    words: [
+      'coach.records.checkIn.stress.veryLow',
+      'coach.records.checkIn.stress.low',
+      'coach.records.checkIn.stress.some',
+      'coach.records.checkIn.stress.high',
+      'coach.records.checkIn.stress.veryHigh',
+    ],
+  },
 ];
 
 export type ClientCheckIn = {
@@ -167,20 +212,23 @@ export function exerciseKey(name: string): string {
   return name.trim().toLowerCase();
 }
 
-// 'Heaviest: 65 kg × 6 (was 62.5 kg)', 'Best one-rep max (estimated): 80 kg (was 77.5 kg)',
-// 'Most reps: 22 (was 20)'.
-export function recordLabel(
-  record: Pick<RecordRow, 'exercise_name' | 'kind' | 'value' | 'reps' | 'previous'>,
+// The arguments of a new personal best in log.recordLine and log.recordSpoken, which choose the words by `kind`:
+// 'Heaviest: 65 kg × 6 (was 62.5 kg)', 'Best one-rep max (estimated): 80 kg (was 77.5 kg)', 'Most reps: 22 (was 20)'.
+// The weights are formatted values with their unit; the counts are numbers.
+export function recordArgs(
+  record: Pick<RecordRow, 'kind' | 'value' | 'reps' | 'previous'>,
   unit: WeightUnit,
-): string {
-  if (record.kind === 'weight') {
-    const reps = record.reps ? ` × ${record.reps}` : '';
-    return `Heaviest: ${formatWeight(record.value, unit)}${reps} (was ${formatWeight(record.previous, unit)})`;
-  }
-  if (record.kind === 'e1rm') {
-    return `Best one-rep max (estimated): ${formatEstimate(record.value, unit)} (was ${formatEstimate(record.previous, unit)})`;
-  }
-  return `Most reps: ${formatNumber(record.value)} (was ${formatNumber(record.previous)})`;
+): { kind: RecordKind; weight: string; reps: number; previous: string; count: number; countBefore: number } {
+  const size = record.kind === 'e1rm' ? formatEstimate : formatWeight;
+  const weights = record.kind !== 'reps';
+  return {
+    kind: record.kind,
+    weight: weights ? size(record.value, unit) : '',
+    reps: record.kind === 'weight' ? (record.reps ?? 0) : 0,
+    previous: weights ? size(record.previous, unit) : '',
+    count: weights ? 0 : record.value,
+    countBefore: weights ? 0 : record.previous,
+  };
 }
 
 const RANK: Record<RecordKind, number> = { weight: 0, e1rm: 1, reps: 2 };
@@ -200,34 +248,40 @@ export function topRecords<T extends Pick<RecordRow, 'exercise_name' | 'kind'> &
   return records.filter((record) => keep.has(record));
 }
 
-// '48 min', '1 h 05 min'
+// '48 min', '1 h 5 min', '2 h': CLDR's short units in the format locale, joined as it joins units (DESIGN 4.3), so it
+// can be an argument of a message (a formatted value, not a translated text).
 export function durationLabel(startedAt: string, finishedAt: string): string {
   const minutes = Math.max(0, Math.round((Date.parse(finishedAt) - Date.parse(startedAt)) / 60_000));
   if (!Number.isFinite(minutes)) return '–';
-  if (minutes < 60) return `${minutes} min`;
-  const rest = minutes % 60;
-  return rest ? `${Math.floor(minutes / 60)} h ${String(rest).padStart(2, '0')} min` : `${minutes / 60} h`;
+  return fmt().duration(minutes * 60, 'short');
+}
+
+// A change with its sign and its unit, '−1.8 kg', '+0.5 cm', '−4 lb': the number as signedNumber writes it (DESIGN 4.4;
+// 'always', so a change too small to show keeps its sign, '+0 cm') inside CLDR's short unit pattern for the format
+// locale, which puts the unit where the language puts it. `decimals` rounds the size as the helpers round. Never
+// called for no change at all, which the messages say in words.
+export function signedUnit(value: number, unit: UnitId, decimals: number): string {
+  const factor = 10 ** decimals;
+  const size = Math.round(Math.abs(value) * factor) / factor;
+  // fmt().unit writes fmt().number(size) into the pattern, so that number is what the signed one replaces.
+  return unitText(size, unit).replace(fmt().number(size), signedNumber(value, decimals, 'always'));
 }
 
 // The words for one check-in answer: 'Very high'. Blank for a number out of range.
 export function answerWord(question: CheckInQuestion, value: number): string {
-  return CHECK_IN_QUESTIONS.find((q) => q.key === question)?.words[value - 1] ?? '';
+  const word = CHECK_IN_QUESTIONS.find((q) => q.key === question)?.words[value - 1];
+  return word ? t(word) : '';
 }
 
-// What to show when the reply couldn't be saved. The database's own messages for a refused
-// reply (codes 22023 and 42501) are written for people, so they are shown as they come,
-// except its row-level security wording. Anything else is most likely the connection.
+// What to show when the reply couldn't be saved. The database's own refusals of a reply (codes
+// 22023 and 42501, reply_to_check_in) are written for people: plainError gives their words by key
+// (DESIGN 7.9), except its row-level security wording. Anything else is most likely the connection.
 export function replyErrorMessage(error: unknown): string {
-  const e = error as { code?: string; message?: string } | null;
+  const fallback = t('coach.records.progress.replyFailed');
+  const e = error as { code?: unknown; message?: unknown } | null;
   const message = typeof e?.message === 'string' ? e.message : '';
-  if (
-    (e?.code === '22023' || e?.code === '42501') &&
-    message &&
-    !/row-level security|permission denied/i.test(message)
-  ) {
-    return message;
-  }
-  return 'That didn’t save. Check your connection and try again.';
+  const refused = (e?.code === '22023' || e?.code === '42501') && !!message && !TECHNICAL.test(message);
+  return refused ? plainError(error, fallback) : fallback;
 }
 
 // ---------- Workouts ----------
@@ -391,7 +445,7 @@ export async function freshPhotoUrl(path: string, force = false): Promise<Signed
   if (!force && stillGood(kept, 60_000)) return kept;
   const signedAt = Date.now();
   const { data, error } = await supabase.storage.from(PHOTO_BUCKET).createSignedUrl(path, PHOTO_LINK_SECONDS);
-  if (error || !data?.signedUrl) throw error ?? new Error('No link');
+  if (error || !data?.signedUrl) throw error ?? new Error();
   const link = { url: data.signedUrl, signedAt };
   links.set(path, link);
   return link;

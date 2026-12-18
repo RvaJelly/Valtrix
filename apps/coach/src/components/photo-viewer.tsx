@@ -5,9 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
-import { dayMonth } from '@/lib/days';
+import { t } from '@/i18n';
 import { Ionicons } from '@/lib/ionicons';
-import { freshPhotoUrl, POSES, type ProgressPhoto } from '@/lib/progress';
+import { freshPhotoUrl, type ProgressPhoto } from '@/lib/progress';
 
 type Props = {
   // The photo to show; null keeps the viewer closed.
@@ -41,8 +41,7 @@ function ViewerBody({ photo, name, onClose }: Props & { photo: ProgressPhoto }) 
   const [error, setError] = useState(false);
   // Try again: the link is signed afresh, in case the kept one is what failed.
   const [attempt, setAttempt] = useState(0);
-  const pose = POSES.find((p) => p.key === photo.pose)?.label ?? 'Photo';
-  const title = `${pose} · ${dayMonth(photo.day)}`;
+  const title = t('coach.records.photo.title', { pose: photo.pose, day: photo.day });
 
   useEffect(() => {
     let alive = true;
@@ -64,7 +63,7 @@ function ViewerBody({ photo, name, onClose }: Props & { photo: ProgressPhoto }) 
       <View style={styles.header}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Close photo"
+          accessibilityLabel={t('coach.records.photo.close')}
           hitSlop={12}
           onPress={onClose}
           style={styles.close}>
@@ -82,7 +81,7 @@ function ViewerBody({ photo, name, onClose }: Props & { photo: ProgressPhoto }) 
             contentFit="contain"
             style={styles.image}
             accessible
-            accessibilityLabel={`${name}'s ${pose.toLowerCase()} photo, ${dayMonth(photo.day)}`}
+            accessibilityLabel={t('coach.records.photo.spoken', { name, pose: photo.pose, day: photo.day })}
             // A dropped connection, or a photo the client has just replaced or removed.
             onError={() => {
               setUrl(null);
@@ -93,7 +92,7 @@ function ViewerBody({ photo, name, onClose }: Props & { photo: ProgressPhoto }) 
         {!url && !error ? <ActivityIndicator color="#FFFFFF" /> : null}
         {error ? (
           <View style={styles.problem}>
-            <Text style={styles.error}>Could not load this photo. Check your internet connection and try again.</Text>
+            <Text style={styles.error}>{t('coach.records.photo.failed')}</Text>
             <Pressable
               accessibilityRole="button"
               onPress={() => {
@@ -101,7 +100,7 @@ function ViewerBody({ photo, name, onClose }: Props & { photo: ProgressPhoto }) 
                 setAttempt((a) => a + 1);
               }}
               style={({ pressed }) => [styles.retry, pressed && { opacity: 0.6 }]}>
-              <Text style={styles.retryText}>Try again</Text>
+              <Text style={styles.retryText}>{t('coach.records.tryAgain')}</Text>
             </Pressable>
           </View>
         ) : null}

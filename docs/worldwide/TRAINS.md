@@ -1713,7 +1713,8 @@ still running on its eight branches; Train H runs beside it with one package, H1
   - e4817e9: `raises.mjs --write` added `public.sync_health_steps` to the notes of `habitsLoggedLastMonth` and
     `appSentSomethingUnexpected` in `i18n/en/errors/server.json` (the item above said nothing was pending; two
     notes were); `error-map.json` was unchanged.
-  - 854e283: the Privacy Policy, through `scripts/legal` (DESIGN 8). H1's paragraph went under What Voltrix keeps as
+  - 854e283 (the state until round 1, below): the Privacy Policy, through `scripts/legal` (DESIGN 8). H1's paragraph
+    went under What Voltrix keeps as
     a point in the page's form ("Steps from your phone (Android): if you turn on “Count my steps automatically”,
     …"), with "Settings, Health" as the page names settings pages and otherwise H1's words; a trainer-facing line
     went under Who sees what ("Steps from your phone: every trainer who coaches you sees each day's total with your
@@ -1728,7 +1729,8 @@ still running on its eight branches; Train H runs beside it with one package, H1
   - 3ae2efc: `i18n/legal-pin.json` moved from e074a3fa to 854e283 (DESIGN 8.1); the gate's `legal-pin` check
     passes on it.
 - The English of the legal change is recorded as Train 1 recorded English changes: `english-changes/mh.json` (this
-  step's id is `mh`) has 24 `change` entries, the two new lines in the visible text and in the accessibility tree
+  step's id is `mh`) had 24 `change` entries until round 1 (12 since, below): the two new lines in the visible text
+  and in the accessibility tree
   of `settings-privacy-policy`, `legal-settings-privacy` and `legal-reader-privacy` in both apps. Each entry's
   `before` is the line above the new one and the line below, and its `after` puts the new line between them. Run
   through `compareEnglish` against `snapshots/en` with this step's en sweep, all 18 recordings were explained, and
@@ -1767,6 +1769,13 @@ still running on its eight branches; Train H runs beside it with one package, H1
   - d3f198f: DESIGN 8.1, DECISIONS and the gate's `legal-pin` error now carry the exception (the step counter's
     paragraph at version 2026-10-13, flagged for the attorney).
   - b1b7270: the pin moved to bbe04be in its own commit, after the legal commit, because a commit cannot name its own
-    hash (a new version still moves it in the same reviewed commit); DESIGN 8.1 says so too, and `legal-pin` passes.
+    hash (a new version still moves it in the same reviewed commit); DESIGN 8.1 says so since d3f198f, and
+    `legal-pin` passes.
   - The commit trailers stay as they are: they name the model that wrote each commit, as every package built on it
     since 2026-12-16 does.
+- Review round 2: merge, three minors. The 854e283 and `mh.json` bullets above now say they describe the state until
+  round 1, and the b1b7270 bullet names d3f198f for the DESIGN 8.1 wording (this commit). The third, that the Health
+  page's not-connected branch shows Get Health Connect on `'unavailable'` too, needs no change: that branch shows the
+  button only when `healthPossible()` is true, and `healthPossible()` is false once Health Connect has answered
+  `'unavailable'` (`lib/health/health-connect.ts:30-32`, `known`), which `useHealthStatus` asks before the page shows
+  anything.

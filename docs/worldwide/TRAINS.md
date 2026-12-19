@@ -1691,3 +1691,63 @@ still running on its eight branches; Train H runs beside it with one package, H1
 - `errors/server.json`: nothing pending (`sync_health_steps` returns no rows without a person instead of raising).
 - The coach rtl suite's `call ar-XB 1280 mirror` failed once under load during H1's gate and passed on rerun: the
   known ring() race, C2's fix.
+
+### Merge step
+
+- H1 (`worldwide-h1` at 0703c3c) merged into Train 2's merged result (cfdd6ab on `worldwide-merge-2`) as e64716a on
+  `worldwide-merge-h`, with no conflict. The conductor's items of H1's report ("For the conductor") were each their
+  own commit:
+  - 118c6ff: `e2e/fixtures/base/functions.mjs` `client_habits` answers `steps_source` (`'manual'` when unset) and
+    `steps_synced_at` (null), and `log_habit` sets `steps_source = 'manual'` on a steps call, as
+    `20261217140000_health_steps.sql` does; the two wrapper blocks in `e2e/fixtures/client-habits.mjs` went.
+  - 1336a15: `store/permissions-client.txt` lists `android.permission.health.READ_STEPS` with its reason, and
+    `store/data-safety.md`'s Fitness info row gained the daily step totals read from Health Connect.
+  - 517abce: `(app)/_layout.tsx` starts `startForegroundSync()` once in a `useEffect` and stops it when the layout
+    goes (signing out); `startForegroundSync()` answers the stop now. The module-scope calls in `habits.tsx` and
+    `lib/health/settings-row.ts` went. A sync still runs when the app starts or comes to the front, signed in.
+  - 3e17c85 (the minors of H1's third review): the Settings row shows when `healthPossible()` or the phone is
+    connected, so a connected person can always reach Stop counting, and Settings › Health treats `'unavailable'`
+    as `'update'` when connected. The row reads the preference through `useRowState` (`healthPrefs`, from
+    `useHealthPrefs()`, in `lib/settings-rows.ts`), as the other rows read their state, so its line follows the
+    connection. The Habits card still shows nothing new on `'unavailable'` (`stepsCard`), as decision 2 says.
+  - e4817e9: `raises.mjs --write` added `public.sync_health_steps` to the notes of `habitsLoggedLastMonth` and
+    `appSentSomethingUnexpected` in `i18n/en/errors/server.json` (the item above said nothing was pending; two
+    notes were); `error-map.json` was unchanged.
+  - 854e283: the Privacy Policy, through `scripts/legal` (DESIGN 8). H1's paragraph went under What Voltrix keeps as
+    a point in the page's form ("Steps from your phone (Android): if you turn on “Count my steps automatically”,
+    …"), with "Settings, Health" as the page names settings pages and otherwise H1's words; a trainer-facing line
+    went under Who sees what ("Steps from your phone: every trainer who coaches you sees each day's total with your
+    other habits, and whether it came from your phone."). The build rewrote both apps' `legal-content.ts` and
+    `out/`; `history/release-c-privacy-changes.json` logs the two lines with their reasons, `tests/content.test.mjs`
+    checks them, and the README lists the new log for the attorney. The version stays 2026-10-13: the line is
+    worded "if you turn on", so it is true for everyone who never does, steps typed by hand were already kept as
+    habits, and the app asks for consent on its own sheet before anything is read. The README counts a change that
+    needs a person's permission as one that matters, so whether it needs a new version (with What's changed and the
+    server publish) is for the attorney; the point's `flag` says so. The POPIA wording (step counts as special
+    personal information, consent as the basis) is the developers' reading and is for the attorney's review too.
+  - 3ae2efc: `i18n/legal-pin.json` moved from e074a3fa to 854e283 (DESIGN 8.1); the gate's `legal-pin` check
+    passes on it.
+- The English of the legal change is recorded as Train 1 recorded English changes: `english-changes/mh.json` (this
+  step's id is `mh`) has 24 `change` entries, the two new lines in the visible text and in the accessibility tree
+  of `settings-privacy-policy`, `legal-settings-privacy` and `legal-reader-privacy` in both apps. Each entry's
+  `before` is the line above the new one and the line below, and its `after` puts the new line between them. Run
+  through `compareEnglish` against `snapshots/en` with this step's en sweep, all 18 recordings were explained, and
+  each would fail without the file. The Privacy Policy stays English in every language (DESIGN 8.1).
+- `e2e/tests/run.test.mjs` needed no change: the route counts are right for the merged tree.
+- Checks on 3ae2efc, all passed: `node --test 'i18n/tests/**/*.test.*'` (460); `check.mjs` (3,372 English
+  messages, no error or warning) and `--twins` (153, none differ); `literals.mjs --check`; `raises.mjs --check` and
+  `--check-map` (nothing pending); `build.mjs --site --store --native --check`; in `apps/client` and `apps/coach`
+  `npm run i18n`, `tsc --noEmit`, `expo lint` (no errors) and `npm test` (317 and 406); `node --test
+  'scripts/tests/*.test.mjs'` (35, one skipped without a web export); the legal tests (42) and `build.mjs --check`
+  with `LEGAL_PRETTIER` from `e2e/node_modules`; `site/tests/legal.test.mjs` (17); `store/check.mjs`;
+  `schema.mjs`; `contract.mjs`; `node --test 'e2e/tests/**/*.test.mjs'` (114, one skipped). The sweep with one
+  worker in `en`, `en-XA` and `ar-XB` of `habits*` (the 21 states of `e2e/screens/client/habits.mjs`, Settings ›
+  Health among them), `settings-privacy*` and `legal-*privacy` in both apps: 270 screens ok. `settings-health*`
+  names no state (Settings › Health's states are `habits-settings-health*`), and `--screens` takes one glob list
+  with commas, not repeated flags.
+- What the conductor still does: the English snapshots of the client screens H1 added or changed (the `habits*`
+  states, Settings and the Privacy Policy screens) with `english --train` and `--write`; then the train gate in two
+  parts (every check but the sweep, then the four shards).
+- Open: the POPIA wording and the version question for the attorney (above); Ryan's test on his Android phone
+  (Habits › Count my steps automatically › allow › compare with his health app, and Health Connect's privacy link),
+  then the Play Console Health apps declaration and the Data safety row (`store/health-connect.md`).

@@ -321,7 +321,7 @@ test('the Privacy Policy names the companies Release B+1 uses, and nothing that 
   }
 });
 
-test('the Privacy Policy says how the step counter reads steps, and logs the lines Train H added', () => {
+test('the Privacy Policy says how the step counter reads steps, and logs the line Train H added', () => {
   const text = JSON.stringify(json.PRIVACY);
   for (const words of [
     'Steps from your phone (Android): if you turn on “Count my steps automatically”',
@@ -331,7 +331,11 @@ test('the Privacy Policy says how the step counter reads steps, and logs the lin
   ]) {
     assert.ok(text.includes(words), words);
   }
+  // Voltrix Coach shows where a day's steps came from only from package H4: no such line under Who sees what before.
+  const who = json.PRIVACY.sections.find((s) => s.title === 'Who sees what');
+  assert.ok(!JSON.stringify(who.points).includes('came from your phone'), 'Who sees what waits for H4');
   const log = JSON.parse(readFileSync(join(LEGAL_DIR, 'history', 'release-c-privacy-changes.json'), 'utf8'));
+  assert.equal(log.length, 1);
   for (const e of log) {
     const section = json.PRIVACY.sections.find((s) => s.title === e.section);
     assert.ok(section?.points.includes(e.after), `${e.section}: ${e.after.slice(0, 60)}`);

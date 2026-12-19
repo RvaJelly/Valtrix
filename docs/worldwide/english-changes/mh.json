@@ -12,27 +12,9 @@
     "app": "client",
     "screen": "settings-privacy-policy",
     "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them.\nYour health form: in the apps",
-    "after": "your sessions with them and your chats with them.\nSteps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone.\nYour health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "settings-privacy-policy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
     "before": "Progress: weight, measurements, check-ins and habits. Photos: progress photos",
     "after": "Progress: weight, measurements, check-ins and habits. Steps from your phone (Android): if you turn on “Count my steps automatically”, Voltrix reads your daily step total from Health Connect on your phone, and nothing else from Health Connect. It reads only while the app is open: the last 30 days when you turn it on, then the last 7 days each time. Voltrix saves each day’s total with your habits on its servers (Supabase), with when your phone last sent it, and shows it to you and to the trainers you are linked to, with your other habits. It is never used for advertising, never sold, and never shared with anyone else. Step counts are health information, which South Africa’s Protection of Personal Information Act treats as special personal information: Voltrix reads them only with your consent, which you give on the screen before Health Connect’s own permission screen. You can stop at any time in Settings, Health, or in Health Connect itself; stopping keeps the steps already saved, which you can delete with your account. Photos: progress photos",
     "why": "A Privacy Policy line added at Train H's merge step (scripts/legal/content/privacy.mjs, built into both apps' legal-content.ts; history/release-c-privacy-changes.json): what the step counter of package H1 reads from Health Connect, where it is kept, who sees it and how to stop. Legal text, not a catalogue message: it stays English in every language (DESIGN 8.1), and the legal pin (i18n/legal-pin.json) moves to the commit that adds it. Version 2026-10-13 kept, for the attorney to confirm; the POPIA wording is for the attorney's review.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "settings-privacy-policy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them. Your health form: in the apps",
-    "after": "your sessions with them and your chats with them. Steps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone. Your health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
     "kind": "change"
   },
   {
@@ -48,27 +30,9 @@
     "app": "client",
     "screen": "legal-settings-privacy",
     "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them.\nYour health form: in the apps",
-    "after": "your sessions with them and your chats with them.\nSteps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone.\nYour health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "legal-settings-privacy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
     "before": "Progress: weight, measurements, check-ins and habits. Photos: progress photos",
     "after": "Progress: weight, measurements, check-ins and habits. Steps from your phone (Android): if you turn on “Count my steps automatically”, Voltrix reads your daily step total from Health Connect on your phone, and nothing else from Health Connect. It reads only while the app is open: the last 30 days when you turn it on, then the last 7 days each time. Voltrix saves each day’s total with your habits on its servers (Supabase), with when your phone last sent it, and shows it to you and to the trainers you are linked to, with your other habits. It is never used for advertising, never sold, and never shared with anyone else. Step counts are health information, which South Africa’s Protection of Personal Information Act treats as special personal information: Voltrix reads them only with your consent, which you give on the screen before Health Connect’s own permission screen. You can stop at any time in Settings, Health, or in Health Connect itself; stopping keeps the steps already saved, which you can delete with your account. Photos: progress photos",
     "why": "A Privacy Policy line added at Train H's merge step (scripts/legal/content/privacy.mjs, built into both apps' legal-content.ts; history/release-c-privacy-changes.json): what the step counter of package H1 reads from Health Connect, where it is kept, who sees it and how to stop. Legal text, not a catalogue message: it stays English in every language (DESIGN 8.1), and the legal pin (i18n/legal-pin.json) moves to the commit that adds it. Version 2026-10-13 kept, for the attorney to confirm; the POPIA wording is for the attorney's review.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "legal-settings-privacy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them. Your health form: in the apps",
-    "after": "your sessions with them and your chats with them. Steps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone. Your health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
     "kind": "change"
   },
   {
@@ -84,27 +48,9 @@
     "app": "client",
     "screen": "legal-reader-privacy",
     "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them.\nYour health form: in the apps",
-    "after": "your sessions with them and your chats with them.\nSteps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone.\nYour health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "legal-reader-privacy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
     "before": "Progress: weight, measurements, check-ins and habits. Photos: progress photos",
     "after": "Progress: weight, measurements, check-ins and habits. Steps from your phone (Android): if you turn on “Count my steps automatically”, Voltrix reads your daily step total from Health Connect on your phone, and nothing else from Health Connect. It reads only while the app is open: the last 30 days when you turn it on, then the last 7 days each time. Voltrix saves each day’s total with your habits on its servers (Supabase), with when your phone last sent it, and shows it to you and to the trainers you are linked to, with your other habits. It is never used for advertising, never sold, and never shared with anyone else. Step counts are health information, which South Africa’s Protection of Personal Information Act treats as special personal information: Voltrix reads them only with your consent, which you give on the screen before Health Connect’s own permission screen. You can stop at any time in Settings, Health, or in Health Connect itself; stopping keeps the steps already saved, which you can delete with your account. Photos: progress photos",
     "why": "A Privacy Policy line added at Train H's merge step (scripts/legal/content/privacy.mjs, built into both apps' legal-content.ts; history/release-c-privacy-changes.json): what the step counter of package H1 reads from Health Connect, where it is kept, who sees it and how to stop. Legal text, not a catalogue message: it stays English in every language (DESIGN 8.1), and the legal pin (i18n/legal-pin.json) moves to the commit that adds it. Version 2026-10-13 kept, for the attorney to confirm; the POPIA wording is for the attorney's review.",
-    "kind": "change"
-  },
-  {
-    "app": "client",
-    "screen": "legal-reader-privacy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them. Your health form: in the apps",
-    "after": "your sessions with them and your chats with them. Steps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone. Your health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
     "kind": "change"
   },
   {
@@ -120,27 +66,9 @@
     "app": "coach",
     "screen": "settings-privacy-policy",
     "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them.\nYour health form: in the apps",
-    "after": "your sessions with them and your chats with them.\nSteps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone.\nYour health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "settings-privacy-policy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
     "before": "Progress: weight, measurements, check-ins and habits. Photos: progress photos",
     "after": "Progress: weight, measurements, check-ins and habits. Steps from your phone (Android): if you turn on “Count my steps automatically”, Voltrix reads your daily step total from Health Connect on your phone, and nothing else from Health Connect. It reads only while the app is open: the last 30 days when you turn it on, then the last 7 days each time. Voltrix saves each day’s total with your habits on its servers (Supabase), with when your phone last sent it, and shows it to you and to the trainers you are linked to, with your other habits. It is never used for advertising, never sold, and never shared with anyone else. Step counts are health information, which South Africa’s Protection of Personal Information Act treats as special personal information: Voltrix reads them only with your consent, which you give on the screen before Health Connect’s own permission screen. You can stop at any time in Settings, Health, or in Health Connect itself; stopping keeps the steps already saved, which you can delete with your account. Photos: progress photos",
     "why": "A Privacy Policy line added at Train H's merge step (scripts/legal/content/privacy.mjs, built into both apps' legal-content.ts; history/release-c-privacy-changes.json): what the step counter of package H1 reads from Health Connect, where it is kept, who sees it and how to stop. Legal text, not a catalogue message: it stays English in every language (DESIGN 8.1), and the legal pin (i18n/legal-pin.json) moves to the commit that adds it. Version 2026-10-13 kept, for the attorney to confirm; the POPIA wording is for the attorney's review.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "settings-privacy-policy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them. Your health form: in the apps",
-    "after": "your sessions with them and your chats with them. Steps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone. Your health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
     "kind": "change"
   },
   {
@@ -156,27 +84,9 @@
     "app": "coach",
     "screen": "legal-settings-privacy",
     "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them.\nYour health form: in the apps",
-    "after": "your sessions with them and your chats with them.\nSteps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone.\nYour health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "legal-settings-privacy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
     "before": "Progress: weight, measurements, check-ins and habits. Photos: progress photos",
     "after": "Progress: weight, measurements, check-ins and habits. Steps from your phone (Android): if you turn on “Count my steps automatically”, Voltrix reads your daily step total from Health Connect on your phone, and nothing else from Health Connect. It reads only while the app is open: the last 30 days when you turn it on, then the last 7 days each time. Voltrix saves each day’s total with your habits on its servers (Supabase), with when your phone last sent it, and shows it to you and to the trainers you are linked to, with your other habits. It is never used for advertising, never sold, and never shared with anyone else. Step counts are health information, which South Africa’s Protection of Personal Information Act treats as special personal information: Voltrix reads them only with your consent, which you give on the screen before Health Connect’s own permission screen. You can stop at any time in Settings, Health, or in Health Connect itself; stopping keeps the steps already saved, which you can delete with your account. Photos: progress photos",
     "why": "A Privacy Policy line added at Train H's merge step (scripts/legal/content/privacy.mjs, built into both apps' legal-content.ts; history/release-c-privacy-changes.json): what the step counter of package H1 reads from Health Connect, where it is kept, who sees it and how to stop. Legal text, not a catalogue message: it stays English in every language (DESIGN 8.1), and the legal pin (i18n/legal-pin.json) moves to the commit that adds it. Version 2026-10-13 kept, for the attorney to confirm; the POPIA wording is for the attorney's review.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "legal-settings-privacy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them. Your health form: in the apps",
-    "after": "your sessions with them and your chats with them. Steps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone. Your health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
     "kind": "change"
   },
   {
@@ -192,27 +102,9 @@
     "app": "coach",
     "screen": "legal-reader-privacy",
     "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them.\nYour health form: in the apps",
-    "after": "your sessions with them and your chats with them.\nSteps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone.\nYour health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "legal-reader-privacy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
     "before": "Progress: weight, measurements, check-ins and habits. Photos: progress photos",
     "after": "Progress: weight, measurements, check-ins and habits. Steps from your phone (Android): if you turn on “Count my steps automatically”, Voltrix reads your daily step total from Health Connect on your phone, and nothing else from Health Connect. It reads only while the app is open: the last 30 days when you turn it on, then the last 7 days each time. Voltrix saves each day’s total with your habits on its servers (Supabase), with when your phone last sent it, and shows it to you and to the trainers you are linked to, with your other habits. It is never used for advertising, never sold, and never shared with anyone else. Step counts are health information, which South Africa’s Protection of Personal Information Act treats as special personal information: Voltrix reads them only with your consent, which you give on the screen before Health Connect’s own permission screen. You can stop at any time in Settings, Health, or in Health Connect itself; stopping keeps the steps already saved, which you can delete with your account. Photos: progress photos",
     "why": "A Privacy Policy line added at Train H's merge step (scripts/legal/content/privacy.mjs, built into both apps' legal-content.ts; history/release-c-privacy-changes.json): what the step counter of package H1 reads from Health Connect, where it is kept, who sees it and how to stop. Legal text, not a catalogue message: it stays English in every language (DESIGN 8.1), and the legal pin (i18n/legal-pin.json) moves to the commit that adds it. Version 2026-10-13 kept, for the attorney to confirm; the POPIA wording is for the attorney's review.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "legal-reader-privacy",
-    "key": "PRIVACY (scripts/legal/content/privacy.mjs, legal-content.ts)",
-    "before": "your sessions with them and your chats with them. Your health form: in the apps",
-    "after": "your sessions with them and your chats with them. Steps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone. Your health form: in the apps",
-    "why": "A Privacy Policy line added at Train H's merge step under Who sees what (scripts/legal/content/privacy.mjs; history/release-c-privacy-changes.json): a linked trainer gets each day's steps and whether they came from the phone (client_habits, 20261217140000_health_steps.sql). Legal text, English in every language (DESIGN 8.1); the legal pin moves to the commit that adds it.",
     "kind": "change"
   }
 ]

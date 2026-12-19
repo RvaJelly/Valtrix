@@ -10,7 +10,7 @@ export type DateStyle =
 export type TextContext = 'start' | 'middle' | 'standalone'; // where a relative time sits (DESIGN 4.3)
 export type UnitId =
   | 'kilogram' | 'pound' | 'centimeter' | 'inch' | 'milliliter' | 'fluid-ounce' | 'gram'
-  | 'kilocalorie' | 'kilometer' | 'mile' | 'hour' | 'minute' | 'second' | 'liter';
+  | 'kilocalorie' | 'kilometer' | 'mile' | 'day' | 'hour' | 'minute' | 'second' | 'liter';
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7; // ISO: 1 is Monday, 7 is Sunday
 export type FormatPrefs = {
   locale: string; // the app language, a code from i18n/locales.json
@@ -45,7 +45,7 @@ export interface Formatters {
   time(d: Date | string): string;
   timeRange(start: Date | string, end: Date | string): string;
   relative(d: Date | string, now: Date, context?: TextContext): string;
-  unit(n: number, unit: UnitId, width?: 'short' | 'long' | 'narrow'): string;
+  unit(n: number, unit: UnitId, width?: 'short' | 'long' | 'narrow', opts?: { sign?: Sign }): string;
   duration(seconds: number, width?: 'short' | 'long' | 'narrow'): string;
   timer(seconds: number): string; // "m:ss" under an hour, "h:mm:ss" from an hour (PLAN F1d)
   money(cents: number, currency: string, opts?: { sign?: Sign }): string;

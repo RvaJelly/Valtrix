@@ -1,0 +1,209 @@
+[
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "",
+    "before": "24 hours",
+    "after": "1 day",
+    "why": "A reminder a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit (unitText(1, 'day', 'long'), CLDR's duration-day pattern), where C4's unitText() had only hours and wrote “24 hours”. The counterpart of c4.json's entry; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-ask",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-ask",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-blocked",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-blocked",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-failed",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-failed",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-later",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-later",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-on",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-on",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-from",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-from",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-to",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-to",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-unavailable",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-unavailable",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-notifications",
+    "key": "",
+    "before": "\n2 hours\n24 hours\n",
+    "after": "\n2 hours\n1 day\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-notifications",
+    "key": "",
+    "before": "- button \"2 hours\"\n- button \"24 hours\"\n",
+    "after": "- button \"2 hours\"\n- button \"1 day\"\n",
+    "why": "Settings › Notifications' reminder chip for a day before says “1 day” again, as at Train 2's base: leadLabel() writes whole days with the format core's new day unit. The counterpart of c4.json's entry for this screen; both go at Train 2's merge step (pass 2).",
+    "kind": "change"
+  }
+]

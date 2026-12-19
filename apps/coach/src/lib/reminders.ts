@@ -38,9 +38,10 @@ const DAYS_AHEAD = 14;
 
 let lead = DEFAULT_REMINDER;
 
-// How long before: '10 min', '1 hour', '2 hours', '24 hours' (CLDR's unit patterns: short minutes, hours in full).
-// Other files' sentences take it as their {lead} text.
+// How long before: '10 min', '1 hour', '2 hours', '1 day' (CLDR's unit patterns: short minutes, hours and whole days
+// in full). Other files' sentences take it as their {lead} text.
 export function leadLabel(minutes: number) {
+  if (minutes >= 1440 && minutes % 1440 === 0) return unitText(minutes / 1440, 'day', 'long');
   if (minutes >= 60) return unitText(minutes / 60, 'hour', 'long');
   return unitText(minutes, 'minute');
 }

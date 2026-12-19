@@ -280,3 +280,20 @@ test('cldr.mjs refuses a language with neither CLDR data nor formatsFrom, or nei
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('cldr.mjs refuses an English pack without languageNames or without a name for an app language (O1, M2c)', async () => {
+  const { englishNamesProblem } = await import('../tools/cldr.mjs');
+  // The app languages cldr.mjs makes packs for (the pseudo-locales are not among them).
+  const codes = languages.map((l) => l.code);
+  const en = JSON.parse(fs.readFileSync(path.join(I18N, 'data', 'cldr', 'en.json'), 'utf8'));
+  assert.equal(englishNamesProblem(en, codes), null, 'the English pack names every app language');
+  for (const code of codes) assert.ok(en.languageNames[code].trim(), code);
+  const { languageNames, ...pruned } = en;
+  assert.ok(languageNames);
+  assert.match(englishNamesProblem(pruned, codes), /no languageNames/);
+  assert.match(englishNamesProblem({ ...en, languageNames: [] }, codes), /no languageNames/);
+  const { zu, ...short } = en.languageNames;
+  assert.ok(zu);
+  assert.match(englishNamesProblem({ ...en, languageNames: short }, codes), /no name for zu\./);
+  assert.match(englishNamesProblem({ ...en, languageNames: { ...en.languageNames, xh: ' ' } }, codes), /no name for xh\./);
+});

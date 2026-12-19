@@ -273,6 +273,22 @@ compare('units in three widths', (c, eq) => {
   }
 }, Intl.NumberFormat);
 
+// The day unit (M2c), and a unit with its sign (fmt().unit's sign option, formats.md 3.7): '+1.2 kg', '−3 days'.
+compare('units: days in three widths, and signed units', (c, eq) => {
+  if (!c.samePlural) return;
+  const { f, intlTag } = formattersFor(c);
+  for (const width of ['short', 'long', 'narrow']) {
+    const nf = new Intl.NumberFormat(intlTag, { style: 'unit', unit: 'day', unitDisplay: width });
+    for (const n of UNIT_VALUES) eq(`${n} day ${width}`, f.unit(n, 'day', width), nf.format(n));
+  }
+  for (const unit of ['kilogram', 'centimeter', 'day']) {
+    for (const sign of ['auto', 'always', 'exceptZero']) {
+      const nf = new Intl.NumberFormat(intlTag, { style: 'unit', unit, unitDisplay: 'short', signDisplay: sign });
+      for (const n of [-1.5, -21, 0, 2, 1234.5]) eq(`${n} ${unit} ${sign}`, f.unit(n, unit, 'short', { sign }), nf.format(n));
+    }
+  }
+}, Intl.NumberFormat);
+
 compare('durations: hours, minutes and seconds in the unit list', (c, eq) => {
   if (!c.samePlural) return;
   const { f, intlTag } = formattersFor(c);

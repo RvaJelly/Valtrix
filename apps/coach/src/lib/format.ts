@@ -157,15 +157,24 @@ export function duration(seconds: number, width: 'short' | 'long' | 'narrow' = '
   return fmt().duration(seconds, width);
 }
 
-// A number with its unit: unitText(4.5, 'gram') → '4.5 g', unitText(2, 'kilometer', 'long') → '2 kilometres'.
-// With `decimals`, rounded to at most that many decimals first, as formatNumber rounds.
+// A number with its unit: unitText(4.5, 'gram') → '4.5 g', unitText(2, 'kilometer', 'long') → '2 kilometres',
+// unitText(1, 'day', 'long') → '1 day'. With `decimals`, rounded to at most that many decimals first, as formatNumber
+// rounds. With `sign`, a change with its sign inside the unit's pattern (fmt().unit's sign option, formats.md 3.7), the
+// sign as signedNumber writes it: unitText(-1.8, 'kilogram', 'short', 1, 'always') → '−1.8 kg', and '+0 cm' for a
+// change too small to show with 'always'.
 export function unitText(
   value: number,
   unit: UnitId,
   width: 'short' | 'long' | 'narrow' = 'short',
   decimals?: number,
+  sign?: Exclude<Sign, 'auto'>,
 ): string {
-  return fmt().unit(decimals === undefined ? value : round(value, decimals), unit, width);
+  const f = fmt();
+  if (!sign) return f.unit(decimals === undefined ? value : round(value, decimals), unit, width);
+  const size = decimals === undefined ? Math.abs(value) : round(Math.abs(value), decimals);
+  const text = f.unit(value < 0 ? -size : size, unit, width, { sign });
+  // English keeps the real minus sign (U+2212) today's code writes by hand, as signedNumber does.
+  return englishNumbers() ? text.replace('-', '\u2212') : text;
 }
 
 // Items joined as the language joins them: 'Anna and Ben', 'Anna, Ben and Cara'; 'or' gives 'Anna or Ben'; 'unit'

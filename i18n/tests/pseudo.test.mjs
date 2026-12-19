@@ -91,6 +91,24 @@ test('ar-XB: plurals take Arabic\'s six categories, each the English branch pref
   assert.deepEqual([0, 1, 2, 3, 11, 100].map(show), ['nobody', '[one] 1 client', '[two] 2 clients', '[few] 3 clients', '[many] 11 clients', '[other] 100 clients']);
 });
 
+test('ar-XB: in a message with a max, a one-letter category and the branch held to max, as en-XA is', () => {
+  const visible = (x) => x.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+  const stat = c('{which, select, today {Today} other {{days, plural, one {# day} other {# days}}}}');
+  const msg = arXB(stat, { max: 12 });
+  const e = env('ar', true);
+  const show = (days) => visible(renderText(msg, { which: 'other', days }, e));
+  assert.deepEqual([0, 1, 2, 3, 11, 23, 100].map(show), ['[z] 0 days', '[o] 1 day', '[t] 2 days', '[f] 3 days', '[m] 11 days', '[m] 23 days', '[x] 100 days']);
+  assert.equal(visible(renderText(msg, { which: 'today', days: 0 }, e)), 'Today');
+  // Literal text (arguments left out) never over max, the marker included; a long branch is cut.
+  const long = arXB(c('Seen {n, plural, one {# time by one person} other {# times by everyone}}'), { max: 16 });
+  const shown = visible(renderText(long, { n: 7 }, e));
+  assert.ok(graphemes(shown.replace('7', '')) <= 16, shown);
+  assert.equal(shown, 'Seen [f] 7 times ');
+  // Without a max the full category name stays.
+  assert.equal(visible(renderText(arXB(stat), { which: 'other', days: 23 }, e)), '[many] 23 days');
+  assert.equal(visible(renderText(pseudo('ar-XB', stat, { max: 12 }), { which: 'other', days: 23 }, e)), '[m] 23 days');
+});
+
 test('pseudo() leaves messages that are never translated alone, and refuses other locales', () => {
   const msg = c('Use Voltrix in Zulu?');
   assert.equal(pseudo('en-XA', msg, { translate: false }), msg);

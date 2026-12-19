@@ -319,48 +319,90 @@ export async function loadLanguage(code: string): Promise<BundleData | null> {
 }
 
 // Another language's peek messages (§1.12): a few messages marked `peek`, so a card can ask a question in a language
-// the app is not in. Read once and kept.
+// the app is not in, and the WhatsApp invite can be written in the language its client reads. Their numbers, dates and
+// plurals are in that language too: each peek has the formatters of its own language, with the formats chosen on this
+// device and what the device says, as the app would show them in that language. t isolates arguments as the app's t
+// does; plain is t.plain's text that leaves the app (§1.7): no isolation marks, and LRM around left-to-right values in
+// a right-to-left language.
 export type Peek = {
   readonly locale: string;
   readonly dir: Dir;
   t<K extends Key>(key: K, ...args: ArgList<K>): string;
+  plain<K extends Key>(key: K, ...args: ArgList<K>): string;
 };
 
-const peeked = new Map<string, Promise<Peek | null>>();
+// A language's peek bundle and its format pack (null when it could not be read), read once and kept.
+type Peeked = { bundle: BundleData; pack: FormatPack | null };
+const peeked = new Map<string, Promise<Peeked | null>>();
+// The peeks made for one active language and its formats, by language code.
+const peeksMade = new WeakMap<Active, Map<string, Peek>>();
 
-function peekOf(i18n: I18n): Peek {
+// The format pack of a peeked language. A peek bundle holds messages only, so the pack comes from the language's own
+// full bundle, read for its pack alone (its messages are not kept); English's is in the JavaScript bundle and the
+// active language's is in memory. null when that bundle cannot be read.
+async function peekPack(code: string): Promise<FormatPack | null> {
+  if (code === 'en') return packOf(en);
+  if (code === active.i18n.locale) return active.pack;
+  const full = await loadLanguage(code);
+  return full ? packOf(full) : null;
+}
+
+async function readPeek(code: string): Promise<Peeked | null> {
+  if (code === 'en') return { bundle: en, pack: packOf(en) };
+  const asset = assets.peeks[code];
+  if (asset === undefined) return null;
+  const bundle = readBundle(await readAsset(asset), PEEK_HASH);
+  if (!bundle) return null;
+  return { bundle, pack: await peekPack(code) };
+}
+
+function peekOf(code: string, { bundle, pack }: Peeked): Peek {
+  // The active language's own formatters when the peek is in that language, or when its pack could not be read (as
+  // before peeks had their own); else the language's, made as make() makes the active language's.
+  const formatters =
+    code === active.i18n.locale || !pack
+      ? active.formatters
+      : createFormatters(pack, regions, resolvePrefs(code, active.formats, active.device, pack as Record<string, unknown>, regions), text);
+  const i18n = createI18n({
+    locale: code,
+    dir: bundle.dir ?? dirOf(code),
+    bundle,
+    plural: pluralCategory,
+    formatters,
+    keyMap: code === 'en' ? undefined : active.keyMap,
+  });
   return {
     locale: i18n.locale,
     dir: i18n.dir,
     t: (key, ...args) => i18n.t(key, args[0] as Values | undefined),
+    plain: (key, ...args) => i18n.plain(key, args[0] as Values | undefined),
   };
 }
 
 export function peek(code: string): Promise<Peek | null> {
-  const kept = peeked.get(code);
-  if (kept) return kept;
-  const task = (async (): Promise<Peek | null> => {
-    if (code === 'en') {
-      return peekOf(createI18n({ locale: 'en', bundle: en, plural: pluralCategory, formatters: active.formatters }));
+  let task = peeked.get(code);
+  if (!task) {
+    task = readPeek(code).catch(() => null);
+    peeked.set(code, task);
+    const kept = task;
+    kept.then((p) => {
+      if (!p && peeked.get(code) === kept) peeked.delete(code);
+    });
+  }
+  return task.then((data) => {
+    if (!data) return null;
+    // Made once for the active language and its formats: a change of either makes the next peek anew.
+    const at = active;
+    let made = peeksMade.get(at);
+    if (!made) {
+      made = new Map();
+      peeksMade.set(at, made);
     }
-    const asset = assets.peeks[code];
-    if (asset === undefined) return null;
-    const bundle = readBundle(await readAsset(asset), PEEK_HASH);
-    if (!bundle) return null;
-    return peekOf(
-      createI18n({
-        locale: code,
-        dir: bundle.dir,
-        bundle,
-        plural: pluralCategory,
-        formatters: active.formatters,
-        keyMap: active.keyMap,
-      }),
-    );
-  })().catch(() => null);
-  peeked.set(code, task);
-  task.then((p) => {
-    if (!p) peeked.delete(code);
+    let p = made.get(code);
+    if (!p) {
+      p = peekOf(code, data);
+      made.set(code, p);
+    }
+    return p;
   });
-  return task;
 }

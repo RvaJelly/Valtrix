@@ -153,8 +153,10 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
     return apply(pattern('end'), out, items[items.length - 1]);
   };
 
-  const unitText = (n: number, unit: UnitId, width: 'short' | 'long' | 'narrow' = 'short') => {
-    const shown = show(n);
+  // The number goes into CLDR's unit pattern as number() writes it, with its sign as `sign` asks (a signed change with
+  // its unit, '+1.2 kg', formats.md 3.7); the plural form follows the number as shown.
+  const unitText = (n: number, unit: UnitId, width: 'short' | 'long' | 'narrow' = 'short', sign: Sign = 'auto') => {
+    const shown = show(n, 'decimal', { sign });
     const pattern = view.text(`units.${unit}.${width}.${plural(shown.operand)}`) ?? `{0} ${unit}`;
     return fillNumber(pattern, shown.text);
   };
@@ -242,8 +244,8 @@ function create(pack: FormatPack, regions: unknown, prefs: FormatPrefs, text: Te
       if (context === 'start' || (context === 'standalone' && view.read('transforms.relative') === 1)) return upperFirst(out, base);
       return out;
     },
-    unit(n, unit, width = 'short') {
-      return unitText(n, unit, width);
+    unit(n, unit, width = 'short', opts) {
+      return unitText(n, unit, width, opts?.sign ?? 'auto');
     },
     duration(seconds, width = 'short') {
       const total = Number.isFinite(seconds) ? Math.max(0, Math.round(seconds)) : 0;

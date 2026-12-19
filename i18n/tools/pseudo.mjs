@@ -12,7 +12,8 @@
 // ar-XB: direction rtl. Each message starts with RLM; only its literal text parts are wrapped in RLO ... PDF, so they
 // read reversed; everything the formatters write (numbers, dates, times, relative times, the plural #) is wrapped in
 // LRI ... PDI; arguments are isolated by the renderer (DESIGN 1.7). Plurals get Arabic's six categories, each branch
-// the English one prefixed with its category ("[few] 3 clients").
+// the English one prefixed with its category ("[few] 3 clients"); in a message with a `max`, a one-letter marker
+// ("[f] 3 clients") and the branch cut so the literal text stays within max, as en-XA's.
 
 const MIN = [22, 18, 0];
 const have = process.versions.node.split('.').map(Number);
@@ -104,7 +105,43 @@ export function enXA(compiled, entry = {}) {
   return merge(['[', ...mapStrings(compiled, accent), filler(Math.max(0, target - natural)) + ']']);
 }
 
-function arParts(parts) {
+// Each plural branch of ar-XB is marked with its Arabic category: "[many] " in full, or, in a message with a `max`
+// (a fixed-width place), one letter, "[m] ", with the branch's text cut so the message's literal text stays within
+// max, as en-XA's does: z zero, o one, t two, f few, m many, x other.
+const CATEGORY_LETTER = { zero: 'z', one: 'o', two: 't', few: 'f', many: 'm', other: 'x' };
+const LETTER_MARK = 4; // "[m] "
+
+// At most n graphemes of literal text: strings cut at a grapheme boundary, each branch of a plural or select to what
+// is left, tag contents; arguments kept.
+function clipParts(parts, n) {
+  const out = [];
+  let left = Math.max(0, n);
+  for (const p of parts) {
+    if (typeof p === 'string') {
+      const kept = graphemes(p) > left ? text().clip(p, left) : p;
+      left -= graphemes(kept);
+      out.push(kept);
+    } else if (p[0] === 4 || p[0] === 5) {
+      const cases = {};
+      for (const k of Object.keys(p[2])) cases[k] = clipParts(p[2][k], left);
+      const q = p.slice();
+      q[2] = cases;
+      left -= Math.max(0, ...Object.values(cases).map(literalLength));
+      out.push(q);
+    } else if (p[0] === 6) {
+      const inner = clipParts(p[2], left);
+      left -= literalLength(inner);
+      out.push([6, p[1], inner]);
+    } else out.push(p);
+  }
+  return out;
+}
+
+// budget: the most literal text `parts` may show (the message's max less what stands around them), or null.
+function arParts(parts, budget = null) {
+  // What the other parts at this level show, with the markers of their plurals.
+  const restOf = (p) =>
+    literalLength(parts) - literalLength([p]) + LETTER_MARK * parts.filter((x) => x !== p && Array.isArray(x) && x[0] === 4).length;
   const out = [];
   for (const p of parts) {
     if (typeof p === 'string') {
@@ -112,21 +149,28 @@ function arParts(parts) {
     } else if (p[0] === 1 || p[0] === 2 || p[0] === 3 || p[0] === 7) {
       out.push(LRI, p, PDI);
     } else if (p[0] === 4) {
+      const inside = budget === null ? null : budget - restOf(p);
       const cases = {};
-      for (const k of Object.keys(p[2])) if (k.startsWith('=')) cases[k] = merge(arParts(p[2][k]));
+      for (const k of Object.keys(p[2])) if (k.startsWith('=')) cases[k] = merge(arParts(p[2][k], inside));
       for (const cat of ARABIC_CATEGORIES) {
         const src = cat === 'one' && p[2].one ? p[2].one : p[2].other;
-        cases[cat] = merge([`[${cat}] `, ...arParts(src)]);
+        if (inside === null) cases[cat] = merge([`[${cat}] `, ...arParts(src)]);
+        else {
+          const room = inside - LETTER_MARK;
+          const branch = literalLength(src) > room ? clipParts(src, room) : src;
+          cases[cat] = merge([`[${CATEGORY_LETTER[cat]}] `, ...arParts(branch, room)]);
+        }
       }
       const q = p.slice();
       q[2] = cases;
       out.push(q);
     } else if (p[0] === 5) {
+      const inside = budget === null ? null : budget - restOf(p);
       const cases = {};
-      for (const k of Object.keys(p[2])) cases[k] = merge(arParts(p[2][k]));
+      for (const k of Object.keys(p[2])) cases[k] = merge(arParts(p[2][k], inside));
       out.push([5, p[1], cases]);
     } else if (p[0] === 6) {
-      out.push([6, p[1], merge(arParts(p[2]))]);
+      out.push([6, p[1], merge(arParts(p[2], budget === null ? null : budget - restOf(p)))]);
     } else {
       out.push(p);
     }
@@ -134,15 +178,16 @@ function arParts(parts) {
   return out;
 }
 
-export function arXB(compiled) {
+// entry: the English catalogue entry ({ max }).
+export function arXB(compiled, entry = {}) {
   if (typeof compiled === 'string') return compiled === '' ? RLM : RLM + RLO + compiled + PDF;
-  return merge([RLM, ...arParts(compiled)]);
+  return merge([RLM, ...arParts(compiled, entry.max ? entry.max : null)]);
 }
 
 export function pseudo(locale, compiled, entry = {}) {
   if (entry.translate === false) return compiled;
   if (locale === 'en-XA') return enXA(compiled, entry);
-  if (locale === 'ar-XB') return arXB(compiled);
+  if (locale === 'ar-XB') return arXB(compiled, entry);
   throw new Error(`not a pseudo-locale: ${locale}`);
 }
 

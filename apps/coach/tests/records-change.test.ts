@@ -1,7 +1,7 @@
 /// <reference types="node" />
-// lib/progress.ts signedUnit (PLAN C3): a change with its sign and its unit from CLDR's unit pattern (DESIGN 4.4), the
-// argument of the body weight change line and of a measurement row's change column. English keeps the real minus
-// sign (U+2212) the app wrote by hand, and CLDR's no-break space before the unit.
+// lib/progress.ts signedUnit (PLAN C3, M2c): a change with its sign and its unit from CLDR's unit pattern (DESIGN 4.4),
+// fmt().unit with its sign option, the argument of the body weight change line and of a measurement row's change
+// column. English keeps the real minus sign (U+2212) the app wrote by hand, and CLDR's no-break space before the unit.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -14,6 +14,7 @@ process.env.EXPO_PUBLIC_SUPABASE_URL ??= 'http://127.0.0.1:54321';
 process.env.EXPO_PUBLIC_SUPABASE_KEY ??= 'test';
 const { signedUnit } = await import('@/lib/progress');
 const { signedNumber, unitText } = await import('@/lib/format');
+const { fmt } = await import('@/i18n/runtime');
 
 activate('en', en, { formats: { ...KEPT }, device: { region: null, hourCycle: null, firstDay: null } });
 
@@ -37,8 +38,8 @@ test('a change too small to show keeps a sign, as signedNumber gives it: the sig
   assert.equal(signedUnit(-0.004, 'centimeter', 2), '+0 cm');
 });
 
-// signedUnit replaces fmt().number(size) inside unitText(size); if the two ever wrote the number differently the
-// replace would match nothing and the sign would silently go. In other format locales the sign must be there.
+// In other format locales the sign is there, as signedNumber writes it, inside the unit's own pattern: what fmt().unit
+// gives with the sign option, with no text taken apart.
 const LOCALES: { lang: string; region: string; digits: string | null }[] = [
   { lang: 'en', region: 'US', digits: null },
   { lang: 'de', region: 'DE', digits: null },
@@ -71,6 +72,7 @@ for (const l of LOCALES) {
         const size = Math.round(Math.abs(value) * 10 ** decimals) / 10 ** decimals;
         assert.notEqual(signed, unitText(size, unit), `${value} ${unit}`);
         assert.ok(signed.includes(signedNumber(value, decimals, 'always')), `${signed} has ${signedNumber(value, decimals, 'always')}`);
+        if (l.lang !== 'en') assert.equal(signed, fmt().unit(value < 0 ? -size : size, unit, 'short', { sign: 'always' }));
       }
     } finally {
       activate('en', en, { formats: { ...KEPT }, device: { region: null, hourCycle: null, firstDay: null } });

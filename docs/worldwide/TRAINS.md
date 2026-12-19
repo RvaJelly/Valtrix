@@ -1193,6 +1193,28 @@ for Train 2 allowed. The minor findings are below: kept, sent to M2a, M2b or M2c
   130 KB, cached, and only when a peek is asked for (the invite sheet's message language, Home's language offer card,
   which now waits for it). The lasting fix is in Follow-ups: a per-language format-pack asset beside the peek bundle,
   or a `formats` opt-in to `peek()` used only by the invite sheet, so the offer card reads the peek bundle alone again.
+- The regeneration is 7c2ad47 (the english-changes records below) and the commit that adds this bullet ("Merge step: regenerate (Train 2)"):
+  - `english --train --workers 2` on e1cbeb9 (coach 2,376 screens, client 807; 1 h 06 min): 1,509 same, 1,631 new
+    (the states Train 2 added or renamed, both apps' `announcements-home-*` among them) and 45 DIFF, all 15 states at
+    three widths whose english-changes records had gone stale, none a change in the apps. `settings-booking`,
+    `formats-zone-search` and `formats-zone-sheet`: `c6.json`'s six stepper entries (`stepper.less`/`.more` with
+    isolates) were superseded by C4's `HoldStepper` message, which quotes `{@coach.booking.hold.title}` and carries
+    no isolate; the six entries go (c6: 516 → 510). `settings-notifications` and the ten `notify-settings*` states:
+    `c7.json`'s eleven `coach.settings.reminder.onWeb` entries ("A notification 30 min before") now give the after
+    the app renders (isolates around "30 min", a no-break space inside), each preceded by an entry in the
+    accessibility tree's form with a plain space, since the tree writes U+00A0 as a space and `applied()` replaces
+    in order (c7: 118 → 129). `notify-home`: `c4.json`'s entry whose three-line before no longer matched once
+    `c2.json`'s Up-next entry had applied is trimmed to its one changed line, the isolated name. All 15 states
+    re-checked with `english --train --screens`: pass.
+  - `english --write --workers 2` on the same tree: 1,061 snapshot files, one per state of this checkout, each with
+    its 360, 390 and 1280 px recordings (coach 792, client 269): 543 new (coach 532, client 11) and 66 changed
+    (coach 63, client 3, each a word change the english-changes records name); no screen timed out, and no file was
+    left for a state that no longer exists. 1 h 05 min.
+  - `raises.mjs --write` changed nothing (`error-map.json`, `server.json`; `--check-map` reads 454 lookups),
+    `build.mjs --site --store --native` changed nothing, `check.mjs --twins` lists 153 files with none differing,
+    and `literals.mjs --write` is pass 2's baseline (above).
+  - The conductor's remaining English diff shards all passed with no words changed: M2b 8/8 (394 same); M2c 3/8 to
+    8/8 (393 or 394 same each, no DIFF; shards 1/8 and 2/8 above). The M2b and M2c verdicts stand.
 
 ### Sent to M2a, M2b and M2c
 

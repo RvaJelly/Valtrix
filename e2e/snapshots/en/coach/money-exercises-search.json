@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Exercise library\n\n\n\nAll\nChest\nBack\nShoulders\nArms\nLegs\nGlutes\nCore\nFull body\nCardio\n\nGoblet squat\nLegs · Dumbbell",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Exercise library\" [level=1]\n- button \"New exercise\": \n- text: \n- textbox \"Search exercises\": squat\n- button \"Clear search\": \n- button \"All\"\n- button \"Chest\"\n- button \"Back\"\n- button \"Shoulders\"\n- button \"Arms\"\n- button \"Legs\"\n- button \"Glutes\"\n- button \"Core\"\n- button \"Full body\"\n- button \"Cardio\"\n- text:  Goblet squat Legs · Dumbbell"
+  },
+  "390": {
+    "text": "Exercise library\n\n\n\nAll\nChest\nBack\nShoulders\nArms\nLegs\nGlutes\nCore\nFull body\nCardio\n\nGoblet squat\nLegs · Dumbbell",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Exercise library\" [level=1]\n- button \"New exercise\": \n- text: \n- textbox \"Search exercises\": squat\n- button \"Clear search\": \n- button \"All\"\n- button \"Chest\"\n- button \"Back\"\n- button \"Shoulders\"\n- button \"Arms\"\n- button \"Legs\"\n- button \"Glutes\"\n- button \"Core\"\n- button \"Full body\"\n- button \"Cardio\"\n- text:  Goblet squat Legs · Dumbbell"
+  },
+  "1280": {
+    "text": "Exercise library\n\n\n\nAll\nChest\nBack\nShoulders\nArms\nLegs\nGlutes\nCore\nFull body\nCardio\n\nGoblet squat\nLegs · Dumbbell",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Exercise library\" [level=1]\n- button \"New exercise\": \n- text: \n- textbox \"Search exercises\": squat\n- button \"Clear search\": \n- button \"All\"\n- button \"Chest\"\n- button \"Back\"\n- button \"Shoulders\"\n- button \"Arms\"\n- button \"Legs\"\n- button \"Glutes\"\n- button \"Core\"\n- button \"Full body\"\n- button \"Cardio\"\n- text:  Goblet squat Legs · Dumbbell"
+  }
+}

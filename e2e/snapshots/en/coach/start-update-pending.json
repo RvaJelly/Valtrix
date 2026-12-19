@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "ALMOST READY\nThis version of Voltrix Coach is waiting for an update on our side. Your clients, sessions and plans are safe, and nothing is lost.\nTry again\nSign out",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"Almost ready\" [level=1]\n- text: This version of Voltrix Coach is waiting for an update on our side. Your clients, sessions and plans are safe, and nothing is lost.\n- button \"Try again\"\n- button \"Sign out\""
+  },
+  "390": {
+    "text": "ALMOST READY\nThis version of Voltrix Coach is waiting for an update on our side. Your clients, sessions and plans are safe, and nothing is lost.\nTry again\nSign out",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"Almost ready\" [level=1]\n- text: This version of Voltrix Coach is waiting for an update on our side. Your clients, sessions and plans are safe, and nothing is lost.\n- button \"Try again\"\n- button \"Sign out\""
+  },
+  "1280": {
+    "text": "ALMOST READY\nThis version of Voltrix Coach is waiting for an update on our side. Your clients, sessions and plans are safe, and nothing is lost.\nTry again\nSign out",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- heading \"Almost ready\" [level=1]\n- text: This version of Voltrix Coach is waiting for an update on our side. Your clients, sessions and plans are safe, and nothing is lost.\n- button \"Try again\"\n- button \"Sign out\""
+  }
+}

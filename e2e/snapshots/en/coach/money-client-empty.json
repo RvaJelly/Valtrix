@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Money\nPIETER BOTHA\n\nNothing to track yet\nSessions marked done and packs you sell show here.\nSell a pack\nVoltrix doesn’t take payments. This is your own record of what ⁨Pieter⁩ has paid.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000104\n- heading \"Money\" [level=1]\n- text: Pieter Botha  Nothing to track yet Sessions marked done and packs you sell show here.\n- button \"Sell a pack\"\n- text: Voltrix doesn’t take payments. This is your own record of what ⁨Pieter⁩ has paid."
+  },
+  "390": {
+    "text": "Money\nPIETER BOTHA\n\nNothing to track yet\nSessions marked done and packs you sell show here.\nSell a pack\nVoltrix doesn’t take payments. This is your own record of what ⁨Pieter⁩ has paid.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000104\n- heading \"Money\" [level=1]\n- text: Pieter Botha  Nothing to track yet Sessions marked done and packs you sell show here.\n- button \"Sell a pack\"\n- text: Voltrix doesn’t take payments. This is your own record of what ⁨Pieter⁩ has paid."
+  },
+  "1280": {
+    "text": "Money\nPIETER BOTHA\n\nNothing to track yet\nSessions marked done and packs you sell show here.\nSell a pack\nVoltrix doesn’t take payments. This is your own record of what ⁨Pieter⁩ has paid.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000104\n- heading \"Money\" [level=1]\n- text: Pieter Botha  Nothing to track yet Sessions marked done and packs you sell show here.\n- button \"Sell a pack\"\n- text: Voltrix doesn’t take payments. This is your own record of what ⁨Pieter⁩ has paid."
+  }
+}

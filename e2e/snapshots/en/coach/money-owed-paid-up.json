@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Who owes you\n\nEveryone’s paid up\nSessions done and packs that aren’t marked paid show here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Who owes you\" [level=1]\n- text:  Everyone’s paid up Sessions done and packs that aren’t marked paid show here."
+  },
+  "390": {
+    "text": "Who owes you\n\nEveryone’s paid up\nSessions done and packs that aren’t marked paid show here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Who owes you\" [level=1]\n- text:  Everyone’s paid up Sessions done and packs that aren’t marked paid show here."
+  },
+  "1280": {
+    "text": "Who owes you\n\nEveryone’s paid up\nSessions done and packs that aren’t marked paid show here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Who owes you\" [level=1]\n- text:  Everyone’s paid up Sessions done and packs that aren’t marked paid show here."
+  }
+}

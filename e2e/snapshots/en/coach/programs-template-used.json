@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Edit\n\nPROGRAM · 4 WEEKS\nFOUNDATIONS\n\nNo workouts in this program yet\nAdd a workout and pick its days and weeks.\nAdd a workout\nGive to a client\nAdd a workout to give this program.\nAdded to your programs. Make it your own.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=foundations\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for ⁨Foundations⁩\": \n- text: Program · 4 weeks\n- heading \"Foundations\" [level=1]\n- text:  No workouts in this program yet Add a workout and pick its days and weeks.\n- button \"Add a workout\"\n- button \"Give to a client\" [disabled]\n- text: Add a workout to give this program. Added to your programs. Make it your own."
+  },
+  "390": {
+    "text": "Edit\n\nPROGRAM · 4 WEEKS\nFOUNDATIONS\n\nNo workouts in this program yet\nAdd a workout and pick its days and weeks.\nAdd a workout\nGive to a client\nAdd a workout to give this program.\nAdded to your programs. Make it your own.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=foundations\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for ⁨Foundations⁩\": \n- text: Program · 4 weeks\n- heading \"Foundations\" [level=1]\n- text:  No workouts in this program yet Add a workout and pick its days and weeks.\n- button \"Add a workout\"\n- button \"Give to a client\" [disabled]\n- text: Add a workout to give this program. Added to your programs. Make it your own."
+  },
+  "1280": {
+    "text": "Edit\n\nPROGRAM · 4 WEEKS\nFOUNDATIONS\n\nNo workouts in this program yet\nAdd a workout and pick its days and weeks.\nAdd a workout\nGive to a client\nAdd a workout to give this program.\nAdded to your programs. Make it your own.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=foundations\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for ⁨Foundations⁩\": \n- text: Program · 4 weeks\n- heading \"Foundations\" [level=1]\n- text:  No workouts in this program yet Add a workout and pick its days and weeks.\n- button \"Add a workout\"\n- button \"Give to a client\" [disabled]\n- text: Add a workout to give this program. Added to your programs. Make it your own."
+  }
+}

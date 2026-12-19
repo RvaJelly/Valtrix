@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nThe template couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=foundations\n- heading [level=1]\n- alert:\n  - text:  The template couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "\nThe template couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=foundations\n- heading [level=1]\n- alert:\n  - text:  The template couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "\nThe template couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=foundations\n- heading [level=1]\n- alert:\n  - text:  The template couldn’t be loaded.\n  - button \"Try again\""
+  }
+}

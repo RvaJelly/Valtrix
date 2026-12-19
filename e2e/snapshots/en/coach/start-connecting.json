@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nWAITING FOR A CONNECTION\nYou’re still signed in, and nothing is lost. Your account opens as soon as Voltrix Coach can reach the internet.\nTry again\nSign out",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- text: \n- heading \"Waiting for a connection\" [level=1]\n- text: You’re still signed in, and nothing is lost. Your account opens as soon as Voltrix Coach can reach the internet.\n- button \"Try again\"\n- button \"Sign out\""
+  },
+  "390": {
+    "text": "\nWAITING FOR A CONNECTION\nYou’re still signed in, and nothing is lost. Your account opens as soon as Voltrix Coach can reach the internet.\nTry again\nSign out",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- text: \n- heading \"Waiting for a connection\" [level=1]\n- text: You’re still signed in, and nothing is lost. Your account opens as soon as Voltrix Coach can reach the internet.\n- button \"Try again\"\n- button \"Sign out\""
+  },
+  "1280": {
+    "text": "\nWAITING FOR A CONNECTION\nYou’re still signed in, and nothing is lost. Your account opens as soon as Voltrix Coach can reach the internet.\nTry again\nSign out",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- text: \n- heading \"Waiting for a connection\" [level=1]\n- text: You’re still signed in, and nothing is lost. Your account opens as soon as Voltrix Coach can reach the internet.\n- button \"Try again\"\n- button \"Sign out\""
+  }
+}

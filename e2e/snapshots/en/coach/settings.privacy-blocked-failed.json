@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Privacy\nCLIENTS SEE\nYour profile, how far away you are, and when you’re free or booked (never who you’re with).\nBLOCKED PEOPLE\n\nYour blocked list couldn’t be loaded.\nTry again\n\nPrivacy Policy\nHow Voltrix uses your information\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Privacy\" [level=1]\n- heading \"Clients see\" [level=1]\n- text: Your profile, how far away you are, and when you’re free or booked (never who you’re with).\n- heading \"Blocked people\" [level=1]\n- alert:\n  - text:  Your blocked list couldn’t be loaded.\n  - button \"Try again\"\n- button \" Privacy Policy How Voltrix uses your information \""
+  },
+  "390": {
+    "text": "Privacy\nCLIENTS SEE\nYour profile, how far away you are, and when you’re free or booked (never who you’re with).\nBLOCKED PEOPLE\n\nYour blocked list couldn’t be loaded.\nTry again\n\nPrivacy Policy\nHow Voltrix uses your information\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Privacy\" [level=1]\n- heading \"Clients see\" [level=1]\n- text: Your profile, how far away you are, and when you’re free or booked (never who you’re with).\n- heading \"Blocked people\" [level=1]\n- alert:\n  - text:  Your blocked list couldn’t be loaded.\n  - button \"Try again\"\n- button \" Privacy Policy How Voltrix uses your information \""
+  },
+  "1280": {
+    "text": "Privacy\nCLIENTS SEE\nYour profile, how far away you are, and when you’re free or booked (never who you’re with).\nBLOCKED PEOPLE\n\nYour blocked list couldn’t be loaded.\nTry again\n\nPrivacy Policy\nHow Voltrix uses your information\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Privacy\" [level=1]\n- heading \"Clients see\" [level=1]\n- text: Your profile, how far away you are, and when you’re free or booked (never who you’re with).\n- heading \"Blocked people\" [level=1]\n- alert:\n  - text:  Your blocked list couldn’t be loaded.\n  - button \"Try again\"\n- button \" Privacy Policy How Voltrix uses your information \""
+  }
+}

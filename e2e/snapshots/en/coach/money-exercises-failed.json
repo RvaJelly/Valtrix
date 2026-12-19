@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Exercise library\n\n\nAll\nChest\nBack\nShoulders\nArms\nLegs\nGlutes\nCore\nFull body\nCardio\n\nCouldn’t reach Voltrix. Check your connection and try again.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Exercise library\" [level=1]\n- button \"New exercise\": \n- text: \n- textbox \"Search exercises\"\n- button \"All\"\n- button \"Chest\"\n- button \"Back\"\n- button \"Shoulders\"\n- button \"Arms\"\n- button \"Legs\"\n- button \"Glutes\"\n- button \"Core\"\n- button \"Full body\"\n- button \"Cardio\"\n- alert:\n  - text:  Couldn’t reach Voltrix. Check your connection and try again.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Exercise library\n\n\nAll\nChest\nBack\nShoulders\nArms\nLegs\nGlutes\nCore\nFull body\nCardio\n\nCouldn’t reach Voltrix. Check your connection and try again.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Exercise library\" [level=1]\n- button \"New exercise\": \n- text: \n- textbox \"Search exercises\"\n- button \"All\"\n- button \"Chest\"\n- button \"Back\"\n- button \"Shoulders\"\n- button \"Arms\"\n- button \"Legs\"\n- button \"Glutes\"\n- button \"Core\"\n- button \"Full body\"\n- button \"Cardio\"\n- alert:\n  - text:  Couldn’t reach Voltrix. Check your connection and try again.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Exercise library\n\n\nAll\nChest\nBack\nShoulders\nArms\nLegs\nGlutes\nCore\nFull body\nCardio\n\nCouldn’t reach Voltrix. Check your connection and try again.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Exercise library\" [level=1]\n- button \"New exercise\": \n- text: \n- textbox \"Search exercises\"\n- button \"All\"\n- button \"Chest\"\n- button \"Back\"\n- button \"Shoulders\"\n- button \"Arms\"\n- button \"Legs\"\n- button \"Glutes\"\n- button \"Core\"\n- button \"Full body\"\n- button \"Cardio\"\n- alert:\n  - text:  Couldn’t reach Voltrix. Check your connection and try again.\n  - button \"Try again\""
+  }
+}

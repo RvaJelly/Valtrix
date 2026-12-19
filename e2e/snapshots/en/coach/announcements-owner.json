@@ -1,0 +1,32 @@
+{
+  "360": {
+    "text": "Announcements\n\nNew message\nSHOWING NOW\nMaintenance on Sunday night\nVoltrix Coach · Until Mon 23 Nov\nLive\nStop\nMaintenance on Sunday night\nVoltrix · Until Mon 23 Nov\nLive\nStop\nNew: group sessions\nVoltrix Coach · Until Tue 1 Dec\nLive\nStop\nNew: log food by barcode\nVoltrix · Until Tue 1 Dec\nLive\nStop\nCOMING UP\nUpdate the app before 1 December\nBoth apps · From Fri 20 Nov, 09:00\nScheduled\nENDED\nTry the new progress photos\nVoltrix · Ended Sun 8 Nov\nEnded\nVoltrix is back\nBoth apps · Ended Mon 9 Nov\nEnded",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Open the Owner centre\n\nOnly you can do this."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /owner\n- heading \"Announcements\" [level=1]\n- button \" New message\"\n- heading \"Showing now\" [level=1]\n- button \"Maintenance on Sunday night Voltrix Coach · Until Mon 23 Nov Live Stop\":\n  - text: Maintenance on Sunday night Voltrix Coach · Until Mon 23 Nov Live\n  - button \"Stop\"\n- button \"Maintenance on Sunday night Voltrix · Until Mon 23 Nov Live Stop\":\n  - text: Maintenance on Sunday night Voltrix · Until Mon 23 Nov Live\n  - button \"Stop\"\n- 'button \"New: group sessions Voltrix Coach · Until Tue 1 Dec Live Stop\"':\n  - text: \"New: group sessions Voltrix Coach · Until Tue 1 Dec Live\"\n  - button \"Stop\"\n- 'button \"New: log food by barcode Voltrix · Until Tue 1 Dec Live Stop\"':\n  - text: \"New: log food by barcode Voltrix · Until Tue 1 Dec Live\"\n  - button \"Stop\"\n- heading \"Coming up\" [level=1]\n- button \"Update the app before 1 December Both apps · From Fri 20 Nov, 09:00 Scheduled\"\n- heading \"Ended\" [level=1]\n- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended"
+  },
+  "390": {
+    "text": "Announcements\n\nNew message\nSHOWING NOW\nMaintenance on Sunday night\nVoltrix Coach · Until Mon 23 Nov\nLive\nStop\nMaintenance on Sunday night\nVoltrix · Until Mon 23 Nov\nLive\nStop\nNew: group sessions\nVoltrix Coach · Until Tue 1 Dec\nLive\nStop\nNew: log food by barcode\nVoltrix · Until Tue 1 Dec\nLive\nStop\nCOMING UP\nUpdate the app before 1 December\nBoth apps · From Fri 20 Nov, 09:00\nScheduled\nENDED\nTry the new progress photos\nVoltrix · Ended Sun 8 Nov\nEnded\nVoltrix is back\nBoth apps · Ended Mon 9 Nov\nEnded",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Open the Owner centre\n\nOnly you can do this."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /owner\n- heading \"Announcements\" [level=1]\n- button \" New message\"\n- heading \"Showing now\" [level=1]\n- button \"Maintenance on Sunday night Voltrix Coach · Until Mon 23 Nov Live Stop\":\n  - text: Maintenance on Sunday night Voltrix Coach · Until Mon 23 Nov Live\n  - button \"Stop\"\n- button \"Maintenance on Sunday night Voltrix · Until Mon 23 Nov Live Stop\":\n  - text: Maintenance on Sunday night Voltrix · Until Mon 23 Nov Live\n  - button \"Stop\"\n- 'button \"New: group sessions Voltrix Coach · Until Tue 1 Dec Live Stop\"':\n  - text: \"New: group sessions Voltrix Coach · Until Tue 1 Dec Live\"\n  - button \"Stop\"\n- 'button \"New: log food by barcode Voltrix · Until Tue 1 Dec Live Stop\"':\n  - text: \"New: log food by barcode Voltrix · Until Tue 1 Dec Live\"\n  - button \"Stop\"\n- heading \"Coming up\" [level=1]\n- button \"Update the app before 1 December Both apps · From Fri 20 Nov, 09:00 Scheduled\"\n- heading \"Ended\" [level=1]\n- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended"
+  },
+  "1280": {
+    "text": "Announcements\n\nNew message\nSHOWING NOW\nMaintenance on Sunday night\nVoltrix Coach · Until Mon 23 Nov\nLive\nStop\nMaintenance on Sunday night\nVoltrix · Until Mon 23 Nov\nLive\nStop\nNew: group sessions\nVoltrix Coach · Until Tue 1 Dec\nLive\nStop\nNew: log food by barcode\nVoltrix · Until Tue 1 Dec\nLive\nStop\nCOMING UP\nUpdate the app before 1 December\nBoth apps · From Fri 20 Nov, 09:00\nScheduled\nENDED\nTry the new progress photos\nVoltrix · Ended Sun 8 Nov\nEnded\nVoltrix is back\nBoth apps · Ended Mon 9 Nov\nEnded",
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Open the Owner centre\n\nOnly you can do this."
+      }
+    ],
+    "aria": "- link \"Go back\":\n  - /url: /owner\n- heading \"Announcements\" [level=1]\n- button \" New message\"\n- heading \"Showing now\" [level=1]\n- button \"Maintenance on Sunday night Voltrix Coach · Until Mon 23 Nov Live Stop\":\n  - text: Maintenance on Sunday night Voltrix Coach · Until Mon 23 Nov Live\n  - button \"Stop\"\n- button \"Maintenance on Sunday night Voltrix · Until Mon 23 Nov Live Stop\":\n  - text: Maintenance on Sunday night Voltrix · Until Mon 23 Nov Live\n  - button \"Stop\"\n- 'button \"New: group sessions Voltrix Coach · Until Tue 1 Dec Live Stop\"':\n  - text: \"New: group sessions Voltrix Coach · Until Tue 1 Dec Live\"\n  - button \"Stop\"\n- 'button \"New: log food by barcode Voltrix · Until Tue 1 Dec Live Stop\"':\n  - text: \"New: log food by barcode Voltrix · Until Tue 1 Dec Live\"\n  - button \"Stop\"\n- heading \"Coming up\" [level=1]\n- button \"Update the app before 1 December Both apps · From Fri 20 Nov, 09:00 Scheduled\"\n- heading \"Ended\" [level=1]\n- text: Try the new progress photos Voltrix · Ended Sun 8 Nov Ended Voltrix is back Both apps · Ended Mon 9 Nov Ended"
+  }
+}

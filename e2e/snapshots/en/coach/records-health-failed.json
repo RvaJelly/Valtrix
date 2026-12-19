@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Health form\n\n\nThe health form couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-000000000101\n- heading \"Health form\" [level=1]\n- alert:\n  - text:  The health form couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Health form\n\n\nThe health form couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-000000000101\n- heading \"Health form\" [level=1]\n- alert:\n  - text:  The health form couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Health form\n\n\nThe health form couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-000000000101\n- heading \"Health form\" [level=1]\n- alert:\n  - text:  The health form couldn’t be loaded.\n  - button \"Try again\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Edit\nTODAY\nليلى حسن\n⁨06:00–06:45⁩  ⁨45 min⁩\n\nVideo call\n\nMessage\n\nBook again\nSTATUS\nBooked\nDone\nNo-show\nCancelled\n\nليلى حسن\nClient\n\n\nPrice\nR450\n\n\nPayment\nNot paid\nMark paid\n\nDelete session",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000101\n- heading [level=1]\n- button \"Edit session\": Edit\n- text: Today\n- heading \"ليلى حسن\" [level=1]\n- text: ⁨06:00–06:45⁩ ⁨45 min⁩  Video call\n- button \"Message ⁨ليلى حسن⁩\":  Message\n- button \"Book ⁨ليلى حسن⁩ again next Monday\":  Book again\n- heading \"Status\" [level=1]\n- tablist:\n  - tab \"Booked\" [selected]\n  - tab \"Done\"\n  - 'tab \"No-show: client didn’t show\"': No-show\n  - tab \"Cancelled\"\n- button \"⁨ليلى حسن⁩. Open their page\":  ليلى حسن Client \n- 'button \"Price: ⁨R450⁩. Change\"':  Price R450 \n- text:  Payment Not paid\n- button \"Mark paid\"\n- button \" Delete session\""
+  },
+  "390": {
+    "text": "Edit\nTODAY\nليلى حسن\n⁨06:00–06:45⁩  ⁨45 min⁩\n\nVideo call\n\nMessage\n\nBook again\nSTATUS\nBooked\nDone\nNo-show\nCancelled\n\nليلى حسن\nClient\n\n\nPrice\nR450\n\n\nPayment\nNot paid\nMark paid\n\nDelete session",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000101\n- heading [level=1]\n- button \"Edit session\": Edit\n- text: Today\n- heading \"ليلى حسن\" [level=1]\n- text: ⁨06:00–06:45⁩ ⁨45 min⁩  Video call\n- button \"Message ⁨ليلى حسن⁩\":  Message\n- button \"Book ⁨ليلى حسن⁩ again next Monday\":  Book again\n- heading \"Status\" [level=1]\n- tablist:\n  - tab \"Booked\" [selected]\n  - tab \"Done\"\n  - 'tab \"No-show: client didn’t show\"': No-show\n  - tab \"Cancelled\"\n- button \"⁨ليلى حسن⁩. Open their page\":  ليلى حسن Client \n- 'button \"Price: ⁨R450⁩. Change\"':  Price R450 \n- text:  Payment Not paid\n- button \"Mark paid\"\n- button \" Delete session\""
+  },
+  "1280": {
+    "text": "Edit\nTODAY\nليلى حسن\n⁨06:00–06:45⁩  ⁨45 min⁩\n\nVideo call\n\nMessage\n\nBook again\nSTATUS\nBooked\nDone\nNo-show\nCancelled\n\nليلى حسن\nClient\n\n\nPrice\nR450\n\n\nPayment\nNot paid\nMark paid\n\nDelete session",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000101\n- heading [level=1]\n- button \"Edit session\": Edit\n- text: Today\n- heading \"ليلى حسن\" [level=1]\n- text: ⁨06:00–06:45⁩ ⁨45 min⁩  Video call\n- button \"Message ⁨ليلى حسن⁩\":  Message\n- button \"Book ⁨ليلى حسن⁩ again next Monday\":  Book again\n- heading \"Status\" [level=1]\n- tablist:\n  - tab \"Booked\" [selected]\n  - tab \"Done\"\n  - 'tab \"No-show: client didn’t show\"': No-show\n  - tab \"Cancelled\"\n- button \"⁨ليلى حسن⁩. Open their page\":  ليلى حسن Client \n- 'button \"Price: ⁨R450⁩. Change\"':  Price R450 \n- text:  Payment Not paid\n- button \"Mark paid\"\n- button \" Delete session\""
+  }
+}

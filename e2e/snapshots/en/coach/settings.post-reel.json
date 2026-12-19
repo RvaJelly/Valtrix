@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "New reel\n\nReels are videos up to 60 seconds and 50 MB. Everyone on Voltrix, clients and trainers, can watch them.\n\nChoose a file",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New reel\" [level=1]\n- text:  Reels are videos up to 60 seconds and 50 MB. Everyone on Voltrix, clients and trainers, can watch them.\n- button \" Choose a file\""
+  },
+  "390": {
+    "text": "New reel\n\nReels are videos up to 60 seconds and 50 MB. Everyone on Voltrix, clients and trainers, can watch them.\n\nChoose a file",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New reel\" [level=1]\n- text:  Reels are videos up to 60 seconds and 50 MB. Everyone on Voltrix, clients and trainers, can watch them.\n- button \" Choose a file\""
+  },
+  "1280": {
+    "text": "New reel\n\nReels are videos up to 60 seconds and 50 MB. Everyone on Voltrix, clients and trainers, can watch them.\n\nChoose a file",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New reel\" [level=1]\n- text:  Reels are videos up to 60 seconds and 50 MB. Everyone on Voltrix, clients and trainers, can watch them.\n- button \" Choose a file\""
+  }
+}

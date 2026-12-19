@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "STEP 1 OF 2\nWELCOME, ⁨SIZWE⁩\nWhat is your training business called? Clients will see this name.\nBusiness name\n\nEnter the name clients will know your business by.\nSign out\nDelete account\nNext: start your 14-day free trial.\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- text: Step 1 of 2\n- heading \"Welcome, ⁨Sizwe⁩\" [level=1]\n- text: What is your training business called? Clients will see this name. Business name\n- textbox \"Business name\":\n  - /placeholder: \"For example: Strong Start Training\"\n- alert:  Enter the name clients will know your business by.\n- button \"Sign out\"\n- button \"Delete account\"\n- text: \"Next: start your 14-day free trial.\"\n- button \"Continue\""
+  },
+  "390": {
+    "text": "STEP 1 OF 2\nWELCOME, ⁨SIZWE⁩\nWhat is your training business called? Clients will see this name.\nBusiness name\n\nEnter the name clients will know your business by.\nSign out\nDelete account\nNext: start your 14-day free trial.\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- text: Step 1 of 2\n- heading \"Welcome, ⁨Sizwe⁩\" [level=1]\n- text: What is your training business called? Clients will see this name. Business name\n- textbox \"Business name\":\n  - /placeholder: \"For example: Strong Start Training\"\n- alert:  Enter the name clients will know your business by.\n- button \"Sign out\"\n- button \"Delete account\"\n- text: \"Next: start your 14-day free trial.\"\n- button \"Continue\""
+  },
+  "1280": {
+    "text": "STEP 1 OF 2\nWELCOME, ⁨SIZWE⁩\nWhat is your training business called? Clients will see this name.\nBusiness name\n\nEnter the name clients will know your business by.\nSign out\nDelete account\nNext: start your 14-day free trial.\nContinue",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- text: Step 1 of 2\n- heading \"Welcome, ⁨Sizwe⁩\" [level=1]\n- text: What is your training business called? Clients will see this name. Business name\n- textbox \"Business name\":\n  - /placeholder: \"For example: Strong Start Training\"\n- alert:  Enter the name clients will know your business by.\n- button \"Sign out\"\n- button \"Delete account\"\n- text: \"Next: start your 14-day free trial.\"\n- button \"Continue\""
+  }
+}

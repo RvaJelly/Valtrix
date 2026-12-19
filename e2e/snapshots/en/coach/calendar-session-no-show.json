@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Edit\nTHURSDAY 12 NOVEMBER\nNo-show\nليلى حسن\n⁨07:00–08:00⁩  ⁨60 min⁩\n\nNo place set\n\nMessage\n\nBook again\nSTATUS\nBooked\nDone\nNo-show\nCancelled\nMarked as a no-show Thu 12 Nov, 08:10\n\nليلى حسن\nClient\n\n\nPrice\nR450\n\n\nPayment\nNot paid\nMark paid\n\nDelete session",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000206\n- heading [level=1]\n- button \"Edit session\": Edit\n- text: Thursday 12 November No-show\n- heading \"ليلى حسن\" [level=1]\n- text: ⁨07:00–08:00⁩ ⁨60 min⁩  No place set\n- button \"Message ⁨ليلى حسن⁩\":  Message\n- button \"Book ⁨ليلى حسن⁩ again next Thursday\":  Book again\n- heading \"Status\" [level=1]\n- tablist:\n  - tab \"Booked\"\n  - tab \"Done\"\n  - 'tab \"No-show: client didn’t show\" [selected]': No-show\n  - tab \"Cancelled\"\n- text: Marked as a no-show Thu 12 Nov, 08:10\n- button \"⁨ليلى حسن⁩. Open their page\":  ليلى حسن Client \n- 'button \"Price: ⁨R450⁩. Change\"':  Price R450 \n- text:  Payment Not paid\n- button \"Mark paid\"\n- button \" Delete session\""
+  },
+  "390": {
+    "text": "Edit\nTHURSDAY 12 NOVEMBER\nNo-show\nليلى حسن\n⁨07:00–08:00⁩  ⁨60 min⁩\n\nNo place set\n\nMessage\n\nBook again\nSTATUS\nBooked\nDone\nNo-show\nCancelled\nMarked as a no-show Thu 12 Nov, 08:10\n\nليلى حسن\nClient\n\n\nPrice\nR450\n\n\nPayment\nNot paid\nMark paid\n\nDelete session",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000206\n- heading [level=1]\n- button \"Edit session\": Edit\n- text: Thursday 12 November No-show\n- heading \"ليلى حسن\" [level=1]\n- text: ⁨07:00–08:00⁩ ⁨60 min⁩  No place set\n- button \"Message ⁨ليلى حسن⁩\":  Message\n- button \"Book ⁨ليلى حسن⁩ again next Thursday\":  Book again\n- heading \"Status\" [level=1]\n- tablist:\n  - tab \"Booked\"\n  - tab \"Done\"\n  - 'tab \"No-show: client didn’t show\" [selected]': No-show\n  - tab \"Cancelled\"\n- text: Marked as a no-show Thu 12 Nov, 08:10\n- button \"⁨ليلى حسن⁩. Open their page\":  ليلى حسن Client \n- 'button \"Price: ⁨R450⁩. Change\"':  Price R450 \n- text:  Payment Not paid\n- button \"Mark paid\"\n- button \" Delete session\""
+  },
+  "1280": {
+    "text": "Edit\nTHURSDAY 12 NOVEMBER\nNo-show\nليلى حسن\n⁨07:00–08:00⁩  ⁨60 min⁩\n\nNo place set\n\nMessage\n\nBook again\nSTATUS\nBooked\nDone\nNo-show\nCancelled\nMarked as a no-show Thu 12 Nov, 08:10\n\nليلى حسن\nClient\n\n\nPrice\nR450\n\n\nPayment\nNot paid\nMark paid\n\nDelete session",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000206\n- heading [level=1]\n- button \"Edit session\": Edit\n- text: Thursday 12 November No-show\n- heading \"ليلى حسن\" [level=1]\n- text: ⁨07:00–08:00⁩ ⁨60 min⁩  No place set\n- button \"Message ⁨ليلى حسن⁩\":  Message\n- button \"Book ⁨ليلى حسن⁩ again next Thursday\":  Book again\n- heading \"Status\" [level=1]\n- tablist:\n  - tab \"Booked\"\n  - tab \"Done\"\n  - 'tab \"No-show: client didn’t show\" [selected]': No-show\n  - tab \"Cancelled\"\n- text: Marked as a no-show Thu 12 Nov, 08:10\n- button \"⁨ليلى حسن⁩. Open their page\":  ليلى حسن Client \n- 'button \"Price: ⁨R450⁩. Change\"':  Price R450 \n- text:  Payment Not paid\n- button \"Mark paid\"\n- button \" Delete session\""
+  }
+}

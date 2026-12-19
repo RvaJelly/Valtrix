@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Requests\nUpdates\nPEOPLE ASKING TO TRAIN\nS\nSomeone\nAsked to train 3 days ago\n\nKM\nKagiso Molefe\nAsked to train 2 hours ago\n\nDECLINE THIS REQUEST?\nThey can ask you again in 30 days.\nAlso block them\nDecline\nBack",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Requests\" [level=1]\n- button \"Updates\"\n- heading \"People asking to train\" [level=1]\n- button \"Someone wants to train with you, asked 3 days ago\": S Someone Asked to train 3 days ago \n- button \"⁨Kagiso Molefe⁩ wants to train with you, asked 2 hours ago\": KM Kagiso Molefe Asked to train 2 hours ago \n- dialog:\n  - button \"Close\"\n  - heading \"Decline this request?\" [level=1]\n  - text: They can ask you again in 30 days. Also block them\n  - switch \"Also block them\"\n  - button \"Decline\"\n  - button \"Back\""
+  },
+  "390": {
+    "text": "Requests\nUpdates\nPEOPLE ASKING TO TRAIN\nS\nSomeone\nAsked to train 3 days ago\n\nKM\nKagiso Molefe\nAsked to train 2 hours ago\n\nDECLINE THIS REQUEST?\nThey can ask you again in 30 days.\nAlso block them\nDecline\nBack",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Requests\" [level=1]\n- button \"Updates\"\n- heading \"People asking to train\" [level=1]\n- button \"Someone wants to train with you, asked 3 days ago\": S Someone Asked to train 3 days ago \n- button \"⁨Kagiso Molefe⁩ wants to train with you, asked 2 hours ago\": KM Kagiso Molefe Asked to train 2 hours ago \n- dialog:\n  - button \"Close\"\n  - heading \"Decline this request?\" [level=1]\n  - text: They can ask you again in 30 days. Also block them\n  - switch \"Also block them\"\n  - button \"Decline\"\n  - button \"Back\""
+  },
+  "1280": {
+    "text": "Requests\nUpdates\nPEOPLE ASKING TO TRAIN\nS\nSomeone\nAsked to train 3 days ago\n\nKM\nKagiso Molefe\nAsked to train 2 hours ago\n\nDECLINE THIS REQUEST?\nThey can ask you again in 30 days.\nAlso block them\nDecline\nBack",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Requests\" [level=1]\n- button \"Updates\"\n- heading \"People asking to train\" [level=1]\n- button \"Someone wants to train with you, asked 3 days ago\": S Someone Asked to train 3 days ago \n- button \"⁨Kagiso Molefe⁩ wants to train with you, asked 2 hours ago\": KM Kagiso Molefe Asked to train 2 hours ago \n- dialog:\n  - button \"Close\"\n  - heading \"Decline this request?\" [level=1]\n  - text: They can ask you again in 30 days. Also block them\n  - switch \"Also block them\"\n  - button \"Decline\"\n  - button \"Back\""
+  }
+}

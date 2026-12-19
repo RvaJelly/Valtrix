@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Edit\n\nFOR ⁨SIPHO⁩ ONLY\nFULL BODY A\n1 exercise · 5 min\n\nChanges here are for ⁨Sipho⁩ only.\nEXERCISES\n01\nGoblet squat\n3 × 10 reps · 12 kg · 90 s rest\n\nVIDEOS\n\nAdd videos\nFollow-along and demos\n\n\nAdd exercise\nDelete workout",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a70000-0000-4000-8000-000000000134\n- heading [level=1]\n- button \"Edit workout\": Edit\n- button \"More for ⁨Full body A⁩\": \n- text: For ⁨Sipho⁩ only\n- heading \"Full body A\" [level=1]\n- text: 1 exercise · 5 min  Changes here are for ⁨Sipho⁩ only.\n- heading \"Exercises\" [level=1]\n- button \"1. ⁨Goblet squat⁩, 3 × 10 reps · 12 kg · 90 s rest. Change sets and reps\": 01 Goblet squat 3 × 10 reps · 12 kg · 90 s rest \n- heading \"Videos\" [level=1]\n- button \" Add videos Follow-along and demos \"\n- button \" Add exercise\"\n- button \"Delete workout\""
+  },
+  "390": {
+    "text": "Edit\n\nFOR ⁨SIPHO⁩ ONLY\nFULL BODY A\n1 exercise · 5 min\n\nChanges here are for ⁨Sipho⁩ only.\nEXERCISES\n01\nGoblet squat\n3 × 10 reps · 12 kg · 90 s rest\n\nVIDEOS\n\nAdd videos\nFollow-along and demos\n\n\nAdd exercise\nDelete workout",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a70000-0000-4000-8000-000000000134\n- heading [level=1]\n- button \"Edit workout\": Edit\n- button \"More for ⁨Full body A⁩\": \n- text: For ⁨Sipho⁩ only\n- heading \"Full body A\" [level=1]\n- text: 1 exercise · 5 min  Changes here are for ⁨Sipho⁩ only.\n- heading \"Exercises\" [level=1]\n- button \"1. ⁨Goblet squat⁩, 3 × 10 reps · 12 kg · 90 s rest. Change sets and reps\": 01 Goblet squat 3 × 10 reps · 12 kg · 90 s rest \n- heading \"Videos\" [level=1]\n- button \" Add videos Follow-along and demos \"\n- button \" Add exercise\"\n- button \"Delete workout\""
+  },
+  "1280": {
+    "text": "Edit\n\nFOR ⁨SIPHO⁩ ONLY\nFULL BODY A\n1 exercise · 5 min\n\nChanges here are for ⁨Sipho⁩ only.\nEXERCISES\n01\nGoblet squat\n3 × 10 reps · 12 kg · 90 s rest\n\nVIDEOS\n\nAdd videos\nFollow-along and demos\n\n\nAdd exercise\nDelete workout",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a70000-0000-4000-8000-000000000134\n- heading [level=1]\n- button \"Edit workout\": Edit\n- button \"More for ⁨Full body A⁩\": \n- text: For ⁨Sipho⁩ only\n- heading \"Full body A\" [level=1]\n- text: 1 exercise · 5 min  Changes here are for ⁨Sipho⁩ only.\n- heading \"Exercises\" [level=1]\n- button \"1. ⁨Goblet squat⁩, 3 × 10 reps · 12 kg · 90 s rest. Change sets and reps\": 01 Goblet squat 3 × 10 reps · 12 kg · 90 s rest \n- heading \"Videos\" [level=1]\n- button \" Add videos Follow-along and demos \"\n- button \" Add exercise\"\n- button \"Delete workout\""
+  }
+}

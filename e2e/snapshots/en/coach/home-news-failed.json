@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Updates\n\nYour updates couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Updates\" [level=1]\n- alert:\n  - text:  Your updates couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Updates\n\nYour updates couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Updates\" [level=1]\n- alert:\n  - text:  Your updates couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Updates\n\nYour updates couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Updates\" [level=1]\n- alert:\n  - text:  Your updates couldn’t be loaded.\n  - button \"Try again\""
+  }
+}

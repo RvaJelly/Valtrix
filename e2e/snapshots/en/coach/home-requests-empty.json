@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Requests\nUpdates\n\nNo requests\nClients asking for a time and people asking to train with you show here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Requests\" [level=1]\n- button \"Updates\"\n- text:  No requests Clients asking for a time and people asking to train with you show here."
+  },
+  "390": {
+    "text": "Requests\nUpdates\n\nNo requests\nClients asking for a time and people asking to train with you show here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Requests\" [level=1]\n- button \"Updates\"\n- text:  No requests Clients asking for a time and people asking to train with you show here."
+  },
+  "1280": {
+    "text": "Requests\nUpdates\n\nNo requests\nClients asking for a time and people asking to train with you show here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Requests\" [level=1]\n- button \"Updates\"\n- text:  No requests Clients asking for a time and people asking to train with you show here."
+  }
+}

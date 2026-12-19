@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "CALENDAR\n\n\n30 Nov – 6 Dec\n1 session · 0 done\n\nMON\n30\nTUE\n1\nWED\n2\nTHU\n3\nFRI\n4\nSAT\n5\nSUN\n6\nMONDAY 30 NOVEMBER\nToday\n\n\nNothing booked\nA free day.\nBook\n\n\n2\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Calendar\" [level=1]\n- button \"Book a session\": \n- button \"Previous week\": \n- text: 30 Nov – 6 Dec 1 session · 0 done\n- button \"Next week\": \n- tablist:\n  - tab \"Monday 30 November\": Mon 30\n  - tab \"Tuesday 1 December\": Tue 1\n  - tab \"Wednesday 2 December, 1 session\": Wed 2\n  - tab \"Thursday 3 December\": Thu 3\n  - tab \"Friday 4 December\": Fri 4\n  - tab \"Saturday 5 December\": Sat 5\n  - tab \"Sunday 6 December\": Sun 6\n- heading \"Monday 30 November\" [level=1]\n- button \"Today \"\n- text:  Nothing booked A free day.\n- button \"Book\"\n- tablist:\n  - tab \"Home, 2 requests waiting\":   2 Home\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\" [selected]\n  - tab \"  2 Chat\""
+  },
+  "390": {
+    "text": "CALENDAR\n\n\n30 Nov – 6 Dec\n1 session · 0 done\n\nMON\n30\nTUE\n1\nWED\n2\nTHU\n3\nFRI\n4\nSAT\n5\nSUN\n6\nMONDAY 30 NOVEMBER\nToday\n\n\nNothing booked\nA free day.\nBook\n\n\n2\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat",
+    "dialogs": [],
+    "aria": "- heading \"Calendar\" [level=1]\n- button \"Book a session\": \n- button \"Previous week\": \n- text: 30 Nov – 6 Dec 1 session · 0 done\n- button \"Next week\": \n- tablist:\n  - tab \"Monday 30 November\": Mon 30\n  - tab \"Tuesday 1 December\": Tue 1\n  - tab \"Wednesday 2 December, 1 session\": Wed 2\n  - tab \"Thursday 3 December\": Thu 3\n  - tab \"Friday 4 December\": Fri 4\n  - tab \"Saturday 5 December\": Sat 5\n  - tab \"Sunday 6 December\": Sun 6\n- heading \"Monday 30 November\" [level=1]\n- button \"Today \"\n- text:  Nothing booked A free day.\n- button \"Book\"\n- tablist:\n  - tab \"Home, 2 requests waiting\":   2 Home\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\" [selected]\n  - tab \"  2 Chat\""
+  },
+  "1280": {
+    "text": "\n\n2\nHome\n\n\nClients\n\n\nPrograms\n\n\nCalendar\n\n\n2\nChat\n\n\nReels\nCALENDAR\n\n\n30 Nov – 6 Dec\n1 session · 0 done\n\nMON\n30\nTUE\n1\nWED\n2\nTHU\n3\nFRI\n4\nSAT\n5\nSUN\n6\nMONDAY 30 NOVEMBER\nToday\n\n\nNothing booked\nA free day.\nBook",
+    "dialogs": [],
+    "aria": "- img \"Voltrix Coach\"\n- tablist:\n  - tab \"Home, 2 requests waiting\":   2 Home\n  - tab \"  Clients\"\n  - tab \"  Programs\"\n  - tab \"  Calendar\" [selected]\n  - tab \"  2 Chat\"\n  - tab \"  Reels\"\n- heading \"Calendar\" [level=1]\n- button \"Book a session\": \n- button \"Previous week\": \n- text: 30 Nov – 6 Dec 1 session · 0 done\n- button \"Next week\": \n- tablist:\n  - tab \"Monday 30 November\": Mon 30\n  - tab \"Tuesday 1 December\": Tue 1\n  - tab \"Wednesday 2 December, 1 session\": Wed 2\n  - tab \"Thursday 3 December\": Thu 3\n  - tab \"Friday 4 December\": Fri 4\n  - tab \"Saturday 5 December\": Sat 5\n  - tab \"Sunday 6 December\": Sun 6\n- heading \"Monday 30 November\" [level=1]\n- button \"Today \"\n- text:  Nothing booked A free day.\n- button \"Book\""
+  }
+}

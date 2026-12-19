@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nClient not found\nSomething went wrong. Check your connection and try again.\nBack to clients",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-000000000101\n- heading [level=1]\n- text:  Client not found Something went wrong. Check your connection and try again.\n- button \"Back to clients\""
+  },
+  "390": {
+    "text": "\nClient not found\nSomething went wrong. Check your connection and try again.\nBack to clients",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-000000000101\n- heading [level=1]\n- text:  Client not found Something went wrong. Check your connection and try again.\n- button \"Back to clients\""
+  },
+  "1280": {
+    "text": "\nClient not found\nSomething went wrong. Check your connection and try again.\nBack to clients",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a40000-0000-4000-8000-000000000101\n- heading [level=1]\n- text:  Client not found Something went wrong. Check your connection and try again.\n- button \"Back to clients\""
+  }
+}

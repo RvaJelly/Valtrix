@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Earnings\nWeek\nMonth\n\n16 – 22 Nov\n\n\nYour earnings couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Earnings\" [level=1]\n- tablist:\n  - tab \"Week\" [selected]\n  - tab \"Month\"\n- button \"Previous week\": \n- text: 16 – 22 Nov\n- button \"Next week\": \n- alert:\n  - text:  Your earnings couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Earnings\nWeek\nMonth\n\n16 – 22 Nov\n\n\nYour earnings couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Earnings\" [level=1]\n- tablist:\n  - tab \"Week\" [selected]\n  - tab \"Month\"\n- button \"Previous week\": \n- text: 16 – 22 Nov\n- button \"Next week\": \n- alert:\n  - text:  Your earnings couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Earnings\nWeek\nMonth\n\n16 – 22 Nov\n\n\nYour earnings couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Earnings\" [level=1]\n- tablist:\n  - tab \"Week\" [selected]\n  - tab \"Month\"\n- button \"Previous week\": \n- text: 16 – 22 Nov\n- button \"Next week\": \n- alert:\n  - text:  Your earnings couldn’t be loaded.\n  - button \"Try again\""
+  }
+}

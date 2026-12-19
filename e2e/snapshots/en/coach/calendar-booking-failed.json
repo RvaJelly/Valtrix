@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Online booking\n\nYour booking settings couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Online booking\" [level=1]\n- alert:\n  - text:  Your booking settings couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Online booking\n\nYour booking settings couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Online booking\" [level=1]\n- alert:\n  - text:  Your booking settings couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Online booking\n\nYour booking settings couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Online booking\" [level=1]\n- alert:\n  - text:  Your booking settings couldn’t be loaded.\n  - button \"Try again\""
+  }
+}

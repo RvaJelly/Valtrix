@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nTemplate not found\nIt may no longer be offered.\nBack to templates",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=no-such-template\n- heading [level=1]\n- text:  Template not found It may no longer be offered.\n- button \"Back to templates\""
+  },
+  "390": {
+    "text": "\nTemplate not found\nIt may no longer be offered.\nBack to templates",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=no-such-template\n- heading [level=1]\n- text:  Template not found It may no longer be offered.\n- button \"Back to templates\""
+  },
+  "1280": {
+    "text": "\nTemplate not found\nIt may no longer be offered.\nBack to templates",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=no-such-template\n- heading [level=1]\n- text:  Template not found It may no longer be offered.\n- button \"Back to templates\""
+  }
+}

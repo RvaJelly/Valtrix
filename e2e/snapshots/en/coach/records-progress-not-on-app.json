@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Edit\n\nPB\nPIETER BOTHA\nLose 5 kg\nNot on Voltrix yet\n\nBook\n\nInvite\nOverview\nPlan\nProgress\n\nProgress shows once ⁨Pieter⁩ joins\nTheir workouts, weight, photos and check-ins appear here after they accept your invite.\n\nInvite on WhatsApp",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000104\n- heading [level=1]\n- button \"Edit ⁨Pieter Botha⁩\": Edit\n- button \"More for ⁨Pieter Botha⁩\": \n- text: PB\n- heading \"Pieter Botha\" [level=1]\n- text: Lose 5 kg Not on Voltrix yet\n- button \"Book a session with ⁨Pieter Botha⁩\":  Book\n- button \"Invite ⁨Pieter Botha⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\"\n  - tab \"Plan\"\n  - tab \"Progress\" [selected]\n- text:  Progress shows once ⁨Pieter⁩ joins Their workouts, weight, photos and check-ins appear here after they accept your invite.\n- button \" Invite on WhatsApp\""
+  },
+  "390": {
+    "text": "Edit\n\nPB\nPIETER BOTHA\nLose 5 kg\nNot on Voltrix yet\n\nBook\n\nInvite\nOverview\nPlan\nProgress\n\nProgress shows once ⁨Pieter⁩ joins\nTheir workouts, weight, photos and check-ins appear here after they accept your invite.\n\nInvite on WhatsApp",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000104\n- heading [level=1]\n- button \"Edit ⁨Pieter Botha⁩\": Edit\n- button \"More for ⁨Pieter Botha⁩\": \n- text: PB\n- heading \"Pieter Botha\" [level=1]\n- text: Lose 5 kg Not on Voltrix yet\n- button \"Book a session with ⁨Pieter Botha⁩\":  Book\n- button \"Invite ⁨Pieter Botha⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\"\n  - tab \"Plan\"\n  - tab \"Progress\" [selected]\n- text:  Progress shows once ⁨Pieter⁩ joins Their workouts, weight, photos and check-ins appear here after they accept your invite.\n- button \" Invite on WhatsApp\""
+  },
+  "1280": {
+    "text": "Edit\n\nPB\nPIETER BOTHA\nLose 5 kg\nNot on Voltrix yet\n\nBook\n\nInvite\nOverview\nPlan\nProgress\n\nProgress shows once ⁨Pieter⁩ joins\nTheir workouts, weight, photos and check-ins appear here after they accept your invite.\n\nInvite on WhatsApp",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000104\n- heading [level=1]\n- button \"Edit ⁨Pieter Botha⁩\": Edit\n- button \"More for ⁨Pieter Botha⁩\": \n- text: PB\n- heading \"Pieter Botha\" [level=1]\n- text: Lose 5 kg Not on Voltrix yet\n- button \"Book a session with ⁨Pieter Botha⁩\":  Book\n- button \"Invite ⁨Pieter Botha⁩ on WhatsApp\":  Invite\n- tablist:\n  - tab \"Overview\"\n  - tab \"Plan\"\n  - tab \"Progress\" [selected]\n- text:  Progress shows once ⁨Pieter⁩ joins Their workouts, weight, photos and check-ins appear here after they accept your invite.\n- button \" Invite on WhatsApp\""
+  }
+}

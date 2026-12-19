@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "VOLTRIX TEMPLATE · BEGINNER\nHOME STRENGTH\nFor clients who train at home with a pair of dumbbells. No gym needed.\n4\nWeeks\n3\nDays a week\n20–25\nMinutes\nWEEKS 1–4\n\nHome A\n⁨Mon⁩ · 5 exercises\n\n\nHome B\n⁨Wed⁩ · 5 exercises\n\n\nHome C\n⁨Fri⁩ · 5 exercises\n\nUsing a template makes your own copy. Change anything, and nothing changes for anyone else.\nUse this template\nGive to a client",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=home-strength\n- heading [level=1]\n- text: Voltrix template · Beginner\n- heading \"Home Strength\" [level=1]\n- text: For clients who train at home with a pair of dumbbells. No gym needed. 4 Weeks 3 Days a week 20–25 Minutes\n- heading \"Weeks 1–4\" [level=1]\n- button \" Home A ⁨Mon⁩ · 5 exercises \"\n- button \" Home B ⁨Wed⁩ · 5 exercises \"\n- button \" Home C ⁨Fri⁩ · 5 exercises \"\n- text: Using a template makes your own copy. Change anything, and nothing changes for anyone else.\n- button \"Use this template\"\n- button \"Give to a client\""
+  },
+  "390": {
+    "text": "VOLTRIX TEMPLATE · BEGINNER\nHOME STRENGTH\nFor clients who train at home with a pair of dumbbells. No gym needed.\n4\nWeeks\n3\nDays a week\n20–25\nMinutes\nWEEKS 1–4\n\nHome A\n⁨Mon⁩ · 5 exercises\n\n\nHome B\n⁨Wed⁩ · 5 exercises\n\n\nHome C\n⁨Fri⁩ · 5 exercises\n\nUsing a template makes your own copy. Change anything, and nothing changes for anyone else.\nUse this template\nGive to a client",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=home-strength\n- heading [level=1]\n- text: Voltrix template · Beginner\n- heading \"Home Strength\" [level=1]\n- text: For clients who train at home with a pair of dumbbells. No gym needed. 4 Weeks 3 Days a week 20–25 Minutes\n- heading \"Weeks 1–4\" [level=1]\n- button \" Home A ⁨Mon⁩ · 5 exercises \"\n- button \" Home B ⁨Wed⁩ · 5 exercises \"\n- button \" Home C ⁨Fri⁩ · 5 exercises \"\n- text: Using a template makes your own copy. Change anything, and nothing changes for anyone else.\n- button \"Use this template\"\n- button \"Give to a client\""
+  },
+  "1280": {
+    "text": "VOLTRIX TEMPLATE · BEGINNER\nHOME STRENGTH\nFor clients who train at home with a pair of dumbbells. No gym needed.\n4\nWeeks\n3\nDays a week\n20–25\nMinutes\nWEEKS 1–4\n\nHome A\n⁨Mon⁩ · 5 exercises\n\n\nHome B\n⁨Wed⁩ · 5 exercises\n\n\nHome C\n⁨Fri⁩ · 5 exercises\n\nUsing a template makes your own copy. Change anything, and nothing changes for anyone else.\nUse this template\nGive to a client",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?slug=home-strength\n- heading [level=1]\n- text: Voltrix template · Beginner\n- heading \"Home Strength\" [level=1]\n- text: For clients who train at home with a pair of dumbbells. No gym needed. 4 Weeks 3 Days a week 20–25 Minutes\n- heading \"Weeks 1–4\" [level=1]\n- button \" Home A ⁨Mon⁩ · 5 exercises \"\n- button \" Home B ⁨Wed⁩ · 5 exercises \"\n- button \" Home C ⁨Fri⁩ · 5 exercises \"\n- text: Using a template makes your own copy. Change anything, and nothing changes for anyone else.\n- button \"Use this template\"\n- button \"Give to a client\""
+  }
+}

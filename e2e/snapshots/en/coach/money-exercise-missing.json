@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "New exercise\n\nExercise not found\nThis exercise could not be found.\nBack to the library",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New exercise\" [level=1]\n- text:  Exercise not found This exercise could not be found.\n- button \"Back to the library\""
+  },
+  "390": {
+    "text": "New exercise\n\nExercise not found\nThis exercise could not be found.\nBack to the library",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New exercise\" [level=1]\n- text:  Exercise not found This exercise could not be found.\n- button \"Back to the library\""
+  },
+  "1280": {
+    "text": "New exercise\n\nExercise not found\nThis exercise could not be found.\nBack to the library",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New exercise\" [level=1]\n- text:  Exercise not found This exercise could not be found.\n- button \"Back to the library\""
+  }
+}

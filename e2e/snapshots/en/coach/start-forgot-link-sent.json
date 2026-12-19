@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nCHECK YOUR EMAIL\nIf ⁦thandi@example.com⁩ has a Voltrix Coach account, we’ve sent it a link to choose a new password.\nBack to sign in",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix Coach\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: If ⁦thandi@example.com⁩ has a Voltrix Coach account, we’ve sent it a link to choose a new password.\n- button \"Back to sign in\""
+  },
+  "390": {
+    "text": "\nCHECK YOUR EMAIL\nIf ⁦thandi@example.com⁩ has a Voltrix Coach account, we’ve sent it a link to choose a new password.\nBack to sign in",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix Coach\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: If ⁦thandi@example.com⁩ has a Voltrix Coach account, we’ve sent it a link to choose a new password.\n- button \"Back to sign in\""
+  },
+  "1280": {
+    "text": "\nCHECK YOUR EMAIL\nIf ⁦thandi@example.com⁩ has a Voltrix Coach account, we’ve sent it a link to choose a new password.\nBack to sign in",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix Coach\"\n- text: \n- heading \"Check your email\" [level=1]\n- text: If ⁦thandi@example.com⁩ has a Voltrix Coach account, we’ve sent it a link to choose a new password.\n- button \"Back to sign in\""
+  }
+}

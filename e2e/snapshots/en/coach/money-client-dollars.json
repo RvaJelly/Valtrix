@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Money\nOMAR HADDAD\nOWES\nR0\nAlso owed in ⁨US dollar⁩: ⁨$120⁩\nMark paid\nNOT PAID\nWed 4 Nov · Done\n$60\n\nMon 16 Nov · Done\n$60\n\nPACKS\nSell a pack\n\nNo packs yet. A pack is paid up front and ⁨Omar⁩’s sessions use it, whoever books them.\nVoltrix doesn’t take payments. This is your own record of what ⁨Omar⁩ has paid.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a60000-0000-4000-8000-000000000102\n- heading \"Money\" [level=1]\n- text: \"Omar Haddad Owes R0 Also owed in ⁨US dollar⁩: ⁨$120⁩\"\n- button \"Mark paid\"\n- heading \"Not paid\" [level=1]\n- button \"Wed 4 Nov · Done $60 \"\n- button \"Mon 16 Nov · Done $60 \"\n- heading \"Packs\" [level=1]\n- button \"Sell a pack \"\n- text: No packs yet. A pack is paid up front and ⁨Omar⁩’s sessions use it, whoever books them. Voltrix doesn’t take payments. This is your own record of what ⁨Omar⁩ has paid."
+  },
+  "390": {
+    "text": "Money\nOMAR HADDAD\nOWES\nR0\nAlso owed in ⁨US dollar⁩: ⁨$120⁩\nMark paid\nNOT PAID\nWed 4 Nov · Done\n$60\n\nMon 16 Nov · Done\n$60\n\nPACKS\nSell a pack\n\nNo packs yet. A pack is paid up front and ⁨Omar⁩’s sessions use it, whoever books them.\nVoltrix doesn’t take payments. This is your own record of what ⁨Omar⁩ has paid.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a60000-0000-4000-8000-000000000102\n- heading \"Money\" [level=1]\n- text: \"Omar Haddad Owes R0 Also owed in ⁨US dollar⁩: ⁨$120⁩\"\n- button \"Mark paid\"\n- heading \"Not paid\" [level=1]\n- button \"Wed 4 Nov · Done $60 \"\n- button \"Mon 16 Nov · Done $60 \"\n- heading \"Packs\" [level=1]\n- button \"Sell a pack \"\n- text: No packs yet. A pack is paid up front and ⁨Omar⁩’s sessions use it, whoever books them. Voltrix doesn’t take payments. This is your own record of what ⁨Omar⁩ has paid."
+  },
+  "1280": {
+    "text": "Money\nOMAR HADDAD\nOWES\nR0\nAlso owed in ⁨US dollar⁩: ⁨$120⁩\nMark paid\nNOT PAID\nWed 4 Nov · Done\n$60\n\nMon 16 Nov · Done\n$60\n\nPACKS\nSell a pack\n\nNo packs yet. A pack is paid up front and ⁨Omar⁩’s sessions use it, whoever books them.\nVoltrix doesn’t take payments. This is your own record of what ⁨Omar⁩ has paid.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a60000-0000-4000-8000-000000000102\n- heading \"Money\" [level=1]\n- text: \"Omar Haddad Owes R0 Also owed in ⁨US dollar⁩: ⁨$120⁩\"\n- button \"Mark paid\"\n- heading \"Not paid\" [level=1]\n- button \"Wed 4 Nov · Done $60 \"\n- button \"Mon 16 Nov · Done $60 \"\n- heading \"Packs\" [level=1]\n- button \"Sell a pack \"\n- text: No packs yet. A pack is paid up front and ⁨Omar⁩’s sessions use it, whoever books them. Voltrix doesn’t take payments. This is your own record of what ⁨Omar⁩ has paid."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Edit\nTOMORROW\nADMIN\n⁨13:00–13:30⁩  ⁨30 min⁩\n\nNo place set\nSTATUS\nBooked\nDone\nCancelled\nYou can mark it done once it has started.\n\nDelete session",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000108\n- heading [level=1]\n- button \"Edit session\": Edit\n- text: Tomorrow\n- heading \"Admin\" [level=1]\n- text: ⁨13:00–13:30⁩ ⁨30 min⁩  No place set\n- heading \"Status\" [level=1]\n- tablist:\n  - tab \"Booked\" [selected]\n  - tab \"Done\" [disabled]\n  - tab \"Cancelled\"\n- text: You can mark it done once it has started.\n- button \" Delete session\""
+  },
+  "390": {
+    "text": "Edit\nTOMORROW\nADMIN\n⁨13:00–13:30⁩  ⁨30 min⁩\n\nNo place set\nSTATUS\nBooked\nDone\nCancelled\nYou can mark it done once it has started.\n\nDelete session",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000108\n- heading [level=1]\n- button \"Edit session\": Edit\n- text: Tomorrow\n- heading \"Admin\" [level=1]\n- text: ⁨13:00–13:30⁩ ⁨30 min⁩  No place set\n- heading \"Status\" [level=1]\n- tablist:\n  - tab \"Booked\" [selected]\n  - tab \"Done\" [disabled]\n  - tab \"Cancelled\"\n- text: You can mark it done once it has started.\n- button \" Delete session\""
+  },
+  "1280": {
+    "text": "Edit\nTOMORROW\nADMIN\n⁨13:00–13:30⁩  ⁨30 min⁩\n\nNo place set\nSTATUS\nBooked\nDone\nCancelled\nYou can mark it done once it has started.\n\nDelete session",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ca1e0000-0000-4000-8000-000000000108\n- heading [level=1]\n- button \"Edit session\": Edit\n- text: Tomorrow\n- heading \"Admin\" [level=1]\n- text: ⁨13:00–13:30⁩ ⁨30 min⁩  No place set\n- heading \"Status\" [level=1]\n- tablist:\n  - tab \"Booked\" [selected]\n  - tab \"Done\" [disabled]\n  - tab \"Cancelled\"\n- text: You can mark it done once it has started.\n- button \" Delete session\""
+  }
+}

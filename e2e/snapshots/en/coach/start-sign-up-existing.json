@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nYOU ALREADY HAVE AN ACCOUNT\n⁦thandi@example.com⁩ already has a Voltrix account. Sign in with it, or choose a new password if you’ve forgotten it.\nSign in\nForgot password?\nUse another email",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix Coach\"\n- text: \n- heading \"You already have an account\" [level=1]\n- text: ⁦thandi@example.com⁩ already has a Voltrix account. Sign in with it, or choose a new password if you’ve forgotten it.\n- button \"Sign in\"\n- button \"Forgot password?\"\n- button \"Use another email\""
+  },
+  "390": {
+    "text": "\nYOU ALREADY HAVE AN ACCOUNT\n⁦thandi@example.com⁩ already has a Voltrix account. Sign in with it, or choose a new password if you’ve forgotten it.\nSign in\nForgot password?\nUse another email",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix Coach\"\n- text: \n- heading \"You already have an account\" [level=1]\n- text: ⁦thandi@example.com⁩ already has a Voltrix account. Sign in with it, or choose a new password if you’ve forgotten it.\n- button \"Sign in\"\n- button \"Forgot password?\"\n- button \"Use another email\""
+  },
+  "1280": {
+    "text": "\nYOU ALREADY HAVE AN ACCOUNT\n⁦thandi@example.com⁩ already has a Voltrix account. Sign in with it, or choose a new password if you’ve forgotten it.\nSign in\nForgot password?\nUse another email",
+    "dialogs": [],
+    "aria": "- heading [level=1]\n- img \"Voltrix Coach\"\n- text: \n- heading \"You already have an account\" [level=1]\n- text: ⁦thandi@example.com⁩ already has a Voltrix account. Sign in with it, or choose a new password if you’ve forgotten it.\n- button \"Sign in\"\n- button \"Forgot password?\"\n- button \"Use another email\""
+  }
+}

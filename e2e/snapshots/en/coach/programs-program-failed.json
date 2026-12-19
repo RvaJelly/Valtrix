@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "\nThe program couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a70000-0000-4000-8000-000000000101\n- heading [level=1]\n- alert:\n  - text:  The program couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "\nThe program couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a70000-0000-4000-8000-000000000101\n- heading [level=1]\n- alert:\n  - text:  The program couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "\nThe program couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a70000-0000-4000-8000-000000000101\n- heading [level=1]\n- alert:\n  - text:  The program couldn’t be loaded.\n  - button \"Try again\""
+  }
+}

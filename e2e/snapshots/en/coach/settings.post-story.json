@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "New story\n\nYour story shows on Home for everyone on Voltrix for 24 hours, then disappears.\n\nChoose a file",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- text:  Your story shows on Home for everyone on Voltrix for 24 hours, then disappears.\n- button \" Choose a file\""
+  },
+  "390": {
+    "text": "New story\n\nYour story shows on Home for everyone on Voltrix for 24 hours, then disappears.\n\nChoose a file",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- text:  Your story shows on Home for everyone on Voltrix for 24 hours, then disappears.\n- button \" Choose a file\""
+  },
+  "1280": {
+    "text": "New story\n\nYour story shows on Home for everyone on Voltrix for 24 hours, then disappears.\n\nChoose a file",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"New story\" [level=1]\n- text:  Your story shows on Home for everyone on Voltrix for 24 hours, then disappears.\n- button \" Choose a file\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Money\n\nThe money page couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000102\n- heading \"Money\" [level=1]\n- alert:\n  - text:  The money page couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Money\n\nThe money page couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000102\n- heading \"Money\" [level=1]\n- alert:\n  - text:  The money page couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Money\n\nThe money page couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000102\n- heading \"Money\" [level=1]\n- alert:\n  - text:  The money page couldn’t be loaded.\n  - button \"Try again\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Updates\n\nNo updates yet\nWhen clients book, cancel, ask for a time or fill in their health form in Voltrix, it shows here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Updates\" [level=1]\n- text:  No updates yet When clients book, cancel, ask for a time or fill in their health form in Voltrix, it shows here."
+  },
+  "390": {
+    "text": "Updates\n\nNo updates yet\nWhen clients book, cancel, ask for a time or fill in their health form in Voltrix, it shows here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Updates\" [level=1]\n- text:  No updates yet When clients book, cancel, ask for a time or fill in their health form in Voltrix, it shows here."
+  },
+  "1280": {
+    "text": "Updates\n\nNo updates yet\nWhen clients book, cancel, ask for a time or fill in their health form in Voltrix, it shows here.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Updates\" [level=1]\n- text:  No updates yet When clients book, cancel, ask for a time or fill in their health form in Voltrix, it shows here."
+  }
+}

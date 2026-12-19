@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Edit\n\nPROGRAM · 8 WEEKS\nPRE-SEASON BLOCK\nOn 1 client\n\nNo workouts in this program yet\nAdd a workout and pick its days and weeks.\nAdd a workout\nGive to a client\nAdd a workout to give this program.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a70000-0000-4000-8000-000000000102\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for ⁨Pre-season block⁩\": \n- text: Program · 8 weeks\n- heading \"Pre-season block\" [level=1]\n- text: On 1 client  No workouts in this program yet Add a workout and pick its days and weeks.\n- button \"Add a workout\"\n- button \"Give to a client\" [disabled]\n- text: Add a workout to give this program."
+  },
+  "390": {
+    "text": "Edit\n\nPROGRAM · 8 WEEKS\nPRE-SEASON BLOCK\nOn 1 client\n\nNo workouts in this program yet\nAdd a workout and pick its days and weeks.\nAdd a workout\nGive to a client\nAdd a workout to give this program.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a70000-0000-4000-8000-000000000102\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for ⁨Pre-season block⁩\": \n- text: Program · 8 weeks\n- heading \"Pre-season block\" [level=1]\n- text: On 1 client  No workouts in this program yet Add a workout and pick its days and weeks.\n- button \"Add a workout\"\n- button \"Give to a client\" [disabled]\n- text: Add a workout to give this program."
+  },
+  "1280": {
+    "text": "Edit\n\nPROGRAM · 8 WEEKS\nPRE-SEASON BLOCK\nOn 1 client\n\nNo workouts in this program yet\nAdd a workout and pick its days and weeks.\nAdd a workout\nGive to a client\nAdd a workout to give this program.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=c0a70000-0000-4000-8000-000000000102\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for ⁨Pre-season block⁩\": \n- text: Program · 8 weeks\n- heading \"Pre-season block\" [level=1]\n- text: On 1 client  No workouts in this program yet Add a workout and pick its days and weeks.\n- button \"Add a workout\"\n- button \"Give to a client\" [disabled]\n- text: Add a workout to give this program."
+  }
+}

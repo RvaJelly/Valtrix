@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Earnings\nWeek\nMonth\n\n16 – 22 Nov\n\n\nCouldn’t refresh your earnings.\nTry again\nNo sessions could be priced. Set your usual price first.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Earnings\" [level=1]\n- tablist:\n  - tab \"Week\" [selected]\n  - tab \"Month\"\n- button \"Previous week\": \n- text: 16 – 22 Nov\n- button \"Next week\": \n- alert:\n  - text:  Couldn’t refresh your earnings.\n  - button \"Try again\"\n- text: No sessions could be priced. Set your usual price first."
+  },
+  "390": {
+    "text": "Earnings\nWeek\nMonth\n\n16 – 22 Nov\n\n\nCouldn’t refresh your earnings.\nTry again\nNo sessions could be priced. Set your usual price first.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Earnings\" [level=1]\n- tablist:\n  - tab \"Week\" [selected]\n  - tab \"Month\"\n- button \"Previous week\": \n- text: 16 – 22 Nov\n- button \"Next week\": \n- alert:\n  - text:  Couldn’t refresh your earnings.\n  - button \"Try again\"\n- text: No sessions could be priced. Set your usual price first."
+  },
+  "1280": {
+    "text": "Earnings\nWeek\nMonth\n\n16 – 22 Nov\n\n\nCouldn’t refresh your earnings.\nTry again\nNo sessions could be priced. Set your usual price first.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Earnings\" [level=1]\n- tablist:\n  - tab \"Week\" [selected]\n  - tab \"Month\"\n- button \"Previous week\": \n- text: 16 – 22 Nov\n- button \"Next week\": \n- alert:\n  - text:  Couldn’t refresh your earnings.\n  - button \"Try again\"\n- text: No sessions could be priced. Set your usual price first."
+  }
+}

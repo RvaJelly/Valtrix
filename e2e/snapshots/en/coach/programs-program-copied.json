@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Edit\n\nPROGRAM · 6 WEEKS\nHOME STRENGTH (COPY)\nFor clients who train at home with a pair of dumbbells. No gym needed.\n\nNo workouts in this program yet\nAdd a workout and pick its days and weeks.\nAdd a workout\nGive to a client\nAdd a workout to give this program.\nCopy made",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /programs/c0a70000-0000-4000-8000-000000000101\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for ⁨Home Strength (copy)⁩\": \n- text: Program · 6 weeks\n- heading \"Home Strength (copy)\" [level=1]\n- text: For clients who train at home with a pair of dumbbells. No gym needed.  No workouts in this program yet Add a workout and pick its days and weeks.\n- button \"Add a workout\"\n- button \"Give to a client\" [disabled]\n- text: Add a workout to give this program. Copy made"
+  },
+  "390": {
+    "text": "Edit\n\nPROGRAM · 6 WEEKS\nHOME STRENGTH (COPY)\nFor clients who train at home with a pair of dumbbells. No gym needed.\n\nNo workouts in this program yet\nAdd a workout and pick its days and weeks.\nAdd a workout\nGive to a client\nAdd a workout to give this program.\nCopy made",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /programs/c0a70000-0000-4000-8000-000000000101\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for ⁨Home Strength (copy)⁩\": \n- text: Program · 6 weeks\n- heading \"Home Strength (copy)\" [level=1]\n- text: For clients who train at home with a pair of dumbbells. No gym needed.  No workouts in this program yet Add a workout and pick its days and weeks.\n- button \"Add a workout\"\n- button \"Give to a client\" [disabled]\n- text: Add a workout to give this program. Copy made"
+  },
+  "1280": {
+    "text": "Edit\n\nPROGRAM · 6 WEEKS\nHOME STRENGTH (COPY)\nFor clients who train at home with a pair of dumbbells. No gym needed.\n\nNo workouts in this program yet\nAdd a workout and pick its days and weeks.\nAdd a workout\nGive to a client\nAdd a workout to give this program.\nCopy made",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /programs/c0a70000-0000-4000-8000-000000000101\n- heading [level=1]\n- button \"Edit program\": Edit\n- button \"More for ⁨Home Strength (copy)⁩\": \n- text: Program · 6 weeks\n- heading \"Home Strength (copy)\" [level=1]\n- text: For clients who train at home with a pair of dumbbells. No gym needed.  No workouts in this program yet Add a workout and pick its days and weeks.\n- button \"Add a workout\"\n- button \"Give to a client\" [disabled]\n- text: Add a workout to give this program. Copy made"
+  }
+}

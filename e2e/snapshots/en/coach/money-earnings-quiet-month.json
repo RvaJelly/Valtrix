@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Earnings\nWeek\nMonth\n\nSeptember 2026\n\nEARNED\nR0\n0 done\n\nReceived\nR0\n\nOwed to you now\nR0\n\n\nNothing earned in September 2026\nSessions you mark done show here with their price.\nEarned counts sessions done at their price and pack sessions at their share of the pack, paid or not. Received counts what you marked paid on those days.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Earnings\" [level=1]\n- tablist:\n  - tab \"Week\"\n  - tab \"Month\" [selected]\n- button \"Previous month\": \n- text: September 2026\n- button \"Next month\": \n- text: Earned R0 0 done  Received R0\n- button \" Owed to you now R0 \"\n- text:  Nothing earned in September 2026 Sessions you mark done show here with their price. Earned counts sessions done at their price and pack sessions at their share of the pack, paid or not. Received counts what you marked paid on those days."
+  },
+  "390": {
+    "text": "Earnings\nWeek\nMonth\n\nSeptember 2026\n\nEARNED\nR0\n0 done\n\nReceived\nR0\n\nOwed to you now\nR0\n\n\nNothing earned in September 2026\nSessions you mark done show here with their price.\nEarned counts sessions done at their price and pack sessions at their share of the pack, paid or not. Received counts what you marked paid on those days.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Earnings\" [level=1]\n- tablist:\n  - tab \"Week\"\n  - tab \"Month\" [selected]\n- button \"Previous month\": \n- text: September 2026\n- button \"Next month\": \n- text: Earned R0 0 done  Received R0\n- button \" Owed to you now R0 \"\n- text:  Nothing earned in September 2026 Sessions you mark done show here with their price. Earned counts sessions done at their price and pack sessions at their share of the pack, paid or not. Received counts what you marked paid on those days."
+  },
+  "1280": {
+    "text": "Earnings\nWeek\nMonth\n\nSeptember 2026\n\nEARNED\nR0\n0 done\n\nReceived\nR0\n\nOwed to you now\nR0\n\n\nNothing earned in September 2026\nSessions you mark done show here with their price.\nEarned counts sessions done at their price and pack sessions at their share of the pack, paid or not. Received counts what you marked paid on those days.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Earnings\" [level=1]\n- tablist:\n  - tab \"Week\"\n  - tab \"Month\" [selected]\n- button \"Previous month\": \n- text: September 2026\n- button \"Next month\": \n- text: Earned R0 0 done  Received R0\n- button \" Owed to you now R0 \"\n- text:  Nothing earned in September 2026 Sessions you mark done show here with their price. Earned counts sessions done at their price and pack sessions at their share of the pack, paid or not. Received counts what you marked paid on those days."
+  }
+}

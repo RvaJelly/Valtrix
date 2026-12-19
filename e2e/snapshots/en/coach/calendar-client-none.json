@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Sessions\nSIPHO NDLOVU\n1 done · 1 cancelled\nAll\nUpcoming\nDone\nNo-shows\nCancelled\n\nNo no-show sessions\nBook one with ⁨Sipho⁩.\nBook",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000101\n- heading \"Sessions\" [level=1]\n- text: Sipho Ndlovu 1 done · 1 cancelled\n- button \"All\"\n- button \"Upcoming\"\n- button \"Done\"\n- button \"No-shows\"\n- button \"Cancelled\"\n- text:  No no-show sessions Book one with ⁨Sipho⁩.\n- button \"Book\""
+  },
+  "390": {
+    "text": "Sessions\nSIPHO NDLOVU\n1 done · 1 cancelled\nAll\nUpcoming\nDone\nNo-shows\nCancelled\n\nNo no-show sessions\nBook one with ⁨Sipho⁩.\nBook",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000101\n- heading \"Sessions\" [level=1]\n- text: Sipho Ndlovu 1 done · 1 cancelled\n- button \"All\"\n- button \"Upcoming\"\n- button \"Done\"\n- button \"No-shows\"\n- button \"Cancelled\"\n- text:  No no-show sessions Book one with ⁨Sipho⁩.\n- button \"Book\""
+  },
+  "1280": {
+    "text": "Sessions\nSIPHO NDLOVU\n1 done · 1 cancelled\nAll\nUpcoming\nDone\nNo-shows\nCancelled\n\nNo no-show sessions\nBook one with ⁨Sipho⁩.\nBook",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000101\n- heading \"Sessions\" [level=1]\n- text: Sipho Ndlovu 1 done · 1 cancelled\n- button \"All\"\n- button \"Upcoming\"\n- button \"Done\"\n- button \"No-shows\"\n- button \"Cancelled\"\n- text:  No no-show sessions Book one with ⁨Sipho⁩.\n- button \"Book\""
+  }
+}

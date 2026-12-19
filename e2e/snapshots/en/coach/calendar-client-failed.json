@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Sessions\n\nAll\nUpcoming\nDone\nNo-shows\nCancelled\n\nThe sessions couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000101\n- heading \"Sessions\" [level=1]\n- button \"All\"\n- button \"Upcoming\"\n- button \"Done\"\n- button \"No-shows\"\n- button \"Cancelled\"\n- alert:\n  - text:  The sessions couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "390": {
+    "text": "Sessions\n\nAll\nUpcoming\nDone\nNo-shows\nCancelled\n\nThe sessions couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000101\n- heading \"Sessions\" [level=1]\n- button \"All\"\n- button \"Upcoming\"\n- button \"Done\"\n- button \"No-shows\"\n- button \"Cancelled\"\n- alert:\n  - text:  The sessions couldn’t be loaded.\n  - button \"Try again\""
+  },
+  "1280": {
+    "text": "Sessions\n\nAll\nUpcoming\nDone\nNo-shows\nCancelled\n\nThe sessions couldn’t be loaded.\nTry again",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /?id=ba5e0000-0000-4000-8000-000000000101\n- heading \"Sessions\" [level=1]\n- button \"All\"\n- button \"Upcoming\"\n- button \"Done\"\n- button \"No-shows\"\n- button \"Cancelled\"\n- alert:\n  - text:  The sessions couldn’t be loaded.\n  - button \"Try again\""
+  }
+}

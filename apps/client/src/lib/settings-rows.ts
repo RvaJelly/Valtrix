@@ -23,6 +23,7 @@ import { t, useI18n } from '@/i18n';
 import { useAuth, type Profile } from '@/lib/auth';
 import { dayMonth } from '@/lib/format';
 import type { HealthForm } from '@/lib/health';
+import { useHealthPrefs } from '@/lib/health/prefs';
 import { settingsLine, type PushStatus } from '@/lib/push-rules';
 import { leadLabel } from '@/lib/reminders';
 import type { Settings } from '@/lib/settings';
@@ -56,6 +57,8 @@ export function useRowState() {
     profileStatus: useAuth().profileStatus,
     // The app language's own name, for the Language row (design-worldwide §2.3).
     language: useI18n().language.own,
+    // Whether this phone counts steps from Health Connect, for the Health row (lib/health/settings-row.ts, PLAN H1).
+    healthPrefs: useHealthPrefs(),
   };
 }
 type RowState = ReturnType<typeof useRowState>;

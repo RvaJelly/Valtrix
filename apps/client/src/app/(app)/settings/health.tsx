@@ -66,8 +66,9 @@ export default function HealthSettings() {
   }
 
   const missing = !healthPossible() || status === 'update' || status === 'unavailable';
-  // Counting, but Health Connect is gone from the phone or needs an update: Sync now could not succeed.
-  const gone = connected && status === 'update';
+  // Counting, but Health Connect is gone from the phone, needs an update or can no longer run here: Sync now could not
+  // succeed. The page stays, so the person can still stop.
+  const gone = connected && (status === 'update' || status === 'unavailable');
   const problem = gone ? 'missing' : (prefs?.lastError ?? null);
   const last = prefs?.lastSyncAt ?? null;
 

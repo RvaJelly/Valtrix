@@ -115,7 +115,10 @@ export default function HealthSettings() {
           </Group>
           {problem ? <Notice tone="warning">{t(PROBLEMS[problem])}</Notice> : null}
           {gone ? (
-            <Button title={t('client.health.card.getHealthConnect')} onPress={getHealthConnect} testID="health-get" />
+            // The installer can help only when Health Connect needs an update; when it cannot run here, nothing.
+            status === 'update' ? (
+              <Button title={t('client.health.card.getHealthConnect')} onPress={getHealthConnect} testID="health-get" />
+            ) : null
           ) : (
             <Button
               title={t('client.health.page.syncNow')}

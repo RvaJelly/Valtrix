@@ -4206,8 +4206,8 @@
     "app": "coach",
     "screen": "notify-home",
     "key": "",
-    "before": "- 'button \"Up next: Sipho Ndlovu, 10:00–11:00, Zoo Lake park\"': Up next in 1 h  Sipho Ndlovu 10:00–11:00  Zoo Lake park\n- button \"17:30 to 18:15, Lerato Dlamini, Video call\": 17:30 18:15 Lerato Dlamini Video call \n- text:  Get a reminder before each session",
-    "after": "- 'button \"Up next: Sipho Ndlovu, 10:00–11:00, Zoo Lake park\"': Up next in 1 h  Sipho Ndlovu 10:00–11:00  Zoo Lake park\n- button \"17:30 to 18:15, ⁨Lerato Dlamini⁩, Video call\": 17:30 18:15 Lerato Dlamini Video call \n- text:  Get a reminder before each session",
+    "before": "- button \"17:30 to 18:15, Lerato Dlamini, Video call\": 17:30 18:15 Lerato Dlamini Video call ",
+    "after": "- button \"17:30 to 18:15, ⁨Lerato Dlamini⁩, Video call\": 17:30 18:15 Lerato Dlamini Video call ",
     "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
     "kind": "change"
   },

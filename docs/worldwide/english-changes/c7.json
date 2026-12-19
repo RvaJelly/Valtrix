@@ -264,9 +264,18 @@
     "app": "coach",
     "screen": "settings-notifications",
     "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "settings-notifications",
+    "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {
@@ -309,9 +318,27 @@
     "app": "coach",
     "screen": "notify-settings",
     "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings",
+    "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-on",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {
@@ -319,8 +346,17 @@
     "screen": "notify-settings-on",
     "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-ask",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {
@@ -328,8 +364,17 @@
     "screen": "notify-settings-ask",
     "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-blocked",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {
@@ -337,8 +382,17 @@
     "screen": "notify-settings-blocked",
     "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-unavailable",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {
@@ -346,8 +400,17 @@
     "screen": "notify-settings-unavailable",
     "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-later",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {
@@ -355,8 +418,17 @@
     "screen": "notify-settings-later",
     "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {
@@ -364,8 +436,17 @@
     "screen": "notify-settings-quiet",
     "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-from",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {
@@ -373,8 +454,17 @@
     "screen": "notify-settings-quiet-from",
     "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-quiet-to",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {
@@ -382,8 +472,17 @@
     "screen": "notify-settings-quiet-to",
     "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
+    "kind": "change"
+  },
+  {
+    "app": "coach",
+    "screen": "notify-settings-failed",
+    "key": "coach.settings.reminder.onWeb",
+    "before": "- text: A notification 30 min before",
+    "after": "- text: A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. The accessibility tree writes the no-break space inside the isolates as a plain space, so this entry (applied first) explains the tree’s line and the next one the visible text (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {
@@ -391,8 +490,8 @@
     "screen": "notify-settings-failed",
     "key": "coach.settings.reminder.onWeb",
     "before": "A notification 30 min before",
-    "after": "A notification ⁨30 min⁩ before",
-    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added.",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same words. The reminder’s lead time (lib/reminders.ts’s leadLabel) is now an argument of the message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the two invisible marks are added. In the merged tree the length inside the isolates is C4’s unitText() “30 min” with its no-break space (c4.json’s entries on this screen), so the entry carries that space (the conductor, merge-step pass 2).",
     "kind": "change"
   },
   {

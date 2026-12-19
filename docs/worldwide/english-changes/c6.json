@@ -3619,42 +3619,6 @@
  },
  {
   "app": "coach",
-  "screen": "formats-zone-search",
-  "key": "coach.programs.stepper.less",
-  "before": "\n- button \"Less, Sessions a client can hold\": ",
-  "after": "\n- button \"Less, ⁨Sessions a client can hold⁩\": ",
-  "why": "The same words. Each name, typed text or app-built list that the sentence quotes is now an argument of the message, which the app holds in FSI (U+2068) and PDI (U+2069) isolation marks (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the invisible marks are added.",
-  "kind": "change"
- },
- {
-  "app": "coach",
-  "screen": "formats-zone-search",
-  "key": "coach.programs.stepper.more",
-  "before": "\n- button \"More, Sessions a client can hold\": ",
-  "after": "\n- button \"More, ⁨Sessions a client can hold⁩\": ",
-  "why": "The same words. Each name, typed text or app-built list that the sentence quotes is now an argument of the message, which the app holds in FSI (U+2068) and PDI (U+2069) isolation marks (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the invisible marks are added.",
-  "kind": "change"
- },
- {
-  "app": "coach",
-  "screen": "formats-zone-sheet",
-  "key": "coach.programs.stepper.less",
-  "before": "\n- button \"Less, Sessions a client can hold\": ",
-  "after": "\n- button \"Less, ⁨Sessions a client can hold⁩\": ",
-  "why": "The same words. Each name, typed text or app-built list that the sentence quotes is now an argument of the message, which the app holds in FSI (U+2068) and PDI (U+2069) isolation marks (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the invisible marks are added.",
-  "kind": "change"
- },
- {
-  "app": "coach",
-  "screen": "formats-zone-sheet",
-  "key": "coach.programs.stepper.more",
-  "before": "\n- button \"More, Sessions a client can hold\": ",
-  "after": "\n- button \"More, ⁨Sessions a client can hold⁩\": ",
-  "why": "The same words. Each name, typed text or app-built list that the sentence quotes is now an argument of the message, which the app holds in FSI (U+2068) and PDI (U+2069) isolation marks (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the invisible marks are added.",
-  "kind": "change"
- },
- {
-  "app": "coach",
   "screen": "program",
   "key": "coach.programs.program.slot.spoken",
   "before": "\n- button \"Full body A, Mon · 2 exercises · 10 min. Open workout\":  Full body A Mon · 2 exercises · 10 min ",
@@ -3704,24 +3668,6 @@
   "key": "coach.programs.tab.programSpoken",
   "before": "\n- button \"Strong in 4 weeks, 4 weeks, 2 days a week, On 1 client\":  Strong in 4 weeks 4 weeks · 2 days a week On 1 client ",
   "after": "\n- button \"⁨Strong in 4 weeks⁩, 4 weeks, 2 days a week, On 1 client\":  Strong in 4 weeks 4 weeks · 2 days a week On 1 client ",
-  "why": "The same words. Each name, typed text or app-built list that the sentence quotes is now an argument of the message, which the app holds in FSI (U+2068) and PDI (U+2069) isolation marks (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the invisible marks are added.",
-  "kind": "change"
- },
- {
-  "app": "coach",
-  "screen": "settings-booking",
-  "key": "coach.programs.stepper.less",
-  "before": "\n- button \"Less, Sessions a client can hold\": ",
-  "after": "\n- button \"Less, ⁨Sessions a client can hold⁩\": ",
-  "why": "The same words. Each name, typed text or app-built list that the sentence quotes is now an argument of the message, which the app holds in FSI (U+2068) and PDI (U+2069) isolation marks (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the invisible marks are added.",
-  "kind": "change"
- },
- {
-  "app": "coach",
-  "screen": "settings-booking",
-  "key": "coach.programs.stepper.more",
-  "before": "\n- button \"More, Sessions a client can hold\": ",
-  "after": "\n- button \"More, ⁨Sessions a client can hold⁩\": ",
   "why": "The same words. Each name, typed text or app-built list that the sentence quotes is now an argument of the message, which the app holds in FSI (U+2068) and PDI (U+2069) isolation marks (design-worldwide 1.7), so text in another script cannot reorder the sentence around it: only the invisible marks are added.",
   "kind": "change"
  },

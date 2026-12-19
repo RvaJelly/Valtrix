@@ -126,16 +126,20 @@ export function useHealthStatus(key: unknown = null): HealthStatus | null {
   return status;
 }
 
-// The app starting and coming back to the front, on an Android phone (the only place Health Connect is). Started once,
-// by the first screen that imports this file; Expo Router loads every screen when the app starts.
+// The app starting and coming back to the front, on an Android phone (the only place Health Connect is). The signed-in
+// layout (app/(app)/_layout.tsx) starts it once and stops it when it goes (signing out); answers the stop.
 let started = false;
-export function startForegroundSync(): void {
-  if (started || Platform.OS !== 'android') return;
+export function startForegroundSync(): () => void {
+  if (started || Platform.OS !== 'android') return () => {};
   started = true;
   syncSteps('foreground').catch(() => {});
-  AppState.addEventListener('change', (state) => {
+  const subscription = AppState.addEventListener('change', (state) => {
     if (state === 'active') syncSteps('foreground').catch(() => {});
   });
+  return () => {
+    subscription.remove();
+    started = false;
+  };
 }
 
 // Today, as the habit rows key it.

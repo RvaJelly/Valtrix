@@ -45,7 +45,7 @@ import type { SavedSteps } from '@/lib/health/days';
 import { getHealthConnect } from '@/lib/health/health-connect';
 import { isConnected, useHealthPrefs } from '@/lib/health/prefs';
 import { ageOf, stepsCard, type StepsCard } from '@/lib/health/state';
-import { connectSteps, onStepsSynced, startForegroundSync, syncSteps, useHealthStatus } from '@/lib/health/sync';
+import { connectSteps, onStepsSynced, syncSteps, useHealthStatus } from '@/lib/health/sync';
 import { Ionicons } from '@/lib/ionicons';
 import { serial } from '@/lib/serial';
 import { dayKey } from '@/lib/sessions';
@@ -79,8 +79,6 @@ type SleepChip = keyof typeof SLEEP_CHIPS;
 
 const MAX_STEPS = 200000;
 
-// The phone's steps are read when the app starts or comes back to the front, on an Android phone (lib/health/sync.ts).
-startForegroundSync();
 const MAX_SLEEP = 24 * 60;
 
 // Water as it is read out: "2.1 litres", "750 millilitres", "25 ounces".

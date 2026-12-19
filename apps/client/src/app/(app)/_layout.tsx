@@ -8,6 +8,7 @@ import { t } from '@/i18n';
 import { useFresh } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { ChatProvider } from '@/lib/chat-live';
+import { startForegroundSync } from '@/lib/health/sync';
 import { NoticesProvider } from '@/lib/notices';
 import { useOpenFromReminder } from '@/lib/notify';
 import { OwnerAlertsProvider } from '@/lib/owner-alerts';
@@ -25,6 +26,9 @@ export default function AppLayout() {
   // styles; the phones' own headers are as wide as the screen anyway.) The back button's container is
   // the header's start, so each pads its outer edge in either direction.
   const { width } = useWindowDimensions();
+  // The phone's steps are read when the app starts or comes back to the front while signed in, on an Android phone
+  // with step counting on (lib/health/sync.ts). Once for the signed-in app; signing out stops it.
+  useEffect(() => startForegroundSync(), []);
   const inset = Platform.OS === 'web' && width >= Layout.wide ? Math.round((width - Layout.maxClient) / 2) : 0;
   const columnHeader = inset
     ? ({

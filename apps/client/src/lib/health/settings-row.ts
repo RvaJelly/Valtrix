@@ -3,7 +3,6 @@ import type { SettingsEntry, SettingsRow } from '@/lib/settings-rows';
 
 import { healthPossible } from './health-connect';
 import { isConnected, loadPrefs, prefsNow } from './prefs';
-import { startForegroundSync } from './sync';
 
 // Settings' Health row (PLAN H1, decision 7): under the Health form, opening Settings › Health. Hidden where Health
 // Connect can never be (an iPhone, the web, Android 8). Its line reads the phone's preference as last loaded.
@@ -29,7 +28,5 @@ export function withHealthRow(entries: readonly SettingsEntry[]): SettingsEntry[
   return out;
 }
 
-// The preference loads when Settings first loads, so the row's line is right from the start; the app's own syncs
-// start from here too on an Android phone (lib/health/sync.ts).
+// The preference loads when Settings first loads, so the row's line is right from the start.
 loadPrefs().catch(() => {});
-startForegroundSync();

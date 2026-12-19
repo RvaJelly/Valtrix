@@ -26,7 +26,7 @@ export const unstable_settings = { anchor: '(tabs)' };
 // headers keep their own.
 function webBack(props: HeaderBackButtonProps & { canGoBack?: boolean }) {
   if (!props.canGoBack) return null;
-  return <HeaderBackButton {...props} accessibilityLabel={t('coach.frame.backSpoken')} />;
+  return <HeaderBackButton {...props} accessibilityLabel={t('coach.frame.backSpoken')} testID="header-back" />;
 }
 
 export default function AppLayout() {

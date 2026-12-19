@@ -11,13 +11,13 @@
     "eslint-disable"
   ],
   "totals": {
-    "no-literal-text": 1551,
+    "no-literal-text": 1548,
     "no-plural-ternary": 67,
     "no-concat-text": 63,
     "no-top-level-t": 0,
     "no-physical-sides": 0,
     "no-static-fonts": 0,
-    "i18n-ignore": 67,
+    "i18n-ignore": 69,
     "eslint-disable": 0
   },
   "files": {
@@ -363,7 +363,7 @@
       "i18n-ignore": 1
     },
     "apps/client/src/lib/start-rules.ts": {
-      "no-literal-text": 1
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/supabase.ts": {
       "no-literal-text": 4
@@ -401,7 +401,7 @@
       "i18n-ignore": 1
     },
     "apps/coach/src/constants/theme.ts": {
-      "no-literal-text": 1
+      "i18n-ignore": 1
     },
     "apps/coach/src/lib/account-status.tsx": {
       "i18n-ignore": 1
@@ -436,9 +436,6 @@
     "apps/coach/src/lib/posts.ts": {
       "i18n-ignore": 1
     },
-    "apps/coach/src/lib/rpc.ts": {
-      "i18n-ignore": 1
-    },
     "apps/coach/src/lib/settings-rows.ts": {
       "i18n-ignore": 1
     },
@@ -449,7 +446,7 @@
       "i18n-ignore": 1
     },
     "apps/coach/src/lib/start-rules.ts": {
-      "no-literal-text": 1
+      "i18n-ignore": 1
     },
     "apps/coach/src/lib/supabase.ts": {
       "no-literal-text": 4
@@ -595,6 +592,12 @@
         "reason": "the database's stored stand-in for a shared reel, sent as the message's body, never shown as written"
       }
     ],
+    "apps/client/src/lib/start-rules.ts": [
+      {
+        "line": 54,
+        "reason": "a storage key prefix, not language"
+      }
+    ],
     "apps/client/src/lib/terms.tsx": [
       {
         "line": 559,
@@ -645,6 +648,12 @@
       {
         "line": 49,
         "reason": "the Terms stay English (design-worldwide 8.1), so their section is found by its English title"
+      }
+    ],
+    "apps/coach/src/constants/theme.ts": [
+      {
+        "line": 244,
+        "reason": "a font stack, not language"
       }
     ],
     "apps/coach/src/lib/account-status.tsx": [
@@ -765,12 +774,6 @@
         "reason": "English for the owner centre's English sheets (decision 19)"
       }
     ],
-    "apps/coach/src/lib/rpc.ts": [
-      {
-        "line": 22,
-        "reason": "English kept for the file that throws it (rule 6); notYet() and rpcOrThrow throw the translation"
-      }
-    ],
     "apps/coach/src/lib/settings-rows.ts": [
       {
         "line": 153,
@@ -787,6 +790,12 @@
       {
         "line": 36,
         "reason": "the database's stored stand-in for a shared reel, sent as the message's body, never shown as written"
+      }
+    ],
+    "apps/coach/src/lib/start-rules.ts": [
+      {
+        "line": 54,
+        "reason": "a storage key prefix, not language"
       }
     ],
     "apps/coach/src/lib/terms.tsx": [

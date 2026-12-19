@@ -4,7 +4,8 @@
 //
 // A `blank` entry names a screen that is blank on the base (the base build crashes there, so it shows no text and no
 // dialog): with the base's recording blank, whatever the screen shows now is taken as it is (before and after are "";
-// a change entry cannot turn "" into a screen). Once the base shows the screen, the entry explains nothing.
+// a change entry cannot turn "" into a screen), and an act step the blank base could not do (english-error below) is
+// not held against it either. Once the base shows the screen, the entry explains nothing.
 //
 // Every screen has a time limit (suites/sweep.mjs SCREEN_TIMEOUT_MS): one that runs out on either build fails as
 // english-timeout, one that throws there (an act step that could not be done) as english-error, and the run goes on. On a DIFF (--base), the base's screenshot and an image of the differing pixels
@@ -258,7 +259,9 @@ export async function english(h) {
           let evidence = null;
           if (mode === 'base') {
             const before = await sweepOne(browser, was.origin, state, { locale: 'en', width });
-            bad = timeoutFailures(state.name, [['this checkout', now], ['the base', before]]);
+            // A screen listed blank on the base, and blank there: the base's act step failing is what blank means.
+            const blankBase = isBlank(before) && changes.some((c) => c.app === app && c.screen === state.name && c.kind === 'blank');
+            bad = timeoutFailures(state.name, blankBase ? [['this checkout', now]] : [['this checkout', now], ['the base', before]]);
             if (!bad.length) bad = compareEnglish(before, now, changes);
             if (bad.length) evidence = diffEvidence(before, now);
           } else if (now.timedOut || now.error) {

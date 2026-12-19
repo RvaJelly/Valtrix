@@ -4642,14 +4642,5 @@
   "after": " · ",
   "why": "The same English as before. The separator between the short names of a workout’s days is now its own message, so each language can use its own.",
   "kind": "assembled"
- },
- {
-  "app": "coach",
-  "screen": "",
-  "key": "coach.programs.video.play",
-  "before": "`Play ${label.toLowerCase()}` with label “Demo video” (C5’s exercises/new.tsx:171, no harness state): “Play demo video”",
-  "after": "Play ⁨Demo video⁩",
-  "why": "WorkoutVideo’s default play label no longer lowercases its label in code (see the programs-workout-videos entries of this key). C5’s new-exercise page passes label “Demo video” without the new `spoken` prop, so its screen reader now says “Play Demo video” until that page passes spoken={…} with its own message (report, For the conductor).",
-  "kind": "change"
  }
 ]

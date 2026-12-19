@@ -89,34 +89,53 @@
     },
     {
       "app": "coach",
-      "check": "clipped",
-      "element": "h1[role=\"heading\"] \"[Þŕîṽáçý áñð ƀļöçķéð þéöþļé one two th]\"",
-      "screens": [
-        "settings-privacy@360",
-        "settings-privacy@390",
-        "settings.privacy-week-hidden@360",
-        "settings.privacy-week-hidden@390",
-        "settings.privacy-failed@360",
-        "settings.privacy-failed@390",
-        "settings.privacy-blocked@360",
-        "settings.privacy-blocked@390",
-        "settings.privacy-blocked-failed@360",
-        "settings.privacy-blocked-failed@390",
-        "settings.privacy-unblocked@360",
-        "settings.privacy-unblocked@390",
-        "settings.privacy-unblock-failed@360",
-        "settings.privacy-unblock-failed@390"
-      ],
-      "detail": "330 px of text in 292 px at 360 and in 322 px at 390 (en-XA only; goes with M2b's shorter title, merge-step pass 2)"
-    },
-    {
-      "app": "coach",
       "check": "console",
       "element": "warning: expo-audio: Programmatic volume control is not supported in browsers on iOS. Apple requires volume to be controlled exclusively by the device physical ",
       "screens": [
         "call@390"
       ],
       "detail": "warning: expo-audio: Programmatic volume control is not supported in browsers on iOS. Apple requires volume to be controlled exclusively by the device physical buttons."
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "h1[role=\"heading\"] \"[Home Strength (çöþý) one two three f]\"",
+      "screens": [
+        "programs-program-copied@360"
+      ],
+      "detail": "98 px of lines in 64 px (en-XA only: the pseudo-language's expansion of the copied program's name, \"Home Strength (copy)\", in the page's two-line title; the fixture's copy state saves the name the app renders with t.plain, as the app must; M2b's report, merge-step pass 2; goes with a Train 4 harness change, TRAINS Train 2 Follow-ups)"
+    },
+    {
+      "app": "coach",
+      "check": "bidi",
+      "element": "Home Strength",
+      "screens": [
+        "programs-program-copied@360",
+        "programs-program-copied@390",
+        "programs-program-copied@1280"
+      ],
+      "detail": "<U+200F>Home Strength<U+202E> (copy)<U+202C> (ar-XB only: the copy's name was saved from the pseudo-language's t.plain rendering of coach.programs.copyName, marks included, so the typed value sits inside that language's marks; a real language saves its own word; M2b's report, merge-step pass 2)"
+    },
+    {
+      "app": "coach",
+      "check": "clipped",
+      "element": "[data-testid=\"reel-view\"] div \"[Ýöû one two three four ]\"",
+      "screens": [
+        "social-reel-mine@360",
+        "social-comments@360",
+        "social-comments-failed@360",
+        "social-comments-counter@360",
+        "social-comments-counter-one@360",
+        "social-comments-unsent@360",
+        "social-comments-options@360",
+        "social-comments-delete@360",
+        "social-comments-block@360",
+        "social-comments-report@360",
+        "social-comments-reported@360",
+        "social-comments-owner@360",
+        "social-menu-delete@360"
+      ],
+      "detail": "177 px of text in 165 px (en-XA only: the pseudo-language's expansion of \"You\" on the trainer's own reel, components/reel-view.tsx author line, X4's file in both apps; on the train base too; M2a's report, merge-step pass 2; goes with a Train 4 FX-a change to the author line, if any)"
     }
   ]
 }

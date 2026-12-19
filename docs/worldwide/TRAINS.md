@@ -1186,6 +1186,14 @@ for Train 2 allowed. The minor findings are below: kept, sent to M2a, M2b or M2c
 - C1 and C5 have no "Differences from DESIGN.md, kept" section; their kept items are the ones above and in their
   reports' bodies.
 
+- M2c: `peek(code)` reads the peeked language's whole bundle once, for its format pack (`src/i18n/runtime.ts`
+  `peekPack()`, identical in both apps), so a peek's own formatters write that language's numbers, dates and units;
+  DESIGN 1.12 says a peek shows a language "without reading that language's whole bundle" and that only the chosen
+  language's full bundle is read (M2c's review, minor 1). Kept at the merge step: the read is one asset of about
+  130 KB, cached, and only when a peek is asked for (the invite sheet's message language, Home's language offer card,
+  which now waits for it). The lasting fix is in Follow-ups: a per-language format-pack asset beside the peek bundle,
+  or a `formats` opt-in to `peek()` used only by the invite sheet, so the offer card reads the peek bundle alone again.
+
 ### Sent to M2a, M2b and M2c
 
 - M2a (the gate, the fake and the harness): the fake sends a function's single text or uuid answer as a bare string
@@ -1338,6 +1346,28 @@ for Train 2 allowed. The minor findings are below: kept, sent to M2a, M2b or M2c
   title (`(app)/_layout.tsx`): at the 1.5x budget a longer title clips in a 360-px phone's header, as "Privacy and
   blocked people" did (merge-step pass 1). Train 4's checks, or the freeze.
 
+- Train 4 (FX-a, `tools/lib/app.mjs` and the loaders, or both apps' `src/i18n/runtime.ts`): `peekPack()` reads the
+  peeked language's full bundle for its format pack (kept difference from DESIGN 1.12, above). Either the build writes
+  a small format-pack asset per language beside the peek bundle and `peekPack()` reads that, or `peek()` takes a
+  `formats` opt-in that only `components/invite-sheet.tsx` passes, so Home's language offer card
+  (`components/language-offer.tsx`) reads the peek bundle alone again (M2c's review).
+- Train 4 (FZ wording, `i18n/en/coach/clients.json`, C1's file): `archive.message` quotes
+  `{@coach.clients.tab.archived.noGoal}`, whose note describes the Archived tab's status word; the note should say the
+  archive question quotes it too, or the question should carry its own words (M2b's review).
+- Harness (the conductor, with the merged harness): the sweep hang after `money-pack-ended` / `money-pack-unpaid` is
+  reproducible (M2c's `ar-XB` train sweep at 13:12, the M2b reviewer's `money*` sweep at 18:52 on 2026-12-18, C3
+  earlier): nothing is recorded for 28 minutes or more while the process lives. M2a's per-screen time limit turns it
+  into a named failure; what the state waits for that never arrives under load is still to be found.
+- Harness: `e2e/fixtures/coach-programs.mjs:341` (C6's) keeps a redundant JSON Refusal workaround, harmless since M2a's
+  single-string answers (M2a's report).
+- Train 4 (FX-a, X4's `components/reel-view.tsx`, both apps): the `en-XA` 360 px known entry for the author line "You"
+  on the trainer's own reel (13 `social*` screens) goes if the author line gives the name room (the time stamp could
+  move under a long name); otherwise it stays, a pseudo-language's expansion of a three-letter word (M2a's report).
+- Harness (Train 4): the `programs-program-copied` known entries (`en-XA` 360 clipped title, `ar-XB` bidi at three
+  widths) go if the fixture's copy state is recorded another way or `e2e/checks/bidi.mjs` learns that a name the app
+  saved from a pseudo-language's `t.plain` rendering carries that language's marks; the app is right to save the
+  rendered copy name (M2b's report).
+
 ### Notes on the procedure (Train 2)
 
 - On a detached checkout, `node e2e/run.mjs english --base <base>` reads the package id from the branch name and stops
@@ -1462,6 +1492,71 @@ after M2a, M2b and M2c are merged, and ends with the train gate and the publish.
   raise), then `raises.mjs --check-map`, then `build.mjs --site --store --native` (C3, C6, O1).
 - Pass 2: the train gate (`node scripts/worldwide-gate.mjs --train --strict --workers 2`) in two parts, then the
   publish: `worldwide` fast-forwards to `worldwide-merge-2`.
+
+### Merge step
+
+- M2a (bf4ec1b; review: merge, four minors), M2b (7c30109; merge, two minors) and M2c (52b9526; merge, three minors),
+  each at its report commit, merged into `worldwide-merge-2` with `--no-ff` in that order (60b0b34, b80c084, 6ca3c5b),
+  with no conflict. On 6ca3c5b `check.mjs` reads 3,322 English messages with no error or warning, `check.mjs --twins`
+  lists 153 files with none differing and `literals.mjs --check` passes. The M2b and M2c verdicts stood on the
+  conductor's remaining English diff shards (`english --id m2b --base c2d5c68 --shard 2/8, 4/8, 6/8, 8/8` and
+  `--id m2c --shard 1/8 … 8/8`, run in the conductor's own worktrees of 7c30109 and 52b9526). Finished when this
+  entry was written: M2b 2/8 (393 same, one DIFF `money-sell-no-way` 390, 894 px, the known sell-sheet pixel flake),
+  4/8 and 6/8 (394 same each); M2c 1/8 (one DIFF `money-sell-paid-now` 390, 894 px, the same flake) and 2/8 (two
+  DIFFs, `calendar-booking-preview-unsaved` 390, 174 px, and `money-sell-no-way` 390, 894 px, both known sheet pixel
+  flakes, Train 4 FX-a). No words changed in any shard. The remaining shards (M2b 8/8; M2c 3/8 to 8/8) are recorded
+  in the regeneration entry below.
+- Pass 2's writes are the commit that adds this entry:
+  - `components/invite-sheet.tsx` builds the message it sends with `inviteMessage(words, input)`, the input the preview
+    takes; `lib/whatsapp.ts`'s `plainText()` goes with its test lines (`tests/whatsapp-invite.test.ts`,
+    `tests/whatsapp-peek.test.ts` now check that the message is the preview's words written plain) (M2c's report 6.1
+    and review).
+  - The web header's back arrow (`app/(app)/_layout.tsx` `webBack()`) carries `testID="header-back"`, and `goBack()` in
+    `e2e/fixtures/coach-records.mjs` and `e2e/fixtures/shared-blocks.mjs` finds it by that id before the library's
+    "Go back" name: its spoken name is the language's `coach.frame.backSpoken` since C2, so `/back/i` found it in
+    English only, and `records-client-leave-plan`, `-reply` and `-both` failed in `en-XA` at every width, on the base
+    too (M2b's and M2c's reports, M2b's review).
+  - `programs-program-given` (`e2e/screens/coach/programs.mjs`) waits for the give sheet's data (its one-line stand-in
+    gone, Give enabled) before `justBeforeRecording` pauses the page's clock, as M2a's `money-sell-sold` does (M2a's
+    report).
+  - `e2e/fixtures/base/functions.mjs` `use_voltrix_template`: a workout template makes a workout for each entry of its
+    body, named as given or as the template names it, and answers the first one's id, as `round2.sql:1134-1201` does
+    (M2a's review, minor 1).
+  - `settings.profile-location-denied`, `-location-failed` and `-photo-failed` end on the error text they show
+    (`expectShown`), with `testID="profile-location-error"` and `"profile-photo-error"` on the two `ErrorText`s of
+    `components/profile-editor.tsx`, instead of a fixed wait (M2a's review, minor 2).
+  - `e2e/fake/strict.mjs`'s header says a computed field is answered by the fixture's function for it (M2a's
+    `computed`), and with nothing where none is defined (M2a's review, minor 3).
+  - `e2e/lib/english.mjs`: a screen listed `blank` on the base, whose base recording is blank, is not failed for the
+    base's act step throwing (a blank base cannot do it): `timeoutFailures` then reads this checkout only; the header
+    says so (M2a's review, minor 4).
+  - `e2e/known.json`: the `en-XA` Privacy header entry (14 `settings*privacy*` screens) goes with M2b's shorter title.
+    Entries added, with the element strings from pass 2's sweeps on the merged tree: `programs-program-copied`
+    (`en-XA` at 360, `clipped h1[role="heading"] "[Home Strength (çöþý) one two three f]"`, 98 px of lines in 64 px;
+    `ar-XB` at 360, 390 and 1280, `bidi Home Strength`: the copy's name was saved from the pseudo-language's `t.plain`
+    rendering of `coach.programs.copyName`, marks included, as the app must, while a real language saves its own
+    word) and the reel-view author line "You" on the trainer's own reel (`en-XA` at 360, `clipped
+    [data-testid="reel-view"] div "[Ýöû one two three four ]"`, 177 px of text in 165 px, on `social-reel-mine`, the
+    eleven `social-comments*` states and `social-menu-delete`; X4's `components/reel-view.tsx`, both apps; on the
+    train base too). Both are pseudo-language findings with no change for a real language; their removal conditions
+    are in Follow-ups (M2a's and M2b's reports). With them, pass 2's sweeps of `programs-program-copied`,
+    `social-reel-mine`, `social-comments*`, `social-menu-delete`, `settings*privacy*`, `records-client-leave*`,
+    `programs-program-given`, `settings.profile-*`, `blocks-leave-guard` and `programs-template*` in `en`, `en-XA`
+    and `ar-XB` all pass: 377 screens ok, 17 matched by the three new entries (4, 1 and 11 + 1), nothing else
+    reported (logs in the conductor's scratchpad `pass2/`).
+  - `docs/worldwide/english-changes`: `c6.json`'s "Play Demo video" entry and `m2b.json`'s change back to "Play demo
+    video" go, as do `c4.json`'s 22 "24 hours" screen entries and its no-key entry with `m2c.json`'s 23 "1 day"
+    counterparts (`m2c.json` is `[]` now): the English equals the train base's again. `m2b.json` gains the screen-less
+    entry for the repeat line at midnight on a 12-hour clock, "…at midnight" → "…at 12:00 am" (`repeatLabel()` has no
+    midnight word; no harness state has a repeat at 00:00) (M2b's review).
+  - `node i18n/tools/literals.mjs --write`: `no-literal-text` 1,551 → 1,548, `i18n-ignore` 67 → 69 (M2b's
+    `constants/theme.ts:243` and `lib/start-rules.ts:53`).
+  - `docs/worldwide/reports/m2c.md` section 1: the sentence on the packs' regeneration also names the `US` overlay of
+    `es.json` and `es-419.json`, laid out again by `layerFor` with identical resolved values (M2c's review, minor 3).
+  - `peekPack()` reading the peeked language's whole bundle (M2c's review, minor 1): kept, in "Differences from
+    DESIGN.md, kept", with the lasting fix in Follow-ups. DESIGN 1.12 notes the difference.
+- Not changed at pass 2: `clients.json`'s `archive.message` quoting `{@coach.clients.tab.archived.noGoal}` (M2b's
+  review, minor 2) is a wording note for the file's owner, in Follow-ups.
 
 
 ## Train H. Health and the step counter

@@ -428,6 +428,10 @@ renders its content only. Links are tags (`<link>`) mapped to a pressable `Text`
   (section 13.6); test builds (the e2e web exports and tester APKs, generated with `EXPO_PUBLIC_I18N_ALL=1`) every
   language with any translation.
 - Budget: the check fails a bundle over 400 KB and a peek bundle over 8 KB.
+- Kept difference (Train 2, M2c): `peek(code)` also reads the peeked language's full bundle once, for its format pack,
+  so a peek's own formatters write that language's numbers, dates and units; the peek bundles themselves carry no
+  formats. Recorded in TRAINS.md (Train 2, "Differences from DESIGN.md, kept") with the lasting fix in its Follow-ups
+  (a per-language format-pack asset beside the peek bundle, or a `formats` opt-in to `peek()`).
 
 ## 2. Choosing a language (WP0b)
 

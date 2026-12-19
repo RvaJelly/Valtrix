@@ -516,15 +516,6 @@
     "app": "coach",
     "screen": "",
     "key": "",
-    "before": "1 day",
-    "after": "24 hours",
-    "why": "A reminder a day before: leadLabel() wrote “1 day”; it is unitText() now (formats on fmt(), design-worldwide 4.3 and 4.4), and the unit list has no day, so a reminder option and its notification say “24 hours”. A day unit is asked of the conductor.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "",
-    "key": "",
     "before": "1½ hours",
     "after": "1.5 hours",
     "why": "A session’s length of 90 minutes was the fixed word “1½ hours”; it is unitText() now, which writes the number as the person’s formats write it.",
@@ -4231,47 +4222,11 @@
   },
   {
     "app": "coach",
-    "screen": "notify-settings",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
     "screen": "notify-settings-ask",
     "key": "",
     "before": "Off\n10 min\n15 min\n30 min\n1 hour",
     "after": "Off\n10 min\n15 min\n30 min\n1 hour",
     "why": "A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-ask",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-ask",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
     "kind": "change"
   },
   {
@@ -4285,47 +4240,11 @@
   },
   {
     "app": "coach",
-    "screen": "notify-settings-blocked",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-blocked",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
     "screen": "notify-settings-failed",
     "key": "",
     "before": "Off\n10 min\n15 min\n30 min\n1 hour",
     "after": "Off\n10 min\n15 min\n30 min\n1 hour",
     "why": "A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-failed",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-failed",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
     "kind": "change"
   },
   {
@@ -4339,47 +4258,11 @@
   },
   {
     "app": "coach",
-    "screen": "notify-settings-later",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-later",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
     "screen": "notify-settings-on",
     "key": "",
     "before": "Off\n10 min\n15 min\n30 min\n1 hour",
     "after": "Off\n10 min\n15 min\n30 min\n1 hour",
     "why": "A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-on",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-on",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
     "kind": "change"
   },
   {
@@ -4393,47 +4276,11 @@
   },
   {
     "app": "coach",
-    "screen": "notify-settings-quiet",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-quiet",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
     "screen": "notify-settings-quiet-from",
     "key": "",
     "before": "Off\n10 min\n15 min\n30 min\n1 hour",
     "after": "Off\n10 min\n15 min\n30 min\n1 hour",
     "why": "A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-quiet-from",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.\nQUIET FROM",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.\nQUIET FROM",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-quiet-from",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
     "kind": "change"
   },
   {
@@ -4447,47 +4294,11 @@
   },
   {
     "app": "coach",
-    "screen": "notify-settings-quiet-to",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.\nQUIET UNTIL",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.\nQUIET UNTIL",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-quiet-to",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
     "screen": "notify-settings-unavailable",
     "key": "",
     "before": "Off\n10 min\n15 min\n30 min\n1 hour",
     "after": "Off\n10 min\n15 min\n30 min\n1 hour",
     "why": "A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-unavailable",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "notify-settings-unavailable",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
     "kind": "change"
   },
   {
@@ -4632,24 +4443,6 @@
     "before": "Off\n10 min\n15 min\n30 min\n1 hour",
     "after": "Off\n10 min\n15 min\n30 min\n1 hour",
     "why": "A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "settings-notifications",
-    "key": "",
-    "before": "2 hours\n1 day\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "2 hours\n24 hours\nA notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space. A length in minutes is written by unitText() now (formats on fmt(), DESIGN 7), which keeps the number with its unit by a no-break space: “30 min”. The same words.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
-    "screen": "settings-notifications",
-    "key": "",
-    "before": "- button \"2 hours\"\n- button \"1 day\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "after": "- button \"2 hours\"\n- button \"24 hours\"\n- text: A notification 30 min before every booked session. On a computer, only while Voltrix Coach is open.",
-    "why": "A reminder a day before is written by unitText() now, which has no day unit: “24 hours” for “1 day”. Any minutes keep their number and unit together with a no-break space.",
     "kind": "change"
   },
   {

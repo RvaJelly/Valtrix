@@ -222,7 +222,7 @@ export default [
     act: async (page) => {
       await geolocation(page, 'denied');
       await pressAfter(page, LOCATION_GLYPH, 'Use my location');
-      await page.waitForTimeout(500);
+      await expectShown(page, 'profile-location-error');
     },
   },
   {
@@ -231,7 +231,7 @@ export default [
     act: async (page) => {
       await geolocation(page, 'unavailable');
       await pressAfter(page, LOCATION_GLYPH, 'Use my location');
-      await page.waitForTimeout(500);
+      await expectShown(page, 'profile-location-error');
     },
   },
   // A new photo chosen, whose upload fails: the photo isn't saved.
@@ -240,7 +240,7 @@ export default [
     ...profile(),
     act: async (page) => {
       await photoUploadFails(page);
-      await page.waitForTimeout(1000);
+      await expectShown(page, 'profile-photo-error');
     },
     expectConsole: [/status of 500/],
   },

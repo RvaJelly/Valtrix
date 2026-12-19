@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import { en } from '@/i18n/generated/en';
 import { PEEK_HASH, PEEK_KEYS } from '@/i18n/generated/keys';
 import { activate, configure, fmt, peek, type Peek } from '@/i18n/runtime';
-import { inviteMessage, invitePreview, plainText, type InviteMessage } from '@/lib/whatsapp';
+import { inviteMessage, invitePreview, type InviteMessage } from '@/lib/whatsapp';
 
 const NO_DEVICE = { region: null, hourCycle: null, firstDay: null };
 const keys = en.keys as readonly string[];
@@ -111,9 +111,12 @@ test('plain(): no isolation marks; right to left, links, code and email held wit
   assert.ok(plain.includes('Hi Pieter, it’s Thandi.') && plain.includes('\u200eK7QM-2XJ9\u200e'), plain);
   const english = (await peek('en')) as Peek;
   assert.doesNotMatch(english.plain('coach.clients.invite.message.accept', args), /[\u200e\u200f\u2066-\u2069]/);
-  // The message as it leaves the app is the preview made plain, as the invite sheet makes it.
+  // The message as it leaves the app is the preview's words written plain (the invite sheet sends inviteMessage()).
   for (const input of [NEW, { ...NEW, status: 'declined' as const }]) {
-    assert.equal(inviteMessage(words, input), plainText(invitePreview(words, input), words.dir));
-    assert.equal(inviteMessage(english, input), plainText(invitePreview(english, input), english.dir));
+    const plainOf = (s: string) => s.replace(/[\u200e\u200f\u2066-\u2069]/g, '');
+    assert.doesNotMatch(inviteMessage(words, input), /[\u2066-\u2069]/);
+    assert.equal(plainOf(inviteMessage(words, input)), plainOf(invitePreview(words, input)));
+    assert.doesNotMatch(inviteMessage(english, input), /[\u200e\u200f\u2066-\u2069]/);
+    assert.equal(inviteMessage(english, input), plainOf(invitePreview(english, input)));
   }
 });

@@ -17,7 +17,7 @@ import { formatCode } from '@/lib/invite-code';
 import { askForPush } from '@/lib/push';
 import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
-import { inviteBaseOf, invitePreview, plainText, waLink, waNumber, type InviteWords } from '@/lib/whatsapp';
+import { inviteBaseOf, inviteMessage, invitePreview, waLink, waNumber, type InviteMessage, type InviteWords } from '@/lib/whatsapp';
 
 // Where invite links start once the invite page is live (config/links.js, INVITE_BASE); until then null, and the
 // message keeps the download links and the code.
@@ -155,10 +155,9 @@ function InviteBody({
 
   const trainerFirst = profile?.full_name?.trim().split(/\s+/)[0] || profile?.business_name?.trim() || null;
   const country = profile?.country ?? 'ZA';
-  // As shown, with its names isolated; what leaves the app is the same message as plain text.
-  const preview =
-    code && words
-      ? invitePreview(words, {
+  // As shown, with its names isolated; what leaves the app is the same message written plain (inviteMessage).
+  const input: InviteMessage | null = code
+    ? {
         first: client.first_name,
         trainerFirst,
         business: profile?.business_name ?? null,
@@ -166,9 +165,10 @@ function InviteBody({
         email: client.email,
         status: client.app_status,
         inviteBase: INVITE_BASE,
-      })
-    : '';
-  const message = preview && words ? plainText(preview, words.dir) : '';
+      }
+    : null;
+  const preview = input && words ? invitePreview(words, input) : '';
+  const message = input && words ? inviteMessage(words, input) : '';
   const savedPhone = client.phone?.trim() || null;
   const phone = savedPhone ?? (typed.trim() || null);
   const digits = waNumber(phone, country);

@@ -14,7 +14,7 @@ import { PEEK_HASH, PEEK_KEYS } from '@/i18n/generated/keys';
 import { applyFormats, configure, peek, type Peek } from '@/i18n/runtime';
 import { KEPT } from '@/i18n/storage';
 import type { AppStatus } from '@/lib/clients';
-import { CALLING_CODES, countryOf, inviteLink, inviteMessage, invitePreview, plainText, waNumber, type InviteMessage } from '@/lib/whatsapp';
+import { CALLING_CODES, countryOf, inviteLink, inviteMessage, invitePreview, waNumber, type InviteMessage } from '@/lib/whatsapp';
 
 applyFormats({ ...KEPT });
 
@@ -138,8 +138,6 @@ test('the message has no isolation marks; right to left, its links and code are 
   assert.doesNotMatch(message, /[\u2066-\u2069]/);
   assert.ok(message.includes('\u200eK7QM-2XJ9\u200e'), message);
   assert.ok(message.includes('\u200ep@example.com\u200e'), message);
-  assert.equal(plainText('a \u2068Thandi\u2069 b \u2066x\u2069', 'rtl'), 'a Thandi b \u200ex\u200e');
-  assert.equal(plainText('a \u2068Thandi\u2069 b \u2066x\u2069', 'ltr'), 'a Thandi b x');
 });
 
 test('the sheet shows the message with its names isolated, and sends that message as plain text', async () => {
@@ -148,7 +146,13 @@ test('the sheet shows the message with its names isolated, and sends that messag
     const preview = invitePreview(words, input);
     // A right-to-left screen (or ar-XB's overrides) can't turn a name around inside an isolate.
     for (const name of ['Pieter', 'Thandi', 'Thandi Fitness']) assert.ok(preview.includes(`\u2068${name}\u2069`), preview);
-    assert.equal(inviteMessage(words, input), plainText(preview, words.dir));
+    // The message as it leaves the app: the same words, written plain (no isolates; a right-to-left language holds
+    // the code and the address with marks instead, lib/whatsapp.ts inviteMessage).
+    const message = inviteMessage(words, input);
+    assert.doesNotMatch(message, /[\u2066-\u2069]/);
+    for (const name of ['Pieter', 'Thandi', 'Thandi Fitness']) assert.ok(message.includes(name), message);
+    const plainOf = (s: string) => s.replace(/[\u200e\u200f\u2066-\u2069]/g, '');
+    assert.equal(plainOf(message), plainOf(preview));
   }
 });
 

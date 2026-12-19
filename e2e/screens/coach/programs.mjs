@@ -48,6 +48,13 @@ const giveTo = (link) => async (page) => {
   await press(page, 'program-give', 'Give to a client');
   await press(page, `give-client-${link}`);
 };
+// The give sheet's data arrived: the client's current plan is read (give-program-sheet.tsx's one-line stand-in has
+// gone, and the confirm button is no longer disabled). Waited for before justBeforeRecording pauses the page's clock,
+// which a late answer could no longer get past (M2a's English diff: programs-program-given with the button disabled).
+const giveReady = async (page) => {
+  await page.locator('[role="dialog"] [data-testid="loading"]').waitFor({ state: 'detached', timeout: 20000 });
+  await page.locator('[data-testid="give-confirm"]:not([aria-disabled="true"]):not([disabled])').waitFor({ timeout: 20000 });
+};
 // A workout's page in edit mode, then the ⋯ menu of its second exercise (the one with a long name).
 const itemMenu = async (page) => {
   await press(page, 'workout-edit', 'Edit');
@@ -216,6 +223,7 @@ export default [
     ...programAt(p.home, '', {
       act: async (page) => {
         await giveTo(ids.linkPieter)(page);
+        await giveReady(page);
         await justBeforeRecording(page);
         await press(page, 'give-confirm');
         await toastShown(page);

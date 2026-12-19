@@ -1,15 +1,6 @@
 [
   {
     "app": "coach",
-    "screen": "",
-    "key": "coach.exercises.form.videoPlay",
-    "before": "Play ⁨Demo video⁩",
-    "after": "Play demo video",
-    "why": "Back to the base's English. The exercise form (exercises/new.tsx) passes WorkoutVideo its own whole message for the play button's spoken label, so a screen reader says “Play demo video” again instead of C6's default “Play Demo video” (c6.json's entry for coach.programs.video.play; both entries go at pass 2 of the merge step). No harness state opens the form's video control.",
-    "kind": "change"
-  },
-  {
-    "app": "coach",
     "screen": "settings-privacy",
     "key": "coach.frame.title.privacy",
     "before": "Privacy and blocked people",
@@ -277,5 +268,14 @@
     "after": "",
     "why": "Not a change of M2b's: the sell-pack sheet rests at a fractional height, so two openings of the same build differ by a few hundred pixels at 390 px (c5.json's pixels entries for the eight money-sell states; TRAINS Follow-ups, Train 4 FX-a). The English diff of 536b916 found 704 pixels at 390 px on this state and no text, dialog or accessibility-tree difference; the sheet's size stepper (now C6's Stepper) is not on this state.",
     "kind": "pixels"
+  },
+  {
+    "app": "coach",
+    "screen": "",
+    "key": "coach.calendar.repeat.every",
+    "before": "Every Wednesday at midnight (coach.records.next.repeat with {time} from lib/format.ts time24(), which writes “midnight” for 00:00 on a 12-hour clock)",
+    "after": "Every Wednesday at 12:00 am",
+    "why": "The next-session card’s repeat line (components/client-overview.tsx:922) is now repeatLabel() (lib/repeat-rules.ts), the same message as the session form’s, whose {start, time, short} has no midnight word. Only on a 12-hour clock, and only for a repeat at 00:00: no harness state has one, so no screen entry.",
+    "kind": "change"
   }
 ]

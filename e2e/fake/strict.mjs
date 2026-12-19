@@ -5,7 +5,8 @@
 //   a table the database does not have (or one outside public, such as auth.users)   PGRST205, 404
 //   a column it does not have, in select, a filter, an order or an embedded resource  42703, 400
 //     (a computed field, a function of one argument of the table's row type, reads as a column there: the fake
-//     answers it with nothing, as it did before this file, since only the database can work it out)
+//     answers it with the fixture's function for it (`computed` in fixtures/base/functions.mjs, such as
+//     clients.app_status; postgrest.mjs createRest), and with nothing where no fixture defines one)
 //   a filter or order on an embedded resource the select does not name                PGRST108, 400
 //   a column it does not have in an insert, update or upsert                          PGRST204, 400
 //   a value written to a generated column                                             428C9, 400

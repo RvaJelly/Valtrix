@@ -1352,11 +1352,17 @@ export const rpc = {
     const given = typeof p_name === 'string' && p_name.trim() !== '' ? p_name.trim().slice(0, 120) : null;
     if (t.kind === 'workout') {
       if (p_program && !rows(ctx, 'programs').some((r) => r.id === p_program && r.trainer_id === ctx.uid)) ctx.refuse('programNoLongerAvailable');
-      const first = t.body?.workouts?.[0]?.name;
-      const name = given ?? (typeof first === 'string' && first ? first.slice(0, 120) : t.name);
-      const made = ctx.db.withDefaults('workouts', { trainer_id: ctx.uid, name, program_id: p_program ?? null }, ctx);
-      rows(ctx, 'workouts').push(made);
-      return made.id;
+      // A workout for each of the template's (round2.sql use_voltrix_template loops over body.workouts), each named as
+      // given, else as the template names it; the first one's id is the answer.
+      const bodies = Array.isArray(t.body?.workouts) && t.body.workouts.length ? t.body.workouts : [{ name: t.name }];
+      let firstMade = null;
+      for (const w of bodies) {
+        const own = typeof w?.name === 'string' && w.name ? w.name.slice(0, 120) : t.name;
+        const made = ctx.db.withDefaults('workouts', { trainer_id: ctx.uid, name: given ?? own, program_id: p_program ?? null }, ctx);
+        rows(ctx, 'workouts').push(made);
+        firstMade ??= made.id;
+      }
+      return firstMade;
     }
     const prog = ctx.db.withDefaults('programs', { trainer_id: ctx.uid, name: given ?? t.name, weeks: t.weeks, template_id: t.id }, ctx);
     rows(ctx, 'programs').push(prog);

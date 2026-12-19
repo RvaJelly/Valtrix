@@ -1,7 +1,7 @@
 // WhatsApp invites: turning a typed phone number into the digits wa.me wants (lib/phone.ts), and the message a
 // trainer sends a client so they get the app and connect, in the language the trainer picks for it (its peek
 // messages, design-worldwide 9.2).
-import type { Dir, Peek } from '@/i18n/runtime';
+import type { Peek } from '@/i18n/runtime';
 import { fmt } from '@/i18n/runtime';
 import type { AppStatus } from '@/lib/clients';
 import { whatsappNumber } from '@/lib/phone';
@@ -110,17 +110,6 @@ export function inviteLink(base: unknown, code: string, language?: string | null
   const clean = code.toUpperCase().replace(/[^0-9A-Z]/g, '');
   if (!start || clean.length !== 8) return null;
   return language ? `${start}${clean}?l=${encodeURIComponent(language)}` : `${start}${clean}`;
-}
-
-// Text already rendered with its isolation marks, as it leaves the app: kept only for the invite sheet
-// (components/invite-sheet.tsx), which turns the preview into the message with it; the message itself is
-// inviteMessage(), written with the words' plain (t.plain's rule, design-worldwide 1.7). It goes once the sheet calls
-// inviteMessage().
-export function plainText(text: string, dir: Dir): string {
-  const held = text.replace(/\u2066([^\u2066-\u2069]*)\u2069/g, (_, inner: string) =>
-    dir === 'rtl' && inner ? `\u200e${inner}\u200e` : inner,
-  );
-  return held.replace(/[\u2066-\u2069]/g, '');
 }
 
 // The message for the client as the invite sheet shows it, in plain words with curly apostrophes, no emoji and no

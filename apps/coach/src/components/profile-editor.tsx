@@ -199,7 +199,7 @@ export function ProfileEditor({ profile, onSaved }: Props) {
         <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
           {t('coach.settings.profile.note')}
         </Text>
-        <ErrorText>{photoError}</ErrorText>
+        <ErrorText testID="profile-photo-error">{photoError}</ErrorText>
       </View>
 
       <View style={styles.fields}>
@@ -363,7 +363,7 @@ export function ProfileEditor({ profile, onSaved }: Props) {
             />
           ) : null}
         </View>
-        <ErrorText>{locationError}</ErrorText>
+        <ErrorText testID="profile-location-error">{locationError}</ErrorText>
       </Section>
     </SettingsPage>
   );

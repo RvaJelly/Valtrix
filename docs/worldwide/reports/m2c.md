@@ -43,8 +43,13 @@
   as "read `other`". The day unit is the first field where it happens: es-419's Spain overlay (`EA`, which `ES`, `IC`,
   `GQ`, `PH` read through) has only `short.other` "{0} d" for days, so "1 d" came out as the core's last resort "1 day".
   `layerFor` now writes what the full record reads through its own fallback (here `"{0} d"`) where it lacks a field.
-  Regenerating every pack with the fix changed exactly one key beyond `units.day` itself:
-  `es-419.json` `overlays.EA.units.day.short.one` `null` → `"{0} d"` (a unit key). Found by the new Intl comparison
+  Regenerating every pack with the fix changed one unit key beyond `units.day` itself, `es-419.json`
+  `overlays.EA.units.day.short.one` `null` → `"{0} d"`, and laid out the `US` overlay of `es.json` and `es-419.json`
+  again (its parent `^` moved from `SV` to `MX`, and ten non-unit fields moved in or out of the overlay: periods,
+  months, `dates.mediumYear`, `numbers.latn.compact.3`, ranges, currencies, and the kilogram, kilometre, centimetre
+  and fluid-ounce unit patterns): `layerFor`'s regenerated layout, with identical resolved values (every leaf of every
+  region of every pack read through core `viewOf()`, base against M2c, differs only in `units.day`; corrected by the
+  conductor at the merge step after the review). Found by the new Intl comparison
   (below), which then passes for es-ES, es-EA, es-GQ, es-IC and es-PH.
 
 ### `leadLabel` says "1 day" (`lib/reminders.ts`)

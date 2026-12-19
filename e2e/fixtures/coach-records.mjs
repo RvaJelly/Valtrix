@@ -637,9 +637,15 @@ export async function toastShown(page) {
   await expect(page, 'toast');
 }
 
-// The app's header back button (React Navigation's), named "Go back" by the library in every locale.
+// The app's header back button: the web header's arrow by its test id ((app)/_layout.tsx webBack; its spoken name is
+// the language's coach.frame.backSpoken since C2, so /back/i would find it in English only), else React Navigation's
+// own, named "Go back" by the library in every locale.
 export async function goBack(page) {
-  const back = page.getByRole('link', { name: /back/i }).or(page.getByRole('button', { name: /back/i })).first();
+  const back = page
+    .locator('[data-testid="header-back"]')
+    .or(page.getByRole('link', { name: /back/i }))
+    .or(page.getByRole('button', { name: /back/i }))
+    .first();
   await press(page, back, 'back button');
 }
 

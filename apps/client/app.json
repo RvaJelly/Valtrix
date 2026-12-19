@@ -20,7 +20,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"]
+      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM", "android.permission.health.READ_STEPS"]
     },
     "web": {
       "output": "single",
@@ -90,6 +90,16 @@
           "color": "#FF5B14",
           "defaultChannel": "updates_v1",
           "sounds": ["./assets/sounds/ring_long.wav"]
+        }
+      ],
+      "react-native-health-connect",
+      "./plugins/health-rationale.js",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
         }
       ]
     ],

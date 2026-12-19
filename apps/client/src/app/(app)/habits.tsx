@@ -1,9 +1,10 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
 import { Chips } from '@/components/chips';
 import { DaySwitcher } from '@/components/day-switcher';
+import { HealthConsentSheet } from '@/components/health-consent-sheet';
 import { SeenBy, useHasTrainer } from '@/components/seen-by';
 import { Sheet } from '@/components/sheet';
 import {
@@ -20,6 +21,7 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useChatEvents } from '@/lib/chat-live';
 import { weekdayLetter } from '@/lib/days';
 import { saveError } from '@/lib/errors';
@@ -39,6 +41,11 @@ import {
   type HabitDay,
   type HabitTargets,
 } from '@/lib/habits';
+import type { SavedSteps } from '@/lib/health/days';
+import { getHealthConnect } from '@/lib/health/health-connect';
+import { isConnected, useHealthPrefs } from '@/lib/health/prefs';
+import { ageOf, stepsCard, type StepsCard } from '@/lib/health/state';
+import { connectSteps, onStepsSynced, startForegroundSync, syncSteps, useHealthStatus } from '@/lib/health/sync';
 import { Ionicons } from '@/lib/ionicons';
 import { serial } from '@/lib/serial';
 import { dayKey } from '@/lib/sessions';
@@ -71,6 +78,9 @@ const SLEEP_CHIPS = {
 type SleepChip = keyof typeof SLEEP_CHIPS;
 
 const MAX_STEPS = 200000;
+
+// The phone's steps are read when the app starts or comes back to the front, on an Android phone (lib/health/sync.ts).
+startForegroundSync();
 const MAX_SLEEP = 24 * 60;
 
 // Water as it is read out: "2.1 litres", "750 millilitres", "25 ounces".
@@ -110,6 +120,15 @@ export default function Habits() {
     open: null,
     key: 0,
   });
+  // Steps from the phone (PLAN H1): Health Connect on this phone, looked at again each time the screen shows; whether
+  // this phone counts the steps; the consent sheet; a no on Health Connect's screen.
+  const [healthLook, setHealthLook] = useState(0);
+  const healthStatus = useHealthStatus(healthLook);
+  const healthPrefs = useHealthPrefs();
+  const counting = isConnected(healthPrefs);
+  const [consent, setConsent] = useState(false);
+  const [refused, setRefused] = useState(false);
+  const [stepsBusy, setStepsBusy] = useState<'connect' | 'retry' | 'phone' | null>(null);
 
   // Keeps whichever copy of each day was saved later.
   const merge = useCallback((found: HabitDay[]) => {
@@ -136,11 +155,27 @@ export default function Habits() {
     [merge],
   );
 
+  // What the screen has of each day's steps, so a sync leaves typed days alone.
+  const daysRef = useRef(days);
+  useEffect(() => {
+    daysRef.current = days;
+  }, [days]);
+  const savedSteps = useCallback(() => {
+    const out: Record<string, SavedSteps> = {};
+    for (const d of Object.values(daysRef.current ?? {})) out[d.day] = d;
+    return out;
+  }, []);
+
   useFocusEffect(
     useCallback(() => {
       load();
-    }, [load]),
+      setHealthLook((n) => n + 1);
+      syncSteps('focus', { saved: savedSteps() }).catch(() => {});
+    }, [load, savedSteps]),
   );
+
+  // The days a sync saved show at once, whichever screen started it.
+  useEffect(() => onStepsSynced(merge), [merge]);
 
   useChatEvents((event) => {
     if (event.type === 'reconnected') load();
@@ -148,8 +183,30 @@ export default function Habits() {
 
   async function refresh() {
     setRefreshing(true);
-    await load(true);
+    await Promise.all([load(true), counting ? syncSteps('pull', { saved: savedSteps() }).catch(() => false) : null]);
     setRefreshing(false);
+  }
+
+  // "Count my steps automatically" (or "Get Health Connect" first), "Agree and continue", "Try again" and "Use my
+  // phone's count".
+  function startCounting() {
+    setRefused(false);
+    if (healthStatus === 'available') setConsent(true);
+    else getHealthConnect();
+  }
+
+  async function agree() {
+    setStepsBusy('connect');
+    const allowed = await connectSteps().catch(() => false);
+    setStepsBusy(null);
+    setConsent(false);
+    setRefused(!allowed);
+  }
+
+  async function readAgain(which: 'retry' | 'phone') {
+    setStepsBusy(which);
+    await syncSteps(which, { saved: savedSteps(), force: which === 'phone' ? [day] : [] }).catch(() => false);
+    setStepsBusy(null);
   }
 
   const goals = targets ?? DEFAULT_TARGETS;
@@ -190,6 +247,13 @@ export default function Habits() {
   const step = waterStep(unit);
   const wUnit = waterUnit(unit);
   const water = `${formatNumber(waterValue(current.water_ml, unit))} / ${formatNumber(waterValue(goals.water_ml, unit))} ${wUnit}`;
+  const card = stepsCard({
+    status: healthStatus,
+    connected: counting,
+    problem: healthPrefs?.lastError ?? null,
+    day: days?.[day],
+  });
+  const steps = captionOf(card, healthPrefs?.lastSyncAt ?? null, current.steps, goals.steps);
 
   return (
     <ScrollView
@@ -247,17 +311,79 @@ export default function Habits() {
           <HabitCard
             icon="footsteps-outline"
             title="Steps"
+            subtitle={steps?.caption}
             value={`${formatSteps(current.steps)} / ${formatSteps(goals.steps)}`}
             share={current.steps / goals.steps}
-            label={`Steps, ${formatSteps(current.steps)} of ${formatSteps(goals.steps)}`}>
-            <View style={styles.buttons}>
-              <SmallButton
-                title={`+${formatNumber(1000)}`}
-                label="Add 1 000 steps"
-                onPress={() => quickAdd('steps', 1000)}
-              />
-              <SmallButton title="Set steps" onPress={() => open('steps')} testID="set-steps" />
-            </View>
+            label={steps?.label ?? `Steps, ${formatSteps(current.steps)} of ${formatSteps(goals.steps)}`}>
+            {card === 'offer' || card === 'install' ? (
+              <View style={{ gap: Spacing.tight }}>
+                <Button
+                  title={t(card === 'offer' ? 'client.health.card.connect' : 'client.health.card.getHealthConnect')}
+                  size="small"
+                  onPress={startCounting}
+                  testID="steps-connect"
+                />
+                <Text variant="footnote" tone="secondary">
+                  {t(
+                    refused
+                      ? 'client.health.card.refused'
+                      : card === 'offer'
+                        ? 'client.health.card.connectNote'
+                        : 'client.health.card.getHealthConnectNote',
+                  )}
+                </Text>
+              </View>
+            ) : null}
+            {card === 'none' || card === 'offer' || card === 'install' ? (
+              <View style={styles.buttons}>
+                <SmallButton
+                  title={`+${formatNumber(1000)}`}
+                  label="Add 1 000 steps"
+                  onPress={() => quickAdd('steps', 1000)}
+                />
+                <SmallButton title="Set steps" onPress={() => open('steps')} testID="set-steps" />
+              </View>
+            ) : (
+              <View style={styles.buttons}>
+                {card === 'gone' ? (
+                  <Button
+                    title={t('client.health.card.getHealthConnect')}
+                    variant="secondary"
+                    size="small"
+                    onPress={getHealthConnect}
+                    testID="steps-get-health-connect"
+                    style={styles.smallButton}
+                  />
+                ) : null}
+                {card === 'failed' ? (
+                  <Button
+                    title={t('client.health.card.tryAgain')}
+                    variant="secondary"
+                    size="small"
+                    onPress={() => readAgain('retry')}
+                    loading={stepsBusy === 'retry'}
+                    testID="steps-retry"
+                    style={styles.smallButton}
+                  />
+                ) : null}
+                {card === 'typed' ? (
+                  <Button
+                    title={t('client.health.card.usePhone')}
+                    variant="secondary"
+                    size="small"
+                    onPress={() => readAgain('phone')}
+                    loading={stepsBusy === 'phone'}
+                    testID="steps-use-phone"
+                    style={styles.smallButton}
+                  />
+                ) : null}
+                <SmallButton
+                  title={t('client.health.card.correct', { day: day === dayKey(new Date()) ? 'today' : 'earlier' })}
+                  onPress={() => open('steps')}
+                  testID="steps-correct"
+                />
+              </View>
+            )}
           </HabitCard>
 
           <HabitCard
@@ -339,6 +465,12 @@ export default function Habits() {
           }}
         />
       </Sheet>
+      <HealthConsentSheet
+        visible={consent}
+        busy={stepsBusy === 'connect'}
+        onAgree={agree}
+        onClose={() => setConsent(false)}
+      />
       <Sheet visible={sheet.open === 'targets'} onClose={close} title="Targets">
         <TargetsForm
           key={sheet.key}
@@ -352,6 +484,39 @@ export default function Habits() {
       </Sheet>
     </ScrollView>
   );
+}
+
+// The line under the Steps card's title while the phone counts the steps (PLAN H1, decision 6), and what a screen
+// reader says for the card then: one message each, the steps and the target as numbers. Null otherwise.
+function captionOf(
+  card: StepsCard,
+  lastSyncAt: string | null,
+  steps: number,
+  target: number,
+): { caption: string; label: string } | null {
+  if (card === 'typed') {
+    return { caption: t('client.health.card.setByYou'), label: t('client.health.card.labelSetByYou', { steps, target }) };
+  }
+  if (card === 'phone') {
+    return lastSyncAt
+      ? {
+          caption: t('client.health.card.fromPhone', { age: ageOf(lastSyncAt), when: lastSyncAt }),
+          label: t('client.health.card.labelPhone', { age: ageOf(lastSyncAt), when: lastSyncAt, steps, target }),
+        }
+      : { caption: t('client.health.card.notSynced'), label: t('client.health.card.labelNotSynced', { steps, target }) };
+  }
+  if (card === 'failed' || card === 'gone') {
+    return lastSyncAt
+      ? {
+          caption: t('client.health.card.failed', { age: ageOf(lastSyncAt), when: lastSyncAt }),
+          label: t('client.health.card.labelFailed', { age: ageOf(lastSyncAt), when: lastSyncAt, steps, target }),
+        }
+      : {
+          caption: t('client.health.card.failedNever'),
+          label: t('client.health.card.labelFailedNever', { steps, target }),
+        };
+  }
+  return null;
 }
 
 function HabitCard({

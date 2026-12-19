@@ -1,0 +1,258 @@
+{
+  "card.connect": {
+    "text": "Count my steps automatically",
+    "note": "A small orange button on the Steps card of the Habits screen, on an Android phone with Health Connect. It opens a sheet that asks for consent, then Health Connect's own permission screen.",
+    "fit": "button"
+  },
+  "card.connectNote": {
+    "text": "Reads your daily step total from Health Connect",
+    "note": "One line under “Count my steps automatically” on the Steps card. Health Connect is the name of Android's health app: keep it as Google names it in your language.",
+    "fit": "body"
+  },
+  "card.refused": {
+    "text": "You can allow it later in {@shared.notify.label.settings} > {@client.health.row.title}",
+    "note": "Under “Count my steps automatically” on the Steps card, and on the Health page of Settings, after the person said no on Health Connect's permission screen. The path's two names come from the Settings tab and the Health row.",
+    "fit": "body"
+  },
+  "card.getHealthConnect": {
+    "text": "Get Health Connect",
+    "note": "A small orange button on the Steps card, and on the Health page of Settings, when the phone needs Health Connect installed or updated first. It opens Google Play. Health Connect is the name of Android's health app.",
+    "fit": "button"
+  },
+  "card.getHealthConnectNote": {
+    "text": "Health Connect is Android’s app for your health data. Voltrix reads your steps from it.",
+    "note": "Under “Get Health Connect” on the Steps card.",
+    "fit": "body"
+  },
+  "card.fromPhone": {
+    "text": "{age, select, now {From your phone, updated just now} other {From your phone, updated {when, relative}}}",
+    "args": { "age": { "code": ["now", "earlier"] } },
+    "note": "Under the title of the Steps card while Voltrix counts the steps from the phone. {age} is now within a minute of the last update, else earlier, with {when} as “5 min ago”, “3 hours ago” or “yesterday”.",
+    "fit": "row"
+  },
+  "card.notSynced": {
+    "text": "Not synced yet",
+    "note": "Under the title of the Steps card while Voltrix counts the steps from the phone but has not read them yet.",
+    "fit": "row"
+  },
+  "card.setByYou": {
+    "text": "Set by you",
+    "note": "Under the title of the Steps card when the person typed the day's steps themselves, in place of the phone's count.",
+    "fit": "row"
+  },
+  "card.failed": {
+    "text": "{age, select, now {Could not read your steps, last update just now} other {Could not read your steps, last update {when, relative}}}",
+    "args": { "age": { "code": ["now", "earlier"] } },
+    "note": "Under the title of the Steps card when the last read from the phone failed; the numbers shown are from the last update. {age} is now within a minute of it, else earlier, with {when} as “5 min ago”, “3 hours ago” or “yesterday”.",
+    "fit": "row"
+  },
+  "card.failedNever": {
+    "text": "Could not read your steps",
+    "note": "Under the title of the Steps card when the first read from the phone failed.",
+    "fit": "row"
+  },
+  "card.labelPhone": {
+    "text": "{age, select, now {Steps, {steps, number} of {target, number}. From your phone, updated just now} other {Steps, {steps, number} of {target, number}. From your phone, updated {when, relative}}}",
+    "args": { "age": { "code": ["now", "earlier"] } },
+    "note": "What a screen reader says for the Steps card while Voltrix counts the steps from the phone: the day's steps against the target, then the line under the card's title. {age} is now within a minute of the last update, else earlier, with {when} as “5 min ago”, “3 hours ago” or “yesterday”.",
+    "fit": "body"
+  },
+  "card.labelNotSynced": {
+    "text": "Steps, {steps, number} of {target, number}. Not synced yet",
+    "note": "What a screen reader says for the Steps card while Voltrix counts the steps from the phone but has not read them yet: the day's steps against the target, then the line under the card's title.",
+    "fit": "body"
+  },
+  "card.labelSetByYou": {
+    "text": "Steps, {steps, number} of {target, number}. Set by you",
+    "note": "What a screen reader says for the Steps card when the person typed the day's steps themselves: the steps against the target, then the line under the card's title.",
+    "fit": "body"
+  },
+  "card.labelFailed": {
+    "text": "{age, select, now {Steps, {steps, number} of {target, number}. Could not read your steps, last update just now} other {Steps, {steps, number} of {target, number}. Could not read your steps, last update {when, relative}}}",
+    "args": { "age": { "code": ["now", "earlier"] } },
+    "note": "What a screen reader says for the Steps card when the last read from the phone failed: the steps from the last update against the target, then the line under the card's title. {age} is now within a minute of the last update, else earlier, with {when} as “5 min ago”, “3 hours ago” or “yesterday”.",
+    "fit": "body"
+  },
+  "card.labelFailedNever": {
+    "text": "Steps, {steps, number} of {target, number}. Could not read your steps",
+    "note": "What a screen reader says for the Steps card when the first read from the phone failed: the steps against the target, then the line under the card's title.",
+    "fit": "body"
+  },
+  "card.correct": {
+    "text": "{day, select, today {Correct today’s steps} other {Correct this day’s steps}}",
+    "args": { "day": { "code": ["today", "earlier"] } },
+    "note": "A small button on the Steps card while Voltrix counts the steps from the phone, in place of “Set steps”: it opens the sheet to type the day's steps, which then count as typed. {day} is today when the card shows today, else earlier (an earlier day picked above the cards).",
+    "fit": "button"
+  },
+  "card.usePhone": {
+    "text": "Use my phone’s count",
+    "note": "A small button on the Steps card when the person typed the day's steps: it goes back to the steps the phone counted for that day.",
+    "fit": "button"
+  },
+  "card.tryAgain": {
+    "text": "Try again",
+    "note": "A small button on the Steps card when the last read from the phone failed: it reads the steps again.",
+    "fit": "button"
+  },
+  "consent.title": {
+    "text": "Count your steps automatically",
+    "note": "Title of the sheet that asks for consent before Voltrix reads steps from Health Connect.",
+    "fit": "header"
+  },
+  "consent.read": {
+    "text": "Voltrix reads your daily step total from Health Connect.",
+    "note": "The first of three points on the consent sheet: what is read. Voltrix is the app's name.",
+    "fit": "body"
+  },
+  "consent.seen": {
+    "text": "You and the trainers you are linked to see it with your other habits.",
+    "note": "The second of three points on the consent sheet: who sees the steps.",
+    "fit": "body"
+  },
+  "consent.stop": {
+    "text": "It is stored on Voltrix’s servers, and you can stop any time in {@shared.notify.label.settings} > {@client.health.row.title}.",
+    "note": "The third of three points on the consent sheet: where the steps are kept and how to stop. The path's two names come from the Settings tab and the Health row.",
+    "fit": "body"
+  },
+  "consent.agree": {
+    "text": "Agree and continue",
+    "note": "The orange button of the consent sheet. Health Connect's own permission screen follows.",
+    "fit": "button"
+  },
+  "consent.notNow": {
+    "text": "Not now",
+    "note": "The second button of the consent sheet: it closes the sheet and nothing is read.",
+    "fit": "button"
+  },
+  "row.title": {
+    "text": "Health",
+    "note": "A row in Settings that opens the Health page (steps from the phone, through Health Connect). It sits under the Health form row.",
+    "fit": "row"
+  },
+  "row.on": {
+    "text": "Steps from your phone",
+    "note": "Under “Health” in Settings while Voltrix counts the steps from the phone.",
+    "fit": "row"
+  },
+  "row.off": {
+    "text": "Not connected",
+    "note": "Under “Health” in Settings while Voltrix does not read anything from the phone's Health Connect.",
+    "fit": "row"
+  },
+  "page.title": {
+    "text": "Health",
+    "note": "Header of the Health page in Settings: steps from the phone, through Health Connect.",
+    "fit": "header"
+  },
+  "page.statusOn": {
+    "text": "Counting your steps",
+    "note": "The first row of the Health page while Voltrix reads the steps from the phone.",
+    "fit": "row"
+  },
+  "page.statusOff": {
+    "text": "Not connected",
+    "note": "The first row of the Health page while Voltrix does not read anything from Health Connect.",
+    "fit": "row"
+  },
+  "page.statusOffNote": {
+    "text": "Voltrix can read your daily step total from Health Connect, so your steps fill in by themselves.",
+    "note": "Under “Not connected” on the Health page.",
+    "fit": "body"
+  },
+  "page.source": {
+    "text": "Source",
+    "note": "A row title on the Health page; under it, where the steps come from (Health Connect).",
+    "fit": "row"
+  },
+  "page.healthConnect": {
+    "text": "Health Connect",
+    "note": "The name of Android's health app, as Google names it in your language, under “Source” on the Health page.",
+    "fit": "row"
+  },
+  "page.lastSync": {
+    "text": "Last sync",
+    "note": "A row title on the Health page; under it, when the steps were last read from the phone.",
+    "fit": "row"
+  },
+  "page.lastSyncWhen": {
+    "text": "{age, select, now {Just now} other {{when, relative}}}",
+    "args": { "age": { "code": ["now", "earlier"] } },
+    "note": "Under “Last sync” on the Health page. {age} is now within a minute of the last read, else earlier, with {when} as “5 min ago”, “3 hours ago” or “yesterday”, on its own line.",
+    "fit": "row"
+  },
+  "page.neverSynced": {
+    "text": "Not synced yet",
+    "note": "Under “Last sync” on the Health page before the steps were ever read.",
+    "fit": "row"
+  },
+  "page.problem.read": {
+    "text": "The last try could not read your steps: Health Connect did not answer.",
+    "note": "On the Health page when the last read failed because Health Connect gave no answer.",
+    "fit": "body"
+  },
+  "page.problem.permission": {
+    "text": "The last try could not read your steps: Voltrix is no longer allowed to read them in Health Connect.",
+    "note": "On the Health page when the person took back Voltrix's permission in Health Connect.",
+    "fit": "body"
+  },
+  "page.problem.missing": {
+    "text": "The last try could not read your steps: Health Connect is not on this phone any more.",
+    "note": "On the Health page when Health Connect was removed or needs an update.",
+    "fit": "body"
+  },
+  "page.problem.save": {
+    "text": "The last try could not save your steps. Check your connection.",
+    "note": "On the Health page when the steps were read but could not be sent to Voltrix.",
+    "fit": "body"
+  },
+  "page.syncNow": {
+    "text": "Sync now",
+    "note": "A button on the Health page that reads the steps from the phone at once.",
+    "fit": "button"
+  },
+  "page.open": {
+    "text": "Open Health Connect",
+    "note": "A row on the Health page that opens Health Connect's own settings.",
+    "fit": "row"
+  },
+  "page.stop": {
+    "text": "Stop counting automatically",
+    "note": "A red row on the Health page; a question follows before anything changes.",
+    "fit": "row"
+  },
+  "page.trainers": {
+    "text": "Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.",
+    "note": "A paragraph on the Health page saying what the person's trainers see.",
+    "fit": "long"
+  },
+  "page.privacy": {
+    "text": "Privacy Policy",
+    "note": "A row at the bottom of the Health page that opens Voltrix's Privacy Policy.",
+    "fit": "row"
+  },
+  "page.missing": {
+    "text": "Counting your steps needs Android 9 or later with the Health Connect app.",
+    "note": "On the Health page when the phone has no Health Connect, above “Get Health Connect”.",
+    "fit": "body"
+  },
+  "stop.title": {
+    "text": "Stop counting your steps?",
+    "note": "Title of the question before Voltrix stops reading steps from Health Connect.",
+    "fit": "header"
+  },
+  "stop.message": {
+    "text": "Voltrix stops reading your steps from Health Connect. The steps already saved stay, and you can type new ones yourself.",
+    "note": "The question's text before Voltrix stops reading steps from Health Connect.",
+    "fit": "body"
+  },
+  "stop.confirm": {
+    "text": "Stop counting",
+    "note": "The red button of the question: Voltrix stops reading steps from Health Connect.",
+    "fit": "button"
+  },
+  "stop.cancel": {
+    "text": "Keep counting",
+    "note": "The second button of the question: nothing changes.",
+    "fit": "button"
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {"day": -4, "water_ml": 0, "steps": 1000, "sleep_minutes": null, "steps_source": "manual", "synced": false},
+  {"day": -3, "water_ml": 0, "steps": 9100, "sleep_minutes": null, "steps_source": "health", "synced": true},
+  {"day": -2, "water_ml": 1000, "steps": 6400, "sleep_minutes": null, "steps_source": "health", "synced": true},
+  {"day": -1, "water_ml": 0, "steps": 11000, "sleep_minutes": 420, "steps_source": "health", "synced": true},
+  {"day": 0, "water_ml": 0, "steps": 5200, "sleep_minutes": null, "steps_source": "manual", "synced": true},
+  {"day": 1, "water_ml": 0, "steps": 0, "sleep_minutes": null, "steps_source": "health", "synced": true}
+]

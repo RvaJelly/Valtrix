@@ -12,6 +12,11 @@ export type HabitDay = {
   sleep_minutes: number | null;
   // Null for a day with nothing saved yet.
   updated_at: string | null;
+  // Where the steps came from: typed in the app ('manual', also every day from before the step counter and on an
+  // older database) or the phone's count from Health Connect ('health', lib/health/sync.ts), and when the phone last
+  // saved them.
+  steps_source: 'manual' | 'health';
+  steps_synced_at: string | null;
 };
 
 export type HabitTargets = { water_ml: number; steps: number; sleep_minutes: number };
@@ -33,7 +38,7 @@ function num(value: unknown): number | null {
 }
 
 export function emptyDay(day: string): HabitDay {
-  return { day, water_ml: 0, steps: 0, sleep_minutes: null, updated_at: null };
+  return { day, water_ml: 0, steps: 0, sleep_minutes: null, updated_at: null, steps_source: 'manual', steps_synced_at: null };
 }
 
 function cleanDay(row: Record<string, unknown>): HabitDay {
@@ -43,6 +48,8 @@ function cleanDay(row: Record<string, unknown>): HabitDay {
     steps: num(row.steps) ?? 0,
     sleep_minutes: num(row.sleep_minutes),
     updated_at: typeof row.updated_at === 'string' ? row.updated_at : null,
+    steps_source: row.steps_source === 'health' ? 'health' : 'manual',
+    steps_synced_at: typeof row.steps_synced_at === 'string' ? row.steps_synced_at : null,
   };
 }
 
@@ -56,7 +63,19 @@ export function newer(a: HabitDay | null | undefined, b: HabitDay | null | undef
   return Date.parse(b.updated_at) >= Date.parse(a.updated_at) ? b : a;
 }
 
+// With the step counter's columns (supabase/migrations/20261217140000_health_steps.sql). An older database answers
+// 42703 for them, and the days load without: every day reads as typed.
 export async function loadHabitDays(from: string, to: string): Promise<HabitDay[]> {
+  const withSource = await supabase
+    .from('habit_days')
+    .select('day, water_ml, steps, sleep_minutes, updated_at, steps_source, steps_synced_at')
+    .gte('day', from)
+    .lte('day', to)
+    .order('day');
+  if (withSource.error?.code !== '42703') {
+    if (withSource.error) throw withSource.error;
+    return ((withSource.data ?? []) as Record<string, unknown>[]).map(cleanDay);
+  }
   const { data, error } = await supabase
     .from('habit_days')
     .select('day, water_ml, steps, sleep_minutes, updated_at')
@@ -65,6 +84,17 @@ export async function loadHabitDays(from: string, to: string): Promise<HabitDay[
     .order('day');
   if (error) throw error;
   return ((data ?? []) as Record<string, unknown>[]).map(cleanDay);
+}
+
+// Saves the phone's daily step totals from Health Connect (lib/health/sync.ts) and returns the days as saved. A day
+// whose steps were typed keeps them unless it is in force ("Use my phone's count"); the database decides.
+export async function syncHealthSteps(
+  days: readonly { day: string; steps: number }[],
+  force: readonly string[] = [],
+): Promise<HabitDay[]> {
+  const { data, error } = await supabase.rpc('sync_health_steps', { p_days: days, p_force_days: force });
+  if (error) throw error;
+  return ((Array.isArray(data) ? data : []) as Record<string, unknown>[]).map(cleanDay);
 }
 
 // Adds to a habit (add, the default; a negative amount takes some off) or sets it, and returns

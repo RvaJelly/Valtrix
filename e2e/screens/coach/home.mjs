@@ -7,7 +7,6 @@
 import { ids as base, people } from '../../fixtures/base.mjs';
 import {
   answerFailed,
-  approveAnswersJson,
   at,
   click,
   expect,
@@ -74,7 +73,6 @@ export default [
   {
     name: 'home-request-approved',
     ...home,
-    hooks: approveAnswersJson,
     act: async (page) => {
       await justBeforeRecording(page);
       await click(page, `home-approve-${ids.askSipho}`);

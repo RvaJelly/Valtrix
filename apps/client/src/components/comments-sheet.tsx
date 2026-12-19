@@ -388,6 +388,7 @@ export function CommentsSheet({
             <View
               accessible
               accessibilityLabel={t('shared.social.comments.loading')}
+              testID="loading"
               style={{ flex: 1, paddingVertical: Spacing.two }}>
               <CommentSkeleton />
               <CommentSkeleton short />

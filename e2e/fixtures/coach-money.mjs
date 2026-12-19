@@ -91,7 +91,7 @@ const session = (fields) => ({
   currency: 'ZAR',
   online: false,
   duration_minutes: 60,
-  booked_by: 'trainer',
+  booked_by: null,
   created_at: '2026-10-20T08:00:00.000Z',
   ...fields,
 });
@@ -182,7 +182,7 @@ export const tables = {
       status: 'scheduled',
       price_cents: 32000,
       pack_id: m.leratoUnpaid,
-      booked_by: 'client',
+      booked_by: ids.lerato,
     }),
     // Layla.
     session({ id: m.laylaDone, client_id: ids.linkLayla, starts_at: nov(10, '07:00'), price_cents: 45000, location: 'Thandi Fitness studio' }),

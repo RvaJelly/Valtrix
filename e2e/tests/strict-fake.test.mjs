@@ -234,6 +234,31 @@ test('a computed field (a function of the row) reads as a column, but is not one
   assert.equal(request(fake, 'POST', '/rest/v1/notes', { token: SERVICE, body: { note_label: 'x' } }).body.code, 'PGRST204');
 });
 
+test("a computed field is worked out by the fixture's `computed`, as the database does, for a select that names it", () => {
+  const fake = createFake({
+    fixtures: [{ ...fixture(), computed: { notes: { note_label: (row, ctx) => `${row.body} for ${ctx.uid ?? 'nobody'}` } } }],
+    strict: holdToSchema(planted()),
+  });
+  // The planted tables have no row security of their own: read them as the service role (no user).
+  const token = SERVICE;
+  let res = request(fake, 'GET', '/rest/v1/notes?select=id,note_label', { token });
+  assert.equal(res.status, 200);
+  assert.deepEqual(res.body, [{ id: N1, note_label: `hello for nobody` }]);
+  // Aliased, and through an embed.
+  res = request(fake, 'GET', `/rest/v1/profiles?select=id,notes!notes_owner_id_fkey(label:note_label)&id=eq.${P1}`, { token });
+  assert.deepEqual(res.body, [{ id: P1, notes: [{ label: `hello for nobody` }] }]);
+  // `*` is the table's own columns only.
+  res = request(fake, 'GET', '/rest/v1/notes?select=*', { token });
+  assert.equal(Object.hasOwn(res.body[0], 'note_label'), false);
+  // With no `computed` for it, the field reads as null.
+  assert.deepEqual(request(fakeOf(), 'GET', '/rest/v1/notes?select=note_label', { token: SERVICE }).body, [{ note_label: null }]);
+  // Two fixtures may not both work one out.
+  assert.throws(
+    () => createFake({ fixtures: [{ name: 'a', computed: { notes: { note_label: () => 1 } } }, { name: 'b', computed: { notes: { note_label: () => 2 } } }] }),
+    /computed field notes.note_label is already defined by a/,
+  );
+});
+
 // ---------- Functions ----------
 
 test('an unknown function is PGRST202, as are argument names no version takes; the role must be allowed to execute', () => {
@@ -403,4 +428,11 @@ test('the real schema: the base fixtures fit it, and what it does not have is re
   res = request(fake, 'PATCH', `/rest/v1/profiles?id=eq.${ids.thandi}`, { token, body: { planted_column: 1 } });
   assert.equal(res.body.code, 'PGRST204');
   assert.equal(request(fake, 'GET', '/rest/v1/planted_table?select=*', { token }).body.code, 'PGRST205');
+  // clients.app_status, public.app_status(public.clients): worked out for the client's own trainer.
+  res = request(fake, 'GET', `/rest/v1/clients?select=id,app_status&id=in.(${ids.linkSipho},${ids.linkPieter})&order=id`, { token });
+  assert.equal(res.status, 200);
+  assert.deepEqual(res.body, [
+    { id: ids.linkSipho, app_status: 'joined' },
+    { id: ids.linkPieter, app_status: 'not_on_app' },
+  ]);
 });

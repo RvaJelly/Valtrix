@@ -9,10 +9,10 @@
 // - The Voltrix owner in each app (profiles.is_admin), for the Owner centre's Announcements page and its form.
 // - Announcements of every state the Owner centre shows (live, scheduled, ended), with translations in isiZulu,
 //   Arabic and Brazilian Portuguese on some of them, and none on others.
-// - current_announcements_v2() and owner_save_announcement_translations() as
-//   supabase/migrations/20261203130000_release_c_announcements.sql defines them, and owner_announcements() as
-//   20261015090000_owner_centre.sql:3236-3256 does (no fixture had it). current_announcements() stays the base
-//   fixture's (base/functions.mjs).
+// - owner_save_announcement_translations() as supabase/migrations/20261203130000_release_c_announcements.sql defines
+//   it, and owner_announcements() as 20261015090000_owner_centre.sql:3236-3256 does (no fixture had it).
+//   current_announcements() and current_announcements_v2() are the base fixture's (base/functions.mjs), so every
+//   screen state has both; this fixture's contract replays v2 for its people in isiZulu and Arabic.
 //
 // The steps never throw: an element that does not show is reported on the page's console, so the sweep's console
 // check fails that state with the reason, and the same states open on a build from before the change (english --base).
@@ -230,30 +230,6 @@ function assertOwner(ctx, fn) {
 const bad = (ctx, message, code = '22023') => ctx.fail(code === 'P0002' ? 404 : 400, { code, message, details: null, hint: null });
 
 export const rpc = {
-  // current_announcements() with each row in the caller's language (profiles.locale) when the owner wrote that exact
-  // language, else the English; locale is the language of the words.
-  current_announcements_v2({ p_app } = {}, ctx) {
-    signedIn(ctx, 'current_announcements_v2');
-    const locale = ctx.db.rows('profiles').find((p) => p.id === ctx.uid)?.locale ?? null;
-    const now = ms(ctx.now);
-    return ctx.db
-      .rows('private.announcements')
-      .filter((a) => (a.audience === p_app || a.audience === 'everyone') && !a.stopped_at && ms(a.starts_at) <= now && ms(a.ends_at) > now)
-      .sort((a, b) => ms(b.starts_at) - ms(a.starts_at))
-      .slice(0, 3)
-      .map((a) => {
-        const words = locale ? a.translations?.[locale] : undefined;
-        return {
-          id: a.id,
-          title: words?.title ?? a.title,
-          body: words?.body ?? a.body,
-          starts_at: ts(a.starts_at),
-          ends_at: ts(a.ends_at),
-          locale: words ? locale : 'en',
-        };
-      });
-  },
-
   // The Owner centre's list (owner_centre.sql:3236-3256): live and scheduled ones, and those that ended or stopped in
   // the last 60 days; live and scheduled first, newest start first.
   owner_announcements(_args, ctx) {
@@ -310,11 +286,11 @@ export const rpc = {
 // Each handler's calls, replayed against the real functions (e2e/tools/contract.mjs): in each language and none, as
 // the owner, and as someone who is not the owner.
 export const contract = {
+  // The base fixture's function (base/functions.mjs), with this fixture's rows and people.
   current_announcements_v2: [
-    { as: ids.nandi, args: { p_app: 'coach' } },
-    { as: ids.amira, args: { p_app: 'client' } },
-    { as: 'thandi', args: { p_app: 'coach' } },
-    { as: 'sipho', args: { p_app: 'client' } },
+    { as: ids.nandi, with: 'shared-announcements', args: { p_app: 'coach' } },
+    { as: ids.amira, with: 'shared-announcements', args: { p_app: 'client' } },
+    { as: ids.owner, with: 'shared-announcements', args: { p_app: 'coach' } },
   ],
   owner_announcements: [{ as: ids.owner }, { as: 'thandi' }],
   owner_save_announcement_translations: [
@@ -349,7 +325,7 @@ export const ownerHooks = {
 };
 
 // A database from before this release (no current_announcements_v2): PostgREST answers 404 with PGRST202, and the
-// banner keeps the English of current_announcements, which it reads first.
+// banner falls back to current_announcements, which answers in English.
 export const olderDatabase = {
   rpc(fn) {
     if (fn === 'current_announcements_v2') {
@@ -363,6 +339,55 @@ export const olderDatabase = {
   },
   expectConsole: [/status of 404/],
 };
+
+// The translations of a message, which the editor reads (p_translations null) and saves with the message
+// (owner_save_announcement_translations, 20261203130000_release_c_announcements.sql).
+const TRANSLATIONS = '/rest/v1/rpc/owner_save_announcement_translations';
+
+// No connection when the editor reads a message's translations: "Couldn't load the translations" and Try again.
+export const translationsUnreachable = {
+  abort: (method, path) => method === 'POST' && path === TRANSLATIONS,
+  expectConsole: [/Failed to load resource: net::ERR_FAILED/],
+};
+
+// A database from before this release has no owner_save_announcement_translations: PostgREST answers 404 with
+// PGRST202, and the editor says translations need the latest database.
+export const translationsMissing = {
+  rpc(fn) {
+    if (fn === 'owner_save_announcement_translations') {
+      throw new Refusal(404, {
+        code: 'PGRST202',
+        message: 'Could not find the function public.owner_save_announcement_translations(p_id, p_translations) in the schema cache',
+        details: null,
+        hint: null,
+      });
+    }
+  },
+  expectConsole: [/status of 404/],
+};
+
+// The message itself is saved (owner_save_announcement answers its id, 20261015090000_owner_centre.sql), then the
+// connection drops before its translations are: "The message is saved, but not its translations." The reading of
+// the translations (p_translations null) goes through.
+export const translationsNotSaved = {
+  rpc(fn, args) {
+    if (fn === 'owner_save_announcement') throw new Refusal(200, { id: args.p_id ?? ids.groups });
+  },
+  abort: (method, path, body) => method === 'POST' && path === TRANSLATIONS && body?.p_translations != null,
+  expectConsole: [/Failed to load resource: net::ERR_FAILED/],
+};
+
+// Two hooks for one state: each answers what it answers (an rpc hook that throws answers the call).
+function both(a, b) {
+  return {
+    rpc: (...args) => {
+      a.rpc?.(...args);
+      b.rpc?.(...args);
+    },
+    abort: (...args) => Boolean(a.abort?.(...args) || b.abort?.(...args)),
+    expectConsole: [...(a.expectConsole ?? []), ...(b.expectConsole ?? [])],
+  };
+}
 
 async function complain(page, message) {
   await page.evaluate((m) => console.error(m), message);
@@ -449,6 +474,37 @@ export function announcementStates(app) {
         await click(p, 'announcement-new');
         await click(p, 'announcement-translation-add');
         await click(p, 'translation-language');
+      }),
+    },
+    // A live message opened with no connection for its translations: "Couldn't load the translations" and Try again.
+    {
+      name: 'announcements-owner-translations-failed',
+      ...owner,
+      hooks: both(ownerHooks, translationsUnreachable),
+      act: open(async (p) => {
+        await click(p, `announcement-${live}`);
+        await expect(p, 'announcement-translations-retry');
+      }),
+    },
+    // A live message opened on a database from before this release: translations need the latest database.
+    {
+      name: 'announcements-owner-translations-older',
+      ...owner,
+      hooks: both(ownerHooks, translationsMissing),
+      act: open((p) => click(p, `announcement-${live}`)),
+    },
+    // A translation removed and the message saved: the message is, but the connection drops before its translations
+    // are, so the sheet stays open and says so.
+    {
+      name: 'announcements-owner-translations-unsaved',
+      ...owner,
+      hooks: both(ownerHooks, translationsNotSaved),
+      act: open(async (p) => {
+        await click(p, `announcement-${live}`);
+        await click(p, 'announcement-translation-ar');
+        await click(p, 'translation-remove');
+        await click(p, 'announcement-save');
+        await expect(p, 'announcement-error');
       }),
     },
   ];

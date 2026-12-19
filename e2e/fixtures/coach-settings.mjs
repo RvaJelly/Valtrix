@@ -288,3 +288,69 @@ export async function chooseFile(page, file) {
   if (!picker) return complain(page, 'settings: the file picker never opened');
   await picker.setFiles(file).catch((e) => complain(page, `settings: no file chosen: ${e.message.split('\n')[0]}`));
 }
+
+// ---------- The profile page's failures ----------
+
+// The button right after an element that shows these words or this icon glyph, in any language: the profile editor's
+// photo and location buttons have no test id, and their words change with the language. `anchor` is an avatar's
+// initials (no photo) or an icon tile's glyph.
+export async function pressAfter(page, anchor, what) {
+  const near = page.getByText(anchor, { exact: true }).filter({ visible: true }).first();
+  if (!(await shows(near))) return complain(page, `settings: nothing showing ${JSON.stringify(anchor)} before ${what}`);
+  const el = near.locator('xpath=following::*[@role="button"][1]');
+  if (!(await shows(el))) return complain(page, `settings: no ${what} to press`);
+  await el.click().catch((e) => complain(page, `settings: ${what} could not be pressed: ${e.message.split('\n')[0]}`));
+}
+
+// Thandi's initials on her avatar (no photo), and the location row's icon (location-outline, no location saved).
+export const INITIALS = 'TM';
+export const LOCATION_GLYPH = String.fromCodePoint(0xf3c5);
+
+// The server's profile can't be read after the page first showed: the phone keeps its copy (lib/auth.tsx), so the app
+// opens again on it, and the profile page waits for the server's (ProfileWait), which never comes.
+export async function profileUnreadable(page) {
+  // The phone's copy is written once the server's profile has come (lib/profile-copy.ts).
+  await page
+    .waitForFunction(() => Object.keys(localStorage).some((k) => k.startsWith('voltrix.profile.')), null, { timeout: 10000 })
+    .catch(() => complain(page, 'settings: the phone never kept a copy of the profile'));
+  await page.route(
+    (u) => u.pathname === '/rest/v1/profiles',
+    (route) => (route.request().method() === 'GET' ? route.abort('failed') : route.fallback()),
+  );
+  await page.reload();
+}
+
+// The browser's answer when the page asks where the phone is: 'denied' (the person said no), or 'unavailable' (allowed,
+// but no position came: POSITION_UNAVAILABLE).
+export async function geolocation(page, answer) {
+  await page.evaluate((how) => {
+    const query = navigator.permissions.query.bind(navigator.permissions);
+    navigator.permissions.query = (d) =>
+      d?.name === 'geolocation' ? Promise.resolve({ state: how === 'denied' ? 'denied' : 'granted', onchange: null }) : query(d);
+    const error = { code: how === 'denied' ? 1 : 2, message: how, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 };
+    navigator.geolocation.getCurrentPosition = (_ok, fail) => setTimeout(() => fail?.(error), 0);
+  }, answer);
+}
+
+// A new profile photo whose upload the file server turns away (a 500): the photo isn't saved.
+export async function photoUploadFails(page) {
+  await page.route(
+    (u) => u.pathname.startsWith('/storage/v1/object/avatars/'),
+    (route) =>
+      route.request().method() === 'POST'
+        ? route.fulfill({
+            status: 500,
+            headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' },
+            body: JSON.stringify({ statusCode: '500', error: 'internal', message: 'internal error' }),
+          })
+        : route.fallback(),
+  );
+  const chooser = page.waitForEvent('filechooser', { timeout: 10000 }).catch(() => null);
+  await pressAfter(page, INITIALS, 'the photo button');
+  const picker = await chooser;
+  if (!picker) return complain(page, 'settings: the photo picker never opened');
+  await picker.setFiles(STORY_PNG).catch((e) => complain(page, `settings: no photo chosen: ${e.message.split('\n')[0]}`));
+}
+
+// A file that says it is a PNG but is not a picture, chosen for a story: the app can't open it.
+export const BROKEN_PNG = { name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not a picture') };

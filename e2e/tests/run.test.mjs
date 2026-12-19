@@ -8,7 +8,7 @@ import { test } from 'node:test';
 
 import { PNG } from 'pngjs';
 
-import { applied, compareEnglish, english, explained, packageId, readChanges } from '../lib/english.mjs';
+import { applied, compareEnglish, diffEvidence, english, explained, isBlank, packageId, readChanges, timeoutFailures } from '../lib/english.mjs';
 import { coverage, routeFiles } from '../lib/coverage.mjs';
 import { inputFiles, inputHash } from '../lib/export.mjs';
 import { globMatcher, isKnown, loadStates, shard, stateUrl } from '../lib/harness.mjs';
@@ -224,4 +224,50 @@ test('a build is keyed by its real inputs: generated output, ignored and linked 
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('a screen blank on the base is listed with a `blank` entry, which explains nothing once the base shows it', () => {
+  const checks = (r) => r.map((f) => f.check);
+  const shown = { app: 'coach', name: 'calendar-book-12-hour', text: 'Start time\n8:00 am', dialogs: [], aria: '- text: Start time', png: png() };
+  const crashed = { app: 'coach', name: 'calendar-book-12-hour', text: '', dialogs: [], aria: '', png: png(3) };
+  assert.equal(isBlank(crashed), true);
+  assert.equal(isBlank(shown), false);
+  assert.equal(isBlank({ text: '  \n', dialogs: [{ type: 'alert', message: 'Oops' }] }), false);
+  // Unlisted, the screen that now draws fails; a change entry cannot turn "" into it.
+  assert.deepEqual(checks(compareEnglish(crashed, shown, [])), ['english-text', 'english-accessibility']);
+  const asChange = [{ app: 'coach', screen: 'calendar-book-12-hour', key: '', before: '', after: shown.text, kind: 'change' }];
+  assert.equal(applied('', asChange), '');
+  assert.deepEqual(checks(compareEnglish(crashed, shown, asChange)), ['english-text', 'english-accessibility']);
+  // Listed as blank on the base: whatever it shows now is taken, pixels too.
+  const blank = [{ app: 'coach', screen: 'calendar-book-12-hour', key: '', before: '', after: '', why: 'The base crashes on a 12-hour clock.', kind: 'blank' }];
+  assert.deepEqual(compareEnglish(crashed, shown, blank), []);
+  // Another screen, or the other app, is not listed by it.
+  assert.deepEqual(checks(compareEnglish(crashed, { ...shown, name: 'calendar-book' }, blank)), ['english-text', 'english-accessibility']);
+  assert.deepEqual(checks(compareEnglish(crashed, { ...shown, app: 'client' }, blank)), ['english-text', 'english-accessibility']);
+  // Once the base draws the screen, the entry explains no difference, and changes no text.
+  assert.deepEqual(checks(compareEnglish(shown, { ...shown, text: 'Start time\n08:00' }, blank)), ['english-text']);
+  assert.equal(applied(shown.text, blank), shown.text);
+});
+
+test('english: a screen past its time limit fails as english-timeout; a DIFF keeps the base screenshot and the differing pixels', () => {
+  const ok = { failures: [] };
+  const hung = { timedOut: true, failures: [{ check: 'timeout', detail: 'no result after 180 s, while recording it' }] };
+  assert.deepEqual(timeoutFailures('social-menu-block', [['this checkout', ok], ['the base', ok]]), []);
+  assert.deepEqual(timeoutFailures('social-menu-block', [['this checkout', ok], ['the base', hung]]), [
+    { check: 'english-timeout', element: 'social-menu-block', detail: 'the base: no result after 180 s, while recording it' },
+  ]);
+  const threw = { timedOut: false, error: true, failures: [{ check: 'error', detail: 'locator.click: Timeout 30000ms exceeded., while opening the screen and waiting for it to be ready' }] };
+  assert.deepEqual(timeoutFailures('programs-program-given', [['this checkout', threw], ['the base', ok]]), [
+    { check: 'english-error', element: 'programs-program-given', detail: 'this checkout: locator.click: Timeout 30000ms exceeded., while opening the screen and waiting for it to be ready' },
+  ]);
+  const evidence = diffEvidence({ png: png() }, { png: png(2, 5) });
+  assert.ok(evidence.base?.length);
+  const diff = PNG.sync.read(evidence.diff);
+  assert.equal(diff.width, 4);
+  // The same pixels, or another size, give the base's screenshot and no difference image; a hung screen gives none.
+  assert.equal(diffEvidence({ png: png() }, { png: png() }).diff, null);
+  const tall = new PNG({ width: 4, height: 5 });
+  tall.data.fill(255);
+  assert.deepEqual(diffEvidence({ png: png() }, { png: PNG.sync.write(tall) }).diff, null);
+  assert.deepEqual(diffEvidence({ png: null }, { png: png() }), { base: null, diff: null });
 });

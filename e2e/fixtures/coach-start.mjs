@@ -20,7 +20,7 @@
 import { RestError } from '../fake/postgrest.mjs';
 import { CLOCK, Refusal } from '../fake/server.mjs';
 import { unreachable } from '../lib/hooks.mjs';
-import { ids, rpc as baseRpc } from './base.mjs';
+import { ids } from './base.mjs';
 import { TERMS } from './base/functions.mjs';
 import { fixtureId } from './ids.mjs';
 
@@ -211,30 +211,6 @@ export const answering = (fn, value) => ({
     if (f === fn) throw new Refusal(200, value);
   },
 });
-
-// The functions these screens call that answer one text (a code, a time, an id), answered as PostgREST does: a JSON
-// string. The fake's server sends a handler's string as it is (fake/server.mjs, `finish`), so supabase-js can't read
-// it and takes the bare text for an error message (the invite sheet showed its code as a refusal); the base handler
-// runs, with its writes, and its answer goes out as JSON. Combined with any other hook of a state that calls them.
-const TEXT_ANSWERS = ['invite_code', 'invite_shared', 'answer_request', 'start_my_trial'];
-export const textAnswers = {
-  rpc(fn, args, req) {
-    if (!TEXT_ANSWERS.includes(fn)) return;
-    const answer = baseRpc[fn](args, req.ctx);
-    throw new Refusal(200, JSON.stringify(answer ?? null));
-  },
-};
-
-// app_status, a computed field of public.clients (the database works it out from the invite and the accounts), which
-// the fake answers with nothing (fake/strict.mjs): these clients' statuses as the database gives them, so the list
-// and the invite show Precious as declined and Kagiso as invited. The others stay as the fake answers them.
-const APP_STATUSES = { [startIds.precious]: 'declined', [startIds.kagisoInvited]: 'invited' };
-export const appStatuses = {
-  table(req) {
-    if (req.table !== 'clients') return;
-    for (const row of req.ctx.db.rows('clients')) if (Object.hasOwn(APP_STATUSES, row.id)) row.app_status = APP_STATUSES[row.id];
-  },
-};
 
 // Adding a client refused by the row's policy (42501), as the database turns away a trainer whose trial or plan has
 // ended (public.coach_adding), with has_coach_access() answering `access`.

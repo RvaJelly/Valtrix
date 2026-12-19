@@ -121,6 +121,36 @@ export async function openScreen(browser, state) {
   return { context, page, fake, seen, width };
 }
 
+// A reel's spinner (components/reel-view.tsx, until its video can play) visible and inside the viewport.
+export const REEL_SPINNER = '[data-testid="reel-view"] [role="progressbar"]';
+export async function reelSpinnerInView(page) {
+  return page
+    .evaluate(
+      (selector) =>
+        [...document.querySelectorAll(selector)].some((e) => {
+          if (!e.checkVisibility()) return false;
+          const r = e.getBoundingClientRect();
+          return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+        }),
+      REEL_SPINNER,
+    )
+    .catch(() => false);
+}
+
+// The settle after the page's clock is paused for the recording: waitReady, tried again (up to `retries` more
+// times) while a reel's spinner is still in view, since a video that is still loading is not what the screen shows
+// once it plays (C5's `social-comments-options` at 1280 px recorded a progress bar once, where the base showed "Turn
+// sound on"). Returns waitReady's { ready, ms }, ms counting every try.
+export async function settle(page, fake, { timeout = 5000, quiet = 200, retries = 5 } = {}) {
+  let res = await waitReady(page, fake, { timeout, quiet });
+  let ms = res.ms;
+  for (let i = 0; i < retries && !res.ready && (await reelSpinnerInView(page)); i += 1) {
+    res = await waitReady(page, fake, { timeout, quiet });
+    ms += res.ms;
+  }
+  return { ready: res.ready, ms };
+}
+
 // Waits until the screen is ready (DESIGN 12.1) and has stayed so for `quiet` ms.
 export async function waitReady(page, fake, { timeout = 20000, quiet = 400 } = {}) {
   const start = Date.now();
@@ -128,7 +158,7 @@ export async function waitReady(page, fake, { timeout = 20000, quiet = 400 } = {
   let lastCount = -1;
   while (Date.now() - start < timeout) {
     const state = await page
-      .evaluate(() => ({
+      .evaluate((spinner) => ({
         // A loading placeholder counts by its English label or by its test id, which it keeps in every language
         // (SkeletonRows and the views given testID="loading"); a selector list matches each element once. One on a
         // screen the navigator keeps hidden behind this one does not count. A reel's spinner (components/reel-view.tsx,
@@ -138,7 +168,7 @@ export async function waitReady(page, fake, { timeout = 20000, quiet = 400 } = {
           [...document.querySelectorAll('[aria-label="Loading"], [data-testid="loading"]')].filter((e) =>
             e.checkVisibility(),
           ).length +
-          [...document.querySelectorAll('[data-testid="reel-view"] [role="progressbar"]')].filter((e) => {
+          [...document.querySelectorAll(spinner)].filter((e) => {
             if (!e.checkVisibility()) return false;
             const r = e.getBoundingClientRect();
             return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
@@ -146,7 +176,7 @@ export async function waitReady(page, fake, { timeout = 20000, quiet = 400 } = {
         splash: !!document.getElementById('voltrix-splash'),
         fonts: document.fonts.status,
         root: !!document.getElementById('root')?.children.length,
-      }))
+      }), REEL_SPINNER)
       .catch(() => null);
     const count = fake.requests.length;
     const calm =

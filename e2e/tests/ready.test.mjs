@@ -1,14 +1,18 @@
 // lib/browser.mjs waitReady: a loading placeholder holds the wait by its test id whatever language its label is in,
-// and a reel's spinner holds it only while it is in view.
+// and a reel's spinner holds it only while it is in view. The settle before a recording (browser.mjs settle) waits
+// longer while a reel's spinner is in view; the clock's pause (harness.mjs pauseClock) survives the race with the
+// page's clock; and a screen that never finishes fails by name within its time limit (suites/sweep.mjs).
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 
-import { waitReady } from '../lib/browser.mjs';
+import { reelSpinnerInView, settle, waitReady } from '../lib/browser.mjs';
+import { pauseClock, RECORD_AFTER_MS } from '../lib/harness.mjs';
+import { sweepOne } from '../suites/sweep.mjs';
 import { pages } from './helpers.mjs';
 
 // Each page notes when its placeholder or spinner is taken away, after a moment.
-const later = (selector) =>
-  `<script>setTimeout(() => { document.querySelector('${selector}').remove(); window.removedAt = Date.now(); }, 1500);</script>`;
+const later = (selector, ms = 1500) =>
+  `<script>setTimeout(() => { document.querySelector('${selector}').remove(); window.removedAt = Date.now(); }, ${ms});</script>`;
 
 let site;
 before(async () => {
@@ -19,6 +23,9 @@ before(async () => {
     'spinner.html': `<div data-testid="reel-view" style="height:200px"><div role="progressbar" style="height:36px"></div></div>${later('[role="progressbar"]')}`,
     // A reel further down a feed, below the viewport, whose video never gets ready.
     'spinner-below.html': '<div style="height:3000px"></div><div data-testid="reel-view" style="height:200px"><div role="progressbar" style="height:36px"></div></div>',
+    // A reel whose video takes longer than one settle wait to get ready, and one whose video never does.
+    'spinner-slow.html': `<div data-testid="reel-view" style="height:200px"><div role="progressbar" style="height:36px"></div></div>${later('[role="progressbar"]', 2500)}`,
+    'spinner-stuck.html': '<div data-testid="reel-view" style="height:200px"><div role="progressbar" style="height:36px"></div></div>',
   });
 });
 after(() => site.close());
@@ -48,4 +55,97 @@ test("a reel's spinner in view holds the wait; one below the viewport does not",
   // Its spinner never goes, so the wait would end not ready had it counted.
   const below = await ready('spinner-below.html');
   assert.equal(below.ready, true);
+});
+
+test("the settle before a recording tries again while a reel's spinner is in view, and is bounded", async () => {
+  const slow = await site.open('blank.html');
+  try {
+    await slow.page.goto(`${site.origin}/spinner-slow.html`);
+    assert.equal(await reelSpinnerInView(slow.page), true);
+    // One wait of 1 s would end with the spinner still there; the tries again outlast it.
+    const once = await waitReady(slow.page, slow.fake, { timeout: 1000, quiet: 200 });
+    assert.equal(once.ready, false);
+    const res = await settle(slow.page, slow.fake, { timeout: 1000, quiet: 200, retries: 5 });
+    assert.equal(res.ready, true);
+    assert.equal(await reelSpinnerInView(slow.page), false);
+  } finally {
+    await slow.context.close();
+  }
+  const stuck = await site.open('blank.html');
+  try {
+    await stuck.page.goto(`${site.origin}/spinner-stuck.html`);
+    const start = Date.now();
+    const res = await settle(stuck.page, stuck.fake, { timeout: 500, quiet: 200, retries: 2 });
+    assert.equal(res.ready, false);
+    assert.ok(Date.now() - start < 5000);
+    assert.ok(res.ms >= 1500);
+  } finally {
+    await stuck.context.close();
+  }
+});
+
+test("the clock's pause: at the recording moment, ahead of a late page's time, and again when the page's time passed it", async () => {
+  const at = 1_000_000;
+  const fakePage = (times, refusals = 0) => {
+    const paused = [];
+    let left = refusals;
+    return {
+      paused,
+      page: {
+        evaluate: async () => times.shift(),
+        clock: {
+          pauseAt: async (d) => {
+            if (left > 0) {
+              left -= 1;
+              throw new Error('clock.pauseAt: Error: Cannot fast-forward to the past');
+            }
+            paused.push(d.getTime());
+          },
+        },
+      },
+    };
+  };
+  // On time: paused at the moment, not late.
+  let p = fakePage([at - 3000]);
+  let s = { page: p.page };
+  assert.equal(await pauseClock(s, at), at);
+  assert.deepEqual(p.paused, [at]);
+  assert.equal(s.late, undefined);
+  // The page's time passed the moment before the pause landed: read again, late, paused ahead of it.
+  p = fakePage([at - 10, at + 40], 1);
+  s = { page: p.page };
+  const moment = await pauseClock(s, at);
+  assert.ok(moment > at + 40);
+  assert.deepEqual(s.late, { ms: RECORD_AFTER_MS + 40 });
+  // Any other error, or a race lost every time, still throws.
+  p = fakePage([at + 1, at + 2, at + 3], 3);
+  await assert.rejects(pauseClock({ page: p.page }, at, { tries: 3 }), /fast-forward to the past/);
+});
+
+test('a screen that never finishes, or throws, fails by name, and the next one is swept as usual', async () => {
+  const state = { app: 'coach', name: 'hangs', route: 'x.tsx', path: '/blank.html', fixtures: [] };
+  const start = Date.now();
+  const hung = await sweepOne(site.browser, site.origin, { ...state, act: () => new Promise(() => {}) }, { locale: 'en', width: 360, timeout: 4000 });
+  assert.ok(Date.now() - start < 20000);
+  assert.equal(hung.timedOut, true);
+  assert.equal(hung.png, null);
+  assert.deepEqual(hung.failures.map((f) => f.check), ['timeout']);
+  assert.match(hung.failures[0].detail, /^no result after 4 s, while opening the screen/);
+  // An act that throws (a button that never got enabled) fails by name too, and closes its page.
+  const thrown = await sweepOne(
+    site.browser,
+    site.origin,
+    { ...state, name: 'throws', act: async () => { throw new Error('locator.click: Timeout 30000ms exceeded.\nCall log: …'); } },
+    { locale: 'en', width: 360, timeout: 60000 },
+  );
+  assert.equal(thrown.error, true);
+  assert.equal(thrown.timedOut, false);
+  assert.equal(thrown.png, null);
+  assert.deepEqual(thrown.failures, [
+    { check: 'error', element: 'page', detail: 'locator.click: Timeout 30000ms exceeded., while opening the screen and waiting for it to be ready' },
+  ]);
+  const fine = await sweepOne(site.browser, site.origin, { ...state, name: 'fine' }, { locale: 'en', width: 360, timeout: 60000 });
+  assert.equal(fine.timedOut, undefined);
+  assert.ok(fine.png?.length);
+  assert.match(fine.text, /Ready/);
 });

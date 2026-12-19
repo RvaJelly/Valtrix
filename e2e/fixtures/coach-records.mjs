@@ -152,7 +152,7 @@ const session = (n, client_id, day, time, fields) => ({
   status: 'completed',
   price_cents: 50000,
   currency: 'ZAR',
-  booked_by: 'trainer',
+  booked_by: null,
   ...fields,
 });
 const marked = (day, time) => ({ marked_at: local(day, time) });

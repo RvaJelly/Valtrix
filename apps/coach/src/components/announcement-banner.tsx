@@ -5,8 +5,7 @@ import { View } from 'react-native';
 
 import { Card, IconButton, Text } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
-import { accountLocale, langProps, t } from '@/i18n';
-import { useAuth } from '@/lib/auth';
+import { langProps, t } from '@/i18n';
 import { supabase } from '@/lib/supabase';
 
 // News from Voltrix to everyone (planned maintenance, a new feature), at the top of Home (design 8.15). Up
@@ -31,34 +30,22 @@ async function readClosed(): Promise<string[]> {
 
 const curly = (text: string) => text.replace(/'/g, '’');
 
-// Whether the database could answer this account in another language: current_announcements_v2 gives a row in the
-// account's language (profiles.locale) when the owner translated it into exactly that language, and never in English
-// variants (the owner's English is the message itself). For an account in English, or with no language yet, it
-// answers what current_announcements does. The account's language as this phone last read it, or the one chosen here
-// since (set_my_language changes the account at once).
-function translated(code: string | null | undefined): boolean {
-  return !!code && code !== 'en' && !code.startsWith('en-');
-}
-
-// The messages for this app; null when they couldn't be read (offline). current_announcements first, as before: most
-// of the time there is no message, and then nothing needs a translation, so the usual read stays one call on every
-// database. When there are messages and the account is in another language, current_announcements_v2 gives them in
-// it where the owner translated them. A database from before Release C has no current_announcements_v2 (PostgREST's
-// PGRST202): the English stays, as it does when that second read fails.
-async function readAnnouncements(app: 'coach' | 'client', inLanguage: boolean): Promise<Announcement[] | null> {
-  const english = await supabase.rpc('current_announcements', { p_app: app });
-  if (english.error) return null;
-  const rows = (english.data ?? []) as Announcement[];
-  if (!rows.length || !inLanguage) return rows;
+// The messages for this app; null when they couldn't be read (offline). current_announcements_v2 gives each row in the
+// account's language (profiles.locale, which set_my_language changes at once) when the owner translated it into
+// exactly that language, else the English, and names the language of its words (design-worldwide 7.6). A database
+// from before Release C has no current_announcements_v2 (PostgREST's PGRST202): then current_announcements gives the
+// English. They are read each time Home comes into view.
+async function readAnnouncements(app: 'coach' | 'client'): Promise<Announcement[] | null> {
   const own = await supabase.rpc('current_announcements_v2', { p_app: app });
-  return own.error ? rows : ((own.data ?? []) as Announcement[]);
+  if (!own.error) return (own.data ?? []) as Announcement[];
+  if (own.error.code !== 'PGRST202') return null;
+  const english = await supabase.rpc('current_announcements', { p_app: app });
+  return english.error ? null : ((english.data ?? []) as Announcement[]);
 }
 
 export function AnnouncementBanner({ app }: { app: 'coach' | 'client' }) {
   const [items, setItems] = useState<Announcement[]>([]);
   const [closed, setClosed] = useState<string[] | null>(null);
-  const { profile } = useAuth();
-  const inLanguage = translated(profile?.locale) || translated(accountLocale());
 
   useEffect(() => {
     readClosed().then(setClosed);
@@ -67,7 +54,7 @@ export function AnnouncementBanner({ app }: { app: 'coach' | 'client' }) {
   useFocusEffect(
     useCallback(() => {
       let live = true;
-      readAnnouncements(app, inLanguage).then(
+      readAnnouncements(app).then(
         (rows) => {
           // An older database, or offline: nothing new to show.
           if (!live || !rows) return;
@@ -78,7 +65,7 @@ export function AnnouncementBanner({ app }: { app: 'coach' | 'client' }) {
       return () => {
         live = false;
       };
-    }, [app, inLanguage]),
+    }, [app]),
   );
 
   if (closed === null) return null;

@@ -1,6 +1,14 @@
 // The English diff (DESIGN 12.1). Every screen in English must read, show and say what it did before, unless the
 // package's own docs/worldwide/english-changes/<id>.json lists the change:
-//   [{ "app", "screen", "key", "before", "after", "why", "kind": "change" | "pixels" | "assembled" }]
+//   [{ "app", "screen", "key", "before", "after", "why", "kind": "change" | "pixels" | "assembled" | "blank" }]
+//
+// A `blank` entry names a screen that is blank on the base (the base build crashes there, so it shows no text and no
+// dialog): with the base's recording blank, whatever the screen shows now is taken as it is (before and after are "";
+// a change entry cannot turn "" into a screen). Once the base shows the screen, the entry explains nothing.
+//
+// Every screen has a time limit (suites/sweep.mjs SCREEN_TIMEOUT_MS): one that runs out on either build fails as
+// english-timeout, one that throws there (an act step that could not be done) as english-error, and the run goes on. On a DIFF (--base), the base's screenshot and an image of the differing pixels
+// are kept beside this checkout's: out/english-base/<app>/en/<width>/<screen>.png, .base.png and .diff.png.
 //
 //   --base <commit>   exports the base commit (a git worktree in e2e/.cache/base; node_modules hard-linked from this
 //                     checkout when the app's package-lock.json is the same, `npm ci` otherwise), sweeps the same
@@ -71,12 +79,12 @@ export function readChanges(ids) {
   return out;
 }
 
-// `before` with the listed changes made: each change's `before` replaced by its `after` (a `pixels` entry changes no
-// text).
+// `before` with the listed changes made: each change's `before` replaced by its `after` (a `pixels` or `blank` entry
+// changes no text).
 export function applied(before, changes) {
   let text = before;
   for (const c of changes) {
-    if (c.kind === 'pixels' || typeof c.before !== 'string' || typeof c.after !== 'string' || !c.before) continue;
+    if (c.kind === 'pixels' || c.kind === 'blank' || typeof c.before !== 'string' || typeof c.after !== 'string' || !c.before) continue;
     text = text.split(c.before).join(c.after);
   }
   return text;
@@ -114,6 +122,8 @@ const withoutMarks = (s) => (s ?? '').replace(BIDI_MARKS, '');
 export function compareEnglish(was, now, changes, { pixels = true } = {}) {
   const mine = changes.filter((c) => c.app === now.app && c.screen === now.name);
   const out = [];
+  // A screen listed as blank on the base, and blank there: nothing to compare with.
+  if (mine.some((c) => c.kind === 'blank') && isBlank(was)) return out;
   const parts = [
     ['text', was.text, now.text],
     ['dialogs', dialogsText(was.dialogs ?? []), dialogsText(now.dialogs ?? [])],
@@ -130,6 +140,31 @@ export function compareEnglish(was, now, changes, { pixels = true } = {}) {
     if (!cmp.same) out.push({ check: 'english-pixels', element: now.name, detail: cmp.detail });
   }
   return out;
+}
+
+// A recording with no visible text and no dialog: what a build shows where it crashes.
+export function isBlank(rec) {
+  return !(rec.text ?? '').trim() && !(rec.dialogs ?? []).length;
+}
+
+// The failure of a screen that ran out of time on either build (sweep.mjs `timedOut`), or threw there (`error`, an
+// act step that could not be done), or none.
+export function timeoutFailures(name, recordings) {
+  return recordings
+    .filter(([, r]) => r?.timedOut || r?.error)
+    .map(([which, r]) => ({
+      check: r.timedOut ? 'english-timeout' : 'english-error',
+      element: name,
+      detail: `${which}: ${r.failures.map((f) => f.detail).join('; ')}`,
+    }));
+}
+
+// What a DIFF keeps beside this checkout's screenshot: the base's, and an image of the pixels that differ (none
+// when the sizes differ or the pixels are the same). { base, diff }, each a PNG or null.
+export function diffEvidence(was, now) {
+  if (!was?.png) return { base: null, diff: null };
+  const cmp = now?.png ? comparePng(was.png, now.png) : null;
+  return { base: was.png, diff: cmp?.diff ?? null };
 }
 
 // The base commit checked out in e2e/.cache/base/<sha>. `modules(app)` gives an app its node_modules, needed only
@@ -220,9 +255,14 @@ export async function english(h) {
           const now = await sweepOne(browser, head.origin, state, { locale: 'en', width });
           let bad = [];
           let isNew = false;
+          let evidence = null;
           if (mode === 'base') {
             const before = await sweepOne(browser, was.origin, state, { locale: 'en', width });
-            bad = compareEnglish(before, now, changes);
+            bad = timeoutFailures(state.name, [['this checkout', now], ['the base', before]]);
+            if (!bad.length) bad = compareEnglish(before, now, changes);
+            if (bad.length) evidence = diffEvidence(before, now);
+          } else if (now.timedOut || now.error) {
+            bad = timeoutFailures(state.name, [['this checkout', now]]);
           } else if (mode === 'train') {
             const file = snapshotFile(app, state.name);
             const snap = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8'))[width] : null;
@@ -236,7 +276,9 @@ export async function english(h) {
           now.failures = bad;
           const dir = join(out, app, 'en', String(width));
           mkdirSync(dir, { recursive: true });
-          writeFileSync(join(dir, `${state.name}.png`), now.png);
+          if (now.png) writeFileSync(join(dir, `${state.name}.png`), now.png);
+          if (evidence?.base) writeFileSync(join(dir, `${state.name}.base.png`), evidence.base);
+          if (evidence?.diff) writeFileSync(join(dir, `${state.name}.diff.png`), evidence.diff);
           for (const f of bad) failures.push({ ...f, app, screen: state.name, locale: 'en', width });
           h.log(`  ${bad.length ? 'DIFF' : isNew ? 'new' : 'same'} ${app} ${state.name} ${width}${bad.length ? `: ${bad.map((f) => `${f.check} ${f.detail}`).join('; ')}` : ''}`);
           results.push(now);

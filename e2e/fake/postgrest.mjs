@@ -431,7 +431,8 @@ function shapeRow(engine, table, row, nodes, ctx, levels, path) {
       for (const [k, v] of Object.entries(row)) if (!k.startsWith('__')) out[k] = v;
     } else if (node.kind === 'col') {
       const key = node.alias ?? node.field.path.at(-1)?.key ?? node.field.name;
-      out[key] = castValue(fieldValue(row, node.field), node.field.cast);
+      const field = engine.computed(table, node.field.name, row, ctx);
+      out[key] = castValue(fieldValue(field ?? row, node.field), node.field.cast);
     } else if (node.kind === 'embed') {
       const res = engine.embed(table, row, node, ctx, levels, path);
       if (res.drop) return null;
@@ -444,8 +445,17 @@ function shapeRow(engine, table, row, nodes, ctx, levels, path) {
 
 // ---------- The engine ----------
 
-export function createRest({ db, rpc, hooks = {} }) {
+export function createRest({ db, rpc, hooks = {}, computed = {} }) {
   const engine = {
+    // A computed field (a function of the table's row type that PostgREST serves as a column, such as
+    // public.app_status(public.clients)) named in a select: { [name]: value } worked out by the fixture's
+    // `computed[table][name](row, ctx)`, or null for a column of the row. Filters and order on one are not modelled.
+    computed(table, name, row, ctx) {
+      const fn = table ? computed[table]?.[name] : undefined;
+      if (!fn || Object.hasOwn(row, name)) return null;
+      return { [name]: fn(row, ctx) ?? null };
+    },
+
     // Resolves an embed from `table` to `node.name` through the foreign keys.
     relation(table, node) {
       const custom = hooks.relation?.(table, node);
@@ -690,7 +700,11 @@ export function createRest({ db, rpc, hooks = {} }) {
       return answerRows(req, result);
     }
     const body = wantsObject(req.headers) && Array.isArray(result) ? result[0] : result;
-    return { status: 200, headers: {}, body: method === 'HEAD' ? undefined : stripNulls(req.headers, body) };
+    if (method === 'HEAD') return { status: 200, headers: {}, body: undefined };
+    // A function that answers one value of text or uuid (answer_booking's session id, invite_code's code): PostgREST
+    // writes it as JSON ("..."), where the server would send a string body as it is.
+    if (typeof body === 'string') return { status: 200, headers: { 'content-type': 'application/json; charset=utf-8' }, body: JSON.stringify(body) };
+    return { status: 200, headers: {}, body: stripNulls(req.headers, body) };
   }
 
   return { handle, engine };

@@ -8,7 +8,7 @@ import { bidiCheck, fixtureValues } from '../checks/bidi.mjs';
 import { fontsCheck } from '../checks/fonts.mjs';
 import { layoutCheck } from '../checks/layout.mjs';
 import { CLOCK, loadFixtures } from '../fake/server.mjs';
-import { openScreen, waitReady } from './browser.mjs';
+import { openScreen, settle, waitReady } from './browser.mjs';
 import { exportApp } from './export.mjs';
 import { E2E } from './paths.mjs';
 import { serveDir } from './serve.mjs';
@@ -82,8 +82,9 @@ export function stateUrl(origin, path, locale = 'en') {
   return url.href;
 }
 
-// Opens a state and waits for it to be ready (and runs its act steps). Returns the screen with `ready`.
-export async function openState(browser, origin, state, { locale = 'en', width = 360, pause = true } = {}) {
+// Opens a state and waits for it to be ready (and runs its act steps). Returns the screen with `ready`. `opened(s)`
+// is called as soon as the context and page exist, so a caller with a time limit can close them (sweep.mjs).
+export async function openState(browser, origin, state, { locale = 'en', width = 360, pause = true, opened } = {}) {
   const fixtures = [...(await loadFixtures(['base'])), ...(await loadFixtures(state.fixtures ?? []))];
   const s = await openScreen(browser, {
     origin,
@@ -96,6 +97,7 @@ export async function openState(browser, origin, state, { locale = 'en', width =
     width,
   });
   s.fixtures = fixtures;
+  opened?.(s);
   await s.page.goto(stateUrl(origin, state.path, locale));
   s.ready = await waitReady(s.page, s.fake);
   if (state.act) {
@@ -108,10 +110,9 @@ export async function openState(browser, origin, state, { locale = 'en', width =
     // on every run. A screen whose page time is already past that moment (slow to get ready, or a long act) would be
     // recorded at a moment that changes from run to run: it is paused where it is and fails the determinism check.
     const at = new Date(state.clock ?? CLOCK).getTime() + RECORD_AFTER_MS;
-    const now = await s.page.evaluate(() => Date.now());
-    if (now >= at) s.late = { ms: now - (at - RECORD_AFTER_MS) };
-    await s.page.clock.pauseAt(new Date(Math.max(at, now + 1)));
-    const settled = await waitReady(s.page, s.fake, { timeout: 5000, quiet: 200 });
+    await pauseClock(s, at);
+    // A reel's spinner still in view gets more time (browser.mjs settle).
+    const settled = await settle(s.page, s.fake, { timeout: 5000, quiet: 200 });
     if (!settled.ready) s.ready = { ready: false, ms: s.ready.ms + settled.ms };
   }
   return s;
@@ -119,6 +120,27 @@ export async function openState(browser, origin, state, { locale = 'en', width =
 
 // When a sweep records a screen, in the page's time after the fixtures' clock.
 export const RECORD_AFTER_MS = 20000;
+
+// How far ahead of the page's own time a late screen is paused: the page's clock goes on running between reading it
+// and pausing it, and clock.pauseAt refuses a moment already past ('Cannot fast-forward to the past').
+export const PAUSE_MARGIN_MS = 250;
+
+// Pauses the page's clock at `at`, or, for a screen whose page time is already past it (s.late), a moment ahead of
+// its own time. When the page's time passes the moment before the pause lands (the race seen in C4's and C5's runs),
+// it reads the time again and tries once more, up to `tries` times. Returns the moment it paused at.
+export async function pauseClock(s, at, { tries = 5 } = {}) {
+  for (let i = 1; ; i += 1) {
+    const now = await s.page.evaluate(() => Date.now());
+    if (now >= at) s.late ??= { ms: now - (at - RECORD_AFTER_MS) };
+    const target = now >= at ? now + PAUSE_MARGIN_MS : at;
+    try {
+      await s.page.clock.pauseAt(new Date(target));
+      return target;
+    } catch (e) {
+      if (i >= tries || !/fast-forward to the past/i.test(String(e?.message ?? e))) throw e;
+    }
+  }
+}
 
 // Every check of a screen: ready, layout, console and requests, fonts, and in ar-XB the bidi check.
 export async function checkScreen(s, state, { locale = 'en' } = {}) {

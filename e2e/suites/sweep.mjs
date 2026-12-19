@@ -14,12 +14,80 @@ import { writeReport } from '../lib/report.mjs';
 export const name = 'sweep';
 export const WIDTHS = [360, 390, 1280];
 
-// Opens, checks and records one screen. Returns its result (the PNG stays in memory for comparisons).
-export async function sweepOne(browser, origin, state, { locale, width }) {
-  const s = await openState(browser, origin, state, { locale, width });
+// How long one screen may take, from opening it to its recording (a state may give its own `timeout`). Every wait
+// of the harness is bounded (waitReady 20 s and 5 s, shows() and dialogShown 10 s), but a page call that never answers
+// (page.evaluate, ariaSnapshot, a screenshot or a press) is not: once, with --workers 2, english --base sat 17 minutes
+// on two such screens. A screen past its time fails by name (check `timeout`), its context is closed, and the run
+// goes on.
+export const SCREEN_TIMEOUT_MS = 180000;
+
+// The result of a screen that ran out of time (or, with `error`, threw: an act step that could not be done): no
+// recording, one failure naming the step it was on.
+function timedOut(state, { locale, width }, s, step, ms, error = null) {
+  const detail = error
+    ? `${String(error?.message ?? error).split('\n')[0].slice(0, 300)}, while ${step}`
+    : `no result after ${Math.round(ms / 1000)} s, while ${step}`;
+  return {
+    app: state.app,
+    name: state.name,
+    route: state.route,
+    path: state.path,
+    locale,
+    width,
+    url: null,
+    ready: { ready: false, ms },
+    failures: [{ check: error ? 'error' : 'timeout', element: 'page', detail }],
+    notes: s ? [...new Set(s.fake.notes.map((n) => `${n.kind}: ${n.detail.split('\n')[0]}`))] : [],
+    text: '',
+    dialogs: [],
+    aria: '',
+    height: 0,
+    png: null,
+    timedOut: !error,
+    error: Boolean(error),
+  };
+}
+
+// Opens, checks and records one screen, within `timeout` ms. Returns its result (the PNG stays in memory for
+// comparisons); a screen past its time gives a result with `timedOut` and no PNG, and one that throws (an act step
+// that could not be done) a result with `error` and no PNG, so the run goes on either way.
+export async function sweepOne(browser, origin, state, { locale, width, timeout = state.timeout ?? SCREEN_TIMEOUT_MS }) {
+  let s = null;
+  let step = 'opening the screen and waiting for it to be ready';
+  let timer;
+  const expired = new Promise((resolve) => {
+    timer = setTimeout(() => resolve('expired'), timeout);
+  });
+  const work = sweepWork(browser, origin, state, { locale, width }, {
+    opened: (x) => {
+      s = x;
+    },
+    step: (what) => {
+      step = what;
+    },
+  });
   try {
+    const first = await Promise.race([work.then((r) => ({ r }), (error) => ({ error })), expired]);
+    if (first !== 'expired' && !first.error) return first.r;
+    // The page calls still waiting fail once the context is closed; nothing waits for them.
+    work.catch(() => {});
+    const result = timedOut(state, { locale, width }, s, step, timeout, first === 'expired' ? null : first.error);
+    // A state that threw inside openState (its act) left its context open, as one that ran out of time does.
+    if (s) await Promise.race([s.context.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
+    return result;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function sweepWork(browser, origin, state, { locale, width }, watch) {
+  const s = await openState(browser, origin, state, { locale, width, opened: watch.opened });
+  try {
+    watch.step('checking it');
     const failures = await checkScreen(s, state, { locale });
+    watch.step('recording it');
     const rec = await record(s.page, s.seen, { masks: state.masks ?? [], settle: () => waitReady(s.page, s.fake, { timeout: 5000, quiet: 200 }) });
+    watch.step('closing it');
     return {
       app: state.app,
       name: state.name,
@@ -59,15 +127,17 @@ export async function run(h) {
       try {
         const done = await pool(mine, h.workers ?? 2, async ({ state, locale, width }) => {
           const r = await sweepOne(browser, served.origin, state, { locale, width });
-          if (h.twice) {
+          if (h.twice && !r.timedOut && !r.error) {
             const again = await sweepOne(browser, served.origin, state, { locale, width });
-            const cmp = comparePng(r.png, again.png);
+            const lost = again.timedOut || again.error;
+            if (lost) r.failures.push(...again.failures);
+            const cmp = lost ? { same: true } : comparePng(r.png, again.png);
             if (!cmp.same) r.failures.push({ check: 'same-twice', element: 'screenshot', detail: cmp.detail });
-            if (again.text !== r.text) r.failures.push({ check: 'same-twice', element: 'text', detail: 'the visible text changed between two runs' });
+            if (!lost && again.text !== r.text) r.failures.push({ check: 'same-twice', element: 'text', detail: 'the visible text changed between two runs' });
           }
           const dir = join(out, app, locale, String(width));
           mkdirSync(dir, { recursive: true });
-          writeFileSync(join(dir, `${state.name}.png`), r.png);
+          if (r.png) writeFileSync(join(dir, `${state.name}.png`), r.png);
           const { png, ...json } = r;
           writeFileSync(join(dir, `${state.name}.json`), `${JSON.stringify(json, null, 2)}\n`);
           for (const f of r.failures) f.known = isKnown(h.known ?? [], app, f);

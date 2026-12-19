@@ -71,6 +71,12 @@ async function openPackSheet(page, packId) {
 async function openSell(page) {
   await press(page, 'money-sell', 'Sell a pack');
 }
+// The sheet's two counts (booked sessions, done ones not paid) arrived: Sell pack waits for them. Waited for before
+// justBeforeRecording pauses the page's clock, which a late answer could no longer get past (C5's money-sell-sold
+// flake, and money-sell-sold-moved in M2a's English diff: Sell pack disabled for 30 s).
+async function sellCountsKnown(page) {
+  await page.locator('[data-testid="sell-booked-loading"]').waitFor({ state: 'detached', timeout: 20000 });
+}
 // Earnings' previous and next week or month.
 async function back(page, times = 1) {
   for (let i = 0; i < times; i += 1) await press(page, 'earnings-prev');
@@ -276,6 +282,7 @@ export default [
     ...lerato,
     act: async (page) => {
       await openSell(page);
+      await sellCountsKnown(page);
       await justBeforeRecording(page);
       await press(page, 'sell-save');
       await toastShown(page);
@@ -286,6 +293,7 @@ export default [
     ...moneyOf(ids.linkLerato, { hooks: sellMoves }),
     act: async (page) => {
       await openSell(page);
+      await sellCountsKnown(page);
       await justBeforeRecording(page);
       await press(page, 'sell-save');
       await toastShown(page);

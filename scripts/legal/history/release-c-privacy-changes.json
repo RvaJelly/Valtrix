@@ -1,0 +1,14 @@
+[
+  {
+    "section": "What Voltrix keeps",
+    "before": "(new)",
+    "after": "Steps from your phone (Android): if you turn on “Count my steps automatically”, Voltrix reads your daily step total from Health Connect on your phone, and nothing else from Health Connect. It reads only while the app is open: the last 30 days when you turn it on, then the last 7 days each time. Voltrix saves each day’s total with your habits on its servers (Supabase), with when your phone last sent it, and shows it to you and to the trainers you are linked to, with your other habits. It is never used for advertising, never sold, and never shared with anyone else. Step counts are health information, which South Africa’s Protection of Personal Information Act treats as special personal information: Voltrix reads them only with your consent, which you give on the screen before Health Connect’s own permission screen. You can stop at any time in Settings, Health, or in Health Connect itself; stopping keeps the steps already saved, which you can delete with your account.",
+    "why": "Package H1 (Train H): on an Android phone, Habits offers “Count my steps automatically”. After the consent sheet and Health Connect’s own permission screen, the app reads each day’s step total from Health Connect while it is open (30 days at the first sync, then 7) and saves it in habit_days with steps_source ‘health’ and steps_synced_at (supabase/migrations/20261217140000_health_steps.sql). The wording is H1’s proposal (docs/worldwide/reports/h1.md, For the conductor 1), set as a point like the others (“Steps from your phone (Android): if …”) and with “Settings, Health” as this page names settings pages. Worded “if you turn on”, so it is true for everyone who never does; version 2026-10-13 kept, for the attorney to confirm (the point’s flag)."
+  },
+  {
+    "section": "Who sees what",
+    "before": "(new)",
+    "after": "Steps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone.",
+    "why": "Package H1 (Train H): client_habits gives a linked trainer each day’s steps with where they came from (steps_source) and when the phone last sent them. The trainer-facing line H1’s report asks for when the page has a section for what others see."
+  }
+]

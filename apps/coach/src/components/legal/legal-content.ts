@@ -1126,6 +1126,7 @@ export const PRIVACY: {
         'Chats: the messages and photos you send, and who called whom, whether it was a voice or video call, and when it started and ended. Calls aren’t recorded.',
         'Workouts: your plan, the workouts you log, and the sets and weights in them.',
         'Progress: weight, measurements, check-ins and habits.',
+        'Steps from your phone (Android): if you turn on “Count my steps automatically”, Voltrix reads your daily step total from Health Connect on your phone, and nothing else from Health Connect. It reads only while the app is open: the last 30 days when you turn it on, then the last 7 days each time. Voltrix saves each day’s total with your habits on its servers (Supabase), with when your phone last sent it, and shows it to you and to the trainers you are linked to, with your other habits. It is never used for advertising, never sold, and never shared with anyone else. Step counts are health information, which South Africa’s Protection of Personal Information Act treats as special personal information: Voltrix reads them only with your consent, which you give on the screen before Health Connect’s own permission screen. You can stop at any time in Settings, Health, or in Health Connect itself; stopping keeps the steps already saved, which you can delete with your account.',
         'Photos: progress photos, and the stories, reels and posts you share.',
         'Nutrition: your food diary and the foods you save.',
         'Health form: your answers to the health questions, anything else you add, an emergency contact and your typed name.',
@@ -1155,6 +1156,7 @@ export const PRIVACY: {
       title: 'Who sees what',
       points: [
         'Every trainer who coaches you, only while they coach you: your food diary, workouts, progress and progress photos, check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.',
+        'Steps from your phone: every trainer who coaches you sees each day’s total with your other habits, and whether it came from your phone.',
         'Your health form: in the apps, only the trainers who coach you, and only while they do. Their updates in Voltrix Coach say only that you filled it in, changed it or removed it, never your answers. It is never in a calendar link or anything another client sees.',
         'When you leave a trainer, or delete your account, the trainer keeps their own record of training you: your name and the email address and phone number they have for you, your goal and their notes, any date they recorded for your doctor’s OK, your sessions with them (with any note you wrote when booking), what was paid or owed, and their updates about you. They no longer see anything you log.',
         'Money: prices, packs and payments are a trainer’s own record. Clients see how many sessions are left on a pack, never prices or payments.',

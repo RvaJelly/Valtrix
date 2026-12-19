@@ -321,6 +321,23 @@ test('the Privacy Policy names the companies Release B+1 uses, and nothing that 
   }
 });
 
+test('the Privacy Policy says how the step counter reads steps, and logs the lines Train H added', () => {
+  const text = JSON.stringify(json.PRIVACY);
+  for (const words of [
+    'Steps from your phone (Android): if you turn on “Count my steps automatically”',
+    'and nothing else from Health Connect',
+    'special personal information',
+    'You can stop at any time in Settings, Health, or in Health Connect itself',
+  ]) {
+    assert.ok(text.includes(words), words);
+  }
+  const log = JSON.parse(readFileSync(join(LEGAL_DIR, 'history', 'release-c-privacy-changes.json'), 'utf8'));
+  for (const e of log) {
+    const section = json.PRIVACY.sections.find((s) => s.title === e.section);
+    assert.ok(section?.points.includes(e.after), `${e.section}: ${e.after.slice(0, 60)}`);
+  }
+});
+
 test('the history keeps every changed sentence with its reason', () => {
   const dir = join(LEGAL_DIR, 'history');
   const logs = readdirSync(dir).filter((f) => f.endsWith('.json'));
@@ -330,6 +347,7 @@ test('the history keeps every changed sentence with its reason', () => {
     'release-b-changes.json',
     'release-b-privacy-changes.json',
     'release-b1-privacy-changes.json',
+    'release-c-privacy-changes.json',
   ]) {
     assert.ok(logs.includes(f), `history/${f} is kept`);
   }

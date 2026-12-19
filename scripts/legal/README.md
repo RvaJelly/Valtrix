@@ -177,7 +177,9 @@ The words around the documents in the apps (their names, headings, notes and but
   working notes from that time (the three reviews, `for-ryan.md`, the restore notes) that were never in the
   repository. `history/release-b1-privacy-changes.json` lists the Privacy Policy lines Release B+1 added or
   changed within version 2026-10-13: none of them needs a new acceptance (see
-  [The Privacy Policy](#the-privacy-policy)).
+  [The Privacy Policy](#the-privacy-policy)). `history/release-c-privacy-changes.json` lists the two lines
+  Release C's step counter (Train H, package H1) added within the same version, for the attorney to confirm that
+  they need no new acceptance and to check their POPIA wording (the first line's note).
 - **Corrections:** mark up the Markdown. A developer changes `content/` to match and builds, and the Markdown
   then shows the corrected text, so the attorney's copy and the apps can't drift apart.
 

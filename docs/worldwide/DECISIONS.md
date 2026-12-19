@@ -56,7 +56,8 @@ until checked on a real phone.
 - Server texts (push notifications, emails, calendar feed, database error sentences) rendered in each
   person's language: the server keeps a catalogue; database errors carry a stable code and hint the apps map
   to their own text.
-- English binding legal documents never change wording in this release.
+- English binding legal documents never change wording in this release, except the Privacy Policy's step counter
+  paragraph (Train H's merge step, flagged for the attorney).
 - English wording defaults chosen for the freeze (Ryan may overrule): real plurals, curly apostrophes,
   "midnight" on 12-hour clocks, "Bank transfer" instead of EFT, "Paid in cash" / "Paid by card", "Final week",
   client tab "Food", short header titles, "{{count}} characters left", "5 years of experience".

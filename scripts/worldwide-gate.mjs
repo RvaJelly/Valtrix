@@ -487,9 +487,9 @@ export function legalPin(ctx, root = REPO) {
   if (diff.stdout.trim()) ctx.log(diff.stdout.trimEnd());
   for (const f of added) ctx.log(` ${f} (new, not committed)`);
   throw new Error(
-    `the binding legal files differ from the pinned commit ${sha.slice(0, 12)} (${LEGAL_PIN}). Release C changes none ` +
-      'of them (DESIGN 8.1); a new legal version moves the pin in the same reviewed commit, and only the conductor ' +
-      'moves it',
+    `the binding legal files differ from the pinned commit ${sha.slice(0, 12)} (${LEGAL_PIN}). Release C changes ` +
+      "them only in the conductor's reviewed legal commits (DESIGN 8.1); a legal change moves the pin, in the same " +
+      'reviewed commit for a new version and in the commit after it otherwise, and only the conductor moves it',
   );
 }
 

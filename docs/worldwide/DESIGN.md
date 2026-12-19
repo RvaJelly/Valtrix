@@ -1364,7 +1364,10 @@ English is the agreement until a professional legal translation exists; translat
 
 - The Terms of Service, the Health and Safety Notice, the Community Rules and the Privacy Policy (678 strings, about
   17,100 words, `legal-site-store.md` summary item 1) are not translated in Release C.
-  `apps/*/src/components/legal/legal-content.ts` does not change by one byte.
+  `apps/*/src/components/legal/legal-content.ts` does not change by one byte. Train H's merge step is the one
+  exception, decided in TRAINS: the Privacy Policy gains the step counter's paragraph through `scripts/legal` at
+  version 2026-10-13, flagged for the attorney, and the pin then moves in the commit after the legal commit, because
+  a commit cannot name its own hash (a new version still moves it in the same reviewed commit).
 - Two things hold that: `scripts/legal/tests/build.test.mjs:15-36` compares `legal-content.ts` with a fresh build of
   the generator, and the legal pin. The pin is needed because a change to the generator together with its output, or
   to that test, would pass the test. `i18n/legal-pin.json` names a commit (first written by F2d at the base commit,

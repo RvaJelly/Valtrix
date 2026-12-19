@@ -71,10 +71,11 @@ export function saveAsProgram(assignment: string, name: string) {
   return rpcOrThrow<string>('save_assignment_as_program', { p_assignment: assignment, p_name: name });
 }
 
-// The database names the copy "<name> (copy)" (copy_program). Written in the app's language, the name would carry the
-// trainer's own words inside translated ones into the data (left for the conductor, docs/worldwide/reports/c6.md).
-export function duplicateProgram(program: string) {
-  return rpcOrThrow<string>('copy_program', { p_program: program });
+// A copy of a program, saved with `name`, which the app writes in the trainer's language ("Strength block (copy)",
+// coach.programs.copyName): from then on it is the trainer's own text (design-worldwide 7.7). Without a name the
+// database would name it in English (copy_program).
+export function duplicateProgram(program: string, name: string | null) {
+  return rpcOrThrow<string>('copy_program', { p_program: program, p_name: name });
 }
 
 // A copy in the library, or in a program.

@@ -6,9 +6,10 @@ import { DayPickSheet } from '@/components/day-pick-sheet';
 import { PaidOn } from '@/components/paid-on';
 import { PriceField } from '@/components/price-field';
 import { Sheet } from '@/components/sheet';
+import { Stepper } from '@/components/stepper';
 import { useToast } from '@/components/toast';
-import { Button, ErrorText, IconButton, Segmented, Text, TextField } from '@/components/ui';
-import { Colors, fontOf, Spacing, Tabular } from '@/constants/theme';
+import { Button, ErrorText, Segmented, Text, TextField } from '@/components/ui';
+import { Colors, Spacing } from '@/constants/theme';
 import { fmt, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { confirm } from '@/lib/confirm';
@@ -38,69 +39,6 @@ function endKeyOf(soldOn: string, expiresOn: string | null): EndKey {
   if (!expiresOn) return 'none';
   for (const m of ['1', '3', '6'] as const) if (packEnd(soldOn, Number(m)) === expiresOn) return m;
   return 'pick';
-}
-
-// A label, then − count + on one line, the label wrapping in full in a longer language. The words for the buttons
-// and the count come whole from the caller's messages.
-export function CountStepper({
-  label,
-  count,
-  lessLabel,
-  moreLabel,
-  spoken,
-  onLess,
-  onMore,
-  lessDisabled,
-  moreDisabled,
-  testID,
-}: {
-  label: string;
-  count: number;
-  lessLabel: string;
-  moreLabel: string;
-  spoken: string;
-  onLess: () => void;
-  onMore: () => void;
-  lessDisabled?: boolean;
-  moreDisabled?: boolean;
-  testID?: string;
-}) {
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.two }} testID={testID}>
-      <Text variant="rowTitle" style={{ flex: 1 }}>
-        {label}
-      </Text>
-      <IconButton
-        icon="remove"
-        variant="tonal"
-        label={lessLabel}
-        onPress={() => {
-          haptic.select();
-          onLess();
-        }}
-        disabled={lessDisabled}
-        testID={testID ? `${testID}-less` : undefined}
-      />
-      <Text
-        variant="body"
-        accessibilityLabel={spoken}
-        accessibilityLiveRegion="polite"
-        style={[Tabular, { minWidth: 92, textAlign: 'center', ...fontOf('textSemi') }]}>
-        {fmt().number(count)}
-      </Text>
-      <IconButton
-        icon="add"
-        variant="tonal"
-        label={moreLabel}
-        onPress={() => {
-          haptic.select();
-          onMore();
-        }}
-        disabled={moreDisabled}
-        testID={testID ? `${testID}-more` : undefined}
-      />
-    </View>
-  );
 }
 
 // One pack: its size, price, end, whether it's paid, and a note. Removing it is offered while none
@@ -242,12 +180,12 @@ function PackForm({
       <Text variant="callout" tone="secondary" style={{ marginTop: -Spacing.two }}>
         {t('coach.money.pack.sold', { day: dayFromKey(pack.sold_on) })}
       </Text>
-      <CountStepper
+      <Stepper
         label={t('coach.money.pack.sessions')}
-        count={sessions}
+        value={fmt().number(sessions)}
         lessLabel={t('coach.money.pack.less')}
         moreLabel={t('coach.money.pack.more')}
-        spoken={t('coach.money.pack.count', { count: sessions })}
+        valueLabel={t('coach.money.pack.count', { count: sessions })}
         onLess={() => setSessions((n) => Math.max(atLeast, n - 1))}
         onMore={() => setSessions((n) => Math.min(200, n + 1))}
         lessDisabled={sessions <= atLeast}

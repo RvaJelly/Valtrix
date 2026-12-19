@@ -107,7 +107,7 @@
   "row.spoken": {
     "text": "{day, select, today {Today, } tomorrow {Tomorrow, } date {{on, date, long}, } other {}}{start, time, short} to {end, time, short}, {person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}{repeats, select, yes {, repeats every week} other {}}, {where, select, online {Video call} place {{place}} other {{length}}}{status, select, completed {, {@coach.calendar.status.completed}} noShow {, {@coach.calendar.status.noShow}} cancelled {, {@coach.calendar.status.cancelled}} other {}}{cost, select, pack {, From pack} free {, {@format.app.money.free}} price {, {price}} other {}}",
     "note": "What screen readers say for a session in a list. {day} is today, tomorrow or date ({on}) in a client’s list of sessions, none elsewhere. Then its time, who it is with ({name}, the client or the title the trainer gave it; {person} is untitled for time with neither), whether it repeats every week, where it is (as in coach.calendar.row.where), its status once it is no longer booked, and what it costs where the list shows prices ({cost}: pack, free, price or none).",
-    "args": {"day": {"code": ["today", "tomorrow", "date", "none"]}, "person": {"code": ["named", "untitled"]}, "name": "text", "repeats": {"code": ["yes", "no"]}, "where": {"code": ["online", "place", "length"]}, "place": "text", "length": "text", "status": {"code": ["scheduled", "completed", "noShow", "cancelled"]}, "cost": {"code": ["pack", "free", "price", "none"]}, "price": "text"},
+    "args": {"day": {"code": ["today", "tomorrow", "date", "none"]}, "person": {"code": ["named", "untitled"]}, "name": "name", "repeats": {"code": ["yes", "no"]}, "where": {"code": ["online", "place", "length"]}, "place": "text", "length": "text", "status": {"code": ["scheduled", "completed", "noShow", "cancelled"]}, "cost": {"code": ["pack", "free", "price", "none"]}, "price": "text"},
     "fit": "long"
   },
   "toMark.title": {
@@ -144,19 +144,19 @@
   "toMark.doneSpoken": {
     "text": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}, {start, date, medium} · {range}: done",
     "note": "What screen readers say for the Done button beside a session in “Sessions to mark”. {name} is the client or the session’s title ({person} is untitled when it has neither); {range} its time (“06:00–06:45”).",
-    "args": {"person": {"code": ["named", "untitled"]}, "name": "text", "range": "text"},
+    "args": {"person": {"code": ["named", "untitled"]}, "name": "name", "range": "text"},
     "fit": "row"
   },
   "toMark.noShowSpoken": {
     "text": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}, {start, date, medium} · {range}: no-show",
     "note": "What screen readers say for the No-show button beside a session in “Sessions to mark”, as coach.calendar.toMark.doneSpoken.",
-    "args": {"person": {"code": ["named", "untitled"]}, "name": "text", "range": "text"},
+    "args": {"person": {"code": ["named", "untitled"]}, "name": "name", "range": "text"},
     "fit": "row"
   },
   "toMark.openSpoken": {
     "text": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}}, {start, date, medium} · {range}. Open the session",
     "note": "What screen readers say for a session’s name in “Sessions to mark”, which opens the session, as coach.calendar.toMark.doneSpoken.",
-    "args": {"person": {"code": ["named", "untitled"]}, "name": "text", "range": "text"},
+    "args": {"person": {"code": ["named", "untitled"]}, "name": "name", "range": "text"},
     "fit": "row"
   },
   "toMark.markedDone": {
@@ -216,13 +216,13 @@
   "names.andMore": {
     "text": "{first}, {second} and {more, plural, one {# more} other {# more}}",
     "note": "Under “2 sessions to mark” and similar rows, when there are three or more: two of the sessions’ names ({first} and {second}: a client’s name or a session’s title) and how many more. Sessions with no name are among the more. Two names alone are joined as the language joins a list.",
-    "args": {"first": "text", "second": "text"},
+    "args": {"first": "name", "second": "name"},
     "fit": "row"
   },
   "names.oneAndMore": {
     "text": "{first} and {more, plural, one {# more} other {# more}}",
     "note": "Under “2 sessions to mark” and similar rows, when only one of the sessions has a name: that name ({first}: a client’s name or a session’s title) and how many more, which are time the trainer blocked with no client and no title.",
-    "args": {"first": "text"},
+    "args": {"first": "name"},
     "fit": "row"
   },
   "names.untitled": {
@@ -238,7 +238,7 @@
   "reminder.title": {
     "text": "{person, select, untitled {{@coach.calendar.session.untitled}} other {{name}}} in {lead}",
     "note": "Title of the notification on the trainer’s phone before a session: who it is with ({name}, the client or the session’s title; {person} is untitled when it has neither) and how soon ({lead}, such as “30 min” or “1 hour”).",
-    "args": {"person": {"code": ["named", "untitled"]}, "name": "text", "lead": "text"},
+    "args": {"person": {"code": ["named", "untitled"]}, "name": "name", "lead": "text"},
     "fit": "row"
   },
   "reminder.body": {

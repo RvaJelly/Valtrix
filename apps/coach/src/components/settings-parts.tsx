@@ -21,12 +21,13 @@ import {
 } from '@/components/ui';
 import { ACCENTS, Colors, Layout, Spacing, themed, type AccentName } from '@/constants/theme';
 import { t, type Args } from '@/i18n';
-import { coachAccess, PRICE_LABEL, STORE_BUILD } from '@/lib/access';
+import { coachAccess, PRICE_CENTS, PRICE_CURRENCY, STORE_BUILD } from '@/lib/access';
 import { useAuth, type Profile } from '@/lib/auth';
 import { biometricKind, confirmIdentity, type BiometricKind } from '@/lib/biometrics';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
+import { formatMoney } from '@/lib/money';
 import { askPermission } from '@/lib/notify';
 import { loadBlocked, unblockPerson, type Blocked } from '@/lib/posts';
 import { closeReminderOffer, leadLabel, refreshReminders, REMINDER_OPTIONS } from '@/lib/reminders';
@@ -82,7 +83,7 @@ export function planLabel(profile: Profile | null) {
     case 'free':
       return t('coach.settings.plan.free');
     case 'subscribed':
-      return t('coach.settings.plan.subscribed', { build, price: PRICE_LABEL });
+      return t('coach.settings.plan.subscribed', { build, price: formatMoney(PRICE_CENTS, PRICE_CURRENCY) });
     case 'trial':
       // One sentence with its own plural: the days left are never a phrase put inside it.
       return t('coach.settings.plan.trial', { build, days: Math.max(0, access.daysLeft) });
@@ -106,9 +107,8 @@ export function SettingsPage({ children, footer }: PropsWithChildren<{ footer?: 
 
 // In place of a form copied from the trainer's profile until the server's profile has come. On a weak connection the
 // app opens with the phone's copy, which can be older (changed on another phone), and saving that form would write
-// the old values back. `message` is the whole sentence when it fails ("Your profile couldn't be loaded."); an older
-// caller names the thing with `what` instead.
-export function ProfileWait({ what, message }: { what?: string; message?: string }) {
+// the old values back. `message` is the whole sentence when it fails ("Your profile couldn't be loaded.").
+export function ProfileWait({ message }: { message: string }) {
   const { recheckProfile } = useAuth();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -135,7 +135,7 @@ export function ProfileWait({ what, message }: { what?: string; message?: string
             },
             testID: 'profile-wait-retry',
           }}>
-          {message ?? t('coach.settings.wait.failed', { what: what ?? '' })}
+          {message}
         </Notice>
       </View>
     );

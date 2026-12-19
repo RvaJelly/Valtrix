@@ -136,19 +136,21 @@ export function workoutSummary(exercises: Pick<WorkoutExercise, 'sets' | 'rest_s
 }
 
 // Plain reps, as the client's plannedReps() reads them (client lib/active-workout.ts): a number or a range with a
-// hyphen or an en dash, spaces or not, and "rep" or "reps" after it ("10", "8-12", "8 – 12", "10 reps").
-const PLAIN_REPS = /^\s*(0|[1-9]\d{0,3})(?:\s*([-–])\s*(0|[1-9]\d{0,3}))?\s*(reps?)?\s*$/i;
+// hyphen or an en dash, spaces or not, and "rep" or "reps" after it ("10", "8-12", "8 – 12", "10 reps"). At most three
+// digits in each place, so a number is never written grouped: "1000 reps" shows as typed, not "1,000 reps".
+const PLAIN_REPS = /^\s*(0|[1-9]\d{0,2})(?:\s*([-–])\s*(0|[1-9]\d{0,2}))?\s*(reps?)?\s*$/i;
 
 // Reps as the messages take them: plain reps as numbers, which each language writes in its own digits, with the
-// trainer's separator (hyphen or en dash) and word ("rep", "reps") as codes; anything else ("30 s", "Max", "08") as
-// written. Spaces around the separator and the word's capitals are not kept. Stored reps keep ASCII digits
+// trainer's separator (hyphen or en dash) as a code, and whether a word ("rep", "reps") followed the number as
+// `word`, which the message says as a plural on the count ("1 rep", "10 reps"); anything else ("30 s", "Max", "08")
+// as written. Spaces around the separator and the word's capitals are not kept. Stored reps keep ASCII digits
 // (saveableReps).
 export function repsArgs(reps: string) {
   const plain = PLAIN_REPS.exec(reps);
   if (!plain) {
     return { reps: 'text', repsCount: 0, repsFrom: 0, repsTo: 0, repsText: reps, repsUnit: 'none' } as const;
   }
-  const unit = !plain[4] ? 'none' : plain[4].toLowerCase() === 'rep' ? 'rep' : 'reps';
+  const unit = plain[4] ? 'word' : 'none';
   if (!plain[2]) {
     return { reps: 'number', repsCount: Number(plain[1]), repsFrom: 0, repsTo: 0, repsText: '', repsUnit: unit } as const;
   }

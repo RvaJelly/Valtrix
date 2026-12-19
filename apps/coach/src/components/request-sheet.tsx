@@ -17,6 +17,7 @@ import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
 import { answeredOne, answerTime, askedAge, isBusy, isSettled, type TimeRequest } from '@/lib/requests';
 import { addFailure } from '@/lib/save-error';
+import { ownName, sessionWho, type Session } from '@/lib/sessions';
 import { HOME_ZONE, zonedParts } from '@/lib/zones';
 
 // What an Approve tapped elsewhere (on a row) answered, for the sheet to open with: the time filled
@@ -29,14 +30,14 @@ function settledOpening(opening: RequestOpening | null | undefined): boolean {
 }
 
 // A client asking for a time: the day and time, their note, Approve or Decline, or message them.
-// `gone` turns it off when the request was withdrawn or settled while open. `clashName` names what
-// else is on at that time, when the opener knows.
+// `gone` turns it off when the request was withdrawn or settled while open. `clash` is what else is on at that time,
+// when the opener knows: its sentence names it, or takes its own branch when it has no client and no title.
 export function RequestSheet({
   request,
   onClose,
   onAnswered,
   gone,
-  clashName,
+  clash,
   opening,
 }: {
   request: TimeRequest | null;
@@ -44,7 +45,7 @@ export function RequestSheet({
   // The opener reloads (after an answer, or a refusal that settled it).
   onAnswered: () => void;
   gone?: boolean;
-  clashName?: string | null;
+  clash?: Pick<Session, 'title' | 'clients'> | null;
   opening?: RequestOpening | null;
 }) {
   const toast = useToast();
@@ -161,7 +162,11 @@ export function RequestSheet({
         </Notice>
       ) : r.clashes && !off ? (
         <Notice tone="warning" onCard>
-          {t('coach.home.sheet.clash', { what: clashName ? 'named' : 'unknown', name: clashName ?? '', start })}
+          {t('coach.home.sheet.clash', {
+            person: clash ? sessionWho(clash) : 'unknown',
+            name: clash ? ownName(clash) : '',
+            start,
+          })}
         </Notice>
       ) : null}
       <View style={{ gap: Spacing.tight }}>

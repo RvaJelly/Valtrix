@@ -36,7 +36,7 @@ export function hoursTime(time: string): string {
 }
 
 // '06:00–12:00'
-function rangeText(from: string, to: string): string {
+export function rangeText(from: string, to: string): string {
   return `${hoursTime(from)}–${hoursTime(to)}`;
 }
 

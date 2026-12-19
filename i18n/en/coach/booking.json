@@ -42,14 +42,9 @@
     "note": "Under the choice of online booking when it is off: what turning it on does. “Ask me first” is the name of one of the choices.",
     "fit": "body"
   },
-  "waitWhat": {
-    "text": "Your booking settings",
-    "note": "Start of the sentence “Your booking settings couldn’t be loaded.”, which the settings page puts together while it can’t check the account.",
-    "fit": "row"
-  },
   "loadFailed": {
     "text": "Your booking settings couldn’t be loaded.",
-    "note": "On Settings › Online booking when the rules couldn’t be read. With a Try again button.",
+    "note": "On Settings › Online booking when the rules, or the trainer’s account the page waits for, couldn’t be loaded. With a Try again button.",
     "fit": "body"
   },
   "tryAgain": {

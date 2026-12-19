@@ -854,6 +854,11 @@
     "note": "In a client’s price sheet, under the price.",
     "fit": "body"
   },
+  "earnings.loading": {
+    "text": "Loading",
+    "note": "What screen readers say for the grey placeholder shown on Earnings while the amounts load.",
+    "fit": "chip"
+  },
   "earnings.week": {
     "text": "Week",
     "note": "A choice at the top of Earnings: what was earned in a week.",
@@ -947,8 +952,8 @@
     "fit": "row"
   },
   "earnings.counts": {
-    "text": "{noShows, plural, =0 {{done, number} done} one {{done, number} done · # no-show} other {{done, number} done · # no-shows}}",
-    "note": "Under the amount earned on Earnings: how many sessions were done in the week or month, and how many were no-shows (“6 done · 1 no-show”).",
+    "text": "{noShows, plural, =0 {{done, plural, one {# done} other {# done}}} one {{done, plural, one {# done} other {# done}} · # no-show} other {{done, plural, one {# done} other {# done}} · # no-shows}}",
+    "note": "Under the amount earned on Earnings: how many sessions were done in the week or month ({done}), and how many were no-shows ({noShows}): “6 done · 1 no-show”. Each count has its own plural.",
     "fit": "row"
   },
   "earnings.ahead": {
@@ -1194,10 +1199,10 @@
     },
     "fit": "row"
   },
-  "prices.waitWhat": {
-    "text": "Your prices",
-    "note": "Start of the sentence “Your prices couldn’t be loaded.”, which the settings page puts together while it can’t check the account.",
-    "fit": "row"
+  "prices.loadFailed": {
+    "text": "Your prices couldn’t be loaded.",
+    "note": "On Settings › Prices when the trainer’s account, which the page waits for, couldn’t be loaded. With a Try again button.",
+    "fit": "body"
   },
   "prices.change.title": {
     "text": "Change to {currency}?",
@@ -1227,8 +1232,8 @@
     "fit": "row"
   },
   "prices.fill.body": {
-    "text": "{count, plural, one {# session from the last {days, number} days or already booked has no price. Give it your usual price, or a client’s own price where they have one?} other {# sessions from the last {days, number} days or already booked have no price. Give them your usual price, or a client’s own price where they have one?}}",
-    "note": "Under “Price your sessions?”. {count} is how many sessions have no price; {days} is 90.",
+    "text": "{count, plural, one {# session from the last {days, plural, one {# day} other {# days}} or already booked has no price. Give it your usual price, or a client’s own price where they have one?} other {# sessions from the last {days, plural, one {# day} other {# days}} or already booked have no price. Give them your usual price, or a client’s own price where they have one?}}",
+    "note": "Under “Price your sessions?”. {count} is how many sessions have no price; {days} is how many days back the app looked (90), with its own plural.",
     "fit": "body"
   },
   "prices.fill.confirm": {

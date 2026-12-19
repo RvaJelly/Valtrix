@@ -66,7 +66,7 @@
   },
   "plan.subscribed": {
     "text": "{build, select, store {Voltrix Coach, active} other {Voltrix Coach, {price} a month}}",
-    "note": "Under the Subscription row on Settings for a trainer who pays: the plan’s name (Voltrix Coach, the app’s name) and its price each month. {price} is the price with its currency ($50). {build} is store in a build from an app store, which names no price.",
+    "note": "Under the Subscription row on Settings for a trainer who pays: the plan’s name (Voltrix Coach, the app’s name) and its price each month. {price} is the price with its currency, as the app writes money in the trainer’s format (“$50”). {build} is store in a build from an app store, which names no price.",
     "fit": "row",
     "args": {
       "build": {
@@ -359,11 +359,6 @@
   "delete.owner": {
     "text": "Owner accounts are removed only in the database.",
     "note": "At the bottom of Settings for the Voltrix owner’s own account, in place of Delete account: it can’t be deleted in the app.",
-    "fit": "body"
-  },
-  "wait.failed": {
-    "text": "{what} couldn’t be loaded.",
-    "note": "On a settings page whose form waits for the trainer’s account and couldn’t load it. {what} names what the page holds, such as “Your prices”, written by that page.",
     "fit": "body"
   },
   "wait.tryAgain": {

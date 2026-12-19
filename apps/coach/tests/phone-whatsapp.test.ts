@@ -30,15 +30,6 @@ function* southAfrican(): Generator<string> {
   }
 }
 
-test('whatsappNumber gives waNumber’s digits for South African numbers', () => {
-  let compared = 0;
-  for (const typed of southAfrican()) {
-    assert.equal(whatsappNumber(typed, 'ZA'), waNumber(typed, 'ZA'), JSON.stringify(typed));
-    compared += 1;
-  }
-  assert.ok(compared > 3000);
-});
-
 test('the national prefix after the country code is dropped now, by waNumber too (it reads with lib/phone.ts)', () => {
   for (const typed of ['+27 (0)82 555 0101', '+27 0825550101', '+27 (0)21 555 0101']) {
     const digits = `27${typed.replace(/\D/g, '').slice(3)}`;

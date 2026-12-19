@@ -262,7 +262,7 @@ export default function ProgramPage() {
   async function duplicate() {
     closePanel();
     try {
-      const copy = await duplicateProgram(id);
+      const copy = await duplicateProgram(id, program ? t.plain('coach.programs.copyName', { name: program.name }) : null);
       haptic.success();
       toast(t('coach.programs.copied'));
       router.push({ pathname: '/programs/[id]', params: { id: copy } });

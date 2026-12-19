@@ -1,86 +1,86 @@
 {
   "muscle.chest": {
-    "text": "Chest",
+    "text": "{@coach.programs.muscle.chest}",
     "note": "A muscle group an exercise works: chest. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Chest · Barbell”).",
     "fit": "chip"
   },
   "muscle.back": {
-    "text": "Back",
+    "text": "{@coach.programs.muscle.back}",
     "note": "A muscle group an exercise works: back. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Back · Barbell”).",
     "fit": "chip"
   },
   "muscle.shoulders": {
-    "text": "Shoulders",
+    "text": "{@coach.programs.muscle.shoulders}",
     "note": "A muscle group an exercise works: shoulders. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Shoulders · Barbell”).",
     "fit": "chip"
   },
   "muscle.arms": {
-    "text": "Arms",
+    "text": "{@coach.programs.muscle.arms}",
     "note": "A muscle group an exercise works: arms. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Arms · Barbell”).",
     "fit": "chip"
   },
   "muscle.legs": {
-    "text": "Legs",
+    "text": "{@coach.programs.muscle.legs}",
     "note": "A muscle group an exercise works: legs. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Legs · Barbell”).",
     "fit": "chip"
   },
   "muscle.glutes": {
-    "text": "Glutes",
+    "text": "{@coach.programs.muscle.glutes}",
     "note": "A muscle group an exercise works: glutes. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Glutes · Barbell”).",
     "fit": "chip"
   },
   "muscle.core": {
-    "text": "Core",
+    "text": "{@coach.programs.muscle.core}",
     "note": "A muscle group an exercise works: core. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Core · Barbell”).",
     "fit": "chip"
   },
   "muscle.fullBody": {
-    "text": "Full body",
+    "text": "{@coach.programs.muscle.fullBody}",
     "note": "A muscle group an exercise works: full body. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Full body · Barbell”).",
     "fit": "chip"
   },
   "muscle.cardio": {
-    "text": "Cardio",
+    "text": "{@coach.programs.muscle.cardio}",
     "note": "A muscle group an exercise works: cardio. A filter over the exercise library, a choice in the exercise form, and part of an exercise’s line (“Cardio · Barbell”).",
     "fit": "chip"
   },
   "equipment.none": {
-    "text": "Bodyweight",
+    "text": "{@coach.programs.equipment.none}",
     "note": "Equipment an exercise needs: bodyweight (no equipment: the body’s own weight). A choice in the exercise form, and part of an exercise’s line (“Chest · Bodyweight”).",
     "fit": "chip"
   },
   "equipment.barbell": {
-    "text": "Barbell",
+    "text": "{@coach.programs.equipment.barbell}",
     "note": "Equipment an exercise needs: barbell. A choice in the exercise form, and part of an exercise’s line (“Chest · Barbell”).",
     "fit": "chip"
   },
   "equipment.dumbbell": {
-    "text": "Dumbbell",
+    "text": "{@coach.programs.equipment.dumbbell}",
     "note": "Equipment an exercise needs: dumbbell. A choice in the exercise form, and part of an exercise’s line (“Chest · Dumbbell”).",
     "fit": "chip"
   },
   "equipment.kettlebell": {
-    "text": "Kettlebell",
+    "text": "{@coach.programs.equipment.kettlebell}",
     "note": "Equipment an exercise needs: kettlebell. A choice in the exercise form, and part of an exercise’s line (“Chest · Kettlebell”).",
     "fit": "chip"
   },
   "equipment.machine": {
-    "text": "Machine",
+    "text": "{@coach.programs.equipment.machine}",
     "note": "Equipment an exercise needs: machine. A choice in the exercise form, and part of an exercise’s line (“Chest · Machine”).",
     "fit": "chip"
   },
   "equipment.cable": {
-    "text": "Cable",
+    "text": "{@coach.programs.equipment.cable}",
     "note": "Equipment an exercise needs: cable. A choice in the exercise form, and part of an exercise’s line (“Chest · Cable”).",
     "fit": "chip"
   },
   "equipment.band": {
-    "text": "Band",
+    "text": "{@coach.programs.equipment.band}",
     "note": "Equipment an exercise needs: band. A choice in the exercise form, and part of an exercise’s line (“Chest · Band”).",
     "fit": "chip"
   },
   "equipment.other": {
-    "text": "Other",
+    "text": "{@coach.programs.equipment.other}",
     "note": "Equipment an exercise needs: other (any other equipment). A choice in the exercise form, and part of an exercise’s line (“Chest · Other”).",
     "fit": "chip"
   },
@@ -250,6 +250,11 @@
   "form.video": {
     "text": "Demo video",
     "note": "What the video control of the exercise form is called, and the video’s title when the exercise has no name yet.",
+    "fit": "row"
+  },
+  "form.videoPlay": {
+    "text": "Play demo video",
+    "note": "What screen readers say for the play button of the demo video on the exercise form: plays the video.",
     "fit": "row"
   },
   "form.videoLabel": {

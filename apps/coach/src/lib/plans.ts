@@ -43,14 +43,14 @@ export const WEEKDAYS = ([1, 2, 3, 4, 5, 6, 7] as const).map((day) => ({
   },
 }));
 
-// 'Any day', 'Every day', or the days' short names in order: 'Mon · Wed · Fri'.
+// 'Any day', 'Every day', or the days' short names in order, joined by the language's separator: 'Mon · Wed · Fri'.
 export function daysLabel(weekdays: number[]) {
   if (!weekdays.length) return t('coach.records.plan.anyDay');
   if (weekdays.length === 7) return t('coach.records.plan.everyDay');
   return [...weekdays]
     .sort((a, b) => a - b)
     .map((d) => WEEKDAYS[d - 1]?.short)
-    .join(' · ');
+    .join(t('coach.records.plan.dayList.separator'));
 }
 
 // How many times a workout is planned each week: once per chosen day, or once for "any day".

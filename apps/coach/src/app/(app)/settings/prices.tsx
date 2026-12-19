@@ -47,7 +47,7 @@ export default function PriceSettings() {
   if (profileStatus !== 'fresh')
     return (
       <SettingsPage>
-        <ProfileWait what={t('coach.money.prices.waitWhat')} />
+        <ProfileWait message={t('coach.money.prices.loadFailed')} />
       </SettingsPage>
     );
   return <PriceForm />;

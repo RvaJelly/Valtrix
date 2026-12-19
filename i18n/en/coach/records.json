@@ -303,7 +303,7 @@
     "fit": "header"
   },
   "archive.message": {
-    "text": "{first} leaves your client list. Restore them any time from {@coach.records.quote.archived}, at the end of {@coach.records.quote.clients}.{owes, select, amounts {\n\n{first} still owes {amounts}. That stays on {@coach.records.quote.whoOwesYou}.} more {\n\n{first} still owes {amounts} and more in another currency. That stays on {@coach.records.quote.whoOwesYou}.} otherOnly {\n\n{first} still owes money in another currency. That stays on {@coach.records.quote.whoOwesYou}.} other {}}{booked, select, yes {\n\n{count, plural, one {{first} has #\u00a0session booked. It stays in your calendar until you cancel it.} other {{first} has #\u00a0sessions booked. They stay in your calendar until you cancel them.}}} other {}}",
+    "text": "{first} leaves your client list. Restore them any time from {@coach.clients.tab.archived.noGoal}, at the end of {@coach.clients.tab.title}.{owes, select, amounts {\n\n{first} still owes {amounts}. That stays on {@coach.money.owed.title}.} more {\n\n{first} still owes {amounts} and more in another currency. That stays on {@coach.money.owed.title}.} otherOnly {\n\n{first} still owes money in another currency. That stays on {@coach.money.owed.title}.} other {}}{booked, select, yes {\n\n{count, plural, one {{first} has #\u00a0session booked. It stays in your calendar until you cancel it.} other {{first} has #\u00a0sessions booked. They stay in your calendar until you cancel them.}}} other {}}",
     "args": { "first": "name", "amounts": "text", "owes": {"code": ["amounts", "more", "otherOnly", "none"]}, "booked": {"code": ["yes", "no"]} },
     "note": "Under “Archive …?”, asked before a client is archived: one to three paragraphs, each after a blank line. {first} is the client's first name. The first paragraph quotes the section of archived clients at the end of the client list, and the Clients tab. Then, by {owes}: amounts when the client owes money, {amounts} being what they owe in each currency as the app writes it, joined as a list (“R 300 and US$60”); more when only the amount in the trainer's currency is known (offline), {amounts} being that amount, and there is more in another currency; otherOnly when they owe only in another currency and the amount isn't known; none when they owe nothing (no paragraph). The second paragraph quotes the page of what clients owe. Then, when {booked} is yes, how many sessions the client has booked from now on ({count}).",
     "fit": "long"
@@ -323,21 +323,6 @@
     "text": "Check your connection and try again.",
     "note": "Under “Couldn’t check …’s sessions and money”.",
     "fit": "body"
-  },
-  "quote.archived": {
-    "text": "Archived",
-    "note": "Quoted in a sentence: the name of the section of archived clients at the end of the client list. Write it as that section's title is written.",
-    "fit": "row"
-  },
-  "quote.clients": {
-    "text": "Clients",
-    "note": "Quoted in a sentence: the name of the Clients tab, the list of the trainer's clients. Write it as the tab is written.",
-    "fit": "row"
-  },
-  "quote.whoOwesYou": {
-    "text": "Who owes you",
-    "note": "Quoted in a sentence: the title of the page that lists what clients owe the trainer. Write it as that page's title is written.",
-    "fit": "row"
   },
   "tryAgain": {
     "text": "Try again",
@@ -567,12 +552,6 @@
   "next.videoCall": {
     "text": "Video call",
     "note": "Where a session is, on the card of a client's next session, when it is a video call in Voltrix.",
-    "fit": "row"
-  },
-  "next.repeat": {
-    "text": "Every {start, date, weekday} at {time}",
-    "args": { "time": "text" },
-    "note": "On the card of a client's next session when it repeats every week: the day of the week and {time}, the time it starts as the app writes it (“09:00”).",
     "fit": "row"
   },
   "sessions.failed": {
@@ -937,6 +916,11 @@
   "plan.everyDay": {
     "text": "Every day",
     "note": "How a workout's days read when it is planned on all seven days of the week.",
+    "fit": "row"
+  },
+  "plan.dayList.separator": {
+    "text": " · ",
+    "note": "Goes between the short names of the days a workout is on, on a client's plan (“Mon · Wed · Fri”), spaces included. Use the separator your language puts between items of a short list.",
     "fit": "row"
   },
   "plan.nothingThisWeek": {

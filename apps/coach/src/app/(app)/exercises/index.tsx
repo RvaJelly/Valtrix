@@ -28,9 +28,7 @@ import { supabase } from '@/lib/supabase';
 import { EXERCISE_COLUMNS, type Exercise, type MuscleGroup } from '@/lib/workouts';
 
 // The library's rows with their key, so built-in exercises show in the reader's language (exerciseName).
-const LIBRARY_COLUMNS = /\bkey\b/.test(EXERCISE_COLUMNS) ? EXERCISE_COLUMNS : `${EXERCISE_COLUMNS}, key`;
-
-type Row = Exercise & { key?: string | null };
+type Row = Exercise;
 
 // The catalogue's word for each muscle group, in the library's order.
 const MUSCLE_KEYS: Record<MuscleGroup, Key> = {
@@ -86,7 +84,7 @@ export default function ExerciseLibrary() {
     let live = true;
     supabase
       .from('exercises')
-      .select(LIBRARY_COLUMNS)
+      .select(EXERCISE_COLUMNS)
       .then(({ data, error }) => {
         if (!live) return;
         if (error) return setError(plainError(error));
@@ -99,13 +97,18 @@ export default function ExerciseLibrary() {
   }, []);
   useFocusEffect(load);
 
-  // Sorted and searched by the name shown, with the app language's order and folding (DESIGN 4.9, 7.7).
+  // Sorted by the name shown, with the app language's order and folding (DESIGN 4.9, 7.7). A search finds an exercise
+  // by the name shown, by its muscle group's word, and a built-in one also by its stored English name.
   const visible = useMemo(() => {
     const term = search.trim();
     const sorter = collator(locale(), undefined, tables as unknown as TextTables);
+    const found = (e: Row & { shown: string }) =>
+      searchMatches(term, e.shown) ||
+      (!!MUSCLE_KEYS[e.muscle_group] && searchMatches(term, t(MUSCLE_KEYS[e.muscle_group]))) ||
+      (!!e.key && searchMatches(term, e.name));
     return (exercises ?? [])
       .map((e) => ({ ...e, shown: exerciseName(e) }))
-      .filter((e) => (!group || e.muscle_group === group) && (!term || searchMatches(term, e.shown)))
+      .filter((e) => (!group || e.muscle_group === group) && (!term || found(e)))
       .sort((a, b) => sorter.compare(a.shown, b.shown));
   }, [exercises, search, group]);
 

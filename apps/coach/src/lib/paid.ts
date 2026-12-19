@@ -18,23 +18,6 @@ export const PAY_KEYS: Record<PayMethod, Key> = {
   other: 'coach.money.method.other',
 };
 
-// Each way's word in the app's language, read when used. Kept for the pages that show it on its own; a sentence
-// passes the way as a code (payCode) and words it itself.
-export const PAY_METHODS: Record<PayMethod, string> = {
-  get cash() {
-    return t(PAY_KEYS.cash);
-  },
-  get eft() {
-    return t(PAY_KEYS.eft);
-  },
-  get card() {
-    return t(PAY_KEYS.card);
-  },
-  get other() {
-    return t(PAY_KEYS.other);
-  },
-};
-
 // The ways as the catalogue's messages take them: `other` is a select's fallback there, so the fourth way is
 // `otherWay`; a payment whose way wasn't noted is `unknown`.
 export function payCode(method: PayMethod): 'cash' | 'eft' | 'card' | 'otherWay';
@@ -148,8 +131,7 @@ export function owedLine(count: number, since: string | null, other = false, arc
 // The texts itemCount() gave, to their counts, so that owedWords() words them whole (owedLine).
 const counted = new Map<string, number>();
 
-// Kept for the pages that build the line from itemCount() (components/client-overview.tsx); owedLine() says it in
-// one message. A `what` from itemCount() is worded whole; any other text goes in as it is.
+// For a line built from itemCount(); owedLine() says it in one message, and every page now calls it. A `what` from itemCount() is worded whole; any other text goes in as it is.
 export function owedWords(what: string, since: string | null, other = false): string {
   const count = counted.get(what);
   if (count !== undefined) return owedLine(count, since, other);

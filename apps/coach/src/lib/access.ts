@@ -7,11 +7,10 @@ import { HOME_ZONE, zonedParts } from '@/lib/zones';
 // Whether this is a store build, which names no price, plan or trial (lib/store-build.ts).
 export { STORE_BUILD } from '@/lib/store-build';
 
-// The subscription's price, in cents of its currency; the plan's card writes it with formatMoney (lib/money.ts) in the
-// viewer's format locale. PRICE_LABEL is the same price as English text, for settings until its owner moves to these.
+// The subscription's price, in cents of its currency; the plan's card and Settings write it with formatMoney
+// (lib/money.ts) in the viewer's format locale.
 export const PRICE_CENTS = 5000;
 export const PRICE_CURRENCY = 'USD';
-export const PRICE_LABEL = '$50';
 export const TRIAL_DAYS = 14;
 
 // A store build's words for the free days left: 'Last free day', '1 free day left', '10 free days left'.

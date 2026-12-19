@@ -8,20 +8,14 @@ import { mock, test } from 'node:test';
 import { applyFormats, t } from '@/i18n/runtime';
 import { KEPT } from '@/i18n/storage';
 
-// lib/paid.ts reaches the database client, which doesn't load here; these are its codes and its owed line.
+// lib/paid.ts reads the database through lib/rpc.ts and lib/supabase.ts, which needs an address to load (never
+// reached here): its codes and lines are tested as the pages call them.
+process.env.EXPO_PUBLIC_SUPABASE_URL ??= 'http://127.0.0.1:54321';
+process.env.EXPO_PUBLIC_SUPABASE_KEY ??= 'test';
+const { itemCount, owedLine, owedWords, payCode, personOf, yearOf } = await import('@/lib/paid');
+
 type Way = 'cash' | 'eft' | 'card' | 'other';
-const payCode = (m: Way | null) => (!m ? 'unknown' : m === 'other' ? 'otherWay' : m);
 const WORDS: Record<Way, string> = { cash: 'Cash', eft: 'EFT', card: 'Card', other: 'Other' };
-const personOf = (first: string) => (first.trim() ? 'named' : 'unknown');
-const yearOf = (d: Date) => (d.getFullYear() === new Date().getFullYear() ? 'thisYear' : 'otherYear');
-const owedLine = (count: number, since: string | null, other = false, archived = false) =>
-  t('coach.money.owed.line', {
-    archived: archived ? 'yes' : 'no',
-    count,
-    dated: since ? 'yes' : 'no',
-    since: since ? new Date(`${since}T12:00:00`) : new Date(0),
-    other: other ? 'yes' : 'no',
-  });
 
 process.env.TZ = 'Africa/Johannesburg';
 applyFormats({ ...KEPT });
@@ -37,14 +31,14 @@ const eq = (actual: string, expected: string) =>
 test('pay ways: words read when used, codes for messages', () => {
   for (const m of ['cash', 'eft', 'card', 'other'] as const) {
     eq(t(`coach.money.method.${m}`), WORDS[m]);
-    eq(t('coach.money.pay.toastPaid', { method: payCode(m) as never }), `Paid by ${WORDS[m]}`);
+    eq(t('coach.money.pay.toastPaid', { method: payCode(m) }), `Paid by ${WORDS[m]}`);
   }
   eq(
     t('coach.money.pay.paidLine', { method: payCode('eft'), day: new Date(2026, 10, 2) }),
     'Paid by EFT on 2 November',
   );
-  eq(t('coach.money.pay.paidLine', { method: 'unknown', day: new Date(2026, 10, 2) }), 'Paid on 2 November');
-  eq(t('coach.money.client.paidLine', { method: 'otherWay', day: new Date(2026, 9, 30) }), 'Other 30 October');
+  eq(t('coach.money.pay.paidLine', { method: payCode(null), day: new Date(2026, 10, 2) }), 'Paid on 2 November');
+  eq(t('coach.money.client.paidLine', { method: payCode('other'), day: new Date(2026, 9, 30) }), 'Other 30 October');
 });
 
 test('owed lines', () => {
@@ -60,6 +54,21 @@ test('owed lines', () => {
     t('coach.money.owed.since', { what: '4 items', dated: 'yes', since: new Date(2026, 8, 25), other: 'no' }),
     '4 items · since 25 Sep',
   );
+});
+
+test('owedWords(itemCount()) says what owedLine() says', () => {
+  for (const n of [0, 1, 2, 4, 21, 1000]) {
+    for (const since of [null, '2026-09-25', '2025-12-30']) {
+      for (const other of [false, true]) {
+        assert.equal(owedWords(itemCount(n), since, other), owedLine(n, since, other), `${n} ${since} ${other}`);
+      }
+    }
+  }
+  // Nothing counted in the trainer's currency, all of it in another one.
+  assert.equal(owedWords(itemCount(0), null, true), owedLine(0, null, true));
+  eq(owedWords(itemCount(0), null, true), 'Owed in another currency');
+  // A text itemCount() didn't give goes into the line as it is.
+  eq(owedWords('4 items', '2026-09-25'), '4 items · since 25 Sep');
 });
 
 test('a client money page', () => {
@@ -134,6 +143,16 @@ test('earnings', () => {
   eq(t('coach.money.earnings.counts', { done: 6, noShows: 0 }), '6 done');
   eq(t('coach.money.earnings.counts', { done: 6, noShows: 1 }), '6 done · 1 no-show');
   eq(t('coach.money.earnings.counts', { done: 0, noShows: 2 }), '0 done · 2 no-shows');
+  eq(t('coach.money.earnings.counts', { done: 1, noShows: 1 }), '1 done · 1 no-show');
+  eq(t('coach.money.earnings.counts', { done: 1000, noShows: 0 }), '1 000 done');
+  eq(
+    t('coach.money.prices.fill.body', { count: 3, days: 90 }),
+    '3 sessions from the last 90 days or already booked have no price. Give them your usual price, or a client’s own price where they have one?',
+  );
+  eq(
+    t('coach.money.prices.fill.body', { count: 1, days: 1 }),
+    '1 session from the last 1 day or already booked has no price. Give it your usual price, or a client’s own price where they have one?',
+  );
   eq(t('coach.money.earnings.priced', { count: 0 }), 'No sessions could be priced. Set your usual price first.');
   eq(t('coach.money.earnings.priced', { count: 1 }), '1 session priced');
   eq(t('coach.money.earnings.emptyMonth', { month: new Date(2026, 9, 1) }), 'Nothing earned in October 2026');

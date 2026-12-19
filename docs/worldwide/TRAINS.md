@@ -1751,3 +1751,22 @@ still running on its eight branches; Train H runs beside it with one package, H1
 - Open: the POPIA wording and the version question for the attorney (above); Ryan's test on his Android phone
   (Habits › Count my steps automatically › allow › compare with his health app, and Health Connect's privacy link),
   then the Play Console Health apps declaration and the Data safety row (`store/health-connect.md`).
+- Review round 1: merge, six minors, each done in its own commit:
+  - 7076432: Settings › Health, connected with Health Connect gone, shows Get Health Connect only when
+    `status === 'update'` (the installer can help only then) and nothing in its place on `'unavailable'`; the warning
+    and Stop counting stay. No new English, same testIDs.
+  - bbe04be: the Who sees what line went until package H4, when Voltrix Coach shows where a day's steps came from
+    (the README asks that every line be true for the build that carries it); the What Voltrix keeps paragraph stays
+    word for word and already says the trainers see the totals with the other habits. Its flag says Who sees what
+    gains the source line with H4, and `release-c-privacy-changes.json`, the content test, the README and `mh.json`
+    (12 entries, the paragraph's) follow. The en sweep of the six Privacy Policy screens, through `compareEnglish`
+    against `snapshots/en`: all 18 recordings explained, and each fails without the file.
+  - The same commit keeps version 2026-10-13 until Release C's own legal update before launch: the attorney's
+    review, where the Terms' sections 1 and 15 and the address for service are already flagged, sets the new version
+    and What's changed; nobody on the live apps sees the paragraph before then, because it ships with Release C.
+  - d3f198f: DESIGN 8.1, DECISIONS and the gate's `legal-pin` error now carry the exception (the step counter's
+    paragraph at version 2026-10-13, flagged for the attorney).
+  - b1b7270: the pin moved to bbe04be in its own commit, after the legal commit, because a commit cannot name its own
+    hash (a new version still moves it in the same reviewed commit); DESIGN 8.1 says so too, and `legal-pin` passes.
+  - The commit trailers stay as they are: they name the model that wrote each commit, as every package built on it
+    since 2026-12-16 does.

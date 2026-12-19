@@ -16,7 +16,7 @@
 // `sync_health_steps` is defined here as supabase/migrations/20261217140000_health_steps.sql defines it; its calls
 // are in `contract` for e2e/tools/contract.mjs. Ids are not needed (habit_days is keyed by person and day); the
 // fixture's prefix for anything that needs one is `c1a7`.
-import { ids, rpc as baseRpc } from './base.mjs';
+import { ids } from './base.mjs';
 import { ts } from './base/functions.mjs';
 
 export const name = 'client-habits';
@@ -108,44 +108,6 @@ export const correctedToday = (db) => {
   row.steps_source = 'manual';
   row.updated_at = at('2026-11-16', '08:30');
 };
-
-// ---------- client_habits, with the step counter's columns ----------
-
-// The migration re-creates client_habits() with steps_source and steps_synced_at after the old columns (a build from
-// before ignores them). The base fixture's handler (e2e/fixtures/base/functions.mjs, which base.mjs's rpc spreads; not this package's file) answers
-// the old four; until the conductor adds the two there, this adds them to its answer, so the contract check compares
-// the real function's shape. Defined once: it wraps the base handler, it does not add a second one. Remove this when
-// base/functions.mjs answers them itself (docs/worldwide/reports/h1.md, For the conductor).
-if (baseRpc.client_habits && !baseRpc.client_habits.withStepSource) {
-  const before = baseRpc.client_habits;
-  const withStepSource = (args, ctx) => {
-    const person = ctx.db.rows('clients').find((c) => c.id === args?.p_client)?.user_id ?? null;
-    const list = ctx.db.rows('habit_days').filter((h) => h.user_id === person);
-    return before(args, ctx).map((r) => {
-      if ('steps_source' in r) return r;
-      const row = list.find((h) => h.day === r.day) ?? {};
-      return { ...r, steps_source: row.steps_source ?? 'manual', steps_synced_at: row.steps_synced_at ?? null };
-    });
-  };
-  withStepSource.withStepSource = true;
-  baseRpc.client_habits = withStepSource;
-}
-
-// ---------- log_habit, typed steps are the person's ----------
-
-// The migration re-creates log_habit() so a typed or added steps value sets steps_source to 'manual' (the card then
-// reads "Set by you"). The base fixture's handler (e2e/fixtures/base/functions.mjs, not this package's file) predates
-// the column; this wraps it, once, as client_habits above. Remove it when base/functions.mjs sets the column itself.
-if (baseRpc.log_habit && !baseRpc.log_habit.withStepSource) {
-  const before = baseRpc.log_habit;
-  const withStepSource = (args, ctx) => {
-    const row = before(args, ctx);
-    if (args?.p_habit === 'steps' && row && typeof row === 'object') row.steps_source = 'manual';
-    return row;
-  };
-  withStepSource.withStepSource = true;
-  baseRpc.log_habit = withStepSource;
-}
 
 // ---------- sync_health_steps ----------
 

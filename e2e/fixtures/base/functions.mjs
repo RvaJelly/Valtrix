@@ -1176,7 +1176,15 @@ export const rpc = {
       .map((t) => ({ water_ml: t.water_ml ?? null, steps: t.steps ?? null, sleep_minutes: t.sleep_minutes ?? null })),
   client_habits: ({ p_client, p_from, p_to }, ctx) =>
     sortBy(rows(ctx, 'habit_days').filter((h) => h.user_id === coachedUser(ctx, p_client) && inRange(h.day, p_from, p_to)), (h) => h.day).map(
-      (h) => ({ day: h.day, water_ml: h.water_ml ?? null, steps: h.steps ?? null, sleep_minutes: h.sleep_minutes ?? null }),
+      (h) => ({
+        day: h.day,
+        water_ml: h.water_ml ?? null,
+        steps: h.steps ?? null,
+        sleep_minutes: h.sleep_minutes ?? null,
+        // 20261217140000_health_steps.sql: where the day's steps came from, and when the phone last sent them.
+        steps_source: h.steps_source ?? 'manual',
+        steps_synced_at: h.steps_synced_at ?? null,
+      }),
     ),
   client_measurements: ({ p_client, p_from, p_to }, ctx) =>
     sortBy(rows(ctx, 'body_measurements').filter((m) => m.user_id === coachedUser(ctx, p_client) && inRange(m.day, p_from, p_to)), (m) => m.day).map(
@@ -1780,6 +1788,8 @@ export const rpc = {
     }
     const col = { water: 'water_ml', steps: 'steps', sleep: 'sleep_minutes' }[p_habit] ?? p_habit;
     d[col] = p_add === false ? p_amount : (d[col] ?? 0) + p_amount;
+    // 20261217140000_health_steps.sql: steps typed or added are the person's own.
+    if (p_habit === 'steps') d.steps_source = 'manual';
     return d;
   },
   finish_workout: ({ p_log }, ctx) => {

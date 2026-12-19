@@ -67,6 +67,14 @@ function tabLabel(sidebar: boolean, size: number) {
 
 // The small round count on a tab: the number, "99+" past 99 (coach.frame.tab.badge).
 const BADGE_MAX = 99;
+// The tab bar draws the count as a Text placed by its end edge inside the icon's 31 px wrapper (React Navigation's
+// TabBarIcon), and a box placed by one edge alone can be no wider than its wrapper lets it, in CSS and Yoga alike:
+// "99+" fits, a translation at the message's max ("[99+ ]" in en-XA) is cut short. The wrapper is drawn wider, with
+// margins that give the room back, so the icon stays where it is and the count, anchored where it was, grows to its
+// words.
+const ICON_WRAP = 31;
+const ICON_ROOM = 64;
+const ICON_GROW = (ICON_ROOM - ICON_WRAP) / 2;
 function badge(count: number) {
   return t('coach.frame.tab.badge', { shown: count > BADGE_MAX ? 'more' : 'all', count: Math.min(count, BADGE_MAX) });
 }
@@ -173,12 +181,13 @@ export default function TabLayout() {
         tabBarInactiveTintColor: Colors.textSecondary,
         tabBarStyle: bar,
         tabBarLabel: tabLabel(sidebar, labelSize),
+        tabBarIconStyle: { width: ICON_ROOM, marginHorizontal: -ICON_GROW },
         tabBarBadgeStyle: {
           backgroundColor: Colors.text,
           color: Colors.background,
           ...fontOf('textSemi'),
           fontSize: 11,
-          ...(sidebar ? { top: -4, end: -12 } : null),
+          ...(sidebar ? { top: -4, end: -12 + ICON_GROW } : { end: -3 + ICON_GROW }),
         },
         ...(sidebar
           ? {

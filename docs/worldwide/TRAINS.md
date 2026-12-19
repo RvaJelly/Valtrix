@@ -1193,7 +1193,8 @@ for Train 2 allowed. The minor findings are below: kept, sent to M2a, M2b or M2c
   130 KB, cached, and only when a peek is asked for (the invite sheet's message language, Home's language offer card,
   which now waits for it). The lasting fix is in Follow-ups: a per-language format-pack asset beside the peek bundle,
   or a `formats` opt-in to `peek()` used only by the invite sheet, so the offer card reads the peek bundle alone again.
-- The regeneration is 7c2ad47 (the english-changes records below) and the commit that adds this bullet ("Merge step: regenerate (Train 2)"):
+- The regeneration is 7c2ad47 (the english-changes records below) and the commit that adds this bullet ("Merge step:
+  regenerate (Train 2)"):
   - `english --train --workers 2` on e1cbeb9 (coach 2,376 screens, client 807; 1 h 06 min): 1,509 same, 1,631 new
     (the states Train 2 added or renamed, both apps' `announcements-home-*` among them) and 45 DIFF, all 15 states at
     three widths whose english-changes records had gone stale, none a change in the apps. `settings-booking`,
@@ -1389,6 +1390,9 @@ for Train 2 allowed. The minor findings are below: kept, sent to M2a, M2b or M2c
   widths) go if the fixture's copy state is recorded another way or `e2e/checks/bidi.mjs` learns that a name the app
   saved from a pseudo-language's `t.plain` rendering carries that language's marks; the app is right to save the
   rendered copy name (M2b's report).
+- Train 3 (the K package that keys the client's tab badge, `apps/client/src/app/(app)/(tabs)/_layout.tsx:149`, a
+  literal '99+' today): the client's tab bar needs the same room for its count as the coach's `tabBarIconStyle` gives
+  (Train 2's "Train gate" entry), or the pseudo-language's "[99+ ]" is cut short the same way.
 
 ### Notes on the procedure (Train 2)
 
@@ -1580,6 +1584,32 @@ after M2a, M2b and M2c are merged, and ends with the train gate and the publish.
 - Not changed at pass 2: `clients.json`'s `archive.message` quoting `{@coach.clients.tab.archived.noGoal}` (M2b's
   review, minor 2) is a wording note for the file's owner, in Follow-ups.
 
+
+### Train gate
+
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on 1a783d9, in two parts (Train 1's rule). Part 1,
+  every check but the sweep's shards (`--only 1 --only 2 --only 3 --only 4` and step 5's other nine checks by name,
+  43 checks), passed in 81 min 05 s: steps 1 to 4 in 1 min 29 s, 2 min 17 s, 34.0 s and 1 min 05 s; the two smokes,
+  the five suites and `coverage` in 11 min 09 s; `english --train` (no english-changes file changed since 1a783d9, so
+  every screen compares with its own snapshot) in 64 min 32 s, all 3,183 screens the same (coach 2,376, client 807).
+  Part 2's first shard (`--only sweep-1of4`) failed on four screens, `chat-list`, `chat-list-search`,
+  `chat-list-no-match` and `chat-list-reel` in `en-XA` (one width of each in that shard): `clipped div "[99+ ]" (40 px
+  of text in 31 px)`, the Chat tab's unread count. The conductor stopped the run there; the other shards would have
+  shown the same count at the other widths. The train base passes the same sweep (`sweep --screens 'chat-list'
+  --locale en-XA` on 780abc4).
+- The cause is C2's `coach.frame.tab.badge` (max 4) in the tab bar's own count: React Navigation's TabBarIcon places
+  it as a Text by its end edge inside the icon's 31 px wrapper, and a box placed by one edge alone can be no wider
+  than its wrapper lets it, in CSS and Yoga alike. The base's literal "99+" fit; the pseudo-language's "[99+ ]" is cut
+  short. No package gate saw it: the sweep of every screen is a train check, and the Chat tab shows "99+" only in the
+  `chat-list*` states (Nandi's hundred unread messages, `e2e/fixtures/shared-chat.mjs`). The fix is the commit that
+  adds this entry: `(tabs)/_layout.tsx` gives `tabBarIconStyle` a 64 px width with margins that give the room back
+  (`ICON_ROOM`, `ICON_GROW`) and moves the count's `end` by the same amount, so the icon and the count stay where they
+  were (the phone bar's and the sidebar's screenshots match the base's to the pixel) and the count grows to its
+  words. On that tree `sweep --screens 'chat-list'` in `en`, `en-XA` and `ar-XB` passes (18 screens ok, 3 matched by
+  the Lerato row's known entry) and `sweep --screens 'home*'` passes (333
+  screens ok); `tsc`, `expo lint`, the coach tests (406)
+  and `literals --check` pass. The train gate runs again on that commit, in two parts; its result is in the entry that
+  publishes Train 2.
 
 ## Train H. Health and the step counter
 

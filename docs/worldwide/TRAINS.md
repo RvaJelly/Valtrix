@@ -1610,6 +1610,22 @@ after M2a, M2b and M2c are merged, and ends with the train gate and the publish.
   screens ok); `tsc`, `expo lint`, the coach tests (406)
   and `literals --check` pass. The train gate runs again on that commit, in two parts; its result is in the entry that
   publishes Train 2.
+- The gate ran again on cfdd6ab (`pass2/gate-both.sh`: part 1, then part 2 when part 1 passed). Part 1 passed in 80 min
+  36 s: steps 1 to 4 in 1 min 29 s, 1 min 30 s, 34.9 s and 1 min 04 s; `english --train` in 64 min 47 s, all 3,183
+  screens the same, no DIFF. Part 2, the four sweep shards (`--only sweep-1of4 … sweep-4of4`, 9,549 screens: 1,061
+  states at three widths in `en`, `en-XA` and `ar-XB`), passed over two runs: shards 1 and 2 on 2026-12-19 (49 min 21 s
+  and 51 min 11 s), then the weekly usage limit cut the thread off at 07:47 UTC with shard 3 at 196 screens, and shards
+  3 and 4 ran again on 2026-12-21 (50 min 12 s and 50 min 10 s; the gate's own "passed in 100 min 21 s" is that run)
+  after a one-screen warm-up, because the first screen after the machine's restart, coach `welcome` in `ar-XB` at 360
+  px, hit the readiness timeout before the browser was warm (that start was stopped at 45 screens and set aside). The
+  four shards together took 3 h 20 min 54 s: all 9,549 screens ok, none matched by a known entry, no FAIL.
+
+### Train 2 published
+
+- `worldwide` fast-forwarded from f3e13a7 (Train H's base, already merged into `worldwide-merge-2` as 5de7a4e) to the
+  commit that adds this entry (cfdd6ab, then this log, docs only). Train 2 is complete: C1 to C7, O1, M2a, M2b and M2c.
+  Train H's merge step is done on `worldwide-merge-h` (logged there, in this file once Train H publishes); its train
+  gate runs next, then Train 3's base.
 
 ## Train H. Health and the step counter
 

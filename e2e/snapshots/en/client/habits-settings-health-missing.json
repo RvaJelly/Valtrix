@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Health\nCounting your steps needs Android 9 or later with the Health Connect app.\nGet Health Connect\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text: Counting your steps needs Android 9 or later with the Health Connect app.\n- button \"Get Health Connect\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \""
+  },
+  "390": {
+    "text": "Health\nCounting your steps needs Android 9 or later with the Health Connect app.\nGet Health Connect\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text: Counting your steps needs Android 9 or later with the Health Connect app.\n- button \"Get Health Connect\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \""
+  },
+  "1280": {
+    "text": "Health\nCounting your steps needs Android 9 or later with the Health Connect app.\nGet Health Connect\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text: Counting your steps needs Android 9 or later with the Health Connect app.\n- button \"Get Health Connect\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \""
+  }
+}

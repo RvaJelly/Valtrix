@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Habits\n\nToday\n\n\nWater\n750 / 2 500 ml\n+250 ml\n+500 ml\n−250 ml\n\nSteps\nFrom your phone, updated just now\n6 420 / 8 000\nCorrect today’s steps\n\nSleep\nLast night\n7 h 5 min / 8 h\nSet sleep\nLAST 7 DAYS\nWater\nAvg 1.7 L\nT\nW\nT\n\nF\nS\nS\nM\nSteps\nAvg 8 400\n\nT\nW\nT\n\nF\nS\n\nS\nM\nSleep\nAvg 7 h 30 min\nT\nW\nT\n\nF\n\nS\nS\nM\n\nTargets\nYour trainers can see this.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Habits\" [level=1]\n- button \"Day before\": \n- heading \"Today\" [level=1]\n- button \"Day after\" [disabled]: \n- text:  Water 750 / 2 500 ml\n- button \"Add 250 ml of water\": +250 ml\n- button \"Add 500 ml of water\": +500 ml\n- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps From your phone, updated just now 6 420 / 8 000\n- button \"Correct today’s steps\"\n- text:  Sleep Last night 7 h 5 min / 8 h\n- button \"Set sleep\"\n- heading \"Last 7 days\" [level=1]\n- text: Water Avg 1.7 L T W T  F S S M Steps Avg 8 400  T W T  F S  S M Sleep Avg 7 h 30 min T W T  F  S S M\n- button \" Targets\"\n- text: Your trainers can see this."
+  },
+  "390": {
+    "text": "Habits\n\nToday\n\n\nWater\n750 / 2 500 ml\n+250 ml\n+500 ml\n−250 ml\n\nSteps\nFrom your phone, updated just now\n6 420 / 8 000\nCorrect today’s steps\n\nSleep\nLast night\n7 h 5 min / 8 h\nSet sleep\nLAST 7 DAYS\nWater\nAvg 1.7 L\nT\nW\nT\n\nF\nS\nS\nM\nSteps\nAvg 8 400\n\nT\nW\nT\n\nF\nS\n\nS\nM\nSleep\nAvg 7 h 30 min\nT\nW\nT\n\nF\n\nS\nS\nM\n\nTargets\nYour trainers can see this.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Habits\" [level=1]\n- button \"Day before\": \n- heading \"Today\" [level=1]\n- button \"Day after\" [disabled]: \n- text:  Water 750 / 2 500 ml\n- button \"Add 250 ml of water\": +250 ml\n- button \"Add 500 ml of water\": +500 ml\n- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps From your phone, updated just now 6 420 / 8 000\n- button \"Correct today’s steps\"\n- text:  Sleep Last night 7 h 5 min / 8 h\n- button \"Set sleep\"\n- heading \"Last 7 days\" [level=1]\n- text: Water Avg 1.7 L T W T  F S S M Steps Avg 8 400  T W T  F S  S M Sleep Avg 7 h 30 min T W T  F  S S M\n- button \" Targets\"\n- text: Your trainers can see this."
+  },
+  "1280": {
+    "text": "Habits\n\nToday\n\n\nWater\n750 / 2 500 ml\n+250 ml\n+500 ml\n−250 ml\n\nSteps\nFrom your phone, updated just now\n6 420 / 8 000\nCorrect today’s steps\n\nSleep\nLast night\n7 h 5 min / 8 h\nSet sleep\nLAST 7 DAYS\nWater\nAvg 1.7 L\nT\nW\nT\n\nF\nS\nS\nM\nSteps\nAvg 8 400\n\nT\nW\nT\n\nF\nS\n\nS\nM\nSleep\nAvg 7 h 30 min\nT\nW\nT\n\nF\n\nS\nS\nM\n\nTargets\nYour trainers can see this.",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Habits\" [level=1]\n- button \"Day before\": \n- heading \"Today\" [level=1]\n- button \"Day after\" [disabled]: \n- text:  Water 750 / 2 500 ml\n- button \"Add 250 ml of water\": +250 ml\n- button \"Add 500 ml of water\": +500 ml\n- button \"Take off 250 ml of water\": −250 ml\n- text:  Steps From your phone, updated just now 6 420 / 8 000\n- button \"Correct today’s steps\"\n- text:  Sleep Last night 7 h 5 min / 8 h\n- button \"Set sleep\"\n- heading \"Last 7 days\" [level=1]\n- text: Water Avg 1.7 L T W T  F S S M Steps Avg 8 400  T W T  F S  S M Sleep Avg 7 h 30 min T W T  F  S S M\n- button \" Targets\"\n- text: Your trainers can see this."
+  }
+}

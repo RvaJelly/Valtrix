@@ -1779,3 +1779,12 @@ still running on its eight branches; Train H runs beside it with one package, H1
   button only when `healthPossible()` is true, and `healthPossible()` is false once Health Connect has answered
   `'unavailable'` (`lib/health/health-connect.ts:30-32`, `known`), which `useHealthStatus` asks before the page shows
   anything.
+
+- The regeneration is the commit that adds this bullet ("Merge step: regenerate (Train H)"), on db3417f, beside the
+  Train 2 gate's last two shards (`--workers 1`): `english --train --app client` (h1 and mh applied, the two
+  english-changes files changed since snapshots/en was committed at 1a783d9) on 870 screens: 807 same, 63 new (H1's
+  21 states, `habits-*`), no DIFF, 34 min; `english --train --app coach` on the six Privacy Policy screens: 18 same.
+  `english --write` for `habits-*` (client) and the Privacy Policy screens of both apps: 21 new snapshot files, 6
+  changed (the paragraph in, no Who sees what line), the other habits states unchanged. `raises --check-map` and
+  `build.mjs --site --store --native --check` pass. Train 2's publish commit is merged in next; then the train gate
+  in two parts.

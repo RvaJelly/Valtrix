@@ -1,0 +1,17 @@
+{
+  "360": {
+    "text": "Health\n\nNot connected\nVoltrix can read your daily step total from Health Connect, so your steps fill in by themselves.\nCount my steps automatically\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text:  Not connected Voltrix can read your daily step total from Health Connect, so your steps fill in by themselves.\n- button \"Count my steps automatically\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \""
+  },
+  "390": {
+    "text": "Health\n\nNot connected\nVoltrix can read your daily step total from Health Connect, so your steps fill in by themselves.\nCount my steps automatically\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text:  Not connected Voltrix can read your daily step total from Health Connect, so your steps fill in by themselves.\n- button \"Count my steps automatically\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \""
+  },
+  "1280": {
+    "text": "Health\n\nNot connected\nVoltrix can read your daily step total from Health Connect, so your steps fill in by themselves.\nCount my steps automatically\nYour trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n\nPrivacy Policy\n",
+    "dialogs": [],
+    "aria": "- link \"Go back\":\n  - /url: /\n- heading \"Health\" [level=1]\n- text:  Not connected Voltrix can read your daily step total from Health Connect, so your steps fill in by themselves.\n- button \"Count my steps automatically\"\n- text: Your trainers see your daily step total with your other habits, and when it was last read from your phone. They see nothing else from Health Connect.\n- button \" Privacy Policy \""
+  }
+}

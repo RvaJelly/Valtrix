@@ -219,7 +219,8 @@ export default [
     },
   }),
   book('refused-limit', {
-    hooks: refuses('book_slot', 'sessionsBookedAlreadyBook'),
+    // Sipho has 3 sessions booked, the most Thandi allows.
+    hooks: refuses('book_slot', 'sessionsBookedAlreadyBook', { count: 3 }),
     act: async (page) => {
       await pickWednesday(page);
       await press(page, 'book-submit');

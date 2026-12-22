@@ -203,11 +203,12 @@ export const requested = {
   },
 };
 
-// A database refusal of `fn` with the sentence of an errors.server key.
-export function refuses(fn, key) {
+// A database refusal of `fn` with the sentence of an errors.server key (`args`: the sentence's values, as the
+// database fills them in).
+export function refuses(fn, key, args = {}) {
   return {
     rpc(name, _args, req) {
-      if (name === fn) req.ctx.refuse(key);
+      if (name === fn) req.ctx.refuse(key, { args });
     },
     expectConsole: [/status of 400/],
   };

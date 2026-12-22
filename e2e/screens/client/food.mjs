@@ -24,6 +24,7 @@ import {
   photoLinksFail,
   poundsAndInches,
   press,
+  pressButtonWith,
   pressText,
   refused,
   run,
@@ -195,7 +196,7 @@ export default [
       await foodFacts(page, { hits: FOUND, product: FOUND[2] });
       await fillNth(page, 0, 'oats');
       await page.keyboard.press('Enter');
-      await pressText(page, 'Bokomo');
+      await pressButtonWith(page, 'Bokomo');
     },
   }),
   // One of your foods opened to add it.
@@ -299,10 +300,10 @@ export default [
   }),
   health({
     name: 'health-saved-older',
+    as: lerato,
     hooks: missing('save_health_form_v2'),
     act: async (page) => {
-      await answerAll(page);
-      await fill(page, 'health-sign', 'Sipho Ndlovu');
+      await fill(page, 'health-sign', 'Lerato Dlamini');
       await holdClock(page);
       await press(page, 'health-save');
       await run(page, 600);
@@ -355,7 +356,7 @@ export default [
     },
   }),
   progress({ name: 'progress-weight-remove-asked', act: async (page, s) => {
-    await press(page, 'weight-remove-0', 'Remove the weight from 16\u00a0November');
+    await press(page, 'weight-remove-0', { css: '[aria-label^="Remove the weight"]' });
     await dialogShown(page, s, 'before removing a weight');
   } }),
   progress({
@@ -365,7 +366,7 @@ export default [
       await page.evaluate(() => {
         window.confirm = () => true;
       });
-      await press(page, 'weight-remove-0', 'Remove the weight from 16\u00a0November');
+      await press(page, 'weight-remove-0', { css: '[aria-label^="Remove the weight"]' });
     },
   }),
   // Add measurements: today's replaced; a measurement out of range; nothing filled in.

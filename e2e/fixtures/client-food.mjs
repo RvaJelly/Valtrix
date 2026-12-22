@@ -63,7 +63,7 @@ const diary = [
   // Open Food Facts had no name for it: stored as the English placeholder (lib/food.ts parseProduct).
   food(3, ids.sipho, TODAY, 'lunch', { name: 'Unnamed product', brand: 'Bokomo', barcode: '6001052000015', amount: 40.5, unit: 'g', kcal: 152, protein: 4.9, carbs: 25.6, fat: 2.6 }, '08:31'),
   food(4, ids.sipho, TODAY, 'snacks', { name: 'Buttermilk rusks', amount: 1, unit: 'serving', kcal: 130, protein: 2.5, carbs: 20, fat: 4.8 }, '08:45'),
-  food(5, ids.sipho, TODAY, 'snacks', { name: 'Biltong, beef, sliced and spiced the Karoo way', brand: 'Karoo Kitchen Traditional Meats', amount: 2.5, unit: 'serving', kcal: 312.5, protein: 55, carbs: 2.5, fat: 9 }, '08:50'),
+  food(5, ids.sipho, TODAY, 'snacks', { name: 'Biltong', brand: 'Karoo Meats', amount: 2.5, unit: 'serving', kcal: 312.5, protein: 55, carbs: 2.5, fat: 9 }, '08:50'),
   // Yesterday's dinner.
   food(6, ids.sipho, day(-1), 'dinner', { name: 'Pap and chakalaka', amount: 350, unit: 'g', kcal: 420, protein: 11, carbs: 80, fat: 6 }, '19:00'),
   // Lerato: one food today.
@@ -109,11 +109,11 @@ weights.push({ user_id: ids.sipho, day: day(-30), weight_kg: 79.6 });
 
 const measure = (d, fields) => ({ user_id: ids.sipho, day: d, waist_cm: null, hips_cm: null, chest_cm: null, arm_cm: null, thigh_cm: null, ...fields });
 const measurements = [
-  measure(day(-120), { waist_cm: 92, hips_cm: 104, chest_cm: 101, arm_cm: 34, thigh_cm: 58 }),
-  measure(day(-60), { waist_cm: 89.5, hips_cm: 102.5, chest_cm: 101.5, arm_cm: 34.5 }),
+  measure(day(-120), { waist_cm: 92, hips_cm: 99, chest_cm: 97, arm_cm: 34, thigh_cm: 58 }),
+  measure(day(-60), { waist_cm: 89.5, hips_cm: 98.5, chest_cm: 97.5, arm_cm: 34.5 }),
   measure(day(-30), { waist_cm: 88, chest_cm: 102 }),
   // Today: the hips not measured; the thigh unchanged since the first.
-  measure(TODAY, { waist_cm: 86.5, chest_cm: 102.5, arm_cm: 35, thigh_cm: 58 }),
+  measure(TODAY, { waist_cm: 86.5, chest_cm: 98.5, arm_cm: 35, thigh_cm: 58 }),
 ];
 
 // Photos: today front and side (back still to take), and the three poses every two weeks back to May, more than a page
@@ -311,10 +311,11 @@ function shows(locator, state = 'visible') {
 }
 
 // What an element is: its test id, or on a build from before K4 (which gave it none) its English words.
-// `english` is the words or a pattern of them; `which` picks the first or the last element that matches.
+// `english` is the words, a pattern of them, or { css } for a selector; `which` picks the first or the last element that matches.
 export function target(page, testId, english = null, which = 'first') {
   let loc = page.locator(`[data-testid="${testId}"]`);
   if (english instanceof RegExp) loc = loc.or(page.getByText(english));
+  else if (english?.css) loc = loc.or(page.locator(english.css));
   else if (english) loc = loc.or(page.locator(`[aria-label="${english}"]`)).or(page.getByText(english, { exact: true }));
   loc = loc.filter({ visible: true });
   return which === 'last' ? loc.last() : loc.first();
@@ -344,6 +345,13 @@ export async function pressText(page, text) {
   const el = page.getByText(text, { exact: true }).filter({ visible: true }).first();
   if (await shows(el)) await el.click();
   else await complain(page, `food: no "${text}" to press`);
+}
+
+// A button that holds a fixture's own words among others (a product row with its brand).
+export async function pressButtonWith(page, text) {
+  const el = page.getByRole('button').filter({ hasText: text }).filter({ visible: true }).first();
+  if (await shows(el)) await el.click();
+  else await complain(page, `food: no button with "${text}" to press`);
 }
 
 // The open sheet (components/sheet.tsx draws a modal dialog).

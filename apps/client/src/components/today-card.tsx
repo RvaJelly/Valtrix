@@ -231,7 +231,9 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
             {checkIn ? (
               <ListRow
                 title={t('client.home.today.checkIn.title')}
+                titleLines={2}
                 subtitle={t('client.home.today.checkIn.text')}
+                subtitleLines={2}
                 leading={<IconTile icon="clipboard-outline" />}
                 onPress={() => router.push('/progress/check-in')}
                 last={!reply}
@@ -243,8 +245,9 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
                   person: reply.trainer_name ? 'named' : 'unknown',
                   name: reply.trainer_name,
                 })}
-                titleLines={2}
+                titleLines={0}
                 subtitle={t('client.home.today.reply.text')}
+                subtitleLines={2}
                 leading={<IconTile icon="chatbubble-ellipses-outline" />}
                 onPress={() => router.push('/progress/check-in')}
                 last
@@ -328,7 +331,13 @@ function ActiveWorkoutBlock({
         <Text variant="callout" tone="secondary">
           {t('client.home.today.tooOld.text', { day: workout.day })}
         </Text>
-        <Button title={t('client.home.today.discard.confirm')} variant="destructive" onPress={discard} style={styles.blockAction} />
+        <Button
+          title={t('client.home.today.discard.confirm')}
+          variant="destructive"
+          onPress={discard}
+          style={styles.blockAction}
+          testID="today-discard"
+        />
       </Card>
     );
   }
@@ -411,7 +420,7 @@ function WorkoutRow({
           <Text variant="rowTitle" numberOfLines={1}>
             {item.workout_name}
           </Text>
-          <Text variant="footnote" tone="secondary" numberOfLines={1}>
+          <Text variant="footnote" tone="secondary" numberOfLines={2}>
             {t('client.home.today.from', from)}
           </Text>
         </Pressable>
@@ -448,7 +457,7 @@ function Calories({ target, eaten }: { target: number; eaten: number }) {
       style={({ pressed }) => [styles.kcal, pressed && { opacity: 0.6 }]}>
       <View style={styles.kcalTop}>
         <Ionicons name="restaurant-outline" size={16} color={Colors.textSecondary} />
-        <Text variant="rowTitle" style={[Tabular, { flex: 1 }]} numberOfLines={1}>
+        <Text variant="rowTitle" style={[Tabular, { flex: 1 }]} numberOfLines={2}>
           {t('client.home.today.kcal', kcal)}
         </Text>
         <Text variant="footnote" tone="secondary" style={Tabular}>
@@ -490,7 +499,7 @@ function HabitTile({
         style={({ pressed }) => [styles.tileButton, pressed && { opacity: 0.6 }]}>
         <View style={styles.tileTop}>
           <Ionicons name={icon} size={14} color={Colors.textSecondary} />
-          <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }} numberOfLines={1}>
+          <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }} numberOfLines={2}>
             {title}
           </Text>
         </View>
@@ -500,7 +509,7 @@ function HabitTile({
             {value}
           </Text>
           {goal ? (
-            <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={1}>
+            <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={2}>
               / {goal}
             </Text>
           ) : null}

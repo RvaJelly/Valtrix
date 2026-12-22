@@ -26,7 +26,6 @@ import { TrainerCircle } from '@/components/trainer-circle';
 import {
   Button,
   Card,
-  EmptyState,
   EnterUp,
   fitFont,
   Group,
@@ -769,29 +768,35 @@ export default function Home() {
                 </EnterUp>
               )
             ) : (
-              <EmptyState
-                compact
-                icon="calendar-clear-outline"
-                title={t('client.home.none.title')}
-                message={
-                  canBook
-                    ? t('client.home.none.book', personOf(bookFirst))
-                    : !infosKnown
-                      ? t('client.home.none.later')
-                      : t('client.home.none.trainerBooks', personOf(soleFirst))
-                }
-                action={
-                  bookable.length ? (
-                    <Button
-                      title={t('client.home.none.button')}
-                      variant="secondary"
-                      size="small"
-                      onPress={openBook}
-                      testID="home-book"
-                    />
-                  ) : undefined
-                }
-              />
+              // EmptyState's compact row, with a title that takes the lines it needs beside Book in a longer language.
+              <Group>
+                <ListRow
+                  title={t('client.home.none.title')}
+                  titleLines={0}
+                  subtitle={
+                    <Text variant="footnote" tone="secondary" numberOfLines={3}>
+                      {canBook
+                        ? t('client.home.none.book', personOf(bookFirst))
+                        : !infosKnown
+                          ? t('client.home.none.later')
+                          : t('client.home.none.trainerBooks', personOf(soleFirst))}
+                    </Text>
+                  }
+                  leading={<IconTile icon="calendar-clear-outline" />}
+                  trailing={
+                    canBook ? (
+                      <Button
+                        title={t('client.home.none.button')}
+                        variant="secondary"
+                        size="small"
+                        onPress={openBook}
+                        testID="home-book"
+                      />
+                    ) : undefined
+                  }
+                  last
+                />
+              </Group>
             )}
 
             <ReminderOffer />
@@ -831,7 +836,7 @@ export default function Home() {
                     <IconTile icon="calendar-outline" />
                     <View style={{ flex: 1, gap: 2 }}>
                       <Text variant="rowTitle">{t('client.home.bookAgain.title')}</Text>
-                      <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={2}>
+                      <Text variant="footnote" tone="secondary" style={Tabular}>
                         {t('client.home.bookAgain.text', {
                           ...whoOf(bookFirst),
                           pack: bookPack ? 'yes' : 'no',
@@ -863,6 +868,8 @@ export default function Home() {
                               range: timeRange(start, end),
                             })}
                             titleStyle={Tabular}
+                            titleLines={0}
+                            subtitleLines={3}
                             subtitle={t('client.home.waiting.row', {
                               ...personOf(firstOf(r, '')),
                               age: ageOf(new Date(r.created_at), now),
@@ -925,8 +932,9 @@ export default function Home() {
                   <ListRow
                     key={trainer.client_id}
                     title={trainerTitle(trainer)}
-                    titleLines={2}
+                    titleLines={0}
                     subtitle={trainer.trainer_name && trainer.business_name ? trainer.business_name : undefined}
+                    subtitleLines={2}
                     leading={<Avatar url={trainer.trainer_avatar} name={trainerTitle(trainer)} size={44} />}
                     status={
                       trainer.client_status === 'paused' ? (

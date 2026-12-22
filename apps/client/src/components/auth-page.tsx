@@ -83,6 +83,7 @@ export function CheckEmailActions({
         onPress={onResend}
         loading={resending}
         disabled={resent}
+        testID="check-email-resend"
       />
       {children}
     </>

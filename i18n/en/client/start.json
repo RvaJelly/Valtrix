@@ -1,0 +1,400 @@
+{
+  "welcome.kicker": {
+    "text": "With your personal trainer",
+    "note": "Small label above the big headline on the first screen of Voltrix, the clients’ app: the app is used together with a personal trainer.",
+    "fit": "row"
+  },
+  "welcome.headline": {
+    "text": "Rise with\nyour trainer.",
+    "note": "The big headline on the first screen of Voltrix, on two lines (the line break stays): get stronger and fitter, together with a personal trainer. A short slogan; “rise” echoes the rising V of the Voltrix logo.",
+    "fit": "header"
+  },
+  "welcome.tagline": {
+    "text": "Your sessions, workouts and food from your trainer, in one calm place.",
+    "note": "Under the headline on the first screen of Voltrix.",
+    "fit": "body"
+  },
+  "welcome.sessions.title": {
+    "text": "Your sessions",
+    "note": "First of three numbered highlights on the first screen of Voltrix: what the app does for a client. Sessions are the training sessions booked with the trainer.",
+    "fit": "row"
+  },
+  "welcome.sessions.text": {
+    "text": "Every booking, with a reminder.",
+    "note": "Under “Your sessions”, the first highlight on the first screen of Voltrix: each booked session comes with a reminder on the phone.",
+    "fit": "row"
+  },
+  "welcome.training.title": {
+    "text": "Your training",
+    "note": "Second of three numbered highlights on the first screen of Voltrix.",
+    "fit": "row"
+  },
+  "welcome.training.text": {
+    "text": "Workouts from your trainer.",
+    "note": "Under “Your training” on the first screen of Voltrix: the trainer plans the client’s workouts.",
+    "fit": "row"
+  },
+  "welcome.progress.title": {
+    "text": "Your progress",
+    "note": "Third of three numbered highlights on the first screen of Voltrix.",
+    "fit": "row"
+  },
+  "welcome.progress.text": {
+    "text": "Watch the work add up, week after week.",
+    "note": "Under “Your progress” on the first screen of Voltrix: the client sees their training pay off over the weeks.",
+    "fit": "row"
+  },
+  "welcome.invite.title": {
+    "text": "Your trainer’s invite is ready",
+    "note": "Title of the card on the first screen of Voltrix when the person came from a trainer’s invite link: the invite waits until they have an account.",
+    "fit": "row"
+  },
+  "welcome.invite.text": {
+    "text": "Create your account or sign in, and it opens on {@client.home.tab.home}.",
+    "note": "Under “Your trainer’s invite is ready” on the first screen of Voltrix: the invite shows on the app’s first tab once the person is signed in. {@client.home.tab.home} is that tab’s name, filled in from the tab’s own label: leave the reference as it is.",
+    "fit": "body"
+  },
+  "welcome.invite.code": {
+    "text": "Invite code",
+    "note": "Label beside the trainer’s invite code (8 letters and digits, such as K7QM-2XJ9) on the invite card of the first screen.",
+    "fit": "row"
+  },
+  "welcome.createAccount": {
+    "text": "Create your account",
+    "note": "Main button on the first screen of Voltrix: opens Create your account.",
+    "fit": "button"
+  },
+  "welcome.haveAccount": {
+    "text": "I already have an account",
+    "note": "Second button on the first screen of Voltrix: opens Sign in.",
+    "fit": "button"
+  },
+  "welcome.trainer.lead": {
+    "text": "Personal trainer?",
+    "note": "Words before the link “Sign in with your Coach login” at the bottom of the first screen of Voltrix, for a trainer who opened the clients’ app.",
+    "fit": "row"
+  },
+  "welcome.trainer.link": {
+    "text": "Sign in with your Coach login",
+    "note": "A link at the bottom of the first screen of Voltrix, after “Personal trainer?”: opens Sign in. Trainers use the same email and password as in Voltrix Coach, the trainers’ app (“Coach” is short for that app’s name).",
+    "fit": "button"
+  },
+  "invite.broken": {
+    "text": "This invite link isn’t complete. Ask your trainer to send it again.",
+    "note": "A note on the first screen and on Home when the person opened a trainer’s invite link that was cut short (its code is missing or damaged).",
+    "fit": "body"
+  },
+  "invite.ok": {
+    "text": "OK",
+    "note": "Button in the note about an incomplete invite link: puts the note away.",
+    "fit": "button"
+  },
+  "paste.lead": {
+    "text": "Have an invite?",
+    "note": "Words before the Paste button or link on the first screen and on Home before a trainer is connected: for a person who copied a trainer’s invite code from the invite page or a message.",
+    "fit": "row"
+  },
+  "paste.button": {
+    "text": "Paste",
+    "note": "A link after “Have an invite?”: takes the invite code from the phone’s clipboard. On an iPhone the system draws its own Paste button instead.",
+    "fit": "button"
+  },
+  "paste.nothing": {
+    "text": "No invite code on your clipboard. Copy it from your trainer’s message, then tap {@client.start.paste.button}.",
+    "note": "A short message that shows after Paste when the clipboard holds no invite code. {@client.start.paste.button} is the Paste link’s own label, filled in from it: leave the reference as it is.",
+    "fit": "body"
+  },
+  "auth.email.label": {
+    "text": "Email",
+    "note": "Label of the email field on Sign in, Create your account and Reset your password.",
+    "fit": "row"
+  },
+  "auth.email.placeholder": {
+    "text": "you@example.com",
+    "note": "A grey example in the empty email field on Sign in, Create your account and Reset your password. Use the example address usual in your language, if there is one.",
+    "fit": "row"
+  },
+  "auth.email.enter": {
+    "text": "Enter your email.",
+    "note": "Under the email field on Sign in and Create your account, when the button is pressed with the field empty.",
+    "fit": "body"
+  },
+  "auth.password.label": {
+    "text": "Password",
+    "note": "Label of the password field on Sign in and Create your account.",
+    "fit": "row"
+  },
+  "auth.password.placeholder": {
+    "text": "At least {min, plural, one {# character} other {# characters}}",
+    "note": "A grey hint in the empty password field on Create your account and Choose a new password. {min} is the shortest password Voltrix takes (8).",
+    "fit": "row"
+  },
+  "auth.password.short": {
+    "text": "Use at least {min, plural, one {# character} other {# characters}}.",
+    "note": "Under the password field on Create your account and Choose a new password, when the password is too short. {min} is the shortest password Voltrix takes (8).",
+    "fit": "body"
+  },
+  "auth.checkEmail": {
+    "text": "Check your email",
+    "note": "Title of the page after signing up or asking for a new password, when Voltrix has sent a link by email.",
+    "fit": "header"
+  },
+  "auth.openMail": {
+    "text": "Open mail app",
+    "note": "Button under “Check your email”, on an iPhone: opens the Mail app.",
+    "fit": "button"
+  },
+  "auth.sendAgain": {
+    "text": "Send it again",
+    "note": "Button under “Check your email”: emails the link again.",
+    "fit": "button"
+  },
+  "auth.sentAgain": {
+    "text": "Sent again",
+    "note": "The “Send it again” button after it worked, with a tick: the link went out again.",
+    "fit": "button"
+  },
+  "auth.backToSignIn": {
+    "text": "Back to sign in",
+    "note": "Button or link that goes back to the Sign in page (from Reset your password, and from the page for the code from an email).",
+    "fit": "button"
+  },
+  "auth.differentEmail": {
+    "text": "Use a different email",
+    "note": "A link under the page for the code from an email, after signing up or asking for a new password: goes back to type another address.",
+    "fit": "button"
+  },
+  "auth.forgot": {
+    "text": "Forgot password?",
+    "note": "A link on Sign in: opens Reset your password.",
+    "fit": "button"
+  },
+  "signIn.title": {
+    "text": "Welcome back",
+    "note": "Title of the Sign in page of Voltrix.",
+    "fit": "header"
+  },
+  "signIn.intro": {
+    "text": "Sign in to your Voltrix account.",
+    "note": "Under the title of the Sign in page. Voltrix is the app’s name.",
+    "fit": "body"
+  },
+  "signIn.enterPassword": {
+    "text": "Enter your password.",
+    "note": "Under the password field on Sign in, when it is empty.",
+    "fit": "body"
+  },
+  "signIn.confirmByCode": {
+    "text": "Confirm your email first. We’ll send you a code to do it.",
+    "note": "On Sign in, for an account whose email isn’t confirmed yet, when Voltrix confirms emails with a code. The button beside it is “Send a code”.",
+    "fit": "body"
+  },
+  "signIn.sendCode": {
+    "text": "Send a code",
+    "note": "Button in the message on Sign in for an account whose email isn’t confirmed yet: emails a code to confirm it.",
+    "fit": "button"
+  },
+  "signIn.sendLink": {
+    "text": "Send it again",
+    "note": "Button in the message on Sign in for an account whose email isn’t confirmed yet: emails the confirmation link again.",
+    "fit": "button"
+  },
+  "signIn.linkSent": {
+    "text": "We sent a new link to {email}. Open it to confirm your account, then sign in.",
+    "note": "On Sign in, after “Send it again”: a new confirmation link went to {email}, the address typed.",
+    "args": { "email": "ltr" },
+    "fit": "body"
+  },
+  "signIn.button": {
+    "text": "Sign in",
+    "note": "Main button of the Sign in page.",
+    "fit": "button"
+  },
+  "signIn.newHere.lead": {
+    "text": "New here?",
+    "note": "Words before the link “Create an account” at the bottom of Sign in.",
+    "fit": "row"
+  },
+  "signIn.newHere.link": {
+    "text": "Create an account",
+    "note": "A link at the bottom of Sign in, after “New here?”: opens Create your account. The space between the last two words is a no-break space, so they stay on one line; keep the last words of your translation together the same way if they can break badly.",
+    "fit": "button"
+  },
+  "signUp.title": {
+    "text": "Create your account",
+    "note": "Title of the sign-up form of Voltrix, after the Terms.",
+    "fit": "header"
+  },
+  "signUp.intro": {
+    "text": "Use the email your personal trainer has for you, so we can connect you to them.",
+    "note": "Under the title of Create your account: a trainer who added the client with an email is connected to them by that email.",
+    "fit": "body"
+  },
+  "signUp.inviteIntro": {
+    "text": "Your trainer’s invite is ready. Sign up with any email, and it opens on {@client.home.tab.home}.",
+    "note": "Under the title of Create your account when the person came from a trainer’s invite link: the code connects them, so any email works. {@client.home.tab.home} is the app’s first tab, filled in from the tab’s own label: leave the reference as it is.",
+    "fit": "body"
+  },
+  "signUp.button": {
+    "text": "Create account",
+    "note": "Main button of Create your account: makes the account.",
+    "fit": "button"
+  },
+  "signUp.name.label": {
+    "text": "Your name",
+    "note": "Label of the name field on Create your account. Trainers see this name.",
+    "fit": "row"
+  },
+  "signUp.name.placeholder": {
+    "text": "First and last name",
+    "note": "A grey hint in the empty name field on Create your account.",
+    "fit": "row"
+  },
+  "signUp.name.enter": {
+    "text": "Enter your name.",
+    "note": "Under the name field on Create your account, when it is empty.",
+    "fit": "body"
+  },
+  "signUp.codeNote": {
+    "text": "Got an invite code from your trainer? Sign up with any email, then enter the code on {@client.home.tab.home}.",
+    "note": "Under the email field on Create your account: a person a trainer reached with an invite code (on WhatsApp) can use any email. {@client.home.tab.home} is the app’s first tab, filled in from the tab’s own label: leave the reference as it is.",
+    "fit": "body"
+  },
+  "signUp.haveAccount.lead": {
+    "text": "Already have an account?",
+    "note": "Words before the link “Sign in” at the bottom of Create your account.",
+    "fit": "row"
+  },
+  "signUp.haveAccount.link": {
+    "text": "Sign in",
+    "note": "A link at the bottom of Create your account, after “Already have an account?”: opens Sign in. The space is a no-break space, so the two words stay on one line.",
+    "fit": "button"
+  },
+  "signUp.existing": {
+    "text": "This email already has a Voltrix account. Sign in with it instead, including a Voltrix Coach login.",
+    "note": "Under the email field on Create your account, when the address already has an account in Voltrix or in Voltrix Coach, the trainers’ app (both use the same login).",
+    "fit": "body"
+  },
+  "signUp.tickAgain": {
+    "text": "It’s been more than {minutes, plural, one {# minute} other {# minutes}}, so please tick the boxes again.",
+    "note": "At the top of the Terms before Create your account, when the boxes were ticked too long ago ({minutes}, 15) for the sign-up to use them.",
+    "fit": "body"
+  },
+  "signUp.checkEmail": {
+    "text": "We sent a link to {email}. Open it to confirm your account, then sign in.",
+    "note": "Under “Check your email” after signing up: {email} is the address typed.",
+    "args": { "email": "ltr" },
+    "fit": "body"
+  },
+  "signUp.confirmed.lead": {
+    "text": "Confirmed it?",
+    "note": "Words before the link “Sign in” at the bottom of “Check your email” after signing up: for someone who has opened the link.",
+    "fit": "row"
+  },
+  "signUp.confirmed.link": {
+    "text": "Sign in",
+    "note": "A link at the bottom of “Check your email” after signing up, after “Confirmed it?”: opens Sign in. The space is a no-break space, so the two words stay on one line.",
+    "fit": "button"
+  },
+  "forgot.title": {
+    "text": "Reset your password",
+    "note": "Title of the page for a forgotten password.",
+    "fit": "header"
+  },
+  "forgot.intro": {
+    "text": "{by, select, link {Enter your email and we’ll send you a link to choose a new password.} other {Enter your email and we’ll send you a code to choose a new password.}}",
+    "note": "Under “Reset your password”. {by} is link when Voltrix sends a link by email, code when it sends a code to type in the app.",
+    "args": { "by": {"code": ["link", "code"]} },
+    "fit": "body"
+  },
+  "forgot.send": {
+    "text": "{by, select, link {Send reset link} other {Send code}}",
+    "note": "Main button of Reset your password: emails a link ({by} is link) or a code ({by} is code) to choose a new password.",
+    "args": { "by": {"code": ["link", "code"]} },
+    "fit": "button"
+  },
+  "forgot.enter": {
+    "text": "Enter the email you signed up with.",
+    "note": "Under the email field on Reset your password, when the button is pressed with the field empty.",
+    "fit": "body"
+  },
+  "forgot.linkSent": {
+    "text": "If {email} has a Voltrix account, we’ve sent it a link to choose a new password.",
+    "note": "Under “Check your email” after asking for a new password by link. {email} is the address typed; the page never says whether it has an account.",
+    "args": { "email": "ltr" },
+    "fit": "body"
+  },
+  "forgot.codeSent": {
+    "text": "If {email} has a Voltrix account, we sent it {digits, plural, =8 {an #-digit code} one {a #-digit code} other {a #-digit code}}. It works for {minutes, plural, one {# minute} other {# minutes}}.",
+    "note": "At the top of the page for the code, after asking for a new password. {email} is the address typed (the page never says whether it has an account), {digits} how many digits the code has (8), {minutes} how long it works (10).",
+    "args": { "email": "ltr" },
+    "fit": "body"
+  },
+  "newPassword.title": {
+    "text": "Choose a new password",
+    "note": "Title of the page opened from the email for a forgotten password.",
+    "fit": "header"
+  },
+  "newPassword.intro": {
+    "text": "You’ll use it the next time you sign in.",
+    "note": "Under “Choose a new password”.",
+    "fit": "body"
+  },
+  "newPassword.label": {
+    "text": "New password",
+    "note": "Label of the field on “Choose a new password”.",
+    "fit": "row"
+  },
+  "newPassword.save": {
+    "text": "Save password",
+    "note": "Main button of “Choose a new password”.",
+    "fit": "button"
+  },
+  "newPassword.cancel": {
+    "text": "Cancel",
+    "note": "A button under “Save password”: leaves without a new password (signs out of the reset).",
+    "fit": "button"
+  },
+  "lock.title": {
+    "text": "Locked",
+    "note": "Title of the screen that covers Voltrix until the client unlocks it with the phone’s face or fingerprint unlock (turned on in Settings).",
+    "fit": "header"
+  },
+  "lock.use": {
+    "text": "{kind, select, faceId {Use Face ID to open Voltrix.} touchId {Use Touch ID to open Voltrix.} face {Use face unlock to open Voltrix.} fingerprint {Use fingerprint to open Voltrix.} other {Use biometrics to open Voltrix.}}",
+    "note": "Under “Locked” on the lock screen of Voltrix. {kind} is the phone’s unlock: faceId and touchId are Apple’s (keep the names Face ID and Touch ID as they are), face an Android phone’s face unlock, fingerprint a fingerprint sensor, other another kind (“biometrics”).",
+    "args": { "kind": {"code": ["faceId", "touchId", "face", "fingerprint"]} },
+    "fit": "body"
+  },
+  "lock.useAny": {
+    "text": "Use Face ID or fingerprint to open Voltrix.",
+    "note": "Under “Locked” on the lock screen of Voltrix, before the phone has said which unlock it has (Face ID and Touch ID are Apple’s names: keep them as they are).",
+    "fit": "body"
+  },
+  "lock.unlock": {
+    "text": "Unlock",
+    "note": "Main button of the lock screen of Voltrix: asks for the phone’s face or fingerprint unlock.",
+    "fit": "button"
+  },
+  "lock.unlockSpoken": {
+    "text": "{kind, select, faceId {Unlock with Face ID} touchId {Unlock with Touch ID} face {Unlock with face unlock} fingerprint {Unlock with fingerprint} other {Unlock with biometrics}}",
+    "note": "What screen readers say for the Unlock button of the lock screen. {kind} is the phone’s unlock: faceId and touchId are Apple’s (keep the names Face ID and Touch ID as they are), face an Android phone’s face unlock, fingerprint a fingerprint sensor, other another kind (“biometrics”).",
+    "args": { "kind": {"code": ["faceId", "touchId", "face", "fingerprint"]} },
+    "fit": "button"
+  },
+  "lock.unlockSpokenAny": {
+    "text": "Unlock with Face ID or fingerprint",
+    "note": "What screen readers say for the Unlock button of the lock screen, before the phone has said which unlock it has (Face ID and Touch ID are Apple’s names: keep them as they are).",
+    "fit": "button"
+  },
+  "lock.reason": {
+    "text": "Unlock Voltrix",
+    "note": "Shown by the phone in its own face or fingerprint prompt, when Voltrix asks to be unlocked.",
+    "fit": "row"
+  },
+  "lock.password": {
+    "text": "Sign in with password instead",
+    "note": "A button under Unlock on the lock screen: signs out, so the client can sign in with their password.",
+    "fit": "button"
+  }
+}

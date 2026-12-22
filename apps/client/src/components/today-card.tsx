@@ -18,6 +18,7 @@ import {
   Text,
 } from '@/components/ui';
 import { Colors, fontOf, Spacing, Tabular, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import {
   canStillSave,
   clearActiveWorkout,
@@ -28,12 +29,11 @@ import {
   type ActiveWorkout,
 } from '@/lib/active-workout';
 import { confirm } from '@/lib/confirm';
-import { weekdayDayMonth } from '@/lib/days';
 import { saveError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { logHabit, newer, type HabitDay } from '@/lib/habits';
 import { Ionicons } from '@/lib/ionicons';
-import { isoWeekday, trainerLabel, type PlanItem } from '@/lib/plan';
+import { isoWeekday, type PlanItem } from '@/lib/plan';
 import { dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';
 import type { TodayData } from '@/lib/today';
@@ -90,35 +90,45 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
         if (targets && before < targets.water_ml && row.water_ml >= targets.water_ml) haptic.success();
         if (day !== today.day) onChanged();
       },
-      () => setWaterError('Couldn’t add water. Check your connection.'),
+      () => setWaterError(t('client.home.today.water.failed')),
     );
   }
 
   const water = habits ? formatNumber(waterValue(habits.water_ml, unit)) : '–';
-  const waterGoal = targets ? `${formatNumber(waterValue(targets.water_ml, unit))} ${waterUnit(unit)}` : null;
+  const ml = waterUnit(unit);
+  const waterGoal = targets
+    ? t('client.home.today.water.goal', { amount: waterValue(targets.water_ml, unit), unit: ml })
+    : null;
   const steps = habits ? formatNumber(habits.steps) : '–';
   // A dash rather than "Not logged", which doesn't fit a narrow tile on a phone's browser.
   const sleepMinutes = habits?.sleep_minutes ?? null;
   const sleep = sleepMinutes === null ? '–' : formatSleep(sleepMinutes);
   const sleepGoal = targets ? formatSleep(targets.sleep_minutes) : null;
   const stepsGoal = targets ? formatNumber(targets.steps) : null;
-  const of = (goal: string | null) => (goal ? ` of ${goal}` : '');
-  const stepLabel = unit === 'lb' ? '8 oz' : '250 ml';
+  // What one tap of the quick add says it adds: 8 oz, or 250 ml.
+  const step = { amount: unit === 'lb' ? 8 : waterStep(unit), unit: ml };
+  // Whether the tile has a number and a goal, as its spoken label says them.
+  const spoken = (logged: boolean) => ({ logged: logged ? ('yes' as const) : ('no' as const), goal: targets ? ('set' as const) : ('none' as const) });
   const waterTile = (
     <HabitTile
       icon="water-outline"
-      title="Water"
+      title={t('client.home.today.water.title')}
       value={water}
       goal={waterGoal}
       share={habits && targets ? habits.water_ml / targets.water_ml : 0}
-      label={`Water, ${water}${of(waterGoal)}`}>
+      label={t('client.home.today.water.spoken', {
+        ...spoken(!!habits),
+        value: habits ? waterValue(habits.water_ml, unit) : 0,
+        target: targets ? waterValue(targets.water_ml, unit) : 0,
+        unit: ml,
+      })}>
       <Button
-        title={`+${stepLabel}`}
+        title={t('client.home.today.water.add', step)}
         variant="secondary"
         size="small"
         oneLine
         onPress={addWater}
-        accessibilityLabel={`Add ${stepLabel} of water`}
+        accessibilityLabel={t('client.home.today.water.addSpoken', step)}
         testID="water-quick-add"
       />
     </HabitTile>
@@ -126,21 +136,29 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
   const stepsTile = (
     <HabitTile
       icon="footsteps-outline"
-      title="Steps"
+      title={t('client.home.today.steps.title')}
       value={steps}
       goal={stepsGoal}
       share={habits && targets ? habits.steps / targets.steps : 0}
-      label={`Steps, ${steps}${of(stepsGoal)}`}
+      label={t('client.home.today.steps.spoken', {
+        ...spoken(!!habits),
+        value: habits?.steps ?? 0,
+        target: targets?.steps ?? 0,
+      })}
     />
   );
   const sleepTile = (
     <HabitTile
       icon="moon-outline"
-      title="Sleep"
+      title={t('client.home.today.sleep.title')}
       value={sleep}
       goal={sleepGoal}
       share={sleepMinutes && targets ? sleepMinutes / targets.sleep_minutes : 0}
-      label={`Sleep, ${sleepMinutes !== null ? sleep : 'not logged'}${of(sleepGoal)}`}
+      label={t('client.home.today.sleep.spoken', {
+        ...spoken(sleepMinutes !== null),
+        sleep,
+        target: sleepGoal ?? '',
+      })}
     />
   );
   const checkIn = hasTrainers && today.checkIns?.checkedIn === false && (weekday >= 5 || weekday === 1);
@@ -148,11 +166,11 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
 
   return (
     <View testID="today-card">
-      <Section title="Today">
+      <Section title={t('client.home.today.title')}>
         {active ? <ActiveWorkoutBlock workout={active} userId={userId} onChanged={onChanged} /> : null}
 
         {today.plan === null ? (
-          <Notice>Couldn&apos;t load today&apos;s workouts.</Notice>
+          <Notice>{t('client.home.today.workoutsFailed')}</Notice>
         ) : due.length ? (
           <Group>
             {due.slice(0, MAX_ROWS).map((item, i) => (
@@ -167,7 +185,7 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
             ))}
             {due.length > MAX_ROWS ? (
               <ListRow
-                title={`See all ${due.length} workouts`}
+                title={t('client.home.today.seeAll', { count: due.length })}
                 compact
                 titleTone="secondary"
                 onPress={() => router.navigate('/plan')}
@@ -176,7 +194,12 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
             ) : null}
           </Group>
         ) : today.plan.hasPlan ? (
-          <EmptyState compact icon="cafe-outline" title="Rest day" message="Nothing planned for today." />
+          <EmptyState
+            compact
+            icon="cafe-outline"
+            title={t('client.home.today.rest.title')}
+            message={t('client.home.today.rest.text')}
+          />
         ) : null}
 
         <Card style={styles.numbers}>
@@ -207,8 +230,8 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
           <Group>
             {checkIn ? (
               <ListRow
-                title="Weekly check-in"
-                subtitle="How did your week go?"
+                title={t('client.home.today.checkIn.title')}
+                subtitle={t('client.home.today.checkIn.text')}
                 leading={<IconTile icon="clipboard-outline" />}
                 onPress={() => router.push('/progress/check-in')}
                 last={!reply}
@@ -216,8 +239,12 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
             ) : null}
             {reply ? (
               <ListRow
-                title={`New reply from ${reply.trainer_name}`}
-                subtitle="On your weekly check-in"
+                title={t('client.home.today.reply.title', {
+                  person: reply.trainer_name ? 'named' : 'unknown',
+                  name: reply.trainer_name,
+                })}
+                titleLines={2}
+                subtitle={t('client.home.today.reply.text')}
                 leading={<IconTile icon="chatbubble-ellipses-outline" />}
                 onPress={() => router.push('/progress/check-in')}
                 last
@@ -229,9 +256,17 @@ export function TodayCard({ today, userId, hasTrainers, onChanged }: TodayCardPr
         <View style={styles.shortcuts}>
           <Shortcuts
             items={[
-              { icon: 'trending-up-outline', label: 'Progress', onPress: () => router.push('/progress') },
-              { icon: 'water-outline', label: 'Habits', onPress: () => router.push('/habits') },
-              { icon: 'time-outline', label: 'History', onPress: () => router.push('/workouts/history') },
+              {
+                icon: 'trending-up-outline',
+                label: t('client.home.today.shortcut.progress'),
+                onPress: () => router.push('/progress'),
+              },
+              { icon: 'water-outline', label: t('client.home.today.shortcut.habits'), onPress: () => router.push('/habits') },
+              {
+                icon: 'time-outline',
+                label: t('client.home.today.shortcut.history'),
+                onPress: () => router.push('/workouts/history'),
+              },
             ]}
           />
         </View>
@@ -254,16 +289,16 @@ function ActiveWorkoutBlock({
   const [problem, setProblem] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
 
-  if (saved === workout.id) return <Notice tone="success">Workout saved</Notice>;
+  if (saved === workout.id) return <Notice tone="success">{t('client.home.today.saved')}</Notice>;
   // Opened and left untouched: nothing to continue.
   if (!isUnderway(workout)) return null;
   const { done, total } = setCounts(workout);
 
   async function discard() {
     const sure = await confirm(
-      'Discard workout?',
-      'It’s too old to save, so it will be removed from this phone.',
-      'Discard',
+      t('client.home.today.discard.title'),
+      t('client.home.today.discard.body'),
+      t('client.home.today.discard.confirm'),
     );
     if (!sure) return;
     await clearActiveWorkout(userId, workout.id);
@@ -289,11 +324,11 @@ function ActiveWorkoutBlock({
   if (!canStillSave(workout)) {
     return (
       <Card style={styles.block}>
-        <Text variant="headline">Too old to save</Text>
+        <Text variant="headline">{t('client.home.today.tooOld.title')}</Text>
         <Text variant="callout" tone="secondary">
-          This workout from {weekdayDayMonth(workout.day)} is too old to save.
+          {t('client.home.today.tooOld.text', { day: workout.day })}
         </Text>
-        <Button title="Discard" variant="destructive" onPress={discard} style={styles.blockAction} />
+        <Button title={t('client.home.today.discard.confirm')} variant="destructive" onPress={discard} style={styles.blockAction} />
       </Card>
     );
   }
@@ -301,12 +336,12 @@ function ActiveWorkoutBlock({
   if (workout.finishedAt !== null) {
     return (
       <Card style={styles.block}>
-        <Text variant="headline">Workout not saved yet</Text>
+        <Text variant="headline">{t('client.home.today.unsaved.title')}</Text>
         <Text variant="callout" tone="secondary">
-          {workout.name} · {done === 1 ? '1 set' : `${done} sets`}
+          {t('client.home.today.unsaved.text', { workout: workout.name, sets: done })}
         </Text>
         <Button
-          title="Save now"
+          title={t('client.home.today.unsaved.save')}
           onPress={saveNow}
           loading={saving}
           testID="today-save-now"
@@ -320,15 +355,21 @@ function ActiveWorkoutBlock({
   return (
     <Card
       hero
-      footer={<Button title="Continue" onPress={() => router.push('/workouts/live')} testID="today-continue" />}>
+      footer={
+        <Button
+          title={t('client.home.today.going.continue')}
+          onPress={() => router.push('/workouts/live')}
+          testID="today-continue"
+        />
+      }>
       <Text variant="label" tone="secondary">
-        Workout in progress
+        {t('client.home.today.going.label')}
       </Text>
       <Text variant="title" numberOfLines={2} style={{ marginTop: Spacing.two }}>
         {workout.name}
       </Text>
       <Text variant="footnote" tone="secondary" style={[Tabular, { marginTop: Spacing.one }]}>
-        {done} of {total} sets
+        {t('client.home.today.going.sets', { done, total })}
       </Text>
     </Card>
   );
@@ -350,12 +391,19 @@ function WorkoutRow({
   last: boolean;
 }) {
   const [pressed, setPressed] = useState(false);
+  // The trainer's name, or "your trainer" in the sentence when they have none.
+  const name = item.trainer_name || item.business_name || '';
+  const from = { person: name ? ('named' as const) : ('unknown' as const), name };
   return (
     <View style={[styles.row, pressed && { backgroundColor: Colors.tint }]}>
       <View style={[styles.rowBody, !last && styles.rowLine]}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${item.workout_name}, from ${trainerLabel(item)}${done ? ', done today' : ''}`}
+          accessibilityLabel={t('client.home.today.workoutSpoken', {
+            workout: item.workout_name,
+            done: done ? 'yes' : 'no',
+            ...from,
+          })}
           onPress={() => router.push({ pathname: '/workouts/[id]', params: { id: item.plan_item_id } })}
           onPressIn={() => setPressed(true)}
           onPressOut={() => setPressed(false)}
@@ -364,19 +412,19 @@ function WorkoutRow({
             {item.workout_name}
           </Text>
           <Text variant="footnote" tone="secondary" numberOfLines={1}>
-            From {trainerLabel(item)}
+            {t('client.home.today.from', from)}
           </Text>
         </Pressable>
         {inProgress ? (
-          <StatusPill tone="neutral" label="In progress" />
+          <StatusPill tone="neutral" label={t('client.home.today.inProgress')} />
         ) : done ? (
-          <StatusPill tone="success" label="Done" />
+          <StatusPill tone="success" label={t('client.home.today.done')} />
         ) : (
           <Button
-            title="Start"
+            title={t('client.home.today.start')}
             size="small"
             variant={main ? 'primary' : 'secondary'}
-            accessibilityLabel={`Start ${item.workout_name}`}
+            accessibilityLabel={t('client.home.today.startSpoken', { workout: item.workout_name })}
             testID={`today-start-${item.plan_item_id}`}
             onPress={() => router.push({ pathname: '/workouts/live', params: { plan: item.plan_item_id } })}
           />
@@ -390,21 +438,21 @@ function WorkoutRow({
 // is in the text colour; the orange ring belongs to Nutrition.
 function Calories({ target, eaten }: { target: number; eaten: number }) {
   const left = Math.round(target - eaten);
-  const text = left >= 0 ? `${formatNumber(left)} kcal left` : `${formatNumber(-left)} kcal over`;
+  const kcal = { state: left >= 0 ? ('left' as const) : ('over' as const), amount: Math.abs(left) };
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Calories: ${text} of ${formatNumber(target)}`}
+      accessibilityLabel={t('client.home.today.kcalSpoken', { ...kcal, target: Math.round(target) })}
       testID="today-kcal"
       onPress={() => router.navigate('/nutrition')}
       style={({ pressed }) => [styles.kcal, pressed && { opacity: 0.6 }]}>
       <View style={styles.kcalTop}>
         <Ionicons name="restaurant-outline" size={16} color={Colors.textSecondary} />
         <Text variant="rowTitle" style={[Tabular, { flex: 1 }]} numberOfLines={1}>
-          {text}
+          {t('client.home.today.kcal', kcal)}
         </Text>
         <Text variant="footnote" tone="secondary" style={Tabular}>
-          of {formatNumber(target)}
+          {t('client.home.today.kcalTarget', { target: Math.round(target) })}
         </Text>
       </View>
       <ProgressBar progress={target > 0 ? eaten / target : 0} color={left < 0 ? Colors.warning : undefined} />

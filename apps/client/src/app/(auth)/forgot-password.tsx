@@ -2,8 +2,9 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { AuthPage, CheckEmailActions } from '@/components/auth-page';
-import { EmailCodePage, RESEND_SECONDS, waitSeconds } from '@/components/email-code';
+import { CODE_DIGITS, CODE_MINUTES, EmailCodePage, RESEND_SECONDS, waitSeconds } from '@/components/email-code';
 import { Button, TextField, TextLink } from '@/components/ui';
+import { t } from '@/i18n';
 import { useAccountStatus } from '@/lib/account-status';
 import { currentEmailMode, emailModeOf, sendsLink, type EmailMode } from '@/lib/email-mode';
 import { plainError } from '@/lib/errors';
@@ -38,7 +39,7 @@ export default function ForgotPassword() {
 
   async function send() {
     setError(null);
-    if (!email.trim()) return setError('Enter the email you signed up with.');
+    if (!email.trim()) return setError(t('client.start.forgot.enter'));
     setBusy(true);
     const mode = await currentEmailMode(known);
     const { error } = await request(email.trim(), mode);
@@ -64,12 +65,12 @@ export default function ForgotPassword() {
     const to = email.trim();
     return (
       <EmailCodePage
-        intro={`If ${to} has a Voltrix account, we sent it an 8-digit code. It works for 10 minutes.`}
+        intro={t('client.start.forgot.codeSent', { email: to, digits: CODE_DIGITS, minutes: CODE_MINUTES })}
         mode={code.mode}
         sentAt={code.at}
         verify={async (token) => (await supabase.auth.verifyOtp({ email: to, token, type: 'recovery' })).error}
         resend={async () => (await request(to, code.mode)).error}
-        back={{ label: 'Use a different email', onPress: () => setCode(null) }}
+        back={{ label: t('client.start.auth.differentEmail'), onPress: () => setCode(null) }}
       />
     );
   }
@@ -77,12 +78,12 @@ export default function ForgotPassword() {
   if (sent) {
     return (
       <AuthPage
-        title="Check your email"
+        title={t('client.start.auth.checkEmail')}
         icon="mail-outline"
-        intro={`If ${email.trim()} has a Voltrix account, we’ve sent it a link to choose a new password.`}
+        intro={t('client.start.forgot.linkSent', { email: email.trim() })}
         footer={
           <CheckEmailActions onResend={sendAgain} resending={resend.busy} resent={resend.done} error={resend.error}>
-            <TextLink label="Back to sign in" onPress={backToSignIn} />
+            <TextLink label={t('client.start.auth.backToSignIn')} onPress={backToSignIn} />
           </CheckEmailActions>
         }
       />
@@ -91,27 +92,27 @@ export default function ForgotPassword() {
 
   return (
     <AuthPage
-      title="Reset your password"
-      intro={
-        known === 'link'
-          ? 'Enter your email and we’ll send you a link to choose a new password.'
-          : 'Enter your email and we’ll send you a code to choose a new password.'
-      }
+      title={t('client.start.forgot.title')}
+      intro={t('client.start.forgot.intro', { by: known === 'link' ? 'link' : 'code' })}
       footer={
         <>
-          <Button title={known === 'link' ? 'Send reset link' : 'Send code'} onPress={send} loading={busy} />
-          <TextLink label="Back to sign in" onPress={backToSignIn} />
+          <Button
+            title={t('client.start.forgot.send', { by: known === 'link' ? 'link' : 'code' })}
+            onPress={send}
+            loading={busy}
+          />
+          <TextLink label={t('client.start.auth.backToSignIn')} onPress={backToSignIn} />
         </>
       }>
       <TextField
-        label="Email"
+        label={t('client.start.auth.email.label')}
         value={email}
         onChangeText={setEmail}
         autoCapitalize="none"
         autoComplete="email"
         keyboardType="email-address"
         textContentType="emailAddress"
-        placeholder="you@example.com"
+        placeholder={t('client.start.auth.email.placeholder')}
         onSubmitEditing={send}
         error={error ?? undefined}
       />

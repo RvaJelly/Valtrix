@@ -7,6 +7,7 @@ import { LtrOnly } from '@/components/dir';
 import { Logo } from '@/components/logo';
 import { Text } from '@/components/ui';
 import { Colors, fontOf, Layout, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useChat } from '@/lib/chat-live';
 import { Ionicons } from '@/lib/ionicons';
 import { useTabsShown } from '@/lib/nav';
@@ -57,6 +58,19 @@ function tabLabel(sidebar: boolean) {
       </Text>
     );
   };
+}
+
+// The small round count on a tab: the number, "99+" past 99 (client.home.tab.badge).
+const BADGE_MAX = 99;
+// The tab bar draws the count as a Text placed by its end edge inside the icon's 31 px wrapper (React Navigation's
+// TabBarIcon), and a box placed by one edge alone can be no wider than its wrapper lets it, in CSS and Yoga alike:
+// "99+" fits, a translation at the message's max is cut short. The wrapper is drawn wider, with margins that give
+// the room back, so the icon stays where it is and the count, anchored where it was, grows to its words.
+const ICON_WRAP = 31;
+const ICON_ROOM = 64;
+const ICON_GROW = (ICON_ROOM - ICON_WRAP) / 2;
+function badge(count: number) {
+  return t('client.home.tab.badge', { shown: count > BADGE_MAX ? 'more' : 'all', count: Math.min(count, BADGE_MAX) });
 }
 
 // The bar's content: 4 above the item, then the item (5 + icon 28 + label 15 + 5).
@@ -117,12 +131,13 @@ export default function TabLayout() {
         tabBarInactiveTintColor: Colors.textSecondary,
         tabBarStyle: bar,
         tabBarLabel: tabLabel(sidebar),
+        tabBarIconStyle: { width: ICON_ROOM, marginHorizontal: -ICON_GROW },
         tabBarBadgeStyle: {
           backgroundColor: Colors.text,
           color: Colors.background,
           ...fontOf('textSemi'),
           fontSize: 11,
-          ...(sidebar ? { top: -4, end: -12 } : null),
+          ...(sidebar ? { top: -4, end: -12 + ICON_GROW } : { end: -3 + ICON_GROW }),
         },
         ...(sidebar
           ? {
@@ -138,21 +153,21 @@ export default function TabLayout() {
             }
           : null),
       }}>
-      <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: icon('home') }} />
-      <Tabs.Screen name="plan" options={{ title: 'Plan', tabBarIcon: icon('barbell') }} />
-      <Tabs.Screen name="nutrition" options={{ title: 'Nutrition', tabBarIcon: icon('restaurant') }} />
+      <Tabs.Screen name="index" options={{ title: t('client.home.tab.home'), tabBarIcon: icon('home') }} />
+      <Tabs.Screen name="plan" options={{ title: t('client.home.tab.plan'), tabBarIcon: icon('barbell') }} />
+      <Tabs.Screen name="nutrition" options={{ title: t('client.home.tab.nutrition'), tabBarIcon: icon('restaurant') }} />
       <Tabs.Screen
         name="chats"
         options={{
-          title: 'Chats',
+          title: t('client.home.tab.chats'),
           tabBarIcon: icon('chatbubbles'),
-          tabBarBadge: unread ? (unread > 99 ? '99+' : unread) : undefined,
+          tabBarBadge: unread ? badge(unread) : undefined,
         }}
       />
       <Tabs.Screen
         name="reels"
         options={{
-          title: 'Reels',
+          title: t('client.home.tab.reels'),
           tabBarIcon: icon('play-circle'),
           sceneStyle: { backgroundColor: '#000000' },
           ...darkBar,

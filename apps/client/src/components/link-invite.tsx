@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { useAppLocked } from '@/components/app-lock';
 import { InviteCodeSheet } from '@/components/invite-code-sheet';
 import { Notice } from '@/components/ui';
+import { t } from '@/i18n';
 import { BROKEN_INVITE } from '@/lib/invite-link';
 import { clearPendingInvite, dismissBrokenInvite, usePendingInvite } from '@/lib/pending-invite';
 
@@ -44,7 +45,9 @@ export function BrokenInviteNotice({ testID }: { testID: string }) {
   if (!broken) return null;
   return (
     <View testID={testID}>
-      <Notice action={{ label: 'OK', onPress: dismissBrokenInvite, testID: `${testID}-ok` }}>{BROKEN_INVITE}</Notice>
+      <Notice action={{ label: t('client.start.invite.ok'), onPress: dismissBrokenInvite, testID: `${testID}-ok` }}>
+        {t(BROKEN_INVITE)}
+      </Notice>
     </View>
   );
 }

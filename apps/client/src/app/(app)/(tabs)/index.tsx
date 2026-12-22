@@ -42,10 +42,12 @@ import {
   StatusPill,
   Text,
   TextLink,
+  textTools,
   useDelayed,
 } from '@/components/ui';
 import { WaitingSheet } from '@/components/waiting-sheet';
-import { BRAND, Colors, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { BRAND, charWidth, Colors, Layout, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { firstOf, packForDay } from '@/lib/book-times';
@@ -61,7 +63,7 @@ import {
 import { useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
-import { ago, longDate, relative, shortDate, timeRange } from '@/lib/format';
+import { dayOffset, longDate, relative, timeRange } from '@/lib/format';
 import { steadyNow } from '@/lib/fresh-rule';
 import { haptic } from '@/lib/haptics';
 import type { HealthForm } from '@/lib/health';
@@ -90,12 +92,37 @@ import { useVisits } from '@/lib/visits';
 // When the health card was put away ("Not now"): it stays away for 30 days.
 const HEALTH_HIDDEN_KEY = 'voltrix.healthCardHiddenAt';
 const HEALTH_HIDDEN_FOR = 30 * 86_400_000;
+// What the health card says the form takes (client.home.health.text).
+const HEALTH_QUESTIONS = 8;
+const HEALTH_MINUTES = 2;
 
-function greeting() {
+// The part of the day the greeting names (client.home.greeting).
+function dayPart() {
   const hour = new Date().getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 18) return 'Good afternoon';
-  return 'Good evening';
+  if (hour < 12) return 'morning';
+  if (hour < 18) return 'afternoon';
+  return 'evening';
+}
+
+// A trainer's name for a sentence: named, or '' when they have none, and the sentence then says "your trainer".
+function personOf(name: string | null | undefined) {
+  return { person: name ? ('named' as const) : ('unknown' as const), name: name ?? '' };
+}
+
+// The same for a sentence about one trainer or several: null when there are several.
+function whoOf(name: string | null) {
+  return { person: manyOf(name), name: name ?? '' };
+}
+
+function manyOf(name: string | null): 'named' | 'unknown' | 'many' {
+  if (name === null) return 'many';
+  return name ? 'named' : 'unknown';
+}
+
+// How long ago a request was sent, as client.home.waiting.row says it: just now, in words up to a week, else the day.
+function ageOf(at: Date, now: Date) {
+  if (!(now.getTime() - at.getTime() >= 60_000)) return 'now' as const;
+  return dayOffset(at, now) <= -7 ? ('older' as const) : ('recent' as const);
 }
 
 type HomeData = {
@@ -255,7 +282,8 @@ function loadsInOrder(loadOnce: (current: Current) => Promise<boolean>) {
 export default function Home() {
   const { session, profile, profileStatus, refreshProfile } = useAuth();
   const [data, setData] = useState<HomeData | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  // Something on Home couldn't be loaded (client.home.loadFailed).
+  const [error, setError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [retrying, setRetrying] = useState(false);
   // The time the screen was last drawn for, moved on every minute so a session that
@@ -336,10 +364,9 @@ export default function Home() {
         loadMyAsks().catch(() => undefined),
         loadMyForm().catch(() => undefined),
       ]);
-      const failed = 'Could not load everything. Check your internet connection.';
       // Nothing came back: say so, but leave the screen to an older load that may still answer.
       if (!trainers && !invites && !sessions && !everyone && !stories) {
-        if (current(false)) setError(failed);
+        if (current(false)) setError(true);
         return false;
       }
       // A newer load has shown its answer already, so this one's is older.
@@ -348,7 +375,7 @@ export default function Home() {
       const infosNow = booking.done ? booking.infos : undefined;
       setNow(new Date());
       // Invites and a request to train decide the Get started card, so a failure there says so too.
-      setError(trainers && sessions && invites && asks !== undefined ? null : failed);
+      setError(!(trainers && sessions && invites && asks !== undefined));
       setData((old) => ({
         // A trainer who added the client twice shows once.
         trainers:
@@ -535,12 +562,15 @@ export default function Home() {
 
   // Booking in the app: the trainers who take bookings from this person.
   const infosKnown = !!data?.infos;
-  const bookable = (data?.trainers ?? []).filter((t) => data?.infos?.[t.trainer_id]?.can_book);
+  const bookable = (data?.trainers ?? []).filter((trainer) => data?.infos?.[trainer.trainer_id]?.can_book);
+  // Someone to book with: the empty state then asks to book.
+  const canBook = bookable[0] !== undefined;
   const bookOne = bookable.length === 1 ? bookable[0] : null;
-  const bookFirst = bookOne ? firstOf(data!.infos![bookOne.trainer_id], firstOf(bookOne)) : null;
+  // The first name of the trainer to book with, '' when they have none; null when there are several.
+  const bookFirst = bookOne ? firstOf(data!.infos![bookOne.trainer_id], firstOf(bookOne, '')) : null;
   const openBook = () =>
     router.push(bookOne ? { pathname: '/book', params: { trainer: bookOne.trainer_id } } : '/book');
-  const soleFirst = data?.trainers?.length === 1 ? firstOf(data.trainers[0]) : null;
+  const soleFirst = data?.trainers?.length === 1 ? firstOf(data.trainers[0], '') : null;
   const bookPack =
     bookOne && data
       ? packForDay(data.packs, bookOne.trainer_id, data.infos?.[bookOne.trainer_id]?.today ?? dayKey(now))
@@ -549,13 +579,13 @@ export default function Home() {
     data?.requests
       .filter((r) => r.status === 'pending' && new Date(r.starts_at) > now)
       .sort((a, b) => (a.starts_at < b.starts_at ? -1 : a.starts_at > b.starts_at ? 1 : 0)) ?? [];
-  const waitingFirsts = new Set(requests.map((r) => firstOf(r)));
+  const waitingFirsts = new Set(requests.map((r) => firstOf(r, '')));
   const healthShown =
     hasTrainers &&
     data?.health === null &&
     healthHiddenAt !== null &&
     now.getTime() - healthHiddenAt >= HEALTH_HIDDEN_FOR;
-  const healthWho = data?.trainers?.length === 1 ? firstOf(data.trainers[0]) : null;
+  const healthWho = data?.trainers?.length === 1 ? firstOf(data.trainers[0], '') : null;
   const openedSession = openSession ? (upcoming?.find((s) => s.id === openSession) ?? null) : null;
   const openedRequest = openRequest ? (data?.requests.find((r) => r.id === openRequest) ?? null) : null;
 
@@ -567,20 +597,20 @@ export default function Home() {
   }
 
   async function withdrawRequest(ask: MyPersonRequest) {
-    const who = firstOf(ask, 'The trainer');
+    const who = personOf(firstOf(ask, ''));
     const sure = await confirm(
-      'Withdraw your request?',
-      `${who} won’t see it any more. You can ask again later.`,
-      'Withdraw',
+      t('client.home.withdraw.title'),
+      t('client.home.withdraw.body', who),
+      t('client.home.withdraw.confirm'),
     );
     if (!sure) return;
     setWithdrawing(true);
     try {
-      toast((await withdrawAsk(ask.id)) ? 'Request withdrawn.' : `${who} has answered already.`);
+      toast((await withdrawAsk(ask.id)) ? t('client.home.withdraw.done') : t('client.home.withdraw.answered', who));
       loadNow(false);
     } catch (e) {
       haptic.warning();
-      toast(plainError(e, 'Couldn’t withdraw. Check your connection and try again.'));
+      toast(plainError(e, t('client.home.withdraw.failed')));
     } finally {
       setWithdrawing(false);
     }
@@ -598,8 +628,18 @@ export default function Home() {
           <PageHeader
             brand
             eyebrow={longDate(now)}
-            title={`${greeting()}${firstName ? `, ${firstName}` : ''}`}
-            actions={<IconButton icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />}
+            title={t('client.home.greeting', {
+              part: dayPart(),
+              person: firstName ? 'named' : 'unknown',
+              name: firstName ?? '',
+            })}
+            actions={
+              <IconButton
+                icon="settings-outline"
+                label={t('client.home.settings')}
+                onPress={() => router.push('/settings')}
+              />
+            }
           />
           <AnnouncementBanner app="client" />
           <NoticeLine />
@@ -619,16 +659,21 @@ export default function Home() {
 
         {/* A web page can't be pulled down to refresh, so there's always a button. */}
         {error && !sessionsMissing ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            {error}
+          <Notice tone="danger" action={{ label: t('client.home.tryAgain'), onPress: retry, loading: retrying }}>
+            {t('client.home.loadFailed')}
           </Notice>
         ) : null}
         {/* Not while the first load of the profile is still running with no copy on the phone (a slow start). */}
         {data && !profile && profileStatus !== 'loading' ? (
           <Notice
             tone="danger"
-            action={{ label: 'Try again', onPress: retry, loading: retrying, testID: 'home-profile-retry' }}>
-            Your account details could not be loaded. Check your connection.
+            action={{
+              label: t('client.home.tryAgain'),
+              onPress: retry,
+              loading: retrying,
+              testID: 'home-profile-retry',
+            }}>
+            {t('client.home.profileFailed')}
           </Notice>
         ) : null}
         {!data && !error && showSkeleton ? (
@@ -645,20 +690,18 @@ export default function Home() {
         {waiting && isTrainer ? (
           <Card style={styles.connect}>
             <Text variant="label" tone="secondary">
-              Trainer account
+              {t('client.home.trainerAccount.label')}
             </Text>
-            <Text variant="headline">You&apos;re in with your trainer account</Text>
+            <Text variant="headline">{t('client.home.trainerAccount.title')}</Text>
             <Text variant="callout" tone="secondary">
-              Post stories and reels, and see Voltrix the way your clients do. Your clients and calendar stay in Voltrix
-              Coach.
+              {t('client.home.trainerAccount.text')}
             </Text>
             <Text variant="callout" tone="secondary">
-              Training with someone yourself? When a trainer adds you as a client with {session?.user.email}, their
-              invite shows up here for you to accept.
+              {t('client.home.trainerAccount.email', { email: session?.user.email ?? '' })}
             </Text>
             <View ref={waysIn} style={styles.connect}>
               <EnterCode onPress={() => setCodeOpen(true)} />
-              <Button title="Check again" icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
+              <Button title={t('client.home.checkAgain')} icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
               <InvitePaste onCode={setPastedCode} keepClear={waysIn} testID="home-paste" />
             </View>
           </Card>
@@ -668,13 +711,15 @@ export default function Home() {
         {data && !hasTrainers && data.ask ? (
           <EnterUp>
             <Card style={{ gap: Spacing.one }} testID="home-request-sent">
-              <Text variant="headline">Request sent to {trainerTitle(data.ask)}</Text>
+              <Text variant="headline">
+                {t('client.home.request.sent', personOf(data.ask.trainer_name || data.ask.business_name))}
+              </Text>
               <Text variant="callout" tone="secondary">
-                {firstOf(data.ask, 'Your trainer')} sees it in Voltrix Coach. You’ll see the answer here.
+                {t('client.home.request.text', personOf(firstOf(data.ask, '')))}
               </Text>
               <View style={{ alignSelf: 'flex-start', opacity: withdrawing ? 0.5 : 1 }}>
                 <TextLink
-                  label="Withdraw"
+                  label={t('client.home.request.withdraw')}
                   onPress={() => (withdrawing ? undefined : withdrawRequest(data.ask!))}
                   testID="home-request-withdraw"
                 />
@@ -686,17 +731,16 @@ export default function Home() {
         {waiting && isClient ? (
           <Card style={styles.connect}>
             <Text variant="label" tone="secondary">
-              Get started
+              {t('client.home.connect.label')}
             </Text>
-            <Text variant="headline">Connect with your trainer</Text>
+            <Text variant="headline">{t('client.home.connect.title')}</Text>
             <Text variant="callout" tone="secondary">
-              Your trainer can send you an invite code on WhatsApp, or add you in Voltrix Coach with this email. Their
-              invite shows up here.
+              {t('client.home.connect.text')}
             </Text>
             <View ref={waysIn} style={styles.connect}>
               <EmailRow email={session?.user.email ?? ''} />
               <EnterCode onPress={() => setCodeOpen(true)} />
-              <Button title="Check again" icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
+              <Button title={t('client.home.checkAgain')} icon="refresh" variant="secondary" onPress={refresh} loading={refreshing} />
               <InvitePaste onCode={setPastedCode} keepClear={waysIn} testID="home-paste" />
             </View>
           </Card>
@@ -715,8 +759,8 @@ export default function Home() {
         {data?.trainers && hasTrainers ? (
           <>
             {!upcoming ? (
-              <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-                Your sessions could not be loaded.
+              <Notice tone="danger" action={{ label: t('client.home.tryAgain'), onPress: retry, loading: retrying }}>
+                {t('client.home.sessionsFailed')}
               </Notice>
             ) : next ? (
               nextSoon ? null : (
@@ -728,17 +772,23 @@ export default function Home() {
               <EmptyState
                 compact
                 icon="calendar-clear-outline"
-                title="No session booked"
+                title={t('client.home.none.title')}
                 message={
-                  bookable.length
-                    ? `Book a time with ${bookFirst ?? 'your trainer'}.`
+                  canBook
+                    ? t('client.home.none.book', personOf(bookFirst))
                     : !infosKnown
-                      ? 'Your next session shows here.'
-                      : `${soleFirst ?? 'Your trainer'} books your sessions.`
+                      ? t('client.home.none.later')
+                      : t('client.home.none.trainerBooks', personOf(soleFirst))
                 }
                 action={
                   bookable.length ? (
-                    <Button title="Book" variant="secondary" size="small" onPress={openBook} testID="home-book" />
+                    <Button
+                      title={t('client.home.none.button')}
+                      variant="secondary"
+                      size="small"
+                      onPress={openBook}
+                      testID="home-book"
+                    />
                   ) : undefined
                 }
               />
@@ -748,9 +798,9 @@ export default function Home() {
 
             {later.length ? (
               <Section
-                title="Coming up"
+                title={t('client.home.comingUp')}
                 action={{
-                  label: 'See all',
+                  label: t('client.home.seeAll'),
                   onPress: () => router.navigate({ pathname: '/plan', params: { view: 'sessions' } }),
                 }}>
                 <Group>
@@ -775,21 +825,18 @@ export default function Home() {
               <EnterUp>
                 <Card
                   onPress={openBook}
-                  accessibilityLabel={`Book another session${bookFirst ? ` with ${bookFirst}` : ''}`}
+                  accessibilityLabel={t('client.home.bookAgain.spoken', whoOf(bookFirst))}
                   testID="home-book-card">
                   <View style={styles.bookRow}>
                     <IconTile icon="calendar-outline" />
                     <View style={{ flex: 1, gap: 2 }}>
-                      <Text variant="rowTitle">Book another session</Text>
+                      <Text variant="rowTitle">{t('client.home.bookAgain.title')}</Text>
                       <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={2}>
-                        {[
-                          bookFirst ? `with ${bookFirst}` : 'with your trainers',
-                          bookPack
-                            ? `${bookPack.sessions_left} ${bookPack.sessions_left === 1 ? 'session' : 'sessions'} left on your pack`
-                            : null,
-                        ]
-                          .filter(Boolean)
-                          .join(' · ')}
+                        {t('client.home.bookAgain.text', {
+                          ...whoOf(bookFirst),
+                          pack: bookPack ? 'yes' : 'no',
+                          remaining: bookPack?.sessions_left ?? 0,
+                        })}
                       </Text>
                     </View>
                     <DirIcon name="chevron-forward" size={16} color={Colors.textTertiary} />
@@ -802,7 +849,7 @@ export default function Home() {
               <EnterUp>
                 <View testID="home-waiting">
                   <Section
-                    title={waitingFirsts.size === 1 ? `Waiting for ${[...waitingFirsts][0]}` : 'Waiting for an answer'}>
+                    title={t('client.home.waiting.title', whoOf(waitingFirsts.size === 1 ? [...waitingFirsts][0] : null))}>
                     <Group>
                       {requests.map((r, i) => {
                         const start = new Date(r.starts_at);
@@ -810,11 +857,19 @@ export default function Home() {
                         return (
                           <ListRow
                             key={r.id}
-                            title={`${shortDate(start)} · ${timeRange(start, end)}`}
+                            title={t('client.home.waiting.when', {
+                              year: start.getFullYear() === now.getFullYear() ? 'this' : 'another',
+                              start,
+                              range: timeRange(start, end),
+                            })}
                             titleStyle={Tabular}
-                            subtitle={`Waiting for ${firstOf(r)} · asked ${ago(new Date(r.created_at))}`}
+                            subtitle={t('client.home.waiting.row', {
+                              ...personOf(firstOf(r, '')),
+                              age: ageOf(new Date(r.created_at), now),
+                              when: new Date(r.created_at),
+                            })}
                             onPress={() => setOpenRequest(r.id)}
-                            accessibilityHint="Opens the request"
+                            accessibilityHint={t('client.home.waiting.hint')}
                             testID={`home-waiting-${r.id}`}
                             last={i === requests.length - 1}
                           />
@@ -832,15 +887,20 @@ export default function Home() {
                   <View style={styles.healthTop}>
                     <IconTile icon="medkit-outline" />
                     <Text variant="headline" style={{ flex: 1 }}>
-                      {healthWho ? `Tell ${healthWho} about your health` : 'Tell your trainers about your health'}
+                      {t('client.home.health.title', whoOf(healthWho))}
                     </Text>
-                    <IconButton icon="close" label="Not now" onPress={hideHealth} testID="home-health-later" />
+                    <IconButton
+                      icon="close"
+                      label={t('client.home.health.later')}
+                      onPress={hideHealth}
+                      testID="home-health-later"
+                    />
                   </View>
                   <Text variant="callout" tone="secondary">
-                    8 questions, about 2 minutes. It helps {healthWho ?? 'them'} plan your training safely.
+                    {t('client.home.health.text', { ...whoOf(healthWho), questions: HEALTH_QUESTIONS, minutes: HEALTH_MINUTES })}
                   </Text>
                   <Button
-                    title="Fill in"
+                    title={t('client.home.health.fill')}
                     variant="secondary"
                     size="medium"
                     onPress={() => router.push('/health')}
@@ -853,36 +913,45 @@ export default function Home() {
             {!upcoming || data.doneThisMonth > 0 || upcoming.length > 0 ? (
               <StatStrip
                 items={[
-                  { value: upcoming ? data.doneThisMonth : null, label: 'Done this month' },
-                  { value: upcoming ? upcoming.length : null, label: 'Booked ahead' },
+                  { value: upcoming ? data.doneThisMonth : null, label: t('client.home.stats.done') },
+                  { value: upcoming ? upcoming.length : null, label: t('client.home.stats.booked') },
                 ]}
               />
             ) : null}
 
-            <Section title={data.trainers.length === 1 ? 'Your trainer' : 'Your trainers'}>
+            <Section title={t('client.home.trainers.title', { count: data.trainers.length })}>
               <Group>
-                {data.trainers.map((t, i) => (
+                {data.trainers.map((trainer, i) => (
                   <ListRow
-                    key={t.client_id}
-                    title={trainerTitle(t)}
-                    subtitle={t.trainer_name && t.business_name ? t.business_name : undefined}
-                    leading={<Avatar url={t.trainer_avatar} name={trainerTitle(t)} size={44} />}
-                    status={t.client_status === 'paused' ? <StatusPill tone="neutral" label="Paused" /> : null}
+                    key={trainer.client_id}
+                    title={trainerTitle(trainer)}
+                    titleLines={2}
+                    subtitle={trainer.trainer_name && trainer.business_name ? trainer.business_name : undefined}
+                    leading={<Avatar url={trainer.trainer_avatar} name={trainerTitle(trainer)} size={44} />}
+                    status={
+                      trainer.client_status === 'paused' ? (
+                        <StatusPill tone="neutral" label={t('client.home.trainers.paused')} />
+                      ) : null
+                    }
                     trailing={
                       <IconButton
                         variant="tonal"
                         icon="chatbubble-outline"
-                        label={`Message ${t.trainer_name || t.business_name || 'your trainer'}`}
+                        label={t('client.home.trainers.message', personOf(trainer.trainer_name || trainer.business_name))}
                         onPress={() =>
                           router.push({
                             pathname: '/chat/[id]',
-                            params: { id: t.client_id, name: trainerTitle(t), avatar: t.trainer_avatar ?? '' },
+                            params: {
+                              id: trainer.client_id,
+                              name: trainerTitle(trainer),
+                              avatar: trainer.trainer_avatar ?? '',
+                            },
                           })
                         }
                       />
                     }
                     chevron={false}
-                    onPress={() => router.push({ pathname: '/trainers/[id]', params: { id: t.trainer_id } })}
+                    onPress={() => router.push({ pathname: '/trainers/[id]', params: { id: trainer.trainer_id } })}
                     last={i === data.trainers!.length - 1}
                   />
                 ))}
@@ -892,14 +961,16 @@ export default function Home() {
         ) : null}
 
         {data && !hasTrainers && data.everyone.length ? (
-          <Section title="Trainers on Voltrix" action={{ label: 'See all', onPress: () => router.push('/trainers') }}>
+          <Section
+            title={t('client.home.everyone.title')}
+            action={{ label: t('client.home.seeAll'), onPress: () => router.push('/trainers') }}>
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
               style={styles.bleed}
               contentContainerStyle={styles.carousel}>
-              {data.everyone.slice(0, 12).map((t) => (
-                <TrainerCircle key={t.id} trainer={t} width={88} />
+              {data.everyone.slice(0, 12).map((trainer) => (
+                <TrainerCircle key={trainer.id} trainer={trainer} width={88} />
               ))}
             </ScrollView>
           </Section>
@@ -925,7 +996,7 @@ export default function Home() {
 function EnterCode({ onPress }: { onPress: () => void }) {
   return (
     <Button
-      title="I have an invite code"
+      title={t('client.home.inviteCode')}
       icon="key-outline"
       variant="secondary"
       onPress={onPress}
@@ -944,9 +1015,18 @@ function NextSession({ session, now }: { session: Session; now: Date }) {
   const end = endOf(session);
   // One phrase: "in 25 min" when it is close, otherwise the day.
   const soon = start.getTime() - now.getTime() < 2 * 3_600_000;
-  const when = soon ? relative(start, now) : formatDay(start, now);
+  const day = formatDay(start, now);
   const name = trainerName(session);
-  const place = session.online ? 'Video call' : session.location;
+  const place = session.online ? t('client.home.next.videoCall') : session.location;
+  const spoken = t('client.home.next.spoken', {
+    soon: soon ? 'yes' : 'no',
+    when: start.getTime() < now.getTime() ? now : start,
+    day,
+    range: timeRange(start, end),
+    ...personOf(session.trainer_name || session.business_name),
+    where: session.online ? 'online' : session.location ? 'place' : 'none',
+    place: session.location ?? '',
+  });
   const iron = Colors.scheme === 'light';
   const ink = iron ? BRAND.white : Colors.text;
   const quiet = iron ? 'rgba(255,255,255,0.64)' : Colors.textSecondary;
@@ -956,17 +1036,17 @@ function NextSession({ session, now }: { session: Session; now: Date }) {
       style={{ backgroundColor: iron ? BRAND.iron : Colors.surfaceHigh }}
       pressedFill={iron ? 'rgba(255,255,255,0.08)' : undefined}
       onPress={() => router.navigate({ pathname: '/plan', params: { view: 'sessions' } })}
-      accessibilityLabel={`Next session, ${when}, ${timeRange(start, end)} with ${name}${place ? `, ${place}` : ''}`}
-      accessibilityHint="Opens your sessions"
+      accessibilityLabel={spoken}
+      accessibilityHint={t('client.home.next.hint')}
       footer={canJoin(session, now.getTime()) ? <JoinCall session={session} /> : null}>
       <View style={styles.heroTop}>
         <Text variant="label" style={{ flex: 1, color: quiet }}>
-          Next session
+          {t('client.home.next.label')}
         </Text>
         <DirIcon name="chevron-forward" size={16} color={quiet} />
       </View>
       <Text variant="headline" style={{ color: ink, marginTop: Spacing.tight }}>
-        {when}
+        {soon ? relative(start, now) : day}
       </Text>
       <Text
         variant="display"
@@ -1047,11 +1127,11 @@ function EmailRow({ email }: { email: string }) {
           setCopyWidth((now) => Math.max(now, width));
         }}>
         <Button
-          title={copied ? 'Copied' : 'Copy'}
+          title={copied ? t('client.home.email.copied') : t('client.home.email.copy')}
           icon={copied ? 'checkmark' : 'copy-outline'}
           variant="ghost"
           size="small"
-          accessibilityLabel={copied ? 'Email copied' : 'Copy your email'}
+          accessibilityLabel={copied ? t('client.home.email.copiedSpoken') : t('client.home.email.copySpoken')}
           onPress={() => {
             Clipboard.setStringAsync(email)
               .then(() => setCopied(true))
@@ -1066,14 +1146,16 @@ function EmailRow({ email }: { email: string }) {
 
 // The email's size in its row: beside Copy when it fits there at seven eighths of the size or more (fitFont's
 // estimate of the width), else on a line of its own at the size that fits that (down to three quarters), and at the
-// full size when it breaks before the @ anyway. Larger text counts, as in fitFont.
+// full size when it breaks before the @ anyway. Larger text counts, as in fitFont, and so does the script's width
+// (the address is Latin, but the row's font and its width per letter are the language's, DESIGN 6.4).
 function emailSize(email: string, room: number, copyWidth: number, fontScale: number) {
   const base = Type.rowTitle.fontSize ?? 16;
   if (room <= 0) return base;
-  const fits = (width: number, scale: number) => email.length * 0.62 * Math.max(1, fontScale) * base * scale <= width;
+  const letters = textTools().count(email) * charWidth('rowTitle');
+  const fits = (width: number, scale: number) => letters * Math.max(1, fontScale) * base * scale <= width;
   const beside = room - Spacing.tight - copyWidth;
-  if (copyWidth > 0 && fits(beside, 0.875)) return fitFont(email, beside, base, fontScale);
-  return fits(room, 0.75) ? fitFont(email, room, base, fontScale) : base;
+  if (copyWidth > 0 && fits(beside, 0.875)) return fitFont(email, beside, base, fontScale, 'rowTitle');
+  return fits(room, 0.75) ? fitFont(email, room, base, fontScale, 'rowTitle') : base;
 }
 
 const styles = themed(() => ({

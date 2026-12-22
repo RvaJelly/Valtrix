@@ -115,15 +115,15 @@
     "fit": "row"
   },
   "quote.inviteCode": {
-    "text": "I have an invite code",
+    "text": "{@client.home.inviteCode}",
     "translate": false,
-    "note": "The client app’s button on Home that opens the invite code sheet, quoted by openNote and iosNote. It is not translated here: it becomes a reference to the app’s own label (PLAN K1), so the page quotes the button exactly as the app shows it in each language.",
+    "note": "The client app’s button on Home that opens the invite code sheet, quoted by openNote and iosNote. It is not translated here: it is a reference to the app’s own label, so the page quotes the button exactly as the app shows it in each language.",
     "fit": "button"
   },
   "quote.home": {
-    "text": "Home",
+    "text": "{@client.home.tab.home}",
     "translate": false,
-    "note": "The client app’s first tab, quoted by iosNote. It is not translated here: it becomes a reference to the app’s own tab label (PLAN K1), so the page names the tab exactly as the app shows it in each language.",
+    "note": "The client app’s first tab, quoted by iosNote. It is not translated here: it is a reference to the app’s own tab label, so the page names the tab exactly as the app shows it in each language.",
     "fit": "tab"
   }
 }

@@ -12,7 +12,7 @@ import { useDelayed } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
 import { FONT_FILES } from '@/constants/fonts';
 import { Colors } from '@/constants/theme';
-import { LanguageNotice, LanguageProvider, useI18n, useNavAfterReload } from '@/i18n';
+import { LanguageNotice, LanguageProvider, t, useI18n, useNavAfterReload } from '@/i18n';
 import { Restart } from '@/i18n/restart';
 import { AccountStatusProvider, useAccountStatus } from '@/lib/account-status';
 import { AuthProvider, useAuth } from '@/lib/auth';
@@ -121,8 +121,8 @@ function Starting() {
     <View
       style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.background }}
       accessible
-      accessibilityLabel="Loading"
-      testID="app-starting">
+      accessibilityLabel={t('shared.blocks.loading')}
+      testID="loading">
       {/* Where and how big the web page's splash draws its V, so the two meet without a jump. */}
       <View>
         <VMark height={49} />

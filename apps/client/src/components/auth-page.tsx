@@ -6,6 +6,7 @@ import { LtrOnly } from '@/components/dir';
 import { Logo } from '@/components/logo';
 import { Button, ErrorText, Text, Title } from '@/components/ui';
 import { Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { Ionicons } from '@/lib/ionicons';
 
 // iPhone's Mail opens on its inbox with message://. "mailto:" would start a blank new email instead,
@@ -69,10 +70,14 @@ export function CheckEmailActions({
     <>
       <ErrorText>{error}</ErrorText>
       {MAIL_INBOX ? (
-        <Button title="Open mail app" icon="mail-outline" onPress={() => Linking.openURL(MAIL_INBOX).catch(() => {})} />
+        <Button
+          title={t('client.start.auth.openMail')}
+          icon="mail-outline"
+          onPress={() => Linking.openURL(MAIL_INBOX).catch(() => {})}
+        />
       ) : null}
       <Button
-        title={resent ? 'Sent again' : 'Send it again'}
+        title={resent ? t('client.start.auth.sentAgain') : t('client.start.auth.sendAgain')}
         icon={resent ? 'checkmark' : 'refresh-outline'}
         variant={MAIL_INBOX ? 'secondary' : 'primary'}
         onPress={onResend}

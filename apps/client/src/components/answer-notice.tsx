@@ -3,14 +3,34 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { EnterUp, Notice } from '@/components/ui';
+import { t } from '@/i18n';
 import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
-import { answerLine } from '@/lib/book-times';
 import { useChatEvents } from '@/lib/chat-live';
-import { shortDate, time24 } from '@/lib/format';
 import { loadNews, markSeen, type News, type NewsKind } from '@/lib/news';
 
 const KINDS: NewsKind[] = ['booking_answered', 'training_answered'];
+
+// The words of a trainer's answer. `first` is the trainer's first name, '' when they have none (the sentence then
+// says "your trainer"); `at` is the time asked for, null when the news doesn't say it ("that time").
+function answerText(kind: NewsKind, payload: Record<string, unknown>, first: string, at: Date | null): string {
+  const person = first ? ('named' as const) : ('unknown' as const);
+  if (kind === 'booking_answered') {
+    return t('client.home.answer.time', {
+      outcome: payload.approved === true ? 'approved' : 'declined',
+      person,
+      name: first,
+      known: at ? 'yes' : 'no',
+      at: at ?? new Date(0),
+      year: at && at.getFullYear() !== new Date().getFullYear() ? 'another' : 'this',
+    });
+  }
+  return t('client.home.answer.training', {
+    outcome: payload.accepted === true ? 'accepted' : 'declined',
+    person,
+    name: first,
+  });
+}
 
 // A trainer's answer, shown once: the newest unseen answer to a time the person asked for or to their
 // request to train. It is marked seen as soon as it shows and stays until the screen is left or its
@@ -91,10 +111,9 @@ export function AnswerNotice({ place, testID }: { place: 'home' | 'plan'; testID
 
   if (!shown) return null;
   const p = shown.payload;
-  const first = (typeof p.trainer_name === 'string' && p.trainer_name.trim().split(/\s+/)[0]) || 'Your trainer';
+  const first = (typeof p.trainer_name === 'string' && p.trainer_name.trim().split(/\s+/)[0]) || '';
   const trainer = typeof p.trainer_id === 'string' ? p.trainer_id : null;
   const at = typeof p.starts_at === 'string' ? new Date(p.starts_at) : null;
-  const when = at ? `${shortDate(at)} at ${time24(at)}` : 'that time';
   const yes = shown.kind === 'booking_answered' ? p.approved === true : p.accepted === true;
 
   function done() {
@@ -106,7 +125,7 @@ export function AnswerNotice({ place, testID }: { place: 'home' | 'plan'; testID
   if (shown.kind === 'booking_answered') {
     if (yes && place === 'home') {
       action = {
-        label: 'See sessions',
+        label: t('client.home.answer.sessions'),
         onPress: () => {
           done();
           router.navigate({ pathname: '/plan', params: { view: 'sessions' } });
@@ -114,7 +133,7 @@ export function AnswerNotice({ place, testID }: { place: 'home' | 'plan'; testID
       };
     } else if (!yes && trainer) {
       action = {
-        label: 'Book',
+        label: t('client.home.answer.book'),
         onPress: () => {
           done();
           router.push({ pathname: '/book', params: { trainer } });
@@ -123,7 +142,7 @@ export function AnswerNotice({ place, testID }: { place: 'home' | 'plan'; testID
     }
   } else if (!yes) {
     action = {
-      label: 'Trainers',
+      label: t('client.home.answer.trainers'),
       onPress: () => {
         done();
         router.push('/trainers');
@@ -135,7 +154,7 @@ export function AnswerNotice({ place, testID }: { place: 'home' | 'plan'; testID
     <EnterUp>
       <View testID={testID}>
         <Notice tone={yes ? 'success' : 'neutral'} action={action}>
-          {answerLine(shown.kind as 'booking_answered' | 'training_answered', p, first, when)}
+          {answerText(shown.kind, p, first, at)}
         </Notice>
       </View>
     </EnterUp>

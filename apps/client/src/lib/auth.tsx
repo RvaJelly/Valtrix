@@ -9,6 +9,9 @@ import { stopPush } from '@/lib/push';
 import { couldNotReach, START_WAIT_MS } from '@/lib/start-rules';
 import { forgetSavedLogin, savedLogin, supabase } from '@/lib/supabase';
 
+// The shortest password the app takes, on Create your account and Choose a new password.
+export const MIN_PASSWORD = 8;
+
 export type Profile = {
   id: string;
   role: 'trainer' | 'client';
@@ -317,6 +320,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
 export function useAuth() {
   const value = use(AuthContext);
+  // i18n-ignore: a developer's mistake, never shown to anyone
   if (!value) throw new Error('useAuth must be used inside AuthProvider');
   return value;
 }

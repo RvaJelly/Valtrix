@@ -6,6 +6,7 @@ import { AppState, Platform, View } from 'react-native';
 import { useToast, type ToastBand } from '@/components/toast';
 import { Text, TextLink } from '@/components/ui';
 import { Colors, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { haptic } from '@/lib/haptics';
 import { findCode } from '@/lib/invite-code';
 
@@ -24,8 +25,6 @@ const NATIVE_BUTTON = Platform.OS === 'ios' && Clipboard.isPasteButtonAvailable;
 const CAN_READ =
   Platform.OS !== 'web' || (typeof navigator !== 'undefined' && typeof navigator.clipboard?.readText === 'function');
 
-export const NOTHING_TO_PASTE =
-  'No invite code on your clipboard. Copy it from your trainer’s message, then tap Paste.';
 
 export function InvitePaste({
   onCode,
@@ -54,7 +53,7 @@ export function InvitePaste({
 
   function nothingToPaste() {
     const show = (avoid?: ToastBand) => {
-      hideNote.current = toast(NOTHING_TO_PASTE, { avoid });
+      hideNote.current = toast(t('client.start.paste.nothing'), { avoid });
     };
     const area = keepClear?.current ?? line.current;
     if (!area) return show();
@@ -83,7 +82,7 @@ export function InvitePaste({
     return (
       <View style={styles.row} testID={testID} ref={line}>
         <Text variant="callout" tone="secondary">
-          Have an invite?
+          {t('client.start.paste.lead')}
         </Text>
         <Clipboard.ClipboardPasteButton
           onPress={(data) => pasted(data.type === 'text' ? data.text : '')}
@@ -100,7 +99,7 @@ export function InvitePaste({
   if (!CAN_READ) return null;
   return (
     <View testID={testID} ref={line}>
-      <TextLink lead="Have an invite?" label="Paste" onPress={paste} />
+      <TextLink lead={t('client.start.paste.lead')} label={t('client.start.paste.button')} onPress={paste} />
     </View>
   );
 }

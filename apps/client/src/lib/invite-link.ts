@@ -3,13 +3,14 @@
 // install from the invite page, or text pasted on Welcome or Home. Only the code and the language the trainer's
 // message was written in are kept. No runtime imports beyond the code rules, so it can be checked on its own.
 
+import type { Key } from '@/i18n/runtime';
 import { codeFromLink } from '@/lib/invite-code';
 
 // As long as an invite code lasts (invite_by_code: 30 days). A code kept for longer is dropped.
 export const INVITE_DAYS = 30;
 
-// What Welcome and Home say after a link whose code is cut short or mistyped: the invite page's own words.
-export const BROKEN_INVITE = 'This invite link isn’t complete. Ask your trainer to send it again.';
+// What Welcome and Home say after a link whose code is cut short or mistyped (the invite page's own words), as a key.
+export const BROKEN_INVITE: Key = 'client.start.invite.broken';
 
 export type InviteFrom = 'link' | 'referrer' | 'paste';
 

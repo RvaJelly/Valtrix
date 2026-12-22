@@ -1,0 +1,694 @@
+{
+  "frame.back": {
+    "text": "Back",
+    "note": "What screen readers on phones say for the back arrow at the top of every page opened from a tab, and the name of the tabs behind it.",
+    "fit": "button"
+  },
+  "frame.title.trainers": {
+    "text": "Trainers",
+    "note": "Title at the top of the list of trainers on Voltrix, where a client finds a trainer.",
+    "fit": "header"
+  },
+  "frame.title.trainer": {
+    "text": "Trainer",
+    "note": "Title at the top of one trainer’s page (their profile, how to book them).",
+    "fit": "header"
+  },
+  "frame.title.settings": {
+    "text": "{@shared.notify.label.settings}",
+    "note": "Title at the top of the Settings page: the same word as the shared label it refers to, so sentences that quote it always match.",
+    "fit": "header"
+  },
+  "frame.title.profile": {
+    "text": "Profile",
+    "note": "Title at the top of the client’s own profile in Settings (name, photo).",
+    "fit": "header"
+  },
+  "frame.title.notifications": {
+    "text": "{@shared.notify.label.notifications}",
+    "note": "Title at the top of the Notifications page in Settings: the same word as the shared label it refers to, so sentences that quote it always match.",
+    "fit": "header"
+  },
+  "frame.title.units": {
+    "text": "Workouts and units",
+    "note": "Title at the top of the Settings page for workout defaults and units of weight and length.",
+    "fit": "header"
+  },
+  "frame.title.appearance": {
+    "text": "Appearance",
+    "note": "Title at the top of the Settings page for light or dark mode and the accent colour.",
+    "fit": "header"
+  },
+  "frame.title.privacy": {
+    "text": "Privacy and blocked people",
+    "note": "Title at the top of the Settings page for privacy choices and the people the client has blocked.",
+    "fit": "header"
+  },
+  "frame.title.account": {
+    "text": "Account and password",
+    "note": "Title at the top of the Settings page for the client’s email, password and signing out.",
+    "fit": "header"
+  },
+  "frame.title.messages": {
+    "text": "Messages from Voltrix",
+    "note": "Title at the top of the page that lists the notices Voltrix itself sent the client. Voltrix is the app’s name.",
+    "fit": "header"
+  },
+  "frame.title.help": {
+    "text": "Help",
+    "note": "Title at the top of the Help page in Settings.",
+    "fit": "header"
+  },
+  "frame.title.calendarLink": {
+    "text": "Calendar link",
+    "note": "Title at the top of the Settings page with the link that shows the client’s sessions in a calendar app.",
+    "fit": "header"
+  },
+  "frame.title.book": {
+    "text": "Book a session",
+    "note": "Title at the top of the page where the client picks a time to book with a trainer.",
+    "fit": "header"
+  },
+  "frame.title.healthForm": {
+    "text": "Health form",
+    "note": "Title at the top of the client’s health form: questions about their health for their trainers.",
+    "fit": "header"
+  },
+  "frame.title.workout": {
+    "text": "Workout",
+    "note": "Title at the top of a workout’s page, of the workout being done, and of a finished workout’s log.",
+    "fit": "header"
+  },
+  "frame.title.history": {
+    "text": "History",
+    "note": "Title at the top of the list of the client’s finished workouts.",
+    "fit": "header"
+  },
+  "frame.title.progress": {
+    "text": "Progress",
+    "note": "Title at the top of the client’s progress page (weight, measurements, photos, check-ins).",
+    "fit": "header"
+  },
+  "frame.title.photos": {
+    "text": "Progress photos",
+    "note": "Title at the top of the page of photos the client takes to see their progress.",
+    "fit": "header"
+  },
+  "frame.title.checkIn": {
+    "text": "Weekly check-in",
+    "note": "Title at the top of the weekly check-in: a few questions each week about how the week went, for the trainer.",
+    "fit": "header"
+  },
+  "frame.title.habits": {
+    "text": "Habits",
+    "note": "Title at the top of the habits page: water, steps and sleep each day.",
+    "fit": "header"
+  },
+  "frame.title.newPost": {
+    "text": "New post",
+    "note": "Title at the top of the form that shares a post or a reel.",
+    "fit": "header"
+  },
+  "tab.home": {
+    "text": "Home",
+    "note": "The first tab at the bottom of the screen: the client’s day, sessions and trainers. One short word.",
+    "fit": "tab"
+  },
+  "tab.plan": {
+    "text": "Plan",
+    "note": "The tab at the bottom of the screen with the client’s workouts and sessions, as their trainer planned them. One short word.",
+    "fit": "tab"
+  },
+  "tab.nutrition": {
+    "text": "Nutrition",
+    "note": "The tab at the bottom of the screen with the client’s food diary and food plan. One short word.",
+    "fit": "tab"
+  },
+  "tab.chats": {
+    "text": "Chats",
+    "note": "The tab at the bottom of the screen with the client’s chats with trainers and others. One short word.",
+    "fit": "tab"
+  },
+  "tab.reels": {
+    "text": "Reels",
+    "note": "The tab with short videos from trainers and clients. One short word.",
+    "fit": "tab"
+  },
+  "tab.badge": {
+    "text": "{shown, select, more {{count, number}+} other {{count, number}}}",
+    "note": "The small round count on the Chats tab: unread messages. {shown} is more when there are more than {count} (99), as in “99+”, else all, as in “5”. Very little room.",
+    "args": { "shown": {"code": ["more", "all"]} },
+    "fit": "chip",
+    "max": 4
+  },
+  "greeting": {
+    "text": "{part, select, morning {{person, select, named {Good morning, {name}} other {Good morning}}} afternoon {{person, select, named {Good afternoon, {name}} other {Good afternoon}}} other {{person, select, named {Good evening, {name}} other {Good evening}}}}",
+    "note": "The big title at the top of Home. {part} is the part of the day on the phone’s clock: morning (before 12:00), afternoon (before 18:00) or evening. {name} is the client’s first name; {person} is unknown when the account has no name.",
+    "args": { "part": {"code": ["morning", "afternoon", "evening"]}, "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "header"
+  },
+  "settings": {
+    "text": "{@shared.notify.label.settings}",
+    "note": "What screen readers say for the gear button at the top of Home, which opens Settings: the same word as the Settings page’s title.",
+    "fit": "button"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "Button in a note on Home when something couldn’t be loaded: loads it again.",
+    "fit": "button"
+  },
+  "loadFailed": {
+    "text": "Could not load everything. Check your internet connection.",
+    "note": "A note on Home when part of it couldn’t be loaded. The button beside it is “Try again”.",
+    "fit": "body"
+  },
+  "profileFailed": {
+    "text": "Your account details could not be loaded. Check your connection.",
+    "note": "A note on Home when the client’s own account (name, photo) couldn’t be loaded. The button beside it is “Try again”.",
+    "fit": "body"
+  },
+  "sessionsFailed": {
+    "text": "Your sessions could not be loaded.",
+    "note": "A note on Home in place of the next session, when the client’s sessions couldn’t be loaded. The button beside it is “Try again”.",
+    "fit": "body"
+  },
+  "trainerAccount.label": {
+    "text": "Trainer account",
+    "note": "Small label above the card on Home for a trainer who signed in to Voltrix, the clients’ app, with their trainer account.",
+    "fit": "row"
+  },
+  "trainerAccount.title": {
+    "text": "You're in with your trainer account",
+    "note": "Title of the card on Home for a trainer who signed in to Voltrix, the clients’ app, with their trainer account.",
+    "fit": "row"
+  },
+  "trainerAccount.text": {
+    "text": "Post stories and reels, and see Voltrix the way your clients do. Your clients and calendar stay in Voltrix Coach.",
+    "note": "On the card for a trainer signed in to Voltrix, the clients’ app: what they can do here. Voltrix Coach is the trainers’ app.",
+    "fit": "body"
+  },
+  "trainerAccount.email": {
+    "text": "Training with someone yourself? When a trainer adds you as a client with {email}, their invite shows up here for you to accept.",
+    "note": "On the card for a trainer signed in to Voltrix, the clients’ app: they can be a client of another trainer too. {email} is the address they signed in with.",
+    "args": { "email": "ltr" },
+    "fit": "body"
+  },
+  "checkAgain": {
+    "text": "Check again",
+    "note": "Button on Home before a trainer is connected: looks again for a trainer’s invite.",
+    "fit": "button"
+  },
+  "inviteCode": {
+    "text": "I have an invite code",
+    "note": "Button on Home before a trainer is connected: opens a sheet to type the invite code a trainer sent (on WhatsApp, for example). The trainer’s message and the invite page quote these words, so keep them short and plain.",
+    "fit": "button"
+  },
+  "connect.label": {
+    "text": "Get started",
+    "note": "Small label above the card on Home for a client with no trainer yet.",
+    "fit": "row"
+  },
+  "connect.title": {
+    "text": "Connect with your trainer",
+    "note": "Title of the card on Home for a client with no trainer yet.",
+    "fit": "row"
+  },
+  "connect.text": {
+    "text": "Your trainer can send you an invite code on WhatsApp, or add you in Voltrix Coach with this email. Their invite shows up here.",
+    "note": "On the card “Connect with your trainer”, above the client’s email (shown under it with a Copy button). WhatsApp is the messaging app’s name; Voltrix Coach is the trainers’ app.",
+    "fit": "body"
+  },
+  "email.copy": {
+    "text": "Copy",
+    "note": "Small button beside the client’s email on Home: copies it, to send to a trainer.",
+    "fit": "button"
+  },
+  "email.copied": {
+    "text": "Copied",
+    "note": "The Copy button beside the client’s email, for two seconds after it copied the address, with a tick.",
+    "fit": "button"
+  },
+  "email.copySpoken": {
+    "text": "Copy your email",
+    "note": "What screen readers say for the Copy button beside the client’s email on Home.",
+    "fit": "button"
+  },
+  "email.copiedSpoken": {
+    "text": "Email copied",
+    "note": "What screen readers say for the Copy button beside the client’s email, for two seconds after it copied the address.",
+    "fit": "button"
+  },
+  "request.sent": {
+    "text": "{person, select, named {Request sent to {name}} other {Request sent to your trainer}}",
+    "note": "Title of the card on Home while a request to train with a trainer waits for the trainer’s answer. {name} is the trainer’s full name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "args": { "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "row"
+  },
+  "request.text": {
+    "text": "{person, select, named {{name} sees it in Voltrix Coach. You’ll see the answer here.} other {Your trainer sees it in Voltrix Coach. You’ll see the answer here.}}",
+    "note": "Under “Request sent to …” on Home. Voltrix Coach is the trainers’ app. {name} is the trainer’s first name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "args": { "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "body"
+  },
+  "request.withdraw": {
+    "text": "Withdraw",
+    "note": "A link on the card “Request sent to …” on Home: takes the request to train back.",
+    "fit": "button"
+  },
+  "withdraw.title": {
+    "text": "Withdraw your request?",
+    "note": "Title of the question asked before a request to train with a trainer is taken back.",
+    "fit": "header"
+  },
+  "withdraw.body": {
+    "text": "{person, select, named {{name} won’t see it any more. You can ask again later.} other {The trainer won’t see it any more. You can ask again later.}}",
+    "note": "Text of the question asked before a request to train is taken back. {name} is the trainer’s first name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "args": { "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "body"
+  },
+  "withdraw.confirm": {
+    "text": "Withdraw",
+    "note": "The button that takes the request to train back, in the question “Withdraw your request?”.",
+    "fit": "button"
+  },
+  "withdraw.done": {
+    "text": "Request withdrawn.",
+    "note": "Message that pops up for a moment once a request to train was taken back.",
+    "fit": "body"
+  },
+  "withdraw.answered": {
+    "text": "{person, select, named {{name} has answered already.} other {The trainer has answered already.}}",
+    "note": "Message that pops up for a moment when a request to train couldn’t be taken back because the trainer had already answered it. {name} is the trainer’s first name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "args": { "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "body"
+  },
+  "withdraw.failed": {
+    "text": "Couldn’t withdraw. Check your connection and try again.",
+    "note": "Message that pops up when a request to train couldn’t be taken back (most likely the connection).",
+    "fit": "body"
+  },
+  "none.title": {
+    "text": "No session booked",
+    "note": "Title on Home when the client has no session booked with any trainer.",
+    "fit": "row"
+  },
+  "none.book": {
+    "text": "{person, select, named {Book a time with {name}.} other {Book a time with your trainer.}}",
+    "note": "Under “No session booked” on Home, when the client can book a time in the app; the button under it is “Book”. With more than one trainer to book, or a trainer with no name, {person} is unknown. {name} is the trainer’s first name, or their business name when they gave no name.",
+    "args": { "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "body"
+  },
+  "none.later": {
+    "text": "Your next session shows here.",
+    "note": "Under “No session booked” on Home, while it isn’t known yet whether the client can book in the app.",
+    "fit": "body"
+  },
+  "none.trainerBooks": {
+    "text": "{person, select, named {{name} books your sessions.} other {Your trainer books your sessions.}}",
+    "note": "Under “No session booked” on Home, when the client can’t book in the app: the trainer books the sessions. With more than one trainer, or a trainer with no name, {person} is unknown. {name} is the trainer’s first name, or their business name when they gave no name.",
+    "args": { "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "body"
+  },
+  "none.button": {
+    "text": "Book",
+    "note": "Button under “No session booked” on Home: opens the page to book a time.",
+    "fit": "button"
+  },
+  "comingUp": {
+    "text": "Coming up",
+    "note": "Title of the section on Home with the client’s next few sessions after the first.",
+    "fit": "row"
+  },
+  "seeAll": {
+    "text": "See all",
+    "note": "A link beside a section title on Home: opens the whole list (the sessions on the Plan tab, or every trainer on Voltrix).",
+    "fit": "button"
+  },
+  "bookAgain.title": {
+    "text": "Book another session",
+    "note": "Title of the card on Home that opens the booking page, once a session is booked.",
+    "fit": "row"
+  },
+  "bookAgain.text": {
+    "text": "{person, select, named {with {name}} unknown {with your trainer} other {with your trainers}}{pack, select, yes { · {remaining, plural, one {# session left on your pack} other {# sessions left on your pack}}} other {}}",
+    "note": "Under “Book another session” on Home: with whom ({name}, the trainer’s first name or business name; {person} is unknown for one trainer with neither, many for more than one trainer), then, when the client has a pack of sessions with that trainer ({pack} is yes), how many sessions are left on it ({remaining}).",
+    "args": { "person": {"code": ["named", "unknown", "many"]}, "name": "name", "pack": {"code": ["yes", "no"]} },
+    "fit": "row"
+  },
+  "bookAgain.spoken": {
+    "text": "{person, select, named {Book another session with {name}} unknown {Book another session with your trainer} other {Book another session}}",
+    "note": "What screen readers say for the card “Book another session” on Home. {name} is the trainer’s first name or business name; {person} is unknown for one trainer with neither, many for more than one trainer.",
+    "args": { "person": {"code": ["named", "unknown", "many"]}, "name": "name" },
+    "fit": "row"
+  },
+  "waiting.title": {
+    "text": "{person, select, named {Waiting for {name}} unknown {Waiting for your trainer} other {Waiting for an answer}}",
+    "note": "Title of the section on Home that lists the times the client asked a trainer for, while they wait for the answer. {name} is the trainer’s first name or business name when every time waits for the same trainer; {person} is unknown when that trainer has neither, many when the times wait for more than one trainer.",
+    "args": { "person": {"code": ["named", "unknown", "many"]}, "name": "name" },
+    "fit": "row"
+  },
+  "waiting.when": {
+    "text": "{year, select, this {{start, date, weekdayDayMonth} · {range}} other {{start, date, medium} · {range}}}",
+    "note": "A time the client asked a trainer for, in the list “Waiting for …” on Home: its day (“Fri 9 Oct”; with the year when {year} is another, not this year), then its time ({range}, “10:00–11:00”).",
+    "args": { "year": {"code": ["this", "another"]} },
+    "fit": "row"
+  },
+  "waiting.row": {
+    "text": "{person, select, named {Waiting for {name} · asked {age, select, now {{@format.app.ago.justNow}} recent {{when, relative}} other {on {when, date, dayMonthShort}}}} other {Waiting for your trainer · asked {age, select, now {{@format.app.ago.justNow}} recent {{when, relative}} other {on {when, date, dayMonthShort}}}}}",
+    "note": "Under a time the client asked a trainer for, on Home: whom it waits for and when it was asked ({when}). {age} is now (under a minute ago), recent (within the last week: “5 min ago”, “yesterday”) or older (a date, “on 2 Nov”). {name} is the trainer’s first name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "args": { "person": {"code": ["named", "unknown"]}, "name": "name", "age": {"code": ["now", "recent", "older"]} },
+    "fit": "row"
+  },
+  "waiting.hint": {
+    "text": "Opens the request",
+    "note": "What screen readers add for a time waiting for a trainer’s answer on Home: tapping it opens the request.",
+    "fit": "row"
+  },
+  "health.title": {
+    "text": "{person, select, named {Tell {name} about your health} unknown {Tell your trainer about your health} other {Tell your trainers about your health}}",
+    "note": "Title of the card on Home asking the client to fill in their health form. {name} is the trainer’s first name or business name; {person} is unknown for one trainer with neither, many for more than one trainer.",
+    "args": { "person": {"code": ["named", "unknown", "many"]}, "name": "name" },
+    "fit": "row"
+  },
+  "health.text": {
+    "text": "{person, select, named {{questions, plural, one {# question} other {# questions}}, about {minutes, plural, one {# minute} other {# minutes}}. It helps {name} plan your training safely.} unknown {{questions, plural, one {# question} other {# questions}}, about {minutes, plural, one {# minute} other {# minutes}}. It helps your trainer plan your training safely.} other {{questions, plural, one {# question} other {# questions}}, about {minutes, plural, one {# minute} other {# minutes}}. It helps them plan your training safely.}}",
+    "note": "On the card on Home asking the client to fill in their health form: how long it takes ({questions} questions, 8; about {minutes} minutes, 2), and why. {name} is the trainer’s first name or business name; {person} is unknown for one trainer with neither, many for more than one trainer (“them” are the trainers).",
+    "args": { "person": {"code": ["named", "unknown", "many"]}, "name": "name" },
+    "fit": "body"
+  },
+  "health.later": {
+    "text": "Not now",
+    "note": "What screen readers say for the close button on the health form card on Home: hides the card for 30 days.",
+    "fit": "button"
+  },
+  "health.fill": {
+    "text": "Fill in",
+    "note": "Button on the health form card on Home: opens the health form.",
+    "fit": "button"
+  },
+  "stats.done": {
+    "text": "Done this month",
+    "note": "Label under a number on Home: how many sessions the client has done this month.",
+    "fit": "row"
+  },
+  "stats.booked": {
+    "text": "Booked ahead",
+    "note": "Label under a number on Home: how many sessions the client has booked from now on.",
+    "fit": "row"
+  },
+  "trainers.title": {
+    "text": "{count, plural, one {Your trainer} other {Your trainers}}",
+    "note": "Title of the section on Home that lists the client’s trainers; {count} is how many.",
+    "fit": "row"
+  },
+  "trainers.paused": {
+    "text": "Paused",
+    "note": "A small grey label beside a trainer on Home, when the trainer has paused training this client.",
+    "fit": "chip"
+  },
+  "trainers.message": {
+    "text": "{person, select, named {Message {name}} other {Message your trainer}}",
+    "note": "What screen readers say for the chat button beside a trainer on Home. {name} is the trainer’s full name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "args": { "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "button"
+  },
+  "everyone.title": {
+    "text": "Trainers on Voltrix",
+    "note": "Title of the row of trainers on Home for a client with no trainer yet: trainers they can ask to train them. Voltrix is the app’s name.",
+    "fit": "row"
+  },
+  "next.label": {
+    "text": "Next session",
+    "note": "Small label at the top of the big card on Home with the client’s next session.",
+    "fit": "row"
+  },
+  "next.videoCall": {
+    "text": "Video call",
+    "note": "Where the next session is, on the big card on Home, when it is a video call in the app.",
+    "fit": "row"
+  },
+  "next.spoken": {
+    "text": "{soon, select, yes {Next session, {when, relative}, {range} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}} other {Next session, {day}, {range} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}}}",
+    "note": "What screen readers say for the big card on Home with the next session. When it starts within two hours ({soon} is yes), {when} says how soon (“in 25 min”); otherwise {day} names the day as the card shows it (“Today”, “Tomorrow”, “Thu 19 Nov”). {range} is its time (“07:00–08:00”). {name} is the trainer’s full name or business name ({person} is unknown when they have neither). {where} is online for a video call, place for a place ({place}, as the trainer typed it), none when neither is set.",
+    "args": { "soon": {"code": ["yes", "no"]}, "person": {"code": ["named", "unknown"]}, "name": "name", "where": {"code": ["online", "place", "none"]} },
+    "fit": "body"
+  },
+  "next.hint": {
+    "text": "Opens your sessions",
+    "note": "What screen readers add for the big card on Home with the next session: tapping it opens the list of sessions.",
+    "fit": "row"
+  },
+  "answer.time": {
+    "text": "{outcome, select, approved {{person, select, named {{name} approved {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}.} other {Your trainer approved {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}.}}} other {{person, select, named {{name} can’t do {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}. Pick another time.} other {Your trainer can’t do {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}. Pick another time.}}}}",
+    "note": "A note on Home or Plan › Sessions, shown once, when a trainer answered a time the client asked for: approved (the session is booked) or declined. {at} is the time asked for, written as a day and a time; {known} is no when it isn’t known (“that time”). {name} is the trainer’s first name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "args": { "outcome": {"code": ["approved", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name", "known": {"code": ["yes", "no"]}, "year": {"code": ["this", "another"]} },
+    "fit": "body"
+  },
+  "answer.training": {
+    "text": "{outcome, select, accepted {{person, select, named {{name} accepted your request. You’re connected.} other {Your trainer accepted your request. You’re connected.}}} other {{person, select, named {{name} can’t take you on right now. You can ask another trainer.} other {Your trainer can’t take you on right now. You can ask another trainer.}}}}",
+    "note": "A note on Home, shown once, when a trainer answered the client’s request to train with them: accepted (they are now connected) or declined. {name} is the trainer’s first name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "args": { "outcome": {"code": ["accepted", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "body"
+  },
+  "answer.sessions": {
+    "text": "See sessions",
+    "note": "Button in the note on Home that a trainer approved a time: opens the client’s sessions.",
+    "fit": "button"
+  },
+  "answer.book": {
+    "text": "Book",
+    "note": "Button in the note that a trainer couldn’t do a time: opens the page to book another time with that trainer.",
+    "fit": "button"
+  },
+  "answer.trainers": {
+    "text": "Trainers",
+    "note": "Button in the note that a trainer couldn’t take the client on: opens the list of trainers on Voltrix.",
+    "fit": "button"
+  },
+  "today.title": {
+    "text": "Today",
+    "note": "Title of the card at the top of Home with what is on today: workouts, calories, water, steps and sleep.",
+    "fit": "row"
+  },
+  "today.workoutsFailed": {
+    "text": "Couldn't load today's workouts.",
+    "note": "A note on the Today card on Home when today’s workouts couldn’t be loaded.",
+    "fit": "body"
+  },
+  "today.seeAll": {
+    "text": "{count, plural, one {See all # workouts} other {See all # workouts}}",
+    "note": "The last row of today’s workouts on Home, when there are more than three: opens the Plan tab. {count} is how many workouts are planned today.",
+    "fit": "row"
+  },
+  "today.rest.title": {
+    "text": "Rest day",
+    "note": "On the Today card on Home when no workout is planned today.",
+    "fit": "row"
+  },
+  "today.rest.text": {
+    "text": "Nothing planned for today.",
+    "note": "Under “Rest day” on the Today card on Home.",
+    "fit": "body"
+  },
+  "today.from": {
+    "text": "{person, select, named {From {name}} other {From your trainer}}",
+    "note": "Under a workout’s name on the Today card on Home: the trainer who planned it. {name} is the trainer’s full name, or their business name when they gave no name ({person} is unknown when they have neither).",
+    "args": { "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "row"
+  },
+  "today.workoutSpoken": {
+    "text": "{done, select, yes {{person, select, named {{workout}, from {name}, done today} other {{workout}, from your trainer, done today}}} other {{person, select, named {{workout}, from {name}} other {{workout}, from your trainer}}}}",
+    "note": "What screen readers say for a workout on the Today card on Home, which opens it: {workout} is its name as the trainer typed it, {name} the trainer’s full name or business name ({person} is unknown when they have neither); {done} is yes when it was done today.",
+    "args": { "done": {"code": ["yes", "no"]}, "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "row"
+  },
+  "today.inProgress": {
+    "text": "In progress",
+    "note": "A small grey label beside a workout on the Today card on Home, while the client is doing it.",
+    "fit": "chip"
+  },
+  "today.done": {
+    "text": "Done",
+    "note": "A small green label beside a workout on the Today card on Home, once it was done today.",
+    "fit": "chip"
+  },
+  "today.start": {
+    "text": "Start",
+    "note": "Button beside a workout on the Today card on Home: starts it.",
+    "fit": "button"
+  },
+  "today.startSpoken": {
+    "text": "Start {workout}",
+    "note": "What screen readers say for the Start button beside a workout on the Today card on Home. {workout} is the workout’s name as the trainer typed it.",
+    "fit": "button"
+  },
+  "today.kcal": {
+    "text": "{state, select, over {{amount, number} kcal over} other {{amount, number} kcal left}}",
+    "note": "On the Today card on Home: the calories the client may still eat today ({state} left) or has eaten past the trainer’s daily target ({state} over). kcal is the short word for kilocalories.",
+    "args": { "state": {"code": ["left", "over"]} },
+    "fit": "row"
+  },
+  "today.kcalTarget": {
+    "text": "of {target, number}",
+    "note": "Beside the calories left on the Today card on Home, in smaller type: the trainer’s daily target ({target}, in kilocalories), as in “300 kcal left” … “of 1 800”.",
+    "fit": "chip"
+  },
+  "today.kcalSpoken": {
+    "text": "{state, select, over {Calories: {amount, number} kcal over of {target, number}} other {Calories: {amount, number} kcal left of {target, number}}}",
+    "note": "What screen readers say for the calories on the Today card on Home, which opens the Nutrition tab: {amount} calories left ({state} left) or past the trainer’s daily target ({state} over), and the target ({target}).",
+    "args": { "state": {"code": ["left", "over"]} },
+    "fit": "body"
+  },
+  "today.water.title": {
+    "text": "Water",
+    "note": "Title of the water tile on the Today card on Home: how much the client drank today.",
+    "fit": "chip"
+  },
+  "today.water.goal": {
+    "text": "{amount, number} {unit, select, oz {oz} other {ml}}",
+    "note": "The client’s daily water target, under the amount drunk on the water tile of the Today card (after a slash: “/ 2 000 ml”). {unit} is oz (fluid ounces) for someone who uses pounds, else ml (millilitres).",
+    "args": { "unit": {"code": ["ml", "oz"]} },
+    "fit": "chip"
+  },
+  "today.water.spoken": {
+    "text": "{logged, select, yes {{goal, select, set {Water, {value, number} of {target, number} {unit, select, oz {oz} other {ml}}} other {Water, {value, number}}}} other {{goal, select, set {Water, – of {target, number} {unit, select, oz {oz} other {ml}}} other {Water, –}}}}",
+    "note": "What screen readers say for the water tile on the Today card on Home, which opens Habits: {value} is the water drunk today ({logged} is no when it isn’t known, read as a dash), {target} the daily target ({goal} is none when it isn’t known), in ml or, for someone who uses pounds, oz ({unit}).",
+    "args": { "logged": {"code": ["yes", "no"]}, "goal": {"code": ["set", "none"]}, "unit": {"code": ["ml", "oz"]} },
+    "fit": "row"
+  },
+  "today.water.add": {
+    "text": "+{amount, number} {unit, select, oz {oz} other {ml}}",
+    "note": "Small button under the water tile on the Today card: adds a glass of water ({amount}: 250 ml, or 8 oz for someone who uses pounds) to today.",
+    "args": { "unit": {"code": ["ml", "oz"]} },
+    "fit": "chip"
+  },
+  "today.water.addSpoken": {
+    "text": "Add {amount, number} {unit, select, oz {oz} other {ml}} of water",
+    "note": "What screen readers say for the small button under the water tile: adds a glass of water ({amount}: 250 ml, or 8 oz for someone who uses pounds) to today.",
+    "args": { "unit": {"code": ["ml", "oz"]} },
+    "fit": "button"
+  },
+  "today.water.failed": {
+    "text": "Couldn’t add water. Check your connection.",
+    "note": "Under the habit tiles on the Today card when adding a glass of water didn’t go through.",
+    "fit": "body"
+  },
+  "today.steps.title": {
+    "text": "Steps",
+    "note": "Title of the steps tile on the Today card on Home: how many steps the client walked today.",
+    "fit": "chip"
+  },
+  "today.steps.spoken": {
+    "text": "{logged, select, yes {{goal, select, set {Steps, {value, number} of {target, number}} other {Steps, {value, number}}}} other {{goal, select, set {Steps, – of {target, number}} other {Steps, –}}}}",
+    "note": "What screen readers say for the steps tile on the Today card on Home, which opens Habits: {value} is today’s steps ({logged} is no when they aren’t known, read as a dash), {target} the daily target ({goal} is none when it isn’t known).",
+    "args": { "logged": {"code": ["yes", "no"]}, "goal": {"code": ["set", "none"]} },
+    "fit": "row"
+  },
+  "today.sleep.title": {
+    "text": "Sleep",
+    "note": "Title of the sleep tile on the Today card on Home: how long the client slept last night.",
+    "fit": "chip"
+  },
+  "today.sleep.spoken": {
+    "text": "{logged, select, yes {{goal, select, set {Sleep, {sleep} of {target}} other {Sleep, {sleep}}}} other {{goal, select, set {Sleep, not logged of {target}} other {Sleep, not logged}}}}",
+    "note": "What screen readers say for the sleep tile on the Today card on Home, which opens Habits: {sleep} is how long the client slept (“7 h 30 min”; {logged} is no when they didn’t log it), {target} the nightly target in the same form ({goal} is none when it isn’t known).",
+    "args": { "logged": {"code": ["yes", "no"]}, "goal": {"code": ["set", "none"]} },
+    "fit": "row"
+  },
+  "today.checkIn.title": {
+    "text": "Weekly check-in",
+    "note": "A row on the Today card on Home, from Friday to Monday until the client has checked in this week: opens the weekly check-in.",
+    "fit": "row"
+  },
+  "today.checkIn.text": {
+    "text": "How did your week go?",
+    "note": "Under “Weekly check-in” on the Today card on Home.",
+    "fit": "row"
+  },
+  "today.reply.title": {
+    "text": "{person, select, named {New reply from {name}} other {New reply from your trainer}}",
+    "note": "A row on the Today card on Home when a trainer answered the client’s weekly check-in: opens it. {name} is the trainer’s name ({person} is unknown when it isn’t known).",
+    "args": { "person": {"code": ["named", "unknown"]}, "name": "name" },
+    "fit": "row"
+  },
+  "today.reply.text": {
+    "text": "On your weekly check-in",
+    "note": "Under “New reply from …” on the Today card on Home: the reply is about the client’s weekly check-in.",
+    "fit": "row"
+  },
+  "today.shortcut.progress": {
+    "text": "Progress",
+    "note": "A shortcut at the bottom of the Today card on Home: opens the client’s progress (weight, measurements, photos).",
+    "fit": "chip"
+  },
+  "today.shortcut.habits": {
+    "text": "Habits",
+    "note": "A shortcut at the bottom of the Today card on Home: opens habits (water, steps, sleep).",
+    "fit": "chip"
+  },
+  "today.shortcut.history": {
+    "text": "History",
+    "note": "A shortcut at the bottom of the Today card on Home: opens the list of finished workouts.",
+    "fit": "chip"
+  },
+  "today.saved": {
+    "text": "Workout saved",
+    "note": "A note on the Today card once a workout kept on the phone was saved with “Save now”.",
+    "fit": "body"
+  },
+  "today.discard.title": {
+    "text": "Discard workout?",
+    "note": "Title of the question asked before a workout kept on the phone, too old to save, is removed.",
+    "fit": "header"
+  },
+  "today.discard.body": {
+    "text": "It’s too old to save, so it will be removed from this phone.",
+    "note": "Text of the question asked before a workout kept on the phone, too old to save, is removed.",
+    "fit": "body"
+  },
+  "today.discard.confirm": {
+    "text": "Discard",
+    "note": "The button that removes the workout, in the question “Discard workout?”, and the button on the card “Too old to save” that asks it.",
+    "fit": "button"
+  },
+  "today.tooOld.title": {
+    "text": "Too old to save",
+    "note": "Title of the card on Home for a workout done on the phone some days ago that was never saved and can no longer be.",
+    "fit": "row"
+  },
+  "today.tooOld.text": {
+    "text": "This workout from {day, date, weekdayDayMonth} is too old to save.",
+    "note": "On the card “Too old to save” on Home: {day} is the day the workout was done.",
+    "fit": "body"
+  },
+  "today.unsaved.title": {
+    "text": "Workout not saved yet",
+    "note": "Title of the card on Home for a workout finished on the phone that didn’t reach Voltrix yet (most likely the connection). The button under it is “Save now”.",
+    "fit": "row"
+  },
+  "today.unsaved.text": {
+    "text": "{workout} · {sets, plural, one {# set} other {# sets}}",
+    "note": "On the card “Workout not saved yet” on Home: the workout’s name as the trainer typed it ({workout}) and how many sets were done ({sets}).",
+    "fit": "row"
+  },
+  "today.unsaved.save": {
+    "text": "Save now",
+    "note": "Button on the card “Workout not saved yet” on Home: tries to save the workout again.",
+    "fit": "button"
+  },
+  "today.going.label": {
+    "text": "Workout in progress",
+    "note": "Small label at the top of the card on Home for a workout the client started and hasn’t finished. The button under it is “Continue”.",
+    "fit": "row"
+  },
+  "today.going.sets": {
+    "text": "{total, plural, one {{done, number} of # set} other {{done, number} of # sets}}",
+    "note": "On the card “Workout in progress” on Home: how many sets are done ({done}) of all the workout’s sets ({total}).",
+    "fit": "row"
+  },
+  "today.going.continue": {
+    "text": "Continue",
+    "note": "Button on the card “Workout in progress” on Home: opens the workout to carry on.",
+    "fit": "button"
+  }
+}

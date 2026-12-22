@@ -18,14 +18,13 @@ import {
   Text,
 } from '@/components/ui';
 import { Colors, Spacing, Tabular } from '@/constants/theme';
+import { t } from '@/i18n';
 import { loadBookingInfo, loadMyPacks, type MyPack } from '@/lib/booking';
 import { useChat } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
-import { dayMonth } from '@/lib/format';
 import { refreshReminders } from '@/lib/reminders';
 import { leaveTrainer, trainerTitle, type Trainer } from '@/lib/trainers';
-import { dayFromKey } from '@/lib/zones';
 
 // One of the client's trainers: what they see, their profile and chat, and Leave.
 export default function TrainerSettings() {
@@ -38,7 +37,7 @@ export default function TrainerSettings() {
   // are left out when they can't be loaded or the database is older.
   const [canBook, setCanBook] = useState(false);
   const [packs, setPacks] = useState<MyPack[]>([]);
-  const trainer = trainers?.find((t) => t.trainer_id === id) ?? null;
+  const trainer = trainers?.find((one) => one.trainer_id === id) ?? null;
 
   useEffect(() => {
     let alive = true;
@@ -62,7 +61,7 @@ export default function TrainerSettings() {
       <SettingsPage>
         <Stack.Screen options={{ title: '' }} />
         {failed ? (
-          <Notice tone="danger">Your trainers could not be loaded. Check your connection.</Notice>
+          <Notice tone="danger">{t('client.trainers.settings.failed')}</Notice>
         ) : (
           <SkeletonRows count={2} avatar />
         )}
@@ -73,7 +72,11 @@ export default function TrainerSettings() {
     return (
       <SettingsPage>
         <Stack.Screen options={{ title: '' }} />
-        <EmptyState icon="person-outline" title="Not your trainer" message="You’re no longer linked to this trainer." />
+        <EmptyState
+          icon="person-outline"
+          title={t('client.trainers.settings.goneTitle')}
+          message={t('client.trainers.settings.goneMessage')}
+        />
       </SettingsPage>
     );
   }
@@ -82,24 +85,24 @@ export default function TrainerSettings() {
   const first = trainer.trainer_name?.split(' ')[0] || name;
   const archived = trainer.client_status === 'archived';
 
-  async function leave(t: Trainer) {
+  async function leave(linked: Trainer) {
     const sure = await confirm(
-      `Leave ${name}?`,
-      `${first} will no longer see your food diary, workouts, progress (weight, measurements and photos), check-ins, habits, health form, chat or calls, and you won’t see the plans and sessions they set for you. ${first} keeps their own notes. You can join again if they send you a new invite.`,
-      'Leave',
+      t('client.trainers.settings.leaveTitle', { name }),
+      t('client.trainers.settings.leaveBody', { name: first }),
+      t('client.trainers.settings.leaveConfirm'),
     );
     if (!sure) return;
     setError(null);
     setLeaving(true);
     try {
-      await leaveTrainer(t.client_id);
+      await leaveTrainer(linked.client_id);
       // The chat goes from Chats, and reminders for their sessions stop.
       refresh();
       refreshReminders();
       if (router.canGoBack()) router.back();
       else router.replace('/settings');
     } catch (e) {
-      setError(plainError(e, 'Could not leave. Check your connection and try again.'));
+      setError(plainError(e, t('client.trainers.settings.leaveFailed')));
       setLeaving(false);
     }
   }
@@ -119,34 +122,32 @@ export default function TrainerSettings() {
         ) : null}
         <StatusPill
           tone={archived ? 'neutral' : trainer.client_status === 'paused' ? 'warning' : 'success'}
-          label={archived ? 'Archived you' : trainer.client_status === 'paused' ? 'Paused' : 'Your trainer'}
+          label={t('client.trainers.settings.status', {
+            status: archived ? 'archived' : trainer.client_status === 'paused' ? 'paused' : 'active',
+          })}
         />
       </View>
 
       {archived ? (
-        <Notice>
-          {first} archived you for now, so they don&apos;t see your food diary, workouts, progress, check-ins, habits,
-          health form or chat. They will again if they make you active. Leave if you don&apos;t want that.
-        </Notice>
+        <Notice>{t('client.trainers.settings.archived', { name: first })}</Notice>
       ) : (
-        <Section title={`${first} sees`}>
+        <Section title={t('client.trainers.settings.seesTitle', { name: first })}>
           <Text variant="callout" tone="secondary">
-            Your food diary, workouts, progress (including photos), check-ins, habits, your health form if you filled it
-            in, your sessions with them and your chats with them.
+            {t('client.trainers.settings.sees')}
           </Text>
         </Section>
       )}
 
       <Group>
         <ListRow
-          title="View profile"
+          title={t('client.trainers.settings.profile')}
           leading={<IconTile icon="person-outline" />}
           onPress={() => router.push({ pathname: '/trainers/[id]', params: { id: trainer.trainer_id } })}
           last={archived}
         />
         {!archived ? (
           <ListRow
-            title={`Message ${first}`}
+            title={t('client.trainers.settings.message', { name: first })}
             leading={<IconTile icon="chatbubble-outline" />}
             onPress={() =>
               router.push({
@@ -159,7 +160,7 @@ export default function TrainerSettings() {
         ) : null}
         {!archived && canBook ? (
           <ListRow
-            title="Book a session"
+            title={t('client.trainers.settings.book')}
             leading={<IconTile icon="calendar-outline" />}
             onPress={() => router.push({ pathname: '/book', params: { trainer: trainer.trainer_id } })}
             testID="trainer-book"
@@ -173,8 +174,12 @@ export default function TrainerSettings() {
           {packs.map((p, i) => (
             <ListRow
               key={p.id}
-              title={`Pack · ${p.sessions_left} of ${p.sessions_total} left`}
-              subtitle={p.expires_on ? `Ends ${dayMonth(dayFromKey(p.expires_on))}` : 'No end date'}
+              title={t('client.trainers.settings.pack', { remaining: p.sessions_left, total: p.sessions_total })}
+              subtitle={
+                p.expires_on
+                  ? t('client.trainers.settings.packEnds', { day: p.expires_on })
+                  : t('client.trainers.settings.packNoEnd')
+              }
               titleStyle={Tabular}
               leading={<IconTile icon="albums-outline" />}
               last={i === packs.length - 1}
@@ -190,17 +195,18 @@ export default function TrainerSettings() {
         <ErrorText>{error}</ErrorText>
         <Group>
           <ListRow
-            title={leaving ? 'Leaving…' : `Leave ${first}`}
+            title={leaving ? t('client.trainers.settings.leaving') : t('client.trainers.settings.leave', { name: first })}
             titleTone="danger"
             leading={<IconTile icon="exit-outline" color={Colors.danger} />}
             chevron={false}
-            accessibilityLabel={`Leave ${name}`}
+            accessibilityLabel={t('client.trainers.settings.leaveSpoken', { name })}
             onPress={leaving ? undefined : () => leave(trainer)}
+            testID="trainer-leave"
             last
           />
         </Group>
         <Text variant="footnote" tone="secondary">
-          You can join again if {first} sends you a new invite.
+          {t('client.trainers.settings.joinAgain', { name: first })}
         </Text>
       </View>
     </SettingsPage>

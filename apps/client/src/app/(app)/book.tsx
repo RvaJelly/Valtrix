@@ -7,21 +7,47 @@ import { Chips } from '@/components/chips';
 import { DayStrip, type StripDay } from '@/components/day-strip';
 import { StickyFooter } from '@/components/sticky-footer';
 import { useToast } from '@/components/toast';
-import { Button, EmptyState, ErrorText, Notice, Section, Skeleton, Text, TextField, useDelayed } from '@/components/ui';
+import {
+  Button,
+  EmptyState,
+  ErrorText,
+  Group,
+  IconTile,
+  ListRow,
+  Notice,
+  Section,
+  Skeleton,
+  Text,
+  TextField,
+  useDelayed,
+} from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
-import { bookLabel, cancelLabel, dayParts, firstOf, packForDay } from '@/lib/book-times';
+import { t } from '@/i18n';
 import {
   bookingRefusal,
+  bookLabel,
+  cancelLabel,
+  clockTime,
+  DAY_PART_KEYS,
+  dayParts,
+  firstOf,
+  packForDay,
+  personOf,
+  yearOf,
+  yourTrainer,
+} from '@/lib/book-times';
+import {
   bookTime,
   loadBookingInfo,
   loadMyPacks,
   loadOpenTimes,
   type BookingInfo,
+  type BookingReason,
   type MyPack,
   type OpenTime,
 } from '@/lib/booking';
 import { plainError } from '@/lib/errors';
-import { shortDate, time24 } from '@/lib/format';
+import { time24, unitText } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
@@ -31,6 +57,14 @@ import { addDaysKey, deviceZone, sameZone, zoneCity } from '@/lib/zones';
 // Open times load two weeks at a time (the database answers up to 31 days at once).
 const CHUNK = 14;
 const NOTE_MAX = 300;
+// The reason when the person has no trainer here to book with.
+const NOT_LINKED: BookingReason = 'not_linked';
+
+// Why booking is closed, as the sentence chooses it: no trainer at all, a trainer who isn't theirs, or the reason given.
+function causeOf(reason: BookingReason, noTrainer: boolean): Exclude<BookingReason, 'not_linked'> | 'none' | 'notMine' {
+  if (reason !== 'not_linked') return reason;
+  return noTrainer ? 'none' : 'notMine';
+}
 
 type Page =
   | { kind: 'loading' }
@@ -46,7 +80,7 @@ type Refusal = { message: string; blocked: boolean };
 // an older database, where booking in the app isn't there yet.
 async function fetchPage(linkTrainer: string | undefined) {
   const [trainers, mine] = await Promise.all([loadTrainers(), loadMyPacks().catch(() => null)]);
-  const ids = [...new Set([...trainers.map((t) => t.trainer_id), ...(linkTrainer ? [linkTrainer] : [])])];
+  const ids = [...new Set([...trainers.map((one) => one.trainer_id), ...(linkTrainer ? [linkTrainer] : [])])];
   const answers = await Promise.all(ids.map((id) => loadBookingInfo(id)));
   if (answers.some((a) => a === null)) return null;
   const infos: Record<string, BookingInfo> = {};
@@ -129,7 +163,7 @@ export default function Book() {
           setTimes((old) => {
             const byDay = new Map(old.key === timesKey ? old.byDay : []);
             for (let i = 0; i < count; i++) byDay.set(days[index * CHUNK + i], []);
-            for (const t of list) byDay.get(t.local_day)?.push(t);
+            for (const open of list) byDay.get(open.local_day)?.push(open);
             return { key: timesKey, byDay };
           });
           setTimesFailed(false);
@@ -173,7 +207,7 @@ export default function Book() {
 
   const chosenDay = day && byDay?.get(day)?.length ? day : (firstOpen ?? null);
   const dayTimes = chosenDay ? (byDay?.get(chosenDay) ?? []) : [];
-  const chosenTime = time && dayTimes.some((t) => t.starts_at === time.starts_at) ? time : null;
+  const chosenTime = time && dayTimes.some((open) => open.starts_at === time.starts_at) ? time : null;
 
   function change() {
     setTime(null);
@@ -202,7 +236,9 @@ export default function Book() {
 
   async function book() {
     if (!info?.can_book || !chosen || !minutes || !chosenTime || !chosenDay) return;
-    const first = firstOf(info);
+    // The trainer in sentences: their first name, or "your trainer" when they have none.
+    const first = firstOf(info, '');
+    const nameArgs = { person: personOf(first), name: first };
     setBusy(true);
     setRefusal(null);
     try {
@@ -211,20 +247,25 @@ export default function Book() {
       if (answer.kind === 'booked') {
         // On the phone's clock, as Plan and Home show it; the times above are on the trainer's.
         const at = new Date(chosenTime.starts_at);
-        const yours = !!info.time_zone && !sameZone(deviceZone(), info.time_zone) ? ' your time' : '';
-        toast(`Booked. See you ${shortDate(at)} at ${time24(at)}${yours}.`);
+        const yours = !!info.time_zone && !sameZone(deviceZone(), info.time_zone);
+        toast(
+          t('client.booking.book.booked', {
+            at,
+            year: yearOf(at),
+            yours: yours ? 'yes' : 'no',
+          }),
+        );
         refreshReminders();
         askForPush('booked');
       } else {
-        toast(`Request sent. ${first} will answer soon.`);
+        toast(t('client.booking.book.requested', nameArgs));
         askForPush('requested');
       }
       router.dismissTo({ pathname: '/plan', params: { view: 'sessions' } });
     } catch (e) {
       haptic.warning();
-      const message = plainError(e, 'That didn’t book. Check your connection and try again.');
-      const raw = (e as { message?: string } | null)?.message ?? '';
-      const kind = bookingRefusal(raw);
+      const message = plainError(e, t('client.booking.book.failed'));
+      const kind = bookingRefusal(e);
       if (kind === 'info') {
         await loadPage();
         return;
@@ -242,8 +283,8 @@ export default function Book() {
   if (page.kind === 'failed') {
     return (
       <Screen>
-        <Notice tone="danger" action={{ label: 'Try again', onPress: retryPage, loading: retrying }}>
-          Couldn’t load your trainer’s open times.
+        <Notice tone="danger" action={{ label: t('client.booking.tryAgain'), onPress: retryPage, loading: retrying }}>
+          {t('client.booking.book.pageFailed')}
         </Notice>
       </Screen>
     );
@@ -253,16 +294,18 @@ export default function Book() {
       <Screen>
         <EmptyState
           icon="calendar-outline"
-          title="This isn’t available yet"
-          message="Booking in the app arrives with the next update of Voltrix. Message your trainer to book."
+          title={t('client.booking.book.missingTitle')}
+          message={t('client.booking.book.missing')}
         />
       </Screen>
     );
   }
 
-  const linked = chosen ? page.trainers.find((t) => t.trainer_id === chosen) : undefined;
-  const name = info?.trainer_name || info?.business_name || (linked ? trainerTitle(linked) : 'Your trainer');
-  const first = info ? firstOf(info, linked ? firstOf(linked) : 'your trainer') : 'your trainer';
+  const linked = chosen ? page.trainers.find((one) => one.trainer_id === chosen) : undefined;
+  const name = info?.trainer_name || info?.business_name || (linked ? trainerTitle(linked) : yourTrainer());
+  // The trainer in sentences: their first name, or "your trainer" when they have none.
+  const first = info ? firstOf(info, linked ? firstOf(linked, '') : '') : '';
+  const nameArgs = { person: personOf(first), name: first };
   const chatId = info?.client_id ?? linked?.client_id ?? null;
   const avatar = info?.trainer_avatar ?? linked?.trainer_avatar ?? null;
 
@@ -272,36 +315,34 @@ export default function Book() {
   }
 
   if (!info || !info.can_book) {
-    const reason = info?.reason ?? 'not_linked';
-    const words =
-      reason === 'paused'
-        ? { title: `${first} has paused your sessions`, message: `Message ${first} to book.` }
-        : reason === 'off'
-          ? { title: `${first} doesn’t take bookings in the app`, message: `Message ${first} to book.` }
-          : reason === 'lapsed'
-            ? { title: `${first} can’t take bookings in the app right now`, message: `Message ${first} to book.` }
-            : page.trainers.length === 0
-              ? {
-                  title: 'Find a trainer to book with',
-                  message: 'Once you train with someone on Voltrix, book their open times here.',
-                }
-              : { title: 'Book with your own trainer', message: 'You can book with your own trainer only.' };
+    const reason: BookingReason = info?.reason ?? NOT_LINKED;
     const noTrainer = page.trainers.length === 0;
+    // Why: the trainer paused the person, doesn't take bookings in the app, or can't now (their plan lapsed); or the
+    // person has no trainer, or this one isn't theirs.
+    const why = {
+      cause: causeOf(reason, noTrainer),
+      ...nameArgs,
+    };
     return (
       <Screen>
         <EmptyState
           icon="calendar-clear-outline"
-          title={words.title}
-          message={words.message}
+          title={t('client.booking.book.unavailableTitle', why)}
+          message={t('client.booking.book.unavailable', why)}
           testID="book-unavailable"
           action={
-            reason === 'not_linked' ? (
+            reason === NOT_LINKED ? (
               noTrainer ? (
-                <Button title="Trainers" variant="secondary" size="medium" onPress={() => router.push('/trainers')} />
+                <Button
+                  title={t('client.booking.book.trainers')}
+                  variant="secondary"
+                  size="medium"
+                  onPress={() => router.push('/trainers')}
+                />
               ) : undefined
             ) : chatId ? (
               <Button
-                title={`Message ${first}`}
+                title={t('client.booking.book.message', nameArgs)}
                 icon="chatbubble-outline"
                 variant="secondary"
                 size="medium"
@@ -320,22 +361,25 @@ export default function Book() {
   const pack = chosenDay ? packForDay(packs, chosen!, chosenDay) : null;
   const stripDays: StripDay[] = days.map((d) => ({ key: d, count: byDay?.has(d) ? byDay.get(d)!.length : null }));
   const mode = info.mode === 'auto' ? 'auto' : 'approve';
-  const cancelWords =
-    info.cancel_minutes == null
-      ? `To cancel, message ${first}.`
-      : info.cancel_minutes === 0
-        ? 'You can cancel in the app until it starts.'
-        : `You can cancel in the app until ${cancelLabel(info.cancel_minutes)} before.`;
-  const after = mode === 'auto' ? cancelWords : `${first} approves it in Voltrix Coach. You’ll see the answer here.`;
+  // Under the button: how cancelling works (Instant), or that the trainer answers (Ask me first).
+  const after = t('client.booking.book.after', {
+    mode,
+    cancel: info.cancel_minutes == null ? 'message' : info.cancel_minutes === 0 ? 'start' : 'before',
+    before: cancelLabel(info.cancel_minutes ?? null) ?? '',
+    ...nameArgs,
+  });
   // The chosen time on the phone's clock, when the trainer's differs.
-  const yourTime =
-    zoneDiffers && chosenTime
-      ? `That’s ${shortDate(new Date(chosenTime.starts_at))} at ${time24(new Date(chosenTime.starts_at))} your time.`
-      : null;
+  const yourAt = zoneDiffers && chosenTime ? new Date(chosenTime.starts_at) : null;
+  const yourTime = yourAt
+    ? t('client.booking.book.yourTime', {
+        at: yourAt,
+        year: yearOf(yourAt),
+      })
+    : null;
   const trainerChips = Object.fromEntries(
     bookable.map((b) => {
-      const t = page.trainers.find((x) => x.trainer_id === b.trainer_id);
-      return [b.trainer_id!, firstOf(b, t ? firstOf(t) : 'Trainer')];
+      const row = page.trainers.find((x) => x.trainer_id === b.trainer_id);
+      return [b.trainer_id!, firstOf(b, row ? firstOf(row) : t('client.trainers.unnamed'))];
     }),
   );
 
@@ -345,7 +389,7 @@ export default function Book() {
         <View style={styles.with}>
           <Avatar url={avatar} name={name} size={28} />
           <Text variant="callout" tone="secondary" numberOfLines={1} style={{ flex: 1 }}>
-            with {name}
+            {t('client.booking.book.with', { person: personOf(info.trainer_name || info.business_name || (linked ? name : '')), name })}
           </Text>
         </View>
 
@@ -365,7 +409,7 @@ export default function Book() {
 
         {lengths.length > 1 ? (
           <Chips
-            options={Object.fromEntries(lengths.map((n) => [String(n), `${n} min`]))}
+            options={Object.fromEntries(lengths.map((n) => [String(n), unitText(n, 'minute')]))}
             value={minutes ? String(minutes) : null}
             onChange={(n) => {
               if (!n) return;
@@ -378,15 +422,13 @@ export default function Book() {
 
         {zoneDiffers ? (
           <View testID="book-zone-notice">
-            <Notice>
-              Times are in {zoneCity(info.time_zone!)} time, where {first} trains.
-            </Notice>
+            <Notice>{t('client.booking.book.zone', { city: zoneCity(info.time_zone!), ...nameArgs })}</Notice>
           </View>
         ) : null}
 
         {timesFailed && !byDay ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retryTimes, loading: retrying }}>
-            Couldn’t load {first}’s open times.
+          <Notice tone="danger" action={{ label: t('client.booking.tryAgain'), onPress: retryTimes, loading: retrying }}>
+            {t('client.booking.book.timesFailed', nameArgs)}
           </Notice>
         ) : !byDay ? (
           showSkeleton ? (
@@ -405,13 +447,13 @@ export default function Book() {
             />
             {chosenDay ? (
               <View style={{ gap: Spacing.four }}>
-                {dayParts(dayTimes).map((part) => (
-                  <Section key={part.label} title={part.label}>
+                {dayParts(dayTimes).map((group) => (
+                  <Section key={group.part} title={t(DAY_PART_KEYS[group.part])}>
                     <TimeGrid
-                      times={part.times}
+                      times={group.times}
                       value={chosenTime?.starts_at ?? null}
-                      onChange={(t) => {
-                        setTime(t);
+                      onChange={(open) => {
+                        setTime(open);
                         setRefusal(null);
                       }}
                     />
@@ -419,34 +461,40 @@ export default function Book() {
                 ))}
               </View>
             ) : (
-              <EmptyState
-                compact
-                icon="calendar-clear-outline"
-                title={
-                  searchedWeeks === 1
-                    ? 'No open times in the next week'
-                    : `No open times in the next ${searchedWeeks} weeks`
-                }
-                message={`Try later days, or message ${first}.`}
-                action={
-                  chatId ? (
-                    <Button title={`Message ${first}`} variant="secondary" size="small" onPress={message} />
-                  ) : null
-                }
-                testID="book-no-times"
-              />
+              // A row with the button under it, not beside it, so the words keep the width and wrap.
+              <View testID="book-no-times" style={{ gap: Spacing.two }}>
+                <Group>
+                  <ListRow
+                    title={t('client.booking.book.noTimesTitle', { weeks: searchedWeeks })}
+                    titleLines={0}
+                    subtitle={t('client.booking.book.noTimes', nameArgs)}
+                    subtitleLines={0}
+                    leading={<IconTile icon="calendar-clear-outline" />}
+                    last
+                  />
+                </Group>
+                {chatId ? (
+                  <Button
+                    title={t('client.booking.book.message', nameArgs)}
+                    variant="secondary"
+                    size="small"
+                    onPress={message}
+                    style={{ alignSelf: 'flex-start' }}
+                  />
+                ) : null}
+              </View>
             )}
-            {timesFailed ? <ErrorText>Couldn’t load more open times. Check your connection.</ErrorText> : null}
+            {timesFailed ? <ErrorText>{t('client.booking.book.moreFailed')}</ErrorText> : null}
           </>
         )}
 
         <View style={{ gap: Spacing.two }}>
           <TextField
-            label={`Note for ${first}`}
+            label={t('client.booking.book.noteLabel', nameArgs)}
             optional
             value={note}
-            onChangeText={(t) => setNote(t.slice(0, NOTE_MAX))}
-            placeholder="Anything to know for this session"
+            onChangeText={(text) => setNote(text.slice(0, NOTE_MAX))}
+            placeholder={t('client.booking.book.notePlaceholder')}
             multiline
             maxLength={NOTE_MAX}
             testID="book-note"
@@ -454,7 +502,7 @@ export default function Book() {
           />
           {pack ? (
             <Text variant="footnote" tone="secondary" style={Tabular} testID="book-pack">
-              Uses your pack · {pack.sessions_left} left
+              {t('client.booking.book.pack', { remaining: pack.sessions_left })}
             </Text>
           ) : null}
         </View>
@@ -470,9 +518,7 @@ export default function Book() {
           title={
             chosenTime && chosenDay
               ? bookLabel(mode, chosenDay, chosenTime.local_time, first)
-              : mode === 'auto'
-                ? 'Pick a time'
-                : `Pick a time to ask ${first}`
+              : t('client.booking.book.pick', { mode, ...nameArgs })
           }
           onPress={book}
           loading={busy}
@@ -498,7 +544,7 @@ function Screen({ children }: { children: ReactNode }) {
 // The day strip and three rows of time chips, while the times load.
 function LoadingTimes() {
   return (
-    <View style={{ gap: Spacing.four }} accessible accessibilityLabel="Loading">
+    <View style={{ gap: Spacing.four }} accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading">
       <View style={styles.skeletonDays}>
         {Array.from({ length: 7 }, (_, i) => (
           <Skeleton key={i} width={46} height={52} radius={10} />
@@ -516,8 +562,9 @@ function LoadingTimes() {
   );
 }
 
-// The day's start times as chips that wrap, in the trainer's clock as the database answers them. The
-// chosen one is inverted (text-coloured), never orange.
+// The day's start times as chips that wrap, in the trainer's clock as the database answers them ('HH:MM'), shown in
+// the person's hour cycle ('7:00 am'); the test ids keep the 'HH:MM'. The chosen one is inverted (text-coloured),
+// never orange.
 function TimeGrid({
   times,
   value,
@@ -525,23 +572,24 @@ function TimeGrid({
 }: {
   times: OpenTime[];
   value: string | null;
-  onChange: (t: OpenTime) => void;
+  onChange: (open: OpenTime) => void;
 }) {
   return (
     <View style={styles.grid}>
-      {times.map((t) => {
-        const selected = t.starts_at === value;
+      {times.map((open) => {
+        const selected = open.starts_at === value;
+        const shown = time24(clockTime(open.local_time));
         return (
           <Pressable
-            key={t.starts_at}
+            key={open.starts_at}
             accessibilityRole="button"
             accessibilityState={{ selected }}
-            accessibilityLabel={t.local_time}
-            testID={`book-time-${t.local_time.replace(':', '-')}`}
+            accessibilityLabel={shown}
+            testID={`book-time-${open.local_time.replace(':', '-')}`}
             onPress={() => {
               if (selected) return;
               haptic.select();
-              onChange(t);
+              onChange(open);
             }}
             style={[styles.timeTarget, Platform.OS === 'web' && { cursor: 'pointer' }]}>
             {({ pressed }) => (
@@ -552,7 +600,7 @@ function TimeGrid({
                   selected && { backgroundColor: Colors.text },
                 ]}>
                 <Text variant="callout" style={[styles.timeText, selected && { color: Colors.background }]}>
-                  {t.local_time}
+                  {shown}
                 </Text>
               </View>
             )}

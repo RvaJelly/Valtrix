@@ -629,7 +629,7 @@ function WorkoutCard({
           <Text variant="title" numberOfLines={2}>
             {item.workout_name}
           </Text>
-          <Text variant="footnote" tone="secondary" numberOfLines={2}>
+          <Text variant="footnote" tone="secondary">
             {details}
           </Text>
         </View>
@@ -705,6 +705,7 @@ function WeekRow({
       compact
       title={item.workout_name}
       subtitle={until ? t('client.workouts.plan.week.until', { day: until }) : undefined}
+      subtitleLines={0}
       leading={leading}
       trailing={done ? <Ionicons name="checkmark-circle" size={22} color={Colors.success} /> : null}
       accessibilityLabel={t('client.workouts.plan.week.spoken', {
@@ -957,6 +958,7 @@ function Packs({ packs, many }: { packs: MyPack[]; many: boolean }) {
             key={p.id}
             title={t('client.workouts.plan.pack.title', pack)}
             titleTone={p.ended ? 'secondary' : undefined}
+            titleLines={0}
             titleStyle={Tabular}
             leading={<IconTile icon="albums-outline" />}
             subtitle={

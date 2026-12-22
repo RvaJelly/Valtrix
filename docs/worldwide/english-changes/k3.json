@@ -6220,6 +6220,15 @@
   },
   {
     "app": "client",
+    "screen": "booking-trainer-sent",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "360, 390 px: The reel tile on a trainer's page shows its caption on up to four lines (trainers/[id].tsx), so “Three moves for stronger knees” shows whole where the base cut it to two lines (e2e/known.json's trainer@360 and trainer@390 clipping). The words are the same.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
     "screen": "booking-trainer-withdraw-ask",
     "key": "",
     "before": "",

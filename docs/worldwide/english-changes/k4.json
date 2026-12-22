@@ -4732,5 +4732,14 @@
     "after": "No calories are listed for this one yet.",
     "why": "lib/nutrition.ts threw its own English for a food with no calories; it throws X5’s sentence for the same case from the shared food sheet’s catalogue now (the K4 bullet: words from a catalogue, in the person’s language). The food sheet offers no Add for such a food, so no screen shows it.",
     "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-chart",
+    "key": "",
+    "before": "",
+    "after": "",
+    "why": "X5's state shows K4's Progress page: “Checked in for the week of 9 Nov” is one message with the week as a date argument now (client.progress.checkIn.done), and at 1280 px the browser places the date a fraction of a pixel differently (11 pixels around “9 Nov”). No word changes.",
+    "kind": "pixels"
   }
 ]

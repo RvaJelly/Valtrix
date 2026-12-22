@@ -509,7 +509,7 @@
     "fit": "body"
   },
   "custom.badBarcode": {
-    "text": "Barcodes have {min, number} to {max, number} numbers. Check it, or leave it empty.",
+    "text": "{max, plural, one {Barcodes have {min, number} to # number. Check it, or leave it empty.} other {Barcodes have {min, number} to # numbers. Check it, or leave it empty.}}",
     "note": "Under the barcode field on “Enter it yourself” when the barcode typed is too short or too long: a barcode has {min} (6) to {max} (14) digits.",
     "fit": "body"
   },

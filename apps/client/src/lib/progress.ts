@@ -470,6 +470,15 @@ export function replyWho(name: string): 'named' | 'trainer' {
   return whoIs(name) === 'named' ? 'named' : 'trainer';
 }
 
+// A trainer's first name, for the words about who sees what (health.tsx, progress/check-in.tsx), or null for a
+// trainer with no name: decided on the server's fields (the server's stand-in "Your trainer" in trainer_name, or
+// nothing), never on trainerTitle()'s display words, which are translated.
+export function trainerFirstName(trainer: { trainer_name: string | null; business_name: string | null }): string | null {
+  const name = trainer.trainer_name?.trim() || trainer.business_name?.trim() || '';
+  if (whoIs(name) !== 'named') return null;
+  return name.split(' ')[0] || name;
+}
+
 // One check-in a week: sending it again changes it.
 export async function saveCheckIn(input: CheckInInput): Promise<void> {
   const { error } = await supabase.from('check_ins').upsert(input, { onConflict: 'user_id,week_start' });

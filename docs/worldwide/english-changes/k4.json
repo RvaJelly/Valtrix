@@ -103,8 +103,17 @@
     "screen": "",
     "key": "client.food.custom.badBarcode",
     "before": "'Barcodes have 6 to 14 numbers. Check it, or leave it empty.'",
-    "after": "Barcodes have {min, number} to {max, number} numbers. Check it, or leave it empty.",
-    "why": "The same English as before. The limits are number arguments now ({min} and {max}), so a translation writes them in its own digits.",
+    "after": "{max, plural, one {Barcodes have {min, number} to # number. Check it, or leave it empty.} other {Barcodes have {min, number} to # numbers. Check it, or leave it empty.}}",
+    "why": "The same English as before. The limits are number arguments now ({min} and {max}), so a translation writes them in its own digits, and the count of numbers is a plural on {max}, so a language whose noun follows the number can inflect it (DESIGN 10.2). The app passes 6 and 14, so English always reads the other branch.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.progress.photos.full",
+    "before": "`You have ${formatNumber(MAX_PHOTO_FILES)} progress photos, the most there’s room for. Delete some old ones to add more.`",
+    "after": "{max, plural, one {You have # progress photo, the most there’s room for. Delete some old ones to add more.} other {You have # progress photos, the most there’s room for. Delete some old ones to add more.}}",
+    "why": "The same English as before. The limit is a plural on {max} now, so a language whose noun follows the number can inflect it (DESIGN 10.2); the one branch is new text that English never shows, because the app passes MAX_PHOTO_FILES (1000).",
     "kind": "assembled"
   },
   {

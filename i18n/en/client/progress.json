@@ -688,7 +688,7 @@
     "fit": "body"
   },
   "photos.full": {
-    "text": "You have {max, number} progress photos, the most there’s room for. Delete some old ones to add more.",
+    "text": "{max, plural, one {You have # progress photo, the most there’s room for. Delete some old ones to add more.} other {You have # progress photos, the most there’s room for. Delete some old ones to add more.}}",
     "note": "An error on the progress photos screen when the person has {max} photos, the most that can be kept.",
     "fit": "body"
   },

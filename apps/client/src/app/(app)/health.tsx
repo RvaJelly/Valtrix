@@ -28,8 +28,8 @@ import { haptic } from '@/lib/haptics';
 import { allAnswered, type HealthForm, type HealthQuestion } from '@/lib/health';
 import { useLeaveGuard } from '@/lib/leave-guard';
 import { loadMyForm, loadQuestions, removeMyForm, saveMyForm } from '@/lib/my-health';
-import { whoIs } from '@/lib/stand-ins';
-import { loadTrainers, trainerTitle } from '@/lib/trainers';
+import { trainerFirstName } from '@/lib/progress';
+import { loadTrainers } from '@/lib/trainers';
 
 const DETAILS_MAX = 1000;
 const NAME_MAX = 120;
@@ -78,13 +78,6 @@ function audienceOf(trainers: (string | null)[]): Audience {
   return { who, name: who === 'named' ? (trainers[0] ?? '') : '' };
 }
 
-// A trainer's first name, or null for a trainer with none (trainerTitle's stand-in).
-function firstName(trainer: { trainer_name: string | null; business_name: string | null }): string | null {
-  const title = trainerTitle(trainer);
-  if (whoIs(title) !== 'named') return null;
-  return title.split(' ')[0] || title;
-}
-
 function sameDraft(a: Draft, b: Draft) {
   const keys = new Set([...Object.keys(a.answers), ...Object.keys(b.answers)]);
   return (
@@ -117,7 +110,7 @@ export default function Health() {
     () =>
       Promise.all([loadQuestions(), loadMyForm(), loadTrainers().catch(() => null)]).then(
         ([questions, form, linked]) => {
-          if (linked) setTrainers(linked.map(firstName));
+          if (linked) setTrainers(linked.map(trainerFirstName));
           if (questions === null || form === undefined) return setPage({ kind: 'missing' });
           setPage({ kind: 'ready', questions, form });
           setDraft(draftOf(form));

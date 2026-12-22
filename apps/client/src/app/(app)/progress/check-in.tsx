@@ -21,6 +21,7 @@ import {
   replyWho,
   saveBodyWeight,
   saveCheckIn,
+  trainerFirstName,
   type BodyWeight,
   type CheckIn,
   type CheckInQuestion,
@@ -28,8 +29,7 @@ import {
 import { serial } from '@/lib/serial';
 import { dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';
-import { whoIs } from '@/lib/stand-ins';
-import { loadTrainers, trainerTitle } from '@/lib/trainers';
+import { loadTrainers } from '@/lib/trainers';
 import { formatWeight, fromKg, parseNumber, toKg, weightInput, type WeightUnit } from '@/lib/units';
 
 const MAX_TEXT = 1000;
@@ -39,10 +39,7 @@ const MAX_TEXT = 1000;
 // saying there's no trainer.
 async function trainerNames(): Promise<(string | null)[]> {
   const list = await loadTrainers();
-  return list.map((trainer) => {
-    const title = trainerTitle(trainer);
-    return whoIs(title) === 'named' ? title.split(' ')[0] || title : null;
-  });
+  return list.map(trainerFirstName);
 }
 
 // Who sees the check-in, for the words under the form: no trainer, one by name, one with no name, or several.

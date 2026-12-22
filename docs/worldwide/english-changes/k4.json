@@ -4714,5 +4714,23 @@
     "after": "⁨Greek yoghurt⁩, 175 g, 166 kcal",
     "why": "In place of m1a.json’s entry for this row (PLAN M1a, the conductor removes those): a food row of the diary is one message now in C3’s shape (K4), the food’s name and the brand arguments isolated with FSI and PDI as M1a’s isolate() did (DESIGN 1.7). The same letters and pixels as M1a’s.",
     "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.removeFailed",
+    "before": "Could not remove it. Try again.",
+    "after": "Could not remove that. Try again.",
+    "why": "lib/nutrition.ts threw its own English when the database refused a removal; it throws the database’s error now (the K4 bullet: codes, not words), and the shared food sheet shows its own fallback through plainError() (shared.food.sheet.removeFailed), in the person’s language.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.sheet.noCalories",
+    "before": "This food has no calories to add.",
+    "after": "No calories are listed for this one yet.",
+    "why": "lib/nutrition.ts threw its own English for a food with no calories; it throws X5’s sentence for the same case from the shared food sheet’s catalogue now (the K4 bullet: words from a catalogue, in the person’s language). The food sheet offers no Add for such a food, so no screen shows it.",
+    "kind": "change"
   }
 ]

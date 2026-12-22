@@ -1,0 +1,461 @@
+{
+  "tryAgain": {
+    "text": "Try again",
+    "note": "A button beside a message that something on the Habits, Progress, check-in or photos screens couldn’t be loaded or done: tries it again.",
+    "fit": "button"
+  },
+  "habits.loadFailed": {
+    "text": "Couldn’t load your habits. Check your connection and try again.",
+    "note": "A notice at the top of the Habits screen (water, steps and sleep) when the person’s days or targets couldn’t be loaded.",
+    "fit": "body"
+  },
+  "habits.water": {
+    "text": "Water",
+    "note": "The title of the Habits card for the water the person drank, and of its bar chart under “Last 7 days”.",
+    "fit": "header"
+  },
+  "habits.steps": {
+    "text": "Steps",
+    "note": "The title of the Habits card for the steps the person walked, of its bar chart under “Last 7 days”, and the label of the field where they type a day’s steps.",
+    "fit": "header"
+  },
+  "habits.sleep": {
+    "text": "Sleep",
+    "note": "The title of the Habits card for last night’s sleep, and of its bar chart under “Last 7 days”.",
+    "fit": "header"
+  },
+  "habits.lastNight": {
+    "text": "Last night",
+    "note": "Under the title of the Sleep card on the Habits screen: the card shows the sleep of the night before the chosen day.",
+    "fit": "row"
+  },
+  "habits.waterValue": {
+    "text": "{amount, number}<goal> / {target, number} {unit, select, oz {oz} other {ml}}</goal>",
+    "args": {
+      "unit": {
+        "code": [
+          "ml",
+          "oz"
+        ]
+      }
+    },
+    "note": "The big figure on the Water card of the Habits screen (“750 / 2 500 ml”): {amount} is what the person drank that day, then, in smaller type (the <goal> part), their daily target, in millilitres or fluid ounces ({unit}).",
+    "fit": "header"
+  },
+  "habits.waterLabel": {
+    "text": "Water, {amount, number} of {target, number} {unit, select, oz {oz} other {ml}}",
+    "args": {
+      "unit": {
+        "code": [
+          "ml",
+          "oz"
+        ]
+      }
+    },
+    "note": "What screen readers say for the Water card of the Habits screen: {amount} is what the person drank that day and {target} their daily target, in millilitres or fluid ounces ({unit}).",
+    "fit": "row"
+  },
+  "habits.waterChange": {
+    "text": "{change} {unit, select, oz {oz} other {ml}}",
+    "args": {
+      "change": "text",
+      "unit": {
+        "code": [
+          "ml",
+          "oz"
+        ]
+      }
+    },
+    "note": "A small button on the Water card of the Habits screen that adds a glass of water to the day, or takes one off (“+250 ml”, “−250 ml”): {change} is the amount with its plus or minus sign, in millilitres or fluid ounces ({unit}).",
+    "fit": "button"
+  },
+  "habits.waterChangeSpoken": {
+    "text": "{action, select, takeOff {Take off {amount, number} {unit, select, oz {oz} other {ml}} of water} other {Add {amount, number} {unit, select, oz {oz} other {ml}} of water}}",
+    "args": {
+      "action": {
+        "code": [
+          "add",
+          "takeOff"
+        ]
+      },
+      "unit": {
+        "code": [
+          "ml",
+          "oz"
+        ]
+      }
+    },
+    "note": "What screen readers say for the small buttons on the Water card of the Habits screen (“+250 ml”, “−250 ml”): each adds that much water to the day, or takes it off ({action} is takeOff).",
+    "fit": "row"
+  },
+  "habits.stepsValue": {
+    "text": "{steps, number}<goal> / {target, number}</goal>",
+    "note": "The big figure on the Steps card of the Habits screen (“6 200 / 8 000”): the steps that day, then, in smaller type (the <goal> part), the person’s daily target.",
+    "fit": "header"
+  },
+  "habits.stepsLabel": {
+    "text": "Steps, {steps, number} of {target, number}",
+    "note": "What screen readers say for the Steps card of the Habits screen when the person types their steps: {steps} that day of a daily target of {target}.",
+    "fit": "row"
+  },
+  "habits.addSteps": {
+    "text": "{steps, plural, one {Add # step} other {Add # steps}}",
+    "note": "What screen readers say for the small button on the Steps card of the Habits screen that adds {steps} steps (1 000) to the day; the button shows “+1 000”.",
+    "fit": "row"
+  },
+  "habits.setSteps": {
+    "text": "Set steps",
+    "note": "A button on the Steps card of the Habits screen, and the title of the sheet it opens, where the person types the day’s steps.",
+    "fit": "button"
+  },
+  "habits.sleepValue": {
+    "text": "{sleep}<goal> / {target}</goal>",
+    "args": {
+      "sleep": "text",
+      "target": "text"
+    },
+    "note": "The big figure on the Sleep card of the Habits screen (“7 h 30 min / 8 h”): last night’s sleep ({sleep}, or “Not logged”), then, in smaller type (the <goal> part), the person’s target for a night. Both come written already.",
+    "fit": "header"
+  },
+  "habits.sleepLabel": {
+    "text": "{logged, select, no {Sleep last night, not logged} other {Sleep last night, {hours, plural, =0 {{minutes, plural, one {# minute} other {# minutes}}} one {# hour{minutes, plural, =0 {} one { # minute} other { # minutes}}} other {# hours{minutes, plural, =0 {} one { # minute} other { # minutes}}}}}}",
+    "args": {
+      "logged": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "note": "What screen readers say for the Sleep card of the Habits screen: last night’s sleep, read out in {hours} hours and {minutes} minutes (“7 hours 30 minutes”); a part that is 0 is left out, unless both are. When the person hasn’t logged it, {logged} is no.",
+    "fit": "row"
+  },
+  "habits.setSleep": {
+    "text": "Set sleep",
+    "note": "A button on the Sleep card of the Habits screen: opens a sheet where the person sets last night’s sleep.",
+    "fit": "button"
+  },
+  "habits.sleepTitle": {
+    "text": "Sleep last night",
+    "note": "The title of the sheet where the person sets how long they slept last night, opened from the Habits screen.",
+    "fit": "header"
+  },
+  "habits.lastWeek": {
+    "text": "Last 7 days",
+    "note": "A heading on the Habits screen over three small bar charts of water, steps and sleep, one bar a day for the 7 days up to the chosen day.",
+    "fit": "header"
+  },
+  "habits.average": {
+    "text": "Avg {amount}",
+    "args": {
+      "amount": "text"
+    },
+    "note": "Beside the title of a bar chart under “Last 7 days” on the Habits screen: the average of the days with something logged (“Avg 2.1 L”, “Avg 7 h 30 min”); {amount} comes written already. Keep it short.",
+    "fit": "chip"
+  },
+  "habits.nothingLogged": {
+    "text": "Nothing logged",
+    "note": "Beside the title of a bar chart under “Last 7 days” on the Habits screen when nothing was logged in those 7 days.",
+    "fit": "chip"
+  },
+  "habits.weekNone": {
+    "text": "{habit, select, water {Water} steps {Steps} other {Sleep}}, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, nothing logged",
+    "args": {
+      "habit": {
+        "code": [
+          "water",
+          "steps",
+          "sleep"
+        ]
+      }
+    },
+    "note": "What screen readers say for a bar chart under “Last 7 days” on the Habits screen ({habit}: water, steps or sleep) when nothing was logged: the person reached their target on {met} of the {days} days.",
+    "fit": "row"
+  },
+  "habits.weekWater": {
+    "text": "Water, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, average {unit, select, oz {{amount, plural, one {# ounce} other {# ounces}}} ml {{amount, plural, one {# millilitre} other {# millilitres}}} other {{amount, plural, one {# litre} other {# litres}}}}",
+    "args": {
+      "unit": {
+        "code": [
+          "oz",
+          "ml",
+          "l"
+        ]
+      }
+    },
+    "note": "What screen readers say for the water bar chart under “Last 7 days” on the Habits screen: the person reached their target on {met} of the {days} days, and drank {amount} on average, in fluid ounces, millilitres or litres ({unit}).",
+    "fit": "row"
+  },
+  "habits.weekSteps": {
+    "text": "Steps, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, average {steps, plural, one {# step} other {# steps}}",
+    "note": "What screen readers say for the steps bar chart under “Last 7 days” on the Habits screen: the person reached their target on {met} of the {days} days, and walked {steps} steps on average.",
+    "fit": "row"
+  },
+  "habits.weekSleep": {
+    "text": "Sleep, last 7 days: on target {met, number} of {days, plural, one {# day} other {# days}}, average {hours, plural, =0 {{minutes, plural, one {# minute} other {# minutes}}} one {# hour{minutes, plural, =0 {} one { # minute} other { # minutes}}} other {# hours{minutes, plural, =0 {} one { # minute} other { # minutes}}}}",
+    "note": "What screen readers say for the sleep bar chart under “Last 7 days” on the Habits screen: the person reached their target on {met} of the {days} days, and slept {hours} hours and {minutes} minutes on average (a part that is 0 is left out, unless both are).",
+    "fit": "row"
+  },
+  "habits.targets": {
+    "text": "Targets",
+    "note": "A button at the bottom of the Habits screen, and the title of the sheet it opens, where the person sets their daily targets for water, steps and sleep.",
+    "fit": "button"
+  },
+  "habits.sleepChip": {
+    "text": "{part, select, none {{hours, number} h} other {{hours, number} h {minutes, number}}}",
+    "args": {
+      "part": {
+        "code": [
+          "none",
+          "some"
+        ]
+      }
+    },
+    "note": "A chip in the sheet where the person sets last night’s sleep: a night of {hours} hours and {minutes} minutes (“6 h”, “6 h 30”); with no minutes ({part} is none), the hours alone. Use the language’s short form for hours. Keep it short.",
+    "fit": "chip"
+  },
+  "habits.hours": {
+    "text": "Hours",
+    "note": "The label of the field for the hours of last night’s sleep, in the sheet where the person sets it.",
+    "fit": "chip"
+  },
+  "habits.minutes": {
+    "text": "Minutes",
+    "note": "The label of the field for the minutes of last night’s sleep, beside the hours, in the sheet where the person sets it.",
+    "fit": "chip"
+  },
+  "habits.save": {
+    "text": "Save",
+    "note": "The button that saves the steps, the sleep or the targets the person typed in a sheet of the Habits screen.",
+    "fit": "button"
+  },
+  "habits.stepsRange": {
+    "text": "Enter steps between {min, number}–{max, number}.",
+    "note": "An error under the steps field of the Habits screen when the steps typed aren’t a number from {min} to {max}.",
+    "fit": "body"
+  },
+  "habits.sleepRange": {
+    "text": "Enter hours ({low, number}–{hours, number}) and minutes ({low, number}–{minutes, number}).",
+    "note": "An error in the sheet where the person sets last night’s sleep, when the hours typed aren’t from {low} to {hours}, or the minutes from {low} to {minutes}.",
+    "fit": "body"
+  },
+  "habits.waterTarget": {
+    "text": "Water a day ({unit, select, oz {oz} other {ml}})",
+    "args": {
+      "unit": {
+        "code": [
+          "ml",
+          "oz"
+        ]
+      }
+    },
+    "note": "The label of the field for the person’s daily water target on the Habits screen’s Targets sheet, in millilitres or fluid ounces ({unit}).",
+    "fit": "row"
+  },
+  "habits.stepsTarget": {
+    "text": "Steps a day",
+    "note": "The label of the field for the person’s daily steps target on the Habits screen’s Targets sheet.",
+    "fit": "row"
+  },
+  "habits.sleepTarget": {
+    "text": "Sleep a night (hours)",
+    "note": "The label of the field for the hours of sleep the person aims for each night, on the Habits screen’s Targets sheet.",
+    "fit": "row"
+  },
+  "habits.waterTargetRange": {
+    "text": "Water: {min, number}–{max, number}\u00a0{unit, select, oz {oz} other {ml}}",
+    "args": {
+      "unit": {
+        "code": [
+          "ml",
+          "oz"
+        ]
+      }
+    },
+    "note": "An error on the Habits screen’s Targets sheet when the daily water target typed isn’t from {min} to {max} millilitres or fluid ounces ({unit}).",
+    "fit": "body"
+  },
+  "habits.stepsTargetRange": {
+    "text": "Steps: {min, number}–{max, number}",
+    "note": "An error on the Habits screen’s Targets sheet when the daily steps target typed isn’t from {min} to {max}.",
+    "fit": "body"
+  },
+  "habits.sleepTargetRange": {
+    "text": "Sleep: {min, number}–{max, number}\u00a0h",
+    "note": "An error on the Habits screen’s Targets sheet when the hours of sleep typed aren’t from {min} to {max}. Use the language’s short form for hours.",
+    "fit": "body"
+  },
+  "health.loadFailed": {
+    "text": "Couldn’t load your health form.",
+    "note": "A notice on the health form screen when the form or its questions couldn’t be loaded; a Try again button sits beside it.",
+    "fit": "body"
+  },
+  "health.missingTitle": {
+    "text": "This isn’t available yet.",
+    "note": "The title of the health form screen when the database doesn’t have the health form yet (an older server).",
+    "fit": "header"
+  },
+  "health.missingBody": {
+    "text": "The health form arrives with the next update of Voltrix.",
+    "note": "Under “This isn’t available yet.” on the health form screen, when the database doesn’t have the health form yet. Voltrix is the app’s name.",
+    "fit": "body"
+  },
+  "health.size": {
+    "text": "{count, plural, one {# question} other {# questions}} · about {minutes, plural, one {# minute} other {# minutes}}",
+    "note": "At the top of the health form: how many questions it has ({count}) and about how long it takes to fill in ({minutes} minutes).",
+    "fit": "row"
+  },
+  "health.intro": {
+    "text": "Your answers go to the trainers you train with in Voltrix, so they can plan safely. Only they see them, and only while they train you. You can change or remove them any time.",
+    "note": "At the top of the health form: who sees the person’s answers about their health, and for how long. Voltrix is the app’s name.",
+    "fit": "body"
+  },
+  "health.signed": {
+    "text": "Signed by {name} on {date, date, dayMonth}",
+    "args": {
+      "name": "name"
+    },
+    "note": "At the top of the health form once the person has signed it: the name they typed as their signature, and the day they signed.",
+    "fit": "row"
+  },
+  "health.inEnglish": {
+    "text": "These questions are shown in English until a native speaker has checked the translation.",
+    "note": "Above the questions of the health form while they show in English: health questions are shown in a language only once a native speaker has checked them, and the person signs what they read.",
+    "fit": "body"
+  },
+  "health.question": {
+    "text": "Question {number, number}",
+    "note": "What screen readers say for the No and Yes choice under each question of the health form: the question’s number. While the questions show in English this is in English too.",
+    "fit": "row"
+  },
+  "health.no": {
+    "text": "No",
+    "note": "One of the two answers to a question of the health form (“Do you have a heart condition?”). While the questions show in English this is in English too.",
+    "fit": "chip"
+  },
+  "health.yes": {
+    "text": "Yes",
+    "note": "One of the two answers to a question of the health form (“Do you have a heart condition?”). While the questions show in English this is in English too.",
+    "fit": "chip"
+  },
+  "health.answeredYes": {
+    "text": "{who, select, named {You answered yes. Check with your doctor before you start training hard, and tell {name} what they said.} other {You answered yes. Check with your doctor before you start training hard, and tell your trainer what they said.}}",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "trainer",
+          "many",
+          "none"
+        ]
+      },
+      "name": "name"
+    },
+    "note": "A warning on the health form when the person answered yes to a question about their health: they should see their doctor first and tell their trainer (by first name, {name}, when they have one trainer with a name) what the doctor said.",
+    "fit": "body"
+  },
+  "health.details": {
+    "text": "Anything else your trainer should know",
+    "note": "The label of a field of the health form, for anything else about the person’s health their trainer should know.",
+    "fit": "row"
+  },
+  "health.detailsPlaceholder": {
+    "text": "Injuries, operations, medicine",
+    "note": "The example inside the empty field “Anything else your trainer should know” of the health form.",
+    "fit": "row"
+  },
+  "health.emergency": {
+    "text": "Emergency contact (optional)",
+    "note": "A heading on the health form over the name and phone number of someone to call in an emergency, which the person may leave empty.",
+    "fit": "header"
+  },
+  "health.emergencyName": {
+    "text": "Name",
+    "note": "The label of the field for the name of the person’s emergency contact, on the health form.",
+    "fit": "chip"
+  },
+  "health.emergencyPhone": {
+    "text": "Phone",
+    "note": "The label of the field for the phone number of the person’s emergency contact, on the health form.",
+    "fit": "chip"
+  },
+  "health.sign": {
+    "text": "Type your full name to sign",
+    "note": "The label of the field where the person types their full name as their signature of the health form.",
+    "fit": "row"
+  },
+  "health.notAdvice": {
+    "text": "This isn’t medical advice. Answer as truly as you can.",
+    "note": "Under the signature field of the health form.",
+    "fit": "body"
+  },
+  "health.remove": {
+    "text": "{busy, select, yes {Removing…} other {Remove my answers}}",
+    "args": {
+      "busy": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "note": "A red text button at the bottom of a signed health form that removes it; while it is being removed ({busy} is yes) it says so.",
+    "fit": "button"
+  },
+  "health.save": {
+    "text": "Save and sign",
+    "note": "The button at the bottom of the health form that saves the answers and signs them with the name the person typed.",
+    "fit": "button"
+  },
+  "health.saved": {
+    "text": "Saved. Your trainers can see it.",
+    "note": "A short message after the person saved and signed their health form, when they have more than one trainer.",
+    "fit": "body"
+  },
+  "health.savedFor": {
+    "text": "{who, select, named {Saved. {name} can see it.} trainer {Saved. Your trainer can see it.} other {Saved.}}",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "trainer",
+          "many",
+          "none"
+        ]
+      },
+      "name": "name"
+    },
+    "note": "A short message after the person saved and signed their health form: their one trainer (by first name, {name}, when the trainer has one) can see it; with no trainer yet ({who} is none), just “Saved.”.",
+    "fit": "body"
+  },
+  "health.saveFailed": {
+    "text": "Couldn’t save. Check your connection and try again.",
+    "note": "An error at the bottom of the health form when saving it failed.",
+    "fit": "body"
+  },
+  "health.removeTitle": {
+    "text": "Remove your health form?",
+    "note": "The title of the question asked before the person removes their signed health form.",
+    "fit": "header"
+  },
+  "health.removeBody": {
+    "text": "Your trainers won’t see it any more. You can fill it in again any time.",
+    "note": "Under “Remove your health form?”, before the person removes their signed health form.",
+    "fit": "body"
+  },
+  "health.removeAction": {
+    "text": "Remove",
+    "note": "The button that removes the person’s health form, in the question asked first (“Remove your health form?”).",
+    "fit": "button"
+  },
+  "health.removed": {
+    "text": "Removed.",
+    "note": "A short message after the person removed their health form.",
+    "fit": "body"
+  },
+  "health.removeFailed": {
+    "text": "Couldn’t remove it. Check your connection and try again.",
+    "note": "An error at the bottom of the health form when removing it failed.",
+    "fit": "body"
+  }
+}

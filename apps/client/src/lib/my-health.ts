@@ -1,3 +1,4 @@
+import { healthLocale } from '@/lib/content';
 import type { HealthForm, HealthQuestion } from '@/lib/health';
 import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
@@ -25,8 +26,9 @@ export async function loadMyForm(): Promise<HealthForm | null | undefined> {
   return answer.data ?? null;
 }
 
-// Saves (and signs again) the form. A refusal comes as the database's sentence ("Answer every question
-// with yes or no.", "Type your full name to sign.").
+// Saves (and signs again) the form, with the language its questions were shown in (save_health_form_v2's p_locale,
+// healthLocale()); an older database without save_health_form_v2 (PostgREST's PGRST202) saves it with
+// save_health_form, as before. A refusal comes as the database's error, which plainError words.
 export async function saveMyForm(input: {
   answers: Record<string, boolean>;
   details: string;
@@ -34,13 +36,16 @@ export async function saveMyForm(input: {
   emergencyPhone: string;
   signedName: string;
 }): Promise<HealthForm> {
-  const { data, error } = await supabase.rpc('save_health_form', {
+  const args = {
     p_answers: input.answers,
     p_details: input.details,
     p_emergency_name: input.emergencyName,
     p_emergency_phone: input.emergencyPhone,
     p_signed_name: input.signedName,
-  });
+  };
+  const answer = await callRpc<HealthForm>('save_health_form_v2', { ...args, p_locale: healthLocale() });
+  if (!answer.missing) return answer.data;
+  const { data, error } = await supabase.rpc('save_health_form', args);
   if (error) throw error;
   return data as HealthForm;
 }

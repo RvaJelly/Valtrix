@@ -86,7 +86,17 @@ export const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 
 // The muscle groups and equipment of exercises, as the database stores them (codes of the messages
 // client.workouts.workout.kind and client.workouts.muscle.*, client.workouts.equipment.*).
-export const MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'arms', 'legs', 'glutes', 'core', 'full_body', 'cardio'] as const;
+export const MUSCLE_GROUPS = [
+  'chest',
+  'back',
+  'shoulders',
+  'arms',
+  'legs',
+  'glutes',
+  'core',
+  'full_body',
+  'cardio',
+] as const;
 export const EQUIPMENT = ['none', 'barbell', 'dumbbell', 'kettlebell', 'machine', 'cable', 'band', 'other'] as const;
 export type MuscleGroup = (typeof MUSCLE_GROUPS)[number];
 export type Equipment = (typeof EQUIPMENT)[number];

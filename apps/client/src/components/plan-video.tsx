@@ -36,7 +36,10 @@ export function PlanVideo({ path, kind, title }: { path: string; kind: 'workout'
       if (result === 'denied') setMessage({ key: 'client.workouts.video.denied', ok: false });
       else {
         haptic.success();
-        setMessage({ key: WEB ? 'client.workouts.video.savedDownloads' : 'client.workouts.video.savedPhone', ok: true });
+        setMessage({
+          key: WEB ? 'client.workouts.video.savedDownloads' : 'client.workouts.video.savedPhone',
+          ok: true,
+        });
       }
     } catch {
       setMessage({ key: 'client.workouts.video.saveFailed', ok: false });

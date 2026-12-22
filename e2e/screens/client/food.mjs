@@ -1,6 +1,6 @@
 // Food, the health form and progress in Voltrix (PLAN K4), beside routes.mjs's `nutrition*`, `health` and `progress*`:
 // the food diary with its plans, other days, the add sheet, an entry opened, its failures; Search with recent and own
-// foods, products found, nothing found, a product with no name; the barcode page; Enter it yourself with each of its
+// foods, products found, nothing found; the barcode page, with a product that has no name; Enter it yourself with each of its
 // checks; the health form signed, with a yes, its failures and its question; Progress full, empty, in pounds and inches,
 // with its sheets, checks and question; the weekly check-in for one trainer, two and none, sent and updated; the
 // progress photos with a page of older ones, the viewer, the sheet and their failures. The habits states are
@@ -24,13 +24,13 @@ import {
   photoLinksFail,
   poundsAndInches,
   press,
-  pressButtonWith,
   pressText,
   refused,
   run,
   sheet,
   sheetButton,
   typeBarcode,
+  UNNAMED,
 } from '../../fixtures/client-food.mjs';
 
 const fixtures = ['client-food'];
@@ -189,16 +189,7 @@ export default [
       await page.keyboard.press('Enter');
     },
   }),
-  // A product with no name and no nutrition opened: Enter it yourself, with its brand and an empty name.
-  search('?meal=lunch', {
-    name: 'food-search-unnamed',
-    act: async (page) => {
-      await foodFacts(page, { hits: FOUND, product: FOUND[2] });
-      await fillNth(page, 0, 'oats');
-      await page.keyboard.press('Enter');
-      await pressButtonWith(page, 'Bokomo');
-    },
-  }),
+
   // One of your foods opened to add it.
   search('?meal=lunch', { name: 'food-search-add', act: (page) => pressText(page, 'Protein bar') }),
   // Recent foods: none yet, and failed.
@@ -222,6 +213,15 @@ export default [
     act: async (page) => {
       await foodFacts(page, { product: NO_CALORIES });
       await typeBarcode(page, foodIds.noCaloriesBarcode);
+    },
+  }),
+  // A product Open Food Facts knows with no name and no calories: Enter it yourself, with its brand and the name left
+  // for the person to type (a build from before K4 filled in the English "Unnamed product").
+  scan({
+    name: 'food-scan-unnamed',
+    act: async (page) => {
+      await foodFacts(page, { product: UNNAMED });
+      await typeBarcode(page, UNNAMED.code);
     },
   }),
   scan({

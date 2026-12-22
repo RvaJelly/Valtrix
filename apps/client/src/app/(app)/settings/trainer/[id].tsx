@@ -148,6 +148,7 @@ export default function TrainerSettings() {
         {!archived ? (
           <ListRow
             title={t('client.trainers.settings.message', { name: first })}
+            titleLines={0}
             leading={<IconTile icon="chatbubble-outline" />}
             onPress={() =>
               router.push({
@@ -196,6 +197,7 @@ export default function TrainerSettings() {
         <Group>
           <ListRow
             title={leaving ? t('client.trainers.settings.leaving') : t('client.trainers.settings.leave', { name: first })}
+            titleLines={0}
             titleTone="danger"
             leading={<IconTile icon="exit-outline" color={Colors.danger} />}
             chevron={false}

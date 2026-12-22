@@ -5,7 +5,7 @@ import { AppState, Platform, Pressable, RefreshControl, ScrollView, View } from 
 import { Avatar } from '@/components/avatar';
 import { Chips } from '@/components/chips';
 import { PickerSheet, type PickerOption } from '@/components/picker-sheet';
-import { Button, Card, EmptyState, Notice, SearchField, Skeleton, StatusPill, Text } from '@/components/ui';
+import { Button, Card, EmptyState, Group, IconTile, ListRow, Notice, SearchField, Skeleton, StatusPill, Text } from '@/components/ui';
 import { TrainerFootnote, useIsVerified, VerifiedMark } from '@/components/verified-badge';
 import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
 import { collator, type TextTables } from '@/i18n/generated/core/index';
@@ -317,26 +317,41 @@ export default function Trainers() {
           ))}
         </View>
       ) : null}
-      {trainers && shown.length === 0 ? (
+      {trainers && shown.length === 0 && trainers.length ? (
+        // As EmptyState's compact row, with the message on as many lines as it needs (no "…" in longer languages).
+        <Group>
+          <ListRow
+            title={t('client.trainers.list.emptyTitle', { list: 'noMatch' })}
+            titleLines={0}
+            subtitle={
+              <Text variant="footnote" tone="secondary">
+                {t('client.trainers.list.empty', { list: 'noMatch' })}
+              </Text>
+            }
+            leading={<IconTile icon="people-outline" />}
+            trailing={
+              filtered ? (
+                <Button
+                  title={t('client.trainers.list.clear')}
+                  variant="ghost"
+                  size="medium"
+                  onPress={() => {
+                    setSearch('');
+                    setSpecialty(null);
+                    setTown('');
+                  }}
+                />
+              ) : undefined
+            }
+            last
+          />
+        </Group>
+      ) : null}
+      {trainers && trainers.length === 0 ? (
         <EmptyState
-          compact={!!trainers.length}
           icon="people-outline"
-          title={t('client.trainers.list.emptyTitle', { list: trainers.length ? 'noMatch' : 'none' })}
-          message={t('client.trainers.list.empty', { list: trainers.length ? 'noMatch' : 'none' })}
-          action={
-            trainers.length && filtered ? (
-              <Button
-                title={t('client.trainers.list.clear')}
-                variant="ghost"
-                size="medium"
-                onPress={() => {
-                  setSearch('');
-                  setSpecialty(null);
-                  setTown('');
-                }}
-              />
-            ) : undefined
-          }
+          title={t('client.trainers.list.emptyTitle', { list: 'none' })}
+          message={t('client.trainers.list.empty', { list: 'none' })}
         />
       ) : null}
       <View style={styles.grid}>

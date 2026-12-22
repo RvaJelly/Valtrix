@@ -145,6 +145,7 @@ export function SessionSheet({
         <Group style={{ backgroundColor: Colors.tint }}>
           <ListRow
             title={t('client.booking.sheet.with', { person: personOf(s.trainer_name || s.business_name || ''), name })}
+            titleLines={0}
             leading={
               // As wide as the icon tiles below, so the rows' lines start together.
               <View style={{ width: 36, alignItems: 'center' }}>
@@ -162,10 +163,10 @@ export function SessionSheet({
             />
           ) : null}
           {s.repeats ? (
-            <ListRow title={t('client.booking.sheet.repeats')} leading={<IconTile icon="repeat-outline" />} compact />
+            <ListRow title={t('client.booking.sheet.repeats')} titleLines={0} leading={<IconTile icon="repeat-outline" />} compact />
           ) : null}
           {s.on_pack ? (
-            <ListRow title={t('client.booking.sheet.onPack')} leading={<IconTile icon="albums-outline" />} compact />
+            <ListRow title={t('client.booking.sheet.onPack')} titleLines={0} leading={<IconTile icon="albums-outline" />} compact />
           ) : null}
           <ListRow
             title={t('client.booking.sheet.status', { status: status.status, ...nameArgs })}

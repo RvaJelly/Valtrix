@@ -34,7 +34,9 @@ export function PickerSheet<T extends string>({ visible, title, options, value, 
             <ListRow
               key={option.value}
               title={option.label}
+              titleLines={0}
               subtitle={option.detail}
+              subtitleLines={0}
               leading={option.icon ? <IconTile icon={option.icon} /> : undefined}
               trailing={selected ? <Ionicons name="checkmark" size={22} color={Colors.text} /> : null}
               chevron={false}

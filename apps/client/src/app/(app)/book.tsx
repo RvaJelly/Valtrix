@@ -388,7 +388,7 @@ export default function Book() {
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={styles.with}>
           <Avatar url={avatar} name={name} size={28} />
-          <Text variant="callout" tone="secondary" numberOfLines={1} style={{ flex: 1 }}>
+          <Text variant="callout" tone="secondary" numberOfLines={2} style={{ flex: 1 }}>
             {t('client.booking.book.with', { person: personOf(info.trainer_name || info.business_name || (linked ? name : '')), name })}
           </Text>
         </View>

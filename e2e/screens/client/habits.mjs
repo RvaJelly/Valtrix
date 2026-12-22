@@ -2,11 +2,22 @@
 // before the step counter (a day with values, an empty day, the targets, steps and sleep sheets), the Steps card in
 // each of its shapes with Health Connect (the offer, Health Connect to get, counting with a fresh or a three-hour-old
 // count, a day corrected by hand, a read that failed, Health Connect gone since), the consent sheet, and Settings ›
-// Health connected, not connected, refused, on a phone without Health Connect and with Health Connect gone since. The rows and the phone's answers are
+// Health connected, not connected, refused, on a phone without Health Connect and with Health Connect gone since; and
+// (PLAN K4) the screen in pounds, with no trainer, not loaded, a habit not saved, and each check of the three sheets. The rows and the phone's answers are
 // e2e/fixtures/client-habits.mjs. The steps find what they press by the test id the app gives it, or, on a build
 // from before H1, by its English words (the English diff opens these states on that build too).
 import { people } from '../../fixtures/base.mjs';
-import { correctedToday, healthPhone, hoursAgo } from '../../fixtures/client-habits.mjs';
+import {
+  correctedToday,
+  daysFail,
+  fillInSheet,
+  healthPhone,
+  hoursAgo,
+  logFails,
+  pounds,
+  saveSheet,
+  targetsFail,
+} from '../../fixtures/client-habits.mjs';
 
 const sipho = people.sipho;
 const fixtures = ['client-habits'];
@@ -132,5 +143,62 @@ export default [
     name: 'habits-settings-health-stop',
     storage: counting({ read: 'wait' }),
     act: (page) => press(page, 'health-stop', 'Stop counting automatically'),
+  }),
+  // (PLAN K4) Water in fluid ounces; no trainer (who sees it); the days can't be loaded; a quick add refused.
+  habits({ name: 'habits-pounds', storage: pounds }),
+  habits({ name: 'habits-no-trainer', as: people.kagiso }),
+  habits({ name: 'habits-failed', hooks: daysFail }),
+  habits({ name: 'habits-log-failed', hooks: logFails, act: (page) => press(page, 'water-add-small', 'Add 250 ml of water') }),
+  // The sheets' checks: steps out of range, sleep minutes out of range, and each target out of range; a target refused.
+  habits({
+    name: 'habits-steps-bad',
+    act: async (page) => {
+      await press(page, 'set-steps', 'Set steps');
+      await fillInSheet(page, 0, '300000');
+      await saveSheet(page);
+    },
+  }),
+  habits({
+    name: 'habits-sleep-bad',
+    act: async (page) => {
+      await press(page, 'set-sleep', 'Set sleep');
+      await fillInSheet(page, 0, '7');
+      await fillInSheet(page, 1, '75');
+      await saveSheet(page);
+    },
+  }),
+  habits({
+    name: 'habits-targets-water-bad',
+    act: async (page) => {
+      await press(page, 'habit-targets', 'Targets');
+      await fillInSheet(page, 0, '50');
+      await saveSheet(page);
+    },
+  }),
+  habits({
+    name: 'habits-targets-steps-bad',
+    act: async (page) => {
+      await press(page, 'habit-targets', 'Targets');
+      await fillInSheet(page, 1, '50');
+      await saveSheet(page);
+    },
+  }),
+  habits({
+    name: 'habits-targets-sleep-bad',
+    storage: pounds,
+    act: async (page) => {
+      await press(page, 'habit-targets', 'Targets');
+      await fillInSheet(page, 2, '20');
+      await saveSheet(page);
+    },
+  }),
+  habits({
+    name: 'habits-targets-failed',
+    hooks: targetsFail,
+    act: async (page) => {
+      await press(page, 'habit-targets', 'Targets');
+      await fillInSheet(page, 1, '9000');
+      await saveSheet(page);
+    },
   }),
 ];

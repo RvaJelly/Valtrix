@@ -16,6 +16,7 @@
 // `sync_health_steps` is defined here as supabase/migrations/20261217140000_health_steps.sql defines it; its calls
 // are in `contract` for e2e/tools/contract.mjs. Ids are not needed (habit_days is keyed by person and day); the
 // fixture's prefix for anything that needs one is `c1a7`.
+import { RestError } from '../fake/postgrest.mjs';
 import { ids } from './base.mjs';
 import { ts } from './base/functions.mjs';
 
@@ -182,3 +183,42 @@ export const contract = {
     },
   ],
 };
+
+// ---------- More states (PLAN K4) ----------
+
+// The habit days can't be loaded; a habit logged and refused with an error the app has no words of its own for.
+const failure = () => new RestError(500, { code: 'XX000', message: 'internal error', details: null, hint: null });
+export const daysFail = {
+  table(req) {
+    if (req.table === 'habit_days' && req.method === 'GET') throw failure();
+  },
+  expectConsole: [/status of 500/],
+};
+export const logFails = {
+  rpc(fn) {
+    if (fn === 'log_habit') throw failure();
+  },
+  expectConsole: [/status of 500/],
+};
+export const targetsFail = {
+  table(req) {
+    if (req.table === 'habit_targets' && req.method !== 'GET') throw failure();
+  },
+  expectConsole: [/status of 500/],
+};
+
+// Pounds and inches (lib/settings.tsx STORAGE_KEY): water in fluid ounces.
+export const pounds = { 'valtrix.settings': JSON.stringify({ units: 'lb', lengths: 'in', v: 2 }) };
+
+// A field by its place among the text fields of the open sheet (from 0), on every build and in every locale.
+export async function fillInSheet(page, n, text) {
+  const field = page.locator('[role="dialog"][aria-modal="true"]').last().locator('input').filter({ visible: true }).nth(n);
+  if (await field.waitFor({ state: 'visible', timeout: 8000 }).then(() => true, () => false)) await field.fill(text);
+  else await page.evaluate((m) => console.error(m), `habits: no field ${n} in the sheet`);
+}
+// The open sheet's last button (Save).
+export async function saveSheet(page) {
+  const button = page.locator('[role="dialog"][aria-modal="true"]').last().locator('[role="button"]').filter({ visible: true }).last();
+  if (await button.waitFor({ state: 'visible', timeout: 8000 }).then(() => true, () => false)) await button.click();
+  else await page.evaluate(() => console.error('habits: no Save in the sheet'));
+}

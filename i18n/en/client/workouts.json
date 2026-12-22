@@ -330,8 +330,8 @@
     "fit": "row"
   },
   "plan.program.spoken": {
-    "text": "{from, select, named {Program from {name}} unknown {Program from your trainer} other {Program}}: {program}. {last, select, yes {Last week} other {Week {week, number} of {weeks, number}}}, ends {ends, date, long}.",
-    "note": "What screen readers say for a program’s card on the Plan tab: whose program it is ({from} and {name} as in “client.workouts.plan.program.kicker”), its name ({program}), which week this is ({week} of {weeks}; {last} is yes in its last week) and its last day ({ends}).",
+    "text": "{from, select, named {Program from {name}} unknown {Program from your trainer} other {Program}}: {named, select, yes {{program}} other {{@client.workouts.program.unnamed}}}. {last, select, yes {Last week} other {Week {week, number} of {weeks, number}}}, ends {ends, date, long}.",
+    "note": "What screen readers say for a program’s card on the Plan tab: whose program it is ({from} and {name} as in “client.workouts.plan.program.kicker”), its name ({program}; {named} is no when it has none, and it says “Program” instead), which week this is ({week} of {weeks}; {last} is yes in its last week) and its last day ({ends}).",
     "args": {
       "from": {
         "code": [
@@ -341,6 +341,12 @@
         ]
       },
       "name": "name",
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
       "program": "text",
       "last": {
         "code": [
@@ -424,10 +430,10 @@
     "fit": "chip"
   },
   "plan.book.title": {
-    "text": "{who, select, named {Book with {name}} unknown {Book with your trainer} other {Book a session}}",
-    "note": "Title of the card on the Plan tab’s Sessions that opens booking. With one trainer who takes bookings, their first name ({who} is named, {name}) or “your trainer” when they have none ({who} is unknown); with several ({who} is many), “Book a session”.",
+    "text": "{trainers, select, named {Book with {name}} unknown {Book with your trainer} other {Book a session}}",
+    "note": "Title of the card on the Plan tab’s Sessions that opens booking. With one trainer who takes bookings, their first name ({trainers} is named, {name}) or “your trainer” when they have none ({trainers} is unknown); with several ({trainers} is many), “Book a session”.",
     "args": {
-      "who": {
+      "trainers": {
         "code": [
           "named",
           "unknown",
@@ -439,10 +445,10 @@
     "fit": "row"
   },
   "plan.book.subtitle": {
-    "text": "{who, select, many {Pick a trainer and a time that suits you.} other {Pick a time that suits you.}}",
-    "note": "Under the title of the booking card on the Plan tab’s Sessions. {who} is many when several trainers take bookings, else one.",
+    "text": "{trainers, select, many {Pick a trainer and a time that suits you.} other {Pick a time that suits you.}}",
+    "note": "Under the title of the booking card on the Plan tab’s Sessions. {trainers} is many when several trainers take bookings, else one.",
     "args": {
-      "who": {
+      "trainers": {
         "code": [
           "one",
           "many"
@@ -575,10 +581,10 @@
     "fit": "row"
   },
   "plan.pack.title": {
-    "text": "{title, select, ended {Pack ended {ends, date, dayMonth}} usedUp {Pack used up} other {Your pack · {left, number} of {total, number} left}}",
-    "note": "A pack of sessions the person bought from a trainer, on the Plan tab’s Sessions. {title} is ended (its last day {ends} passed), usedUp (no session is left), or left: how many sessions are left ({left}) of the pack’s {total}.",
+    "text": "{pack, select, ended {Pack ended {ends, date, dayMonth}} usedUp {Pack used up} other {Your pack · {remaining, number} of {total, number} left}}",
+    "note": "A pack of sessions the person bought from a trainer, on the Plan tab’s Sessions. {pack} is ended (its last day {ends} passed), usedUp (no session is left), or left: how many sessions are left ({remaining}) of the pack’s {total}.",
     "args": {
-      "title": {
+      "pack": {
         "code": [
           "ended",
           "usedUp",
@@ -589,10 +595,10 @@
     "fit": "row"
   },
   "plan.pack.details": {
-    "text": "{details, select, used {{used, number} of {total, number} used} ends {Ends {ends, date, dayMonth}} other {No end date}}{many, select, named { · with {name}} unknown { · with your trainer} other {}}",
-    "note": "Under a pack of sessions on the Plan tab’s Sessions. {details} is used (an ended pack: {used} of its {total} sessions were used), ends (its last day, {ends}) or open (it has no last day). When the person has packs from more than one trainer, whose pack it is: {many} is named, with the trainer’s first name {name}, or unknown when they have none; none leaves it out.",
+    "text": "{shows, select, used {{used, number} of {total, number} used} ends {Ends {ends, date, dayMonth}} other {No end date}}{many, select, named { · with {name}} unknown { · with your trainer} other {}}",
+    "note": "Under a pack of sessions on the Plan tab’s Sessions. {shows} is used (an ended pack: {used} of its {total} sessions were used), ends (its last day, {ends}) or open (it has no last day). When the person has packs from more than one trainer, whose pack it is: {many} is named, with the trainer’s first name {name}, or unknown when they have none; none leaves it out.",
     "args": {
-      "details": {
+      "shows": {
         "code": [
           "used",
           "ends",
@@ -611,17 +617,17 @@
     "fit": "row"
   },
   "plan.pack.spoken": {
-    "text": "{title, select, ended {Pack ended {ends, date, dayMonth}} usedUp {Pack used up} other {Your pack · {left, number} of {total, number} left}}, {details, select, used {{used, number} of {total, number} used} ends {ends {ends, date, dayMonth}} other {no end date}}{many, select, named { · with {name}} unknown { · with your trainer} other {}}",
+    "text": "{pack, select, ended {Pack ended {ends, date, dayMonth}} usedUp {Pack used up} other {Your pack · {remaining, number} of {total, number} left}}, {shows, select, used {{used, number} of {total, number} used} ends {ends {ends, date, dayMonth}} other {no end date}}{many, select, named { · with {name}} unknown { · with your trainer} other {}}",
     "note": "What screen readers say for a pack of sessions on the Plan tab’s Sessions: the title and the line under it, as “client.workouts.plan.pack.title” and “client.workouts.plan.pack.details” say them, with the line’s first word in lower case.",
     "args": {
-      "title": {
+      "pack": {
         "code": [
           "ended",
           "usedUp",
           "left"
         ]
       },
-      "details": {
+      "shows": {
         "code": [
           "used",
           "ends",

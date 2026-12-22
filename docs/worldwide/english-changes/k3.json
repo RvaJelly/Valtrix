@@ -766,6 +766,15 @@
   },
   {
     "app": "client",
+    "screen": "",
+    "key": "client.trainers.list.townTitle",
+    "before": "trainers/index.tsx:316 `Trainers in`",
+    "after": "Choose a town",
+    "why": "The town sheet's title stood on the town rows under it (“Trainers in” … “Johannesburg”), a phrase other text finishes, which many languages can't leave open; the title now stands on its own (review fix).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
     "screen": "blocks-link-switch",
     "key": "",
     "before": "Sea Point gym · Johan",

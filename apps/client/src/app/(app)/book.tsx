@@ -134,6 +134,11 @@ export default function Book() {
   }, [loadPage]);
 
   const info = page.kind === 'ready' && chosen ? (page.infos[chosen] ?? null) : null;
+  const linked = page.kind === 'ready' && chosen ? page.trainers.find((one) => one.trainer_id === chosen) : undefined;
+  // The trainer in sentences (the page's and the toast after booking): their first name, or "your trainer" when
+  // neither the page nor the link has one.
+  const first = info ? firstOf(info, linked ? firstOf(linked, '') : '') : '';
+  const nameArgs = { person: personOf(first), name: first };
   const bookable = page.kind === 'ready' ? Object.values(page.infos).filter((i) => i.can_book) : [];
   const minutes = info?.can_book
     ? length && info.lengths?.includes(length)
@@ -236,9 +241,6 @@ export default function Book() {
 
   async function book() {
     if (!info?.can_book || !chosen || !minutes || !chosenTime || !chosenDay) return;
-    // The trainer in sentences: their first name, or "your trainer" when they have none.
-    const first = firstOf(info, '');
-    const nameArgs = { person: personOf(first), name: first };
     setBusy(true);
     setRefusal(null);
     try {
@@ -301,11 +303,7 @@ export default function Book() {
     );
   }
 
-  const linked = chosen ? page.trainers.find((one) => one.trainer_id === chosen) : undefined;
   const name = info?.trainer_name || info?.business_name || (linked ? trainerTitle(linked) : yourTrainer());
-  // The trainer in sentences: their first name, or "your trainer" when they have none.
-  const first = info ? firstOf(info, linked ? firstOf(linked, '') : '') : '';
-  const nameArgs = { person: personOf(first), name: first };
   // "with Thandi Nkosi" in full, or "with your trainer" when neither the page nor the link has a name.
   const fullName = info?.trainer_name || info?.business_name || linked?.trainer_name || linked?.business_name || '';
   const withWho = { person: personOf(fullName), name: fullName };

@@ -90,6 +90,9 @@ export async function loadBookingInfo(trainerId: string): Promise<BookingInfo | 
 
 export type BookingInfos = Record<string, BookingInfo>;
 
+// my_booking_infos() answered something else than agreed (the error's code).
+const MALFORMED = 'malformed';
+
 // The database has no my_booking_infos() yet: once it says so, this app run asks each trainer instead.
 let infosMissing = false;
 
@@ -105,14 +108,13 @@ export async function loadBookingInfos(): Promise<BookingInfos | null> {
     return null;
   }
   const data = answer.data;
-  // i18n-ignore: a developer's note in an error nobody reads (the caller asks each trainer instead)
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('my_booking_infos: no answers');
+  // A code, no words: nobody reads this error (the caller asks each trainer instead).
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw Object.assign(new Error(), { code: MALFORMED });
   const infos: BookingInfos = {};
   for (const [id, info] of Object.entries(data as Record<string, unknown>)) {
     // No answer for a trainer leaves them out, as booking_info() answering nothing does.
     if (info === null) continue;
-    // i18n-ignore: a developer's note in an error nobody reads (the caller asks each trainer instead)
-    if (typeof info !== 'object' || Array.isArray(info)) throw new Error('my_booking_infos: an odd answer');
+    if (typeof info !== 'object' || Array.isArray(info)) throw Object.assign(new Error(), { code: MALFORMED });
     infos[id] = readInfo(info as BookingInfo);
   }
   return infos;

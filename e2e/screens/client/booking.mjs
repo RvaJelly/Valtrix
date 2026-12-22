@@ -17,6 +17,7 @@ import {
   instant,
   link,
   missing,
+  nameless,
   offline,
   profile,
   refuses,
@@ -270,6 +271,17 @@ export default [
   book('paused', { hooks: change((db) => (link(db, ids.linkSipho).status = 'paused')) }),
   book('off', { path: `/book?trainer=${ids.johan}` }),
   book('lapsed', { hooks: change((db) => Object.assign(profile(db, ids.thandi), { subscription_status: 'expired', subscription_expires_at: '2026-11-10T08:00:00.000Z' })) }),
+  // Thandi has no name and no business name (Ask me first): "your trainer" in the sentences, and the toast once asked.
+  book('nameless', { hooks: nameless, act: pickWednesday }),
+  book('nameless-requested', {
+    path: '/plan?view=sessions',
+    hooks: hooks(nameless, requested),
+    act: async (page) => {
+      await press(page, 'plan-book', 'Book a session');
+      await pickWednesday(page);
+      await press(page, 'book-submit');
+    },
+  }),
   book('no-trainer', { as: kagiso, path: '/book' }),
   book('not-mine', { path: `/book?trainer=${ids.lindiwe}` }),
   // Two trainers who take bookings: a chip for each.
@@ -378,6 +390,8 @@ export default [
   // ---- A trainer's page, as Kagiso (no trainer yet).
   trainer(''),
   trainer('ask', { act: (page) => press(page, 'ask-open') }),
+  // Thandi has no name and no business name: the page and the ask sheet say "this trainer".
+  trainer('nameless-ask', { hooks: nameless, act: (page) => press(page, 'ask-open') }),
   trainer('ask-phone', {
     act: async (page) => {
       await press(page, 'ask-open');

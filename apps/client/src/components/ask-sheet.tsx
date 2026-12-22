@@ -8,7 +8,7 @@ import { Spacing } from '@/constants/theme';
 import { formatPrefs, t } from '@/i18n';
 import { errorKey, plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
-import { personOf } from '@/lib/book-times';
+import { NOT_TAKING_KEY, personOf } from '@/lib/book-times';
 import { askForPush } from '@/lib/push';
 import { askTrainer, isPhoneNumber } from '@/lib/trainers';
 
@@ -20,8 +20,6 @@ const PHONE_MAX = 30;
 function exampleNumber(): string {
   return formatPrefs().region === 'ZA' ? '082 555 0303' : '+27 82 555 0303';
 }
-// ask_trainer's refusal when the trainer went out of reach (ghost mode, or no longer on Voltrix), by its key.
-const NOT_TAKING_KEY = 'errors.server.trainerIsntTakingRequests';
 
 // Asking a trainer to train you: what the trainer will see if they say yes (round 1's words), what
 // they see now, an optional note and WhatsApp number, and Send request. Pressing Send under those

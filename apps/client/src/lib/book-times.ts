@@ -161,6 +161,10 @@ export const REFUSAL_KEYS: Record<'times' | 'limit' | 'info', readonly string[]>
   ],
 };
 
+// ask_trainer's refusal when the trainer went out of reach (ghost mode, or no longer on Voltrix), by its key: the
+// ask sheet closes on it instead of showing an error (tests/booking-keys.test.ts reads it from the migrations).
+export const NOT_TAKING_KEY = 'errors.server.trainerIsntTakingRequests';
+
 export function bookingRefusal(error: unknown): 'times' | 'limit' | 'info' | null {
   const key = errorKey(error);
   if (!key) return null;

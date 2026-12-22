@@ -478,8 +478,8 @@
     "fit": "header"
   },
   "list.townTitle": {
-    "text": "Trainers in",
-    "note": "Title of the sheet of towns on the Trainers screen; the towns follow (“Trainers in” … “Johannesburg”).",
+    "text": "Choose a town",
+    "note": "Title of the sheet of towns on the Trainers screen, above a list of towns (and All towns); it stands on its own.",
     "fit": "header"
   },
   "list.sortSpoken": {

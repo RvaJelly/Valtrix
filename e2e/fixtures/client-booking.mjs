@@ -187,6 +187,9 @@ export const link = (db, linkId) => one(db, 'clients', linkId);
 // Thandi books straight away ("Instant"), with a cancel window of `cancel` minutes (null: no window, message her).
 export const instant = (cancel) => change((db) => Object.assign(rules(db), { mode: 'auto', cancel_minutes: cancel }));
 
+// Thandi with neither a name nor a business name: the sentences say "your trainer" (the `unknown` person).
+export const nameless = change((db) => Object.assign(profile(db, base.thandi), { full_name: null, business_name: null }));
+
 // ---------- Answers ----------
 
 // book_slot answers as the database does (round3.sql: `kind`, the id and the time), whatever the trainer's mode.

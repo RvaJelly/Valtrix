@@ -1834,3 +1834,188 @@ still running on its eight branches; Train H runs beside it with one package, H1
   (`e2e/lib/browser.mjs:25`, `WIDTHS`), so no check sees a tablet. REL-1 adds a tablet width (768 px, a phone user
   agent, height 1024) to `WIDTHS` and to its full sweep of every screen, and any finding becomes a follow-up package
   as its Checks say. PLAN's REL-1 names it since this commit.
+
+## Train 3. Client screens
+
+Started 2026-12-22. The train base is the `worldwide` commit that adds this section, right after e585f3d (Train H
+published: Train 2 and H1 merged). Packages, two at a time: K1, K2, K3, K4, K5
+(started largest first: K3, K4, K2, K1, K5), each on `worldwide-<id>` from the train base, each reading this section,
+"Notes for Train 3" and every bullet above that names it (Train 1's "Follow-ups", Train 2's "Follow-ups for Train 3"
+and its "Follow-ups" above all).
+
+### Ownership check
+
+- Two readers expanded every Owns list of PLAN.md's Train 3 to repository paths: 112 client app paths (K1 27, K2 18,
+  K3 23, K4 18, K5 26) and K3's new `tests/booking-keys.test.ts`. No path is owned by two Train 3 packages or by a
+  Train 2 package: C1 to C7 own coach files, and O1's and M2a's client files (`components/announcement-banner.tsx`,
+  `components/owner/announcements.tsx`, `lib/owner.ts`, the testID lines of `chat/[id].tsx` and
+  `comments-sheet.tsx`) are in no K list. Every app path exists at the train base; the rest are files the packages
+  create: nine catalogues (`client/start.json`, `home.json`, `workouts.json`, `booking.json`, `trainers.json`,
+  `food.json`, `progress.json`, `settings.json`, `social.json`), the harness files of `start`, `workouts`, `booking`,
+  `food` and `settings`, and the english-changes and report files.
+- Where the readers differed, the tree settles it: the lists hold 112 app paths (the second reader's total of 133 is a
+  slip; its own counts per package sum to 113 with the new test). 50 K paths have a coach copy, all differing, 25 of
+  them K5's (the second reader; the first counted 22 for K5). Train H changed `habits.tsx` by 175 lines in and 12
+  out (868 lines now; the first reader's 187 counts both). Its keyed Steps card makes 16 `t()` calls, 14 of them
+  with a `client.health.*` key as the first argument (the readers counted one or the other).
+- Size at the train base: `no-literal-text` findings K1 264, K2 305, K3 402, K4 351, K5 222 (PLAN 253, 308, 383,
+  360, about 215; with every rule of the baseline 281, 334, 452, 377, 230); lines 4,614, 5,210, 5,221, 5,437, 5,004.
+  K4's growth (5,242 in the plan) is H1's keyed code in `habits.tsx` and `lib/habits.ts`; Train H changed no client
+  count in `i18n/literals-baseline.json`, last written at Train 2's merge step (ead05cd, e1cbeb9).
+- Twins: no K path is in `i18n/twins.json` (153 files) or identical to its coach copy (`cmp`). The coach copies were
+  Train 2's (C1 to C7; M2b's coach `lib/rpc.ts`, `constants/theme.ts:243` and `settings-parts.tsx`). The twins
+  beside K files have no K owner: `lib/biometrics.ts` and `biometrics.web.ts` (X1; the conductor at the merge step),
+  `lib/health.ts` (V2), `lib/chat.ts` (X3) and `lib/food.ts` (X5).
+- Owners one after another (rule 3), not overlaps: H1 changed `habits.tsx` and `lib/habits.ts` (now K4's) and
+  `settings/index.tsx` (K5's); Train H's merge step changed `(app)/_layout.tsx` (517abce, K1's) and
+  `lib/settings-rows.ts` (3e17c85, K5's). Each K package starts from that result.
+- Unowned: every client file with a count in `i18n/literals-baseline.json` is in a K list; the other client files'
+  counts are `i18n-ignore` lines only, or the file is out of scope (`i18n/eslint/scope.cjs`: the owner centre,
+  `legal-content.ts`, `src/i18n/**`). H1's files (`settings/health.tsx`, `components/health-consent-sheet.tsx`,
+  `lib/health/**`, `i18n/en/client/health.json`, `plugins/health-rationale.js`, `tests/health-*`) are keyed and have
+  no Train 3 owner. Client files with no words and no owner (`lib/start-rules.ts`, `profile-copy.ts`, `nav.ts`,
+  `fresh-rule.ts`, `haptics(.web).ts`, `ionicons(.web).ts`, `sha256.ts`, `web-splash(.web).ts`,
+  `constants/motion.ts`, `components/v-mark.tsx`) stay so; a change a package needs there goes to the conductor.
+- Outside the lists, given below by name: K1 two entries of W1's `i18n/en/site/invite.json`, K4 H1's two habits
+  harness files, K5 four lines of coach `src/lib/supabase.ts`. The decisions below settle what the lists leave open.
+
+### Decisions for Train 3
+
+- Every bullet above for "C1 to C7 and K1 to K5", for "K1 to K5", or for the loading placeholders' list is for each K
+  package it covers, as if it named it alone. Where a bullet differs from PLAN.md's "Also" (K3's `leadLabel`, K4's
+  `healthQuestion`, K2's exercise names), the bullet wins.
+- Health and habits names: K4's `health.tsx` is `src/app/(app)/health.tsx` (the health form, route state `health`)
+  and its `habits.tsx` is `src/app/(app)/habits.tsx`; `lib/my-health.ts` is K4's, while `lib/health.ts` (V2's twin)
+  and `lib/health/**` and `settings/health.tsx` (H1's) are not. K4's habits and health form texts go into
+  `client/progress.json` (areas 8 and 12), its food texts into `client/food.json`.
+- What Train H left: in `habits.tsx` H1 keyed the Steps card and its consent sheet (`client.health.*`, `:319-379`,
+  `:466`, `captionOf` at `:489-514`); the rest is base English for K4 to extract (61 `no-literal-text`, 3
+  `no-plural-ternary`, 1 `no-concat-text`: Set steps, Add 1 000 steps, Last 7 days, the forms at `:668-808`, and the
+  rest). `lib/habits.ts` (H1's `steps_source`, `steps_synced_at`, the 42703 fallback, `syncHealthSteps()`) has no
+  words of H1's; its one finding is K4's. K5 keeps H1's `withHealthRow` (`settings/index.tsx:16,165`) and the
+  merge step's `healthPrefs: useHealthPrefs()` (`lib/settings-rows.ts:26,61`) as they are and extracts the rest (14
+  and 21 findings). K1 keeps `useEffect(() => startForegroundSync(), [])` (`(app)/_layout.tsx:31`).
+- `i18n/en/client/health.json` and `docs/worldwide/english-changes/h1.json` stay H1's: no K package changes a
+  `client.health.*` key or an `h1.json` entry. A change K4 needs in a Steps card text goes to the conductor; K4's own
+  changes on `habits-*` states go into `k4.json`.
+- Harness: K4 owns H1's `e2e/screens/client/habits.mjs` and `e2e/fixtures/client-habits.mjs` (Decisions for Train H)
+  beside its `food` harness; new habits states go into `habits.mjs`, health form, food and progress states into
+  `food.mjs`. The `habits-settings-*` states (Settings and Settings › Health) stay in `habits.mjs`, unchanged by K5,
+  which sweeps them as text of K5's `settings/index.tsx` and H1's page. Each sweep takes its area's states and the
+  route states of its own screens: K1 `start*,welcome,sign-in,sign-up,forgot-password,new-password,invite-link*,home`;
+  K2 `workout*,plan`; K3 `booking*,book,sessions,trainer*,settings-trainer`; K4
+  `food*,habits*,nutrition*,health,progress*,notify-food*`; K5 `settings*,chats*,reel*,post-new*,stories*,social*`
+  and `habits-settings*` (so K5's own new states on its social screens, named `chats-<what>`, `reels-<what>` and the
+  like, are swept).
+- Client state names: `<area>-<what>`, except K5's settings states, named `settings.<what>` as C7's are (Train 2
+  Follow-ups); `e2e/tests/run.test.mjs:37` pins only the coach and nobody changes it. K5's `settings*` also takes
+  route states other packages draw (`settings-legal` and `settings-privacy-policy` X2, `settings-messages` and
+  `settings-notifications` X5, `settings-units` F5, `settings-trainer` K3): K5's report names their unaccented texts.
+- New unit tests, as in Train 2: new files under `apps/client/tests/`, named in the report: K1's sign-in and sign-up
+  comparisons (step 4), K3's `tests/booking-keys.test.ts` (`lib/booking.ts:219-223`), K5's `ring()` (or a harness
+  state). No package changes an existing client test file.
+- Twins: no K file is a twin or identical to its coach copy, so each K package changes only the client copy. If a
+  client file becomes identical to its coach copy, the conductor adds it to `i18n/twins.json` at the merge (rule 5)
+  and records it; no package changes a coach file except the lines given here.
+- K1, `i18n/en/site/invite.json` (W1's): K1 owns only `site.invite.quote.inviteCode` and `site.invite.quote.home`
+  and turns each into a `{@key}` reference to its own "I have an invite code" button and Home tab label (Train 1
+  Follow-ups and Merge step); C1's WhatsApp invite and W1's notes follow.
+- K1, the tab badge (`(tabs)/_layout.tsx:149`, literal '99+'): when K1 keys it (one message with a `shown` code and
+  `count`, as coach `coach.frame.tab.badge`), it gives the count the coach's room of cfdd6ab: `ICON_WRAP` 31,
+  `ICON_ROOM` 64, `ICON_GROW` (coach `:75-77`), `tabBarIconStyle: { width: ICON_ROOM, marginHorizontal: -ICON_GROW }`
+  (coach `:184`) and the badge style `...(sidebar ? { top: -4, end: -12 + ICON_GROW } : { end: -3 + ICON_GROW })` (coach
+  `:190`; the client's `:125` has `null` off the sidebar today, the `null` cfdd6ab replaced in the coach), so the icon
+  and the count stay where they are in `en`. A `pixels` entry is needed only if the `en` English diff shows a pixel
+  change. K1 sweeps the client `chat-list*` states (X3's, `shared-chat.mjs`: a hundred unread) in `en-XA`.
+- K1, lines moved since the bullets: loading `testID="loading"` at `src/app/_layout.tsx:125` in place of `app-starting`;
+  header titles in `(app)/_layout.tsx` at `:71` 'Settings' and `:73` 'Notifications' (as `{@shared.notify.label.*}` or
+  those keys), `:108` 'Community Rules' (`readerTitle('community')` or dropped), and `:74` 'Workouts and units' gets a
+  key of K1's, as the coach's `coach.frame.title.units` (F5's page sets the same title itself, `settings/units.tsx:88`);
+  Home's waiting line `(tabs)/index.tsx:815` (PLAN says `:812`) is one message with `{when, relative}` (kind
+  `assembled`, a `pixels` entry if pixels move); the email fit is now `:1067-1077` (`emailSize()`, its comment
+  `:1067-1069`) and the address stays `ltr` in `LtrOnly`. `app-lock.tsx:31` calls `biometricKind()`: the code list names
+  four kinds and the phone's `other` goes to the `other` branch (C7's kept difference); `biometrics.web.ts` has
+  `biometricKind()` already. `sign-in.tsx:57,60` and `sign-up.tsx:92` compare with `isWords()` or `errorKey()`. The tab
+  labels keep today's English. No K1 row of `store/claims.md` quotes words.
+- K2: loading test ids at `workouts/[id].tsx:169`, `workouts/live.tsx:808`, `workouts/log/[id].tsx:215`; keys for
+  the `PlanVideo` titles (`exercise-card.tsx:210`, `workouts/[id].tsx:215,343`) and `lib/workout-videos.ts:15`'s
+  error; `prescription()` (`workouts/[id].tsx:292-300`) and `targetLine()` (`exercise-card.tsx:48-57`) become one
+  message each, reps that are a number or a range as number arguments (`lib/active-workout.ts:251-256`'s pattern),
+  other reps as stored; `plan.tsx:826-827` is one message with `{when, relative}`. `exerciseName(row)` only where a
+  row has a key, never matched by name (Train 1 kept difference). `durationLabel` (`lib/workout-log.ts:138`) takes
+  C3's shape (coach `lib/progress.ts:253-257`): `fmt().duration(…, 'short')` as a `{duration}` argument, listing
+  "1 h 05 min" becoming "1 h 5 min". `daysLabel` (`lib/plan.ts:128-134`) is K2's own choice, not C3's: the coach
+  joins the short names with its separator key (`coach.records.plan.dayList.separator`, 'Mon · Wed · Fri'), while
+  the client writes a list, 'Mon, Wed and Fri'. K2 keeps a list: keys for Any day and Every day, the short weekday
+  names joined by `fmt().list(…, 'and')`, and `k2.json` lists the English that changes (in `en` for the United
+  States, 'Mon, Wed, and Fri').
+- K3: loading test ids at `book.tsx:501`, `trainers/[id].tsx:196`, `trainers/index.tsx:257`,
+  `components/trainer-week.tsx:434`; `PersonMenu` gets `trainer.full_name || trainer.business_name || ''`
+  (`trainers/[id].tsx:235,421`), and `displayName()`'s 'Trainer' (`lib/trainers.ts:142-144`) a key where it shows
+  alone; `leadLabel` (`lib/reminders.ts:33`) on `unitText(n, 'minute' | 'hour' | 'day')`, so "1 day" stays (C4's
+  kept difference). Reminders are already set again on a change of language (`lib/notify.ts:107-119`, X5's): K3
+  adds nothing for that line of its "Also". K3's one place of `formats.md` 3.7 is `session-row.tsx:79`
+  (`dayMonthShort(start).split(/\s/)[1]`), as PLAN's "Also" says; `lib/sessions.ts` (`formatTime`, `formatDay`,
+  `:104,109`) and `isPhoneNumber` (`lib/trainers.ts:296-316`) are helpers in the inventory's tables, rebuilt in
+  extraction step 4.
+- K4: loading test ids at `habits.tsx:601` (Train H moved it from `:438`), `health.tsx:127`,
+  `progress/check-in.tsx:328`, `progress/photos.tsx:251` (in place of `photos-today-loading`); the signed changes at
+  `progress/index.tsx:85` and `habits.tsx:301` (PLAN says `:239`) use the sign option. The health form calls
+  `healthQuestion(q.key, q.question)` (the bullet wins over PLAN's `healthQuestion(key)`) and saves with
+  `save_health_form_v2(..., p_locale: healthLocale())`, `save_health_form` on PGRST202 (`lib/my-health.ts:37` still
+  calls v1). The diary row is now `(tabs)/nutrition.tsx:378` (title), `:379` (subtitle) and `:388` (spoken label),
+  one line below the bullet's: one `assembled` message each, `{amount, number}` with the unit as a code (C3's shape),
+  `foodName()` for stored names, M1a's `isolate()` gone; `nutrition/search.tsx:90` and `nutrition/scan.tsx:43`
+  prefill empty when `foodName()` maps the name. `search.tsx:207` becomes one message with C3's English,
+  "{@shared.food.credit}. Products from your region show first." (listed), and `:23` stops importing `FOOD_CREDIT`.
+  `lib/nutrition.ts:28,46,53,66,72` throw codes, not words.
+- K5: `settings-parts.tsx:327` (BiometricRow) calls `biometricKind()` with whole sentences (C7's four-kind code
+  list); `settings/help.tsx:20,28,36` and `:44` use `readerTitle(...)`, and `:57`'s private-testing line goes into
+  K5's catalogue; `stories/[author].tsx` (`:227-346`) as the bullet says; `reel/[id].tsx:131,138` get keys;
+  `timeAgo` (`lib/posts.ts:68-75`) is the coach's shape (`fmt().unit(…, 'narrow')` for minutes and hours, keys for
+  days and now), same output in both apps; `ACCENTS[name].label` (`theme.ts:10`) holds `client.settings.accent.<name>`
+  and keeps the name `label`; the Chats invite count (`(tabs)/chats.tsx:60,63`) is a plural; `lib/days.ts:9-33` on
+  `fmt()` with its signatures kept (its helpers are in the inventory's helper table, `formats.md:118-124`; it has no
+  3.7 place). K5 checks the client's `ring()` (`lib/chat-live.tsx:226-251`) against C2's fix (coach
+  `chat-live.tsx:135-140`). `theme.ts` is the accent names and the font stack `SANS` (`:243`), which gets the coach's
+  `// i18n-ignore: a font stack, not language` (coach `theme.ts:242`); `settings-parts.tsx` all but F5's units parts.
+- K5, `lib/posts.ts` beyond `timeAgo` (11 findings at the train base): as C7 did in the coach, it removes
+  `REPORT_REASONS` (`:48-55`, read by nothing: `report-sheet.tsx` imports owner-rules' list) and keeps the
+  `ReportReason` type; `authorName()` (`:63-65`) stays English and unchanged, with the coach's `// i18n-ignore: English
+  for the owner centre's English sheets (decision 19)` on `:64` (coach `posts.ts:60`; Train 1 Follow-ups).
+- `i18n-ignore`: only for text that is not language (extraction step 5), besides `authorName()`'s (decision 19, as
+  above). K5 is given coach `src/lib/supabase.ts:32,42,74,75` ('AbortError', 'Network request timed out',
+  'Authorization', 'Network request failed'), the same lines as the client's: each gets the same `// i18n-ignore:
+  <reason>` in both apps, and no other coach line.
+- `store/claims.md`: K3 changes rows `:18` (`book.tsx`, "Uses your pack · ") and `:36` (`invite-code-sheet.tsx`,
+  "You’re connected with "), K4 row `:33` (`health.tsx`, "Saved. Your trainers can see it."), each to the key the
+  file then names, and only those rows. K5 keeps `APPEARANCE` and `ACCENTS` (row `:38`); K1 and K2 change none.
+- `contract.mjs` KNOWN, removals only, each named in the report: K2 `my_plan_workout`, `my_plan_workout_v2`,
+  `finish_workout`; K3 the two `book_slot` entries, `cancel_my_session`, `accept_trainer_invite`; K4
+  `my_nutrition_plans` and the `nutrition_plans` 901 seed value. `book_series` is called only by coach
+  `lib/repeats.ts`, so it is no K package's. Two removals in one hunk are both kept at the merge.
+- `e2e/known.json` (the conductor's, removals only): K3's report says whether `trainer@360` and `trainer@390` ("Three
+  moves for stronger knees") still fail, K5's whether `chats@360` ("Yes, by the boathouse. Bring water.") does.
+- English changes: K4's `k4.json` lists the food rows on `nutrition` and the `notify-food-*` states (X5's), which
+  replace `m1a.json`'s 32 client entries; K3's own changes on `trainer` and `trainers` go into `k3.json` beside
+  `m2a.json`'s four.
+- The conductor at Train 3's merge step: after K1 and K5, remove `biometricName()` (`lib/biometrics.ts:26-41`,
+  `biometrics.web.ts:6`, both apps) and `shared.account.biometrics.faceUnlock`, `.fingerprint`, `.other`
+  (`i18n/en/shared/account.json:259-273`); after K4, `FOOD_CREDIT`, `readCredit()` and its listener
+  (`lib/food.ts:342-347`, both apps); after K5, the literals baseline (`literals.mjs --write`) records both apps'
+  `lib/supabase.ts` at `no-literal-text` 4 → 0 and `i18n-ignore` 0 → 4, which `literals.mjs` allows because
+  `no-literal-text` falls as much; `m1a.json`'s 32 client entries go once `k4.json` describes the rows.
+- Not Train 3's: the `formats.md` 3.7 places of the twins `lib/chat.ts:276-277` (X3) and
+  `components/day-summary.tsx:118` (X5) were Train 1's (`lib/food.ts` has none); X5's MacroBar, `ui.tsx`'s caps and the
+  date interval style stay with Train 4 and the M package named in Train 2's Follow-ups. `legal-content.ts` and
+  `owner-entry.tsx` show English in `en-XA` by decision: reports name them.
+
+### Notes for Train 3
+
+- Train 2's "Notes for Train 2" apply with K in place of C: `keepDir` on a `View` with a language mark, KNOWN
+  removals only, a `pixels` entry for an `assembled` sentence that moves pixels, state names unique in
+  `e2e/screens/client`. Texts whose numbers became arguments show as 'neither' in `provenance.mjs`: list them with
+  screen "". An `onLayout` handler reads props and state through a ref (react-native-web calls stale handlers).
+- Shared keys used directly (`shared.blocks.loading` and the like) are allowed, as in Train 2.
+- `node e2e/run.mjs english --base <train base>` on a detached checkout takes `--id k<n>`; the gate needs `npm ci` in
+  `site/` in a fresh worktree.

@@ -409,6 +409,7 @@ function MealCard({
                 {t('client.food.diary.kcal', { kcal: Math.round(entry.kcal) })}
               </Text>
             }
+            subtitleLines={2}
             chevron={false}
             onPress={() => onEdit(entry)}
             accessibilityLabel={t('client.food.diary.rowSpoken', {
@@ -424,6 +425,7 @@ function MealCard({
           accessibilityRole="button"
           accessibilityLabel={t('client.food.diary.addFoodTo', { meal })}
           onPress={onAdd}
+          testID={`food-add-${meal}`}
           style={({ pressed }) => [
             styles.addRow,
             Platform.OS === 'web' && { cursor: 'pointer' },

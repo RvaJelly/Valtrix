@@ -449,7 +449,7 @@ function MeasurementsSection({
                   : null;
               return (
                 <View key={key} style={styles.tile}>
-                  <Text variant="footnote" tone="secondary" numberOfLines={1}>
+                  <Text variant="footnote" tone="secondary" numberOfLines={2}>
                     {t(label)}
                   </Text>
                   <Text variant="rowTitle" style={[Tabular, { ...fontOf('textSemi') }]} numberOfLines={1}>
@@ -477,6 +477,7 @@ function MeasurementsSection({
             value={chart}
             onChange={(k) => k && setChart(k)}
             background={Colors.surface}
+            testIDPrefix="measure-chip-"
           />
           <LineChart
             points={points}

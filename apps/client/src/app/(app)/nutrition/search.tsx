@@ -187,12 +187,14 @@ export default function SearchFood() {
             title={t('client.food.search.scan')}
             leading={<IconTile icon="barcode-outline" />}
             onPress={() => router.replace({ pathname: '/nutrition/scan', params: { meal, day } })}
+            titleLines={2}
             compact
           />
           <ListRow
             title={t('client.food.search.custom')}
             leading={<IconTile icon="create-outline" />}
             onPress={() => enterYourself()}
+            titleLines={2}
             compact
             last
           />

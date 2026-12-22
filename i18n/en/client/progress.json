@@ -661,18 +661,21 @@
   },
   "pose.front": {
     "text": "Front",
-    "note": "A progress photo taken from the front, one of three (Front, Side, Back): the label under it, and a tab of the photos screen.",
-    "fit": "chip"
+    "note": "A progress photo taken from the front, one of three (Front, Side, Back): the label under it, and a tab of the photos screen. Three tabs share the width of a phone, so keep it short.",
+    "fit": "chip",
+    "max": 10
   },
   "pose.side": {
     "text": "Side",
-    "note": "A progress photo taken from the side, one of three (Front, Side, Back): the label under it, and a tab of the photos screen.",
-    "fit": "chip"
+    "note": "A progress photo taken from the side, one of three (Front, Side, Back): the label under it, and a tab of the photos screen. Three tabs share the width of a phone, so keep it short.",
+    "fit": "chip",
+    "max": 10
   },
   "pose.back": {
     "text": "Back",
-    "note": "A progress photo taken from behind, one of three (Front, Side, Back): the label under it, and a tab of the photos screen.",
-    "fit": "chip"
+    "note": "A progress photo taken from behind, one of three (Front, Side, Back): the label under it, and a tab of the photos screen. Three tabs share the width of a phone, so keep it short.",
+    "fit": "chip",
+    "max": 10
   },
   "photos.camera": {
     "text": "Allow the camera in your phone settings, then try again.",
@@ -813,8 +816,9 @@
         ]
       }
     },
-    "note": "The three choices over the body weight chart of the Progress screen: the last month, the last {months} months, or the last year ({range}).",
-    "fit": "chip"
+    "note": "The three choices over the body weight chart of the Progress screen: the last month, the last {months} months, or the last year ({range}). Three choices share the width of a phone, so keep each short.",
+    "fit": "chip",
+    "max": 11
   },
   "weight.chart": {
     "text": "Body weight from {from, number} {unit, select, kg {kg} other {lb}} to {to, number} {unit, select, kg {kg} other {lb}}",

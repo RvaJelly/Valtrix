@@ -294,6 +294,7 @@ export default function Habits() {
                 title={t('client.progress.habits.waterChange', { change: signedNumber(stepWater, 0, 'always'), unit: wUnit })}
                 label={t('client.progress.habits.waterChangeSpoken', { action: 'add', amount: stepWater, unit: wUnit })}
                 onPress={() => quickAdd('water', step)}
+                testID="water-add-small"
               />
               <SmallButton
                 title={t('client.progress.habits.waterChange', {
@@ -306,12 +307,14 @@ export default function Habits() {
                   unit: wUnit,
                 })}
                 onPress={() => quickAdd('water', step * 2)}
+                testID="water-add-large"
               />
               <SmallButton
                 title={t('client.progress.habits.waterChange', { change: signedNumber(-stepWater, 0, 'always'), unit: wUnit })}
                 label={t('client.progress.habits.waterChangeSpoken', { action: 'takeOff', amount: stepWater, unit: wUnit })}
                 onPress={() => quickAdd('water', -step)}
                 disabled={current.water_ml <= 0}
+                testID="water-take-off"
               />
             </View>
           </HabitCard>

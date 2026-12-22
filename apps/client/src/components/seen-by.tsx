@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { Text } from '@/components/ui';
+import { t } from '@/i18n';
 import { supabase } from '@/lib/supabase';
 
 // Whether the person has a trainer who can see what they log (a trainer who archived them doesn't):
@@ -29,14 +30,9 @@ export function useHasTrainer(): boolean | null | undefined {
 // never promises more privacy than there is.
 export function SeenBy({ trainer, photos }: { trainer: boolean | null | undefined; photos?: boolean }) {
   if (trainer === undefined) return null;
+  const what = photos ? 'photos' : 'entries';
   const words =
-    trainer === false
-      ? photos
-        ? 'Only you can see these. When you have a trainer, they’ll see them too.'
-        : 'Only you can see this. When you have a trainer, they’ll see it too.'
-      : photos
-        ? 'Only you and your trainers can see these.'
-        : 'Your trainers can see this.';
+    trainer === false ? t('client.progress.seenBy.onlyYou', { what }) : t('client.progress.seenBy.trainers', { what });
   return (
     <Text variant="footnote" tone="secondary" testID="seen-by">
       {words}

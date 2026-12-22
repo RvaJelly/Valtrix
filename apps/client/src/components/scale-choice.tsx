@@ -2,8 +2,10 @@ import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { haptic } from '@/lib/haptics';
 import type { CHECK_IN_QUESTIONS } from '@/lib/progress';
+import { formatNumber } from '@/lib/units';
 
 type ScaleChoiceProps = {
   question: (typeof CHECK_IN_QUESTIONS)[number];
@@ -18,8 +20,8 @@ type ScaleChoiceProps = {
 export function ScaleChoice({ question, value, onChange }: ScaleChoiceProps) {
   return (
     <View style={{ gap: Spacing.two }}>
-      <Text variant="rowTitle">{question.label}</Text>
-      <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel={question.label}>
+      <Text variant="rowTitle">{t(question.label)}</Text>
+      <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel={t(question.label)}>
         {question.words.map((word, i) => {
           const n = i + 1;
           const selected = value === n;
@@ -28,7 +30,7 @@ export function ScaleChoice({ question, value, onChange }: ScaleChoiceProps) {
               key={word}
               accessibilityRole="radio"
               accessibilityState={{ checked: selected }}
-              accessibilityLabel={`${question.short}: ${n}, ${word.toLowerCase()}`}
+              accessibilityLabel={t('client.progress.checkIn.choiceSpoken', { question: question.key, n })}
               testID={`checkin-${question.key}-${n}`}
               onPress={() => {
                 if (!selected) haptic.select();
@@ -42,7 +44,7 @@ export function ScaleChoice({ question, value, onChange }: ScaleChoiceProps) {
                 variant="headline"
                 style={[Tabular, { textAlign: 'center' }, selected && { color: Colors.background }]}
                 maxFontSizeMultiplier={1.3}>
-                {n}
+                {formatNumber(n)}
               </Text>
               <Text
                 variant="footnote"
@@ -50,7 +52,7 @@ export function ScaleChoice({ question, value, onChange }: ScaleChoiceProps) {
                 style={[styles.word, selected && { color: Colors.background }]}
                 numberOfLines={2}
                 maxFontSizeMultiplier={1.2}>
-                {word}
+                {t(word)}
               </Text>
             </Pressable>
           );

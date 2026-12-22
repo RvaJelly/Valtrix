@@ -8,17 +8,19 @@ import { SeenBy, useHasTrainer } from '@/components/seen-by';
 import { Sheet } from '@/components/sheet';
 import { Button, Card, ErrorText, Notice, Section, Segmented, Skeleton, Text, useDelayed } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
-import { dayMonth, weekdayDayMonth } from '@/lib/days';
-import { shiftDay } from '@/lib/food';
+import { weekdayDayMonth } from '@/lib/days';
+import { fromDayKey, shiftDay } from '@/lib/food';
 import { Ionicons } from '@/lib/ionicons';
 import {
   addProgressPhoto,
   deleteProgressPhoto,
   loadFirstPhotos,
   loadPhotos,
+  PhotoError,
   photoUrls,
   pickProgressPhoto,
   POSES,
@@ -30,8 +32,6 @@ import { serial } from '@/lib/serial';
 import { dayKey } from '@/lib/sessions';
 
 const PAGE = 30;
-const POSE_LABELS = Object.fromEntries(POSES.map((p) => [p.key, p.label])) as Record<Pose, string>;
-const POSE_OPTIONS = POSES.map((p) => ({ value: p.key, label: p.label }));
 
 const POSE_INDEX: Record<Pose, number> = { front: 0, side: 1, back: 2 };
 
@@ -41,11 +41,9 @@ function newestFirst(a: ProgressPhoto, b: ProgressPhoto) {
   return POSE_INDEX[a.pose] - POSE_INDEX[b.pose];
 }
 
-// The messages the photo helpers throw are written for people; anything else gets a plain one.
-const FRIENDLY = /^(Allow the camera|Could not read|You have|The photo couldn|That didn)/;
-
+// The photo helpers' own problems (PhotoError) are written for people; anything else gets a plain message.
 function photoError(e: unknown, fallback: string) {
-  return e instanceof Error && FRIENDLY.test(e.message) ? e.message : fallback;
+  return e instanceof PhotoError ? e.message : fallback;
 }
 
 // A full page may have cut its oldest day short, so that day waits for the next page.
@@ -102,7 +100,7 @@ export default function ProgressPhotos() {
         }
         if (first) setFirsts(first);
         if (signed) setLinks((old) => new Map([...old, ...signed]));
-        setError(page ? null : 'Couldn’t load your photos. Check your connection and try again.');
+        setError(page ? null : t('client.progress.photos.loadFailed'));
       }),
     [],
   );
@@ -138,7 +136,7 @@ export default function ProgressPhotos() {
       setBefore(next);
       if (signed) setLinks((old) => new Map([...old, ...signed]));
     } catch {
-      setProblem('Couldn’t load older photos. Check your connection and try again.');
+      setProblem(t('client.progress.photos.olderFailed'));
     }
     setLoadingOlder(false);
   }
@@ -173,7 +171,7 @@ export default function ProgressPhotos() {
         return [...old.filter((p) => p.pose !== saved.pose), saved];
       });
     } catch (e) {
-      setProblem(photoError(e, 'The photo couldn’t be added. Try another one.'));
+      setProblem(photoError(e, t('client.progress.photos.addFailed')));
     } finally {
       setUploading(null);
     }
@@ -190,9 +188,9 @@ export default function ProgressPhotos() {
 
   async function remove(photo: ProgressPhoto) {
     const sure = await confirm(
-      'Delete this photo?',
-      `Your ${POSE_LABELS[photo.pose].toLowerCase()} photo from ${dayMonth(photo.day)} will be deleted.`,
-      'Delete',
+      t('client.progress.photos.deleteTitle'),
+      t('client.progress.photos.deleteBody', { pose: photo.pose, day: fromDayKey(photo.day) }),
+      t('client.progress.photos.delete'),
     );
     if (!sure) return;
     setBusy(true);
@@ -207,7 +205,7 @@ export default function ProgressPhotos() {
       }
     } catch {
       setViewing(null);
-      setProblem('That didn’t delete. Check your connection and try again.');
+      setProblem(t('client.progress.photos.deleteFailed'));
     }
     setBusy(false);
   }
@@ -240,22 +238,22 @@ export default function ProgressPhotos() {
       contentContainerStyle={styles.content}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={Colors.textSecondary} />}>
       {error ? (
-        <Notice tone="danger" action={{ label: 'Try again', onPress: refresh, loading: refreshing }}>
+        <Notice tone="danger" action={{ label: t('client.progress.tryAgain'), onPress: refresh, loading: refreshing }}>
           {error}
         </Notice>
       ) : null}
 
       {photos === null ? (
         error ? null : (
-          <Section title="Today">
-            <View style={styles.row} accessible accessibilityLabel="Loading" testID="photos-today-loading">
+          <Section title={t('client.progress.photos.today')}>
+            <View style={styles.row} accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading">
               {POSES.map((pose) => (
                 <View key={pose.key} style={styles.slotWrap}>
                   <View style={styles.slot}>
                     <Skeleton height={0} radius={0} style={styles.fill} />
                   </View>
                   <Text variant="footnote" tone="secondary" style={styles.slotLabel}>
-                    {pose.label}
+                    {t(pose.label)}
                   </Text>
                 </View>
               ))}
@@ -263,7 +261,7 @@ export default function ProgressPhotos() {
           </Section>
         )
       ) : (
-        <Section title="Today">
+        <Section title={t('client.progress.photos.today')}>
           <View style={styles.row}>
             {todays.map(({ pose, photo }) => {
               const link = photo ? links.get(photo.path) : undefined;
@@ -274,7 +272,9 @@ export default function ProgressPhotos() {
                   testID={`photo-slot-${pose.key}`}
                   accessibilityRole="button"
                   accessibilityLabel={
-                    photo ? `${pose.label} photo, ${dayMonth(photo.day)}` : `Add ${pose.label.toLowerCase()} photo`
+                    photo
+                      ? t('client.progress.photos.photoOf', { pose: pose.key, day: fromDayKey(photo.day) })
+                      : t('client.progress.photos.add', { pose: pose.key })
                   }
                   disabled={loading}
                   onPress={() =>
@@ -293,7 +293,7 @@ export default function ProgressPhotos() {
                     )}
                   </View>
                   <Text variant="footnote" tone="secondary" style={styles.slotLabel}>
-                    {pose.label}
+                    {t(pose.label)}
                   </Text>
                 </Pressable>
               );
@@ -309,15 +309,24 @@ export default function ProgressPhotos() {
         ) : null
       ) : (
         <>
-          <Section title="Compare">
+          <Section title={t('client.progress.photos.compare')}>
             <Card style={{ gap: Spacing.gutter }}>
-              <Segmented options={POSE_OPTIONS} value={compare} onChange={setCompare} />
+              <Segmented
+                options={POSES.map((p) => ({ value: p.key, label: t(p.label) }))}
+                value={compare}
+                onChange={setCompare}
+              />
               {first === undefined ? (
                 <Notice
                   tone="danger"
                   onCard
-                  action={{ label: 'Try again', onPress: refresh, loading: refreshing, testID: 'photos-first-retry' }}>
-                  Your first photos couldn’t be loaded.
+                  action={{
+                    label: t('client.progress.tryAgain'),
+                    onPress: refresh,
+                    loading: refreshing,
+                    testID: 'photos-first-retry',
+                  }}>
+                  {t('client.progress.photos.firstFailed')}
                 </Notice>
               ) : latest && first && first.id !== latest.id ? (
                 <View style={styles.row}>
@@ -326,7 +335,10 @@ export default function ProgressPhotos() {
                       key={photo.id}
                       photo={photo}
                       link={links.get(photo.path)}
-                      label={`${i === 0 ? 'First' : 'Latest'} · ${dayMonth(photo.day)}`}
+                      label={t('client.progress.photos.compareLabel', {
+                        which: i === 0 ? 'first' : 'latest',
+                        day: fromDayKey(photo.day),
+                      })}
                       onPress={() => setViewing(photo)}
                     />
                   ))}
@@ -334,15 +346,15 @@ export default function ProgressPhotos() {
               ) : (
                 <Text variant="callout" tone="secondary">
                   {latest
-                    ? `Add another ${POSE_LABELS[compare].toLowerCase()} photo on a later day to see the change.`
-                    : `No ${POSE_LABELS[compare].toLowerCase()} photos yet.`}
+                    ? t('client.progress.photos.addAnother', { pose: compare })
+                    : t('client.progress.photos.none', { pose: compare })}
                 </Text>
               )}
             </Card>
           </Section>
 
           {days.length ? (
-            <Section title="Earlier">
+            <Section title={t('client.progress.photos.earlier')}>
               {days.map(({ day, photos: dayPhotos }) => (
                 <View key={day} style={{ gap: Spacing.two, marginBottom: Spacing.two }}>
                   <Text variant="footnote" style={{ ...fontOf('textSemi') }}>
@@ -354,7 +366,7 @@ export default function ProgressPhotos() {
                         key={photo.id}
                         photo={photo}
                         link={links.get(photo.path)}
-                        label={POSE_LABELS[photo.pose]}
+                        label={t(POSES[POSE_INDEX[photo.pose]].label)}
                         onPress={() => setViewing(photo)}
                       />
                     ))}
@@ -366,7 +378,13 @@ export default function ProgressPhotos() {
                 </View>
               ))}
               {before ? (
-                <Button title="Show older" variant="secondary" onPress={showOlder} loading={loadingOlder} />
+                <Button
+                  title={t('client.progress.photos.older')}
+                  variant="secondary"
+                  onPress={showOlder}
+                  loading={loadingOlder}
+                  testID="photos-older"
+                />
               ) : null}
             </Section>
           ) : null}
@@ -383,10 +401,12 @@ export default function ProgressPhotos() {
           setPicking(null);
           addPhoto(picking.slot, picking.from);
         }}
-        title={target ? `${POSE_LABELS[target.pose]} photo` : undefined}>
-        {Platform.OS !== 'web' ? <Button title="Take photo" onPress={() => choose('camera')} /> : null}
+        title={target ? t('client.progress.photos.sheetTitle', { pose: target.pose }) : undefined}>
+        {Platform.OS !== 'web' ? (
+          <Button title={t('client.progress.photos.takePhoto')} onPress={() => choose('camera')} />
+        ) : null}
         <Button
-          title="Choose from library"
+          title={t('client.progress.photos.library')}
           variant={Platform.OS === 'web' ? 'primary' : 'secondary'}
           onPress={() => choose('library')}
         />
@@ -411,7 +431,7 @@ function Thumb({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${POSE_LABELS[photo.pose]} photo, ${dayMonth(photo.day)}`}
+      accessibilityLabel={t('client.progress.photos.photoOf', { pose: photo.pose, day: fromDayKey(photo.day) })}
       onPress={onPress}
       style={styles.slotWrap}>
       <View style={styles.slot}>

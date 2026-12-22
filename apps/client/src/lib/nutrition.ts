@@ -1,3 +1,4 @@
+import { t } from '@/i18n/runtime';
 import {
   cleanEntry,
   foodFromEntry,
@@ -11,6 +12,11 @@ import {
 import { supabase } from '@/lib/supabase';
 
 // The signed-in person's food diary, their own foods and their trainers' nutrition plans.
+//
+// A save or a removal the database refuses throws the database's error as it came: the screen shows it through
+// plainError() (lib/errors.ts), which finds the person's words for what went wrong (no signal, a refusal the database
+// words) and otherwise the screen's own fallback ("Could not save that. Try again."). Only a mistake in what was
+// asked for throws words, from the catalogues, already in the person's language.
 
 const ENTRY_COLUMNS = 'id, day, meal, name, brand, barcode, amount, unit, kcal, protein, carbs, fat, created_at';
 
@@ -25,7 +31,7 @@ const round = (v: number | null) => (v === null ? null : Math.round(v * 10) / 10
 
 export async function addToDiary(food: Food, amount: number, unit: Unit, meal: Meal, day: string) {
   const totals = nutrientsFor(food, amount, unit);
-  if (!totals) throw new Error('This food has no calories to add.');
+  if (!totals) throw new Error(t('shared.food.sheet.noCalories'));
   const { data, error } = await supabase
     .from('food_diary')
     .insert({
@@ -43,14 +49,14 @@ export async function addToDiary(food: Food, amount: number, unit: Unit, meal: M
     })
     .select(ENTRY_COLUMNS)
     .single();
-  if (error) throw new Error('Could not add it. Check your internet connection and try again.');
+  if (error) throw error;
   return cleanEntry(data);
 }
 
 // A new amount of the same food scales everything it adds up to.
 export async function changeAmount(entry: DiaryEntry, amount: number) {
   const totals = nutrientsFor(foodFromEntry(entry), amount, entry.unit);
-  if (!totals) throw new Error('Enter an amount above 0.');
+  if (!totals) throw new Error(t('shared.food.sheet.amountTooSmall', { min: 0 }));
   const { data, error } = await supabase
     .from('food_diary')
     .update({
@@ -63,13 +69,13 @@ export async function changeAmount(entry: DiaryEntry, amount: number) {
     .eq('id', entry.id)
     .select(ENTRY_COLUMNS)
     .single();
-  if (error) throw new Error('Could not change the amount. Try again.');
+  if (error) throw error;
   return cleanEntry(data);
 }
 
 export async function removeFromDiary(id: string) {
   const { error } = await supabase.from('food_diary').delete().eq('id', id);
-  if (error) throw new Error('Could not remove it. Try again.');
+  if (error) throw error;
 }
 
 // The foods logged most recently, each once.
@@ -159,7 +165,6 @@ export type MyFoodInput = {
 // One of the person's own foods as it was saved, so saving the same form again changes it.
 export type SavedFood = { id: string; barcode: string | null; created: boolean; food: Food };
 
-const SAVE_FAILED = 'Could not save your food. Check your internet connection and try again.';
 
 // Saves a food the person typed in. A barcode they saved before is updated, so the
 // next scan of it finds the new numbers. Pass what the form saved last time (when they
@@ -172,7 +177,7 @@ export async function saveMyFood(input: MyFoodInput, before?: SavedFood | null):
       : barcode
         ? await supabase.from('custom_foods').select('id').eq('barcode', barcode).maybeSingle()
         : null;
-  if (existing?.error) throw new Error(SAVE_FAILED);
+  if (existing?.error) throw existing.error;
   const { data, error } = existing?.data
     ? await supabase.from('custom_foods').update(changes).eq('id', existing.data.id).select(MY_FOOD_COLUMNS).single()
     : await supabase
@@ -180,7 +185,7 @@ export async function saveMyFood(input: MyFoodInput, before?: SavedFood | null):
         .insert({ ...changes, barcode })
         .select(MY_FOOD_COLUMNS)
         .single();
-  if (error) throw new Error(SAVE_FAILED);
+  if (error) throw error;
   const row = data as MyFoodRow;
   const created = existing?.data ? before?.id === row.id && before.created : true;
   // The barcode changed since the last save: the food this form added before is replaced.

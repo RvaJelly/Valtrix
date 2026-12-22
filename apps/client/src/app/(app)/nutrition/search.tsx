@@ -18,16 +18,16 @@ import {
   Text,
 } from '@/components/ui';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
 import {
   dayKey,
-  FOOD_CREDIT,
+  foodName,
   FoodError,
   fullProduct,
   hasNutrition,
   isDayKey,
   isMeal,
   mealForNow,
-  mealLabel,
   searchFoods,
   type Food,
 } from '@/lib/food';
@@ -79,15 +79,18 @@ export default function SearchFood() {
     try {
       setResults({ query: q, foods: await searchFoods(q) });
     } catch (e) {
-      setError(e instanceof FoodError ? e.message : 'Couldn’t search right now. Try again.');
+      setError(e instanceof FoodError ? e.message : t('client.food.search.failed'));
     }
     setSearching(false);
   }
 
+  // A product with no name is stored as the English "Unnamed product" (lib/food.ts foodName): the form starts with
+  // an empty name then, for the person to type the food's own.
   function enterYourself(from?: Food | null) {
+    const name = from ? (foodName(from.name) === from.name ? from.name : '') : query.trim();
     router.push({
       pathname: '/nutrition/custom',
-      params: { meal, day, barcode: from?.barcode ?? '', name: from?.name ?? query.trim(), brand: from?.brand ?? '' },
+      params: { meal, day, barcode: from?.barcode ?? '', name, brand: from?.brand ?? '', known: from ? 'yes' : '' },
     });
   }
 
@@ -101,15 +104,23 @@ export default function SearchFood() {
       if (hasNutrition(full)) setFood(full);
       else enterYourself(full);
     } catch (e) {
-      setError(e instanceof FoodError ? e.message : 'Couldn’t open that one. Try again.');
+      setError(e instanceof FoodError ? e.message : t('client.food.search.openFailed'));
     }
     setOpening(null);
   }
 
   const myMatches = mine.filter((f) => matches(f, query));
   const recentMatches = (recent ?? []).filter((f) => matches(f, query));
-  const recentSection = { key: 'recent', title: 'Recent foods', foods: recentMatches };
-  const mineSection = { key: 'mine', title: 'Your foods', foods: myMatches };
+  const recentSection: { key: string; title: Key; foods: Food[] } = {
+    key: 'recent',
+    title: 'client.food.search.recent',
+    foods: recentMatches,
+  };
+  const mineSection: { key: string; title: Key; foods: Food[] } = {
+    key: 'mine',
+    title: 'client.food.search.mine',
+    foods: myMatches,
+  };
   // While searching, the person's own foods come first; otherwise what they had lately.
   const sections = !recentFirst && query.trim() ? [mineSection, recentSection] : [recentSection, mineSection];
   // The one orange button: search for what's typed, until it has been searched.
@@ -122,27 +133,27 @@ export default function SearchFood() {
         <Notice
           tone="danger"
           action={{
-            label: 'Try again',
+            label: t('client.food.tryAgain'),
             onPress: () => {
               setRecentFailed(false);
               setAttempt((n) => n + 1);
             },
             testID: 'food-recent-retry',
           }}>
-          Your recent foods couldn’t be loaded.
+          {t('client.food.search.recentFailed')}
         </Notice>
       ) : (
         <View testID="food-recent-loading">
-          <Section title="Recent foods">
+          <Section title={t('client.food.search.recent')}>
             <SkeletonRows count={3} avatar />
           </Section>
         </View>
       )
     ) : null;
 
-  const list = (title: string, key: string, foods: Food[]) =>
+  const list = (title: Key, key: string, foods: Food[]) =>
     foods.length ? (
-      <Section key={key} title={title}>
+      <Section key={key} title={t(title)}>
         <Group>
           {foods.map((f, i) => (
             <FoodRow
@@ -160,26 +171,26 @@ export default function SearchFood() {
 
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
-      <Stack.Screen options={{ title: recentFirst ? 'Recent foods' : 'Search foods' }} />
+      <Stack.Screen options={{ title: t(recentFirst ? 'client.food.search.recentTitle' : 'client.food.search.title') }} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <SearchField
           value={query}
           onChangeText={setQuery}
-          placeholder="Search foods, like Weet-Bix"
-          accessibilityLabel="Search foods"
+          placeholder={t('client.food.search.placeholder')}
+          accessibilityLabel={t('client.food.search.field')}
           autoFocus={!recentFirst}
           onSubmitEditing={search}
         />
 
         <Group>
           <ListRow
-            title="Scan a barcode"
+            title={t('client.food.search.scan')}
             leading={<IconTile icon="barcode-outline" />}
             onPress={() => router.replace({ pathname: '/nutrition/scan', params: { meal, day } })}
             compact
           />
           <ListRow
-            title="Enter it yourself"
+            title={t('client.food.search.custom')}
             leading={<IconTile icon="create-outline" />}
             onPress={() => enterYourself()}
             compact
@@ -194,7 +205,7 @@ export default function SearchFood() {
         )}
 
         {searching ? (
-          <Section title="Products">
+          <Section title={t('client.food.search.products')}>
             <SkeletonRows count={4} avatar />
           </Section>
         ) : null}
@@ -202,17 +213,17 @@ export default function SearchFood() {
         {results && !searching ? (
           results.foods.length ? (
             <View style={{ gap: Spacing.tight }}>
-              {list('Products', 'results', results.foods)}
+              {list('client.food.search.products', 'results', results.foods)}
               <Text variant="footnote" tone="tertiary" style={{ textAlign: 'center' }}>
-                {FOOD_CREDIT}. South African products show first.
+                {t('client.food.search.credit')}
               </Text>
             </View>
           ) : (
             <EmptyState
               compact
               icon="search-outline"
-              title={`Nothing found for “${results.query}”`}
-              message="Try other words, scan the barcode, or enter it yourself."
+              title={t('client.food.search.nothing', { query: results.query })}
+              message={t('client.food.search.nothingHint')}
             />
           )
         ) : null}
@@ -221,8 +232,8 @@ export default function SearchFood() {
           <EmptyState
             compact
             icon="time-outline"
-            title="No recent foods"
-            message="Foods you add show here, so you can add them again in one tap."
+            title={t('client.food.search.noRecent')}
+            message={t('client.food.search.noRecentHint')}
           />
         ) : null}
       </ScrollView>
@@ -230,7 +241,7 @@ export default function SearchFood() {
       {canSearch && !searching ? (
         <View style={[styles.footer, { paddingBottom: insets.bottom + Spacing.three }]}>
           <Button
-            title={`Search for “${query.trim()}”`}
+            title={t('client.food.search.searchFor', { query: query.trim() })}
             icon="search-outline"
             onPress={search}
             style={styles.footerButton}
@@ -241,7 +252,7 @@ export default function SearchFood() {
       <FoodSheet
         mode="add"
         food={food}
-        actionLabel={`Add to ${mealLabel(meal)}`}
+        actionLabel={t('client.food.addTo', { meal })}
         onClose={() => setFood(null)}
         onSubmit={async (amount, unit) => {
           if (!food) return;

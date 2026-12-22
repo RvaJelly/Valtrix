@@ -6,33 +6,31 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FoodSheet } from '@/components/food-sheet';
 import { Button, ErrorText, Notice, Section, Segmented, Text, TextField } from '@/components/ui';
 import { Colors, fontOf, Layout, Spacing, themed } from '@/constants/theme';
+import { T, t } from '@/i18n';
 import { plainError } from '@/lib/errors';
-import { dayKey, isBarcode, isDayKey, isMeal, mealForNow, mealLabel } from '@/lib/food';
+import { dayKey, isBarcode, isDayKey, isMeal, mealForNow } from '@/lib/food';
 import { addToDiary, saveMyFood, type SavedFood } from '@/lib/nutrition';
+import { formatNumber, parseNumber } from '@/lib/units';
 
 type Basis = '100g' | '100ml' | 'serving';
 
-const BASIS: { value: Basis; label: string }[] = [
-  { value: '100g', label: '100 g' },
-  { value: '100ml', label: '100 ml' },
-  { value: 'serving', label: '1 serving' },
-];
+// What the label's numbers are for, and the energy unit, each a code its label is read for when drawn.
+const BASIS: readonly Basis[] = ['100g', '100ml', 'serving'];
+const ENERGY: readonly ('kcal' | 'kJ')[] = ['kcal', 'kJ'];
 
-const ENERGY: { value: 'kcal' | 'kJ'; label: string }[] = [
-  { value: 'kcal', label: 'kcal' },
-  { value: 'kJ', label: 'kJ' },
-];
+// The most digits a barcode has, and the least (lib/food.ts isBarcode).
+const BARCODE_DIGITS = { min: 6, max: 14 };
 
-// "12,5" and "12.5" both work; blank is fine for the optional numbers.
+// A typed number in the person's digits and decimal mark ("12,5" and "12.5" both work; lib/units.ts parseNumber);
+// blank is fine for the optional numbers, and anything else is not a number.
 function parse(text: string) {
-  const t = text.trim().replace(',', '.');
-  if (!t) return null;
-  const n = Number(t);
-  return Number.isFinite(n) ? n : NaN;
+  if (!text.trim()) return null;
+  return parseNumber(text) ?? NaN;
 }
 
+// Digits of any script, and the marks a number may have.
 function numberOnly(text: string) {
-  return text.replace(/[^0-9.,]/g, '');
+  return text.replace(/[^\p{Nd}.,\u066b\u066c]/gu, '');
 }
 
 // The field a check failed on. Its box turns red with the reason under it, and it takes the focus.
@@ -47,6 +45,8 @@ export default function CustomFood() {
     barcode?: string;
     name?: string;
     brand?: string;
+    // 'yes' when Open Food Facts knows the barcode (with no calories, and maybe no name).
+    known?: string;
   }>();
   const meal = isMeal(params.meal) ? params.meal : mealForNow();
   const day = isDayKey(params.day) ? params.day : dayKey(new Date());
@@ -110,21 +110,17 @@ export default function CustomFood() {
     const value = parse(energy);
     const macros = [parse(protein), parse(carbs), parse(fat)];
     const size = parse(servingSize);
-    if (!name.trim()) return bad('name', 'Give the food a name.');
-    if (code && !isBarcode(code)) return bad('barcode', 'Barcodes have 6 to 14 numbers. Check it, or leave it empty.');
-    if (value === null || Number.isNaN(value) || value < 0) return bad('energy', 'Enter the calories from the label.');
+    if (!name.trim()) return bad('name', t('client.food.custom.noName'));
+    if (code && !isBarcode(code)) return bad('barcode', t('client.food.custom.badBarcode', BARCODE_DIGITS));
+    if (value === null || Number.isNaN(value) || value < 0) return bad('energy', t('client.food.custom.noEnergy'));
     const kcal = energyUnit === 'kJ' ? value / 4.184 : value;
     if (basis !== 'serving' && kcal > 950)
-      return bad('energy', 'That is more calories than any food has in 100 g. Check the number.');
-    if (kcal > 20000) return bad('energy', 'That is a lot of calories. Check the number.');
+      return bad('energy', t('client.food.custom.tooMuch', { amount: 100, unit: liquid ? 'ml' : 'g' }));
+    if (kcal > 20000) return bad('energy', t('client.food.custom.wayTooMuch'));
     const wrong = macros.findIndex((m) => m !== null && (Number.isNaN(m) || m < 0 || m > 5000));
-    if (wrong >= 0)
-      return bad(
-        (['protein', 'carbs', 'fat'] as const)[wrong],
-        'Protein, carbs and fat must be numbers, or left empty.',
-      );
+    if (wrong >= 0) return bad((['protein', 'carbs', 'fat'] as const)[wrong], t('client.food.custom.badMacros'));
     if (size !== null && (Number.isNaN(size) || size <= 0 || size > 10000))
-      return bad('serving', `Enter the serving size in ${measure}, or leave it empty.`);
+      return bad('serving', t('client.food.custom.badServing', { unit: measure }));
     setInvalid(null);
     setError(null);
     setBusy(true);
@@ -147,7 +143,7 @@ export default function CustomFood() {
       setSaved(food);
       setAdding(true);
     } catch (e) {
-      setError(plainError(e, 'Could not save your food. Try again.'));
+      setError(plainError(e, t('client.food.custom.saveFailed')));
     }
     setBusy(false);
   }
@@ -159,44 +155,51 @@ export default function CustomFood() {
   const macroError = invalid && ['protein', 'carbs', 'fat'].includes(invalid.field) ? invalid.message : null;
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
-      <Stack.Screen options={{ title: 'Enter it yourself' }} />
+      <Stack.Screen options={{ title: t('client.food.custom.title') }} />
       <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {scanned ? (
           <Notice>
-            <Text variant="callout" style={{ ...fontOf('textMedium') }}>
-              {params.name ? 'No calories listed for this one yet. ' : 'We don’t know this barcode yet. '}
-            </Text>
-            Add it from the label once. Next time you scan {scanned}, Voltrix finds it.
+            <T
+              k="client.food.custom.unknownBarcode"
+              args={{ known: params.known === 'yes' || params.name ? 'yes' : 'no', barcode: scanned }}
+              tags={{
+                lead: (chunk) => (
+                  <Text variant="callout" style={{ ...fontOf('textMedium') }}>
+                    {chunk}
+                  </Text>
+                ),
+              }}
+            />
           </Notice>
         ) : null}
 
         <View onLayout={(e) => (top.current.food = e.nativeEvent.layout.y)}>
-          <Section title="Food">
+          <Section title={t('client.food.custom.food')}>
             <View style={styles.fields}>
               <TextField
                 ref={nameInput}
-                label="Name"
+                label={t('client.food.custom.name')}
                 value={name}
                 onChangeText={(t) => {
                   setName(t);
                   edited('name');
                 }}
                 error={fieldError('name')}
-                placeholder="For example: Chicken curry"
+                placeholder={t('client.food.custom.namePlaceholder')}
                 autoCapitalize="sentences"
                 maxLength={200}
               />
               <TextField
-                label="Brand"
+                label={t('client.food.custom.brand')}
                 optional
                 value={brand}
                 onChangeText={setBrand}
-                placeholder="For example: Woolworths"
+                placeholder={t('client.food.custom.brandPlaceholder')}
                 maxLength={200}
               />
               <TextField
                 ref={barcodeInput}
-                label="Barcode"
+                label={t('client.food.custom.barcode')}
                 optional
                 value={barcode}
                 onChangeText={(t) => {
@@ -207,27 +210,34 @@ export default function CustomFood() {
                 keyboardType="number-pad"
                 inputMode="numeric"
                 maxLength={14}
-                placeholder="The numbers under the barcode"
+                placeholder={t('client.food.custom.barcodePlaceholder')}
               />
             </View>
           </Section>
         </View>
 
         <View onLayout={(e) => (top.current.label = e.nativeEvent.layout.y)}>
-          <Section title="From the label">
+          <Section title={t('client.food.custom.fromLabel')}>
             <View style={styles.fields}>
               <View style={{ gap: Spacing.two }}>
                 <Text variant="footnote" tone="secondary" style={{ ...fontOf('textMedium') }}>
-                  The numbers are for
+                  {t('client.food.custom.numbersFor')}
                 </Text>
-                <Segmented options={BASIS} value={basis} onChange={setBasis} />
+                <Segmented
+                  options={BASIS.map((value) => ({
+                    value,
+                    label: t('client.food.custom.basis', { basis: value, n: value === 'serving' ? 1 : 100 }),
+                  }))}
+                  value={basis}
+                  onChange={setBasis}
+                />
               </View>
 
               <View style={styles.energyRow}>
                 <View style={{ flex: 1 }}>
                   <TextField
                     ref={energyInput}
-                    label="Energy"
+                    label={t('client.food.custom.energy')}
                     value={energy}
                     onChangeText={(t) => {
                       setEnergy(numberOnly(t));
@@ -235,11 +245,16 @@ export default function CustomFood() {
                     }}
                     style={rowBad('energy')}
                     keyboardType="decimal-pad"
-                    placeholder="For example 250"
+                    placeholder={t('client.food.custom.example', { n: 250 })}
                     maxLength={7}
                   />
                 </View>
-                <Segmented options={ENERGY} value={energyUnit} onChange={setEnergyUnit} style={{ width: 132 }} />
+                <Segmented
+                  options={ENERGY.map((value) => ({ value, label: t('client.food.custom.energyUnit', { unit: value }) }))}
+                  value={energyUnit}
+                  onChange={setEnergyUnit}
+                  style={{ width: 132 }}
+                />
               </View>
               {fieldError('energy') ? (
                 <View style={{ marginTop: -Spacing.two }}>
@@ -248,7 +263,7 @@ export default function CustomFood() {
               ) : null}
               {kj ? (
                 <Text variant="footnote" tone="secondary" style={{ marginTop: -Spacing.two }}>
-                  That’s {Math.round(kj / 4.184)} kcal.
+                  {t('client.food.custom.kjIs', { kcal: Math.round(kj / 4.184) })}
                 </Text>
               ) : null}
 
@@ -256,7 +271,7 @@ export default function CustomFood() {
                 <View style={{ flex: 1 }}>
                   <TextField
                     ref={proteinInput}
-                    label="Protein (g)"
+                    label={t('client.food.custom.macro', { macro: 'protein' })}
                     value={protein}
                     onChangeText={(t) => {
                       setProtein(numberOnly(t));
@@ -264,14 +279,14 @@ export default function CustomFood() {
                     }}
                     style={rowBad('protein')}
                     keyboardType="decimal-pad"
-                    placeholder="0"
+                    placeholder={formatNumber(0)}
                     maxLength={6}
                   />
                 </View>
                 <View style={{ flex: 1 }}>
                   <TextField
                     ref={carbsInput}
-                    label="Carbs (g)"
+                    label={t('client.food.custom.macro', { macro: 'carbs' })}
                     value={carbs}
                     onChangeText={(t) => {
                       setCarbs(numberOnly(t));
@@ -279,14 +294,14 @@ export default function CustomFood() {
                     }}
                     style={rowBad('carbs')}
                     keyboardType="decimal-pad"
-                    placeholder="0"
+                    placeholder={formatNumber(0)}
                     maxLength={6}
                   />
                 </View>
                 <View style={{ flex: 1 }}>
                   <TextField
                     ref={fatInput}
-                    label="Fat (g)"
+                    label={t('client.food.custom.macro', { macro: 'fat' })}
                     value={fat}
                     onChangeText={(t) => {
                       setFat(numberOnly(t));
@@ -294,7 +309,7 @@ export default function CustomFood() {
                     }}
                     style={rowBad('fat')}
                     keyboardType="decimal-pad"
-                    placeholder="0"
+                    placeholder={formatNumber(0)}
                     maxLength={6}
                   />
                 </View>
@@ -307,7 +322,7 @@ export default function CustomFood() {
 
               <TextField
                 ref={servingInput}
-                label={`One serving in ${measure}`}
+                label={t('client.food.custom.serving', { unit: measure })}
                 optional
                 value={servingSize}
                 onChangeText={(t) => {
@@ -316,7 +331,7 @@ export default function CustomFood() {
                 }}
                 error={fieldError('serving')}
                 keyboardType="decimal-pad"
-                placeholder={liquid ? 'For example 250' : 'For example 30'}
+                placeholder={t('client.food.custom.example', { n: liquid ? 250 : 30 })}
                 maxLength={7}
               />
             </View>
@@ -324,21 +339,21 @@ export default function CustomFood() {
         </View>
 
         <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-          It’s saved to your foods, so you can find it in Search next time.
+          {t('client.food.custom.savedNote')}
         </Text>
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + Spacing.three }]}>
         <View style={styles.footerInner}>
           <ErrorText>{error}</ErrorText>
-          <Button title="Save and add" onPress={save} loading={busy} />
+          <Button title={t('client.food.custom.save')} onPress={save} loading={busy} testID="custom-save" />
         </View>
       </View>
 
       <FoodSheet
         mode="add"
         food={adding && saved ? saved.food : null}
-        actionLabel={`Add to ${mealLabel(meal)}`}
+        actionLabel={t('client.food.addTo', { meal })}
         onClose={() => setAdding(false)}
         onSubmit={async (amount, unit) => {
           if (!saved) return;

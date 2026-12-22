@@ -566,6 +566,7 @@ export function BlockedList() {
             return (
               <ListRow
                 key={person.blocked_id}
+                titleLines={0}
                 title={who === 'named' && person.name ? person.name : t('client.settings.blocked.member')}
                 leading={<Avatar url={person.avatar_url} name={person.name} size={40} />}
                 trailing={
@@ -617,6 +618,8 @@ const styles = themed(() => ({
   },
   photoButtons: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
     gap: Spacing.two,
   },
   swatches: {

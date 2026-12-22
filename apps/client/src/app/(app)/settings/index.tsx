@@ -198,8 +198,10 @@ function Rows({ rows, ctx }: { rows: SettingsRow[]; ctx: SettingsContext }) {
             key={row.id}
             title={row.title}
             subtitle={subtitleOf(row, ctx)}
-            // Two lines when a phone is narrow or its text is large, so nothing is cut off.
-            subtitleLines={2}
+            // The lines their words need (up to four under a row), so nothing is cut off on a narrow phone, at a large
+            // text size or in a language with longer words.
+            titleLines={0}
+            subtitleLines={4}
             leading={<IconTile icon={row.icon} />}
             trailing={badge ? <CountBadge count={badge} /> : undefined}
             chevron={row.chevron}
@@ -218,8 +220,9 @@ function JoinWithCode({ onPress }: { onPress: () => void }) {
   return (
     <ListRow
       title={t('client.settings.trainers.code.title')}
+      titleLines={0}
       subtitle={
-        <Text variant="footnote" tone="secondary" numberOfLines={2}>
+        <Text variant="footnote" tone="secondary" numberOfLines={4}>
           {t('client.settings.trainers.code.subtitle')}
         </Text>
       }

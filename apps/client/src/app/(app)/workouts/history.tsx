@@ -284,7 +284,7 @@ function LogRow({ log, newBests, last }: { log: WorkoutLog; newBests: number; la
         // Wraps between the parts, so a new-best pill never cuts off the sets; each part stays whole.
         <Text variant="footnote" tone="secondary">
           {t('client.workouts.history.log.line', {
-            day: log.day,
+            day: dateText(log.day, 'weekdayDayMonth').replace(/ /g, '\u00a0'),
             time: durationLabel(log.started_at, log.finished_at).replace(/ /g, '\u00a0'),
             sets: log.sets.length,
           })}

@@ -168,7 +168,12 @@ export default [
   workout(w.planPush, {
     name: 'workouts-workout-video-saved',
     act: async (page) => {
-      await press(page, 'plan-video-save', 'Download workout video');
+      // The first Save on the page is the workout video's (press() takes the last: an exercise's demo).
+      await page
+        .locator('[data-testid="plan-video-save"], [aria-label="Download workout video"]')
+        .filter({ visible: true })
+        .first()
+        .click();
       await expectShown(page, 'plan-video-message', 'Saved to your downloads');
     },
   }),

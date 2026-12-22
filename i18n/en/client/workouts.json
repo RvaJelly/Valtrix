@@ -1630,9 +1630,10 @@
     "fit": "body"
   },
   "history.log.line": {
-    "text": "{day, date, weekdayDayMonth} · {time} · {sets, plural, one {# set} other {# sets}}",
-    "note": "Under a logged workout’s name in the workout history: the day it was done ({day}), how long it took ({time}, already written with its units: “48 min”, “1 h 5 min”) and how many sets were logged ({sets}). Each part stays on one line when the line wraps: keep the no-break space between the number and its word.",
+    "text": "{day} · {time} · {sets, plural, one {# set} other {# sets}}",
+    "note": "Under a logged workout’s name in the workout history: the day it was done ({day}, already written with no-break spaces: “Fri 13 Nov”), how long it took ({time}, already written with its units: “48 min”, “1 h 5 min”) and how many sets were logged ({sets}). Each part stays on one line when the line wraps: keep the no-break space between the number and its word.",
     "args": {
+      "day": "text",
       "time": "text"
     },
     "fit": "row"

@@ -1,0 +1,407 @@
+[
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.answer.time",
+    "before": "lib/book-times.ts:90 `${first} approved ${when}.` / `${first} can’t do ${when}. Pick another time.` (when from a caller that passes the time as a Date)",
+    "after": "{outcome, select, approved {{person, select, unknown {Your trainer approved {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} other {{name} approved {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.}}} other {{person, select, unknown {Your trainer can’t do {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}. Pick another time.} other {{name} can’t do {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}. Pick another time.}}}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The no-name branch keeps answerLine's caller's fallback “Your trainer” at the start. The date and time are formatted inside the message ({at, date} and {at, time, short}), the year only when it isn't this year.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.answer.timeWords",
+    "before": "lib/book-times.ts:90 `${first} approved ${when}.` / `${first} can’t do ${when}. Pick another time.`",
+    "after": "{outcome, select, approved {{person, select, unknown {Your trainer approved {when}.} other {{name} approved {when}.}}} other {{person, select, unknown {Your trainer can’t do {when}. Pick another time.} other {{name} can’t do {when}. Pick another time.}}}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The caller that writes the time itself passes it as {when}.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.answer.training",
+    "before": "lib/book-times.ts:93-94 `${first} accepted your request. You’re connected.` / `${first} can’t take you on right now. You can ask another trainer.`",
+    "after": "{outcome, select, accepted {{person, select, unknown {Your trainer accepted your request. You’re connected.} other {{name} accepted your request. You’re connected.}}} other {{person, select, unknown {Your trainer can’t take you on right now. You can ask another trainer.} other {{name} can’t take you on right now. You can ask another trainer.}}}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.after",
+    "before": "book.tsx:323-329 `To cancel, message ${first}.`, `You can cancel in the app until ${cancelLabel(...)} before.`, `${first} approves it in Voltrix Coach. You’ll see the answer here.`",
+    "after": "{mode, select, auto {{cancel, select, message {{person, select, unknown {To cancel, message your trainer.} other {To cancel, message {name}.}}} start {You can cancel in the app until it starts.} other {You can cancel in the app until {before} before.}}} other {{person, select, unknown {Your trainer approves it in Voltrix Coach. You’ll see the answer here.} other {{name} approves it in Voltrix Coach. You’ll see the answer here.}}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start. The cancel window is a {before} text argument (cancelLabel, CLDR units).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.message",
+    "before": "book.tsx:304,433 `Message ${first}`",
+    "after": "{person, select, unknown {Message your trainer} other {Message {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.noTimes",
+    "before": "book.tsx:430 `Try later days, or message ${first}.`",
+    "after": "{person, select, unknown {Try later days, or message your trainer.} other {Try later days, or message {name}.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.noteLabel",
+    "before": "book.tsx:445 `Note for ${first}`",
+    "after": "{person, select, unknown {Note for your trainer} other {Note for {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.pick",
+    "before": "book.tsx:474-475 'Pick a time' / `Pick a time to ask ${first}`",
+    "after": "{mode, select, auto {Pick a time} other {{person, select, unknown {Pick a time to ask your trainer} other {Pick a time to ask {name}}}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.requested",
+    "before": "book.tsx:219 `Request sent. ${first} will answer soon.`",
+    "after": "{person, select, unknown {Request sent. Your trainer will answer soon.} other {Request sent. {name} will answer soon.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.submit",
+    "before": "lib/book-times.ts:36-38 `Book ${dayWords(day)} · ${time}` / `Ask ${first} for ${dayWords(day)} · ${time}`",
+    "after": "{mode, select, auto {Book {day, date, weekdayDayMonth} · {time, time, short}} other {{person, select, unknown {Ask your trainer for {day, date, weekdayDayMonth} · {time, time, short}} other {Ask {name} for {day, date, weekdayDayMonth} · {time, time, short}}}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start. The day and time are formatted in the message ({day, date, weekdayDayMonth}, {time, time, short}), so the time follows the person's hour cycle (PLAN K3: the 'HH24:MI' time shown in the person's hour cycle).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.unavailable",
+    "before": "book.tsx:278-288 `Message ${first} to book.` and the two fixed sentences",
+    "after": "{cause, select, none {Once you train with someone on Voltrix, book their open times here.} notMine {You can book with your own trainer only.} other {{person, select, unknown {Message your trainer to book.} other {Message {name} to book.}}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.unavailableTitle",
+    "before": "book.tsx:278-288 `${first} has paused your sessions`, `${first} doesn’t take bookings in the app`, `${first} can’t take bookings in the app right now`, 'Find a trainer to book with', 'Book with your own trainer'",
+    "after": "{cause, select, paused {{person, select, unknown {Your trainer has paused your sessions} other {{name} has paused your sessions}}} off {{person, select, unknown {Your trainer doesn’t take bookings in the app} other {{name} doesn’t take bookings in the app}}} lapsed {{person, select, unknown {Your trainer can’t take bookings in the app right now} other {{name} can’t take bookings in the app right now}}} none {Find a trainer to book with} other {Book with your own trainer}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.with",
+    "before": "book.tsx:348 `with {name}` (JSX)",
+    "after": "{person, select, unknown {with your trainer} other {with {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.book.zone",
+    "before": "book.tsx:382 `Times are in {zoneCity(...)} time, where {first} trains.` (JSX)",
+    "after": "{person, select, unknown {Times are in {city} time, where your trainer trains.} other {Times are in {city} time, where {name} trains.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), book.tsx put 'your trainer' or 'Your trainer' into the sentence whatever its place (firstOf(info, ...) and trainerTitle fell back to either), so a sentence could start in lower case or say 'Your trainer' mid-sentence; the new unknown branch says “your trainer” where English puts it, capitalised only at the start.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.cancelled.notice",
+    "before": "components/cancelled-notice.tsx:58-63 `${who} cancelled your session on ${when}.` / `${who} cancelled ${shown.length} of your sessions, the first on ${when}.`, when = `${shortDate(at)} at ${time24(at)}`, who = the first word of trainerName() or 'Your trainers'",
+    "after": "{count, plural, one {{who, select, several {Your trainers cancelled your session on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} unknown {Your trainer cancelled your session on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} other {{name} cancelled your session on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.}}} other {{who, select, several {Your trainers cancelled # of your sessions, the first on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} unknown {Your trainer cancelled # of your sessions, the first on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} other {{name} cancelled # of your sessions, the first on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.}}}}",
+    "why": "With a named trainer or several trainers, the same English as before. Without a name, who was the first word of trainerName()'s fallback, so the notice read 'Your cancelled your session'; the unknown branch says “Your trainer cancelled”. The count is a plural, and the date and time are formatted in the message (the year only when it isn't this year).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.reminder.body",
+    "before": "lib/reminders.ts:48 [`Session at ${formatTime(start)}`, s.online ? 'Online video call' : s.location].filter(Boolean).join(' · ')",
+    "after": "Session at {start, time, short}{where, select, online { · Online video call} place { · {place}} other {}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The time is {start, time, short}; the place is an argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.reminder.title",
+    "before": "lib/reminders.ts:47 `Training with ${trainerName(s)} in ${leadLabel(minutes)}`",
+    "after": "{person, select, unknown {Training with your trainer in {lead}} other {Training with {name} in {lead}}}",
+    "why": "With a name, the same English as before. Without one, the code put trainerName()'s fallback 'Your trainer' (or its first word, 'Your') into the sentence; the new unknown branch reads “your trainer”, capitalised only at the start of a sentence. {lead} is leadLabel()'s text, on unitText() (TRAINS, K3).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.row.spoken",
+    "before": "components/session-row.tsx:53-61 [day, range, subtitle, 'repeats every week', status].filter(Boolean).join(', ')",
+    "after": "{day, select, withMonth {{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}}, } withWeekday {{start, date, weekdayShort} {dayNumber, number}, } other {}}{range}, {by, select, me {You cancelled · {where, select, online {Video call} place {{place}} other {{length}}}} trainer {{person, select, unknown {Your trainer cancelled} other {{name} cancelled}} · {where, select, online {Video call} place {{place}} other {{length}}}} other {{where, select, online {Video call} place {{place}} other {{length}}}{trainer, select, shown {{person, select, unknown { · Your trainer} other { · {name}}}} other {}}}}{repeats, select, yes {, repeats every week} other {}}{status, select, completed {, {@client.booking.status.completed}} noShow {, {@client.booking.status.noShow}} other {}}",
+    "why": "With a name, the same English as before. Without one, the code put trainerName()'s fallback 'Your trainer' (or its first word, 'Your') into the sentence; the new unknown branch reads “your trainer”, capitalised only at the start of a sentence. The pieces of the spoken row are one message with selects; the status words are references to client.booking.status.*.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.row.subtitle",
+    "before": "components/session-row.tsx:47-52 [by ('You cancelled' or `${first} cancelled`), where, who].filter(Boolean).join(' · ')",
+    "after": "{by, select, me {You cancelled · {where, select, online {Video call} place {{place}} other {{length}}}} trainer {{person, select, unknown {Your trainer cancelled} other {{name} cancelled}} · {where, select, online {Video call} place {{place}} other {{length}}}} other {{where, select, online {Video call} place {{place}} other {{length}}}{trainer, select, shown {{person, select, unknown { · Your trainer} other { · {name}}}} other {}}}}",
+    "why": "With a name, the same English as before. Without one, the code put trainerName()'s fallback 'Your trainer' (or its first word, 'Your') into the sentence; the new unknown branch reads “your trainer”, capitalised only at the start of a sentence.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.sheet.cancelBody",
+    "before": "components/session-sheet.tsx:108 `${first} will see that you cancelled.`",
+    "after": "{person, select, unknown {Your trainer will see that you cancelled.} other {{name} will see that you cancelled.}}",
+    "why": "With a name, the same English as before. Without one, the code put trainerName()'s fallback 'Your trainer' (or its first word, 'Your') into the sentence; the new unknown branch reads “your trainer”, capitalised only at the start of a sentence.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.sheet.cancelled",
+    "before": "components/session-sheet.tsx:115 `Session cancelled. ${first} can see it.`",
+    "after": "{person, select, unknown {Session cancelled. Your trainer can see it.} other {Session cancelled. {name} can see it.}}",
+    "why": "With a name, the same English as before. Without one, the code put trainerName()'s fallback 'Your trainer' (or its first word, 'Your') into the sentence; the new unknown branch reads “your trainer”, capitalised only at the start of a sentence.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.sheet.message",
+    "before": "components/session-sheet.tsx:194 `Message ${first}`",
+    "after": "{person, select, unknown {Message your trainer} other {Message {name}}}",
+    "why": "With a name, the same English as before. Without one, the code put trainerName()'s fallback 'Your trainer' (or its first word, 'Your') into the sentence; the new unknown branch reads “your trainer”, capitalised only at the start of a sentence.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.sheet.status",
+    "before": "components/session-sheet.tsx:42-61 'You cancelled this', `${first} cancelled this`, `${first} marked it done`, `${first} marked it missed`, `Waiting for ${first} to mark it`, 'You booked this', `${first} booked this`",
+    "after": "{status, select, cancelledByMe {You cancelled this} cancelled {{person, select, unknown {Your trainer cancelled this} other {{name} cancelled this}}} completed {{person, select, unknown {Your trainer marked it done} other {{name} marked it done}}} noShow {{person, select, unknown {Your trainer marked it missed} other {{name} marked it missed}}} unmarked {{person, select, unknown {Waiting for your trainer to mark it} other {Waiting for {name} to mark it}}} bookedByMe {You booked this} other {{person, select, unknown {Your trainer booked this} other {{name} booked this}}}}",
+    "why": "With a name, the same English as before. Without one, the code put trainerName()'s fallback 'Your trainer' (or its first word, 'Your') into the sentence; the new unknown branch reads “your trainer”, capitalised only at the start of a sentence.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.sheet.toChange",
+    "before": "components/session-sheet.tsx:188 `To change or cancel, message {first}.` (JSX)",
+    "after": "{person, select, unknown {To change or cancel, message your trainer.} other {To change or cancel, message {name}.}}",
+    "why": "With a name, the same English as before. Without one, the code put trainerName()'s fallback 'Your trainer' (or its first word, 'Your') into the sentence; the new unknown branch reads “your trainer”, capitalised only at the start of a sentence.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.sheet.with",
+    "before": "components/session-sheet.tsx:138 `With ${name}`",
+    "after": "{person, select, unknown {With your trainer} other {With {name}}}",
+    "why": "With a name, the same English as before. Without one, the code put trainerName()'s fallback 'Your trainer' (or its first word, 'Your') into the sentence; the new unknown branch reads “your trainer”, capitalised only at the start of a sentence.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.waiting.approves",
+    "before": "components/waiting-sheet.tsx:103 `{first} approves times in Voltrix Coach. You’ll see the answer here.` (JSX)",
+    "after": "{person, select, unknown {Your trainer approves times in Voltrix Coach. You’ll see the answer here.} other {{name} approves times in Voltrix Coach. You’ll see the answer here.}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. Without a name the sentence starts with “Your trainer”, as firstOf()'s fallback did.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.waiting.closed",
+    "before": "components/waiting-sheet.tsx:98-99 `The time passed before ${first} answered.` / `${first} couldn’t take this time.` + ' Pick another time that suits you.'",
+    "after": "{state, select, expired {{person, select, unknown {The time passed before your trainer answered. Pick another time that suits you.} other {The time passed before {name} answered. Pick another time that suits you.}}} other {{person, select, unknown {Your trainer couldn’t take this time. Pick another time that suits you.} other {{name} couldn’t take this time. Pick another time that suits you.}}}}",
+    "why": "With a name, the same English as before, the two pieces one sentence each. Without one, firstOf()'s fallback 'Your trainer' stood mid-sentence ('before Your trainer answered'); the unknown branch says “your trainer” there.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.waiting.settled",
+    "before": "components/waiting-sheet.tsx:94 'You withdrew this request.' / `${first} has answered already.`",
+    "after": "{state, select, withdrawn {You withdrew this request.} other {{person, select, unknown {Your trainer has answered already.} other {{name} has answered already.}}}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.waiting.title",
+    "before": "components/waiting-sheet.tsx:75 'Time passed' / 'Not booked' / `Waiting for ${first}`",
+    "after": "{state, select, expired {Time passed} declined {Not booked} other {{person, select, unknown {Waiting for your trainer} other {Waiting for {name}}}}}",
+    "why": "With a name, the same English as before. Without one, firstOf()'s fallback made 'Waiting for Your trainer'; the unknown branch says “Waiting for your trainer”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.booking.waiting.withdrawBody",
+    "before": "components/waiting-sheet.tsx:53 `${first} won’t see it any more.`",
+    "after": "{person, select, unknown {Your trainer won’t see it any more.} other {{name} won’t see it any more.}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.code.noMatch",
+    "before": "components/invite-code-sheet.tsx:21 'That code didn’t work. Check it in your trainer’s message. Codes work once and last 30 days.'",
+    "after": "That code didn’t work. Check it in your trainer’s message. Codes work once and last {days, plural, one {# day} other {# days}}.",
+    "why": "The same English as before; the 30 days are a number argument with a plural (PLAN step 2: numbers as arguments).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.code.where",
+    "before": "components/invite-code-sheet.tsx:157 'It’s in the WhatsApp message from your trainer: 8 letters and numbers.'",
+    "after": "It’s in the WhatsApp message from your trainer: {count, plural, one {# letter and number} other {# letters and numbers}}.",
+    "why": "The same English as before; the 8 is a number argument with a plural.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.distance",
+    "before": "lib/trainers.ts:61-62 km < 1 ? 'Under 1 km away' : `${Math.round(km)} km away`",
+    "after": "{size, select, under {Under {distance} away} other {{distance} away}}",
+    "why": "The same English in kilograms (km); the distance is formatted as a unit, in miles when the person weighs in pounds (PLAN K3, DESIGN 4.4).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.invite.spoken",
+    "before": "components/invite-card.tsx:55-57 `${name}${business ? ` (${business})` : ''} wants to be your trainer${...invited as...}`",
+    "after": "{business, select, yes {{name} ({businessName}) wants to be your trainer} other {{name} wants to be your trainer}}{invited, select, yes {, invited as {invitedAs}} other {}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.list.allTownsSpoken",
+    "before": "trainers/index.tsx:235 `Town: ${activeTown?.name ?? 'All towns'}` (no town chosen)",
+    "after": "Town: All towns",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.list.cardSpoken",
+    "before": "trainers/index.tsx:336-345 [name, 'verified trainer', 'your trainer', 'not taking new clients', ...facts].filter(Boolean).join(', ')",
+    "after": "{name}{verified, select, yes {, verified trainer} other {}}{status, select, mine {, your trainer} notTaking {, not taking new clients} other {}}{where, select, yes {, {place}} other {}}{experience, select, yes {, {years, plural, one {# year} other {# years}}} other {}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.list.filters",
+    "before": "trainers/index.tsx:246-248 [`${SORT_BUTTON[sort]} first`, `In ${activeTown.name}`].filter(Boolean).join(' · ')",
+    "after": "{sort, select, nearest {Nearest first{inTown, select, yes { · In {town}} other {}}} experience {Experience first{inTown, select, yes { · In {town}} other {}}} other {{inTown, select, yes {In {town}} other {}}}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.list.sortSpoken",
+    "before": "trainers/index.tsx:227 `Sort: ${sortLabel}`",
+    "after": "{sort, select, nearest {Sort: Nearest to me} experience {Sort: Most experience} other {Sort: A to Z}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.addsYou",
+    "before": "trainers/[id].tsx:348-349 `{firstName} adds you in Voltrix Coach with your email{email ? `, ${email}` : ''}. Their invite then shows up here for you to accept.` (JSX)",
+    "after": "{known, select, yes {{name} adds you in Voltrix Coach with your email, {email}. Their invite then shows up here for you to accept.} other {{name} adds you in Voltrix Coach with your email. Their invite then shows up here for you to accept.}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The email is an ltr argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.facts",
+    "before": "trainers/[id].tsx:240-244 [city, `${yearsLabel(years)} experience`, distanceLabel(km)].filter(Boolean).join(' · ')",
+    "after": "{town, select, yes {{city}{experience, select, yes { · {years, plural, one {# year experience} other {# years experience}}} other {}}{near, select, yes { · {distance}} other {}}} other {{experience, select, yes {{years, plural, one {# year experience} other {# years experience}}{near, select, yes { · {distance}} other {}}} other {{near, select, yes {{distance}} other {}}}}}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The years are a plural.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.hasTrainer",
+    "before": "trainers/[id].tsx:537-540 `You train with {name}. To ask someone new, leave {name} in Settings first.` (name = otherTrainer ?? 'your trainer')",
+    "after": "{person, select, unknown {You train with your trainer. To ask someone new, leave your trainer in Settings first.} other {You train with {name}. To ask someone new, leave {name} in Settings first.}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.limit",
+    "before": "trainers/[id].tsx:535 'You’ve sent 3 requests today. Try again tomorrow.'",
+    "after": "You’ve sent {count, plural, one {# request} other {# requests}} today. Try again tomorrow.",
+    "why": "The same English as before; the 3 is a number argument with a plural.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.settings.archived",
+    "before": "settings/trainer/[id].tsx:128-130 `{first} archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.` (JSX)",
+    "after": "{name} archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.week.blockSpoken",
+    "before": "lib/trainer-week.ts:296-300 `${what} now, until ${clock(block.to)}` / `${what} from ${clock(block.from)} to ${clock(block.to)}, ${spokenDuration(block.minutes)}`",
+    "after": "{kind, select, free {{when, select, now {Free now, until {to, time, short}} other {Free from {from, time, short} to {to, time, short}, {length}}}} other {{when, select, now {Booked now, until {to, time, short}} other {Booked from {from, time, short} to {to, time, short}, {length}}}}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The times are formatted in the message in the person's hour cycle; the length is a duration text argument.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.week.zoneNote",
+    "before": "lib/trainer-week.ts:367-369 `Times are in your time zone. ${first} trains in ${city} time.` / `..., ${amount} ${diffs[0] > 0 ? 'ahead of' : 'behind'} you.`",
+    "after": "{shape, select, changes {Times are in your time zone. {name} trains in {city} time.} ahead {Times are in your time zone. {name} trains in {city} time, {amount} ahead of you.} other {Times are in your time zone. {name} trains in {city} time, {amount} behind you.}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  }
+]

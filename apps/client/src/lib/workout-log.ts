@@ -1,6 +1,7 @@
+import { fmt, t } from '@/i18n/runtime';
 import { within } from '@/lib/serial';
 import { supabase } from '@/lib/supabase';
-import { formatEstimate, formatNumber, formatWeight, type WeightUnit } from '@/lib/units';
+import { formatEstimate, formatWeight, type WeightUnit } from '@/lib/units';
 
 // Workouts the client logged in Voltrix: the sets they really did, their personal bests and
 // the times they beat one. Weights are in kg. Their trainers read the same logs in Voltrix Coach.
@@ -107,16 +108,18 @@ export function estimatedOneRepMax(weightKg: number, reps: number): number | nul
 }
 
 // 'Heaviest: 65 kg × 6 (was 62.5 kg)', 'Best one-rep max (estimated): 80 kg (was 77.5 kg)',
-// 'Most reps: 22 (was 20)'.
+// 'Most reps: 22 (was 20)': one message, client.workouts.record.line.
 export function recordLabel(record: NewRecord, unit: WeightUnit): string {
-  if (record.kind === 'weight') {
-    const reps = record.reps ? ` × ${record.reps}` : '';
-    return `Heaviest: ${formatWeight(record.value, unit)}${reps} (was ${formatWeight(record.previous, unit)})`;
-  }
-  if (record.kind === 'e1rm') {
-    return `Best one-rep max (estimated): ${formatEstimate(record.value, unit)} (was ${formatEstimate(record.previous, unit)})`;
-  }
-  return `Most reps: ${formatNumber(record.value)} (was ${formatNumber(record.previous)})`;
+  const weigh = record.kind === 'e1rm' ? formatEstimate : formatWeight;
+  const weighed = record.kind !== 'reps';
+  return t('client.workouts.record.line', {
+    kind: record.kind,
+    weight: weighed ? weigh(record.value, unit) : '',
+    reps: record.kind === 'weight' ? (record.reps ?? 0) : 0,
+    previous: weighed ? weigh(record.previous, unit) : '',
+    count: weighed ? 0 : Math.round(record.value),
+    countBefore: weighed ? 0 : Math.round(record.previous),
+  });
 }
 
 const RANK: Record<RecordKind, number> = { weight: 0, e1rm: 1, reps: 2 };
@@ -134,13 +137,13 @@ export function topRecords<T extends NewRecord & { log_id?: string }>(records: T
   return records.filter((record) => keep.has(record));
 }
 
-// '48 min', '1 h 05 min'
+// '48 min', '1 h 5 min', '2 h': CLDR's short units in the format locale, joined as it joins units (design-worldwide
+// 4.3; the coach's durationLabel, lib/progress.ts), so it can be an argument of a message (a formatted value, not a
+// translated text).
 export function durationLabel(startedAt: string, finishedAt: string): string {
   const minutes = Math.max(0, Math.round((Date.parse(finishedAt) - Date.parse(startedAt)) / 60_000));
   if (!Number.isFinite(minutes)) return '–';
-  if (minutes < 60) return `${minutes} min`;
-  const rest = minutes % 60;
-  return rest ? `${Math.floor(minutes / 60)} h ${String(rest).padStart(2, '0')} min` : `${minutes / 60} h`;
+  return fmt().duration(minutes * 60, 'short');
 }
 
 // Everything lifted: Σ weight × reps over the sets that have both.

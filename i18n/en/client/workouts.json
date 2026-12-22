@@ -1,0 +1,1752 @@
+{
+  "trainer.unnamed": {
+    "text": "Your trainer",
+    "note": "Stands in for a trainer who has no name, where the name shows on its own (beside their photo on a workout of the plan).",
+    "fit": "row"
+  },
+  "days.any": {
+    "text": "Any day",
+    "note": "When a workout of the plan is done: on any day of the week, once a week. Stands alone, and in lines that say when a workout is done.",
+    "fit": "chip"
+  },
+  "days.every": {
+    "text": "Every day",
+    "note": "When a workout of the plan is done: every day of the week.",
+    "fit": "chip"
+  },
+  "muscle.chest": {
+    "text": "Chest",
+    "note": "A muscle group an exercise works: chest. Part of an exercise’s line in a workout of the plan (“Chest · Dumbbell”).",
+    "fit": "chip"
+  },
+  "muscle.back": {
+    "text": "Back",
+    "note": "A muscle group an exercise works: back. Part of an exercise’s line in a workout of the plan (“Back · Dumbbell”).",
+    "fit": "chip"
+  },
+  "muscle.shoulders": {
+    "text": "Shoulders",
+    "note": "A muscle group an exercise works: shoulders. Part of an exercise’s line in a workout of the plan (“Shoulders · Dumbbell”).",
+    "fit": "chip"
+  },
+  "muscle.arms": {
+    "text": "Arms",
+    "note": "A muscle group an exercise works: arms. Part of an exercise’s line in a workout of the plan (“Arms · Dumbbell”).",
+    "fit": "chip"
+  },
+  "muscle.legs": {
+    "text": "Legs",
+    "note": "A muscle group an exercise works: legs. Part of an exercise’s line in a workout of the plan (“Legs · Dumbbell”).",
+    "fit": "chip"
+  },
+  "muscle.glutes": {
+    "text": "Glutes",
+    "note": "A muscle group an exercise works: glutes. Part of an exercise’s line in a workout of the plan (“Glutes · Dumbbell”).",
+    "fit": "chip"
+  },
+  "muscle.core": {
+    "text": "Core",
+    "note": "A muscle group an exercise works: core. Part of an exercise’s line in a workout of the plan (“Core · Dumbbell”).",
+    "fit": "chip"
+  },
+  "muscle.fullBody": {
+    "text": "Full body",
+    "note": "A muscle group an exercise works: full body. Part of an exercise’s line in a workout of the plan (“Full body · Dumbbell”).",
+    "fit": "chip"
+  },
+  "muscle.cardio": {
+    "text": "Cardio",
+    "note": "A muscle group an exercise works: cardio. Part of an exercise’s line in a workout of the plan (“Cardio · Dumbbell”).",
+    "fit": "chip"
+  },
+  "equipment.none": {
+    "text": "Bodyweight",
+    "note": "Equipment an exercise needs: bodyweight (no equipment: the body’s own weight). Part of an exercise’s line in a workout of the plan (“Chest · Bodyweight”).",
+    "fit": "chip"
+  },
+  "equipment.barbell": {
+    "text": "Barbell",
+    "note": "Equipment an exercise needs: barbell. Part of an exercise’s line in a workout of the plan (“Chest · Barbell”).",
+    "fit": "chip"
+  },
+  "equipment.dumbbell": {
+    "text": "Dumbbell",
+    "note": "Equipment an exercise needs: dumbbell. Part of an exercise’s line in a workout of the plan (“Chest · Dumbbell”).",
+    "fit": "chip"
+  },
+  "equipment.kettlebell": {
+    "text": "Kettlebell",
+    "note": "Equipment an exercise needs: kettlebell. Part of an exercise’s line in a workout of the plan (“Chest · Kettlebell”).",
+    "fit": "chip"
+  },
+  "equipment.machine": {
+    "text": "Machine",
+    "note": "Equipment an exercise needs: machine. Part of an exercise’s line in a workout of the plan (“Chest · Machine”).",
+    "fit": "chip"
+  },
+  "equipment.cable": {
+    "text": "Cable",
+    "note": "Equipment an exercise needs: cable. Part of an exercise’s line in a workout of the plan (“Chest · Cable”).",
+    "fit": "chip"
+  },
+  "equipment.band": {
+    "text": "Band",
+    "note": "Equipment an exercise needs: band. Part of an exercise’s line in a workout of the plan (“Chest · Band”).",
+    "fit": "chip"
+  },
+  "equipment.other": {
+    "text": "Other",
+    "note": "Equipment an exercise needs: other (any other equipment). Part of an exercise’s line in a workout of the plan (“Chest · Other”).",
+    "fit": "chip"
+  },
+  "program.unnamed": {
+    "text": "Program",
+    "note": "Stands in for the name of a program that has none, in big letters on its card on the Plan tab.",
+    "fit": "header"
+  },
+  "startSpoken": {
+    "text": "Start {name}",
+    "note": "What screen readers say for the Start button of a workout ({name}, the workout’s name as the trainer wrote it), on the Plan tab and on the workout’s page.",
+    "args": {
+      "name": "text"
+    },
+    "fit": "button"
+  },
+  "plan.title": {
+    "text": "Plan",
+    "note": "Title of the Plan tab: the workouts trainers planned for the person, and their sessions.",
+    "fit": "header"
+  },
+  "plan.view.workouts": {
+    "text": "Workouts",
+    "note": "One of the two views at the top of the Plan tab: the workouts of the week.",
+    "fit": "chip"
+  },
+  "plan.view.sessions": {
+    "text": "Sessions",
+    "note": "One of the two views at the top of the Plan tab: the sessions booked with trainers.",
+    "fit": "chip"
+  },
+  "plan.loadFailed": {
+    "text": "Could not load your plan. Check your internet connection.",
+    "note": "Shown in red on the Plan tab when the plan or the sessions couldn’t be loaded.",
+    "fit": "body"
+  },
+  "plan.partFailed": {
+    "text": "Could not load everything. Check your internet connection.",
+    "note": "Shown in red on the Plan tab when some of it (the trainers, what they allow, the times asked for) couldn’t be loaded.",
+    "fit": "body"
+  },
+  "plan.tryAgain": {
+    "text": "Try again",
+    "note": "Button beside a message that the Plan tab couldn’t be loaded.",
+    "fit": "button"
+  },
+  "plan.history": {
+    "text": "Workout history",
+    "note": "A quiet button beside “Today” on the Plan tab, and a row when nothing is planned: opens the workouts the person logged.",
+    "fit": "button"
+  },
+  "plan.historyLine": {
+    "text": "Your workouts and personal bests",
+    "note": "Under “Workout history” in its row on the Plan tab, when nothing is planned.",
+    "fit": "row"
+  },
+  "plan.findTrainer": {
+    "text": "Find a trainer",
+    "note": "Button on the Plan tab for someone with no trainer yet: opens the list of trainers.",
+    "fit": "button"
+  },
+  "plan.messageTrainers": {
+    "text": "Message your trainers",
+    "note": "Button on the Plan tab when nothing is planned, for someone with more than one trainer: opens their chats.",
+    "fit": "button"
+  },
+  "plan.messageTrainer": {
+    "text": "{person, select, unknown {Message your trainer} other {Message {name}}}",
+    "note": "Button on the Plan tab when nothing is planned, for someone with one trainer: opens the chat with them. The trainer’s first name ({name}); {person} is unknown when the trainer has none, and the sentence says “your trainer” instead.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "button"
+  },
+  "plan.ahead.restWeek": {
+    "text": "Rest week",
+    "note": "Title on the Plan tab when the person’s program has nothing planned this week but carries on later.",
+    "fit": "header"
+  },
+  "plan.ahead.nothing": {
+    "text": "Nothing planned this week",
+    "note": "Title on the Plan tab when nothing is planned this week, but a program or workout starts later.",
+    "fit": "header"
+  },
+  "plan.ahead.carriesOn": {
+    "text": "{named, select, yes {{program} carries on {day, date, long}.} other {Your program carries on {day, date, long}.}}",
+    "note": "Under “Rest week” on the Plan tab: the program ({program}, its name as the trainer wrote it; {named} is no when it has none) has its next workout on {day}.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "program": "text"
+    },
+    "fit": "body"
+  },
+  "plan.ahead.starts": {
+    "text": "{name} starts {day, date, long}.",
+    "note": "Under “Nothing planned this week” on the Plan tab: a program or workout ({name}, as the trainer named it) starts on {day}.",
+    "args": {
+      "name": "text"
+    },
+    "fit": "body"
+  },
+  "plan.empty.title": {
+    "text": "No workouts yet",
+    "note": "Title on the Plan tab when no trainer has planned a workout.",
+    "fit": "header"
+  },
+  "plan.empty.message": {
+    "text": "{person, select, unknown {When your trainer adds workouts to your plan, they show up here, day by day.} other {When {name} adds workouts to your plan, they show up here, day by day.}}",
+    "note": "Under “No workouts yet” on the Plan tab. With one trainer, {name} is their first name; with none or several, or a trainer with no name, {person} is unknown and it says “your trainer”.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "plan.today": {
+    "text": "Today · {day, date, dayMonth}",
+    "note": "Title over today’s workouts on the Plan tab, with today’s date ({day}).",
+    "fit": "row"
+  },
+  "plan.restDay.title": {
+    "text": "Rest day",
+    "note": "Under “Today” on the Plan tab when nothing is planned for today.",
+    "fit": "row"
+  },
+  "plan.restDay.message": {
+    "text": "Nothing planned for today. Enjoy your rest day.",
+    "note": "Under “Rest day” on the Plan tab.",
+    "fit": "body"
+  },
+  "plan.week.title": {
+    "text": "This week",
+    "note": "Title over the days of the week on the Plan tab.",
+    "fit": "row"
+  },
+  "plan.week.done": {
+    "text": "{done, number} of {planned, number} done",
+    "note": "Beside “This week” on the Plan tab: how many of the week’s planned workouts ({planned}) were done ({done}).",
+    "fit": "chip"
+  },
+  "plan.week.today": {
+    "text": "Today",
+    "note": "In the column of days on the Plan tab, in place of today’s weekday.",
+    "fit": "chip",
+    "max": 10
+  },
+  "plan.week.anyDay": {
+    "text": "<day>Any</day>\n<number>day</number>",
+    "note": "In the narrow column of days on the Plan tab, beside a workout done on any day of the week, once a week: “Any day” on two short lines, where a weekday and its date number stand in the other rows (“Mon” over “16”). Keep the line break and the two tags, one around each line; each line has room for about 5 letters.",
+    "fit": "chip",
+    "max": 12
+  },
+  "plan.week.rest": {
+    "text": "Rest",
+    "note": "A day of the week with nothing planned, in its row on the Plan tab.",
+    "fit": "row"
+  },
+  "plan.week.until": {
+    "text": "Until {day, date, medium}",
+    "note": "Under a workout done on any day of the week, on the Plan tab, when it stops before the week ends: its last day ({day}).",
+    "fit": "row"
+  },
+  "plan.week.spoken": {
+    "text": "{kind, select, today {Today} any {{@client.workouts.days.any}} other {{day, date, weekdayShort} {dayNumber, number}}}: {name}{until, select, yes {, until {untilDay, date, medium}} other {}}{done, select, yes {, done} other {}}",
+    "note": "What screen readers say for a day’s workout on the Plan tab: the day ({kind} is today, any for a workout done on any day, or day: the weekday {day} and the day of the month {dayNumber}), the workout ({name}), the last day it is done when it stops before the week ends ({until} is yes, {untilDay}), and whether it is done ({done}).",
+    "args": {
+      "kind": {
+        "code": [
+          "today",
+          "any",
+          "day"
+        ]
+      },
+      "name": "text",
+      "until": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "done": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "plan.program.kicker": {
+    "text": "{from, select, named {Program · From {name}} unknown {Program · From your trainer} other {Program}}",
+    "note": "Small line above a program’s name on its card on the Plan tab. When the person has more than one trainer, it says whose program it is: {name} is the trainer’s first name ({from} is named), or the trainer has none ({from} is unknown); with one trainer ({from} is none), just “Program”.",
+    "args": {
+      "from": {
+        "code": [
+          "named",
+          "unknown",
+          "none"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "plan.program.line": {
+    "text": "{last, select, yes {Last week} other {Week {week, number} of {weeks, number}}} · ends {ends, date, medium}",
+    "note": "Under a program’s name on its card on the Plan tab: which week of the program this is ({week} of {weeks}; {last} is yes in its last week) and its last day ({ends}).",
+    "args": {
+      "last": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "plan.program.spoken": {
+    "text": "{from, select, named {Program from {name}} unknown {Program from your trainer} other {Program}}: {program}. {last, select, yes {Last week} other {Week {week, number} of {weeks, number}}}, ends {ends, date, long}.",
+    "note": "What screen readers say for a program’s card on the Plan tab: whose program it is ({from} and {name} as in “client.workouts.plan.program.kicker”), its name ({program}), which week this is ({week} of {weeks}; {last} is yes in its last week) and its last day ({ends}).",
+    "args": {
+      "from": {
+        "code": [
+          "named",
+          "unknown",
+          "none"
+        ]
+      },
+      "name": "name",
+      "program": "text",
+      "last": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "plan.card.details": {
+    "text": "{count, plural, one {# exercise} other {# exercises}}{with, select, named { · With {name}} unknown { · With your trainer} other {{days, select, any { · {@client.workouts.days.any}} every { · {@client.workouts.days.every}} other { · {dayList}}}}}{program, select, yes { · {programName} · Week {week, number}} other {}}",
+    "note": "Under a workout’s name on its card on the Plan tab: how many exercises it has ({count}); then, when the person has more than one trainer, whose workout it is ({with} is named with the trainer’s name {name}, or unknown when the trainer has none), else the days it is done ({days}: any day, every day, or list, the short weekdays already joined, {dayList}, “Mon, Wed and Fri”); then, for a workout from a program ({program} is yes), the program’s name ({programName}) and which week of it this is ({week}).",
+    "args": {
+      "with": {
+        "code": [
+          "named",
+          "unknown",
+          "days"
+        ]
+      },
+      "name": "name",
+      "days": {
+        "code": [
+          "any",
+          "every",
+          "list"
+        ]
+      },
+      "dayList": "text",
+      "program": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "programName": "text"
+    },
+    "fit": "row"
+  },
+  "plan.card.spoken": {
+    "text": "{name}{done, select, yes {, done today} other {}}",
+    "note": "What screen readers say for a workout’s card on the Plan tab: its name ({name}), and whether it was done today ({done}).",
+    "args": {
+      "name": "text",
+      "done": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "plan.card.start": {
+    "text": "Start",
+    "note": "Button on a workout’s card on the Plan tab: starts the workout, set by set.",
+    "fit": "button"
+  },
+  "plan.card.done": {
+    "text": "Done",
+    "note": "A small green label on a workout’s card on the Plan tab: it was done today.",
+    "fit": "chip"
+  },
+  "plan.card.note": {
+    "text": "“{note}”",
+    "note": "The trainer’s note on a workout of the plan ({note}, as they wrote it), quoted, on its card on the Plan tab. Use your language’s quotation marks.",
+    "args": {
+      "note": "text"
+    },
+    "fit": "body"
+  },
+  "plan.when.upcoming": {
+    "text": "Upcoming",
+    "note": "A filter on the Plan tab’s Sessions: the sessions still to come.",
+    "fit": "chip"
+  },
+  "plan.when.past": {
+    "text": "Past",
+    "note": "A filter on the Plan tab’s Sessions: the sessions that ended.",
+    "fit": "chip"
+  },
+  "plan.book.title": {
+    "text": "{who, select, named {Book with {name}} unknown {Book with your trainer} other {Book a session}}",
+    "note": "Title of the card on the Plan tab’s Sessions that opens booking. With one trainer who takes bookings, their first name ({who} is named, {name}) or “your trainer” when they have none ({who} is unknown); with several ({who} is many), “Book a session”.",
+    "args": {
+      "who": {
+        "code": [
+          "named",
+          "unknown",
+          "many"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "plan.book.subtitle": {
+    "text": "{who, select, many {Pick a trainer and a time that suits you.} other {Pick a time that suits you.}}",
+    "note": "Under the title of the booking card on the Plan tab’s Sessions. {who} is many when several trainers take bookings, else one.",
+    "args": {
+      "who": {
+        "code": [
+          "one",
+          "many"
+        ]
+      }
+    },
+    "fit": "body"
+  },
+  "plan.book.button": {
+    "text": "Book a session",
+    "note": "Button on the Plan tab’s Sessions: opens booking.",
+    "fit": "button"
+  },
+  "plan.waiting.title": {
+    "text": "Waiting for an answer",
+    "note": "Title on the Plan tab’s Sessions over the times the person asked a trainer for, which wait for the trainer’s answer.",
+    "fit": "row"
+  },
+  "plan.declined.title": {
+    "text": "Not booked",
+    "note": "Title on the Plan tab’s Sessions (Past) over the times a trainer couldn’t take.",
+    "fit": "row"
+  },
+  "plan.sessions.empty": {
+    "text": "Nothing booked",
+    "note": "Title on the Plan tab’s Sessions when no session is coming up.",
+    "fit": "header"
+  },
+  "plan.sessions.emptyMessage": {
+    "text": "{state, select, paused {{person, select, unknown {Your sessions with your trainer are paused. Sessions your trainer books for you show here.} other {Your sessions with {name} are paused. Sessions {name} books for you show here.}}} book {{person, select, unknown {Sessions you book, or your trainer books for you, show here.} other {Sessions you book, or {name} books for you, show here.}}} unknown {Your booked sessions show here.} other {{person, select, unknown {Sessions your trainer books for you show here.} other {Sessions {name} books for you show here.}}}}",
+    "note": "Under “Nothing booked” on the Plan tab’s Sessions. {state} is paused (the person’s only trainer paused their sessions), book (the person can book in the app), unknown (not yet known who books) or trainer (only the trainer books). With one trainer, {name} is their first name; with several, or a trainer with no name, {person} is unknown and it says “your trainer”.",
+    "args": {
+      "state": {
+        "code": [
+          "paused",
+          "book",
+          "unknown",
+          "trainer"
+        ]
+      },
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "plan.past.empty": {
+    "text": "No past sessions",
+    "note": "Title on the Plan tab’s Sessions (Past) when no session has ended yet.",
+    "fit": "row"
+  },
+  "plan.past.emptyMessage": {
+    "text": "Finished sessions show up here.",
+    "note": "Under “No past sessions” on the Plan tab’s Sessions.",
+    "fit": "body"
+  },
+  "plan.request.line": {
+    "text": "{trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}",
+    "note": "Under the day and time the person asked a trainer for, on the Plan tab’s Sessions: when they asked. When the person has more than one trainer, it first says which one ({trainer} is named, with their first name {name}, or unknown when they have none; none leaves it out). {age} is now (under a minute ago), recent (within the last week: {when} as “50 min ago”, “yesterday”, “2 days ago”) or older (the day: “on 12 Oct”).",
+    "args": {
+      "trainer": {
+        "code": [
+          "named",
+          "unknown",
+          "none"
+        ]
+      },
+      "name": "name",
+      "age": {
+        "code": [
+          "now",
+          "recent",
+          "older"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "plan.request.status": {
+    "text": "{status, select, expired {Expired} declined {Declined} other {Waiting}}",
+    "note": "A small label beside a time the person asked a trainer for, on the Plan tab’s Sessions: waiting for the trainer’s answer, expired (the time passed first) or declined (the trainer couldn’t take it).",
+    "args": {
+      "status": {
+        "code": [
+          "waiting",
+          "expired",
+          "declined"
+        ]
+      }
+    },
+    "fit": "chip"
+  },
+  "plan.request.spoken": {
+    "text": "{time}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
+    "note": "What screen readers say for a time the person asked a trainer for, on the Plan tab’s Sessions: the day and time as the row shows them ({time}, “Thu 19 Nov · 07:00–07:45”), when they asked and of whom, as under it (“client.workouts.plan.request.line”), and its state as its label says it (“client.workouts.plan.request.status”).",
+    "args": {
+      "time": "text",
+      "trainer": {
+        "code": [
+          "named",
+          "unknown",
+          "none"
+        ]
+      },
+      "name": "name",
+      "age": {
+        "code": [
+          "now",
+          "recent",
+          "older"
+        ]
+      },
+      "status": {
+        "code": [
+          "waiting",
+          "expired",
+          "declined"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "plan.request.hint": {
+    "text": "Opens the request",
+    "note": "What screen readers say a time the person asked for does when tapped.",
+    "fit": "row"
+  },
+  "plan.pack.title": {
+    "text": "{title, select, ended {Pack ended {ends, date, dayMonth}} usedUp {Pack used up} other {Your pack · {left, number} of {total, number} left}}",
+    "note": "A pack of sessions the person bought from a trainer, on the Plan tab’s Sessions. {title} is ended (its last day {ends} passed), usedUp (no session is left), or left: how many sessions are left ({left}) of the pack’s {total}.",
+    "args": {
+      "title": {
+        "code": [
+          "ended",
+          "usedUp",
+          "left"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "plan.pack.details": {
+    "text": "{details, select, used {{used, number} of {total, number} used} ends {Ends {ends, date, dayMonth}} other {No end date}}{many, select, named { · with {name}} unknown { · with your trainer} other {}}",
+    "note": "Under a pack of sessions on the Plan tab’s Sessions. {details} is used (an ended pack: {used} of its {total} sessions were used), ends (its last day, {ends}) or open (it has no last day). When the person has packs from more than one trainer, whose pack it is: {many} is named, with the trainer’s first name {name}, or unknown when they have none; none leaves it out.",
+    "args": {
+      "details": {
+        "code": [
+          "used",
+          "ends",
+          "open"
+        ]
+      },
+      "many": {
+        "code": [
+          "named",
+          "unknown",
+          "none"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "plan.pack.spoken": {
+    "text": "{title, select, ended {Pack ended {ends, date, dayMonth}} usedUp {Pack used up} other {Your pack · {left, number} of {total, number} left}}, {details, select, used {{used, number} of {total, number} used} ends {ends {ends, date, dayMonth}} other {no end date}}{many, select, named { · with {name}} unknown { · with your trainer} other {}}",
+    "note": "What screen readers say for a pack of sessions on the Plan tab’s Sessions: the title and the line under it, as “client.workouts.plan.pack.title” and “client.workouts.plan.pack.details” say them, with the line’s first word in lower case.",
+    "args": {
+      "title": {
+        "code": [
+          "ended",
+          "usedUp",
+          "left"
+        ]
+      },
+      "details": {
+        "code": [
+          "used",
+          "ends",
+          "open"
+        ]
+      },
+      "many": {
+        "code": [
+          "named",
+          "unknown",
+          "none"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "workout.gone": {
+    "text": "This workout is no longer in your plan.",
+    "note": "Under “Workout unavailable” when a workout was taken out of the person’s plan.",
+    "fit": "body"
+  },
+  "workout.loadFailed": {
+    "text": "Could not load this workout.",
+    "note": "Under “Workout unavailable” when a workout of the plan couldn’t be loaded and nothing more is known.",
+    "fit": "body"
+  },
+  "workout.unavailable": {
+    "text": "Workout unavailable",
+    "note": "Title on a workout’s page when it can’t be shown.",
+    "fit": "header"
+  },
+  "workout.back": {
+    "text": "Back to your plan",
+    "note": "Button under “Workout unavailable”: goes back to the Plan tab.",
+    "fit": "button"
+  },
+  "workout.undoTitle": {
+    "text": "Undo done today?",
+    "note": "Title of the question asked before a workout ticked off today is unticked, when the person also logged its sets today.",
+    "fit": "header"
+  },
+  "workout.undoMessage": {
+    "text": "Your logged workout stays in your history.",
+    "note": "Text of the question asked before a workout ticked off today is unticked: the sets they logged stay.",
+    "fit": "body"
+  },
+  "workout.undo": {
+    "text": "Undo",
+    "note": "Button on a workout’s page beside “Done today”, and the button that confirms it: unticks the workout for today.",
+    "fit": "button"
+  },
+  "workout.count": {
+    "text": "{count, plural, one {# exercise} other {# exercises}}",
+    "note": "Title over the exercises of a workout of the plan: how many it has.",
+    "fit": "row"
+  },
+  "workout.from": {
+    "text": "{person, select, unknown {From your trainer} other {From {name}}} · {days, select, any {{@client.workouts.days.any}, once a week} every {{@client.workouts.days.every}} other {{dayList}}}",
+    "note": "Under a workout’s name on its page: whose workout it is ({name}, the trainer’s name; {person} is unknown when they have none) and the days it is done ({days}: any, on any day once a week; every day; or list, the short weekdays already joined, {dayList}, “Mon, Wed and Fri”).",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "name": "name",
+      "days": {
+        "code": [
+          "any",
+          "every",
+          "list"
+        ]
+      },
+      "dayList": "text"
+    },
+    "fit": "row"
+  },
+  "workout.noteFrom": {
+    "text": "{person, select, unknown {From your trainer} other {From {name}}}",
+    "note": "Small label over the trainer’s note on a workout’s page. The trainer’s first name ({name}); {person} is unknown when the trainer has none, and the sentence says “your trainer” instead.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "workout.empty.title": {
+    "text": "No exercises yet",
+    "note": "On a workout’s page when the trainer hasn’t added exercises to it.",
+    "fit": "row"
+  },
+  "workout.empty.message": {
+    "text": "{person, select, unknown {Your trainer hasn’t added exercises to this workout yet.} other {{name} hasn’t added exercises to this workout yet.}}",
+    "note": "Under “No exercises yet” on a workout’s page. The trainer’s first name ({name}); {person} is unknown when the trainer has none, and the sentence says “your trainer” instead.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "workout.continue": {
+    "text": "Continue workout",
+    "note": "Button on a workout’s page when it is in progress on this phone: opens it, set by set.",
+    "fit": "button"
+  },
+  "workout.doneToday": {
+    "text": "Done today",
+    "note": "On a workout’s page when it was ticked off today.",
+    "fit": "row"
+  },
+  "workout.niceWork": {
+    "text": "{person, select, unknown {Nice work. Your trainer can see it.} other {Nice work. {name} can see it.}}",
+    "note": "Under “Done today” on a workout’s page. The trainer’s first name ({name}); {person} is unknown when the trainer has none, and the sentence says “your trainer” instead.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "body"
+  },
+  "workout.start": {
+    "text": "Start workout",
+    "note": "The main button on a workout’s page: starts it, set by set.",
+    "fit": "button"
+  },
+  "workout.tickOff": {
+    "text": "Just tick it off",
+    "note": "Button on a workout’s page: marks it done today without logging the sets.",
+    "fit": "button"
+  },
+  "workout.logSets": {
+    "text": "Log your sets",
+    "note": "Button on a workout’s page after it was ticked off today: logs its sets after all.",
+    "fit": "button"
+  },
+  "workout.line": {
+    "text": "{sets, select, reps {{setCount, number} × {reps, select, number {{repsUnit, select, word {{repsCount, plural, one {# rep} other {# reps}}} other {{repsCount, number}}}} range {{repsUnit, select, word {{repsFrom, number}–{repsTo, plural, one {# rep} other {# reps}}} other {{repsFrom, number}–{repsTo, number}}}} hyphen {{repsUnit, select, word {{repsFrom, number}-{repsTo, plural, one {# rep} other {# reps}}} other {{repsFrom, number}-{repsTo, number}}}} other {{repsText}}}} other {{setCount, plural, one {# set} other {# sets}}}}{weight, select, number { · {weightNumber, number} {weightUnit, select, kg {kg} other {lb}}} written { · {weightText} {weightUnit, select, kg {kg} other {lb}}} text { · {weightText}} other {}}{about, select, one { (≈ {aboutLow, number} {aboutUnit, select, kg {kg} other {lb}})} range { (≈ {aboutLow, number}–{aboutHigh, number} {aboutUnit, select, kg {kg} other {lb}})} other {}}{rest, select, yes { · {restTime} rest} other {}}",
+    "note": "Under an exercise on a workout’s page: what the trainer planned (“4 × 8–12 · 35 lb (≈ 16 kg) · 90 s rest”). How many sets ({setCount}), “×” and the repetitions when the trainer gave them ({sets} is reps), else just the number of sets. {reps} says how the repetitions are written: number ({repsCount}), range ({repsFrom}–{repsTo}, “8–12”), hyphen (the same range as the trainer wrote it with a hyphen, “8-12”: use the separator your language writes between two numbers) or text ({repsText}, as the trainer typed it: “30 s each side”, “AMRAP”). {repsUnit} is word when the trainer wrote “rep” or “reps” after the number (“10 reps”): the word then goes with the count, as a plural on {repsCount}, or on {repsTo} for a range; none leaves it out. Where your language needs it, you may also put a plural on {repsCount} or {repsTo} in the other branches. {weight} is number (a plain number, {weightNumber}, in kilograms or pounds as {weightUnit} says), written (numbers as the trainer wrote them, {weightText}, such as “20-25”, in {weightUnit}), text (the trainer’s own words, {weightText}, such as “light band”) or none (left out). When the trainer wrote kilograms and the person uses pounds, or the other way round, {about} adds about how much that is in the person’s unit ({aboutUnit}): one ({aboutLow}) or range ({aboutLow}–{aboutHigh}); none leaves it out. The rest between sets ({restTime}, already written with its unit: “90 s”, “2 min”), when {rest} is yes.",
+    "args": {
+      "sets": {
+        "code": [
+          "reps",
+          "none"
+        ]
+      },
+      "reps": {
+        "code": [
+          "number",
+          "range",
+          "hyphen",
+          "text"
+        ]
+      },
+      "repsUnit": {
+        "code": [
+          "word",
+          "none"
+        ]
+      },
+      "repsText": "text",
+      "weight": {
+        "code": [
+          "number",
+          "written",
+          "text",
+          "none"
+        ]
+      },
+      "weightUnit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      },
+      "weightText": "text",
+      "about": {
+        "code": [
+          "one",
+          "range",
+          "none"
+        ]
+      },
+      "aboutUnit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      },
+      "rest": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "restTime": "text"
+    },
+    "fit": "row"
+  },
+  "workout.kind": {
+    "text": "{shape, select, both {{muscle, select, chest {{@client.workouts.muscle.chest}} back {{@client.workouts.muscle.back}} shoulders {{@client.workouts.muscle.shoulders}} arms {{@client.workouts.muscle.arms}} legs {{@client.workouts.muscle.legs}} glutes {{@client.workouts.muscle.glutes}} core {{@client.workouts.muscle.core}} full_body {{@client.workouts.muscle.fullBody}} cardio {{@client.workouts.muscle.cardio}} other {}} · {equipment, select, none {{@client.workouts.equipment.none}} barbell {{@client.workouts.equipment.barbell}} dumbbell {{@client.workouts.equipment.dumbbell}} kettlebell {{@client.workouts.equipment.kettlebell}} machine {{@client.workouts.equipment.machine}} cable {{@client.workouts.equipment.cable}} band {{@client.workouts.equipment.band}} other {{@client.workouts.equipment.other}}}} muscle {{muscle, select, chest {{@client.workouts.muscle.chest}} back {{@client.workouts.muscle.back}} shoulders {{@client.workouts.muscle.shoulders}} arms {{@client.workouts.muscle.arms}} legs {{@client.workouts.muscle.legs}} glutes {{@client.workouts.muscle.glutes}} core {{@client.workouts.muscle.core}} full_body {{@client.workouts.muscle.fullBody}} cardio {{@client.workouts.muscle.cardio}} other {}}} other {{equipment, select, none {{@client.workouts.equipment.none}} barbell {{@client.workouts.equipment.barbell}} dumbbell {{@client.workouts.equipment.dumbbell}} kettlebell {{@client.workouts.equipment.kettlebell}} machine {{@client.workouts.equipment.machine}} cable {{@client.workouts.equipment.cable}} band {{@client.workouts.equipment.band}} other {{@client.workouts.equipment.other}}}}}",
+    "note": "Under an exercise’s name on a workout’s page: the muscle group it works ({muscle}) and the equipment it needs ({equipment}; otherKind is any other equipment), “Chest · Dumbbell”. {shape} is both, muscle (the muscle group only) or equipment (the equipment only).",
+    "args": {
+      "shape": {
+        "code": [
+          "both",
+          "muscle",
+          "equipment"
+        ]
+      },
+      "muscle": {
+        "code": [
+          "chest",
+          "back",
+          "shoulders",
+          "arms",
+          "legs",
+          "glutes",
+          "core",
+          "full_body",
+          "cardio"
+        ]
+      },
+      "equipment": {
+        "code": [
+          "none",
+          "barbell",
+          "dumbbell",
+          "kettlebell",
+          "machine",
+          "cable",
+          "band",
+          "otherKind"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "video.label": {
+    "text": "{kind, select, workout {Workout video} other {Demo video}}",
+    "note": "Beside the play button of a video the trainer added: the whole workout’s video ({kind} is workout, a follow-along) or an exercise’s demo video ({kind} is demo).",
+    "args": {
+      "kind": {
+        "code": [
+          "workout",
+          "demo"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "video.play": {
+    "text": "{kind, select, workout {Play workout video} other {Play demo video}}",
+    "note": "What screen readers say for the play button of a video the trainer added ({kind} as in “client.workouts.video.label”).",
+    "args": {
+      "kind": {
+        "code": [
+          "workout",
+          "demo"
+        ]
+      }
+    },
+    "fit": "button"
+  },
+  "video.download": {
+    "text": "{kind, select, workout {Download workout video} other {Download demo video}}",
+    "note": "What screen readers say for the button that downloads a video the trainer added, on a computer ({kind} as in “client.workouts.video.label”).",
+    "args": {
+      "kind": {
+        "code": [
+          "workout",
+          "demo"
+        ]
+      }
+    },
+    "fit": "button"
+  },
+  "video.save": {
+    "text": "{kind, select, workout {Save workout video to phone} other {Save demo video to phone}}",
+    "note": "What screen readers say for the button that saves a video the trainer added to the phone’s videos ({kind} as in “client.workouts.video.label”).",
+    "args": {
+      "kind": {
+        "code": [
+          "workout",
+          "demo"
+        ]
+      }
+    },
+    "fit": "button"
+  },
+  "video.downloadButton": {
+    "text": "Download",
+    "note": "Small button beside a video the trainer added, on a computer: downloads it.",
+    "fit": "button"
+  },
+  "video.downloading": {
+    "text": "Downloading…",
+    "note": "On the Download button beside a video while it downloads.",
+    "fit": "button"
+  },
+  "video.saveButton": {
+    "text": "Save to phone",
+    "note": "Small button beside a video the trainer added: saves it to the phone’s videos.",
+    "fit": "button"
+  },
+  "video.saving": {
+    "text": "Saving…",
+    "note": "On the Save to phone button beside a video while it saves.",
+    "fit": "button"
+  },
+  "video.savedDownloads": {
+    "text": "Saved to your downloads",
+    "note": "Under a video once it was downloaded on a computer.",
+    "fit": "row"
+  },
+  "video.savedPhone": {
+    "text": "Saved to your phone",
+    "note": "Under a video once it was saved to the phone’s videos.",
+    "fit": "row"
+  },
+  "video.denied": {
+    "text": "Voltrix needs permission to add videos to your phone. Allow it in your phone settings, then try again.",
+    "note": "Under a video when the phone didn’t allow Voltrix to save it to the phone’s videos.",
+    "fit": "body"
+  },
+  "video.saveFailed": {
+    "text": "The video could not be saved. Check your connection and try again.",
+    "note": "Under a video when saving or downloading it failed.",
+    "fit": "body"
+  },
+  "video.loadFailed": {
+    "text": "This video could not be loaded. Try again in a moment.",
+    "note": "Shown where a video the trainer added should play, when it couldn’t be loaded.",
+    "fit": "body"
+  },
+  "video.fileName": {
+    "text": "{named, select, yes {Voltrix - {name}.{extension}} other {Voltrix - Workout video.{extension}}}",
+    "note": "The name of a video file saved to the phone or downloaded (“Voltrix - Back squat.mp4”): {name} is the workout’s or exercise’s name, or, when it has no letters or digits ({named} is no), “Workout video”; {extension} is the file’s type (“mp4”). Keep it short, and use only letters, digits, spaces and hyphens before the dot.",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "name": "text",
+      "extension": "ltr"
+    },
+    "fit": "row"
+  },
+  "live.title": {
+    "text": "Workout",
+    "note": "Title of the live workout screen while it loads, when the workout’s name isn’t known yet.",
+    "fit": "header"
+  },
+  "live.checkConnection": {
+    "text": "Check your connection and try again.",
+    "note": "Shown in red under “Your workout isn’t saved yet.” when Voltrix couldn’t check whether the save went through.",
+    "fit": "body"
+  },
+  "rest.over": {
+    "text": "Rest over",
+    "note": "Where the countdown of the rest between sets was, once it reaches zero, and what screen readers say then.",
+    "fit": "row"
+  },
+  "live.discard.title": {
+    "text": "Discard workout?",
+    "note": "Title of the question asked before a workout in progress is thrown away.",
+    "fit": "header"
+  },
+  "live.discard.message": {
+    "text": "The sets you ticked won’t be saved.",
+    "note": "Text of the question asked before the workout in progress is thrown away.",
+    "fit": "body"
+  },
+  "live.discard.messageNamed": {
+    "text": "The sets you ticked in {name} won’t be saved.",
+    "note": "Text of the question asked before another workout in progress ({name}, its name as the trainer wrote it) is thrown away to start this one.",
+    "args": {
+      "name": "text"
+    },
+    "fit": "body"
+  },
+  "live.discard.confirm": {
+    "text": "Discard",
+    "note": "The button that confirms throwing a workout in progress away, and a red button on a workout too old to save.",
+    "fit": "button"
+  },
+  "live.saved.title": {
+    "text": "Workout saved",
+    "note": "Big title once the live workout was saved.",
+    "fit": "header"
+  },
+  "live.saved.ticked": {
+    "text": "Ticked off in your plan",
+    "note": "Under “Workout saved” when the workout of the plan was also ticked off for today.",
+    "fit": "row"
+  },
+  "live.saved.minutes": {
+    "text": "{count, plural, one {Minute} other {Minutes}}",
+    "note": "Under the big number of minutes the saved workout took ({count}), when it was under an hour.",
+    "fit": "chip"
+  },
+  "live.saved.hours": {
+    "text": "Hours",
+    "note": "Under the hours and minutes the saved workout took (“1:15”), when it was an hour or more.",
+    "fit": "chip"
+  },
+  "live.saved.sets": {
+    "text": "{count, plural, one {Set} other {Sets}}",
+    "note": "Under the big number of sets saved ({count}).",
+    "fit": "chip"
+  },
+  "live.saved.lifted": {
+    "text": "{unit, select, kg {kg lifted} other {lb lifted}}",
+    "note": "Under the big number of the weight lifted in the saved workout, all sets added up: in kilograms or pounds as {unit} says.",
+    "args": {
+      "unit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      }
+    },
+    "fit": "chip"
+  },
+  "live.saved.liftedSpoken": {
+    "text": "{amount, number} {unit, select, kg {kg} other {lb}} lifted",
+    "note": "What screen readers say for the weight lifted in the saved workout, all sets added up: {amount} in kilograms or pounds as {unit} says.",
+    "args": {
+      "unit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "live.saved.newBests": {
+    "text": "New bests",
+    "note": "Title over the personal bests the saved workout set.",
+    "fit": "row"
+  },
+  "live.saved.done": {
+    "text": "Done",
+    "note": "Button at the end of a saved workout: goes back to the plan.",
+    "fit": "button"
+  },
+  "live.empty.title": {
+    "text": "No workout in progress",
+    "note": "On the live workout screen when no workout was started.",
+    "fit": "header"
+  },
+  "live.empty.message": {
+    "text": "Start one from your plan.",
+    "note": "Under “No workout in progress”.",
+    "fit": "body"
+  },
+  "live.toPlan": {
+    "text": "Go to your plan",
+    "note": "Button on the live workout screen when there is no workout to show: opens the Plan tab.",
+    "fit": "button"
+  },
+  "live.failed.title": {
+    "text": "Couldn’t load this workout",
+    "note": "On the live workout screen when the workout couldn’t be loaded and no copy is on the phone.",
+    "fit": "header"
+  },
+  "live.failed.message": {
+    "text": "Check your connection and try again.",
+    "note": "Under “Couldn’t load this workout” on the live workout screen.",
+    "fit": "body"
+  },
+  "live.tryAgain": {
+    "text": "Try again",
+    "note": "Button under “Couldn’t load this workout” on the live workout screen.",
+    "fit": "button"
+  },
+  "live.gone.title": {
+    "text": "Not in your plan any more",
+    "note": "On the live workout screen when the trainer took the workout out of the plan.",
+    "fit": "header"
+  },
+  "live.gone.message": {
+    "text": "Your trainer has taken this workout out of your plan.",
+    "note": "Under “Not in your plan any more”.",
+    "fit": "body"
+  },
+  "live.noExercises.title": {
+    "text": "No exercises yet",
+    "note": "On the live workout screen when the trainer hasn’t added exercises to the workout.",
+    "fit": "header"
+  },
+  "live.noExercises.message": {
+    "text": "Your trainer hasn’t added exercises to this workout yet.",
+    "note": "Under “No exercises yet” on the live workout screen.",
+    "fit": "body"
+  },
+  "live.conflict.kicker": {
+    "text": "Workout in progress",
+    "note": "Small label above the name of a workout still in progress on this phone, when the person starts another one.",
+    "fit": "row"
+  },
+  "live.conflict.message": {
+    "text": "Finish or discard it before you start another one.",
+    "note": "Under the name of the workout still in progress.",
+    "fit": "body"
+  },
+  "live.conflict.continue": {
+    "text": "Continue it",
+    "note": "Button under a workout still in progress: opens it to carry on.",
+    "fit": "button"
+  },
+  "live.conflict.discard": {
+    "text": "{named, select, yes {Discard it and start {name}} other {Discard it and start this workout}}",
+    "note": "Button under a workout still in progress: throws it away and starts the one the person opened ({name}, as the trainer named it; {named} is no when its name isn’t known).",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "name": "text"
+    },
+    "fit": "button"
+  },
+  "live.old.title": {
+    "text": "Too old to save",
+    "note": "On a workout in progress that was started more than a week ago.",
+    "fit": "row"
+  },
+  "live.old.message": {
+    "text": "This workout from {day, date, weekdayDayMonth} is more than a week old, so it can't be saved.",
+    "note": "Under “Too old to save”: the day the workout was started ({day}).",
+    "fit": "body"
+  },
+  "live.fromPhone": {
+    "text": "Using the copy of this workout saved on this phone.",
+    "note": "At the top of the live workout when it couldn’t be loaded and the copy kept on the phone is used.",
+    "fit": "body"
+  },
+  "live.noteFrom": {
+    "text": "{person, select, unknown {Note from your trainer} other {Note from {name}}}",
+    "note": "Small label over the trainer’s note at the top of the live workout. A trainer’s name ({name}); {person} is unknown when the trainer has none, and the sentence says “your trainer” instead.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "live.discardWorkout": {
+    "text": "Discard workout",
+    "note": "Red button at the end of the live workout: throws it away.",
+    "fit": "button"
+  },
+  "live.notSaved": {
+    "text": "Your workout isn't saved yet.",
+    "note": "At the bottom of the live workout after a save that didn’t go through.",
+    "fit": "row"
+  },
+  "live.save": {
+    "text": "Save workout",
+    "note": "Button that saves the live workout: in the finish sheet, and again after a save that didn’t go through.",
+    "fit": "button"
+  },
+  "live.keepLogging": {
+    "text": "Keep logging",
+    "note": "Button after a save that didn’t go through: back to the sets, to change them.",
+    "fit": "button"
+  },
+  "live.finish": {
+    "text": "Finish workout",
+    "note": "Button at the bottom of the live workout, and the title of the sheet it opens to save it.",
+    "fit": "button"
+  },
+  "live.finishSummary": {
+    "text": "{total, plural, one {{done, number} of # sets ticked} other {{done, number} of # sets ticked}} · {time}",
+    "note": "At the top of the sheet that saves the live workout: how many sets were ticked off ({done}) of all of them ({total}), and how long the workout took ({time}, already written with its units: “25 min”, “1 h 5 min”).",
+    "args": {
+      "time": "text"
+    },
+    "fit": "row"
+  },
+  "live.finishNote": {
+    "text": "{person, select, unknown {Note for your trainer (optional)} other {Note for {name} (optional)}}",
+    "note": "Label of a field in the sheet that saves the live workout, for a note to the trainer. The trainer’s first name ({name}); {person} is unknown when the trainer has none, and the sentence says “your trainer” instead.",
+    "args": {
+      "person": {
+        "code": [
+          "named",
+          "unknown"
+        ]
+      },
+      "name": "name"
+    },
+    "fit": "row"
+  },
+  "live.unticked": {
+    "text": "{count, plural, one {# set isn’t ticked off. It won’t be saved.} other {# sets aren’t ticked off. They won’t be saved.}}",
+    "note": "In the sheet that saves the live workout: how many sets aren’t ticked off ({count}), which aren’t saved.",
+    "fit": "body"
+  },
+  "live.tickAll": {
+    "text": "Tick all and save",
+    "note": "Button in the sheet that saves the live workout: ticks off every set with numbers typed in, then saves.",
+    "fit": "button"
+  },
+  "finish.checkSets": {
+    "text": "Check the weight and reps in the sets you ticked.",
+    "note": "Shown in red when a ticked set has a weight or reps that aren’t numbers, so the workout can’t be saved yet.",
+    "fit": "body"
+  },
+  "finish.tickOne": {
+    "text": "Tick off at least one set to save the workout.",
+    "note": "Shown in red when the person saves a workout with no set ticked off.",
+    "fit": "body"
+  },
+  "card.target": {
+    "text": "{setCount, number} × {reps, select, number {{repsUnit, select, word {{repsCount, plural, one {# rep} other {# reps}}} other {{repsCount, number}}}} range {{repsUnit, select, word {{repsFrom, number}–{repsTo, plural, one {# rep} other {# reps}}} other {{repsFrom, number}–{repsTo, number}}}} hyphen {{repsUnit, select, word {{repsFrom, number}-{repsTo, plural, one {# rep} other {# reps}}} other {{repsFrom, number}-{repsTo, number}}}} other {{repsText}}}{weight, select, number { · {weightNumber, number} {weightUnit, select, kg {kg} other {lb}}} written { · {weightText} {weightUnit, select, kg {kg} other {lb}}} text { · {weightText}} other {}}{about, select, one { (≈ {aboutLow, number} {aboutUnit, select, kg {kg} other {lb}})} range { (≈ {aboutLow, number}–{aboutHigh, number} {aboutUnit, select, kg {kg} other {lb}})} other {}}{rest, select, yes { · Rest {restTime}} other { · No rest}}",
+    "note": "Under an exercise’s name in the live workout: what the trainer planned (“4 × 8–12 · 35 lb (≈ 16 kg) · Rest 90 s”). How many sets ({setCount}), “×”, the repetitions. {reps} says how the repetitions are written: number ({repsCount}), range ({repsFrom}–{repsTo}, “8–12”), hyphen (the same range as the trainer wrote it with a hyphen, “8-12”: use the separator your language writes between two numbers) or text ({repsText}, as the trainer typed it: “30 s each side”, “AMRAP”). {repsUnit} is word when the trainer wrote “rep” or “reps” after the number (“10 reps”): the word then goes with the count, as a plural on {repsCount}, or on {repsTo} for a range; none leaves it out. Where your language needs it, you may also put a plural on {repsCount} or {repsTo} in the other branches. {weight} is number (a plain number, {weightNumber}, in kilograms or pounds as {weightUnit} says), written (numbers as the trainer wrote them, {weightText}, such as “20-25”, in {weightUnit}), text (the trainer’s own words, {weightText}, such as “light band”) or none (left out). When the trainer wrote kilograms and the person uses pounds, or the other way round, {about} adds about how much that is in the person’s unit ({aboutUnit}): one ({aboutLow}) or range ({aboutLow}–{aboutHigh}); none leaves it out. The rest after each set ({restTime}, already written with its unit: “90 s”, “2 min”) when {rest} is yes, else “No rest”.",
+    "args": {
+      "reps": {
+        "code": [
+          "number",
+          "range",
+          "hyphen",
+          "text"
+        ]
+      },
+      "repsUnit": {
+        "code": [
+          "word",
+          "none"
+        ]
+      },
+      "repsText": "text",
+      "weight": {
+        "code": [
+          "number",
+          "written",
+          "text",
+          "none"
+        ]
+      },
+      "weightUnit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      },
+      "weightText": "text",
+      "about": {
+        "code": [
+          "one",
+          "range",
+          "none"
+        ]
+      },
+      "aboutUnit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      },
+      "rest": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "restTime": "text"
+    },
+    "fit": "row"
+  },
+  "card.lastTime": {
+    "text": "Last time ({day, date, dayMonthShort}): {sets}{unit, select, kg { kg} lb { lb} reps { reps} other {}}",
+    "note": "Under an exercise in the live workout: the sets the person did last time, on {day}. {sets} lists them, already written: weight × reps (“57.5 × 8 · 55 × 7”), a weight or reps alone, or ✓ for a set just done. {unit} says what the numbers are: kg or lb when there are weights, reps when there are only reps, none otherwise.",
+    "args": {
+      "sets": "text",
+      "unit": {
+        "code": [
+          "kg",
+          "lb",
+          "reps",
+          "none"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "card.lastUnknown": {
+    "text": "Last time’s numbers couldn’t be loaded.",
+    "note": "Under an exercise in the live workout when the sets of last time couldn’t be loaded.",
+    "fit": "row"
+  },
+  "card.firstTime": {
+    "text": "First time: today sets your baseline.",
+    "note": "Under an exercise in the live workout the person never did before.",
+    "fit": "row"
+  },
+  "card.info": {
+    "text": "How to do {name}",
+    "note": "What screen readers say for the button beside an exercise ({name}) that opens the trainer’s notes, instructions and demo video.",
+    "args": {
+      "name": "text"
+    },
+    "fit": "button"
+  },
+  "card.addSet": {
+    "text": "Add set",
+    "note": "Small button under an exercise in the live workout: adds a set.",
+    "fit": "button"
+  },
+  "card.addSetSpoken": {
+    "text": "Add a set to {name}",
+    "note": "What screen readers say for the Add set button under an exercise ({name}).",
+    "args": {
+      "name": "text"
+    },
+    "fit": "button"
+  },
+  "card.removeSet": {
+    "text": "Remove set",
+    "note": "Small button under an exercise in the live workout: removes its last set.",
+    "fit": "button"
+  },
+  "card.removeSetSpoken": {
+    "text": "Remove the last set of {name}",
+    "note": "What screen readers say for the Remove set button under an exercise ({name}).",
+    "args": {
+      "name": "text"
+    },
+    "fit": "button"
+  },
+  "card.column.set": {
+    "text": "Set",
+    "note": "Narrow column title over the set numbers of an exercise in the live workout.",
+    "fit": "chip",
+    "max": 6
+  },
+  "card.column.reps": {
+    "text": "Reps",
+    "note": "Narrow column title over the repetitions of each set in the live workout.",
+    "fit": "chip",
+    "max": 8
+  },
+  "card.unit": {
+    "text": "{unit, select, kg {kg} other {lb}}",
+    "note": "The weight unit, kilograms or pounds as {unit} says: a narrow column title over the weights of each set, and beside “Weight” over the set the person is on.",
+    "args": {
+      "unit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      }
+    },
+    "fit": "chip",
+    "max": 6
+  },
+  "card.weightField": {
+    "text": "{name}, set {number, number} weight in {unit, select, kg {kg} other {lb}}",
+    "note": "What screen readers say for the weight field of a set: the exercise ({name}), the set’s number ({number}) and the unit ({unit}, kilograms or pounds).",
+    "args": {
+      "name": "text",
+      "unit": {
+        "code": [
+          "kg",
+          "lb"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "card.repsField": {
+    "text": "{name}, set {number, number} reps",
+    "note": "What screen readers say for the repetitions field of a set: the exercise ({name}) and the set’s number ({number}).",
+    "args": {
+      "name": "text"
+    },
+    "fit": "row"
+  },
+  "card.setOf": {
+    "text": "Set {number, number} of {of, number}",
+    "note": "Above the set the person is on in the live workout: its number ({number}) of how many sets the exercise has ({of}).",
+    "fit": "row"
+  },
+  "card.weight": {
+    "text": "Weight",
+    "note": "Label of the weight of the set the person is on, beside the buttons that make it less or more.",
+    "fit": "row"
+  },
+  "card.reps": {
+    "text": "Reps",
+    "note": "Label of the repetitions of the set the person is on, beside the buttons that make them fewer or more.",
+    "fit": "row"
+  },
+  "card.lessWeight": {
+    "text": "Less weight for set {number, number}",
+    "note": "What screen readers say for the minus button beside the weight of set {number}.",
+    "fit": "button"
+  },
+  "card.moreWeight": {
+    "text": "More weight for set {number, number}",
+    "note": "What screen readers say for the plus button beside the weight of set {number}.",
+    "fit": "button"
+  },
+  "card.fewerReps": {
+    "text": "One rep fewer for set {number, number}",
+    "note": "What screen readers say for the minus button beside the repetitions of set {number}.",
+    "fit": "button"
+  },
+  "card.moreReps": {
+    "text": "One rep more for set {number, number}",
+    "note": "What screen readers say for the plus button beside the repetitions of set {number}.",
+    "fit": "button"
+  },
+  "card.logSet": {
+    "text": "Log set",
+    "note": "The main button under the set the person is on: ticks it off.",
+    "fit": "button"
+  },
+  "card.logSetSpoken": {
+    "text": "Log set {number, number} of {name}",
+    "note": "What screen readers say for the Log set button: set {number} of the exercise {name}.",
+    "args": {
+      "name": "text"
+    },
+    "fit": "button"
+  },
+  "card.setDone": {
+    "text": "{name}, set {number, number} done",
+    "note": "What screen readers say for the tick box of a set: the exercise ({name}) and the set’s number ({number}).",
+    "args": {
+      "name": "text"
+    },
+    "fit": "row"
+  },
+  "card.newBest": {
+    "text": "New best",
+    "note": "A small green label under a ticked set that beats the person’s best, and beside an exercise that set a best in a logged workout.",
+    "fit": "chip"
+  },
+  "rest.label": {
+    "text": "Rest",
+    "note": "Beside the countdown of the rest between sets in the live workout.",
+    "fit": "chip"
+  },
+  "rest.addSpoken": {
+    "text": "{seconds, plural, one {Add # second} other {Add # seconds}}",
+    "note": "What screen readers say for the button that adds {seconds} seconds to the rest between sets (it shows “+15 s”).",
+    "fit": "button"
+  },
+  "rest.skip": {
+    "text": "Skip",
+    "note": "Small button beside the countdown of the rest between sets: ends the rest now.",
+    "fit": "button",
+    "max": 10
+  },
+  "rest.skipSpoken": {
+    "text": "Skip rest",
+    "note": "What screen readers say for the Skip button beside the countdown of the rest between sets.",
+    "fit": "button"
+  },
+  "rest.sound": {
+    "text": "Rest sound",
+    "note": "What screen readers say for the bell button beside the rest countdown: turns the sound at the end of a rest on or off.",
+    "fit": "button"
+  },
+  "clock.spoken": {
+    "text": "Time so far",
+    "note": "What screen readers say for the clock in the live workout’s header: how long the workout has been going.",
+    "fit": "row"
+  },
+  "history.view.workouts": {
+    "text": "Workouts",
+    "note": "One of the two views at the top of the workout history: the workouts the person logged.",
+    "fit": "chip"
+  },
+  "history.view.bests": {
+    "text": "Personal bests",
+    "note": "One of the two views at the top of the workout history: the person’s best lifts.",
+    "fit": "chip"
+  },
+  "history.loadFailed": {
+    "text": "Couldn’t load your workouts. Check your connection and try again.",
+    "note": "Shown in red in the workout history when it couldn’t be loaded.",
+    "fit": "body"
+  },
+  "history.moreFailed": {
+    "text": "Couldn’t load older workouts. Check your connection and try again.",
+    "note": "Shown in red in the workout history when Load more failed.",
+    "fit": "body"
+  },
+  "history.tryAgain": {
+    "text": "Try again",
+    "note": "Button beside a message that the workout history couldn’t be loaded.",
+    "fit": "button"
+  },
+  "history.empty.title": {
+    "text": "No workouts yet",
+    "note": "In the workout history when the person hasn’t logged a workout.",
+    "fit": "header"
+  },
+  "history.empty.message": {
+    "text": "Start one from your plan and it shows up here.",
+    "note": "Under “No workouts yet” in the workout history.",
+    "fit": "body"
+  },
+  "history.loadMore": {
+    "text": "Load more",
+    "note": "Button at the end of the workout history: shows older workouts.",
+    "fit": "button"
+  },
+  "history.bestsEmpty.title": {
+    "text": "No personal bests yet",
+    "note": "In the personal bests when the person hasn’t logged a workout.",
+    "fit": "header"
+  },
+  "history.bestsEmpty.message": {
+    "text": "Finish a workout and your bests show up here.",
+    "note": "Under “No personal bests yet”.",
+    "fit": "body"
+  },
+  "history.recent": {
+    "text": "Recent new bests",
+    "note": "Title over the latest bests in the personal bests.",
+    "fit": "row"
+  },
+  "history.every": {
+    "text": "Every exercise",
+    "note": "Title over the person’s bests for each exercise they did.",
+    "fit": "row"
+  },
+  "history.best.heaviest": {
+    "text": "Heaviest {weight}{reps, plural, =0 {} one { × #} other { × #}}{dated, select, yes { · {day, date, dayMonthShort}} other {}}",
+    "note": "A line under an exercise in the personal bests: the heaviest weight the person lifted ({weight}, with its unit), how many times in that set ({reps}; nothing when it isn’t known) and, when {dated} is yes, the day ({day}).",
+    "args": {
+      "weight": "text",
+      "dated": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "history.best.e1rm": {
+    "text": "Best one-rep max (estimated) {estimate}",
+    "note": "A line under an exercise in the personal bests: the most the person could likely lift once, worked out from their sets ({estimate}, with its unit).",
+    "args": {
+      "estimate": "text"
+    },
+    "fit": "row"
+  },
+  "history.best.reps": {
+    "text": "Most reps {count, number}",
+    "note": "A line under an exercise done without weights, in the personal bests: the most times in a row in one set ({count}).",
+    "fit": "row"
+  },
+  "history.best.done": {
+    "text": "{times, plural, =1 {Done once} one {Done # times} other {Done # times}}{dated, select, yes { · last {day, date, dayMonthShort}} other {}}",
+    "note": "The last line under an exercise in the personal bests: how many workouts it was in ({times}) and, when {dated} is yes, the day it was last done ({day}).",
+    "args": {
+      "dated": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "fit": "row"
+  },
+  "history.e1rmNote": {
+    "text": "The one-rep max is what you could likely lift once, worked out from your sets.",
+    "note": "A note under the personal bests that explains “Best one-rep max (estimated)”.",
+    "fit": "body"
+  },
+  "history.log.line": {
+    "text": "{day, date, weekdayDayMonth} · {time} · {sets, plural, one {# set} other {# sets}}",
+    "note": "Under a logged workout’s name in the workout history: the day it was done ({day}), how long it took ({time}, already written with its units: “48 min”, “1 h 5 min”) and how many sets were logged ({sets}). Each part stays on one line when the line wraps: keep the no-break space between the number and its word.",
+    "args": {
+      "time": "text"
+    },
+    "fit": "row"
+  },
+  "history.log.newBests": {
+    "text": "{count, plural, one {# new best} other {# new bests}}",
+    "note": "A small green label beside a logged workout in the workout history: how many personal bests it set ({count}).",
+    "fit": "chip"
+  },
+  "log.title": {
+    "text": "Workout",
+    "note": "Title of the screen of one logged workout.",
+    "fit": "header"
+  },
+  "log.failed.title": {
+    "text": "Couldn’t load this workout",
+    "note": "On the screen of a logged workout when it couldn’t be loaded.",
+    "fit": "header"
+  },
+  "log.failed.message": {
+    "text": "Check your connection and try again.",
+    "note": "Under “Couldn’t load this workout”.",
+    "fit": "body"
+  },
+  "log.tryAgain": {
+    "text": "Try again",
+    "note": "Button under “Couldn’t load this workout”.",
+    "fit": "button"
+  },
+  "log.missing.title": {
+    "text": "Workout not found",
+    "note": "On the screen of a logged workout that isn’t there any more.",
+    "fit": "header"
+  },
+  "log.missing.message": {
+    "text": "It may have been deleted. Your other workouts are in your history.",
+    "note": "Under “Workout not found”.",
+    "fit": "body"
+  },
+  "log.line": {
+    "text": "{day, date, weekdayDayMonth} · {times} · {time}",
+    "note": "Under a logged workout’s name: the day it was done ({day}), when it started and finished ({times}, already written: “17:00–18:05”) and how long it took ({time}, already written with its units: “1 h 5 min”).",
+    "args": {
+      "times": "text",
+      "time": "text"
+    },
+    "fit": "row"
+  },
+  "log.note": {
+    "text": "Your note",
+    "note": "Small label over the note the person wrote when they saved the workout.",
+    "fit": "row"
+  },
+  "log.newBests": {
+    "text": "New bests",
+    "note": "Title over the personal bests a logged workout set.",
+    "fit": "row"
+  },
+  "log.sets": {
+    "text": "Sets",
+    "note": "Title over the sets of a logged workout, exercise by exercise.",
+    "fit": "row"
+  },
+  "log.setWeight": {
+    "text": "{weight} × {reps, number}",
+    "note": "A set of a logged workout: the weight ({weight}, with its unit) × the repetitions ({reps}).",
+    "args": {
+      "weight": "text"
+    },
+    "fit": "row"
+  },
+  "log.setReps": {
+    "text": "{reps, plural, one {# rep} other {# reps}}",
+    "note": "A set of a logged workout done without weights: the repetitions ({reps}).",
+    "fit": "row"
+  },
+  "log.setDone": {
+    "text": "Set {number, number} ✓",
+    "note": "A set of a logged workout that was just done, with no numbers (a plank, a stretch): its number ({number}) and a tick.",
+    "fit": "row"
+  },
+  "log.delete": {
+    "text": "Delete workout",
+    "note": "Red button at the end of a logged workout.",
+    "fit": "button"
+  },
+  "log.deleteTitle": {
+    "text": "Delete this workout?",
+    "note": "Title of the question asked before a logged workout is deleted.",
+    "fit": "header"
+  },
+  "log.deleteMessage": {
+    "text": "It’s removed from your history and personal bests. The tick on your plan stays; untick it there if you want.",
+    "note": "Text of the question asked before a logged workout is deleted.",
+    "fit": "body"
+  },
+  "log.deleteConfirm": {
+    "text": "Delete",
+    "note": "The button that confirms deleting a logged workout.",
+    "fit": "button"
+  },
+  "log.deleteFailed": {
+    "text": "That didn’t delete. Check your connection and try again.",
+    "note": "Shown in red when deleting a logged workout failed.",
+    "fit": "body"
+  },
+  "record.line": {
+    "text": "{kind, select, weight {Heaviest: {weight}{reps, plural, =0 {} one { × #} other { × #}} (was {previous})} e1rm {Best one-rep max (estimated): {weight} (was {previous})} other {Most reps: {count, number} (was {countBefore, number})}}",
+    "note": "A new personal best, under the exercise’s name (after a saved workout, in the personal bests, in a logged workout), like “Heaviest: 65 kg × 6 (was 62.5 kg)”. {kind} is the kind of best: weight, the heaviest weight lifted ({weight}, with its unit), how many times in that set ({reps}; nothing when it isn’t known), and the best before ({previous}); e1rm, the most the person could likely lift once, worked out from their sets ({weight}, with its unit; {previous} the best before); reps, for an exercise done without weights, the most times in a row ({count}) and the best before ({countBefore}).",
+    "args": {
+      "kind": {
+        "code": [
+          "weight",
+          "e1rm",
+          "reps"
+        ]
+      },
+      "weight": "text",
+      "previous": "text"
+    },
+    "fit": "row"
+  }
+}

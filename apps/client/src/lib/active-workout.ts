@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { t, type Key } from '@/i18n/runtime';
 import { newId } from '@/lib/chat';
-import { trainerLabel, type PlanExercise, type PlanItem } from '@/lib/plan';
+import { trainerNameOf, type PlanExercise, type PlanItem } from '@/lib/plan';
 import { DEFAULT_REST_SECONDS } from '@/lib/rest-timer';
 import { addDays, dayKey } from '@/lib/sessions';
 import { parseNumber, toKg, weightInput, type WeightUnit } from '@/lib/units';
@@ -35,7 +36,10 @@ export type ActiveSet = {
 export type ActiveExercise = {
   // The plan exercise id.
   key: string;
+  // As the plan stored it: logs, last time's sets and the bests match exercises by this name.
   name: string;
+  // The built-in library's key, when the plan sent one: the name shows in the reader's language (exerciseName).
+  libraryKey?: string | null;
   target: {
     sets: number;
     // The trainer's text: '8-12', '30 s', 'AMRAP'.
@@ -87,7 +91,12 @@ export type ActiveWorkout = {
   finishedAt: number | null;
 };
 
-export class FinishError extends Error {}
+// Why a workout can't be saved yet, in the person's words (a key of client.workouts.finish.*).
+export class FinishError extends Error {
+  constructor(key: Key) {
+    super(t(key));
+  }
+}
 
 // A workout that was opened but never touched is forgotten after this long.
 export const STALE_UNTOUCHED_MS = 3 * 60 * 60 * 1000;
@@ -305,6 +314,7 @@ export function startWorkout(args: {
       return {
         key: ex.id,
         name: ex.exercise_name,
+        ...(ex.key ? { libraryKey: ex.key } : {}),
         target: {
           sets: ex.sets,
           reps: ex.reps,
@@ -328,7 +338,8 @@ export function startWorkout(args: {
     userId,
     planItemId: item.plan_item_id,
     name: item.workout_name,
-    trainerName: trainerLabel(item),
+    // The trainer's name, or null when they have none (the screen then says "your trainer").
+    trainerName: trainerNameOf(item) || null,
     planNote: item.note,
     day: dayKey(now),
     startedAt: now.getTime(),
@@ -409,7 +420,7 @@ function setReps(set: ActiveSet): number | null | undefined {
   return n <= 1000 ? n : undefined;
 }
 
-const CHECK_SETS = 'Check the weight and reps in the sets you ticked.';
+const CHECK_SETS: Key = 'client.workouts.finish.checkSets';
 
 // What finish_workout gets: only the ticked sets, numbered 1, 2, 3… within each exercise,
 // with weights in kg. A ticked set with no numbers is sent with both empty ("done").
@@ -434,7 +445,7 @@ export function finishPayload(workout: ActiveWorkout, now = Date.now()): FinishP
       });
     }
   });
-  if (!sets.length) throw new FinishError('Tick off at least one set to save the workout.');
+  if (!sets.length) throw new FinishError('client.workouts.finish.tickOne');
 
   // A workout left open overnight finishes a minute after its last tick, and it always
   // stays within the 24 hours a workout may last.

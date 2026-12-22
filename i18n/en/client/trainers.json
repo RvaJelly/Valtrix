@@ -1,0 +1,817 @@
+{
+  "unnamed": {
+    "text": "Trainer",
+    "note": "In place of a trainer's name on their card and profile when they gave neither their own name nor a business name.",
+    "fit": "row"
+  },
+  "distance": {
+    "text": "{size, select, under {Under {distance} away} other {{distance} away}}",
+    "note": "How far a trainer is from the person, on the trainer's card and profile when the list is sorted by Nearest to me. {distance} is the distance with its unit (“12 km”, or “7 mi” for someone who uses pounds); {size} is under when it is less than one (“Under 1 km away”), else over.",
+    "args": {"size": {"code": ["under", "over"]}, "distance": "text"},
+    "fit": "row"
+  },
+  "years": {
+    "text": "{years, plural, one {# year} other {# years}}",
+    "note": "How long someone has been a trainer, on their card in the Trainers list when it is sorted by experience.",
+    "fit": "row"
+  },
+  "week.now": {
+    "text": "Now",
+    "note": "In the time column of a trainer's week (their profile, “Their week”), in place of the start time of a free or booked time that is happening now.",
+    "fit": "chip",
+    "max": 8
+  },
+  "week.until": {
+    "text": "Until {to, time, short}",
+    "note": "The line under “Free” or “Booked” in a trainer's week: when that time ends, on the phone's clock.",
+    "fit": "row"
+  },
+  "week.blockSpoken": {
+    "text": "{kind, select, free {{when, select, now {Free now, until {to, time, short}} other {Free from {from, time, short} to {to, time, short}, {length}}}} other {{when, select, now {Booked now, until {to, time, short}} other {Booked from {from, time, short} to {to, time, short}, {length}}}}}",
+    "note": "What screen readers say for a free or booked time in a trainer's week. {kind} is free or booked; {when} is now when it is happening now (only its end is said), else later, with its start {from}, end {to} and length {length} (“2 hours”, “1 hour, 30 minutes”).",
+    "args": {"kind": {"code": ["free", "booked"]}, "when": {"code": ["now", "later"]}, "length": "text"},
+    "fit": "body"
+  },
+  "week.summary": {
+    "text": "{shape, select, both {{free} free · {booked} booked} free {{free} free} full {Fully booked} other {{booked} booked}}",
+    "note": "One line for a day of a trainer's week, beside the day's title and in what screen readers say for the day: how much time is free and booked ({free} and {booked}, such as “3 h” or “1 h 30 min”). {shape} is both, free (nothing booked), full (every working hour booked) or booked (booked times on a day without working hours).",
+    "args": {"shape": {"code": ["both", "free", "full", "booked"]}, "free": "text", "booked": "text"},
+    "fit": "row"
+  },
+  "week.emptyToday": {
+    "text": "{hours, select, yes {Nothing more today.} other {Nothing booked for the rest of today.}}",
+    "note": "In a trainer's week, for today when nothing is left: {hours} is yes when the trainer set working hours (nothing more is free or booked today), no when they have none (the week then shows only booked times).",
+    "args": {"hours": {"code": ["yes", "no"]}},
+    "fit": "body"
+  },
+  "week.emptyDay": {
+    "text": "{hours, select, yes {No working hours on {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}}.} other {Nothing booked on {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}}.}}",
+    "note": "In a trainer's week, for a day with nothing on it: {hours} is yes when the trainer set working hours (they don't work that weekday), no when they have none (nothing is booked that day). {weekday} is the day's weekday.",
+    "args": {"hours": {"code": ["yes", "no"]}, "weekday": {"code": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}},
+    "fit": "body"
+  },
+  "week.range": {
+    "text": "{shape, select, month {{firstDay, number}–{last, date, dayMonthShort}} other {{first, date, dayMonthShort} – {last, date, dayMonthShort}}}",
+    "note": "The week shown in a trainer's week, above its days: “12–18 Oct” when the week is in one month ({shape} month: {firstDay} is the number of its first day {first}), “28 Oct – 3 Nov” across two (months). {last} is its last day.",
+    "args": {"shape": {"code": ["month", "months"]}},
+    "fit": "row"
+  },
+  "week.zoneNote": {
+    "text": "{shape, select, changes {Times are in your time zone. {name} trains in {city} time.} ahead {Times are in your time zone. {name} trains in {city} time, {amount} ahead of you.} other {Times are in your time zone. {name} trains in {city} time, {amount} behind you.}}",
+    "note": "Under a trainer's week when the trainer's clock differs from the phone's: the times shown are on the phone's clock. {name} is the trainer's name, {city} the place their time zone is named after (“London”), {amount} how far apart the clocks are (“1 hour”, “2 hours, 30 minutes”). {shape} is ahead or behind (the trainer's clock against the person's), or changes when the difference changes within the next four weeks (a change of clocks on one side only), and then no amount is given.",
+    "args": {"shape": {"code": ["changes", "ahead", "behind"]}, "name": "name", "city": "text", "amount": "text"},
+    "fit": "body"
+  },
+  "ask.title": {
+    "text": "Ask {name} to train you",
+    "note": "Title of the sheet that asks a trainer to train the person, opened from the trainer's profile. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "header"
+  },
+  "ask.shares": {
+    "text": "If {name} accepts, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.",
+    "note": "On the sheet that asks a trainer to train the person: what the trainer will see if they say yes. Pressing Send request under these words is the person's agreement, so keep every item. {name} is the trainer's first name. Settings is the Settings screen.",
+    "args": {"name": "name"},
+    "fit": "long"
+  },
+  "ask.sees": {
+    "text": "{name} sees your name, photo and this note, and your number if you add it. Your email is shared only if {name} accepts.",
+    "note": "On the sheet that asks a trainer to train the person, under what the trainer will see if they say yes: what the trainer sees with the request now. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "ask.noteLabel": {
+    "text": "Note for {name}",
+    "note": "Label of the optional note field on the sheet that asks a trainer to train the person. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "row"
+  },
+  "ask.notePlaceholder": {
+    "text": "Your goal, and the days that suit you",
+    "note": "Grey example text in the empty note field on the sheet that asks a trainer to train the person.",
+    "fit": "row"
+  },
+  "ask.phoneLabel": {
+    "text": "WhatsApp number",
+    "note": "Label of the optional phone number field on the sheet that asks a trainer to train the person: the trainer can reach them on WhatsApp. WhatsApp is the messaging app's name.",
+    "fit": "row"
+  },
+  "ask.phoneInvalid": {
+    "text": "Check the number and try again.",
+    "note": "Shown in red under the WhatsApp number field when what was typed can't be a phone number.",
+    "fit": "body"
+  },
+  "ask.send": {
+    "text": "Send request",
+    "note": "The button of the sheet that asks a trainer to train the person: sends the request, and with it the person's agreement to what the trainer will see.",
+    "fit": "button"
+  },
+  "ask.sent": {
+    "text": "Request sent to {name}.",
+    "note": "Message that pops up for a moment once the request to a trainer is sent. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "ask.failed": {
+    "text": "Couldn’t send your request. Check your connection and try again.",
+    "note": "Shown in red on the sheet that asks a trainer to train the person when sending failed.",
+    "fit": "body"
+  },
+  "invite.label": {
+    "text": "Wants to be your trainer",
+    "note": "Small heading of the card on Home (and the invite code sheet) of a trainer who invited the person, over the trainer's photo and name.",
+    "fit": "row"
+  },
+  "invite.spoken": {
+    "text": "{business, select, yes {{name} ({businessName}) wants to be your trainer} other {{name} wants to be your trainer}}{invited, select, yes {, invited as {invitedAs}} other {}}",
+    "note": "What screen readers say for the top of an invite card: the trainer's name ({name}), their business ({businessName}, when {business} is yes), and, for an invite code, the first name the trainer gave the person they invited ({invitedAs}, when {invited} is yes).",
+    "args": {"name": "name", "business": {"code": ["yes", "no"]}, "businessName": "text", "invited": {"code": ["yes", "no"]}, "invitedAs": "name"},
+    "fit": "body"
+  },
+  "invite.invitedAs": {
+    "text": "Invited as {name}",
+    "note": "On the card of an invite code, under the trainer's name: the first name the trainer gave the person they invited, so someone who got a code meant for another person notices.",
+    "args": {"name": "name"},
+    "fit": "row"
+  },
+  "invite.shares": {
+    "text": "If you accept, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.",
+    "note": "On the card of a trainer's invite: everything the trainer will see if the person accepts. Pressing Accept under these words is the person's agreement, so keep every item. {name} is the trainer's first name. Settings is the Settings screen.",
+    "args": {"name": "name"},
+    "fit": "long"
+  },
+  "invite.accept": {
+    "text": "Accept",
+    "note": "Button on a trainer's invite card: accepts, and the trainer becomes the person's trainer.",
+    "fit": "button"
+  },
+  "invite.decline": {
+    "text": "Decline",
+    "note": "Button on a trainer's invite card, and the button that confirms it in the question that follows: says no to the invite.",
+    "fit": "button"
+  },
+  "invite.notNow": {
+    "text": "Not now",
+    "note": "Button on the card of an invite code, in place of Decline: closes it without answering; the code still works later.",
+    "fit": "button"
+  },
+  "invite.declineTitle": {
+    "text": "Decline {name}?",
+    "note": "Title of the question asked before declining a trainer's invite. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "header"
+  },
+  "invite.declineBody": {
+    "text": "{name} won’t be linked to you and won’t see anything of yours. They can send you an invite again later.",
+    "note": "Text of the question asked before declining a trainer's invite. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "invite.declineFailed": {
+    "text": "Could not decline. Check your connection and try again.",
+    "note": "Shown in red on an invite card when declining failed.",
+    "fit": "body"
+  },
+  "invite.acceptFailed": {
+    "text": "Could not accept. Check your connection and try again.",
+    "note": "Shown in red on an invite card when accepting failed.",
+    "fit": "body"
+  },
+  "invite.goneTitle": {
+    "text": "{name}’s invite is no longer available",
+    "note": "Title of a message shown when the person answers an invite that was withdrawn or answered on another phone meanwhile. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "header"
+  },
+  "invite.goneBody": {
+    "text": "It may have been withdrawn, or answered on another device.",
+    "note": "Text of the message shown when the person answers an invite that is no longer there.",
+    "fit": "body"
+  },
+  "invite.codeGoneTitle": {
+    "text": "That code no longer works",
+    "note": "Title of a message shown when the person accepts an invite code that someone else used, or that expired, since its card opened.",
+    "fit": "header"
+  },
+  "invite.codeGoneBody": {
+    "text": "Someone may have used it, or it expired. Ask {name} for a new one.",
+    "note": "Text of the message shown when an invite code no longer works. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "code.title": {
+    "text": "Enter your invite code",
+    "note": "Title of the sheet where the person types the invite code from their trainer's WhatsApp message (from Home, or the Trainers screen).",
+    "fit": "header"
+  },
+  "code.inviteTitle": {
+    "text": "Your trainer’s invite",
+    "note": "Title of the invite code sheet once the code worked: it shows the trainer's invite, with Accept and Not now.",
+    "fit": "header"
+  },
+  "code.where": {
+    "text": "It’s in the WhatsApp message from your trainer: {count, plural, one {# letter and number} other {# letters and numbers}}.",
+    "note": "On the invite code sheet, above the code field: where the code is, and how long it is ({count} letters and numbers, such as “8 letters and numbers”). WhatsApp is the messaging app's name.",
+    "fit": "body"
+  },
+  "code.fromInvite": {
+    "text": "The code from your trainer’s invite.",
+    "note": "On the invite code sheet, above the code field, when it opened from an invite link with the code filled in.",
+    "fit": "body"
+  },
+  "code.label": {
+    "text": "Invite code",
+    "note": "Label of the field on the invite code sheet.",
+    "fit": "row"
+  },
+  "code.paste": {
+    "text": "Paste",
+    "note": "Link beside the invite code field: fills it with the code copied from the trainer's message.",
+    "fit": "button"
+  },
+  "code.continue": {
+    "text": "Continue",
+    "note": "Button under the invite code field: checks the code and shows the trainer's invite.",
+    "fit": "button"
+  },
+  "code.noMatch": {
+    "text": "That code didn’t work. Check it in your trainer’s message. Codes work once and last {days, plural, one {# day} other {# days}}.",
+    "note": "Shown in red under the invite code field when the code opens no invite. {days} is how long a code lasts (30).",
+    "fit": "body"
+  },
+  "code.oldDatabase": {
+    "text": "Invite codes don’t work yet. Ask your trainer to add you with your email.",
+    "note": "Shown in red under the invite code field when Voltrix's server is older than invite codes.",
+    "fit": "body"
+  },
+  "code.emptyClipboard": {
+    "text": "There’s no code on your clipboard. Copy it from the message first.",
+    "note": "Shown in red under the invite code field when Paste found no code on the phone's clipboard.",
+    "fit": "body"
+  },
+  "code.already": {
+    "text": "You’re already connected to this trainer.",
+    "note": "Shown under the invite code field, or as a message that pops up for a moment, when the code is from the person's own trainer.",
+    "fit": "body"
+  },
+  "code.connected": {
+    "text": "You’re connected with {name}",
+    "note": "Message that pops up for a moment once the person accepted a trainer's invite from a code. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "tryAgain": {
+    "text": "Try again",
+    "note": "Button beside a message that something on a trainer's profile, their week or the Trainers list couldn't be loaded.",
+    "fit": "button"
+  },
+  "week.title": {
+    "text": "Their week",
+    "note": "Heading of the section on the profile of the person's own trainer that shows the trainer's free and booked times for the next four weeks (never who with).",
+    "fit": "header"
+  },
+  "week.failed": {
+    "text": "Couldn’t load {name}’s week.",
+    "note": "Shown in the Their week section of a trainer's profile when the week couldn't be loaded. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "week.pageFailed": {
+    "text": "Couldn’t load this week. Check your connection.",
+    "note": "Shown in the Their week section when the next week's times couldn't be loaded.",
+    "fit": "body"
+  },
+  "week.rangeSpoken": {
+    "text": "{first, date, long} to {last, date, long}",
+    "note": "What screen readers say for the week shown in Their week: its first and last days.",
+    "fit": "row"
+  },
+  "week.earlier": {
+    "text": "Earlier week",
+    "note": "What screen readers say for the arrow that shows the week before in Their week.",
+    "fit": "button"
+  },
+  "week.next": {
+    "text": "Next week",
+    "note": "What screen readers say for the arrow that shows the next week in Their week.",
+    "fit": "button"
+  },
+  "week.daySpoken": {
+    "text": "{today, select, yes {Today, } other {}}{day, date, weekday} {day, date, dayMonth}, {state, select, loading {loading} other {{summary}}}",
+    "note": "What screen readers say for a day in the strip of days in Their week: “Today” first when it is today ({today} is yes), the day, then how much time is free and booked ({summary}, such as “3 h free · 1 h booked” or “No working hours on Sunday.”), or that it is still loading ({state} is loading).",
+    "args": {"today": {"code": ["yes", "no"]}, "state": {"code": ["loading", "loaded"]}, "summary": "text"},
+    "fit": "row"
+  },
+  "week.free": {
+    "text": "Free",
+    "note": "In Their week, beside a time the trainer is free (no session booked).",
+    "fit": "row"
+  },
+  "week.booked": {
+    "text": "Booked",
+    "note": "In Their week, beside a time the trainer has a session booked (never with whom).",
+    "fit": "row"
+  },
+  "week.book": {
+    "text": "Book",
+    "note": "A small link at the end of a free time in Their week, when the person can book their trainer in the app: opens the Book screen on that day.",
+    "fit": "chip"
+  },
+  "week.bookHint": {
+    "text": "Opens booking on this day",
+    "note": "Screen reader hint on a free time in Their week that the person can book.",
+    "fit": "row"
+  },
+  "week.noHours": {
+    "text": "{name} hasn’t added working hours, so only booked times show.",
+    "note": "Under Their week when the trainer set no working hours: the week shows only their booked times. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "settings.failed": {
+    "text": "Your trainers could not be loaded. Check your connection.",
+    "note": "Shown on a trainer's page in Settings when the person's trainers couldn't be loaded.",
+    "fit": "body"
+  },
+  "settings.goneTitle": {
+    "text": "Not your trainer",
+    "note": "Title on a trainer's page in Settings when the person is no longer linked to that trainer.",
+    "fit": "header"
+  },
+  "settings.goneMessage": {
+    "text": "You’re no longer linked to this trainer.",
+    "note": "Under “Not your trainer” on a trainer's page in Settings.",
+    "fit": "body"
+  },
+  "settings.status": {
+    "text": "{status, select, archived {Archived you} paused {Paused} other {Your trainer}}",
+    "note": "The pill under a trainer's name on their page in Settings: archived (the trainer archived the person for now: they see nothing of theirs), paused (the trainer paused the person's sessions), or active.",
+    "args": {"status": {"code": ["archived", "paused", "active"]}},
+    "fit": "chip"
+  },
+  "settings.archived": {
+    "text": "{name} archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.",
+    "note": "On a trainer's page in Settings when the trainer archived the person. {name} is the trainer's first name. Leave is the button at the bottom of the page.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "settings.seesTitle": {
+    "text": "{name} sees",
+    "note": "Heading on a trainer's page in Settings, over the list of what the trainer can see. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "header"
+  },
+  "settings.sees": {
+    "text": "Your food diary, workouts, progress (including photos), check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.",
+    "note": "Under “{name} sees” on a trainer's page in Settings: everything the trainer can see of the person's.",
+    "fit": "body"
+  },
+  "settings.profile": {
+    "text": "View profile",
+    "note": "A row on a trainer's page in Settings: opens the trainer's profile.",
+    "fit": "row"
+  },
+  "settings.message": {
+    "text": "Message {name}",
+    "note": "A row on a trainer's page in Settings: opens the chat with the trainer. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "row"
+  },
+  "settings.book": {
+    "text": "Book a session",
+    "note": "A row on a trainer's page in Settings, when the trainer takes bookings in the app: opens the Book screen.",
+    "fit": "row"
+  },
+  "settings.pack": {
+    "text": "Pack · {remaining, number} of {total, number} left",
+    "note": "A pack of sessions the person bought from this trainer, on the trainer's page in Settings: {remaining} sessions are left of {total} (no price is ever shown).",
+    "fit": "row"
+  },
+  "settings.packEnds": {
+    "text": "Ends {day, date, dayMonth}",
+    "note": "Under a pack of sessions on a trainer's page in Settings: the last day it can be used.",
+    "fit": "row"
+  },
+  "settings.packNoEnd": {
+    "text": "No end date",
+    "note": "Under a pack of sessions on a trainer's page in Settings, when it can be used any time.",
+    "fit": "row"
+  },
+  "settings.leave": {
+    "text": "Leave {name}",
+    "note": "The red row at the bottom of a trainer's page in Settings: ends the link with the trainer (a question follows). {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "row"
+  },
+  "settings.leaveSpoken": {
+    "text": "Leave {name}",
+    "note": "What screen readers say for the Leave row at the bottom of a trainer's page in Settings. {name} is the trainer's name in full.",
+    "args": {"name": "name"},
+    "fit": "row"
+  },
+  "settings.leaving": {
+    "text": "Leaving…",
+    "note": "The Leave row on a trainer's page in Settings while the person leaves the trainer.",
+    "fit": "row"
+  },
+  "settings.leaveTitle": {
+    "text": "Leave {name}?",
+    "note": "Title of the question asked before the person leaves a trainer. {name} is the trainer's name in full.",
+    "args": {"name": "name"},
+    "fit": "header"
+  },
+  "settings.leaveBody": {
+    "text": "{name} will no longer see your food diary, workouts, progress (weight, measurements and photos), check-ins, habits, health form, chat or calls, and you won’t see the plans and sessions they set for you. {name} keeps their own notes. You can join again if they send you a new invite.",
+    "note": "Text of the question asked before the person leaves a trainer. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "long"
+  },
+  "settings.leaveConfirm": {
+    "text": "Leave",
+    "note": "The button that confirms leaving a trainer.",
+    "fit": "button"
+  },
+  "settings.leaveFailed": {
+    "text": "Could not leave. Check your connection and try again.",
+    "note": "Shown in red on a trainer's page in Settings when leaving the trainer failed.",
+    "fit": "body"
+  },
+  "settings.joinAgain": {
+    "text": "You can join again if {name} sends you a new invite.",
+    "note": "Under the Leave row on a trainer's page in Settings. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "list.sort.az": {
+    "text": "A to Z",
+    "note": "A choice in the Sort trainers sheet of the Trainers screen: trainers in the order of their names.",
+    "fit": "row"
+  },
+  "list.sort.azDetail": {
+    "text": "By name",
+    "note": "Under “A to Z” in the Sort trainers sheet.",
+    "fit": "row"
+  },
+  "list.sort.nearest": {
+    "text": "Nearest to me",
+    "note": "A choice in the Sort trainers sheet: the trainers nearest to the person first (asks for the phone's location).",
+    "fit": "row"
+  },
+  "list.sort.nearestDetail": {
+    "text": "Uses your location",
+    "note": "Under “Nearest to me” in the Sort trainers sheet.",
+    "fit": "row"
+  },
+  "list.sort.experience": {
+    "text": "Most experience",
+    "note": "A choice in the Sort trainers sheet: the trainers with the most years as a trainer first.",
+    "fit": "row"
+  },
+  "list.sort.experienceDetail": {
+    "text": "Most years as a trainer first",
+    "note": "Under “Most experience” in the Sort trainers sheet.",
+    "fit": "row"
+  },
+  "list.sortTitle": {
+    "text": "Sort trainers",
+    "note": "Title of the sheet of orders on the Trainers screen.",
+    "fit": "header"
+  },
+  "list.townTitle": {
+    "text": "Trainers in",
+    "note": "Title of the sheet of towns on the Trainers screen; the towns follow (“Trainers in” … “Johannesburg”).",
+    "fit": "header"
+  },
+  "list.sortSpoken": {
+    "text": "{sort, select, nearest {Sort: Nearest to me} experience {Sort: Most experience} other {Sort: A to Z}}",
+    "note": "What screen readers say for the round sort button beside the search field on the Trainers screen: the order chosen ({sort}: default, nearest or experience).",
+    "args": {"sort": {"code": ["default", "nearest", "experience"]}},
+    "fit": "row"
+  },
+  "list.townSpoken": {
+    "text": "Town: {town}",
+    "note": "What screen readers say for the round town button on the Trainers screen when a town is chosen ({town}, as trainers typed it).",
+    "args": {"town": "text"},
+    "fit": "row"
+  },
+  "list.allTownsSpoken": {
+    "text": "Town: All towns",
+    "note": "What screen readers say for the round town button on the Trainers screen when no town is chosen.",
+    "fit": "row"
+  },
+  "list.allTowns": {
+    "text": "All towns",
+    "note": "The first choice in the sheet of towns on the Trainers screen: trainers in every town.",
+    "fit": "row"
+  },
+  "list.townCount": {
+    "text": "{count, plural, one {# trainer} other {# trainers}}",
+    "note": "Under a town in the sheet of towns on the Trainers screen: how many trainers are in it.",
+    "fit": "row"
+  },
+  "list.filters": {
+    "text": "{sort, select, nearest {Nearest first{inTown, select, yes { · In {town}} other {}}} experience {Experience first{inTown, select, yes { · In {town}} other {}}} other {{inTown, select, yes {In {town}} other {}}}}",
+    "note": "A line under the specialties on the Trainers screen, when the list is not in the usual order or shows one town: the order ({sort}: nearest or experience; default says nothing) and the town ({town}, when {inTown} is yes).",
+    "args": {"sort": {"code": ["default", "nearest", "experience"]}, "inTown": {"code": ["yes", "no"]}, "town": "text"},
+    "fit": "row"
+  },
+  "list.searchPlaceholder": {
+    "text": "Name, city or specialty",
+    "note": "Grey text in the empty search field at the top of the Trainers screen.",
+    "fit": "row"
+  },
+  "list.search": {
+    "text": "Search trainers",
+    "note": "What screen readers say for the search field at the top of the Trainers screen.",
+    "fit": "row"
+  },
+  "list.all": {
+    "text": "All",
+    "note": "The first chip in the row of specialties on the Trainers screen: trainers of every specialty.",
+    "fit": "chip"
+  },
+  "list.locating": {
+    "text": "Finding trainers near you…",
+    "note": "A notice on the Trainers screen while the phone's location is found for Nearest to me.",
+    "fit": "body"
+  },
+  "list.noLocations": {
+    "text": "These trainers haven’t added their location yet.",
+    "note": "A notice on the Trainers screen sorted by Nearest to me, when none of the trainers shown has a location.",
+    "fit": "body"
+  },
+  "list.denied": {
+    "text": "Voltrix can’t see your location, so trainers are shown A to Z. You can allow it in your phone’s settings.",
+    "note": "A notice on the Trainers screen after Nearest to me, when the phone didn't share its location.",
+    "fit": "body"
+  },
+  "list.deniedWeb": {
+    "text": "Your browser didn’t share your location, so trainers are shown A to Z.",
+    "note": "A notice on the Trainers screen (in a web browser) after Nearest to me, when the browser didn't share the location.",
+    "fit": "body"
+  },
+  "list.notFound": {
+    "text": "We couldn’t work out how far away trainers are, so they’re shown A to Z. Try again in a moment.",
+    "note": "A notice on the Trainers screen after Nearest to me, when the location or the distances couldn't be worked out.",
+    "fit": "body"
+  },
+  "list.failed": {
+    "text": "Could not load trainers.",
+    "note": "Shown in red on the Trainers screen when the list couldn't be loaded.",
+    "fit": "body"
+  },
+  "list.emptyTitle": {
+    "text": "{list, select, noMatch {No trainers match} other {No trainers yet}}",
+    "note": "On the Trainers screen when no trainer shows: {list} is noMatch when the search, specialty or town leaves none, none when no trainer is on Voltrix yet.",
+    "args": {"list": {"code": ["noMatch", "none"]}},
+    "fit": "header"
+  },
+  "list.empty": {
+    "text": "{list, select, noMatch {Try another name, town or specialty.} other {Trainers who join Voltrix show up here.}}",
+    "note": "Under “No trainers match” or “No trainers yet” on the Trainers screen ({list} as in client.trainers.list.emptyTitle).",
+    "args": {"list": {"code": ["noMatch", "none"]}},
+    "fit": "body"
+  },
+  "list.clear": {
+    "text": "Clear",
+    "note": "Button under “No trainers match”: clears the search, the specialty and the town.",
+    "fit": "button"
+  },
+  "list.hasTrainerTitle": {
+    "text": "You have a trainer",
+    "note": "On the Trainers screen for someone who already has a trainer: the list is for finding one.",
+    "fit": "header"
+  },
+  "list.hasTrainer": {
+    "text": "You train with {name}. To find someone new, leave {name} in Settings first.",
+    "note": "Under “You have a trainer” on the Trainers screen. {name} is the first name of the person's trainer. Settings is the Settings screen.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "list.openSettings": {
+    "text": "Open Settings",
+    "note": "Button under “You have a trainer” on the Trainers screen: opens Settings.",
+    "fit": "button"
+  },
+  "list.mine": {
+    "text": "Your trainer",
+    "note": "A green pill on the card of the person's own trainer in the Trainers list.",
+    "fit": "chip"
+  },
+  "list.notTaking": {
+    "text": "Not taking new clients",
+    "note": "A grey pill on the card of a trainer in the Trainers list who isn't taking new clients now.",
+    "fit": "chip"
+  },
+  "list.cardFacts": {
+    "text": "{where, select, yes {{place}{experience, select, yes { · {years, plural, one {# year} other {# years}}} other {}}} other {{experience, select, yes {{years, plural, one {# year} other {# years}}} other {}}}}",
+    "note": "Under a trainer's name on their card in the Trainers list: how far away they are or their town ({place}, when {where} is yes), and how long they have been a trainer ({years}, when {experience} is yes).",
+    "args": {"where": {"code": ["yes", "no"]}, "place": "text", "experience": {"code": ["yes", "no"]}},
+    "fit": "row"
+  },
+  "list.cardSpoken": {
+    "text": "{name}{verified, select, yes {, verified trainer} other {}}{status, select, mine {, your trainer} notTaking {, not taking new clients} other {}}{where, select, yes {, {place}} other {}}{experience, select, yes {, {years, plural, one {# year} other {# years}}} other {}}",
+    "note": "What screen readers say for a trainer's card in the Trainers list: the name, whether Voltrix verified them, whether they are the person's trainer or not taking new clients ({status}: mine, notTaking or open), how far away or their town ({place}), and their years as a trainer.",
+    "args": {"name": "name", "verified": {"code": ["yes", "no"]}, "status": {"code": ["mine", "notTaking", "open"]}, "where": {"code": ["yes", "no"]}, "place": "text", "experience": {"code": ["yes", "no"]}},
+    "fit": "long"
+  },
+  "circle.spoken": {
+    "text": "{name}, {extra}",
+    "note": "What screen readers say for a trainer's round photo on Home: their name and how far away they are or their years as a trainer ({extra}, such as “12 km away” or “8 years”).",
+    "args": {"name": "name", "extra": "text"},
+    "fit": "row"
+  },
+  "page.failed": {
+    "text": "Couldn’t load this trainer. Check your connection.",
+    "note": "Shown on a trainer's profile when it couldn't be loaded.",
+    "fit": "body"
+  },
+  "page.unavailableTitle": {
+    "text": "Not taking new clients",
+    "note": "Title on a trainer's profile when the trainer isn't in the Trainers list for this person (taking no new clients, off Voltrix, or hidden: the app never says which).",
+    "fit": "header"
+  },
+  "page.unavailable": {
+    "text": "This trainer isn’t taking new clients right now.",
+    "note": "Under “Not taking new clients” on a trainer's profile that isn't available.",
+    "fit": "body"
+  },
+  "page.seeAll": {
+    "text": "See all trainers",
+    "note": "Button under “Not taking new clients” on a trainer's profile: opens the Trainers list.",
+    "fit": "button"
+  },
+  "page.facts": {
+    "text": "{town, select, yes {{city}{experience, select, yes { · {years, plural, one {# year experience} other {# years experience}}} other {}}{near, select, yes { · {distance}} other {}}} other {{experience, select, yes {{years, plural, one {# year experience} other {# years experience}}{near, select, yes { · {distance}} other {}}} other {{near, select, yes {{distance}} other {}}}}}}",
+    "note": "The line of facts under a trainer's name on their profile, each only when known: their town ({city}, as they typed it, when {town} is yes), how long they have been a trainer ({years}, when {experience} is yes), and how far away they are ({distance}, such as “12 km away”, when {near} is yes: only after the Trainers list was sorted by Nearest to me).",
+    "args": {"town": {"code": ["yes", "no"]}, "city": "text", "experience": {"code": ["yes", "no"]}, "near": {"code": ["yes", "no"]}, "distance": "text"},
+    "fit": "row"
+  },
+  "page.more": {
+    "text": "More for {name}",
+    "note": "What screen readers say for the “…” button at the top of a trainer's profile, which opens Report and Block. {name} is the trainer's name.",
+    "args": {"name": "name"},
+    "fit": "button"
+  },
+  "page.message": {
+    "text": "Message",
+    "note": "Button on the profile of the person's own trainer: opens the chat.",
+    "fit": "button"
+  },
+  "page.call": {
+    "text": "Call",
+    "note": "Button on the profile of the person's own trainer: starts a voice call in the app.",
+    "fit": "button"
+  },
+  "page.ask": {
+    "text": "Ask to train with {name}",
+    "note": "The main button on a trainer's profile: opens the sheet that asks the trainer to train the person. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "button"
+  },
+  "page.addsYou": {
+    "text": "{known, select, yes {{name} adds you in Voltrix Coach with your email, {email}. Their invite then shows up here for you to accept.} other {{name} adds you in Voltrix Coach with your email. Their invite then shows up here for you to accept.}}",
+    "note": "Under “Ask to train with {name}” on a trainer's profile with an older Voltrix server, where the button shares the person's email for the trainer to add them in Voltrix Coach (the trainer's app). {email} is the person's email (when {known} is yes).",
+    "args": {"name": "name", "known": {"code": ["yes", "no"]}, "email": "ltr"},
+    "fit": "body"
+  },
+  "page.shareEmail": {
+    "text": "Hi {name}, I’d like to train with you. Please add me in Voltrix Coach with {email}.",
+    "note": "The message the phone's share sheet offers to send to a trainer, with an older Voltrix server: asks the trainer to add the person in Voltrix Coach (the trainer's app) with their email ({email}). {name} is the trainer's first name.",
+    "args": {"name": "name", "email": "ltr"},
+    "fit": "body"
+  },
+  "page.emailCopied": {
+    "text": "Email copied. Send it to {name}.",
+    "note": "Message that pops up for a moment on a trainer's profile (in a web browser, older Voltrix server) once the person's email is copied for the trainer. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "page.sendEmail": {
+    "text": "Send {name} your email: {email}",
+    "note": "Message that pops up for a moment on a trainer's profile (in a web browser, older Voltrix server) when the email couldn't be copied. {name} is the trainer's first name, {email} the person's email.",
+    "args": {"name": "name", "email": "ltr"},
+    "fit": "body"
+  },
+  "page.isMe": {
+    "text": "This is how clients see you. Change it in Voltrix Coach under Settings › Profile.",
+    "note": "Shown to a trainer who opened their own profile in Voltrix: Voltrix Coach is the trainer's app, and Settings › Profile is the page there where the profile is changed (keep the words of that app).",
+    "fit": "body"
+  },
+  "page.specialises": {
+    "text": "Specialises in",
+    "note": "Heading over a trainer's specialties on their profile.",
+    "fit": "header"
+  },
+  "page.about": {
+    "text": "About {name}",
+    "note": "Heading over a trainer's own description on their profile. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "header"
+  },
+  "page.reels": {
+    "text": "Reels",
+    "note": "Heading over the trainer's latest reels (short videos) on their profile.",
+    "fit": "header"
+  },
+  "page.reel": {
+    "text": "Reel",
+    "note": "What screen readers say for a reel tile with no caption on a trainer's profile: opens the reel.",
+    "fit": "row"
+  },
+  "page.reelSpoken": {
+    "text": "Reel: {caption}",
+    "note": "What screen readers say for a reel tile on a trainer's profile: its caption, as the trainer wrote it.",
+    "args": {"caption": "text"},
+    "fit": "row"
+  },
+  "page.askFailed": {
+    "text": "Couldn’t check whether you can ask {name}. Check your connection.",
+    "note": "Shown on a trainer's profile when whether the person can ask them couldn't be loaded. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "page.sent": {
+    "text": "Request sent {when, relative}",
+    "note": "On a trainer's profile after the person asked them to train them: when the request was sent (“2 days ago”).",
+    "fit": "row"
+  },
+  "page.seesIt": {
+    "text": "{name} sees it in Voltrix Coach.",
+    "note": "Under “Request sent …” on a trainer's profile. Voltrix Coach is the trainer's app. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "page.withdraw": {
+    "text": "Withdraw request",
+    "note": "A link under a request that waits for the trainer's answer, on their profile: takes it back.",
+    "fit": "button"
+  },
+  "page.withdrawTitle": {
+    "text": "Withdraw your request?",
+    "note": "Title of the question asked before a request to a trainer is withdrawn.",
+    "fit": "header"
+  },
+  "page.withdrawBody": {
+    "text": "{name} won’t see it any more. You can ask again later.",
+    "note": "Text of the question asked before a request to a trainer is withdrawn. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "page.withdrawConfirm": {
+    "text": "Withdraw",
+    "note": "The button that confirms withdrawing a request to a trainer.",
+    "fit": "button"
+  },
+  "page.withdrawn": {
+    "text": "Request withdrawn.",
+    "note": "Message that pops up for a moment once a request to a trainer is withdrawn.",
+    "fit": "body"
+  },
+  "page.answeredAlready": {
+    "text": "{name} has answered already.",
+    "note": "Message that pops up for a moment when the person withdraws a request the trainer had answered already. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "page.withdrawFailed": {
+    "text": "Couldn’t withdraw. Check your connection and try again.",
+    "note": "Shown in red on a trainer's profile when withdrawing the request failed.",
+    "fit": "body"
+  },
+  "page.waiting": {
+    "text": "{other, select, unknown {You’ve asked another trainer. Withdraw that request to ask {name}.} other {You’ve asked {otherName}. Withdraw that request to ask {name}.}}",
+    "note": "On a trainer's profile when the person's request to another trainer waits for an answer: one request at a time. {otherName} is that other trainer ({other} is unknown when the app doesn't know who), {name} this trainer's first name.",
+    "args": {"other": {"code": ["named", "unknown"]}, "otherName": "name", "name": "name"},
+    "fit": "body"
+  },
+  "page.declined": {
+    "text": "{again, select, yes {{name} can’t take you on right now. You can ask again from {day, date, dayMonth}.} other {{name} can’t take you on right now.}}",
+    "note": "On a trainer's profile when the trainer said no to the person's last request: when they can ask again ({day}, when {again} is yes). {name} is the trainer's first name.",
+    "args": {"again": {"code": ["yes", "no"]}, "name": "name"},
+    "fit": "body"
+  },
+  "page.notTaking": {
+    "text": "{name} isn’t taking new clients right now.",
+    "note": "On a trainer's profile when the trainer isn't taking new clients. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "page.unconfirmed": {
+    "text": "Confirm your email, then you can ask {name} to train you.",
+    "note": "On a trainer's profile when the person hasn't confirmed their email yet. {name} is the trainer's first name.",
+    "args": {"name": "name"},
+    "fit": "body"
+  },
+  "page.limit": {
+    "text": "You’ve sent {count, plural, one {# request} other {# requests}} today. Try again tomorrow.",
+    "note": "On a trainer's profile when the person sent as many requests as a day allows ({count}).",
+    "fit": "body"
+  },
+  "page.hasTrainer": {
+    "text": "{person, select, unknown {You train with your trainer. To ask someone new, leave your trainer in Settings first.} other {You train with {name}. To ask someone new, leave {name} in Settings first.}}",
+    "note": "On another trainer's profile for someone who already has a trainer: one trainer at a time. {name} is their trainer's name ({person} is unknown when it isn't known). Settings is the Settings screen.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  }
+}

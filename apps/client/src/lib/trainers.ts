@@ -1,4 +1,9 @@
+import { collator, type TextTables } from '@/i18n/generated/core/index';
+import tables from '@/i18n/generated/data/text-tables.json';
+import { formatPrefs, locale, t, type Key } from '@/i18n/runtime';
+import { unitText } from '@/lib/format';
 import type { Coords } from '@/lib/location';
+import { isPhone } from '@/lib/phone';
 import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
 import { PAGE_DAYS, readWeek, type WeekPage } from '@/lib/trainer-week';
@@ -58,12 +63,56 @@ export async function trainerDistances({ latitude, longitude }: Coords) {
   return new Map(rows.map((r) => [r.id, Number(r.distance_km)]));
 }
 
-export function distanceLabel(km: number) {
-  return km < 1 ? 'Under 1 km away' : `${Math.round(km)} km away`;
+const KM_PER_MILE = 1.609344;
+
+// How far away a trainer is: 'Under 1 km away', '12 km away'; in miles for someone who weighs in pounds
+// (design-worldwide 4.4: distance follows the weight unit).
+export function distanceLabel(km: number, unit: 'kg' | 'lb' = 'kg') {
+  const miles = unit === 'lb';
+  const amount = miles ? km / KM_PER_MILE : km;
+  const under = amount < 1;
+  return t('client.trainers.distance', {
+    size: under ? 'under' : 'over',
+    distance: unitText(under ? 1 : Math.round(amount), miles ? 'mile' : 'kilometer'),
+  });
 }
 
+// '1 year', '8 years': how long someone has been a trainer.
 export function yearsLabel(years: number) {
-  return years === 1 ? '1 year' : `${years} years`;
+  return t('client.trainers.years', { years });
+}
+
+// The order of names in the app language (DESIGN 4.9, 7.7), the core's cached collator.
+function nameOrder() {
+  return collator(locale(), undefined, tables as unknown as TextTables);
+}
+
+// Specialties a trainer picks for their profile, saved as these English words (design-worldwide 7.7), shown by
+// their key in the reader's language; a value this build doesn't know shows as it was saved.
+const SPECIALTY_KEYS: Record<string, Key> = {
+  'Weight loss': 'content.specialties.weightLoss',
+  Strength: 'content.specialties.strength',
+  'Muscle gain': 'content.specialties.muscleGain',
+  Bodybuilding: 'content.specialties.bodybuilding',
+  HIIT: 'content.specialties.hiit',
+  'Cardio and endurance': 'content.specialties.cardioAndEndurance',
+  Running: 'content.specialties.running',
+  Mobility: 'content.specialties.mobility',
+  'Injury rehab': 'content.specialties.injuryRehab',
+  'Sports performance': 'content.specialties.sportsPerformance',
+  Nutrition: 'content.specialties.nutrition',
+  'Pre and postnatal': 'content.specialties.preAndPostnatal',
+  Seniors: 'content.specialties.seniors',
+  Boxing: 'content.specialties.boxing',
+  CrossFit: 'content.specialties.crossFit',
+  Yoga: 'content.specialties.yoga',
+  Pilates: 'content.specialties.pilates',
+  'Online coaching': 'content.specialties.onlineCoaching',
+};
+
+// A saved specialty in the reader's language, or as it was saved when this build doesn't know it.
+export function specialtyName(stored: string): string {
+  return Object.hasOwn(SPECIALTY_KEYS, stored) ? t(SPECIALTY_KEYS[stored]) : stored;
 }
 
 export type TrainerSort = 'default' | 'nearest' | 'experience';
@@ -82,9 +131,8 @@ export function sortTrainers<T extends PublicTrainer>(
   sort: TrainerSort,
   distances?: Map<string, number> | null,
 ): T[] {
-  const byName = [...trainers].sort((a, b) =>
-    displayName(a).localeCompare(displayName(b), undefined, { sensitivity: 'base' }),
-  );
+  const order = nameOrder();
+  const byName = [...trainers].sort((a, b) => order.compare(displayName(a), displayName(b)));
   if (sort === 'experience') {
     return byName.sort((a, b) =>
       ascending(
@@ -114,19 +162,20 @@ export type Town = { key: string; name: string; count: number };
 // trainers spell it, with capitals added if nobody used any.
 export function trainerTowns(trainers: PublicTrainer[]): Town[] {
   const spellings = new Map<string, Map<string, number>>();
-  for (const t of trainers) {
-    const name = tidyTown(t.city);
+  for (const one of trainers) {
+    const name = tidyTown(one.city);
     if (!name) continue;
     const forTown = spellings.get(name.toLowerCase()) ?? new Map<string, number>();
     forTown.set(name, (forTown.get(name) ?? 0) + 1);
     spellings.set(name.toLowerCase(), forTown);
   }
   const hasCapitals = (s: string) => s !== s.toLowerCase();
+  const order = nameOrder();
   return [...spellings]
     .map(([key, forTown]) => {
       const [best] = [...forTown.keys()].sort(
         (a, b) =>
-          forTown.get(b)! - forTown.get(a)! || Number(hasCapitals(b)) - Number(hasCapitals(a)) || a.localeCompare(b),
+          forTown.get(b)! - forTown.get(a)! || Number(hasCapitals(b)) - Number(hasCapitals(a)) || order.compare(a, b),
       );
       const name = hasCapitals(best)
         ? best
@@ -136,11 +185,12 @@ export function trainerTowns(trainers: PublicTrainer[]): Town[] {
             .join(' ');
       return { key, name, count: [...forTown.values()].reduce((sum, n) => sum + n, 0) };
     })
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    .sort((a, b) => b.count - a.count || order.compare(a.name, b.name));
 }
 
-export function displayName(t: { full_name: string | null; business_name: string | null }) {
-  return t.full_name || t.business_name || 'Trainer';
+// The name on a trainer's card and page: their own name, else their business, else "Trainer" (a title on its own).
+export function displayName(who: { full_name: string | null; business_name: string | null }) {
+  return who.full_name || who.business_name || t('client.trainers.unnamed');
 }
 
 // The trainers the client accepted. Ones who archived the client are left out, unless
@@ -149,7 +199,7 @@ export async function loadTrainers(withArchived = false) {
   const { data, error } = await supabase.rpc('my_trainers_v2');
   if (error) throw error;
   const list = (data ?? []) as Trainer[];
-  return withArchived ? list : list.filter((t) => t.client_status !== 'archived');
+  return withArchived ? list : list.filter((row) => row.client_status !== 'archived');
 }
 
 // Trainers waiting for the client to accept or decline, newest first. Nobody is linked
@@ -180,8 +230,8 @@ export async function leaveTrainer(clientId: string) {
 }
 
 // The name on an invite or a trainer row: the trainer's own name, else their business.
-export function trainerTitle(t: { trainer_name: string | null; business_name: string | null }) {
-  return t.trainer_name || t.business_name || 'Your trainer';
+export function trainerTitle(who: { trainer_name: string | null; business_name: string | null }) {
+  return who.trainer_name || who.business_name || t('client.booking.trainer.unnamed');
 }
 
 // ---------- Asking a trainer to train you ----------
@@ -258,7 +308,7 @@ export type ListedTrainer = PublicTrainer & { accepting_clients: boolean };
 export async function listTrainersV2(): Promise<ListedTrainer[] | null> {
   const answer = await callRpc<ListedTrainer[] | null>('list_trainers_v2');
   if (answer.missing) return null;
-  return (answer.data ?? []).map((t) => ({ ...t, accepting_clients: t.accepting_clients !== false }));
+  return (answer.data ?? []).map((row) => ({ ...row, accepting_clients: row.accepting_clients !== false }));
 }
 
 // The Trainers list as the signed-in person may see it, with whether each takes new clients: no trainer
@@ -267,7 +317,7 @@ export async function listTrainersV2(): Promise<ListedTrainer[] | null> {
 export async function listTrainersForMe(): Promise<ListedTrainer[]> {
   const listed = await listTrainersV2();
   if (listed) return listed;
-  return (await listTrainers()).map((t) => ({ ...t, accepting_clients: true }));
+  return (await listTrainers()).map((row) => ({ ...row, accepting_clients: true }));
 }
 
 // ---------- A trainer's week ----------
@@ -291,27 +341,9 @@ export async function loadTrainerWeek(trainerId: string, from?: string): Promise
   return readWeek(data);
 }
 
-// Whether a typed number can be a phone number, by the rules of the invite's WhatsApp numbers: South
-// Africa's 10 digits from 0 (082 555 0303), or an international number with its country code.
+// Whether a typed number can be a phone number (lib/phone.ts): read with the person's format region as the country of
+// a number written without its country code, so South Africa's 10 digits from 0 (082 555 0303) in South Africa, and
+// any number with its country code anywhere.
 export function isPhoneNumber(phone: string): boolean {
-  const kept = phone.trim().replace(/[^\d+]/g, '');
-  const plus = kept.startsWith('+');
-  let digits = kept.replace(/\+/g, '');
-  if (!digits) return false;
-  if (plus) {
-    // Already international.
-  } else if (digits.startsWith('00')) digits = digits.slice(2);
-  else if (digits.startsWith('0')) digits = `27${digits.slice(1)}`;
-  else if (!(digits.startsWith('27') && digits.length >= 11) && digits.length <= 10) digits = `27${digits}`;
-  if (digits.length < 8 || digits.length > 15 || digits.startsWith('0')) return false;
-  const known = [
-    { code: '27', digits: 9 },
-    { code: '1', digits: 10 },
-    { code: '61', digits: 9 },
-  ].find((c) => digits.startsWith(c.code));
-  if (known) {
-    const national = digits.slice(known.code.length);
-    if (national.length !== known.digits || national.startsWith('0')) return false;
-  }
-  return true;
+  return isPhone(phone, formatPrefs().region);
 }

@@ -1,4 +1,6 @@
-import { longDate, time24 } from '@/lib/format';
+import type { Key } from '@/i18n/runtime';
+import { yourTrainer } from '@/lib/book-times';
+import { dayOffset, longDate, relativeDay, time24 } from '@/lib/format';
 import { callRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
 
@@ -37,7 +39,8 @@ type SessionV2 = Omit<
   'trainer_id' | 'repeats' | 'booked_by_me' | 'cancelled_by_me' | 'on_pack' | 'cancel_until'
 >;
 
-export const ONLINE_LABEL = 'Online · Video call';
+// Where an online session happens, on its sheet: its key (t(ONLINE_LABEL) for the words).
+export const ONLINE_LABEL: Key = 'client.booking.sheet.online';
 
 // The signed-in client's sessions from one time up to another. An older database without
 // my_sessions_v3 answers through my_sessions_v2, with the newer fields left empty.
@@ -68,15 +71,22 @@ export async function cancelMySession(id: string): Promise<boolean> {
 
 // A session the client didn't come to reads "Missed", in a neutral grey: Voltrix Coach says
 // "No-show" to the trainer.
-export const SESSION_STATUS: Record<SessionStatus, string> = {
-  scheduled: 'Booked',
-  completed: 'Done',
-  cancelled: 'Cancelled',
-  no_show: 'Missed',
+// The keys of the words (t(SESSION_STATUS[status])).
+export const SESSION_STATUS: Record<SessionStatus, Key> = {
+  scheduled: 'client.booking.status.scheduled',
+  completed: 'client.booking.status.completed',
+  cancelled: 'client.booking.status.cancelled',
+  no_show: 'client.booking.status.noShow',
 };
 
+// The trainer's name, or "Your trainer" for one with no name (a title on its own, never a sentence's name).
 export function trainerName(s: Pick<Session, 'trainer_name' | 'business_name'>) {
-  return s.trainer_name || s.business_name || 'Your trainer';
+  return s.trainer_name || s.business_name || yourTrainer();
+}
+
+// The trainer's first name for a sentence, '' when they have none (the sentence then says "your trainer" itself).
+export function trainerFirst(s: Pick<Session, 'trainer_name' | 'business_name'>) {
+  return (s.trainer_name || s.business_name || '').trim().split(/\s+/)[0] ?? '';
 }
 
 export function startOfDay(date: Date) {
@@ -100,16 +110,15 @@ export function dayKey(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
-// '18:00', the same on every phone.
+// '18:00', or '6:00 pm' on a 12-hour clock.
 export function formatTime(date: Date) {
   return time24(date);
 }
 
 // 'Today', 'Tomorrow' or 'Monday 12 October'.
 export function formatDay(date: Date, today = new Date()) {
-  if (sameDay(date, today)) return 'Today';
-  if (sameDay(date, addDays(today, 1))) return 'Tomorrow';
-  return longDate(date, today);
+  const offset = dayOffset(date, today);
+  return (offset === 0 || offset === 1 ? relativeDay(date, today) : null) ?? longDate(date, today);
 }
 
 export function endOf(s: Pick<Session, 'starts_at' | 'duration_minutes'>) {

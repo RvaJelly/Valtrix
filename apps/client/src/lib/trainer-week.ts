@@ -1,7 +1,12 @@
 // A trainer's week as Voltrix shows it ("Their week"): free and booked times, never who with. The
 // database answers 7 of the trainer's days at a time (trainer_week), in UTC with the trainer's zone
 // named; this file lays them out on the phone's own days and clock, joins times that touch, works out
-// the free times and writes the words. Pure: no imports, so the unit checks can load it as it is.
+// the free times and writes the words, in the person's language, formats and hour cycle. No React Native: the unit
+// checks can load it as it is.
+
+import { t } from '@/i18n/runtime';
+import { duration, time24 } from '@/lib/format';
+import { zoneCity } from '@/lib/zones';
 
 const MINUTE = 60_000;
 const DAY_MS = 86_400_000;
@@ -39,9 +44,8 @@ export type DayPlan = {
 
 const KEY = /^(\d{4})-(\d{2})-(\d{2})$/;
 const two = (n: number) => String(n).padStart(2, '0');
-const NB = ' ';
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// Weekdays go into sentences as codes, Sunday first as Date.getDay() counts them.
+const WEEKDAY_CODES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 
 // ---------- Reading the database's answer ----------
 
@@ -119,8 +123,8 @@ export function cutSpans(base: Span[], cut: Span[]): Span[] {
 // Calendar arithmetic on 'YYYY-MM-DD': '2026-10-31' + 1 → '2026-11-01'.
 export function addDays(key: string, days: number): string {
   const m = KEY.exec(key);
-  const t = new Date(Date.UTC(Number(m?.[1] ?? 1970), Number(m?.[2] ?? 1) - 1, Number(m?.[3] ?? 1)) + days * DAY_MS);
-  return `${t.getUTCFullYear()}-${two(t.getUTCMonth() + 1)}-${two(t.getUTCDate())}`;
+  const day = new Date(Date.UTC(Number(m?.[1] ?? 1970), Number(m?.[2] ?? 1) - 1, Number(m?.[3] ?? 1)) + days * DAY_MS);
+  return `${day.getUTCFullYear()}-${two(day.getUTCMonth() + 1)}-${two(day.getUTCDate())}`;
 }
 
 // The day of an instant on the phone's clock.
@@ -173,8 +177,8 @@ export function zoneDayStart(key: string, zone: string): number {
 export function zoneDay(at: number, zone: string): string {
   const offset = zoneOffset(zone, at);
   if (offset == null) return phoneDay(at);
-  const t = new Date(at + offset * MINUTE);
-  return `${t.getUTCFullYear()}-${two(t.getUTCMonth() + 1)}-${two(t.getUTCDate())}`;
+  const wall = new Date(at + offset * MINUTE);
+  return `${wall.getUTCFullYear()}-${two(wall.getUTCMonth() + 1)}-${two(wall.getUTCDate())}`;
 }
 
 // The stretch of time page i covers: 7 of the trainer's days from their today + 7i.
@@ -253,32 +257,24 @@ export function hasHours(pages: WeekPage[]): boolean {
 
 // ---------- Words ----------
 
-// '07:05', on the phone's clock.
+// '07:05', on the phone's clock ('7:05 am' on a 12-hour clock).
 export function clock(at: number): string {
-  const d = new Date(at);
-  return `${two(d.getHours())}:${two(d.getMinutes())}`;
+  return time24(new Date(at));
 }
 
-// '45 min', '1 h', '1 h 30 min'.
+// '45 min', '1 h', '1 h 30 min' (CLDR's short units, joined as the language joins them).
 export function durationWords(minutes: number): string {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  if (!h) return `${m}${NB}min`;
-  return m ? `${h}${NB}h ${m}${NB}min` : `${h}${NB}h`;
+  return duration(minutes * 60);
 }
 
-// '45 minutes', '1 hour', '2 hours 30 minutes', for screen readers.
+// '45 minutes', '1 hour', '2 hours, 30 minutes', for screen readers.
 export function spokenDuration(minutes: number): string {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  const hours = h === 1 ? '1 hour' : `${h} hours`;
-  const mins = m === 1 ? '1 minute' : `${m} minutes`;
-  return h && m ? `${hours} ${mins}` : h ? hours : mins;
+  return duration(minutes * 60, 'long');
 }
 
 // What the time column says: 'Now' for what is happening now, else its start ('07:00').
 export function startWords(block: Block, now: number): string {
-  return block.from <= now + MINUTE ? 'Now' : clock(block.from);
+  return block.from <= now + MINUTE ? t('client.trainers.week.now') : clock(block.from);
 }
 
 // How long a free or booked time is, beside "Free" or "Booked": '2 h', '1 h 30 min'; nothing for what is
@@ -289,14 +285,18 @@ export function blockLength(block: Block, now: number): string {
 
 // The line under "Free" or "Booked": 'Until 09:00'. A time that runs past midnight ends at '00:00'.
 export function blockLine(block: Block): string {
-  return `Until ${clock(block.to)}`;
+  return t('client.trainers.week.until', { to: new Date(block.to) });
 }
 
 // 'Free from 07:00 to 09:00, 2 hours', 'Free now, until 12:00', for screen readers.
 export function spokenBlock(block: Block, now: number): string {
-  const what = block.kind === 'free' ? 'Free' : 'Booked';
-  if (block.from <= now + MINUTE) return `${what} now, until ${clock(block.to)}`;
-  return `${what} from ${clock(block.from)} to ${clock(block.to)}, ${spokenDuration(block.minutes)}`;
+  return t('client.trainers.week.blockSpoken', {
+    kind: block.kind,
+    when: block.from <= now + MINUTE ? 'now' : 'later',
+    from: new Date(block.from),
+    to: new Date(block.to),
+    length: spokenDuration(block.minutes),
+  });
 }
 
 // Today's totals run from this minute: to the nearest 5 minutes, so '6 h 59 min' reads '7 h'.
@@ -304,12 +304,13 @@ const near5 = (minutes: number) => (minutes < 5 ? minutes : Math.round(minutes /
 
 // The day in one line: '3 h free · 1 h booked', 'Fully booked', '2 h booked', or '' for an empty day.
 export function daySummary(plan: DayPlan): string {
-  const free = durationWords(near5(plan.free));
-  const booked = durationWords(near5(plan.booked));
-  if (plan.free && plan.booked) return `${free} free · ${booked} booked`;
-  if (plan.free) return `${free} free`;
-  if (plan.booked) return plan.working ? 'Fully booked' : `${booked} booked`;
-  return '';
+  if (!plan.free && !plan.booked) return '';
+  const shape = plan.free && plan.booked ? 'both' : plan.free ? 'free' : plan.working ? 'full' : 'booked';
+  return t('client.trainers.week.summary', {
+    shape,
+    free: durationWords(near5(plan.free)),
+    booked: durationWords(near5(plan.booked)),
+  });
 }
 
 // What the trainer's online booking allows (booking_info()): how long before a session it can be booked,
@@ -331,22 +332,24 @@ export function bookFrom(block: Block, now: number, rules: BookRules | null): nu
 // What an empty day says: nothing more today, no working hours that day, or nothing booked (for a
 // trainer without working hours, whose week shows only booked times).
 export function emptyWords(key: string, today: string, withHours: boolean): string {
-  if (key === today) return withHours ? 'Nothing more today.' : 'Nothing booked for the rest of today.';
-  const weekday = WEEKDAYS[new Date(phoneDayStart(key)).getDay()];
-  return withHours ? `No working hours on ${weekday}.` : `Nothing booked on ${weekday}.`;
+  const hours = withHours ? 'yes' : 'no';
+  if (key === today) return t('client.trainers.week.emptyToday', { hours });
+  const weekday = WEEKDAY_CODES[new Date(phoneDayStart(key)).getDay()];
+  return t('client.trainers.week.emptyDay', { hours, weekday });
 }
 
-// '12–18 Oct', '28 Oct – 3 Nov', for the week the strip shows.
+// '12–18 Oct', '28 Oct – 3 Nov', for the week the strip shows (the phone's days 'YYYY-MM-DD').
 export function rangeWords(first: string, last: string): string {
   const a = new Date(phoneDayStart(first));
   const b = new Date(phoneDayStart(last));
-  if (a.getMonth() === b.getMonth()) return `${a.getDate()}–${b.getDate()}${NB}${MONTHS[b.getMonth()]}`;
-  return `${a.getDate()}${NB}${MONTHS[a.getMonth()]} – ${b.getDate()}${NB}${MONTHS[b.getMonth()]}`;
+  const shape = a.getMonth() === b.getMonth() ? 'month' : 'months';
+  return t('client.trainers.week.range', { shape, firstDay: a.getDate(), first, last });
 }
 
-// 'Africa/Johannesburg' → 'Johannesburg', 'America/New_York' → 'New York'.
+// 'Africa/Johannesburg' → 'Johannesburg', 'America/New_York' → 'New York', in the person's language where CLDR
+// names the place.
 export function zoneCityName(zone: string): string {
-  return (zone.split('/').pop() ?? zone).replace(/_/g, ' ');
+  return zoneCity(zone);
 }
 
 // The note under the week when the trainer's clock differs from the phone's at some point in the next
@@ -355,7 +358,6 @@ export function zoneCityName(zone: string): string {
 // the trainer's zone isn't known).
 export function zoneNote(trainerZone: string, first: string, now: number): string | null {
   if (!trainerZone) return null;
-  const city = zoneCityName(trainerZone);
   const diffs: number[] = [];
   for (const days of [0, 7, 14, 21, 28]) {
     const at = now + days * DAY_MS;
@@ -364,7 +366,11 @@ export function zoneNote(trainerZone: string, first: string, now: number): strin
     diffs.push(offset + new Date(at).getTimezoneOffset());
   }
   if (diffs.every((d) => d === 0)) return null;
-  if (diffs.some((d) => d !== diffs[0])) return `Times are in your time zone. ${first} trains in ${city} time.`;
-  const amount = spokenDuration(Math.abs(diffs[0]));
-  return `Times are in your time zone. ${first} trains in ${city} time, ${amount} ${diffs[0] > 0 ? 'ahead of' : 'behind'} you.`;
+  const shape = diffs.some((d) => d !== diffs[0]) ? 'changes' : diffs[0] > 0 ? 'ahead' : 'behind';
+  return t('client.trainers.week.zoneNote', {
+    shape,
+    name: first,
+    city: zoneCityName(trainerZone),
+    amount: spokenDuration(Math.abs(diffs[0])),
+  });
 }

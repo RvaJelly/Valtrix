@@ -1,0 +1,290 @@
+[
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.workout.line",
+    "before": "workouts/[id].tsx:291-300 prescription(): `${ex.sets} × ${ex.reps}` / '1 set' / `${ex.sets} sets`, weightLabel's value (also), `${restLabel(...)} rest`, joined with ' · '",
+    "after": "{sets, select, reps {{setCount, number} × {reps, select, number {{repsUnit, select, word {{repsCount, plural, one {# rep} other {# reps}}} other {{repsCount, number}}}} range {{repsUnit, select, word {{repsFrom, number}–{repsTo, plural, one {# rep} other {# reps}}} other {{repsFrom, number}–{repsTo, number}}}} hyphen {{repsUnit, select, word {{repsFrom, number}-{repsTo, plural, one {# rep} other {# reps}}} other {{repsFrom, number}-{repsTo, number}}}} other {{repsText}}}} other {{setCount, plural, one {# set} other {# sets}}}}{weight, select, number { · {weightNumber, number} {weightUnit, select, kg {kg} other {lb}}} written { · {weightText} {weightUnit, select, kg {kg} other {lb}}} text { · {weightText}} other {}}{about, select, one { (≈ {aboutLow, number} {aboutUnit, select, kg {kg} other {lb}})} range { (≈ {aboutLow, number}–{aboutHigh, number} {aboutUnit, select, kg {kg} other {lb}})} other {}}{rest, select, yes { · {restTime} rest} other {}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole. Reps that are a number or a range (the pattern of plannedReps) and plain weights are number arguments, written in the reader's digits; other reps and weights stay as stored. tests/workouts-words.test.ts compares it with the base code for 5,850 inputs.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.card.target",
+    "before": "components/exercise-card.tsx:48-57 targetLine(): `${target.sets} × ${target.reps}`, weightLabel's value (also), `Rest ${restLabel(...)}` / 'No rest', joined with ' · '",
+    "after": "{setCount, number} × {reps, select, number {{repsUnit, select, word {{repsCount, plural, one {# rep} other {# reps}}} other {{repsCount, number}}}} range {{repsUnit, select, word {{repsFrom, number}–{repsTo, plural, one {# rep} other {# reps}}} other {{repsFrom, number}–{repsTo, number}}}} hyphen {{repsUnit, select, word {{repsFrom, number}-{repsTo, plural, one {# rep} other {# reps}}} other {{repsFrom, number}-{repsTo, number}}}} other {{repsText}}}{weight, select, number { · {weightNumber, number} {weightUnit, select, kg {kg} other {lb}}} written { · {weightText} {weightUnit, select, kg {kg} other {lb}}} text { · {weightText}} other {}}{about, select, one { (≈ {aboutLow, number} {aboutUnit, select, kg {kg} other {lb}})} range { (≈ {aboutLow, number}–{aboutHigh, number} {aboutUnit, select, kg {kg} other {lb}})} other {}}{rest, select, yes { · Rest {restTime}} other { · No rest}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole. Reps and weights as in client.workouts.workout.line.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.history.best.done",
+    "before": "workouts/history.tsx:217-218 `Done ${times_done === 1 ? 'once' : `${times_done} times`}` + ` · last ${dayMonth(...)}`",
+    "after": "{times, plural, =1 {Done once} one {Done # times} other {Done # times}}{dated, select, yes { · last {day, date, dayMonthShort}} other {}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.history.best.heaviest",
+    "before": "workouts/history.tsx:203-205 `Heaviest ${formatWeight(...)}` + ` × ${reps}` + ` · ${dayMonth(...)}`",
+    "after": "Heaviest {weight}{reps, plural, =0 {} one { × #} other { × #}}{dated, select, yes { · {day, date, dayMonthShort}} other {}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.history.log.line",
+    "before": "workouts/history.tsx:251-257 [weekdayDayMonth(day), durationLabel(...), sets === 1 ? '1 set' : `${sets} sets`] each with no-break spaces, joined with ' · '",
+    "after": "{day, date, weekdayDayMonth} · {time} · {sets, plural, one {# set} other {# sets}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole. The no-break spaces stay inside each part (“1 h 5 min”, “5 sets”).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.live.saved.lifted",
+    "before": "workouts/live.tsx:549 `${unit} lifted`",
+    "after": "{unit, select, kg {kg lifted} other {lb lifted}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole. The unit is a code (kg or lb).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.live.conflict.discard",
+    "before": "workouts/live.tsx:643 `Discard it and start ${phase.nextName ?? 'this workout'}`",
+    "after": "{named, select, yes {Discard it and start {name}} other {Discard it and start this workout}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.live.finishNote",
+    "before": "workouts/live.tsx:772 `Note for ${trainerName?.trim().split(' ')[0] || 'your trainer'} (optional)`",
+    "after": "{person, select, unknown {Note for your trainer (optional)} other {Note for {name} (optional)}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.live.noteFrom",
+    "before": "workouts/live.tsx:690 `Note from ${workout.trainerName ?? 'your trainer'}`",
+    "after": "{person, select, unknown {Note from your trainer} other {Note from {name}}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.ahead.carriesOn",
+    "before": "(tabs)/plan.tsx:374 `${item.program_name || 'Your program'} carries on ${longDate(...)}.`",
+    "after": "{named, select, yes {{program} carries on {day, date, long}.} other {Your program carries on {day, date, long}.}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.rest.addSpoken",
+    "before": "components/rest-timer.tsx:75 'Add 15 seconds'",
+    "after": "{seconds, plural, one {Add # second} other {Add # seconds}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole. The 15 is a number argument, with its plural.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.video.download",
+    "before": "components/plan-video.tsx:65 `Download ${label.toLowerCase()}` (label 'Workout video' or 'Demo video')",
+    "after": "{kind, select, workout {Download workout video} other {Download demo video}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole. The kind of video is a code.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.video.play",
+    "before": "components/plan-video.tsx:49 `Play ${label.toLowerCase()}`",
+    "after": "{kind, select, workout {Play workout video} other {Play demo video}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole. The kind of video is a code.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.video.save",
+    "before": "components/plan-video.tsx:65 `Save ${label.toLowerCase()} to phone`",
+    "after": "{kind, select, workout {Save workout video to phone} other {Save demo video to phone}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole. The kind of video is a code.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.video.fileName",
+    "before": "lib/workout-videos.ts:23-28 `Voltrix - ${clean || 'Workout video'}.${extension}`",
+    "after": "{named, select, yes {Voltrix - {name}.{extension}} other {Voltrix - Workout video.{extension}}}",
+    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole. It leaves the app as a file name (t.plain: no isolation marks).",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.workout.from",
+    "before": "workouts/[id].tsx:198 `From ${trainerLabel(item)} · ${daysLabel(weekdays)}${weekdays.length ? '' : ', once a week'}`",
+    "after": "{person, select, unknown {From your trainer} other {From {name}}} · {days, select, any {{@client.workouts.days.any}, once a week} every {{@client.workouts.days.every}} other {{dayList}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “From Your trainer · …”. The days: see the entry for the list of days.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.workout.noteFrom",
+    "before": "workouts/[id].tsx:206 `From ${first}` (first word of trainerLabel)",
+    "after": "{person, select, unknown {From your trainer} other {From {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “From Your”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.workout.niceWork",
+    "before": "workouts/[id].tsx:259 `Nice work. ${first} can see it.`",
+    "after": "{person, select, unknown {Nice work. Your trainer can see it.} other {Nice work. {name} can see it.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “Nice work. Your can see it.”",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.messageTrainer",
+    "before": "(tabs)/plan.tsx:349 `Message ${firstName(trainerTitle(t))}`",
+    "after": "{person, select, unknown {Message your trainer} other {Message {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “Message Your”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.empty.message",
+    "before": "(tabs)/plan.tsx:405 `When ${single ?? 'your trainer'} adds workouts to your plan, they show up here, day by day.` (single = firstName(trainerTitle(...)))",
+    "after": "{person, select, unknown {When your trainer adds workouts to your plan, they show up here, day by day.} other {When {name} adds workouts to your plan, they show up here, day by day.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “When Your adds workouts …”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.book.title",
+    "before": "(tabs)/plan.tsx:739 `Book with ${bookFirst}` / 'Book a session' (bookFirst = firstOf(info, firstName(trainerTitle(...))))",
+    "after": "{trainers, select, named {Book with {name}} unknown {Book with your trainer} other {Book a session}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.sessions.emptyMessage",
+    "before": "(tabs)/plan.tsx:785-791 four sentences with `${single}` / `${single ?? 'your trainer'}`",
+    "after": "{state, select, paused {{person, select, unknown {Your sessions with your trainer are paused. Sessions your trainer books for you show here.} other {Your sessions with {name} are paused. Sessions {name} books for you show here.}}} book {{person, select, unknown {Sessions you book, or your trainer books for you, show here.} other {Sessions you book, or {name} books for you, show here.}}} unknown {Your booked sessions show here.} other {{person, select, unknown {Sessions your trainer books for you show here.} other {Sessions {name} books for you show here.}}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “Your sessions with Your are paused. Sessions Your books …”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.program.kicker",
+    "before": "(tabs)/plan.tsx:533 `Program · From ${from}` / 'Program' (from = firstName(trainerLabel(program)))",
+    "after": "{from, select, named {Program · From {name}} unknown {Program · From your trainer} other {Program}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “Program · From Your”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.program.spoken",
+    "before": "(tabs)/plan.tsx:530 `Program${from ? ` from ${from}` : ''}: ${program.name}. ${where}, ends ${longDate(ends)}.`",
+    "after": "{from, select, named {Program from {name}} unknown {Program from your trainer} other {Program}}: {named, select, yes {{program}} other {{@client.workouts.program.unnamed}}}. {last, select, yes {Last week} other {Week {week, number} of {weeks, number}}}, ends {ends, date, long}.",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. A program with no name says “Program”, as its card does (programsIn's fallback). Otherwise the same English, one message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.card.details",
+    "before": "(tabs)/plan.tsx:568-574 [`${n} exercise(s)`, showTrainer ? `With ${trainerLabel(item)}` : daysLabel(weekdays), `${program_name} · Week ${week}`] joined with ' · '",
+    "after": "{count, plural, one {# exercise} other {# exercises}}{with, select, named { · With {name}} unknown { · With your trainer} other {{days, select, any { · {@client.workouts.days.any}} every { · {@client.workouts.days.every}} other { · {dayList}}}}}{program, select, yes { · {programName} · Week {week, number}} other {}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “With Your trainer”. The days: see the entry for the list of days. Otherwise the same English, one message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.pack.details",
+    "before": "(tabs)/plan.tsx:861-866 [`${used} of ${total} used` / `ends ${dayMonth(ends)}` / 'no end date', `with ${firstOf(p)}`] joined with ' · ', first letter capitalised",
+    "after": "{shows, select, used {{used, number} of {total, number} used} ends {Ends {ends, date, dayMonth}} other {No end date}}{many, select, named { · with {name}} unknown { · with your trainer} other {}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “with Your trainer”. Otherwise the same English, one message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.pack.spoken",
+    "before": "(tabs)/plan.tsx:887 `${title}, ${details}` (details as above, not capitalised)",
+    "after": "{pack, select, ended {Pack ended {ends, date, dayMonth}} usedUp {Pack used up} other {Your pack · {remaining, number} of {total, number} left}}, {shows, select, used {{used, number} of {total, number} used} ends {ends {ends, date, dayMonth}} other {no end date}}{many, select, named { · with {name}} unknown { · with your trainer} other {}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “with Your trainer”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.request.line",
+    "before": "(tabs)/plan.tsx:826-827 `asked ${ago(...)}`, `With ${firstOf(request)} · ${asked}` or asked with its first letter capitalised",
+    "after": "{trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “With Your trainer · asked …”. The time asked as ago() writes it: {@format.app.ago.justNow} under a minute, {when, relative} within the week, “on {when, date, dayMonthShort}” before.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "(tabs)/plan.tsx:840 `${title}, ${subtitle}, ${pill}`",
+    "after": "{time}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
+    "why": "With a name, the same English as before. Without one (a trainer with no name and no business name), the code put a stand-in into the sentence: trainerLabel/trainerTitle's 'Your trainer', or its first word 'Your' (firstName of 'Your trainer'), or firstOf's 'Your trainer', whatever its place in the sentence; the unknown branch says “your trainer” where English puts it, capitalised only at the start. Was “… With Your trainer · asked …”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.week.spoken",
+    "before": "(tabs)/plan.tsx:656 `${day === 'Today' ? 'Today' : `${day} ${date}`}: ${name}${until ? `, ${until.toLowerCase()}` : ''}${done ? ', done' : ''}`",
+    "after": "{kind, select, today {Today} any {{@client.workouts.days.any}} other {{day, date, weekdayShort} {dayNumber, number}}}: {name}{until, select, yes {, until {untilDay, date, medium}} other {}}{done, select, yes {, done} other {}}",
+    "why": "What screen readers say for a row of the week. The until date is no longer lower-cased: was “…, until fri 13 nov” (the whole “Until Fri 13 Nov” lower-cased), now “…, until Fri 13 Nov”, as the date is written everywhere else. Otherwise the same English, one message.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.card.details",
+    "before": "lib/plan.ts:129-134 daysLabel(): `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`",
+    "after": "{dayList} = fmt().list(short weekdays, 'and')",
+    "why": "The planned days are a list in the language's own way (CLDR): the same English in en-ZA and en-GB (“Mon, Wed and Fri”); in US English “Mon, Wed, and Fri”, with the serial comma. Also client.workouts.workout.from. The conductor's choice for daysLabel (TRAINS.md, Train 3, K2).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.history.log.line",
+    "before": "lib/workout-log.ts:138-144 durationLabel(): `${h} h ${String(rest).padStart(2, '0')} min`",
+    "after": "durationLabel() = fmt().duration(minutes * 60, 'short')",
+    "why": "Durations are CLDR's short units now, as coach C3's (TRAINS.md, Train 3, K2): “1 h 05 min” becomes “1 h 5 min”. Under an hour (“45 min”) and whole hours (“2 h”) are as before. Also client.workouts.log.line and the spoken Hours of a saved workout (live.tsx).",
+    "kind": "change"
+  }
+]

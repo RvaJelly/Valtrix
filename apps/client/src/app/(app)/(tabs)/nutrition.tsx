@@ -491,6 +491,7 @@ function PlanCard({ plan, open, onToggle }: { plan: NutritionPlan; open: boolean
         chevron={false}
         onPress={hasMore ? onToggle : undefined}
         accessibilityState={{ expanded: open }}
+        testID={`food-plan-${plan.id}`}
         accessibilityHint={more === null ? undefined : t('client.food.plan.hint', { open: open ? 'yes' : 'no', more })}
         last={!(open && hasMore)}
       />

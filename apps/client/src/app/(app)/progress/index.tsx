@@ -456,7 +456,7 @@ function MeasurementsSection({
                     {formatLength(latest, lengths).replace(/ (?=\S+$)/, '\u00a0')}
                   </Text>
                   {change !== null ? (
-                    <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={1}>
+                    <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={2}>
                       {t('client.progress.measure.change', { change: signedNumber(change, 1, 'plusMinusZero'), unit: lengths })}
                     </Text>
                   ) : null}
@@ -664,7 +664,7 @@ function PhotosSection({
                       <Ionicons name="body-outline" size={28} color={Colors.textSecondary} />
                     )}
                   </View>
-                  <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} numberOfLines={2}>
+                  <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} numberOfLines={3}>
                     {photo
                       ? t('client.progress.photos.title', { pose: pose.key, day: fromDayKey(photo.day) })
                       : t(pose.label)}

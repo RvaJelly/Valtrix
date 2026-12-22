@@ -149,12 +149,15 @@ const styles = themed(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
+    // Both buttons shrink to share the width, their words wrapping, when a language's words are long.
+    flexShrink: 1,
     minHeight: 48,
     paddingHorizontal: Spacing.four,
     borderRadius: Radius.medium,
     backgroundColor: 'rgba(255,255,255,0.12)',
   },
   actionText: {
+    flexShrink: 1,
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',

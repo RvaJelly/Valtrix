@@ -339,6 +339,8 @@ export default function Nutrition() {
               key={option.key}
               title={t(option.label)}
               subtitle={t(option.detail)}
+              titleLines={2}
+              subtitleLines={2}
               leading={<IconTile icon={option.icon} />}
               onPress={() => addWith(option.key)}
               accessibilityLabel={t(option.label)}
@@ -398,6 +400,7 @@ function MealCard({
           <ListRow
             key={entry.id}
             title={foodName(entry.name)}
+            titleLines={2}
             subtitle={t('client.food.diary.row', {
               branded: entry.brand ? 'yes' : 'no',
               brand: entry.brand ?? '',

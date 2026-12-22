@@ -7,11 +7,11 @@ import { useToast } from '@/components/toast';
 import { Button, ErrorText, Notice, Text } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
 import { t } from '@/i18n';
-import { firstOf, personOf, yearOf } from '@/lib/book-times';
+import { askedAge, firstOf, personOf, yearOf } from '@/lib/book-times';
 import { withdrawTime, type MyTimeRequest } from '@/lib/booking';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
-import { ago, timeRange } from '@/lib/format';
+import { timeRange } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 
 // A time the person asked their trainer for, still waiting for an answer: the day and time, their
@@ -90,7 +90,7 @@ export function WaitingSheet({
             })}
           </Text>
           <Text variant="footnote" tone="secondary">
-            {t('client.booking.waiting.asked', { ago: ago(new Date(r.created_at)) })}
+            {t('client.booking.waiting.asked', { age: askedAge(new Date(r.created_at)), when: new Date(r.created_at) })}
           </Text>
         </View>
         {r.note ? (

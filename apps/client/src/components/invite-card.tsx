@@ -7,6 +7,7 @@ import { Spacing, themed } from '@/constants/theme';
 import { t } from '@/i18n';
 import { useChat } from '@/lib/chat-live';
 import { confirm, notice } from '@/lib/confirm';
+import { firstOf, personOf } from '@/lib/book-times';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { askForPush } from '@/lib/push';
@@ -42,8 +43,10 @@ export function InviteCard(props: InviteProps) {
 
 // Who is asking, and everything they will see once accepted.
 export function InviteDetails({ invite, code }: { invite: Invite; code?: string }) {
+  // Standing alone, "Your trainer" for a trainer with no name; in sentences their name, or '' with person unknown.
   const name = trainerTitle(invite);
-  const firstName = invite.trainer_name?.split(' ')[0] || name;
+  const full = invite.trainer_name || invite.business_name || '';
+  const firstName = firstOf(invite, '');
   const business = invite.trainer_name && invite.business_name ? invite.business_name : null;
   const invitedAs = code ? invite.client_first_name?.trim() || null : null;
   return (
@@ -52,7 +55,8 @@ export function InviteDetails({ invite, code }: { invite: Invite; code?: string 
         style={{ gap: Spacing.tight }}
         accessible
         accessibilityLabel={t('client.trainers.invite.spoken', {
-          name,
+          person: personOf(full),
+          name: full,
           business: business ? 'yes' : 'no',
           businessName: business ?? '',
           invited: invitedAs ? 'yes' : 'no',
@@ -79,7 +83,7 @@ export function InviteDetails({ invite, code }: { invite: Invite; code?: string 
         </View>
       </View>
       <Text variant="callout" tone="secondary">
-        {t('client.trainers.invite.shares', { name: firstName })}
+        {t('client.trainers.invite.shares', { person: personOf(firstName), name: firstName })}
       </Text>
     </>
   );
@@ -90,12 +94,14 @@ export function InviteAnswer({ invite, onAnswered, code, onNotNow, pinned }: Inv
   const { refresh } = useChat();
   const [busy, setBusy] = useState<'accept' | 'decline' | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const firstName = invite.trainer_name?.split(' ')[0] || trainerTitle(invite);
+  // The trainer in sentences: their first name, or '' with person unknown ("this trainer").
+  const firstName = firstOf(invite, '');
+  const named = { person: personOf(firstName), name: firstName };
 
   // Withdrawn, archived or answered on another phone while this card was on screen. The
   // card goes when the screen loads again, so the notice says why.
   function gone() {
-    notice(t('client.trainers.invite.goneTitle', { name: firstName }), t('client.trainers.invite.goneBody'));
+    notice(t('client.trainers.invite.goneTitle', named), t('client.trainers.invite.goneBody'));
     onAnswered(false);
   }
 
@@ -134,7 +140,7 @@ export function InviteAnswer({ invite, onAnswered, code, onNotNow, pinned }: Inv
       // Used by someone else or out of date since the card opened (or they connected to this trainer
       // another way meanwhile).
       setBusy(null);
-      notice(t('client.trainers.invite.codeGoneTitle'), t('client.trainers.invite.codeGoneBody', { name: firstName }));
+      notice(t('client.trainers.invite.codeGoneTitle'), t('client.trainers.invite.codeGoneBody', named));
       onAnswered(false);
     } catch (e) {
       setBusy(null);
@@ -147,8 +153,8 @@ export function InviteAnswer({ invite, onAnswered, code, onNotNow, pinned }: Inv
 
   async function decline() {
     const sure = await confirm(
-      t('client.trainers.invite.declineTitle', { name: firstName }),
-      t('client.trainers.invite.declineBody', { name: firstName }),
+      t('client.trainers.invite.declineTitle', named),
+      t('client.trainers.invite.declineBody', named),
       t('client.trainers.invite.decline'),
     );
     if (!sure) return;

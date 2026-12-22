@@ -68,13 +68,19 @@ const KM_PER_MILE = 1.609344;
 // How far away a trainer is: 'Under 1 km away', '12 km away'; in miles for someone who weighs in pounds
 // (design-worldwide 4.4: distance follows the weight unit).
 export function distanceLabel(km: number, unit: 'kg' | 'lb' = 'kg') {
+  return t('client.trainers.distance', distanceParts(km, unit));
+}
+
+// The parts of a distance for a sentence that says it: under (less than one) or over, and the distance with its
+// unit ('1 km', '12 km', '7 mi'). Sentences that name the distance among other facts word "Under … away" themselves.
+export function distanceParts(km: number, unit: 'kg' | 'lb' = 'kg'): { size: 'under' | 'over'; distance: string } {
   const miles = unit === 'lb';
   const amount = miles ? km / KM_PER_MILE : km;
   const under = amount < 1;
-  return t('client.trainers.distance', {
+  return {
     size: under ? 'under' : 'over',
     distance: unitText(under ? 1 : Math.round(amount), miles ? 'mile' : 'kilometer'),
-  });
+  };
 }
 
 // '1 year', '8 years': how long someone has been a trainer.
@@ -191,6 +197,16 @@ export function trainerTowns(trainers: PublicTrainer[]): Town[] {
 // The name on a trainer's card and page: their own name, else their business, else "Trainer" (a title on its own).
 export function displayName(who: { full_name: string | null; business_name: string | null }) {
   return who.full_name || who.business_name || t('client.trainers.unnamed');
+}
+
+// A trainer's name for a sentence: in full (fullNameOf) or the first name (firstNameOf), else their business name, else ''
+// for a trainer with neither. The sentence then words the no-name case itself ({person} unknown).
+export function fullNameOf(who: { full_name: string | null; business_name: string | null }) {
+  return who.full_name?.trim() || who.business_name?.trim() || '';
+}
+
+export function firstNameOf(who: { full_name: string | null; business_name: string | null }) {
+  return who.full_name?.trim().split(/\s+/)[0] || who.business_name?.trim() || '';
 }
 
 // The trainers the client accepted. Ones who archived the client are left out, unless

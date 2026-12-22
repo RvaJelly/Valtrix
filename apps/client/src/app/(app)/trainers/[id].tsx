@@ -29,8 +29,8 @@ import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
+import { askedAge, personOf } from '@/lib/book-times';
 import { plainError } from '@/lib/errors';
-import { dayOffset } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { loadReels, timeAgo, type Reel } from '@/lib/posts';
@@ -38,14 +38,15 @@ import { serial, type Current } from '@/lib/serial';
 import { useSettings } from '@/lib/settings';
 import {
   displayName,
-  distanceLabel,
+  distanceParts,
+  firstNameOf,
+  fullNameOf,
   listTrainers,
   listTrainersV2,
   loadInvites,
   loadRequestState,
   loadTrainers,
   specialtyName,
-  trainerTitle,
   withdrawAsk,
   type Invite,
   type PublicTrainer,
@@ -54,13 +55,6 @@ import {
 
 // How many requests to trainers the database takes from one person in a day (ask_trainer).
 const ASKS_PER_DAY = 3;
-
-// How long ago a request went, for “Request sent …”: now (under a minute), recent (within the week, a relative time)
-// or older (the day), as ago() words it.
-function askedAge(at: Date, now = new Date()): 'now' | 'recent' | 'older' {
-  if (!((now.getTime() - at.getTime()) / 60_000 >= 1)) return 'now';
-  return dayOffset(at, now) <= -7 ? 'older' : 'recent';
-}
 
 // Whether the person can ask this trainer to train them: loading (undefined), an older database
 // without requests (null, round 2's share-your-email flow), failed, or the database's answer.
@@ -132,7 +126,8 @@ export default function TrainerProfile() {
           setTrainer((shown) => pool.find((one) => one.id === id) ?? own ?? (invites ? null : (shown ?? null)));
           setChatId(link?.client_id ?? null);
           const other = mine.find((one) => one.trainer_id !== id);
-          setOtherTrainer(other ? trainerTitle(other) : null);
+          // Their name for a sentence, or '' for a trainer with no name (the sentence words that itself).
+          setOtherTrainer(other ? other.trainer_name || other.business_name || '' : null);
           // When the invites couldn't be loaded, the invite on screen stays.
           setInvite((shown) => (invites ? asked : shown));
         })
@@ -228,7 +223,7 @@ export default function TrainerProfile() {
           testID="trainer-unavailable"
           action={
             // Someone with a trainer of their own has no Trainers list to go back to.
-            otherTrainer ? undefined : (
+            otherTrainer != null ? undefined : (
               <Button
                 title={t('client.trainers.page.seeAll')}
                 variant="secondary"
@@ -247,23 +242,25 @@ export default function TrainerProfile() {
   const name = displayName(trainer);
   // The chat has the trainer's photo when the list doesn't.
   const avatar = trainer.avatar_url ?? chats.find((c) => c.chat_id === chatId)?.other_avatar ?? null;
-  const firstName = trainer.full_name?.split(' ')[0] ?? name;
+  // The trainer in sentences: their first name, else their business name, or '' when they gave neither (the
+  // sentences then say "this trainer").
+  const firstName = firstNameOf(trainer);
   const email = session?.user.email ?? '';
   // The town, years as a trainer and how far away, each only when known.
-  const distance = km && Number.isFinite(Number(km)) ? distanceLabel(Number(km), settings.units) : '';
+  const near = km && Number.isFinite(Number(km)) ? distanceParts(Number(km), settings.units) : null;
   const facts = {
     town: trainer.city ? 'yes' : 'no',
     city: trainer.city ?? '',
     experience: trainer.years_experience != null ? 'yes' : 'no',
     years: trainer.years_experience ?? 0,
-    near: distance ? 'yes' : 'no',
-    distance,
+    near: near ? near.size : 'no',
+    distance: near?.distance ?? '',
   } as const;
-  const hasFacts = !!trainer.city || trainer.years_experience != null || !!distance;
+  const hasFacts = !!trainer.city || trainer.years_experience != null || !!near;
 
   // A trainer adds clients by email in Voltrix Coach: hand the client's email over to send them.
   async function shareEmail() {
-    const message = t('client.trainers.page.shareEmail', { name: firstName, email });
+    const message = t.plain('client.trainers.page.shareEmail', { person: personOf(firstName), name: firstName, email });
     if (Platform.OS !== 'web') {
       await Share.share({ message }).catch(() => {});
       return;
@@ -271,8 +268,8 @@ export default function TrainerProfile() {
     const copied = await Clipboard.setStringAsync(email).catch(() => false);
     if (copied) {
       haptic.success();
-      toast(t('client.trainers.page.emailCopied', { name: firstName }));
-    } else toast(t('client.trainers.page.sendEmail', { name: firstName, email }));
+      toast(t('client.trainers.page.emailCopied', { person: personOf(firstName), name: firstName }));
+    } else toast(t('client.trainers.page.sendEmail', { person: personOf(firstName), name: firstName, email }));
   }
 
   return (
@@ -286,7 +283,7 @@ export default function TrainerProfile() {
             : () => (
                 <IconButton
                   icon="ellipsis-horizontal"
-                  label={t('client.trainers.page.more', { name })}
+                  label={t('client.trainers.page.more', { person: personOf(fullNameOf(trainer)), name: fullNameOf(trainer) })}
                   onPress={() => setMenu(true)}
                   testID="trainer-more"
                 />
@@ -358,12 +355,12 @@ export default function TrainerProfile() {
               // An older database: round 2's way, sharing the email for the trainer to add.
               <View style={{ gap: Spacing.two }}>
                 <Button
-                  title={t('client.trainers.page.ask', { name: firstName })}
+                  title={t('client.trainers.page.ask', { person: personOf(firstName), name: firstName })}
                   icon={Platform.OS === 'web' ? 'copy-outline' : 'share-outline'}
                   onPress={shareEmail}
                 />
                 <Text variant="footnote" tone="secondary">
-                  {t('client.trainers.page.addsYou', { name: firstName, known: email ? 'yes' : 'no', email })}
+                  {t('client.trainers.page.addsYou', { person: personOf(firstName), name: firstName, known: email ? 'yes' : 'no', email })}
                 </Text>
               </View>
             ) : (
@@ -406,7 +403,7 @@ export default function TrainerProfile() {
         ) : null}
 
         {trainer.bio ? (
-          <Section title={t('client.trainers.page.about', { name: firstName })}>
+          <Section title={t('client.trainers.page.about', { person: personOf(firstName), name: firstName })}>
             <Body>{trainer.bio}</Body>
           </Section>
         ) : null}
@@ -479,7 +476,7 @@ function AskArea({
   if (ask === 'failed') {
     return (
       <Notice tone="danger" action={{ label: t('client.trainers.tryAgain'), onPress: onRetry, loading: retrying }}>
-        {t('client.trainers.page.askFailed', { name: first })}
+        {t('client.trainers.page.askFailed', { person: personOf(first), name: first })}
       </Notice>
     );
   }
@@ -488,7 +485,7 @@ function AskArea({
     if (busy) return;
     const sure = await confirm(
       t('client.trainers.page.withdrawTitle'),
-      t('client.trainers.page.withdrawBody', { name: first }),
+      t('client.trainers.page.withdrawBody', { person: personOf(first), name: first }),
       t('client.trainers.page.withdrawConfirm'),
     );
     if (!sure) return;
@@ -498,7 +495,7 @@ function AskArea({
       toast(
         (await withdrawAsk(id))
           ? t('client.trainers.page.withdrawn')
-          : t('client.trainers.page.answeredAlready', { name: first }),
+          : t('client.trainers.page.answeredAlready', { person: personOf(first), name: first }),
       );
       onChanged();
     } catch (e) {
@@ -515,7 +512,7 @@ function AskArea({
       <Card style={{ gap: Spacing.one }} testID="ask-pending">
         <Text variant="headline">{t('client.trainers.page.sent', { age: askedAge(new Date(request.created_at)), when: new Date(request.created_at) })}</Text>
         <Text variant="callout" tone="secondary">
-          {t('client.trainers.page.seesIt', { name: first })}
+          {t('client.trainers.page.seesIt', { person: personOf(first), name: first })}
         </Text>
         <ErrorText>{error}</ErrorText>
         <View style={{ alignSelf: 'flex-start', opacity: busy ? 0.5 : 1 }}>
@@ -530,7 +527,7 @@ function AskArea({
   }
 
   if (ask.can_ask) {
-    return <Button title={t('client.trainers.page.ask', { name: first })} onPress={onOpen} testID="ask-open" />;
+    return <Button title={t('client.trainers.page.ask', { person: personOf(first), name: first })} onPress={onOpen} testID="ask-open" />;
   }
 
   switch (ask.why) {
@@ -540,6 +537,7 @@ function AskArea({
           {t('client.trainers.page.waiting', {
             other: ask.waiting_with ? 'named' : 'unknown',
             otherName: ask.waiting_with ?? '',
+            person: personOf(first),
             name: first,
           })}
         </Footnote>
@@ -550,6 +548,7 @@ function AskArea({
           {t('client.trainers.page.declined', {
             again: ask.ask_again_on ? 'yes' : 'no',
             day: ask.ask_again_on ?? '',
+            person: personOf(first),
             name: first,
           })}
         </Notice>
@@ -558,13 +557,13 @@ function AskArea({
       return (
         <View style={{ gap: Spacing.two, alignItems: 'flex-start' }}>
           <StatusPill tone="neutral" label={t('client.trainers.list.notTaking')} />
-          <Footnote>{t('client.trainers.page.notTaking', { name: first })}</Footnote>
+          <Footnote>{t('client.trainers.page.notTaking', { person: personOf(first), name: first })}</Footnote>
         </View>
       );
     case 'unconfirmed':
-      return <Footnote>{t('client.trainers.page.unconfirmed', { name: first })}</Footnote>;
+      return <Footnote>{t('client.trainers.page.unconfirmed', { person: personOf(first), name: first })}</Footnote>;
     case 'unavailable':
-      return <Footnote>{t('client.trainers.page.notTaking', { name: first })}</Footnote>;
+      return <Footnote>{t('client.trainers.page.notTaking', { person: personOf(first), name: first })}</Footnote>;
     case 'limit':
       return <Footnote>{t('client.trainers.page.limit', { count: ASKS_PER_DAY })}</Footnote>;
     case 'has_trainer':

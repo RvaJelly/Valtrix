@@ -302,15 +302,37 @@ export function spokenBlock(block: Block, now: number): string {
 // Today's totals run from this minute: to the nearest 5 minutes, so '6 h 59 min' reads '7 h'.
 const near5 = (minutes: number) => (minutes < 5 ? minutes : Math.round(minutes / 5) * 5);
 
+// The shape of a day with something on it: free and booked time, only free, every working hour booked, or booked
+// times on a day without working hours; null for an empty day.
+function summaryShape(plan: DayPlan): 'both' | 'free' | 'full' | 'booked' | null {
+  if (!plan.free && !plan.booked) return null;
+  return plan.free && plan.booked ? 'both' : plan.free ? 'free' : plan.working ? 'full' : 'booked';
+}
+
 // The day in one line: '3 h free · 1 h booked', 'Fully booked', '2 h booked', or '' for an empty day.
 export function daySummary(plan: DayPlan): string {
-  if (!plan.free && !plan.booked) return '';
-  const shape = plan.free && plan.booked ? 'both' : plan.free ? 'free' : plan.working ? 'full' : 'booked';
+  const shape = summaryShape(plan);
+  if (!shape) return '';
   return t('client.trainers.week.summary', {
     shape,
     free: durationWords(near5(plan.free)),
     booked: durationWords(near5(plan.booked)),
   });
+}
+
+// What screen readers say for a day in the strip, as daySummary() and emptyWords() word it, for
+// client.trainers.week.daySpoken: the shape (or today, or empty), the free and booked time, and for an empty day
+// whether the trainer has working hours and the day's weekday ('YYYY-MM-DD' key); loading without its plan.
+export function daySpokenArgs(key: string, plan: DayPlan | undefined, today: string, withHours: boolean) {
+  const weekday = WEEKDAY_CODES[new Date(phoneDayStart(key)).getDay()];
+  const shape = plan ? summaryShape(plan) : null;
+  return {
+    state: !plan ? 'loading' : (shape ?? (key === today ? 'today' : 'empty')),
+    free: plan ? durationWords(near5(plan.free)) : '',
+    booked: plan ? durationWords(near5(plan.booked)) : '',
+    hours: withHours ? 'yes' : 'no',
+    weekday,
+  } as const;
 }
 
 // What the trainer's online booking allows (booking_info()): how long before a session it can be booked,
@@ -369,6 +391,7 @@ export function zoneNote(trainerZone: string, first: string, now: number): strin
   const shape = diffs.some((d) => d !== diffs[0]) ? 'changes' : diffs[0] > 0 ? 'ahead' : 'behind';
   return t('client.trainers.week.zoneNote', {
     shape,
+    person: first ? 'named' : 'unknown',
     name: first,
     city: zoneCityName(trainerZone),
     amount: spokenDuration(Math.abs(diffs[0])),

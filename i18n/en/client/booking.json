@@ -338,9 +338,9 @@
     "fit": "header"
   },
   "waiting.asked": {
-    "text": "Asked {ago}",
-    "note": "Under the time asked for on its sheet: when the person asked ({ago}, such as “50 min ago”, “yesterday” or “on 12 Oct”).",
-    "args": {"ago": "text"},
+    "text": "{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}",
+    "note": "Under the time asked for on its sheet: when the person asked. {age} is now (under a minute ago), recent (within the last week: {when} as “50 min ago”, “yesterday”, “2 days ago”) or older (the day: “on 12 Oct”).",
+    "args": {"age": {"code": ["now", "recent", "older"]}},
     "fit": "row"
   },
   "waiting.note": {

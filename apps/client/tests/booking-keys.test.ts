@@ -58,18 +58,18 @@ test('every key the Book screen compares is in the catalogue', () => {
 test("book_slot's refusals are told apart by their keys", () => {
   const sentences = sentencesOf('public.book_slot', 'public.self_booker');
   assert.ok(sentences.length >= 8, 'book_slot refuses many ways');
-  const found = { times: 0, limit: 0, info: 0 };
+  const found = { times: new Set<string>(), limit: new Set<string>(), info: new Set<string>() };
   for (const message of sentences) {
     const key = raises.lookup(errorMap, message)?.key ?? null;
     const kind = bookingRefusal(refused(message));
     const expected = (['times', 'limit', 'info'] as const).find((k) => key && REFUSAL_KEYS[k].includes(key)) ?? null;
     assert.equal(kind, expected, message);
-    if (kind) found[kind] += 1;
+    if (kind && key) found[kind].add(key);
   }
-  // Each kind the screen handles comes from the database, so none of the lists names a refusal that isn't there.
-  assert.ok(found.times >= REFUSAL_KEYS.times.length, 'every taken or closed time is refused');
-  assert.ok(found.limit >= REFUSAL_KEYS.limit.length, 'every limit is refused');
-  assert.ok(found.info >= REFUSAL_KEYS.info.length, 'every closed trainer is refused');
+  // Every key the screen compares comes from the database, so none of the lists names a refusal that isn't there.
+  for (const kind of ['times', 'limit', 'info'] as const) {
+    for (const key of REFUSAL_KEYS[kind]) assert.ok(found[kind].has(key), `${kind}: ${key} is never raised`);
+  }
 });
 
 test('other failures are not booking refusals', () => {

@@ -8,12 +8,13 @@ import { useToast } from '@/components/toast';
 import { Button, Card, ErrorText, Text, TextField, TextLink } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
 import { t, type Key } from '@/i18n';
+import { firstOf, personOf } from '@/lib/book-times';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { findCode, formatCode, isCode, normalizeCode } from '@/lib/invite-code';
 import { askForPush } from '@/lib/push';
 import { callRpc } from '@/lib/rpc';
-import { trainerTitle, type Invite } from '@/lib/trainers';
+import { type Invite } from '@/lib/trainers';
 
 // The web can only read the clipboard where the browser offers it.
 const CAN_PASTE =
@@ -134,9 +135,9 @@ export function InviteCodeSheet({
   }, [visible, code]);
 
   function answered(joined: boolean) {
-    const first = invite ? invite.trainer_name?.split(' ')[0] || trainerTitle(invite) : null;
+    const first = invite ? firstOf(invite, '') : null;
     close();
-    if (joined && first) toast(t('client.trainers.code.connected', { name: first }));
+    if (joined && first != null) toast(t('client.trainers.code.connected', { person: personOf(first), name: first }));
     onJoined();
     if (joined) askForPush('joined');
   }

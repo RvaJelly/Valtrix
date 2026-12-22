@@ -11,20 +11,21 @@ import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/the
 import { collator, type TextTables } from '@/i18n/generated/core/index';
 import tables from '@/i18n/generated/data/text-tables.json';
 import { locale, searchMatches, t, type Key } from '@/i18n';
+import { personOf } from '@/lib/book-times';
 import { plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
 import { findMe } from '@/lib/location';
 import { useSettings } from '@/lib/settings';
 import {
   displayName,
-  distanceLabel,
+  distanceParts,
+  fullNameOf,
   listTrainersForMe,
   loadTrainers,
   sortTrainers,
   specialtyName,
   townKey,
   trainerDistances,
-  trainerTitle,
   trainerTowns,
   type ListedTrainer,
   type TrainerSort,
@@ -96,8 +97,9 @@ export default function Trainers() {
       setTrainers(all);
       if (linked) {
         setMine(new Set(linked.map((one) => one.trainer_id)));
-        const own = linked[0] ? trainerTitle(linked[0]) : null;
-        setOwnTrainer(own ? own.split(' ')[0] || own : null);
+        // Their first name for the sentence, or '' for a trainer with no name (the sentence words that itself).
+        const own = linked[0] ? linked[0].trainer_name || linked[0].business_name || '' : null;
+        setOwnTrainer(own == null ? null : own.split(' ')[0] || own);
       }
       setError(null);
     } catch (e) {
@@ -220,13 +222,13 @@ export default function Trainers() {
   for (let i = 0; i < shown.length; i += 2) rows.push(shown.slice(i, i + 2));
 
   // Someone with a trainer doesn't browse for another: a calm page says where to go instead.
-  if (ownTrainer) {
+  if (ownTrainer != null) {
     return (
       <ScrollView contentContainerStyle={styles.content}>
         <EmptyState
           icon="people-outline"
           title={t('client.trainers.list.hasTrainerTitle')}
-          message={t('client.trainers.list.hasTrainer', { name: ownTrainer })}
+          message={t('client.trainers.list.hasTrainer', { person: personOf(ownTrainer), name: ownTrainer })}
           action={
             <Button
               title={t('client.trainers.list.openSettings')}
@@ -393,20 +395,23 @@ function TrainerCard({ trainer, mine, distanceKm }: { trainer: ListedTrainer; mi
   const name = displayName(trainer);
   const verified = useIsVerified(trainer.id);
   // Where (how far, or the town) and how many years: either may be missing.
-  const place = distanceKm != null ? distanceLabel(distanceKm, settings.units) : (trainer.city ?? '');
+  const near = distanceKm != null ? distanceParts(distanceKm, settings.units) : null;
+  const place = trainer.city ?? '';
   const years = trainer.years_experience;
   const facts = {
-    where: place ? 'yes' : 'no',
+    where: near ? near.size : place ? 'town' : 'no',
+    distance: near?.distance ?? '',
     place,
     experience: years != null ? 'yes' : 'no',
     years: years ?? 0,
   } as const;
-  const hasFacts = !!place || years != null;
+  const hasFacts = !!near || !!place || years != null;
   return (
     <Card
       style={styles.card}
       accessibilityLabel={t('client.trainers.list.cardSpoken', {
-        name,
+        person: personOf(fullNameOf(trainer)),
+        name: fullNameOf(trainer),
         verified: verified ? 'yes' : 'no',
         status: mine ? 'mine' : !trainer.accepting_clients ? 'notTaking' : 'open',
         ...facts,

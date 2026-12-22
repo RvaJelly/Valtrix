@@ -7,7 +7,16 @@ import { t } from '@/i18n';
 import { Colors, fontOf, Spacing, themed } from '@/constants/theme';
 import { Ionicons } from '@/lib/ionicons';
 import { useSettings } from '@/lib/settings';
-import { displayName, distanceLabel, specialtyName, yearsLabel, type PublicTrainer } from '@/lib/trainers';
+import { personOf } from '@/lib/book-times';
+import {
+  displayName,
+  distanceLabel,
+  distanceParts,
+  fullNameOf,
+  specialtyName,
+  yearsLabel,
+  type PublicTrainer,
+} from '@/lib/trainers';
 
 // A trainer as a round photo with their name and main specialty. Opens their profile.
 export function TrainerCircle({
@@ -28,15 +37,28 @@ export function TrainerCircle({
   const { settings } = useSettings();
   const name = displayName(trainer);
   const hasDistance = distanceKm != null;
+  const near = hasDistance ? distanceParts(distanceKm, settings.units) : null;
   const extra = hasDistance
     ? { icon: 'location' as const, text: distanceLabel(distanceKm, settings.units) }
     : years != null
       ? { icon: 'ribbon' as const, text: yearsLabel(years) }
       : null;
+  // What screen readers say: the name and the same fact, as one sentence.
+  const full = fullNameOf(trainer);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={extra ? t('client.trainers.circle.spoken', { name, extra: extra.text }) : name}
+      accessibilityLabel={
+        extra
+          ? t('client.trainers.circle.spoken', {
+              person: personOf(full),
+              name: full,
+              extra: near ? near.size : 'years',
+              distance: near?.distance ?? '',
+              years: years ?? 0,
+            })
+          : name
+      }
       onPress={() =>
         router.push({
           pathname: '/trainers/[id]',

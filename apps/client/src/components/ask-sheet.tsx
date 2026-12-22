@@ -5,17 +5,21 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, ErrorText, Text, TextField } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
-import { t } from '@/i18n';
+import { formatPrefs, t } from '@/i18n';
 import { errorKey, plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
+import { personOf } from '@/lib/book-times';
 import { askForPush } from '@/lib/push';
 import { askTrainer, isPhoneNumber } from '@/lib/trainers';
 
 const NOTE_MAX = 300;
 const PHONE_MAX = 30;
-// The example in the empty number field: a South African mobile number, written as it is there, in every country
-// (lib/phone.ts has no example numbers by country).
-const EXAMPLE_NUMBER = '082 555 0303';
+// The example in the empty number field (lib/phone.ts has no example numbers by country): a South African mobile
+// number, written as it is there for someone whose format region is South Africa, else with its country code, which
+// isPhoneNumber reads the same in every region (a number from 0 is read as the format region's).
+function exampleNumber(): string {
+  return formatPrefs().region === 'ZA' ? '082 555 0303' : '+27 82 555 0303';
+}
 // ask_trainer's refusal when the trainer went out of reach (ghost mode, or no longer on Voltrix), by its key.
 const NOT_TAKING_KEY = 'errors.server.trainerIsntTakingRequests';
 
@@ -55,7 +59,7 @@ export function AskSheet({
     try {
       await askTrainer(trainerId, note.trim() || null, number || null);
       haptic.success();
-      toast(t('client.trainers.ask.sent', { name: first }));
+      toast(t('client.trainers.ask.sent', { person: personOf(first), name: first }));
       askForPush('asked');
       setNote('');
       setPhone('');
@@ -86,18 +90,18 @@ export function AskSheet({
         setError(null);
         setPhoneError(null);
       }}
-      title={t('client.trainers.ask.title', { name: first })}>
+      title={t('client.trainers.ask.title', { person: personOf(first), name: first })}>
       <View testID="ask-sheet" style={{ gap: Spacing.gutter }}>
         <View style={{ gap: Spacing.tight }}>
           <Text variant="callout" tone="secondary">
-            {t('client.trainers.ask.shares', { name: first })}
+            {t('client.trainers.ask.shares', { person: personOf(first), name: first })}
           </Text>
           <Text variant="footnote" tone="secondary">
-            {t('client.trainers.ask.sees', { name: first })}
+            {t('client.trainers.ask.sees', { person: personOf(first), name: first })}
           </Text>
         </View>
         <TextField
-          label={t('client.trainers.ask.noteLabel', { name: first })}
+          label={t('client.trainers.ask.noteLabel', { person: personOf(first), name: first })}
           optional
           value={note}
           onChangeText={(text) => setNote(text.slice(0, NOTE_MAX))}
@@ -115,7 +119,7 @@ export function AskSheet({
             setPhone(text.slice(0, PHONE_MAX));
             setPhoneError(null);
           }}
-          placeholder={EXAMPLE_NUMBER}
+          placeholder={exampleNumber()}
           keyboardType="phone-pad"
           autoComplete="tel"
           textContentType="telephoneNumber"

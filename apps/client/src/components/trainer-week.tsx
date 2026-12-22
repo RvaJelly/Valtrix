@@ -25,6 +25,7 @@ import {
   blockLength,
   blockLine,
   bookFrom,
+  daySpokenArgs,
   daySummary,
   daysSpan,
   emptyWords,
@@ -196,7 +197,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
               setRetrying(false);
             },
           }}>
-          {t('client.trainers.week.failed', { name: first })}
+          {t('client.trainers.week.failed', { person: first ? 'named' : 'unknown', name: first })}
         </Notice>
       </Section>
     );
@@ -266,7 +267,6 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
             const selected = key === day;
             const p = plans.find((x) => x.key === key);
             const quiet = !!p && !p.blocks.length;
-            const summary = p ? daySummary(p) || emptyWords(key, today, withHours) : '';
             return (
               <Pressable
                 key={key}
@@ -275,8 +275,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
                 accessibilityLabel={t('client.trainers.week.daySpoken', {
                   today: key === today ? 'yes' : 'no',
                   day: key,
-                  state: p ? 'loaded' : 'loading',
-                  summary,
+                  ...daySpokenArgs(key, p, today, withHours),
                 })}
                 testID={`week-day-${key}`}
                 onPress={() => {
@@ -363,7 +362,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
           <View style={{ gap: Spacing.one }}>
             {!withHours ? (
               <Text variant="footnote" tone="secondary">
-                {t('client.trainers.week.noHours', { name: first })}
+                {t('client.trainers.week.noHours', { person: first ? 'named' : 'unknown', name: first })}
               </Text>
             ) : null}
             {phoneClock ? (

@@ -236,6 +236,15 @@
   {
     "app": "client",
     "screen": "",
+    "key": "client.booking.waiting.asked",
+    "before": "waiting-sheet.tsx `Asked ${ago(new Date(r.created_at))}`, ago() giving “just now”, a relative time within the week or “on 12 Oct”",
+    "after": "{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}",
+    "why": "The same English as before: one message with the age as a select, “just now” as format.app.ago.justNow, {when, relative} within the week and the day after that (design-worldwide 4.3), as client.trainers.page.sent.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
     "key": "client.booking.waiting.closed",
     "before": "components/waiting-sheet.tsx:98-99 `The time passed before ${first} answered.` / `${first} couldn’t take this time.` + ' Pick another time that suits you.'",
     "after": "{state, select, expired {{person, select, unknown {The time passed before your trainer answered. Pick another time that suits you.} other {The time passed before {name} answered. Pick another time that suits you.}}} other {{person, select, unknown {Your trainer couldn’t take this time. Pick another time that suits you.} other {{name} couldn’t take this time. Pick another time that suits you.}}}}",
@@ -272,6 +281,69 @@
   {
     "app": "client",
     "screen": "",
+    "key": "client.trainers.ask.noteLabel",
+    "before": "ask-sheet.tsx `Note for ${first}`",
+    "after": "{person, select, unknown {Note for this trainer} other {Note for {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.ask.sees",
+    "before": "ask-sheet.tsx `${first} sees your name, photo and this note, … only if ${first} accepts.`",
+    "after": "{person, select, unknown {This trainer sees your name, photo and this note, and your number if you add it. Your email is shared only if they accept.} other {{name} sees your name, photo and this note, and your number if you add it. Your email is shared only if {name} accepts.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.ask.sent",
+    "before": "ask-sheet.tsx `Request sent to ${first}.`",
+    "after": "{person, select, unknown {Request sent to this trainer.} other {Request sent to {name}.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.ask.shares",
+    "before": "ask-sheet.tsx `If ${first} accepts, ${first} can see …`",
+    "after": "{person, select, unknown {If this trainer accepts, they can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.} other {If {name} accepts, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.ask.title",
+    "before": "ask-sheet.tsx `Ask ${first} to train you`",
+    "after": "{person, select, unknown {Ask this trainer to train you} other {Ask {name} to train you}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.circle.spoken",
+    "before": "trainer-circle.tsx `${name}, ${distanceLabel(km) or yearsLabel(years)}`",
+    "after": "{person, select, unknown {Trainer} other {{name}}}, {extra, select, under {Under {distance} away} over {{distance} away} other {{years, plural, one {# year} other {# years}}}}",
+    "why": "The same English as before: one message with its parts as arguments, where the base passed in the words of another message (design-worldwide 1.9). The distance or the years are worded inside this message; a trainer with no name is called Trainer, as under the photo.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.code.connected",
+    "before": "invite-code-sheet.tsx `You’re connected with ${first}` (first fell back to “Your trainer”)",
+    "after": "{person, select, unknown {You’re connected with your trainer} other {You’re connected with {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
     "key": "client.trainers.code.noMatch",
     "before": "components/invite-code-sheet.tsx:21 'That code didn’t work. Check it in your trainer’s message. Codes work once and last 30 days.'",
     "after": "That code didn’t work. Check it in your trainer’s message. Codes work once and last {days, plural, one {# day} other {# days}}.",
@@ -299,10 +371,55 @@
   {
     "app": "client",
     "screen": "",
+    "key": "client.trainers.invite.codeGoneBody",
+    "before": "invite-card.tsx `… Ask ${firstName} for a new one.`",
+    "after": "{person, select, unknown {Someone may have used it, or it expired. Ask the trainer for a new one.} other {Someone may have used it, or it expired. Ask {name} for a new one.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.invite.declineBody",
+    "before": "invite-card.tsx `${firstName} won’t be linked to you …`",
+    "after": "{person, select, unknown {This trainer won’t be linked to you and won’t see anything of yours. They can send you an invite again later.} other {{name} won’t be linked to you and won’t see anything of yours. They can send you an invite again later.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.invite.declineTitle",
+    "before": "invite-card.tsx `Decline ${firstName}?`",
+    "after": "{person, select, unknown {Decline this trainer?} other {Decline {name}?}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.invite.goneTitle",
+    "before": "invite-card.tsx `${firstName}’s invite is no longer available`",
+    "after": "{person, select, unknown {This trainer’s invite is no longer available} other {{name}’s invite is no longer available}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.invite.shares",
+    "before": "invite-card.tsx `If you accept, ${firstName} can see …` (firstName fell back to “Your trainer”)",
+    "after": "{person, select, unknown {If you accept, this trainer can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.} other {If you accept, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
     "key": "client.trainers.invite.spoken",
     "before": "components/invite-card.tsx:55-57 `${name}${business ? ` (${business})` : ''} wants to be your trainer${...invited as...}`",
-    "after": "{business, select, yes {{name} ({businessName}) wants to be your trainer} other {{name} wants to be your trainer}}{invited, select, yes {, invited as {invitedAs}} other {}}",
-    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "after": "{person, select, unknown {A trainer wants to be your trainer} other {{business, select, yes {{name} ({businessName}) wants to be your trainer} other {{name} wants to be your trainer}}}}{invited, select, yes {, invited as {invitedAs}} other {}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. A trainer with no name and no business name: “A trainer wants to be your trainer” (the base said “Your trainer wants to be your trainer”).",
     "kind": "assembled"
   },
   {
@@ -317,10 +434,19 @@
   {
     "app": "client",
     "screen": "",
+    "key": "client.trainers.list.cardFacts",
+    "before": "trainers/index.tsx {place} = distanceLabel(km) or the town, then the years",
+    "after": "{where, select, under {Under {distance} away{experience, select, yes { · {years, plural, one {# year} other {# years}}} other {}}} over {{distance} away{experience, select, yes { · {years, plural, one {# year} other {# years}}} other {}}} town {{place}{experience, select, yes { · {years, plural, one {# year} other {# years}}} other {}}} other {{experience, select, yes {{years, plural, one {# year} other {# years}}} other {}}}}",
+    "why": "The same English as before: one message with its parts as arguments, where the base passed in the words of another message (design-worldwide 1.9). The distance is {where} under or over and the distance with its unit, so “Under … away” is worded inside this message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
     "key": "client.trainers.list.cardSpoken",
     "before": "trainers/index.tsx:336-345 [name, 'verified trainer', 'your trainer', 'not taking new clients', ...facts].filter(Boolean).join(', ')",
-    "after": "{name}{verified, select, yes {, verified trainer} other {}}{status, select, mine {, your trainer} notTaking {, not taking new clients} other {}}{where, select, yes {, {place}} other {}}{experience, select, yes {, {years, plural, one {# year} other {# years}}} other {}}",
-    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "after": "{person, select, unknown {Trainer} other {{name}}}{verified, select, yes {, verified trainer} other {}}{status, select, mine {, your trainer} notTaking {, not taking new clients} other {}}{where, select, under {, Under {distance} away} over {, {distance} away} town {, {place}} other {}}{experience, select, yes {, {years, plural, one {# year} other {# years}}} other {}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The distance is its parts ({where} under or over and the distance with its unit), worded inside this message; a trainer with no name is called Trainer, as on the card, inside the message (the base passed the stand-in word in).",
     "kind": "assembled"
   },
   {
@@ -335,6 +461,15 @@
   {
     "app": "client",
     "screen": "",
+    "key": "client.trainers.list.hasTrainer",
+    "before": "trainers/index.tsx `You train with ${own}. To find someone new, leave ${own} in Settings first.` (own fell back to “Your”, the first word of “Your trainer”)",
+    "after": "{person, select, unknown {You train with your trainer. To find someone new, leave your trainer in Settings first.} other {You train with {name}. To find someone new, leave {name} in Settings first.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
     "key": "client.trainers.list.sortSpoken",
     "before": "trainers/index.tsx:227 `Sort: ${sortLabel}`",
     "after": "{sort, select, nearest {Sort: Nearest to me} experience {Sort: Most experience} other {Sort: A to Z}}",
@@ -344,19 +479,73 @@
   {
     "app": "client",
     "screen": "",
+    "key": "client.trainers.page.about",
+    "before": "trainers/[id].tsx `About ${firstName}`",
+    "after": "{person, select, unknown {About this trainer} other {About {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
     "key": "client.trainers.page.addsYou",
     "before": "trainers/[id].tsx:348-349 `{firstName} adds you in Voltrix Coach with your email{email ? `, ${email}` : ''}. Their invite then shows up here for you to accept.` (JSX)",
-    "after": "{known, select, yes {{name} adds you in Voltrix Coach with your email, {email}. Their invite then shows up here for you to accept.} other {{name} adds you in Voltrix Coach with your email. Their invite then shows up here for you to accept.}}",
-    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The email is an ltr argument.",
+    "after": "{person, select, unknown {{known, select, yes {This trainer adds you in Voltrix Coach with your email, {email}. Their invite then shows up here for you to accept.} other {This trainer adds you in Voltrix Coach with your email. Their invite then shows up here for you to accept.}}} other {{known, select, yes {{name} adds you in Voltrix Coach with your email, {email}. Their invite then shows up here for you to accept.} other {{name} adds you in Voltrix Coach with your email. Their invite then shows up here for you to accept.}}}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The email is an ltr argument. A trainer with no name and no business name is “this trainer” inside the sentence (the base put the stand-in “Trainer” into it).",
     "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.answeredAlready",
+    "before": "trainers/[id].tsx `${first} has answered already.`",
+    "after": "{person, select, unknown {This trainer has answered already.} other {{name} has answered already.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.ask",
+    "before": "trainers/[id].tsx `Ask to train with ${firstName}` (firstName fell back to displayName()’s “Trainer”, or was empty for an empty full_name)",
+    "after": "{person, select, unknown {Ask to train with this trainer} other {Ask to train with {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.askFailed",
+    "before": "trainers/[id].tsx `Couldn’t check whether you can ask ${first}. …`",
+    "after": "{person, select, unknown {Couldn’t check whether you can ask this trainer. Check your connection.} other {Couldn’t check whether you can ask {name}. Check your connection.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.declined",
+    "before": "trainers/[id].tsx `${first} can’t take you on right now. …`",
+    "after": "{person, select, unknown {{again, select, yes {This trainer can’t take you on right now. You can ask again from {day, date, dayMonth}.} other {This trainer can’t take you on right now.}}} other {{again, select, yes {{name} can’t take you on right now. You can ask again from {day, date, dayMonth}.} other {{name} can’t take you on right now.}}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.emailCopied",
+    "before": "trainers/[id].tsx `Email copied. Send it to ${firstName}.`",
+    "after": "{person, select, unknown {Email copied. Send it to this trainer.} other {Email copied. Send it to {name}.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
   },
   {
     "app": "client",
     "screen": "",
     "key": "client.trainers.page.facts",
     "before": "trainers/[id].tsx:240-244 [city, `${yearsLabel(years)} experience`, distanceLabel(km)].filter(Boolean).join(' · ')",
-    "after": "{town, select, yes {{city}{experience, select, yes { · {years, plural, one {# year experience} other {# years experience}}} other {}}{near, select, yes { · {distance}} other {}}} other {{experience, select, yes {{years, plural, one {# year experience} other {# years experience}}{near, select, yes { · {distance}} other {}}} other {{near, select, yes {{distance}} other {}}}}}}",
-    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The years are a plural.",
+    "after": "{town, select, yes {{city}{experience, select, yes { · {years, plural, one {# year experience} other {# years experience}}} other {}}{near, select, under { · Under {distance} away} over { · {distance} away} other {}}} other {{experience, select, yes {{years, plural, one {# year experience} other {# years experience}}{near, select, under { · Under {distance} away} over { · {distance} away} other {}}} other {{near, select, under {Under {distance} away} over {{distance} away} other {}}}}}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The years are a plural. The distance is its parts ({near} under or over and the distance with its unit), so “Under … away” is worded inside this message, not passed in as the words of client.trainers.distance.",
     "kind": "assembled"
   },
   {
@@ -371,15 +560,6 @@
   {
     "app": "client",
     "screen": "",
-    "key": "client.trainers.page.sent",
-    "before": "trainers/[id].tsx:490 `Request sent {ago(new Date(request.created_at))}` (JSX), ago() giving “just now”, a relative time within the week (“5 min ago”, “yesterday”) or “on 12 Oct”",
-    "after": "{age, select, now {Request sent {@format.app.ago.justNow}} recent {Request sent {when, relative}} other {Request sent on {when, date, dayMonthShort}}}",
-    "why": "The same English as before: one message with the age as a select, “just now” as the format catalogue’s format.app.ago.justNow, {when, relative} within the week and the day after that (design-worldwide 4.3), as the coach’s requests word it.",
-    "kind": "assembled"
-  },
-  {
-    "app": "client",
-    "screen": "",
     "key": "client.trainers.page.limit",
     "before": "trainers/[id].tsx:535 'You’ve sent 3 requests today. Try again tomorrow.'",
     "after": "You’ve sent {count, plural, one {# request} other {# requests}} today. Try again tomorrow.",
@@ -389,11 +569,155 @@
   {
     "app": "client",
     "screen": "",
+    "key": "client.trainers.page.more",
+    "before": "trainers/[id].tsx `More for ${name}` (name = displayName(): “Trainer” with no name)",
+    "after": "{person, select, unknown {More for this trainer} other {More for {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.notTaking",
+    "before": "trainers/[id].tsx `${first} isn’t taking new clients right now.`",
+    "after": "{person, select, unknown {This trainer isn’t taking new clients right now.} other {{name} isn’t taking new clients right now.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.seesIt",
+    "before": "trainers/[id].tsx `${first} sees it in Voltrix Coach.`",
+    "after": "{person, select, unknown {This trainer sees it in Voltrix Coach.} other {{name} sees it in Voltrix Coach.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.sendEmail",
+    "before": "trainers/[id].tsx `Send ${firstName} your email: ${email}`",
+    "after": "{person, select, unknown {Send this trainer your email: {email}} other {Send {name} your email: {email}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.sent",
+    "before": "trainers/[id].tsx:490 `Request sent {ago(new Date(request.created_at))}` (JSX), ago() giving “just now”, a relative time within the week (“5 min ago”, “yesterday”) or “on 12 Oct”",
+    "after": "{age, select, now {Request sent {@format.app.ago.justNow}} recent {Request sent {when, relative}} other {Request sent on {when, date, dayMonthShort}}}",
+    "why": "The same English as before: one message with the age as a select, “just now” as the format catalogue’s format.app.ago.justNow, {when, relative} within the week and the day after that (design-worldwide 4.3), as the coach’s requests word it.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.shareEmail",
+    "before": "trainers/[id].tsx `Hi ${firstName}, I’d like to train with you. …`",
+    "after": "{person, select, unknown {Hi, I’d like to train with you. Please add me in Voltrix Coach with {email}.} other {Hi {name}, I’d like to train with you. Please add me in Voltrix Coach with {email}.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.unconfirmed",
+    "before": "trainers/[id].tsx `Confirm your email, then you can ask ${first} to train you.`",
+    "after": "{person, select, unknown {Confirm your email, then you can ask this trainer to train you.} other {Confirm your email, then you can ask {name} to train you.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.waiting",
+    "before": "trainers/[id].tsx `You’ve asked ${other}. Withdraw that request to ask ${first}.`",
+    "after": "{person, select, unknown {{other, select, unknown {You’ve asked another trainer. Withdraw that request to ask this one.} other {You’ve asked {otherName}. Withdraw that request to ask this trainer.}}} other {{other, select, unknown {You’ve asked another trainer. Withdraw that request to ask {name}.} other {You’ve asked {otherName}. Withdraw that request to ask {name}.}}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.page.withdrawBody",
+    "before": "trainers/[id].tsx `${first} won’t see it any more. …`",
+    "after": "{person, select, unknown {This trainer won’t see it any more. You can ask again later.} other {{name} won’t see it any more. You can ask again later.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put a stand-in word into the sentence (“Trainer” or “Your trainer”); the new unknown branch says “this trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
     "key": "client.trainers.settings.archived",
     "before": "settings/trainer/[id].tsx:128-130 `{first} archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.` (JSX)",
-    "after": "{name} archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.",
-    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "after": "{person, select, unknown {Your trainer archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.} other {{name} archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. A trainer with no name and no business name is “your trainer” inside the sentence (the base put the stand-in “Your trainer” into it).",
     "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.settings.joinAgain",
+    "before": "settings/trainer/[id].tsx `You can join again if ${first} sends you a new invite.`",
+    "after": "{person, select, unknown {You can join again if your trainer sends you a new invite.} other {You can join again if {name} sends you a new invite.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.settings.leave",
+    "before": "settings/trainer/[id].tsx `Leave ${first}`",
+    "after": "{person, select, unknown {Leave your trainer} other {Leave {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.settings.leaveBody",
+    "before": "settings/trainer/[id].tsx `${first} will no longer see … ${first} keeps their own notes. …`",
+    "after": "{person, select, unknown {Your trainer will no longer see your food diary, workouts, progress (weight, measurements and photos), check-ins, habits, health form, chat or calls, and you won’t see the plans and sessions they set for you. They keep their own notes. You can join again if they send you a new invite.} other {{name} will no longer see your food diary, workouts, progress (weight, measurements and photos), check-ins, habits, health form, chat or calls, and you won’t see the plans and sessions they set for you. {name} keeps their own notes. You can join again if they send you a new invite.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.settings.leaveSpoken",
+    "before": "settings/trainer/[id].tsx `Leave ${name}`",
+    "after": "{person, select, unknown {Leave your trainer} other {Leave {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.settings.leaveTitle",
+    "before": "settings/trainer/[id].tsx `Leave ${name}?`",
+    "after": "{person, select, unknown {Leave your trainer?} other {Leave {name}?}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.settings.message",
+    "before": "settings/trainer/[id].tsx `Message ${first}`",
+    "after": "{person, select, unknown {Message your trainer} other {Message {name}}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.settings.seesTitle",
+    "before": "settings/trainer/[id].tsx `${first} sees` (first fell back to “Your trainer”)",
+    "after": "{person, select, unknown {Your trainer sees} other {{name} sees}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
   },
   {
     "app": "client",
@@ -407,10 +731,37 @@
   {
     "app": "client",
     "screen": "",
+    "key": "client.trainers.week.daySpoken",
+    "before": "trainer-week.tsx `${today}${weekday} ${dayMonth}, ${daySummary(p) || emptyWords(...)}`",
+    "after": "{today, select, yes {Today, } other {}}{day, date, weekday} {day, date, dayMonth}, {state, select, loading {loading} both {{free} free · {booked} booked} free {{free} free} full {Fully booked} booked {{booked} booked} today {{hours, select, yes {Nothing more today.} other {Nothing booked for the rest of today.}}} other {{hours, select, yes {No working hours on {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}}.} other {Nothing booked on {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}}.}}}}",
+    "why": "The same English as before: one message with its parts as arguments, where the base passed in the words of another message (design-worldwide 1.9). The day's free and booked time, or why it is empty, are worded inside this message.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.week.failed",
+    "before": "trainer-week.tsx `Couldn’t load ${first}’s week.`",
+    "after": "{person, select, unknown {Couldn’t load your trainer’s week.} other {Couldn’t load {name}’s week.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.trainers.week.noHours",
+    "before": "trainer-week.tsx `${first} hasn’t added working hours, so only booked times show.`",
+    "after": "{person, select, unknown {Your trainer hasn’t added working hours, so only booked times show.} other {{name} hasn’t added working hours, so only booked times show.}}",
+    "why": "With a name, the same English as before. Without one (a trainer with neither their own name nor a business name), the base put the stand-in “Your trainer” into the sentence whatever its place; the new unknown branch says “your trainer” where English puts it, capitalised only at a sentence's start (review of K3, design-worldwide 1.9, 7.8).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
     "key": "client.trainers.week.zoneNote",
     "before": "lib/trainer-week.ts:367-369 `Times are in your time zone. ${first} trains in ${city} time.` / `..., ${amount} ${diffs[0] > 0 ? 'ahead of' : 'behind'} you.`",
-    "after": "{shape, select, changes {Times are in your time zone. {name} trains in {city} time.} ahead {Times are in your time zone. {name} trains in {city} time, {amount} ahead of you.} other {Times are in your time zone. {name} trains in {city} time, {amount} behind you.}}",
-    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
+    "after": "{person, select, unknown {{shape, select, changes {Times are in your time zone. Your trainer trains in {city} time.} ahead {Times are in your time zone. Your trainer trains in {city} time, {amount} ahead of you.} other {Times are in your time zone. Your trainer trains in {city} time, {amount} behind you.}}} other {{shape, select, changes {Times are in your time zone. {name} trains in {city} time.} ahead {Times are in your time zone. {name} trains in {city} time, {amount} ahead of you.} other {Times are in your time zone. {name} trains in {city} time, {amount} behind you.}}}}",
+    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. A trainer with no name and no business name is “your trainer” inside the sentence (the base put the stand-in into it).",
     "kind": "assembled"
   },
   {

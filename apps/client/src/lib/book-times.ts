@@ -5,7 +5,7 @@
 
 import { t, type Key } from '@/i18n/runtime';
 import { errorKey } from '@/lib/errors';
-import { unitText } from '@/lib/format';
+import { dayOffset, unitText } from '@/lib/format';
 
 // A trainer's 'HH:MM' as a time on the phone's clock (1 January 2000, a day with no change of clocks), for a
 // message's {time, time, short}: '07:00', or '7:00 am' on a 12-hour clock. The time chips' keys and test ids keep
@@ -116,6 +116,13 @@ export function answerLine(
 // Whether a time is this year: a message then leaves the year out of its date.
 export function yearOf(at: Date, now: Date = new Date()): 'this' | 'another' {
   return at.getFullYear() === now.getFullYear() ? 'this' : 'another';
+}
+
+// How long ago a request went, for “Request sent …” and “Asked …”: now (under a minute), recent (within the week, a
+// relative time) or older (the day), as ago() words it.
+export function askedAge(at: Date, now = new Date()): 'now' | 'recent' | 'older' {
+  if (!((now.getTime() - at.getTime()) / 60_000 >= 1)) return 'now';
+  return dayOffset(at, now) <= -7 ? 'older' : 'recent';
 }
 
 // How a sentence names a trainer: by their first name, or as "your trainer" when they have none ('').

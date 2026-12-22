@@ -22,6 +22,7 @@ import { t } from '@/i18n';
 import { loadBookingInfo, loadMyPacks, type MyPack } from '@/lib/booking';
 import { useChat } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
+import { firstOf, personOf } from '@/lib/book-times';
 import { plainError } from '@/lib/errors';
 import { refreshReminders } from '@/lib/reminders';
 import { leaveTrainer, trainerTitle, type Trainer } from '@/lib/trainers';
@@ -81,14 +82,19 @@ export default function TrainerSettings() {
     );
   }
 
+  // Standing alone (the page's title, the chat's), "Your trainer" for a trainer with no name. In sentences their
+  // name in full or first name, or '' with person unknown: the sentence then says "your trainer" itself.
   const name = trainerTitle(trainer);
-  const first = trainer.trainer_name?.split(' ')[0] || name;
+  const full = trainer.trainer_name || trainer.business_name || '';
+  const first = firstOf(trainer, '');
+  const named = { person: personOf(first), name: first };
+  const namedFull = { person: personOf(full), name: full };
   const archived = trainer.client_status === 'archived';
 
   async function leave(linked: Trainer) {
     const sure = await confirm(
-      t('client.trainers.settings.leaveTitle', { name }),
-      t('client.trainers.settings.leaveBody', { name: first }),
+      t('client.trainers.settings.leaveTitle', namedFull),
+      t('client.trainers.settings.leaveBody', named),
       t('client.trainers.settings.leaveConfirm'),
     );
     if (!sure) return;
@@ -129,9 +135,9 @@ export default function TrainerSettings() {
       </View>
 
       {archived ? (
-        <Notice>{t('client.trainers.settings.archived', { name: first })}</Notice>
+        <Notice>{t('client.trainers.settings.archived', named)}</Notice>
       ) : (
-        <Section title={t('client.trainers.settings.seesTitle', { name: first })}>
+        <Section title={t('client.trainers.settings.seesTitle', named)}>
           <Text variant="callout" tone="secondary">
             {t('client.trainers.settings.sees')}
           </Text>
@@ -147,7 +153,7 @@ export default function TrainerSettings() {
         />
         {!archived ? (
           <ListRow
-            title={t('client.trainers.settings.message', { name: first })}
+            title={t('client.trainers.settings.message', named)}
             titleLines={0}
             leading={<IconTile icon="chatbubble-outline" />}
             onPress={() =>
@@ -196,19 +202,19 @@ export default function TrainerSettings() {
         <ErrorText>{error}</ErrorText>
         <Group>
           <ListRow
-            title={leaving ? t('client.trainers.settings.leaving') : t('client.trainers.settings.leave', { name: first })}
+            title={leaving ? t('client.trainers.settings.leaving') : t('client.trainers.settings.leave', named)}
             titleLines={0}
             titleTone="danger"
             leading={<IconTile icon="exit-outline" color={Colors.danger} />}
             chevron={false}
-            accessibilityLabel={t('client.trainers.settings.leaveSpoken', { name })}
+            accessibilityLabel={t('client.trainers.settings.leaveSpoken', namedFull)}
             onPress={leaving ? undefined : () => leave(trainer)}
             testID="trainer-leave"
             last
           />
         </Group>
         <Text variant="footnote" tone="secondary">
-          {t('client.trainers.settings.joinAgain', { name: first })}
+          {t('client.trainers.settings.joinAgain', named)}
         </Text>
       </View>
     </SettingsPage>

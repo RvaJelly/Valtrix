@@ -57,33 +57,33 @@
     "fit": "row"
   },
   "week.zoneNote": {
-    "text": "{shape, select, changes {Times are in your time zone. {name} trains in {city} time.} ahead {Times are in your time zone. {name} trains in {city} time, {amount} ahead of you.} other {Times are in your time zone. {name} trains in {city} time, {amount} behind you.}}",
-    "note": "Under a trainer's week when the trainer's clock differs from the phone's: the times shown are on the phone's clock. {name} is the trainer's name, {city} the place their time zone is named after (“London”), {amount} how far apart the clocks are (“1 hour”, “2 hours, 30 minutes”). {shape} is ahead or behind (the trainer's clock against the person's), or changes when the difference changes within the next four weeks (a change of clocks on one side only), and then no amount is given.",
-    "args": {"shape": {"code": ["changes", "ahead", "behind"]}, "name": "name", "city": "text", "amount": "text"},
+    "text": "{person, select, unknown {{shape, select, changes {Times are in your time zone. Your trainer trains in {city} time.} ahead {Times are in your time zone. Your trainer trains in {city} time, {amount} ahead of you.} other {Times are in your time zone. Your trainer trains in {city} time, {amount} behind you.}}} other {{shape, select, changes {Times are in your time zone. {name} trains in {city} time.} ahead {Times are in your time zone. {name} trains in {city} time, {amount} ahead of you.} other {Times are in your time zone. {name} trains in {city} time, {amount} behind you.}}}}",
+    "note": "Under a trainer's week when the trainer's clock differs from the phone's: the times shown are on the phone's clock. {name} is the trainer's name, {city} the place their time zone is named after (“London”), {amount} how far apart the clocks are (“1 hour”, “2 hours, 30 minutes”). {shape} is ahead or behind (the trainer's clock against the person's), or changes when the difference changes within the next four weeks (a change of clocks on one side only), and then no amount is given. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "shape": {"code": ["changes", "ahead", "behind"]}, "name": "name", "city": "text", "amount": "text"},
     "fit": "body"
   },
   "ask.title": {
-    "text": "Ask {name} to train you",
-    "note": "Title of the sheet that asks a trainer to train the person, opened from the trainer's profile. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Ask this trainer to train you} other {Ask {name} to train you}}",
+    "note": "Title of the sheet that asks a trainer to train the person, opened from the trainer's profile. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "header"
   },
   "ask.shares": {
-    "text": "If {name} accepts, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.",
-    "note": "On the sheet that asks a trainer to train the person: what the trainer will see if they say yes. Pressing Send request under these words is the person's agreement, so keep every item. {name} is the trainer's first name. Settings is the Settings screen.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {If this trainer accepts, they can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.} other {If {name} accepts, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.}}",
+    "note": "On the sheet that asks a trainer to train the person: what the trainer will see if they say yes. Pressing Send request under these words is the person's agreement, so keep every item. {name} is the trainer's first name. Settings is the Settings screen. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "long"
   },
   "ask.sees": {
-    "text": "{name} sees your name, photo and this note, and your number if you add it. Your email is shared only if {name} accepts.",
-    "note": "On the sheet that asks a trainer to train the person, under what the trainer will see if they say yes: what the trainer sees with the request now. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {This trainer sees your name, photo and this note, and your number if you add it. Your email is shared only if they accept.} other {{name} sees your name, photo and this note, and your number if you add it. Your email is shared only if {name} accepts.}}",
+    "note": "On the sheet that asks a trainer to train the person, under what the trainer will see if they say yes: what the trainer sees with the request now. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "ask.noteLabel": {
-    "text": "Note for {name}",
-    "note": "Label of the optional note field on the sheet that asks a trainer to train the person. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Note for this trainer} other {Note for {name}}}",
+    "note": "Label of the optional note field on the sheet that asks a trainer to train the person. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "row"
   },
   "ask.notePlaceholder": {
@@ -107,9 +107,9 @@
     "fit": "button"
   },
   "ask.sent": {
-    "text": "Request sent to {name}.",
-    "note": "Message that pops up for a moment once the request to a trainer is sent. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Request sent to this trainer.} other {Request sent to {name}.}}",
+    "note": "Message that pops up for a moment once the request to a trainer is sent. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "ask.failed": {
@@ -123,9 +123,9 @@
     "fit": "row"
   },
   "invite.spoken": {
-    "text": "{business, select, yes {{name} ({businessName}) wants to be your trainer} other {{name} wants to be your trainer}}{invited, select, yes {, invited as {invitedAs}} other {}}",
-    "note": "What screen readers say for the top of an invite card: the trainer's name ({name}), their business ({businessName}, when {business} is yes), and, for an invite code, the first name the trainer gave the person they invited ({invitedAs}, when {invited} is yes).",
-    "args": {"name": "name", "business": {"code": ["yes", "no"]}, "businessName": "text", "invited": {"code": ["yes", "no"]}, "invitedAs": "name"},
+    "text": "{person, select, unknown {A trainer wants to be your trainer} other {{business, select, yes {{name} ({businessName}) wants to be your trainer} other {{name} wants to be your trainer}}}}{invited, select, yes {, invited as {invitedAs}} other {}}",
+    "note": "What screen readers say for the top of an invite card: the trainer's name ({name}), their business ({businessName}, when {business} is yes), and, for an invite code, the first name the trainer gave the person they invited ({invitedAs}, when {invited} is yes). {person} is unknown for a trainer who gave neither their own name nor a business name.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name", "business": {"code": ["yes", "no"]}, "businessName": "text", "invited": {"code": ["yes", "no"]}, "invitedAs": "name"},
     "fit": "body"
   },
   "invite.invitedAs": {
@@ -135,9 +135,9 @@
     "fit": "row"
   },
   "invite.shares": {
-    "text": "If you accept, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.",
-    "note": "On the card of a trainer's invite: everything the trainer will see if the person accepts. Pressing Accept under these words is the person's agreement, so keep every item. {name} is the trainer's first name. Settings is the Settings screen.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {If you accept, this trainer can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.} other {If you accept, {name} can see your food diary, workouts, progress (weight, measurements and photos), check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with them and your chats. You can message and call each other. You can leave any time in Settings.}}",
+    "note": "On the card of a trainer's invite: everything the trainer will see if the person accepts. Pressing Accept under these words is the person's agreement, so keep every item. {name} is the trainer's first name. Settings is the Settings screen. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "long"
   },
   "invite.accept": {
@@ -156,15 +156,15 @@
     "fit": "button"
   },
   "invite.declineTitle": {
-    "text": "Decline {name}?",
-    "note": "Title of the question asked before declining a trainer's invite. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Decline this trainer?} other {Decline {name}?}}",
+    "note": "Title of the question asked before declining a trainer's invite. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "header"
   },
   "invite.declineBody": {
-    "text": "{name} won’t be linked to you and won’t see anything of yours. They can send you an invite again later.",
-    "note": "Text of the question asked before declining a trainer's invite. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {This trainer won’t be linked to you and won’t see anything of yours. They can send you an invite again later.} other {{name} won’t be linked to you and won’t see anything of yours. They can send you an invite again later.}}",
+    "note": "Text of the question asked before declining a trainer's invite. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "invite.declineFailed": {
@@ -178,9 +178,9 @@
     "fit": "body"
   },
   "invite.goneTitle": {
-    "text": "{name}’s invite is no longer available",
-    "note": "Title of a message shown when the person answers an invite that was withdrawn or answered on another phone meanwhile. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {This trainer’s invite is no longer available} other {{name}’s invite is no longer available}}",
+    "note": "Title of a message shown when the person answers an invite that was withdrawn or answered on another phone meanwhile. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "header"
   },
   "invite.goneBody": {
@@ -194,9 +194,9 @@
     "fit": "header"
   },
   "invite.codeGoneBody": {
-    "text": "Someone may have used it, or it expired. Ask {name} for a new one.",
-    "note": "Text of the message shown when an invite code no longer works. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Someone may have used it, or it expired. Ask the trainer for a new one.} other {Someone may have used it, or it expired. Ask {name} for a new one.}}",
+    "note": "Text of the message shown when an invite code no longer works. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "code.title": {
@@ -255,9 +255,9 @@
     "fit": "body"
   },
   "code.connected": {
-    "text": "You’re connected with {name}",
-    "note": "Message that pops up for a moment once the person accepted a trainer's invite from a code. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {You’re connected with your trainer} other {You’re connected with {name}}}",
+    "note": "Message that pops up for a moment once the person accepted a trainer's invite from a code. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "tryAgain": {
@@ -271,9 +271,9 @@
     "fit": "header"
   },
   "week.failed": {
-    "text": "Couldn’t load {name}’s week.",
-    "note": "Shown in the Their week section of a trainer's profile when the week couldn't be loaded. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Couldn’t load your trainer’s week.} other {Couldn’t load {name}’s week.}}",
+    "note": "Shown in the Their week section of a trainer's profile when the week couldn't be loaded. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "week.pageFailed": {
@@ -297,9 +297,9 @@
     "fit": "button"
   },
   "week.daySpoken": {
-    "text": "{today, select, yes {Today, } other {}}{day, date, weekday} {day, date, dayMonth}, {state, select, loading {loading} other {{summary}}}",
-    "note": "What screen readers say for a day in the strip of days in Their week: “Today” first when it is today ({today} is yes), the day, then how much time is free and booked ({summary}, such as “3 h free · 1 h booked” or “No working hours on Sunday.”), or that it is still loading ({state} is loading).",
-    "args": {"today": {"code": ["yes", "no"]}, "state": {"code": ["loading", "loaded"]}, "summary": "text"},
+    "text": "{today, select, yes {Today, } other {}}{day, date, weekday} {day, date, dayMonth}, {state, select, loading {loading} both {{free} free · {booked} booked} free {{free} free} full {Fully booked} booked {{booked} booked} today {{hours, select, yes {Nothing more today.} other {Nothing booked for the rest of today.}}} other {{hours, select, yes {No working hours on {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}}.} other {Nothing booked on {weekday, select, mon {Monday} tue {Tuesday} wed {Wednesday} thu {Thursday} fri {Friday} sat {Saturday} other {Sunday}}.}}}}",
+    "note": "What screen readers say for a day in the strip of days in Their week: “Today” first when it is today ({today} is yes), the day, then the day as client.trainers.week.summary, client.trainers.week.emptyToday and client.trainers.week.emptyDay word it. {state} is loading (the day is still loading), both, free, full or booked (how much time is free and booked: {free} and {booked}, such as “3 h” or “1 h 30 min”), today (nothing more today) or empty (nothing on the day, whose weekday is {weekday}); {hours} is yes when the trainer set working hours.",
+    "args": {"today": {"code": ["yes", "no"]}, "state": {"code": ["loading", "both", "free", "full", "booked", "today", "empty"]}, "free": "text", "booked": "text", "hours": {"code": ["yes", "no"]}, "weekday": {"code": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}},
     "fit": "row"
   },
   "week.free": {
@@ -323,9 +323,9 @@
     "fit": "row"
   },
   "week.noHours": {
-    "text": "{name} hasn’t added working hours, so only booked times show.",
-    "note": "Under Their week when the trainer set no working hours: the week shows only their booked times. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Your trainer hasn’t added working hours, so only booked times show.} other {{name} hasn’t added working hours, so only booked times show.}}",
+    "note": "Under Their week when the trainer set no working hours: the week shows only their booked times. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "settings.failed": {
@@ -350,15 +350,15 @@
     "fit": "chip"
   },
   "settings.archived": {
-    "text": "{name} archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.",
-    "note": "On a trainer's page in Settings when the trainer archived the person. {name} is the trainer's first name. Leave is the button at the bottom of the page.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Your trainer archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.} other {{name} archived you for now, so they don’t see your food diary, workouts, progress, check-ins, habits, health form or chat. They will again if they make you active. Leave if you don’t want that.}}",
+    "note": "On a trainer's page in Settings when the trainer archived the person. {name} is the trainer's first name. Leave is the button at the bottom of the page. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "settings.seesTitle": {
-    "text": "{name} sees",
-    "note": "Heading on a trainer's page in Settings, over the list of what the trainer can see. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Your trainer sees} other {{name} sees}}",
+    "note": "Heading on a trainer's page in Settings, over the list of what the trainer can see. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "header"
   },
   "settings.sees": {
@@ -372,9 +372,9 @@
     "fit": "row"
   },
   "settings.message": {
-    "text": "Message {name}",
-    "note": "A row on a trainer's page in Settings: opens the chat with the trainer. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Message your trainer} other {Message {name}}}",
+    "note": "A row on a trainer's page in Settings: opens the chat with the trainer. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "row"
   },
   "settings.book": {
@@ -398,15 +398,15 @@
     "fit": "row"
   },
   "settings.leave": {
-    "text": "Leave {name}",
-    "note": "The red row at the bottom of a trainer's page in Settings: ends the link with the trainer (a question follows). {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Leave your trainer} other {Leave {name}}}",
+    "note": "The red row at the bottom of a trainer's page in Settings: ends the link with the trainer (a question follows). {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "row"
   },
   "settings.leaveSpoken": {
-    "text": "Leave {name}",
-    "note": "What screen readers say for the Leave row at the bottom of a trainer's page in Settings. {name} is the trainer's name in full.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Leave your trainer} other {Leave {name}}}",
+    "note": "What screen readers say for the Leave row at the bottom of a trainer's page in Settings. {name} is the trainer's name in full. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "row"
   },
   "settings.leaving": {
@@ -415,15 +415,15 @@
     "fit": "row"
   },
   "settings.leaveTitle": {
-    "text": "Leave {name}?",
-    "note": "Title of the question asked before the person leaves a trainer. {name} is the trainer's name in full.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Leave your trainer?} other {Leave {name}?}}",
+    "note": "Title of the question asked before the person leaves a trainer. {name} is the trainer's name in full. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "header"
   },
   "settings.leaveBody": {
-    "text": "{name} will no longer see your food diary, workouts, progress (weight, measurements and photos), check-ins, habits, health form, chat or calls, and you won’t see the plans and sessions they set for you. {name} keeps their own notes. You can join again if they send you a new invite.",
-    "note": "Text of the question asked before the person leaves a trainer. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Your trainer will no longer see your food diary, workouts, progress (weight, measurements and photos), check-ins, habits, health form, chat or calls, and you won’t see the plans and sessions they set for you. They keep their own notes. You can join again if they send you a new invite.} other {{name} will no longer see your food diary, workouts, progress (weight, measurements and photos), check-ins, habits, health form, chat or calls, and you won’t see the plans and sessions they set for you. {name} keeps their own notes. You can join again if they send you a new invite.}}",
+    "note": "Text of the question asked before the person leaves a trainer. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "long"
   },
   "settings.leaveConfirm": {
@@ -437,9 +437,9 @@
     "fit": "body"
   },
   "settings.joinAgain": {
-    "text": "You can join again if {name} sends you a new invite.",
-    "note": "Under the Leave row on a trainer's page in Settings. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {You can join again if your trainer sends you a new invite.} other {You can join again if {name} sends you a new invite.}}",
+    "note": "Under the Leave row on a trainer's page in Settings. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "list.sort.az": {
@@ -583,9 +583,9 @@
     "fit": "header"
   },
   "list.hasTrainer": {
-    "text": "You train with {name}. To find someone new, leave {name} in Settings first.",
-    "note": "Under “You have a trainer” on the Trainers screen. {name} is the first name of the person's trainer. Settings is the Settings screen.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {You train with your trainer. To find someone new, leave your trainer in Settings first.} other {You train with {name}. To find someone new, leave {name} in Settings first.}}",
+    "note": "Under “You have a trainer” on the Trainers screen. {name} is the first name of the person's trainer. Settings is the Settings screen. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “your trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "list.openSettings": {
@@ -604,21 +604,21 @@
     "fit": "chip"
   },
   "list.cardFacts": {
-    "text": "{where, select, yes {{place}{experience, select, yes { · {years, plural, one {# year} other {# years}}} other {}}} other {{experience, select, yes {{years, plural, one {# year} other {# years}}} other {}}}}",
-    "note": "Under a trainer's name on their card in the Trainers list: how far away they are or their town ({place}, when {where} is yes), and how long they have been a trainer ({years}, when {experience} is yes).",
-    "args": {"where": {"code": ["yes", "no"]}, "place": "text", "experience": {"code": ["yes", "no"]}},
+    "text": "{where, select, under {Under {distance} away{experience, select, yes { · {years, plural, one {# year} other {# years}}} other {}}} over {{distance} away{experience, select, yes { · {years, plural, one {# year} other {# years}}} other {}}} town {{place}{experience, select, yes { · {years, plural, one {# year} other {# years}}} other {}}} other {{experience, select, yes {{years, plural, one {# year} other {# years}}} other {}}}}",
+    "note": "Under a trainer's name on their card in the Trainers list: how far away they are or their town, and how long they have been a trainer ({years}, when {experience} is yes). {where} is under or over when the list is sorted by Nearest to me ({distance} is the distance with its unit, “12 km”, or “7 mi” for someone who uses pounds; under when it is less than one, “Under 1 km away”), town for the trainer's town ({place}, as they typed it), or no when neither is known.",
+    "args": {"where": {"code": ["under", "over", "town", "no"]}, "distance": "text", "place": "text", "experience": {"code": ["yes", "no"]}},
     "fit": "row"
   },
   "list.cardSpoken": {
-    "text": "{name}{verified, select, yes {, verified trainer} other {}}{status, select, mine {, your trainer} notTaking {, not taking new clients} other {}}{where, select, yes {, {place}} other {}}{experience, select, yes {, {years, plural, one {# year} other {# years}}} other {}}",
-    "note": "What screen readers say for a trainer's card in the Trainers list: the name, whether Voltrix verified them, whether they are the person's trainer or not taking new clients ({status}: mine, notTaking or open), how far away or their town ({place}), and their years as a trainer.",
-    "args": {"name": "name", "verified": {"code": ["yes", "no"]}, "status": {"code": ["mine", "notTaking", "open"]}, "where": {"code": ["yes", "no"]}, "place": "text", "experience": {"code": ["yes", "no"]}},
+    "text": "{person, select, unknown {Trainer} other {{name}}}{verified, select, yes {, verified trainer} other {}}{status, select, mine {, your trainer} notTaking {, not taking new clients} other {}}{where, select, under {, Under {distance} away} over {, {distance} away} town {, {place}} other {}}{experience, select, yes {, {years, plural, one {# year} other {# years}}} other {}}",
+    "note": "What screen readers say for a trainer's card in the Trainers list: the name ({person} is unknown for a trainer who gave neither their own name nor a business name, who is then called Trainer, as on the card), whether Voltrix verified them, whether they are the person's trainer or not taking new clients ({status}: mine, notTaking or open), how far away or their town ({where} and {distance} or {place}, as in client.trainers.list.cardFacts), and their years as a trainer.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name", "verified": {"code": ["yes", "no"]}, "status": {"code": ["mine", "notTaking", "open"]}, "where": {"code": ["under", "over", "town", "no"]}, "distance": "text", "place": "text", "experience": {"code": ["yes", "no"]}},
     "fit": "long"
   },
   "circle.spoken": {
-    "text": "{name}, {extra}",
-    "note": "What screen readers say for a trainer's round photo on Home: their name and how far away they are or their years as a trainer ({extra}, such as “12 km away” or “8 years”).",
-    "args": {"name": "name", "extra": "text"},
+    "text": "{person, select, unknown {Trainer} other {{name}}}, {extra, select, under {Under {distance} away} over {{distance} away} other {{years, plural, one {# year} other {# years}}}}",
+    "note": "What screen readers say for a trainer's round photo on Home: their name ({person} is unknown for a trainer who gave neither their own name nor a business name, who is then called Trainer, as under the photo), then how far away they are ({extra} under or over, with {distance} the distance and its unit, “12 km”, or “7 mi” for someone who uses pounds; under when it is less than one, “Under 1 km away”) or their years as a trainer ({extra} years, with {years}).",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name", "extra": {"code": ["under", "over", "years"]}, "distance": "text"},
     "fit": "row"
   },
   "page.failed": {
@@ -642,15 +642,15 @@
     "fit": "button"
   },
   "page.facts": {
-    "text": "{town, select, yes {{city}{experience, select, yes { · {years, plural, one {# year experience} other {# years experience}}} other {}}{near, select, yes { · {distance}} other {}}} other {{experience, select, yes {{years, plural, one {# year experience} other {# years experience}}{near, select, yes { · {distance}} other {}}} other {{near, select, yes {{distance}} other {}}}}}}",
-    "note": "The line of facts under a trainer's name on their profile, each only when known: their town ({city}, as they typed it, when {town} is yes), how long they have been a trainer ({years}, when {experience} is yes), and how far away they are ({distance}, such as “12 km away”, when {near} is yes: only after the Trainers list was sorted by Nearest to me).",
-    "args": {"town": {"code": ["yes", "no"]}, "city": "text", "experience": {"code": ["yes", "no"]}, "near": {"code": ["yes", "no"]}, "distance": "text"},
+    "text": "{town, select, yes {{city}{experience, select, yes { · {years, plural, one {# year experience} other {# years experience}}} other {}}{near, select, under { · Under {distance} away} over { · {distance} away} other {}}} other {{experience, select, yes {{years, plural, one {# year experience} other {# years experience}}{near, select, under { · Under {distance} away} over { · {distance} away} other {}}} other {{near, select, under {Under {distance} away} over {{distance} away} other {}}}}}}",
+    "note": "The line of facts under a trainer's name on their profile, each only when known: their town ({city}, as they typed it, when {town} is yes), how long they have been a trainer ({years}, when {experience} is yes), and how far away they are (only after the Trainers list was sorted by Nearest to me): {distance} is the distance with its unit (“12 km”, or “7 mi” for someone who uses pounds), and {near} is under when it is less than one (“Under 1 km away”), over for any other distance, or no when it isn't known.",
+    "args": {"town": {"code": ["yes", "no"]}, "city": "text", "experience": {"code": ["yes", "no"]}, "near": {"code": ["under", "over", "no"]}, "distance": "text"},
     "fit": "row"
   },
   "page.more": {
-    "text": "More for {name}",
-    "note": "What screen readers say for the “…” button at the top of a trainer's profile, which opens Report and Block. {name} is the trainer's name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {More for this trainer} other {More for {name}}}",
+    "note": "What screen readers say for the “…” button at the top of a trainer's profile, which opens Report and Block. {name} is the trainer's name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "button"
   },
   "page.message": {
@@ -664,33 +664,33 @@
     "fit": "button"
   },
   "page.ask": {
-    "text": "Ask to train with {name}",
-    "note": "The main button on a trainer's profile: opens the sheet that asks the trainer to train the person. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Ask to train with this trainer} other {Ask to train with {name}}}",
+    "note": "The main button on a trainer's profile: opens the sheet that asks the trainer to train the person. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "button"
   },
   "page.addsYou": {
-    "text": "{known, select, yes {{name} adds you in Voltrix Coach with your email, {email}. Their invite then shows up here for you to accept.} other {{name} adds you in Voltrix Coach with your email. Their invite then shows up here for you to accept.}}",
-    "note": "Under “Ask to train with {name}” on a trainer's profile with an older Voltrix server, where the button shares the person's email for the trainer to add them in Voltrix Coach (the trainer's app). {email} is the person's email (when {known} is yes).",
-    "args": {"name": "name", "known": {"code": ["yes", "no"]}, "email": "ltr"},
+    "text": "{person, select, unknown {{known, select, yes {This trainer adds you in Voltrix Coach with your email, {email}. Their invite then shows up here for you to accept.} other {This trainer adds you in Voltrix Coach with your email. Their invite then shows up here for you to accept.}}} other {{known, select, yes {{name} adds you in Voltrix Coach with your email, {email}. Their invite then shows up here for you to accept.} other {{name} adds you in Voltrix Coach with your email. Their invite then shows up here for you to accept.}}}}",
+    "note": "Under “Ask to train with {name}” on a trainer's profile with an older Voltrix server, where the button shares the person's email for the trainer to add them in Voltrix Coach (the trainer's app). {email} is the person's email (when {known} is yes). {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name", "known": {"code": ["yes", "no"]}, "email": "ltr"},
     "fit": "body"
   },
   "page.shareEmail": {
-    "text": "Hi {name}, I’d like to train with you. Please add me in Voltrix Coach with {email}.",
-    "note": "The message the phone's share sheet offers to send to a trainer, with an older Voltrix server: asks the trainer to add the person in Voltrix Coach (the trainer's app) with their email ({email}). {name} is the trainer's first name.",
-    "args": {"name": "name", "email": "ltr"},
+    "text": "{person, select, unknown {Hi, I’d like to train with you. Please add me in Voltrix Coach with {email}.} other {Hi {name}, I’d like to train with you. Please add me in Voltrix Coach with {email}.}}",
+    "note": "The message the phone's share sheet offers to send to a trainer, with an older Voltrix server: asks the trainer to add the person in Voltrix Coach (the trainer's app) with their email ({email}). {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name", "email": "ltr"},
     "fit": "body"
   },
   "page.emailCopied": {
-    "text": "Email copied. Send it to {name}.",
-    "note": "Message that pops up for a moment on a trainer's profile (in a web browser, older Voltrix server) once the person's email is copied for the trainer. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Email copied. Send it to this trainer.} other {Email copied. Send it to {name}.}}",
+    "note": "Message that pops up for a moment on a trainer's profile (in a web browser, older Voltrix server) once the person's email is copied for the trainer. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "page.sendEmail": {
-    "text": "Send {name} your email: {email}",
-    "note": "Message that pops up for a moment on a trainer's profile (in a web browser, older Voltrix server) when the email couldn't be copied. {name} is the trainer's first name, {email} the person's email.",
-    "args": {"name": "name", "email": "ltr"},
+    "text": "{person, select, unknown {Send this trainer your email: {email}} other {Send {name} your email: {email}}}",
+    "note": "Message that pops up for a moment on a trainer's profile (in a web browser, older Voltrix server) when the email couldn't be copied. {name} is the trainer's first name, {email} the person's email. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name", "email": "ltr"},
     "fit": "body"
   },
   "page.isMe": {
@@ -704,9 +704,9 @@
     "fit": "header"
   },
   "page.about": {
-    "text": "About {name}",
-    "note": "Heading over a trainer's own description on their profile. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {About this trainer} other {About {name}}}",
+    "note": "Heading over a trainer's own description on their profile. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "header"
   },
   "page.reels": {
@@ -726,9 +726,9 @@
     "fit": "row"
   },
   "page.askFailed": {
-    "text": "Couldn’t check whether you can ask {name}. Check your connection.",
-    "note": "Shown on a trainer's profile when whether the person can ask them couldn't be loaded. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Couldn’t check whether you can ask this trainer. Check your connection.} other {Couldn’t check whether you can ask {name}. Check your connection.}}",
+    "note": "Shown on a trainer's profile when whether the person can ask them couldn't be loaded. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "page.sent": {
@@ -738,9 +738,9 @@
     "fit": "row"
   },
   "page.seesIt": {
-    "text": "{name} sees it in Voltrix Coach.",
-    "note": "Under “Request sent …” on a trainer's profile. Voltrix Coach is the trainer's app. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {This trainer sees it in Voltrix Coach.} other {{name} sees it in Voltrix Coach.}}",
+    "note": "Under “Request sent …” on a trainer's profile. Voltrix Coach is the trainer's app. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "page.withdraw": {
@@ -754,9 +754,9 @@
     "fit": "header"
   },
   "page.withdrawBody": {
-    "text": "{name} won’t see it any more. You can ask again later.",
-    "note": "Text of the question asked before a request to a trainer is withdrawn. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {This trainer won’t see it any more. You can ask again later.} other {{name} won’t see it any more. You can ask again later.}}",
+    "note": "Text of the question asked before a request to a trainer is withdrawn. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "page.withdrawConfirm": {
@@ -770,9 +770,9 @@
     "fit": "body"
   },
   "page.answeredAlready": {
-    "text": "{name} has answered already.",
-    "note": "Message that pops up for a moment when the person withdraws a request the trainer had answered already. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {This trainer has answered already.} other {{name} has answered already.}}",
+    "note": "Message that pops up for a moment when the person withdraws a request the trainer had answered already. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "page.withdrawFailed": {
@@ -781,27 +781,27 @@
     "fit": "body"
   },
   "page.waiting": {
-    "text": "{other, select, unknown {You’ve asked another trainer. Withdraw that request to ask {name}.} other {You’ve asked {otherName}. Withdraw that request to ask {name}.}}",
-    "note": "On a trainer's profile when the person's request to another trainer waits for an answer: one request at a time. {otherName} is that other trainer ({other} is unknown when the app doesn't know who), {name} this trainer's first name.",
-    "args": {"other": {"code": ["named", "unknown"]}, "otherName": "name", "name": "name"},
+    "text": "{person, select, unknown {{other, select, unknown {You’ve asked another trainer. Withdraw that request to ask this one.} other {You’ve asked {otherName}. Withdraw that request to ask this trainer.}}} other {{other, select, unknown {You’ve asked another trainer. Withdraw that request to ask {name}.} other {You’ve asked {otherName}. Withdraw that request to ask {name}.}}}}",
+    "note": "On a trainer's profile when the person's request to another trainer waits for an answer: one request at a time. {otherName} is that other trainer ({other} is unknown when the app doesn't know who), {name} this trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "other": {"code": ["named", "unknown"]}, "otherName": "name", "name": "name"},
     "fit": "body"
   },
   "page.declined": {
-    "text": "{again, select, yes {{name} can’t take you on right now. You can ask again from {day, date, dayMonth}.} other {{name} can’t take you on right now.}}",
-    "note": "On a trainer's profile when the trainer said no to the person's last request: when they can ask again ({day}, when {again} is yes). {name} is the trainer's first name.",
-    "args": {"again": {"code": ["yes", "no"]}, "name": "name"},
+    "text": "{person, select, unknown {{again, select, yes {This trainer can’t take you on right now. You can ask again from {day, date, dayMonth}.} other {This trainer can’t take you on right now.}}} other {{again, select, yes {{name} can’t take you on right now. You can ask again from {day, date, dayMonth}.} other {{name} can’t take you on right now.}}}}",
+    "note": "On a trainer's profile when the trainer said no to the person's last request: when they can ask again ({day}, when {again} is yes). {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "again": {"code": ["yes", "no"]}, "name": "name"},
     "fit": "body"
   },
   "page.notTaking": {
-    "text": "{name} isn’t taking new clients right now.",
-    "note": "On a trainer's profile when the trainer isn't taking new clients. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {This trainer isn’t taking new clients right now.} other {{name} isn’t taking new clients right now.}}",
+    "note": "On a trainer's profile when the trainer isn't taking new clients. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "page.unconfirmed": {
-    "text": "Confirm your email, then you can ask {name} to train you.",
-    "note": "On a trainer's profile when the person hasn't confirmed their email yet. {name} is the trainer's first name.",
-    "args": {"name": "name"},
+    "text": "{person, select, unknown {Confirm your email, then you can ask this trainer to train you.} other {Confirm your email, then you can ask {name} to train you.}}",
+    "note": "On a trainer's profile when the person hasn't confirmed their email yet. {name} is the trainer's first name. {person} is unknown for a trainer who gave neither their own name nor a business name: the sentence then says “this trainer”.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "body"
   },
   "page.limit": {

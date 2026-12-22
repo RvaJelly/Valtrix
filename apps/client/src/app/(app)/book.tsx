@@ -306,6 +306,9 @@ export default function Book() {
   // The trainer in sentences: their first name, or "your trainer" when they have none.
   const first = info ? firstOf(info, linked ? firstOf(linked, '') : '') : '';
   const nameArgs = { person: personOf(first), name: first };
+  // "with Thandi Nkosi" in full, or "with your trainer" when neither the page nor the link has a name.
+  const fullName = info?.trainer_name || info?.business_name || linked?.trainer_name || linked?.business_name || '';
+  const withWho = { person: personOf(fullName), name: fullName };
   const chatId = info?.client_id ?? linked?.client_id ?? null;
   const avatar = info?.trainer_avatar ?? linked?.trainer_avatar ?? null;
 
@@ -389,7 +392,7 @@ export default function Book() {
         <View style={styles.with}>
           <Avatar url={avatar} name={name} size={28} />
           <Text variant="callout" tone="secondary" numberOfLines={2} style={{ flex: 1 }}>
-            {t('client.booking.book.with', { person: personOf(info.trainer_name || info.business_name || (linked ? name : '')), name })}
+            {t('client.booking.book.with', withWho)}
           </Text>
         </View>
 

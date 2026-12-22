@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { Children, cloneElement, isValidElement, useCallback, useMemo, useState, type ReactNode } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 
 import { SeenBy, useHasTrainer } from '@/components/seen-by';
@@ -17,7 +17,7 @@ import {
   Text,
   useDelayed,
 } from '@/components/ui';
-import { t, type Key } from '@/i18n';
+import { T, t, type Key } from '@/i18n';
 import { Colors, Layout, Spacing, Tabular, themed } from '@/constants/theme';
 import { useChatEvents } from '@/lib/chat-live';
 import { dateText } from '@/lib/format';
@@ -275,6 +275,15 @@ function Loading() {
   return shown ? <SkeletonRows count={4} avatar /> : null;
 }
 
+// The part of a message inside <nowrap>: its spaces become no-break spaces, so it stays on one line when the line wraps.
+function noBreak(chunk: ReactNode): ReactNode {
+  return Children.map(chunk, (part) => {
+    if (typeof part === 'string') return part.replace(/ /g, '\u00a0');
+    if (isValidElement<{ children?: ReactNode }>(part)) return cloneElement(part, undefined, noBreak(part.props.children));
+    return part;
+  });
+}
+
 function LogRow({ log, newBests, last }: { log: WorkoutLog; newBests: number; last: boolean }) {
   return (
     <ListRow
@@ -283,11 +292,15 @@ function LogRow({ log, newBests, last }: { log: WorkoutLog; newBests: number; la
       subtitle={
         // Wraps between the parts, so a new-best pill never cuts off the sets; each part stays whole.
         <Text variant="footnote" tone="secondary">
-          {t('client.workouts.history.log.line', {
-            day: dateText(log.day, 'weekdayDayMonth').replace(/ /g, '\u00a0'),
-            time: durationLabel(log.started_at, log.finished_at).replace(/ /g, '\u00a0'),
-            sets: log.sets.length,
-          })}
+          <T
+            k="client.workouts.history.log.line"
+            args={{
+              day: log.day,
+              time: durationLabel(log.started_at, log.finished_at).replace(/ /g, '\u00a0'),
+              sets: log.sets.length,
+            }}
+            tags={{ nowrap: noBreak }}
+          />
         </Text>
       }
       leading={<IconTile icon="barbell-outline" />}

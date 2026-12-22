@@ -540,3 +540,16 @@ export async function changeRows(page, s, change) {
   change(s.fake.db);
   await page.reload();
 }
+
+// A workout started from the plan at a set moment of the page's time, `after` ms past the fixtures' clock, so its
+// stopwatch reads the same on every run (00:12 when the screen is recorded, 20 s past the clock). Opened from the plan,
+// the workout starts when the page has loaded, which takes a little more or less time from run to run. So the page's
+// clock stops at that moment, the workout the page started is dropped, the page loads again and starts it anew, and
+// the clock runs on once it shows.
+export async function startedAtSetTime(page, after = 8_000) {
+  await page.clock.pauseAt(new Date(Date.parse(NOW) + after));
+  await page.evaluate((key) => localStorage.removeItem(key), `voltrix.activeWorkout.${ids.sipho}`);
+  await page.reload();
+  await page.locator('[data-testid="finish-workout"]').waitFor({ state: 'attached', timeout: 20000 });
+  await page.clock.resume();
+}

@@ -22,6 +22,7 @@ import {
   ONE_LEFT,
   planCopy,
   press,
+  startedAtSetTime,
   workoutIds as w,
 } from '../../fixtures/client-workouts.mjs';
 
@@ -180,7 +181,7 @@ export default [
 
   // ---------- The live workout ----------
   // Ready: the first set large, last time's numbers where there are some.
-  live(w.planPush, { name: 'workouts-live' }),
+  live(w.planPush, { name: 'workouts-live', act: (page) => startedAtSetTime(page) }),
   // Resting between sets, 40 seconds left.
   live(w.planPush, {
     name: 'workouts-live-rest',
@@ -189,14 +190,27 @@ export default [
   // The rest just ended.
   live(w.planPush, { name: 'workouts-live-rest-over', storage: activeWorkout({ sets: NONE_TICKED, restEndsAt: SOON, restTotal: 90 }) }),
   // An exercise's notes, instructions and demo video.
-  live(w.planPush, { name: 'workouts-live-info', act: (page) => press(page, 'exercise-info-0', 'How to do Dumbbell bench press') }),
+  live(w.planPush, {
+    name: 'workouts-live-info',
+    act: async (page) => {
+      await startedAtSetTime(page);
+      await press(page, 'exercise-info-0', 'How to do Dumbbell bench press');
+    },
+  }),
   // The finish sheet with nothing ticked, then with one set left.
-  live(w.planPush, { name: 'workouts-live-finish', act: (page) => press(page, 'finish-workout') }),
+  live(w.planPush, {
+    name: 'workouts-live-finish',
+    act: async (page) => {
+      await startedAtSetTime(page);
+      await press(page, 'finish-workout');
+    },
+  }),
   live(w.planPush, { name: 'workouts-live-finish-one', storage: activeWorkout({ sets: ONE_LEFT }), act: (page) => press(page, 'finish-workout') }),
   // Save with nothing ticked: the sheet says what to do.
   live(w.planPush, {
     name: 'workouts-live-finish-none',
     act: async (page) => {
+      await startedAtSetTime(page);
       await press(page, 'finish-workout');
       await press(page, 'save-workout');
     },
@@ -246,7 +260,12 @@ export default [
   // A workout from ten days ago: too old to save.
   live(w.planPush, { name: 'workouts-live-old', storage: activeWorkout({ day: '2026-11-06' }) }),
   // No signal: the copy kept on the phone.
-  live(w.planPush, { name: 'workouts-live-phone-copy', storage: planCopy(), hooks: failedCall('my_plan_v2', 'my_plan_workout_v2') }),
+  live(w.planPush, {
+    name: 'workouts-live-phone-copy',
+    storage: planCopy(),
+    hooks: failedCall('my_plan_v2', 'my_plan_workout_v2'),
+    act: (page) => startedAtSetTime(page),
+  }),
   // No signal and no copy.
   live(w.planPush, { name: 'workouts-live-failed', hooks: failedCall('my_plan_v2', 'my_plan_workout_v2') }),
   // Nothing in progress and nothing asked for; a workout no longer in the plan; one with no exercises.

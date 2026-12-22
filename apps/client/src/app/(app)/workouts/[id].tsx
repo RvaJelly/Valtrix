@@ -18,7 +18,7 @@ import {
   Text,
   useDelayed,
 } from '@/components/ui';
-import { t } from '@/i18n';
+import { fmt, t } from '@/i18n';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
 import {
   isUnderway,
@@ -386,7 +386,7 @@ function ExerciseRow({
     <View style={styles.exercise}>
       <View style={styles.thumb}>
         <Text variant="title" tone="secondary" style={Tabular}>
-          {number}
+          {fmt().number(number)}
         </Text>
       </View>
       <View style={[styles.exerciseBody, !last && styles.line]}>

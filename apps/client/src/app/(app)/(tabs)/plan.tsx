@@ -917,7 +917,10 @@ function WaitingRow({
   const status = { status: expired ? 'expired' : declined ? 'declined' : 'waiting' } as const;
   // When it wraps beside the pill, it breaks after the day ("Mon 19 Oct ·" / "10:00–11:00"), never inside. Dates and
   // times only, with no words: as the format helpers write them.
-  const time = `${shortDate(start).replace(/ /g, '\u00a0')} · ${timeRange(start, end).replace('–', '\u2060–\u2060')}`;
+  const times = timeRange(start, end).replace('–', '\u2060–\u2060');
+  const time = `${shortDate(start).replace(/ /g, '\u00a0')} · ${times}`;
+  // As shortDate writes the day: with its year when that is not this year.
+  const year = start.getFullYear() === new Date().getFullYear() ? 'thisYear' : 'otherYear';
   return (
     <ListRow
       title={time}
@@ -928,7 +931,7 @@ function WaitingRow({
       subtitleLines={0}
       status={<StatusPill tone="neutral" label={t('client.workouts.plan.request.status', status)} />}
       onPress={onPress}
-      accessibilityLabel={t('client.workouts.plan.request.spoken', { time, ...asked, ...status })}
+      accessibilityLabel={t('client.workouts.plan.request.spoken', { day: start, year, times, ...asked, ...status })}
       accessibilityHint={t('client.workouts.plan.request.hint')}
       testID={`plan-waiting-${request.id}`}
       last={last}

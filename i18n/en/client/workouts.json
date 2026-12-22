@@ -546,10 +546,16 @@
     "fit": "chip"
   },
   "plan.request.spoken": {
-    "text": "{time}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
-    "note": "What screen readers say for a time the person asked a trainer for, on the Plan tab’s Sessions: the day and time as the row shows them ({time}, “Thu 19 Nov · 07:00–07:45”), when they asked and of whom, as under it (“client.workouts.plan.request.line”), and its state as its label says it (“client.workouts.plan.request.status”).",
+    "text": "{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}} · {times}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
+    "note": "What screen readers say for a time the person asked a trainer for, on the Plan tab’s Sessions: the day and time as the row shows them: the day ({day}, with its year when {year} is otherYear) and the times ({times}, already written: “07:00–07:45”), when they asked and of whom, as under it (“client.workouts.plan.request.line”), and its state as its label says it (“client.workouts.plan.request.status”).",
     "args": {
-      "time": "text",
+      "year": {
+        "code": [
+          "thisYear",
+          "otherYear"
+        ]
+      },
+      "times": "text",
       "trainer": {
         "code": [
           "named",
@@ -1630,10 +1636,9 @@
     "fit": "body"
   },
   "history.log.line": {
-    "text": "{day} · {time} · {sets, plural, one {# set} other {# sets}}",
-    "note": "Under a logged workout’s name in the workout history: the day it was done ({day}, already written with no-break spaces: “Fri 13 Nov”), how long it took ({time}, already written with its units: “48 min”, “1 h 5 min”) and how many sets were logged ({sets}). Each part stays on one line when the line wraps: keep the no-break space between the number and its word.",
+    "text": "<nowrap>{day, date, weekdayDayMonth}</nowrap> · {time} · {sets, plural, one {# set} other {# sets}}",
+    "note": "Under a logged workout’s name in the workout history: the day it was done ({day}), how long it took ({time}, already written with its units and no-break spaces: “48 min”, “1 h 5 min”) and how many sets were logged ({sets}). Each part stays on one line when the line wraps: the text inside <nowrap> is kept on one line, and keep the no-break space between the number and its word.",
     "args": {
-      "day": "text",
       "time": "text"
     },
     "fit": "row"

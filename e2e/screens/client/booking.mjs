@@ -183,10 +183,13 @@ export default [
   }),
   // A day of the pack (Sipho's pack with Thandi runs to 31 January).
   book('pack', { act: (page) => press(page, 'book-day-2026-11-20') }),
-  // Asked: the toast, on Plan › Sessions.
+  // Asked: the toast, on Plan › Sessions. Book is opened from Plan, as a person does: opened on its own, Book has
+  // Home under it, whose skeleton (never shown, so never loaded) the ready check would wait on for ever.
   book('requested', {
+    path: '/plan?view=sessions',
     hooks: requested,
     act: async (page) => {
+      await press(page, 'plan-book', 'Book a session');
       await pickWednesday(page);
       await press(page, 'book-submit');
     },
@@ -199,8 +202,10 @@ export default [
   book('instant-until-start', { hooks: instant(0), act: pickWednesday }),
   book('instant-message', { hooks: instant(null), act: pickWednesday }),
   book('booked', {
+    path: '/plan?view=sessions',
     hooks: hooks(instant(1440), booked),
     act: async (page) => {
+      await press(page, 'plan-book', 'Book a session');
       await pickWednesday(page);
       await press(page, 'book-submit');
     },
@@ -311,7 +316,13 @@ export default [
       await dialogShown(page, s, 'to withdraw');
     },
   }),
-  plan('declined', { act: (page) => press(page, `plan-waiting-${k3.declinedTime}`) }),
+  // A declined request is listed under Past.
+  plan('declined', {
+    act: async (page) => {
+      await press(page, 'sessions-past', 'Past');
+      await press(page, `plan-waiting-${k3.declinedTime}`);
+    },
+  }),
   plan('sessions-failed', { hooks: offline('my_sessions_v3', 'my_sessions_v2') }),
 
   // ---- Home: Thandi cancelled one session, then two; and Lindiwe's invite for Kagiso.

@@ -84,7 +84,7 @@ export function SessionRow({
   const row = (
     <ListRow
       title={range}
-      // A 12-hour range ('10:00 am–11:00 am') or a long place takes more lines rather than being cut.
+      // A 12-hour range ('10:00 – 11:00 am') or a long place takes more lines rather than being cut.
       titleLines={0}
       subtitleLines={0}
       titleTone={muted ? 'secondary' : undefined}

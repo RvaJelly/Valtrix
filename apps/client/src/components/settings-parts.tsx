@@ -21,9 +21,9 @@ import {
   Toggle,
 } from '@/components/ui';
 import { ACCENTS, Colors, Layout, Spacing, themed, type AccentName } from '@/constants/theme';
-import { t } from '@/i18n';
+import { t, type Args } from '@/i18n';
 import { useAuth } from '@/lib/auth';
-import { biometricName, confirmIdentity } from '@/lib/biometrics';
+import { biometricKind, confirmIdentity, type BiometricKind } from '@/lib/biometrics';
 import { useChatEvents } from '@/lib/chat-live';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
@@ -34,13 +34,21 @@ import { loadBlocked, unblockPerson, type Blocked } from '@/lib/posts';
 import { closeReminderOffer, leadLabel, refreshReminders, REMINDER_OPTIONS } from '@/lib/reminders';
 import { serial } from '@/lib/serial';
 import { useSettings, type Settings as SettingsValues } from '@/lib/settings';
+import { whoOf } from '@/lib/social';
 import { supabase } from '@/lib/supabase';
 import { loadTrainers, type Trainer } from '@/lib/trainers';
 
+// Each is read when shown, so it is in the language on screen.
 export const APPEARANCE: Record<SettingsValues['appearance'], string> = {
-  light: 'Light',
-  dark: 'Dark',
-  system: 'Auto',
+  get light() {
+    return t('client.settings.theme.light');
+  },
+  get dark() {
+    return t('client.settings.theme.dark');
+  },
+  get system() {
+    return t('client.settings.theme.system');
+  },
 };
 
 // Whole words, so the choice fits at large text sizes; the numbers themselves show the short units. Each is read when
@@ -79,9 +87,9 @@ export function SettingsPage({ children }: PropsWithChildren) {
 }
 
 // Stands in for a page that needs the profile while it isn't loaded (no signal when the app opened):
-// "Loading" while it is asked for, then a notice with Try again. `what` names it: "Your profile couldn't be
-// loaded."
-export function ProfileWait({ what }: { what: string }) {
+// "Loading" while it is asked for, then a notice with Try again. `message` is the whole sentence: "Your profile
+// couldn't be loaded."
+export function ProfileWait({ message }: { message: string }) {
   const { profileStatus, refreshProfile } = useAuth();
   const [busy, setBusy] = useState(false);
   async function retry() {
@@ -99,8 +107,8 @@ export function ProfileWait({ what }: { what: string }) {
     <View testID="profile-wait-failed">
       <Notice
         tone="danger"
-        action={{ label: 'Try again', onPress: retry, loading: busy, testID: 'profile-wait-retry' }}>
-        {`${what} couldn’t be loaded.`}
+        action={{ label: t('client.settings.wait.tryAgain'), onPress: retry, loading: busy, testID: 'profile-wait-retry' }}>
+        {message}
       </Notice>
     </View>
   );
@@ -113,7 +121,7 @@ export function useSaved() {
   return useCallback(
     (patch: Partial<SettingsValues>) => {
       update(patch);
-      toast('Saved');
+      toast(t('client.settings.saved'));
     },
     [toast, update],
   );
@@ -192,10 +200,10 @@ export function ProfilePhoto({
         if (error) throw error;
         await removeProfilePhoto(url);
         await onSaved();
-        toast('Photo saved');
+        toast(t('client.settings.profile.photo.saved'));
       }
     } catch (e) {
-      setError(plainError(e, 'The photo could not be saved.'));
+      setError(plainError(e, t('client.settings.profile.photo.failed')));
     }
     setBusy(null);
   }
@@ -212,7 +220,7 @@ export function ProfilePhoto({
     await removeProfilePhoto(url);
     await onSaved();
     setBusy(null);
-    toast('Photo removed');
+    toast(t('client.settings.profile.photo.removed'));
   }
 
   return (
@@ -220,20 +228,28 @@ export function ProfilePhoto({
       <Avatar url={url} name={name} size={96} />
       <View style={styles.photoButtons}>
         <Button
-          title={url ? 'Change photo' : 'Add a photo'}
+          title={url ? t('client.settings.profile.photo.change') : t('client.settings.profile.photo.add')}
           variant="secondary"
           size="medium"
           onPress={change}
           loading={busy === 'change'}
+          testID="profile-photo-change"
         />
         {url ? (
-          <Button title="Remove" variant="ghost" size="medium" onPress={remove} loading={busy === 'remove'} />
+          <Button
+            title={t('client.settings.profile.photo.remove')}
+            variant="ghost"
+            size="medium"
+            onPress={remove}
+            loading={busy === 'remove'}
+            testID="profile-photo-remove"
+          />
         ) : null}
       </View>
       <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-        Your photo shows on your stories and reels.
+        {t('client.settings.profile.photo.note')}
       </Text>
-      <ErrorText>{error}</ErrorText>
+      <ErrorText testID="profile-photo-error">{error}</ErrorText>
     </View>
   );
 }
@@ -256,19 +272,19 @@ export function ProfileForm({
   async function save() {
     if (!userId || !changed) return;
     setError(null);
-    if (!name.trim()) return setError('Enter your name.');
+    if (!name.trim()) return setError(t('client.settings.profile.name.missing'));
     setBusy(true);
     const { error } = await supabase.from('profiles').update({ full_name: name.trim() }).eq('id', userId);
     setBusy(false);
     if (error) return setError(plainError(error));
-    toast('Profile saved');
+    toast(t('client.settings.profile.saved'));
     await onSaved();
   }
 
   return (
     <View style={{ gap: Spacing.three }}>
       <TextField
-        label="Your name"
+        label={t('client.settings.profile.name.label')}
         value={name}
         onChangeText={setName}
         autoCapitalize="words"
@@ -276,11 +292,22 @@ export function ProfileForm({
         returnKeyType="done"
         onSubmitEditing={save}
         error={error ?? undefined}
+        testID="profile-name"
       />
-      <Button title="Save name" variant="secondary" onPress={save} loading={busy} disabled={!changed} />
+      <Button
+        title={t('client.settings.profile.name.save')}
+        variant="secondary"
+        onPress={save}
+        loading={busy}
+        disabled={!changed}
+        testID="profile-save"
+      />
     </View>
   );
 }
+
+// The shortest password the app takes.
+const MIN_PASSWORD = 8;
 
 export function PasswordForm() {
   const [password, setPassword] = useState('');
@@ -290,49 +317,62 @@ export function PasswordForm() {
 
   async function save() {
     setError(null);
-    if (password.length < 8) return setError('Use at least 8 characters.');
+    if (password.length < MIN_PASSWORD) return setError(t('client.settings.password.short', { min: MIN_PASSWORD }));
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password });
     setBusy(false);
     if (error) return setError(plainError(error));
     setPassword('');
-    toast('Password changed');
+    toast(t('client.settings.password.changed'));
   }
 
   return (
     <View style={{ gap: Spacing.three }}>
       <TextField
         password
-        label="New password"
+        label={t('client.settings.password.label')}
         value={password}
         onChangeText={setPassword}
         autoComplete="new-password"
         onSubmitEditing={save}
         error={error}
+        testID="password-new"
       />
-      <Button title="Change password" variant="secondary" onPress={save} loading={busy} disabled={!password} />
+      <Button
+        title={t('client.settings.password.change')}
+        variant="secondary"
+        onPress={save}
+        loading={busy}
+        disabled={!password}
+        testID="password-change"
+      />
     </View>
   );
 }
+
+// The phone's kind of face or fingerprint unlock, for the sentences that name it. The code list names the four kinds a
+// phone can say; any other unlock is the messages' `other` branch.
+type KindArg = Args['client.settings.biometric.title']['kind'];
 
 // "Unlock with Face ID": a row with a switch, when the phone has one.
 export function BiometricRow() {
   const { settings } = useSettings();
   const save = useSaved();
   const { setLocked } = useAuth();
-  const [name, setName] = useState<string | null>(null);
+  const [found, setFound] = useState<BiometricKind | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    biometricName().then(setName);
+    biometricKind().then(setFound);
   }, []);
 
-  if (!name) return null;
+  if (!found) return null;
+  const kind = found as KindArg;
 
   async function toggle(on: boolean) {
     setError(null);
-    if (on && !(await confirmIdentity(`Turn on ${name} for Voltrix`))) {
-      return setError(`${name} didn’t work, so it is still off.`);
+    if (on && !(await confirmIdentity(t('client.settings.biometric.reason', { kind })))) {
+      return setError(t('client.settings.biometric.failed', { kind }));
     }
     setLocked(false);
     save({ biometric: on });
@@ -341,11 +381,15 @@ export function BiometricRow() {
   return (
     <Group>
       <ListRow
-        title={`Unlock with ${name}`}
-        subtitle={error ?? 'Asked each time the app opens'}
+        title={t('client.settings.biometric.title', { kind })}
+        subtitle={error ?? t('client.settings.biometric.subtitle')}
         leading={<IconTile icon="lock-closed-outline" />}
         trailing={
-          <Toggle accessibilityLabel={`Unlock with ${name}`} value={settings.biometric} onValueChange={toggle} />
+          <Toggle
+            accessibilityLabel={t('client.settings.biometric.title', { kind })}
+            value={settings.biometric}
+            onValueChange={toggle}
+          />
         }
         last
       />
@@ -370,19 +414,18 @@ export function ReminderPicker() {
   }
 
   return (
-    <Section title="Before each session">
+    <Section title={t('client.settings.reminder.title')}>
       <Chips options={REMINDER_OPTIONS} value={String(settings.reminder)} onChange={choose} wrap />
       <Text variant="footnote" tone="secondary">
-        {settings.reminder
-          ? `A notification ${leadLabel(settings.reminder)} before every booked session.`
-          : 'Session reminders are off.'}
-        {Platform.OS === 'web' && settings.reminder ? ' On a computer, only while Voltrix is open.' : ''}
+        {!settings.reminder
+          ? t('client.settings.reminder.off')
+          : Platform.OS === 'web'
+            ? t('client.settings.reminder.onWeb', { lead: leadLabel(settings.reminder) })
+            : t('client.settings.reminder.on', { lead: leadLabel(settings.reminder) })}
       </Text>
       {blocked ? (
-        <ErrorText>
-          {Platform.OS === 'web'
-            ? 'Notifications are blocked in this browser. Allow them for this site, then pick a time again.'
-            : 'Notifications are off for Voltrix. Turn them on in your phone settings, then pick a time again.'}
+        <ErrorText testID="reminder-blocked">
+          {Platform.OS === 'web' ? t('client.settings.reminder.blockedWeb') : t('client.settings.reminder.blocked')}
         </ErrorText>
       ) : null}
     </Section>
@@ -419,17 +462,17 @@ export function AppearancePickers() {
   const save = useSaved();
   return (
     <>
-      <Section title="Theme">
+      <Section title={t('client.settings.theme.title')}>
         <Segmented
           options={options(APPEARANCE)}
           value={settings.appearance}
           onChange={(appearance) => save({ appearance })}
         />
         <Text variant="footnote" tone="secondary">
-          Auto follows your phone.
+          {t('client.settings.theme.note')}
         </Text>
       </Section>
-      <Section title="Colour">
+      <Section title={t('client.settings.accent.title')}>
         <View style={styles.swatches}>
           {(Object.keys(ACCENTS) as AccentName[]).map((name) => {
             const selected = settings.accent === name;
@@ -437,14 +480,15 @@ export function AppearancePickers() {
               <Pressable
                 key={name}
                 accessibilityRole="button"
-                accessibilityLabel={ACCENTS[name].label}
+                accessibilityLabel={t(ACCENTS[name].label)}
                 accessibilityState={{ selected }}
                 onPress={() => {
                   if (selected) return;
                   haptic.select();
                   save({ accent: name });
                 }}
-                style={[styles.swatchRing, selected && { borderColor: Colors.text }]}>
+                style={[styles.swatchRing, selected && { borderColor: Colors.text }]}
+                testID={`accent-${name}`}>
                 <View style={[styles.swatch, { backgroundColor: ACCENTS[name].color }]}>
                   {selected ? <Ionicons name="checkmark" size={20} color={ACCENTS[name].on} /> : null}
                 </View>
@@ -453,7 +497,7 @@ export function AppearancePickers() {
           })}
         </View>
         <Text variant="footnote" tone="secondary">
-          {ACCENTS[settings.accent].label}, for the main button on each screen.
+          {t('client.settings.accent.note', { accent: settings.accent })}
         </Text>
       </Section>
     </>
@@ -490,9 +534,9 @@ export function BlockedList() {
     try {
       await unblockPerson(person.blocked_id);
       setBlocked((current) => current?.filter((b) => b.blocked_id !== person.blocked_id) ?? null);
-      toast(`${person.name || 'Voltrix member'} unblocked`);
+      toast(t('client.settings.blocked.unblocked', { who: whoOf(person.name), name: person.name ?? '' }));
     } catch (e) {
-      setError(plainError(e, 'Could not unblock. Try again.'));
+      setError(plainError(e, t('client.settings.blocked.unblockFailed')));
     }
     setBusy(null);
   }
@@ -502,14 +546,14 @@ export function BlockedList() {
       <Notice
         tone="danger"
         action={{
-          label: 'Try again',
+          label: t('client.settings.blocked.tryAgain'),
           onPress: () => {
             setFailed(false);
             setAttempt((n) => n + 1);
           },
           testID: 'blocked-retry',
         }}>
-        Your blocked list couldn’t be loaded.
+        {t('client.settings.blocked.loadFailed')}
       </Notice>
     );
   if (!blocked) return <SkeletonRows count={2} avatar />;
@@ -518,18 +562,19 @@ export function BlockedList() {
       {blocked.length ? (
         <Group>
           {blocked.map((person, i) => {
-            const name = person.name || 'Voltrix member';
+            const who = whoOf(person.name);
             return (
               <ListRow
                 key={person.blocked_id}
-                title={name}
+                title={who === 'named' && person.name ? person.name : t('client.settings.blocked.member')}
                 leading={<Avatar url={person.avatar_url} name={person.name} size={40} />}
                 trailing={
                   <Button
-                    title="Unblock"
+                    title={t('client.settings.blocked.unblock')}
                     variant="secondary"
                     size="small"
-                    accessibilityLabel={`Unblock ${name}`}
+                    accessibilityLabel={t('client.settings.blocked.unblockSpoken', { who, name: person.name ?? '' })}
+                    testID={`unblock-${person.blocked_id}`}
                     loading={busy === person.blocked_id}
                     onPress={() => unblock(person)}
                   />
@@ -540,7 +585,12 @@ export function BlockedList() {
           })}
         </Group>
       ) : (
-        <EmptyState compact icon="hand-left-outline" title="No one blocked" message="People you block show up here." />
+        <EmptyState
+          compact
+          icon="hand-left-outline"
+          title={t('client.settings.blocked.empty.title')}
+          message={t('client.settings.blocked.empty.message')}
+        />
       )}
       <ErrorText>{error}</ErrorText>
     </View>

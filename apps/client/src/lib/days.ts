@@ -1,9 +1,10 @@
+import { t } from '@/i18n/runtime';
 import { fromDayKey } from '@/lib/food';
-import { dayMonthShort, time24, weekdayShort } from '@/lib/format';
+import { dateText, dayMonthShort, time24 } from '@/lib/format';
 import { addDays, dayKey } from '@/lib/sessions';
 
-// Short dates for the training and progress screens, written out the same way on every
-// phone and browser: "9 Oct", "Thu 9 Oct". Days are the person's own date (YYYY-MM-DD).
+// Short dates for the training and progress screens, in the person's language and region (the formatters of
+// lib/format.ts): "9 Oct", "Thu 9 Oct" in English. Days are the person's own date (YYYY-MM-DD).
 
 // '9 Oct'
 export function dayMonth(day: string): string {
@@ -12,20 +13,19 @@ export function dayMonth(day: string): string {
 
 // 'Thu 9 Oct'
 export function weekdayDayMonth(day: string): string {
-  const date = fromDayKey(day);
-  return `${weekdayShort(date)} ${dayMonthShort(date)}`;
+  return dateText(fromDayKey(day), 'weekdayDayMonth');
 }
 
 // 'Today', 'Yesterday' or 'Mon 6 Oct'.
 export function relativeDay(day: string, today = new Date()): string {
-  if (day === dayKey(today)) return 'Today';
-  if (day === dayKey(addDays(today, -1))) return 'Yesterday';
+  if (day === dayKey(today)) return t('format.app.day.today');
+  if (day === dayKey(addDays(today, -1))) return t('format.app.day.yesterday');
   return weekdayDayMonth(day);
 }
 
-// One letter for a 7-day bar chart: 'M', 'T', 'W'…
+// One letter for a 7-day bar chart: 'M', 'T', 'W'… (the language's own narrow weekday names).
 export function weekdayLetter(day: string): string {
-  return weekdayShort(fromDayKey(day)).slice(0, 1);
+  return dateText(fromDayKey(day), 'weekdayNarrow');
 }
 
 // '17:05' from an ISO time.

@@ -4,59 +4,60 @@ import { Platform, StyleSheet, type TextStyle } from 'react-native';
 // can pick in Settings. Voltrix is orange on white by default.
 
 // `color` fills buttons and chips, with `on` as the text on top. Text, icons and
-// links on the page use `ink`, which stays readable on that scheme's background.
+// links on the page use `ink`, which stays readable on that scheme's background. `label` is the key of
+// the colour's name in the catalogue, shown with t().
 export const ACCENTS = {
   orange: {
-    label: 'Voltrix orange',
+    label: 'client.settings.accent.orange',
     color: '#FF5B14',
     pressed: '#E04A08',
     on: '#0E0E0F',
     ink: { dark: '#FF5B14', light: '#C2410C' },
   },
   blue: {
-    label: 'Blue',
+    label: 'client.settings.accent.blue',
     color: '#2F80FF',
     pressed: '#1D66DB',
     on: '#0E0E0F',
     ink: { dark: '#5B9BFF', light: '#1D66DB' },
   },
   green: {
-    label: 'Green',
+    label: 'client.settings.accent.green',
     color: '#22C55E',
     pressed: '#16A34A',
     on: '#0E0E0F',
     ink: { dark: '#22C55E', light: '#15803D' },
   },
   teal: {
-    label: 'Teal',
+    label: 'client.settings.accent.teal',
     color: '#14B8A6',
     pressed: '#0F9488',
     on: '#0E0E0F',
     ink: { dark: '#14B8A6', light: '#0F766E' },
   },
   purple: {
-    label: 'Purple',
+    label: 'client.settings.accent.purple',
     color: '#8B5CF6',
     pressed: '#7340E8',
     on: '#0E0E0F',
     ink: { dark: '#A78BFA', light: '#7340E8' },
   },
   pink: {
-    label: 'Pink',
+    label: 'client.settings.accent.pink',
     color: '#EC4899',
     pressed: '#D02F7E',
     on: '#0E0E0F',
     ink: { dark: '#F472B6', light: '#BE185D' },
   },
   red: {
-    label: 'Red',
+    label: 'client.settings.accent.red',
     color: '#EF4444',
     pressed: '#D42C2C',
     on: '#0E0E0F',
     ink: { dark: '#F87171', light: '#C52A2A' },
   },
   yellow: {
-    label: 'Yellow',
+    label: 'client.settings.accent.yellow',
     color: '#FACC15',
     pressed: '#E0B400',
     on: '#0E0E0F',
@@ -240,6 +241,7 @@ export function mix(hex: string, toward: string, amount: number): string {
 
 // The fonts in assets/fonts (see constants/fonts.ts). The weight lives in the family name, so
 // never set fontWeight together with these. On the web each one falls back to the system font.
+// i18n-ignore: a font stack, not language
 const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 const family = (name: string) => (Platform.OS === 'web' ? `${name}, ${SANS}` : name);
 

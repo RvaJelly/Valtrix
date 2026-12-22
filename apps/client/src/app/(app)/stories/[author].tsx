@@ -22,20 +22,11 @@ import { PostMenu } from '@/components/post-menu';
 import { Text } from '@/components/ui';
 import { VerifiedMark } from '@/components/verified-badge';
 import { BRAND, fontOf, Spacing, themed, withAlpha } from '@/constants/theme';
+import { t, type Args } from '@/i18n';
 import { plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
-import {
-  authorName,
-  loadSeen,
-  loadStories,
-  markSeen,
-  mediaUrl,
-  setLiked,
-  timeAgo,
-  type Story,
-  type StoryGroup,
-} from '@/lib/posts';
-import { compactCount, loadCounts, type PostCounts } from '@/lib/social';
+import { loadSeen, loadStories, markSeen, mediaUrl, setLiked, timeAgo, type Story, type StoryGroup } from '@/lib/posts';
+import { loadCounts, whoOf, type PostCounts } from '@/lib/social';
 import { listTrainers } from '@/lib/trainers';
 import { cachedVideo } from '@/lib/media-cache';
 
@@ -88,7 +79,7 @@ export default function StoryViewer() {
     Promise.all([loadStories(), loadSeen(), listTrainers().catch(() => [])])
       .then(([all, seenBefore, trainers]) => {
         const start = all.findIndex((g) => g.author_id === author);
-        if (start < 0) return setError('This story has ended.');
+        if (start < 0) return setError(t('client.social.stories.ended'));
         const shown = all.slice(start);
         setSeen(seenBefore);
         setTrainerIds(new Set(trainers.map((t) => t.id)));
@@ -106,7 +97,7 @@ export default function StoryViewer() {
           () => {},
         );
       })
-      .catch((e) => setError(plainError(e, 'Could not load stories.')));
+      .catch((e) => setError(plainError(e, t('client.social.stories.loadFailed'))));
   }, [author]);
 
   const group = groups?.[position.group];
@@ -224,7 +215,11 @@ export default function StoryViewer() {
   }
 
   const url = mediaUrl(story.media_path);
-  const name = authorName(group);
+  // A person with no name is never put inside a sentence: each sentence has its own no-name branch.
+  const who = whoOf(group.author_name);
+  const name = group.author_name ?? '';
+  // Whose story: the name as it is, or the app's words for a person with no name.
+  const shown = who === 'named' ? name : t('client.social.stories.header', { who: 'unnamed' as HeaderWho });
   const liked = !!counts.get(story.id)?.liked_by_me;
   // Unknown until the counts come (or if they can't): never "No likes yet" then.
   const likes = counts.get(story.id)?.like_count;
@@ -243,7 +238,7 @@ export default function StoryViewer() {
             contentFit="contain"
             onLoad={() => setReadyId(story.id)}
             onError={() => setReadyId(story.id)}
-            accessibilityLabel={`Story from ${name}`}
+            accessibilityLabel={t('client.social.stories.spoken', { who, name })}
           />
         ) : (
           <VideoStory
@@ -263,7 +258,7 @@ export default function StoryViewer() {
 
       <Pressable
         style={StyleSheet.absoluteFill}
-        accessibilityLabel="Next story"
+        accessibilityLabel={t('client.social.stories.next')}
         // pageX counts from the left edge on every platform; the start third goes back.
         onPress={(e) => {
           const fromStart = rtl ? width - e.nativeEvent.pageX : e.nativeEvent.pageX;
@@ -292,13 +287,14 @@ export default function StoryViewer() {
           {/* A trainer's name opens their profile, in place of the stories. */}
           <Pressable
             accessibilityRole={isTrainer ? 'button' : undefined}
-            accessibilityLabel={isTrainer ? `See ${name}'s profile` : undefined}
+            accessibilityLabel={isTrainer ? t('client.social.stories.profile', { who, name }) : undefined}
             disabled={!isTrainer}
             onPress={() => router.replace({ pathname: '/trainers/[id]', params: { id: authorId } })}
             style={styles.author}>
-            <Avatar url={group.author_avatar} name={name} size={32} />
-            <Text variant="callout" style={styles.name} numberOfLines={1}>
-              {group.is_mine ? 'Your story' : name}
+            <Avatar url={group.author_avatar} name={shown} size={32} />
+            {/* Two lines at most: the app's own words can run longer in another language. */}
+            <Text variant="callout" style={styles.name} numberOfLines={2}>
+              {group.is_mine ? t('client.social.stories.header', { who: 'mine' as HeaderWho }) : shown}
             </Text>
             {group.is_mine ? null : <VerifiedMark id={group.author_id} color={BRAND.white} standalone />}
           </Pressable>
@@ -308,12 +304,16 @@ export default function StoryViewer() {
           <View style={{ flex: 1 }} />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="More options"
+            accessibilityLabel={t('client.social.stories.more')}
             onPress={() => setMenuPost(story)}
             style={styles.topButton}>
             <Ionicons name="ellipsis-horizontal" size={24} color={BRAND.white} />
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={close} style={styles.topButton}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('client.social.stories.close')}
+            onPress={close}
+            style={styles.topButton}>
             <Ionicons name="close" size={28} color={BRAND.white} />
           </Pressable>
         </View>
@@ -325,8 +325,8 @@ export default function StoryViewer() {
             accessibilityRole="button"
             accessibilityLabel={
               likes === undefined
-                ? 'See who liked your story'
-                : `See who liked your story, ${likes} ${likes === 1 ? 'like' : 'likes'}`
+                ? t('client.social.stories.likesSpokenUnknown')
+                : t('client.social.stories.likesSpoken', { count: likes })
             }
             onPress={() => setLikersFor(story.id)}
             hitSlop={8}
@@ -334,16 +334,16 @@ export default function StoryViewer() {
             <Ionicons name="heart" size={18} color={BRAND.white} />
             <Text variant="callout" style={styles.likesText}>
               {likes === undefined
-                ? 'See likes'
+                ? t('client.social.stories.seeLikes')
                 : likes
-                  ? `${compactCount(likes)} ${likes === 1 ? 'like' : 'likes'}`
-                  : 'No likes yet'}
+                  ? t('client.social.stories.likes', { count: likes })
+                  : t('client.social.stories.noLikes')}
             </Text>
           </Pressable>
         ) : (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={liked ? 'Unlike story' : 'Like story'}
+            accessibilityLabel={liked ? t('client.social.stories.unlike') : t('client.social.stories.like')}
             accessibilityState={{ selected: liked }}
             onPress={() => toggleLike(story.id)}
             hitSlop={8}
@@ -404,7 +404,7 @@ function CloseButton({ top }: { top: number }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Close"
+      accessibilityLabel={t('client.social.stories.close')}
       hitSlop={10}
       onPress={close}
       style={{ position: 'absolute', top: top + Spacing.three, end: Spacing.three }}>
@@ -412,6 +412,9 @@ function CloseButton({ top }: { top: number }) {
     </Pressable>
   );
 }
+
+// The header's words in place of a name: the person's own story, or a person with no name.
+type HeaderWho = Args['client.social.stories.header']['who'];
 
 // Stories are always shown on black, whatever the app's theme.
 const FADE = `linear-gradient(to bottom, ${withAlpha(BRAND.iron, 0.55)}, ${withAlpha(BRAND.iron, 0)})`;

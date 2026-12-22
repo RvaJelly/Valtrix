@@ -4,10 +4,12 @@ import { Pressable, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Button, Text } from '@/components/ui';
 import { BRAND, Colors, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { currentCall, ringingCalls } from '@/lib/calls';
 import { Ionicons } from '@/lib/ionicons';
 import { trainerName, type Session } from '@/lib/sessions';
+import { whoOf } from '@/lib/social';
 
 // Both people can join an online session's video call from this long before it
 // starts until it ends.
@@ -58,6 +60,9 @@ export function JoinCall({
   const [joining, setJoining] = useState(false);
   if (!session.client_id || !canJoin(session, now)) return null;
   const name = trainerName(session);
+  // A trainer with no name is never put inside a sentence: the spoken name has its own no-name branch.
+  const own = session.trainer_name || session.business_name || '';
+  const spoken = t('client.social.join.spoken', { who: whoOf(own), name: own });
   const params = { chat: session.client_id, video: '1', name, avatar: session.trainer_avatar ?? '' };
   async function onPress() {
     setJoining(true);
@@ -67,10 +72,10 @@ export function JoinCall({
   if (!onAccent) {
     return (
       <Button
-        title="Join video call"
+        title={t('client.social.join.button')}
         icon="videocam-outline"
         size={size}
-        accessibilityLabel={`Join video call with ${name}`}
+        accessibilityLabel={spoken}
         loading={joining}
         onPress={onPress}
         style={style}
@@ -80,13 +85,13 @@ export function JoinCall({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Join video call with ${name}`}
+      accessibilityLabel={spoken}
       disabled={joining}
       onPress={onPress}
       style={({ pressed }) => [styles.button, pressed && { opacity: 0.85 }, style]}>
       <Ionicons name="videocam-outline" size={20} color={BRAND.white} />
       <Text variant="button" style={{ color: BRAND.white }}>
-        Join video call
+        {t('client.social.join.button')}
       </Text>
     </Pressable>
   );

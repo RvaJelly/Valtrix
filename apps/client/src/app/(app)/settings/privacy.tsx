@@ -1,29 +1,30 @@
 import { router } from 'expo-router';
 
+import { readerTitle } from '@/components/legal/legal-reader';
 import { BlockedList, SettingsPage, useMyTrainers } from '@/components/settings-parts';
 import { Group, IconTile, ListRow, Section, Text } from '@/components/ui';
+import { t, type Args } from '@/i18n';
 
 // What trainers see, and the people the client blocked. Someone with no trainer yet reads what one
 // will see when they join.
 export default function PrivacySettings() {
   const { trainers } = useMyTrainers();
-  const none = trainers?.length === 0;
+  // Whether the person has a trainer yet: with none, the page says what one will see.
+  const which: PrivacyTrainers = trainers && !trainers.length ? 'none' : 'some';
   return (
     <SettingsPage>
-      <Section title={none ? 'When you join a trainer' : 'Your trainers see'}>
+      <Section title={t('client.settings.privacy.trainersSee.title', { trainers: which })}>
         <Text variant="callout" tone="secondary">
-          {none
-            ? 'They will see your food diary, workouts, progress (including photos), check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.'
-            : 'Your food diary, workouts, progress (including photos), check-ins, habits, your health form if you filled it in, your sessions with them and your chats with them.'}
+          {t('client.settings.privacy.trainersSee.text', { trainers: which })}
         </Text>
       </Section>
-      <Section title="Blocked people">
+      <Section title={t('client.settings.blocked.title')}>
         <BlockedList />
       </Section>
       <Group>
         <ListRow
-          title="Privacy Policy"
-          subtitle="How Voltrix uses your information"
+          title={readerTitle('privacy')}
+          subtitle={t('client.settings.privacy.policy')}
           subtitleLines={2}
           leading={<IconTile icon="shield-checkmark-outline" />}
           onPress={() => router.push('/settings/privacy-policy')}
@@ -34,3 +35,5 @@ export default function PrivacySettings() {
     </SettingsPage>
   );
 }
+
+type PrivacyTrainers = Args['client.settings.privacy.trainersSee.title']['trainers'];

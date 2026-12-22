@@ -4,10 +4,12 @@ import { useMemo, useState } from 'react';
 import { ChatList } from '@/components/chat-list';
 import { Button } from '@/components/ui';
 import { Layout } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
 import { serialLoad } from '@/lib/serial';
+import { whoOf } from '@/lib/social';
 import { loadInvites, loadTrainers, trainerTitle, type Invite, type Trainer } from '@/lib/trainers';
 
 export default function Chats() {
@@ -48,30 +50,37 @@ export default function Chats() {
   const first = invites[0];
   const own = trainers?.[0];
   const ownName = own ? trainerTitle(own) : '';
+  // The trainer's first name; a trainer with no name is never put inside a sentence (each has a no-name branch).
+  const ownWho = whoOf(own ? own.trainer_name || own.business_name : null);
   const ownFirst = ownName.split(' ')[0] || ownName;
+  const firstName = first ? first.trainer_name || first.business_name : null;
   return (
     <ChatList
-      title="Chats"
+      title={t('client.social.chats.title')}
       maxWidth={Layout.maxClient}
       empty={
         first
           ? {
-              title: 'No chats yet',
-              message: `${invites.length > 1 ? 'Trainers have' : `${trainerTitle(first)} has`} invited you to train with them. Accept on Home to message and call them here.`,
+              title: t('client.social.chats.empty.title'),
+              message: t('client.social.chats.empty.invites', {
+                count: invites.length,
+                who: whoOf(firstName),
+                name: firstName ?? '',
+              }),
               action: (
                 <Button
-                  title={invites.length > 1 ? 'See invites' : 'See invite'}
+                  title={t('client.social.chats.empty.seeInvites', { count: invites.length })}
                   onPress={() => router.navigate('/')}
                 />
               ),
             }
           : own
             ? {
-                title: 'No chats yet',
-                message: `Messages and calls with ${ownFirst} show up here.`,
+                title: t('client.social.chats.empty.title'),
+                message: t('client.social.chats.empty.withTrainer', { who: ownWho, name: ownFirst }),
                 action: (
                   <Button
-                    title={`Message ${ownFirst}`}
+                    title={t('client.social.chats.empty.message', { who: ownWho, name: ownFirst })}
                     icon="chatbubble-outline"
                     variant="secondary"
                     onPress={() =>
@@ -84,11 +93,11 @@ export default function Chats() {
                 ),
               }
             : {
-                title: 'No chats yet',
-                message: 'Once you accept your trainer’s invite, you can message and call them here.',
+                title: t('client.social.chats.empty.title'),
+                message: t('client.social.chats.empty.noTrainer'),
                 // The screen's one action, as on Plan.
                 action: trainers ? (
-                  <Button title="Find a trainer" size="medium" onPress={() => router.push('/trainers')} />
+                  <Button title={t('client.social.chats.empty.findTrainer')} size="medium" onPress={() => router.push('/trainers')} />
                 ) : undefined,
               }
       }

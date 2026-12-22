@@ -29,6 +29,7 @@ function requestUrl(input: string | URL | Request): string {
 // more times (1, 2 and 4 seconds apart), and these would only fail again. lib/errors.ts reads the message as "Check
 // your connection".
 function connectionError(message: string): Error {
+  // i18n-ignore: the error's name, which postgrest-js and lib/errors.ts read, never shown
   return Object.assign(new Error(message), { name: 'AbortError' });
 }
 
@@ -39,6 +40,7 @@ function connectionError(message: string): Error {
 const limitedFetch: typeof fetch = async (input, init) => {
   if (!timeLimited(requestUrl(input), init?.body)) return fetch(input, init);
   const controller = new AbortController();
+  // i18n-ignore: never shown, lib/errors.ts gives a dropped connection its own words
   const timedOut = connectionError('Network request timed out');
   let late = false;
   const outer = init?.signal;
@@ -71,7 +73,9 @@ const limitedFetch: typeof fetch = async (input, init) => {
 // showing an empty account (lib/start-rules.ts sentWithoutLogin).
 const gateFetch: typeof fetch = async (input, init) => {
   const url = requestUrl(input);
+  // i18n-ignore: the name of the header the request carries its login in, not words
   if (sentWithoutLogin(url, new Headers(init?.headers).get('Authorization'), supabaseKey) && (await savedLogin())) {
+    // i18n-ignore: never shown, lib/errors.ts gives a dropped connection its own words
     throw connectionError('Network request failed');
   }
   const res = await limitedFetch(input, init);

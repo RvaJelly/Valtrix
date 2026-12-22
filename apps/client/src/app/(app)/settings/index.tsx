@@ -9,6 +9,7 @@ import { DeleteAccount } from '@/components/delete-account';
 import { SettingsPage, useMyTrainers } from '@/components/settings-parts';
 import { Group, IconTile, ListRow, Notice, Section, SkeletonRows, StatusPill, Text } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAccountStatus } from '@/lib/account-status';
 import { useAuth } from '@/lib/auth';
 import type { CalendarLink } from '@/lib/calendar-link';
@@ -28,6 +29,7 @@ import {
   type SettingsContext,
   type SettingsRow,
 } from '@/lib/settings-rows';
+import { whoOf } from '@/lib/social';
 import { trainerTitle } from '@/lib/trainers';
 
 // Settings: a short list of rows that open their own pages. The trainer rows open a page with
@@ -40,7 +42,11 @@ export default function Settings() {
   const push = usePushStatus();
   const { trainers, failed, reload } = useMyTrainers();
   const [codeOpen, setCodeOpen] = useState(false);
-  const name = profile?.full_name || 'Your profile';
+  const name = profile?.full_name || t('client.settings.profile.yours');
+  const spoken = t('client.settings.profile.spoken', {
+    who: whoOf(profile?.full_name),
+    name: profile?.full_name ?? '',
+  });
   const email = session?.user.email ?? '';
   // The health form and the calendar link: undefined until known, and left out on an older database
   // or when they can't be loaded.
@@ -90,29 +96,36 @@ export default function Settings() {
           title={name}
           subtitle={email}
           leading={<Avatar url={profile?.avatar_url ?? null} name={profile?.full_name ?? null} size={56} />}
-          accessibilityLabel={`Profile: ${name}`}
+          accessibilityLabel={spoken}
           onPress={() => router.push('/settings/profile')}
           last
         />
       </Group>
     ),
     trainers: (
-      <Section title="My trainers">
+      <Section title={t('client.settings.trainers.title')}>
         {trainers ? (
           trainers.length ? (
             <Group>
-              {trainers.map((t, i) => {
-                const title = trainerTitle(t);
-                const archived = t.client_status === 'archived';
+              {trainers.map((trainer) => {
+                const title = trainerTitle(trainer);
+                const archived = trainer.client_status === 'archived';
+                const own = trainer.trainer_name || trainer.business_name || '';
                 return (
                   <ListRow
-                    key={t.trainer_id}
+                    key={trainer.trainer_id}
                     title={title}
-                    subtitle={archived ? 'Archived you for now' : (t.business_name ?? undefined)}
-                    leading={<Avatar url={t.trainer_avatar} name={title} size={40} />}
-                    status={archived ? <StatusPill tone="neutral" label="Archived" /> : null}
-                    accessibilityLabel={archived ? `${title}, archived you for now` : title}
-                    onPress={() => router.push({ pathname: '/settings/trainer/[id]', params: { id: t.trainer_id } })}
+                    subtitle={archived ? t('client.settings.trainers.archivedLine') : (trainer.business_name ?? undefined)}
+                    // Up to four lines under a row: the words can run longer in another language.
+                    subtitleLines={4}
+                    leading={<Avatar url={trainer.trainer_avatar} name={title} size={40} />}
+                    status={archived ? <StatusPill tone="neutral" label={t('client.settings.trainers.archived')} /> : null}
+                    accessibilityLabel={
+                      archived ? t('client.settings.trainers.archivedSpoken', { who: whoOf(own), name: own }) : title
+                    }
+                    onPress={() =>
+                      router.push({ pathname: '/settings/trainer/[id]', params: { id: trainer.trainer_id } })
+                    }
                   />
                 );
               })}
@@ -121,10 +134,10 @@ export default function Settings() {
           ) : (
             <Group>
               <ListRow
-                title="No trainer yet"
+                title={t('client.settings.trainers.none.title')}
                 subtitle={
                   <Text variant="footnote" tone="secondary">
-                    You haven&apos;t joined a trainer. When a trainer invites you, the invite shows on Home.
+                    {t('client.settings.trainers.none.message')}
                   </Text>
                 }
                 leading={<IconTile icon="person-add-outline" />}
@@ -134,7 +147,7 @@ export default function Settings() {
           )
         ) : failed ? (
           <>
-            <Notice tone="danger">Your trainers could not be loaded. Check your connection.</Notice>
+            <Notice tone="danger">{t('client.settings.trainers.loadFailed')}</Notice>
             <Group>
               <JoinWithCode onPress={() => setCodeOpen(true)} />
             </Group>
@@ -151,7 +164,7 @@ export default function Settings() {
         {profile?.role === 'client' || owner ? <DeleteAccount /> : null}
         {profile?.role === 'trainer' && !owner ? (
           <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-            Signed in with your Voltrix Coach account. To delete it, use Voltrix Coach.
+            {t('client.settings.trainerAccount')}
           </Text>
         ) : null}
       </View>
@@ -204,10 +217,10 @@ function Rows({ rows, ctx }: { rows: SettingsRow[]; ctx: SettingsContext }) {
 function JoinWithCode({ onPress }: { onPress: () => void }) {
   return (
     <ListRow
-      title="Join a trainer with a code"
+      title={t('client.settings.trainers.code.title')}
       subtitle={
         <Text variant="footnote" tone="secondary" numberOfLines={2}>
-          Enter the code from your trainer’s message
+          {t('client.settings.trainers.code.subtitle')}
         </Text>
       }
       leading={<IconTile icon="key-outline" />}
@@ -226,8 +239,8 @@ function ProfileRetry({ onRetry }: { onRetry: () => Promise<void> }) {
     setBusy(false);
   }
   return (
-    <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: busy }}>
-      Your account details could not be loaded. Check your connection.
+    <Notice tone="danger" action={{ label: t('client.settings.profileRetry.tryAgain'), onPress: retry, loading: busy }}>
+      {t('client.settings.profileRetry.message')}
     </Notice>
   );
 }

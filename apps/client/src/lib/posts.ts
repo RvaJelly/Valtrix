@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { fmt, t } from '@/i18n/runtime';
 import type { PickedMedia } from '@/lib/media';
 import { loadCounts } from '@/lib/social';
 import { supabase } from '@/lib/supabase';
@@ -43,16 +44,8 @@ export type Reel = {
   comment_count: number;
 };
 
+// The codes the report sheet sends (its words are REPORT_REASONS in lib/owner-rules.ts).
 export type ReportReason = 'spam' | 'nudity' | 'violence' | 'hate' | 'bullying' | 'other';
-
-export const REPORT_REASONS: Record<ReportReason, string> = {
-  spam: 'Spam or scam',
-  nudity: 'Nudity or sexual content',
-  violence: 'Violence or dangerous acts',
-  hate: 'Hate speech or symbols',
-  bullying: 'Bullying or harassment',
-  other: 'Something else',
-};
 
 const BUCKET = 'posts';
 
@@ -60,18 +53,21 @@ export function mediaUrl(path: string) {
   return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
+// The owner centre's English sheets take this as it is (decision 19); a screen shows a person with no name by its own
+// whole sentence instead.
 export function authorName(post: { author_name: string | null }) {
-  return post.author_name || 'Voltrix member';
+  return post.author_name || 'Voltrix member'; // i18n-ignore: English for the owner centre's English sheets (decision 19)
 }
 
-// "now", "5m", "3h", "2d"
+// How long ago, short, in the language on screen: "now", "5m", "3h", "2d" in English.
 export function timeAgo(iso: string, now = Date.now()) {
   const minutes = Math.floor((now - new Date(iso).getTime()) / 60_000);
-  if (minutes < 1) return 'now';
-  if (minutes < 60) return `${minutes}m`;
+  if (minutes < 1) return t('client.social.ago.now');
+  if (minutes < 60) return fmt().unit(minutes, 'minute', 'narrow');
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h`;
-  return `${Math.floor(hours / 24)}d`;
+  if (hours < 24) return fmt().unit(hours, 'hour', 'narrow');
+  // Days are a message of their own, as in Voltrix Coach, so both apps write them the same way.
+  return t('client.social.ago.days', { count: Math.floor(hours / 24) });
 }
 
 export async function loadStories(): Promise<StoryGroup[]> {

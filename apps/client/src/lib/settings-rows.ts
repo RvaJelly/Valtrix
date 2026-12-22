@@ -7,7 +7,8 @@
 //   * a row: an icon, a title and a subtitle, opening a page (`href`) or doing something (`action`);
 //   * a part (`part`): a component that draws itself, in its own group;
 //   * a block (`block`): drawn by the Settings page itself, because it needs the page's own state.
-// `show` hides a line when it answers false. A row's subtitle is words, or worked out from the context.
+// `show` hides a line when it answers false. A row's subtitle is words, or worked out from the context. Titles and
+// subtitles are read when the page draws (getters), so they are in the language on screen.
 //
 // Lines that change later, each by its own package: R7 turns Notifications into Reminders and may add WhatsApp (its
 // placeholder). R4's email change lives on the Account and password page, and D1's health data under Privacy, not
@@ -16,12 +17,9 @@ import type { ComponentType } from 'react';
 import type { Href } from 'expo-router';
 
 import { OwnerCentreRow } from '@/components/owner-entry';
-import { APPEARANCE, LENGTHS, UNITS } from '@/components/settings-parts';
 import type { IconName } from '@/components/ui';
-import { ACCENTS } from '@/constants/theme';
 import { t, useI18n } from '@/i18n';
 import { useAuth, type Profile } from '@/lib/auth';
-import { dayMonth } from '@/lib/format';
 import type { HealthForm } from '@/lib/health';
 import { useHealthPrefs } from '@/lib/health/prefs';
 import { settingsLine, type PushStatus } from '@/lib/push-rules';
@@ -93,8 +91,13 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'health',
     section: 'general',
     icon: 'medkit-outline',
-    title: 'Health form',
-    subtitle: (c) => (c.health ? `Signed ${dayMonth(new Date(c.health.signed_at))}` : 'Not filled in'),
+    get title() {
+      return t('client.settings.rows.health.title');
+    },
+    subtitle: (c) =>
+      c.health
+        ? t('client.settings.rows.health.signed', { date: new Date(c.health.signed_at) })
+        : t('client.settings.rows.health.notFilled'),
     href: '/health',
     testID: 'settings-health',
     show: (c) => c.health !== undefined,
@@ -104,10 +107,18 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'calendar',
     section: 'general',
     icon: 'link-outline',
-    title: 'Calendar link',
+    get title() {
+      return t('client.settings.rows.calendar.title');
+    },
     // A trainer's link is the one in Voltrix Coach. Nothing until the profile says which.
     subtitle: (c) =>
-      !c.profile ? undefined : c.profile.role === 'trainer' ? 'In Voltrix Coach' : c.calendarOn ? 'On' : 'Off',
+      !c.profile
+        ? undefined
+        : c.profile.role === 'trainer'
+          ? t('client.settings.rows.calendar.inCoach')
+          : c.calendarOn
+            ? t('client.settings.rows.calendar.on')
+            : t('client.settings.rows.calendar.off'),
     href: '/settings/calendar',
     testID: 'settings-calendar',
     show: (c) => c.calendarOn !== undefined,
@@ -117,19 +128,27 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'notifications',
     section: 'general',
     icon: 'notifications-outline',
-    title: 'Notifications',
+    get title() {
+      return t('client.settings.rows.notifications');
+    },
     subtitle: (c) => settingsLine(c.push, c.settings.reminder ? leadLabel(c.settings.reminder) : null),
     href: '/settings/notifications',
   },
 
+  // i18n-ignore: a note for developers, never shown
   { id: 'whatsapp', planned: 'R7: WhatsApp, if it gets a row here; design-reach §1.9 reaches it from Reminders' },
 
   {
     id: 'messages',
     section: 'general',
     icon: 'mail-outline',
-    title: 'Messages from Voltrix',
-    subtitle: (c) => (c.unseen ? `${c.unseen} new` : 'About your account, from Voltrix'),
+    get title() {
+      return t('client.settings.rows.messages.title');
+    },
+    subtitle: (c) =>
+      c.unseen
+        ? t('client.settings.rows.messages.unseen', { count: c.unseen })
+        : t('client.settings.rows.messages.subtitle'),
     href: '/settings/messages',
     testID: 'settings-messages',
     badge: (c) => c.unseen,
@@ -139,8 +158,11 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'units',
     section: 'general',
     icon: 'barbell-outline',
-    title: 'Units and formats',
-    subtitle: (c) => `${UNITS[c.settings.units]} · ${LENGTHS[c.settings.lengths]}`,
+    get title() {
+      return t('client.settings.rows.units.title');
+    },
+    subtitle: (c) =>
+      t('client.settings.rows.units.subtitle', { weights: c.settings.units, lengths: c.settings.lengths }),
     href: '/settings/units',
   },
 
@@ -162,8 +184,11 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'appearance',
     section: 'general',
     icon: 'contrast-outline',
-    title: 'Appearance',
-    subtitle: (c) => `${APPEARANCE[c.settings.appearance]} · ${ACCENTS[c.settings.accent].label}`,
+    get title() {
+      return t('client.settings.rows.appearance.title');
+    },
+    subtitle: (c) =>
+      t('client.settings.rows.appearance.subtitle', { theme: c.settings.appearance, accent: c.settings.accent }),
     href: '/settings/appearance',
   },
 
@@ -171,8 +196,12 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'privacy',
     section: 'general',
     icon: 'hand-left-outline',
-    title: 'Privacy',
-    subtitle: 'Blocked people and who sees what you share',
+    get title() {
+      return t('client.settings.rows.privacy.title');
+    },
+    get subtitle() {
+      return t('client.settings.rows.privacy.subtitle');
+    },
     href: '/settings/privacy',
   },
 
@@ -180,8 +209,10 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'account',
     section: 'general',
     icon: 'key-outline',
-    title: 'Account and password',
-    subtitle: (c) => c.email || 'Email and password',
+    get title() {
+      return t('client.settings.rows.account.title');
+    },
+    subtitle: (c) => c.email || t('client.settings.rows.account.subtitle'),
     href: '/settings/account',
   },
 
@@ -189,8 +220,12 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'help',
     section: 'general',
     icon: 'help-circle-outline',
-    title: 'Help',
-    subtitle: 'Terms, privacy and app version',
+    get title() {
+      return t('client.settings.rows.help.title');
+    },
+    get subtitle() {
+      return t('client.settings.rows.help.subtitle');
+    },
     href: '/settings/help',
   },
 
@@ -200,7 +235,9 @@ export const SETTINGS_ROWS: readonly SettingsEntry[] = [
     id: 'sign-out',
     section: 'sign-out',
     icon: 'log-out-outline',
-    title: 'Sign out',
+    get title() {
+      return t('client.settings.rows.signOut');
+    },
     action: (c) => c.signOut(),
     chevron: false,
   },

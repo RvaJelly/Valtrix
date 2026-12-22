@@ -8,14 +8,17 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CommunityRules } from '@/components/community-rules';
 import { Button, ErrorText, Text, TextField } from '@/components/ui';
 import { BRAND, Colors, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { plainError } from '@/lib/errors';
 import { Ionicons } from '@/lib/ionicons';
-import { MediaError, pickMedia, REEL_LENGTH_HINT, type PickedMedia } from '@/lib/media';
+import { deviceKind, MediaError, pickMedia, REEL_LIMITS, type PickedMedia } from '@/lib/media';
 import { useGoBack } from '@/lib/nav';
 import { acceptRules, createPost, hasAcceptedRules } from '@/lib/posts';
 
 const CAPTION_MAX = 2200;
+// How long a story shows.
+const STORY_HOURS = 24;
 
 // Share a story (a photo or video that lasts 24 hours) or a reel (a short video).
 export default function NewPost() {
@@ -46,7 +49,7 @@ export default function NewPost() {
       const picked = await pickMedia(kind, from);
       if (picked) setMedia(picked);
     } catch (e) {
-      setError(e instanceof MediaError ? e.message : 'Could not open that. Try another one.');
+      setError(e instanceof MediaError ? e.message : t('client.social.post.openFailed'));
     }
     setBusy(null);
   }
@@ -59,26 +62,32 @@ export default function NewPost() {
       await createPost(session.user.id, kind, media, kind === 'reel' ? caption : null);
       goBack(kind === 'reel' ? '/reels' : '/');
     } catch (e) {
-      setError(plainError(e, 'Could not share it. Try again.'));
+      setError(plainError(e, t('client.social.post.shareFailed')));
       setBusy(null);
     }
   }
 
-  const title = kind === 'reel' ? 'New reel' : 'New story';
+  const title = t('client.social.post.title', { kind });
 
   // The one main button, held at the bottom of the screen.
   const footer =
     rules === 'ask' ? (
-      <Button title="I agree" onPress={agree} />
+      <Button title={t('client.social.post.agree')} onPress={agree} />
     ) : rules === 'agreed' && media ? (
       <>
         <ErrorText>{error}</ErrorText>
         <Button
-          title={kind === 'reel' ? 'Share reel' : 'Share to your story'}
+          title={t('client.social.post.share', { kind })}
           onPress={share}
           loading={busy === 'sharing'}
+          testID="post-share"
         />
-        <Button title="Choose another" variant="ghost" onPress={() => setMedia(null)} disabled={!!busy} />
+        <Button
+          title={t('client.social.post.chooseAnother')}
+          variant="ghost"
+          onPress={() => setMedia(null)}
+          disabled={!!busy}
+        />
       </>
     ) : null;
 
@@ -89,10 +98,10 @@ export default function NewPost() {
         {rules === 'ask' ? (
           <View style={{ gap: Spacing.tight }}>
             <Text variant="title" accessibilityRole="header">
-              Community rules
+              {t('client.social.post.rules.title')}
             </Text>
             <Text variant="callout" tone="secondary">
-              Everyone on Voltrix can see what you share. Before your first post, please agree to keep it:
+              {t('client.social.post.rules.intro')}
             </Text>
             <View style={{ marginTop: Spacing.two }}>
               <CommunityRules />
@@ -112,24 +121,25 @@ export default function NewPost() {
               </View>
               <Text variant="callout" tone="secondary" style={{ textAlign: 'center', maxWidth: 320 }}>
                 {kind === 'reel'
-                  ? `${REEL_LENGTH_HINT} Everyone on Voltrix can watch them.`
-                  : 'Your story shows on everyone’s Home for 24 hours, then disappears.'}
+                  ? t('client.social.post.reelIntro', { device: deviceKind(), ...REEL_LIMITS })
+                  : t('client.social.post.storyIntro', { hours: STORY_HOURS })}
               </Text>
             </View>
             {Platform.OS !== 'web' ? (
               <Button
-                title={kind === 'reel' ? 'Record a video' : 'Take a photo or video'}
+                title={t('client.social.post.camera', { kind })}
                 icon="camera-outline"
                 onPress={() => pick('camera')}
                 disabled={!!busy}
               />
             ) : null}
             <Button
-              title={Platform.OS === 'web' ? 'Choose a file' : 'Choose from your phone'}
+              title={t('client.social.post.library', { on: Platform.OS === 'web' ? 'web' : 'phone' })}
               icon="images-outline"
               variant={Platform.OS === 'web' ? 'primary' : 'secondary'}
               onPress={() => pick('library')}
               loading={busy === 'picking'}
+              testID="post-choose"
             />
             <ErrorText>{error}</ErrorText>
           </View>
@@ -143,7 +153,7 @@ export default function NewPost() {
                   source={{ uri: media.uri }}
                   style={styles.fill}
                   contentFit="cover"
-                  accessibilityLabel="Your photo"
+                  accessibilityLabel={t('client.social.post.photoLabel')}
                 />
               ) : (
                 <PreviewVideo uri={media.uri} />
@@ -151,9 +161,9 @@ export default function NewPost() {
             </View>
             {kind === 'reel' ? (
               <TextField
-                label="Caption"
+                label={t('client.social.post.caption')}
                 optional
-                placeholder="Say something about your video"
+                placeholder={t('client.social.post.captionPlaceholder')}
                 value={caption}
                 onChangeText={setCaption}
                 maxLength={CAPTION_MAX}
@@ -163,7 +173,7 @@ export default function NewPost() {
             ) : null}
             {busy === 'sharing' && media.type === 'video' ? (
               <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }}>
-                Uploading your video. Keep Voltrix open until it&apos;s done.
+                {t('client.social.post.uploading')}
               </Text>
             ) : null}
           </View>

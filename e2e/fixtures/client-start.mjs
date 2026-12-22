@@ -411,8 +411,20 @@ function shows(locator, state = 'visible', timeout = 10000) {
 // (a build from before the test id). Only what is on screen counts.
 function target(page, testId, english) {
   let loc = page.locator(`[data-testid="${testId}"]`);
-  if (english) loc = loc.or(page.locator(`[aria-label="${english}"]`)).or(page.getByText(english, { exact: true }));
+  if (english) {
+    loc = loc
+      .or(page.locator(`[aria-label="${english}"]`))
+      .or(page.getByText(english, { exact: true }))
+      .or(page.getByText(marked(english)));
+  }
   return loc.filter({ visible: true }).first();
+}
+
+// The English as a whole text with bidi marks allowed anywhere in it: a message isolates its arguments (an email in
+// LRI and PDI), which the base's text built in code did not.
+function marked(english) {
+  const marks = '[\u200e\u200f\u2066-\u2069]*';
+  return new RegExp(`^${marks}${[...english].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(marks)}${marks}$`);
 }
 
 export async function press(page, testId, english = null) {

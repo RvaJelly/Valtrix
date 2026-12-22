@@ -1618,7 +1618,10 @@ after M2a, M2b and M2c are merged, and ends with the train gate and the publish.
   3 and 4 ran again on 2026-12-21 (50 min 12 s and 50 min 10 s; the gate's own "passed in 100 min 21 s" is that run)
   after a one-screen warm-up, because the first screen after the machine's restart, coach `welcome` in `ar-XB` at 360
   px, hit the readiness timeout before the browser was warm (that start was stopped at 45 screens and set aside). The
-  four shards together took 3 h 20 min 54 s: all 9,549 screens ok, none matched by a known entry, no FAIL.
+  four shards together took 3 h 20 min 54 s: all 9,549 screens ok, no FAIL; 148 failures on those screens matched
+  entries of `e2e/known.json` (ten elements, above all the clipped names "Thandi Mokoena", 66, and "Sipho Ndlovu",
+  24; the log prints each as a `known:` line and the screen stays `ok`). Until Train H's publish commit this sentence
+  said "none matched by a known entry": the conductor's misreading of the log.
 
 ### Train 2 published
 
@@ -1804,3 +1807,30 @@ still running on its eight branches; Train H runs beside it with one package, H1
   changed (the paragraph in, no Who sees what line), the other habits states unchanged. `raises --check-map` and
   `build.mjs --site --store --native --check` pass. Train 2's publish commit is merged in next; then the train gate
   in two parts.
+
+### Train gate
+
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on 77a89b9 (the regeneration ddced7f with Train 2's
+  publish commit 805c596 merged in, a docs-only merge), in two parts (Train 1's rule), one after the other
+  (`mh/gate-both.sh`), 2026-12-21 20:46 to 2026-12-22 01:30 UTC. Part 1, every check but the sweep's shards (43
+  checks), passed in 84 min 56 s: steps 1 to 4 in 1 min 55 s, 2 min 21 s, 38.6 s and 1 min 14 s; the two smokes, the
+  five suites and `coverage` in 12 min 22 s; `english --train` (no english-changes file changed since `snapshots/en`
+  was committed at ddced7f, so every screen compares with its own snapshot) in 66 min 26 s, all 3,246 screens the same
+  (coach 2,376, client 870: Train 2's 3,183 and H1's 63), no DIFF. Part 2, the four sweep shards (`--only sweep-1of4
+  … sweep-4of4`; 9,738 screens: 1,082 states, Train 2's 1,061 and H1's 21, at three widths in `en`, `en-XA` and
+  `ar-XB`), passed in 199 min 29 s (48 min 49 s, 49 min 46 s, 49 min 28 s and 51 min 26 s): all 9,738 screens ok
+  (coach 7,128, client 2,610), no FAIL; 148 failures on those screens matched entries of `e2e/known.json`, the same
+  ten elements and the same count as Train 2's gate (H1's 21 states add none).
+
+### Train H published
+
+- `worldwide` fast-forwarded from 805c596 (Train 2 published) to the commit that adds this entry (77a89b9, then this
+  log, docs only). Train H's package H1 is complete and merged; H2 (iPhone, Apple Health, after the Apple Developer
+  account), H3 (background sync; sleep, heart rate and weight) and H4 (the trainer's view in Voltrix Coach, now that
+  Train 2 has merged) are specified when their turn comes, as PLAN's Train H section says. Train 3's base is the next
+  commit, which adds its start entry.
+- Follow-up for Train 9 (REL-1), from Ryan's rule of 2026-12-21 that both apps must work on every device (Android,
+  iPhone, tablets, PC and web, small and large screens): the sweep checks 360, 390 and 1280 px only
+  (`e2e/lib/browser.mjs:25`, `WIDTHS`), so no check sees a tablet. REL-1 adds a tablet width (768 px, a phone user
+  agent, height 1024) to `WIDTHS` and to its full sweep of every screen, and any finding becomes a follow-up package
+  as its Checks say. PLAN's REL-1 names it since this commit.

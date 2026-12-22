@@ -2140,7 +2140,9 @@ checks in its row rather than the whole gate, which the conductor runs after eac
 #### REL-1. Full sweep and release report
 
 - **Goal.** Every screen of both apps on the final `worldwide`: every visible language at 360 px, and `en-XA`,
-  `ar-XB` and the right-to-left languages at the three widths, in shards (DESIGN 12.1); `node
+  `ar-XB` and the right-to-left languages at the three widths, in shards (DESIGN 12.1); a tablet width, 768 px
+  (height 1024, a phone user agent), added to `e2e/lib/browser.mjs`'s `WIDTHS` and swept for every screen in `en`,
+  `en-XA` and `ar-XB` (Ryan, 2026-12-21: both apps must work on every device; TRAINS "Train H published"); `node
   scripts/worldwide-gate.mjs --train --strict`; a release report for Ryan as a private page (DESIGN 16).
 - **Owns.** `docs/worldwide/release/report.md`.
 - **Checks.** No failure outside `e2e/known.json`; any finding becomes a follow-up package the conductor names, and

@@ -5869,6 +5869,24 @@
   },
   {
     "app": "client",
+    "screen": "booking-trainers-towns",
+    "key": "",
+    "before": "TRAINERS IN",
+    "after": "CHOOSE A TOWN",
+    "why": "The town sheet's title stands on its own (“Choose a town”, was “Trainers in”, which the town rows finished; review fix): the sentence entry client.trainers.list.townTitle.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainers-towns",
+    "key": "",
+    "before": "  - heading \"Trainers in\" [level=1]",
+    "after": "  - heading \"Choose a town\" [level=1]",
+    "why": "The town sheet's title stands on its own (“Choose a town”, was “Trainers in”, which the town rows finished; review fix): the sentence entry client.trainers.list.townTitle.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
     "screen": "call",
     "key": "",
     "before": "Sea Point gym · Johan",
@@ -6418,6 +6436,150 @@
   },
   {
     "app": "client",
+    "screen": "booking-book-nameless",
+    "key": "",
+    "before": "with Your trainer\n45 min\n60 min",
+    "after": "with your trainer\n45 min\n60 min",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless",
+    "key": "",
+    "before": "⁨Note for Your trainer⁩ (optional)",
+    "after": "⁨Note for your trainer⁩ (optional)",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless",
+    "key": "",
+    "before": "- text: YT with Your trainer",
+    "after": "- text: YT with your trainer",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless",
+    "key": "",
+    "before": "- textbox \"Note for Your trainer\":",
+    "after": "- textbox \"Note for your trainer\":",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless",
+    "key": "",
+    "before": "- button \"Ask Your trainer for Wed 18 Nov · 08:00\"",
+    "after": "- button \"Ask your trainer for Wed 18 Nov · 08:00\"",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless",
+    "key": "",
+    "before": "Ask Your trainer for Wed 18 Nov · 08:00",
+    "after": "Ask your trainer for Wed 18 Nov · 08:00",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "",
+    "before": "Your cancelled · Zoo Lake park",
+    "after": "Your trainer cancelled · ⁨Zoo Lake park⁩",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "",
+    "before": "Zoo Lake park · Your",
+    "after": "⁨Zoo Lake park⁩ · Your trainer",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "",
+    "before": "Sea Point gym · Johan",
+    "after": "⁨Sea Point gym⁩ · ⁨Johan⁩",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "",
+    "before": "Video call · Johan",
+    "after": "Video call · ⁨Johan⁩",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "",
+    "before": "- button \"Mon 16, 10:00–11:00, ",
+    "after": "- button \"Mon 16, ⁨10:00–11:00⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "",
+    "before": "- button \"Wed 18, 07:00–08:00, ",
+    "after": "- button \"Wed 18, ⁨07:00–08:00⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "",
+    "before": "- button \"Wed 18, 18:00–19:00, ",
+    "after": "- button \"Wed 18, ⁨18:00–19:00⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "",
+    "before": "- button \"Thu 19, 08:00–09:00, ",
+    "after": "- button \"Thu 19, ⁨08:00–09:00⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "",
+    "before": "- button \"Fri 20, 10:00–11:00, ",
+    "after": "- button \"Fri 20, ⁨10:00–11:00⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "",
+    "before": "- button \"Tue 24, 18:00–18:45, ",
+    "after": "- button \"Tue 24, ⁨18:00–18:45⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
     "screen": "booking-plan",
     "key": "",
     "before": "",
@@ -6496,6 +6658,123 @@
     "after": "",
     "why": "360, 390 px: The Plan › Sessions list is 16 px taller at 360 and 390 px: the row of the session Thandi cancelled shows its whole subtitle, “Thandi cancelled · Zoo Lake park”, on two lines (session-row.tsx subtitleLines 0) where the base cut it to “Thandi cancell…”, so a longer language's words are never cut. The words are the same. 1280 px: The same words; a few pixels of the text after an isolated argument shift (FSI and PDI around the name, place or time start a new text run in the browser, design-worldwide 1.7), with nothing moved.",
     "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "Your cancelled · Zoo Lake park",
+    "after": "Your trainer cancelled · ⁨Zoo Lake park⁩",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "Zoo Lake park · Your",
+    "after": "⁨Zoo Lake park⁩ · Your trainer",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "Sea Point gym · Johan",
+    "after": "⁨Sea Point gym⁩ · ⁨Johan⁩",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "Video call · Johan",
+    "after": "Video call · ⁨Johan⁩",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "- button \"Mon 16, 10:00–11:00, ",
+    "after": "- button \"Mon 16, ⁨10:00–11:00⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "- button \"Wed 18, 07:00–08:00, ",
+    "after": "- button \"Wed 18, ⁨07:00–08:00⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "- button \"Wed 18, 18:00–19:00, ",
+    "after": "- button \"Wed 18, ⁨18:00–19:00⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "- button \"Thu 19, 08:00–09:00, ",
+    "after": "- button \"Thu 19, ⁨08:00–09:00⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "- button \"Fri 20, 10:00–11:00, ",
+    "after": "- button \"Fri 20, ⁨10:00–11:00⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "- button \"Tue 24, 18:00–18:45, ",
+    "after": "- button \"Tue 24, ⁨18:00–18:45⁩, ",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "WED 18 NOV · 07:00–08:00",
+    "after": "WED 18 NOV · ⁨07:00–08:00⁩",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "  - heading \"Wed 18 Nov · 07:00–08:00\" [level=1]",
+    "after": "  - heading \"Wed 18 Nov · ⁨07:00–08:00⁩\" [level=1]",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "",
+    "before": "With Your trainer",
+    "after": "With your trainer",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
   },
   {
     "app": "client",
@@ -6712,6 +6991,42 @@
     "after": "",
     "why": "360 px: The reel tile on a trainer's page shows its caption on up to four lines (trainers/[id].tsx), so “Three moves for stronger knees” shows whole where the base cut it to two lines (e2e/known.json's trainer@360 and trainer@390 clipping). The words are the same.",
     "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-mine-nameless",
+    "key": "",
+    "before": "4 h 15 min free · 1 h 45 min booked",
+    "after": "⁨4 h 15 min⁩ free · ⁨1 h 45 min⁩ booked",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-mine-nameless",
+    "key": "",
+    "before": "- button \"Today, Monday 16 November, 4 h 15 min free · 1 h 45 min booked\": Mon 16\n- button \"Tuesday 17 November, 5 h free · 1 h booked\": Tue 17\n- button \"Wednesday 18 November, 8 h free · 1 h booked\": Wed 18\n- button \"Thursday 19 November, 4 h free · 2 h booked\": Thu 19\n- button \"Friday 20 November, 4 h free\": Fri 20\n- button \"Saturday 21 November, No working hours on Saturday.\": Sat 21\n- button \"Sunday 22 November, No working hours on Sunday.\": Sun 22\n- text: Today 4 h 15 min free · 1 h 45 min booked Now Free Until 10:00 10:00 Booked 1 h Until 11:00 11:00 Free 1 h Until 12:00 16:00 Free 1 h 30 min Until 17:30 17:30 Booked 45 min Until 18:15 18:15 Free 45 min Until 19:00",
+    "after": "- button \"Today, Monday 16 November, ⁨4 h 15 min⁩ free · ⁨1 h 45 min⁩ booked\": Mon 16\n- button \"Tuesday 17 November, ⁨5 h⁩ free · ⁨1 h⁩ booked\": Tue 17\n- button \"Wednesday 18 November, ⁨8 h⁩ free · ⁨1 h⁩ booked\": Wed 18\n- button \"Thursday 19 November, ⁨4 h⁩ free · ⁨2 h⁩ booked\": Thu 19\n- button \"Friday 20 November, ⁨4 h⁩ free\": Fri 20\n- button \"Saturday 21 November, No working hours on Saturday.\": Sat 21\n- button \"Sunday 22 November, No working hours on Sunday.\": Sun 22\n- text: Today ⁨4 h 15 min⁩ free · ⁨1 h 45 min⁩ booked Now Free Until 10:00 10:00 Booked 1 h Until 11:00 11:00 Free 1 h Until 12:00 16:00 Free 1 h 30 min Until 17:30 17:30 Booked 45 min Until 18:15 18:15 Free 45 min Until 19:00",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-mine-nameless",
+    "key": "",
+    "before": "- 'button \"Reel: Three moves for stronger knees\"':  Three moves for stronger knees",
+    "after": "- 'button \"Reel: ⁨Three moves for stronger knees⁩\"':  Three moves for stronger knees",
+    "why": "The same words. A name, place, time, length or count is now an argument of a message, which the app isolates in FSI (U+2068) and PDI (U+2069) (design-worldwide 1.7): only the invisible marks are added.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-trainer-mine-nameless",
+    "key": "",
+    "before": "- button \"More for Trainer\": ",
+    "after": "- button \"More for this trainer\": ",
+    "why": "A trainer with neither a name nor a business name (a review-fix state). The base put the stand-in 'Your trainer', or its first word 'Your', into the sentence whatever its place (\"with Your trainer\", \"Zoo Lake park · Your\", \"More for Trainer\"); the unknown branch says “your trainer” (or “this trainer”) where English puts it, capitalised only at a sentence's start, and the session row's stand-in standing alone is the whole “Your trainer”. Isolation marks as on the named states.",
+    "kind": "change"
   },
   {
     "app": "client",

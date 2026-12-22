@@ -30,6 +30,7 @@ import { useAuth } from '@/lib/auth';
 import { useChat, useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
+import { dayOffset } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { Ionicons } from '@/lib/ionicons';
 import { loadReels, timeAgo, type Reel } from '@/lib/posts';
@@ -53,6 +54,13 @@ import {
 
 // How many requests to trainers the database takes from one person in a day (ask_trainer).
 const ASKS_PER_DAY = 3;
+
+// How long ago a request went, for “Request sent …”: now (under a minute), recent (within the week, a relative time)
+// or older (the day), as ago() words it.
+function askedAge(at: Date, now = new Date()): 'now' | 'recent' | 'older' {
+  if (!((now.getTime() - at.getTime()) / 60_000 >= 1)) return 'now';
+  return dayOffset(at, now) <= -7 ? 'older' : 'recent';
+}
 
 // Whether the person can ask this trainer to train them: loading (undefined), an older database
 // without requests (null, round 2's share-your-email flow), failed, or the database's answer.
@@ -505,7 +513,7 @@ function AskArea({
   if (request?.status === 'pending') {
     return (
       <Card style={{ gap: Spacing.one }} testID="ask-pending">
-        <Text variant="headline">{t('client.trainers.page.sent', { when: new Date(request.created_at) })}</Text>
+        <Text variant="headline">{t('client.trainers.page.sent', { age: askedAge(new Date(request.created_at)), when: new Date(request.created_at) })}</Text>
         <Text variant="callout" tone="secondary">
           {t('client.trainers.page.seesIt', { name: first })}
         </Text>

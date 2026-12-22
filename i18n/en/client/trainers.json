@@ -732,8 +732,9 @@
     "fit": "body"
   },
   "page.sent": {
-    "text": "Request sent {when, relative}",
-    "note": "On a trainer's profile after the person asked them to train them: when the request was sent (“2 days ago”).",
+    "text": "{age, select, now {Request sent {@format.app.ago.justNow}} recent {Request sent {when, relative}} other {Request sent on {when, date, dayMonthShort}}}",
+    "note": "On a trainer's profile after the person asked them to train them: when the request was sent. {age} is now (under a minute ago), recent (within the last week: {when} as “5 min ago”, “yesterday”, “2 days ago”) or older (the day: “on 2 Oct”).",
+    "args": {"age": {"code": ["now", "recent", "older"]}},
     "fit": "row"
   },
   "page.seesIt": {

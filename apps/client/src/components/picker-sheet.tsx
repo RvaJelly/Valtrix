@@ -23,7 +23,7 @@ type Props<T extends string> = {
 };
 
 // A list of choices that slides up from the bottom, as rows with neutral icons and a tick on the
-// chosen one. Picking one closes it.
+// chosen one. Picking one closes it. Each row's test id is `picker-<value>`.
 export function PickerSheet<T extends string>({ visible, title, options, value, onChange, onClose }: Props<T>) {
   return (
     <Sheet visible={visible} onClose={onClose} title={title}>
@@ -47,6 +47,7 @@ export function PickerSheet<T extends string>({ visible, title, options, value, 
                 onChange(option.value);
               }}
               last={i === options.length - 1}
+              testID={`picker-${option.value}`}
             />
           );
         })}

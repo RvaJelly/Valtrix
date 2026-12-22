@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { EnterUp, Notice } from '@/components/ui';
-import { shortDate, time24 } from '@/lib/format';
-import { trainerName, type Session } from '@/lib/sessions';
+import { t } from '@/i18n';
+import { yearOf } from '@/lib/book-times';
+import { trainerFirst, type Session } from '@/lib/sessions';
 
 // The cancelled sessions this phone has told the person about, by id.
 const SEEN_KEY = 'voltrix.cancelledSeen';
@@ -17,6 +18,12 @@ async function loadTold(): Promise<string[]> {
   } catch {
     return [];
   }
+}
+
+// Whose sessions: one trainer by name, one with no name, or several trainers.
+function whose(trainers: number, name: string): 'several' | 'named' | 'unknown' {
+  if (trainers > 1) return 'several';
+  return name ? 'named' : 'unknown';
 }
 
 // Sessions a trainer cancelled that are still to come, told once on Home, so nobody sets off for a
@@ -54,20 +61,23 @@ export function CancelledNotice({ sessions, testID }: { sessions: Session[] | nu
   if (!shown?.length) return null;
   const firstOne = shown[0];
   const at = new Date(firstOne.starts_at);
-  const when = `${shortDate(at)} at ${time24(at)}`;
-  const names = new Set(shown.map((s) => trainerName(s).split(' ')[0]));
-  const who = names.size === 1 ? [...names][0] : 'Your trainers';
-  const words =
-    shown.length === 1
-      ? `${who} cancelled your session on ${when}.`
-      : `${who} cancelled ${shown.length} of your sessions, the first on ${when}.`;
+  // One trainer by their first name ("your trainer" when they have none); several together.
+  const names = new Set(shown.map((s) => trainerFirst(s)));
+  const name = names.size === 1 ? [...names][0] : '';
+  const words = t('client.booking.cancelled.notice', {
+    who: whose(names.size, name),
+    name,
+    count: shown.length,
+    at,
+    year: yearOf(at),
+  });
 
   return (
     <EnterUp>
       <View testID={testID}>
         <Notice
           action={{
-            label: 'See sessions',
+            label: t('client.booking.cancelled.see'),
             onPress: () => {
               setShown(null);
               router.navigate({ pathname: '/plan', params: { view: 'sessions' } });

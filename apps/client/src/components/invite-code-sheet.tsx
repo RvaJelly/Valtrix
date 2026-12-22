@@ -7,6 +7,7 @@ import { Sheet } from '@/components/sheet';
 import { useToast } from '@/components/toast';
 import { Button, Card, ErrorText, Text, TextField, TextLink } from '@/components/ui';
 import { Colors, Spacing, Tabular, themed } from '@/constants/theme';
+import { t, type Key } from '@/i18n';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
 import { findCode, formatCode, isCode, normalizeCode } from '@/lib/invite-code';
@@ -18,10 +19,16 @@ import { trainerTitle, type Invite } from '@/lib/trainers';
 const CAN_PASTE =
   Platform.OS !== 'web' || (typeof navigator !== 'undefined' && typeof navigator.clipboard?.readText === 'function');
 
-const NO_MATCH = 'That code didn’t work. Check it in your trainer’s message. Codes work once and last 30 days.';
-const OLD_DATABASE = 'Invite codes don’t work yet. Ask your trainer to add you with your email.';
-const EMPTY_CLIPBOARD = 'There’s no code on your clipboard. Copy it from the message first.';
-const ALREADY = 'You’re already connected to this trainer.';
+// How long an invite code lasts, and how many letters and numbers it has (lib/invite-code.ts).
+const CODE_DAYS = 30;
+const CODE_LENGTH = 8;
+// The empty field shows the code's shape: four letters or numbers, a dash, four more.
+// i18n-ignore: the shape of a code, the same in every language
+const CODE_SHAPE = 'XXXX-XXXX';
+
+const OLD_DATABASE: Key = 'client.trainers.code.oldDatabase';
+const EMPTY_CLIPBOARD: Key = 'client.trainers.code.emptyClipboard';
+const ALREADY: Key = 'client.trainers.code.already';
 
 // invite_by_code answers one value: the invite, { already_connected: true }, or null when the code
 // opens nothing.
@@ -88,7 +95,7 @@ export function InviteCodeSheet({
     const copied = await Clipboard.getStringAsync().catch(() => '');
     const found = findCode(copied ?? '');
     if (found) edit(found);
-    else setError(EMPTY_CLIPBOARD);
+    else setError(t(EMPTY_CLIPBOARD));
   }
 
   function next() {
@@ -104,13 +111,13 @@ export function InviteCodeSheet({
       const answer = await callRpc<CodeAnswer>('invite_by_code', { p_code: normalizeCode(value) });
       if (mine !== asked.current) return;
       const found = answer.data;
-      if (answer.missing) fail(OLD_DATABASE);
-      else if (!found) fail(NO_MATCH);
+      if (answer.missing) fail(t(OLD_DATABASE));
+      else if (!found) fail(t('client.trainers.code.noMatch', { days: CODE_DAYS }));
       else if ('already_connected' in found && opened) {
         close();
-        toast(ALREADY);
+        toast(t(ALREADY));
         return;
-      } else if ('already_connected' in found) fail(ALREADY);
+      } else if ('already_connected' in found) fail(t(ALREADY));
       else setInvite(found);
     } catch (e) {
       // The database's own sentences: "Confirm your email first…", "Too many tries…".
@@ -129,7 +136,7 @@ export function InviteCodeSheet({
   function answered(joined: boolean) {
     const first = invite ? invite.trainer_name?.split(' ')[0] || trainerTitle(invite) : null;
     close();
-    if (joined && first) toast(`You’re connected with ${first}`);
+    if (joined && first) toast(t('client.trainers.code.connected', { name: first }));
     onJoined();
     if (joined) askForPush('joined');
   }
@@ -139,7 +146,7 @@ export function InviteCodeSheet({
     <Sheet
       visible={visible}
       onClose={close}
-      title={invite ? 'Your trainer’s invite' : 'Enter your invite code'}
+      title={invite ? t('client.trainers.code.inviteTitle') : t('client.trainers.code.title')}
       footer={
         invite ? (
           <InviteAnswer invite={invite} code={normalizeCode(text)} onAnswered={answered} onNotNow={close} pinned />
@@ -153,17 +160,17 @@ export function InviteCodeSheet({
         <>
           <Text variant="callout" tone="secondary">
             {openedWith
-              ? 'The code from your trainer’s invite.'
-              : 'It’s in the WhatsApp message from your trainer: 8 letters and numbers.'}
+              ? t('client.trainers.code.fromInvite')
+              : t('client.trainers.code.where', { count: CODE_LENGTH })}
           </Text>
           <View style={{ gap: Spacing.two }}>
             <View style={styles.fieldRow}>
               <View style={{ flex: 1 }}>
                 <TextField
-                  label="Invite code"
+                  label={t('client.trainers.code.label')}
                   value={text}
                   onChangeText={edit}
-                  placeholder="XXXX-XXXX"
+                  placeholder={CODE_SHAPE}
                   autoCapitalize="characters"
                   autoCorrect={false}
                   spellCheck={false}
@@ -178,14 +185,14 @@ export function InviteCodeSheet({
               </View>
               {CAN_PASTE ? (
                 <View style={styles.paste} testID="code-paste">
-                  <TextLink label="Paste" onPress={paste} />
+                  <TextLink label={t('client.trainers.code.paste')} onPress={paste} />
                 </View>
               ) : null}
             </View>
             <ErrorText testID="code-error">{error}</ErrorText>
           </View>
           <Button
-            title="Continue"
+            title={t('client.trainers.code.continue')}
             onPress={next}
             loading={busy}
             disabled={!ready}

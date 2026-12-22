@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { Avatar } from '@/components/avatar';
 import { Button, Card, ErrorText, Text } from '@/components/ui';
 import { Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { useChat } from '@/lib/chat-live';
 import { confirm, notice } from '@/lib/confirm';
 import { plainError } from '@/lib/errors';
@@ -12,8 +13,6 @@ import { askForPush } from '@/lib/push';
 import { refreshReminders } from '@/lib/reminders';
 import { callRpc } from '@/lib/rpc';
 import { acceptInvite, declineInvite, trainerTitle, type Invite } from '@/lib/trainers';
-
-const ACCEPT_FAILED = 'Could not accept. Check your connection and try again.';
 
 // "Ryan (Iron Forge) wants to be your trainer", with Accept and Decline. Nothing of the
 // client's reaches the trainer until they accept, and the card says everything the trainer
@@ -52,11 +51,15 @@ export function InviteDetails({ invite, code }: { invite: Invite; code?: string 
       <View
         style={{ gap: Spacing.tight }}
         accessible
-        accessibilityLabel={`${name}${business ? ` (${business})` : ''} wants to be your trainer${
-          invitedAs ? `, invited as ${invitedAs}` : ''
-        }`}>
+        accessibilityLabel={t('client.trainers.invite.spoken', {
+          name,
+          business: business ? 'yes' : 'no',
+          businessName: business ?? '',
+          invited: invitedAs ? 'yes' : 'no',
+          invitedAs: invitedAs ?? '',
+        })}>
         <Text variant="label" tone="secondary">
-          Wants to be your trainer
+          {t('client.trainers.invite.label')}
         </Text>
         <View style={styles.top}>
           <Avatar url={invite.trainer_avatar} name={name} size={48} />
@@ -69,16 +72,14 @@ export function InviteDetails({ invite, code }: { invite: Invite; code?: string 
             ) : null}
             {invitedAs ? (
               <Text variant="footnote" tone="secondary" testID="invite-invited-as">
-                Invited as {invitedAs}
+                {t('client.trainers.invite.invitedAs', { name: invitedAs })}
               </Text>
             ) : null}
           </View>
         </View>
       </View>
       <Text variant="callout" tone="secondary">
-        If you accept, {firstName} can see your food diary, workouts, progress (weight, measurements and photos),
-        check-ins and habits, including what you logged before, your health form if you filled it in, your sessions with
-        them and your chats. You can message and call each other. You can leave any time in Settings.
+        {t('client.trainers.invite.shares', { name: firstName })}
       </Text>
     </>
   );
@@ -94,10 +95,7 @@ export function InviteAnswer({ invite, onAnswered, code, onNotNow, pinned }: Inv
   // Withdrawn, archived or answered on another phone while this card was on screen. The
   // card goes when the screen loads again, so the notice says why.
   function gone() {
-    notice(
-      `${firstName}’s invite is no longer available`,
-      'It may have been withdrawn, or answered on another device.',
-    );
+    notice(t('client.trainers.invite.goneTitle', { name: firstName }), t('client.trainers.invite.goneBody'));
     onAnswered(false);
   }
 
@@ -120,13 +118,14 @@ export function InviteAnswer({ invite, onAnswered, code, onNotNow, pinned }: Inv
       setBusy(null);
       // Database errors are plain objects, not Errors.
       if ((e as { code?: string } | null)?.code === '22023') gone();
-      else setError(ACCEPT_FAILED);
+      else setError(t('client.trainers.invite.acceptFailed'));
     }
   }
 
   async function acceptCode(text: string) {
     try {
       const answer = await callRpc<string | null>('accept_invite_code', { p_code: text });
+      // i18n-ignore: a code in an error nobody reads (the catch shows the failure in the person's words)
       if (answer.missing) throw new Error('missing');
       if (answer.data) {
         haptic.success();
@@ -135,21 +134,22 @@ export function InviteAnswer({ invite, onAnswered, code, onNotNow, pinned }: Inv
       // Used by someone else or out of date since the card opened (or they connected to this trainer
       // another way meanwhile).
       setBusy(null);
-      notice('That code no longer works', `Someone may have used it, or it expired. Ask ${firstName} for a new one.`);
+      notice(t('client.trainers.invite.codeGoneTitle'), t('client.trainers.invite.codeGoneBody', { name: firstName }));
       onAnswered(false);
     } catch (e) {
       setBusy(null);
       haptic.warning();
       // The database's own sentence: "Too many tries…", "Confirm your email first…".
-      setError((e as { code?: string } | null)?.code === '22023' ? plainError(e, ACCEPT_FAILED) : ACCEPT_FAILED);
+      const failed = t('client.trainers.invite.acceptFailed');
+      setError((e as { code?: string } | null)?.code === '22023' ? plainError(e, failed) : failed);
     }
   }
 
   async function decline() {
     const sure = await confirm(
-      `Decline ${firstName}?`,
-      `${firstName} won’t be linked to you and won’t see anything of yours. They can send you an invite again later.`,
-      'Decline',
+      t('client.trainers.invite.declineTitle', { name: firstName }),
+      t('client.trainers.invite.declineBody', { name: firstName }),
+      t('client.trainers.invite.decline'),
     );
     if (!sure) return;
     setError(null);
@@ -161,7 +161,7 @@ export function InviteAnswer({ invite, onAnswered, code, onNotNow, pinned }: Inv
         gone();
       }
     } catch {
-      setError('Could not decline. Check your connection and try again.');
+      setError(t('client.trainers.invite.declineFailed'));
       setBusy(null);
     }
   }
@@ -170,17 +170,17 @@ export function InviteAnswer({ invite, onAnswered, code, onNotNow, pinned }: Inv
     <>
       <View style={[styles.buttons, !pinned && styles.buttonsInCard]}>
         <Button
-          title="Accept"
+          title={t('client.trainers.invite.accept')}
           size="medium"
           onPress={accept}
           loading={busy === 'accept'}
           disabled={!!busy}
-          testID={code ? 'invite-accept' : undefined}
+          testID="invite-accept"
           style={{ flex: 1 }}
         />
         {code ? (
           <Button
-            title="Not now"
+            title={t('client.trainers.invite.notNow')}
             size="medium"
             variant="secondary"
             onPress={() => onNotNow?.()}
@@ -190,12 +190,13 @@ export function InviteAnswer({ invite, onAnswered, code, onNotNow, pinned }: Inv
           />
         ) : (
           <Button
-            title="Decline"
+            title={t('client.trainers.invite.decline')}
             size="medium"
             variant="secondary"
             onPress={decline}
             loading={busy === 'decline'}
             disabled={!!busy}
+            testID="invite-decline"
             style={{ flex: 1 }}
           />
         )}

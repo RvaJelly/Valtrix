@@ -3,9 +3,11 @@ import { Pressable, View } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { Text } from '@/components/ui';
+import { t } from '@/i18n';
 import { Colors, fontOf, Spacing, themed } from '@/constants/theme';
 import { Ionicons } from '@/lib/ionicons';
-import { displayName, distanceLabel, yearsLabel, type PublicTrainer } from '@/lib/trainers';
+import { useSettings } from '@/lib/settings';
+import { displayName, distanceLabel, specialtyName, yearsLabel, type PublicTrainer } from '@/lib/trainers';
 
 // A trainer as a round photo with their name and main specialty. Opens their profile.
 export function TrainerCircle({
@@ -23,17 +25,18 @@ export function TrainerCircle({
   // Years as a trainer, when the client sorted by experience.
   years?: number;
 }) {
+  const { settings } = useSettings();
   const name = displayName(trainer);
   const hasDistance = distanceKm != null;
   const extra = hasDistance
-    ? { icon: 'location' as const, text: distanceLabel(distanceKm) }
+    ? { icon: 'location' as const, text: distanceLabel(distanceKm, settings.units) }
     : years != null
       ? { icon: 'ribbon' as const, text: yearsLabel(years) }
       : null;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={extra ? `${name}, ${extra.text}` : name}
+      accessibilityLabel={extra ? t('client.trainers.circle.spoken', { name, extra: extra.text }) : name}
       onPress={() =>
         router.push({
           pathname: '/trainers/[id]',
@@ -46,7 +49,7 @@ export function TrainerCircle({
         {name}
       </Text>
       <Text variant="footnote" tone="secondary" style={styles.specialty} numberOfLines={1}>
-        {trainer.specialties[0] || trainer.business_name || ' '}
+        {(trainer.specialties[0] ? specialtyName(trainer.specialties[0]) : trainer.business_name) || ' '}
       </Text>
       {extra ? (
         <View style={styles.extra}>

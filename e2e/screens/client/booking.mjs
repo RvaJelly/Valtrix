@@ -18,6 +18,7 @@ import {
   link,
   missing,
   nameless,
+  noRequests,
   offline,
   profile,
   refuses,
@@ -271,11 +272,12 @@ export default [
   book('paused', { hooks: change((db) => (link(db, ids.linkSipho).status = 'paused')) }),
   book('off', { path: `/book?trainer=${ids.johan}` }),
   book('lapsed', { hooks: change((db) => Object.assign(profile(db, ids.thandi), { subscription_status: 'expired', subscription_expires_at: '2026-11-10T08:00:00.000Z' })) }),
-  // Thandi has no name and no business name (Ask me first): "your trainer" in the sentences, and the toast once asked.
+  // Thandi has no name and no business name (Ask me first): "your trainer" in the sentences, and the toast once asked
+  // (Sipho's requests for a time left out: the Plan rows under the toast are plan.tsx's, another package's).
   book('nameless', { hooks: nameless, act: pickWednesday }),
   book('nameless-requested', {
     path: '/plan?view=sessions',
-    hooks: hooks(nameless, requested),
+    hooks: hooks(nameless, noRequests, requested),
     act: async (page) => {
       await press(page, 'plan-book', 'Book a session');
       await pickWednesday(page);
@@ -295,6 +297,8 @@ export default [
   // ---- Plan › Sessions: upcoming and past, the session sheet in each shape, the waiting sheet.
   plan(''),
   plan('past', { act: (page) => press(page, 'sessions-past', 'Past') }),
+  // Thandi has no name and no business name: the session sheet says "your trainer" (requests left out, as above).
+  plan('nameless', { hooks: hooks(nameless, noRequests), act: (page) => press(page, `session-row-${k3.onPack}`) }),
   plan('12-hour', twelveHours),
   plan('on-pack', { act: (page) => press(page, `session-row-${k3.onPack}`) }),
   plan('cancel-ask', {
@@ -390,8 +394,6 @@ export default [
   // ---- A trainer's page, as Kagiso (no trainer yet).
   trainer(''),
   trainer('ask', { act: (page) => press(page, 'ask-open') }),
-  // Thandi has no name and no business name: the page and the ask sheet say "this trainer".
-  trainer('nameless-ask', { hooks: nameless, act: (page) => press(page, 'ask-open') }),
   trainer('ask-phone', {
     act: async (page) => {
       await press(page, 'ask-open');
@@ -440,6 +442,9 @@ export default [
 
   // ---- Thandi's page as Sipho, her client: her week.
   mine(''),
+  // Sipho's own trainer with no name and no business name. (A trainer anyone can find has a business name: the
+  // database lists only trainers with one, as the fake does, so the ask sheet always has a name to say.)
+  mine('nameless', { hooks: nameless }),
   mine('week-next', { act: (page) => press(page, 'week-next', 'Next week') }),
   mine('week-day', { act: (page) => press(page, 'week-day-2026-11-17') }),
   mine('week-zone', { hooks: change((db) => (profile(db, ids.thandi).time_zone = 'Europe/London')) }),

@@ -929,14 +929,14 @@ function WaitingRow({
   // The day with its year when that is not this year, as the format helpers write it (shortDate).
   const year = sameYear(start) ? 'thisYear' : 'otherYear';
   // When it wraps beside the pill, it breaks after the day ("Mon 19 Oct ·" / "10:00–11:00"), never inside: the
-  // message keeps the day and the times whole (<nowrap>).
+  // message keeps the day and the times whole (<nowrap>). As many lines as that takes: a language's date can be long.
   const time = wholeParts('client.workouts.plan.request.title', { year, day: start, from: start, to: end });
   return (
     <ListRow
       title={time}
       titleTone={expired || declined ? 'secondary' : undefined}
       titleStyle={Tabular}
-      titleLines={2}
+      titleLines={0}
       subtitle={t('client.workouts.plan.request.line', asked)}
       subtitleLines={0}
       status={<StatusPill tone="neutral" label={t('client.workouts.plan.request.status', status)} />}

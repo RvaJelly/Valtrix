@@ -7,6 +7,7 @@
 // selectors whose pixels are not compared) }.
 import { ids, people } from '../../fixtures/base.mjs';
 import { call } from '../../fixtures/call-ringing.mjs';
+import { startedAtSetTime } from '../../fixtures/client-workouts.mjs';
 import { languageSaved } from '../../fixtures/shared-language.mjs';
 import { STORY_BARS } from '../../lib/record.mjs';
 
@@ -72,6 +73,13 @@ export default [
   { name: 'trainer', route: '(app)/trainers/[id].tsx', path: `/trainers/${ids.thandi}`, as: kagiso },
   { name: 'workout', route: '(app)/workouts/[id].tsx', path: `/workouts/${ids.planItemA}`, as: sipho },
   { name: 'workout-history', route: '(app)/workouts/history.tsx', path: '/workouts/history', as: sipho },
-  { name: 'workout-live', route: '(app)/workouts/live.tsx', path: `/workouts/live?plan=${ids.planItemA}`, as: sipho },
+  // Started at a set moment of the page's time (M3a), so the stopwatch reads the same on every run.
+  {
+    name: 'workout-live',
+    route: '(app)/workouts/live.tsx',
+    path: `/workouts/live?plan=${ids.planItemA}`,
+    as: sipho,
+    act: (page) => startedAtSetTime(page),
+  },
   { name: 'workout-log', route: '(app)/workouts/log/[id].tsx', path: `/workouts/log/${ids.log}`, as: sipho },
 ];

@@ -301,6 +301,8 @@ export async function english(h) {
               if (matchesOnce([before, beforeAgain], [now, nowAgain], changes)) {
                 h.log(`  flaky ${app} ${state.name} ${width}: ${bad[0].detail} once; a second recording matched`);
                 flaky.push({ app, screen: state.name, width, detail: bad[0].detail });
+                // A flaky pass keeps the first recordings' evidence beside the screenshot, for a look at the flake.
+                evidence = diffEvidence(before, now);
                 bad = [];
               }
             }

@@ -488,5 +488,14 @@
     "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
     "kind": "change",
     "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workout-live",
+    "key": "",
+    "before": "00:19",
+    "after": "00:12",
+    "why": "M3a's review, done by the conductor at the merge step: the route state workout-live (e2e/screens/client/routes.mjs) starts its workout at a set moment of the page's time too (startedAtSetTime of fixtures/client-workouts.mjs, as the workouts-live states do), so the stopwatch reads 00:12 on every run in place of 00:19 (00:18 on a quick run: the workout started when the page had loaded, which took a little more or less time).",
+    "kind": "change"
   }
 ]

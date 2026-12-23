@@ -11,7 +11,7 @@
 // not loaded; a new story or reel before and after the Community rules, a photo chosen, a photo or a WebM video for a
 // reel, a file that isn't a picture, and a story that couldn't be shared; and stories: a client's, liked, one by a
 // person with no name, one that has ended, stories not loaded, and one's own with one like, many, or likes not
-// loaded. The rows and steps are e2e/fixtures/client-settings.mjs (and the generic steps of
+// loaded; and the app lock over a page. The rows and steps are e2e/fixtures/client-settings.mjs (and the generic steps of
 // e2e/fixtures/coach-settings.mjs).
 //
 // Settings states are named settings.<what>, as Voltrix Coach's are (e2e/tests/run.test.mjs pins `settings-*` to
@@ -51,6 +51,7 @@ import {
   typeInField,
 } from '../../fixtures/coach-settings.mjs';
 import { justBeforeRecording, toastShown } from '../../fixtures/shared-blocks.mjs';
+import { appLocked } from '../../lib/phone.mjs';
 import { STORY_BARS } from '../../lib/record.mjs';
 
 const sipho = people.sipho;
@@ -128,6 +129,10 @@ export default [
       await expectShown(page, 'delete-account-error', 'Your progress photos couldn’t be removed. Check your connection and try again.');
     },
   },
+
+  // ---------- The app lock ----------
+  // Voltrix locked with Face ID (components/app-lock.tsx) over a short page, which stays under it.
+  { name: 'settings.app-lock', ...calendar({ storage: appLocked() }) },
 
   // ---------- Before each session (Settings › Notifications) ----------
   { name: 'settings.reminder-off', ...notifications({ storage: look({ accent: 'orange', reminder: 0 }) }) },

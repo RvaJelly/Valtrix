@@ -15,3 +15,13 @@ export const termsPending = (userId, { app = 'coach', version = TERMS, at = '202
     { userId, version, acceptedAt: at, since: at, app, platform: 'web', checks: { age: true, terms: true, health: true }, olderDb },
   ]),
 });
+
+// A phone whose person turned on "Unlock with ..." in Settings, so the app opens on its lock screen
+// (components/app-lock.tsx). A browser has no such unlock: lib/biometrics.web.ts answers `kind` ('faceId', 'touchId',
+// 'face', 'fingerprint' or 'other') when a test build finds LOCK_KEY at its start, and the unlock then never succeeds,
+// so the lock screen stays. The rest of the phone's settings (lib/settings.tsx STORAGE_KEY) are the app's defaults.
+export const LOCK_KEY = 'voltrix.lock.harness';
+export const appLocked = (kind = 'faceId') => ({
+  'valtrix.settings': JSON.stringify({ biometric: true }),
+  [LOCK_KEY]: kind,
+});

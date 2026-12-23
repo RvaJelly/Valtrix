@@ -8,7 +8,7 @@
 // a reel that is gone or not loaded; a new story or reel before and after the Community rules, a photo chosen, a
 // photo or a WebM video for a reel, and a video that couldn't be shared; and stories: someone else's, liked, one by a
 // person with no name, one that has ended, stories not loaded, and one's own with one like, many, or likes not
-// loaded; ghost mode's note on Home. The rows and steps are e2e/fixtures/coach-settings.mjs. Every state is named
+// loaded; ghost mode's note on Home; and the app lock over a page. The rows and steps are e2e/fixtures/coach-settings.mjs. Every state is named
 // settings.<what>, so `--screens 'settings*'` takes them all with routes.mjs's settings pages, while `settings-*`
 // stays routes.mjs's own 13 (e2e/tests/run.test.mjs).
 import { ids, people } from '../../fixtures/base.mjs';
@@ -46,6 +46,7 @@ import {
   visibilitySaveFails,
 } from '../../fixtures/coach-settings.mjs';
 import { justBeforeRecording, toastShown } from '../../fixtures/shared-blocks.mjs';
+import { appLocked } from '../../lib/phone.mjs';
 import { STORY_BARS } from '../../lib/record.mjs';
 
 const thandi = people.thandi;
@@ -55,6 +56,7 @@ const screen = (route, path, more = {}) => ({ route, path, as: thandi, fixtures,
 const settings = (more) => screen('(app)/settings/index.tsx', '/settings', more);
 const account = (more) => screen('(app)/settings/account.tsx', '/settings/account', more);
 const appearance = (more) => screen('(app)/settings/appearance.tsx', '/settings/appearance', more);
+const calendar = (more) => screen('(app)/settings/calendar.tsx', '/settings/calendar', more);
 const privacy = (more) => screen('(app)/settings/privacy.tsx', '/settings/privacy', more);
 const profile = (more) => screen('(app)/settings/profile.tsx', '/settings/profile', more);
 const reels = (more) => screen('(app)/(tabs)/reels.tsx', '/reels', { masks: ['video'], ...more });
@@ -117,6 +119,10 @@ export default [
       await dialogShown(page, st, 'asking to delete the account');
     },
   },
+
+  // ---------- The app lock ----------
+  // Voltrix Coach locked with Face ID (components/app-lock.tsx) over a short page, which stays under it.
+  { name: 'settings.app-lock', ...calendar({ storage: appLocked() }) },
 
   // ---------- Account and password ----------
   {

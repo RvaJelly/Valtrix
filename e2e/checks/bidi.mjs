@@ -42,20 +42,27 @@ const TYPED = new Set([
 // template (DESIGN 7.7), and its translated workout names (content.templates.*) contain it as their own words.
 const SEEDED = new Set(['voltrix_templates', 'public.voltrix_templates']);
 
+// The apps' names. Messages name the apps in their own words ("add you in Voltrix Coach", "Trainers on Voltrix"),
+// which i18n/tools/pseudo.mjs wraps in the override run with the rest of the message; a fixture that stores one as
+// typed text (the owner's business is Voltrix) cannot be told from those words, so the check does not look for it.
+const NAMES = new Set(['Voltrix', 'Voltrix Coach']);
+
 // The values a sweep looks for, from the fixtures' tables: typed text of two or more characters with a letter.
 export function fixtureValues(tables) {
   const values = new Set();
+  const add = (value) => {
+    const v = value.trim();
+    if (v.length >= 2 && /\p{L}/u.test(v) && !NAMES.has(v)) values.add(v);
+  };
   for (const [table, rows] of Object.entries(tables ?? {})) {
     if (SEEDED.has(table)) continue;
     for (const row of rows) {
       for (const [col, value] of Object.entries(row)) {
         if (col === 'raw_user_meta_data' && value && typeof value === 'object') {
-          if (typeof value.full_name === 'string') values.add(value.full_name.trim());
+          if (typeof value.full_name === 'string') add(value.full_name);
           continue;
         }
-        if (!TYPED.has(col) || typeof value !== 'string') continue;
-        const v = value.trim();
-        if (v.length >= 2 && /\p{L}/u.test(v)) values.add(v);
+        if (TYPED.has(col) && typeof value === 'string') add(value);
       }
     }
   }

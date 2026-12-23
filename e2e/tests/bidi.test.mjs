@@ -31,6 +31,16 @@ test("seeded content shown by key is not a typed value: voltrix_templates' names
   );
 });
 
+test("the apps' names are not typed values: the owner's business name Voltrix is left out", () => {
+  assert.deepEqual(
+    fixtureValues({
+      profiles: [{ full_name: 'Naledi Mokoena', business_name: 'Voltrix', role: 'trainer' }],
+      announcements: [{ title: 'Voltrix Coach', body: 'New: group sessions' }],
+    }),
+    ['New: group sessions', 'Naledi Mokoena'],
+  );
+});
+
 test('a value between FSI or LRI and PDI passes', () => {
   assert.deepEqual(unisolated(`${RLM}${RLO}htiw noisses${PDF} ${FSI}Sipho Ndlovu${PDI}`, values), []);
   assert.deepEqual(unisolated(`${RLM}${RLO}yb tnes${PDF} ${LRI}Thandi Fitness${PDI}`, values), []);

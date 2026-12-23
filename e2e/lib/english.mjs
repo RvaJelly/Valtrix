@@ -12,8 +12,12 @@
 // a change entry cannot turn "" into a screen), and an act step the blank base could not do (english-error below) is
 // not held against it either. Once the base shows the screen, the entry explains nothing.
 //
-// Every screen has a time limit (suites/sweep.mjs SCREEN_TIMEOUT_MS): one that runs out on either build fails as
-// english-timeout, one that throws there (an act step that could not be done) as english-error, and the run goes on. On a DIFF (--base), the base's screenshot and an image of the differing pixels
+// Every screen has a time limit (suites/sweep.mjs SCREEN_TIMEOUT_MS): one that runs out on a build is opened once more
+// there (a loaded machine: K2's `legal-signup-read-again` on the base build), and one that runs out again fails as
+// english-timeout; one that throws there (an act step that could not be done) fails as english-error, and the run goes
+// on. A screen whose only difference is its pixels is recorded once more on both builds: when a recording of one build
+// matches a recording of the other, the difference was the machine's, not the build's (C5's money-sell sheets on
+// byte-identical builds), and the screen passes as `flaky`, named in the log and the result. On a DIFF (--base), the base's screenshot and an image of the differing pixels
 // are kept beside this checkout's: out/english-base/<app>/en/<width>/<screen>.png, .base.png and .diff.png.
 //
 //   --base <commit>   exports the base commit (a git worktree in e2e/.cache/base; node_modules hard-linked from this
@@ -256,6 +260,7 @@ export async function english(h) {
   }
   const failures = [];
   const results = [];
+  const flaky = [];
   const apps = h.apps.filter((app) => {
     if (mode !== 'train' || existsSync(join(SNAPSHOTS, app))) return true;
     h.log(`${app}: no snapshots yet: run english --write (nothing to compare with)`);
@@ -274,17 +279,31 @@ export async function english(h) {
       const written = new Map();
       const fresh = [];
       try {
+        // A screen of one build, opened once more when it runs out of time.
+        const open = async (origin, state, width) => {
+          const r = await sweepOne(browser, origin, state, { locale: 'en', width });
+          return r.timedOut ? sweepOne(browser, origin, state, { locale: 'en', width }) : r;
+        };
         await pool(jobs, h.workers ?? 2, async ({ state, width }) => {
-          const now = await sweepOne(browser, head.origin, state, { locale: 'en', width });
+          const now = await open(head.origin, state, width);
           let bad = [];
           let isNew = false;
           let evidence = null;
           if (mode === 'base') {
-            const before = await sweepOne(browser, was.origin, state, { locale: 'en', width });
+            const before = await open(was.origin, state, width);
             // A screen listed blank on the base, and blank there: the base's act step failing is what blank means.
             const blankBase = isBlank(before) && changes.some((c) => c.app === app && c.screen === state.name && c.kind === 'blank');
             bad = timeoutFailures(state.name, blankBase ? [['this checkout', now]] : [['this checkout', now], ['the base', before]]);
             if (!bad.length) bad = compareEnglish(before, now, changes);
+            if (bad.length && bad.every((f) => f.check === 'english-pixels')) {
+              const nowAgain = await open(head.origin, state, width);
+              const beforeAgain = await open(was.origin, state, width);
+              if (matchesOnce([before, beforeAgain], [now, nowAgain], changes)) {
+                h.log(`  flaky ${app} ${state.name} ${width}: ${bad[0].detail} once; a second recording matched`);
+                flaky.push({ app, screen: state.name, width, detail: bad[0].detail });
+                bad = [];
+              }
+            }
             if (bad.length) evidence = diffEvidence(before, now);
           } else if (now.timedOut || now.error) {
             bad = timeoutFailures(state.name, [['this checkout', now]]);
@@ -327,5 +346,12 @@ export async function english(h) {
     if (base) base.remove();
   }
   writeReport(join(out, 'report.html'), results, { title: `English (${mode})` });
-  return { ok: failures.length === 0, failures, known: [], out };
+  if (flaky.length) h.log(`english: ${flaky.length} screen(s) differed in pixels once and matched on a second recording: ${flaky.map((f) => `${f.app} ${f.screen} ${f.width}`).join(', ')}`);
+  return { ok: failures.length === 0, failures, known: [], flaky, out };
+}
+
+// Whether some recording of the base and some recording of this checkout compare alike (none timed out or threw).
+export function matchesOnce(bases, heads, changes) {
+  const fine = (r) => r && !r.timedOut && !r.error;
+  return bases.filter(fine).some((b) => heads.filter(fine).some((n) => compareEnglish(b, n, changes).length === 0));
 }

@@ -2,7 +2,7 @@
 // en-ZA, Africa/Johannesburg, reduced motion, time starting at the fixtures' clock, the person signed in by the saved
 // login, every outside request stopped and noted, console errors, page errors and dialogs recorded, and a ready
 // condition (the fake has no open request, no loading placeholder, no reel spinner in view, fonts loaded, the start-up
-// V gone, the page quiet).
+// V gone, an open sheet still, the page quiet).
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
@@ -124,8 +124,7 @@ export async function openScreen(browser, state) {
 // A reel's spinner (components/reel-view.tsx, until its video can play) visible and inside the viewport.
 export const REEL_SPINNER = '[data-testid="reel-view"] [role="progressbar"]';
 export async function reelSpinnerInView(page) {
-  return page
-    .evaluate(
+  return bounded(page.evaluate(
       (selector) =>
         [...document.querySelectorAll(selector)].some((e) => {
           if (!e.checkVisibility()) return false;
@@ -133,8 +132,48 @@ export async function reelSpinnerInView(page) {
           return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
         }),
       REEL_SPINNER,
-    )
-    .catch(() => false);
+    ), false);
+}
+
+// A page call that may never answer (a page stuck under load), given up after `ms` with `fallback`, so one call cannot
+// hold a screen until its time limit (suites/sweep.mjs SCREEN_TIMEOUT_MS) and the wait it is part of stays bounded.
+export const PAGE_CALL_MS = 10000;
+export function bounded(promise, fallback, ms = PAGE_CALL_MS) {
+  let timer;
+  const late = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(fallback), ms);
+  });
+  return Promise.race([promise.catch(() => fallback), late]).finally(() => clearTimeout(timer));
+}
+
+// How long an open sheet that keeps moving may hold the wait once everything else is ready. A sheet's slide or fade
+// takes well under a second (components/sheet.tsx); C5's money-sell states, X3's social-comments-report and K2's
+// English runs recorded sheets that had not settled. Something in a sheet that never stops (a spinner) holds it no
+// longer than this.
+export const SHEET_MS = 3000;
+
+// The identity transforms an animation leaves behind (components/sheet.tsx's translateY(0px) once the sheet has slid
+// up) taken off before a recording, with `isolation: isolate` keeping the stacking context they made. Chromium draws
+// text under a transform at a fractional offset (the sheet rests at 67.53 px at 390) a half pixel up or down from
+// run to run on the same build, which made C5's money-sell states differ from themselves by 69 to 894 pixels; without
+// the transform it draws them the same every time. A transform that moves something (a switch's knob) stays, and so
+// does one that holds a fixed element (its containing block). Nothing moves: an identity transform changes no box.
+// Returns how many were taken off.
+export async function snapTransforms(page) {
+  return bounded(
+    page.evaluate(() => {
+      let n = 0;
+      for (const el of document.querySelectorAll('*')) {
+        if (getComputedStyle(el).transform !== 'matrix(1, 0, 0, 1, 0, 0)') continue;
+        if ([...el.querySelectorAll('*')].some((d) => getComputedStyle(d).position === 'fixed')) continue;
+        el.style.setProperty('transform', 'none', 'important');
+        el.style.setProperty('isolation', 'isolate', 'important');
+        n += 1;
+      }
+      return n;
+    }),
+    0,
+  );
 }
 
 // The settle after the page's clock is paused for the recording: waitReady, tried again (up to `retries` more
@@ -151,13 +190,17 @@ export async function settle(page, fake, { timeout = 5000, quiet = 200, retries 
   return { ready: res.ready, ms };
 }
 
-// Waits until the screen is ready (DESIGN 12.1) and has stayed so for `quiet` ms.
-export async function waitReady(page, fake, { timeout = 20000, quiet = 400 } = {}) {
+// Waits until the screen is ready (DESIGN 12.1) and has stayed so for `quiet` ms. An open sheet (a modal dialog) must
+// also be still: its box, and the boxes and opacity of what an animation moves inside it, the same from one look to
+// the next, for at most SHEET_MS once the rest is ready.
+export async function waitReady(page, fake, { timeout = 20000, quiet = 400, sheetMs = SHEET_MS } = {}) {
   const start = Date.now();
   let calmSince = null;
+  let readySince = null;
   let lastCount = -1;
+  let lastSheets = null;
   while (Date.now() - start < timeout) {
-    const state = await page
+    const state = await bounded(page
       .evaluate((spinner) => ({
         // A loading placeholder counts by its English label or by its test id, which it keeps in every language
         // (SkeletonRows and the views given testID="loading"); a selector list matches each element once. One on a
@@ -176,12 +219,26 @@ export async function waitReady(page, fake, { timeout = 20000, quiet = 400 } = {
         splash: !!document.getElementById('voltrix-splash'),
         fonts: document.fonts.status,
         root: !!document.getElementById('root')?.children.length,
-      }), REEL_SPINNER)
-      .catch(() => null);
+        // Where each open sheet and what moves in it are, and how opaque (Animated writes transform and opacity inline).
+        sheets: [...document.querySelectorAll('[role="dialog"]')]
+          .filter((d) => d.checkVisibility())
+          .flatMap((d) => [d, ...d.querySelectorAll('[style*="transform"], [style*="opacity"]')])
+          .map((e) => {
+            const b = e.getBoundingClientRect();
+            return `${b.x},${b.y},${b.width},${b.height},${getComputedStyle(e).opacity}`;
+          })
+          .join(';'),
+      }), REEL_SPINNER), null);
     const count = fake.requests.length;
-    const calm =
+    const ready =
       state && !state.loading && !state.splash && state.fonts === 'loaded' && state.root && fake.inflight === 0 && count === lastCount;
+    const now = Date.now();
+    if (ready) readySince ??= now;
+    else readySince = null;
+    const still = state !== null && state.sheets === lastSheets;
+    const calm = ready && (still || now - readySince >= sheetMs);
     lastCount = count;
+    lastSheets = state?.sheets ?? null;
     if (calm) {
       calmSince ??= Date.now();
       if (Date.now() - calmSince >= quiet) return { ready: true, ms: Date.now() - start };

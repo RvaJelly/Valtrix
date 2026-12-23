@@ -24,6 +24,7 @@ import {
 import { justBeforeRecording, toastShown, answerYes } from '../../fixtures/shared-blocks.mjs';
 import { AUTOMATIC } from '../../fixtures/shared-formats.mjs';
 import { languageSaved } from '../../fixtures/shared-language.mjs';
+import { waitReady } from '../../lib/browser.mjs';
 import { unreachable } from '../../lib/hooks.mjs';
 
 const thandi = people.thandi;
@@ -235,9 +236,12 @@ export default [
   {
     name: 'calendar-book-blocked',
     ...book(),
-    act: async (page) => {
+    // The picker has closed and the start times have scrolled to their first place before 12:00 is pressed: pressed
+    // sooner, the row came to rest in one of three places from run to run.
+    act: async (page, s) => {
       await press(page, 'session-form-client', 'Choose a client');
       await press(page, 'client-pick-none', 'No client (block time)');
+      await waitReady(page, s.fake);
       await pressTime(page, '12:00');
     },
   },

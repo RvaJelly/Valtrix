@@ -2599,3 +2599,31 @@ app, after Train 2 has merged) are specified when their turn comes.
   is cut. H4 adds the trainer's view (steps with "from phone" and the last sync, a quiet-client flag) once Train 2
   has merged.
 - **Push.** `git push origin worldwide-h1`.
+
+## After the languages. Ryan's go-ahead of 22 December 2026
+
+Ryan, 2026-12-21: "make a list of all you still have to build and what do you think we can add"; 2026-12-22, on that
+list: "Yes start building all of it". The list is "Voltrix 10 out of 10: everything we will add" (the plan Ryan
+reads); his Desktop folder's "08 Where Voltrix stands" repeats it. The order is the conductor's: the languages first
+(Trains 4 to 9), then these, each a feature train built with this file's rules as Train H was (screens born with
+keys, harness states and the strict gate), each specified in this file when its turn comes, with its ownership check
+in TRAINS.md. One that touches no file of a running language train may run beside it, as Train H ran beside Trains 2
+and 3.
+
+- **Offline mode**: workouts, today's plan and logging work without signal and sync when it returns.
+- **Money**: the US$50 plan through Google Play and the App Store (14-day trial, then US$50 a month; Ryan's pick of
+  17 December, no free plan), clients paying their trainer in the app through Paystack, group classes with waitlists
+  and no-show fees, referral rewards, and the trainer's earnings dashboard with tax-ready monthly reports.
+- **Health**: Train H's H2 to H4 (steps on iPhone; sleep, heart rate and weight from watches; the trainer's view) and
+  workouts started from an Apple Watch or a Wear OS watch.
+- **Automation**: automatic messages and tasks, sequences, group challenges, custom forms, and form-check video (a
+  client records a set, the trainer replies with notes on the video).
+- **The AI helper**: workout and meal plans drafted in seconds, meal photos, check-in help. Needs Ryan's Claude API
+  account with a spending cap; "Needs Ryan" gains that item when the train is specified.
+- **Paid courses and the trainer's own look** inside the client app.
+- Alongside, as planned already: Train 10 (WhatsApp reminders), the store launch (REL-4), the rules for outside
+  South Africa (a health-data consent, an age check, an EU report form), and before launch the repository made
+  private and the Android builds signed with a private key.
+
+Ryan's rule of 2026-12-21 that both apps must work on every device holds for all of them (REL-1's tablet width).
+These trains are not in the package count above until they are specified.

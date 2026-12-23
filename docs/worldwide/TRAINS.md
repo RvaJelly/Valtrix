@@ -2704,3 +2704,46 @@ two booking screens, recorded at their merge.
   - This commit (this entry, the entries, the snapshots and PLAN.md's Train 4 list), pushed; the gate below names it.
 - Notes on the procedure: the package commits' trailers name the model that wrote them (Claude Opus 5.6 in M3a's and
   M3b's), as Train H's merge step records; the conductor's commits carry the thread's trailers.
+
+### Train gate
+
+- `node scripts/worldwide-gate.mjs --train --strict --workers 2` on the pass-2 commit 8d22819 and, after the fix
+  below, on 43eadb0, in parts (Train 1's rule), 2026-12-23 18:14 to 21:46 UTC, each part a background command of
+  this thread. Those commands stop after two hours, so the gate's one `english` check (both apps in one command, 66 min
+  at Train H, longer now with K1 to K5's 1,086 new client screens) no longer fits: it ran as two, `node e2e/run.mjs
+  english --train --app <app> --workers 2`, and the sweep as eight shards (`--shards 8 --only sweep-<i>of8`), at most
+  three parts at a time. Part 1 (`--only 1 --only 2 --only 3 --only 4` and step 5's `coach-smoke`, `client-smoke`,
+  `suite-language`, `suite-rtl`, `suite-rtl-client`, `suite-rtl-coach`, `suite-scripts` and `coverage`), 44 checks,
+  passed on 8d22819 in 19 min 11 s (the two smokes 29.6 s and 30.5 s; the suites 3 min 25 s, 2 min 22 s, 1 min 27 s,
+  1 min 59 s and 1 min 59 s; `cldr.mjs --check` 44.2 s; the two `expo export`s 28.4 s and 48.0 s). `english --train`:
+  the client on 8d22819, all 1,956 screens the same in 40 min 46 s; the coach on 43eadb0, all 2,376 the same in
+  53 min 09 s; no DIFF, no new, none flaky (after pass 2's `--write` no english-changes file has changed since
+  `snapshots/en` was committed, so every screen compares with its own snapshot).
+- The sweep (12,996 screens: 1,444 states, coach 792 and client 652, at three widths in `en`, `en-XA` and `ar-XB`).
+  Shard 1 on 8d22819 failed after 36 min 05 s on one screen of 1,625, the client's `announcements-home-zulu` in
+  `ar-XB` at 360 px: `bidi Voltrix`, twice, on `client.home.connect.text` ("… add you in Voltrix Coach with this
+  email …") and `client.home.everyone.title` ("Trainers on Voltrix"). The cause: `e2e/fixtures/shared-announcements.mjs`
+  seeds the owner's business name as "Voltrix", a typed fixture value, and K1 (107b22b) moved those two Home texts
+  from literals into the catalogue, so the pseudo-locale now wraps them in the override run, where `checks/bidi.mjs`
+  found the value outside an isolate: a message's own words, which the check cannot tell from an argument. The fix,
+  the conductor's at the gate (43eadb0, `e2e/checks/bidi.mjs` and `e2e/tests/bidi.test.mjs` only): the apps' names
+  ("Voltrix", "Voltrix Coach") are left out of the values a sweep looks for, with a test; the three
+  `announcements-home-*` states pass in `ar-XB` at every width. A scan of the 500 typed fixture values against the
+  4,481 English texts found 14 that sit inside a message; the apps' name is the only one that fails today, as the
+  eight shards show. On 43eadb0 the eight shards passed (35 min 36 s, 36 min 18 s, 37 min 56 s, 40 min 01 s,
+  37 min 29 s, 39 min 51 s, 39 min 21 s and 37 min 14 s, up to three at a time): all 12,996 screens ok (coach 7,128,
+  client 5,868), no FAIL; 156 failures on those screens matched entries of `e2e/known.json` (12 elements; the log
+  prints each as a `known:` line and the screen stays `ok`). The `e2e-tests` check ran again on 43eadb0 (`--only
+  e2e-tests`, ok in 52.6 s); part 1's other checks read no `e2e/checks` file and the english check compares `en`
+  text only (the bidi check runs in `ar-XB` sweeps), so their runs on 8d22819 stand.
+
+### Train 3 published
+
+- `worldwide` fast-forwarded from 0a8b988 (Train 3 start entry) to the commit that adds this entry (43eadb0, then
+  this log and PLAN.md's closing section, docs only). Train 3 is complete: K1 to K5, M3a and M3b merged; M3c was
+  not run (the app-lock state is a Train 4 harness follow-up, PLAN.md). Train 4's base is the next commit, which adds
+  its start entry.
+- Ryan's go-ahead of 22 December ("Yes start building all of it", on the 21 December list) is in PLAN.md since this
+  commit ("After the languages. Ryan's go-ahead of 22 December 2026"): the remaining features and his six new ideas,
+  each a feature train specified when its turn comes, after the languages. His Desktop folder and the plan he reads
+  already carried it (owner-folder 204e7dd).

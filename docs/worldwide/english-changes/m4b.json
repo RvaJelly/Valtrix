@@ -1,0 +1,42 @@
+[
+  {
+    "app": "coach",
+    "screen": "settings.app-lock",
+    "key": "",
+    "before": "Get my calendar link",
+    "after": "Get my calendar link\nVoltrix Coach is locked.\nUnlock with Face ID\nSign in with password instead",
+    "why": "Not a change of wording: a new harness state. The harness now asks for the app lock (lib/biometrics.web.ts, test builds only), which the base build cannot show in a browser, so there the page under it is recorded alone.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "coach",
+    "screen": "settings.app-lock",
+    "key": "",
+    "before": "- button \"Get my calendar link\"",
+    "after": "- button \"Get my calendar link\"\n- img \"Voltrix Coach\"\n- text: Voltrix Coach is locked.\n- button \"Unlock with Face ID\"\n- button \"Sign in with password instead\"",
+    "why": "Not a change of wording: a new harness state. The harness now asks for the app lock (lib/biometrics.web.ts, test builds only), which the base build cannot show in a browser, so there the page under it is recorded alone.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "settings.app-lock",
+    "key": "",
+    "before": "Get my calendar link",
+    "after": "Get my calendar link\nLOCKED\nUse Face ID to open Voltrix.\n\nUnlock\nSign in with password instead",
+    "why": "Not a change of wording: a new harness state. The harness now asks for the app lock (lib/biometrics.web.ts, test builds only), which the base build cannot show in a browser, so there the page under it is recorded alone.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "settings.app-lock",
+    "key": "",
+    "before": "- button \"Get my calendar link\"",
+    "after": "- button \"Get my calendar link\"\n- heading \"Locked\" [level=1]\n- text: Use Face ID to open Voltrix.\n- button \"Unlock with Face ID\":  Unlock\n- button \"Sign in with password instead\"",
+    "why": "Not a change of wording: a new harness state. The harness now asks for the app lock (lib/biometrics.web.ts, test builds only), which the base build cannot show in a browser, so there the page under it is recorded alone.",
+    "kind": "change",
+    "lines": true
+  }
+]

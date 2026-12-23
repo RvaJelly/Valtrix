@@ -296,7 +296,7 @@ export default [
 
   // ---- Plan › Sessions: upcoming and past, the session sheet in each shape, the waiting sheet.
   plan(''),
-  plan('past', { act: (page) => press(page, 'sessions-past', 'Past') }),
+  plan('past', { act: (page) => press(page, 'plan-when-past', 'Past') }),
   // Thandi has no name and no business name: the session sheet says "your trainer" (requests left out, as above).
   plan('nameless', { hooks: hooks(nameless, noRequests), act: (page) => press(page, `session-row-${k3.onPack}`) }),
   plan('12-hour', twelveHours),
@@ -315,13 +315,13 @@ export default [
   plan('online', { act: (page) => press(page, `session-row-${k3.onlineJohan}`) }),
   plan('missed', {
     act: async (page) => {
-      await press(page, 'sessions-past', 'Past');
+      await press(page, 'plan-when-past', 'Past');
       await press(page, `session-row-${k3.missed}`);
     },
   }),
   plan('done', {
     act: async (page) => {
-      await press(page, 'sessions-past', 'Past');
+      await press(page, 'plan-when-past', 'Past');
       await press(page, `session-row-${ids.sessionLastWeek}`);
     },
   }),
@@ -336,7 +336,7 @@ export default [
   // A declined request is listed under Past.
   plan('declined', {
     act: async (page) => {
-      await press(page, 'sessions-past', 'Past');
+      await press(page, 'plan-when-past', 'Past');
       await press(page, `plan-waiting-${k3.declinedTime}`);
     },
   }),

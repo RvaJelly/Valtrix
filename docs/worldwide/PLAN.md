@@ -2009,6 +2009,225 @@ Client-only files and client copies of files that differ between the apps. Area 
   as a plural. `lib/push-app.ts`, `lib/notify.ts` and `lib/notify.web.ts` are X5's.
 - **Push.** `git push origin worldwide-k5`.
 
+#### M3a. Train 3 merge follow-ups: the base fake and fixture, the contract, the harness and the English tool
+
+Added at the Train 3 merge (`TRAINS.md`, Train 3, "Sent to M3a and M3b"). It starts from `worldwide-merge-3` at <the
+commit that adds this section>, with K1 to K4 merged and the conductor's pass 1 in (the `trainer` known entry dropped,
+`literals.mjs --write`, `m1a.json` emptied, K3's Past-tab press fixed; `TRAINS.md`, Train 3, "For the merge step"), and
+runs beside M3b and K5; the conductor merges them before pass 2. Line numbers are those of that commit.
+
+- **Goal.** The base fixture and the base fake answer as the database does, so the 17 KNOWN rows that stayed through
+  Train 3 go. The no-name waiting row and the last-time line are drawn by a state. No client state presses by English
+  words where a test id is missing. The English tool can match a whole line, and the coach pixel flakes on
+  byte-identical builds no longer fail a train gate.
+- **Read.** `TRAINS.md` (Train 3); `docs/worldwide/reports/{k1,k2,k3,k4}.md` ("For the conductor"); DESIGN 7.7, 11,
+  12.1; rules 5, 8 and 9; `e2e/fixtures/base.mjs`, `e2e/fixtures/base/functions.mjs`, `e2e/tools/contract.mjs`,
+  `e2e/lib/{english,harness,browser,export}.mjs`, the migrations' `book_slot`, `accept_trainer_invite`,
+  `cancel_my_session`, `finish_workout`, `exercises_video_path_check` and `nutrition_plans_meals_check`.
+- **Owns.** Only the lines each item needs: `e2e/fixtures/base.mjs`, `e2e/fixtures/base/functions.mjs`,
+  `e2e/tools/contract.mjs`; `e2e/lib/english.mjs`, `e2e/lib/harness.mjs`, `e2e/lib/browser.mjs`, `e2e/lib/export.mjs`
+  (lent by the conductor: `e2e/lib`, `e2e/tools` and `e2e/fixtures/base` are the conductor's); `e2e/tests/**` (new cases
+  only); `e2e/fixtures/client-booking.mjs`, `e2e/screens/client/booking.mjs` (K3's), `e2e/fixtures/client-workouts.mjs`,
+  `e2e/screens/client/workouts.mjs` (K2's), `e2e/fixtures/client-start.mjs`, `e2e/screens/client/start.mjs` (K1's);
+  K1's to K4's other `e2e/screens/client/*.mjs` and `e2e/fixtures/client-*.mjs` for the press-fallback item only (not
+  `settings`, K5's); `e2e/screens/coach/money.mjs` and `e2e/screens/coach/calendar.mjs` (C5's and C4's, lent for the
+  readiness wait only); `docs/worldwide/english-changes/m3a.json`, `docs/worldwide/reports/m3a.md`.
+- **Does.**
+  - **Exercises rows.** Give `base.mjs`'s exercises rows a `video_path` the database accepts
+    (`exercises_video_path_check`), so the plan workout has its exercises in the database too, then remove the KNOWN
+    seed values at `contract.mjs:1563-1566` (`seedValue('exercises', 401..404, …)`), the four coach answers that follow
+    from them at `:1571-1574` (`assign_program`, `assign_workout`, `copy_program`, `copy_workout`) and the two client
+    answers at `:1576-1577` (`my_plan_workout`, `my_plan_workout_v2`: 'the database answers no rows, the fake 2 rows').
+    What the coach's program, template and workout states show must stay the same, or the change is listed in
+    `m3a.json` (K2).
+  - **`finish_workout`'s `ticked`.** The base fake's `finish_workout` (`e2e/fixtures/base/functions.mjs:1795`) returns
+    `ticked` as the database does. Then remove the KNOWN entry at `contract.mjs:1589` (`answer('finish_workout',
+    'sipho', '$: the fake leaves out ticked', ...)`). K2's `bests` hook answers with `ticked` only for its own states
+    (K2).
+  - **The nutrition plan's meals.** Change `base.mjs`'s `nutrition_plans` row so that its `meals` pass
+    `nutrition_plans_meals_check`, then remove the KNOWN seed value at `contract.mjs:1569`
+    (`seedValue('nutrition_plans', 901, refusedBy('nutrition_plans', 'nutrition_plans_meals_check'), WHY.meals)`) and
+    the answer at `:1578` (`my_nutrition_plans`, 'the database answers no rows, the fake 1 row') (K4).
+  - **`book_slot`'s answer.** The base fake's `book_slot` (`functions.mjs:1722`) answers `{ kind, starts_at, ... }` as
+    the database does, not `{ status, ... }`. Then remove the two KNOWN entries at `contract.mjs:1587-1588`. The app
+    already reads the database's shape (`book.tsx:249` `answer.kind === 'booked'`) and K3's hook
+    (`client-booking.mjs:197`) answers like the database, so only the base handler changes (K3).
+  - **`accept_trainer_invite`'s refusal.** The base fake's `accept_trainer_invite` (`functions.mjs:1468`) refuses an
+    invite made for someone else's email with 22023 ("This invite is no longer available."), as the database does. Then
+    remove the KNOWN entry at `contract.mjs:1603-1608` (K3).
+  - **`cancel_my_session`'s refusal.** The base fake's `cancel_my_session` (`functions.mjs:1748`) refuses with 22023
+    ("Message Johan to cancel.") for a trainer with no booking rules, as the database does. Then remove the KNOWN entry
+    at `contract.mjs:1609-1614`. Check that the booking states which cancel still reach their screens, or give them a
+    trainer with rules (K3).
+  - **The no-name waiting row.** K3's no-name Plan states `booking-book-nameless-requested` and `booking-plan-nameless`
+    leave Sipho's requests out with the fixture hook `noRequests` (`client-booking.mjs:193`; `booking.mjs:280`, `:301`).
+    K2's waiting row now wraps and has an `unknown` branch (`plan.tsx:910` `firstOf(request, '')`, `workouts.json:513`
+    `unknown {With your trainer · ...}`). Drop `noRequests` so a state draws the no-name waiting row and "Book with your
+    trainer" on screen, and list any new screen entries in `m3a.json`. M3b changes the same row's title (one message
+    in place of `${shortDate} · ${times}`) from the same base; the conductor reconciles the two packages' screen
+    entries on the merged tree at pass 2, so list what this package's base shows (K3's report 1b.4, the conductor).
+  - **The last-time line.** Add a workouts state with a previous log of the same exercise, so the last-time line of
+    `lastTimeLine` (`exercise-card.tsx:37-52`, `client.workouts.card.lastTime`) is drawn. Today no state shows it,
+    because the live states start with no last time (K2's report 3.3).
+  - **Press fallbacks.** The harness helpers `press(page, testId, english)` (`booking.mjs:47-59` and the like in each
+    client screens file) fall back to the English words when no element has the test id, so a state passes on an
+    English literal and fails in `en-XA` and `ar-XB` once the literal is keyed (K3's `sessions-past`, fixed by the
+    conductor in pass 1). Go through every `press`, `type` and like call in K1's to K4's `e2e/screens/client/*.mjs` and
+    `e2e/fixtures/client-*.mjs` whose test id does not exist in `apps/client/src` (grep for `testID="<id>"` or the
+    prefix that builds it) and point each at a real test id, or add the test id to the app only if its file is K1's to
+    K4's and the change is one attribute (then say so in the report; otherwise list it for the conductor). Put the
+    list of fallbacks found, fixed or kept in the report (the conductor).
+  - **The app lock (optional).** A harness state for the app lock screen (`components/app-lock.tsx`, five messages). On
+    the web `biometricKind()` returns null and `confirmIdentity` answers true, so no sweep or English diff shows the
+    lock today; only the catalogue tools, tsc and lint check it. Do it with a harness hook in `start.mjs` or
+    `client-start.mjs` only. If it needs a hook inside `lib/biometrics.web.ts` (a conductor twin that changes at the
+    `biometricName()` removal after K5), it waits for K5 (M3c) and the lock stays recorded as unreached (K1's report
+    5.2, 6.1; K1's review minor 5).
+  - **Whole-line matches in the English tool.** `english.mjs` replaces an entry's `before` anywhere in a screen's text,
+    so an entry for a short line ("+15 s") also changes the accessibility tree's line, which keeps its plain space; K2
+    had to start its entry with a line break. Add an option to match whole lines, with a test case in `e2e/tests` (K2's
+    report 4.3).
+  - **Coach pixel flakes.** On byte-identical coach builds, C5's `money-sell`, `-no-way`, `-no-price`, `-other-size`,
+    `-paid-now`, `-moves` and `-ends` at 390 and `money-sell-example` at 1280 differ by 1 px or 69 to 894 px in the
+    sheet's chips; `money-owed-mark-failed` and `-nothing` at 1280 differ by 811 px; `calendar-booking-preview-unsaved`
+    at 390 differs by 174 px, even HEAD against HEAD. Look at the readiness wait for these states (the sheet settled,
+    the chips laid out) in `e2e/lib`, or in the states' own `act` steps in `money.mjs` and `calendar.mjs`. Failing
+    that, let the English diff list them as known flakiness so a train gate does not fail on them; `e2e/known.json` is
+    not the place (rule 5). Train 4 FX-a still rounds the sheet's position (K1, K3, K4).
+  - **Other harness flakes.** `social-comments-report` at 1280 was recorded before the report sheet's slide settled
+    (4301 px, passing on a rerun), and `legal-signup-read-again` at 390 timed out on the base build under load. Extend
+    the same readiness wait (the sheet's slide settled) and the per-screen time-out handling (`harness.mjs`,
+    `browser.mjs`) (K2).
+  - **The export guard (optional).** The harness export refuses to start, or stops with a clear message, when `npm run
+    i18n` is rewriting the same app's generated bundles (`export.mjs`). K3's first English run broke this way (K3's
+    report 5.2).
+  - `docs/worldwide/english-changes/m3a.json`: the new states' screens and any English a changed base row shows.
+    `docs/worldwide/reports/m3a.md`.
+- **Not.** Anything else: no app file (but the one-attribute test id the press item allows), no catalogue, no
+  `e2e/known.json` entry, no `e2e/checks/**`, no K5 file or harness (`settings`), none of M3b's lines.
+- **After K5.** None of the waiting items is M3a's. The app lock state joins M3c if it needs a hook in
+  `lib/biometrics.web.ts`.
+- **Size.** 14 items in about 18 files, most a few lines; the six base fake and fixture changes (with their callers and
+  the states they move in both apps) and the readiness wait are the largest.
+- **Checks.** `node e2e/tools/contract.mjs` (the 17 KNOWN rows removed no longer differ; nothing new differs); `node
+  --test 'e2e/tests/**/*.test.mjs'`; in both apps `npm run i18n`, `npx tsc --noEmit`, `npx expo lint` (0 errors), `npm
+  test` (nothing in the apps changes, or one attribute; run them to be sure); `node i18n/tools/check.mjs` and
+  `--twins`; `node i18n/tools/literals.mjs --check`; `node e2e/run.mjs sweep --app client --screens 'booking*'`, then
+  `'workout*,plan*'` and (if the lock state is added) `'start*,home*'`, each in `en`, `en-XA` and `ar-XB`; `sweep --app
+  client --screens 'food*,nutrition*,notify-food*' --locale en` (the base plan row changed); `sweep --app coach
+  --screens 'programs*,templates*,workouts*' --locale en` (the exercises rows changed); `sweep --app coach --screens
+  'money*,calendar*' --locale en --twice` (the flake fix); `node e2e/run.mjs english --id m3a --base <the commit M3a
+  starts from> --app client`, then `--app coach` (base fixture and handler changes reach coach states); `node
+  scripts/worldwide-gate.mjs --strict --workers 2`.
+- **Push.** `git push origin worldwide-m3a`.
+
+#### M3b. Train 3 merge follow-ups: client app fixes
+
+Added at the Train 3 merge, like M3a. It starts from the same commit (<the commit that adds this section>), after the
+conductor's pass 1 (with the two `k1.json` record fixes and the `FOOD_CREDIT` removal in) and the conductor's
+answer-notice decision (option B, below), runs beside M3a and K5, and is merged with them before pass 2. Line numbers
+are those of that commit. `lib/format.ts` is the conductor's twin, lent for these lines; `lib/zones.ts` is read, not
+changed.
+
+- **Goal.** The answer notice's sentences are translated once. No Home or Plan sentence takes a date or a separator as
+  text, and "this year" is decided on the format zone's calendar. The client's web header says "Go back" in the
+  person's language. English stays the same except where a bullet lists a change in `m3b.json`.
+- **Read.** `TRAINS.md` (Train 3); `docs/worldwide/reports/{k1,k2,k3,k4}.md` ("For the conductor"); DESIGN 1.9, 4.1-4.3,
+  7.7, 10.2; rules 4 and 8; extraction step 2; `lib/zones.ts` (`zonedParts`, `wallClock`) and `src/i18n/runtime.ts`
+  (the format zone).
+- **Owns.** Only the lines each item needs: client `src/lib/book-times.ts`, `src/components/answer-notice.tsx`,
+  `src/app/(app)/(tabs)/index.tsx`, `src/app/(app)/(tabs)/plan.tsx`, `src/app/(app)/_layout.tsx`; `src/lib/format.ts`
+  (the year helper and `shortDate` only) in both apps (twins, byte-identical after the change); catalogues
+  `i18n/en/client/home.json`, `booking.json`, `workouts.json`; `apps/client/tests/home-answer.test.ts` (new);
+  `apps/client/tests/booking-keys.test.ts` (K3's, the `answerLine` lines only); `docs/worldwide/english-changes/k3.json`
+  (the three `client.booking.answer.*` entries only, lent); `docs/worldwide/english-changes/m3b.json`,
+  `docs/worldwide/reports/m3b.md`.
+- **Does.**
+  - **One copy of the answer notice's sentences (option B).** K1's `answer-notice.tsx` keeps its `answerText()`
+    (`:16-33`, used at `:157`) with `client.home.answer.time` and `.training`; it passes a Date or null and '' for a
+    trainer with no name, and the harness draws it. K3's `answerLine(kind, payload, first, when)`
+    (`lib/book-times.ts:97-114`) has no caller in the client, so the same sentences would be translated twice: remove
+    `answerLine` and its keys `client.booking.answer.time`, `.timeWords` and `.training`
+    (`i18n/en/client/booking.json:156`, `:162`, `:168`), remove the three `k3.json` entries for them (`k3.json:2-30`,
+    keys at `:5`, `:14`, `:23`) and any test line that names `answerLine` (`tests/booking-keys.test.ts`). `yearOf`
+    (`book-times.ts:117`) stays: seven callers use it (K1's and K3's reviews; the conductor's decision).
+  - **Home's next session.** `client.home.next.spoken` still gets its `{day}` as text from `formatDay()` ("Today",
+    "Tomorrow" or a date) and its `{range}` as text from `timeRange()` (`(tabs)/index.tsx:1029-1033`, `day,` and
+    `range: timeRange(start, end),`). `formatDay` is already on the core (`lib/sessions.ts:120-121`, `relativeDay` /
+    `longDate`). Pass the start as a date argument with a today/tomorrow select inside the message, and the range's
+    ends as time arguments (extraction step 2). `lib/sessions.ts` stays as it is (K1's review minor 4).
+  - **"This year" on the format zone's calendar.** The year selects compare the device clock's `getFullYear()`, so near
+    New Year in another zone a date can show without its year, or with it. Add one helper in `lib/format.ts` (twin),
+    for example `sameYear(at, now)` comparing the year of `zonedParts(at, zone).day` with `zonedParts(now, zone).day`
+    for the zone the format core formats dates in (what `fmt(now).date` uses; read `src/i18n/runtime.ts`), falling back
+    to the device's year when the zone is not known, and use it in `shortDate` (`lib/format.ts:83`
+    `d.getFullYear() === now.getFullYear() ? 'weekdayDayMonth' : 'medium'`), `yearOf` (`lib/book-times.ts:117-118`,
+    which carries it to `waiting-sheet.tsx:88`, `session-row.tsx:77`, `session-sheet.tsx:143`, `:184`,
+    `cancelled-notice.tsx:72`, `book.tsx:256`, `:377`), `answer-notice.tsx:25`, `(tabs)/index.tsx:866` and
+    `(tabs)/plan.tsx:923`. The core change and its callers stay in one package. Add a unit test
+    (`tests/home-answer.test.ts`: a date on 31 December at 23:30 in a zone east of the device, and the reverse) (K1's
+    review minor 4). `shortDate`'s other callers (`settings/units.tsx`, `line-chart.tsx`, `owner/*`, `lib/chat.ts`,
+    the coach's `earnings.tsx` and `session-row.tsx`) change no code; the checks below sweep them. The coach's own
+    device-clock tests (`(tabs)/calendar.tsx:193`, `lib/paid.ts:116`) are a later follow-up, not M3b's.
+  - **Plan's WaitingRow title.** The visible title joins `shortDate()` and `timeRange()` with a literal ' · ' in code
+    (`plan.tsx:921` ``const time = `${shortDate(start).replace(/ /g, '\u00a0')} · ${times}`;``), so a language cannot
+    change the separator or the order. Render it through one message such as `{start, date, weekdayDayMonth} · {from,
+    time, short}–{to, time, short}` in `client/workouts.json`, with the same year select as `plan.request.spoken`
+    (`plan.tsx:923`), keeping the no-break spaces and the word joiners the comment at `:918-919` asks for, and list the
+    change with screen "" in `m3b.json`. M3a adds a state that draws this row with no trainer name from the same base;
+    the conductor reconciles the screen entries at pass 2 (K2's review minor 2).
+  - **The web "Go back".** React Navigation's web "Go back" is unaccented in `en-XA`: the client's
+    `(app)/_layout.tsx:55` sets only `headerBackTitle: t('client.home.frame.back')`. Give the client the coach's
+    `webBack()` (coach `(app)/_layout.tsx:23-30`: a web-only `headerLeft` `<HeaderBackButton {...props}
+    accessibilityLabel={t('coach.frame.backSpoken')} testID="header-back" />`, wired at `:62`) with a client key,
+    `client.home.frame.backSpoken`, in `home.json` (K2).
+  - `docs/worldwide/english-changes/m3b.json`: every English change (the separator and order of the waiting row's
+    title, the next session's spoken day and range, a year newly shown or hidden) and 'neither' texts with screen "".
+    `docs/worldwide/reports/m3b.md`.
+- **Not.** Anything else: no `e2e/` file, no `src/i18n/**`, no `lib/zones.ts` change, no other line of
+  `lib/format.ts`, no `lib/food.ts` or `lib/sessions.ts`, no coach file but the twin lines of `lib/format.ts`,
+  `components/ui.tsx` (Train 4), no K5 file (`settings/index.tsx` and K5's other screens, `lib/days.ts`,
+  `lib/posts.ts` and the rest), none of M3a's lines.
+- **After K5.** None of the waiting items joins M3b; they go to M3c.
+- **Size.** 6 items in about 16 files; most are a few lines. The year helper with its callers and test, and the two
+  Home and Plan messages, are the largest.
+- **Checks.** In both apps `npm run i18n`, `npx tsc --noEmit`, `npx expo lint` (0 errors), `npm test` (`format.ts` is a
+  twin: `cmp` the two copies); `node i18n/tools/check.mjs` and `--twins`; `node i18n/tools/literals.mjs --check`; `node
+  i18n/tools/provenance.mjs` on the changed keys ('neither' listed with screen "" in `m3b.json`); `node e2e/run.mjs
+  sweep --app client --screens 'start*,home*'`, then `'workout*,plan*'`, `'booking*,book,sessions,trainer*'` and
+  `'food*,nutrition*,notify-food*'`, each in `en`, `en-XA` and `ar-XB`; `sweep --app coach --screens
+  'notify-client-food*,records*,calendar*,earnings*,money*,owner*,chat*'` in the three locales (the twin and
+  `shortDate`'s coach callers); `node e2e/run.mjs english --id m3b --base <the commit M3b starts from> --app client`,
+  then `--app coach`; `node scripts/worldwide-gate.mjs --strict --workers 2`.
+- **Push.** `git push origin worldwide-m3b`.
+
+#### M3c. Train 3 merge follow-ups after K5
+
+Added after K5's merge into `worldwide-merge-3`. It starts from <the commit that adds this section>, with K5 merged, and
+is merged before pass 2. Line numbers are those of that commit.
+
+- **Goal.** What K5's merge leaves: the items below and K5's report and review items.
+- **Owns.** <K5 ITEMS> (from what the items below need: both apps' `lib/biometrics.ts` and `lib/biometrics.web.ts` and
+  `i18n/en/shared/account.json`, lent, if `biometricName()` is removed here; client `lib/days.ts`, `settings/index.tsx`,
+  `lib/settings-rows.ts` and their catalogues, if text stays unaccented; `e2e/screens/client/start.mjs` and
+  `e2e/fixtures/client-start.mjs` for the lock state; `docs/worldwide/english-changes/m3c.json`,
+  `docs/worldwide/reports/m3c.md`).
+- **Does.**
+  - **`biometricName()`** (if not made by the conductor at the merge step): remove it (`lib/biometrics.ts:26`,
+    `biometrics.web.ts:6`, both apps, twins) and `shared.account.biometrics.faceUnlock`, `.fingerprint` and `.other`
+    (`i18n/en/shared/account.json:259-273`), once K5's BiometricRow calls `biometricKind()`.
+  - **The habits states in `en-XA`:** whatever the post-K5 `habits*` sweep still shows unaccented from `lib/days.ts`
+    ("Today", the weekday letters).
+  - **Settings text on K3's and K4's states:** whatever the post-K5 `settings*` and `habits-settings*` sweeps still show
+    unaccented ("MY TRAINERS", "Join a trainer with a code", "No trainer yet").
+  - **The app lock state**, if it needs a hook in `lib/biometrics.web.ts` (M3a's optional item).
+  - <K5 ITEMS>
+- **Size.** <K5 ITEMS>
+- **Checks.** <K5 ITEMS> (at least: both apps' `npm run i18n`, `npx tsc --noEmit`, `npx expo lint`, `npm test`;
+  `check.mjs` and `--twins`; `literals.mjs --check`; sweeps of `habits*`, `settings*`, `habits-settings*` and `start*`
+  in `en`, `en-XA` and `ar-XB`; `english --id m3c` per app; the gate).
+- **Push.** `git push origin worldwide-m3c`.
+
 ## Train 4. English freeze (DESIGN 14)
 
 Starts after Train 3 has merged and `node scripts/worldwide-gate.mjs --train --strict` passes. Nothing is translated

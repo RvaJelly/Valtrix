@@ -5,8 +5,8 @@
     "key": "client.home.answer.time",
     "before": "components/answer-notice.tsx:94-97 and lib/book-times.ts answerLine(): `${first} approved ${when}.` / `${first} can’t do ${when}. Pick another time.`, first the trainer's first name or 'Your trainer', when `${shortDate(at)} at ${time24(at)}` or 'that time'",
     "after": "{outcome, select, approved {{person, select, named {{name} approved {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}.} other {Your trainer approved {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}.}}} other {{person, select, named {{name} can’t do {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}. Pick another time.} other {Your trainer can’t do {known, select, yes {{year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}} other {that time}}. Pick another time.}}}}",
-    "why": "The same English as before: a text built from pieces in code is one message now, so a translation words it whole. The time asked for is a date argument now, written in the message ('Fri 9 Oct', with the year when it isn't this year, as shortDate wrote it; then the time). A time at midnight read “midnight” from time24 and reads 00:00 now, as K3's answerLine words it. A trainer with no name is “Your trainer” at the start, as before.",
-    "kind": "assembled"
+    "why": "A text built from pieces in code is one message now, so a translation words it whole. Two differences in the English: a time at midnight read “midnight” from time24 and reads 00:00 now, as K3's answerLine words it; and the time follows the person's hour cycle ({at, time, short}), so a 12-hour region reads 2:00 PM where 14:00 stood. The time asked for is a date argument now, written in the message ('Fri 9 Oct', with the year when it isn't this year, as shortDate wrote it; then the time). A trainer with no name is “Your trainer” at the start, as before.",
+    "kind": "change"
   },
   {
     "app": "client",
@@ -318,7 +318,7 @@
     "app": "client",
     "screen": "",
     "key": "client.start.signUp.tickAgain",
-    "before": "apps/client/src/app/(auth)/sign-up.tsx: 'It’s been more than 10 minutes, so please tick the boxes again.'",
+    "before": "apps/client/src/app/(auth)/sign-up.tsx: 'It’s been more than 15 minutes, so please tick the boxes again.'",
     "after": "It’s been more than {minutes, plural, one {# minute} other {# minutes}}, so please tick the boxes again.",
     "why": "The same English as before. A number written in the code is a number argument now, so a translation words it with its own plural and digits.",
     "kind": "assembled"

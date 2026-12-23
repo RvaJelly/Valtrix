@@ -4750,5 +4750,14 @@
     "after": "",
     "why": "X5's state shows K4's Progress page: “Checked in for the week of 9 Nov” is one message with the week as a date argument now (client.progress.checkIn.done), and at 1280 px the browser places the date a fraction of a pixel differently (11 pixels around “9 Nov”). No word changes.",
     "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "shared.food.error.barcode",
+    "before": "Barcodes have {min, number} to {max, number} numbers. Check the number and try again.",
+    "after": "{max, plural, one {Barcodes have {min, number} to # number.} other {Barcodes have {min, number} to # numbers.}} Check the number and try again.",
+    "why": "The same English as before. The count of numbers is a plural on {max} now, as K4 made client.food.custom.badBarcode and client.progress.photos.full (K4's review, minor 3; DESIGN 10.2), so a language whose noun follows the number can inflect it. Both apps pass 6 and 14 (BARCODE_DIGITS), so English always reads the other branch. Made by the conductor at the Train 3 merge step, pass 1 (TRAINS.md, Train 3, For the merge step).",
+    "kind": "assembled"
   }
 ]

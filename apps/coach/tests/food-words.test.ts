@@ -16,7 +16,6 @@ import {
   countrySlug,
   dayTitle,
   factsLines,
-  FOOD_CREDIT,
   foodCredit,
   FoodError,
   formatAmount,
@@ -196,7 +195,6 @@ test('English: meal names, the credit and messages are today’s', () => {
   assert.equal(mealLabel('dinner'), 'Dinner');
   assert.equal(mealLabel(undefined), 'Snacks');
   assert.equal(mealLabel('brunch'), 'Snacks');
-  assert.equal(FOOD_CREDIT, BEFORE.credit);
   assert.equal(foodCredit(), BEFORE.credit);
   assert.equal(t('shared.food.error.trouble'), BEFORE.trouble);
   assert.equal(t('shared.food.unnamed'), BEFORE.unnamed);
@@ -229,11 +227,9 @@ test('another language: meal names, the credit and messages from shared.food key
     ['Ontbyt', 'Middagete', 'Aandete', 'Peuselhappies'],
   );
   assert.equal(mealLabel('lunch'), 'Middagete');
-  // The credit follows the language (a live binding, for the screens that show it as a value).
-  assert.equal(FOOD_CREDIT, AF_WORDS['shared.food.credit']);
+  // The credit follows the language.
   assert.equal(foodCredit(), AF_WORDS['shared.food.credit']);
   english();
-  assert.equal(FOOD_CREDIT, BEFORE.credit);
   assert.equal(foodCredit(), BEFORE.credit);
 });
 

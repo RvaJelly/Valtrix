@@ -55,8 +55,8 @@
     "fit": "body"
   },
   "error.barcode": {
-    "text": "Barcodes have {min, number} to {max, number} numbers. Check the number and try again.",
-    "note": "When the typed barcode is too short or too long. {min} and {max} are 6 and 14: how many digits a food barcode has.",
+    "text": "{max, plural, one {Barcodes have {min, number} to # number.} other {Barcodes have {min, number} to # numbers.}} Check the number and try again.",
+    "note": "When the typed barcode is too short or too long. {min} and {max} are 6 and 14: how many digits a food barcode has. The plural is on {max}.",
     "fit": "body"
   },
   "servings": {

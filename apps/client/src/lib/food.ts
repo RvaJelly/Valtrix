@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 
-import { fmt, formatPrefs, inEnglish, locale, onLanguageChange, t, type Key } from '@/i18n/runtime';
+import { fmt, formatPrefs, inEnglish, locale, t, type Key } from '@/i18n/runtime';
 import { longDate, relativeDay, unitText } from '@/lib/format';
 import { formatNumber as numberText, trim } from '@/lib/units';
 
@@ -334,17 +334,6 @@ function foodLanguage(): string {
 export function foodCredit() {
   return t('shared.food.credit');
 }
-
-// The same words as a value, for the screens that show it so today (coach nutrition/check.tsx, client
-// nutrition/search.tsx) until they call foodCredit(). It is read when this module loads and again at every change of
-// language, so it is always the active language's: a language made active before the import is read here, one made
-// active after it tells the listener. It stays filled at load because a start in English tells no listener.
-export let FOOD_CREDIT = '';
-function readCredit() {
-  FOOD_CREDIT = foodCredit();
-}
-readCredit();
-onLanguageChange(readCredit);
 
 // What went wrong looking food up: `code` for code to compare, `message` to show as it is (in the language on screen
 // when it happened).

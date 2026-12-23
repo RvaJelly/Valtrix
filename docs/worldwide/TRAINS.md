@@ -2019,3 +2019,457 @@ and its "Follow-ups" above all).
 - Shared keys used directly (`shared.blocks.loading` and the like) are allowed, as in Train 2.
 - `node e2e/run.mjs english --base <train base>` on a detached checkout takes `--id k<n>`; the gate needs `npm ci` in
   `site/` in a fresh worktree.
+
+### Train 3 packages and reviews
+
+| Package | Handover | Report | Review |
+|---|---|---|---|
+| K3 booking, sessions and trainers | f068c2c | 2dc5f94 | six blocking findings (`shareEmail()` handing isolation marks to the share sheet; `waiting-sheet.tsx:93` passing `ago()`, a t() result, into "Asked {ago}"; `distanceLabel()`'s t() result passed as a text argument; `trainer-week.tsx`'s day summary inside `daySpoken`; the settings trainer screens putting the stand-in inside sentences; 48 sweep failures outside `e2e/known.json`) and three minor, fixed (2bcc9df, 1c2a5b5, 932461d); second review: one blocking finding (the ask sheet's refusal key had no test) and four minor (`lib/booking.ts`'s `i18n-ignore` notes, Book's toast taking the name differently, no state for a trainer with no name, "Trainers in" as the town sheet's title), fixed (ecf6ea3, d8d6575, f068c2c); third review: merge, with two minor findings (K2's waiting-row subtitle cut at 360 px; `client.booking.answer.timeWords`; below) |
+| K4 food, habits, health and progress | b68c15a | f8479b7 | two blocking findings (`health.tsx` and `progress/check-in.tsx` comparing `trainerTitle()`'s display text with the English stand-in; `replyWho()`'s stand-in with no unit test) and two minor (`client.progress.photos.full` and `client.food.custom.badBarcode` counting with no plural; `knownStandIns()` walking every string of `error-map.json`), fixed in b68c15a (first handover c03dfbe); second review: merge, with no finding |
+| K2 workouts and Plan | fcb2209 | fa1b587 | two blocking findings (the live states started at page load, so the English check differed from run to run; the history row's date passed as formatted text) and three minor (the waiting row's spoken `{time}` as text, `lastTimeLine`'s separators, the exercise number in ASCII digits), fixed in fcb2209 (first handover de2fff3); second review: merge, with two minor findings (`lastTimeLine`'s separators; WaitingRow's ' · ' title; below) |
+| K1 start, sign-in, invites and Home | 3fff901 | 6b7dc49 | merge on first review, with five minor findings (`k1.json`'s `tickAgain` 'before' and `answer.time` kind; `answerText()` repeating K3's `answerLine()`; Home's next-session day and range as text, and the year selects by the device clock; no harness state for the app lock; below) |
+| K5 Chats tab, reels, Settings and the rest | <PENDING> | <PENDING> | <PENDING> |
+
+Every review found the changed files inside the package's Owns list (with "Decisions for Train 3"); K2's, K3's and K4's
+new tests (`tests/workouts-words.test.ts`, `tests/booking-keys.test.ts`, `tests/food-plan-stand-in.test.ts`) and K1's
+`tests/start-keys.test.ts` are new files the decisions allow. No file is changed by two packages, except
+`store/claims.md`, where K3 changed rows `:18` and `:36` and K4 row `:33`, as given. The minor findings are below: kept,
+sent to M3a or M3b, or the merge step's.
+
+### Merge
+
+- `worldwide-merge-3` from the train base 0a8b988: K4 (f8479b7), K3 (2dc5f94), K2 (fa1b587) and K1 (6b7dc49), each at
+  its report commit, merged with `--no-ff` in that order (9fd7eb7, cba10d1, e74969a, 7dded19), with no conflict.
+  `store/claims.md`, changed by K3 (rows `:18`, `:36`) and K4 (row `:33`), merged clean.
+- <K5 MERGE>
+- Checks on 7dded19 (the four merged; the merge worktree's `apps/client/node_modules` must be the one with
+  `react-native-health-connect`, H1's dependency, or the client's `tsc` and two health tests fail; `expo lint` caches
+  its results between runs, so after a `node_modules` change it runs with `--no-cache`): client `npm run i18n` 2,119
+  keys, `tsc` clean, 332 tests pass, `expo lint` 0 errors; coach `npm run i18n` 3,031 keys (hash 81ecbfad31e30898, the
+  base's), `tsc` clean, 406 tests pass, `expo lint` 0 errors; `check.mjs` 4,305 English messages with 0 errors and 0
+  warnings; `check.mjs --twins` 153 files, none differing; `literals.mjs --check` passed (`no-literal-text` 226,
+  `no-plural-ternary` 6, `no-concat-text` 2, `i18n-ignore` 73); `raises.mjs --check` (14 raises) and `--check-map` (454
+  agree); i18n tests 460 pass; e2e tests 109 pass (6 skipped); scripts tests 35 pass; `store/check.mjs` passed
+  (`contact.email` still empty, the review-notes placeholders); `contract.mjs --only functions` passed with 27 KNOWN
+  differences (below); `i18n/tools/build.mjs --site --store --native --check` and `scripts/legal/build.mjs --check`
+  pass (the generated files match).
+- contract's KNOWN entries that stayed. Decisions for Train 3 expected K2, K3 and K4 to remove them, but each still
+  differs, because a base fixture or handler row differs from the database, and the K packages own neither:
+  `my_nutrition_plans` (`contract.mjs:1578`) and the `nutrition_plans` 901 seed value (`:1569`), both from `base.mjs`'s
+  plan row, which `nutrition_plans_meals_check` refuses; the two `book_slot` entries (`:1587-1588`),
+  `accept_trainer_invite` (`:1603-1608`) and `cancel_my_session` (`:1609-1614`), all four from
+  `e2e/fixtures/base/functions.mjs` (`client-booking.mjs` defines no RPC handler); `my_plan_workout` and
+  `my_plan_workout_v2` (`:1576-1577`), from `base.mjs`'s exercises rows, which the database refuses
+  (`exercises_video_path_check`); `finish_workout` (`:1589`), because the base fake leaves out `ticked`. The exercises
+  rows also keep the four `exercises` seed values (`:1563-1566`) and the four coach answers that follow from them
+  (`assign_program`, `assign_workout`, `copy_program`, `copy_workout`, `:1571-1574`). `save_health_form_v2` compares
+  without a KNOWN entry. No K package added a KNOWN entry. The fixes are M3a's: 17 entries go (K4's report 7.3 and 2;
+  K3's report 4.3; K2's report 3.1); `use_voltrix_template` (`:1575`), `paused_people`, `book_series` and
+  `start_my_trial` stay for their own reasons.
+- The fake keeps no trainer with a blank business name (K3's report 4.9): the database's trainer functions require
+  `business_name is not null` and the fake's `listTrainers` filters the same way, so the ask sheet's, the profile's and
+  the invite card's "this trainer" sentences stay unreached by a state, as the conductor decided. They are checked by
+  the catalogue tools and `tests/booking-keys.test.ts`.
+- Checked on the merged tree, nothing left to do (one line each, with the line that shows it):
+  - K2's `plan.tsx` no-name wording: "Book with Your" and "With Your trainer · asked …" are replaced by an `unknown`
+    branch (`client/workouts.json:433` `{trainers, select, named {Book with {name}} unknown {Book with your trainer}
+    other {Book a session}}`; `:513` `plan.request.line` `unknown {With your trainer · ...}`; `plan.tsx:805` `trainers:
+    bookFirst === null ? 'many' : bookFirst ? 'named' : 'unknown'`; `:910` `firstOf(request, '')`; `:340`
+    `firstNameOf(trainerNameOf(trainer))`) (K3's report 4.10).
+  - K1's header titles and tab labels are keyed, which K2's, K3's and K4's `en-XA` sweeps saw in English before (Book a
+    session, Trainers, Settings, Habits, Health form, Progress photos, Weekly check-in, History; Home, Plan, Nutrition,
+    Chats, Reels): `(app)/_layout.tsx:83` `t('client.home.frame.title.book')`, `:84` `healthForm`, `:89` `history`,
+    `:92-94` photos, check-in and habits; `(tabs)/_layout.tsx:94-98` `client.home.tab.home`, `.plan`, `.nutrition`,
+    `.chats`, `.reels` (K2, K3, K4).
+  - K2's Plan texts, which K3's `en-XA` states showed in English (Workouts, Sessions, "Book with Thandi", "WAITING FOR
+    AN ANSWER", "With Thandi · asked …"), are extracted: `plan.tsx:803-806` `client.workouts.plan.book.title`, `:930`
+    `client.workouts.plan.request.line` (K3).
+  - `seen-by.tsx` (K4's) is keyed: `:35` `client.progress.seenBy.onlyYou` / `.trainers` (K2).
+  - A session's status "Done" (K3's `lib/sessions.ts`, shown through `session-row`) is keyed: `lib/sessions.ts:77`
+    `completed: 'client.booking.status.completed'` (K2).
+  - The "Your trainer" stand-ins of K3's `trainerName()` and `trainerTitle()` are keyed and shown only where a name
+    stands alone; K1's and K2's sentences pass '' and use their own `unknown` branch, and K2 uses `trainerTitle()` only
+    for the chat screen's name parameter: `lib/sessions.ts:84` `yourTrainer()`; `lib/book-times.ts:141`
+    `client.booking.trainer.unnamed`; `lib/trainers.ts:250`; `plan.tsx:370` `trainerTitle(one)` (K1, K2).
+  - `formatDay()`'s "Today" and "Tomorrow" go through the core: `lib/sessions.ts:120-121` `relativeDay(date, today)` /
+    `longDate(date, today)`, `lib/format.ts:140` `relativeDay` (`format.app.day.*`) (K1).
+  - Home's components K1 saw in English are keyed: SessionRow (`session-row.tsx:73` `client.booking.row.subtitle`), the
+    invite card (`invite-card.tsx:66` `client.trainers.invite.label`), the trainer circles (`trainer-circle.tsx:53`
+    `client.trainers.circle.spoken`), the cancelled notice (`cancelled-notice.tsx:67`
+    `client.booking.cancelled.notice`), the session sheet (`session-sheet.tsx:114` `client.booking.sheet.cancelTitle`)
+    and the waiting sheet (`waiting-sheet.tsx:57` `client.booking.waiting.withdrawTitle`) (K1).
+  - `store/claims.md` rows `:18` and `:36` (K3) and `:33` (K4) name keys (`client.booking.book.pack`,
+    `client.trainers.code.connected`, `client.progress.health.saved`); row `:38` (`APPEARANCE`, `ACCENTS`) is kept for
+    K5 (K3; Train 1 Follow-ups).
+  - W1's `site/invite.json` `quote.inviteCode` (`:118`) and `quote.home` (`:124`) are `{@client.home.inviteCode}` and
+    `{@client.home.tab.home}` (K1; Train 1 Follow-ups).
+  - The client tab badge is keyed and has the coach's room for its count: `(tabs)/_layout.tsx:71-72` `ICON_ROOM = 64`,
+    `ICON_GROW`, `:74` `client.home.tab.badge`, `:149` `tabBarIconStyle: { width: ICON_ROOM, marginHorizontal:
+    -ICON_GROW }`, `:155` the badge's `end` with `ICON_GROW` (Train 2 Follow-ups).
+  - The loading placeholders: K1 `src/app/_layout.tsx:125` `testID="loading"` in place of `app-starting`; K2
+    `workouts/[id].tsx:202`, `workouts/live.tsx:837`, `workouts/log/[id].tsx:234`; K3 `book.tsx:548`,
+    `trainers/[id].tsx:203`, `trainers/index.tsx:308`, `components/trainer-week.tsx:468`; K4 `habits.tsx:638`,
+    `health.tsx:147`, `progress/check-in.tsx:373`, `progress/photos.tsx:249`, and `photos-today-loading` is gone (`grep`
+    finds 0) (Train 1 Follow-ups).
+  - K1's sign-in and sign-up compare with `isWords()` (`sign-in.tsx:58`, `sign-up.tsx:99`), tested by
+    `apps/client/tests/start-keys.test.ts`; K1's app lock calls `biometricKind()` (`app-lock.tsx:36`) (Train 1
+    Follow-ups).
+  - K1's `(app)/_layout.tsx`: "Community Rules" through `readerTitle('community')` (`:109`), and the Settings and
+    Notifications titles as `{@shared.notify.label.settings}` and `{@shared.notify.label.notifications}` (`:72`, `:74`;
+    `home.json:18`, `:28`) (Train 1 Follow-ups).
+  - K3's PersonMenu gets '' for no name (`trainers/[id].tsx:438`), and `displayName()`'s "Trainer" is keyed
+    (`lib/trainers.ts:199` `client.trainers.unnamed`) (Train 1 Follow-ups).
+  - K2's workout videos: the error is keyed (`lib/workout-videos.ts:17` `client.workouts.video.loadFailed`) and the
+    titles are selected by kind (`exercise-card.tsx:220` `kind="demo"`); "sets × reps" is one message with reps as
+    number arguments (`exercise-card.tsx:59` `repsArgs(target.reps)`, `lib/plan.ts:181-189`) (Train 1 Follow-ups).
+  - K4's health form: `healthQuestion(q.key, q.question)` (`health.tsx:175`), `save_health_form_v2` with `p_locale:
+    healthLocale()` (`my-health.ts:46`), `save_health_form` on PGRST202 (`:48`) (Train 1 Follow-ups).
+  - K4's diary rows are assembled messages with `foodName()` (`(tabs)/nutrition.tsx:402`, `:404`
+    `client.food.diary.row`, `:418` `rowSpoken`), and the search prefill is empty when `foodName()` maps the name
+    (`nutrition/search.tsx:90`); the search credit is one message (`search.tsx:220`, `client/food.json:322`
+    `{@shared.food.credit}. Products from your region show first.`); `FOOD_CREDIT` had no importer left, and pass 1
+    removes it (below) (Train 1 Follow-ups).
+  - K3's `leadLabel` is on `unitText()` (`lib/reminders.ts:43-45`) (Train 1 Follow-ups).
+  - K4's `lib/nutrition.ts` throws the database's error or catalogue words, never English (`:25`, `:52`, `:72` `throw
+    error`; `:34` `shared.food.sheet.noCalories`; `:59` `shared.food.sheet.amountTooSmall`) (Train 1 Follow-ups).
+  - Texts whose numbers became arguments are listed with screen "" (counted with node: `k1.json` 458 entries, 36 with
+    screen ""; `k2.json` 671, 32; `k3.json` 784, 86; `k4.json` 528, 68); K5's is still to come (Train 1 Follow-ups).
+  - "Notes for Train 3" bullet 1 (`keepDir`, KNOWN removals only, `pixels` for assembled sentences, unique state names,
+    'neither' texts with screen "", `onLayout` through a ref) was met by K1 to K4, by their reviews: the screen ""
+    entries above, no KNOWN addition (only the rows that stayed, `:1563-1614`), the four ownership checks passed. Bullet
+    2: shared keys are used directly (`book.tsx:548` `shared.blocks.loading`). Bullet 3: every package passed `--id` on
+    its detached checkout, and `packageId` (`e2e/lib/english.mjs:47-54`) already stops with 'pass --id <package>; the
+    branch … does not name one', so no tooling change is made.
+  - K4 left H1's keyed Steps card and consent sheet (`client.health.*`, `captionOf`) unchanged; the habits and health
+    form texts went to `client/progress.json`, and `client/health.json` and `h1.json` are unchanged. The signed change
+    is at `habits.tsx:301` (PLAN says `:239`). Nothing of K4's spec is left; the removals that follow K4 are the
+    conductor's (below) (K4's report 1, 6).
+  - K3 added nothing to set reminders again on a change of language (PLAN K3 "Also"), because X5's
+    `lib/notify.ts:107-119` already does it (K3's report 1; Decisions for Train 3).
+  - K3's correction of a review fact: `loadBookingInfos()` is called, by `loadInfosFor()` (`lib/booking.ts:147`, the
+    call at `:150`), which Home and Plan use. It stays and throws code-only errors (code `'malformed'`) with no
+    `i18n-ignore` (K3's report 1b.2).
+  - `book_slot`'s callers already read the database's shape: `book.tsx:249` `answer.kind === 'booked'`, and K3's hook
+    (`client-booking.mjs:197`) answers like the database; only the base fake's handler (`functions.mjs:1722`) answers
+    `{ status, … }`. So M3a's change of the fake moves no app code (K3's report 4.3).
+  - Twins (Decisions for Train 3): no client file changed by K1 to K4 has become identical to its coach copy (`cmp` over
+    `git diff --name-only 0a8b988..7dded19 -- apps/client/src`), so nothing is added to `i18n/twins.json`. Checked again
+    after K5 (below).
+
+### Differences from DESIGN.md, kept
+
+- K3: `leadLabel` (`lib/reminders.ts:43-45`) is built on `unitText(n, 'minute' | 'hour' | 'day')` ("10 min", "1 hour",
+  "1 day"), not a catalogue plural. The English is kept (C4's kept difference); the Train 1 bullet wins over PLAN K3's
+  "as a plural".
+- K3: the relative time of a sent request (`trainers/[id].tsx`, `client.trainers.page.sent`) is a select on its age:
+  `now` as `{@format.app.ago.justNow}`, `recent` as `{when, relative}`, older as "on {when, date, dayMonthShort}". So
+  "Request sent just now" and "on 12 Oct" stay, the coach's shape; `client.booking.waiting.asked` takes the same shape.
+  PLAN K3's "Also" said plain `{when, relative}`.
+- K3: `distanceLabel` is in km or miles by the weight unit (`unitText(…, 'kilometer' | 'mile')`), with "Under 1 km away"
+  kept as a select: `distanceParts(km, unit)` returns `{ size: 'under' | 'over', distance }`. The English is kept.
+- K3, readings: (1) the month under a session row's day is a catalogue select on the month's code
+  (`client.booking.row.month`, `session-row.tsx:104`), because no date style gives a month alone; (2) "don’t" takes the
+  typographic apostrophe (`booking-settings-trainer-archived`, listed in `k3.json`); (3) the no-name wording is fixed,
+  not copied: 59 `change` sentence entries, 35 of them no-name. "your trainer" stands where English puts it, "this
+  trainer" on a profile, the ask sheet and the invite card, and "Trainer" on a card or circle; standing alone,
+  `client.booking.trainer.unnamed` reads "Your trainer" and `client.trainers.unnamed` "Trainer". "Message Your trainer"
+  and "Your cancelled your session" are corrected. 1263 km becomes "1 263 km", and 12-hour times come from the format
+  core; (4) `bookingRefusal` moved from `lib/booking.ts` (PLAN's `:219-223`) to `lib/book-times.ts`, and
+  `NOT_TAKING_KEY` is exported beside `REFUSAL_KEYS`.
+- K2: `ActiveWorkout.trainerName` (`lib/active-workout.ts:73`) used to hold `trainerLabel()`. A workout started before
+  the update with a nameless trainer still holds "Your trainer" and shows "Note from Your trainer" until it is saved or
+  discarded. New workouts store null (`active-workout.ts:342` `trainerName: trainerNameOf(item) || null`). A known
+  limitation; no change is asked.
+- K2: `lastTimeLine` (`components/exercise-card.tsx:37-52`) still writes the `{sets}` text argument of
+  `client.workouts.card.lastTime` in code: numbers in the person's digits, joined by ' × ' and ' · '. The message's note
+  says what `{sets}` holds, and the separators stay until messages can take a list (DESIGN 1.9; `fmt().list` would
+  change the English). Follow-ups below (K2's review minor 1).
+- K4, reading 1: `lib/nutrition.ts` "throw codes". The database's own error is thrown as it came (`plainError()` reads
+  its code). The two mistakes that are not the database's (no calories, an amount of 0) throw the shared food sheet's
+  sentences, `shared.food.sheet.noCalories` and `amountTooSmall` (`nutrition.ts:34`, `:59`), as the Follow-ups bullet
+  allows.
+- K4, reading 2: `max` is set only where three choices share a phone's width: the chart ranges `weight.chartRange` (11)
+  and the poses `pose.front`, `side` and `back` (10, also the photos page's tabs). The other fixed-width places
+  (measurement tiles, photo labels, the photo viewer's buttons) wrap instead.
+- <K5 ITEMS>
+
+### Sent to M3a and M3b
+
+- M3a (the base fake and fixture, the contract, the harness and the English tool): `base.mjs`'s exercises rows that the
+  database accepts, then the KNOWN `exercises` seed values, `assign_program`, `assign_workout`, `copy_program`,
+  `copy_workout`, `my_plan_workout` and `my_plan_workout_v2` go (K2); the base fake's `finish_workout` returning
+  `ticked`, then KNOWN `finish_workout` goes (K2); `base.mjs`'s `nutrition_plans` meals passing
+  `nutrition_plans_meals_check`, then the 901 seed value and `my_nutrition_plans` go (K4); the base fake's `book_slot`
+  answering `{ kind, starts_at, … }`, `accept_trainer_invite` refusing another email's invite with 22023,
+  `cancel_my_session` refusing with 22023 for a trainer with no booking rules, then their four KNOWN entries go (K3);
+  K3's no-name Plan states without the `noRequests` hook, so the no-name waiting row and "Book with your trainer" show
+  (K3's report 1b.4, the conductor); a workouts state with a previous log, so `lastTimeLine` is drawn (K2); the
+  harness's press fallbacks checked (every `press(page, id, english)` whose id is not in the app, as K3's
+  `sessions-past` was; the conductor, below); optionally a harness state for the app lock (K1); `english.mjs` matching
+  whole lines (K2); the readiness wait for the coach pixel flakes on byte-identical builds (K1, K3, K4) and for
+  `social-comments-report` and `legal-signup-read-again` (K2); optionally the export refusing to run while `npm run
+  i18n` rewrites the bundles (K3).
+- M3b (client app fixes): one copy of the answer notice's sentences, option B (K1's and K3's reviews; the conductor's
+  decision below): K3's uncalled `answerLine()` goes with `client.booking.answer.time`, `.training` and `.timeWords`,
+  and K1's `answerText()` stays; Home's `client.home.next.spoken` taking the start as a date argument (K1's review); a
+  "this year" helper in the format zone for `shortDate` and the year selects (K1's review); Plan's WaitingRow title as
+  one message (K2's review); the client web header's "Go back" through the coach's `webBack()` (K2).
+- M3c (after K5): the items under "After K5" in "For the merge step" that need app or harness code, and the K5 report's
+  and review's items. <K5 ITEMS>
+- Not a package's: `FOOD_CREDIT`, `readCredit()` and the listener (both apps' `lib/food.ts`), removed in pass 1 (K4;
+  Decisions for Train 3); K3's `booking.mjs` pressing the Past tab by its test id, fixed in pass 1 (below).
+
+### Follow-ups
+
+- Train 4 (FX-a; Train 2's Follow-ups already hold it): round the sell-pack sheet's position to whole pixels in
+  `components/sheet.tsx` (identical in both apps) or `sell-pack-sheet.tsx`. The sheet rests at a fractional height
+  (134.53 px at 390), and the `money-sell*` states differ from themselves by up to 894 px. M3a works only on the
+  readiness wait (K3's report 4.4).
+- Train 4 (FX-a): EmptyState's compact title (`components/ui.tsx:1603` `titleLines={2}`, identical in both apps) is
+  capped at two lines. "No session booked" beside Book needs three in `en-XA` at 360 and 390 px, so Home builds the same
+  Group/ListRow itself with `titleLines={0}` (`(tabs)/index.tsx:771-775`). Train 2's Follow-ups and Decisions for Train
+  3 leave `ui.tsx`'s caps to FX-a, which reverts Home's own row to EmptyState in the same package, as it does for
+  RoomyEmpty (K1's report 5.4).
+- A later release (a core change): `lastTimeLine` (`exercise-card.tsx:37-52`, ' × ' and ' · ' at `:42`) still builds the
+  `{sets}` argument of `client.workouts.card.lastTime` in code. Move the separators into the catalogue once messages can
+  take a list, or through `<T>` pieces. Today a per-set message would pass a t() result into t()
+  (`voltrix/no-concat-text`, DESIGN 1.9), and `fmt().list(…, 'unit')` would change the English to ', ' and read
+  ambiguously with decimal commas (K2's review minor 1).
+- Train 4 (freeze): `e2e/known.json`'s `reel-view` "You" author-line entries and the `programs-program-copied` entries
+  from Train 2 stay until their conditions in Train 2's Follow-ups are met.
+- Train 4, before its packages start (the conductor's tooling): `train.js` tells each package to keep its scratch files
+  under `scratchpad/<id>-<runid>/`. The scratchpad is shared, and other sessions overwrote K1's `owned.txt` and K2's
+  file list. The change is to the workflow script, not to a repository file (K1, K2, K3).
+- The coach has the same device-clock year test at coach `(tabs)/calendar.tsx:193` (`last.getFullYear() !==
+  today.getFullYear()`) and `lib/paid.ts:116` (`d.getFullYear() === now.getFullYear() ? 'thisYear' : 'otherYear'`).
+  M3b changes the client's callers and the format twin; a later coach package uses M3b's helper there.
+- A harness `press(page, testId, english)` that finds no test id falls back to the English words, so a state that
+  pressed a text another package later keyed breaks only in `en-XA` and `ar-XB` (K3's `sessions-past`, below). M3a
+  checks the client harness once; Train 4's freeze should grep both harnesses for fallbacks whose id is not in the app
+  before its gate.
+- <K5 ITEMS>
+
+### Notes on the procedure (Train 3)
+
+- `npm run i18n` in an app while the harness exports that app breaks the export, because Metro rewrites the bundles
+  mid-export (K3's first English run failed this way at 04:53). Do not run them together in one worktree. An optional
+  harness guard is M3a's. The export is cached by its inputs' hash (`e2e/.cache/export/<app>/<hash>`), so once a sweep
+  has exported, edits to the tree do not reach it.
+- The two-app English diff takes over two hours with two workers, so run `english` per app (`--app coach`, then `--app
+  client`) to stay inside the two-hour limit for background commands. K3's first two-app run was stopped by that limit
+  after its coach half, and the client half ran again on its own; K1's single run was stopped by a 30-minute limit after
+  917 coach screens.
+- The coach half of the English diff was not rerun after K3's or K4's review fixes. K3 changed no coach file or coach
+  catalogue after its first run (e32667c); K4's coach generated-catalogue hash is 81ecbfad31e30898, the base's, and its
+  rerun of the 15 coach states its first run had marked found 13 the same and `money-sell-other-size` and `-paid-now` at
+  390 differing again (the sheet flake). The merged tree's English diff (both apps) covers this.
+- The scratchpad is shared by the train's sessions. Another session overwrote K1's `owned.txt` and K2's file list, and a
+  K2 provenance run read K3's files and had to be repeated. Packages keep scratch files in a folder of their own (K3
+  used `scratchpad/k3/`, K2 `scratchpad/k2-wf021/`). The `train.js` change is in the Follow-ups.
+- Coach English-diff pixel differences on byte-identical coach exports, which are not changes: C5's `money-sell*` states
+  differ at 390. K3's first run had six such states and its rerun four (`money-sell`, `-no-way` and `-no-price` at 390,
+  `money-sell-example` at 1280; builds fd3f21540e492d09 and 8e22d67fd9f705cf), with 69 to 894 px in the sheet's chips;
+  `k3.json` lists none of them. K4 saw `-other-size`, `-paid-now`, `-moves`, `-ends` and `-no-price`, with 2,371 same
+  and 5 `english-pixels` failures. K1 saw `money-owed-mark-failed@1280` and `-nothing@1280` (811 px each, chips) and
+  `calendar-booking-preview-unsaved@390` (174 px, which also differs when HEAD is compared with itself). K2's run 1 had
+  `social-comments-report@1280` (4301 px, the sheet's slide not settled) and a timeout on `legal-signup-read-again@390`
+  on the base build. The same flake as Train 2's Follow-ups (Train 4 FX-a); the readiness fix is M3a's.
+- `node e2e/run.mjs english` needs `--id k<n>` on a detached checkout and also on a local branch whose name names no
+  package (K4's fix ran on `fix-k4`). `packageId` (`e2e/lib/english.mjs:47-54`) already stops with 'pass --id <package>;
+  the branch … does not name one', so no tooling change is made: packages pass `--id`. The gate needs `npm ci` in
+  `site/` in a fresh worktree. This applies to the merge step's gate and English diff on `worldwide-merge-3`.
+- K4's harness step 1 ran on the base's app (build 62dafc56): 357 screens with 3 failures in `food-search-unnamed`,
+  because the step pressed a product by its brand, which the base never shows. `food-scan-unnamed` (f874464) replaced
+  the state, and the rerun of the scan states passed 15 of 15. The package was built in two runs, and the conductor
+  saved the first run's work (e985611, a89aeff).
+- Commit trailers: K4's first-run commits e985611 and a89aeff carry the 'Claude Fable 5.1' Co-Authored-By line from the
+  task text, and K4's later commits the system's Opus 5.5 and Claude-Session lines. K2's fcb2209 and fa1b587 carry Opus
+  5.5, earlier K2 commits the Fable line. The K1 commits carry the agents' trailer and the merge commits the
+  conductor's. No change, as in Train 2 (rule 11).
+- No Prettier config is added (K2 asked). K2 found that `--single-quote --print-width 120 --bracket-same-line
+  --trailing-comma all` leave its base files byte for byte unchanged; packages that format a file keep its style as
+  they find it, and `expo lint` is the check.
+- The merge step's verify sweep (`sweep --app client --screens 'booking*,plan*,home*' --locale en,en-XA,ar-XB
+  --workers 2` on 7dded19, 957 screens ok): 24 screens failed from one cause. K3's `booking-plan-past`, `-missed`,
+  `-done` and `-declined` pressed the Past tab with `press(page, 'sessions-past', 'Past')` (`booking.mjs:299`, `:318`,
+  `:324`, `:339`): no `sessions-past` test id exists, so the press fell back to the English word, which worked on the
+  base (a literal) and fails since K2 keyed it (`plan.tsx:72-73` `client.workouts.plan.when.past`; the Chips row's ids
+  are `plan-when-<value>`, `plan.tsx:825` `testIDPrefix="plan-when-"`, `components/chips.tsx:92`). K2's own states
+  press `plan-when-past` (`workouts.mjs:92`, `:123`). The `-missed`, `-done` and `-declined` screens also reported the
+  readiness moment passing the 20 s recording moment under load, a consequence of the failed press. Fixed in pass 1
+  (below). Neither package's own gate saw it: K3 ran on the base's literal, K2 does not run K3's states.
+- <K5 ITEMS>
+
+### English shown in en-XA by decision, and English changes (Train 3)
+
+- English shown in `en-XA` by decision: the health questions and their Yes/No show in English in `en-XA` and `ar-XB`, by
+  DESIGN 7.7, because the pseudo-locales are not `healthNative`. They appear under the translated line
+  `client.progress.health.inEnglish`, so the `en-XA` sweep shows them unaccented by design (K4). Home's unaccented texts
+  in `en-XA` (K1's report 4.3) are data and design: the stories row's author names (`stories-row.tsx:85` is keyed), the
+  reminder offer's lead ("10 min", K3's `leadLabel()` through `unitText`, which the pseudo-locale formats in English)
+  and the language offer's two lines (its question in the offered language from its peek bundle,
+  `language-offer.tsx:26`, and an English line with `langProps('en')`, `:53`). `literals --file` finds 0 in the three
+  twins; the merge step's `home*` sweep passes in the three locales.
+- K1's English changes: `k1.json` has 458 entries: 36 with screen "" (24 `assembled`, 12 `change` for the no-name
+  sentences and "1 of 1 sets" → "1 of 1 set"), 398 per-screen isolation-mark changes on 45 client screens, and 24
+  `pixels` entries. Among the assembled sentences, `client.home.today.reply.title` ("New reply from {name}", with "New
+  reply from your trainer" for a trainer with no name, in place of `New reply from ${reply.trainer_name}` at
+  `today-card.tsx:219`). The answer notice's "midnight" → "00:00" and its 12-hour time are listed as a `change` since
+  pass 1 (below).
+- K2's English changes: `k2.json` has 671 entries: 15 `assembled` (`client.workouts.workout.line`, `card.target`,
+  `history.best.done`, `history.best.heaviest`, `history.log.line`, `live.saved.lifted`, `live.conflict.discard`,
+  `live.finishNote`, `live.noteFrom`, `plan.ahead.carriesOn`, `rest.addSpoken`, `video.download`, `video.play`,
+  `video.save`, `video.fileName`); 17 `change` entries with screen "" (the no-name sentences, `plan.week.spoken` no
+  longer lower-cased, the US list "Mon, Wed, and Fri", `durationLabel` "1 h 05 min" → "1 h 5 min"); 629 per-screen
+  changes, 614 of them isolation marks only and 15 also a space or a word; and 10 `pixels` entries for rows that now
+  wrap at 360 px, plus `workouts-live-old`.
+- K3's English change of wording: `client.trainers.list.townTitle` is now "Choose a town" (was "Trainers in"). `k3.json`
+  has a sentence entry and two screen entries for `booking-trainers-towns` ("TRAINERS IN" → "CHOOSE A TOWN"). `k3.json`
+  has 784 entries: 86 sentence entries (59 `change`, 27 `assembled`), 657 screen entries on 122 screens, 41 `pixels`.
+- K3's no-name wording on screen: four harness states show it (`booking-book-nameless`, `-nameless-requested`,
+  `booking-plan-nameless`, `booking-trainer-mine-nameless`). The ask sheet's and the trainer profile's "this trainer"
+  sentences, and the invite card's, show in no state: a trainer a person can find or be invited by has a business name
+  (the database's trainer functions require `business_name is not null`, and the fake's `listTrainers` filters the same
+  way; the conductor's decision above).
+- K4: `k4.json` (528 entries, 68 with screen "", 25 `pixels`) names X5's `notify-chart` state with a `pixels` entry
+  (`k4.json:4747`). The state shows K4's Progress page: 11 pixels around "9 Nov" in K4's check-in line
+  (`client.progress.checkIn.done`) at 1280, listed in c03dfbe.
+- <K5 ITEMS>
+
+### For the merge step
+
+The conductor writes in two passes on `worldwide-merge-3`, as at Train 2. Pass 1 comes before M3a and M3b start and is
+the commit that adds this section, so the packages start with it. Pass 2 comes after K5, M3a, M3b (and M3c) are
+merged, and ends with the train gate and the publish.
+
+Verified first (on `worldwide-merge-3` at 7dded19, before pass 1; `merge3/sweep1.log` in the conductor's scratchpad):
+
+- K3's 48 sweep failures, the waiting-request subtitle on Plan › Sessions (`[data-testid="plan-waiting-<id>"]` div "With
+  Thandi · asked 50 min ago", 194 px in 178 px, cut at 360 px in `en`, `en-XA` and `ar-XB` on the 16 `booking-*` states
+  that open Plan with K3's request): gone. K2's 7050113 ("waiting and history rows wrap") is in the merged tree
+  (`plan.tsx:930-931` `subtitle={t('client.workouts.plan.request.line', asked)}` / `subtitleLines={0}`), and the sweep
+  of `booking*`, `plan*` and `home*` in the three locales at 360, 390 and 1280 px reports no clipped finding and matches
+  no `known.json` entry. No `known.json` entry is needed (K3's report 4.1; K3's review minor 1).
+- The same sweep found the Past-tab press (Notes on the procedure, above): 24 screens, one cause, fixed in pass 1.
+- Home in `en-XA` (the stories row, the reminder offer, the language offer; K1's report 4.3): `home*` passes in the
+  three locales; the unaccented texts are data or by design ("English shown in en-XA by decision", above). The stories
+  page (`stories/[author].tsx`) is K5's and waits.
+- <K5 ITEMS>
+
+Pass 1 (the commit that adds this section):
+
+- `docs/worldwide/english-changes/m1a.json`: its 32 client entries (`food-row.spoken` / `food-row.subtitle` on
+  `notify-food-day`, `notify-food-edit`, `notify-food-no-target`, `notify-food-over`, `notify-food-target-failed` and
+  `nutrition`) go; the file is `[]`, as `m2c.json` is, which `english.mjs` reads. `k4.json` (528 entries) describes
+  those rows now, and K4's client English diff passed reading `k4.json` alone (K4; Train 2 Follow-ups; Decisions for
+  Train 3).
+- `e2e/known.json`: the client entry `{ check clipped, element div "Three moves for stronger knees", screens
+  trainer@360, trainer@390, detail '54 px of lines in 36 px' }` (`known.json:14-23`) goes: K3's sweep records `trainer`
+  ok at both widths in `en`, `en-XA` and `ar-XB`, and the reel tile shows the caption whole (up to four lines). Rule 5:
+  only the conductor removes entries. 12 entries stay. Checked by `sweep --app client --screens 'trainer' --locale
+  en,en-XA,ar-XB --width 360 --width 390` on this commit: 9 screens ok, nothing clipped, no entry matched (`merge3/sweep2.log`) (K3).
+- `e2e/screens/client/booking.mjs:299`, `:318`, `:324`, `:339`: `press(page, 'plan-when-past', 'Past')` in place of
+  `'sessions-past'` (the Chips row's id, as K2's `workouts.mjs` presses it). Checked by `sweep --app client --screens
+  'booking-plan-past,booking-plan-missed,booking-plan-done,booking-plan-declined' --locale en,en-XA,ar-XB` on this
+  commit: 36 screens ok, no determinism finding (`merge3/sweep2.log`, 02:04 UTC).
+- `node i18n/tools/literals.mjs --write`, as Train 2's pass 1 did: K1's, K2's, K3's and K4's counts fell. The baseline
+  now reads `no-literal-text` 226 (was 1,548), `no-plural-ternary` 6 (67), `no-concat-text` 2 (63), `i18n-ignore` 73
+  (69); the file loses the client files whose counts are 0 (247 lines). The `supabase.ts` part (`:368` and `:451`)
+  comes with K5 (below) (K2).
+- `docs/worldwide/english-changes/k1.json`: the `client.start.signUp.tickAgain` entry (`k1.json:321`) quoted 'before' as
+  "…more than 10 minutes…". The base says 15: `sign-up.tsx:162` at 0a8b988 reads "It’s been more than 15 minutes, so
+  please tick the boxes again.", and the code passes `SIGN_UP_TICKS_MS / 60_000` (`sign-up.tsx:174`). 'before' says 15
+  minutes now (K1's review minor 1).
+- `docs/worldwide/english-changes/k1.json`: the `client.home.answer.time` entry (`k1.json:2-10`) had `"kind":
+  "assembled"`, but its English changes: the base's `time24()` wrote "midnight" and the message gives "00:00", and the
+  time follows the person's hour cycle (`{at, time, short}`), so a 12-hour region reads "2:00 PM" where 14:00 stood.
+  Its kind is `change` and 'why' names both (rule 8) (K1's review minor 2).
+- `i18n/en/shared/food.json` `shared.food.error.barcode`: "Barcodes have {min, number} to {max, number} numbers. Check
+  the number and try again." counted `{max}` with no plural (DESIGN 10.2); K4 fixed the same shape in
+  `client.food.custom.badBarcode` and `client.progress.photos.full`. It is `{max, plural, one {Barcodes have {min,
+  number} to # number.} other {Barcodes have {min, number} to # numbers.}} Check the number and try again.` now, a
+  catalogue-only change (the callers pass `BARCODE_DIGITS`: `barcode-scanner.tsx:288` and `lib/food.ts:370`, both
+  apps); `npm run i18n` in both apps regenerated the catalogues. The English does not change (max is 14) (K4's review
+  minor 3).
+- `FOOD_CREDIT`, `readCredit()` and its `onLanguageChange` listener go from both apps' `lib/food.ts` (`:338-347` at
+  7dded19, byte-identical; the import loses `onLanguageChange`), and both apps' `tests/food-words.test.ts` lose their
+  three `FOOD_CREDIT` assertions (`foodCredit()` is checked the same way). `grep` finds no other user in either app
+  (K4's `search.tsx` and C3 stopped importing it). The twins stay identical (K4; Train 1 Follow-ups; Decisions for
+  Train 3).
+- `docs/worldwide/TRAINS.md`: this section's records, and `PLAN.md`'s M3a, M3b and M3c specs.
+- Checks on this commit: client `npm run i18n` 2,119 keys and coach 3,031; `literals.mjs --write` (above); client `tsc`
+  clean, `expo lint --no-cache` 0 errors, 332 tests pass (the two `food-words` tests changed); coach `tsc` clean, lint 0
+  errors, 406 tests pass; `check.mjs` 4,305 English messages with 0 errors and 0 warnings; `check.mjs --twins` none
+  differ; `literals.mjs --check` passed; `i18n/tools/build.mjs --site --store --native --check` passed; e2e tests 109
+  pass; i18n tests 460 pass; `provenance.mjs --base 0a8b988 --files i18n/en/shared/food.json` reported the barcode
+  message as 'neither', so `k4.json` gained a screen "" entry for it (529 entries; K4's review minor 3), after which it
+  is listed (`merge3/pass1.log` in the conductor's scratchpad).
+
+After K5 (with K5 merged, before pass 2):
+
+- K5's own items, checked on the merged tree before K5's merge is recorded (each from Train 1's or Train 2's Follow-ups,
+  still open at 7dded19):
+  - K5's BiometricRow (client `settings-parts.tsx:318-348`) calls `biometricKind()` with whole sentences from C7's
+    four-kind code list, in place of `biometricName()` (at 7dded19 still `biometricName().then(setName);` at `:327`;
+    K5's branch at 33c1e5e imports `biometricKind` at `:26` and calls it at `:366`) (Train 1 Follow-ups).
+  - K5 gives the two `connectionError()` messages ("Network request timed out", "Network request failed") in coach and
+    client `src/lib/supabase.ts:42,75` a `// i18n-ignore: <reason>` each, because they are never shown
+    (`lib/error-lookup.ts` maps them to the offline words), and the same for 'AbortError' (`:32`) and 'Authorization'
+    (`:74`). Neither app had an `i18n-ignore` in `supabase.ts` at 7dded19; K5's branch has four in each (Train 2
+    Follow-ups for Train 3 and Follow-ups).
+  - `ACCENTS[name].label` holds a key (`client.settings.accent.<name>`) and keeps the property name `label`, because
+    `store/check.mjs:515-516` counts `label: '` lines. Client `theme.ts:10` at 7dded19 still reads `label: 'Voltrix
+    orange'` (Train 2 Follow-ups).
+  - Client `timeAgo` (`lib/posts.ts:68-75`, the literals 'now', `${minutes}m`, `${hours}h`, `${days}d`) takes the
+    coach's shape: `fmt().unit(n, 'minute' | 'hour', 'narrow')`, a key for days and one for now, the same output in both
+    apps; the reel page's "Reel" header and "Close" label (`reel/[id].tsx:131,138`) get keys; `timeAgo(iso, now?)` is
+    kept, and `authorName()` stays English and unchanged (decision 19) (Train 2 and Train 1 Follow-ups).
+  - Settings states are named `settings.<what>`; `e2e/tests/run.test.mjs:37` pins only the coach's 13 settings states
+    and is not changed (Train 2 Follow-ups).
+  - `settings/help.tsx:20-57`: the four document names with `readerTitle('terms' | 'health' | 'community' | 'privacy')`,
+    not `legalDoc(id).title` or the literal "Privacy Policy" (`:44`); the private-testing line (`:57`) in K5's catalogue
+    with today's English (Train 1 Follow-ups).
+  - `stories/[author].tsx:227-346`: the likes pill one plural message with a compact count; the spoken "See who liked
+    your story, N likes" one plural; "See likes", "No likes yet", "Your story", "Like story", "Unlike story" and "More
+    options" keyed; "Story from ${name}" (`:246`) and the header (`:301`) select on `who`, with a whole no-name
+    sentence; `authorName()`'s "Voltrix member" never in a sentence (Train 1 Follow-ups).
+  - The client's `ring()` (`lib/chat-live.tsx:226-251`) checked against C2's fix: one call has one `/call` screen, and
+    `ring()` recognises the call on screen by its id, covered by a unit test or a harness state (K5's branch adds
+    `tests/ring-screen.test.ts`) (Train 1 Follow-ups).
+- `node i18n/tools/literals.mjs --write` again, after K5's `i18n-ignore` lines: both apps' `lib/supabase.ts` go from
+  `no-literal-text` 4 → 0 and `i18n-ignore` 0 → 4, which `literals.mjs` allows because `no-literal-text` falls as much
+  (Train 2 Follow-ups).
+- Remove `biometricName()` (`lib/biometrics.ts:26`, `biometrics.web.ts:6`, both apps, twins) and
+  `shared.account.biometrics.faceUnlock`, `.fingerprint` and `.other` (`i18n/en/shared/account.json:259-273`). K1's app
+  lock uses `biometricKind()` (`app-lock.tsx:36`), as do the coach's app lock and BiometricRow; the last caller at
+  7dded19 is K5's client `settings-parts.tsx:26` (import) and `:327`, which K5's branch replaces. Train 1's Follow-ups
+  and Decisions for Train 3 give this to the conductor at Train 3's merge step after K5; if made as a package, it joins
+  M3c (the conductor's twins, lent) (K1's report 5.3).
+- `en-XA` on K4's habits states: "Today" and the weekday letters M T W T F S S come from K5's `lib/days.ts`
+  (`relativeDay()`, `weekdayLetter()`; at 7dded19 `days.ts:21` `if (day === dayKey(today)) return 'Today';` and `:27-28`
+  slicing `weekdayShort`). K5 puts `lib/days.ts:9-33` on `fmt()`. Rerun `node e2e/run.mjs sweep --app client --screens
+  'habits*' --locale en-XA`; anything left goes to M3c (K4's report 3).
+- `en-XA` on K4's `habits-settings-row` state and on K3's states: K5's Settings page (`settings/index.tsx`,
+  `lib/settings-rows.ts`): "MY TRAINERS", "Join a trainer with a code", "No trainer yet" and so on (at 7dded19 literal:
+  `settings/index.tsx:100` `<Section title="My trainers">`, `:124` `title="No trainer yet"`, `:207`). Recheck with the
+  post-K5 `settings*` and `habits-settings*` sweeps; anything left goes to M3c (K4's report 3, K3's report 4.5).
+- Twins: run the `cmp` check again over the client files K5 changed; a client file identical to its coach copy goes into
+  `i18n/twins.json` (rule 5) and is recorded.
+- No M3 package owns a K5 file until K5 is merged. K5's files (PLAN K5 and Decisions for Train 3): client
+  `settings/index.tsx`, `settings/account.tsx`, `settings/appearance.tsx`, `settings/calendar.tsx`, `settings/help.tsx`,
+  `settings/privacy.tsx`, `settings/profile.tsx` (the other settings screens are F5's, X5's and K3's:
+  `settings/units.tsx`, `language.tsx`, `notifications.tsx`, `messages.tsx`, `trainer/[id].tsx`), `(tabs)/chats.tsx`,
+  `(tabs)/reels.tsx`, `posts/new.tsx`, `reel/[id].tsx`, `stories/[author].tsx`, `components/delete-account.tsx`,
+  `join-call.tsx`, `logo.tsx`, `settings-parts.tsx`, `constants/theme.ts`, `lib/chat-live.tsx`, `chat-role.ts`,
+  `days.ts`, `media.ts`, `posts.ts`, `rpc.ts`, `settings-rows.ts`, `settings.tsx`, client and coach `lib/supabase.ts`,
+  `client/settings.json`, `client/social.json`, `e2e/fixtures/client-settings.mjs` and
+  `e2e/screens/client/settings.mjs`. M3a and M3b own none of them. K5's report and review add items, which go to M3c
+  after K5's merge; this list and PLAN.md's M3c keep a marked place for them.
+- <K5 ITEMS>
+
+Pass 2 (after K5, M3a, M3b and M3c are merged): `literals.mjs --write` for the M packages' lowered counts;
+`e2e/known.json` entries the M packages make unneeded; the usual regenerations as at Train 2's pass 2 (`check.mjs
+--twins`, `node e2e/run.mjs english --train` reading every english-changes file, k1 to k5 and m3a to m3c, per app,
+then the English snapshots, `raises.mjs --write` and `--check-map` if a server function changed, `build.mjs --site
+--store --native`); the train gate (`node scripts/worldwide-gate.mjs --train --strict --workers 2`, in two parts), then
+the publish: `worldwide` fast-forwards to `worldwide-merge-3`. <K5 ITEMS>

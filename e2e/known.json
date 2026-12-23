@@ -14,16 +14,6 @@
     {
       "app": "client",
       "check": "clipped",
-      "element": "div \"Three moves for stronger knees\"",
-      "screens": [
-        "trainer@360",
-        "trainer@390"
-      ],
-      "detail": "54 px of lines in 36 px"
-    },
-    {
-      "app": "client",
-      "check": "clipped",
       "element": "div \"Yes, by the boathouse. Bring water.\"",
       "screens": [
         "chats@360"

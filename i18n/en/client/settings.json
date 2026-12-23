@@ -344,7 +344,7 @@
     "fit": "chip"
   },
   "theme.note": {
-    "text": "Auto follows your phone.",
+    "text": "{@client.settings.theme.system} follows your phone.",
     "note": "Under the theme choices: what Auto does.",
     "fit": "body"
   },
@@ -571,7 +571,7 @@
     "fit": "chip"
   },
   "calendar.inCoach": {
-    "text": "Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under Settings › Calendar link.",
+    "text": "Your calendar link is in Voltrix Coach, with your clients’ sessions and your own training. Add it, make a new one or turn it off there, under {@shared.notify.label.settings} › Calendar link.",
     "note": "On the calendar link page when a trainer is signed in: their link is managed in Voltrix Coach, the trainers’ app. “Settings › Calendar link” is where it is in Voltrix Coach: use the names of those pages in Voltrix Coach in your language.",
     "fit": "body"
   },

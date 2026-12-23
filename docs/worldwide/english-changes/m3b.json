@@ -1,0 +1,38 @@
+[
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.home.next.spoken",
+    "before": "(tabs)/index.tsx:1029-1033 t('client.home.next.spoken', { …, day: formatDay(start, now), range: timeRange(start, end), … }): “Next session, Today, 07:00–08:00 with Thandi Nkosi, Gym”, with {day} (“Today”, “Tomorrow” or longDate's “Thursday 19 November”) and {range} passed as text",
+    "after": "{soon, select, yes {Next session, {when, relative}, {from, time, short}–{to, time, short} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}} other {Next session, {day, select, today {today} tomorrow {tomorrow} other {{start, date, long}}}, {from, time, short}–{to, time, short} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}}}",
+    "why": "The day and the times are arguments now (PLAN M3b; extraction step 2): {day} selects today or tomorrow inside the message, else the date of {start} is formatted there ({start, date, long}, with its year when it is not this year, as longDate wrote it), and the range is {from, time, short}–{to, time, short}, so a translation words the day and places the separator itself. English changes: “today” and “tomorrow” are lower case inside the sentence (formatDay's titles “Today” and “Tomorrow” were capitalised as headings), and the isolation marks that wrapped the two text arguments are gone. On a 12-hour clock each end is now a time of its own (\"7:00 am–8:00 am\" where timeRange() wrote CLDR's interval \"7:00 – 8:00 am\", and \"12:00 am\" where it wrote \"midnight\"); on a 24-hour clock, as in region ZA, the words are the same (\"07:00–08:00\").",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.home.waiting.when",
+    "before": "(tabs)/index.tsx:864-868 t('client.home.waiting.when', { year: start.getFullYear() === now.getFullYear() ? 'this' : 'another', start, range: timeRange(start, end) }), with {range} passed as text: “Fri 9 Oct · ⁨10:00–11:00⁩”",
+    "after": "{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}} · {from, time, short}–{to, time, short}",
+    "why": "The time asked for is two time arguments, {from, time, short}–{to, time, short}, in place of timeRange()'s text (PLAN M3b goal: no Home or Plan sentence takes a separator as text), so a translation places the separator itself; the select keeps only the day. The isolation marks that wrapped {range} are gone. On a 12-hour clock each end is now a time of its own (\"7:00 am–8:00 am\" where timeRange() wrote CLDR's interval \"7:00 – 8:00 am\", and \"12:00 am\" where it wrote \"midnight\"); on a 24-hour clock, as in region ZA, the words are the same (\"07:00–08:00\").",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.request.title",
+    "before": "(tabs)/plan.tsx:920-921 `${shortDate(start).replace(/ /g, '\\u00a0')} · ${timeRange(start, end).replace('–', '\\u2060–\\u2060')}`: “Mon 19 Oct · 10:00–11:00”, its spaces in the day no-break and word joiners around the dash",
+    "after": "<nowrap>{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}}</nowrap> · <nowrap>{from, time, short}–{to, time, short}</nowrap>",
+    "why": "A title built from pieces in code with a literal \" · \" is one message now (K2's review minor 2), so a language can change the separator and the order. The day takes the year select of client.workouts.plan.request.spoken; the day and the times are inside <nowrap>, which plan.tsx's wholeParts() keeps whole as the code did (no-break spaces in the day, word joiners around the dash), so the row still wraps only after \"·\". In English with region ZA the title is the same, byte for byte. On a 12-hour clock each end is now a time of its own (\"7:00 am–8:00 am\" where timeRange() wrote CLDR's interval \"7:00 – 8:00 am\", and \"12:00 am\" where it wrote \"midnight\"); on a 24-hour clock, as in region ZA, the words are the same (\"07:00–08:00\").",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "(tabs)/plan.tsx:934 t('client.workouts.plan.request.spoken', { day: start, year, times, … }), with {times} the title's times as text: “Mon 19 Oct · ⁨10:00⁠–⁠11:00⁩, With ⁨Thandi⁩ · asked 4 days ago, Waiting”",
+    "after": "{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}} · {from, time, short}–{to, time, short}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
+    "why": "The times are two time arguments, {from, time, short}–{to, time, short}, in place of the title's text (PLAN M3b goal), so a translation places the separator itself. What a screen reader says loses the isolation marks around the times and the word joiners around the dash, which only the visible title needs; the words are the same. On a 12-hour clock each end is now a time of its own (\"7:00 am–8:00 am\" where timeRange() wrote CLDR's interval \"7:00 – 8:00 am\", and \"12:00 am\" where it wrote \"midnight\"); on a 24-hour clock, as in region ZA, the words are the same (\"07:00–08:00\").",
+    "kind": "change"
+  }
+]

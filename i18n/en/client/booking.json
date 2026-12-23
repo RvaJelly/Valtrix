@@ -1,0 +1,423 @@
+{
+  "tryAgain": {
+    "text": "Try again",
+    "note": "Button beside a message that something on the Book screen couldn't be loaded.",
+    "fit": "button"
+  },
+  "book.pageFailed": {
+    "text": "Couldn’t load your trainer’s open times.",
+    "note": "Shown on the Book screen when what the trainer allows couldn't be loaded.",
+    "fit": "body"
+  },
+  "book.missingTitle": {
+    "text": "This isn’t available yet",
+    "note": "On the Book screen with an older Voltrix server, where booking in the app isn't there yet.",
+    "fit": "header"
+  },
+  "book.missing": {
+    "text": "Booking in the app arrives with the next update of Voltrix. Message your trainer to book.",
+    "note": "Under “This isn’t available yet” on the Book screen.",
+    "fit": "body"
+  },
+  "book.unavailableTitle": {
+    "text": "{cause, select, paused {{person, select, unknown {Your trainer has paused your sessions} other {{name} has paused your sessions}}} off {{person, select, unknown {Your trainer doesn’t take bookings in the app} other {{name} doesn’t take bookings in the app}}} lapsed {{person, select, unknown {Your trainer can’t take bookings in the app right now} other {{name} can’t take bookings in the app right now}}} none {Find a trainer to book with} other {Book with your own trainer}}",
+    "note": "Title on the Book screen when the person can't book this trainer: {cause} is paused (the trainer paused the person's sessions), off (the trainer doesn't take bookings in the app), lapsed (the trainer can't take them now), none (the person has no trainer yet) or notMine (this trainer isn't theirs). {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"cause": {"code": ["paused", "off", "lapsed", "none", "notMine"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "header"
+  },
+  "book.unavailable": {
+    "text": "{cause, select, none {Once you train with someone on Voltrix, book their open times here.} notMine {You can book with your own trainer only.} other {{person, select, unknown {Message your trainer to book.} other {Message {name} to book.}}}}",
+    "note": "Under the title on the Book screen when the person can't book this trainer ({cause} as in client.booking.book.unavailableTitle).",
+    "args": {"cause": {"code": ["paused", "off", "lapsed", "none", "notMine"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "book.trainers": {
+    "text": "Trainers",
+    "note": "Button on the Book screen for someone with no trainer: opens the Trainers list.",
+    "fit": "button"
+  },
+  "book.message": {
+    "text": "{person, select, unknown {Message your trainer} other {Message {name}}}",
+    "note": "Button on the Book screen: opens the chat with the trainer. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "button"
+  },
+  "book.with": {
+    "text": "{person, select, unknown {with your trainer} other {with {name}}}",
+    "note": "At the top of the Book screen, beside the trainer's photo: whom the session is with ({name}, the trainer's name; {person} is unknown when they have none).",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "row"
+  },
+  "book.zone": {
+    "text": "{person, select, unknown {Times are in {city} time, where your trainer trains.} other {Times are in {city} time, where {name} trains.}}",
+    "note": "A notice on the Book screen when the trainer's time zone differs from the phone's: the times shown are on the trainer's clock. {city} is the place the trainer's zone is named after (“London”). {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"city": "text", "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "book.timesFailed": {
+    "text": "{person, select, unknown {Couldn’t load your trainer’s open times.} other {Couldn’t load {name}’s open times.}}",
+    "note": "Shown on the Book screen when the open times couldn't be loaded. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "book.moreFailed": {
+    "text": "Couldn’t load more open times. Check your connection.",
+    "note": "Shown in red on the Book screen when the open times of later days couldn't be loaded.",
+    "fit": "body"
+  },
+  "book.noTimesTitle": {
+    "text": "{weeks, plural, one {No open times in the next week} other {No open times in the next # weeks}}",
+    "note": "On the Book screen when no open time was found in the weeks searched ({weeks}).",
+    "fit": "row"
+  },
+  "book.noTimes": {
+    "text": "{person, select, unknown {Try later days, or message your trainer.} other {Try later days, or message {name}.}}",
+    "note": "Under “No open times …” on the Book screen. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "book.noteLabel": {
+    "text": "{person, select, unknown {Note for your trainer} other {Note for {name}}}",
+    "note": "Label of the optional note field on the Book screen. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "row"
+  },
+  "book.notePlaceholder": {
+    "text": "Anything to know for this session",
+    "note": "Grey example text in the empty note field on the Book screen.",
+    "fit": "row"
+  },
+  "book.pack": {
+    "text": "Uses your pack · {remaining, number} left",
+    "note": "On the Book screen under the note, when the session would use one of the person's packs of sessions: how many sessions the pack has left ({remaining}). No price is ever shown.",
+    "fit": "row"
+  },
+  "book.yourTime": {
+    "text": "That’s {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short} your time.",
+    "note": "Above the button on the Book screen when the trainer's time zone differs from the phone's: the time picked on the phone's clock ({at}; {year} is another when it isn't this year).",
+    "args": {"year": {"code": ["this", "another"]}},
+    "fit": "body"
+  },
+  "book.pick": {
+    "text": "{mode, select, auto {Pick a time} other {{person, select, unknown {Pick a time to ask your trainer} other {Pick a time to ask {name}}}}}",
+    "note": "The button at the bottom of the Book screen before a time is picked (it can't be pressed yet). {mode} is auto when the trainer's bookings are instant, approve when the person asks the trainer for the time. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"mode": {"code": ["auto", "approve"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "button"
+  },
+  "book.after": {
+    "text": "{mode, select, auto {{cancel, select, message {{person, select, unknown {To cancel, message your trainer.} other {To cancel, message {name}.}}} start {You can cancel in the app until it starts.} other {You can cancel in the app until {before} before.}}} other {{person, select, unknown {Your trainer approves it in Voltrix Coach. You’ll see the answer here.} other {{name} approves it in Voltrix Coach. You’ll see the answer here.}}}}",
+    "note": "Under the button at the bottom of the Book screen. With instant bookings ({mode} auto): how the person can cancel ({cancel}: message, when they can't cancel in the app; start, until the session starts; before, until {before} before it, such as “2 hours” or “1 day”). When the trainer approves each time (approve): the trainer answers in Voltrix Coach, the trainer's app. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"mode": {"code": ["auto", "approve"]}, "cancel": {"code": ["message", "start", "before"]}, "before": "text", "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "book.booked": {
+    "text": "Booked. See you {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}{yours, select, yes { your time} other {}}.",
+    "note": "Message that pops up for a moment once a session is booked: when it is, on the phone's clock ({at}; {year} is another when it isn't this year), with “your time” when the trainer's time zone differs ({yours} is yes).",
+    "args": {"year": {"code": ["this", "another"]}, "yours": {"code": ["yes", "no"]}},
+    "fit": "body"
+  },
+  "book.requested": {
+    "text": "{person, select, unknown {Request sent. Your trainer will answer soon.} other {Request sent. {name} will answer soon.}}",
+    "note": "Message that pops up for a moment once the person asked their trainer for a time. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "book.failed": {
+    "text": "That didn’t book. Check your connection and try again.",
+    "note": "Shown in red on the Book screen when booking failed for no reason the server gave.",
+    "fit": "body"
+  },
+  "trainer.unnamed": {
+    "text": "Your trainer",
+    "note": "In place of a trainer's name when they gave neither their own name nor a business name: on its own as a title (a session's trainer, a waiting request), and as the one who cancelled or answered.",
+    "fit": "row"
+  },
+  "book.part.morning": {
+    "text": "Morning",
+    "note": "Heading over the open start times before 12:00 on the Book screen (the trainer's clock).",
+    "fit": "header"
+  },
+  "book.part.afternoon": {
+    "text": "Afternoon",
+    "note": "Heading over the open start times from 12:00 to before 17:00 on the Book screen.",
+    "fit": "header"
+  },
+  "book.part.evening": {
+    "text": "Evening",
+    "note": "Heading over the open start times from 17:00 on the Book screen.",
+    "fit": "header"
+  },
+  "book.submit": {
+    "text": "{mode, select, auto {Book {day, date, weekdayDayMonth} · {time, time, short}} other {{person, select, unknown {Ask your trainer for {day, date, weekdayDayMonth} · {time, time, short}} other {Ask {name} for {day, date, weekdayDayMonth} · {time, time, short}}}}}",
+    "note": "The big button at the bottom of the Book screen once a day and a start time are picked. {mode} is auto when the trainer's bookings are instant (the session is booked at once), approve when the trainer says yes to each time first (the person asks them, {name} is the trainer's first name; {person} is unknown when the trainer has no name). {day} and {time} are the day and start time picked, on the trainer's clock.",
+    "args": {"mode": {"code": ["auto", "approve"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "button"
+  },
+  "answer.time": {
+    "text": "{outcome, select, approved {{person, select, unknown {Your trainer approved {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} other {{name} approved {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.}}} other {{person, select, unknown {Your trainer can’t do {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}. Pick another time.} other {{name} can’t do {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}. Pick another time.}}}}",
+    "note": "A notice on Home or Plan › Sessions, shown once, when the trainer answered the person's request for a time: approved (the session is booked) or declined. {name} is the trainer's first name ({person} is unknown when they have none). {at} is the time asked for; {year} is this when it is this year (the year is then left out), else other.",
+    "args": {"outcome": {"code": ["approved", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name", "year": {"code": ["this", "another"]}},
+    "fit": "body"
+  },
+  "answer.timeWords": {
+    "text": "{outcome, select, approved {{person, select, unknown {Your trainer approved {when}.} other {{name} approved {when}.}}} other {{person, select, unknown {Your trainer can’t do {when}. Pick another time.} other {{name} can’t do {when}. Pick another time.}}}}",
+    "note": "The same notice as “{name} approved …”, with the time asked for already in words as {when} (“Thu 19 Nov at 10:00”, or “that time” when it isn't known).",
+    "args": {"outcome": {"code": ["approved", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name", "when": "text"},
+    "fit": "body"
+  },
+  "answer.training": {
+    "text": "{outcome, select, accepted {{person, select, unknown {Your trainer accepted your request. You’re connected.} other {{name} accepted your request. You’re connected.}}} other {{person, select, unknown {Your trainer can’t take you on right now. You can ask another trainer.} other {{name} can’t take you on right now. You can ask another trainer.}}}}",
+    "note": "A notice on Home, shown once, when a trainer answered the person's request to train them: accepted (they are now connected: the trainer sees their diary, workouts and the rest) or declined. {name} is the trainer's first name ({person} is unknown when they have none).",
+    "args": {"outcome": {"code": ["accepted", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "sheet.online": {
+    "text": "Online · Video call",
+    "note": "Where an online session happens, on the session's sheet (Plan › Sessions): a video call in the apps instead of meeting in person.",
+    "fit": "row"
+  },
+  "status.scheduled": {
+    "text": "Booked",
+    "note": "The status of a session that is booked and still to come.",
+    "fit": "chip"
+  },
+  "status.completed": {
+    "text": "Done",
+    "note": "The status pill of a session the trainer marked done.",
+    "fit": "chip"
+  },
+  "status.cancelled": {
+    "text": "Cancelled",
+    "note": "The status pill of a cancelled session.",
+    "fit": "chip"
+  },
+  "status.noShow": {
+    "text": "Missed",
+    "note": "The status pill of a session the person didn't come to, in a neutral grey (the trainer's app says “No-show”).",
+    "fit": "chip"
+  },
+  "reminder.off": {
+    "text": "Off",
+    "note": "The first choice for session reminders in Settings › Notifications: no reminders. The others are how long before a session (“10 min”, “1 hour”).",
+    "fit": "chip"
+  },
+  "reminder.title": {
+    "text": "{person, select, unknown {Training with your trainer in {lead}} other {Training with {name} in {lead}}}",
+    "note": "Title of the notification on the person's phone before a session with their trainer: who with ({name}, the trainer's name; {person} is unknown when the trainer has no name) and how soon ({lead}, such as “30 min” or “1 hour”).",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name", "lead": "text"},
+    "fit": "row"
+  },
+  "reminder.body": {
+    "text": "Session at {start, time, short}{where, select, online { · Online video call} place { · {place}} other {}}",
+    "note": "Text of the notification on the person's phone before a session: when it starts, and where: a video call in the apps (online), the place the trainer typed ({place}), or nothing when no place is set.",
+    "args": {"where": {"code": ["online", "place", "none"]}, "place": "text"},
+    "fit": "body"
+  },
+  "row.subtitle": {
+    "text": "{by, select, me {You cancelled · {where, select, online {Video call} place {{place}} other {{length}}}} trainer {{person, select, unknown {Your trainer cancelled} other {{name} cancelled}} · {where, select, online {Video call} place {{place}} other {{length}}}} other {{where, select, online {Video call} place {{place}} other {{length}}}{trainer, select, shown {{person, select, unknown { · Your trainer} other { · {name}}}} other {}}}}",
+    "note": "Under a session's time in a list (Home, Plan › Sessions). {by} is me when the person cancelled it, trainer when their trainer did ({name}, the trainer's first name; {person} is unknown when the trainer has no name), none when it isn't cancelled. Then where: online (a video call in the apps), place (the place the trainer typed, {place}) or length (no place set: how long it is, {length}, such as “45 min”). {trainer} is shown when the person has more than one trainer, so the trainer's name ends the line.",
+    "args": {"by": {"code": ["me", "trainer", "none"]}, "where": {"code": ["online", "place", "length"]}, "place": "text", "length": "text", "trainer": {"code": ["shown", "hidden"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "row"
+  },
+  "row.spoken": {
+    "text": "{day, select, withMonth {{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}}, } withWeekday {{start, date, weekdayShort} {dayNumber, number}, } other {}}{range}, {by, select, me {You cancelled · {where, select, online {Video call} place {{place}} other {{length}}}} trainer {{person, select, unknown {Your trainer cancelled} other {{name} cancelled}} · {where, select, online {Video call} place {{place}} other {{length}}}} other {{where, select, online {Video call} place {{place}} other {{length}}}{trainer, select, shown {{person, select, unknown { · Your trainer} other { · {name}}}} other {}}}}{repeats, select, yes {, repeats every week} other {}}{status, select, completed {, {@client.booking.status.completed}} noShow {, {@client.booking.status.noShow}} other {}}",
+    "note": "What screen readers say for a session in a list. {day} is withMonth on Home (the day, “Mon 16 Nov”, with its year when not this year: {year} is another), withWeekday on Plan › Sessions (“Mon 16”, {dayNumber} the day of the month), none elsewhere. Then its time ({range}, “10:00–11:00”), who cancelled it, where and with whom (as in client.booking.row.subtitle), whether it repeats every week, and its status once it is done or missed.",
+    "args": {"day": {"code": ["withMonth", "withWeekday", "none"]}, "year": {"code": ["this", "another"]}, "range": "text", "by": {"code": ["me", "trainer", "none"]}, "where": {"code": ["online", "place", "length"]}, "place": "text", "length": "text", "trainer": {"code": ["shown", "hidden"]}, "person": {"code": ["named", "unknown"]}, "name": "name", "repeats": {"code": ["yes", "no"]}, "status": {"code": ["completed", "noShow", "none"]}},
+    "fit": "long"
+  },
+  "row.month": {
+    "text": "{month, select, jan {Jan} feb {Feb} mar {Mar} apr {Apr} may {May} jun {Jun} jul {Jul} aug {Aug} sep {Sep} oct {Oct} nov {Nov} other {Dec}}",
+    "note": "The month on its own, short, under the weekday and the day's number in the date block that leads a session on Home (“MON / 16 / Nov”). Use the short form of the month that stands alone in your language (as in a calendar's month heading), at most about four letters.",
+    "args": {"month": {"code": ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]}},
+    "fit": "chip",
+    "max": 5
+  },
+  "row.repeats": {
+    "text": "Repeats every week",
+    "note": "What screen readers say for the small repeat mark on a session made by a weekly repeat booking.",
+    "fit": "row"
+  },
+  "row.opens": {
+    "text": "Opens the session",
+    "note": "Screen reader hint on a session in a list: pressing it opens the session's sheet.",
+    "fit": "row"
+  },
+  "sheet.title": {
+    "text": "{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}} · {range}",
+    "note": "Title of a session's sheet, opened from a session on Home or Plan › Sessions: its day ({start}; {year} is another when it isn't this year, and the year then shows) and its time ({range}, “10:00–11:00”).",
+    "args": {"year": {"code": ["this", "another"]}, "range": "text"},
+    "fit": "header"
+  },
+  "sheet.with": {
+    "text": "{person, select, unknown {With your trainer} other {With {name}}}",
+    "note": "The first row of a session's sheet, beside the trainer's photo: who the session is with ({name}, the trainer's name; {person} is unknown when they have none).",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "row"
+  },
+  "sheet.repeats": {
+    "text": "Repeats every week",
+    "note": "A row of a session's sheet: the session was made by a weekly repeat booking.",
+    "fit": "row"
+  },
+  "sheet.onPack": {
+    "text": "On your pack",
+    "note": "A row of a session's sheet: the session uses one of the sessions of a pack the person bought from their trainer (no price is ever shown).",
+    "fit": "row"
+  },
+  "sheet.status": {
+    "text": "{status, select, cancelledByMe {You cancelled this} cancelled {{person, select, unknown {Your trainer cancelled this} other {{name} cancelled this}}} completed {{person, select, unknown {Your trainer marked it done} other {{name} marked it done}}} noShow {{person, select, unknown {Your trainer marked it missed} other {{name} marked it missed}}} unmarked {{person, select, unknown {Waiting for your trainer to mark it} other {Waiting for {name} to mark it}}} bookedByMe {You booked this} other {{person, select, unknown {Your trainer booked this} other {{name} booked this}}}}",
+    "note": "The status row of a session's sheet, beside its status pill. {status} is cancelledByMe or cancelled (by the trainer), completed (marked done), noShow (marked missed: the person didn't come), unmarked (it has ended and the trainer hasn't marked it yet), bookedByMe (the person booked it in Voltrix) or booked (by the trainer). {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"status": {"code": ["cancelledByMe", "cancelled", "completed", "noShow", "unmarked", "bookedByMe", "booked"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "row"
+  },
+  "sheet.notMarked": {
+    "text": "Not marked yet",
+    "note": "The status pill of a session that has ended and that the trainer hasn't marked done or missed yet.",
+    "fit": "chip"
+  },
+  "sheet.cancelUntil": {
+    "text": "You can cancel in the app until {year, select, this {{until, date, weekdayDayMonth}} other {{until, date, medium}}}, {until, time, short}.",
+    "note": "On a session's sheet, above Cancel session: until when the trainer lets the person cancel in the app ({until}; {year} is another when it isn't this year).",
+    "args": {"year": {"code": ["this", "another"]}},
+    "fit": "body"
+  },
+  "sheet.cancel": {
+    "text": "Cancel session",
+    "note": "A red button on a session's sheet, and the button that confirms it in the question that follows: cancels the session.",
+    "fit": "button"
+  },
+  "sheet.cancelTitle": {
+    "text": "Cancel this session?",
+    "note": "Title of the question asked before a session is cancelled from its sheet.",
+    "fit": "header"
+  },
+  "sheet.cancelBody": {
+    "text": "{person, select, unknown {Your trainer will see that you cancelled.} other {{name} will see that you cancelled.}}",
+    "note": "Text of the question asked before a session is cancelled. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "sheet.cancelled": {
+    "text": "{person, select, unknown {Session cancelled. Your trainer can see it.} other {Session cancelled. {name} can see it.}}",
+    "note": "Message that pops up for a moment once the person cancelled a session. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "sheet.cancelledAlready": {
+    "text": "This session was cancelled already.",
+    "note": "Message that pops up for a moment when the person cancelled a session that had been cancelled already (on another phone, or by the trainer).",
+    "fit": "body"
+  },
+  "sheet.cancelFailed": {
+    "text": "Couldn’t cancel. Check your connection and try again.",
+    "note": "Shown in red on a session's sheet when cancelling it failed.",
+    "fit": "body"
+  },
+  "sheet.toChange": {
+    "text": "{person, select, unknown {To change or cancel, message your trainer.} other {To change or cancel, message {name}.}}",
+    "note": "On a session's sheet when the person can't cancel it in the app (the trainer doesn't allow it, or it's too late), above the Message button. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "sheet.message": {
+    "text": "{person, select, unknown {Message your trainer} other {Message {name}}}",
+    "note": "Button on a session's sheet: opens the chat with the trainer. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "button"
+  },
+  "waiting.title": {
+    "text": "{state, select, expired {Time passed} declined {Not booked} other {{person, select, unknown {Waiting for your trainer} other {Waiting for {name}}}}}",
+    "note": "Title of the sheet of a time the person asked their trainer for (Plan › Sessions). {state} is waiting (no answer yet), expired (the time passed before the trainer answered) or declined (the trainer couldn't take it). {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"state": {"code": ["waiting", "expired", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "header"
+  },
+  "waiting.when": {
+    "text": "{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}} · {range}",
+    "note": "The time asked for, at the top of its sheet: the day ({start}; {year} is another when it isn't this year) and the time ({range}, “10:00–11:00”).",
+    "args": {"year": {"code": ["this", "another"]}, "range": "text"},
+    "fit": "header"
+  },
+  "waiting.asked": {
+    "text": "{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}",
+    "note": "Under the time asked for on its sheet: when the person asked. {age} is now (under a minute ago), recent (within the last week: {when} as “50 min ago”, “yesterday”, “2 days ago”) or older (the day: “on 12 Oct”).",
+    "args": {"age": {"code": ["now", "recent", "older"]}},
+    "fit": "row"
+  },
+  "waiting.note": {
+    "text": "“{note}”",
+    "note": "The note the person wrote with their request, quoted, on its sheet. Use your language's quotation marks.",
+    "args": {"note": "text"},
+    "fit": "body"
+  },
+  "waiting.settled": {
+    "text": "{state, select, withdrawn {You withdrew this request.} other {{person, select, unknown {Your trainer has answered already.} other {{name} has answered already.}}}}",
+    "note": "On the sheet of a time the person asked for, when it changed while the sheet was open: they withdrew it (on another phone), or the trainer answered. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"state": {"code": ["withdrawn", "answered"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "waiting.closed": {
+    "text": "{state, select, expired {{person, select, unknown {The time passed before your trainer answered. Pick another time that suits you.} other {The time passed before {name} answered. Pick another time that suits you.}}} other {{person, select, unknown {Your trainer couldn’t take this time. Pick another time that suits you.} other {{name} couldn’t take this time. Pick another time that suits you.}}}}",
+    "note": "On the sheet of a time the person asked for that won't happen: {state} is expired (it passed before the trainer answered) or declined (the trainer couldn't take it). Under it, Book another time. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"state": {"code": ["expired", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "waiting.approves": {
+    "text": "{person, select, unknown {Your trainer approves times in Voltrix Coach. You’ll see the answer here.} other {{name} approves times in Voltrix Coach. You’ll see the answer here.}}",
+    "note": "On the sheet of a time the person asked for that waits for an answer. Voltrix Coach is the trainer's app. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "waiting.bookAnother": {
+    "text": "Book another time",
+    "note": "Button on the sheet of a time that expired or was declined: opens the Book screen.",
+    "fit": "button"
+  },
+  "waiting.withdraw": {
+    "text": "Withdraw request",
+    "note": "A red button on the sheet of a time that waits for the trainer's answer: takes the request back.",
+    "fit": "button"
+  },
+  "waiting.withdrawTitle": {
+    "text": "Withdraw this request?",
+    "note": "Title of the question asked before a request for a time is withdrawn.",
+    "fit": "header"
+  },
+  "waiting.withdrawBody": {
+    "text": "{person, select, unknown {Your trainer won’t see it any more.} other {{name} won’t see it any more.}}",
+    "note": "Text of the question asked before a request for a time is withdrawn. {name} is the trainer's first name; {person} is unknown when they have none.",
+    "args": {"person": {"code": ["named", "unknown"]}, "name": "name"},
+    "fit": "body"
+  },
+  "waiting.withdrawConfirm": {
+    "text": "Withdraw",
+    "note": "The button that confirms withdrawing a request for a time.",
+    "fit": "button"
+  },
+  "waiting.withdrawn": {
+    "text": "Request withdrawn.",
+    "note": "Message that pops up for a moment once a request for a time is withdrawn.",
+    "fit": "body"
+  },
+  "waiting.withdrawFailed": {
+    "text": "Couldn’t withdraw. Check your connection and try again.",
+    "note": "Shown in red on the sheet of a time asked for when withdrawing it failed.",
+    "fit": "body"
+  },
+  "cancelled.notice": {
+    "text": "{count, plural, one {{who, select, several {Your trainers cancelled your session on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} unknown {Your trainer cancelled your session on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} other {{name} cancelled your session on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.}}} other {{who, select, several {Your trainers cancelled # of your sessions, the first on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} unknown {Your trainer cancelled # of your sessions, the first on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} other {{name} cancelled # of your sessions, the first on {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.}}}}",
+    "note": "A notice on Home, shown once, when a trainer cancelled sessions that were still to come. {count} is how many; {at} is when the first of them was ({year} is another when it isn't this year). {who} is named (one trainer, {name}, their first name), unknown (one trainer with no name) or several (more than one trainer).",
+    "args": {"who": {"code": ["named", "unknown", "several"]}, "name": "name", "year": {"code": ["this", "another"]}},
+    "fit": "body"
+  },
+  "cancelled.see": {
+    "text": "See sessions",
+    "note": "Button on the notice on Home that a trainer cancelled sessions: opens Plan › Sessions.",
+    "fit": "button"
+  },
+  "book.daySpoken": {
+    "text": "{day, date, weekday} {day, date, dayMonth}, {state, select, loading {loading times} other {{count, plural, =0 {no times} one {# time} other {# times}}}}",
+    "note": "What screen readers say for a day in the strip of days on the Book screen: the day (“Wednesday 18 November”), then how many open start times it has ({count}), or that they are still loading ({state} is loading).",
+    "args": {"state": {"code": ["loading", "loaded"]}},
+    "fit": "row"
+  }
+}

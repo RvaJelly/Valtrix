@@ -3,9 +3,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, useWindowDimensions, View } from 'react-native';
 
 import { DirIcon } from '@/components/dir';
-import { Card, IconButton, IconTile, Notice, Section, segmentOn, Skeleton, Text, useDelayed } from '@/components/ui';
-import { Colors, fontOf, Radius, Spacing, Tabular, themed } from '@/constants/theme';
-import { dayMonth, longDate, weekdayLong, weekdayShort } from '@/lib/format';
+import {
+  Card,
+  IconButton,
+  IconTile,
+  Notice,
+  Section,
+  segmentOn,
+  Skeleton,
+  Text,
+  textTools,
+  useDelayed,
+} from '@/components/ui';
+import { charWidth, Colors, fontOf, Radius, Spacing, Tabular, themed, Type } from '@/constants/theme';
+import { fmt, t } from '@/i18n';
+import { longDate, time24, weekdayShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { loadBookingInfo } from '@/lib/booking';
 import {
@@ -13,6 +25,7 @@ import {
   blockLength,
   blockLine,
   bookFrom,
+  daySpokenArgs,
   daySummary,
   daysSpan,
   emptyWords,
@@ -34,7 +47,7 @@ import {
   type WeekPage,
 } from '@/lib/trainer-week';
 import { loadTrainerWeek } from '@/lib/trainers';
-import { dayFromKey } from '@/lib/zones';
+import { dayFromKey, zoneWorks } from '@/lib/zones';
 
 type State =
   | { kind: 'loading' }
@@ -165,18 +178,18 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
   if (state.kind === 'hidden') return null;
   if (state.kind === 'loading') {
     return showSkeleton ? (
-      <Section title="Their week">
+      <Section title={t('client.trainers.week.title')}>
         <LoadingWeek />
       </Section>
     ) : null;
   }
   if (state.kind === 'failed') {
     return (
-      <Section title="Their week">
+      <Section title={t('client.trainers.week.title')}>
         <Notice
           tone="danger"
           action={{
-            label: 'Try again',
+            label: t('client.trainers.tryAgain'),
             loading: retrying,
             onPress: async () => {
               setRetrying(true);
@@ -184,7 +197,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
               setRetrying(false);
             },
           }}>
-          Couldn’t load {first}’s week.
+          {t('client.trainers.week.failed', { person: first ? 'named' : 'unknown', name: first })}
         </Notice>
       </Section>
     );
@@ -198,6 +211,8 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
   const day = picked && days.includes(picked) ? picked : days[0];
   const plan = plans.find((p) => p.key === day) ?? null;
   const note = zoneNote(state.zone, first, now);
+  // This phone can't work out another zone's clock: the days and times are its own, and the week says so.
+  const phoneClock = !zoneWorks();
 
   const zone = state.zone;
   // The Book screen opens on the day a session could start in the free time, on the trainer's clock.
@@ -214,7 +229,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
   }
 
   return (
-    <Section title="Their week">
+    <Section title={t('client.trainers.week.title')}>
       <View style={{ gap: Spacing.tight }} testID="week">
         <View style={styles.weekRow}>
           <Text
@@ -222,15 +237,15 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
             style={[Tabular, { flex: 1 }]}
             accessibilityRole="header"
             accessibilityLabel={
-              days.length
-                ? `${longDate(dayFromKey(days[0]))} to ${longDate(dayFromKey(days[days.length - 1]))}`
+              days[0]
+                ? t('client.trainers.week.rangeSpoken', { first: days[0], last: days[days.length - 1] })
                 : undefined
             }>
             {days.length ? rangeWords(days[0], days[days.length - 1]) : ''}
           </Text>
           <IconButton
             icon="chevron-back"
-            label="Earlier week"
+            label={t('client.trainers.week.earlier')}
             variant="tonal"
             disabled={shownWeek === 0}
             onPress={() => changeWeek(shownWeek - 1)}
@@ -238,7 +253,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
           />
           <IconButton
             icon="chevron-forward"
-            label="Next week"
+            label={t('client.trainers.week.next')}
             variant="tonal"
             disabled={shownWeek >= weeks.length - 1}
             onPress={() => changeWeek(shownWeek + 1)}
@@ -252,13 +267,16 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
             const selected = key === day;
             const p = plans.find((x) => x.key === key);
             const quiet = !!p && !p.blocks.length;
-            const summary = p ? daySummary(p) || emptyWords(key, today, withHours) : 'loading';
             return (
               <Pressable
                 key={key}
                 accessibilityRole="button"
                 accessibilityState={{ selected }}
-                accessibilityLabel={`${key === today ? 'Today, ' : ''}${weekdayLong(date)} ${dayMonth(date)}, ${summary}`}
+                accessibilityLabel={t('client.trainers.week.daySpoken', {
+                  today: key === today ? 'yes' : 'no',
+                  day: key,
+                  ...daySpokenArgs(key, p, today, withHours),
+                })}
                 testID={`week-day-${key}`}
                 onPress={() => {
                   if (selected) return;
@@ -284,7 +302,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
                       tone={quiet && !selected ? 'tertiary' : 'primary'}
                       style={[Tabular, { ...fontOf(selected ? 'textSemi' : 'textMedium') }]}
                       maxFontSizeMultiplier={1.3}>
-                      {date.getDate()}
+                      {fmt().number(date.getDate())}
                     </Text>
                     {/* Today's dot, the one orange mark of the strip. */}
                     <View style={[styles.dot, key === today && { backgroundColor: Colors.accent }]} />
@@ -299,7 +317,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
           <Notice
             tone="danger"
             action={{
-              label: 'Try again',
+              label: t('client.trainers.tryAgain'),
               loading: retrying,
               onPress: async () => {
                 setRetrying(true);
@@ -307,7 +325,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
                 setRetrying(false);
               },
             }}>
-            Couldn’t load this week. Check your connection.
+            {t('client.trainers.week.pageFailed')}
           </Notice>
         ) : !plan ? (
           <Skeleton height={168} radius={Radius.large} />
@@ -315,7 +333,7 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
           <Card style={{ gap: Spacing.three }} testID={`week-plan-${plan.key}`}>
             <View style={styles.dayHead}>
               <Text variant="headline" style={{ flexShrink: 1 }}>
-                {plan.key === today ? 'Today' : longDate(dayFromKey(plan.key))}
+                {plan.key === today ? t('format.app.day.today') : longDate(dayFromKey(plan.key))}
               </Text>
               {daySummary(plan) ? (
                 <Text variant="footnote" tone="secondary" style={Tabular}>
@@ -340,11 +358,16 @@ export function TrainerWeek({ trainerId, first }: { trainerId: string; first: st
           </Card>
         )}
 
-        {note || !withHours ? (
+        {note || !withHours || phoneClock ? (
           <View style={{ gap: Spacing.one }}>
             {!withHours ? (
               <Text variant="footnote" tone="secondary">
-                {first} hasn’t added working hours, so only booked times show.
+                {t('client.trainers.week.noHours', { person: first ? 'named' : 'unknown', name: first })}
+              </Text>
+            ) : null}
+            {phoneClock ? (
+              <Text variant="footnote" tone="secondary" testID="week-phone-clock">
+                {t('format.app.zone.phoneClock')}
               </Text>
             ) : null}
             {note ? (
@@ -368,8 +391,9 @@ function BlockRow({ block, now, onBook }: { block: Block; now: number; onBook?: 
   const length = blockLength(block, now);
   // 56 for an hour or less, up to 96 for four hours or more.
   const height = Math.round(Math.min(96, Math.max(56, 56 + (block.minutes - 60) * (40 / 180))));
-  // The time column fits "00:00" at the text size (to 1.3 times, where the time stops growing).
-  const timeWidth = Math.ceil(48 * Math.min(Math.max(fontScale, 1), 1.3));
+  // The time column fits a late start time as the person's clock writes it ('22:30', or '10:30 pm') and 'Now', at
+  // the text size (to 1.3 times, where the time stops growing).
+  const timeWidth = Math.ceil(timeColumnWidth() * Math.min(Math.max(fontScale, 1), 1.3));
   const content = (pressed: boolean) => (
     <View style={[styles.block, { minHeight: height }, pressed && { backgroundColor: Colors.tint }]}>
       <Text
@@ -384,7 +408,7 @@ function BlockRow({ block, now, onBook }: { block: Block; now: number; onBook?: 
       <View style={styles.blockText}>
         <View style={styles.blockTitle}>
           <Text variant="rowTitle" tone={free ? 'primary' : 'secondary'}>
-            {free ? 'Free' : 'Booked'}
+            {free ? t('client.trainers.week.free') : t('client.trainers.week.booked')}
           </Text>
           {length ? (
             <Text variant="footnote" tone="secondary" style={Tabular}>
@@ -399,7 +423,7 @@ function BlockRow({ block, now, onBook }: { block: Block; now: number; onBook?: 
       {onBook ? (
         <View style={styles.bookLink}>
           <Text variant="footnote" style={{ ...fontOf('textMedium') }}>
-            Book
+            {t('client.trainers.week.book')}
           </Text>
           <DirIcon name="chevron-forward" size={14} color={Colors.textTertiary} />
         </View>
@@ -417,7 +441,7 @@ function BlockRow({ block, now, onBook }: { block: Block; now: number; onBook?: 
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={spokenBlock(block, now)}
-      accessibilityHint="Opens booking on this day"
+      accessibilityHint={t('client.trainers.week.bookHint')}
       onPress={onBook}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
@@ -428,10 +452,20 @@ function BlockRow({ block, now, onBook }: { block: Block; now: number; onBook?: 
   );
 }
 
+// The width of the time column at the text size: room for a late start time as the person's clock writes it and for
+// 'Now', measured from those formatted samples (design-worldwide 6.4) in the footnote's type, and never narrower than
+// the 48 it always had.
+function timeColumnWidth(): number {
+  const size = Number(Type.footnote.fontSize ?? 13);
+  const tools = textTools();
+  const widest = Math.max(tools.count(time24(new Date(2000, 0, 1, 22, 30))), tools.count(t('client.trainers.week.now')));
+  return Math.max(48, Math.ceil(widest * charWidth('footnote') * size));
+}
+
 // The strip and a day card, while the week loads.
 function LoadingWeek() {
   return (
-    <View style={{ gap: Spacing.tight }} accessible accessibilityLabel="Loading">
+    <View style={{ gap: Spacing.tight }} accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading">
       <Skeleton width={120} height={16} radius={8} />
       <Skeleton height={64} radius={Radius.medium} />
       <Skeleton height={168} radius={Radius.large} />

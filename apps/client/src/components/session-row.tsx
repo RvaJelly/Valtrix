@@ -3,9 +3,23 @@ import { View } from 'react-native';
 import { JoinCall } from '@/components/join-call';
 import { Divider, Group, ListRow, StatusPill, Text, type StatusTone } from '@/components/ui';
 import { Colors, Spacing, Tabular } from '@/constants/theme';
-import { dayMonthShort, shortDate, weekdayShort } from '@/lib/format';
+import { fmt, t } from '@/i18n';
+import { timeRange, unitText, weekdayShort } from '@/lib/format';
+import { personOf, yearOf } from '@/lib/book-times';
 import { Ionicons } from '@/lib/ionicons';
-import { endOf, formatTime, SESSION_STATUS, trainerName, type Session, type SessionStatus } from '@/lib/sessions';
+import { endOf, SESSION_STATUS, trainerFirst, type Session, type SessionStatus } from '@/lib/sessions';
+
+// The months as codes, for the month under a day.
+const MONTH_CODES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'] as const;
+
+// The status as the spoken label's code (said once the session is no longer booked, unless cancelled, which the
+// label says with who cancelled it).
+const STATUS_CODES = {
+  scheduled: 'none',
+  completed: 'completed',
+  cancelled: 'none',
+  no_show: 'noShow',
+} as const satisfies Record<SessionStatus, string>;
 
 const PILLS: Partial<Record<SessionStatus, StatusTone>> = {
   completed: 'success',
@@ -42,26 +56,37 @@ export function SessionRow({
   onPress?: () => void;
 }) {
   const start = new Date(session.starts_at);
-  const range = `${formatTime(start)}–${formatTime(endOf(session))}`;
+  const range = timeRange(start, endOf(session));
   const cancelled = session.status === 'cancelled';
   const pill = PILLS[session.status];
-  const where = session.online ? 'Video call' : session.location || `${session.duration_minutes} min`;
-  const first = trainerName(session).split(' ')[0];
-  const by = cancelled ? (session.cancelled_by_me ? 'You cancelled' : `${first} cancelled`) : null;
-  const who = showTrainer && !by ? first : null;
-  const subtitle = [by, where, who].filter(Boolean).join(' · ');
-  const spoken = [
-    showDay ? (showMonth ? shortDate(start) : `${weekdayShort(start)} ${start.getDate()}`) : null,
+  const first = trainerFirst(session);
+  // Who cancelled it, where (a video call, the place, or the length when no place is set), and the trainer.
+  const parts = {
+    by: cancelled ? (session.cancelled_by_me ? 'me' : 'trainer') : 'none',
+    where: session.online ? 'online' : session.location ? 'place' : 'length',
+    place: session.location ?? '',
+    length: unitText(session.duration_minutes, 'minute'),
+    trainer: showTrainer && !cancelled ? 'shown' : 'hidden',
+    person: personOf(first),
+    name: first,
+  } as const;
+  const subtitle = t('client.booking.row.subtitle', parts);
+  const spoken = t('client.booking.row.spoken', {
+    ...parts,
+    day: showDay ? (showMonth ? 'withMonth' : 'withWeekday') : 'none',
+    year: yearOf(start),
+    dayNumber: start.getDate(),
+    start,
     range,
-    subtitle,
-    session.repeats ? 'repeats every week' : null,
-    pill && !by ? SESSION_STATUS[session.status] : null,
-  ]
-    .filter(Boolean)
-    .join(', ');
+    repeats: session.repeats ? 'yes' : 'no',
+    status: pill && !cancelled ? STATUS_CODES[session.status] : 'none',
+  });
   const row = (
     <ListRow
       title={range}
+      // A 12-hour range ('10:00 – 11:00 am') or a long place takes more lines rather than being cut.
+      titleLines={0}
+      subtitleLines={0}
       titleTone={muted ? 'secondary' : undefined}
       titleStyle={[Tabular, cancelled && { color: Colors.textTertiary, textDecorationLine: 'line-through' }]}
       subtitle={subtitle}
@@ -72,11 +97,11 @@ export function SessionRow({
             <Text variant="label" tone="secondary">
               {weekdayShort(start)}
             </Text>
-            <Text variant="title">{start.getDate()}</Text>
+            <Text variant="title">{fmt().number(start.getDate())}</Text>
             {showMonth ? (
               <Text variant="label" tone="secondary">
-                {/* The month after the day ('18 Oct'), which a no-break space joins to it. */}
-                {dayMonthShort(start).split(/\s/)[1]}
+                {/* The month on its own, under the day (no date style gives it alone, so it is the catalogue's). */}
+                {t('client.booking.row.month', { month: MONTH_CODES[start.getMonth()] })}
               </Text>
             ) : null}
           </View>
@@ -84,7 +109,7 @@ export function SessionRow({
       }
       status={
         pill ? (
-          <StatusPill tone={pill} label={SESSION_STATUS[session.status]} testID={`session-status-${session.id}`} />
+          <StatusPill tone={pill} label={t(SESSION_STATUS[session.status])} testID={`session-status-${session.id}`} />
         ) : null
       }
       trailing={
@@ -93,7 +118,7 @@ export function SessionRow({
             name="repeat-outline"
             size={14}
             color={Colors.textSecondary}
-            accessibilityLabel="Repeats every week"
+            accessibilityLabel={t('client.booking.row.repeats')}
             testID={`session-repeats-${session.id}`}
           />
         ) : null
@@ -101,7 +126,7 @@ export function SessionRow({
       chevron={onPress ? undefined : false}
       onPress={onPress}
       accessibilityLabel={onPress ? spoken : undefined}
-      accessibilityHint={onPress ? 'Opens the session' : undefined}
+      accessibilityHint={onPress ? t('client.booking.row.opens') : undefined}
       testID={`session-row-${session.id}`}
       last={variant === 'card' || last || join}
     />

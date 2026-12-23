@@ -4,7 +4,8 @@ import { Platform, Pressable, ScrollView, useWindowDimensions, View, type ViewSt
 import { logicalScroll, logicalStart, scrollToStart, useRTL } from '@/components/dir';
 import { segmentOn, Text } from '@/components/ui';
 import { Colors, fontOf, Radius, Spacing, Tabular, themed, withAlpha } from '@/constants/theme';
-import { dayMonth, weekdayLong, weekdayShort } from '@/lib/format';
+import { fmt, t } from '@/i18n';
+import { weekdayShort } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { dayFromKey } from '@/lib/zones';
 
@@ -70,9 +71,11 @@ export function DayStrip({
         key={d.key}
         accessibilityRole="button"
         accessibilityState={{ selected, disabled: empty }}
-        accessibilityLabel={`${weekdayLong(date)} ${dayMonth(date)}, ${
-          d.count == null ? 'loading times' : d.count === 0 ? 'no times' : d.count === 1 ? '1 time' : `${d.count} times`
-        }`}
+        accessibilityLabel={t('client.booking.book.daySpoken', {
+          day: d.key,
+          state: d.count == null ? 'loading' : 'loaded',
+          count: d.count ?? 0,
+        })}
         disabled={empty}
         testID={`book-day-${d.key}`}
         onPress={() => {
@@ -108,7 +111,7 @@ export function DayStrip({
               tone={empty ? 'tertiary' : 'primary'}
               style={[Tabular, { ...fontOf(selected ? 'textSemi' : 'textMedium') }]}
               maxFontSizeMultiplier={1.3}>
-              {date.getDate()}
+              {fmt().number(date.getDate())}
             </Text>
           </View>
         )}

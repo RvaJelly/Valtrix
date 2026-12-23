@@ -90,6 +90,9 @@ export async function loadBookingInfo(trainerId: string): Promise<BookingInfo | 
 
 export type BookingInfos = Record<string, BookingInfo>;
 
+// my_booking_infos() answered something else than agreed (the error's code).
+const MALFORMED = 'malformed';
+
 // The database has no my_booking_infos() yet: once it says so, this app run asks each trainer instead.
 let infosMissing = false;
 
@@ -105,12 +108,13 @@ export async function loadBookingInfos(): Promise<BookingInfos | null> {
     return null;
   }
   const data = answer.data;
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('my_booking_infos: no answers');
+  // A code, no words: nobody reads this error (the caller asks each trainer instead).
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw Object.assign(new Error(), { code: MALFORMED });
   const infos: BookingInfos = {};
   for (const [id, info] of Object.entries(data as Record<string, unknown>)) {
     // No answer for a trainer leaves them out, as booking_info() answering nothing does.
     if (info === null) continue;
-    if (typeof info !== 'object' || Array.isArray(info)) throw new Error('my_booking_infos: an odd answer');
+    if (typeof info !== 'object' || Array.isArray(info)) throw Object.assign(new Error(), { code: MALFORMED });
     infos[id] = readInfo(info as BookingInfo);
   }
   return infos;
@@ -171,7 +175,8 @@ export type Booked =
   | { kind: 'requested'; request_id: string; starts_at: string };
 
 // Books the time (Instant), or asks the trainer for it (Ask me first). A refusal comes as the
-// database's own sentence ("That time was just taken. Pick another time.").
+// database's own sentence ("That time was just taken. Pick another time."), shown in the person's words
+// through its key (lib/errors.ts); bookingRefusal in lib/book-times.ts tells them apart.
 export async function bookTime(trainerId: string, startsAt: string, minutes: number, note: string | null) {
   const { data, error } = await supabase.rpc('book_slot', {
     p_trainer: trainerId,
@@ -212,13 +217,4 @@ export async function loadMyPacks(): Promise<MyPack[] | null> {
     expires_on: p.expires_on ? String(p.expires_on).slice(0, 10) : null,
     ended: !!p.ended,
   }));
-}
-
-// Where a refused booking leaves the page: the time went or the rules changed (load the times again),
-// a limit was reached (wait), or the person can't book now at all (load what the trainer allows again).
-export function bookingRefusal(message: string): 'times' | 'limit' | 'info' | null {
-  if (/just taken|too soon to book|too far ahead to book|isn.t open for booking/i.test(message)) return 'times';
-  if (/booked already|booked a lot today/i.test(message)) return 'limit';
-  if (/paused your sessions|take bookings in the app|own trainer only/i.test(message)) return 'info';
-  return null;
 }

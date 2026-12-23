@@ -18,7 +18,6 @@ import {
   link,
   missing,
   nameless,
-  noRequests,
   offline,
   profile,
   refuses,
@@ -272,12 +271,12 @@ export default [
   book('paused', { hooks: change((db) => (link(db, ids.linkSipho).status = 'paused')) }),
   book('off', { path: `/book?trainer=${ids.johan}` }),
   book('lapsed', { hooks: change((db) => Object.assign(profile(db, ids.thandi), { subscription_status: 'expired', subscription_expires_at: '2026-11-10T08:00:00.000Z' })) }),
-  // Thandi has no name and no business name (Ask me first): "your trainer" in the sentences, and the toast once asked
-  // (Sipho's requests for a time left out: the Plan rows under the toast are plan.tsx's, another package's).
+  // Thandi has no name and no business name (Ask me first): "your trainer" in the sentences, and the toast once asked,
+  // over Plan's no-name rows: "Book with your trainer" and the waiting row "With your trainer · asked …".
   book('nameless', { hooks: nameless, act: pickWednesday }),
   book('nameless-requested', {
     path: '/plan?view=sessions',
-    hooks: hooks(nameless, noRequests, requested),
+    hooks: hooks(nameless, requested),
     act: async (page) => {
       await press(page, 'plan-book', 'Book a session');
       await pickWednesday(page);
@@ -297,8 +296,8 @@ export default [
   // ---- Plan › Sessions: upcoming and past, the session sheet in each shape, the waiting sheet.
   plan(''),
   plan('past', { act: (page) => press(page, 'plan-when-past', 'Past') }),
-  // Thandi has no name and no business name: the session sheet says "your trainer" (requests left out, as above).
-  plan('nameless', { hooks: hooks(nameless, noRequests), act: (page) => press(page, `session-row-${k3.onPack}`) }),
+  // Thandi has no name and no business name: the session sheet says "your trainer", over the no-name rows (as above).
+  plan('nameless', { hooks: nameless, act: (page) => press(page, `session-row-${k3.onPack}`) }),
   plan('12-hour', twelveHours),
   plan('on-pack', { act: (page) => press(page, `session-row-${k3.onPack}`) }),
   plan('cancel-ask', {

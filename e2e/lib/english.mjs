@@ -2,6 +2,11 @@
 // package's own docs/worldwide/english-changes/<id>.json lists the change:
 //   [{ "app", "screen", "key", "before", "after", "why", "kind": "change" | "pixels" | "assembled" | "blank" }]
 //
+// An entry's `before` is replaced by its `after` wherever it stands in a screen's text, dialogs and accessibility tree.
+// With `"lines": true` it is replaced only where it is a whole line, or whole lines (from the start of a line to the end
+// of one): an entry for a short line ("+15 s") then leaves a longer line that holds the same words (the accessibility
+// tree's `- button "+15 s"`) as it is.
+//
 // A `blank` entry names a screen that is blank on the base (the base build crashes there, so it shows no text and no
 // dialog): with the base's recording blank, whatever the screen shows now is taken as it is (before and after are "";
 // a change entry cannot turn "" into a screen), and an act step the blank base could not do (english-error below) is
@@ -80,15 +85,32 @@ export function readChanges(ids) {
   return out;
 }
 
-// `before` with the listed changes made: each change's `before` replaced by its `after` (a `pixels` or `blank` entry
-// changes no text).
+// `before` with the listed changes made: each change's `before` replaced by its `after`, anywhere or (`lines: true`)
+// only as whole lines (a `pixels` or `blank` entry changes no text).
 export function applied(before, changes) {
   let text = before;
   for (const c of changes) {
     if (c.kind === 'pixels' || c.kind === 'blank' || typeof c.before !== 'string' || typeof c.after !== 'string' || !c.before) continue;
-    text = text.split(c.before).join(c.after);
+    text = c.lines === true ? replaceLines(text, c.before, c.after) : text.split(c.before).join(c.after);
   }
   return text;
+}
+
+// `text` with every run of whole lines that reads `from` (one line, or several joined by line breaks) replaced by `to`.
+export function replaceLines(text, from, to) {
+  const lines = text.split('\n');
+  const want = from.split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length; ) {
+    if (i + want.length <= lines.length && want.every((line, k) => lines[i + k] === line)) {
+      out.push(to);
+      i += want.length;
+    } else {
+      out.push(lines[i]);
+      i += 1;
+    }
+  }
+  return out.join('\n');
 }
 
 // Whether `after` is `before` with the listed changes made.

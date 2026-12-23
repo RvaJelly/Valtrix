@@ -1538,14 +1538,19 @@ export const rpc = {
   my_workout_logs: ({ p_before, p_limit }, ctx) => workoutLogs(ctx, ctx.uid, p_before, p_limit),
   my_personal_bests: (_a, ctx) => personalBests(ctx, ctx.uid),
   my_records: () => [],
+  // public.last_sets_for: each exercise asked for (by name, any case, trimmed; 50 at most) with the sets of the
+  // newest log that has it, keyed by the name in lower case, as the app's exerciseKey() matches them
+  // (training_progress_habits.sql:620-655).
   my_last_sets: ({ p_exercises }, ctx) => {
     const logs = sortBy(rows(ctx, 'workout_logs').filter((l) => l.user_id === ctx.uid), desc((l) => l.finished_at));
+    const keyOf = (name) => String(name ?? '').trim().toLowerCase();
+    const wanted = [...new Set((p_exercises ?? []).slice(0, 50).map(keyOf).filter(Boolean))].sort();
     const out = [];
-    for (const key of p_exercises ?? []) {
+    for (const key of wanted) {
       for (const l of logs) {
-        const sets = rows(ctx, 'workout_sets').filter((s) => s.log_id === l.id && (s.exercise_name ?? '').toLowerCase() === String(key).toLowerCase());
+        const sets = rows(ctx, 'workout_sets').filter((s) => s.log_id === l.id && keyOf(s.exercise_name) === key);
         if (!sets.length) continue;
-        for (const s of sortBy(sets, (x) => x.set_number)) {
+        for (const s of sortBy(sets, (x) => x.position, (x) => x.set_number)) {
           out.push({ exercise_key: key, log_id: l.id, day: l.day, set_number: s.set_number, weight_kg: s.weight_kg ?? null, reps: s.reps ?? null });
         }
         break;

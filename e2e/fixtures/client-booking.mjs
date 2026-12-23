@@ -189,8 +189,6 @@ export const instant = (cancel) => change((db) => Object.assign(rules(db), { mod
 
 // Thandi with neither a name nor a business name: the sentences say "your trainer" (the `unknown` person).
 export const nameless = change((db) => Object.assign(profile(db, base.thandi), { full_name: null, business_name: null }));
-// Without Sipho's requests for a time: Plan's waiting rows (plan.tsx, not K3's) stay off the page.
-export const noRequests = change((db) => (db.rows('booking_requests').length = 0));
 
 // ---------- Answers ----------
 

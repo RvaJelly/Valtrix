@@ -164,6 +164,15 @@
   {
     "app": "client",
     "screen": "",
+    "key": "client.social.media.tooLong",
+    "before": "Videos can be up to 60 seconds. This one is {Math.round(seconds)}.",
+    "after": "Videos can be up to {max, number} seconds. This one is {seconds, number}.",
+    "why": "The same English as before. The digits are number arguments (design-worldwide 4.4), the limit kept with its unit by a no-break space as before.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "",
     "key": "client.social.post.reelIntro",
     "before": "{REEL_LENGTH_HINT} Everyone on Voltrix can watch them.",
     "after": "{device, select, android {Reels are short videos, about {seconds, number} seconds.} ios {Reels are videos up to {max, number} seconds.} other {Reels are videos up to {max, number} seconds and {mb, number} MB.}} Everyone on Voltrix can watch them.",
@@ -217,11 +226,551 @@
   },
   {
     "app": "client",
-    "screen": "",
-    "key": "client.social.media.tooLong",
-    "before": "Videos can be up to 60 seconds. This one is {Math.round(seconds)}.",
-    "after": "Videos can be up to {max, number} seconds. This one is {seconds, number}.",
-    "why": "The same English as before. The digits are number arguments (design-worldwide 4.4), the limit kept with its unit by a no-break space as before.",
+    "screen": "chats-invite",
+    "key": "client.social.chats.empty.invites",
+    "before": "Thandi Mokoena has invited you",
+    "after": "⁨Thandi Mokoena⁩ has invited you",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The Chats tab with no trainer yet and one invite.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "chats-invite-nameless",
+    "key": "client.social.chats.empty.invites",
+    "before": "Your trainer has invited you",
+    "after": "A trainer has invited you",
+    "why": "The invite on the Chats tab when the inviting trainer has no name: it said “Your trainer”, but they are not yet the person’s trainer until the invite is accepted; the no-name branch of the sentence (DESIGN 7.8) says “A trainer”.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-home",
+    "key": "client.social.join.spoken",
+    "before": "Join video call with Thandi Mokoena",
+    "after": "Join video call with ⁨Thandi Mokoena⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the Join video call button.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "chats-join-sessions",
+    "key": "client.social.join.spoken",
+    "before": "Join video call with Thandi Mokoena",
+    "after": "Join video call with ⁨Thandi Mokoena⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the Join video call button.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "chats-trainer",
+    "key": "client.social.chats.empty.message",
+    "before": "Message Thandi",
+    "after": "Message ⁨Thandi⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The button on the Chats tab with no messages yet.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "chats-trainer",
+    "key": "client.social.chats.empty.withTrainer",
+    "before": "Messages and calls with Thandi show",
+    "after": "Messages and calls with ⁨Thandi⁩ show",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The trainer’s first name on the Chats tab with no messages yet.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "habits-settings-row",
+    "key": "client.settings.profile.spoken",
+    "before": "Profile: Sipho Ndlovu",
+    "after": "Profile: ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the profile row at the top of Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "legal-help",
+    "key": "client.settings.version",
+    "before": "Voltrix 1.0.0",
+    "after": "Voltrix ⁦1.0.0⁩",
+    "why": "The same English; the version number is an argument of the line now and comes isolated left to right (U+2066 … U+2069), so it reads 1.0.0 in a right-to-left language.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "legal-help-early",
+    "key": "client.settings.version",
+    "before": "Voltrix 1.0.0",
+    "after": "Voltrix ⁦1.0.0⁩",
+    "why": "The same English; the version number is an argument of the line now and comes isolated left to right (U+2066 … U+2069), so it reads 1.0.0 in a right-to-left language.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "legal-help-offline",
+    "key": "client.settings.version",
+    "before": "Voltrix 1.0.0",
+    "after": "Voltrix ⁦1.0.0⁩",
+    "why": "The same English; the version number is an argument of the line now and comes isolated left to right (U+2066 … U+2069), so it reads 1.0.0 in a right-to-left language.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings",
+    "key": "",
+    "before": "the reminder line without marks around its length",
+    "after": "the same line, its length isolated",
+    "why": "The reminder line’s length (“30 min”) is now isolated (U+2068 … U+2069); at 1280 px the browser places the sentence’s glyphs a fraction of a pixel differently around the marks (9 pixels differ, the same words on the same line).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-ask",
+    "key": "",
+    "before": "the reminder line without marks around its length",
+    "after": "the same line, its length isolated",
+    "why": "The reminder line’s length (“30 min”) is now isolated (U+2068 … U+2069); at 1280 px the browser places the sentence’s glyphs a fraction of a pixel differently around the marks (9 pixels differ, the same words on the same line).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-ask",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-blocked",
+    "key": "",
+    "before": "the reminder line without marks around its length",
+    "after": "the same line, its length isolated",
+    "why": "The reminder line’s length (“30 min”) is now isolated (U+2068 … U+2069); at 1280 px the browser places the sentence’s glyphs a fraction of a pixel differently around the marks (9 pixels differ, the same words on the same line).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-blocked",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-failed",
+    "key": "",
+    "before": "the reminder line without marks around its length",
+    "after": "the same line, its length isolated",
+    "why": "The reminder line’s length (“30 min”) is now isolated (U+2068 … U+2069); at 1280 px the browser places the sentence’s glyphs a fraction of a pixel differently around the marks (9 pixels differ, the same words on the same line).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-failed",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-later",
+    "key": "",
+    "before": "the reminder line without marks around its length",
+    "after": "the same line, its length isolated",
+    "why": "The reminder line’s length (“30 min”) is now isolated (U+2068 … U+2069); at 1280 px the browser places the sentence’s glyphs a fraction of a pixel differently around the marks (9 pixels differ, the same words on the same line).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-later",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-on",
+    "key": "",
+    "before": "the reminder line without marks around its length",
+    "after": "the same line, its length isolated",
+    "why": "The reminder line’s length (“30 min”) is now isolated (U+2068 … U+2069); at 1280 px the browser places the sentence’s glyphs a fraction of a pixel differently around the marks (9 pixels differ, the same words on the same line).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-on",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet",
+    "key": "",
+    "before": "the reminder line without marks around its length",
+    "after": "the same line, its length isolated",
+    "why": "The reminder line’s length (“30 min”) is now isolated (U+2068 … U+2069); at 1280 px the browser places the sentence’s glyphs a fraction of a pixel differently around the marks (9 pixels differ, the same words on the same line).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-from",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-quiet-to",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-unavailable",
+    "key": "",
+    "before": "the reminder line without marks around its length",
+    "after": "the same line, its length isolated",
+    "why": "The reminder line’s length (“30 min”) is now isolated (U+2068 … U+2069); at 1280 px the browser places the sentence’s glyphs a fraction of a pixel differently around the marks (9 pixels differ, the same words on the same line).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "notify-settings-unavailable",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings",
+    "key": "client.settings.profile.spoken",
+    "before": "Profile: Sipho Ndlovu",
+    "after": "Profile: ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the profile row at the top of Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings-help",
+    "key": "client.settings.version",
+    "before": "Voltrix 1.0.0",
+    "after": "Voltrix ⁦1.0.0⁩",
+    "why": "The same English; the version number is an argument of the line now and comes isolated left to right (U+2066 … U+2069), so it reads 1.0.0 in a right-to-left language.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings-notifications",
+    "key": "",
+    "before": "the reminder line without marks around its length",
+    "after": "the same line, its length isolated",
+    "why": "The reminder line’s length (“30 min”) is now isolated (U+2068 … U+2069); at 1280 px the browser places the sentence’s glyphs a fraction of a pixel differently around the marks (9 pixels differ, the same words on the same line).",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "settings-notifications",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 30 min before",
+    "after": "A notification ⁨30 min⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.archived",
+    "key": "",
+    "before": "the archived trainer’s line cut short at 360 px",
+    "after": "the archived trainer’s line whole, on as many lines as it needs",
+    "why": "The archived trainer’s line (“Archived you for now…”) wraps to as many lines as it needs (subtitleLines 4): on the base it was cut short at 360 px (the step-1 sweep’s only failure). The row is 17 px taller at 360 px.",
+    "kind": "pixels"
+  },
+  {
+    "app": "client",
+    "screen": "settings.archived",
+    "key": "client.settings.profile.spoken",
+    "before": "Profile: Sipho Ndlovu",
+    "after": "Profile: ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the profile row at the top of Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.archived",
+    "key": "client.settings.trainers.archivedSpoken",
+    "before": "Thandi Mokoena, archived you for now",
+    "after": "⁨Thandi Mokoena⁩, archived you for now",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of an archived trainer’s row in Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.delete",
+    "key": "client.settings.profile.spoken",
+    "before": "Profile: Sipho Ndlovu",
+    "after": "Profile: ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the profile row at the top of Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.delete-photos-failed",
+    "key": "client.settings.profile.spoken",
+    "before": "Profile: Sipho Ndlovu",
+    "after": "Profile: ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the profile row at the top of Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.no-trainer",
+    "key": "client.settings.profile.spoken",
+    "before": "Profile: Kagiso Molefe",
+    "after": "Profile: ⁨Kagiso Molefe⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the profile row at the top of Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.owner",
+    "key": "client.settings.profile.spoken",
+    "before": "Profile: Sipho Ndlovu",
+    "after": "Profile: ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the profile row at the top of Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-blocked",
+    "key": "client.settings.blocked.unblockSpoken",
+    "before": "Unblock Musa Dube",
+    "after": "Unblock ⁨Musa Dube⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a blocked person’s Unblock button.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-unblock-failed",
+    "key": "client.settings.blocked.unblockSpoken",
+    "before": "Unblock Musa Dube",
+    "after": "Unblock ⁨Musa Dube⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a blocked person’s Unblock button.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-unblocked",
+    "key": "client.settings.blocked.unblocked",
+    "before": "Musa Dube unblocked",
+    "after": "⁨Musa Dube⁩ unblocked",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The toast after unblocking someone.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.privacy-unblocked-nameless",
+    "key": "client.settings.blocked.unblockSpoken",
+    "before": "Unblock Musa Dube",
+    "after": "Unblock ⁨Musa Dube⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a blocked person’s Unblock button.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.reminder-blocked",
+    "key": "client.settings.reminder.onWeb",
+    "before": "A notification 1 hour before",
+    "after": "A notification ⁨1 hour⁩ before",
+    "why": "The same English; how long before is a length the app writes (unitText), an argument of the sentence now, isolated (U+2068 … U+2069) as every text argument is.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.trainer",
+    "key": "client.settings.profile.spoken",
+    "before": "Profile: Thandi Mokoena",
+    "after": "Profile: ⁨Thandi Mokoena⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the profile row at the top of Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.trainers-failed",
+    "key": "client.settings.profile.spoken",
+    "before": "Profile: Sipho Ndlovu",
+    "after": "Profile: ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the profile row at the top of Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "settings.unseen",
+    "key": "client.settings.profile.spoken",
+    "before": "Profile: Sipho Ndlovu",
+    "after": "Profile: ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of the profile row at the top of Settings.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-likers",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Sipho Ndlovu",
+    "after": "Story from ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-likers-empty",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Sipho Ndlovu",
+    "after": "Story from ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-likers-failed",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Sipho Ndlovu",
+    "after": "Story from ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-report-story",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-story-block",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "social-story-delete",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Sipho Ndlovu",
+    "after": "Story from ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "stories",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Thandi Mokoena",
+    "after": "Story from ⁨Thandi Mokoena⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "stories-liked",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Lerato Dlamini",
+    "after": "Story from ⁨Lerato Dlamini⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "stories-likes-unknown",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Sipho Ndlovu",
+    "after": "Story from ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "stories-many-likes",
+    "key": "client.social.stories.likesSpoken",
+    "before": "your story, 1234 likes",
+    "after": "your story, 1 234 likes",
+    "why": "The count in the spoken label of the likes button on the person’s own story is a number argument now, written as the app writes every number ({count, number}: grouped, “1 234”, as the likes list and every other count in the app); it was the bare digits.",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "stories-many-likes",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Sipho Ndlovu",
+    "after": "Story from ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "stories-mine",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Sipho Ndlovu",
+    "after": "Story from ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "stories-one-like",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Sipho Ndlovu",
+    "after": "Story from ⁨Sipho Ndlovu⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
+    "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "stories-theirs",
+    "key": "client.social.stories.spoken",
+    "before": "Story from Lerato Dlamini",
+    "after": "Story from ⁨Lerato Dlamini⁩",
+    "why": "The same English; the name is an argument of the sentence now and comes isolated (U+2068 … U+2069), as every name in a sentence does, so a name in another script keeps its order. The spoken label of a story.",
     "kind": "assembled"
   }
 ]

@@ -136,7 +136,8 @@ export default [
     name: 'settings.reminder-blocked',
     ...notifications(),
     act: async (page) => {
-      await press(page, 'reminder-60', '1 hour');
+      // Picking a time saves it ("Saved", a toast) before the browser's answer: held on screen on both builds.
+      await pressToast(page, 'reminder-60', '1 hour');
       await expectShown(page, 'reminder-blocked', 'Notifications are blocked in this browser. Allow them for this site, then pick a time again.');
     },
   },

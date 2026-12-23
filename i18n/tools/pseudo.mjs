@@ -10,10 +10,10 @@
 // tags and ICU syntax are kept, and English plural rules apply.
 //
 // ar-XB: direction rtl. Each message starts with RLM; only its literal text parts are wrapped in RLO ... PDF, so they
-// read reversed; everything the formatters write (numbers, dates, times, relative times, the plural #) is wrapped in
-// LRI ... PDI; arguments are isolated by the renderer (DESIGN 1.7). Plurals get Arabic's six categories, each branch
-// the English one prefixed with its category ("[few] 3 clients"); in a message with a `max`, a one-letter marker
-// ("[f] 3 clients") and the branch cut so the literal text stays within max, as en-XA's.
+// read reversed; everything the formatters write (numbers, dates, times, a whole time range, relative times, the
+// plural #) is wrapped in LRI ... PDI; arguments are isolated by the renderer (DESIGN 1.7). Plurals get Arabic's six
+// categories, each branch the English one prefixed with its category ("[few] 3 clients"); in a message with a `max`, a
+// one-letter marker ("[f] 3 clients") and the branch cut so the literal text stays within max, as en-XA's.
 
 const MIN = [22, 18, 0];
 const have = process.versions.node.split('.').map(Number);
@@ -146,7 +146,7 @@ function arParts(parts, budget = null) {
   for (const p of parts) {
     if (typeof p === 'string') {
       if (p !== '') out.push(RLO + p + PDF);
-    } else if (p[0] === 1 || p[0] === 2 || p[0] === 3 || p[0] === 7) {
+    } else if (p[0] === 1 || p[0] === 2 || p[0] === 3 || p[0] === 7 || p[0] === 8) {
       out.push(LRI, p, PDI);
     } else if (p[0] === 4) {
       const inside = budget === null ? null : budget - restOf(p);

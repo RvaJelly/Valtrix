@@ -353,8 +353,8 @@
     "fit": "row"
   },
   "waiting.when": {
-    "text": "{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}} · {from, time, short}–{to, time, short}",
-    "note": "A time the client asked a trainer for, in the list “Waiting for …” on Home: its day (“Fri 9 Oct”; with the year when {year} is another, not this year), then the time it starts ({from}) and ends ({to}): “Fri 9 Oct · 10:00–11:00”.",
+    "text": "{year, select, this {{start, date, weekdayDayMonth}} other {{start, date, medium}}} · {from, timeRange, to}",
+    "note": "A time the client asked a trainer for, in the list “Waiting for …” on Home: its day (“Fri 9 Oct”; with the year when {year} is another, not this year), then the time from its start ({from}) to its end ({to}): “Fri 9 Oct · 10:00–11:00”. {from, timeRange, to} writes both times and what stands between them as the language does (“10:00–11:00”, “10:00 – 11:00 am”), so keep it whole and add no dash.",
     "args": { "year": {"code": ["this", "another"]} },
     "fit": "row"
   },
@@ -433,8 +433,8 @@
     "fit": "row"
   },
   "next.spoken": {
-    "text": "{soon, select, yes {Next session, {when, relative}, {from, time, short}–{to, time, short} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}} other {Next session, {day, select, today {today} tomorrow {tomorrow} other {{start, date, long}}}, {from, time, short}–{to, time, short} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}}}",
-    "note": "What screen readers say for the big card on Home with the next session. When it starts within two hours ({soon} is yes), {when} says how soon (“in 25 min”); otherwise the day, as the card shows it: {day} is today or tomorrow, else later, and the date of {start} is said (“Thursday 19 November”, with the year when it isn’t this year). {from} and {to} are the times it starts and ends (“07:00–08:00”). {name} is the trainer’s full name or business name ({person} is unknown when they have neither). {where} is online for a video call, place for a place ({place}, as the trainer typed it), none when neither is set.",
+    "text": "{soon, select, yes {Next session, {when, relative}, {from, timeRange, to} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}} other {Next session, {day, select, today {today} tomorrow {tomorrow} other {{start, date, long}}}, {from, timeRange, to} with {person, select, named {{name}} other {your trainer}}{where, select, online {, {@client.home.next.videoCall}} place {, {place}} other {}}}}",
+    "note": "What screen readers say for the big card on Home with the next session. When it starts within two hours ({soon} is yes), {when} says how soon (“in 25 min”); otherwise the day, as the card shows it: {day} is today or tomorrow, else later, and the date of {start} is said (“Thursday 19 November”, with the year when it isn’t this year). {from} and {to} are the times it starts and ends. {from, timeRange, to} writes both times and what stands between them as the language does (“10:00–11:00”, “10:00 – 11:00 am”), so keep it whole and add no dash. {name} is the trainer’s full name or business name ({person} is unknown when they have neither). {where} is online for a video call, place for a place ({place}, as the trainer typed it), none when neither is set.",
     "args": { "soon": {"code": ["yes", "no"]}, "day": {"code": ["today", "tomorrow", "later"]}, "person": {"code": ["named", "unknown"]}, "name": "name", "where": {"code": ["online", "place", "none"]} },
     "fit": "body"
   },

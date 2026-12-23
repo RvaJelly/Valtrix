@@ -7,7 +7,7 @@ import { isolate, isolateLtr, plainLtr } from './bidi.ts';
 export type Values = { readonly [name: string]: unknown };
 
 // What a message needs from the formatters; a full `Formatters` (F1b's createFormatters) is one.
-export type MessageFormatters = Pick<Formatters, 'number' | 'operand' | 'date' | 'time' | 'relative'>;
+export type MessageFormatters = Pick<Formatters, 'number' | 'operand' | 'date' | 'time' | 'timeRange' | 'relative'>;
 
 export type RenderEnv = {
   locale: string;
@@ -86,6 +86,13 @@ function scalar(p: Part, st: State): string {
       return isDateValue(v) ? st.env.formatters.date(v, p[2]) : '';
     case 3:
       return isDateValue(v) ? st.env.formatters.time(v) : '';
+    case 8: {
+      const end = st.values[p[2]];
+      const s = isDateValue(v) && isDateValue(end) ? st.env.formatters.timeRange(v, end) : '';
+      // Two times and a dash: a right-to-left line would lay "10:00–11:00" out with its start on the right, so there
+      // the range is one isolated unit, as a range passed as a text argument is (DESIGN 1.7).
+      return st.env.rtl && st.mode !== 'plain' ? isolate(s) : s;
+    }
     case 7:
       return isDateValue(v) ? st.env.formatters.relative(v, st.env.now(), relContext(st)) : '';
     default:

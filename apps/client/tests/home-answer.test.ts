@@ -12,7 +12,7 @@ import { en } from '@/i18n/generated/en';
 import { activate, t } from '@/i18n/runtime';
 import { KEPT } from '@/i18n/storage';
 import { yearOf } from '@/lib/book-times';
-import { dateText, longDate, sameYear, shortDate } from '@/lib/format';
+import { dateText, longDate, sameYear, shortDate, timeRange } from '@/lib/format';
 
 process.env.TZ = 'Africa/Johannesburg';
 
@@ -141,9 +141,18 @@ test('Home’s next session: the day and the times are arguments, and the Englis
     words(t('client.home.waiting.when', { year: 'this', start, from: start, to: end })),
     `${day} · 07:00–08:00`,
   );
-  // On a 12-hour clock each end is a time of its own.
+  // On a 12-hour clock too it reads as the session rows' timeRange() does: CLDR's interval, one "am" for both ends.
   english('h12');
-  assert.equal(words(t('client.home.waiting.when', { year: 'this', start, from: start, to: end })), `${day} · 7:00\u202fam–8:00\u202fam`);
+  assert.equal(timeRange(start, end), '7:00\u2009–\u20098:00\u202fam');
+  assert.equal(t('client.home.waiting.when', { year: 'this', start, from: start, to: end }), `${day} · ${timeRange(start, end)}`);
+  assert.equal(
+    words(t('client.home.next.spoken', { ...base, day: 'today' })),
+    `Next session, today, ${timeRange(start, end)} with Thandi Nkosi, Gym`,
+  );
+  assert.equal(
+    t('client.workouts.plan.request.title', { year: 'thisYear', day: start, from: start, to: end }),
+    `${shortDate(start)} · ${timeRange(start, end)}`,
+  );
   english();
 });
 

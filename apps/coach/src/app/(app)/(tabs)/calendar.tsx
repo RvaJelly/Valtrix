@@ -25,7 +25,7 @@ import { fmt, t } from '@/i18n';
 import { useChatEvents } from '@/lib/chat-live';
 import { plainError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
-import { time24, timeRange, weekdayShort } from '@/lib/format';
+import { sameYear, time24, timeRange, weekdayShort } from '@/lib/format';
 import { topUpRepeats } from '@/lib/repeats';
 import { loadRequests, type TimeRequest } from '@/lib/requests';
 import { useTabFresh } from '@/lib/screen-fresh';
@@ -190,7 +190,7 @@ export default function CalendarScreen() {
   // when it isn't this year's.
   const [first, last] = [days[0], days[6]];
   const oneMonth = first.getMonth() === last.getMonth();
-  const otherYear = last.getFullYear() !== today.getFullYear();
+  const otherYear = !sameYear(last, today);
   const weekLabel = t('coach.calendar.tab.week', {
     shape: oneMonth ? (otherYear ? 'monthYear' : 'month') : otherYear ? 'monthsYear' : 'months',
     firstDay: first.getDate(),

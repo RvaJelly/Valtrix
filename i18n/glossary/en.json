@@ -1,0 +1,2022 @@
+{
+  "terms": {
+    "trainer": {
+      "word": "trainer",
+      "forms": [
+        "trainers"
+      ],
+      "definition": "The person who trains others and uses Voltrix Coach. Always “trainer”, never “coach”, instructor or teacher; “Coach” is only part of the app name Voltrix Coach. “Your trainer” also stands in for a trainer whose name isn’t known, and the client’s own list is titled “Your trainers”.",
+      "shows": [
+        "client.home.trainers.title",
+        "shared.chat.person.yourTrainer",
+        "client.home.frame.title.trainers",
+        "coach.frame.title.allTrainers",
+        "server.push.title.trainer"
+      ],
+      "differs": [
+        "coach.start.plan.headline.back",
+        "client.settings.trainers.title"
+      ]
+    },
+    "personalTrainer": {
+      "word": "personal trainer",
+      "forms": [
+        "personal trainers"
+      ],
+      "definition": "A trainer who works with people one to one, as a profession. The full phrase stands on the welcome screens and in the stores; inside the apps the word is “trainer”.",
+      "shows": [
+        "client.start.welcome.kicker",
+        "client.start.signUp.intro",
+        "coach.start.welcome.kicker",
+        "store.listing.client.play.shortDescription"
+      ]
+    },
+    "client": {
+      "word": "client",
+      "forms": [
+        "clients"
+      ],
+      "definition": "A person who trains with a trainer and pays them. Not a customer of Voltrix, a patient or a member.",
+      "shows": [
+        "coach.clients.tab.title",
+        "coach.frame.title.client",
+        "shared.chat.person.client",
+        "server.push.title.client",
+        "coach.home.stats.activeClients"
+      ]
+    },
+    "voltrixMember": {
+      "word": "Voltrix member",
+      "definition": "Stands in for anyone on Voltrix, client or trainer, whose name isn’t known. Neutral about gender. The label under a story circle has room only for the short form “Member”.",
+      "shows": [
+        "shared.social.member",
+        "coach.settings.blocked.member",
+        "client.social.stories.header",
+        "shared.social.stories.noName"
+      ]
+    },
+    "trainersList": {
+      "word": "Trainers list",
+      "definition": "The list in Voltrix where people browse trainers and ask one to train them. A trainer can leave it with ghost mode, or be taken out of it by Voltrix.",
+      "shows": [
+        "coach.settings.visibility.ghost.subtitle",
+        "coach.clients.person.blockMeans",
+        "shared.notices.listingHidden.title"
+      ]
+    },
+    "takingNewClients": {
+      "word": "taking new clients",
+      "definition": "Whether a trainer has room for more people. “Not taking new clients” is said of a trainer who has switched it off; it is not a refusal of one person.",
+      "shows": [
+        "coach.settings.profile.newClients.taking",
+        "client.trainers.list.notTaking",
+        "client.trainers.page.notTaking"
+      ]
+    },
+    "specialty": {
+      "word": "specialty",
+      "forms": [
+        "specialties"
+      ],
+      "definition": "A kind of training a trainer is good at and puts on their profile (weight loss, boxing, mobility). Not a dish and not a medical field.",
+      "shows": [
+        "coach.settings.profile.specialties.title",
+        "client.trainers.list.searchPlaceholder",
+        "coach.home.account.profile.subtitle"
+      ],
+      "differs": [
+        "client.trainers.page.specialises"
+      ]
+    },
+    "yearsOfExperience": {
+      "word": "years of experience",
+      "definition": "How long someone has worked as a trainer, as in “5 years of experience”. Where there is little room only the years show (“5 years”).",
+      "shows": [
+        "coach.settings.profile.years.label",
+        "client.trainers.page.facts"
+      ],
+      "differs": [
+        "client.trainers.page.facts"
+      ]
+    },
+    "city": {
+      "word": "city",
+      "definition": "The place where a trainer trains, typed by the trainer on their profile and used to narrow the Trainers list. It can be a small town: choose the word an address form uses.",
+      "shows": [
+        "coach.settings.profile.city.label",
+        "client.trainers.list.searchPlaceholder"
+      ],
+      "differs": [
+        "client.trainers.list.townTitle",
+        "client.trainers.list.townSpoken",
+        "client.trainers.list.allTownsSpoken",
+        "client.trainers.list.allTowns",
+        "client.trainers.list.empty"
+      ]
+    },
+    "invite": {
+      "word": "invite",
+      "forms": [
+        "invites"
+      ],
+      "definition": "What a trainer sends so that a person can become their client in Voltrix. A noun; “invitation” is not used in English.",
+      "shows": [
+        "client.settings.trainers.none.message",
+        "coach.records.shortcut.invite",
+        "client.social.chats.empty.seeInvites",
+        "coach.home.needs.kind.invite",
+        "server.push.title.inviteToTrain"
+      ]
+    },
+    "inviteCode": {
+      "word": "invite code",
+      "definition": "The short code of letters and numbers in a trainer’s invite. The person types it in Voltrix to connect with that trainer. Not the code in a sign-in email.",
+      "shows": [
+        "client.home.inviteCode",
+        "client.trainers.code.label",
+        "client.start.welcome.invite.code",
+        "site.invite.codeLabel"
+      ]
+    },
+    "request": {
+      "word": "request",
+      "forms": [
+        "requests"
+      ],
+      "definition": "What a client or a future client sends and a trainer answers: for a time, or to train with them. Requests are approved, accepted, declined, withdrawn, or they expire.",
+      "shows": [
+        "coach.frame.title.requests",
+        "client.trainers.ask.send",
+        "client.booking.waiting.withdraw",
+        "server.push.title.requestToTrain"
+      ]
+    },
+    "trainWith": {
+      "word": "train with",
+      "forms": [
+        "training with"
+      ],
+      "definition": "To be the client of a trainer. “Asked to train with you” means the person wants to become your client, not to exercise next to you.",
+      "shows": [
+        "coach.home.requests.askedToTrainYou",
+        "coach.clients.person.wants",
+        "client.trainers.page.ask",
+        "server.push.invite.named",
+        "server.push.trainingRequest.named"
+      ]
+    },
+    "connected": {
+      "word": "connected",
+      "forms": [
+        "connect",
+        "connects"
+      ],
+      "definition": "A client and a trainer who are together in Voltrix: the trainer sees what the client logs, and they can chat and call. It starts when an invite or a request to train is accepted. Also said of a phone and the internet or Health Connect, which is another meaning.",
+      "shows": [
+        "client.home.connect.title",
+        "client.trainers.code.connected",
+        "client.home.answer.training",
+        "server.push.requestAccepted.named",
+        "errors.server.clientAlreadyConnected"
+      ],
+      "differs": [
+        "client.trainers.settings.goneMessage",
+        "client.trainers.invite.declineBody",
+        "client.health.consent.seen",
+        "coach.records.invite.declinedBody"
+      ]
+    },
+    "join": {
+      "word": "join",
+      "forms": [
+        "joins",
+        "joined",
+        "joining"
+      ],
+      "definition": "For a client: to accept a trainer’s invite and start being their client in Voltrix. “Join video call” is another meaning, to enter a call.",
+      "shows": [
+        "client.settings.trainers.code.title",
+        "coach.clients.appStatus.joined",
+        "coach.records.joined",
+        "client.trainers.settings.joinAgain"
+      ]
+    },
+    "leaveTrainer": {
+      "word": "leave",
+      "definition": "For a client: to stop being a trainer’s client in Voltrix, so that the trainer no longer sees what they log. “Leave without saving?” is another meaning, to go off a page.",
+      "shows": [
+        "client.trainers.settings.leave",
+        "client.trainers.settings.leaveConfirm",
+        "client.trainers.list.hasTrainer"
+      ]
+    },
+    "accept": {
+      "word": "accept",
+      "forms": [
+        "accepted",
+        "accepts"
+      ],
+      "definition": "To say yes to an invite, or to a person who asks to train with you. A time asked for is “approved”. Also to agree to the Terms.",
+      "shows": [
+        "client.trainers.invite.accept",
+        "coach.clients.person.accept",
+        "coach.home.requests.status.accepted",
+        "server.push.title.requestAccepted"
+      ]
+    },
+    "approve": {
+      "word": "approve",
+      "forms": [
+        "approved",
+        "approves"
+      ],
+      "definition": "For a trainer: to say yes to a time a client asked for, which books the session. Not used for invites or for people, who are “accepted”.",
+      "shows": [
+        "coach.home.request.approve",
+        "coach.home.requests.status.approved",
+        "client.home.answer.time",
+        "client.booking.waiting.approves",
+        "server.push.title.bookingApproved"
+      ],
+      "differs": [
+        "store.listing.client.play.fullDescription",
+        "store.listing.coach.play.fullDescription"
+      ]
+    },
+    "decline": {
+      "word": "decline",
+      "forms": [
+        "declined"
+      ],
+      "definition": "To say no to an invite, a request, a time or a call: polite and neutral, not “reject”. What a client reads about their own request is softer on purpose (“can’t take you on right now”, “can’t do Friday”); keep that softness.",
+      "shows": [
+        "client.trainers.invite.decline",
+        "coach.home.sheet.decline",
+        "coach.home.requests.status.declined",
+        "server.push.title.inviteDeclined",
+        "shared.chat.call.control.decline"
+      ],
+      "differs": [
+        "coach.records.invite.declined"
+      ]
+    },
+    "withdraw": {
+      "word": "withdraw",
+      "forms": [
+        "withdrawn",
+        "withdrew"
+      ],
+      "definition": "To take back a request you sent before it was answered. Nothing to do with money.",
+      "shows": [
+        "client.booking.waiting.withdraw",
+        "client.trainers.page.withdraw",
+        "coach.home.requests.status.withdrawn",
+        "errors.server.requestWithdrawn"
+      ]
+    },
+    "expired": {
+      "word": "expired",
+      "definition": "No longer works or counts because its time has passed: a request nobody answered before the time asked for, a code or a link in an email.",
+      "shows": [
+        "coach.home.requests.status.expired",
+        "client.workouts.plan.request.status",
+        "shared.account.code.expired",
+        "shared.account.links.expired.title"
+      ]
+    },
+    "activeClient": {
+      "word": "active clients",
+      "definition": "Clients a trainer trains now: neither paused nor archived. Not about how sporty they are.",
+      "shows": [
+        "coach.home.stats.activeClients",
+        "coach.programs.give.noClients.title",
+        "coach.calendar.form.client.noneActive"
+      ]
+    },
+    "markAsActive": {
+      "word": "mark as active",
+      "forms": [
+        "marked as active"
+      ],
+      "definition": "What a trainer does to end a client’s pause. The button, and every sentence that sends the trainer to it, use these words.",
+      "shows": [
+        "coach.records.more.active",
+        "coach.records.toast.active"
+      ],
+      "differs": [
+        "coach.records.booking.paused"
+      ]
+    },
+    "paused": {
+      "word": "paused",
+      "forms": [
+        "pause"
+      ],
+      "definition": "A client the trainer has put on hold for a while: off the active list, unable to book, with nothing deleted. Not used for videos or music.",
+      "shows": [
+        "coach.clients.status.paused",
+        "coach.records.more.pause",
+        "client.home.trainers.paused",
+        "client.booking.book.unavailableTitle"
+      ]
+    },
+    "archive": {
+      "word": "archive",
+      "forms": [
+        "archived"
+      ],
+      "definition": "To put a client you no longer train off your lists while keeping their sessions, money and history. Not deleting: an archived client can be restored.",
+      "shows": [
+        "coach.records.more.archive",
+        "coach.clients.status.archived",
+        "coach.records.archive.confirm",
+        "client.settings.trainers.archived"
+      ]
+    },
+    "restore": {
+      "word": "restore",
+      "definition": "To bring an archived client back to the client list. Not used for backups or for a paused client.",
+      "shows": [
+        "coach.clients.tab.restore",
+        "coach.records.restore",
+        "coach.clients.add.archived.title",
+        "errors.server.clientArchivedRestoreFirst"
+      ],
+      "differs": [
+        "client.trainers.settings.archived"
+      ]
+    },
+    "needsYou": {
+      "word": "Needs you",
+      "forms": [
+        "needs you",
+        "need you"
+      ],
+      "definition": "The list on the trainer’s Home of clients who wait for something from them: a check-in to answer, money owed, a pack running out. The store text quotes this title.",
+      "shows": [
+        "coach.frame.title.needsYou",
+        "coach.home.needs.seeAllSpoken",
+        "store.listing.coach.play.fullDescription"
+      ]
+    },
+    "updatesList": {
+      "word": "updates",
+      "definition": "The list on the trainer’s Home of what clients have done: booked, cancelled, filled in a form. News, not new versions of the app. Also the notification choice for such news.",
+      "shows": [
+        "coach.frame.title.updates",
+        "coach.home.news.empty.title",
+        "shared.notify.choice.updates.title"
+      ]
+    },
+    "session": {
+      "word": "session",
+      "forms": [
+        "sessions"
+      ],
+      "definition": "A time a trainer and a client train together, in person or by video call. The appointment itself: a workout is the list of exercises. Not a sign-in session.",
+      "shows": [
+        "coach.frame.title.session",
+        "coach.calendar.session.untitled",
+        "client.workouts.plan.view.sessions",
+        "client.home.next.label",
+        "server.push.title.newSession"
+      ]
+    },
+    "book": {
+      "word": "book",
+      "forms": [
+        "books"
+      ],
+      "definition": "To set a session at a time, by the trainer or by the client. A verb; never the book you read.",
+      "shows": [
+        "client.home.none.button",
+        "client.workouts.plan.book.button",
+        "coach.records.shortcut.book",
+        "coach.calendar.tab.book",
+        "client.booking.book.submit"
+      ]
+    },
+    "booking": {
+      "word": "booking",
+      "forms": [
+        "bookings"
+      ],
+      "definition": "A session that has been set, seen as the act of setting it. Used for the feature and its notifications; the thing in the calendar is a “session”.",
+      "shows": [
+        "shared.notify.channel.bookings",
+        "shared.notify.choice.bookings.title",
+        "server.push.title.newBooking",
+        "client.booking.book.unavailableTitle"
+      ]
+    },
+    "onlineBooking": {
+      "word": "online booking",
+      "definition": "The feature that lets clients book or ask for a trainer’s open times in the app. “Online” is about the booking: the session may well be in person.",
+      "shows": [
+        "coach.frame.title.booking",
+        "coach.settings.rows.booking.title",
+        "store.listing.client.play.fullDescription"
+      ]
+    },
+    "openTimes": {
+      "word": "open times",
+      "definition": "The times a client can still book with a trainer: inside the trainer’s hours and free in their calendar.",
+      "shows": [
+        "client.booking.book.timesFailed",
+        "client.booking.book.noTimesTitle",
+        "coach.settings.rows.booking.subtitle",
+        "coach.booking.preview.empty"
+      ]
+    },
+    "freeAndBookedTimes": {
+      "word": "free and booked times",
+      "definition": "When a trainer is free and when they are busy with someone, shown on their profile without names. “Free” here means available, not without cost.",
+      "shows": [
+        "coach.settings.visibility.week.title",
+        "coach.settings.visibility.week.on",
+        "legal.short.whatsChanged.point4"
+      ]
+    },
+    "workingHours": {
+      "word": "working hours",
+      "definition": "The hours a trainer trains people, day by day. To the trainer the app says “your hours”; both are the same thing.",
+      "shows": [
+        "client.trainers.week.noHours",
+        "client.trainers.week.emptyDay"
+      ]
+    },
+    "booked": {
+      "word": "booked",
+      "definition": "The status of a session that is set and still to come. Also, on a trainer’s week, a time that is taken.",
+      "shows": [
+        "coach.calendar.status.scheduled",
+        "client.booking.status.scheduled",
+        "client.trainers.week.booked",
+        "client.home.stats.booked"
+      ]
+    },
+    "done": {
+      "word": "done",
+      "definition": "The status of a session that took place, a workout that was trained or a set that was finished. One word for all three where the language allows; not “completed”. As a button (“Done”) it means “I have finished here”.",
+      "shows": [
+        "coach.calendar.status.completed",
+        "client.booking.status.completed",
+        "coach.records.stat.done",
+        "client.workouts.plan.card.done"
+      ],
+      "differs": [
+        "client.workouts.plan.past.emptyMessage"
+      ]
+    },
+    "noShow": {
+      "word": "no-show",
+      "forms": [
+        "no-shows"
+      ],
+      "definition": "The status of a session the client did not come to without cancelling, as the trainer sees it. Matter-of-fact, not an insult. The client reads “Missed” about the same session.",
+      "shows": [
+        "coach.calendar.status.noShow",
+        "coach.records.stat.noShows",
+        "coach.money.prices.noShows",
+        "coach.home.needs.kind.noShows"
+      ]
+    },
+    "missedSession": {
+      "word": "missed",
+      "definition": "What the client reads for a session they did not come to: gentler than the trainer’s “no-show”, on purpose. Also a call nobody answered and a check-in that was not sent.",
+      "shows": [
+        "client.booking.status.noShow",
+        "client.booking.sheet.status",
+        "coach.home.needs.kind.missedCheckIn",
+        "shared.notify.channel.missed"
+      ]
+    },
+    "cancelled": {
+      "word": "cancelled",
+      "forms": [
+        "cancel",
+        "cancellations"
+      ],
+      "definition": "Called off: a session that will not take place, or a call stopped before it was answered. The button “Cancel” in a dialog is another meaning, to go back without doing anything.",
+      "shows": [
+        "coach.calendar.status.cancelled",
+        "client.booking.status.cancelled",
+        "client.booking.sheet.cancel",
+        "server.push.title.sessionCancelled"
+      ]
+    },
+    "waiting": {
+      "word": "waiting",
+      "definition": "Not answered yet: a request for a time, an invite or a check-in.",
+      "shows": [
+        "client.workouts.plan.request.status",
+        "client.booking.waiting.title",
+        "coach.clients.appStatus.invited",
+        "coach.home.need.checkIn"
+      ]
+    },
+    "upcoming": {
+      "word": "upcoming",
+      "forms": [
+        "coming up"
+      ],
+      "definition": "Sessions that are still ahead. As a heading over the next few it is “Coming up”.",
+      "shows": [
+        "client.workouts.plan.when.upcoming",
+        "coach.calendar.client.show.upcoming",
+        "client.home.comingUp",
+        "coach.records.comingUp"
+      ]
+    },
+    "repeatBooking": {
+      "word": "repeat booking",
+      "forms": [
+        "repeat bookings",
+        "repeats every week"
+      ],
+      "definition": "Sessions booked for the same day and time every week, which Voltrix keeps adding ahead. One such series is “a repeat booking” to the trainer.",
+      "shows": [
+        "coach.calendar.session.stopAsk.title",
+        "errors.server.repeatBookingNoLonger",
+        "client.booking.row.repeats",
+        "format.app.zone.note"
+      ]
+    },
+    "weeklySessions": {
+      "word": "weekly sessions",
+      "definition": "What the client’s notifications call a repeat booking: their sessions at the same time every week.",
+      "shows": [
+        "server.push.title.weeklySessions",
+        "server.push.title.weeklySessionsMoved",
+        "server.push.series.moved.named"
+      ]
+    },
+    "clash": {
+      "word": "clash",
+      "forms": [
+        "clashes"
+      ],
+      "definition": "Two things in the trainer’s calendar at the same time. If the trainer books anyway, that time is “double-booked”.",
+      "shows": [
+        "coach.calendar.form.clash.skipped",
+        "coach.calendar.tab.asked.lineClash",
+        "coach.home.request.asks",
+        "coach.calendar.session.later"
+      ],
+      "differs": [
+        "coach.calendar.form.time.taken",
+        "coach.calendar.form.overlap"
+      ]
+    },
+    "blockTime": {
+      "word": "block time",
+      "forms": [
+        "blocked time"
+      ],
+      "definition": "To keep a time in the calendar for yourself, with no client, so that nobody can book it. Not the same as blocking a person.",
+      "shows": [
+        "coach.calendar.form.client.none",
+        "coach.calendar.form.client.noneActive",
+        "coach.calendar.form.client.spoken"
+      ]
+    },
+    "calendar": {
+      "word": "calendar",
+      "forms": [
+        "calendars"
+      ],
+      "definition": "The trainer’s days and weeks with their sessions; also the calendar app on a phone.",
+      "shows": [
+        "coach.frame.tab.calendar",
+        "coach.calendar.tab.title",
+        "coach.booking.modeNote.auto",
+        "shared.calendarLink.intro"
+      ]
+    },
+    "calendarLink": {
+      "word": "calendar link",
+      "definition": "A private web address that shows your Voltrix sessions in another calendar app and keeps them up to date there.",
+      "shows": [
+        "coach.frame.title.calendarLink",
+        "client.settings.rows.calendar.title",
+        "shared.calendarLink.get"
+      ]
+    },
+    "pack": {
+      "word": "pack",
+      "forms": [
+        "packs"
+      ],
+      "definition": "A number of sessions a client buys and pays for together; each session then uses one. In the food pages “the pack” is a product’s packaging, which is another word in most languages.",
+      "shows": [
+        "coach.money.client.packs",
+        "coach.money.sell.title",
+        "client.workouts.plan.pack.title",
+        "server.push.title.newPack",
+        "client.booking.sheet.onPack"
+      ]
+    },
+    "sessionPrice": {
+      "word": "session price",
+      "definition": "What one session costs a client.",
+      "shows": [
+        "coach.records.price.title",
+        "coach.home.start.setPrice",
+        "coach.calendar.session.priceSheet",
+        "coach.money.priceSheet.title"
+      ]
+    },
+    "usualPrice": {
+      "word": "usual price",
+      "definition": "The price a trainer asks for a session unless a client has their own price.",
+      "shows": [
+        "coach.money.prices.usual",
+        "coach.money.priceSheet.none",
+        "coach.calendar.form.price.usual"
+      ]
+    },
+    "ownPrice": {
+      "word": "own price",
+      "definition": "A price agreed with one client, used instead of the usual price. “Own” is the client’s.",
+      "shows": [
+        "coach.money.priceSheet.own",
+        "coach.money.prices.own",
+        "coach.records.price.line"
+      ]
+    },
+    "earnings": {
+      "word": "earnings",
+      "forms": [
+        "earned"
+      ],
+      "definition": "What a trainer has made from sessions that are done, paid or not. Money that has actually come in is “received”.",
+      "shows": [
+        "coach.frame.title.earnings",
+        "coach.money.earnings.earned",
+        "coach.home.stats.earned",
+        "store.listing.coach.play.shortDescription"
+      ]
+    },
+    "received": {
+      "word": "received",
+      "definition": "Money a trainer has marked as paid in a week or month, next to “Earned”.",
+      "shows": [
+        "coach.money.earnings.received",
+        "coach.money.earnings.footMoney"
+      ]
+    },
+    "owe": {
+      "word": "owes",
+      "forms": [
+        "owe",
+        "owed"
+      ],
+      "definition": "Money a client still has to pay the trainer for sessions or packs. Neutral, not a reproach about debt.",
+      "shows": [
+        "coach.records.owes",
+        "coach.money.client.owes",
+        "coach.frame.title.owed",
+        "coach.money.earnings.owedNow"
+      ]
+    },
+    "paidUp": {
+      "word": "paid up",
+      "definition": "A client who owes nothing.",
+      "shows": [
+        "coach.records.paidUp",
+        "coach.money.client.paidUp",
+        "coach.money.owed.empty.title"
+      ]
+    },
+    "paid": {
+      "word": "paid",
+      "definition": "Marked by the trainer as paid for: a session or a pack. Voltrix takes no payments from clients, it only keeps this record.",
+      "shows": [
+        "coach.money.pay.paidTitle",
+        "coach.calendar.session.payment.paid",
+        "coach.money.pack.paid"
+      ]
+    },
+    "notPaid": {
+      "word": "not paid",
+      "definition": "Not marked as paid yet. Written “not paid”, not “unpaid”.",
+      "shows": [
+        "coach.money.client.notPaid",
+        "coach.calendar.session.payment.notPaid",
+        "coach.money.pay.unpaid"
+      ],
+      "differs": [
+        "errors.server.sessionMarkedPaidMark"
+      ]
+    },
+    "markPaid": {
+      "word": "mark paid",
+      "definition": "The trainer’s button that records that a client has paid. It takes no money from anyone.",
+      "shows": [
+        "coach.money.markPaid.title",
+        "coach.records.markPaid",
+        "coach.calendar.session.payment.markPaid",
+        "coach.home.needRow.markPaid"
+      ]
+    },
+    "paidInCash": {
+      "word": "cash",
+      "definition": "A way a client paid: notes and coins. In a sentence, “Paid in cash”.",
+      "shows": [
+        "coach.money.method.cash",
+        "coach.calendar.session.payment.paidOn",
+        "coach.money.pay.paidLine"
+      ],
+      "differs": [
+        "coach.money.pay.paidLine",
+        "coach.money.pay.methodSpoken",
+        "coach.money.pay.toastPaid",
+        "coach.money.client.packLine"
+      ]
+    },
+    "paidByCard": {
+      "word": "card",
+      "definition": "A way a client paid: a bank card. In a sentence, “Paid by card”. In “no card needed” and “card payments” it is the trainer’s own bank card for the subscription.",
+      "shows": [
+        "coach.money.method.card",
+        "coach.calendar.session.payment.paidOn",
+        "coach.start.plan.today.text"
+      ],
+      "differs": [
+        "coach.money.pay.paidLine",
+        "coach.money.pay.methodSpoken",
+        "coach.money.pay.toastPaid",
+        "coach.money.client.packLine"
+      ]
+    },
+    "bankTransfer": {
+      "word": "bank transfer",
+      "definition": "A way a client paid: money sent from their bank to the trainer’s. “Bank transfer” everywhere instead of the South African “EFT”; in a sentence, “Paid by bank transfer”.",
+      "shows": [
+        "coach.money.method.eft",
+        "coach.calendar.session.payment.paidOn"
+      ],
+      "differs": [
+        "coach.money.method.eft",
+        "coach.calendar.session.payment.paidOn",
+        "coach.money.pay.paidLine",
+        "coach.money.pay.methodSpoken",
+        "coach.money.pay.toastPaid",
+        "coach.money.client.packLine"
+      ]
+    },
+    "subscription": {
+      "word": "subscription",
+      "forms": [
+        "subscribe"
+      ],
+      "definition": "What a trainer pays Voltrix to use Voltrix Coach. Kept apart from “plan”, which is a client’s training; translate “Voltrix Coach plan” with this word too.",
+      "shows": [
+        "coach.settings.subscription.title",
+        "coach.start.plan.brief",
+        "shared.notices.trialEnded.body",
+        "errors.server.freeTrialEndedSubscribe"
+      ],
+      "differs": [
+        "coach.settings.subscription.spokenNone",
+        "coach.settings.plan.none",
+        "errors.server.planEndedSubscribeAgain",
+        "errors.server.voltrixCoachPlanIsnt"
+      ]
+    },
+    "freeTrial": {
+      "word": "free trial",
+      "definition": "The days a new trainer can use Voltrix Coach without paying. App-store versions say “free days” for the same time.",
+      "shows": [
+        "coach.start.welcome.startTrial",
+        "coach.start.plan.card.trial",
+        "shared.notices.trialEnded.title",
+        "legal.short.subscription.trialStart"
+      ]
+    },
+    "freeDays": {
+      "word": "free days",
+      "forms": [
+        "free day"
+      ],
+      "definition": "What the app-store versions call the free trial: these versions may not talk about buying a subscription, so do not translate it as “free trial”.",
+      "shows": [
+        "coach.start.plan.freeDaysLeft",
+        "shared.notices.trialEnded.titleStore",
+        "coach.home.account.trial.title",
+        "errors.app.store.noMoreFreeDays"
+      ]
+    },
+    "freeAccess": {
+      "word": "free access",
+      "definition": "The use of Voltrix Coach without paying that Voltrix gives a trainer as a favour. Not the free trial.",
+      "shows": [
+        "coach.settings.plan.free",
+        "shared.notices.freeAccess.carriesOn.title",
+        "shared.notices.freeAccess.ended.title"
+      ]
+    },
+    "earlyAccess": {
+      "word": "early access",
+      "definition": "The first period of Voltrix Coach, before card payments open, when it is free. Shown in app-store versions.",
+      "shows": [
+        "coach.settings.subscription.earlyAccess",
+        "coach.start.plan.pill.earlyAccess",
+        "coach.start.plan.earlyAccess"
+      ]
+    },
+    "plan": {
+      "word": "plan",
+      "forms": [
+        "plans"
+      ],
+      "definition": "Everything a trainer has set for one client to train, by day and week: programs and single workouts. The client’s tab carries this name. Not the trainer’s subscription; a nutrition plan is always named in full.",
+      "shows": [
+        "client.home.tab.plan",
+        "coach.records.tab.plan",
+        "coach.records.plan.addToPlan",
+        "server.push.title.yourPlan"
+      ]
+    },
+    "program": {
+      "word": "program",
+      "forms": [
+        "programs"
+      ],
+      "definition": "Several weeks of workouts on set days, made once by a trainer and given to clients. A training program, not software.",
+      "shows": [
+        "coach.frame.tab.programs",
+        "coach.frame.title.program",
+        "client.workouts.program.unnamed",
+        "coach.programs.tab.addSheet.program"
+      ]
+    },
+    "workout": {
+      "word": "workout",
+      "forms": [
+        "workouts"
+      ],
+      "definition": "A list of exercises with their sets and reps, trained in one go; also one time a client trained it. A “session” is the appointment with the trainer.",
+      "shows": [
+        "coach.frame.title.workout",
+        "client.home.frame.title.workout",
+        "client.workouts.plan.view.workouts",
+        "coach.programs.tab.segment.workouts"
+      ]
+    },
+    "voltrixTemplate": {
+      "word": "template",
+      "forms": [
+        "templates"
+      ],
+      "definition": "A ready-made program or workout that Voltrix offers and trainers copy and change. Only these are templates: what a trainer saves is one of “your programs” or “your workouts”.",
+      "shows": [
+        "coach.frame.title.template",
+        "coach.programs.tab.segment.templates",
+        "coach.programs.tab.noPrograms.browse",
+        "store.listing.coach.play.fullDescription"
+      ],
+      "differs": [
+        "coach.records.plan.saveTemplate"
+      ]
+    },
+    "exercise": {
+      "word": "exercise",
+      "forms": [
+        "exercises"
+      ],
+      "definition": "One movement in a workout, such as a squat or a plank. In health texts also exercise in general, being active.",
+      "shows": [
+        "coach.programs.workout.exercises",
+        "coach.programs.workout.addExercise",
+        "client.workouts.workout.count",
+        "coach.exercises.form.newTitle"
+      ]
+    },
+    "exerciseLibrary": {
+      "word": "exercise library",
+      "definition": "The trainer’s collection of exercises: those built into Voltrix and their own. On Home a shortcut says only “Library”.",
+      "shows": [
+        "coach.frame.title.exercises",
+        "coach.programs.tab.library.title",
+        "coach.exercises.library.title"
+      ]
+    },
+    "muscleGroup": {
+      "word": "muscle group",
+      "definition": "The part of the body an exercise trains: chest, back, shoulders, arms, legs, glutes, core, full body or cardio. In that list “Back” is the part of the body, never the button that goes back.",
+      "shows": [
+        "coach.exercises.form.muscle",
+        "coach.exercises.form.muscleMissing"
+      ]
+    },
+    "glutes": {
+      "word": "glutes",
+      "forms": [
+        "glute"
+      ],
+      "definition": "The muscles of the buttocks, in the everyday word people use in a gym. Neither vulgar nor a doctor’s term.",
+      "shows": [
+        "coach.programs.muscle.glutes",
+        "client.workouts.muscle.glutes",
+        "content.templates.glutesAndLegs.name",
+        "content.exercises.gluteBridge"
+      ]
+    },
+    "core": {
+      "word": "core",
+      "definition": "The muscles of the belly, sides and lower back that hold the body steady. Not “centre” or “main part”.",
+      "shows": [
+        "coach.programs.muscle.core",
+        "client.workouts.muscle.core",
+        "content.templates.coreAndConditioning.name"
+      ]
+    },
+    "fullBody": {
+      "word": "full body",
+      "forms": [
+        "full-body"
+      ],
+      "definition": "Training that works the whole body in one workout.",
+      "shows": [
+        "coach.programs.muscle.fullBody",
+        "client.workouts.muscle.fullBody",
+        "content.templates.fullBodyExpress.name"
+      ]
+    },
+    "cardio": {
+      "word": "cardio",
+      "definition": "Training for the heart and lungs, such as running, cycling or rowing.",
+      "shows": [
+        "coach.programs.muscle.cardio",
+        "client.workouts.muscle.cardio",
+        "content.specialties.cardioAndEndurance",
+        "content.templates.leanAndFit.workout.easyCardio"
+      ]
+    },
+    "bodyweight": {
+      "word": "bodyweight",
+      "definition": "In the equipment list: no equipment, you lift your own body. One word; “body weight” in two words is what the scale says.",
+      "shows": [
+        "coach.programs.equipment.none",
+        "client.workouts.equipment.none"
+      ]
+    },
+    "barbell": {
+      "word": "barbell",
+      "definition": "The long bar with weights at both ends, held in two hands. The same word as equipment and in the names of exercises.",
+      "shows": [
+        "coach.programs.equipment.barbell",
+        "client.workouts.equipment.barbell",
+        "content.exercises.barbellBenchPress"
+      ]
+    },
+    "dumbbell": {
+      "word": "dumbbell",
+      "forms": [
+        "dumbbells"
+      ],
+      "definition": "The short weight held in one hand. The same word as equipment and in the names of exercises.",
+      "shows": [
+        "coach.programs.equipment.dumbbell",
+        "client.workouts.equipment.dumbbell",
+        "content.exercises.dumbbellFly",
+        "content.templates.homeStrength.summary"
+      ]
+    },
+    "kettlebell": {
+      "word": "kettlebell",
+      "definition": "The round weight with a handle on top. The same word as equipment and in the names of exercises.",
+      "shows": [
+        "coach.programs.equipment.kettlebell",
+        "client.workouts.equipment.kettlebell",
+        "content.exercises.kettlebellSwing"
+      ]
+    },
+    "cable": {
+      "word": "cable",
+      "definition": "The gym machine whose weight you pull on a cable. Not an electric cable. The same word as equipment and in the names of exercises.",
+      "shows": [
+        "coach.programs.equipment.cable",
+        "client.workouts.equipment.cable",
+        "content.exercises.cableCrossover"
+      ]
+    },
+    "resistanceBand": {
+      "word": "band",
+      "definition": "The stretchy resistance band used for exercises. Not a music band or a wristband.",
+      "shows": [
+        "coach.programs.equipment.band",
+        "client.workouts.equipment.band",
+        "content.templates.strengthBase.note.pullUp"
+      ]
+    },
+    "squat": {
+      "word": "squat",
+      "definition": "The exercise of bending the knees and hips to sit down and stand up again. Use the word heard in gyms; the same one in every exercise name that has it.",
+      "shows": [
+        "content.exercises.backSquat",
+        "content.exercises.gobletSquat",
+        "content.exercises.bulgarianSplitSquat",
+        "content.templates.strengthBase.summary"
+      ]
+    },
+    "deadlift": {
+      "word": "deadlift",
+      "definition": "The exercise of lifting a weight from the floor until you stand straight. Many languages keep the English word: use what is heard in gyms.",
+      "shows": [
+        "content.exercises.deadlift",
+        "content.exercises.romanianDeadlift",
+        "content.templates.strengthBase.summary",
+        "content.templates.pull.summary"
+      ]
+    },
+    "set": {
+      "word": "sets",
+      "forms": [
+        "set of"
+      ],
+      "definition": "A number of reps done without a pause; “3 sets of 10 reps”. In booking hours “a set of hours” is another meaning, and “set” is often a verb (“Set price”).",
+      "shows": [
+        "coach.programs.workout.details.sets",
+        "client.workouts.log.sets",
+        "client.workouts.workout.logSets",
+        "coach.programs.template.stat.sets"
+      ]
+    },
+    "rep": {
+      "word": "reps",
+      "forms": [
+        "rep"
+      ],
+      "definition": "One time through an exercise’s movement: “10 reps”. Short for repetitions; use the short everyday gym word. Nothing to do with repeat bookings.",
+      "shows": [
+        "coach.programs.workout.details.reps",
+        "client.workouts.card.column.reps",
+        "client.workouts.log.setReps"
+      ]
+    },
+    "rest": {
+      "word": "rest",
+      "definition": "The pause between two sets.",
+      "shows": [
+        "client.workouts.rest.label",
+        "coach.programs.workout.details.rest",
+        "client.workouts.rest.over",
+        "shared.notify.rest.title"
+      ]
+    },
+    "restDay": {
+      "word": "rest day",
+      "definition": "A day with no workout planned, to recover. “Rest week” is the same for a whole week.",
+      "shows": [
+        "client.workouts.plan.restDay.title",
+        "client.home.today.rest.title"
+      ]
+    },
+    "weight": {
+      "word": "weight",
+      "forms": [
+        "weights"
+      ],
+      "definition": "How heavy something is: what is lifted in an exercise, or what a person weighs.",
+      "shows": [
+        "client.workouts.card.weight",
+        "coach.programs.workout.details.weight",
+        "client.progress.weight.log",
+        "format.app.page.weights"
+      ]
+    },
+    "demoVideo": {
+      "word": "demo video",
+      "forms": [
+        "demo",
+        "demos"
+      ],
+      "definition": "A short video that shows how to do one exercise. The video of a whole workout is a “workout video”.",
+      "shows": [
+        "coach.exercises.form.video",
+        "client.workouts.video.label",
+        "coach.programs.workout.demos"
+      ]
+    },
+    "workoutVideo": {
+      "word": "workout video",
+      "forms": [
+        "workout videos"
+      ],
+      "definition": "A video to follow through a whole workout. The video of one exercise is a “demo video”.",
+      "shows": [
+        "coach.programs.workout.workoutVideo",
+        "client.workouts.video.label",
+        "shared.social.video.player"
+      ]
+    },
+    "tickOff": {
+      "word": "tick off",
+      "forms": [
+        "tick",
+        "ticks",
+        "ticked"
+      ],
+      "definition": "To mark a set or a workout as done by putting a tick next to it. Also to tick a box on the Terms.",
+      "shows": [
+        "client.workouts.workout.tickOff",
+        "client.workouts.live.saved.ticked",
+        "client.workouts.live.tickAll",
+        "errors.server.tickOffLeastSet"
+      ]
+    },
+    "log": {
+      "word": "log",
+      "forms": [
+        "logged",
+        "logging",
+        "logs"
+      ],
+      "definition": "To write down what you did, ate or measured in Voltrix. Not to log in, which is “sign in”.",
+      "shows": [
+        "client.workouts.workout.logSets",
+        "client.progress.weight.log",
+        "client.progress.habits.nothingLogged",
+        "coach.records.stat.noWorkout"
+      ]
+    },
+    "workoutHistory": {
+      "word": "workout history",
+      "forms": [
+        "history"
+      ],
+      "definition": "The list of workouts a client has trained and saved. The same name for the client’s own list and for the trainer’s view of it.",
+      "shows": [
+        "client.workouts.plan.history",
+        "client.home.frame.title.history",
+        "client.workouts.log.missing.message"
+      ],
+      "differs": [
+        "coach.records.log.title"
+      ]
+    },
+    "personalBest": {
+      "word": "personal bests",
+      "forms": [
+        "new best",
+        "new bests"
+      ],
+      "definition": "The most a client has ever done in an exercise: the heaviest weight, the most reps or the best one-rep max. “New best” is a personal best just reached.",
+      "shows": [
+        "client.workouts.history.view.bests",
+        "coach.records.log.personalBests",
+        "client.workouts.card.newBest",
+        "coach.records.log.newBests"
+      ]
+    },
+    "oneRepMax": {
+      "word": "one-rep max",
+      "definition": "The heaviest weight a person could lift once, worked out from their sets. Use the name lifters use for it, which may be 1RM.",
+      "shows": [
+        "client.workouts.history.best.e1rm",
+        "coach.records.log.best.e1rm",
+        "client.workouts.history.e1rmNote"
+      ]
+    },
+    "finalWeek": {
+      "word": "final week",
+      "definition": "The week in which a program ends, after all the others. Never “last week”, which can also mean the week before this one.",
+      "shows": [
+        "client.workouts.plan.program.line",
+        "client.workouts.plan.program.spoken",
+        "coach.records.plan.programLine"
+      ],
+      "differs": [
+        "client.workouts.plan.program.line",
+        "client.workouts.plan.program.spoken",
+        "coach.records.plan.programLine"
+      ]
+    },
+    "templateFoundations": {
+      "word": "Foundations",
+      "definition": "The name of a Voltrix template for beginners: the basics that everything else is built on. A name in words, so it is translated. Its workouts repeat it (“Foundations A”): write it the same way in each.",
+      "shows": [
+        "content.templates.foundations.name",
+        "content.templates.foundations.workout.a",
+        "content.templates.foundations.workout.b",
+        "content.templates.foundations.workout.c"
+      ]
+    },
+    "templateStrengthBase": {
+      "word": "Strength Base",
+      "definition": "The name of a Voltrix template that builds basic strength. Translated. Its workouts repeat it (“Strength Base A, heavy”): write it the same way in each.",
+      "shows": [
+        "content.templates.strengthBase.name",
+        "content.templates.strengthBase.workout.a",
+        "content.templates.strengthBase.workout.b",
+        "content.templates.strengthBase.workout.c",
+        "content.templates.strengthBase.workout.aHeavy",
+        "content.templates.strengthBase.workout.bHeavy",
+        "content.templates.strengthBase.workout.cHeavy",
+        "coach.programs.newProgram.namePlaceholder"
+      ]
+    },
+    "templateGlutesAndLegs": {
+      "word": "Glutes and Legs",
+      "definition": "The name of a Voltrix template for the lower body. Translated, with the words chosen for “Glutes” and “Legs” in the muscle groups. Its workouts repeat it: write it the same way in each.",
+      "shows": [
+        "content.templates.glutesAndLegs.name",
+        "content.templates.glutesAndLegs.workout.legs",
+        "content.templates.glutesAndLegs.workout.upper"
+      ]
+    },
+    "progress": {
+      "word": "progress",
+      "definition": "How a client’s body and training change over time: weight, measurements, photos, personal bests and check-ins.",
+      "shows": [
+        "client.home.frame.title.progress",
+        "coach.records.tab.progress",
+        "coach.records.progress.title",
+        "client.start.welcome.progress.title"
+      ]
+    },
+    "checkIn": {
+      "word": "check-in",
+      "forms": [
+        "check-ins",
+        "check in",
+        "checked in"
+      ],
+      "definition": "A few questions a client answers once a week about how the week went, which the trainer replies to. Not arriving at a gym, a hotel or an airport.",
+      "shows": [
+        "client.home.frame.title.checkIn",
+        "client.progress.checkIn.start",
+        "coach.records.checkIns.title",
+        "server.push.title.weeklyCheckIn",
+        "coach.home.needs.kind.checkIn"
+      ]
+    },
+    "reply": {
+      "word": "reply",
+      "forms": [
+        "replies",
+        "replied"
+      ],
+      "definition": "What the trainer writes back to a client’s check-in.",
+      "shows": [
+        "coach.records.checkIn.yourReply",
+        "coach.records.checkIn.send",
+        "server.push.title.checkInReply",
+        "client.home.today.reply.title"
+      ]
+    },
+    "wins": {
+      "word": "wins",
+      "definition": "In a check-in: what went well this week. Small successes, not victories in a contest.",
+      "shows": [
+        "client.progress.checkIn.wins",
+        "coach.records.checkIn.wins",
+        "client.progress.checkIn.pastWins"
+      ]
+    },
+    "struggles": {
+      "word": "struggles",
+      "definition": "In a check-in: what was hard this week. The opposite of “wins”, said kindly.",
+      "shows": [
+        "client.progress.checkIn.struggles",
+        "coach.records.checkIn.struggles",
+        "client.progress.checkIn.pastStruggles"
+      ]
+    },
+    "habit": {
+      "word": "habits",
+      "forms": [
+        "habit"
+      ],
+      "definition": "Things a client does every day and logs in Voltrix: drinking water, steps and sleep.",
+      "shows": [
+        "client.home.frame.title.habits",
+        "coach.records.habits.title",
+        "client.home.today.shortcut.habits"
+      ]
+    },
+    "steps": {
+      "word": "steps",
+      "forms": [
+        "step"
+      ],
+      "definition": "The habit of walking: how many steps in a day. Not the steps of a form.",
+      "shows": [
+        "client.progress.habits.steps",
+        "coach.records.habits.steps",
+        "client.home.today.steps.title"
+      ]
+    },
+    "sleep": {
+      "word": "sleep",
+      "definition": "The habit of sleeping, counted in hours; also a question in the check-in.",
+      "shows": [
+        "client.progress.habits.sleep",
+        "coach.records.habits.sleep",
+        "client.home.today.sleep.title",
+        "client.progress.checkIn.sleep.label"
+      ]
+    },
+    "target": {
+      "word": "target",
+      "forms": [
+        "targets"
+      ],
+      "definition": "A number to reach each day: steps, water, sleep, calories, protein. What a client wants to achieve in the end is a “goal”.",
+      "shows": [
+        "client.progress.habits.targets",
+        "coach.records.habits.onTarget",
+        "shared.food.day.target"
+      ]
+    },
+    "goal": {
+      "word": "goal",
+      "forms": [
+        "goals"
+      ],
+      "definition": "What a client wants to achieve by training, in words, such as to lose weight by summer. A number for each day is a “target”.",
+      "shows": [
+        "coach.clients.form.goal",
+        "coach.clients.tab.noGoal",
+        "client.trainers.ask.notePlaceholder"
+      ]
+    },
+    "bodyWeight": {
+      "word": "body weight",
+      "definition": "What a person weighs, as the scale says. Not the equipment choice “Bodyweight”.",
+      "shows": [
+        "client.progress.weight.title",
+        "coach.records.progress.bodyWeight"
+      ]
+    },
+    "measurements": {
+      "word": "measurements",
+      "forms": [
+        "measurement"
+      ],
+      "definition": "The size around parts of the body, with a tape: waist, hips, chest, arm and thigh.",
+      "shows": [
+        "client.progress.measure.title",
+        "coach.records.progress.measurements",
+        "format.app.page.lengths"
+      ]
+    },
+    "progressPhoto": {
+      "word": "progress photos",
+      "forms": [
+        "progress photo"
+      ],
+      "definition": "Photos a client takes of their own body from the front, side and back to see it change. Private: only the client and their trainers see them.",
+      "shows": [
+        "client.home.frame.title.photos",
+        "client.progress.photos.addFirst",
+        "coach.settings.delete.ask.message"
+      ]
+    },
+    "healthForm": {
+      "word": "health form",
+      "forms": [
+        "health forms"
+      ],
+      "definition": "Questions about health a client answers and signs once, so that the trainer can plan safely. Not a medical certificate.",
+      "shows": [
+        "coach.frame.title.healthForm",
+        "client.home.frame.title.healthForm",
+        "client.settings.rows.health.title",
+        "server.push.title.healthForm"
+      ]
+    },
+    "doctorsOk": {
+      "word": "doctor’s OK",
+      "definition": "The day on which a client’s doctor said that training is fine for them, noted by the trainer. Informal; not a medical document.",
+      "shows": [
+        "coach.records.doctorOk.title",
+        "coach.records.health.doctorOk",
+        "coach.records.healthForm.signedAgain"
+      ]
+    },
+    "food": {
+      "word": "food",
+      "forms": [
+        "foods"
+      ],
+      "definition": "What a client eats and logs, and the name of the client’s tab for it. “Nutrition” is kept for the nutrition plan and for a trainer’s specialty.",
+      "shows": [
+        "client.home.tab.nutrition",
+        "client.food.custom.food",
+        "client.food.diary.addFood",
+        "client.food.search.title"
+      ],
+      "differs": [
+        "client.home.tab.nutrition"
+      ]
+    },
+    "foodDiary": {
+      "word": "food diary",
+      "forms": [
+        "diary"
+      ],
+      "definition": "The client’s list of what they ate each day.",
+      "shows": [
+        "coach.nutrition.diary.title",
+        "client.food.diary.loadFailed",
+        "shared.food.sheet.remove",
+        "client.trainers.settings.sees"
+      ]
+    },
+    "nutritionPlan": {
+      "word": "nutrition plan",
+      "definition": "What a trainer sets for a client to eat: daily calories, protein, carbs and fat, with meals and notes. Always named in full, apart from the training “plan”.",
+      "shows": [
+        "coach.nutrition.plan.title",
+        "coach.nutrition.plan.set",
+        "store.listing.client.play.fullDescription"
+      ]
+    },
+    "calories": {
+      "word": "calories",
+      "definition": "The energy in food as people speak of it, counted in kcal. The unit itself is written as the language writes kcal.",
+      "shows": [
+        "coach.nutrition.plan.dailyCalories",
+        "client.food.add.customDetail",
+        "client.food.custom.noEnergy"
+      ]
+    },
+    "protein": {
+      "word": "protein",
+      "definition": "One of the three nutrients Voltrix counts, as named on food labels.",
+      "shows": [
+        "shared.food.macro.protein",
+        "coach.nutrition.plan.macroField",
+        "client.food.custom.macro"
+      ]
+    },
+    "carbs": {
+      "word": "carbs",
+      "definition": "Carbohydrates, one of the three nutrients Voltrix counts. The short everyday word where there is one: there is little room.",
+      "shows": [
+        "shared.food.macro.carbs",
+        "coach.nutrition.plan.macroField",
+        "client.food.custom.macro"
+      ]
+    },
+    "fat": {
+      "word": "fat",
+      "definition": "One of the three nutrients Voltrix counts, as named on food labels. In “fat-loss circuits” it is body fat. Never said of a person.",
+      "shows": [
+        "shared.food.macro.fat",
+        "coach.nutrition.plan.macroField",
+        "client.food.custom.macro"
+      ]
+    },
+    "meal": {
+      "word": "meal",
+      "forms": [
+        "meals"
+      ],
+      "definition": "A time of eating: breakfast, lunch, dinner, snacks, or one a trainer names in a nutrition plan.",
+      "shows": [
+        "coach.nutrition.plan.meals",
+        "shared.food.mealDefault",
+        "coach.nutrition.plan.addMeal"
+      ]
+    },
+    "serving": {
+      "word": "serving",
+      "forms": [
+        "servings"
+      ],
+      "definition": "The amount of a food eaten at one time, as given on its label. A portion.",
+      "shows": [
+        "shared.food.servings",
+        "client.food.custom.serving",
+        "shared.food.sheet.unitName"
+      ]
+    },
+    "barcode": {
+      "word": "barcode",
+      "forms": [
+        "barcodes"
+      ],
+      "definition": "The printed lines and number on a product that the camera scans to find the food.",
+      "shows": [
+        "shared.food.scan.title",
+        "client.food.search.scan",
+        "coach.nutrition.check.scan"
+      ]
+    },
+    "chat": {
+      "word": "chats",
+      "forms": [
+        "chat"
+      ],
+      "definition": "The messages between two people, and the tab that lists them. The tab is “Chats” in both apps.",
+      "shows": [
+        "client.home.tab.chats",
+        "client.social.chats.title",
+        "shared.chat.list.search",
+        "coach.frame.tab.chat"
+      ],
+      "differs": [
+        "coach.frame.tab.chat"
+      ]
+    },
+    "message": {
+      "word": "message",
+      "forms": [
+        "messages"
+      ],
+      "definition": "Something written and sent in a chat; also a note from Voltrix about someone’s account. As a button (“Message”) it is a verb: write to this person.",
+      "shows": [
+        "coach.records.shortcut.message",
+        "shared.notify.channel.messages",
+        "coach.frame.title.messages",
+        "shared.chat.chat.message"
+      ]
+    },
+    "videoCall": {
+      "word": "video call",
+      "forms": [
+        "video calls"
+      ],
+      "definition": "A call in Voltrix with picture and sound. A session held by video call is “online”.",
+      "shows": [
+        "coach.calendar.session.videoCall",
+        "client.home.next.videoCall",
+        "shared.chat.chat.videoCall",
+        "coach.home.join.button"
+      ]
+    },
+    "voiceCall": {
+      "word": "voice call",
+      "definition": "A call in Voltrix with sound only, over the internet.",
+      "shows": [
+        "shared.chat.chat.voiceCall",
+        "shared.chat.line.call",
+        "server.push.call.incomingVoice"
+      ]
+    },
+    "notification": {
+      "word": "notification",
+      "forms": [
+        "notifications"
+      ],
+      "definition": "What the phone shows or sounds when something happens in the app, even when it is closed. Use the word phones themselves use.",
+      "shows": [
+        "shared.notify.label.notifications",
+        "shared.notify.turnOn",
+        "coach.settings.reminder.on"
+      ]
+    },
+    "reminder": {
+      "word": "reminder",
+      "forms": [
+        "reminders"
+      ],
+      "definition": "A notification the person asks for, some time before each session.",
+      "shows": [
+        "shared.notify.channel.reminders",
+        "shared.notify.reminder.title",
+        "shared.notify.row.remindersOff"
+      ]
+    },
+    "quietHours": {
+      "word": "quiet hours",
+      "definition": "The hours, usually at night, in which notifications arrive without a sound.",
+      "shows": [
+        "shared.notify.quiet.title",
+        "shared.notify.channel.quiet",
+        "errors.server.quietHoursNeedStart"
+      ]
+    },
+    "reel": {
+      "word": "reel",
+      "forms": [
+        "reels"
+      ],
+      "definition": "A short video that a trainer or client shares with everyone on Voltrix. A word, not a name: use what social apps say in the language, which is often “Reels” itself.",
+      "shows": [
+        "coach.frame.tab.reels",
+        "client.home.tab.reels",
+        "coach.social.reels.post",
+        "shared.social.card.badge"
+      ]
+    },
+    "story": {
+      "word": "story",
+      "forms": [
+        "stories"
+      ],
+      "definition": "A photo or video that shows on Home for everyone on Voltrix for a day and then disappears. A word, not a name: use what social apps say in the language.",
+      "shows": [
+        "shared.social.stories.yours",
+        "shared.social.stories.add",
+        "coach.social.post.title",
+        "client.social.stories.ended"
+      ]
+    },
+    "post": {
+      "word": "post",
+      "forms": [
+        "posts"
+      ],
+      "definition": "A reel or a story, whichever it is. Also the verb, to put one up for others to see. Nothing to do with the mail.",
+      "shows": [
+        "coach.frame.title.newPost",
+        "client.home.frame.title.newPost",
+        "shared.notices.report.removed",
+        "coach.social.reels.post"
+      ]
+    },
+    "comment": {
+      "word": "comment",
+      "forms": [
+        "comments"
+      ],
+      "definition": "What someone writes under a reel for others to read.",
+      "shows": [
+        "shared.social.comments.title",
+        "shared.social.comments.field",
+        "shared.notices.removed.title"
+      ]
+    },
+    "likes": {
+      "word": "likes",
+      "forms": [
+        "liked"
+      ],
+      "definition": "The hearts a reel or story gets from people who enjoyed it. Use the word social apps use.",
+      "shows": [
+        "coach.social.stories.seeLikes",
+        "shared.social.likers.title",
+        "client.social.stories.noLikes"
+      ]
+    },
+    "share": {
+      "word": "share",
+      "forms": [
+        "shared"
+      ],
+      "definition": "To put a reel or story up for others, or to send it on in a chat or another app. In “the session’s share of the pack” it is a noun, a part.",
+      "shows": [
+        "shared.social.reel.share",
+        "shared.social.share.title",
+        "client.social.post.share"
+      ]
+    },
+    "report": {
+      "word": "report",
+      "forms": [
+        "reported",
+        "reports"
+      ],
+      "definition": "To tell Voltrix about a person or a post that breaks the rules, so that someone looks at it. Not a report with figures.",
+      "shows": [
+        "shared.social.menu.report",
+        "shared.social.report.send",
+        "coach.records.more.report",
+        "shared.notices.report.title"
+      ]
+    },
+    "blockPerson": {
+      "word": "block",
+      "forms": [
+        "blocked",
+        "unblock",
+        "unblocked"
+      ],
+      "definition": "To stop a person from seeing you, and yourself from seeing them, on Voltrix. “Unblock” ends it. Not to “block time” in the calendar.",
+      "shows": [
+        "shared.social.block.row",
+        "coach.settings.blocked.title",
+        "client.settings.blocked.unblock",
+        "legal.short.community.rule8"
+      ]
+    },
+    "suspended": {
+      "word": "suspended",
+      "forms": [
+        "suspend"
+      ],
+      "definition": "An account that Voltrix has stopped, for a time or for good, because of the rules. Firmer than a trainer pausing a client: use another word.",
+      "shows": [
+        "shared.hold.title.suspended",
+        "errors.app.suspended",
+        "shared.notices.warning.until",
+        "legal.short.accept.point4.body"
+      ]
+    },
+    "ghostMode": {
+      "word": "ghost mode",
+      "definition": "A setting with which a trainer leaves the Trainers list and is seen only by their own clients. A playful label in words, not a name: translate it if a natural phrase exists, otherwise say “hidden mode”.",
+      "shows": [
+        "coach.settings.visibility.ghost.title",
+        "coach.settings.visibility.ghost.note",
+        "legal.short.whatsChanged.point4",
+        "store.listing.coach.play.fullDescription"
+      ]
+    },
+    "verified": {
+      "word": "verified",
+      "definition": "A badge for a trainer whose ID and qualification Voltrix has seen. A word, not a name. An email address is “confirmed”, not verified.",
+      "shows": [
+        "shared.blocks.verified.badge",
+        "shared.blocks.verified.label",
+        "shared.notices.verified.title",
+        "legal.short.accept.point2.body"
+      ]
+    },
+    "communityRules": {
+      "word": "Community Rules",
+      "definition": "The title of Voltrix’s document about what may be posted and how people treat each other. A title: both words with a capital in English.",
+      "shows": [
+        "legal.chrome.doc.community",
+        "legal.short.accept.check.terms",
+        "shared.hold.reason.nudity"
+      ],
+      "differs": [
+        "client.social.post.rules.title",
+        "coach.social.post.rules.title",
+        "shared.notices.report.kept"
+      ]
+    },
+    "termsOfService": {
+      "word": "Terms of Service",
+      "forms": [
+        "Terms"
+      ],
+      "definition": "The title of the agreement between Voltrix and a person. “The Terms” is the short form of the same document.",
+      "shows": [
+        "legal.chrome.doc.terms",
+        "legal.short.accept.check.terms",
+        "legal.chrome.reader.back.terms",
+        "shared.hold.reason.terms"
+      ]
+    },
+    "privacyPolicy": {
+      "word": "Privacy Policy",
+      "definition": "The title of the document about what Voltrix keeps about people and who sees it.",
+      "shows": [
+        "legal.chrome.doc.privacy",
+        "legal.chrome.doc.read.privacy",
+        "client.health.page.privacy"
+      ]
+    },
+    "healthNotice": {
+      "word": "Health and Safety Notice",
+      "definition": "The title of the document about the risks of exercise and when to see a doctor. Later in the same text it is called “the Notice”.",
+      "shows": [
+        "legal.chrome.doc.health",
+        "legal.chrome.doc.read.health",
+        "legal.short.accept.check.health"
+      ]
+    },
+    "account": {
+      "word": "account",
+      "forms": [
+        "accounts"
+      ],
+      "definition": "What a person signs in to in Voltrix or Voltrix Coach. Say “account”, not “login”. Not a bank account.",
+      "shows": [
+        "coach.home.account.title",
+        "client.home.trainerAccount.label",
+        "coach.start.signUp.button",
+        "coach.settings.delete.row"
+      ],
+      "differs": [
+        "client.start.signUp.existing",
+        "client.start.welcome.trainer.link"
+      ]
+    },
+    "signIn": {
+      "word": "sign in",
+      "forms": [
+        "signed in",
+        "sign-in"
+      ],
+      "definition": "To open your account with your email and password or a code. Not to sign a document, and not to make a new account.",
+      "shows": [
+        "shared.account.signIn",
+        "client.start.signIn.button",
+        "coach.start.signUp.haveAccount.link",
+        "server.email.signIn.button"
+      ]
+    },
+    "signUp": {
+      "word": "sign up",
+      "forms": [
+        "signed up",
+        "signing up"
+      ],
+      "definition": "To make a new account. The button and title say “Create account”; both mean the same.",
+      "shows": [
+        "coach.clients.invite.message.download",
+        "client.start.signUp.codeNote",
+        "server.email.signUp.linkIntro"
+      ]
+    },
+    "signOut": {
+      "word": "sign out",
+      "forms": [
+        "signed out",
+        "signing out"
+      ],
+      "definition": "To close your account on this phone. It deletes nothing.",
+      "shows": [
+        "coach.settings.rows.signOut",
+        "client.settings.rows.signOut",
+        "legal.chrome.account.signOut"
+      ]
+    },
+    "confirmEmail": {
+      "word": "confirm your email",
+      "forms": [
+        "confirmed your email"
+      ],
+      "definition": "To show that an email address is yours, by a link or code sent to it. Not the “Verified” badge.",
+      "shows": [
+        "server.email.signUp.button",
+        "errors.app.auth.notConfirmed",
+        "client.start.signIn.confirmByCode"
+      ]
+    },
+    "profile": {
+      "word": "profile",
+      "forms": [
+        "profiles"
+      ],
+      "definition": "The page about a person that others see: photo, name and, for a trainer, their specialties and experience.",
+      "shows": [
+        "coach.frame.title.profile",
+        "client.home.frame.title.profile",
+        "client.trainers.settings.profile"
+      ]
+    },
+    "home": {
+      "word": "Home",
+      "definition": "The first tab of each app, where the day’s things show. A place in the app: not a person’s house, as in “At home” or “Home Strength”.",
+      "shows": [
+        "client.home.tab.home",
+        "coach.frame.tab.home",
+        "coach.booking.onHome",
+        "coach.clients.invite.home"
+      ]
+    },
+    "settings": {
+      "word": "Settings",
+      "definition": "The page of Voltrix with a person’s choices, with a capital in English. The phone’s own are “phone settings”.",
+      "shows": [
+        "shared.notify.label.settings",
+        "client.trainers.list.openSettings",
+        "shared.social.block.message"
+      ]
+    },
+    "phoneSettings": {
+      "word": "phone settings",
+      "forms": [
+        "phone’s settings"
+      ],
+      "definition": "The settings of the phone itself, outside Voltrix. Small letters in English, to keep them apart from the page “Settings”. Use the name phones give them.",
+      "shows": [
+        "shared.notify.status.blocked.open",
+        "client.progress.photos.camera",
+        "shared.chat.photo.allowCamera",
+        "shared.notify.settings.sound.where"
+      ],
+      "differs": [
+        "shared.food.scan.blocked.phone",
+        "shared.food.scan.openSettings"
+      ]
+    },
+    "privacy": {
+      "word": "Privacy",
+      "definition": "The page of Settings with blocked people and who sees what. The row and the page have the same title.",
+      "shows": [
+        "client.settings.rows.privacy.title",
+        "coach.settings.rows.privacy.title",
+        "site.invite.privacy"
+      ],
+      "differs": [
+        "client.home.frame.title.privacy"
+      ]
+    },
+    "unitsAndFormats": {
+      "word": "Units and formats",
+      "definition": "The page of Settings for kilograms or pounds, centimetres or inches, the clock and the region. The row and the page have the same title.",
+      "shows": [
+        "format.app.page.title"
+      ],
+      "differs": [
+        "coach.frame.title.units",
+        "client.home.frame.title.units"
+      ]
+    },
+    "connection": {
+      "word": "connection",
+      "definition": "The phone’s link to the internet. When something fails: “Check your connection and try again.”, in the same words everywhere.",
+      "shows": [
+        "errors.app.tryAgain",
+        "client.workouts.live.checkConnection",
+        "shared.offline.title",
+        "coach.start.connecting.title"
+      ],
+      "differs": [
+        "client.social.reel.checkInternet",
+        "coach.social.reel.checkInternet",
+        "shared.chat.chat.error.load",
+        "shared.chat.call.end.couldNotConnect",
+        "shared.chat.call.end.dropped",
+        "shared.chat.call.end.startFailed",
+        "shared.chat.call.end.answerFailed",
+        "shared.social.checkInternet",
+        "shared.social.share.shareFailed",
+        "shared.social.share.sendFailed",
+        "client.food.diary.loadFailedHint",
+        "client.food.custom.saveFailed",
+        "client.home.loadFailed",
+        "client.workouts.plan.loadFailed",
+        "client.workouts.plan.partFailed",
+        "coach.nutrition.plan.saveOffline",
+        "coach.nutrition.diary.loadFailed",
+        "coach.records.photo.failed",
+        "shared.chat.list.failed.message",
+        "shared.food.error.offline"
+      ]
+    },
+    "character": {
+      "word": "characters",
+      "forms": [
+        "character"
+      ],
+      "definition": "Letters, digits, signs and spaces, counted in a text or a password. Not a person in a story.",
+      "shows": [
+        "coach.start.auth.password.short",
+        "client.settings.password.short",
+        "errors.server.writeReplyUpCharacters",
+        "shared.social.comments.lettersLeft"
+      ],
+      "differs": [
+        "shared.social.comments.lettersLeft"
+      ]
+    },
+    "delete": {
+      "word": "delete",
+      "forms": [
+        "deleted",
+        "deletes",
+        "deleting"
+      ],
+      "definition": "To erase something for good: an account, a workout, a photo. What only comes off a list or a plan is “removed”.",
+      "shows": [
+        "coach.programs.delete",
+        "client.settings.delete.row",
+        "shared.social.menu.delete",
+        "client.workouts.log.deleteConfirm"
+      ]
+    },
+    "remove": {
+      "word": "remove",
+      "forms": [
+        "removed"
+      ],
+      "definition": "To take something off a list, a plan or a profile. For erasing for good the word is “delete”.",
+      "shows": [
+        "coach.records.plan.removeRow",
+        "coach.settings.profile.photo.remove",
+        "coach.money.pack.remove",
+        "shared.notices.report.removed"
+      ]
+    }
+  },
+  "names": [
+    "Voltrix",
+    "Voltrix Coach",
+    "WhatsApp",
+    "Google Play",
+    "Play Store",
+    "App Store",
+    "Google Calendar",
+    "Apple Calendar",
+    "Outlook",
+    "Instagram",
+    "Face ID",
+    "Touch ID",
+    "Expo Go",
+    "Open Food Facts",
+    "findahelpline.com",
+    "SADAG",
+    "POPIA",
+    "MP4",
+    "MOV",
+    "HIIT",
+    "CrossFit",
+    "Health Connect",
+    "Google",
+    "Android",
+    "iPhone",
+    "Windows",
+    "Owner centre"
+  ]
+}

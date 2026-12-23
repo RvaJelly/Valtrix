@@ -43,5 +43,464 @@
     "after": "Go back",
     "why": "The same words in English, now from the catalogue (PLAN M3b, K2): no literal in the app held them, so provenance.mjs finds them in neither. The spoken label is translated in every other language.",
     "kind": "assembled"
+  },
+  {
+    "app": "client",
+    "screen": "home",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "call",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "blocks-link-switch",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-requested",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-booked",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-past",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨16:00⁠–⁠16:45⁩",
+    "after": "16:00–16:45",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-12-hour",
+    "key": "client.workouts.plan.request.title",
+    "before": "10:00 ⁠–⁠ 11:00 am",
+    "after": "10:00 am⁠–⁠11:00 am",
+    "why": "On a 12-hour clock each end of the range is a time of its own (“10:00 am–11:00 am”), where timeRange() wrote CLDR’s interval (“10:00 – 11:00 am”); the times are time arguments, so their isolation marks are gone (client.workouts.plan.request.title and .spoken, client.home.waiting.when, client.home.next.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-12-hour",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00 ⁠–⁠ 11:00 am⁩",
+    "after": "10:00 am–11:00 am",
+    "why": "On a 12-hour clock each end of the range is a time of its own (“10:00 am–11:00 am”), where timeRange() wrote CLDR’s interval (“10:00 – 11:00 am”); the times are time arguments, so their isolation marks are gone (client.workouts.plan.request.title and .spoken, client.home.waiting.when, client.home.next.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-on-pack",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-cancel-ask",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-too-late",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-repeat",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-cancelled",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-online",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-missed",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨16:00⁠–⁠16:45⁩",
+    "after": "16:00–16:45",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-done",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨16:00⁠–⁠16:45⁩",
+    "after": "16:00–16:45",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-waiting",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-withdraw-ask",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨10:00⁠–⁠11:00⁩",
+    "after": "10:00–11:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-declined",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨16:00⁠–⁠16:45⁩",
+    "after": "16:00–16:45",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled",
+    "key": "client.home.waiting.when",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-home-cancelled-two",
+    "key": "client.home.waiting.when",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved",
+    "key": "client.home.next.spoken",
+    "before": "Next session, ⁨Today⁩,",
+    "after": "Next session, today,",
+    "why": "What a screen reader says for the next session: “today” and “tomorrow” are lower case inside the sentence, and the day is a date argument or a select, so its isolation marks are gone (client.home.next.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved",
+    "key": "client.home.next.spoken",
+    "before": "⁨17:30–18:15⁩",
+    "after": "17:30–18:15",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved-older",
+    "key": "client.home.next.spoken",
+    "before": "Next session, ⁨Today⁩,",
+    "after": "Next session, today,",
+    "why": "What a screen reader says for the next session: “today” and “tomorrow” are lower case inside the sentence, and the day is a date argument or a select, so its isolation marks are gone (client.home.next.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "health-saved-older",
+    "key": "client.home.next.spoken",
+    "before": "⁨17:30–18:15⁩",
+    "after": "17:30–18:15",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "home-no-language-columns",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "notify-home",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "social-stories",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting",
+    "key": "client.home.waiting.when",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting",
+    "key": "client.home.next.spoken",
+    "before": "Next session, ⁨Thursday 19 November⁩,",
+    "after": "Next session, Thursday 19 November,",
+    "why": "What a screen reader says for the next session: “today” and “tomorrow” are lower case inside the sentence, and the day is a date argument or a select, so its isolation marks are gone (client.home.next.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting",
+    "key": "client.home.next.spoken",
+    "before": "⁨08:00–09:00⁩",
+    "after": "08:00–09:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting-two",
+    "key": "client.home.waiting.when",
+    "before": "⁨07:00–08:00⁩",
+    "after": "07:00–08:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-lerato",
+    "key": "client.home.next.spoken",
+    "before": "Next session, ⁨Today⁩,",
+    "after": "Next session, today,",
+    "why": "What a screen reader says for the next session: “today” and “tomorrow” are lower case inside the sentence, and the day is a date argument or a select, so its isolation marks are gone (client.home.next.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-lerato",
+    "key": "client.home.next.spoken",
+    "before": "⁨17:30–18:15⁩",
+    "after": "17:30–18:15",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-afternoon",
+    "key": "client.home.next.spoken",
+    "before": "Next session, ⁨Wednesday 18 November⁩,",
+    "after": "Next session, Wednesday 18 November,",
+    "why": "What a screen reader says for the next session: “today” and “tomorrow” are lower case inside the sentence, and the day is a date argument or a select, so its isolation marks are gone (client.home.next.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-afternoon",
+    "key": "client.home.next.spoken",
+    "before": "⁨18:00–19:00⁩",
+    "after": "18:00–19:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-evening",
+    "key": "client.home.next.spoken",
+    "before": "Next session, ⁨Wednesday 18 November⁩,",
+    "after": "Next session, Wednesday 18 November,",
+    "why": "What a screen reader says for the next session: “today” and “tomorrow” are lower case inside the sentence, and the day is a date argument or a select, so its isolation marks are gone (client.home.next.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-evening",
+    "key": "client.home.next.spoken",
+    "before": "⁨18:00–19:00⁩",
+    "after": "18:00–19:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-pounds",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-going",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-unsaved",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-old",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-workout-discard",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-sessions-failed",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-today-failed",
+    "key": "client.home.next.spoken",
+    "before": "⁨10:00–11:00⁩",
+    "after": "10:00–11:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨08:00⁠–⁠09:00⁩",
+    "after": "08:00–09:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions-past",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨18:00⁠–⁠19:00⁩",
+    "after": "18:00–19:00",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-12-hour",
+    "key": "client.workouts.plan.request.title",
+    "before": "10:00 ⁠–⁠ 11:00 am",
+    "after": "10:00 am⁠–⁠11:00 am",
+    "why": "On a 12-hour clock each end of the range is a time of its own (“10:00 am–11:00 am”), where timeRange() wrote CLDR’s interval (“10:00 – 11:00 am”); the times are time arguments, so their isolation marks are gone (client.workouts.plan.request.title and .spoken, client.home.waiting.when, client.home.next.spoken; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "start-home-waiting-two",
+    "key": "client.home.waiting.when",
+    "before": "⁨17:00–18:00⁩",
+    "after": "17:00–18:00",
+    "why": "The same words: the times of the next session’s spoken line and of a waiting time’s title on Home are time arguments of their messages now, not text, so the isolation marks around them (FSI U+2068 and PDI U+2069) are gone (client.home.next.spoken, client.home.waiting.when; PLAN M3b).",
+    "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "workouts-sessions",
+    "key": "client.workouts.plan.request.spoken",
+    "before": "⁨07:00⁠–⁠07:45⁩",
+    "after": "07:00–07:45",
+    "why": "What a screen reader says for a waiting row of Plan: the same words. The times are time arguments of the message now, not the title’s text, so the isolation marks around them and the word joiners around the dash, which only the visible title needs, are gone (client.workouts.plan.request.spoken; PLAN M3b).",
+    "kind": "change"
   }
 ]

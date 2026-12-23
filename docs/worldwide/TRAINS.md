@@ -2747,3 +2747,73 @@ two booking screens, recorded at their merge.
   commit ("After the languages. Ryan's go-ahead of 22 December 2026"): the remaining features and his six new ideas,
   each a feature train specified when its turn comes, after the languages. His Desktop folder and the plan he reads
   already carried it (owner-folder 204e7dd).
+
+## Train 4. English freeze
+
+Started 2026-12-23. The train base is the `worldwide` commit that adds this section, right after 4910c9b (Train 3
+published: K1 to K5, M3a and M3b merged). Four waves, each merged by the conductor before the next starts (PLAN.md
+Train 4, DESIGN 14): wave 4.0 FZ-g (the glossary), with the conductor's two pre-wave packages M4a (the time-range
+argument and the coach's year tests) and M4b (the harness and the tools of the freeze) beside it from the same base;
+wave 4.1 FZ-a, FZ-b, FZ-c and FZ-s; wave 4.2 FX-a, FX-b and FX-c, specified from `freeze/defects.md` when FZ-s has
+merged; wave 4.3 FZ-lock. Each package starts on `worldwide-<id>` from its wave's base, reading this section, "Notes for
+Train 4" and every bullet above that names it (Train 2's "Follow-ups" and Train 3's "Follow-ups" above all).
+
+### Ownership check
+
+- The catalogues at the base: 55 files, 4,477 English messages (`check.mjs`). FZ-a owns 30 files and 1,247 messages
+  (`shared` 10 files 615, `errors/app.json` 31, `content` 5 files 162, `format` 2 files 152, `language` 4 files 19,
+  `native` 12, `server` 3 files 156, `site` 25, `store` 2 files 8, `legal/chrome.json` 67); FZ-b the coach's 13 files,
+  1,895 messages; FZ-c the client's 10 files, 1,158 messages, and the tab line of client `app/(app)/(tabs)/_layout.tsx`
+  (`:128-142`). The 177 messages no reviewer owns are generated or binding: `errors/server.json` (136, from
+  `raises.mjs`) and `legal/short.json` (41, the pinned legal texts). No file is in two lists.
+- FZ-g, FZ-s and FZ-lock own files that do not exist yet: `i18n/glossary/en.json`; `docs/worldwide/freeze/defects.md`
+  and `unused.md`; `i18n/en.lock.json`, `i18n/en-changes.json`, `i18n/groups.json`, `docs/worldwide/ENGLISH-CHANGES.md`
+  (FZ-lock also both apps' `eslint.config.js`). FX-a, FX-b and FX-c take their files from `defects.md` (identical files
+  to FX-a, with both copies; coach files to FX-b; client files to FX-c) and their catalogue additions from
+  `i18n/en/shared/**`, `coach/**` and `client/**`: wave 4.1's reviewers have merged by then (owners one after another,
+  rule 3).
+- M4a and M4b (PLAN.md, "Before its waves"): M4a owns `i18n/core/**`, the four client messages of M3b (two in
+  `client/home.json`, two in `client/workouts.json`; FZ-c's files in wave 4.1, after M4a has merged), the client lines
+  that pass their times, and coach `calendar.tsx:193` and `paid.ts:116`; M4b owns `e2e/lib/**`, `e2e/suites/**`,
+  `e2e/tools/**`, `e2e/tests/**`, the lock state in both settings harness files, `i18n/tools/provenance.mjs`,
+  `i18n/tools/lib/checks.mjs` (the shape check) and both apps' `lib/biometrics.web.ts`. Nothing in common: the one file
+  both tools families share, `i18n/tests/**`, takes new test files only.
+- FZ-a, FZ-b and FZ-c share one spec heading in PLAN.md ("#### FZ-a, FZ-b, FZ-c. English review"), as FX-a to FX-c
+  share wave 4.2's; the launcher's `extra` names it for each.
+
+### Notes for Train 4
+
+- Every english-changes entry has string `before` and `after` (`pixels` and `blank` entries excepted) and one `kind`;
+  M4b's shape check refuses the rest. An entry whose `after` adds a no-break space, or whose line the accessibility
+  tree normalises, is whole-line (`lines: true`): Playwright writes U+00A0 as a plain space in the accessibility tree
+  (Train 3's merge step). Entries apply at the merge in id order (`fx-a`, `fx-b`, `fx-c`, `fz-a`, `fz-b`, `fz-c`,
+  `m4a`, `m4b`), each wave's against snapshots the conductor rewrites (`english --write`) when the wave before it
+  merged, so a wave's entries are written against its own base.
+- `node e2e/run.mjs english --base <wave base> --id <id> --app <app>` on a detached checkout, one app per background
+  command with a log in the package's scratch folder (a half can take over an hour; `--workers 2`). The strict gate
+  needs `npm ci` in `site/` in a fresh worktree. Installs are linked from `/home/claude/valtrix` (never copied with
+  `cp -a`: its `apps/coach`, `site`, `i18n` and `e2e` installs hold stray `node_modules/node_modules` links); the
+  client's from `/home/claude/wt-merge-h/apps/client/node_modules` (it has `react-native-health-connect`).
+- `e2e/known.json`: only the conductor edits it. The entries that FX-a's fixes clear (the sheets' resting position,
+  the Privacy page title, the reel-view author line, the copied-program heading) come out at FX-a's merge.
+- The reviews of wave 4.1 change English only through `english-changes` entries and a reason; a `content` message
+  whose English must equal a stored or server value gets notes only (PLAN.md). The glossary decides the word where two
+  catalogues differ; the reviewer of each namespace applies it.
+- Package commits may carry the agent's own model trailer (Train 3's K5, M3a, M3b); the conductor's carry the thread's.
+
+### Sent to M4a and M4b
+
+- M4a: Train 3 "Merge step", M3b's items 1 and 2 (the time range and its direction) and the coach's year tests
+  (Follow-ups, "Train 4, before its waves"). M4b: Follow-ups "Train 4 (tooling, the conductor)" (the english-changes
+  shape, `english --base` on blank builds and the stale base worktree, a recording that is not ready), "Train 4
+  (harness)" (the app lock state) and the press-fallback bullet. The `train.js` scratch-folder rule is done in the
+  launcher itself (its environment text), not in a repository file.
+
+### Train 4 packages and reviews
+
+| Package | Handover | Report | Review |
+|---|---|---|---|
+| M4a time-range argument, coach year tests | | | |
+| M4b harness and tools of the freeze | | | |
+| FZ-g the English glossary | | | |
+

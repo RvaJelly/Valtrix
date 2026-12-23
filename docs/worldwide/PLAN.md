@@ -2228,8 +2228,9 @@ least both apps' `npm run i18n`, `npx tsc --noEmit`, `npx expo lint`, `npm test`
 Starts after Train 3 has merged and `node scripts/worldwide-gate.mjs --train --strict` passes. Nothing is translated
 before this train ends. Four waves, each merged by the conductor before the next starts.
 
-Before its waves, from Train 3's merge step (the conductor, or one M package from Train 4's base; the core is the
-conductor's, as M2c says):
+Before its waves, from Train 3's merge step: two M packages, M4a and M4b, run from Train 4's base beside FZ-g and are
+merged before wave 4.1 (added at Train 3's publication, 4910c9b; the core, the harness and the tools are the
+conductor's, lent for these items, as M2c says). Their items, as the merge step left them:
 
 - **A time-range argument in the format core.** M3b's four messages take their times as `{from, time, short}–{to,
   time, short}` (`client.home.next.spoken`, `client.home.waiting.when`, `client.workouts.plan.request.title` and
@@ -2237,10 +2238,109 @@ conductor's, as M2c says):
   `timeRange()`'s CLDR interval "10:00 – 11:00 am", and in `ar-XB` the bare times follow the right-to-left line while
   the session rows' range runs left to right (M3b's report 4, items 1 and 2). One argument that formats a range from two
   instants (CLDR's interval, `fmt().timeRange` behind a message argument) brings the interval back into the four
-  messages and settles the direction; `m3b.json` then gains the entries for the English that changes back.
+  messages and settles the direction; `m4a.json` lists the English that changes back.
 - **The coach's year tests.** Coach `(tabs)/calendar.tsx:193` and `lib/paid.ts:116` compare years on the device's
   clock; M3b's `sameYear()` (the identical `lib/format.ts` of both apps) is there to use (M3b's report 4, item 5;
   TRAINS.md Train 3 Follow-ups).
+- **The tools and the harness** (TRAINS.md Train 3 "Follow-ups", the bullets marked "Train 4 (tooling, the conductor)"
+  and "Train 4 (harness)"): the english-changes shape check, `english --base` on two blank builds, a recording that is
+  not ready, the harness presses that fall back to English words, the app lock state, the stale base worktree.
+
+#### M4a. Before the waves: the time-range argument, and the coach's year tests
+
+Starts from the Train 4 base (the commit that adds the TRAINS.md "## Train 4" entry) beside M4b and FZ-g; merged by the
+conductor before wave 4.1. Line numbers are those of 4910c9b.
+
+- **Goal.** A message formats a time range from two instants through the format core's CLDR interval
+  (`Formatters.timeRange`, `i18n/core/types.ts:46`), so M3b's four messages read "10:00 – 11:00 am" like the session
+  rows under them, and the range runs left to right as one unit inside a right-to-left line. The coach's two year
+  tests use `sameYear()`.
+- **Read.** TRAINS.md Train 3 "Merge step" (M3b's items) and "Follow-ups" (the Train 4 bullet on M3b's report 4,
+  items 1, 2 and 5); `docs/worldwide/reports/m3b.md` 4; DESIGN 1.7, 1.9, 4.3, 11; `i18n/core/message.ts` (the `time`
+  argument: `:362`, `:398`, `:485`), `i18n/core/render.ts`, `i18n/core/types.ts:30-60`, `i18n/tools/pseudo.mjs`,
+  the `keys.ts` generation under `i18n/tools/lib/`, both apps' `src/i18n/runtime.ts` and `src/lib/format.ts`
+  (`timeRange()` `:57-62`, `sameYear()` `:91`).
+- **Owns.** `i18n/core/**` (only the lines the argument needs), `i18n/tools/pseudo.mjs` and the `keys.ts` generator
+  (only if the new argument needs them), `i18n/tests/**` (new cases); both apps' `src/i18n/runtime.ts` (twins) where
+  the renderer needs it; the `text`, `args` and `note` of `client.home.next.spoken` and `client.home.waiting.when`
+  (`i18n/en/client/home.json`) and of `client.workouts.plan.request.title` and `.spoken`
+  (`i18n/en/client/workouts.json`), with the client lines that pass their `from` and `to`; coach
+  `src/app/(app)/(tabs)/calendar.tsx:193` and
+  `src/lib/paid.ts:116` with their tests; `docs/worldwide/english-changes/m4a.json`, `docs/worldwide/reports/m4a.md`.
+  The generated `apps/*/src/i18n/generated/**` is not committed.
+- **Does.**
+  - **The argument.** One message argument kind that takes two instants and formats them with `fmt().timeRange(start,
+    end)`: for instance `{from, timeRange, to}`, the third slot naming the end argument (the package chooses the syntax
+    and keeps everything that reads arguments in step: `check.mjs`'s typing, both names typed `date`
+    (`message.ts:398`); the compiled part shapes of `types.ts:30-38` and the renderer; `keys.ts`'s argument types; the
+    pseudo-locale, which isolates the whole range as one value in `ar-XB`, DESIGN 11). The four messages use it in
+    place of `{from, time, short}–{to, time, short}`, and their notes say so. Their English then reads as `timeRange()`
+    writes it ("10:00 – 11:00" in `en`): `m4a.json` lists every screen whose English changes (`english --base`), each
+    `before` the base's text.
+  - **Direction.** In `ar-XB` the range is one isolated left-to-right unit inside the right-to-left line, as the
+    session rows are (M3b's report 4, item 2); the Plan and Home waiting rows and `booking-plan-12-hour` show it.
+  - **The coach's year tests.** `calendar.tsx:193` (`last.getFullYear() !== today.getFullYear()`) and `paid.ts:116`
+    (`yearOf()`) compare on the device's clock: both go through `sameYear()` of `lib/format.ts`, which knows the zone;
+    a test covers a week that crosses New Year in Johannesburg against a UTC clock.
+- **Not.** Anything else: no other message, no catalogue beyond the four entries, no `e2e/**` file (M4b's), no
+  `i18n/tools/lib/checks.mjs` (M4b's shape check), no `e2e/known.json`.
+- **Checks.** `node --test 'i18n/tests/**/*.test.*'`; `node i18n/tools/check.mjs` and `--twins`; `npm run i18n`, `npx
+  tsc --noEmit`, `npx expo lint` and `npm test` in both apps; `node e2e/run.mjs english --base <train base> --id m4a
+  --app client` and `--app coach` (each its own background command) list exactly the changes of `m4a.json`; `node
+  e2e/run.mjs sweep --app client --screens 'home*,booking*,plan*,workout*' --locale en --locale en-XA --locale ar-XB`;
+  `node scripts/worldwide-gate.mjs --strict`.
+- **Push.** `git push origin worldwide-m4a`.
+
+#### M4b. Before the waves: the harness and the tools of the freeze
+
+Starts from the Train 4 base beside M4a and FZ-g; merged by the conductor before wave 4.1. Line numbers are those of
+4910c9b.
+
+- **Goal.** Every english-changes file has one checked shape; `english --base` cannot pass two blank builds; a
+  recording that is not ready is opened once more; a harness press that falls back to English words is listed before a
+  gate; the app lock has a harness state; a killed English run leaves no stale base worktree behind.
+- **Read.** TRAINS.md Train 3 "Follow-ups" (the bullets "Train 4 (tooling, the conductor)", "Train 4 (harness)" and the
+  press fallback) and "Notes on the procedure (Train 3)"; `docs/worldwide/reports/m3a.md` 4 and 5, `m3b.md` 4 (items
+  6 and 7); DESIGN 12.1, 12.3; `e2e/lib/english.mjs` (`:3-17`, `:97`, `:179`, `:294`), `e2e/lib/harness.mjs`,
+  `e2e/lib/browser.mjs`, `e2e/suites/sweep.mjs`, `i18n/tools/provenance.mjs:544`, `i18n/tools/lib/checks.mjs`, both
+  apps' `src/lib/biometrics.web.ts` and `tests/settings-keys.test.ts`, the client's `e2e/screens/client/booking.mjs:54`
+  and `habits.mjs:42` (`press()`).
+- **Owns.** `e2e/lib/**`, `e2e/suites/**`, `e2e/tools/**` (new tools), `e2e/tests/**`; both apps' settings harness
+  files (`e2e/screens/coach/settings.mjs`, `e2e/screens/client/settings.mjs`: the lock state only) and a fixture flag
+  if the state needs one; `i18n/tools/provenance.mjs`, `i18n/tools/lib/checks.mjs` (the shape check only),
+  `i18n/tests/**` (new cases); both apps' `src/lib/biometrics.web.ts` (twins) and `tests/settings-keys.test.ts`;
+  `docs/worldwide/english-changes/m4b.json` (the lock state's new screens, if any text is listed),
+  `docs/worldwide/reports/m4b.md`.
+- **Does.**
+  - **The shape check.** `check.mjs` reads every `docs/worldwide/english-changes/*.json`: a list of objects whose
+    `app`, `screen`, `key`, `why` and `kind` are strings, `kind` from the closed set (`english.mjs:3`), `before` and
+    `after` strings (a `pixels` or `blank` entry excepted, as `english.mjs:10-17` says), `lines` a boolean when present;
+    an error names the file and the index. `provenance.mjs:544` and `english.mjs:97` then stop on a non-string `before`
+    or `after` instead of skipping it (K5's four entries passed every check until a reviewer read the file).
+  - **Two blank builds.** In `english --base`, a state blank on both sides and not listed `blank` fails
+    (`english-blank`), as the sweep's "not ready" does; a run whose first recordings are all blank stops with a clear
+    message (the base build crashed; M3b's report 4, item 6).
+  - **A recording that is not ready.** `english` opens a recording whose `ready` is false once more, as it opens a
+    timed-out one, and says so in the log (M3a's report 4 and 5: the reel's spinner in `social-share-failed` at 390 px).
+  - **Press fallbacks.** A tool (`node e2e/tools/presses.mjs`, with a test) lists every harness `press(page, testId,
+    english)` whose test id no file under `apps/*/src` contains, so a fallback to English words is seen before a gate;
+    Train 3's `sessions-past` is the model. The list at the base goes in the report; fixing what it finds is the
+    conductor's or FX's.
+  - **The app lock state.** `lib/biometrics.web.ts`'s `biometricKind()` answers a kind when the harness asks (a flag
+    the web start reads once, a query parameter or a storage key the harness sets before load), so the lock screen
+    shows in a browser; one state per app in the settings harness opens it; `tests/settings-keys.test.ts` keep their
+    sentence checks (K1's review minor 5, M3c's item).
+  - **The stale base worktree.** `english --base` removes a stale `e2e/.cache/base/<sha>` worktree registration (the
+    folder and `git worktree prune`) before making its own, with a log line (M3b's report 4, item 7).
+- **Not.** No message text, no catalogue (the lock screen's sentences exist), no `i18n/core/**` (M4a's), no
+  `e2e/known.json`, no app screen file.
+- **Checks.** `node --test 'e2e/tests/**/*.test.mjs'`; `node --test 'i18n/tests/**/*.test.*'`; `node
+  i18n/tools/check.mjs` passes on today's files and a test plants a non-string entry that it refuses; `node
+  i18n/tools/provenance.mjs`; `npx tsc --noEmit`, `npx expo lint` and `npm test` in both apps; `node e2e/run.mjs sweep
+  --app coach --screens 'settings*' --locale en --locale en-XA --locale ar-XB` and the same for the client, the lock
+  state included; `node e2e/run.mjs english --base <train base> --id m4b --app client` and `--app coach` (each its own
+  background command) show no DIFF beyond the lock state's new screens; `node scripts/worldwide-gate.mjs --strict`.
+- **Push.** `git push origin worldwide-m4b`.
 
 ### Wave 4.0: FZ-g
 

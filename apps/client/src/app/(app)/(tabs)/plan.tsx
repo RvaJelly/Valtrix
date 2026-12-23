@@ -27,7 +27,7 @@ import {
 } from '@/components/ui';
 import { WaitingSheet } from '@/components/waiting-sheet';
 import { Colors, fontOf, Layout, Spacing, Tabular, themed } from '@/constants/theme';
-import { fmt, T, t, type Key } from '@/i18n';
+import { fmt, parts, T, t, type ArgList, type Key, type RichPart } from '@/i18n';
 import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
 import { firstOf } from '@/lib/book-times';
@@ -40,7 +40,7 @@ import {
   type MyTimeRequest,
 } from '@/lib/booking';
 import { useChatEvents } from '@/lib/chat-live';
-import { dayOffset, monthYear, shortDate, timeRange } from '@/lib/format';
+import { dayOffset, monthYear, sameYear } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import {
   daysArgs,
@@ -889,6 +889,17 @@ function SessionsTop({
   );
 }
 
+// A message as one line of text, with the parts inside <nowrap> kept whole when the line wraps: their spaces become
+// no-break spaces and a dash takes word joiners on both sides, so the line breaks only outside them. For a title that
+// must be a string (ListRow's), where <T> and its tags can't go.
+function wholeParts<K extends Key>(key: K, ...args: ArgList<K>): string {
+  const whole = (text: string) =>
+    text.replace(/ /g, '\u00a0').replace(/\u2009/g, '\u202f').replace(/\p{Pd}/gu, '\u2060$&\u2060');
+  const flat = (list: RichPart[], kept: boolean): string =>
+    list.map((p) => (typeof p === 'string' ? (kept ? whole(p) : p) : flat(p.children, kept || p.tag === 'nowrap'))).join('');
+  return flat(parts(key, args[0] as Parameters<typeof parts>[1]), false);
+}
+
 // A time the person asked for: the day and time, when they asked, Waiting (or, muted, Expired when the
 // time passed before the trainer answered, Declined when the trainer couldn't take it).
 function WaitingRow({
@@ -915,12 +926,11 @@ function WaitingRow({
     when,
   } as const;
   const status = { status: expired ? 'expired' : declined ? 'declined' : 'waiting' } as const;
-  // When it wraps beside the pill, it breaks after the day ("Mon 19 Oct ·" / "10:00–11:00"), never inside. Dates and
-  // times only, with no words: as the format helpers write them.
-  const times = timeRange(start, end).replace('–', '\u2060–\u2060');
-  const time = `${shortDate(start).replace(/ /g, '\u00a0')} · ${times}`;
-  // As shortDate writes the day: with its year when that is not this year.
-  const year = start.getFullYear() === new Date().getFullYear() ? 'thisYear' : 'otherYear';
+  // The day with its year when that is not this year, as the format helpers write it (shortDate).
+  const year = sameYear(start) ? 'thisYear' : 'otherYear';
+  // When it wraps beside the pill, it breaks after the day ("Mon 19 Oct ·" / "10:00–11:00"), never inside: the
+  // message keeps the day and the times whole (<nowrap>).
+  const time = wholeParts('client.workouts.plan.request.title', { year, day: start, from: start, to: end });
   return (
     <ListRow
       title={time}
@@ -931,7 +941,7 @@ function WaitingRow({
       subtitleLines={0}
       status={<StatusPill tone="neutral" label={t('client.workouts.plan.request.status', status)} />}
       onPress={onPress}
-      accessibilityLabel={t('client.workouts.plan.request.spoken', { day: start, year, times, ...asked, ...status })}
+      accessibilityLabel={t('client.workouts.plan.request.spoken', { day: start, year, from: start, to: end, ...asked, ...status })}
       accessibilityHint={t('client.workouts.plan.request.hint')}
       testID={`plan-waiting-${request.id}`}
       last={last}

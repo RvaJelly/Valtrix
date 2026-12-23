@@ -6,6 +6,7 @@ import { EnterUp, Notice } from '@/components/ui';
 import { t } from '@/i18n';
 import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
+import { yearOf } from '@/lib/book-times';
 import { useChatEvents } from '@/lib/chat-live';
 import { loadNews, markSeen, type News, type NewsKind } from '@/lib/news';
 
@@ -22,7 +23,7 @@ function answerText(kind: NewsKind, payload: Record<string, unknown>, first: str
       name: first,
       known: at ? 'yes' : 'no',
       at: at ?? new Date(0),
-      year: at && at.getFullYear() !== new Date().getFullYear() ? 'another' : 'this',
+      year: at ? yearOf(at) : 'this',
     });
   }
   return t('client.home.answer.training', {

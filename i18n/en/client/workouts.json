@@ -509,6 +509,19 @@
     "note": "Under “No past sessions” on the Plan tab’s Sessions.",
     "fit": "body"
   },
+  "plan.request.title": {
+    "text": "<nowrap>{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}}</nowrap> · <nowrap>{from, time, short}–{to, time, short}</nowrap>",
+    "note": "A time the person asked a trainer for, as a row on the Plan tab’s Sessions, beside a small Waiting, Expired or Declined label: the day ({day}, with its year when {year} is otherYear) and the time it starts ({from}) and ends ({to}): “Mon 19 Oct · 10:00–11:00”. Dates and times only, with no words. The text inside <nowrap> is kept on one line: when the row is too narrow, it wraps between the day and the times, never inside either.",
+    "args": {
+      "year": {
+        "code": [
+          "thisYear",
+          "otherYear"
+        ]
+      }
+    },
+    "fit": "row"
+  },
   "plan.request.line": {
     "text": "{trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}",
     "note": "Under the day and time the person asked a trainer for, on the Plan tab’s Sessions: when they asked. When the person has more than one trainer, it first says which one ({trainer} is named, with their first name {name}, or unknown when they have none; none leaves it out). {age} is now (under a minute ago), recent (within the last week: {when} as “50 min ago”, “yesterday”, “2 days ago”) or older (the day: “on 12 Oct”).",
@@ -546,8 +559,8 @@
     "fit": "chip"
   },
   "plan.request.spoken": {
-    "text": "{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}} · {times}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
-    "note": "What screen readers say for a time the person asked a trainer for, on the Plan tab’s Sessions: the day and time as the row shows them: the day ({day}, with its year when {year} is otherYear) and the times ({times}, already written: “07:00–07:45”), when they asked and of whom, as under it (“client.workouts.plan.request.line”), and its state as its label says it (“client.workouts.plan.request.status”).",
+    "text": "{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}} · {from, time, short}–{to, time, short}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
+    "note": "What screen readers say for a time the person asked a trainer for, on the Plan tab’s Sessions: the day and time as the row shows them: the day ({day}, with its year when {year} is otherYear) and the time it starts ({from}) and ends ({to}): “07:00–07:45”, when they asked and of whom, as under it (“client.workouts.plan.request.line”), and its state as its label says it (“client.workouts.plan.request.status”).",
     "args": {
       "year": {
         "code": [
@@ -555,7 +568,6 @@
           "otherYear"
         ]
       },
-      "times": "text",
       "trainer": {
         "code": [
           "named",

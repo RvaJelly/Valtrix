@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Chips } from '@/components/chips';
@@ -23,10 +23,13 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
+import { T, t } from '@/i18n';
 import { useChatEvents } from '@/lib/chat-live';
 import { confirm } from '@/lib/confirm';
 import { dayMonth } from '@/lib/days';
 import { saveError } from '@/lib/errors';
+import { fromDayKey } from '@/lib/food';
+import { signedNumber } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import {
   checkInWeekKey,
@@ -38,6 +41,7 @@ import {
   MEASUREMENTS,
   photoUrls,
   POSES,
+  replyWho,
   saveBodyWeight,
   saveMeasurements,
   type BodyWeight,
@@ -57,7 +61,6 @@ import {
   fromCm,
   fromKg,
   parseNumber,
-  rangeLabel,
   toCm,
   toKg,
   trim,
@@ -67,22 +70,28 @@ import {
 } from '@/lib/units';
 
 type Range = 'month' | 'three' | 'year';
-const RANGES: { value: Range; label: string }[] = [
-  { value: 'month', label: 'Month' },
-  { value: 'three', label: '3 months' },
-  { value: 'year', label: 'Year' },
-];
+const RANGES: Range[] = ['month', 'three', 'year'];
 const RANGE_DAYS: Record<Range, number> = { month: 30, three: 90, year: 365 };
 
-const MEASUREMENT_LABELS = Object.fromEntries(MEASUREMENTS.map((m) => [m.key, m.label])) as Record<
-  MeasurementKey,
-  string
->;
+// The chart's ranges, as the segmented control shows them.
+function rangeOptions(): { value: Range; label: string }[] {
+  return RANGES.map((value) => ({ value, label: t('client.progress.weight.chartRange', { range: value, months: 3 }) }));
+}
 
-// "−2.6 kg" or "+1.5 cm": a change, with a real minus sign.
-function signed(text: string, value: number) {
-  if (Math.abs(value) < 1e-9) return `±${text}`;
-  return `${value < 0 ? '−' : '+'}${text}`;
+// The measurements' names by key, for the chips over the chart.
+function measurementLabels(): Record<MeasurementKey, string> {
+  return Object.fromEntries(MEASUREMENTS.map((m) => [m.key, t(m.label)])) as Record<MeasurementKey, string>;
+}
+
+// A limit in the person's units, rounded inwards to one decimal so both ends are allowed (as rangeLabel rounds them).
+function inwards(min: number, max: number): { min: number; max: number } {
+  // The small nudge keeps floating point noise (78.69999…) from rounding the wrong way.
+  return { min: Math.ceil(min * 10 - 1e-9) / 10, max: Math.floor(max * 10 + 1e-9) / 10 };
+}
+
+// A value as the chart's label reads it: at most two decimals.
+function twoDecimals(value: number): number {
+  return Math.round(value * 100) / 100;
 }
 
 // The client's progress: body weight, measurements, photos and the weekly check-in, each with
@@ -118,7 +127,7 @@ export default function Progress() {
         if (p) setPhotos(p);
         if (signedLinks) setLinks(signedLinks);
         if (c) setCheckIns(c);
-        setError(w && m && p && c ? null : 'Some of your progress didn’t load. Check your connection and try again.');
+        setError(w && m && p && c ? null : t('client.progress.loadFailed'));
       }),
     [],
   );
@@ -147,12 +156,12 @@ export default function Progress() {
       keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={Colors.textSecondary} />}>
       {error ? (
-        <Notice tone="danger" action={{ label: 'Try again', onPress: refresh, loading: refreshing }}>
+        <Notice tone="danger" action={{ label: t('client.progress.tryAgain'), onPress: refresh, loading: refreshing }}>
           {error}
         </Notice>
       ) : null}
 
-      <Section title="Body weight">
+      <Section title={t('client.progress.weight.title')}>
         {weights ? (
           <WeightSection weights={weights} unit={settings.units} trainer={trainer} onSaved={reload} />
         ) : !error ? (
@@ -160,7 +169,7 @@ export default function Progress() {
         ) : null}
       </Section>
 
-      <Section title="Measurements">
+      <Section title={t('client.progress.measure.title')}>
         {measurements ? (
           <MeasurementsSection
             measurements={measurements}
@@ -173,7 +182,7 @@ export default function Progress() {
         ) : null}
       </Section>
 
-      <Section title="Photos">
+      <Section title={t('client.progress.photos.section')}>
         {photos ? (
           <PhotosSection photos={photos} links={links} trainer={trainer} />
         ) : !error ? (
@@ -181,7 +190,7 @@ export default function Progress() {
         ) : null}
       </Section>
 
-      <Section title="Weekly check-in">
+      <Section title={t('client.progress.checkIn.section')}>
         {checkIns ? <CheckInSection checkIns={checkIns} /> : !error ? <Loading height={120} /> : null}
       </Section>
     </ScrollView>
@@ -228,14 +237,18 @@ function WeightSection({
   const last = points.at(-1);
 
   async function remove(w: BodyWeight) {
-    const sure = await confirm('Remove this weight?', `The weight from ${dayMonth(w.day)} will be removed.`, 'Remove');
+    const sure = await confirm(
+      t('client.progress.weight.removeTitle'),
+      t('client.progress.weight.removeBody', { day: fromDayKey(w.day) }),
+      t('client.progress.weight.removeAction'),
+    );
     if (!sure) return;
     setProblem(null);
     try {
       await deleteBodyWeight(w.day);
       onSaved();
     } catch (e) {
-      setProblem(saveError(e, 'That didn’t remove. Check your connection and try again.'));
+      setProblem(saveError(e, t('client.progress.weight.removeFailed')));
     }
   }
 
@@ -247,25 +260,30 @@ function WeightSection({
             {formatWeight(latest.weight_kg, unit)}
           </Text>
           <Text variant="footnote" tone="secondary">
-            {change !== null ? `${signed(`${formatNumber(Math.abs(change), 1)} ${unit}`, change)} in 30 days · ` : ''}
-            {dayMonth(latest.day)}
+            {t('client.progress.weight.latest', {
+              changed: change === null ? 'no' : 'yes',
+              change: signedNumber(change ?? 0, 1, 'plusMinusZero'),
+              unit,
+              days: 30,
+              day: fromDayKey(latest.day),
+            })}
           </Text>
         </View>
       ) : (
-        <Body secondary>Log your weight to see how it changes over time.</Body>
+        <Body secondary>{t('client.progress.weight.empty')}</Body>
       )}
-      <Segmented options={RANGES} value={range} onChange={setRange} />
+      <Segmented options={rangeOptions()} value={range} onChange={setRange} />
       <LineChart
         points={points}
         format={(v) => formatNumber(v, 1)}
         accessibilityLabel={
           first && last
-            ? `Body weight from ${formatNumber(first.value, 2)} ${unit} to ${formatNumber(last.value, 2)} ${unit}`
-            : 'Body weight: nothing logged yet'
+            ? t('client.progress.weight.chart', { from: twoDecimals(first.value), to: twoDecimals(last.value), unit })
+            : t('client.progress.weight.chartNone')
         }
       />
       <Button
-        title="Log weight"
+        title={t('client.progress.weight.log')}
         icon="add"
         variant="secondary"
         onPress={() => setSheet((s) => ({ open: true, key: s.key + 1 }))}
@@ -274,7 +292,7 @@ function WeightSection({
       {weights.length ? (
         <View>
           <Text variant="label" tone="secondary" style={{ marginBottom: Spacing.one }}>
-            Recent
+            {t('client.progress.weight.recent')}
           </Text>
           {[...weights]
             .reverse()
@@ -290,8 +308,9 @@ function WeightSection({
                 <IconButton
                   icon="trash-outline"
                   tone="secondary"
-                  label={`Remove the weight from ${dayMonth(w.day)}`}
+                  label={t('client.progress.weight.remove', { day: fromDayKey(w.day) })}
                   onPress={() => remove(w)}
+                  testID={`weight-remove-${i}`}
                   style={{ marginEnd: -Spacing.tight }}
                 />
               </View>
@@ -300,7 +319,10 @@ function WeightSection({
       ) : null}
       <ErrorText>{problem}</ErrorText>
       <SeenBy trainer={trainer} />
-      <Sheet visible={sheet.open} onClose={() => setSheet((s) => ({ ...s, open: false }))} title="Log weight">
+      <Sheet
+        visible={sheet.open}
+        onClose={() => setSheet((s) => ({ ...s, open: false }))}
+        title={t('client.progress.weight.log')}>
         <WeightForm
           key={sheet.key}
           weights={weights}
@@ -347,7 +369,7 @@ function WeightForm({ weights, unit, onSaved }: { weights: BodyWeight[]; unit: W
           ? null
           : toKg(value, unit);
     if (kg === null || kg < 20 || kg > 400) {
-      return setProblem(`Enter a weight between ${rangeLabel(fromKg(20, unit), fromKg(400, unit), 1, unit)}.`);
+      return setProblem(t('client.progress.weight.range', { ...inwards(fromKg(20, unit), fromKg(400, unit)), unit }));
     }
     setBusy(true);
     try {
@@ -363,10 +385,10 @@ function WeightForm({ weights, unit, onSaved }: { weights: BodyWeight[]; unit: W
     <>
       <DaySwitcher day={day} onChange={changeDay} daysBack={365} />
       <TextField
-        label={`Weight (${unit})`}
+        label={t('client.progress.weight.field', { unit })}
         value={text}
-        onChangeText={(t) => {
-          setText(t);
+        onChangeText={(typed) => {
+          setText(typed);
           setTyped(true);
         }}
         keyboardType="decimal-pad"
@@ -376,11 +398,11 @@ function WeightForm({ weights, unit, onSaved }: { weights: BodyWeight[]; unit: W
       />
       {existing ? (
         <Text variant="footnote" tone="secondary">
-          This replaces the {formatWeight(existing.weight_kg, unit)} logged that day.
+          {t('client.progress.weight.replaces', { weight: formatWeight(existing.weight_kg, unit) })}
         </Text>
       ) : null}
       <ErrorText>{problem}</ErrorText>
-      <Button title="Save" onPress={save} loading={busy} />
+      <Button title={t('client.progress.save')} onPress={save} loading={busy} />
     </>
   );
 }
@@ -410,6 +432,7 @@ function MeasurementsSection({
     .map((m) => ({ day: m.day, value: fromCm(m[chart] ?? 0, lengths) }));
   const first = points[0];
   const last = points.at(-1);
+  const labels = measurementLabels();
 
   return (
     <Card style={{ gap: Spacing.gutter }}>
@@ -426,15 +449,15 @@ function MeasurementsSection({
                   : null;
               return (
                 <View key={key} style={styles.tile}>
-                  <Text variant="footnote" tone="secondary" numberOfLines={1}>
-                    {label}
+                  <Text variant="footnote" tone="secondary" numberOfLines={2}>
+                    {t(label)}
                   </Text>
                   <Text variant="rowTitle" style={[Tabular, { ...fontOf('textSemi') }]} numberOfLines={1}>
                     {formatLength(latest, lengths).replace(/ (?=\S+$)/, '\u00a0')}
                   </Text>
                   {change !== null ? (
-                    <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={1}>
-                      {signed(`${formatNumber(Math.abs(change), 1)}\u00a0${lengths}`, change)}
+                    <Text variant="footnote" tone="secondary" style={Tabular} numberOfLines={2}>
+                      {t('client.progress.measure.change', { change: signedNumber(change, 1, 'plusMinusZero'), unit: lengths })}
                     </Text>
                   ) : null}
                 </View>
@@ -450,33 +473,42 @@ function MeasurementsSection({
       {measurements.length ? (
         <>
           <Chips
-            options={MEASUREMENT_LABELS}
+            options={labels}
             value={chart}
             onChange={(k) => k && setChart(k)}
             background={Colors.surface}
+            testIDPrefix="measure-chip-"
           />
           <LineChart
             points={points}
             format={(v) => formatNumber(v, 1)}
             accessibilityLabel={
               first && last
-                ? `${MEASUREMENT_LABELS[chart]} from ${formatNumber(first.value, 2)} ${lengths} to ${formatNumber(last.value, 2)} ${lengths}`
-                : `${MEASUREMENT_LABELS[chart]}: nothing logged yet`
+                ? t('client.progress.measure.chart', {
+                    measure: chart,
+                    from: twoDecimals(first.value),
+                    to: twoDecimals(last.value),
+                    unit: lengths,
+                  })
+                : t('client.progress.measure.chartNone', { measure: chart })
             }
           />
         </>
       ) : (
-        <Body secondary>Measure your waist, hips, chest, arms and thighs to see the changes the scale misses.</Body>
+        <Body secondary>{t('client.progress.measure.empty')}</Body>
       )}
       <Button
-        title="Add measurements"
+        title={t('client.progress.measure.add')}
         icon="add"
         variant="secondary"
         onPress={() => setSheet((s) => ({ open: true, key: s.key + 1 }))}
         testID="add-measurements"
       />
       <SeenBy trainer={trainer} />
-      <Sheet visible={sheet.open} onClose={() => setSheet((s) => ({ ...s, open: false }))} title="Add measurements">
+      <Sheet
+        visible={sheet.open}
+        onClose={() => setSheet((s) => ({ ...s, open: false }))}
+        title={t('client.progress.measure.add')}>
         <MeasurementsForm
           key={sheet.key}
           measurements={measurements}
@@ -531,7 +563,7 @@ function MeasurementsForm({
     setProblem(null);
     const prefilled = textsFor(existing, lengths);
     const row: Measurements = { day, waist_cm: null, hips_cm: null, chest_cm: null, arm_cm: null, thigh_cm: null };
-    for (const { key, label, min, max } of MEASUREMENTS) {
+    for (const { key, min, max } of MEASUREMENTS) {
       const text = texts[key].trim();
       if (!text) continue;
       // A value left as it was keeps its exact cm.
@@ -544,11 +576,17 @@ function MeasurementsForm({
               return typed === null ? null : toCm(typed, lengths);
             })();
       if (value === null || value < min || value > max) {
-        return setProblem(`${label}: ${rangeLabel(fromCm(min, lengths), fromCm(max, lengths), 1, lengths)}`);
+        return setProblem(
+          t('client.progress.measure.range', {
+            measure: key,
+            ...inwards(fromCm(min, lengths), fromCm(max, lengths)),
+            unit: lengths,
+          }),
+        );
       }
       row[key] = value;
     }
-    if (MEASUREMENTS.every(({ key }) => row[key] === null)) return setProblem('Fill in at least one measurement.');
+    if (MEASUREMENTS.every(({ key }) => row[key] === null)) return setProblem(t('client.progress.measure.none'));
     setBusy(true);
     try {
       await saveMeasurements(row);
@@ -562,23 +600,24 @@ function MeasurementsForm({
   return (
     <>
       <DaySwitcher day={day} onChange={changeDay} daysBack={365} />
-      {MEASUREMENTS.map(({ key, label }) => (
+      {MEASUREMENTS.map(({ key }) => (
         <TextField
           key={key}
-          label={`${label} (${lengths})`}
+          label={t('client.progress.measure.field', { measure: key, unit: lengths })}
           value={texts[key]}
-          onChangeText={(t) => setTexts((old) => ({ ...old, [key]: t }))}
+          onChangeText={(typed) => setTexts((old) => ({ ...old, [key]: typed }))}
           keyboardType="decimal-pad"
           placeholder={latest[key] || '–'}
+          testID={`measure-${key}`}
         />
       ))}
       {existing ? (
         <Text variant="footnote" tone="secondary">
-          This replaces the measurements logged that day.
+          {t('client.progress.measure.replaces')}
         </Text>
       ) : null}
       <ErrorText>{problem}</ErrorText>
-      <Button title="Save" onPress={save} loading={busy} />
+      <Button title={t('client.progress.save')} onPress={save} loading={busy} testID="measure-save" />
     </>
   );
 }
@@ -608,7 +647,9 @@ function PhotosSection({
                   key={pose.key}
                   accessibilityRole="button"
                   accessibilityLabel={
-                    photo ? `${pose.label} photo, ${dayMonth(photo.day)}` : `Add ${pose.label.toLowerCase()} photo`
+                    photo
+                      ? t('client.progress.photos.photoOf', { pose: pose.key, day: fromDayKey(photo.day) })
+                      : t('client.progress.photos.add', { pose: pose.key })
                   }
                   onPress={() => router.push('/progress/photos')}
                   style={styles.thumbWrap}>
@@ -623,20 +664,29 @@ function PhotosSection({
                       <Ionicons name="body-outline" size={28} color={Colors.textSecondary} />
                     )}
                   </View>
-                  <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} numberOfLines={2}>
-                    {pose.label}
-                    {photo ? ` · ${dayMonth(photo.day)}` : ''}
+                  <Text variant="footnote" tone="secondary" style={{ textAlign: 'center' }} numberOfLines={3}>
+                    {photo
+                      ? t('client.progress.photos.title', { pose: pose.key, day: fromDayKey(photo.day) })
+                      : t(pose.label)}
                   </Text>
                 </Pressable>
               );
             })}
           </View>
-          <Button title="See all" variant="secondary" onPress={() => router.push('/progress/photos')} />
+          <Button
+            title={t('client.progress.photos.seeAll')}
+            variant="secondary"
+            onPress={() => router.push('/progress/photos')}
+          />
         </>
       ) : (
         <>
-          <Body secondary>Photos from the front, side and back show changes the scale can&apos;t.</Body>
-          <Button title="Add progress photos" variant="secondary" onPress={() => router.push('/progress/photos')} />
+          <Body secondary>{t('client.progress.photos.empty')}</Body>
+          <Button
+            title={t('client.progress.photos.addFirst')}
+            variant="secondary"
+            onPress={() => router.push('/progress/photos')}
+          />
         </>
       )}
       <SeenBy trainer={trainer} photos />
@@ -659,30 +709,34 @@ function CheckInSection({ checkIns }: { checkIns: CheckIn[] }) {
         <View style={styles.listRow}>
           <Ionicons name="checkmark-circle-outline" size={22} color={Colors.success} />
           <Text variant="callout" style={{ flex: 1 }}>
-            Checked in for the week of {dayMonth(week)}
+            {t('client.progress.checkIn.done', { week: fromDayKey(week) })}
           </Text>
           <Button
-            title="Edit"
+            title={t('client.progress.checkIn.edit')}
             variant="ghost"
             size="small"
-            accessibilityLabel="Edit this week’s check-in"
+            accessibilityLabel={t('client.progress.checkIn.editSpoken')}
             onPress={() => router.push('/progress/check-in')}
           />
         </View>
       ) : (
         <>
-          <Body>How did your week go?</Body>
-          <Button title="Check in" onPress={() => router.push('/progress/check-in')} />
+          <Body>{t('client.progress.checkIn.ask')}</Body>
+          <Button title={t('client.progress.checkIn.start')} onPress={() => router.push('/progress/check-in')} />
         </>
       )}
       {replies.map((r) => (
         <Text key={`${r.trainer_id}-${r.updated_at}`} variant="callout" numberOfLines={3}>
-          <Text style={{ ...fontOf('textSemi') }}>{r.trainer_name}:</Text> {r.body}
+          <T
+            k="client.progress.checkIn.reply"
+            args={{ who: replyWho(r.trainer_name), name: r.trainer_name, body: r.body }}
+            tags={{ who: Bold }}
+          />
         </Text>
       ))}
       {checkIns.length ? (
         <Button
-          title="See all check-ins"
+          title={t('client.progress.checkIn.seeAll')}
           variant="ghost"
           size="small"
           onPress={() => router.push('/progress/check-in')}
@@ -691,6 +745,10 @@ function CheckInSection({ checkIns }: { checkIns: CheckIn[] }) {
       ) : null}
     </Card>
   );
+}
+
+function Bold(chunk: ReactNode) {
+  return <Text style={{ ...fontOf('textSemi') }}>{chunk}</Text>;
 }
 
 const styles = themed(() => ({

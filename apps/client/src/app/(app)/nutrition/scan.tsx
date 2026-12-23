@@ -3,15 +3,16 @@ import { useState } from 'react';
 
 import { BarcodeScanner } from '@/components/barcode-scanner';
 import { FoodSheet } from '@/components/food-sheet';
+import { t } from '@/i18n';
 import {
   dayKey,
+  foodName,
   FoodError,
   hasNutrition,
   isDayKey,
   isMeal,
   lookupBarcode,
   mealForNow,
-  mealLabel,
   type Food,
 } from '@/lib/food';
 import { useGoBack } from '@/lib/nav';
@@ -38,12 +39,15 @@ export default function ScanFood() {
         setFood(found);
         return;
       }
+      // A product with no name is stored as the English "Unnamed product" (lib/food.ts foodName): the form starts
+      // with an empty name then, for the person to type the food's own.
+      const name = found && foodName(found.name) === found.name ? found.name : '';
       router.replace({
         pathname: '/nutrition/custom',
-        params: { meal, day, barcode: code, name: found?.name ?? '', brand: found?.brand ?? '' },
+        params: { meal, day, barcode: code, name, brand: found?.brand ?? '', known: found ? 'yes' : '' },
       });
     } catch (e) {
-      setMessage(e instanceof FoodError ? e.message : 'Couldn’t look that up right now. Try again.');
+      setMessage(e instanceof FoodError ? e.message : t('client.food.scan.failed'));
       setBusy(false);
     }
   }
@@ -59,7 +63,7 @@ export default function ScanFood() {
       <FoodSheet
         mode="add"
         food={food}
-        actionLabel={`Add to ${mealLabel(meal)}`}
+        actionLabel={t('client.food.addTo', { meal })}
         onClose={() => {
           setFood(null);
           setBusy(false);

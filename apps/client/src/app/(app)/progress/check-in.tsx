@@ -6,20 +6,22 @@ import { Avatar } from '@/components/avatar';
 import { ScaleChoice } from '@/components/scale-choice';
 import { Button, Card, ErrorText, Notice, Section, Skeleton, Text, TextField, useDelayed } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, themed } from '@/constants/theme';
+import { T, t } from '@/i18n';
 import { useAuth } from '@/lib/auth';
 import { useChatEvents } from '@/lib/chat-live';
-import { dayMonth } from '@/lib/days';
 import { saveError } from '@/lib/errors';
 import { haptic } from '@/lib/haptics';
-import { shiftDay } from '@/lib/food';
+import { fromDayKey, shiftDay } from '@/lib/food';
 import {
   CHECK_IN_QUESTIONS,
   checkInWeekKey,
   loadBodyWeights,
   loadCheckIns,
   markRepliesSeen,
+  replyWho,
   saveBodyWeight,
   saveCheckIn,
+  trainerFirstName,
   type BodyWeight,
   type CheckIn,
   type CheckInQuestion,
@@ -27,16 +29,30 @@ import {
 import { serial } from '@/lib/serial';
 import { dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';
-import { loadTrainers, trainerTitle } from '@/lib/trainers';
-import { formatWeight, fromKg, parseNumber, rangeLabel, toKg, weightInput, type WeightUnit } from '@/lib/units';
+import { loadTrainers } from '@/lib/trainers';
+import { formatWeight, fromKg, parseNumber, toKg, weightInput, type WeightUnit } from '@/lib/units';
 
 const MAX_TEXT = 1000;
 
-// The first names of the person's trainers (none when they have no trainer). Throws when it can't
-// tell (no signal), so the screen keeps its neutral wording instead of saying there's no trainer.
-async function trainerNames(): Promise<string[]> {
+// The first names of the person's trainers (none when they have no trainer; null for a trainer with no name, the
+// server's stand-in). Throws when it can't tell (no signal), so the screen keeps its neutral wording instead of
+// saying there's no trainer.
+async function trainerNames(): Promise<(string | null)[]> {
   const list = await loadTrainers();
-  return list.map((t) => trainerTitle(t).split(' ')[0] || trainerTitle(t));
+  return list.map(trainerFirstName);
+}
+
+// Who sees the check-in, for the words under the form: no trainer, one by name, one with no name, or several.
+function seenBy(trainers: (string | null)[]): 'none' | 'named' | 'trainer' | 'many' {
+  if (trainers.length > 1) return 'many';
+  if (trainers.length === 0) return 'none';
+  return trainers[0] === null ? 'trainer' : 'named';
+}
+
+// A limit in the person's units, rounded inwards to one decimal so both ends are allowed (as rangeLabel rounds them).
+function inwards(min: number, max: number): { min: number; max: number } {
+  // The small nudge keeps floating point noise (78.69999…) from rounding the wrong way.
+  return { min: Math.ceil(min * 10 - 1e-9) / 10, max: Math.floor(max * 10 + 1e-9) / 10 };
 }
 
 type Answers = Record<CheckInQuestion, number | null>;
@@ -50,16 +66,16 @@ export default function CheckInScreen() {
   const [checkIns, setCheckIns] = useState<CheckIn[] | null>(null);
   // Null until loaded: the form waits for them, so a weight already logged today is never written over.
   const [weights, setWeights] = useState<BodyWeight[] | null>(null);
-  const [trainers, setTrainers] = useState<string[] | null>(null);
+  const [trainers, setTrainers] = useState<(string | null)[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-  const [sent, setSent] = useState<string | null>(null);
+  const [sent, setSent] = useState<'sent' | 'updated' | null>(null);
 
   const load = useMemo(
     () =>
       serial(async (current) => {
         const today = dayKey(new Date());
-        const [c, t, w] = await Promise.all([
+        const [c, names, w] = await Promise.all([
           loadCheckIns(12).catch(() => null),
           trainerNames().catch(() => null),
           // The check-in week, and today for the weight saved with it.
@@ -67,9 +83,9 @@ export default function CheckInScreen() {
         ]);
         if (!current()) return;
         if (c) setCheckIns(c);
-        if (t !== null) setTrainers(t);
+        if (names !== null) setTrainers(names);
         if (w) setWeights(w);
-        setError(c && w ? null : 'Couldn’t load your check-ins. Check your connection and try again.');
+        setError(c && w ? null : t('client.progress.checkIn.loadFailed'));
         const newest = (c ?? [])
           .flatMap((x) => x.replies)
           .map((r) => r.updated_at)
@@ -109,7 +125,7 @@ export default function CheckInScreen() {
       keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={Colors.textSecondary} />}>
       {error ? (
-        <Notice tone="danger" action={{ label: 'Try again', onPress: refresh, loading: refreshing }}>
+        <Notice tone="danger" action={{ label: t('client.progress.tryAgain'), onPress: refresh, loading: refreshing }}>
           {error}
         </Notice>
       ) : null}
@@ -120,9 +136,13 @@ export default function CheckInScreen() {
       ) : (
         <>
           <Text variant="title" accessibilityRole="header">
-            Your week of {dayMonth(week)}
+            {t('client.progress.checkIn.title', { week: fromDayKey(week) })}
           </Text>
-          {sent ? <Notice tone="success">{sent}</Notice> : null}
+          {sent ? (
+            <View testID="check-in-sent">
+              <Notice tone="success">{t('client.progress.checkIn.sent', { sent })}</Notice>
+            </View>
+          ) : null}
           <CheckInForm
             // A check-in that turns up (sent here or on another phone) fills the form again.
             key={`${existing?.id ?? 'new'}-${settings.units}`}
@@ -133,23 +153,19 @@ export default function CheckInScreen() {
             unit={settings.units}
             onSaved={(updated) => {
               haptic.success();
-              setSent(updated ? 'Check-in updated.' : 'Check-in sent.');
+              setSent(updated ? 'updated' : 'sent');
               load(true);
             }}
           />
           {/* Only once the trainers are known: who sees it depends on them. */}
           {trainers ? (
             <Text variant="footnote" tone="secondary">
-              {trainers.length === 0
-                ? 'When you have a trainer, they’ll see your check-ins.'
-                : trainers.length === 1
-                  ? `${trainers[0]} sees your check-in and can reply.`
-                  : 'Your trainers see your check-in and can reply.'}
+              {t('client.progress.checkIn.seenBy', { who: seenBy(trainers), name: trainers[0] ?? '' })}
             </Text>
           ) : null}
 
           {checkIns.length ? (
-            <Section title="Past check-ins" style={{ marginTop: Spacing.three }}>
+            <Section title={t('client.progress.checkIn.past')} style={{ marginTop: Spacing.three }}>
               {checkIns.map((c) => (
                 <PastCheckIn key={c.id} checkIn={c} unit={settings.units} />
               ))}
@@ -194,7 +210,7 @@ function CheckInForm({
     setProblem(null);
     const { rating, energy, sleep, stress } = answers;
     if (rating === null || energy === null || sleep === null || stress === null) {
-      return setProblem('Pick an answer for each question.');
+      return setProblem(t('client.progress.checkIn.unanswered'));
     }
     const text = weight.trim();
     // A weight left as it was keeps its exact kg; only typed text is converted.
@@ -204,7 +220,7 @@ function CheckInForm({
       const value = parseNumber(text);
       kg = !typed && start.kg !== null ? start.kg : value === null ? null : toKg(value, unit);
       if (kg === null || kg < 20 || kg > 400) {
-        return setProblem(`Enter a weight between ${rangeLabel(fromKg(20, unit), fromKg(400, unit), 1, unit)}.`);
+        return setProblem(t('client.progress.weight.range', { ...inwards(fromKg(20, unit), fromKg(400, unit)), unit }));
       }
     }
     setBusy(true);
@@ -240,25 +256,25 @@ function CheckInForm({
         />
       ))}
       <TextField
-        label="Wins this week"
+        label={t('client.progress.checkIn.wins')}
         value={wins}
         onChangeText={setWins}
-        placeholder="What went well?"
+        placeholder={t('client.progress.checkIn.winsPlaceholder')}
         multiline
         maxLength={MAX_TEXT}
         style={styles.multiline}
       />
       <TextField
-        label="Struggles"
+        label={t('client.progress.checkIn.struggles')}
         value={struggles}
         onChangeText={setStruggles}
-        placeholder="What was hard?"
+        placeholder={t('client.progress.checkIn.strugglesPlaceholder')}
         multiline
         maxLength={MAX_TEXT}
         style={styles.multiline}
       />
       <TextField
-        label={`Weight in ${unit}`}
+        label={t('client.progress.checkIn.weight', { unit })}
         optional
         value={weight}
         onChangeText={setWeight}
@@ -266,7 +282,7 @@ function CheckInForm({
       />
       <ErrorText>{problem}</ErrorText>
       <Button
-        title={existing ? 'Update check-in' : 'Send check-in'}
+        title={t('client.progress.checkIn.send', { update: existing ? 'yes' : 'no' })}
         onPress={send}
         loading={busy}
         testID="send-check-in"
@@ -278,29 +294,50 @@ function CheckInForm({
 function PastCheckIn({ checkIn, unit }: { checkIn: CheckIn; unit: WeightUnit }) {
   return (
     <Card style={{ gap: Spacing.two }}>
-      <Text variant="headline">Week of {dayMonth(checkIn.week_start)}</Text>
+      <Text variant="headline">{t('client.progress.checkIn.week', { week: fromDayKey(checkIn.week_start) })}</Text>
       {CHECK_IN_QUESTIONS.map((q) => (
-        <Answer key={q.key} label={q.short}>
-          {q.words[checkIn[q.key] - 1] ?? '–'}
+        <Answer key={q.key}>
+          <T
+            k="client.progress.checkIn.pastAnswer"
+            args={{ question: q.key, n: checkIn[q.key] }}
+            tags={{ label: Label }}
+          />
         </Answer>
       ))}
-      {checkIn.weight_kg !== null ? <Answer label="Weight">{formatWeight(checkIn.weight_kg, unit)}</Answer> : null}
-      {checkIn.wins ? <Answer label="Wins">{checkIn.wins}</Answer> : null}
-      {checkIn.struggles ? <Answer label="Struggles">{checkIn.struggles}</Answer> : null}
+      {checkIn.weight_kg !== null ? (
+        <Answer>
+          <T
+            k="client.progress.checkIn.pastWeight"
+            args={{ weight: formatWeight(checkIn.weight_kg, unit) }}
+            tags={{ label: Label }}
+          />
+        </Answer>
+      ) : null}
+      {checkIn.wins ? (
+        <Answer>
+          <T k="client.progress.checkIn.pastWins" args={{ text: checkIn.wins }} tags={{ label: Label }} />
+        </Answer>
+      ) : null}
+      {checkIn.struggles ? (
+        <Answer>
+          <T k="client.progress.checkIn.pastStruggles" args={{ text: checkIn.struggles }} tags={{ label: Label }} />
+        </Answer>
+      ) : null}
       {checkIn.replies.map((r) => (
         <View key={`${r.trainer_id}-${r.updated_at}`} style={styles.reply}>
-          <Avatar url={r.trainer_avatar} name={r.trainer_name} size={32} />
+          <Avatar url={r.trainer_avatar} name={r.trainer_name || t('shared.chat.person.yourTrainer')} size={32} />
           <View style={{ flex: 1, gap: 2 }}>
             <Text variant="footnote" style={{ ...fontOf('textSemi') }}>
-              {r.trainer_name}
-              {Number.isNaN(Date.parse(r.updated_at)) ? (
-                ''
-              ) : (
-                <Text tone="secondary" style={{ ...fontOf('text') }}>
-                  {' '}
-                  · {dayMonth(dayKey(new Date(r.updated_at)))}
-                </Text>
-              )}
+              <T
+                k="client.progress.checkIn.replyFrom"
+                args={{
+                  who: replyWho(r.trainer_name),
+                  name: r.trainer_name,
+                  dated: Number.isNaN(Date.parse(r.updated_at)) ? 'no' : 'yes',
+                  day: Number.isNaN(Date.parse(r.updated_at)) ? new Date(0) : fromDayKey(dayKey(new Date(r.updated_at))),
+                }}
+                tags={{ when: When }}
+              />
             </Text>
             <Text variant="callout">{r.body}</Text>
           </View>
@@ -310,12 +347,20 @@ function PastCheckIn({ checkIn, unit }: { checkIn: CheckIn; unit: WeightUnit }) 
   );
 }
 
-// "Energy: Good", the label quieter than the answer.
-function Answer({ label, children }: { label: string; children: ReactNode }) {
+// "Energy: Good", the label (the message's <label> part) quieter than the answer.
+function Answer({ children }: { children: ReactNode }) {
+  return <Text variant="callout">{children}</Text>;
+}
+
+function Label(chunk: ReactNode) {
+  return <Text tone="secondary">{chunk}</Text>;
+}
+
+// The day of a trainer's reply, quieter than their name.
+function When(chunk: ReactNode) {
   return (
-    <Text variant="callout">
-      <Text tone="secondary">{label}: </Text>
-      {children}
+    <Text tone="secondary" style={{ ...fontOf('text') }}>
+      {chunk}
     </Text>
   );
 }
@@ -325,7 +370,7 @@ function Loading() {
   const shown = useDelayed();
   if (!shown) return null;
   return (
-    <View accessible accessibilityLabel="Loading" style={{ gap: Spacing.three }}>
+    <View accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading" style={{ gap: Spacing.three }}>
       <Skeleton width="70%" height={24} />
       <Skeleton height={420} radius={Radius.large} />
     </View>

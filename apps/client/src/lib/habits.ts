@@ -108,7 +108,8 @@ export async function logHabit(day: string, habit: Habit, amount: number, add = 
   });
   if (error) throw error;
   const row = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | null;
-  if (!row) throw new Error('No answer');
+  // No row came back: the screens word it as a failed save (saveError's fallback).
+  if (!row) throw new Error();
   return cleanDay(row);
 }
 

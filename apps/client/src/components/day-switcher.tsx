@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 import { DirIcon } from '@/components/dir';
 import { Text } from '@/components/ui';
 import { Colors, Spacing, themed } from '@/constants/theme';
+import { t } from '@/i18n';
 import { relativeDay } from '@/lib/days';
 import { shiftDay } from '@/lib/food';
 import { dayKey } from '@/lib/sessions';
@@ -27,7 +28,7 @@ export function DaySwitcher({ day, onChange, daysBack, testIDPrefix }: DaySwitch
     <View style={styles.row}>
       <Arrow
         icon="chevron-back"
-        label="Day before"
+        label={t('client.progress.day.before')}
         disabled={!canGoBack}
         onPress={() => onChange(shiftDay(day, -1))}
         testID={testIDPrefix ? `${testIDPrefix}-prev` : undefined}
@@ -37,7 +38,7 @@ export function DaySwitcher({ day, onChange, daysBack, testIDPrefix }: DaySwitch
       </Text>
       <Arrow
         icon="chevron-forward"
-        label="Day after"
+        label={t('client.progress.day.after')}
         disabled={!canGoOn}
         onPress={() => onChange(shiftDay(day, 1))}
         testID={testIDPrefix ? `${testIDPrefix}-next` : undefined}

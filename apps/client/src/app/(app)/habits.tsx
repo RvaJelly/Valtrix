@@ -21,10 +21,11 @@ import {
   useDelayed,
 } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
-import { t } from '@/i18n';
+import { T, t } from '@/i18n';
 import { useChatEvents } from '@/lib/chat-live';
 import { weekdayLetter } from '@/lib/days';
 import { saveError } from '@/lib/errors';
+import { signedNumber } from '@/lib/format';
 import { haptic } from '@/lib/haptics';
 import { shiftDay } from '@/lib/food';
 import {
@@ -51,12 +52,10 @@ import { serial } from '@/lib/serial';
 import { dayKey } from '@/lib/sessions';
 import { useSettings } from '@/lib/settings';
 import {
-  formatNumber,
   formatSleep,
   formatSteps,
   formatWater,
   parseNumber,
-  rangeLabel,
   trim,
   waterStep,
   waterToMl,
@@ -66,25 +65,30 @@ import {
   type WeightUnit,
 } from '@/lib/units';
 
-const SLEEP_CHIPS = {
-  '360': '6 h',
-  '390': '6 h 30',
-  '420': '7 h',
-  '450': '7 h 30',
-  '480': '8 h',
-  '510': '8 h 30',
-  '540': '9 h',
-} as const;
-type SleepChip = keyof typeof SLEEP_CHIPS;
+// The night's sleep the chips offer, in minutes: 6 h to 9 h by half hours.
+const SLEEP_CHIPS = [360, 390, 420, 450, 480, 510, 540] as const;
+
+// The chips' labels, "6 h" and "6 h 30", by the chip's minutes.
+function sleepChips(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const m of SLEEP_CHIPS) {
+    const minutes = m % 60;
+    out[String(m)] = t('client.progress.habits.sleepChip', { part: minutes ? 'some' : 'none', hours: Math.floor(m / 60), minutes });
+  }
+  return out;
+}
 
 const MAX_STEPS = 200000;
 
 const MAX_SLEEP = 24 * 60;
 
-// Water as it is read out: "2.1 litres", "750 millilitres", "25 ounces".
-function spokenWater(ml: number, unit: WeightUnit) {
-  if (unit === 'lb') return `${formatNumber(ml / ML_PER_FL_OZ)} ounces`;
-  return ml < 1000 ? `${formatNumber(ml)} millilitres` : `${formatNumber(ml / 1000, 1)} litres`;
+// The steps one tap on the Steps card adds.
+const STEPS_STEP = 1000;
+
+// Water as it is read out ("2.1 litres", "750 millilitres", "25 ounces"): the amount the message reads, and its unit.
+function spokenWater(ml: number, unit: WeightUnit): { amount: number; unit: 'oz' | 'ml' | 'l' } {
+  if (unit === 'lb') return { amount: Math.round(ml / ML_PER_FL_OZ), unit: 'oz' };
+  return ml < 1000 ? { amount: Math.round(ml), unit: 'ml' } : { amount: Math.round(ml / 100) / 10, unit: 'l' };
 }
 
 function amountOf(habit: Habit, day: HabitDay) {
@@ -95,11 +99,9 @@ function targetOf(habit: Habit, targets: HabitTargets) {
   return habit === 'water' ? targets.water_ml : habit === 'steps' ? targets.steps : targets.sleep_minutes;
 }
 
-function spokenSleep(minutes: number) {
-  const hours = Math.floor(minutes / 60);
-  const rest = Math.round(minutes % 60);
-  const parts = [hours ? `${hours} ${hours === 1 ? 'hour' : 'hours'}` : '', rest ? `${rest} minutes` : ''];
-  return parts.filter(Boolean).join(' ') || '0 minutes';
+// Sleep as it is read out ("7 hours 30 minutes"): the hours and minutes the message reads.
+function spokenSleep(minutes: number): { hours: number; minutes: number } {
+  return { hours: Math.floor(minutes / 60), minutes: Math.round(minutes % 60) };
 }
 
 // Water, steps and last night's sleep, day by day, against the person's own targets.
@@ -148,7 +150,7 @@ export default function Habits() {
         if (!current()) return;
         if (found) merge(found);
         if (saved) setTargets(saved);
-        setError(found && saved ? null : 'Couldn’t load your habits. Check your connection and try again.');
+        setError(found && saved ? null : t('client.progress.habits.loadFailed'));
       }),
     [merge],
   );
@@ -244,7 +246,8 @@ export default function Habits() {
   const week = Array.from({ length: 7 }, (_, i) => shiftDay(day, i - 6)).map((d) => days?.[d] ?? emptyDay(d));
   const step = waterStep(unit);
   const wUnit = waterUnit(unit);
-  const water = `${formatNumber(waterValue(current.water_ml, unit))} / ${formatNumber(waterValue(goals.water_ml, unit))} ${wUnit}`;
+  const water = { amount: waterValue(current.water_ml, unit), target: waterValue(goals.water_ml, unit), unit: wUnit };
+  const stepWater = waterValue(step, unit);
   const card = stepsCard({
     status: healthStatus,
     connected: counting,
@@ -259,7 +262,7 @@ export default function Habits() {
       keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={Colors.textSecondary} />}>
       {error ? (
-        <Notice tone="danger" action={{ label: 'Try again', onPress: refresh, loading: refreshing }}>
+        <Notice tone="danger" action={{ label: t('client.progress.tryAgain'), onPress: refresh, loading: refreshing }}>
           {error}
         </Notice>
       ) : null}
@@ -282,37 +285,49 @@ export default function Habits() {
         <>
           <HabitCard
             icon="water-outline"
-            title="Water"
-            value={water}
+            title={t('client.progress.habits.water')}
+            value={<T k="client.progress.habits.waterValue" args={water} tags={{ goal: Goal }} />}
             share={current.water_ml / goals.water_ml}
-            label={`Water, ${formatNumber(waterValue(current.water_ml, unit))} of ${formatNumber(waterValue(goals.water_ml, unit))} ${wUnit}`}>
+            label={t('client.progress.habits.waterLabel', water)}>
             <View style={styles.buttons}>
               <SmallButton
-                title={`+${formatNumber(waterValue(step, unit))} ${wUnit}`}
-                label={`Add ${formatNumber(waterValue(step, unit))} ${wUnit} of water`}
+                title={t('client.progress.habits.waterChange', { change: signedNumber(stepWater, 0, 'always'), unit: wUnit })}
+                label={t('client.progress.habits.waterChangeSpoken', { action: 'add', amount: stepWater, unit: wUnit })}
                 onPress={() => quickAdd('water', step)}
+                testID="water-add-small"
               />
               <SmallButton
-                title={`+${formatNumber(waterValue(step * 2, unit))} ${wUnit}`}
-                label={`Add ${formatNumber(waterValue(step * 2, unit))} ${wUnit} of water`}
+                title={t('client.progress.habits.waterChange', {
+                  change: signedNumber(waterValue(step * 2, unit), 0, 'always'),
+                  unit: wUnit,
+                })}
+                label={t('client.progress.habits.waterChangeSpoken', {
+                  action: 'add',
+                  amount: waterValue(step * 2, unit),
+                  unit: wUnit,
+                })}
                 onPress={() => quickAdd('water', step * 2)}
+                testID="water-add-large"
               />
               <SmallButton
-                title={`−${formatNumber(waterValue(step, unit))} ${wUnit}`}
-                label={`Take off ${formatNumber(waterValue(step, unit))} ${wUnit} of water`}
+                title={t('client.progress.habits.waterChange', { change: signedNumber(-stepWater, 0, 'always'), unit: wUnit })}
+                label={t('client.progress.habits.waterChangeSpoken', { action: 'takeOff', amount: stepWater, unit: wUnit })}
                 onPress={() => quickAdd('water', -step)}
                 disabled={current.water_ml <= 0}
+                testID="water-take-off"
               />
             </View>
           </HabitCard>
 
           <HabitCard
             icon="footsteps-outline"
-            title="Steps"
+            title={t('client.progress.habits.steps')}
             subtitle={steps?.caption}
-            value={`${formatSteps(current.steps)} / ${formatSteps(goals.steps)}`}
+            value={
+              <T k="client.progress.habits.stepsValue" args={{ steps: current.steps, target: goals.steps }} tags={{ goal: Goal }} />
+            }
             share={current.steps / goals.steps}
-            label={steps?.label ?? `Steps, ${formatSteps(current.steps)} of ${formatSteps(goals.steps)}`}>
+            label={steps?.label ?? t('client.progress.habits.stepsLabel', { steps: current.steps, target: goals.steps })}>
             {card === 'offer' || card === 'install' ? (
               <View style={{ gap: Spacing.tight }}>
                 <Button
@@ -335,11 +350,11 @@ export default function Habits() {
             {card === 'none' || card === 'offer' || card === 'install' ? (
               <View style={styles.buttons}>
                 <SmallButton
-                  title={`+${formatNumber(1000)}`}
-                  label="Add 1 000 steps"
-                  onPress={() => quickAdd('steps', 1000)}
+                  title={signedNumber(STEPS_STEP, 0, 'always')}
+                  label={t('client.progress.habits.addSteps', { steps: STEPS_STEP })}
+                  onPress={() => quickAdd('steps', STEPS_STEP)}
                 />
-                <SmallButton title="Set steps" onPress={() => open('steps')} testID="set-steps" />
+                <SmallButton title={t('client.progress.habits.setSteps')} onPress={() => open('steps')} testID="set-steps" />
               </View>
             ) : (
               <View style={styles.buttons}>
@@ -386,44 +401,65 @@ export default function Habits() {
 
           <HabitCard
             icon="moon-outline"
-            title="Sleep"
-            subtitle="Last night"
-            value={`${formatSleep(current.sleep_minutes)} / ${formatSleep(goals.sleep_minutes)}`}
+            title={t('client.progress.habits.sleep')}
+            subtitle={t('client.progress.habits.lastNight')}
+            value={
+              <T
+                k="client.progress.habits.sleepValue"
+                args={{ sleep: formatSleep(current.sleep_minutes), target: formatSleep(goals.sleep_minutes) }}
+                tags={{ goal: Goal }}
+              />
+            }
             share={(current.sleep_minutes ?? 0) / goals.sleep_minutes}
-            label={`Sleep last night, ${current.sleep_minutes === null ? 'not logged' : spokenSleep(current.sleep_minutes)}`}>
+            label={t('client.progress.habits.sleepLabel', {
+              logged: current.sleep_minutes === null ? 'no' : 'yes',
+              ...spokenSleep(current.sleep_minutes ?? 0),
+            })}>
             <View style={styles.buttons}>
-              <SmallButton title="Set sleep" onPress={() => open('sleep')} testID="set-sleep" />
+              <SmallButton title={t('client.progress.habits.setSleep')} onPress={() => open('sleep')} testID="set-sleep" />
             </View>
           </HabitCard>
 
-          <Section title="Last 7 days">
+          <Section title={t('client.progress.habits.lastWeek')}>
             <Card style={{ gap: Spacing.four }}>
               <WeekBars
-                title="Water"
+                title={t('client.progress.habits.water')}
                 days={week}
                 chosen={day}
                 value={(d) => d.water_ml}
                 target={goals.water_ml}
-                average={(avg) => `Avg ${formatWater(avg, unit)}`}
-                spoken={(avg) => spokenWater(avg, unit)}
+                average={(avg) => formatWater(avg, unit)}
+                spoken={(met, avg) =>
+                  avg === null
+                    ? t('client.progress.habits.weekNone', { habit: 'water', met, days: 7 })
+                    : t('client.progress.habits.weekWater', { met, days: 7, ...spokenWater(avg, unit) })
+                }
               />
               <WeekBars
-                title="Steps"
+                title={t('client.progress.habits.steps')}
                 days={week}
                 chosen={day}
                 value={(d) => d.steps}
                 target={goals.steps}
-                average={(avg) => `Avg ${formatSteps(Math.round(avg / 100) * 100)}`}
-                spoken={(avg) => `${formatSteps(Math.round(avg / 100) * 100)} steps`}
+                average={(avg) => formatSteps(Math.round(avg / 100) * 100)}
+                spoken={(met, avg) =>
+                  avg === null
+                    ? t('client.progress.habits.weekNone', { habit: 'steps', met, days: 7 })
+                    : t('client.progress.habits.weekSteps', { met, days: 7, steps: Math.round(avg / 100) * 100 })
+                }
               />
               <WeekBars
-                title="Sleep"
+                title={t('client.progress.habits.sleep')}
                 days={week}
                 chosen={day}
                 value={(d) => d.sleep_minutes}
                 target={goals.sleep_minutes}
-                average={(avg) => `Avg ${formatSleep(Math.round(avg / 10) * 10)}`}
-                spoken={(avg) => spokenSleep(Math.round(avg / 10) * 10)}
+                average={(avg) => formatSleep(Math.round(avg / 10) * 10)}
+                spoken={(met, avg) =>
+                  avg === null
+                    ? t('client.progress.habits.weekNone', { habit: 'sleep', met, days: 7 })
+                    : t('client.progress.habits.weekSleep', { met, days: 7, ...spokenSleep(Math.round(avg / 10) * 10) })
+                }
               />
             </Card>
           </Section>
@@ -432,7 +468,7 @@ export default function Habits() {
 
       {/* Not before the person's own targets are known: the form would start from the defaults and save them. */}
       <Button
-        title="Targets"
+        title={t('client.progress.habits.targets')}
         variant="secondary"
         icon="options-outline"
         onPress={() => open('targets')}
@@ -441,7 +477,7 @@ export default function Habits() {
       />
       <SeenBy trainer={trainer} />
 
-      <Sheet visible={sheet.open === 'steps'} onClose={close} title="Set steps">
+      <Sheet visible={sheet.open === 'steps'} onClose={close} title={t('client.progress.habits.setSteps')}>
         <StepsForm
           key={sheet.key}
           steps={current.steps}
@@ -452,7 +488,7 @@ export default function Habits() {
           }}
         />
       </Sheet>
-      <Sheet visible={sheet.open === 'sleep'} onClose={close} title="Sleep last night">
+      <Sheet visible={sheet.open === 'sleep'} onClose={close} title={t('client.progress.habits.sleepTitle')}>
         <SleepForm
           key={sheet.key}
           minutes={current.sleep_minutes}
@@ -469,7 +505,7 @@ export default function Habits() {
         onAgree={agree}
         onClose={() => setConsent(false)}
       />
-      <Sheet visible={sheet.open === 'targets'} onClose={close} title="Targets">
+      <Sheet visible={sheet.open === 'targets'} onClose={close} title={t('client.progress.habits.targets')}>
         <TargetsForm
           key={sheet.key}
           targets={goals}
@@ -529,13 +565,11 @@ function HabitCard({
   icon: 'water-outline' | 'footsteps-outline' | 'moon-outline';
   title: string;
   subtitle?: string;
-  value: string;
+  value: ReactNode;
   share: number;
   label: string;
   children: ReactNode;
 }) {
-  // "750 / 2 500 ml": the amount large, the target quieter beside it.
-  const [amount, ...goal] = value.split(' / ');
   return (
     <Card style={{ gap: Spacing.gutter }}>
       <View style={{ gap: Spacing.tight }} accessible accessibilityLabel={label}>
@@ -551,18 +585,21 @@ function HabitCard({
           </View>
         </View>
         <Text variant="stat" style={Tabular} maxFontSizeMultiplier={1.3}>
-          {amount}
-          {goal.length ? (
-            <Text variant="callout" tone="secondary" style={[Tabular, { ...fontOf('textMedium') }]}>
-              {' / '}
-              {goal.join(' / ')}
-            </Text>
-          ) : null}
+          {value}
         </Text>
         <ProgressBar progress={share} />
       </View>
       {children}
     </Card>
+  );
+}
+
+// "750 / 2 500 ml": the amount large, the target (the message's <goal> part) quieter beside it.
+function Goal(chunk: ReactNode) {
+  return (
+    <Text variant="callout" tone="secondary" style={[Tabular, { ...fontOf('textMedium') }]}>
+      {chunk}
+    </Text>
   );
 }
 
@@ -598,7 +635,7 @@ function Loading() {
   const shown = useDelayed();
   if (!shown) return null;
   return (
-    <View accessible accessibilityLabel="Loading" style={{ gap: Spacing.three }}>
+    <View accessible accessibilityLabel={t('shared.blocks.loading')} testID="loading" style={{ gap: Spacing.three }}>
       {[0, 1, 2].map((i) => (
         <Skeleton key={i} height={168} radius={Radius.large} />
       ))}
@@ -621,19 +658,18 @@ function WeekBars({
   value: (day: HabitDay) => number | null;
   target: number;
   average: (avg: number) => string;
-  spoken: (avg: number) => string;
+  spoken: (met: number, avg: number | null) => string;
 }) {
   // The average of the days with something logged.
   const logged = days.map(value).filter((v): v is number => v !== null && v > 0);
   const avg = logged.length ? logged.reduce((a, b) => a + b, 0) / logged.length : null;
   const met = days.filter((d) => (value(d) ?? 0) >= target).length;
-  const label = `${title}, last 7 days: on target ${met} of 7 days, ${avg === null ? 'nothing logged' : `average ${spoken(avg)}`}`;
   return (
-    <View style={{ gap: Spacing.two }} accessible accessibilityLabel={label}>
+    <View style={{ gap: Spacing.two }} accessible accessibilityLabel={spoken(met, avg)}>
       <View style={styles.weekTop}>
         <Text variant="rowTitle">{title}</Text>
         <Text variant="footnote" tone="secondary" style={Tabular}>
-          {avg === null ? 'Nothing logged' : average(avg)}
+          {avg === null ? t('client.progress.habits.nothingLogged') : t('client.progress.habits.average', { amount: average(avg) })}
         </Text>
       </View>
       <View style={styles.bars} importantForAccessibility="no-hide-descendants">
@@ -673,7 +709,7 @@ function StepsForm({ steps, onSave }: { steps: number; onSave: (n: number) => Pr
   async function save() {
     const n = parseNumber(text);
     if (n === null || n < 0 || n > MAX_STEPS) {
-      return setProblem(`Enter steps between ${rangeLabel(0, MAX_STEPS, 0, '')}.`);
+      return setProblem(t('client.progress.habits.stepsRange', { min: 0, max: MAX_STEPS }));
     }
     setProblem(null);
     setBusy(true);
@@ -684,15 +720,15 @@ function StepsForm({ steps, onSave }: { steps: number; onSave: (n: number) => Pr
   return (
     <>
       <TextField
-        label="Steps"
+        label={t('client.progress.habits.steps')}
         value={text}
         onChangeText={setText}
         keyboardType="number-pad"
-        placeholder="8000"
+        placeholder={trim(8000)}
         onSubmitEditing={save}
       />
       <ErrorText>{problem}</ErrorText>
-      <Button title="Save" onPress={save} loading={busy} />
+      <Button title={t('client.progress.habits.save')} onPress={save} loading={busy} />
     </>
   );
 }
@@ -706,11 +742,12 @@ function SleepForm({ minutes, onSave }: { minutes: number | null; onSave: (n: nu
   const h = parseNumber(hours);
   const m = parseNumber(mins || '0');
   const total = h === null || m === null ? null : Math.round(h * 60 + m);
-  const chip = total !== null && String(total) in SLEEP_CHIPS ? (String(total) as SleepChip) : null;
+  const chips = sleepChips();
+  const chip = total !== null && String(total) in chips ? String(total) : null;
 
   async function save() {
     if (h === null || m === null || h < 0 || m < 0 || m >= 60 || total === null || total > MAX_SLEEP) {
-      return setProblem('Enter hours (0–24) and minutes (0–59).');
+      return setProblem(t('client.progress.habits.sleepRange', { low: 0, hours: 24, minutes: 59 }));
     }
     setProblem(null);
     setBusy(true);
@@ -721,7 +758,7 @@ function SleepForm({ minutes, onSave }: { minutes: number | null; onSave: (n: nu
   return (
     <>
       <Chips
-        options={SLEEP_CHIPS}
+        options={chips}
         value={chip}
         wrap
         onChange={(c) => {
@@ -733,14 +770,26 @@ function SleepForm({ minutes, onSave }: { minutes: number | null; onSave: (n: nu
       />
       <View style={styles.fields}>
         <View style={{ flex: 1 }}>
-          <TextField label="Hours" value={hours} onChangeText={setHours} keyboardType="number-pad" placeholder="7" />
+          <TextField
+            label={t('client.progress.habits.hours')}
+            value={hours}
+            onChangeText={setHours}
+            keyboardType="number-pad"
+            placeholder={trim(7)}
+          />
         </View>
         <View style={{ flex: 1 }}>
-          <TextField label="Minutes" value={mins} onChangeText={setMins} keyboardType="number-pad" placeholder="30" />
+          <TextField
+            label={t('client.progress.habits.minutes')}
+            value={mins}
+            onChangeText={setMins}
+            keyboardType="number-pad"
+            placeholder={trim(30)}
+          />
         </View>
       </View>
       <ErrorText>{problem}</ErrorText>
-      <Button title="Save" onPress={save} loading={busy} />
+      <Button title={t('client.progress.habits.save')} onPress={save} loading={busy} />
     </>
   );
 }
@@ -773,16 +822,16 @@ function TargetsForm({
     const w = water.trim() === start.water ? targets.water_ml : waterToMl(parseNumber(water) ?? NaN, unit);
     if (!(w >= limits.water.min && w <= limits.water.max)) {
       const factor = unit === 'lb' ? 1 / ML_PER_FL_OZ : 1;
-      return setProblem(`Water: ${rangeLabel(limits.water.min * factor, limits.water.max * factor, 0, wUnit)}`);
+      return setProblem(t('client.progress.habits.waterTargetRange', { ...inwards(limits.water, factor), unit: wUnit }));
     }
     const s = parseNumber(steps) ?? NaN;
     if (!(s >= limits.steps.min && s <= limits.steps.max)) {
-      return setProblem(`Steps: ${rangeLabel(limits.steps.min, limits.steps.max, 0, '')}`);
+      return setProblem(t('client.progress.habits.stepsTargetRange', inwards(limits.steps, 1)));
     }
     const hoursTyped = parseNumber(sleep) ?? NaN;
     const minutes = sleep.trim() === start.sleep ? targets.sleep_minutes : Math.round(hoursTyped * 60);
     if (!(minutes >= limits.sleep.min && minutes <= limits.sleep.max)) {
-      return setProblem(`Sleep: ${rangeLabel(limits.sleep.min / 60, limits.sleep.max / 60, 0, 'h')}`);
+      return setProblem(t('client.progress.habits.sleepTargetRange', inwards(limits.sleep, 1 / 60)));
     }
     const next = { water_ml: w, steps: Math.round(s), sleep_minutes: minutes };
     setBusy(true);
@@ -797,13 +846,34 @@ function TargetsForm({
 
   return (
     <>
-      <TextField label={`Water a day (${wUnit})`} value={water} onChangeText={setWater} keyboardType="number-pad" />
-      <TextField label="Steps a day" value={steps} onChangeText={setSteps} keyboardType="number-pad" />
-      <TextField label="Sleep a night (hours)" value={sleep} onChangeText={setSleep} keyboardType="decimal-pad" />
+      <TextField
+        label={t('client.progress.habits.waterTarget', { unit: wUnit })}
+        value={water}
+        onChangeText={setWater}
+        keyboardType="number-pad"
+      />
+      <TextField
+        label={t('client.progress.habits.stepsTarget')}
+        value={steps}
+        onChangeText={setSteps}
+        keyboardType="number-pad"
+      />
+      <TextField
+        label={t('client.progress.habits.sleepTarget')}
+        value={sleep}
+        onChangeText={setSleep}
+        keyboardType="decimal-pad"
+      />
       <ErrorText>{problem}</ErrorText>
-      <Button title="Save" onPress={save} loading={busy} />
+      <Button title={t('client.progress.habits.save')} onPress={save} loading={busy} />
     </>
   );
+}
+
+// A target's limits in the units the form shows, rounded inwards so both ends are allowed (as rangeLabel rounds them).
+function inwards(limits: { min: number; max: number }, factor: number): { min: number; max: number } {
+  // The small nudge keeps floating point noise (78.69999…) from rounding the wrong way.
+  return { min: Math.ceil(limits.min * factor - 1e-9), max: Math.floor(limits.max * factor + 1e-9) };
 }
 
 const styles = themed(() => ({

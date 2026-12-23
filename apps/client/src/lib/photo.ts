@@ -1,6 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
+import { t } from '@/i18n/runtime';
 import { supabase } from '@/lib/supabase';
 
 // Profile photos are stored square and small, so they load fast in lists.
@@ -34,7 +35,8 @@ export async function pickProfilePhoto(userId: string): Promise<string | null> {
   context.resize({ width: SIZE, height: SIZE });
   const image = await context.renderAsync();
   const saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.8, base64: true });
-  if (!saved.base64) throw new Error('Could not read the photo.');
+  // Words for the person: Settings shows the message as it is (plainError).
+  if (!saved.base64) throw new Error(t('client.progress.photos.profileUnreadable'));
 
   const path = `${userId}/photo-${Date.now()}.jpg`;
   const { error } = await supabase.storage

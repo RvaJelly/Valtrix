@@ -2,11 +2,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 
+import { t, type Key } from '@/i18n/runtime';
 import { newId } from '@/lib/chat';
 import { isoWeekday, startOfWeek } from '@/lib/plan';
 import { addDays, dayKey } from '@/lib/sessions';
+import { whoIs } from '@/lib/stand-ins';
 import { supabase } from '@/lib/supabase';
-import { formatNumber } from '@/lib/units';
 
 // The client's progress: body weight, body measurements, progress photos and the weekly
 // check-in. Weights are kept in kg and lengths in cm. Each trainer the client accepted can
@@ -17,20 +18,21 @@ export type BodyWeight = { day: string; weight_kg: number };
 export type MeasurementKey = 'waist_cm' | 'hips_cm' | 'chest_cm' | 'arm_cm' | 'thigh_cm';
 export type Measurements = { day: string } & Record<MeasurementKey, number | null>;
 
-// The limits in cm are the database's.
-export const MEASUREMENTS: readonly { key: MeasurementKey; label: string; min: number; max: number }[] = [
-  { key: 'waist_cm', label: 'Waist', min: 20, max: 300 },
-  { key: 'hips_cm', label: 'Hips', min: 20, max: 300 },
-  { key: 'chest_cm', label: 'Chest', min: 20, max: 300 },
-  { key: 'arm_cm', label: 'Arm', min: 10, max: 150 },
-  { key: 'thigh_cm', label: 'Thigh', min: 10, max: 200 },
+// The limits in cm are the database's. `label` is the key of the measurement's name.
+export const MEASUREMENTS: readonly { key: MeasurementKey; label: Key; min: number; max: number }[] = [
+  { key: 'waist_cm', label: 'client.progress.measure.waist', min: 20, max: 300 },
+  { key: 'hips_cm', label: 'client.progress.measure.hips', min: 20, max: 300 },
+  { key: 'chest_cm', label: 'client.progress.measure.chest', min: 20, max: 300 },
+  { key: 'arm_cm', label: 'client.progress.measure.arm', min: 10, max: 150 },
+  { key: 'thigh_cm', label: 'client.progress.measure.thigh', min: 10, max: 200 },
 ];
 
 export type Pose = 'front' | 'side' | 'back';
-export const POSES: readonly { key: Pose; label: string }[] = [
-  { key: 'front', label: 'Front' },
-  { key: 'side', label: 'Side' },
-  { key: 'back', label: 'Back' },
+// `label` is the key of the pose's name.
+export const POSES: readonly { key: Pose; label: Key }[] = [
+  { key: 'front', label: 'client.progress.pose.front' },
+  { key: 'side', label: 'client.progress.pose.side' },
+  { key: 'back', label: 'client.progress.pose.back' },
 ];
 
 export type ProgressPhoto = {
@@ -75,24 +77,62 @@ export type CheckInInput = Pick<
 
 export type CheckInQuestion = 'rating' | 'energy' | 'sleep' | 'stress';
 
-// The answers are 1 to 5; for stress, 5 is a lot of stress.
+// The words the person picks from. The answers are 1 to 5; for stress, 5 is a lot of stress. Keys (t() them where
+// they show), as Voltrix Coach's are: `label` on the form, `short` in lists, `words` the answers from 1 to 5.
 export const CHECK_IN_QUESTIONS: readonly {
   key: CheckInQuestion;
-  // On the form.
-  label: string;
-  // In lists, and in Voltrix Coach.
-  short: string;
-  words: readonly [string, string, string, string, string];
+  label: Key;
+  short: Key;
+  words: readonly [Key, Key, Key, Key, Key];
 }[] = [
   {
     key: 'rating',
-    label: 'How was your week?',
-    short: 'Overall',
-    words: ['Rough', 'Not great', 'Okay', 'Good', 'Great'],
+    label: 'client.progress.checkIn.rating.label',
+    short: 'client.progress.checkIn.rating.short',
+    words: [
+      'client.progress.checkIn.rating.rough',
+      'client.progress.checkIn.rating.notGreat',
+      'client.progress.checkIn.rating.okay',
+      'client.progress.checkIn.rating.good',
+      'client.progress.checkIn.rating.great',
+    ],
   },
-  { key: 'energy', label: 'Energy', short: 'Energy', words: ['Very low', 'Low', 'Okay', 'High', 'Very high'] },
-  { key: 'sleep', label: 'Sleep', short: 'Sleep', words: ['Very poor', 'Poor', 'Okay', 'Good', 'Great'] },
-  { key: 'stress', label: 'Stress', short: 'Stress', words: ['Very low', 'Low', 'Some', 'High', 'Very high'] },
+  {
+    key: 'energy',
+    label: 'client.progress.checkIn.energy.label',
+    short: 'client.progress.checkIn.energy.short',
+    words: [
+      'client.progress.checkIn.energy.veryLow',
+      'client.progress.checkIn.energy.low',
+      'client.progress.checkIn.energy.okay',
+      'client.progress.checkIn.energy.high',
+      'client.progress.checkIn.energy.veryHigh',
+    ],
+  },
+  {
+    key: 'sleep',
+    label: 'client.progress.checkIn.sleep.label',
+    short: 'client.progress.checkIn.sleep.short',
+    words: [
+      'client.progress.checkIn.sleep.veryPoor',
+      'client.progress.checkIn.sleep.poor',
+      'client.progress.checkIn.sleep.okay',
+      'client.progress.checkIn.sleep.good',
+      'client.progress.checkIn.sleep.great',
+    ],
+  },
+  {
+    key: 'stress',
+    label: 'client.progress.checkIn.stress.label',
+    short: 'client.progress.checkIn.stress.short',
+    words: [
+      'client.progress.checkIn.stress.veryLow',
+      'client.progress.checkIn.stress.low',
+      'client.progress.checkIn.stress.some',
+      'client.progress.checkIn.stress.high',
+      'client.progress.checkIn.stress.veryHigh',
+    ],
+  },
 ];
 
 export const PHOTO_BUCKET = 'progress-photos';
@@ -274,7 +314,8 @@ export async function freshPhotoUrl(path: string): Promise<SignedPhoto> {
   if (stillGood(kept, 60_000)) return kept;
   const signedAt = Date.now();
   const { data, error } = await supabase.storage.from(PHOTO_BUCKET).createSignedUrl(path, PHOTO_LINK_SECONDS);
-  if (error || !data?.signedUrl) throw error ?? new Error('No link');
+  // The viewer words a failure itself.
+  if (error || !data?.signedUrl) throw error ?? new Error();
   const link = { url: data.signedUrl, signedAt };
   links.set(path, link);
   return link;
@@ -286,6 +327,9 @@ function toBytes(base64: string) {
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return bytes;
 }
+
+// A problem with a progress photo, its message written for the person (the photos screen shows it as it is).
+export class PhotoError extends Error {}
 
 // Picks a photo, then always makes a new JPEG of it (1080 px on the longest side at most), so
 // the original file, with the camera's details and location, never leaves the phone. Null if
@@ -299,7 +343,7 @@ export async function pickProgressPhoto(from: 'camera' | 'library'): Promise<Pic
   };
   if (from === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) throw new Error('Allow the camera in your phone settings, then try again.');
+    if (!permission.granted) throw new PhotoError(t('client.progress.photos.camera'));
   }
   const result =
     from === 'camera'
@@ -313,12 +357,9 @@ export async function pickProgressPhoto(from: 'camera' | 'library'): Promise<Pic
   else if (asset.height > asset.width && asset.height > PHOTO_SIZE) context.resize({ height: PHOTO_SIZE });
   const image = await context.renderAsync();
   const saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.8, base64: true });
-  if (!saved.base64) throw new Error('Could not read that photo. Try another one.');
+  if (!saved.base64) throw new PhotoError(t('client.progress.photos.unreadable'));
   return { uri: saved.uri, bytes: toBytes(saved.base64), width: saved.width, height: saved.height };
 }
-
-const FOLDER_FULL = `You have ${formatNumber(MAX_PHOTO_FILES)} progress photos, the most there’s room for. Delete some old ones to add more.`;
-const UPLOAD_FAILED = 'The photo couldn’t be uploaded. Check your connection and try again.';
 
 // Uploads the photo under a new name (files are never overwritten), saves it as that day's
 // photo for the pose, then removes the file it replaced.
@@ -334,8 +375,10 @@ export async function addProgressPhoto(
   const upload = await bucket.upload(path, photo.bytes, { contentType: 'image/jpeg', upsert: false });
   if (upload.error) {
     const count = await supabase.rpc('my_progress_photo_file_count');
-    if (!count.error && Number(count.data) >= MAX_PHOTO_FILES) throw new Error(FOLDER_FULL);
-    throw new Error(UPLOAD_FAILED);
+    if (!count.error && Number(count.data) >= MAX_PHOTO_FILES) {
+      throw new PhotoError(t('client.progress.photos.full', { max: MAX_PHOTO_FILES }));
+    }
+    throw new PhotoError(t('client.progress.photos.uploadFailed'));
   }
 
   // The photo this one replaces, also when it was added on another phone.
@@ -357,7 +400,7 @@ export async function addProgressPhoto(
     .single();
   if (error || !data) {
     await bucket.remove([path]).catch(() => {});
-    throw new Error('That didn’t save. Check your connection and try again.');
+    throw new PhotoError(t('client.progress.photos.saveFailed'));
   }
   if (old && old.path !== path) await bucket.remove([old.path]).catch(() => {});
   return cleanPhoto(data as Record<string, unknown>);
@@ -389,7 +432,8 @@ export async function removeProgressPhotoFiles(userId: string): Promise<void> {
     if (removed.error) throw removed.error;
   }
   const { data, error } = await bucket.list(userId, { limit: 1 });
-  if (error || data?.length) throw error ?? new Error('Some progress photos are left.');
+  // Some progress photos are left: the caller words it.
+  if (error || data?.length) throw error ?? new Error();
 }
 
 // ---------- Weekly check-ins ----------
@@ -411,12 +455,28 @@ export async function loadCheckIns(limit = 12): Promise<CheckIn[]> {
     updated_at: String(row.updated_at ?? ''),
     replies: (Array.isArray(row.replies) ? (row.replies as Record<string, unknown>[]) : []).map((r) => ({
       trainer_id: String(r.trainer_id ?? ''),
-      trainer_name: String(r.trainer_name ?? 'Your trainer'),
+      // Empty for a trainer with no name; the screens word that themselves (whoIs, lib/stand-ins.ts).
+      trainer_name: typeof r.trainer_name === 'string' ? r.trainer_name : '',
       trainer_avatar: typeof r.trainer_avatar === 'string' ? r.trainer_avatar : null,
       body: String(r.body ?? ''),
       updated_at: String(r.updated_at ?? ''),
     })),
   }));
+}
+
+// Whom a trainer's reply to a check-in is from, for the words: a trainer by name, or one with no name ("Your
+// trainer", the server's stand-in, or nothing).
+export function replyWho(name: string): 'named' | 'trainer' {
+  return whoIs(name) === 'named' ? 'named' : 'trainer';
+}
+
+// A trainer's first name, for the words about who sees what (health.tsx, progress/check-in.tsx), or null for a
+// trainer with no name: decided on the server's fields (the server's stand-in "Your trainer" in trainer_name, or
+// nothing), never on trainerTitle()'s display words, which are translated.
+export function trainerFirstName(trainer: { trainer_name: string | null; business_name: string | null }): string | null {
+  const name = trainer.trainer_name?.trim() || trainer.business_name?.trim() || '';
+  if (whoIs(name) !== 'named') return null;
+  return name.split(' ')[0] || name;
 }
 
 // One check-in a week: sending it again changes it.

@@ -1,0 +1,562 @@
+{
+  "tryAgain": {
+    "text": "Try again",
+    "note": "A button beside or under a message that something on the food screens couldn’t be loaded or done: tries it again.",
+    "fit": "button"
+  },
+  "diary.dayBefore": {
+    "text": "Day before",
+    "note": "What screen readers say for the round arrow button at the top of the food diary that shows the day before.",
+    "fit": "row"
+  },
+  "diary.dayAfter": {
+    "text": "Day after",
+    "note": "What screen readers say for the round arrow button at the top of the food diary that shows the day after.",
+    "fit": "row"
+  },
+  "diary.goToToday": {
+    "text": "{which, select, yesterday {{@format.app.day.yesterday}. Go to today} tomorrow {{@format.app.day.tomorrow}. Go to today} other {{day, date, long}. Go to today}}",
+    "args": {
+      "which": {
+        "code": [
+          "yesterday",
+          "tomorrow",
+          "date"
+        ]
+      }
+    },
+    "note": "What screen readers say for the big title of the food diary on a day other than today, where a tap on it goes back to today. The title names the day: {which} is yesterday or tomorrow on those days, else date, and {day} is the date (“Wednesday 8 October”).",
+    "fit": "row"
+  },
+  "diary.backToToday": {
+    "text": "Back to today",
+    "note": "A small button under the title of the food diary on a day other than today: shows today again.",
+    "fit": "button"
+  },
+  "diary.refreshFailed": {
+    "text": "Could not refresh your food diary.",
+    "note": "A red notice at the top of the food diary when the day shown couldn’t be loaded again (what was shown before stays). A Try again button stands beside it.",
+    "fit": "body"
+  },
+  "diary.targetsFailed": {
+    "text": "Your daily targets couldn’t be loaded.",
+    "note": "A red notice at the top of the food diary when the daily calories and protein, carbs and fat the person’s trainer set couldn’t be loaded. A Try again button stands beside it.",
+    "fit": "body"
+  },
+  "diary.loadFailed": {
+    "text": "Your food diary could not be loaded",
+    "note": "The title of the empty food diary when the day couldn’t be loaded.",
+    "fit": "header"
+  },
+  "diary.loadFailedHint": {
+    "text": "Check your internet connection and try again.",
+    "note": "Under “Your food diary could not be loaded”, above a Try again button.",
+    "fit": "body"
+  },
+  "diary.trainerSees": {
+    "text": "Your trainer can see what you log here.",
+    "note": "A quiet line at the foot of the food diary, for a person who has a trainer.",
+    "fit": "body"
+  },
+  "diary.row": {
+    "text": "{branded, select, yes {{brand} · {unit, select, g {{amount, number}\u00a0g} ml {{amount, number}\u00a0ml} other {{amount, plural, one {# serving} other {# servings}}}}} other {{unit, select, g {{amount, number}\u00a0g} ml {{amount, number}\u00a0ml} other {{amount, plural, one {# serving} other {# servings}}}}}}",
+    "args": {
+      "branded": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "brand": "text",
+      "unit": {
+        "code": [
+          "g",
+          "ml",
+          "serving"
+        ]
+      }
+    },
+    "note": "Under a food’s name in the person’s food diary: its {brand} as the pack gives it ({branded} is no when it has none), then the amount eaten ({amount} grams, millilitres or servings, by {unit}; it can have decimals). A no-break space joins a number and its unit. It may wrap to two lines.",
+    "fit": "row"
+  },
+  "diary.kcal": {
+    "text": "{kcal, number}\u00a0kcal",
+    "note": "At the end of a food’s row in the food diary: the calories it adds ({kcal}, a whole number). kcal is the symbol for kilocalories; a no-break space joins it to the number.",
+    "fit": "chip"
+  },
+  "diary.rowSpoken": {
+    "text": "{name}, {unit, select, g {{amount, number}\u00a0g} ml {{amount, number}\u00a0ml} other {{amount, plural, one {# serving} other {# servings}}}}, {kcal, number}\u00a0kcal",
+    "args": {
+      "name": "text",
+      "unit": {
+        "code": [
+          "g",
+          "ml",
+          "serving"
+        ]
+      }
+    },
+    "note": "What screen readers say for a food in the person’s food diary: its {name} as logged, the amount eaten ({amount} grams, millilitres or servings, by {unit}; it can have decimals) and the calories it adds ({kcal}).",
+    "fit": "row"
+  },
+  "diary.rowHint": {
+    "text": "Change the amount or remove it",
+    "note": "What screen readers say a tap on a food in the food diary does: it opens the food with its amount, a Save button and Remove.",
+    "fit": "row"
+  },
+  "diary.save": {
+    "text": "Save",
+    "note": "The button of the sheet that opens on a food in the food diary: saves the amount typed.",
+    "fit": "button"
+  },
+  "diary.addFood": {
+    "text": "Add food",
+    "note": "The last row of each meal in the food diary (Breakfast, Lunch, Dinner, Snacks): opens the ways to add a food to that meal.",
+    "fit": "row"
+  },
+  "diary.addFoodTo": {
+    "text": "{meal, select, breakfast {Add food to {@shared.food.meal.breakfast}} lunch {Add food to {@shared.food.meal.lunch}} dinner {Add food to {@shared.food.meal.dinner}} other {Add food to {@shared.food.meal.snacks}}}",
+    "args": {
+      "meal": {
+        "code": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snacks"
+        ]
+      }
+    },
+    "note": "What screen readers say for the “Add food” row of a meal in the food diary. {meal} is the meal, named as the diary heads it.",
+    "fit": "row"
+  },
+  "add.title": {
+    "text": "{meal, select, breakfast {Add to {@shared.food.meal.breakfast}} lunch {Add to {@shared.food.meal.lunch}} dinner {Add to {@shared.food.meal.dinner}} other {Add to {@shared.food.meal.snacks}}}",
+    "args": {
+      "meal": {
+        "code": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snacks"
+        ]
+      }
+    },
+    "note": "The title of the sheet that opens from a meal’s “Add food” row in the food diary: the ways to add a food to that meal ({meal}, named as the diary heads it).",
+    "fit": "header"
+  },
+  "add.scan": {
+    "text": "Scan a barcode",
+    "note": "A row of the sheet for adding a food to a meal: opens the camera to scan the barcode on a food’s pack.",
+    "fit": "row"
+  },
+  "add.scanDetail": {
+    "text": "Point your camera at the pack",
+    "note": "Under “Scan a barcode” in the sheet for adding a food to a meal.",
+    "fit": "row"
+  },
+  "add.search": {
+    "text": "Search",
+    "note": "A row of the sheet for adding a food to a meal: opens a search for a food by its name.",
+    "fit": "row"
+  },
+  "add.searchDetail": {
+    "text": "Find a food by its name",
+    "note": "Under “Search” in the sheet for adding a food to a meal.",
+    "fit": "row"
+  },
+  "add.recent": {
+    "text": "Recent foods",
+    "note": "A row of the sheet for adding a food to a meal: lists the foods the person logged before, to add one again.",
+    "fit": "row"
+  },
+  "add.recentDetail": {
+    "text": "Foods you had before",
+    "note": "Under “Recent foods” in the sheet for adding a food to a meal.",
+    "fit": "row"
+  },
+  "add.custom": {
+    "text": "Enter it yourself",
+    "note": "A row of the sheet for adding a food to a meal: opens a form to type in a food from its label.",
+    "fit": "row"
+  },
+  "add.customDetail": {
+    "text": "Type in the calories",
+    "note": "Under “Enter it yourself” in the sheet for adding a food to a meal.",
+    "fit": "row"
+  },
+  "addTo": {
+    "text": "{meal, select, breakfast {Add to {@shared.food.meal.breakfast}} lunch {Add to {@shared.food.meal.lunch}} dinner {Add to {@shared.food.meal.dinner}} other {Add to {@shared.food.meal.snacks}}}",
+    "args": {
+      "meal": {
+        "code": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snacks"
+        ]
+      }
+    },
+    "note": "The button of the sheet that opens on a food found by Search, by its barcode or typed in by the person: adds the amount chosen to the meal ({meal}, named as the food diary heads it).",
+    "fit": "button"
+  },
+  "plan.title": {
+    "text": "{named, select, yes {Plan from {name}} other {Plan from your trainer}}",
+    "args": {
+      "named": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "name": "name"
+    },
+    "note": "The title of a row in the food diary for a nutrition plan the person’s trainer set: {name} is the trainer’s name; when the trainer has no name ({named} is no), the plan says it is from the person’s trainer. Up to two lines.",
+    "fit": "row"
+  },
+  "plan.figure": {
+    "text": "{macro, select, kcal {{n, number}\u00a0kcal} protein {P\u00a0{n, number}\u00a0g} carbs {C\u00a0{n, number}\u00a0g} other {F\u00a0{n, number}\u00a0g}}",
+    "args": {
+      "macro": {
+        "code": [
+          "kcal",
+          "protein",
+          "carbs",
+          "fat"
+        ]
+      }
+    },
+    "note": "One daily target of a trainer’s nutrition plan, under the plan’s title in the food diary (“2 300 kcal · P 160 g · C 250 g · F 70 g”): {n} kilocalories, or {n} grams of protein (P), carbs (C) or fat (F), by {macro}. Use the language’s usual short forms for protein, carbs and fat; no-break spaces keep a figure together.",
+    "fit": "chip"
+  },
+  "plan.separator": {
+    "text": " · ",
+    "note": "Goes between the daily targets of a trainer’s nutrition plan in the food diary (“2 300 kcal · P 160 g”), spaces included. Use the separator your language puts between items of a short list.",
+    "fit": "row"
+  },
+  "plan.hint": {
+    "text": "{open, select, yes {{more, select, both {Hides the meals and notes} meals {Hides the meals} other {Hides the notes}}} other {{more, select, both {Shows the meals and notes} meals {Shows the meals} other {Shows the notes}}}}",
+    "args": {
+      "open": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "more": {
+        "code": [
+          "both",
+          "meals",
+          "notes"
+        ]
+      }
+    },
+    "note": "What screen readers say a tap on a trainer’s nutrition plan in the food diary does: it opens in place to show the plan’s meals, notes or both ({more}), or, when it is open ({open} is yes), hides them again.",
+    "fit": "row"
+  },
+  "plan.notes": {
+    "text": "Notes",
+    "note": "A small heading inside a trainer’s nutrition plan in the food diary, over the trainer’s notes, after the meals.",
+    "fit": "row"
+  },
+  "search.title": {
+    "text": "Search foods",
+    "note": "The title of the screen where the person finds a food by its name to add to a meal: their own foods, their recent foods and products from Open Food Facts, a free food database.",
+    "fit": "header"
+  },
+  "search.recentTitle": {
+    "text": "Recent foods",
+    "note": "The title of the same screen when opened from “Recent foods”: the foods the person logged before come first.",
+    "fit": "header"
+  },
+  "search.field": {
+    "text": "Search foods",
+    "note": "What screen readers say for the search field at the top of the screen for finding a food.",
+    "fit": "row"
+  },
+  "search.placeholder": {
+    "text": "Search foods, like Weet-Bix",
+    "note": "The hint in the empty search field for finding a food by its name. Weet-Bix is a breakfast cereal well known in South Africa; use a food brand people of your language know.",
+    "fit": "row"
+  },
+  "search.scan": {
+    "text": "Scan a barcode",
+    "note": "A row under the search field: opens the camera to scan the barcode on a food’s pack instead.",
+    "fit": "row"
+  },
+  "search.custom": {
+    "text": "Enter it yourself",
+    "note": "A row under the search field: opens a form to type in a food from its label instead.",
+    "fit": "row"
+  },
+  "search.failed": {
+    "text": "Couldn’t search right now. Try again.",
+    "note": "Under the search field when the search for a food went wrong for a reason the app has no words for.",
+    "fit": "body"
+  },
+  "search.openFailed": {
+    "text": "Couldn’t open that one. Try again.",
+    "note": "Under the search field when a food found couldn’t be opened for a reason the app has no words for.",
+    "fit": "body"
+  },
+  "search.recent": {
+    "text": "Recent foods",
+    "note": "A heading over the foods the person logged before, on the screen for finding a food.",
+    "fit": "header"
+  },
+  "search.mine": {
+    "text": "Your foods",
+    "note": "A heading over the foods the person typed in themselves, on the screen for finding a food.",
+    "fit": "header"
+  },
+  "search.recentFailed": {
+    "text": "Your recent foods couldn’t be loaded.",
+    "note": "A red notice where the person’s recent foods go, when they couldn’t be loaded. A Try again button stands beside it.",
+    "fit": "body"
+  },
+  "search.products": {
+    "text": "Products",
+    "note": "A heading over the products found in Open Food Facts, a free food database, for what the person searched.",
+    "fit": "header"
+  },
+  "search.credit": {
+    "text": "{@shared.food.credit}. Products from your region show first.",
+    "note": "Under the products found for a search. The first sentence is shared.food.credit (Open Food Facts is a free food database that asks apps to say where its data came from); then: foods sold in the region chosen in the app’s units and formats are listed first.",
+    "fit": "body"
+  },
+  "search.nothing": {
+    "text": "Nothing found for “{query}”",
+    "args": {
+      "query": "text"
+    },
+    "note": "The title of an empty list when a search for a food found nothing. {query} is the words the person searched for, as typed; use your language’s quotation marks.",
+    "fit": "header"
+  },
+  "search.nothingHint": {
+    "text": "Try other words, scan the barcode, or enter it yourself.",
+    "note": "Under “Nothing found for …” when a search for a food found nothing.",
+    "fit": "body"
+  },
+  "search.noRecent": {
+    "text": "No recent foods",
+    "note": "The title of the empty list of recent foods, for a person who hasn’t logged any food yet.",
+    "fit": "header"
+  },
+  "search.noRecentHint": {
+    "text": "Foods you add show here, so you can add them again in one tap.",
+    "note": "Under “No recent foods”.",
+    "fit": "body"
+  },
+  "search.searchFor": {
+    "text": "Search for “{query}”",
+    "args": {
+      "query": "text"
+    },
+    "note": "A large button at the foot of the screen for finding a food, once the person has typed: searches Open Food Facts for {query}, the words typed. Use your language’s quotation marks.",
+    "fit": "button"
+  },
+  "scan.failed": {
+    "text": "Couldn’t look that up right now. Try again.",
+    "note": "On the barcode page, when looking up the barcode scanned or typed went wrong for a reason the app has no words for.",
+    "fit": "body"
+  },
+  "custom.title": {
+    "text": "Enter it yourself",
+    "note": "The title of the screen where the person types in a food from its label (name, brand, barcode, calories, protein, carbs and fat) to add it to a meal.",
+    "fit": "header"
+  },
+  "custom.unknownBarcode": {
+    "text": "{known, select, yes {<lead>No calories listed for this one yet. </lead>Add it from the label once. Next time you scan {barcode}, Voltrix finds it.} other {<lead>We don’t know this barcode yet. </lead>Add it from the label once. Next time you scan {barcode}, Voltrix finds it.}}",
+    "args": {
+      "known": {
+        "code": [
+          "yes",
+          "no"
+        ]
+      },
+      "barcode": "ltr"
+    },
+    "note": "A notice at the top of “Enter it yourself”, opened from a barcode the person scanned or typed: when {known} is yes, Open Food Facts (a free food database) knows the product but lists no calories; else nobody knows the barcode yet. {barcode} is its digits. The <lead> tag marks the first sentence, which shows a little bolder; keep its space inside it.",
+    "fit": "body"
+  },
+  "custom.food": {
+    "text": "Food",
+    "note": "A heading over the name, brand and barcode fields on “Enter it yourself”.",
+    "fit": "header"
+  },
+  "custom.name": {
+    "text": "Name",
+    "note": "The label of the field for the food’s name on “Enter it yourself”.",
+    "fit": "row"
+  },
+  "custom.namePlaceholder": {
+    "text": "For example: Chicken curry",
+    "note": "The hint in the empty name field on “Enter it yourself”. Use a dish people of your language know.",
+    "fit": "row"
+  },
+  "custom.brand": {
+    "text": "Brand",
+    "note": "The label of the optional field for the brand on the food’s pack, on “Enter it yourself”.",
+    "fit": "row"
+  },
+  "custom.brandPlaceholder": {
+    "text": "For example: Woolworths",
+    "note": "The hint in the empty brand field on “Enter it yourself”. Woolworths is a South African shop with its own brand of foods; use a brand people of your language know.",
+    "fit": "row"
+  },
+  "custom.barcode": {
+    "text": "Barcode",
+    "note": "The label of the optional field for the barcode’s digits on “Enter it yourself”.",
+    "fit": "row"
+  },
+  "custom.barcodePlaceholder": {
+    "text": "The numbers under the barcode",
+    "note": "The hint in the empty barcode field on “Enter it yourself”: the digits printed under the bars.",
+    "fit": "row"
+  },
+  "custom.fromLabel": {
+    "text": "From the label",
+    "note": "A heading over the fields for the figures printed on the food’s label (energy, protein, carbs, fat), on “Enter it yourself”.",
+    "fit": "header"
+  },
+  "custom.numbersFor": {
+    "text": "The numbers are for",
+    "note": "Over three choices on “Enter it yourself”: whether the label’s figures are for 100 g, 100 ml or one serving. It reads into the choice.",
+    "fit": "row"
+  },
+  "custom.basis": {
+    "text": "{basis, select, 100g {{n, number} g} 100ml {{n, number} ml} other {{n, plural, one {# serving} other {# servings}}}}",
+    "args": {
+      "basis": {
+        "code": [
+          "100g",
+          "100ml",
+          "serving"
+        ]
+      }
+    },
+    "note": "One of three choices under “The numbers are for” on “Enter it yourself”: the label’s figures are for {n} grams or {n} millilitres (100), or for {n} serving (1), by {basis}. Three share a row, so keep it short.",
+    "fit": "chip"
+  },
+  "custom.energy": {
+    "text": "Energy",
+    "note": "The label of the field for the energy (calories) on the food’s label, on “Enter it yourself”. Beside it, a choice of kcal or kJ.",
+    "fit": "row"
+  },
+  "custom.energyUnit": {
+    "text": "{unit, select, kJ {kJ} other {kcal}}",
+    "args": {
+      "unit": {
+        "code": [
+          "kcal",
+          "kJ"
+        ]
+      }
+    },
+    "note": "One of two choices beside the energy field on “Enter it yourself”: the label gives the energy in kilocalories (kcal) or kilojoules (kJ), by {unit}. Use the symbols your language uses.",
+    "fit": "chip",
+    "max": 6
+  },
+  "custom.example": {
+    "text": "For example {n, number}",
+    "note": "The hint in an empty number field on “Enter it yourself” (energy, or one serving’s size): a typical number ({n}).",
+    "fit": "row"
+  },
+  "custom.kjIs": {
+    "text": "That’s {kcal, number} kcal.",
+    "note": "Under the energy field on “Enter it yourself” when the energy is typed in kilojoules: the same energy in kilocalories ({kcal}, a whole number). kcal is the symbol for kilocalories.",
+    "fit": "body"
+  },
+  "custom.macro": {
+    "text": "{macro, select, protein {Protein (g)} carbs {Carbs (g)} other {Fat (g)}}",
+    "args": {
+      "macro": {
+        "code": [
+          "protein",
+          "carbs",
+          "fat"
+        ]
+      }
+    },
+    "note": "The label of a field on “Enter it yourself” for the grams of protein, carbs or fat ({macro}) on the food’s label. Three fields share a row, so keep it short; g is the symbol for grams.",
+    "fit": "chip"
+  },
+  "custom.serving": {
+    "text": "{unit, select, ml {One serving in ml} other {One serving in g}}",
+    "args": {
+      "unit": {
+        "code": [
+          "g",
+          "ml"
+        ]
+      }
+    },
+    "note": "The label of the optional field on “Enter it yourself” for the size of one serving, in millilitres or grams ({unit}): ml for drinks (figures per 100 ml), else g.",
+    "fit": "row"
+  },
+  "custom.savedNote": {
+    "text": "It’s saved to your foods, so you can find it in Search next time.",
+    "note": "A quiet line at the foot of “Enter it yourself”, above the Save and add button.",
+    "fit": "body"
+  },
+  "custom.save": {
+    "text": "Save and add",
+    "note": "The large button at the foot of “Enter it yourself”: saves the food to the person’s own foods, then opens it to add an amount to the meal.",
+    "fit": "button"
+  },
+  "custom.noName": {
+    "text": "Give the food a name.",
+    "note": "Under the name field on “Enter it yourself” when it was left empty.",
+    "fit": "body"
+  },
+  "custom.badBarcode": {
+    "text": "{max, plural, one {Barcodes have {min, number} to # number. Check it, or leave it empty.} other {Barcodes have {min, number} to # numbers. Check it, or leave it empty.}}",
+    "note": "Under the barcode field on “Enter it yourself” when the barcode typed is too short or too long: a barcode has {min} (6) to {max} (14) digits.",
+    "fit": "body"
+  },
+  "custom.noEnergy": {
+    "text": "Enter the calories from the label.",
+    "note": "Under the energy field on “Enter it yourself” when it was left empty or isn’t a number.",
+    "fit": "body"
+  },
+  "custom.tooMuch": {
+    "text": "{unit, select, ml {That is more calories than any food has in {amount, number} ml. Check the number.} other {That is more calories than any food has in {amount, number} g. Check the number.}}",
+    "args": {
+      "unit": {
+        "code": [
+          "g",
+          "ml"
+        ]
+      }
+    },
+    "note": "Under the energy field on “Enter it yourself” when the energy typed is more than any food has in {amount} (100) grams, or millilitres for a drink ({unit}).",
+    "fit": "body"
+  },
+  "custom.wayTooMuch": {
+    "text": "That is a lot of calories. Check the number.",
+    "note": "Under the energy field on “Enter it yourself” when the energy typed for one serving is far more than a serving of food has.",
+    "fit": "body"
+  },
+  "custom.badMacros": {
+    "text": "Protein, carbs and fat must be numbers, or left empty.",
+    "note": "Under the protein, carbs and fat fields on “Enter it yourself” when one of them isn’t a number or is far too much.",
+    "fit": "body"
+  },
+  "custom.badServing": {
+    "text": "{unit, select, ml {Enter the serving size in ml, or leave it empty.} other {Enter the serving size in g, or leave it empty.}}",
+    "args": {
+      "unit": {
+        "code": [
+          "g",
+          "ml"
+        ]
+      }
+    },
+    "note": "Under the serving size field on “Enter it yourself” when what was typed isn’t a size: in millilitres for drinks, else grams ({unit}).",
+    "fit": "body"
+  },
+  "custom.saveFailed": {
+    "text": "Could not save your food. Check your internet connection and try again.",
+    "note": "At the foot of “Enter it yourself” when the food couldn’t be saved to the person’s own foods for a reason the app has no words for.",
+    "fit": "body"
+  }
+}

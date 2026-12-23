@@ -22,16 +22,15 @@ import {
   type IconName,
 } from '@/components/ui';
 import { Colors, fontOf, Layout, Radius, Spacing, Tabular, themed } from '@/constants/theme';
-import { isolate } from '@/i18n/generated/core/index';
+import { t, type Key } from '@/i18n';
 import {
   dayKey,
   dayTitle,
   foodFromEntry,
-  formatAmount,
+  foodName,
   formatKcal,
-  formatNumber,
   fromDayKey,
-  mealLabel,
+  mealName,
   MEALS,
   shiftDay,
   totalsOf,
@@ -42,15 +41,29 @@ import {
 import { longDate } from '@/lib/format';
 import { Ionicons } from '@/lib/ionicons';
 import { changeAmount, hasTrainer, loadDay, loadPlans, removeFromDiary, type NutritionPlan } from '@/lib/nutrition';
+import { whoIs } from '@/lib/stand-ins';
 
 type AddOption = 'scan' | 'search' | 'recent' | 'custom';
 
-const ADD_OPTIONS: { key: AddOption; label: string; detail: string; icon: IconName }[] = [
-  { key: 'scan', label: 'Scan a barcode', detail: 'Point your camera at the pack', icon: 'barcode-outline' },
-  { key: 'search', label: 'Search', detail: 'Find a food by its name', icon: 'search-outline' },
-  { key: 'recent', label: 'Recent foods', detail: 'Foods you had before', icon: 'time-outline' },
-  { key: 'custom', label: 'Enter it yourself', detail: 'Type in the calories', icon: 'create-outline' },
+const ADD_OPTIONS: { key: AddOption; label: Key; detail: Key; icon: IconName }[] = [
+  { key: 'scan', label: 'client.food.add.scan', detail: 'client.food.add.scanDetail', icon: 'barcode-outline' },
+  { key: 'search', label: 'client.food.add.search', detail: 'client.food.add.searchDetail', icon: 'search-outline' },
+  { key: 'recent', label: 'client.food.add.recent', detail: 'client.food.add.recentDetail', icon: 'time-outline' },
+  { key: 'custom', label: 'client.food.add.custom', detail: 'client.food.add.customDetail', icon: 'create-outline' },
 ];
+
+// A diary day as the title's spoken words name it (they are read only on a day other than today, where a tap goes
+// back to today): yesterday and tomorrow in words, as dayTitle shows them, any other day as its date.
+function dayWhich(key: string, today: string): 'yesterday' | 'tomorrow' | 'date' {
+  if (key === shiftDay(today, -1)) return 'yesterday';
+  if (key === shiftDay(today, 1)) return 'tomorrow';
+  return 'date';
+}
+
+// An amount as the diary keeps it: at most two decimals.
+function tidy(amount: number): number {
+  return Math.round(amount * 100) / 100;
+}
 
 function targetsOf(plan: NutritionPlan | undefined): Targets | null {
   if (!plan || (!plan.kcal && !plan.protein_g && !plan.carbs_g && !plan.fat_g)) return null;
@@ -202,20 +215,26 @@ export default function Nutrition() {
             eyebrow={longDate(fromDayKey(day), fromDayKey(today))}
             title={title}
             onTitlePress={day === today ? undefined : () => setPicked(null)}
-            titleAccessibilityLabel={`${title}. Go to today`}
+            titleAccessibilityLabel={
+              day === today
+                ? undefined
+                : t('client.food.diary.goToToday', { which: dayWhich(day, today), day: fromDayKey(day) })
+            }
             actions={
               <>
                 <IconButton
                   variant="tonal"
                   icon="chevron-back"
-                  label="Day before"
+                  label={t('client.food.diary.dayBefore')}
                   onPress={() => go(shiftDay(day, -1))}
+                  testID="food-day-prev"
                 />
                 <IconButton
                   variant="tonal"
                   icon="chevron-forward"
-                  label="Day after"
+                  label={t('client.food.diary.dayAfter')}
                   onPress={() => go(shiftDay(day, 1))}
+                  testID="food-day-next"
                   style={{ marginEnd: Spacing.two }} // filled circles sit on the edge, not past it
                 />
               </>
@@ -223,7 +242,7 @@ export default function Nutrition() {
           />
           {day !== today ? (
             <Button
-              title="Back to today"
+              title={t('client.food.diary.backToToday')}
               variant="ghost"
               size="small"
               onPress={() => setPicked(null)}
@@ -234,20 +253,20 @@ export default function Nutrition() {
 
         {/* A web page can't be pulled down to refresh, so there's always a button. */}
         {failed && entries ? (
-          <Notice tone="danger" action={{ label: 'Try again', onPress: retry, loading: retrying }}>
-            Could not refresh your food diary.
+          <Notice tone="danger" action={{ label: t('client.food.tryAgain'), onPress: retry, loading: retrying }}>
+            {t('client.food.diary.refreshFailed')}
           </Notice>
         ) : null}
         {plansFailed && !plans ? (
           <Notice
             tone="danger"
             action={{
-              label: 'Try again',
+              label: t('client.food.tryAgain'),
               onPress: retryPlans,
               loading: retryingPlans,
               testID: 'nutrition-plans-retry',
             }}>
-            Your daily targets couldn’t be loaded.
+            {t('client.food.diary.targetsFailed')}
           </Notice>
         ) : null}
         {entries ? (
@@ -255,9 +274,9 @@ export default function Nutrition() {
         ) : failed ? (
           <EmptyState
             icon="cloud-offline-outline"
-            title="Your food diary could not be loaded"
-            message="Check your internet connection and try again."
-            action={<Button title="Try again" variant="secondary" onPress={retry} loading={retrying} />}
+            title={t('client.food.diary.loadFailed')}
+            message={t('client.food.diary.loadFailedHint')}
+            action={<Button title={t('client.food.tryAgain')} variant="secondary" onPress={retry} loading={retrying} />}
           />
         ) : showSkeleton ? (
           <Skeleton height={260} radius={Radius.large} />
@@ -287,6 +306,7 @@ export default function Nutrition() {
           ? MEALS.map((meal) => (
               <MealCard
                 key={meal.key}
+                meal={meal.key}
                 label={meal.label}
                 entries={entries.filter((e) => e.meal === meal.key)}
                 onAdd={() => setAdding({ meal: meal.key, open: true })}
@@ -299,7 +319,7 @@ export default function Nutrition() {
           <View style={styles.note}>
             <Ionicons name="eye-outline" size={14} color={Colors.textTertiary} />
             <Text variant="footnote" tone="tertiary">
-              Your trainer can see what you log here.
+              {t('client.food.diary.trainerSees')}
             </Text>
           </View>
         ) : null}
@@ -312,17 +332,19 @@ export default function Nutrition() {
           if (adding?.next) openAdd(adding.next, adding.meal);
           setAdding(null);
         }}
-        title={`Add to ${mealLabel(adding?.meal)}`}>
+        title={t('client.food.add.title', { meal: adding?.meal ?? 'snacks' })}>
         <Group style={{ backgroundColor: 'transparent' }}>
           {ADD_OPTIONS.map((option, i) => (
             <ListRow
               key={option.key}
-              title={option.label}
-              subtitle={option.detail}
+              title={t(option.label)}
+              subtitle={t(option.detail)}
+              titleLines={2}
+              subtitleLines={2}
               leading={<IconTile icon={option.icon} />}
               onPress={() => addWith(option.key)}
-              accessibilityLabel={option.label}
-              accessibilityHint={option.detail}
+              accessibilityLabel={t(option.label)}
+              accessibilityHint={t(option.detail)}
               last={i === ADD_OPTIONS.length - 1}
             />
           ))}
@@ -333,7 +355,7 @@ export default function Nutrition() {
         mode="edit"
         food={editing ? foodFromEntry(editing) : null}
         initial={editing ? { amount: editing.amount, unit: editing.unit } : undefined}
-        actionLabel="Save"
+        actionLabel={t('client.food.diary.save')}
         onClose={() => setEditing(null)}
         onSubmit={async (amount) => {
           if (editing) await saveAmount(editing, amount);
@@ -348,11 +370,13 @@ export default function Nutrition() {
 
 // A meal: its name and total, the foods as rows, and a quiet "Add food" row.
 function MealCard({
+  meal,
   label,
   entries,
   onAdd,
   onEdit,
 }: {
+  meal: Meal;
   label: string;
   entries: DiaryEntry[];
   onAdd: () => void;
@@ -375,24 +399,36 @@ function MealCard({
         {entries.map((entry) => (
           <ListRow
             key={entry.id}
-            title={entry.name}
-            subtitle={[isolate(entry.brand ?? ''), formatAmount(entry.amount, entry.unit)].filter(Boolean).join(' · ')}
+            title={foodName(entry.name)}
+            titleLines={2}
+            subtitle={t('client.food.diary.row', {
+              branded: entry.brand ? 'yes' : 'no',
+              brand: entry.brand ?? '',
+              unit: entry.unit,
+              amount: tidy(entry.amount),
+            })}
             trailing={
               <Text variant="callout" tone="secondary" style={Tabular}>
-                {formatNumber(entry.kcal)}
-                {'\u00a0'}kcal
+                {t('client.food.diary.kcal', { kcal: Math.round(entry.kcal) })}
               </Text>
             }
+            subtitleLines={2}
             chevron={false}
             onPress={() => onEdit(entry)}
-            accessibilityLabel={`${isolate(entry.name)}, ${formatAmount(entry.amount, entry.unit)}, ${formatKcal(entry.kcal)}`}
-            accessibilityHint="Change the amount or remove it"
+            accessibilityLabel={t('client.food.diary.rowSpoken', {
+              name: foodName(entry.name),
+              unit: entry.unit,
+              amount: tidy(entry.amount),
+              kcal: Math.round(entry.kcal),
+            })}
+            accessibilityHint={t('client.food.diary.rowHint')}
           />
         ))}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Add food to ${label}`}
+          accessibilityLabel={t('client.food.diary.addFoodTo', { meal })}
           onPress={onAdd}
+          testID={`food-add-${meal}`}
           style={({ pressed }) => [
             styles.addRow,
             Platform.OS === 'web' && { cursor: 'pointer' },
@@ -400,7 +436,7 @@ function MealCard({
           ]}>
           <Ionicons name="add" size={20} color={Colors.text} />
           <Text variant="callout" style={{ ...fontOf('textSemi') }}>
-            Add food
+            {t('client.food.diary.addFood')}
           </Text>
         </Pressable>
       </Group>
@@ -408,30 +444,46 @@ function MealCard({
   );
 }
 
+type Macro = 'kcal' | 'protein' | 'carbs' | 'fat';
+
+// What a plan holds beyond its targets, which opens in place: null when there is nothing more.
+function planMore(plan: NutritionPlan): 'both' | 'meals' | 'notes' | null {
+  const meals = plan.meals.length > 0;
+  if (meals && plan.notes) return 'both';
+  if (meals) return 'meals';
+  if (plan.notes) return 'notes';
+  return null;
+}
+
 // The trainer's plan as one row that opens in place to show the meals and notes.
 function PlanCard({ plan, open, onToggle }: { plan: NutritionPlan; open: boolean; onToggle: () => void }) {
-  // No-break spaces keep each value together when the line wraps.
-  const targets = [
-    plan.kcal ? formatKcal(plan.kcal).replace(/ /g, '\u00a0') : null,
-    plan.protein_g !== null ? `P\u00a0${plan.protein_g}\u00a0g` : null,
-    plan.carbs_g !== null ? `C\u00a0${plan.carbs_g}\u00a0g` : null,
-    plan.fat_g !== null ? `F\u00a0${plan.fat_g}\u00a0g` : null,
-  ].filter(Boolean);
-  const hasMore = plan.meals.length > 0 || !!plan.notes;
-  const more = plan.meals.length && plan.notes ? 'meals and notes' : plan.meals.length ? 'meals' : 'notes';
-  const parts = [
-    ...plan.meals.map((m) => ({ name: m.name, text: m.food })),
-    ...(plan.notes ? [{ name: 'Notes', text: plan.notes }] : []),
+  // Each figure is one message with no-break spaces, so it stays together when the line wraps.
+  const figures: [Macro, number | null][] = [
+    ['kcal', plan.kcal || null],
+    ['protein', plan.protein_g],
+    ['carbs', plan.carbs_g],
+    ['fat', plan.fat_g],
   ];
+  const targets = figures
+    .filter((figure): figure is [Macro, number] => figure[1] !== null)
+    .map(([macro, n]) => t('client.food.plan.figure', { macro, n }));
+  const more = planMore(plan);
+  const hasMore = more !== null;
+  const parts = [
+    ...plan.meals.map((m) => ({ name: mealName(m.name), text: m.food })),
+    ...(plan.notes ? [{ name: t('client.food.plan.notes'), text: plan.notes }] : []),
+  ];
+  // The server writes "Your trainer" for a trainer with no name (my_nutrition_plans): that plan has its own words.
+  const named = whoIs(plan.trainer_name) === 'named';
   return (
     <Group>
       <ListRow
-        title={`Plan from ${plan.trainer_name}`}
+        title={t('client.food.plan.title', { named: named ? 'yes' : 'no', name: named ? plan.trainer_name : '' })}
         titleLines={2}
         subtitle={
           targets.length ? (
             <Text variant="footnote" tone="secondary">
-              {targets.join(' · ')}
+              {targets.join(t('client.food.plan.separator'))}
             </Text>
           ) : undefined
         }
@@ -444,7 +496,8 @@ function PlanCard({ plan, open, onToggle }: { plan: NutritionPlan; open: boolean
         chevron={false}
         onPress={hasMore ? onToggle : undefined}
         accessibilityState={{ expanded: open }}
-        accessibilityHint={hasMore ? `${open ? 'Hides' : 'Shows'} the ${more}` : undefined}
+        testID={`food-plan-${plan.id}`}
+        accessibilityHint={more === null ? undefined : t('client.food.plan.hint', { open: open ? 'yes' : 'no', more })}
         last={!(open && hasMore)}
       />
       {open && hasMore

@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 
+import { readerTitle } from '@/components/legal/legal-reader';
 import { PushAskHost, PushNotes } from '@/components/push-ask';
 import { Colors, fontOf, Layout } from '@/constants/theme';
 import { t } from '@/i18n';
@@ -50,8 +51,8 @@ export default function AppLayout() {
               headerShadowVisible: false,
               headerBackButtonDisplayMode: 'minimal',
               // Screen readers say "Back", not "(tabs), back" (the tabs group's name). The (tabs)
-              // screen's title below is set to 'Back' for the same reason.
-              headerBackTitle: 'Back',
+              // screen's title below is set to Back for the same reason.
+              headerBackTitle: t('client.home.frame.back'),
               ...columnHeader,
               // On a wide window every pushed screen is a centred column, so nothing stretches across a PC
               // screen. The tabs keep the full width for their sidebar.
@@ -64,33 +65,33 @@ export default function AppLayout() {
             }}>
             <Stack.Screen
               name="(tabs)"
-              options={{ headerShown: false, title: 'Back', contentStyle: { backgroundColor: Colors.background } }}
+              options={{ headerShown: false, title: t('client.home.frame.back'), contentStyle: { backgroundColor: Colors.background } }}
             />
-            <Stack.Screen name="trainers/index" options={{ title: 'Trainers' }} />
-            <Stack.Screen name="trainers/[id]" options={{ title: 'Trainer' }} />
-            <Stack.Screen name="settings/index" options={{ title: 'Settings' }} />
-            <Stack.Screen name="settings/profile" options={{ title: 'Profile' }} />
-            <Stack.Screen name="settings/notifications" options={{ title: 'Notifications' }} />
-            <Stack.Screen name="settings/units" options={{ title: 'Workouts and units' }} />
+            <Stack.Screen name="trainers/index" options={{ title: t('client.home.frame.title.trainers') }} />
+            <Stack.Screen name="trainers/[id]" options={{ title: t('client.home.frame.title.trainer') }} />
+            <Stack.Screen name="settings/index" options={{ title: t('client.home.frame.title.settings') }} />
+            <Stack.Screen name="settings/profile" options={{ title: t('client.home.frame.title.profile') }} />
+            <Stack.Screen name="settings/notifications" options={{ title: t('client.home.frame.title.notifications') }} />
+            <Stack.Screen name="settings/units" options={{ title: t('client.home.frame.title.units') }} />
             <Stack.Screen name="settings/language" options={{ title: t('language.settings.title') }} />
-            <Stack.Screen name="settings/appearance" options={{ title: 'Appearance' }} />
-            <Stack.Screen name="settings/privacy" options={{ title: 'Privacy and blocked people' }} />
-            <Stack.Screen name="settings/account" options={{ title: 'Account and password' }} />
-            <Stack.Screen name="settings/messages" options={{ title: 'Messages from Voltrix' }} />
-            <Stack.Screen name="settings/help" options={{ title: 'Help' }} />
-            <Stack.Screen name="settings/calendar" options={{ title: 'Calendar link' }} />
-            <Stack.Screen name="book" options={{ title: 'Book a session' }} />
-            <Stack.Screen name="health" options={{ title: 'Health form' }} />
+            <Stack.Screen name="settings/appearance" options={{ title: t('client.home.frame.title.appearance') }} />
+            <Stack.Screen name="settings/privacy" options={{ title: t('client.home.frame.title.privacy') }} />
+            <Stack.Screen name="settings/account" options={{ title: t('client.home.frame.title.account') }} />
+            <Stack.Screen name="settings/messages" options={{ title: t('client.home.frame.title.messages') }} />
+            <Stack.Screen name="settings/help" options={{ title: t('client.home.frame.title.help') }} />
+            <Stack.Screen name="settings/calendar" options={{ title: t('client.home.frame.title.calendarLink') }} />
+            <Stack.Screen name="book" options={{ title: t('client.home.frame.title.book') }} />
+            <Stack.Screen name="health" options={{ title: t('client.home.frame.title.healthForm') }} />
             <Stack.Screen name="settings/trainer/[id]" options={{ title: '' }} />
-            <Stack.Screen name="workouts/[id]" options={{ title: 'Workout' }} />
+            <Stack.Screen name="workouts/[id]" options={{ title: t('client.home.frame.title.workout') }} />
             {/* No swipe back by mistake mid-workout; the workout stays on the phone anyway. */}
-            <Stack.Screen name="workouts/live" options={{ title: 'Workout', gestureEnabled: false }} />
-            <Stack.Screen name="workouts/history" options={{ title: 'History' }} />
-            <Stack.Screen name="workouts/log/[id]" options={{ title: 'Workout' }} />
-            <Stack.Screen name="progress/index" options={{ title: 'Progress' }} />
-            <Stack.Screen name="progress/photos" options={{ title: 'Progress photos' }} />
-            <Stack.Screen name="progress/check-in" options={{ title: 'Weekly check-in' }} />
-            <Stack.Screen name="habits" options={{ title: 'Habits' }} />
+            <Stack.Screen name="workouts/live" options={{ title: t('client.home.frame.title.workout'), gestureEnabled: false }} />
+            <Stack.Screen name="workouts/history" options={{ title: t('client.home.frame.title.history') }} />
+            <Stack.Screen name="workouts/log/[id]" options={{ title: t('client.home.frame.title.workout') }} />
+            <Stack.Screen name="progress/index" options={{ title: t('client.home.frame.title.progress') }} />
+            <Stack.Screen name="progress/photos" options={{ title: t('client.home.frame.title.photos') }} />
+            <Stack.Screen name="progress/check-in" options={{ title: t('client.home.frame.title.checkIn') }} />
+            <Stack.Screen name="habits" options={{ title: t('client.home.frame.title.habits') }} />
             <Stack.Screen
               name="stories/[author]"
               options={{
@@ -104,8 +105,8 @@ export default function AppLayout() {
               name="reel/[id]"
               options={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor: '#000000' } }}
             />
-            <Stack.Screen name="posts/new" options={{ title: 'New post', presentation: 'modal' }} />
-            <Stack.Screen name="rules" options={{ title: 'Community Rules' }} />
+            <Stack.Screen name="posts/new" options={{ title: t('client.home.frame.title.newPost'), presentation: 'modal' }} />
+            <Stack.Screen name="rules" options={{ title: readerTitle('community') }} />
             {/* The Owner centre has its own stack, only for the Voltrix owner (owner/_layout.tsx). */}
             <Stack.Screen name="owner" options={{ headerShown: false }} />
             <Stack.Screen name="chat/[id]" options={{ headerShown: false }} />

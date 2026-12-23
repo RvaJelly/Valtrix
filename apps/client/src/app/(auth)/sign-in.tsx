@@ -1,13 +1,14 @@
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import type { TextInput } from 'react-native';
+import { View, type TextInput } from 'react-native';
 
 import { AuthPage } from '@/components/auth-page';
 import { EmailCodePage, RESEND_SECONDS, resendProblem, sentTo, waitSeconds } from '@/components/email-code';
 import { Button, Notice, TextField, TextLink } from '@/components/ui';
+import { t } from '@/i18n';
 import { useAccountStatus, withContact } from '@/lib/account-status';
 import { currentEmailMode, emailModeOf, sendsLink, type EmailMode } from '@/lib/email-mode';
-import { plainError, SUSPENDED } from '@/lib/errors';
+import { isWords, plainError, SUSPENDED } from '@/lib/errors';
 import { emailRedirect } from '@/lib/links';
 import { supabase } from '@/lib/supabase';
 
@@ -26,7 +27,6 @@ type Resend = { busy: boolean; done: boolean; error: string | null };
 const WRONG = /invalid login credentials|invalid_credentials/i;
 const UNCONFIRMED = /email not confirmed|email_not_confirmed/i;
 const NO_RESEND: Resend = { busy: false, done: false, error: null };
-const CONFIRM_BY_CODE = 'Confirm your email first. We’ll send you a code to do it.';
 
 export default function SignIn() {
   const status = useAccountStatus();
@@ -41,8 +41,8 @@ export default function SignIn() {
   async function signIn() {
     setProblem(null);
     setResend(NO_RESEND);
-    if (!email.trim()) return setProblem({ field: 'email', text: 'Enter your email.' });
-    if (!password) return setProblem({ field: 'password', text: 'Enter your password.' });
+    if (!email.trim()) return setProblem({ field: 'email', text: t('client.start.auth.email.enter') });
+    if (!password) return setProblem({ field: 'password', text: t('client.start.signIn.enterPassword') });
     setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     // Not confirmed yet: whether a link or a code confirms it.
@@ -53,11 +53,17 @@ export default function SignIn() {
     if (error) {
       const why = `${error.message} ${error.code ?? ''}`;
       const text = plainError(error);
-      // A suspended account: the hold screen explains it and how to ask Voltrix to look again.
-      if (text === SUSPENDED) status.showSuspended();
+      // A suspended account: the hold screen explains it and how to ask Voltrix to look again. plainError gives the
+      // sentence in the person's language, so it is recognised as the sentence, not by its English.
+      const suspended = isWords(text, SUSPENDED);
+      if (suspended) status.showSuspended();
       setProblem({
         field: WRONG.test(why) ? 'password' : 'form',
-        text: text === SUSPENDED ? withContact(text, status.contact) : mode === 'link' ? text : CONFIRM_BY_CODE,
+        text: suspended
+          ? withContact(SUSPENDED, status.contact)
+          : mode === 'link'
+            ? text
+            : t('client.start.signIn.confirmByCode'),
         unconfirmed: unconfirmed ? email.trim() : undefined,
         byCode: mode === 'link' ? undefined : mode,
       });
@@ -107,7 +113,7 @@ export default function SignIn() {
           ).error
         }
         back={{
-          label: 'Back to sign in',
+          label: t('client.start.auth.backToSignIn'),
           onPress: () => {
             setCode(null);
             setProblem(null);
@@ -119,20 +125,20 @@ export default function SignIn() {
 
   return (
     <AuthPage
-      title="Welcome back"
-      intro="Sign in to your Voltrix account."
+      title={t('client.start.signIn.title')}
+      intro={t('client.start.signIn.intro')}
       footer={
         <>
           {problem?.unconfirmed ? (
             resend.done ? (
-              <Notice tone="success">
-                We sent a new link to {problem.unconfirmed}. Open it to confirm your account, then sign in.
-              </Notice>
+              <View testID="sign-in-link-sent">
+                <Notice tone="success">{t('client.start.signIn.linkSent', { email: problem.unconfirmed })}</Notice>
+              </View>
             ) : (
               <Notice
                 tone="danger"
                 action={{
-                  label: problem.byCode ? 'Send a code' : 'Send it again',
+                  label: problem.byCode ? t('client.start.signIn.sendCode') : t('client.start.signIn.sendLink'),
                   onPress: () => sendLink(problem.unconfirmed!, problem.byCode),
                   loading: resend.busy,
                   testID: 'sign-in-resend',
@@ -143,12 +149,16 @@ export default function SignIn() {
           ) : problem?.field === 'form' ? (
             <Notice tone="danger">{problem.text}</Notice>
           ) : null}
-          <Button title="Sign in" onPress={signIn} loading={busy} />
-          <TextLink lead="New here?" label={'Create an\u00A0account'} onPress={() => router.replace('/sign-up')} />
+          <Button title={t('client.start.signIn.button')} onPress={signIn} loading={busy} />
+          <TextLink
+            lead={t('client.start.signIn.newHere.lead')}
+            label={t('client.start.signIn.newHere.link')}
+            onPress={() => router.replace('/sign-up')}
+          />
         </>
       }>
       <TextField
-        label="Email"
+        label={t('client.start.auth.email.label')}
         value={email}
         onChangeText={(text) => {
           setEmail(text);
@@ -159,7 +169,7 @@ export default function SignIn() {
         autoComplete="email"
         keyboardType="email-address"
         textContentType="emailAddress"
-        placeholder="you@example.com"
+        placeholder={t('client.start.auth.email.placeholder')}
         enterKeyHint="next"
         submitBehavior="submit"
         onSubmitEditing={() => passwordRef.current?.focus()}
@@ -168,7 +178,7 @@ export default function SignIn() {
       <TextField
         password
         ref={passwordRef}
-        label="Password"
+        label={t('client.start.auth.password.label')}
         value={password}
         onChangeText={(text) => {
           setPassword(text);
@@ -180,7 +190,7 @@ export default function SignIn() {
         onSubmitEditing={signIn}
         error={problem?.field === 'password' ? problem.text : undefined}
       />
-      <TextLink end label="Forgot password?" onPress={() => router.push('/forgot-password')} />
+      <TextLink end label={t('client.start.auth.forgot')} onPress={() => router.push('/forgot-password')} />
     </AuthPage>
   );
 }

@@ -6,11 +6,12 @@ import { TermsAcceptedLine } from '@/components/legal/terms-notes';
 import { AuthPage, CheckEmailActions } from '@/components/auth-page';
 import { EmailCodePage, RESEND_SECONDS, sentTo, waitSeconds } from '@/components/email-code';
 import { Button, ErrorText, Text, TextField, TextLink } from '@/components/ui';
-import { accountLocale } from '@/i18n';
+import { accountLocale, t } from '@/i18n';
 import { useAccountStatus, withContact } from '@/lib/account-status';
+import { MIN_PASSWORD } from '@/lib/auth';
 import { deviceHashes } from '@/lib/device';
 import { currentEmailMode, emailModeOf, sendsLink, type EmailMode } from '@/lib/email-mode';
-import { CANT_MAKE_ACCOUNT, plainError } from '@/lib/errors';
+import { CANT_MAKE_ACCOUNT, isWords, plainError } from '@/lib/errors';
 import { Spacing } from '@/constants/theme';
 import { emailRedirect } from '@/lib/links';
 import { usePendingInvite } from '@/lib/pending-invite';
@@ -45,9 +46,11 @@ export default function SignUp() {
 
   async function signUp() {
     setProblem(null);
-    if (!fullName.trim()) return setProblem({ field: 'name', text: 'Enter your name.' });
-    if (!email.trim()) return setProblem({ field: 'email', text: 'Enter your email.' });
-    if (password.length < 8) return setProblem({ field: 'password', text: 'Use at least 8 characters.' });
+    if (!fullName.trim()) return setProblem({ field: 'name', text: t('client.start.signUp.name.enter') });
+    if (!email.trim()) return setProblem({ field: 'email', text: t('client.start.auth.email.enter') });
+    if (password.length < MIN_PASSWORD) {
+      return setProblem({ field: 'password', text: t('client.start.auth.password.short', { min: MIN_PASSWORD }) });
+    }
     // The Terms ticked on this screen go with the sign-up, and the database records them as it makes the
     // account (handle_new_user). Ticks older than 15 minutes are asked for again.
     if (!ticks || Date.now() - ticks.at > SIGN_UP_TICKS_MS) {
@@ -88,8 +91,13 @@ export default function SignUp() {
       return;
     }
     if (error) {
+      // A sign-up the database refused gets how to reach Voltrix. plainError gives the sentence in the person's
+      // language, so it is recognised as the sentence, not by its English.
       const text = plainError(error);
-      setProblem({ field: 'form', text: text === CANT_MAKE_ACCOUNT ? withContact(text, status.contact) : text });
+      setProblem({
+        field: 'form',
+        text: isWords(text, CANT_MAKE_ACCOUNT) ? withContact(CANT_MAKE_ACCOUNT, status.contact) : text,
+      });
       return;
     }
     if (data.user?.identities?.length) terms.rememberSignUp(data.user.id, accepted);
@@ -97,7 +105,7 @@ export default function SignUp() {
       // Supabase answers this way when the email already has an account, for example a trainer's.
       setProblem({
         field: 'email',
-        text: 'This email already has a Voltrix account. Sign in with it instead, including a Voltrix Coach login.',
+        text: t('client.start.signUp.existing'),
       });
     } else if (!data.session) {
       // Email confirmation is switched on for this project: a link to open, or a code to enter here.
@@ -134,7 +142,7 @@ export default function SignUp() {
             })
           ).error
         }
-        back={{ label: 'Use a different email', onPress: () => setCode(null) }}
+        back={{ label: t('client.start.auth.differentEmail'), onPress: () => setCode(null) }}
       />
     );
   }
@@ -142,12 +150,16 @@ export default function SignUp() {
   if (checkEmail) {
     return (
       <AuthPage
-        title="Check your email"
+        title={t('client.start.auth.checkEmail')}
         icon="mail-outline"
-        intro={`We sent a link to ${email.trim()}. Open it to confirm your account, then sign in.`}
+        intro={t('client.start.signUp.checkEmail', { email: email.trim() })}
         footer={
           <CheckEmailActions onResend={sendAgain} resending={resend.busy} resent={resend.done} error={resend.error}>
-            <TextLink lead="Confirmed it?" label={'Sign\u00A0in'} onPress={() => router.replace('/sign-in')} />
+            <TextLink
+              lead={t('client.start.signUp.confirmed.lead')}
+              label={t('client.start.signUp.confirmed.link')}
+              onPress={() => router.replace('/sign-in')}
+            />
           </CheckEmailActions>
         }
       />
@@ -159,7 +171,7 @@ export default function SignUp() {
     return (
       <TermsGate
         underHeader
-        notice={tickAgain ? 'It’s been more than 15 minutes, so please tick the boxes again.' : undefined}
+        notice={tickAgain ? t('client.start.signUp.tickAgain', { minutes: SIGN_UP_TICKS_MS / 60_000 }) : undefined}
         onAccept={() => {
           const at = new Date();
           setTicks({ at: at.getTime(), payload: termsPayload(terms.app, at) });
@@ -171,57 +183,61 @@ export default function SignUp() {
   const errorFor = (field: Field) => (problem?.field === field ? problem.text : undefined);
   return (
     <AuthPage
-      title="Create your account"
+      title={t('client.start.signUp.title')}
       intro={
         // With a trainer's invite waiting, the code connects them, so any email does.
         invite ? (
           <Text variant="callout" tone="secondary" testID="sign-up-invite-note">
-            Your trainer’s invite is ready. Sign up with any email, and it opens on Home.
+            {t('client.start.signUp.inviteIntro')}
           </Text>
         ) : (
-          'Use the email your personal trainer has for you, so we can connect you to them.'
+          t('client.start.signUp.intro')
         )
       }
       footer={
         <>
-          <Button title="Create account" onPress={signUp} loading={busy} />
-          <TextLink lead="Already have an account?" label={'Sign\u00A0in'} onPress={() => router.replace('/sign-in')} />
+          <Button title={t('client.start.signUp.button')} onPress={signUp} loading={busy} />
+          <TextLink
+            lead={t('client.start.signUp.haveAccount.lead')}
+            label={t('client.start.signUp.haveAccount.link')}
+            onPress={() => router.replace('/sign-in')}
+          />
         </>
       }>
       <TextField
-        label="Your name"
+        label={t('client.start.signUp.name.label')}
         value={fullName}
         onChangeText={setFullName}
         autoComplete="name"
         textContentType="name"
-        placeholder="First and last name"
+        placeholder={t('client.start.signUp.name.placeholder')}
         error={errorFor('name')}
       />
       <TextField
-        label="Email"
+        label={t('client.start.auth.email.label')}
         value={email}
         onChangeText={setEmail}
         autoCapitalize="none"
         autoComplete="email"
         keyboardType="email-address"
         textContentType="emailAddress"
-        placeholder="you@example.com"
+        placeholder={t('client.start.auth.email.placeholder')}
         error={errorFor('email')}
       />
       {/* People a trainer reached on WhatsApp have no email on the trainer's side: any email works. */}
       {invite ? null : (
         <Text variant="footnote" tone="secondary" style={{ marginTop: -Spacing.two }} testID="sign-up-invite-note">
-          Got an invite code from your trainer? Sign up with any email, then enter the code on Home.
+          {t('client.start.signUp.codeNote')}
         </Text>
       )}
       <TextField
         password
-        label="Password"
+        label={t('client.start.auth.password.label')}
         value={password}
         onChangeText={setPassword}
         autoComplete="new-password"
         textContentType="newPassword"
-        placeholder="At least 8 characters"
+        placeholder={t('client.start.auth.password.placeholder', { min: MIN_PASSWORD })}
         onSubmitEditing={signUp}
         error={errorFor('password')}
       />

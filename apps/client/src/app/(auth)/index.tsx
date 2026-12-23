@@ -9,14 +9,15 @@ import { Logo } from '@/components/logo';
 import { Button, Card, IconTile, Notice, Text, TextLink } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
 import { Colors, fontOf, Layout, Spacing, Tabular, themed } from '@/constants/theme';
+import { fmt, t, type Key } from '@/i18n';
 import { formatCode } from '@/lib/invite-code';
 import { BROKEN_INVITE } from '@/lib/invite-link';
 import { dismissBrokenInvite, savePendingInvite, usePendingInvite } from '@/lib/pending-invite';
 
-const HIGHLIGHTS = [
-  { title: 'Your sessions', text: 'Every booking, with a reminder.' },
-  { title: 'Your training', text: 'Workouts from your trainer.' },
-  { title: 'Your progress', text: 'Watch the work add up, week after week.' },
+const HIGHLIGHTS: { title: Key; text: Key }[] = [
+  { title: 'client.start.welcome.sessions.title', text: 'client.start.welcome.sessions.text' },
+  { title: 'client.start.welcome.training.title', text: 'client.start.welcome.training.text' },
+  { title: 'client.start.welcome.progress.title', text: 'client.start.welcome.progress.text' },
 ];
 
 // The parts of the top area, each measured where it ends (the hero's own parts inside the hero, which starts
@@ -81,20 +82,20 @@ export default function Welcome() {
             tone="secondary"
             onLayout={measure('eyebrow')}
             style={hidden('eyebrow') && styles.unseen}>
-            With your personal trainer
+            {t('client.start.welcome.kicker')}
           </Text>
           <Text
             variant="display"
             accessibilityRole="header"
             onLayout={measure('heading')}
             style={[{ marginTop: Spacing.tight }, hidden('heading') && styles.unseen]}>
-            Rise with{'\n'}your trainer.
+            {t('client.start.welcome.headline')}
           </Text>
           <Text
             tone="secondary"
             onLayout={measure('tagline')}
             style={[styles.tagline, hidden('tagline') && styles.unseen]}>
-            Your sessions, workouts and food from your trainer, in one calm place.
+            {t('client.start.welcome.tagline')}
           </Text>
         </View>
 
@@ -104,11 +105,11 @@ export default function Welcome() {
             style={[styles.list, !wide && styles.listLow, hidden('list') && styles.unseen]}>
             {HIGHLIGHTS.map((h, i) => (
               <View key={h.title} style={styles.item}>
-                <Text style={styles.number}>{String(i + 1).padStart(2, '0')}</Text>
+                <Text style={styles.number}>{fmt().digits(String(i + 1).padStart(2, '0'))}</Text>
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text variant="rowTitle">{h.title}</Text>
+                  <Text variant="rowTitle">{t(h.title)}</Text>
                   <Text variant="callout" tone="secondary">
-                    {h.text}
+                    {t(h.text)}
                   </Text>
                 </View>
               </View>
@@ -129,15 +130,15 @@ export default function Welcome() {
               <View style={styles.inviteTop}>
                 <IconTile icon="mail-open-outline" color={Colors.accentText} />
                 <View style={{ flex: 1, gap: 2 }}>
-                  <Text variant="headline">Your trainer’s invite is ready</Text>
+                  <Text variant="headline">{t('client.start.welcome.invite.title')}</Text>
                   <Text variant="callout" tone="secondary">
-                    Create your account or sign in, and it opens on Home.
+                    {t('client.start.welcome.invite.text')}
                   </Text>
                 </View>
               </View>
               <View style={styles.codeRow}>
                 <Text variant="label" tone="secondary">
-                  Invite code
+                  {t('client.start.welcome.invite.code')}
                 </Text>
                 {/* An invite code reads left to right in every language (DESIGN 5.4). */}
                 <LtrOnly>
@@ -149,13 +150,22 @@ export default function Welcome() {
             </Card>
           ) : broken ? (
             <View style={styles.aboveButtons} testID="welcome-invite-broken">
-              <Notice action={{ label: 'OK', onPress: dismissBrokenInvite, testID: 'welcome-invite-broken-ok' }}>
-                {BROKEN_INVITE}
+              <Notice
+                action={{
+                  label: t('client.start.invite.ok'),
+                  onPress: dismissBrokenInvite,
+                  testID: 'welcome-invite-broken-ok',
+                }}>
+                {t(BROKEN_INVITE)}
               </Notice>
             </View>
           ) : null}
-          <Button title="Create your account" onPress={() => router.push('/sign-up')} />
-          <Button title="I already have an account" variant="secondary" onPress={() => router.push('/sign-in')} />
+          <Button title={t('client.start.welcome.createAccount')} onPress={() => router.push('/sign-up')} />
+          <Button
+            title={t('client.start.welcome.haveAccount')}
+            variant="secondary"
+            onPress={() => router.push('/sign-in')}
+          />
           {/* The invite page copied the code, for a phone the link couldn't carry it to. */}
           {invite ? null : (
             <InvitePaste
@@ -166,8 +176,8 @@ export default function Welcome() {
           )}
           {/* Trainers use the same login here as in Voltrix Coach. */}
           <TextLink
-            lead="Personal trainer?"
-            label="Sign in with your Coach login"
+            lead={t('client.start.welcome.trainer.lead')}
+            label={t('client.start.welcome.trainer.link')}
             onPress={() => router.push('/sign-in')}
           />
         </View>

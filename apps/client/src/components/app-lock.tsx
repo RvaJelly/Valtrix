@@ -5,12 +5,16 @@ import { FullWindowOverlay } from 'react-native-screens';
 import { Button, Text } from '@/components/ui';
 import { VMark } from '@/components/v-mark';
 import { Colors, Layout, Spacing, themed } from '@/constants/theme';
+import { t, type Args } from '@/i18n';
 import { useAuth } from '@/lib/auth';
-import { biometricName, confirmIdentity } from '@/lib/biometrics';
+import { biometricKind, confirmIdentity, type BiometricKind } from '@/lib/biometrics';
 import { useSettings } from '@/lib/settings';
 
 // The app locks again after it has been in the background this long.
 const RELOCK_AFTER_MS = 60_000;
+
+// The phone's unlock as the messages' code: the four kinds they name, and any other kind as their `other` branch.
+type KindArg = Args['client.start.lock.use']['kind'];
 
 // True while the lock screen covers the app.
 export function useAppLocked() {
@@ -23,12 +27,13 @@ export function useAppLocked() {
 // Only shown when they turned it on in Settings.
 export function AppLock() {
   const { signOut, setLocked } = useAuth();
-  const [name, setName] = useState('Face ID or fingerprint');
+  // The phone's unlock, as a code for the sentences; null until the phone says ("Face ID or fingerprint").
+  const [kind, setKind] = useState<BiometricKind | null>(null);
   const leftAt = useRef<number | null>(null);
   const active = useAppLocked();
 
   useEffect(() => {
-    biometricName().then((n) => n && setName(n));
+    biometricKind().then((k) => k && setKind(k));
   }, []);
 
   useEffect(() => {
@@ -41,30 +46,36 @@ export function AppLock() {
   }, [setLocked]);
 
   async function unlock() {
-    if (await confirmIdentity('Unlock Voltrix')) setLocked(false);
+    if (await confirmIdentity(t('client.start.lock.reason'))) setLocked(false);
   }
 
   // Ask straight away when the lock screen appears.
   useEffect(() => {
     if (!active) return;
-    confirmIdentity('Unlock Voltrix').then((ok) => ok && setLocked(false));
+    confirmIdentity(t('client.start.lock.reason')).then((ok) => ok && setLocked(false));
   }, [active, setLocked]);
 
   if (!active) return null;
+  const known = kind ? { kind: kind as KindArg } : null;
   const cover = (
     <View style={styles.cover}>
       <View style={styles.middle}>
         <VMark height={48} />
         <Text variant="largeTitle" accessibilityRole="header" style={{ marginTop: Spacing.four }}>
-          Locked
+          {t('client.start.lock.title')}
         </Text>
         <Text variant="callout" tone="secondary" style={{ textAlign: 'center' }}>
-          Use {name} to open Voltrix.
+          {known ? t('client.start.lock.use', known) : t('client.start.lock.useAny')}
         </Text>
       </View>
       <View style={styles.actions}>
-        <Button title="Unlock" icon="lock-open-outline" onPress={unlock} accessibilityLabel={`Unlock with ${name}`} />
-        <Button title="Sign in with password instead" variant="ghost" onPress={signOut} />
+        <Button
+          title={t('client.start.lock.unlock')}
+          icon="lock-open-outline"
+          onPress={unlock}
+          accessibilityLabel={known ? t('client.start.lock.unlockSpoken', known) : t('client.start.lock.unlockSpokenAny')}
+        />
+        <Button title={t('client.start.lock.password')} variant="ghost" onPress={signOut} />
       </View>
     </View>
   );

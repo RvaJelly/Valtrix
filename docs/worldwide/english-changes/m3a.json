@@ -1,0 +1,492 @@
+[
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "client.workouts.plan.request.line",
+    "before": "Past",
+    "after": "Past\nWAITING FOR AN ANSWER\nThu 19 Nov · 10:00⁠–⁠11:00\nWith your trainer · asked 50 min ago\nWaiting\n",
+    "why": "M3a: the no-name Plan states keep Sipho's requests (the fixture hook noRequests is gone), so Plan draws K2's waiting row for a trainer with no name (client.workouts.plan.request.line, its unknown branch) under the toast or the session sheet. This is what this package's base (6f40aa1) shows; M3b changes the same row's title from the same base, and the conductor reconciles the two at pass 2.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "booking-book-nameless-requested",
+    "key": "client.workouts.plan.request.line",
+    "before": "- button \"Past\"",
+    "after": "- button \"Past\"\n- heading \"Waiting for an answer\" [level=1]\n- button \"Thu 19 Nov · ⁨10:00⁠–⁠11:00⁩, With your trainer · asked 50 min ago, Waiting\": Thu 19 Nov · 10:00⁠–⁠11:00 With your trainer · asked 50 min ago Waiting ",
+    "why": "M3a: the no-name Plan states keep Sipho's requests (the fixture hook noRequests is gone), so Plan draws K2's waiting row for a trainer with no name (client.workouts.plan.request.line, its unknown branch) under the toast or the session sheet. This is what this package's base (6f40aa1) shows; M3b changes the same row's title from the same base, and the conductor reconciles the two at pass 2.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "client.workouts.plan.request.line",
+    "before": "Past",
+    "after": "Past\nWAITING FOR AN ANSWER\nThu 19 Nov · 10:00⁠–⁠11:00\nWith your trainer · asked 50 min ago\nWaiting\n",
+    "why": "M3a: the no-name Plan states keep Sipho's requests (the fixture hook noRequests is gone), so Plan draws K2's waiting row for a trainer with no name (client.workouts.plan.request.line, its unknown branch) under the toast or the session sheet. This is what this package's base (6f40aa1) shows; M3b changes the same row's title from the same base, and the conductor reconciles the two at pass 2.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "booking-plan-nameless",
+    "key": "client.workouts.plan.request.line",
+    "before": "- button \"Past\"",
+    "after": "- button \"Past\"\n- heading \"Waiting for an answer\" [level=1]\n- button \"Thu 19 Nov · ⁨10:00⁠–⁠11:00⁩, With your trainer · asked 50 min ago, Waiting\": Thu 19 Nov · 10:00⁠–⁠11:00 With your trainer · asked 50 min ago Waiting ",
+    "why": "M3a: the no-name Plan states keep Sipho's requests (the fixture hook noRequests is gone), so Plan draws K2's waiting row for a trainer with no name (client.workouts.plan.request.line, its unknown branch) under the toast or the session sheet. This is what this package's base (6f40aa1) shows; M3b changes the same row's title from the same base, and the conductor reconciles the two at pass 2.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live",
+    "key": "client.workouts.card.lastTime",
+    "before": "4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩\nFirst time: today sets your baseline.",
+    "after": "4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩\nLast time (13 Nov): ⁨15 × 10 · 16 × 8⁩ kg",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live",
+    "key": "client.workouts.card.lastTime",
+    "before": "2 × ⁨30 s each side⁩ · No rest\nFirst time: today sets your baseline.",
+    "after": "2 × ⁨30 s each side⁩ · No rest\nLast time (13 Nov): ⁨✓⁩",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live",
+    "key": "client.workouts.card.lastTime",
+    "before": "- text: \"4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩ First time: today sets your baseline. Set 1 of 4 Weight kg\"",
+    "after": "- text: \"4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩ Last time (13 Nov): ⁨15 × 10 · 16 × 8⁩ kg Set 1 of 4 Weight kg\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 1 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 1 weight in kg\":\n  - /placeholder: –\n  - text: \"15\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 1 reps\":\n  - /placeholder: –\n  - text: \"8\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 1 reps\":\n  - /placeholder: –\n  - text: \"10\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 2 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 2 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 3 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 3 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 4 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 4 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live",
+    "key": "client.workouts.card.lastTime",
+    "before": "- text: \"2 × ⁨30 s each side⁩ · No rest First time: today sets your baseline. Set kg Reps 1\"",
+    "after": "- text: \"2 × ⁨30 s each side⁩ · No rest Last time (13 Nov): ⁨✓⁩ Set kg Reps 1\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish",
+    "key": "client.workouts.card.lastTime",
+    "before": "4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩\nFirst time: today sets your baseline.",
+    "after": "4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩\nLast time (13 Nov): ⁨15 × 10 · 16 × 8⁩ kg",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish",
+    "key": "client.workouts.card.lastTime",
+    "before": "2 × ⁨30 s each side⁩ · No rest\nFirst time: today sets your baseline.",
+    "after": "2 × ⁨30 s each side⁩ · No rest\nLast time (13 Nov): ⁨✓⁩",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish",
+    "key": "client.workouts.card.lastTime",
+    "before": "- text: \"4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩ First time: today sets your baseline. Set 1 of 4 Weight kg\"",
+    "after": "- text: \"4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩ Last time (13 Nov): ⁨15 × 10 · 16 × 8⁩ kg Set 1 of 4 Weight kg\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 1 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 1 weight in kg\":\n  - /placeholder: –\n  - text: \"15\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 1 reps\":\n  - /placeholder: –\n  - text: \"8\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 1 reps\":\n  - /placeholder: –\n  - text: \"10\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 2 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 2 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 3 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 3 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 4 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 4 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish",
+    "key": "client.workouts.card.lastTime",
+    "before": "- text: \"2 × ⁨30 s each side⁩ · No rest First time: today sets your baseline. Set kg Reps 1\"",
+    "after": "- text: \"2 × ⁨30 s each side⁩ · No rest Last time (13 Nov): ⁨✓⁩ Set kg Reps 1\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish-none",
+    "key": "client.workouts.card.lastTime",
+    "before": "4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩\nFirst time: today sets your baseline.",
+    "after": "4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩\nLast time (13 Nov): ⁨15 × 10 · 16 × 8⁩ kg",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish-none",
+    "key": "client.workouts.card.lastTime",
+    "before": "2 × ⁨30 s each side⁩ · No rest\nFirst time: today sets your baseline.",
+    "after": "2 × ⁨30 s each side⁩ · No rest\nLast time (13 Nov): ⁨✓⁩",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish-none",
+    "key": "client.workouts.card.lastTime",
+    "before": "- text: \"4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩ First time: today sets your baseline. Set 1 of 4 Weight kg\"",
+    "after": "- text: \"4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩ Last time (13 Nov): ⁨15 × 10 · 16 × 8⁩ kg Set 1 of 4 Weight kg\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish-none",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 1 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 1 weight in kg\":\n  - /placeholder: –\n  - text: \"15\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish-none",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 1 reps\":\n  - /placeholder: –\n  - text: \"8\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 1 reps\":\n  - /placeholder: –\n  - text: \"10\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish-none",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 2 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 2 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish-none",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 3 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 3 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish-none",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 4 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 4 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-finish-none",
+    "key": "client.workouts.card.lastTime",
+    "before": "- text: \"2 × ⁨30 s each side⁩ · No rest First time: today sets your baseline. Set kg Reps 1\"",
+    "after": "- text: \"2 × ⁨30 s each side⁩ · No rest Last time (13 Nov): ⁨✓⁩ Set kg Reps 1\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-info",
+    "key": "client.workouts.card.lastTime",
+    "before": "4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩\nFirst time: today sets your baseline.",
+    "after": "4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩\nLast time (13 Nov): ⁨15 × 10 · 16 × 8⁩ kg",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-info",
+    "key": "client.workouts.card.lastTime",
+    "before": "2 × ⁨30 s each side⁩ · No rest\nFirst time: today sets your baseline.",
+    "after": "2 × ⁨30 s each side⁩ · No rest\nLast time (13 Nov): ⁨✓⁩",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-info",
+    "key": "client.workouts.card.lastTime",
+    "before": "- text: \"4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩ First time: today sets your baseline. Set 1 of 4 Weight kg\"",
+    "after": "- text: \"4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩ Last time (13 Nov): ⁨15 × 10 · 16 × 8⁩ kg Set 1 of 4 Weight kg\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-info",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 1 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 1 weight in kg\":\n  - /placeholder: –\n  - text: \"15\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-info",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 1 reps\":\n  - /placeholder: –\n  - text: \"8\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 1 reps\":\n  - /placeholder: –\n  - text: \"10\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-info",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 2 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 2 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-info",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 3 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 3 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-info",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 4 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 4 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-info",
+    "key": "client.workouts.card.lastTime",
+    "before": "- text: \"2 × ⁨30 s each side⁩ · No rest First time: today sets your baseline. Set kg Reps 1\"",
+    "after": "- text: \"2 × ⁨30 s each side⁩ · No rest Last time (13 Nov): ⁨✓⁩ Set kg Reps 1\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-phone-copy",
+    "key": "client.workouts.card.lastTime",
+    "before": "4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩\nFirst time: today sets your baseline.",
+    "after": "4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩\nLast time (13 Nov): ⁨15 × 10 · 16 × 8⁩ kg",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-phone-copy",
+    "key": "client.workouts.card.lastTime",
+    "before": "2 × ⁨30 s each side⁩ · No rest\nFirst time: today sets your baseline.",
+    "after": "2 × ⁨30 s each side⁩ · No rest\nLast time (13 Nov): ⁨✓⁩",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-phone-copy",
+    "key": "client.workouts.card.lastTime",
+    "before": "- text: \"4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩ First time: today sets your baseline. Set 1 of 4 Weight kg\"",
+    "after": "- text: \"4 × 8-12 · 35 lb (≈ 16 kg) · Rest ⁨90 s⁩ Last time (13 Nov): ⁨15 × 10 · 16 × 8⁩ kg Set 1 of 4 Weight kg\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-phone-copy",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 1 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 1 weight in kg\":\n  - /placeholder: –\n  - text: \"15\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-phone-copy",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 1 reps\":\n  - /placeholder: –\n  - text: \"8\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 1 reps\":\n  - /placeholder: –\n  - text: \"10\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-phone-copy",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 2 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 2 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-phone-copy",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 3 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 3 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-phone-copy",
+    "key": "client.workouts.card.lastTime",
+    "before": "- textbox \"⁨Dumbbell bench press⁩, set 4 weight in kg\":\n  - /placeholder: –\n  - text: \"15.88\"",
+    "after": "- textbox \"⁨Dumbbell bench press⁩, set 4 weight in kg\":\n  - /placeholder: –\n  - text: \"16\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  },
+  {
+    "app": "client",
+    "screen": "workouts-live-phone-copy",
+    "key": "client.workouts.card.lastTime",
+    "before": "- text: \"2 × ⁨30 s each side⁩ · No rest First time: today sets your baseline. Set kg Reps 1\"",
+    "after": "- text: \"2 × ⁨30 s each side⁩ · No rest Last time (13 Nov): ⁨✓⁩ Set kg Reps 1\"",
+    "why": "M3a: the base fake's my_last_sets keys its rows by the exercise's name in lower case, as public.last_sets_for does (it answered with the name as asked, which the app's exerciseKey() never matched). A live workout started from the plan now shows last time (client.workouts.card.lastTime) from Sipho's Friday workout in place of the first-time line, and its sets are prefilled from it.",
+    "kind": "change",
+    "lines": true
+  }
+]

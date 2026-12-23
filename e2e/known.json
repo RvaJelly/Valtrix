@@ -107,6 +107,38 @@
       "detail": "<U+200F>Home Strength<U+202E> (copy)<U+202C> (ar-XB only: the copy's name was saved from the pseudo-language's t.plain rendering of coach.programs.copyName, marks included, so the typed value sits inside that language's marks; a real language saves its own word; M2b's report, merge-step pass 2)"
     },
     {
+      "app": "client",
+      "check": "clipped",
+      "element": "h1[role=\"heading\"] \"[Þŕîṽáçý áñð ƀļöçķéð þéöþļé one two th]\"",
+      "screens": [
+        "settings-privacy@360",
+        "settings-privacy@390",
+        "settings.privacy-no-trainer@360",
+        "settings.privacy-no-trainer@390",
+        "settings.privacy-blocked@360",
+        "settings.privacy-blocked@390",
+        "settings.privacy-blocked-failed@360",
+        "settings.privacy-blocked-failed@390",
+        "settings.privacy-unblocked@360",
+        "settings.privacy-unblocked@390",
+        "settings.privacy-unblocked-nameless@360",
+        "settings.privacy-unblocked-nameless@390",
+        "settings.privacy-unblock-failed@360",
+        "settings.privacy-unblock-failed@390"
+      ],
+      "detail": "330 px of text in 292 px at 360 and in 322 px at 390 (en-XA only: the pseudo-language's expansion of the Privacy page's title \"Privacy and blocked people\", K1's client.home.frame.title.privacy in app/(app)/_layout.tsx, drawn by the Stack header on one line at 17 px; English and ar-XB fit; found by the Train 3 merge step's after-K5 sweep, since K5's own sweep saw the base's English literal and K1's sweep never opened this page; goes with a Train 4 FX-a change to the headers' long titles in both apps, TRAINS Train 3 Follow-ups)"
+    },
+    {
+      "app": "client",
+      "check": "clipped",
+      "element": "[data-testid=\"reel-view\"] div \"[Ýöû one two three four ]\"",
+      "screens": [
+        "social-reel-mine@360",
+        "social-menu-delete@360"
+      ],
+      "detail": "177 px of text in 164 px (en-XA only: the pseudo-language's expansion of \"You\" on the person's own reel, components/reel-view.tsx author line, X4's file in both apps, beside K5's timeAgo, which the formats make longer in en-XA; K5's report 6 and review, the Train 3 merge step after K5; goes with the coach's entry below and a Train 4 FX-a change to the author line, if any)"
+    },
+    {
       "app": "coach",
       "check": "clipped",
       "element": "[data-testid=\"reel-view\"] div \"[Ýöû one two three four ]\"",

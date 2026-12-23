@@ -255,20 +255,5 @@
     "text": "Switch account",
     "note": "The button under “Sign in as the account in this link?” that signs in as the account in the link.",
     "fit": "button"
-  },
-  "biometrics.faceUnlock": {
-    "text": "face unlock",
-    "note": "An Android phone's unlocking by face, inside sentences such as “Turn on face unlock for Voltrix Coach”. Lower case, as it sits inside a sentence. Use your language's name for it on Android phones.",
-    "fit": "chip"
-  },
-  "biometrics.fingerprint": {
-    "text": "fingerprint",
-    "note": "An Android phone's unlocking by fingerprint, inside sentences such as “Turn on fingerprint for Voltrix Coach”. Lower case, as it sits inside a sentence.",
-    "fit": "chip"
-  },
-  "biometrics.other": {
-    "text": "biometrics",
-    "note": "A phone's unlocking by face or fingerprint when the phone doesn't say which, inside sentences such as “Turn on biometrics for Voltrix Coach”. Lower case, as it sits inside a sentence.",
-    "fit": "chip"
   }
 }

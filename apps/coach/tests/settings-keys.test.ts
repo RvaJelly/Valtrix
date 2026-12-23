@@ -94,12 +94,12 @@ test('the plan line is one sentence with its own plural, as today’s English', 
 });
 
 test('each face or fingerprint sentence is today’s English for its kind', () => {
-  // Today's names, as biometricName() gives them.
+  // Today's names: Apple's as they are, the Android words as the messages' branches hold them.
   const names = {
     faceId: 'Face ID',
     touchId: 'Touch ID',
-    face: t('shared.account.biometrics.faceUnlock'),
-    fingerprint: t('shared.account.biometrics.fingerprint'),
+    face: 'face unlock',
+    fingerprint: 'fingerprint',
   } as const;
   for (const [kind, name] of Object.entries(names) as [keyof typeof names, string][]) {
     assert.equal(t('coach.settings.biometric.title', { kind }), `Unlock with ${name}`);
@@ -107,7 +107,7 @@ test('each face or fingerprint sentence is today’s English for its kind', () =
     assert.equal(t('coach.settings.biometric.failed', { kind }), `${name} didn’t work, so it is still off.`);
   }
   // A phone's other kind of unlock takes the messages' `other` branch (BiometricRow passes it as it is).
-  const other = t('shared.account.biometrics.other');
+  const other = 'biometrics';
   const kind = 'other' as unknown as 'face';
   assert.equal(t('coach.settings.biometric.title', { kind }), `Unlock with ${other}`);
   assert.equal(t('coach.settings.biometric.failed', { kind }), `${other} didn’t work, so it is still off.`);

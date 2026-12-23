@@ -2028,7 +2028,7 @@ and its "Follow-ups" above all).
 | K4 food, habits, health and progress | b68c15a | f8479b7 | two blocking findings (`health.tsx` and `progress/check-in.tsx` comparing `trainerTitle()`'s display text with the English stand-in; `replyWho()`'s stand-in with no unit test) and two minor (`client.progress.photos.full` and `client.food.custom.badBarcode` counting with no plural; `knownStandIns()` walking every string of `error-map.json`), fixed in b68c15a (first handover c03dfbe); second review: merge, with no finding |
 | K2 workouts and Plan | fcb2209 | fa1b587 | two blocking findings (the live states started at page load, so the English check differed from run to run; the history row's date passed as formatted text) and three minor (the waiting row's spoken `{time}` as text, `lastTimeLine`'s separators, the exercise number in ASCII digits), fixed in fcb2209 (first handover de2fff3); second review: merge, with two minor findings (`lastTimeLine`'s separators; WaitingRow's ' · ' title; below) |
 | K1 start, sign-in, invites and Home | 3fff901 | 6b7dc49 | merge on first review, with five minor findings (`k1.json`'s `tickAgain` 'before' and `answer.time` kind; `answerText()` repeating K3's `answerLine()`; Home's next-session day and range as text, and the year selects by the device clock; no harness state for the app lock; below) |
-| K5 Chats tab, reels, Settings and the rest | <PENDING> | <PENDING> | <PENDING> |
+| K5 Chats tab, reels, Settings and the rest | 93bfab4 | 6585526 | one blocking finding (four `k5.json` entries carrying the whole catalogue entry as `after`, which `provenance.mjs` and `english.mjs` skipped without a word) and three minor (the reel author line "You" clipped in `en-XA` at 360 px on two screens, X4's file; `social-comments-report` at 1280 px differing in pixels only; `theme.note` and `calendar.inCoach` quoting labels as plain words), fixed in 8215cb5 and 93bfab4 (first handover 84d2ba6, made after the container restart; 33c1e5e before it); second review: merge, with two minor findings for the conductor (the `known.json` entry for the reel line; the coach's pixel differences between byte-identical builds and the intermittent `social-comments-report`; below) |
 
 Every review found the changed files inside the package's Owns list (with "Decisions for Train 3"); K2's, K3's and K4's
 new tests (`tests/workouts-words.test.ts`, `tests/booking-keys.test.ts`, `tests/food-plan-stand-in.test.ts`) and K1's
@@ -2041,7 +2041,9 @@ sent to M3a or M3b, or the merge step's.
 - `worldwide-merge-3` from the train base 0a8b988: K4 (f8479b7), K3 (2dc5f94), K2 (fa1b587) and K1 (6b7dc49), each at
   its report commit, merged with `--no-ff` in that order (9fd7eb7, cba10d1, e74969a, 7dded19), with no conflict.
   `store/claims.md`, changed by K3 (rows `:18`, `:36`) and K4 (row `:33`), merged clean.
-- <K5 MERGE>
+- K5 (6585526, handover 93bfab4) merged with `--no-ff` as 6f5ac82 after its second review, with no conflict: none of the
+  32 files K5 changed was changed by K1 to K4 or by pass 1 (`comm` over the two `git diff --name-only` lists). The
+  after-K5 edits of "For the merge step" follow in the next commit (the one that fills this row), with its checks.
 - Checks on 7dded19 (the four merged; the merge worktree's `apps/client/node_modules` must be the one with
   `react-native-health-connect`, H1's dependency, or the client's `tsc` and two health tests fail; `expo lint` caches
   its results between runs, so after a `node_modules` change it runs with `--no-cache`): client `npm run i18n` 2,119
@@ -2191,7 +2193,19 @@ sent to M3a or M3b, or the merge step's.
 - K4, reading 2: `max` is set only where three choices share a phone's width: the chart ranges `weight.chartRange` (11)
   and the poses `pose.front`, `side` and `back` (10, also the photos page's tabs). The other fixed-width places
   (measurement tiles, photo labels, the photo viewer's buttons) wrap instead.
-- <K5 ITEMS>
+- K5, reading 1: "Calendar link" in `client.settings.calendar.inCoach` stays plain words where DESIGN 1.3 would quote
+  `{@coach.settings.rows.calendar.title}`: the sentence has a no-break space between the two words and the coach's label
+  an ordinary one, so the reference would change the English (`provenance.mjs` reported 1 neither on the try), and it
+  would be the first reference from a client catalogue into a coach one (none exists in `i18n/en/client`). `theme.note`
+  quotes `{@client.settings.theme.system}` and the sentence's "Settings" quotes `{@shared.notify.label.settings}` (K5's
+  review minor 4, fixed for two of the three in 93bfab4). FZ-b decides the third (Follow-ups).
+- K5, reading 2: the sentences only a phone shows (Face ID and fingerprint on the lock row, the Android and iPhone reel
+  words, the camera permission) have no web state, because `lib/biometrics.web.ts` answers null and a browser has no
+  camera permission sentence; `apps/client/tests/settings-keys.test.ts` checks their English instead (rule 9 asks for a
+  state where the harness can show the sentence) (K5's report 5).
+- Twins, checked again after K5 (Decisions for Train 3): `cmp` over the 23 client source files K5 changed finds none
+  identical to its coach copy, so nothing is added to `i18n/twins.json`. `lib/biometrics.ts` and
+  `lib/biometrics.web.ts`, twins already, stay identical after the merge step's removal below.
 
 ### Sent to M3a and M3b
 
@@ -2214,8 +2228,12 @@ sent to M3a or M3b, or the merge step's.
   and K1's `answerText()` stays; Home's `client.home.next.spoken` taking the start as a date argument (K1's review); a
   "this year" helper in the format zone for `shortDate` and the year selects (K1's review); Plan's WaitingRow title as
   one message (K2's review); the client web header's "Go back" through the coach's `webBack()` (K2).
-- M3c (after K5): the items under "After K5" in "For the merge step" that need app or harness code, and the K5 report's
-  and review's items. <K5 ITEMS>
+- M3c (after K5), not run: K5's report and review add no item that needs app or harness code. The `known.json` entries,
+  the `biometricName()` removal and the literals baseline were the conductor's at the after-K5 commit; the coach's count
+  messages and the label reference are FZ-b's, the comments sheet's pixels and the page title FX-a's, and the
+  `calendar-book-blocked` scroll race M3a's (81a5c40). The after-K5 sweeps show nothing unaccented from `lib/days.ts` or
+  the Settings page, so M3c's two "whatever is left" items are empty, and its one remaining item, the app lock state,
+  goes to Train 4's harness work (Follow-ups). PLAN.md's M3c records the decision and keeps the spec for a later need.
 - Not a package's: `FOOD_CREDIT`, `readCredit()` and the listener (both apps' `lib/food.ts`), removed in pass 1 (K4;
   Decisions for Train 3); K3's `booking.mjs` pressing the Past tab by its test id, fixed in pass 1 (below).
 
@@ -2247,7 +2265,35 @@ sent to M3a or M3b, or the merge step's.
   pressed a text another package later keyed breaks only in `en-XA` and `ar-XB` (K3's `sessions-past`, below). M3a
   checks the client harness once; Train 4's freeze should grep both harnesses for fallbacks whose id is not in the app
   before its gate.
-- <K5 ITEMS>
+- Train 4 (FX-a): client `social-comments-report` at 1280 px (X4's comments sheet): 4,301 pixels with the same words in
+  K5's author's and reviewer's full client English runs, the same in two later full runs and in 12 runs of the screen
+  alone. Intermittent; read as the sheets' fractional resting height (the sell-pack item above). Expect it in a
+  full-train English run; `k5.json` has no entry for it (K5's report 6; K5's review minor 2).
+- Train 4 (FX-a): page titles that fit a phone's header in a long language. The after-K5 sweep found the client's
+  Privacy page's title "Privacy and blocked people" (K1's `client.home.frame.title.privacy`, `app/(app)/_layout.tsx:78`,
+  drawn by the Stack header as `h1[role="heading"]`) clipped in `en-XA` at 360 and 390 px (330 px of text in 292 and 322
+  px); English and `ar-XB` fit. Both apps' Stack headers draw the title at 17 px on one line (`headerTitleStyle`), so a
+  long language gets an ellipsis on a phone; the 7 states that open the page (`settings-privacy` and K5's six
+  `settings.privacy-*`) fail the same way. FX-a gives the headers a title that shrinks or wraps (a `headerTitle`
+  component with `numberOfLines` and a smaller size when long, in both apps), or shortens the longest titles; a
+  `known.json` entry holds the screen meanwhile (After K5, below).
+- Train 4 (FZ-b): the coach's `password.short`, `post.reelIntro`, `media.tooLong` and `media.tooBig` (C7) count with
+  `{n, number}` beside "characters" and "seconds"; K5's client sentences are plurals, as the coach's sign-up and
+  workout-video sentences are. Languages with more than two plural forms need the plural: FZ-b changes the coach's four
+  (K5's report 6).
+- Train 4 (FZ-b): `client.settings.calendar.inCoach`'s "Calendar link" as `{@coach.settings.rows.calendar.title}` needs
+  the no-break space decided (the sentence's against the label's ordinary space) and would be the first client-to-coach
+  reference; the coach's own `theme.note` (C7) has "Auto" as plain words where the client's now quotes
+  `{@client.settings.theme.system}` (K5's review minor 4; Differences above).
+- Train 4 (tooling, the conductor): `i18n/tools/provenance.mjs:544` and `e2e/lib/english.mjs:88` skip an english-changes
+  entry whose `after` is not a string, without a word: K5's four entries carrying the whole catalogue object passed
+  every check until the review read the file. A shape check of every english-changes file (DESIGN 12.1: `before` and
+  `after` strings) belongs in `check.mjs`, or in both tools, before FZ-lock generates ENGLISH-CHANGES.md (K5's review
+  blocking 1).
+- Train 4 (harness): a state for the app lock (K1's review minor 5; M3a's optional item, not made; M3c's if an M3c had
+  run): `lib/biometrics.web.ts`'s `biometricKind()` answers null in a browser, so the lock screen never shows in the
+  harness; a state needs a hook there (a query or a fixture flag the web file reads). Both apps'
+  `tests/settings-keys.test.ts` check the lock sentences' English meanwhile (K5's report 5).
 
 ### Notes on the procedure (Train 3)
 
@@ -2298,7 +2344,24 @@ sent to M3a or M3b, or the merge step's.
   press `plan-when-past` (`workouts.mjs:92`, `:123`). The `-missed`, `-done` and `-declined` screens also reported the
   readiness moment passing the 20 s recording moment under load, a consequence of the failed press. Fixed in pass 1
   (below). Neither package's own gate saw it: K3 ran on the base's literal, K2 does not run K3's states.
-- <K5 ITEMS>
+- The container restarted at 03:17 UTC on 23 December with K5, M3a and M3b building. A workflow does not survive a
+  restart; the branches did, pushed after every step as the rule says (K5 at 33c1e5e, M3a 6001210, M3b b94c60d). The
+  conductor unlocked the dead agents' worktrees (`git worktree unlock`, then `remove --force`, the nested
+  `e2e/.cache/base/*` worktrees first), pruned, deleted the local package branches (a branch checked out anywhere blocks
+  the next agent's checkout) and relaunched each package as a new run whose task names the branch head and the logs that
+  survived under the shared scratchpad. K5's second run took the finished logs' results into its report (section 2,
+  "earlier run") and reran only what was cut; M3a and M3b did the same.
+- K5's three fix-round commits carry `Co-Authored-By: Claude Opus 5.6`: a workflow agent's own attribution instruction
+  names the model it runs as and takes precedence over the trailer the task text asks for. The merge commits carry the
+  conductor's trailer. Harmless; `train.js` can stop asking for a model-named trailer (Train 4's tooling).
+- K5's first client English diff shared a scratch file with K1's (the shared scratchpad; Follow-ups above), so it was
+  stopped and run again under its own name; no result in K5's report comes from the mixed file.
+- The after-K5 sweep's recorded text of `settings-legal` and `settings-privacy-policy` shows that the branch's legal
+  texts still carry the registered office address that `main` 81e0528 removed (the Release C base a372cae predates it).
+  Nothing built from a `worldwide-*` branch is published or installed until `main` is merged in and the legal texts
+  rebuilt (PLAN.md Train 9, REL-1, "Before it"); the sweep's records stay in the conductor's scratchpad.
+- `npm run i18n` and `literals.mjs --write` after K5 left the client with no literal text to extract: the baseline's
+  `no-literal-text`, `no-plural-ternary` and `no-concat-text` are 0 for every file in scope (After K5, below).
 
 ### English shown in en-XA by decision, and English changes (Train 3)
 
@@ -2334,7 +2397,21 @@ sent to M3a or M3b, or the merge step's.
 - K4: `k4.json` (528 entries, 68 with screen "", 25 `pixels`) names X5's `notify-chart` state with a `pixels` entry
   (`k4.json:4747`). The state shows K4's Progress page: 11 pixels around "9 Nov" in K4's check-in line
   (`client.progress.checkIn.done`) at 1280, listed in c03dfbe.
-- <K5 ITEMS>
+- K5: `k5.json` (86 entries: 25 with screen "", 10 `pixels`). Words that change (`change`): a trainer with no name on
+  the Chats tab's invite says "A trainer has invited you…" (was "Your trainer has invited you…": they are not yet the
+  person's trainer); "Message your trainer" and "Messages and calls with your trainer show up here." where the base took
+  the first word of its stand-in ("Message Your"); the spoken "Join video call with your trainer"; the spoken likes "1
+  234 likes" (`{count, number}`). The rest is `assembled`: whole sentences with U+2068…U+2069 around names and lengths
+  and U+2066…U+2069 around the version. `pixels`: `settings.archived` (the archived trainer's line, cut short at 360 px
+  on the base, wraps and is 17 px taller) and nine `notify-settings*` and `settings-notifications` screens at 1280 px (9
+  pixels around the reminder line's marks) (K5's report 4).
+- English shown in `en-XA` by decision on K5's states: the binding legal text (the terms gate on
+  `settings.profile-retry` and `settings.calendar-wait-failed`, the community rules on `post-new`; DESIGN 8.1), "Owner
+  centre" and "People, reports and controls" (`owner-entry.tsx`, decision 19), and data (names, e-mail addresses,
+  business names, a reel caption, dates and lengths). The other packages' texts K5's sweep saw unaccented on its states
+  (the tab bar and page titles, the reminder chips, "Video call", "Free" and "Booked", "Book a session") are keyed in
+  the merged tree by K1, K2 and K3: `(tabs)/_layout.tsx` reads `labels.*`, `_layout.tsx` `client.home.frame.title.*`,
+  `lib/reminders.ts` CLDR units, and `grep` finds none of the literals (K5's report 3 and 6).
 
 ### For the merge step
 
@@ -2354,7 +2431,16 @@ Verified first (on `worldwide-merge-3` at 7dded19, before pass 1; `merge3/sweep1
 - Home in `en-XA` (the stories row, the reminder offer, the language offer; K1's report 4.3): `home*` passes in the
   three locales; the unaccented texts are data or by design ("English shown in en-XA by decision", above). The stories
   page (`stories/[author].tsx`) is K5's and waits.
-- <K5 ITEMS>
+- After K5, on the merged tree with the after-K5 edits (`merge3/sweep3.log`, 10:38 to 10:47 UTC): `sweep --app client
+  --screens 'habits*,settings*,habits-settings*,social-reel-mine,social-menu-delete' --locale en-XA --workers 2`: 236
+  screens, 218 ok, 2 known (`settings.archived`'s trainer name, the entry that stays), 16 failures from two causes: the
+  reel author line on `social-reel-mine@360` and `social-menu-delete@360` (the `known.json` entry K5 asked for, added at
+  this commit after the sweep had read the file), and the Privacy page's title on the 7 states that open that page
+  (`settings-privacy` and K5's six `settings.privacy-*`) at 360 and 390 px, 14 screens (a second entry; Follow-ups
+  FX-a). K4's habits states and K5's settings states show nothing unaccented from `lib/days.ts` or the Settings page:
+  every line outside a message's brackets in the recorded text is data (names, initials, e-mail addresses, business
+  names, a reel caption), a formatted value (dates, the reminder lengths) or the legal text, so M3c's two "whatever is
+  left" items are empty (K4's report 3, K3's report 4.5).
 
 Pass 1 (the commit that adds this section):
 
@@ -2465,11 +2551,39 @@ After K5 (with K5 merged, before pass 2):
   `client/settings.json`, `client/social.json`, `e2e/fixtures/client-settings.mjs` and
   `e2e/screens/client/settings.mjs`. M3a and M3b own none of them. K5's report and review add items, which go to M3c
   after K5's merge; this list and PLAN.md's M3c keep a marked place for them.
-- <K5 ITEMS>
+- Done at the after-K5 commit (the one that fills these placeholders):
+  - `biometricName()` and its comment go from both apps' `lib/biometrics.ts` (`:24-41` at 6f5ac82) and
+    `biometrics.web.ts` (`:6-8`), and `shared.account.biometrics.faceUnlock`, `.fingerprint` and `.other` from
+    `i18n/en/shared/account.json` (`:259-273`); the twins stay identical. Coach `tests/settings-keys.test.ts:97-110`
+    names the Android words as the messages' branches hold them ('face unlock', 'fingerprint', 'biometrics') and client
+    `tests/settings-keys.test.ts:80` loses its `shared.account.biometrics.other` assertion. `grep` finds no other use in
+    either app, the harness or the catalogues. `npm run i18n` regenerated both apps (client 2,292 keys, coach 3,028).
+  - `node i18n/tools/literals.mjs --write`: `no-literal-text` 226 → 0, `no-plural-ternary` 6 → 0, `no-concat-text` 2 →
+    0, `i18n-ignore` 73 → 82 (K5's eight `supabase.ts` lines and its client files' `i18n-ignore` lines, less the two
+    Apple-name lines that went with `biometricName()`). The baseline keeps only `i18n-ignore` counts now.
+  - `e2e/known.json`: two client entries, 14 in all. (1) `[data-testid="reel-view"] div "[Ýöû one two three four ]"` on
+    `social-reel-mine@360` and `social-menu-delete@360` (177 px of text in 164 px, `en-XA` only; X4's
+    `components/reel-view.tsx` author line beside K5's `timeAgo`, which the formats make longer in `en-XA`; the same
+    finding as the coach's entry; Train 4 FX-a), as K5's report 6 and both reviews ask. (2) `h1[role="heading"]
+    "[Þŕîṽáçý áñð ƀļöçķéð þéöþļé one two th]"` on the 7 states that open the Privacy page (`settings-privacy` and K5's
+    six `settings.privacy-*`) at 360 and 390 px, 14 screens (330 px of text in 292 and 322 px, `en-XA` only): the page
+    title keyed by K1, which K5's sweep saw as the base's English literal and K1's sweep never showed; Follow-ups FX-a.
+    Entries added with sweep evidence, as Train 2's pass 2 did; rule 5's "only to remove" is read as "never a package".
+  - Twins: none of K5's client files is identical to its coach copy (Differences above).
+  - Checks on this commit (`merge3/afterk5.log`): client `tsc` clean, `expo lint --no-cache` 0 errors, 346 tests pass;
+    coach `tsc` clean, lint 0 errors, 406 tests pass; `check.mjs` 4,478 English messages with 0 errors and 0 warnings;
+    `check.mjs --twins` none differ; `literals.mjs --check` passed; `i18n/tools/build.mjs --site --store --native
+    --check`, `raises.mjs --check` and `--check-map` passed; e2e tests 114 (1 skipped, of 115) pass; i18n tests 294
+    pass; scripts tests 35 (1 skipped, of 36) pass; `store/check.mjs` passed; `contract.mjs --only functions` passed
+    with its 27 KNOWN differences (M3a's merge brings them to 10); the legal build check passed.
+  - M3c is not run: see "Sent to M3a and M3b" and PLAN.md's M3c.
 
 Pass 2 (after K5, M3a, M3b and M3c are merged): `literals.mjs --write` for the M packages' lowered counts;
 `e2e/known.json` entries the M packages make unneeded; the usual regenerations as at Train 2's pass 2 (`check.mjs
 --twins`, `node e2e/run.mjs english --train` reading every english-changes file, k1 to k5 and m3a to m3c, per app,
 then the English snapshots, `raises.mjs --write` and `--check-map` if a server function changed, `build.mjs --site
 --store --native`); the train gate (`node scripts/worldwide-gate.mjs --train --strict --workers 2`, in two parts), then
-the publish: `worldwide` fast-forwards to `worldwide-merge-3`. <K5 ITEMS>
+the publish: `worldwide` fast-forwards to `worldwide-merge-3`. K5 adds nothing more to pass 2 (its
+`known.json` entry is made above); `english --train` reads k1 to k5, m3a and m3b (no m3c). M3a's and M3b's reports add
+the `routes.mjs:75` stopwatch fix, the English snapshots that change and the `m3a.json` and `m3b.json` entries on the
+two booking screens, recorded at their merge.

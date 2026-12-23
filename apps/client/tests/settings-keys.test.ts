@@ -77,7 +77,6 @@ test('the app lock’s sentences give today’s English for each kind of unlock'
   // The phone's `other` (lib/biometrics.ts) takes the messages' other branch, "biometrics".
   const other = 'other' as unknown as 'face';
   assert.equal(t('client.settings.biometric.title', { kind: other }), 'Unlock with biometrics');
-  assert.equal(t('shared.account.biometrics.other'), 'biometrics');
 });
 
 test('the Settings rows and the colour line give today’s English', () => {

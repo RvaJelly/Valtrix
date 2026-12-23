@@ -2203,30 +2203,25 @@ changed.
 
 #### M3c. Train 3 merge follow-ups after K5
 
-Added after K5's merge into `worldwide-merge-3`. It starts from <the commit that adds this section>, with K5 merged, and
-is merged before pass 2. Line numbers are those of that commit.
+Not run (decided at the after-K5 commit on `worldwide-merge-3`; TRAINS.md "For the merge step", After K5). K5's merge
+left nothing that needs app or harness code: `biometricName()` and its three shared keys were removed by the conductor
+at that commit (both apps' `lib/biometrics.ts` and `biometrics.web.ts`, `i18n/en/shared/account.json`); the post-K5
+sweeps of `habits*`, `settings*` and `habits-settings*` in `en-XA` show nothing unaccented from `lib/days.ts` or the
+Settings page (the tab bar, page titles, reminder chips and session words K5's own sweep saw unaccented are K1's, K2's
+and K3's keys in the merged tree); the `e2e/known.json` entries are the conductor's; the coach's count messages and the
+label reference are FZ-b's, the comments sheet's pixels and the long page title FX-a's, and the `calendar-book-blocked`
+scroll race M3a's (81a5c40). The one item left, a harness state for the app lock (K1's review; M3a's optional item),
+needs a hook in `lib/biometrics.web.ts` and goes to Train 4's harness work (TRAINS.md Follow-ups); both apps'
+`tests/settings-keys.test.ts` check the lock sentences meanwhile.
 
-- **Goal.** What K5's merge leaves: the items below and K5's report and review items.
-- **Owns.** <K5 ITEMS> (from what the items below need: both apps' `lib/biometrics.ts` and `lib/biometrics.web.ts` and
-  `i18n/en/shared/account.json`, lent, if `biometricName()` is removed here; client `lib/days.ts`, `settings/index.tsx`,
-  `lib/settings-rows.ts` and their catalogues, if text stays unaccented; `e2e/screens/client/start.mjs` and
-  `e2e/fixtures/client-start.mjs` for the lock state; `docs/worldwide/english-changes/m3c.json`,
-  `docs/worldwide/reports/m3c.md`).
-- **Does.**
-  - **`biometricName()`** (if not made by the conductor at the merge step): remove it (`lib/biometrics.ts:26`,
-    `biometrics.web.ts:6`, both apps, twins) and `shared.account.biometrics.faceUnlock`, `.fingerprint` and `.other`
-    (`i18n/en/shared/account.json:259-273`), once K5's BiometricRow calls `biometricKind()`.
-  - **The habits states in `en-XA`:** whatever the post-K5 `habits*` sweep still shows unaccented from `lib/days.ts`
-    ("Today", the weekday letters).
-  - **Settings text on K3's and K4's states:** whatever the post-K5 `settings*` and `habits-settings*` sweeps still show
-    unaccented ("MY TRAINERS", "Join a trainer with a code", "No trainer yet").
-  - **The app lock state**, if it needs a hook in `lib/biometrics.web.ts` (M3a's optional item).
-  - <K5 ITEMS>
-- **Size.** <K5 ITEMS>
-- **Checks.** <K5 ITEMS> (at least: both apps' `npm run i18n`, `npx tsc --noEmit`, `npx expo lint`, `npm test`;
-  `check.mjs` and `--twins`; `literals.mjs --check`; sweeps of `habits*`, `settings*`, `habits-settings*` and `start*`
-  in `en`, `en-XA` and `ar-XB`; `english --id m3c` per app; the gate).
-- **Push.** `git push origin worldwide-m3c`.
+If a later finding needs an M3c after all, it starts from the after-K5 commit and is merged before pass 2, with this
+spec: **Owns** both apps' `lib/biometrics.ts`, `lib/biometrics.web.ts` and `i18n/en/shared/account.json` (lent), client
+`lib/days.ts`, `settings/index.tsx`, `lib/settings-rows.ts` and their catalogues, `e2e/screens/client/start.mjs` and
+`e2e/fixtures/client-start.mjs` for the lock state, `docs/worldwide/english-changes/m3c.json` and
+`docs/worldwide/reports/m3c.md`; **Does** the finding, and the app lock state if it needs the web hook; **Checks** at
+least both apps' `npm run i18n`, `npx tsc --noEmit`, `npx expo lint`, `npm test`; `check.mjs` and `--twins`;
+`literals.mjs --check`; sweeps of `habits*`, `settings*`, `habits-settings*` and `start*` in `en`, `en-XA` and `ar-XB`;
+`english --id m3c` per app; the gate; **Push** `git push origin worldwide-m3c`.
 
 ## Train 4. English freeze (DESIGN 14)
 
@@ -2366,6 +2361,12 @@ checks in its row rather than the whole gate, which the conductor runs after eac
 - **Owns.** `docs/worldwide/release/report.md`.
 - **Checks.** No failure outside `e2e/known.json`; any finding becomes a follow-up package the conductor names, and
   REL-1 runs again after it.
+- **Before it (the conductor).** Merge `main` into `worldwide` first: `main` moved on from the Release C base a372cae
+  (81e0528 takes the registered office address out of the legal texts, the site and the apps, Ryan's rule of 2026-12-16;
+  ac9385e adds the Firebase file; 6a805d8 the business email and the getvoltrix.app invite links). The legal texts are
+  rebuilt from the merged sources (`node scripts/legal/build.mjs`, then `--check`), and a search of the whole repository
+  for the old address lines must find nothing before any build leaves the branch. Until then nothing built from a
+  `worldwide-*` branch is published or installed (TRAINS Train 3, Notes on the procedure).
 - **Push.** `git push origin worldwide-rel-1`.
 
 #### REL-2. Deploy file

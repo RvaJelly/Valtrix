@@ -11,58 +11,18 @@
     "eslint-disable"
   ],
   "totals": {
-    "no-literal-text": 226,
-    "no-plural-ternary": 6,
-    "no-concat-text": 2,
+    "no-literal-text": 0,
+    "no-plural-ternary": 0,
+    "no-concat-text": 0,
     "no-top-level-t": 0,
     "no-physical-sides": 0,
     "no-static-fonts": 0,
-    "i18n-ignore": 73,
+    "i18n-ignore": 82,
     "eslint-disable": 0
   },
   "files": {
-    "apps/client/src/app/(app)/(tabs)/chats.tsx": {
-      "no-literal-text": 13,
-      "no-plural-ternary": 2
-    },
-    "apps/client/src/app/(app)/(tabs)/reels.tsx": {
-      "no-literal-text": 10
-    },
-    "apps/client/src/app/(app)/posts/new.tsx": {
-      "no-literal-text": 20
-    },
-    "apps/client/src/app/(app)/reel/[id].tsx": {
-      "no-literal-text": 6
-    },
-    "apps/client/src/app/(app)/settings/account.tsx": {
-      "no-literal-text": 4
-    },
-    "apps/client/src/app/(app)/settings/calendar.tsx": {
-      "no-literal-text": 3
-    },
-    "apps/client/src/app/(app)/settings/help.tsx": {
-      "no-literal-text": 7,
-      "no-concat-text": 1
-    },
-    "apps/client/src/app/(app)/settings/index.tsx": {
-      "no-literal-text": 14
-    },
-    "apps/client/src/app/(app)/settings/privacy.tsx": {
-      "no-literal-text": 7,
-      "no-plural-ternary": 2
-    },
-    "apps/client/src/app/(app)/settings/profile.tsx": {
-      "no-literal-text": 1
-    },
-    "apps/client/src/app/(app)/stories/[author].tsx": {
-      "no-literal-text": 19,
-      "no-plural-ternary": 2
-    },
     "apps/client/src/components/avatar.tsx": {
       "i18n-ignore": 1
-    },
-    "apps/client/src/components/delete-account.tsx": {
-      "no-literal-text": 9
     },
     "apps/client/src/components/invite-card.tsx": {
       "i18n-ignore": 1
@@ -70,21 +30,14 @@
     "apps/client/src/components/invite-code-sheet.tsx": {
       "i18n-ignore": 1
     },
-    "apps/client/src/components/join-call.tsx": {
-      "no-literal-text": 4
-    },
     "apps/client/src/components/privacy-policy.tsx": {
       "i18n-ignore": 5
     },
     "apps/client/src/components/report-sheet.tsx": {
       "i18n-ignore": 1
     },
-    "apps/client/src/components/settings-parts.tsx": {
-      "no-literal-text": 46,
-      "no-concat-text": 1
-    },
     "apps/client/src/constants/theme.ts": {
-      "no-literal-text": 9
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/account-status.tsx": {
       "i18n-ignore": 1
@@ -92,17 +45,11 @@
     "apps/client/src/lib/auth.tsx": {
       "i18n-ignore": 1
     },
-    "apps/client/src/lib/biometrics.ts": {
-      "i18n-ignore": 2
-    },
     "apps/client/src/lib/call-page.ts": {
       "i18n-ignore": 1
     },
     "apps/client/src/lib/chat-live.tsx": {
-      "no-literal-text": 1
-    },
-    "apps/client/src/lib/days.ts": {
-      "no-literal-text": 2
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/device.ts": {
       "i18n-ignore": 1
@@ -116,23 +63,20 @@
     "apps/client/src/lib/food.ts": {
       "i18n-ignore": 1
     },
-    "apps/client/src/lib/media.ts": {
-      "no-literal-text": 10
-    },
     "apps/client/src/lib/notices.tsx": {
       "i18n-ignore": 1
     },
     "apps/client/src/lib/posts.ts": {
-      "no-literal-text": 11
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/serial.ts": {
       "i18n-ignore": 1
     },
     "apps/client/src/lib/settings-rows.ts": {
-      "no-literal-text": 21
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/settings.tsx": {
-      "no-literal-text": 1
+      "i18n-ignore": 1
     },
     "apps/client/src/lib/social.ts": {
       "i18n-ignore": 1
@@ -141,7 +85,7 @@
       "i18n-ignore": 1
     },
     "apps/client/src/lib/supabase.ts": {
-      "no-literal-text": 4
+      "i18n-ignore": 4
     },
     "apps/client/src/lib/terms.tsx": {
       "i18n-ignore": 1
@@ -169,9 +113,6 @@
     },
     "apps/coach/src/lib/auth.tsx": {
       "i18n-ignore": 1
-    },
-    "apps/coach/src/lib/biometrics.ts": {
-      "i18n-ignore": 2
     },
     "apps/coach/src/lib/call-page.ts": {
       "i18n-ignore": 1
@@ -210,7 +151,7 @@
       "i18n-ignore": 1
     },
     "apps/coach/src/lib/supabase.ts": {
-      "no-literal-text": 4
+      "i18n-ignore": 4
     },
     "apps/coach/src/lib/terms.tsx": {
       "i18n-ignore": 1
@@ -263,6 +204,12 @@
         "reason": "a web address, shown as it is"
       }
     ],
+    "apps/client/src/constants/theme.ts": [
+      {
+        "line": 245,
+        "reason": "a font stack, not language"
+      }
+    ],
     "apps/client/src/lib/account-status.tsx": [
       {
         "line": 433,
@@ -275,20 +222,16 @@
         "reason": "a developer's mistake, never shown to anyone"
       }
     ],
-    "apps/client/src/lib/biometrics.ts": [
-      {
-        "line": 31,
-        "reason": "Apple's name for it, the same in every language"
-      },
-      {
-        "line": 33,
-        "reason": "Apple's name for it, the same in every language"
-      }
-    ],
     "apps/client/src/lib/call-page.ts": [
       {
         "line": 46,
         "reason": "the call page's markup, styles and script, which show no words (the call screen draws them, call.tsx)"
+      }
+    ],
+    "apps/client/src/lib/chat-live.tsx": [
+      {
+        "line": 528,
+        "reason": "a mistake in the code, for developers"
       }
     ],
     "apps/client/src/lib/device.ts": [
@@ -365,10 +308,28 @@
         "reason": "a mistake in the code, for developers"
       }
     ],
+    "apps/client/src/lib/posts.ts": [
+      {
+        "line": 59,
+        "reason": "English for the owner centre's English sheets (decision 19)"
+      }
+    ],
     "apps/client/src/lib/serial.ts": [
       {
         "line": 82,
         "reason": "an error code, not language"
+      }
+    ],
+    "apps/client/src/lib/settings-rows.ts": [
+      {
+        "line": 139,
+        "reason": "a note for developers, never shown"
+      }
+    ],
+    "apps/client/src/lib/settings.tsx": [
+      {
+        "line": 244,
+        "reason": "a mistake in the code, for developers"
       }
     ],
     "apps/client/src/lib/social.ts": [
@@ -381,6 +342,24 @@
       {
         "line": 54,
         "reason": "a storage key prefix, not language"
+      }
+    ],
+    "apps/client/src/lib/supabase.ts": [
+      {
+        "line": 33,
+        "reason": "the error's name, which postgrest-js and lib/errors.ts read, never shown"
+      },
+      {
+        "line": 44,
+        "reason": "never shown, lib/errors.ts gives a dropped connection its own words"
+      },
+      {
+        "line": 77,
+        "reason": "the name of the header the request carries its login in, not words"
+      },
+      {
+        "line": 79,
+        "reason": "never shown, lib/errors.ts gives a dropped connection its own words"
       }
     ],
     "apps/client/src/lib/terms.tsx": [
@@ -451,16 +430,6 @@
       {
         "line": 397,
         "reason": "a developer's mistake, never shown to anyone"
-      }
-    ],
-    "apps/coach/src/lib/biometrics.ts": [
-      {
-        "line": 31,
-        "reason": "Apple's name for it, the same in every language"
-      },
-      {
-        "line": 33,
-        "reason": "Apple's name for it, the same in every language"
       }
     ],
     "apps/coach/src/lib/call-page.ts": [
@@ -581,6 +550,24 @@
       {
         "line": 54,
         "reason": "a storage key prefix, not language"
+      }
+    ],
+    "apps/coach/src/lib/supabase.ts": [
+      {
+        "line": 33,
+        "reason": "the error's name, which postgrest-js and lib/errors.ts read, never shown"
+      },
+      {
+        "line": 44,
+        "reason": "never shown, lib/errors.ts gives a dropped connection its own words"
+      },
+      {
+        "line": 77,
+        "reason": "the name of the header the request carries its login in, not words"
+      },
+      {
+        "line": 79,
+        "reason": "never shown, lib/errors.ts gives a dropped connection its own words"
       }
     ],
     "apps/coach/src/lib/terms.tsx": [

@@ -21,25 +21,6 @@ export async function biometricKind(): Promise<BiometricKind | null> {
   return 'other';
 }
 
-// The name of the phone's face or fingerprint unlock in the person's language, to sit inside a sentence ("Turn on
-// Face ID for Voltrix Coach"), or null when it has none set up. Apple's names stay as they are.
-export async function biometricName(): Promise<string | null> {
-  switch (await biometricKind()) {
-    case null:
-      return null;
-    case 'faceId':
-      return 'Face ID'; // i18n-ignore: Apple's name for it, the same in every language
-    case 'touchId':
-      return 'Touch ID'; // i18n-ignore: Apple's name for it, the same in every language
-    case 'face':
-      return t('shared.account.biometrics.faceUnlock');
-    case 'fingerprint':
-      return t('shared.account.biometrics.fingerprint');
-    default:
-      return t('shared.account.biometrics.other');
-  }
-}
-
 // Shows the phone's own Face ID or fingerprint prompt. The phone's PIN works as a fallback.
 export async function confirmIdentity(reason: string) {
   const result = await LocalAuthentication.authenticateAsync({

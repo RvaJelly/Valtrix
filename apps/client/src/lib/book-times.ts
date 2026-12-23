@@ -5,7 +5,7 @@
 
 import { t, type Key } from '@/i18n/runtime';
 import { errorKey } from '@/lib/errors';
-import { dayOffset, unitText } from '@/lib/format';
+import { dayOffset, sameYear, unitText } from '@/lib/format';
 
 // A trainer's 'HH:MM' as a time on the phone's clock (1 January 2000, a day with no change of clocks), for a
 // message's {time, time, short}: '07:00', or '7:00 am' on a 12-hour clock. The time chips' keys and test ids keep
@@ -92,30 +92,10 @@ export function packForDay<
   return fits[0] ?? null;
 }
 
-// The words of a trainer's answer, shown once on Home (or Plan › Sessions). `when` is the time asked for: a Date,
-// or, from a caller that writes it itself, the words "{shortDate} at {time24}". `first` is the trainer's first name.
-export function answerLine(
-  kind: 'booking_answered' | 'training_answered',
-  payload: Record<string, unknown>,
-  first: string,
-  when: string | Date,
-): string {
-  const person = personOf(first);
-  if (kind === 'booking_answered') {
-    const outcome = payload.approved === true ? 'approved' : 'declined';
-    if (typeof when === 'string') return t('client.booking.answer.timeWords', { outcome, person, name: first, when });
-    return t('client.booking.answer.time', { outcome, person, name: first, at: when, year: yearOf(when) });
-  }
-  return t('client.booking.answer.training', {
-    outcome: payload.accepted === true ? 'accepted' : 'declined',
-    person,
-    name: first,
-  });
-}
-
-// Whether a time is this year: a message then leaves the year out of its date.
+// Whether a time is this year, on the calendar its date is shown in (sameYear): a message then leaves the year out of
+// its date.
 export function yearOf(at: Date, now: Date = new Date()): 'this' | 'another' {
-  return at.getFullYear() === now.getFullYear() ? 'this' : 'another';
+  return sameYear(at, now) ? 'this' : 'another';
 }
 
 // How long ago a request went, for “Request sent …” and “Asked …”: now (under a minute), recent (within the week, a

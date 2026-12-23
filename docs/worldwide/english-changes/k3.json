@@ -2,33 +2,6 @@
   {
     "app": "client",
     "screen": "",
-    "key": "client.booking.answer.time",
-    "before": "lib/book-times.ts:90 `${first} approved ${when}.` / `${first} can’t do ${when}. Pick another time.` (when from a caller that passes the time as a Date)",
-    "after": "{outcome, select, approved {{person, select, unknown {Your trainer approved {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} other {{name} approved {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.}}} other {{person, select, unknown {Your trainer can’t do {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}. Pick another time.} other {{name} can’t do {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}. Pick another time.}}}}",
-    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The no-name branch keeps answerLine's caller's fallback “Your trainer” at the start. The date and time are formatted inside the message ({at, date} and {at, time, short}), the year only when it isn't this year.",
-    "kind": "assembled"
-  },
-  {
-    "app": "client",
-    "screen": "",
-    "key": "client.booking.answer.timeWords",
-    "before": "lib/book-times.ts:90 `${first} approved ${when}.` / `${first} can’t do ${when}. Pick another time.`",
-    "after": "{outcome, select, approved {{person, select, unknown {Your trainer approved {when}.} other {{name} approved {when}.}}} other {{person, select, unknown {Your trainer can’t do {when}. Pick another time.} other {{name} can’t do {when}. Pick another time.}}}}",
-    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole. The caller that writes the time itself passes it as {when}.",
-    "kind": "assembled"
-  },
-  {
-    "app": "client",
-    "screen": "",
-    "key": "client.booking.answer.training",
-    "before": "lib/book-times.ts:93-94 `${first} accepted your request. You’re connected.` / `${first} can’t take you on right now. You can ask another trainer.`",
-    "after": "{outcome, select, accepted {{person, select, unknown {Your trainer accepted your request. You’re connected.} other {{name} accepted your request. You’re connected.}}} other {{person, select, unknown {Your trainer can’t take you on right now. You can ask another trainer.} other {{name} can’t take you on right now. You can ask another trainer.}}}}",
-    "why": "The same English as before: a sentence built from pieces in code is one message now, so a translation words it whole.",
-    "kind": "assembled"
-  },
-  {
-    "app": "client",
-    "screen": "",
     "key": "client.booking.book.after",
     "before": "book.tsx:323-329 `To cancel, message ${first}.`, `You can cancel in the app until ${cancelLabel(...)} before.`, `${first} approves it in Voltrix Coach. You’ll see the answer here.`",
     "after": "{mode, select, auto {{cancel, select, message {{person, select, unknown {To cancel, message your trainer.} other {To cancel, message {name}.}}} start {You can cancel in the app until it starts.} other {You can cancel in the app until {before} before.}}} other {{person, select, unknown {Your trainer approves it in Voltrix Coach. You’ll see the answer here.} other {{name} approves it in Voltrix Coach. You’ll see the answer here.}}}}",

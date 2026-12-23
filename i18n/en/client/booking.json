@@ -153,24 +153,6 @@
     "args": {"mode": {"code": ["auto", "approve"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
     "fit": "button"
   },
-  "answer.time": {
-    "text": "{outcome, select, approved {{person, select, unknown {Your trainer approved {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.} other {{name} approved {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}.}}} other {{person, select, unknown {Your trainer can’t do {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}. Pick another time.} other {{name} can’t do {year, select, this {{at, date, weekdayDayMonth}} other {{at, date, medium}}} at {at, time, short}. Pick another time.}}}}",
-    "note": "A notice on Home or Plan › Sessions, shown once, when the trainer answered the person's request for a time: approved (the session is booked) or declined. {name} is the trainer's first name ({person} is unknown when they have none). {at} is the time asked for; {year} is this when it is this year (the year is then left out), else other.",
-    "args": {"outcome": {"code": ["approved", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name", "year": {"code": ["this", "another"]}},
-    "fit": "body"
-  },
-  "answer.timeWords": {
-    "text": "{outcome, select, approved {{person, select, unknown {Your trainer approved {when}.} other {{name} approved {when}.}}} other {{person, select, unknown {Your trainer can’t do {when}. Pick another time.} other {{name} can’t do {when}. Pick another time.}}}}",
-    "note": "The same notice as “{name} approved …”, with the time asked for already in words as {when} (“Thu 19 Nov at 10:00”, or “that time” when it isn't known).",
-    "args": {"outcome": {"code": ["approved", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name", "when": "text"},
-    "fit": "body"
-  },
-  "answer.training": {
-    "text": "{outcome, select, accepted {{person, select, unknown {Your trainer accepted your request. You’re connected.} other {{name} accepted your request. You’re connected.}}} other {{person, select, unknown {Your trainer can’t take you on right now. You can ask another trainer.} other {{name} can’t take you on right now. You can ask another trainer.}}}}",
-    "note": "A notice on Home, shown once, when a trainer answered the person's request to train them: accepted (they are now connected: the trainer sees their diary, workouts and the rest) or declined. {name} is the trainer's first name ({person} is unknown when they have none).",
-    "args": {"outcome": {"code": ["accepted", "declined"]}, "person": {"code": ["named", "unknown"]}, "name": "name"},
-    "fit": "body"
-  },
   "sheet.online": {
     "text": "Online · Video call",
     "note": "Where an online session happens, on the session's sheet (Plan › Sessions): a video call in the apps instead of meeting in person.",

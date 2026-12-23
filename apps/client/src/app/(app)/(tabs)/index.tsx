@@ -49,7 +49,7 @@ import { BRAND, charWidth, Colors, Layout, Radius, Spacing, Tabular, themed, Typ
 import { t } from '@/i18n';
 import { useFreshScreen } from '@/lib/app-active';
 import { useAuth } from '@/lib/auth';
-import { firstOf, packForDay } from '@/lib/book-times';
+import { firstOf, packForDay, yearOf } from '@/lib/book-times';
 import {
   loadInfosFor,
   loadMyPacks,
@@ -862,11 +862,7 @@ export default function Home() {
                         return (
                           <ListRow
                             key={r.id}
-                            title={t('client.home.waiting.when', {
-                              year: start.getFullYear() === now.getFullYear() ? 'this' : 'another',
-                              start,
-                              range: timeRange(start, end),
-                            })}
+                            title={t('client.home.waiting.when', { year: yearOf(start, now), start, from: start, to: end })}
                             titleStyle={Tabular}
                             titleLines={0}
                             subtitleLines={3}
@@ -1024,13 +1020,16 @@ function NextSession({ session, now }: { session: Session; now: Date }) {
   // One phrase: "in 25 min" when it is close, otherwise the day.
   const soon = start.getTime() - now.getTime() < 2 * 3_600_000;
   const day = formatDay(start, now);
+  const offset = dayOffset(start, now);
   const name = trainerName(session);
   const place = session.online ? t('client.home.next.videoCall') : session.location;
   const spoken = t('client.home.next.spoken', {
     soon: soon ? 'yes' : 'no',
     when: start.getTime() < now.getTime() ? now : start,
-    day,
-    range: timeRange(start, end),
+    day: offset === 0 ? 'today' : offset === 1 ? 'tomorrow' : 'later',
+    start,
+    from: start,
+    to: end,
     ...personOf(session.trainer_name || session.business_name),
     where: session.online ? 'online' : session.location ? 'place' : 'none',
     place: session.location ?? '',

@@ -10,6 +10,7 @@
 
 import type { DateStyle, Sign, UnitId } from '@/i18n/generated/core/types';
 import { fmt, formatPrefs, languageOf, t } from '@/i18n/runtime';
+import { zonedParts } from '@/lib/zones';
 
 // Runs helpers of this file in English, region ZA, with nothing chosen (24-hour, weeks from Monday), whatever the
 // person's language and Units and formats: `inEnglish(() => shortDate(d))` gives 'Tue 18 Oct' in every language. For
@@ -80,7 +81,20 @@ export function longDate(d: Date, now = new Date()): string {
 // 'Fri 9 Oct', with the year when it isn't this year.
 export function shortDate(d: Date, now = new Date()): string {
   // Another year than `now`'s: 'medium', which the formatters at `now`'s clock give with the year.
-  return fmt(now).date(d, d.getFullYear() === now.getFullYear() ? 'weekdayDayMonth' : 'medium');
+  return fmt(now).date(d, sameYear(d, now) ? 'weekdayDayMonth' : 'medium');
+}
+
+// Whether `at` falls in `now`'s year on the calendar dates are shown in: the format zone's (formatPrefs().timeZone,
+// which fmt(now).date() reads to leave out this year), else the phone's clock, as the formatters fall back. For a
+// message's year select ('this' or 'another'), so a date near New Year shows its year exactly when its date does.
+// `zone` is for tests.
+export function sameYear(at: Date, now = new Date(), zone: string | null = formatPrefs().timeZone ?? null): boolean {
+  if (zone) {
+    const a = zonedParts(at, zone);
+    const b = zonedParts(now, zone);
+    if (a.exact && b.exact) return a.day.slice(0, 4) === b.day.slice(0, 4);
+  }
+  return at.getFullYear() === now.getFullYear();
 }
 
 // '18 October'

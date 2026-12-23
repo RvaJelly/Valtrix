@@ -556,7 +556,7 @@
     "fit": "row"
   },
   "password.short": {
-    "text": "Use at least {min, number} characters.",
+    "text": "Use at least {min, plural, one {# character} other {# characters}}.",
     "note": "When the new password is too short. {min} is the fewest characters a password can have (8).",
     "fit": "body"
   },

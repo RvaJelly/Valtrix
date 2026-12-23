@@ -58,8 +58,8 @@
     "screen": "",
     "key": "client.settings.password.short",
     "before": "Use at least 8 characters.",
-    "after": "Use at least {min, number} characters.",
-    "why": "The same English as before. The 8 is a number argument (design-worldwide 4.4), so it shows in the reader’s digits.",
+    "after": {"text": "Use at least {min, plural, one {# character} other {# characters}}.", "note": "When the new password is too short. {min} is the fewest characters a password can have (8).", "fit": "body"},
+    "why": "The same English as before. The 8 is a number argument (design-worldwide 4.4), so it shows in the reader’s digits, with a plural on it (10.2).",
     "kind": "assembled"
   },
   {
@@ -157,8 +157,8 @@
     "screen": "",
     "key": "client.social.media.tooBig",
     "before": "Platform.OS === 'android' ? 'This video is too big to share (over 50 MB). Try a shorter clip, about 30 seconds.' : 'This video is too big to share (over 50 MB). Try a shorter clip.'",
-    "after": "{device, select, android {This video is too big to share (over {mb, number} MB). Try a shorter clip, about {seconds, number} seconds.} other {This video is too big to share (over {mb, number} MB). Try a shorter clip.}}",
-    "why": "The same English as before. The digits are number arguments (design-worldwide 4.4), each kept with its unit by a no-break space as before, and the Android sentence is a branch of {device}.",
+    "after": {"text": "{device, select, android {This video is too big to share (over {mb, number} MB). Try a shorter clip, about {seconds, plural, one {# second} other {# seconds}}.} other {This video is too big to share (over {mb, number} MB). Try a shorter clip.}}", "note": "When the chosen video is bigger than the {mb} megabytes (50) a story or reel can be. On an Android phone, which sends videos as filmed, it suggests a clip of about {seconds} seconds (30). {device} is the kind of device. Keep each number and its unit together.", "fit": "body", "args": {"device": {"code": ["android", "ios", "web"]}}},
+    "why": "The same English as before. The digits are number arguments (design-worldwide 4.4), each kept with its unit by a no-break space as before, the seconds a plural, and the Android sentence is a branch of {device}.",
     "kind": "assembled"
   },
   {
@@ -166,8 +166,8 @@
     "screen": "",
     "key": "client.social.media.tooLong",
     "before": "Videos can be up to 60 seconds. This one is {Math.round(seconds)}.",
-    "after": "Videos can be up to {max, number} seconds. This one is {seconds, number}.",
-    "why": "The same English as before. The digits are number arguments (design-worldwide 4.4), the limit kept with its unit by a no-break space as before.",
+    "after": {"text": "Videos can be up to {max, plural, one {# second} other {# seconds}}. This one is {seconds, number}.", "note": "When the chosen video is too long. {max} is the longest a video can be (60 seconds), {seconds} how long this one is, in seconds. Keep the number and its unit together.", "fit": "body"},
+    "why": "The same English as before. The digits are number arguments (design-worldwide 4.4), the limit a plural, kept with its unit by a no-break space as before.",
     "kind": "assembled"
   },
   {
@@ -175,8 +175,8 @@
     "screen": "",
     "key": "client.social.post.reelIntro",
     "before": "{REEL_LENGTH_HINT} Everyone on Voltrix can watch them.",
-    "after": "{device, select, android {Reels are short videos, about {seconds, number} seconds.} ios {Reels are videos up to {max, number} seconds.} other {Reels are videos up to {max, number} seconds and {mb, number} MB.}} Everyone on Voltrix can watch them.",
-    "why": "The same English as before. REEL_LENGTH_HINT (lib/media.ts) was a sentence chosen by the device and joined to the next one in code; it is one message with {device} as a select, the digits number arguments each kept with its unit by a no-break space as before.",
+    "after": {"text": "{device, select, android {Reels are short videos, about {seconds, plural, one {# second} other {# seconds}}.} ios {Reels are videos up to {max, plural, one {# second} other {# seconds}}.} other {Reels are videos up to {max, plural, one {# second} other {# seconds}} and {mb, number} MB.}} Everyone on Voltrix can watch them.", "note": "On the page for a new reel, above the buttons to film or choose a video. {device} is the kind of device: an Android phone sends videos as filmed, so it says about {seconds} seconds (30); an iPhone up to {max} seconds (60); a computer up to {max} seconds and {mb} megabytes (50). Keep the number and its unit together.", "fit": "body", "args": {"device": {"code": ["android", "ios", "web"]}}},
+    "why": "The same English as before. REEL_LENGTH_HINT (lib/media.ts) was a sentence chosen by the device and joined to the next one in code; it is one message with {device} as a select, the digits number arguments each kept with its unit by a no-break space as before, the seconds plurals.",
     "kind": "assembled"
   },
   {

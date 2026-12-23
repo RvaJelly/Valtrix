@@ -189,7 +189,7 @@
     "fit": "button"
   },
   "post.reelIntro": {
-    "text": "{device, select, android {Reels are short videos, about {seconds, number} seconds.} ios {Reels are videos up to {max, number} seconds.} other {Reels are videos up to {max, number} seconds and {mb, number} MB.}} Everyone on Voltrix can watch them.",
+    "text": "{device, select, android {Reels are short videos, about {seconds, plural, one {# second} other {# seconds}}.} ios {Reels are videos up to {max, plural, one {# second} other {# seconds}}.} other {Reels are videos up to {max, plural, one {# second} other {# seconds}} and {mb, number} MB.}} Everyone on Voltrix can watch them.",
     "note": "On the page for a new reel, above the buttons to film or choose a video. {device} is the kind of device: an Android phone sends videos as filmed, so it says about {seconds} seconds (30); an iPhone up to {max} seconds (60); a computer up to {max} seconds and {mb} megabytes (50). Keep the number and its unit together.",
     "fit": "body",
     "args": {
@@ -297,7 +297,7 @@
     "fit": "body"
   },
   "media.tooLong": {
-    "text": "Videos can be up to {max, number} seconds. This one is {seconds, number}.",
+    "text": "Videos can be up to {max, plural, one {# second} other {# seconds}}. This one is {seconds, number}.",
     "note": "When the chosen video is too long. {max} is the longest a video can be (60 seconds), {seconds} how long this one is, in seconds. Keep the number and its unit together.",
     "fit": "body"
   },
@@ -307,7 +307,7 @@
     "fit": "body"
   },
   "media.tooBig": {
-    "text": "{device, select, android {This video is too big to share (over {mb, number} MB). Try a shorter clip, about {seconds, number} seconds.} other {This video is too big to share (over {mb, number} MB). Try a shorter clip.}}",
+    "text": "{device, select, android {This video is too big to share (over {mb, number} MB). Try a shorter clip, about {seconds, plural, one {# second} other {# seconds}}.} other {This video is too big to share (over {mb, number} MB). Try a shorter clip.}}",
     "note": "When the chosen video is bigger than the {mb} megabytes (50) a story or reel can be. On an Android phone, which sends videos as filmed, it suggests a clip of about {seconds} seconds (30). {device} is the kind of device. Keep each number and its unit together.",
     "fit": "body",
     "args": {

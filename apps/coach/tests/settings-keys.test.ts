@@ -207,3 +207,35 @@ test('findMe’s time limit is a code, never words', () => {
   assert.ok(!source.includes('Timed out'), 'no English in the error');
   assert.match(source, /Object\.assign\(new Error\(\), \{ code: TIMEOUT \}\)/);
 });
+
+test('the web’s unlock: none in a real build, and the harness’s kind, never confirmed, in a test build', async () => {
+  type Web = { biometricKind(): Promise<string | null>; confirmIdentity(reason: string): Promise<boolean> };
+  const file = new URL('../src/lib/biometrics.web.ts', import.meta.url);
+  const storage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const pseudo = process.env.EXPO_PUBLIC_I18N_PSEUDO;
+  let starts = 0;
+  // A fresh start of the web file, which reads the key once, when it loads.
+  const start = async (build: string | undefined, kept: string | null): Promise<Web> => {
+    if (build === undefined) delete process.env.EXPO_PUBLIC_I18N_PSEUDO;
+    else process.env.EXPO_PUBLIC_I18N_PSEUDO = build;
+    const getItem = (key: string) => (key === 'voltrix.lock.harness' ? kept : null);
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem } });
+    starts += 1;
+    return import(`${file.href}?start=${starts}`);
+  };
+  const answers = async (web: Web) => [await web.biometricKind(), await web.confirmIdentity('Unlock')];
+  try {
+    assert.deepEqual(await answers(await start(undefined, 'faceId')), [null, true], 'a real build ignores the key');
+    assert.deepEqual(await answers(await start('1', null)), [null, true], 'a test build with no key');
+    assert.deepEqual(await answers(await start('1', 'a secret handshake')), [null, true], 'a kind the app does not know');
+    const locked = await start('1', 'faceId');
+    assert.deepEqual(await answers(locked), ['faceId', false]);
+    await start('1', null);
+    assert.deepEqual(await answers(locked), ['faceId', false], 'read once');
+  } finally {
+    if (storage) Object.defineProperty(globalThis, 'localStorage', storage);
+    else Reflect.deleteProperty(globalThis, 'localStorage');
+    if (pseudo === undefined) delete process.env.EXPO_PUBLIC_I18N_PSEUDO;
+    else process.env.EXPO_PUBLIC_I18N_PSEUDO = pseudo;
+  }
+});

@@ -11,8 +11,8 @@
 // not loaded; a new story or reel before and after the Community rules, a photo chosen, a photo or a WebM video for a
 // reel, a file that isn't a picture, and a story that couldn't be shared; and stories: a client's, liked, one by a
 // person with no name, one that has ended, stories not loaded, and one's own with one like, many, or likes not
-// loaded; and the app lock over a page. The rows and steps are e2e/fixtures/client-settings.mjs (and the generic steps of
-// e2e/fixtures/coach-settings.mjs).
+// loaded; and the app lock over a page. The rows and steps are e2e/fixtures/client-settings.mjs (and the generic
+// steps of e2e/fixtures/coach-settings.mjs).
 //
 // Settings states are named settings.<what>, as Voltrix Coach's are (e2e/tests/run.test.mjs pins `settings-*` to
 // routes.mjs's own); the others are named after their screen (chats-, reels-, reel-, post-new-, stories-), so the

@@ -314,8 +314,8 @@ export function freshWorktree(sha, { repo = REPO, root = join(CACHE, 'base'), lo
   return { dir, remove: () => dropWorktree(dir, repo) };
 }
 
-// The base commit checked out in e2e/.cache/base/<sha> (freshWorktree). `modules(app)` gives an app its node_modules, needed only
-// when its build is not cached already (the same inputs as this checkout's make the same build).
+// The base commit checked out in e2e/.cache/base/<sha> (freshWorktree). `modules(app)` gives an app its node_modules,
+// needed only when its build is not cached already (the same inputs as this checkout's make the same build).
 function baseCheckout(sha, log) {
   const { dir, remove } = freshWorktree(sha, { log });
   const modules = (app) => {
@@ -411,7 +411,9 @@ export async function english(h, parts = {}) {
             const blankBase = isBlank(before) && listedBlank;
             for (const [which, rec] of [['this checkout', now], ['the base', before]]) {
               if (which === 'the base' && listedBlank) continue;
-              if (watches[which](rec) && !crashed) crashed = { which, build: which === 'the base' ? was.hash : head.hash, detail: (rec.failures.find((f) => /pageerror/.test(f.detail)) ?? rec.failures[0])?.detail };
+              if (!watches[which](rec) || crashed) continue;
+              const said = rec.failures.find((f) => /pageerror/.test(f.detail)) ?? rec.failures[0];
+              crashed = { which, build: (which === 'the base' ? was : head).hash, detail: said?.detail };
             }
             bad = timeoutFailures(state.name, blankBase ? [['this checkout', now]] : [['this checkout', now], ['the base', before]]);
             if (!bad.length) bad = compareEnglish(before, now, changes);

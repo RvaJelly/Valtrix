@@ -34,5 +34,14 @@
     "after": "{year, select, thisYear {{day, date, weekdayDayMonth}} other {{day, date, medium}}} · {from, time, short}–{to, time, short}, {trainer, select, named {With {name} · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} unknown {With your trainer · {age, select, now {asked {@format.app.ago.justNow}} recent {asked {when, relative}} other {asked on {when, date, dayMonthShort}}}} other {{age, select, now {Asked {@format.app.ago.justNow}} recent {Asked {when, relative}} other {Asked on {when, date, dayMonthShort}}}}}, {status, select, expired {Expired} declined {Declined} other {Waiting}}",
     "why": "The times are two time arguments, {from, time, short}–{to, time, short}, in place of the title's text (PLAN M3b goal), so a translation places the separator itself. What a screen reader says loses the isolation marks around the times and the word joiners around the dash, which only the visible title needs; the words are the same. On a 12-hour clock each end is now a time of its own (\"7:00 am–8:00 am\" where timeRange() wrote CLDR's interval \"7:00 – 8:00 am\", and \"12:00 am\" where it wrote \"midnight\"); on a 24-hour clock, as in region ZA, the words are the same (\"07:00–08:00\").",
     "kind": "change"
+  },
+  {
+    "app": "client",
+    "screen": "",
+    "key": "client.home.frame.backSpoken",
+    "before": "(app)/_layout.tsx set only headerBackTitle, so React Navigation's own web back button spoke its built-in English “Go back” in every language",
+    "after": "Go back",
+    "why": "The same words in English, now from the catalogue (PLAN M3b, K2): no literal in the app held them, so provenance.mjs finds them in neither. The spoken label is translated in every other language.",
+    "kind": "assembled"
   }
 ]
